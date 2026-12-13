@@ -1,0 +1,184 @@
+{
+ "beat": "B028",
+ "beat_start_film_s": 187.82615,
+ "beat_end_film_s": 194.89315,
+ "locked_text": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-028",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b028",
+     "src": "assets/voice/lines/placeholder-ravi/B028_canoe-and-kayak.wav",
+     "clip_start_film_s": 187.96615,
+     "beat_local_clip_start_s": 0.14,
+     "source_start_s": 0,
+     "onset_shift_s": 0.428,
+     "words": [
+      {
+       "id": "B028.w01",
+       "w": "Think",
+       "onset_beat_local_s": 0.197,
+       "end_beat_local_s": 0.657,
+       "asr_onset_take_s": -0.371,
+       "p": 0.993
+      },
+      {
+       "id": "B028.w02",
+       "w": "about",
+       "onset_beat_local_s": 0.657,
+       "end_beat_local_s": 0.837,
+       "asr_onset_take_s": 0.089,
+       "p": 0.997
+      },
+      {
+       "id": "B028.w03",
+       "w": "a",
+       "onset_beat_local_s": 0.837,
+       "end_beat_local_s": 1.017,
+       "asr_onset_take_s": 0.269,
+       "p": 0.995
+      },
+      {
+       "id": "B028.w04",
+       "w": "canoe",
+       "onset_beat_local_s": 1.017,
+       "end_beat_local_s": 1.277,
+       "asr_onset_take_s": 0.449,
+       "p": 0.986
+      },
+      {
+       "id": "B028.w05",
+       "w": "and",
+       "onset_beat_local_s": 1.277,
+       "end_beat_local_s": 1.737,
+       "asr_onset_take_s": 0.709,
+       "p": 0.991
+      },
+      {
+       "id": "B028.w06",
+       "w": "a",
+       "onset_beat_local_s": 1.737,
+       "end_beat_local_s": 1.797,
+       "asr_onset_take_s": 1.169,
+       "p": 0.98
+      },
+      {
+       "id": "B028.w07",
+       "w": "kayak.",
+       "onset_beat_local_s": 1.797,
+       "end_beat_local_s": 2.277,
+       "asr_onset_take_s": 1.229,
+       "p": 0.992
+      },
+      {
+       "id": "B028.w08",
+       "w": "Both",
+       "onset_beat_local_s": 2.557,
+       "end_beat_local_s": 2.677,
+       "asr_onset_take_s": 1.989,
+       "p": 0.998
+      },
+      {
+       "id": "B028.w09",
+       "w": "are",
+       "onset_beat_local_s": 2.677,
+       "end_beat_local_s": 2.857,
+       "asr_onset_take_s": 2.109,
+       "p": 0.989
+      },
+      {
+       "id": "B028.w10",
+       "w": "small",
+       "onset_beat_local_s": 2.857,
+       "end_beat_local_s": 3.217,
+       "asr_onset_take_s": 2.289,
+       "p": 0.997
+      },
+      {
+       "id": "B028.w11",
+       "w": "boats",
+       "onset_beat_local_s": 3.217,
+       "end_beat_local_s": 3.477,
+       "asr_onset_take_s": 2.649,
+       "p": 0.992
+      },
+      {
+       "id": "B028.w12",
+       "w": "with",
+       "onset_beat_local_s": 3.477,
+       "end_beat_local_s": 3.697,
+       "asr_onset_take_s": 2.909,
+       "p": 0.985
+      },
+      {
+       "id": "B028.w13",
+       "w": "long",
+       "onset_beat_local_s": 3.697,
+       "end_beat_local_s": 3.857,
+       "asr_onset_take_s": 3.129,
+       "p": 0.998
+      },
+      {
+       "id": "B028.w14",
+       "w": "histories.",
+       "onset_beat_local_s": 3.857,
+       "end_beat_local_s": 4.137,
+       "asr_onset_take_s": 3.289,
+       "p": 0.996
+      },
+      {
+       "id": "B028.w15",
+       "w": "Which",
+       "onset_beat_local_s": 4.757,
+       "end_beat_local_s": 4.997,
+       "asr_onset_take_s": 4.189,
+       "p": 0.994
+      },
+      {
+       "id": "B028.w16",
+       "w": "way",
+       "onset_beat_local_s": 4.997,
+       "end_beat_local_s": 5.177,
+       "asr_onset_take_s": 4.429,
+       "p": 0.999
+      },
+      {
+       "id": "B028.w17",
+       "w": "would",
+       "onset_beat_local_s": 5.177,
+       "end_beat_local_s": 5.317,
+       "asr_onset_take_s": 4.609,
+       "p": 0.974
+      },
+      {
+       "id": "B028.w18",
+       "w": "their",
+       "onset_beat_local_s": 5.317,
+       "end_beat_local_s": 5.417,
+       "asr_onset_take_s": 4.749,
+       "p": 0.943
+      },
+      {
+       "id": "B028.w19",
+       "w": "arrows",
+       "onset_beat_local_s": 5.417,
+       "end_beat_local_s": 5.737,
+       "asr_onset_take_s": 4.849,
+       "p": 0.982
+      },
+      {
+       "id": "B028.w20",
+       "w": "point?",
+       "onset_beat_local_s": 5.737,
+       "end_beat_local_s": 6.037,
+       "asr_onset_take_s": 5.169,
+       "p": 0.992
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

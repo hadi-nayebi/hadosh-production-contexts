@@ -1,0 +1,256 @@
+{
+ "beat": "B095.1",
+ "beat_start_film_s": 871.915691,
+ "beat_end_film_s": 881.484941,
+ "locked_text": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b095.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b095.1",
+     "src": "assets/audio/voice/placeholder-ravi/B095.1_ravi.wav",
+     "clip_start_film_s": 872.165691,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.058,
+     "words": [
+      {
+       "id": "B095.1.w01",
+       "w": "Boat",
+       "onset_beat_local_s": 0.299,
+       "end_beat_local_s": 0.599,
+       "asr_onset_take_s": -0.009,
+       "p": 0.562
+      },
+      {
+       "id": "B095.1.w02",
+       "w": "and",
+       "onset_beat_local_s": 0.599,
+       "end_beat_local_s": 0.879,
+       "asr_onset_take_s": 0.291,
+       "p": 0.991
+      },
+      {
+       "id": "B095.1.w03",
+       "w": "nests",
+       "onset_beat_local_s": 0.879,
+       "end_beat_local_s": 1.139,
+       "asr_onset_take_s": 0.571,
+       "p": 0.604
+      },
+      {
+       "id": "B095.1.w04",
+       "w": "added",
+       "onset_beat_local_s": 1.139,
+       "end_beat_local_s": 1.519,
+       "asr_onset_take_s": 0.831,
+       "p": 0.705
+      },
+      {
+       "id": "B095.1.w05",
+       "w": "up",
+       "onset_beat_local_s": 1.519,
+       "end_beat_local_s": 1.719,
+       "asr_onset_take_s": 1.211,
+       "p": 0.995
+      },
+      {
+       "id": "B095.1.w06",
+       "w": "to",
+       "onset_beat_local_s": 1.719,
+       "end_beat_local_s": 1.859,
+       "asr_onset_take_s": 1.411,
+       "p": 0.998
+      },
+      {
+       "id": "B095.1.w07",
+       "w": "boatness,",
+       "onset_beat_local_s": 1.859,
+       "end_beat_local_s": 2.359,
+       "asr_onset_take_s": 1.551,
+       "p": 0.597
+      },
+      {
+       "id": "B095.1.w08",
+       "w": "two",
+       "onset_beat_local_s": 2.679,
+       "end_beat_local_s": 2.819,
+       "asr_onset_take_s": 2.371,
+       "p": 0.948
+      },
+      {
+       "id": "B095.1.w09",
+       "w": "pieces,",
+       "onset_beat_local_s": 2.819,
+       "end_beat_local_s": 3.079,
+       "asr_onset_take_s": 2.511,
+       "p": 0.995
+      },
+      {
+       "id": "B095.1.w10",
+       "w": "one",
+       "onset_beat_local_s": 3.579,
+       "end_beat_local_s": 3.659,
+       "asr_onset_take_s": 3.271,
+       "p": 0.985
+      },
+      {
+       "id": "B095.1.w11",
+       "w": "new",
+       "onset_beat_local_s": 3.659,
+       "end_beat_local_s": 3.839,
+       "asr_onset_take_s": 3.351,
+       "p": 0.994
+      },
+      {
+       "id": "B095.1.w12",
+       "w": "direction.",
+       "onset_beat_local_s": 3.839,
+       "end_beat_local_s": 4.119,
+       "asr_onset_take_s": 3.531,
+       "p": 0.997
+      },
+      {
+       "id": "B095.1.w13",
+       "w": "Whole",
+       "onset_beat_local_s": 4.799,
+       "end_beat_local_s": 4.919,
+       "asr_onset_take_s": 4.491,
+       "p": 0.972
+      },
+      {
+       "id": "B095.1.w14",
+       "w": "words",
+       "onset_beat_local_s": 4.919,
+       "end_beat_local_s": 5.179,
+       "asr_onset_take_s": 4.611,
+       "p": 0.964
+      },
+      {
+       "id": "B095.1.w15",
+       "w": "add",
+       "onset_beat_local_s": 5.179,
+       "end_beat_local_s": 5.459,
+       "asr_onset_take_s": 4.871,
+       "p": 0.977
+      },
+      {
+       "id": "B095.1.w16",
+       "w": "up",
+       "onset_beat_local_s": 5.459,
+       "end_beat_local_s": 5.559,
+       "asr_onset_take_s": 5.151,
+       "p": 0.997
+      },
+      {
+       "id": "B095.1.w17",
+       "w": "the",
+       "onset_beat_local_s": 5.559,
+       "end_beat_local_s": 5.659,
+       "asr_onset_take_s": 5.251,
+       "p": 0.997
+      },
+      {
+       "id": "B095.1.w18",
+       "w": "same",
+       "onset_beat_local_s": 5.659,
+       "end_beat_local_s": 5.819,
+       "asr_onset_take_s": 5.351,
+       "p": 0.999
+      },
+      {
+       "id": "B095.1.w19",
+       "w": "way.",
+       "onset_beat_local_s": 5.819,
+       "end_beat_local_s": 6.019,
+       "asr_onset_take_s": 5.511,
+       "p": 0.999
+      },
+      {
+       "id": "B095.1.w20",
+       "w": "Take",
+       "onset_beat_local_s": 6.459,
+       "end_beat_local_s": 6.499,
+       "asr_onset_take_s": 6.151,
+       "p": 0.982
+      },
+      {
+       "id": "B095.1.w21",
+       "w": "a",
+       "onset_beat_local_s": 6.499,
+       "end_beat_local_s": 6.639,
+       "asr_onset_take_s": 6.191,
+       "p": 0.996
+      },
+      {
+       "id": "B095.1.w22",
+       "w": "phrase,",
+       "onset_beat_local_s": 6.639,
+       "end_beat_local_s": 6.919,
+       "asr_onset_take_s": 6.331,
+       "p": 0.969
+      },
+      {
+       "id": "B095.1.w23",
+       "w": "a",
+       "onset_beat_local_s": 7.459,
+       "end_beat_local_s": 7.579,
+       "asr_onset_take_s": 7.151,
+       "p": 0.82
+      },
+      {
+       "id": "B095.1.w24",
+       "w": "vessel",
+       "onset_beat_local_s": 7.579,
+       "end_beat_local_s": 7.819,
+       "asr_onset_take_s": 7.271,
+       "p": 0.998
+      },
+      {
+       "id": "B095.1.w25",
+       "w": "made",
+       "onset_beat_local_s": 7.819,
+       "end_beat_local_s": 8.219,
+       "asr_onset_take_s": 7.511,
+       "p": 0.994
+      },
+      {
+       "id": "B095.1.w26",
+       "w": "to",
+       "onset_beat_local_s": 8.219,
+       "end_beat_local_s": 8.419,
+       "asr_onset_take_s": 7.911,
+       "p": 0.999
+      },
+      {
+       "id": "B095.1.w27",
+       "w": "travel",
+       "onset_beat_local_s": 8.419,
+       "end_beat_local_s": 8.759,
+       "asr_onset_take_s": 8.111,
+       "p": 0.998
+      },
+      {
+       "id": "B095.1.w28",
+       "w": "on",
+       "onset_beat_local_s": 8.759,
+       "end_beat_local_s": 8.999,
+       "asr_onset_take_s": 8.451,
+       "p": 0.998
+      },
+      {
+       "id": "B095.1.w29",
+       "w": "water.",
+       "onset_beat_local_s": 8.999,
+       "end_beat_local_s": 9.359,
+       "asr_onset_take_s": 8.691,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

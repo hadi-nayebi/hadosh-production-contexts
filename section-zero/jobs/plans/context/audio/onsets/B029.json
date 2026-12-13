@@ -1,0 +1,224 @@
+{
+ "beat": "B029",
+ "beat_start_film_s": 194.89315,
+ "beat_end_film_s": 204.22615,
+ "locked_text": "They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. Its arrow points a different way.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-029",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b029",
+     "src": "assets/voice/lines/placeholder-ravi/B029_almost-the-same-way.wav",
+     "clip_start_film_s": 194.97365,
+     "beat_local_clip_start_s": 0.081,
+     "source_start_s": 0,
+     "onset_shift_s": 0.39,
+     "words": [
+      {
+       "id": "B029.w01",
+       "w": "They",
+       "onset_beat_local_s": 0.135,
+       "end_beat_local_s": 0.655,
+       "asr_onset_take_s": -0.335,
+       "p": 0.961
+      },
+      {
+       "id": "B029.w02",
+       "w": "point",
+       "onset_beat_local_s": 0.655,
+       "end_beat_local_s": 0.815,
+       "asr_onset_take_s": 0.185,
+       "p": 0.994
+      },
+      {
+       "id": "B029.w03",
+       "w": "almost",
+       "onset_beat_local_s": 0.815,
+       "end_beat_local_s": 1.375,
+       "asr_onset_take_s": 0.345,
+       "p": 0.998
+      },
+      {
+       "id": "B029.w04",
+       "w": "the",
+       "onset_beat_local_s": 1.375,
+       "end_beat_local_s": 1.635,
+       "asr_onset_take_s": 0.905,
+       "p": 0.999
+      },
+      {
+       "id": "B029.w05",
+       "w": "same",
+       "onset_beat_local_s": 1.635,
+       "end_beat_local_s": 1.855,
+       "asr_onset_take_s": 1.165,
+       "p": 0.999
+      },
+      {
+       "id": "B029.w06",
+       "w": "way.",
+       "onset_beat_local_s": 1.855,
+       "end_beat_local_s": 2.095,
+       "asr_onset_take_s": 1.385,
+       "p": 0.999
+      },
+      {
+       "id": "B029.w07",
+       "w": "Now",
+       "onset_beat_local_s": 2.395,
+       "end_beat_local_s": 2.495,
+       "asr_onset_take_s": 1.925,
+       "p": 0.971
+      },
+      {
+       "id": "B029.w08",
+       "w": "look",
+       "onset_beat_local_s": 2.495,
+       "end_beat_local_s": 2.915,
+       "asr_onset_take_s": 2.025,
+       "p": 0.649
+      },
+      {
+       "id": "B029.w09",
+       "w": "at",
+       "onset_beat_local_s": 2.915,
+       "end_beat_local_s": 3.015,
+       "asr_onset_take_s": 2.445,
+       "p": 0.999
+      },
+      {
+       "id": "B029.w10",
+       "w": "the",
+       "onset_beat_local_s": 3.015,
+       "end_beat_local_s": 3.115,
+       "asr_onset_take_s": 2.545,
+       "p": 0.999
+      },
+      {
+       "id": "B029.w11",
+       "w": "yacht.",
+       "onset_beat_local_s": 3.115,
+       "end_beat_local_s": 3.375,
+       "asr_onset_take_s": 2.645,
+       "p": 0.988
+      },
+      {
+       "id": "B029.w12",
+       "w": "It's",
+       "onset_beat_local_s": 3.855,
+       "end_beat_local_s": 3.935,
+       "asr_onset_take_s": 3.385,
+       "p": 0.862
+      },
+      {
+       "id": "B029.w13",
+       "w": "larger",
+       "onset_beat_local_s": 3.935,
+       "end_beat_local_s": 4.235,
+       "asr_onset_take_s": 3.465,
+       "p": 0.998
+      },
+      {
+       "id": "B029.w14",
+       "w": "and",
+       "onset_beat_local_s": 4.235,
+       "end_beat_local_s": 4.835,
+       "asr_onset_take_s": 3.765,
+       "p": 0.901
+      },
+      {
+       "id": "B029.w15",
+       "w": "its",
+       "onset_beat_local_s": 4.835,
+       "end_beat_local_s": 5.195,
+       "asr_onset_take_s": 4.365,
+       "p": 0.905
+      },
+      {
+       "id": "B029.w16",
+       "w": "design",
+       "onset_beat_local_s": 5.195,
+       "end_beat_local_s": 5.515,
+       "asr_onset_take_s": 4.725,
+       "p": 1.0
+      },
+      {
+       "id": "B029.w17",
+       "w": "is",
+       "onset_beat_local_s": 5.515,
+       "end_beat_local_s": 5.715,
+       "asr_onset_take_s": 5.045,
+       "p": 0.998
+      },
+      {
+       "id": "B029.w18",
+       "w": "more",
+       "onset_beat_local_s": 5.715,
+       "end_beat_local_s": 5.875,
+       "asr_onset_take_s": 5.245,
+       "p": 1.0
+      },
+      {
+       "id": "B029.w19",
+       "w": "recent.",
+       "onset_beat_local_s": 5.875,
+       "end_beat_local_s": 6.155,
+       "asr_onset_take_s": 5.405,
+       "p": 0.998
+      },
+      {
+       "id": "B029.w20",
+       "w": "Its",
+       "onset_beat_local_s": 6.855,
+       "end_beat_local_s": 6.955,
+       "asr_onset_take_s": 6.385,
+       "p": 0.501
+      },
+      {
+       "id": "B029.w21",
+       "w": "arrow",
+       "onset_beat_local_s": 6.955,
+       "end_beat_local_s": 7.195,
+       "asr_onset_take_s": 6.485,
+       "p": 0.688
+      },
+      {
+       "id": "B029.w22",
+       "w": "points",
+       "onset_beat_local_s": 7.195,
+       "end_beat_local_s": 7.555,
+       "asr_onset_take_s": 6.725,
+       "p": 0.986
+      },
+      {
+       "id": "B029.w23",
+       "w": "a",
+       "onset_beat_local_s": 7.555,
+       "end_beat_local_s": 7.835,
+       "asr_onset_take_s": 7.085,
+       "p": 0.996
+      },
+      {
+       "id": "B029.w24",
+       "w": "different",
+       "onset_beat_local_s": 7.835,
+       "end_beat_local_s": 8.075,
+       "asr_onset_take_s": 7.365,
+       "p": 1.0
+      },
+      {
+       "id": "B029.w25",
+       "w": "way.",
+       "onset_beat_local_s": 8.075,
+       "end_beat_local_s": 9.775,
+       "asr_onset_take_s": 7.605,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

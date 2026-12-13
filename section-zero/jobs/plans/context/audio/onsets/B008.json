@@ -1,0 +1,322 @@
+{
+ "beat": "B008",
+ "beat_start_film_s": 33.478,
+ "beat_end_film_s": 38.578,
+ "locked_text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-08",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b008",
+     "src": "assets/audio/voice/placeholder-ravi/B008_ravi.wav",
+     "clip_start_film_s": 33.5783,
+     "beat_local_clip_start_s": 0.1,
+     "source_start_s": 0,
+     "onset_shift_s": 0.369,
+     "words": [
+      {
+       "id": "B008.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.175,
+       "end_beat_local_s": 0.695,
+       "asr_onset_take_s": -0.295,
+       "p": 0.823
+      },
+      {
+       "id": "B008.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.695,
+       "end_beat_local_s": 0.995,
+       "asr_onset_take_s": 0.225,
+       "p": 0.945
+      },
+      {
+       "id": "B008.w03",
+       "w": "picture",
+       "onset_beat_local_s": 0.995,
+       "end_beat_local_s": 1.275,
+       "asr_onset_take_s": 0.525,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w04",
+       "w": "you",
+       "onset_beat_local_s": 1.275,
+       "end_beat_local_s": 1.435,
+       "asr_onset_take_s": 0.805,
+       "p": 0.989
+      },
+      {
+       "id": "B008.w05",
+       "w": "develop",
+       "onset_beat_local_s": 1.435,
+       "end_beat_local_s": 1.655,
+       "asr_onset_take_s": 0.965,
+       "p": 0.955
+      },
+      {
+       "id": "B008.w06",
+       "w": "here",
+       "onset_beat_local_s": 1.655,
+       "end_beat_local_s": 2.095,
+       "asr_onset_take_s": 1.185,
+       "p": 0.996
+      },
+      {
+       "id": "B008.w07",
+       "w": "will",
+       "onset_beat_local_s": 2.095,
+       "end_beat_local_s": 2.615,
+       "asr_onset_take_s": 1.625,
+       "p": 0.976
+      },
+      {
+       "id": "B008.w08",
+       "w": "be",
+       "onset_beat_local_s": 2.615,
+       "end_beat_local_s": 2.735,
+       "asr_onset_take_s": 2.145,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w09",
+       "w": "one",
+       "onset_beat_local_s": 2.735,
+       "end_beat_local_s": 2.875,
+       "asr_onset_take_s": 2.265,
+       "p": 0.998
+      },
+      {
+       "id": "B008.w10",
+       "w": "of",
+       "onset_beat_local_s": 2.875,
+       "end_beat_local_s": 2.955,
+       "asr_onset_take_s": 2.405,
+       "p": 0.998
+      },
+      {
+       "id": "B008.w11",
+       "w": "our",
+       "onset_beat_local_s": 2.955,
+       "end_beat_local_s": 3.035,
+       "asr_onset_take_s": 2.485,
+       "p": 0.994
+      },
+      {
+       "id": "B008.w12",
+       "w": "tools",
+       "onset_beat_local_s": 3.035,
+       "end_beat_local_s": 3.295,
+       "asr_onset_take_s": 2.565,
+       "p": 0.997
+      },
+      {
+       "id": "B008.w13",
+       "w": "throughout",
+       "onset_beat_local_s": 3.295,
+       "end_beat_local_s": 3.655,
+       "asr_onset_take_s": 2.825,
+       "p": 0.986
+      },
+      {
+       "id": "B008.w14",
+       "w": "the",
+       "onset_beat_local_s": 3.655,
+       "end_beat_local_s": 3.855,
+       "asr_onset_take_s": 3.185,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w15",
+       "w": "rest",
+       "onset_beat_local_s": 3.855,
+       "end_beat_local_s": 4.055,
+       "asr_onset_take_s": 3.385,
+       "p": 0.996
+      },
+      {
+       "id": "B008.w16",
+       "w": "of",
+       "onset_beat_local_s": 4.055,
+       "end_beat_local_s": 4.255,
+       "asr_onset_take_s": 3.585,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w17",
+       "w": "the",
+       "onset_beat_local_s": 4.255,
+       "end_beat_local_s": 4.355,
+       "asr_onset_take_s": 3.785,
+       "p": 0.996
+      },
+      {
+       "id": "B008.w18",
+       "w": "series.",
+       "onset_beat_local_s": 4.355,
+       "end_beat_local_s": 4.615,
+       "asr_onset_take_s": 3.885,
+       "p": 0.999
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "voice-08",
+     "src": "assets/opening/assets/voice-08.wav",
+     "clip_start_film_s": 33.5783,
+     "beat_local_clip_start_s": 0.1,
+     "source_start_s": 0,
+     "onset_shift_s": 0.315,
+     "words": [
+      {
+       "id": "B008.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.145,
+       "end_beat_local_s": 0.625,
+       "asr_onset_take_s": -0.27,
+       "p": 0.79
+      },
+      {
+       "id": "B008.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.625,
+       "end_beat_local_s": 1.025,
+       "asr_onset_take_s": 0.21,
+       "p": 0.763
+      },
+      {
+       "id": "B008.w03",
+       "w": "picture",
+       "onset_beat_local_s": 1.025,
+       "end_beat_local_s": 1.285,
+       "asr_onset_take_s": 0.61,
+       "p": 0.998
+      },
+      {
+       "id": "B008.w04",
+       "w": "you",
+       "onset_beat_local_s": 1.285,
+       "end_beat_local_s": 1.485,
+       "asr_onset_take_s": 0.87,
+       "p": 0.996
+      },
+      {
+       "id": "B008.w05",
+       "w": "develop",
+       "onset_beat_local_s": 1.485,
+       "end_beat_local_s": 1.685,
+       "asr_onset_take_s": 1.07,
+       "p": 0.887
+      },
+      {
+       "id": "B008.w06",
+       "w": "here",
+       "onset_beat_local_s": 1.685,
+       "end_beat_local_s": 2.085,
+       "asr_onset_take_s": 1.27,
+       "p": 0.997
+      },
+      {
+       "id": "B008.w07",
+       "w": "will",
+       "onset_beat_local_s": 2.085,
+       "end_beat_local_s": 2.445,
+       "asr_onset_take_s": 1.67,
+       "p": 0.98
+      },
+      {
+       "id": "B008.w08",
+       "w": "be",
+       "onset_beat_local_s": 2.445,
+       "end_beat_local_s": 2.565,
+       "asr_onset_take_s": 2.03,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w09",
+       "w": "one",
+       "onset_beat_local_s": 2.565,
+       "end_beat_local_s": 2.785,
+       "asr_onset_take_s": 2.15,
+       "p": 0.997
+      },
+      {
+       "id": "B008.w10",
+       "w": "of",
+       "onset_beat_local_s": 2.785,
+       "end_beat_local_s": 2.905,
+       "asr_onset_take_s": 2.37,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w11",
+       "w": "our",
+       "onset_beat_local_s": 2.905,
+       "end_beat_local_s": 3.025,
+       "asr_onset_take_s": 2.49,
+       "p": 0.996
+      },
+      {
+       "id": "B008.w12",
+       "w": "tools",
+       "onset_beat_local_s": 3.025,
+       "end_beat_local_s": 3.285,
+       "asr_onset_take_s": 2.61,
+       "p": 0.998
+      },
+      {
+       "id": "B008.w13",
+       "w": "throughout",
+       "onset_beat_local_s": 3.285,
+       "end_beat_local_s": 3.625,
+       "asr_onset_take_s": 2.87,
+       "p": 0.983
+      },
+      {
+       "id": "B008.w14",
+       "w": "the",
+       "onset_beat_local_s": 3.625,
+       "end_beat_local_s": 3.865,
+       "asr_onset_take_s": 3.21,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w15",
+       "w": "rest",
+       "onset_beat_local_s": 3.865,
+       "end_beat_local_s": 4.005,
+       "asr_onset_take_s": 3.45,
+       "p": 0.991
+      },
+      {
+       "id": "B008.w16",
+       "w": "of",
+       "onset_beat_local_s": 4.005,
+       "end_beat_local_s": 4.185,
+       "asr_onset_take_s": 3.59,
+       "p": 0.999
+      },
+      {
+       "id": "B008.w17",
+       "w": "the",
+       "onset_beat_local_s": 4.185,
+       "end_beat_local_s": 4.265,
+       "asr_onset_take_s": 3.77,
+       "p": 0.991
+      },
+      {
+       "id": "B008.w18",
+       "w": "series.",
+       "onset_beat_local_s": 4.265,
+       "end_beat_local_s": 4.585,
+       "asr_onset_take_s": 3.85,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

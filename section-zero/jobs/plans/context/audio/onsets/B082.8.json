@@ -1,0 +1,112 @@
+{
+ "beat": "B082.8",
+ "beat_start_film_s": 672.001859,
+ "beat_end_film_s": 676.003109,
+ "locked_text": "What they share is English. And English is only one language.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b082.8",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b082.8",
+     "src": "assets/audio/voice/placeholder-ravi/B082.8_ravi.wav",
+     "clip_start_film_s": 672.251859,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.169,
+     "words": [
+      {
+       "id": "B082.8.w01",
+       "w": "What",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.55,
+       "asr_onset_take_s": -0.169,
+       "p": 0.976
+      },
+      {
+       "id": "B082.8.w02",
+       "w": "they",
+       "onset_beat_local_s": 0.55,
+       "end_beat_local_s": 0.67,
+       "asr_onset_take_s": 0.131,
+       "p": 0.998
+      },
+      {
+       "id": "B082.8.w03",
+       "w": "share",
+       "onset_beat_local_s": 0.67,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.251,
+       "p": 0.997
+      },
+      {
+       "id": "B082.8.w04",
+       "w": "is",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.29,
+       "asr_onset_take_s": 0.491,
+       "p": 0.991
+      },
+      {
+       "id": "B082.8.w05",
+       "w": "English,",
+       "onset_beat_local_s": 1.29,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 0.871,
+       "p": 0.978
+      },
+      {
+       "id": "B082.8.w06",
+       "w": "and",
+       "onset_beat_local_s": 1.99,
+       "end_beat_local_s": 2.19,
+       "asr_onset_take_s": 1.571,
+       "p": 0.997
+      },
+      {
+       "id": "B082.8.w07",
+       "w": "English",
+       "onset_beat_local_s": 2.19,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.771,
+       "p": 0.994
+      },
+      {
+       "id": "B082.8.w08",
+       "w": "is",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.81,
+       "asr_onset_take_s": 2.191,
+       "p": 0.996
+      },
+      {
+       "id": "B082.8.w09",
+       "w": "only",
+       "onset_beat_local_s": 2.81,
+       "end_beat_local_s": 3.13,
+       "asr_onset_take_s": 2.391,
+       "p": 0.993
+      },
+      {
+       "id": "B082.8.w10",
+       "w": "one",
+       "onset_beat_local_s": 3.13,
+       "end_beat_local_s": 3.39,
+       "asr_onset_take_s": 2.711,
+       "p": 0.979
+      },
+      {
+       "id": "B082.8.w11",
+       "w": "language.",
+       "onset_beat_local_s": 3.39,
+       "end_beat_local_s": 3.79,
+       "asr_onset_take_s": 2.971,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

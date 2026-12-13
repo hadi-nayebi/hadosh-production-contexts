@@ -1,0 +1,88 @@
+{
+ "beat": "B088.1",
+ "beat_start_film_s": 827.094899,
+ "beat_end_film_s": 829.901024,
+ "locked_text": "Every step of that ride was boat's direction.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b088.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b088.1",
+     "src": "assets/audio/voice/placeholder-ravi/B088.1_ravi.wav",
+     "clip_start_film_s": 827.344899,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.657,
+     "words": [
+      {
+       "id": "B088.1.w01",
+       "w": "Every",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.97,
+       "asr_onset_take_s": -0.657,
+       "p": 0.992
+      },
+      {
+       "id": "B088.1.w02",
+       "w": "step",
+       "onset_beat_local_s": 0.97,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 0.063,
+       "p": 0.999
+      },
+      {
+       "id": "B088.1.w03",
+       "w": "of",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.503,
+       "p": 0.997
+      },
+      {
+       "id": "B088.1.w04",
+       "w": "that",
+       "onset_beat_local_s": 1.53,
+       "end_beat_local_s": 1.71,
+       "asr_onset_take_s": 0.623,
+       "p": 0.983
+      },
+      {
+       "id": "B088.1.w05",
+       "w": "ride",
+       "onset_beat_local_s": 1.71,
+       "end_beat_local_s": 1.91,
+       "asr_onset_take_s": 0.803,
+       "p": 0.997
+      },
+      {
+       "id": "B088.1.w06",
+       "w": "was",
+       "onset_beat_local_s": 1.91,
+       "end_beat_local_s": 2.23,
+       "asr_onset_take_s": 1.003,
+       "p": 0.999
+      },
+      {
+       "id": "B088.1.w07",
+       "w": "boat's",
+       "onset_beat_local_s": 2.23,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 1.323,
+       "p": 0.851
+      },
+      {
+       "id": "B088.1.w08",
+       "w": "direction.",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.07,
+       "asr_onset_take_s": 1.943,
+       "p": 0.979
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

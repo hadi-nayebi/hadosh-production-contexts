@@ -1,0 +1,112 @@
+{
+ "beat": "B103.3",
+ "beat_start_film_s": 1068.463235,
+ "beat_end_film_s": 1071.711027,
+ "locked_text": "To see where it lands, let's go back to the surface.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b103.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b103.3",
+     "src": "assets/audio/voice/placeholder-ravi/B103.3_ravi.wav",
+     "clip_start_film_s": 1068.713235,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.422,
+     "words": [
+      {
+       "id": "B103.3.w01",
+       "w": "To",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.73,
+       "asr_onset_take_s": -0.422,
+       "p": 0.978
+      },
+      {
+       "id": "B103.3.w02",
+       "w": "see",
+       "onset_beat_local_s": 0.73,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.058,
+       "p": 0.999
+      },
+      {
+       "id": "B103.3.w03",
+       "w": "where",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.218,
+       "p": 0.998
+      },
+      {
+       "id": "B103.3.w04",
+       "w": "it",
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.27,
+       "asr_onset_take_s": 0.498,
+       "p": 0.998
+      },
+      {
+       "id": "B103.3.w05",
+       "w": "lands,",
+       "onset_beat_local_s": 1.27,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.598,
+       "p": 0.997
+      },
+      {
+       "id": "B103.3.w06",
+       "w": "let's",
+       "onset_beat_local_s": 1.89,
+       "end_beat_local_s": 2.23,
+       "asr_onset_take_s": 1.218,
+       "p": 0.992
+      },
+      {
+       "id": "B103.3.w07",
+       "w": "go",
+       "onset_beat_local_s": 2.23,
+       "end_beat_local_s": 2.45,
+       "asr_onset_take_s": 1.558,
+       "p": 0.994
+      },
+      {
+       "id": "B103.3.w08",
+       "w": "back",
+       "onset_beat_local_s": 2.45,
+       "end_beat_local_s": 2.63,
+       "asr_onset_take_s": 1.778,
+       "p": 0.998
+      },
+      {
+       "id": "B103.3.w09",
+       "w": "to",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.81,
+       "asr_onset_take_s": 1.958,
+       "p": 0.997
+      },
+      {
+       "id": "B103.3.w10",
+       "w": "the",
+       "onset_beat_local_s": 2.81,
+       "end_beat_local_s": 2.91,
+       "asr_onset_take_s": 2.138,
+       "p": 0.998
+      },
+      {
+       "id": "B103.3.w11",
+       "w": "surface.",
+       "onset_beat_local_s": 2.91,
+       "end_beat_local_s": 3.13,
+       "asr_onset_take_s": 2.238,
+       "p": 0.995
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

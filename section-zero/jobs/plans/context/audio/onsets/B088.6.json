@@ -1,0 +1,160 @@
+{
+ "beat": "B088.6",
+ "beat_start_film_s": 853.870024,
+ "beat_end_film_s": 860.050066,
+ "locked_text": "Boat's direction passes through every one of them. In twelve thousand dimensions, it's still one straight direction.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b088.6",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b088.6",
+     "src": "assets/audio/voice/placeholder-ravi/B088.6_ravi.wav",
+     "clip_start_film_s": 854.120024,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.065,
+     "words": [
+      {
+       "id": "B088.6.w01",
+       "w": "Boats'",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.65,
+       "asr_onset_take_s": -0.065,
+       "p": 0.696
+      },
+      {
+       "id": "B088.6.w02",
+       "w": "direction",
+       "onset_beat_local_s": 0.71,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.395,
+       "p": 0.985
+      },
+      {
+       "id": "B088.6.w03",
+       "w": "passes",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 0.575,
+       "p": 0.997
+      },
+      {
+       "id": "B088.6.w04",
+       "w": "through",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.71,
+       "asr_onset_take_s": 1.095,
+       "p": 0.998
+      },
+      {
+       "id": "B088.6.w05",
+       "w": "every",
+       "onset_beat_local_s": 1.71,
+       "end_beat_local_s": 2.01,
+       "asr_onset_take_s": 1.395,
+       "p": 0.989
+      },
+      {
+       "id": "B088.6.w06",
+       "w": "one",
+       "onset_beat_local_s": 2.01,
+       "end_beat_local_s": 2.37,
+       "asr_onset_take_s": 1.695,
+       "p": 0.996
+      },
+      {
+       "id": "B088.6.w07",
+       "w": "of",
+       "onset_beat_local_s": 2.37,
+       "end_beat_local_s": 2.45,
+       "asr_onset_take_s": 2.055,
+       "p": 0.998
+      },
+      {
+       "id": "B088.6.w08",
+       "w": "them.",
+       "onset_beat_local_s": 2.45,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 2.135,
+       "p": 0.999
+      },
+      {
+       "id": "B088.6.w09",
+       "w": "In",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.09,
+       "asr_onset_take_s": 2.695,
+       "p": 0.997
+      },
+      {
+       "id": "B088.6.w10",
+       "w": "12",
+       "onset_beat_local_s": 3.09,
+       "end_beat_local_s": 3.35,
+       "asr_onset_take_s": 2.775,
+       "p": 0.928
+      },
+      {
+       "id": "B088.6.w11",
+       "w": ",000",
+       "onset_beat_local_s": 3.35,
+       "end_beat_local_s": 3.77,
+       "asr_onset_take_s": 3.035,
+       "p": 0.983
+      },
+      {
+       "id": "B088.6.w12",
+       "w": "dimensions,",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 4.03,
+       "asr_onset_take_s": 3.455,
+       "p": 0.995
+      },
+      {
+       "id": "B088.6.w13",
+       "w": "it's",
+       "onset_beat_local_s": 4.45,
+       "end_beat_local_s": 4.51,
+       "asr_onset_take_s": 4.135,
+       "p": 0.983
+      },
+      {
+       "id": "B088.6.w14",
+       "w": "still",
+       "onset_beat_local_s": 4.51,
+       "end_beat_local_s": 4.71,
+       "asr_onset_take_s": 4.195,
+       "p": 0.997
+      },
+      {
+       "id": "B088.6.w15",
+       "w": "one",
+       "onset_beat_local_s": 4.71,
+       "end_beat_local_s": 5.05,
+       "asr_onset_take_s": 4.395,
+       "p": 0.988
+      },
+      {
+       "id": "B088.6.w16",
+       "w": "straight",
+       "onset_beat_local_s": 5.05,
+       "end_beat_local_s": 5.51,
+       "asr_onset_take_s": 4.735,
+       "p": 0.982
+      },
+      {
+       "id": "B088.6.w17",
+       "w": "direction.",
+       "onset_beat_local_s": 5.51,
+       "end_beat_local_s": 5.89,
+       "asr_onset_take_s": 5.195,
+       "p": 0.994
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

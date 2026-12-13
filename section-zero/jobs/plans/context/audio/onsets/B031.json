@@ -1,0 +1,80 @@
+{
+ "beat": "B031",
+ "beat_start_film_s": 214.64915,
+ "beat_end_film_s": 217.41615,
+ "locked_text": "Let's add a few more vessel words.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-031",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b031",
+     "src": "assets/voice/lines/placeholder-ravi/B031_add-more-vessel-words.wav",
+     "clip_start_film_s": 214.484492,
+     "beat_local_clip_start_s": -0.165,
+     "source_start_s": 0,
+     "onset_shift_s": 0.43,
+     "words": [
+      {
+       "id": "B031.w01",
+       "w": "Let's",
+       "onset_beat_local_s": -0.103,
+       "end_beat_local_s": 0.457,
+       "asr_onset_take_s": -0.368,
+       "p": 0.993
+      },
+      {
+       "id": "B031.w02",
+       "w": "add",
+       "onset_beat_local_s": 0.457,
+       "end_beat_local_s": 0.637,
+       "asr_onset_take_s": 0.192,
+       "p": 0.998
+      },
+      {
+       "id": "B031.w03",
+       "w": "a",
+       "onset_beat_local_s": 0.637,
+       "end_beat_local_s": 0.777,
+       "asr_onset_take_s": 0.372,
+       "p": 0.998
+      },
+      {
+       "id": "B031.w04",
+       "w": "few",
+       "onset_beat_local_s": 0.777,
+       "end_beat_local_s": 1.037,
+       "asr_onset_take_s": 0.512,
+       "p": 0.999
+      },
+      {
+       "id": "B031.w05",
+       "w": "more",
+       "onset_beat_local_s": 1.037,
+       "end_beat_local_s": 1.317,
+       "asr_onset_take_s": 0.772,
+       "p": 0.999
+      },
+      {
+       "id": "B031.w06",
+       "w": "vessel",
+       "onset_beat_local_s": 1.317,
+       "end_beat_local_s": 1.617,
+       "asr_onset_take_s": 1.052,
+       "p": 0.907
+      },
+      {
+       "id": "B031.w07",
+       "w": "words.",
+       "onset_beat_local_s": 1.617,
+       "end_beat_local_s": 1.877,
+       "asr_onset_take_s": 1.352,
+       "p": 0.994
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

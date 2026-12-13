@@ -1,0 +1,232 @@
+{
+ "beat": "B007",
+ "beat_start_film_s": 23.9,
+ "beat_end_film_s": 33.478,
+ "locked_text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-07",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b007",
+     "src": "assets/audio/voice/placeholder-ravi/B007_ravi.wav",
+     "clip_start_film_s": 23.605,
+     "beat_local_clip_start_s": -0.295,
+     "source_start_s": 0.04,
+     "onset_shift_s": 0.441,
+     "words": [
+      {
+       "id": "B007.w01",
+       "w": "Starting",
+       "onset_beat_local_s": -0.212,
+       "end_beat_local_s": 0.388,
+       "asr_onset_take_s": -0.318,
+       "p": 0.991
+      },
+      {
+       "id": "B007.w02",
+       "w": "with",
+       "onset_beat_local_s": 0.388,
+       "end_beat_local_s": 0.708,
+       "asr_onset_take_s": 0.282,
+       "p": 1.0
+      },
+      {
+       "id": "B007.w03",
+       "w": "what",
+       "onset_beat_local_s": 0.708,
+       "end_beat_local_s": 0.968,
+       "asr_onset_take_s": 0.602,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w04",
+       "w": "you",
+       "onset_beat_local_s": 0.968,
+       "end_beat_local_s": 1.108,
+       "asr_onset_take_s": 0.862,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w05",
+       "w": "already",
+       "onset_beat_local_s": 1.108,
+       "end_beat_local_s": 1.388,
+       "asr_onset_take_s": 1.002,
+       "p": 0.998
+      },
+      {
+       "id": "B007.w06",
+       "w": "know",
+       "onset_beat_local_s": 1.388,
+       "end_beat_local_s": 1.788,
+       "asr_onset_take_s": 1.282,
+       "p": 1.0
+      },
+      {
+       "id": "B007.w07",
+       "w": "about",
+       "onset_beat_local_s": 1.788,
+       "end_beat_local_s": 2.048,
+       "asr_onset_take_s": 1.682,
+       "p": 0.998
+      },
+      {
+       "id": "B007.w08",
+       "w": "words",
+       "onset_beat_local_s": 2.048,
+       "end_beat_local_s": 2.428,
+       "asr_onset_take_s": 1.942,
+       "p": 0.991
+      },
+      {
+       "id": "B007.w09",
+       "w": "and",
+       "onset_beat_local_s": 2.428,
+       "end_beat_local_s": 2.708,
+       "asr_onset_take_s": 2.322,
+       "p": 0.993
+      },
+      {
+       "id": "B007.w10",
+       "w": "numbers,",
+       "onset_beat_local_s": 2.708,
+       "end_beat_local_s": 3.008,
+       "asr_onset_take_s": 2.602,
+       "p": 1.0
+      },
+      {
+       "id": "B007.w11",
+       "w": "you",
+       "onset_beat_local_s": 3.028,
+       "end_beat_local_s": 3.548,
+       "asr_onset_take_s": 2.922,
+       "p": 0.997
+      },
+      {
+       "id": "B007.w12",
+       "w": "can",
+       "onset_beat_local_s": 3.548,
+       "end_beat_local_s": 3.668,
+       "asr_onset_take_s": 3.442,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w13",
+       "w": "discover",
+       "onset_beat_local_s": 3.668,
+       "end_beat_local_s": 3.928,
+       "asr_onset_take_s": 3.562,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w14",
+       "w": "some",
+       "onset_beat_local_s": 3.928,
+       "end_beat_local_s": 4.288,
+       "asr_onset_take_s": 3.822,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w15",
+       "w": "of",
+       "onset_beat_local_s": 4.288,
+       "end_beat_local_s": 4.388,
+       "asr_onset_take_s": 4.182,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w16",
+       "w": "the",
+       "onset_beat_local_s": 4.388,
+       "end_beat_local_s": 4.468,
+       "asr_onset_take_s": 4.282,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w17",
+       "w": "reasoning",
+       "onset_beat_local_s": 4.468,
+       "end_beat_local_s": 4.948,
+       "asr_onset_take_s": 4.362,
+       "p": 0.999
+      },
+      {
+       "id": "B007.w18",
+       "w": "behind",
+       "onset_beat_local_s": 4.948,
+       "end_beat_local_s": 5.348,
+       "asr_onset_take_s": 4.842,
+       "p": 0.996
+      },
+      {
+       "id": "B007.w19",
+       "w": "the",
+       "onset_beat_local_s": 5.348,
+       "end_beat_local_s": 5.648,
+       "asr_onset_take_s": 5.242,
+       "p": 0.998
+      },
+      {
+       "id": "B007.w20",
+       "w": "language",
+       "onset_beat_local_s": 5.648,
+       "end_beat_local_s": 6.028,
+       "asr_onset_take_s": 5.542,
+       "p": 0.992
+      },
+      {
+       "id": "B007.w21",
+       "w": "model",
+       "onset_beat_local_s": 6.028,
+       "end_beat_local_s": 6.448,
+       "asr_onset_take_s": 5.922,
+       "p": 1.0
+      },
+      {
+       "id": "B007.w22",
+       "w": "that",
+       "onset_beat_local_s": 6.448,
+       "end_beat_local_s": 6.668,
+       "asr_onset_take_s": 6.342,
+       "p": 0.993
+      },
+      {
+       "id": "B007.w23",
+       "w": "researchers",
+       "onset_beat_local_s": 6.668,
+       "end_beat_local_s": 7.008,
+       "asr_onset_take_s": 6.562,
+       "p": 0.986
+      },
+      {
+       "id": "B007.w24",
+       "w": "at",
+       "onset_beat_local_s": 7.008,
+       "end_beat_local_s": 7.468,
+       "asr_onset_take_s": 6.902,
+       "p": 0.998
+      },
+      {
+       "id": "B007.w25",
+       "w": "Google",
+       "onset_beat_local_s": 7.468,
+       "end_beat_local_s": 7.588,
+       "asr_onset_take_s": 7.362,
+       "p": 0.995
+      },
+      {
+       "id": "B007.w26",
+       "w": "built.",
+       "onset_beat_local_s": 7.588,
+       "end_beat_local_s": 8.068,
+       "asr_onset_take_s": 7.482,
+       "p": 0.981
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

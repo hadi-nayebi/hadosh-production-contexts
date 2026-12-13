@@ -1,0 +1,160 @@
+{
+ "beat": "B091.1",
+ "beat_start_film_s": 791.990606,
+ "beat_end_film_s": 796.731856,
+ "locked_text": "So is a house. And house takes the same ending: houseness, what makes a house a house.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b091.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b091.1",
+     "src": "assets/audio/voice/placeholder-ravi/B091.1_ravi.wav",
+     "clip_start_film_s": 792.240606,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.122,
+     "words": [
+      {
+       "id": "B091.1.w01",
+       "w": "So",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.51,
+       "asr_onset_take_s": -0.122,
+       "p": 0.947
+      },
+      {
+       "id": "B091.1.w02",
+       "w": "is",
+       "onset_beat_local_s": 0.51,
+       "end_beat_local_s": 0.71,
+       "asr_onset_take_s": 0.138,
+       "p": 0.962
+      },
+      {
+       "id": "B091.1.w03",
+       "w": "a",
+       "onset_beat_local_s": 0.71,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.338,
+       "p": 0.988
+      },
+      {
+       "id": "B091.1.w04",
+       "w": "house,",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.11,
+       "asr_onset_take_s": 0.558,
+       "p": 0.992
+      },
+      {
+       "id": "B091.1.w05",
+       "w": "and",
+       "onset_beat_local_s": 1.45,
+       "end_beat_local_s": 1.57,
+       "asr_onset_take_s": 1.078,
+       "p": 0.994
+      },
+      {
+       "id": "B091.1.w06",
+       "w": "house",
+       "onset_beat_local_s": 1.57,
+       "end_beat_local_s": 1.83,
+       "asr_onset_take_s": 1.198,
+       "p": 0.815
+      },
+      {
+       "id": "B091.1.w07",
+       "w": "takes",
+       "onset_beat_local_s": 1.83,
+       "end_beat_local_s": 2.11,
+       "asr_onset_take_s": 1.458,
+       "p": 0.997
+      },
+      {
+       "id": "B091.1.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.11,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.738,
+       "p": 0.998
+      },
+      {
+       "id": "B091.1.w09",
+       "w": "same",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.43,
+       "asr_onset_take_s": 1.898,
+       "p": 0.999
+      },
+      {
+       "id": "B091.1.w10",
+       "w": "ending.",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.57,
+       "asr_onset_take_s": 2.058,
+       "p": 0.999
+      },
+      {
+       "id": "B091.1.w11",
+       "w": "Houseness,",
+       "onset_beat_local_s": 2.99,
+       "end_beat_local_s": 3.23,
+       "asr_onset_take_s": 2.618,
+       "p": 0.693
+      },
+      {
+       "id": "B091.1.w12",
+       "w": "what",
+       "onset_beat_local_s": 3.51,
+       "end_beat_local_s": 3.63,
+       "asr_onset_take_s": 3.138,
+       "p": 0.984
+      },
+      {
+       "id": "B091.1.w13",
+       "w": "makes",
+       "onset_beat_local_s": 3.63,
+       "end_beat_local_s": 3.81,
+       "asr_onset_take_s": 3.258,
+       "p": 0.998
+      },
+      {
+       "id": "B091.1.w14",
+       "w": "a",
+       "onset_beat_local_s": 3.81,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.438,
+       "p": 0.997
+      },
+      {
+       "id": "B091.1.w15",
+       "w": "house",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.17,
+       "asr_onset_take_s": 3.578,
+       "p": 0.998
+      },
+      {
+       "id": "B091.1.w16",
+       "w": "a",
+       "onset_beat_local_s": 4.17,
+       "end_beat_local_s": 4.41,
+       "asr_onset_take_s": 3.798,
+       "p": 0.808
+      },
+      {
+       "id": "B091.1.w17",
+       "w": "house?",
+       "onset_beat_local_s": 4.41,
+       "end_beat_local_s": 4.61,
+       "asr_onset_take_s": 4.038,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

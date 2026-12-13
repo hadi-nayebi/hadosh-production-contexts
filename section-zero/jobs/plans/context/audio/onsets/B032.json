@@ -1,0 +1,710 @@
+{
+ "beat": "B032",
+ "beat_start_film_s": 217.41615,
+ "beat_end_film_s": 228.64915,
+ "locked_text": "The canoe and kayak pointed almost the same way.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b032-01",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b032-01",
+     "src": "assets/audio/voice/placeholder-ravi/B032-01_ravi.wav",
+     "clip_start_film_s": 217.43615,
+     "beat_local_clip_start_s": 0.02,
+     "source_start_s": 0,
+     "onset_shift_s": 0.242,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "The",
+       "onset_beat_local_s": 0.153,
+       "end_beat_local_s": 0.493,
+       "asr_onset_take_s": -0.109,
+       "p": 0.99
+      },
+      {
+       "id": "B032.w02",
+       "w": "canoe",
+       "onset_beat_local_s": 0.493,
+       "end_beat_local_s": 0.733,
+       "asr_onset_take_s": 0.231,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w03",
+       "w": "and",
+       "onset_beat_local_s": 0.733,
+       "end_beat_local_s": 0.953,
+       "asr_onset_take_s": 0.471,
+       "p": 0.996
+      },
+      {
+       "id": "B032.w04",
+       "w": "kayak",
+       "onset_beat_local_s": 0.953,
+       "end_beat_local_s": 1.353,
+       "asr_onset_take_s": 0.691,
+       "p": 0.996
+      },
+      {
+       "id": "B032.w05",
+       "w": "pointed",
+       "onset_beat_local_s": 1.353,
+       "end_beat_local_s": 1.553,
+       "asr_onset_take_s": 1.091,
+       "p": 0.973
+      },
+      {
+       "id": "B032.w06",
+       "w": "almost",
+       "onset_beat_local_s": 1.553,
+       "end_beat_local_s": 2.093,
+       "asr_onset_take_s": 1.291,
+       "p": 0.995
+      },
+      {
+       "id": "B032.w07",
+       "w": "the",
+       "onset_beat_local_s": 2.093,
+       "end_beat_local_s": 2.413,
+       "asr_onset_take_s": 1.831,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w08",
+       "w": "same",
+       "onset_beat_local_s": 2.413,
+       "end_beat_local_s": 2.653,
+       "asr_onset_take_s": 2.151,
+       "p": 1.0
+      },
+      {
+       "id": "B032.w09",
+       "w": "way.",
+       "onset_beat_local_s": 2.653,
+       "end_beat_local_s": 2.873,
+       "asr_onset_take_s": 2.391,
+       "p": 0.999
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b032-01",
+     "src": "assets/voice/lines/B032-01_voice.wav",
+     "clip_start_film_s": 217.43615,
+     "beat_local_clip_start_s": 0.02,
+     "source_start_s": 0,
+     "onset_shift_s": 0.302,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "The",
+       "onset_beat_local_s": 0.571,
+       "end_beat_local_s": 0.911,
+       "asr_onset_take_s": 0.249,
+       "p": 0.826
+      },
+      {
+       "id": "B032.w02",
+       "w": "canoe",
+       "onset_beat_local_s": 0.911,
+       "end_beat_local_s": 1.091,
+       "asr_onset_take_s": 0.589,
+       "p": 0.993
+      },
+      {
+       "id": "B032.w03",
+       "w": "and",
+       "onset_beat_local_s": 1.091,
+       "end_beat_local_s": 1.271,
+       "asr_onset_take_s": 0.769,
+       "p": 0.795
+      },
+      {
+       "id": "B032.w04",
+       "w": "kayak",
+       "onset_beat_local_s": 1.271,
+       "end_beat_local_s": 1.571,
+       "asr_onset_take_s": 0.949,
+       "p": 0.987
+      },
+      {
+       "id": "B032.w05",
+       "w": "pointed",
+       "onset_beat_local_s": 1.571,
+       "end_beat_local_s": 1.751,
+       "asr_onset_take_s": 1.249,
+       "p": 0.954
+      },
+      {
+       "id": "B032.w06",
+       "w": "almost",
+       "onset_beat_local_s": 1.751,
+       "end_beat_local_s": 2.131,
+       "asr_onset_take_s": 1.429,
+       "p": 0.997
+      },
+      {
+       "id": "B032.w07",
+       "w": "the",
+       "onset_beat_local_s": 2.131,
+       "end_beat_local_s": 2.291,
+       "asr_onset_take_s": 1.809,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w08",
+       "w": "same",
+       "onset_beat_local_s": 2.291,
+       "end_beat_local_s": 2.471,
+       "asr_onset_take_s": 1.969,
+       "p": 1.0
+      },
+      {
+       "id": "B032.w09",
+       "w": "way.",
+       "onset_beat_local_s": 2.471,
+       "end_beat_local_s": 2.731,
+       "asr_onset_take_s": 2.149,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  },
+  {
+   "clip": "voice-b032-02",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b032-02",
+     "src": "assets/audio/voice/placeholder-ravi/B032-02_ravi.wav",
+     "clip_start_film_s": 220.14115,
+     "beat_local_clip_start_s": 2.725,
+     "source_start_s": 0.11,
+     "onset_shift_s": 0.12,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Their",
+       "onset_beat_local_s": 2.743,
+       "end_beat_local_s": 3.003,
+       "asr_onset_take_s": 0.008,
+       "p": 0.993
+      },
+      {
+       "id": "B032.w02",
+       "w": "direction",
+       "onset_beat_local_s": 3.003,
+       "end_beat_local_s": 3.443,
+       "asr_onset_take_s": 0.268,
+       "p": 0.997
+      },
+      {
+       "id": "B032.w03",
+       "w": "gave",
+       "onset_beat_local_s": 3.443,
+       "end_beat_local_s": 3.863,
+       "asr_onset_take_s": 0.708,
+       "p": 0.995
+      },
+      {
+       "id": "B032.w04",
+       "w": "us",
+       "onset_beat_local_s": 3.863,
+       "end_beat_local_s": 4.043,
+       "asr_onset_take_s": 1.128,
+       "p": 0.998
+      },
+      {
+       "id": "B032.w05",
+       "w": "a",
+       "onset_beat_local_s": 4.043,
+       "end_beat_local_s": 4.103,
+       "asr_onset_take_s": 1.308,
+       "p": 0.995
+      },
+      {
+       "id": "B032.w06",
+       "w": "clue",
+       "onset_beat_local_s": 4.103,
+       "end_beat_local_s": 4.363,
+       "asr_onset_take_s": 1.368,
+       "p": 0.998
+      },
+      {
+       "id": "B032.w07",
+       "w": "to",
+       "onset_beat_local_s": 4.363,
+       "end_beat_local_s": 4.683,
+       "asr_onset_take_s": 1.628,
+       "p": 0.998
+      },
+      {
+       "id": "B032.w08",
+       "w": "their",
+       "onset_beat_local_s": 4.683,
+       "end_beat_local_s": 4.803,
+       "asr_onset_take_s": 1.948,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w09",
+       "w": "meaning.",
+       "onset_beat_local_s": 4.803,
+       "end_beat_local_s": 5.023,
+       "asr_onset_take_s": 2.068,
+       "p": 0.999
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b032-02",
+     "src": "assets/voice/lines/B032-02_voice.wav",
+     "clip_start_film_s": 220.14115,
+     "beat_local_clip_start_s": 2.725,
+     "source_start_s": 0.215,
+     "onset_shift_s": 0.514,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Their",
+       "onset_beat_local_s": 3.064,
+       "end_beat_local_s": 3.624,
+       "asr_onset_take_s": 0.04,
+       "p": 0.625
+      },
+      {
+       "id": "B032.w02",
+       "w": "direction",
+       "onset_beat_local_s": 3.624,
+       "end_beat_local_s": 4.004,
+       "asr_onset_take_s": 0.6,
+       "p": 0.997
+      },
+      {
+       "id": "B032.w03",
+       "w": "gave",
+       "onset_beat_local_s": 4.004,
+       "end_beat_local_s": 4.304,
+       "asr_onset_take_s": 0.98,
+       "p": 0.996
+      },
+      {
+       "id": "B032.w04",
+       "w": "us",
+       "onset_beat_local_s": 4.304,
+       "end_beat_local_s": 4.504,
+       "asr_onset_take_s": 1.28,
+       "p": 0.994
+      },
+      {
+       "id": "B032.w05",
+       "w": "a",
+       "onset_beat_local_s": 4.504,
+       "end_beat_local_s": 4.584,
+       "asr_onset_take_s": 1.48,
+       "p": 0.993
+      },
+      {
+       "id": "B032.w06",
+       "w": "clue",
+       "onset_beat_local_s": 4.584,
+       "end_beat_local_s": 4.784,
+       "asr_onset_take_s": 1.56,
+       "p": 0.992
+      },
+      {
+       "id": "B032.w07",
+       "w": "to",
+       "onset_beat_local_s": 4.784,
+       "end_beat_local_s": 4.964,
+       "asr_onset_take_s": 1.76,
+       "p": 0.997
+      },
+      {
+       "id": "B032.w08",
+       "w": "their",
+       "onset_beat_local_s": 4.964,
+       "end_beat_local_s": 5.104,
+       "asr_onset_take_s": 1.94,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w09",
+       "w": "meaning.",
+       "onset_beat_local_s": 5.104,
+       "end_beat_local_s": 5.324,
+       "asr_onset_take_s": 2.08,
+       "p": 0.989
+      }
+     ]
+    }
+   }
+  },
+  {
+   "clip": "voice-b032-03",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b032-03",
+     "src": "assets/audio/voice/placeholder-ravi/B032-03_ravi.wav",
+     "clip_start_film_s": 222.56115,
+     "beat_local_clip_start_s": 5.145,
+     "source_start_s": 0.04,
+     "onset_shift_s": 0.363,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Now,",
+       "onset_beat_local_s": 5.519,
+       "end_beat_local_s": 5.999,
+       "asr_onset_take_s": 0.051,
+       "p": 0.699
+      },
+      {
+       "id": "B032.w02",
+       "w": "look",
+       "onset_beat_local_s": 6.259,
+       "end_beat_local_s": 6.399,
+       "asr_onset_take_s": 0.791,
+       "p": 0.987
+      },
+      {
+       "id": "B032.w03",
+       "w": "at",
+       "onset_beat_local_s": 6.399,
+       "end_beat_local_s": 6.479,
+       "asr_onset_take_s": 0.931,
+       "p": 0.995
+      },
+      {
+       "id": "B032.w04",
+       "w": "the",
+       "onset_beat_local_s": 6.479,
+       "end_beat_local_s": 6.539,
+       "asr_onset_take_s": 1.011,
+       "p": 0.987
+      },
+      {
+       "id": "B032.w05",
+       "w": "canoe",
+       "onset_beat_local_s": 6.539,
+       "end_beat_local_s": 6.779,
+       "asr_onset_take_s": 1.071,
+       "p": 0.987
+      },
+      {
+       "id": "B032.w06",
+       "w": "and",
+       "onset_beat_local_s": 6.779,
+       "end_beat_local_s": 7.259,
+       "asr_onset_take_s": 1.311,
+       "p": 0.972
+      },
+      {
+       "id": "B032.w07",
+       "w": "the",
+       "onset_beat_local_s": 7.259,
+       "end_beat_local_s": 7.439,
+       "asr_onset_take_s": 1.791,
+       "p": 0.926
+      },
+      {
+       "id": "B032.w08",
+       "w": "hovercraft.",
+       "onset_beat_local_s": 7.439,
+       "end_beat_local_s": 7.839,
+       "asr_onset_take_s": 1.971,
+       "p": 0.973
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b032-03",
+     "src": "assets/voice/lines/B032-03_voice.wav",
+     "clip_start_film_s": 222.56115,
+     "beat_local_clip_start_s": 5.145,
+     "source_start_s": 0.04,
+     "onset_shift_s": 0.478,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Now",
+       "onset_beat_local_s": 5.632,
+       "end_beat_local_s": 6.152,
+       "asr_onset_take_s": 0.049,
+       "p": 0.959
+      },
+      {
+       "id": "B032.w02",
+       "w": "look",
+       "onset_beat_local_s": 6.152,
+       "end_beat_local_s": 6.332,
+       "asr_onset_take_s": 0.569,
+       "p": 0.942
+      },
+      {
+       "id": "B032.w03",
+       "w": "at",
+       "onset_beat_local_s": 6.332,
+       "end_beat_local_s": 6.452,
+       "asr_onset_take_s": 0.749,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w04",
+       "w": "the",
+       "onset_beat_local_s": 6.452,
+       "end_beat_local_s": 6.552,
+       "asr_onset_take_s": 0.869,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w05",
+       "w": "canoe",
+       "onset_beat_local_s": 6.552,
+       "end_beat_local_s": 6.812,
+       "asr_onset_take_s": 0.969,
+       "p": 0.995
+      },
+      {
+       "id": "B032.w06",
+       "w": "and",
+       "onset_beat_local_s": 6.812,
+       "end_beat_local_s": 7.292,
+       "asr_onset_take_s": 1.229,
+       "p": 0.987
+      },
+      {
+       "id": "B032.w07",
+       "w": "the",
+       "onset_beat_local_s": 7.292,
+       "end_beat_local_s": 7.412,
+       "asr_onset_take_s": 1.709,
+       "p": 0.994
+      },
+      {
+       "id": "B032.w08",
+       "w": "hovercraft.",
+       "onset_beat_local_s": 7.412,
+       "end_beat_local_s": 7.932,
+       "asr_onset_take_s": 1.829,
+       "p": 0.924
+      },
+      {
+       "id": "B032.w09",
+       "w": "Yes,",
+       "onset_beat_local_s": 8.812,
+       "end_beat_local_s": 9.392,
+       "asr_onset_take_s": 3.229,
+       "p": 0.117
+      }
+     ]
+    }
+   }
+  },
+  {
+   "clip": "voice-b032-04",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b032-04",
+     "src": "assets/audio/voice/placeholder-ravi/B032-04_ravi.wav",
+     "clip_start_film_s": 225.15615,
+     "beat_local_clip_start_s": 7.74,
+     "source_start_s": 0.115,
+     "onset_shift_s": 0.373,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Their",
+       "onset_beat_local_s": 8.166,
+       "end_beat_local_s": 8.686,
+       "asr_onset_take_s": 0.168,
+       "p": 0.907
+      },
+      {
+       "id": "B032.w02",
+       "w": "arrows",
+       "onset_beat_local_s": 8.686,
+       "end_beat_local_s": 9.026,
+       "asr_onset_take_s": 0.688,
+       "p": 0.858
+      },
+      {
+       "id": "B032.w03",
+       "w": "point",
+       "onset_beat_local_s": 9.026,
+       "end_beat_local_s": 9.226,
+       "asr_onset_take_s": 1.028,
+       "p": 0.993
+      },
+      {
+       "id": "B032.w04",
+       "w": "almost",
+       "onset_beat_local_s": 9.226,
+       "end_beat_local_s": 9.666,
+       "asr_onset_take_s": 1.228,
+       "p": 0.99
+      },
+      {
+       "id": "B032.w05",
+       "w": "opposite",
+       "onset_beat_local_s": 9.666,
+       "end_beat_local_s": 10.066,
+       "asr_onset_take_s": 1.668,
+       "p": 0.998
+      },
+      {
+       "id": "B032.w06",
+       "w": "ways.",
+       "onset_beat_local_s": 10.066,
+       "end_beat_local_s": 10.466,
+       "asr_onset_take_s": 2.068,
+       "p": 0.996
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b032-04",
+     "src": "assets/voice/lines/B032-04_voice.wav",
+     "clip_start_film_s": 225.15615,
+     "beat_local_clip_start_s": 7.74,
+     "source_start_s": 0.115,
+     "onset_shift_s": 0.518,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Their",
+       "onset_beat_local_s": 8.143,
+       "end_beat_local_s": 8.703,
+       "asr_onset_take_s": -0.0,
+       "p": 0.992
+      },
+      {
+       "id": "B032.w02",
+       "w": "arrows",
+       "onset_beat_local_s": 8.703,
+       "end_beat_local_s": 9.023,
+       "asr_onset_take_s": 0.56,
+       "p": 0.943
+      },
+      {
+       "id": "B032.w03",
+       "w": "point",
+       "onset_beat_local_s": 9.023,
+       "end_beat_local_s": 9.283,
+       "asr_onset_take_s": 0.88,
+       "p": 0.984
+      },
+      {
+       "id": "B032.w04",
+       "w": "almost",
+       "onset_beat_local_s": 9.283,
+       "end_beat_local_s": 9.723,
+       "asr_onset_take_s": 1.14,
+       "p": 0.989
+      },
+      {
+       "id": "B032.w05",
+       "w": "opposite",
+       "onset_beat_local_s": 9.723,
+       "end_beat_local_s": 10.043,
+       "asr_onset_take_s": 1.58,
+       "p": 0.999
+      },
+      {
+       "id": "B032.w06",
+       "w": "ways.",
+       "onset_beat_local_s": 10.043,
+       "end_beat_local_s": 10.483,
+       "asr_onset_take_s": 1.9,
+       "p": 0.993
+      }
+     ]
+    }
+   }
+  },
+  {
+   "clip": "voice-b032-05",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b032-05",
+     "src": "assets/audio/voice/placeholder-ravi/B032-05_ravi.wav",
+     "clip_start_film_s": 227.72615,
+     "beat_local_clip_start_s": 10.31,
+     "source_start_s": 0.165,
+     "onset_shift_s": 0.335,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "Yet,",
+       "onset_beat_local_s": 10.511,
+       "end_beat_local_s": 10.991,
+       "asr_onset_take_s": 0.031,
+       "p": 0.878
+      },
+      {
+       "id": "B032.w02",
+       "w": "both",
+       "onset_beat_local_s": 11.211,
+       "end_beat_local_s": 11.391,
+       "asr_onset_take_s": 0.731,
+       "p": 0.984
+      },
+      {
+       "id": "B032.w03",
+       "w": "are",
+       "onset_beat_local_s": 11.391,
+       "end_beat_local_s": 11.591,
+       "asr_onset_take_s": 0.911,
+       "p": 0.974
+      },
+      {
+       "id": "B032.w04",
+       "w": "boats.",
+       "onset_beat_local_s": 11.591,
+       "end_beat_local_s": 11.831,
+       "asr_onset_take_s": 1.111,
+       "p": 0.992
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b032-05",
+     "src": "assets/voice/lines/B032-05_voice.wav",
+     "clip_start_film_s": 227.72615,
+     "beat_local_clip_start_s": 10.31,
+     "source_start_s": 0.165,
+     "onset_shift_s": -0.17,
+     "words": [
+      {
+       "id": "B032.w01",
+       "w": "both",
+       "onset_beat_local_s": 10.504,
+       "end_beat_local_s": 10.784,
+       "asr_onset_take_s": 0.529,
+       "p": 0.954
+      },
+      {
+       "id": "B032.w02",
+       "w": "are",
+       "onset_beat_local_s": 10.784,
+       "end_beat_local_s": 10.964,
+       "asr_onset_take_s": 0.809,
+       "p": 0.972
+      },
+      {
+       "id": "B032.w03",
+       "w": "boats.",
+       "onset_beat_local_s": 10.964,
+       "end_beat_local_s": 11.224,
+       "asr_onset_take_s": 0.989,
+       "p": 0.952
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

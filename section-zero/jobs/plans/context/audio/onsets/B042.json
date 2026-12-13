@@ -1,0 +1,80 @@
+{
+ "beat": "B042",
+ "beat_start_film_s": 299.272128,
+ "beat_end_film_s": 301.936962,
+ "locked_text": "Look at the houseboat and the cutter.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b042",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b042",
+     "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+     "clip_start_film_s": 299.272128,
+     "beat_local_clip_start_s": 0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.342,
+     "words": [
+      {
+       "id": "B042.w01",
+       "w": "Look",
+       "onset_beat_local_s": 0.0,
+       "end_beat_local_s": 0.52,
+       "asr_onset_take_s": -0.342,
+       "p": 0.977
+      },
+      {
+       "id": "B042.w02",
+       "w": "at",
+       "onset_beat_local_s": 0.52,
+       "end_beat_local_s": 0.64,
+       "asr_onset_take_s": 0.178,
+       "p": 0.997
+      },
+      {
+       "id": "B042.w03",
+       "w": "the",
+       "onset_beat_local_s": 0.64,
+       "end_beat_local_s": 0.78,
+       "asr_onset_take_s": 0.298,
+       "p": 0.997
+      },
+      {
+       "id": "B042.w04",
+       "w": "houseboat",
+       "onset_beat_local_s": 0.78,
+       "end_beat_local_s": 1.44,
+       "asr_onset_take_s": 0.438,
+       "p": 0.911
+      },
+      {
+       "id": "B042.w05",
+       "w": "and",
+       "onset_beat_local_s": 1.44,
+       "end_beat_local_s": 1.94,
+       "asr_onset_take_s": 1.098,
+       "p": 0.982
+      },
+      {
+       "id": "B042.w06",
+       "w": "the",
+       "onset_beat_local_s": 1.94,
+       "end_beat_local_s": 2.16,
+       "asr_onset_take_s": 1.598,
+       "p": 0.995
+      },
+      {
+       "id": "B042.w07",
+       "w": "cutter.",
+       "onset_beat_local_s": 2.16,
+       "end_beat_local_s": 2.4,
+       "asr_onset_take_s": 1.818,
+       "p": 0.929
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

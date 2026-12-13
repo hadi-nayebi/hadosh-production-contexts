@@ -1,0 +1,120 @@
+{
+ "beat": "B087.3",
+ "beat_start_film_s": 769.082982,
+ "beat_end_film_s": 773.87919,
+ "locked_text": "But a text calculator can join any two pieces. Boat, plus ness.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b087.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b087.3",
+     "src": "assets/audio/voice/placeholder-ravi/B087.3_ravi.wav",
+     "clip_start_film_s": 769.332982,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.046,
+     "words": [
+      {
+       "id": "B087.3.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.47,
+       "asr_onset_take_s": -0.046,
+       "p": 0.962
+      },
+      {
+       "id": "B087.3.w02",
+       "w": "a",
+       "onset_beat_local_s": 0.47,
+       "end_beat_local_s": 0.67,
+       "asr_onset_take_s": 0.174,
+       "p": 0.969
+      },
+      {
+       "id": "B087.3.w03",
+       "w": "text",
+       "onset_beat_local_s": 0.67,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.374,
+       "p": 0.953
+      },
+      {
+       "id": "B087.3.w04",
+       "w": "calculator",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.31,
+       "asr_onset_take_s": 0.614,
+       "p": 0.996
+      },
+      {
+       "id": "B087.3.w05",
+       "w": "can",
+       "onset_beat_local_s": 1.31,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 1.014,
+       "p": 0.999
+      },
+      {
+       "id": "B087.3.w06",
+       "w": "join",
+       "onset_beat_local_s": 1.67,
+       "end_beat_local_s": 1.93,
+       "asr_onset_take_s": 1.374,
+       "p": 0.996
+      },
+      {
+       "id": "B087.3.w07",
+       "w": "any",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.634,
+       "p": 0.988
+      },
+      {
+       "id": "B087.3.w08",
+       "w": "two",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.53,
+       "asr_onset_take_s": 1.994,
+       "p": 0.983
+      },
+      {
+       "id": "B087.3.w09",
+       "w": "pieces,",
+       "onset_beat_local_s": 2.53,
+       "end_beat_local_s": 2.79,
+       "asr_onset_take_s": 2.234,
+       "p": 0.952
+      },
+      {
+       "id": "B087.3.w10",
+       "w": "Boat",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.39,
+       "asr_onset_take_s": 2.954,
+       "p": 0.257
+      },
+      {
+       "id": "B087.3.w11",
+       "w": "plus",
+       "onset_beat_local_s": 3.39,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.094,
+       "p": 0.525
+      },
+      {
+       "id": "B087.3.w12",
+       "w": "Nest.",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.39,
+       "asr_onset_take_s": 3.654,
+       "p": 0.644
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

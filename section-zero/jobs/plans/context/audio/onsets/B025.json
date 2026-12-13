@@ -1,0 +1,232 @@
+{
+ "beat": "B025",
+ "beat_start_film_s": 160.92615,
+ "beat_end_film_s": 168.39315,
+ "locked_text": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-025",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b025",
+     "src": "assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav",
+     "clip_start_film_s": 161.02115,
+     "beat_local_clip_start_s": 0.095,
+     "source_start_s": 0,
+     "onset_shift_s": 0.124,
+     "words": [
+      {
+       "id": "B025.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.15,
+       "end_beat_local_s": 0.39,
+       "asr_onset_take_s": -0.069,
+       "p": 0.916
+      },
+      {
+       "id": "B025.w02",
+       "w": "where",
+       "onset_beat_local_s": 0.39,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": 0.171,
+       "p": 0.942
+      },
+      {
+       "id": "B025.w03",
+       "w": "would",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.591,
+       "p": 0.999
+      },
+      {
+       "id": "B025.w04",
+       "w": "you",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.711,
+       "p": 0.999
+      },
+      {
+       "id": "B025.w05",
+       "w": "put",
+       "onset_beat_local_s": 1.01,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.791,
+       "p": 0.999
+      },
+      {
+       "id": "B025.w06",
+       "w": "a",
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.29,
+       "asr_onset_take_s": 0.951,
+       "p": 0.998
+      },
+      {
+       "id": "B025.w07",
+       "w": "runabout?",
+       "onset_beat_local_s": 1.29,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.071,
+       "p": 0.936
+      },
+      {
+       "id": "B025.w08",
+       "w": "It's",
+       "onset_beat_local_s": 2.13,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.911,
+       "p": 0.994
+      },
+      {
+       "id": "B025.w09",
+       "w": "a",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.37,
+       "asr_onset_take_s": 2.051,
+       "p": 0.996
+      },
+      {
+       "id": "B025.w10",
+       "w": "small",
+       "onset_beat_local_s": 2.37,
+       "end_beat_local_s": 2.69,
+       "asr_onset_take_s": 2.151,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w11",
+       "w": "motorboat",
+       "onset_beat_local_s": 2.69,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 2.471,
+       "p": 0.61
+      },
+      {
+       "id": "B025.w12",
+       "w": "so",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 2.991,
+       "p": 0.57
+      },
+      {
+       "id": "B025.w13",
+       "w": "it",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.89,
+       "asr_onset_take_s": 3.311,
+       "p": 0.982
+      },
+      {
+       "id": "B025.w14",
+       "w": "belongs",
+       "onset_beat_local_s": 3.89,
+       "end_beat_local_s": 4.07,
+       "asr_onset_take_s": 3.671,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w15",
+       "w": "on",
+       "onset_beat_local_s": 4.07,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.851,
+       "p": 0.982
+      },
+      {
+       "id": "B025.w16",
+       "w": "the",
+       "onset_beat_local_s": 4.29,
+       "end_beat_local_s": 4.37,
+       "asr_onset_take_s": 4.071,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w17",
+       "w": "modern",
+       "onset_beat_local_s": 4.37,
+       "end_beat_local_s": 4.67,
+       "asr_onset_take_s": 4.151,
+       "p": 0.993
+      },
+      {
+       "id": "B025.w18",
+       "w": "side",
+       "onset_beat_local_s": 4.67,
+       "end_beat_local_s": 5.07,
+       "asr_onset_take_s": 4.451,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w19",
+       "w": "with",
+       "onset_beat_local_s": 5.07,
+       "end_beat_local_s": 5.27,
+       "asr_onset_take_s": 4.851,
+       "p": 0.961
+      },
+      {
+       "id": "B025.w20",
+       "w": "the",
+       "onset_beat_local_s": 5.27,
+       "end_beat_local_s": 5.39,
+       "asr_onset_take_s": 5.051,
+       "p": 0.96
+      },
+      {
+       "id": "B025.w21",
+       "w": "yacht",
+       "onset_beat_local_s": 5.39,
+       "end_beat_local_s": 5.63,
+       "asr_onset_take_s": 5.171,
+       "p": 0.949
+      },
+      {
+       "id": "B025.w22",
+       "w": "over",
+       "onset_beat_local_s": 5.63,
+       "end_beat_local_s": 6.11,
+       "asr_onset_take_s": 5.411,
+       "p": 0.932
+      },
+      {
+       "id": "B025.w23",
+       "w": "toward",
+       "onset_beat_local_s": 6.11,
+       "end_beat_local_s": 6.33,
+       "asr_onset_take_s": 5.891,
+       "p": 0.918
+      },
+      {
+       "id": "B025.w24",
+       "w": "the",
+       "onset_beat_local_s": 6.33,
+       "end_beat_local_s": 6.53,
+       "asr_onset_take_s": 6.111,
+       "p": 0.984
+      },
+      {
+       "id": "B025.w25",
+       "w": "smaller",
+       "onset_beat_local_s": 6.53,
+       "end_beat_local_s": 6.87,
+       "asr_onset_take_s": 6.311,
+       "p": 0.996
+      },
+      {
+       "id": "B025.w26",
+       "w": "boats.",
+       "onset_beat_local_s": 6.87,
+       "end_beat_local_s": 7.13,
+       "asr_onset_take_s": 6.651,
+       "p": 0.996
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

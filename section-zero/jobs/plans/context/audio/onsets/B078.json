@@ -1,0 +1,128 @@
+{
+ "beat": "B078",
+ "beat_start_film_s": 569.502648,
+ "beat_end_film_s": 573.57169,
+ "locked_text": "Size, age, and speed join them, each with a direction of its own.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b078",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b078",
+     "src": "assets/audio/voice/placeholder-ravi/B078_ravi.wav",
+     "clip_start_film_s": 569.752648,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.391,
+     "words": [
+      {
+       "id": "B078.w01",
+       "w": "Size,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.391,
+       "p": 0.985
+      },
+      {
+       "id": "B078.w02",
+       "w": "age,",
+       "onset_beat_local_s": 1.149,
+       "end_beat_local_s": 1.39,
+       "asr_onset_take_s": 0.508,
+       "p": 0.989
+      },
+      {
+       "id": "B078.w03",
+       "w": "and",
+       "onset_beat_local_s": 1.649,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 1.008,
+       "p": 0.996
+      },
+      {
+       "id": "B078.w04",
+       "w": "speed",
+       "onset_beat_local_s": 1.67,
+       "end_beat_local_s": 1.97,
+       "asr_onset_take_s": 1.029,
+       "p": 0.999
+      },
+      {
+       "id": "B078.w05",
+       "w": "join",
+       "onset_beat_local_s": 1.97,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.329,
+       "p": 0.971
+      },
+      {
+       "id": "B078.w06",
+       "w": "them",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.49,
+       "asr_onset_take_s": 1.629,
+       "p": 0.967
+      },
+      {
+       "id": "B078.w07",
+       "w": "each",
+       "onset_beat_local_s": 2.49,
+       "end_beat_local_s": 3.03,
+       "asr_onset_take_s": 1.849,
+       "p": 0.615
+      },
+      {
+       "id": "B078.w08",
+       "w": "with",
+       "onset_beat_local_s": 3.03,
+       "end_beat_local_s": 3.209,
+       "asr_onset_take_s": 2.389,
+       "p": 0.991
+      },
+      {
+       "id": "B078.w09",
+       "w": "a",
+       "onset_beat_local_s": 3.209,
+       "end_beat_local_s": 3.35,
+       "asr_onset_take_s": 2.568,
+       "p": 0.985
+      },
+      {
+       "id": "B078.w10",
+       "w": "direction",
+       "onset_beat_local_s": 3.35,
+       "end_beat_local_s": 3.709,
+       "asr_onset_take_s": 2.709,
+       "p": 0.998
+      },
+      {
+       "id": "B078.w11",
+       "w": "of",
+       "onset_beat_local_s": 3.709,
+       "end_beat_local_s": 3.929,
+       "asr_onset_take_s": 3.068,
+       "p": 0.997
+      },
+      {
+       "id": "B078.w12",
+       "w": "its",
+       "onset_beat_local_s": 3.929,
+       "end_beat_local_s": 4.03,
+       "asr_onset_take_s": 3.288,
+       "p": 0.991
+      },
+      {
+       "id": "B078.w13",
+       "w": "own.",
+       "onset_beat_local_s": 4.03,
+       "end_beat_local_s": 4.17,
+       "asr_onset_take_s": 3.389,
+       "p": 1.0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

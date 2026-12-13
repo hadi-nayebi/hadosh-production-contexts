@@ -173,7 +173,8 @@ def build(shot):
             on = n in hipath
             arrowless = stemcurve(n)
             r = 0.02 + 0.006 * math.sqrt(nleaves(n)) * shot.get('stem_scale', 1.0)
-            tube(arrowless, r * (1.3 if on else 1.0), emis(HI if on else hexrgb(v['col']), shot.get('hi_strength', 4.0) if on else dim * 1.3, 1.0 if on else dal, True))
+            tube(arrowless, 0.03 if on else r,   # v2 am.5: route tubes one even radius = boat arrow r (fresh_check_v2 P6/P7 thickness step)
+                  emis(HI if on else hexrgb(v['col']), shot.get('hi_strength', 4.0) if on else dim * 1.3, 1.0 if on else dal, True))
         cnt = 0
         for l in D['leaves']:
             if l['node'] not in show or l['name'] in shot.get('hide', []): continue

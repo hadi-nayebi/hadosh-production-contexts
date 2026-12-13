@@ -1,0 +1,128 @@
+{
+ "beat": "B035.1",
+ "beat_start_film_s": 258.91615,
+ "beat_end_film_s": 264.51615,
+ "locked_text": "So speed needs its own direction, perpendicular to both. Can you find it?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-035-1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b035-1",
+     "src": "assets/audio/voice/placeholder-ravi/B035.1_ravi.wav",
+     "clip_start_film_s": 259.11615,
+     "beat_local_clip_start_s": 0.2,
+     "source_start_s": 0,
+     "onset_shift_s": 0.461,
+     "words": [
+      {
+       "id": "B035.1.w01",
+       "w": "So,",
+       "onset_beat_local_s": 0.268,
+       "end_beat_local_s": 0.868,
+       "asr_onset_take_s": -0.393,
+       "p": 0.763
+      },
+      {
+       "id": "B035.1.w02",
+       "w": "speed",
+       "onset_beat_local_s": 1.108,
+       "end_beat_local_s": 1.428,
+       "asr_onset_take_s": 0.447,
+       "p": 0.852
+      },
+      {
+       "id": "B035.1.w03",
+       "w": "needs",
+       "onset_beat_local_s": 1.428,
+       "end_beat_local_s": 1.768,
+       "asr_onset_take_s": 0.767,
+       "p": 0.997
+      },
+      {
+       "id": "B035.1.w04",
+       "w": "its",
+       "onset_beat_local_s": 1.768,
+       "end_beat_local_s": 2.028,
+       "asr_onset_take_s": 1.107,
+       "p": 0.922
+      },
+      {
+       "id": "B035.1.w05",
+       "w": "own",
+       "onset_beat_local_s": 2.028,
+       "end_beat_local_s": 2.328,
+       "asr_onset_take_s": 1.367,
+       "p": 0.984
+      },
+      {
+       "id": "B035.1.w06",
+       "w": "direction,",
+       "onset_beat_local_s": 2.328,
+       "end_beat_local_s": 2.768,
+       "asr_onset_take_s": 1.667,
+       "p": 0.998
+      },
+      {
+       "id": "B035.1.w07",
+       "w": "perpendicular",
+       "onset_beat_local_s": 3.268,
+       "end_beat_local_s": 3.388,
+       "asr_onset_take_s": 2.607,
+       "p": 0.992
+      },
+      {
+       "id": "B035.1.w08",
+       "w": "to",
+       "onset_beat_local_s": 3.388,
+       "end_beat_local_s": 3.968,
+       "asr_onset_take_s": 2.727,
+       "p": 0.998
+      },
+      {
+       "id": "B035.1.w09",
+       "w": "both.",
+       "onset_beat_local_s": 3.968,
+       "end_beat_local_s": 4.228,
+       "asr_onset_take_s": 3.307,
+       "p": 0.997
+      },
+      {
+       "id": "B035.1.w10",
+       "w": "Can",
+       "onset_beat_local_s": 4.928,
+       "end_beat_local_s": 4.968,
+       "asr_onset_take_s": 4.267,
+       "p": 0.977
+      },
+      {
+       "id": "B035.1.w11",
+       "w": "you",
+       "onset_beat_local_s": 4.968,
+       "end_beat_local_s": 5.108,
+       "asr_onset_take_s": 4.307,
+       "p": 0.997
+      },
+      {
+       "id": "B035.1.w12",
+       "w": "find",
+       "onset_beat_local_s": 5.108,
+       "end_beat_local_s": 5.468,
+       "asr_onset_take_s": 4.447,
+       "p": 0.984
+      },
+      {
+       "id": "B035.1.w13",
+       "w": "it?",
+       "onset_beat_local_s": 5.468,
+       "end_beat_local_s": 5.688,
+       "asr_onset_take_s": 4.807,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

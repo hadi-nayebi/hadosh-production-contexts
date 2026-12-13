@@ -1,0 +1,128 @@
+{
+ "beat": "B046",
+ "beat_start_film_s": 319.973941,
+ "beat_end_film_s": 323.922879,
+ "locked_text": "To give purpose a direction of its own, we'd need a fourth number.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b046",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b046",
+     "src": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
+     "clip_start_film_s": 319.973941,
+     "beat_local_clip_start_s": 0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.509,
+     "words": [
+      {
+       "id": "B046.w01",
+       "w": "To",
+       "onset_beat_local_s": 0.0,
+       "end_beat_local_s": 0.6,
+       "asr_onset_take_s": -0.509,
+       "p": 0.994
+      },
+      {
+       "id": "B046.w02",
+       "w": "give",
+       "onset_beat_local_s": 0.6,
+       "end_beat_local_s": 0.92,
+       "asr_onset_take_s": 0.091,
+       "p": 0.996
+      },
+      {
+       "id": "B046.w03",
+       "w": "purpose",
+       "onset_beat_local_s": 0.92,
+       "end_beat_local_s": 1.36,
+       "asr_onset_take_s": 0.411,
+       "p": 0.973
+      },
+      {
+       "id": "B046.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.36,
+       "end_beat_local_s": 1.64,
+       "asr_onset_take_s": 0.851,
+       "p": 0.981
+      },
+      {
+       "id": "B046.w05",
+       "w": "direction",
+       "onset_beat_local_s": 1.64,
+       "end_beat_local_s": 2.08,
+       "asr_onset_take_s": 1.131,
+       "p": 0.998
+      },
+      {
+       "id": "B046.w06",
+       "w": "of",
+       "onset_beat_local_s": 2.08,
+       "end_beat_local_s": 2.34,
+       "asr_onset_take_s": 1.571,
+       "p": 0.991
+      },
+      {
+       "id": "B046.w07",
+       "w": "its",
+       "onset_beat_local_s": 2.34,
+       "end_beat_local_s": 2.44,
+       "asr_onset_take_s": 1.831,
+       "p": 0.983
+      },
+      {
+       "id": "B046.w08",
+       "w": "own,",
+       "onset_beat_local_s": 2.44,
+       "end_beat_local_s": 2.68,
+       "asr_onset_take_s": 1.931,
+       "p": 1.0
+      },
+      {
+       "id": "B046.w09",
+       "w": "we'd",
+       "onset_beat_local_s": 2.98,
+       "end_beat_local_s": 3.32,
+       "asr_onset_take_s": 2.471,
+       "p": 0.918
+      },
+      {
+       "id": "B046.w10",
+       "w": "need",
+       "onset_beat_local_s": 3.32,
+       "end_beat_local_s": 3.5,
+       "asr_onset_take_s": 2.811,
+       "p": 0.998
+      },
+      {
+       "id": "B046.w11",
+       "w": "a",
+       "onset_beat_local_s": 3.5,
+       "end_beat_local_s": 3.64,
+       "asr_onset_take_s": 2.991,
+       "p": 0.996
+      },
+      {
+       "id": "B046.w12",
+       "w": "fourth",
+       "onset_beat_local_s": 3.64,
+       "end_beat_local_s": 3.92,
+       "asr_onset_take_s": 3.131,
+       "p": 0.963
+      },
+      {
+       "id": "B046.w13",
+       "w": "number.",
+       "onset_beat_local_s": 3.92,
+       "end_beat_local_s": 4.2,
+       "asr_onset_take_s": 3.411,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

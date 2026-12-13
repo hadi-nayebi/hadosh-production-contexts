@@ -1,0 +1,192 @@
+{
+ "beat": "B013",
+ "beat_start_film_s": 59.512,
+ "beat_end_film_s": 66.812,
+ "locked_text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-13",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b013",
+     "src": "assets/voice/lines/placeholder-ravi/voice-13.wav",
+     "clip_start_film_s": 60.078333,
+     "beat_local_clip_start_s": 0.566,
+     "source_start_s": 0,
+     "onset_shift_s": 0.39,
+     "words": [
+      {
+       "id": "B013.w01",
+       "w": "Look",
+       "onset_beat_local_s": 0.622,
+       "end_beat_local_s": 1.062,
+       "asr_onset_take_s": -0.335,
+       "p": 0.425
+      },
+      {
+       "id": "B013.w02",
+       "w": "at",
+       "onset_beat_local_s": 1.062,
+       "end_beat_local_s": 1.182,
+       "asr_onset_take_s": 0.105,
+       "p": 0.985
+      },
+      {
+       "id": "B013.w03",
+       "w": "four",
+       "onset_beat_local_s": 1.182,
+       "end_beat_local_s": 1.462,
+       "asr_onset_take_s": 0.225,
+       "p": 0.427
+      },
+      {
+       "id": "B013.w04",
+       "w": "and",
+       "onset_beat_local_s": 1.462,
+       "end_beat_local_s": 1.682,
+       "asr_onset_take_s": 0.505,
+       "p": 0.897
+      },
+      {
+       "id": "B013.w05",
+       "w": "eight.",
+       "onset_beat_local_s": 1.682,
+       "end_beat_local_s": 1.862,
+       "asr_onset_take_s": 0.725,
+       "p": 0.979
+      },
+      {
+       "id": "B013.w06",
+       "w": "Eight",
+       "onset_beat_local_s": 2.262,
+       "end_beat_local_s": 2.362,
+       "asr_onset_take_s": 1.305,
+       "p": 0.983
+      },
+      {
+       "id": "B013.w07",
+       "w": "is",
+       "onset_beat_local_s": 2.362,
+       "end_beat_local_s": 2.582,
+       "asr_onset_take_s": 1.405,
+       "p": 0.997
+      },
+      {
+       "id": "B013.w08",
+       "w": "twice",
+       "onset_beat_local_s": 2.582,
+       "end_beat_local_s": 2.882,
+       "asr_onset_take_s": 1.625,
+       "p": 0.99
+      },
+      {
+       "id": "B013.w09",
+       "w": "four.",
+       "onset_beat_local_s": 2.882,
+       "end_beat_local_s": 3.242,
+       "asr_onset_take_s": 1.925,
+       "p": 0.747
+      },
+      {
+       "id": "B013.w10",
+       "w": "Was",
+       "onset_beat_local_s": 3.622,
+       "end_beat_local_s": 3.782,
+       "asr_onset_take_s": 2.665,
+       "p": 0.976
+      },
+      {
+       "id": "B013.w11",
+       "w": "there",
+       "onset_beat_local_s": 3.782,
+       "end_beat_local_s": 3.902,
+       "asr_onset_take_s": 2.825,
+       "p": 0.998
+      },
+      {
+       "id": "B013.w12",
+       "w": "anything",
+       "onset_beat_local_s": 3.902,
+       "end_beat_local_s": 4.202,
+       "asr_onset_take_s": 2.945,
+       "p": 0.996
+      },
+      {
+       "id": "B013.w13",
+       "w": "in",
+       "onset_beat_local_s": 4.202,
+       "end_beat_local_s": 4.422,
+       "asr_onset_take_s": 3.245,
+       "p": 0.997
+      },
+      {
+       "id": "B013.w14",
+       "w": "the",
+       "onset_beat_local_s": 4.422,
+       "end_beat_local_s": 4.482,
+       "asr_onset_take_s": 3.465,
+       "p": 0.999
+      },
+      {
+       "id": "B013.w15",
+       "w": "word",
+       "onset_beat_local_s": 4.482,
+       "end_beat_local_s": 4.622,
+       "asr_onset_take_s": 3.525,
+       "p": 0.996
+      },
+      {
+       "id": "B013.w16",
+       "w": "galleon",
+       "onset_beat_local_s": 4.622,
+       "end_beat_local_s": 5.183,
+       "asr_onset_take_s": 3.665,
+       "p": 0.643
+      },
+      {
+       "id": "B013.w17",
+       "w": "that",
+       "onset_beat_local_s": 5.183,
+       "end_beat_local_s": 5.342,
+       "asr_onset_take_s": 4.226,
+       "p": 0.991
+      },
+      {
+       "id": "B013.w18",
+       "w": "meant",
+       "onset_beat_local_s": 5.342,
+       "end_beat_local_s": 5.522,
+       "asr_onset_take_s": 4.385,
+       "p": 0.998
+      },
+      {
+       "id": "B013.w19",
+       "w": "twice",
+       "onset_beat_local_s": 5.522,
+       "end_beat_local_s": 5.982,
+       "asr_onset_take_s": 4.565,
+       "p": 0.938
+      },
+      {
+       "id": "B013.w20",
+       "w": "a",
+       "onset_beat_local_s": 5.982,
+       "end_beat_local_s": 6.222,
+       "asr_onset_take_s": 5.025,
+       "p": 0.949
+      },
+      {
+       "id": "B013.w21",
+       "w": "yacht?",
+       "onset_beat_local_s": 6.222,
+       "end_beat_local_s": 6.462,
+       "asr_onset_take_s": 5.265,
+       "p": 0.973
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

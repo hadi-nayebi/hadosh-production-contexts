@@ -1,0 +1,120 @@
+{
+ "beat": "B097.3",
+ "beat_start_film_s": 922.007193,
+ "beat_end_film_s": 927.232401,
+ "locked_text": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b097.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b097.3",
+     "src": "assets/audio/voice/placeholder-ravi/B097.3_ravi.wav",
+     "clip_start_film_s": 922.257193,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": -0.022,
+     "words": [
+      {
+       "id": "B097.3.w01",
+       "w": "Paragraphs,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": 0.022,
+       "p": 0.934
+      },
+      {
+       "id": "B097.3.w02",
+       "w": "chapters,",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.07,
+       "asr_onset_take_s": 0.662,
+       "p": 0.984
+      },
+      {
+       "id": "B097.3.w03",
+       "w": "whole",
+       "onset_beat_local_s": 1.57,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 1.342,
+       "p": 0.901
+      },
+      {
+       "id": "B097.3.w04",
+       "w": "book,",
+       "onset_beat_local_s": 1.63,
+       "end_beat_local_s": 1.89,
+       "asr_onset_take_s": 1.402,
+       "p": 0.99
+      },
+      {
+       "id": "B097.3.w05",
+       "w": "each",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.63,
+       "asr_onset_take_s": 2.202,
+       "p": 0.995
+      },
+      {
+       "id": "B097.3.w06",
+       "w": "one",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.89,
+       "asr_onset_take_s": 2.402,
+       "p": 0.992
+      },
+      {
+       "id": "B097.3.w07",
+       "w": "a",
+       "onset_beat_local_s": 2.89,
+       "end_beat_local_s": 3.11,
+       "asr_onset_take_s": 2.662,
+       "p": 0.917
+      },
+      {
+       "id": "B097.3.w08",
+       "w": "direction,",
+       "onset_beat_local_s": 3.11,
+       "end_beat_local_s": 3.45,
+       "asr_onset_take_s": 2.882,
+       "p": 0.996
+      },
+      {
+       "id": "B097.3.w09",
+       "w": "built",
+       "onset_beat_local_s": 3.75,
+       "end_beat_local_s": 4.03,
+       "asr_onset_take_s": 3.522,
+       "p": 0.995
+      },
+      {
+       "id": "B097.3.w10",
+       "w": "from",
+       "onset_beat_local_s": 4.03,
+       "end_beat_local_s": 4.31,
+       "asr_onset_take_s": 3.802,
+       "p": 0.997
+      },
+      {
+       "id": "B097.3.w11",
+       "w": "its",
+       "onset_beat_local_s": 4.31,
+       "end_beat_local_s": 4.45,
+       "asr_onset_take_s": 4.082,
+       "p": 0.961
+      },
+      {
+       "id": "B097.3.w12",
+       "w": "pieces.",
+       "onset_beat_local_s": 4.45,
+       "end_beat_local_s": 4.65,
+       "asr_onset_take_s": 4.222,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

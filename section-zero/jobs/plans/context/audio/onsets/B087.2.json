@@ -1,0 +1,152 @@
+{
+ "beat": "B087.2",
+ "beat_start_film_s": 764.287857,
+ "beat_end_film_s": 769.082982,
+ "locked_text": "We made that word up. We could have simply used boat for what all boats share.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b087.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b087.2",
+     "src": "assets/audio/voice/placeholder-ravi/B087.2_ravi.wav",
+     "clip_start_film_s": 764.537857,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.437,
+     "words": [
+      {
+       "id": "B087.2.w01",
+       "w": "We",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": -0.437,
+       "p": 0.977
+      },
+      {
+       "id": "B087.2.w02",
+       "w": "made",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.163,
+       "p": 0.998
+      },
+      {
+       "id": "B087.2.w03",
+       "w": "that",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.363,
+       "p": 0.997
+      },
+      {
+       "id": "B087.2.w04",
+       "w": "word",
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 0.563,
+       "p": 0.99
+      },
+      {
+       "id": "B087.2.w05",
+       "w": "up.",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.61,
+       "asr_onset_take_s": 0.723,
+       "p": 0.998
+      },
+      {
+       "id": "B087.2.w06",
+       "w": "We",
+       "onset_beat_local_s": 1.89,
+       "end_beat_local_s": 2.01,
+       "asr_onset_take_s": 1.203,
+       "p": 0.997
+      },
+      {
+       "id": "B087.2.w07",
+       "w": "could",
+       "onset_beat_local_s": 2.01,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.323,
+       "p": 0.996
+      },
+      {
+       "id": "B087.2.w08",
+       "w": "have",
+       "onset_beat_local_s": 2.31,
+       "end_beat_local_s": 2.39,
+       "asr_onset_take_s": 1.623,
+       "p": 0.81
+      },
+      {
+       "id": "B087.2.w09",
+       "w": "simply",
+       "onset_beat_local_s": 2.39,
+       "end_beat_local_s": 2.65,
+       "asr_onset_take_s": 1.703,
+       "p": 0.969
+      },
+      {
+       "id": "B087.2.w10",
+       "w": "used",
+       "onset_beat_local_s": 2.65,
+       "end_beat_local_s": 2.87,
+       "asr_onset_take_s": 1.963,
+       "p": 0.996
+      },
+      {
+       "id": "B087.2.w11",
+       "w": "boat",
+       "onset_beat_local_s": 2.87,
+       "end_beat_local_s": 3.35,
+       "asr_onset_take_s": 2.183,
+       "p": 0.307
+      },
+      {
+       "id": "B087.2.w12",
+       "w": "for",
+       "onset_beat_local_s": 3.35,
+       "end_beat_local_s": 3.77,
+       "asr_onset_take_s": 2.663,
+       "p": 0.911
+      },
+      {
+       "id": "B087.2.w13",
+       "w": "what",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 3.97,
+       "asr_onset_take_s": 3.083,
+       "p": 0.996
+      },
+      {
+       "id": "B087.2.w14",
+       "w": "all",
+       "onset_beat_local_s": 3.97,
+       "end_beat_local_s": 4.31,
+       "asr_onset_take_s": 3.283,
+       "p": 0.991
+      },
+      {
+       "id": "B087.2.w15",
+       "w": "boats",
+       "onset_beat_local_s": 4.31,
+       "end_beat_local_s": 4.53,
+       "asr_onset_take_s": 3.623,
+       "p": 0.991
+      },
+      {
+       "id": "B087.2.w16",
+       "w": "share.",
+       "onset_beat_local_s": 4.53,
+       "end_beat_local_s": 4.93,
+       "asr_onset_take_s": 3.843,
+       "p": 0.991
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

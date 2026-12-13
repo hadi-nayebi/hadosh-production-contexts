@@ -1,0 +1,144 @@
+{
+ "beat": "B088",
+ "beat_start_film_s": 822.711732,
+ "beat_end_film_s": 827.094899,
+ "locked_text": "As we step back from the center, the path we just traveled comes into view.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b088",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b088",
+     "src": "assets/audio/voice/placeholder-ravi/B088_ravi.wav",
+     "clip_start_film_s": 822.961732,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.377,
+     "words": [
+      {
+       "id": "B088.w01",
+       "w": "As",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.69,
+       "asr_onset_take_s": -0.377,
+       "p": 0.987
+      },
+      {
+       "id": "B088.w02",
+       "w": "we",
+       "onset_beat_local_s": 0.69,
+       "end_beat_local_s": 0.83,
+       "asr_onset_take_s": 0.063,
+       "p": 0.999
+      },
+      {
+       "id": "B088.w03",
+       "w": "step",
+       "onset_beat_local_s": 0.83,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.203,
+       "p": 0.99
+      },
+      {
+       "id": "B088.w04",
+       "w": "back",
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.55,
+       "asr_onset_take_s": 0.623,
+       "p": 1.0
+      },
+      {
+       "id": "B088.w05",
+       "w": "from",
+       "onset_beat_local_s": 1.55,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 0.923,
+       "p": 0.997
+      },
+      {
+       "id": "B088.w06",
+       "w": "the",
+       "onset_beat_local_s": 1.75,
+       "end_beat_local_s": 1.85,
+       "asr_onset_take_s": 1.123,
+       "p": 0.998
+      },
+      {
+       "id": "B088.w07",
+       "w": "center,",
+       "onset_beat_local_s": 1.85,
+       "end_beat_local_s": 2.11,
+       "asr_onset_take_s": 1.223,
+       "p": 0.995
+      },
+      {
+       "id": "B088.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.783,
+       "p": 0.997
+      },
+      {
+       "id": "B088.w09",
+       "w": "path",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 3.01,
+       "asr_onset_take_s": 1.983,
+       "p": 1.0
+      },
+      {
+       "id": "B088.w10",
+       "w": "we",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 2.383,
+       "p": 0.993
+      },
+      {
+       "id": "B088.w11",
+       "w": "just",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.583,
+       "p": 0.991
+      },
+      {
+       "id": "B088.w12",
+       "w": "traveled",
+       "onset_beat_local_s": 3.33,
+       "end_beat_local_s": 3.63,
+       "asr_onset_take_s": 2.703,
+       "p": 0.961
+      },
+      {
+       "id": "B088.w13",
+       "w": "comes",
+       "onset_beat_local_s": 3.63,
+       "end_beat_local_s": 4.03,
+       "asr_onset_take_s": 3.003,
+       "p": 0.982
+      },
+      {
+       "id": "B088.w14",
+       "w": "into",
+       "onset_beat_local_s": 4.03,
+       "end_beat_local_s": 4.21,
+       "asr_onset_take_s": 3.403,
+       "p": 0.995
+      },
+      {
+       "id": "B088.w15",
+       "w": "view.",
+       "onset_beat_local_s": 4.21,
+       "end_beat_local_s": 4.47,
+       "asr_onset_take_s": 3.583,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

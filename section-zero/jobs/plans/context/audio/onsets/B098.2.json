@@ -1,0 +1,120 @@
+{
+ "beat": "B098.2",
+ "beat_start_film_s": 943.185401,
+ "beat_end_film_s": 946.689109,
+ "locked_text": "Later in this series, we'll see how far that steering can go.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b098.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b098.2",
+     "src": "assets/audio/voice/placeholder-ravi/B098.2_ravi.wav",
+     "clip_start_film_s": 943.435401,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.425,
+     "words": [
+      {
+       "id": "B098.2.w01",
+       "w": "later",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": -0.425,
+       "p": 0.216
+      },
+      {
+       "id": "B098.2.w02",
+       "w": "in",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.07,
+       "asr_onset_take_s": 0.175,
+       "p": 0.965
+      },
+      {
+       "id": "B098.2.w03",
+       "w": "the",
+       "onset_beat_local_s": 1.07,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.395,
+       "p": 0.658
+      },
+      {
+       "id": "B098.2.w04",
+       "w": "series",
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.495,
+       "p": 0.996
+      },
+      {
+       "id": "B098.2.w05",
+       "w": "we'll",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.83,
+       "asr_onset_take_s": 0.815,
+       "p": 0.797
+      },
+      {
+       "id": "B098.2.w06",
+       "w": "see",
+       "onset_beat_local_s": 1.83,
+       "end_beat_local_s": 2.03,
+       "asr_onset_take_s": 1.155,
+       "p": 0.998
+      },
+      {
+       "id": "B098.2.w07",
+       "w": "how",
+       "onset_beat_local_s": 2.03,
+       "end_beat_local_s": 2.37,
+       "asr_onset_take_s": 1.355,
+       "p": 0.993
+      },
+      {
+       "id": "B098.2.w08",
+       "w": "far",
+       "onset_beat_local_s": 2.37,
+       "end_beat_local_s": 2.57,
+       "asr_onset_take_s": 1.695,
+       "p": 0.992
+      },
+      {
+       "id": "B098.2.w09",
+       "w": "that",
+       "onset_beat_local_s": 2.57,
+       "end_beat_local_s": 2.79,
+       "asr_onset_take_s": 1.895,
+       "p": 0.991
+      },
+      {
+       "id": "B098.2.w10",
+       "w": "steering",
+       "onset_beat_local_s": 2.79,
+       "end_beat_local_s": 3.05,
+       "asr_onset_take_s": 2.115,
+       "p": 0.973
+      },
+      {
+       "id": "B098.2.w11",
+       "w": "can",
+       "onset_beat_local_s": 3.05,
+       "end_beat_local_s": 3.37,
+       "asr_onset_take_s": 2.375,
+       "p": 0.998
+      },
+      {
+       "id": "B098.2.w12",
+       "w": "go.",
+       "onset_beat_local_s": 3.37,
+       "end_beat_local_s": 3.59,
+       "asr_onset_take_s": 2.695,
+       "p": 0.986
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "beat": "B099.1",
+ "beat_start_film_s": 957.151151,
+ "beat_end_film_s": 961.012922,
+ "locked_text": "The river rose over its bank. She paid the cash into the bank.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b099.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b099.1",
+     "src": "assets/audio/voice/placeholder-ravi/B099.1_ravi.wav",
+     "clip_start_film_s": 957.401151,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.11,
+     "words": [
+      {
+       "id": "B099.1.w01",
+       "w": "The",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.47,
+       "asr_onset_take_s": -0.11,
+       "p": 0.985
+      },
+      {
+       "id": "B099.1.w02",
+       "w": "river",
+       "onset_beat_local_s": 0.47,
+       "end_beat_local_s": 0.71,
+       "asr_onset_take_s": 0.11,
+       "p": 0.982
+      },
+      {
+       "id": "B099.1.w03",
+       "w": "rose",
+       "onset_beat_local_s": 0.71,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.35,
+       "p": 0.984
+      },
+      {
+       "id": "B099.1.w04",
+       "w": "over",
+       "onset_beat_local_s": 1.01,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.65,
+       "p": 0.999
+      },
+      {
+       "id": "B099.1.w05",
+       "w": "its",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.45,
+       "asr_onset_take_s": 0.97,
+       "p": 0.973
+      },
+      {
+       "id": "B099.1.w06",
+       "w": "bank.",
+       "onset_beat_local_s": 1.45,
+       "end_beat_local_s": 1.69,
+       "asr_onset_take_s": 1.09,
+       "p": 0.994
+      },
+      {
+       "id": "B099.1.w07",
+       "w": "She",
+       "onset_beat_local_s": 2.19,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.83,
+       "p": 0.993
+      },
+      {
+       "id": "B099.1.w08",
+       "w": "paid",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.63,
+       "asr_onset_take_s": 1.93,
+       "p": 0.984
+      },
+      {
+       "id": "B099.1.w09",
+       "w": "the",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.79,
+       "asr_onset_take_s": 2.27,
+       "p": 0.998
+      },
+      {
+       "id": "B099.1.w10",
+       "w": "cash",
+       "onset_beat_local_s": 2.79,
+       "end_beat_local_s": 3.07,
+       "asr_onset_take_s": 2.43,
+       "p": 0.995
+      },
+      {
+       "id": "B099.1.w11",
+       "w": "into",
+       "onset_beat_local_s": 3.07,
+       "end_beat_local_s": 3.35,
+       "asr_onset_take_s": 2.71,
+       "p": 0.991
+      },
+      {
+       "id": "B099.1.w12",
+       "w": "the",
+       "onset_beat_local_s": 3.35,
+       "end_beat_local_s": 3.55,
+       "asr_onset_take_s": 2.99,
+       "p": 0.998
+      },
+      {
+       "id": "B099.1.w13",
+       "w": "bank.",
+       "onset_beat_local_s": 3.55,
+       "end_beat_local_s": 3.73,
+       "asr_onset_take_s": 3.19,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

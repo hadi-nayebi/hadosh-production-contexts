@@ -1,0 +1,136 @@
+{
+ "beat": "B087.1",
+ "beat_start_film_s": 759.000482,
+ "beat_end_film_s": 764.287857,
+ "locked_text": "When we started building this concept space, the first idea we named was boatness.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b087.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b087.1",
+     "src": "assets/audio/voice/placeholder-ravi/B087.1_ravi.wav",
+     "clip_start_film_s": 759.250482,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.143,
+     "words": [
+      {
+       "id": "B087.1.w01",
+       "w": "When",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.49,
+       "asr_onset_take_s": -0.143,
+       "p": 0.982
+      },
+      {
+       "id": "B087.1.w02",
+       "w": "we",
+       "onset_beat_local_s": 0.49,
+       "end_beat_local_s": 0.65,
+       "asr_onset_take_s": 0.097,
+       "p": 0.999
+      },
+      {
+       "id": "B087.1.w03",
+       "w": "started",
+       "onset_beat_local_s": 0.65,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": 0.257,
+       "p": 0.994
+      },
+      {
+       "id": "B087.1.w04",
+       "w": "building",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.457,
+       "p": 0.998
+      },
+      {
+       "id": "B087.1.w05",
+       "w": "this",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.45,
+       "asr_onset_take_s": 0.817,
+       "p": 0.993
+      },
+      {
+       "id": "B087.1.w06",
+       "w": "concept",
+       "onset_beat_local_s": 1.45,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.057,
+       "p": 0.995
+      },
+      {
+       "id": "B087.1.w07",
+       "w": "space,",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.33,
+       "asr_onset_take_s": 1.417,
+       "p": 0.995
+      },
+      {
+       "id": "B087.1.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.81,
+       "asr_onset_take_s": 2.237,
+       "p": 0.997
+      },
+      {
+       "id": "B087.1.w09",
+       "w": "first",
+       "onset_beat_local_s": 2.81,
+       "end_beat_local_s": 3.15,
+       "asr_onset_take_s": 2.417,
+       "p": 0.999
+      },
+      {
+       "id": "B087.1.w10",
+       "w": "idea",
+       "onset_beat_local_s": 3.15,
+       "end_beat_local_s": 3.45,
+       "asr_onset_take_s": 2.757,
+       "p": 0.997
+      },
+      {
+       "id": "B087.1.w11",
+       "w": "we",
+       "onset_beat_local_s": 3.45,
+       "end_beat_local_s": 3.71,
+       "asr_onset_take_s": 3.057,
+       "p": 0.993
+      },
+      {
+       "id": "B087.1.w12",
+       "w": "named",
+       "onset_beat_local_s": 3.71,
+       "end_beat_local_s": 3.87,
+       "asr_onset_take_s": 3.317,
+       "p": 0.991
+      },
+      {
+       "id": "B087.1.w13",
+       "w": "was",
+       "onset_beat_local_s": 3.87,
+       "end_beat_local_s": 4.21,
+       "asr_onset_take_s": 3.477,
+       "p": 0.994
+      },
+      {
+       "id": "B087.1.w14",
+       "w": "boatness.",
+       "onset_beat_local_s": 4.21,
+       "end_beat_local_s": 4.97,
+       "asr_onset_take_s": 3.817,
+       "p": 0.514
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

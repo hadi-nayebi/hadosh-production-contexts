@@ -1,0 +1,104 @@
+{
+ "beat": "B075.1",
+ "beat_start_film_s": 561.571982,
+ "beat_end_film_s": 566.17419,
+ "locked_text": "So inside one category, smaller directions sort things into kinds.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b075.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b075.1",
+     "src": "assets/audio/voice/placeholder-ravi/B075.1_ravi.wav",
+     "clip_start_film_s": 561.821982,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.176,
+     "words": [
+      {
+       "id": "B075.1.w01",
+       "w": "So",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.55,
+       "asr_onset_take_s": -0.176,
+       "p": 0.982
+      },
+      {
+       "id": "B075.1.w02",
+       "w": "inside",
+       "onset_beat_local_s": 0.55,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.124,
+       "p": 0.93
+      },
+      {
+       "id": "B075.1.w03",
+       "w": "one",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.31,
+       "asr_onset_take_s": 0.484,
+       "p": 0.988
+      },
+      {
+       "id": "B075.1.w04",
+       "w": "category,",
+       "onset_beat_local_s": 1.31,
+       "end_beat_local_s": 1.69,
+       "asr_onset_take_s": 0.884,
+       "p": 0.997
+      },
+      {
+       "id": "B075.1.w05",
+       "w": "smaller",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.37,
+       "asr_onset_take_s": 1.384,
+       "p": 0.991
+      },
+      {
+       "id": "B075.1.w06",
+       "w": "directions",
+       "onset_beat_local_s": 2.37,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 1.944,
+       "p": 0.981
+      },
+      {
+       "id": "B075.1.w07",
+       "w": "sort",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.424,
+       "p": 0.978
+      },
+      {
+       "id": "B075.1.w08",
+       "w": "things",
+       "onset_beat_local_s": 3.33,
+       "end_beat_local_s": 3.57,
+       "asr_onset_take_s": 2.904,
+       "p": 0.996
+      },
+      {
+       "id": "B075.1.w09",
+       "w": "into",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 3.93,
+       "asr_onset_take_s": 3.144,
+       "p": 0.997
+      },
+      {
+       "id": "B075.1.w10",
+       "w": "kinds.",
+       "onset_beat_local_s": 3.93,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.504,
+       "p": 0.611
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

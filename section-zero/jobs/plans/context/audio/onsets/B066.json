@@ -1,0 +1,224 @@
+{
+ "beat": "B066",
+ "beat_start_film_s": 511.200648,
+ "beat_end_film_s": 518.491315,
+ "locked_text": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b066",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b066",
+     "src": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
+     "clip_start_film_s": 511.450648,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.475,
+     "words": [
+      {
+       "id": "B066.w01",
+       "w": "At",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.475,
+       "p": 0.994
+      },
+      {
+       "id": "B066.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.045,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w03",
+       "w": "tip",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.165,
+       "p": 0.996
+      },
+      {
+       "id": "B066.w04",
+       "w": "of",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.485,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w05",
+       "w": "the",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.605,
+       "p": 0.998
+      },
+      {
+       "id": "B066.w06",
+       "w": "house",
+       "onset_beat_local_s": 1.47,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 0.745,
+       "p": 0.992
+      },
+      {
+       "id": "B066.w07",
+       "w": "arrow,",
+       "onset_beat_local_s": 1.75,
+       "end_beat_local_s": 2.01,
+       "asr_onset_take_s": 1.025,
+       "p": 0.915
+      },
+      {
+       "id": "B066.w08",
+       "w": "we",
+       "onset_beat_local_s": 2.33,
+       "end_beat_local_s": 2.45,
+       "asr_onset_take_s": 1.605,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w09",
+       "w": "have",
+       "onset_beat_local_s": 2.45,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.725,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w10",
+       "w": "a",
+       "onset_beat_local_s": 2.59,
+       "end_beat_local_s": 2.75,
+       "asr_onset_take_s": 1.865,
+       "p": 0.997
+      },
+      {
+       "id": "B066.w11",
+       "w": "local",
+       "onset_beat_local_s": 2.75,
+       "end_beat_local_s": 3.01,
+       "asr_onset_take_s": 2.025,
+       "p": 0.997
+      },
+      {
+       "id": "B066.w12",
+       "w": "map",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.285,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w13",
+       "w": "again,",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.55,
+       "asr_onset_take_s": 2.525,
+       "p": 0.984
+      },
+      {
+       "id": "B066.w14",
+       "w": "just",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.045,
+       "p": 0.997
+      },
+      {
+       "id": "B066.w15",
+       "w": "like",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.11,
+       "asr_onset_take_s": 3.225,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w16",
+       "w": "the",
+       "onset_beat_local_s": 4.11,
+       "end_beat_local_s": 4.23,
+       "asr_onset_take_s": 3.385,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w17",
+       "w": "boats,",
+       "onset_beat_local_s": 4.23,
+       "end_beat_local_s": 4.43,
+       "asr_onset_take_s": 3.505,
+       "p": 0.993
+      },
+      {
+       "id": "B066.w18",
+       "w": "homes",
+       "onset_beat_local_s": 4.83,
+       "end_beat_local_s": 5.05,
+       "asr_onset_take_s": 4.105,
+       "p": 0.943
+      },
+      {
+       "id": "B066.w19",
+       "w": "spread",
+       "onset_beat_local_s": 5.05,
+       "end_beat_local_s": 5.49,
+       "asr_onset_take_s": 4.325,
+       "p": 0.997
+      },
+      {
+       "id": "B066.w20",
+       "w": "out",
+       "onset_beat_local_s": 5.49,
+       "end_beat_local_s": 5.67,
+       "asr_onset_take_s": 4.765,
+       "p": 0.999
+      },
+      {
+       "id": "B066.w21",
+       "w": "by",
+       "onset_beat_local_s": 5.67,
+       "end_beat_local_s": 5.89,
+       "asr_onset_take_s": 4.945,
+       "p": 0.998
+      },
+      {
+       "id": "B066.w22",
+       "w": "floor",
+       "onset_beat_local_s": 5.89,
+       "end_beat_local_s": 6.21,
+       "asr_onset_take_s": 5.165,
+       "p": 0.872
+      },
+      {
+       "id": "B066.w23",
+       "w": "area",
+       "onset_beat_local_s": 6.21,
+       "end_beat_local_s": 6.43,
+       "asr_onset_take_s": 5.485,
+       "p": 0.984
+      },
+      {
+       "id": "B066.w24",
+       "w": "and",
+       "onset_beat_local_s": 6.43,
+       "end_beat_local_s": 7.01,
+       "asr_onset_take_s": 5.705,
+       "p": 0.988
+      },
+      {
+       "id": "B066.w25",
+       "w": "age.",
+       "onset_beat_local_s": 7.01,
+       "end_beat_local_s": 7.31,
+       "asr_onset_take_s": 6.285,
+       "p": 0.995
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

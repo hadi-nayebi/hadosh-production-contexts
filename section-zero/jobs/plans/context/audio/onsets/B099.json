@@ -1,0 +1,152 @@
+{
+ "beat": "B099",
+ "beat_start_film_s": 951.402901,
+ "beat_end_film_s": 957.151151,
+ "locked_text": "Language is tricky. Some words are spelled the same, but mean different things. Take bank.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b099",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b099",
+     "src": "assets/audio/voice/placeholder-ravi/B099_ravi.wav",
+     "clip_start_film_s": 951.652901,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.436,
+     "words": [
+      {
+       "id": "B099.w01",
+       "w": "Language",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": -0.436,
+       "p": 0.943
+      },
+      {
+       "id": "B099.w02",
+       "w": "is",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.15,
+       "asr_onset_take_s": 0.184,
+       "p": 0.998
+      },
+      {
+       "id": "B099.w03",
+       "w": "tricky.",
+       "onset_beat_local_s": 1.15,
+       "end_beat_local_s": 1.51,
+       "asr_onset_take_s": 0.464,
+       "p": 0.993
+      },
+      {
+       "id": "B099.w04",
+       "w": "Some",
+       "onset_beat_local_s": 2.05,
+       "end_beat_local_s": 2.09,
+       "asr_onset_take_s": 1.364,
+       "p": 0.998
+      },
+      {
+       "id": "B099.w05",
+       "w": "words",
+       "onset_beat_local_s": 2.09,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.404,
+       "p": 0.998
+      },
+      {
+       "id": "B099.w06",
+       "w": "are",
+       "onset_beat_local_s": 2.31,
+       "end_beat_local_s": 2.51,
+       "asr_onset_take_s": 1.624,
+       "p": 0.992
+      },
+      {
+       "id": "B099.w07",
+       "w": "spelled",
+       "onset_beat_local_s": 2.51,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 1.824,
+       "p": 0.983
+      },
+      {
+       "id": "B099.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 3.01,
+       "asr_onset_take_s": 2.084,
+       "p": 0.997
+      },
+      {
+       "id": "B099.w09",
+       "w": "same",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.324,
+       "p": 1.0
+      },
+      {
+       "id": "B099.w10",
+       "w": "but",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 2.564,
+       "p": 0.571
+      },
+      {
+       "id": "B099.w11",
+       "w": "mean",
+       "onset_beat_local_s": 3.67,
+       "end_beat_local_s": 3.97,
+       "asr_onset_take_s": 2.984,
+       "p": 0.994
+      },
+      {
+       "id": "B099.w12",
+       "w": "different",
+       "onset_beat_local_s": 3.97,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.284,
+       "p": 0.994
+      },
+      {
+       "id": "B099.w13",
+       "w": "things.",
+       "onset_beat_local_s": 4.29,
+       "end_beat_local_s": 4.61,
+       "asr_onset_take_s": 3.604,
+       "p": 0.996
+      },
+      {
+       "id": "B099.w14",
+       "w": "Take",
+       "onset_beat_local_s": 5.11,
+       "end_beat_local_s": 5.23,
+       "asr_onset_take_s": 4.424,
+       "p": 0.984
+      },
+      {
+       "id": "B099.w15",
+       "w": "bank.",
+       "onset_beat_local_s": 5.23,
+       "end_beat_local_s": 5.77,
+       "asr_onset_take_s": 4.544,
+       "p": 0.809
+      },
+      {
+       "id": "B099.w16",
+       "w": "bank.",
+       "onset_beat_local_s": 5.77,
+       "end_beat_local_s": 5.95,
+       "asr_onset_take_s": 5.084,
+       "p": 0.343
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

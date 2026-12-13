@@ -1,0 +1,240 @@
+{
+ "beat": "B079.5",
+ "beat_start_film_s": 621.082275,
+ "beat_end_film_s": 629.867775,
+ "locked_text": "But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b079.5",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b079.5",
+     "src": "assets/audio/voice/placeholder-ravi/B079.5_ravi.wav",
+     "clip_start_film_s": 621.332275,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.335,
+     "words": [
+      {
+       "id": "B079.5.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.335,
+       "p": 0.99
+      },
+      {
+       "id": "B079.5.w02",
+       "w": "every",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 1.129,
+       "asr_onset_take_s": 0.185,
+       "p": 0.977
+      },
+      {
+       "id": "B079.5.w03",
+       "w": "arrow",
+       "onset_beat_local_s": 1.129,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.544,
+       "p": 0.977
+      },
+      {
+       "id": "B079.5.w04",
+       "w": "is",
+       "onset_beat_local_s": 1.47,
+       "end_beat_local_s": 1.77,
+       "asr_onset_take_s": 0.885,
+       "p": 0.992
+      },
+      {
+       "id": "B079.5.w05",
+       "w": "a",
+       "onset_beat_local_s": 1.77,
+       "end_beat_local_s": 1.89,
+       "asr_onset_take_s": 1.185,
+       "p": 0.997
+      },
+      {
+       "id": "B079.5.w06",
+       "w": "whole",
+       "onset_beat_local_s": 1.89,
+       "end_beat_local_s": 2.15,
+       "asr_onset_take_s": 1.305,
+       "p": 0.997
+      },
+      {
+       "id": "B079.5.w07",
+       "w": "path",
+       "onset_beat_local_s": 2.15,
+       "end_beat_local_s": 2.53,
+       "asr_onset_take_s": 1.565,
+       "p": 0.998
+      },
+      {
+       "id": "B079.5.w08",
+       "w": "through",
+       "onset_beat_local_s": 2.53,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 1.945,
+       "p": 0.977
+      },
+      {
+       "id": "B079.5.w09",
+       "w": "those",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 2.97,
+       "asr_onset_take_s": 2.185,
+       "p": 0.988
+      },
+      {
+       "id": "B079.5.w10",
+       "w": "12",
+       "onset_beat_local_s": 2.97,
+       "end_beat_local_s": 3.289,
+       "asr_onset_take_s": 2.385,
+       "p": 0.931
+      },
+      {
+       "id": "B079.5.w11",
+       "w": ",000",
+       "onset_beat_local_s": 3.289,
+       "end_beat_local_s": 3.75,
+       "asr_onset_take_s": 2.704,
+       "p": 0.981
+      },
+      {
+       "id": "B079.5.w12",
+       "w": "dimensions,",
+       "onset_beat_local_s": 3.75,
+       "end_beat_local_s": 3.99,
+       "asr_onset_take_s": 3.165,
+       "p": 0.612
+      },
+      {
+       "id": "B079.5.w13",
+       "w": "where",
+       "onset_beat_local_s": 4.629,
+       "end_beat_local_s": 4.99,
+       "asr_onset_take_s": 4.044,
+       "p": 0.989
+      },
+      {
+       "id": "B079.5.w14",
+       "w": "it",
+       "onset_beat_local_s": 4.99,
+       "end_beat_local_s": 5.11,
+       "asr_onset_take_s": 4.405,
+       "p": 0.993
+      },
+      {
+       "id": "B079.5.w15",
+       "w": "begins",
+       "onset_beat_local_s": 5.11,
+       "end_beat_local_s": 5.349,
+       "asr_onset_take_s": 4.525,
+       "p": 0.995
+      },
+      {
+       "id": "B079.5.w16",
+       "w": "and",
+       "onset_beat_local_s": 5.349,
+       "end_beat_local_s": 5.849,
+       "asr_onset_take_s": 4.764,
+       "p": 0.806
+      },
+      {
+       "id": "B079.5.w17",
+       "w": "the",
+       "onset_beat_local_s": 5.849,
+       "end_beat_local_s": 6.03,
+       "asr_onset_take_s": 5.264,
+       "p": 0.973
+      },
+      {
+       "id": "B079.5.w18",
+       "w": "local",
+       "onset_beat_local_s": 6.03,
+       "end_beat_local_s": 6.43,
+       "asr_onset_take_s": 5.445,
+       "p": 0.981
+      },
+      {
+       "id": "B079.5.w19",
+       "w": "maps",
+       "onset_beat_local_s": 6.43,
+       "end_beat_local_s": 6.71,
+       "asr_onset_take_s": 5.845,
+       "p": 0.991
+      },
+      {
+       "id": "B079.5.w20",
+       "w": "it",
+       "onset_beat_local_s": 6.71,
+       "end_beat_local_s": 6.99,
+       "asr_onset_take_s": 6.125,
+       "p": 0.979
+      },
+      {
+       "id": "B079.5.w21",
+       "w": "passes",
+       "onset_beat_local_s": 6.99,
+       "end_beat_local_s": 7.27,
+       "asr_onset_take_s": 6.405,
+       "p": 0.999
+      },
+      {
+       "id": "B079.5.w22",
+       "w": "through",
+       "onset_beat_local_s": 7.27,
+       "end_beat_local_s": 7.569,
+       "asr_onset_take_s": 6.685,
+       "p": 0.996
+      },
+      {
+       "id": "B079.5.w23",
+       "w": "on",
+       "onset_beat_local_s": 7.569,
+       "end_beat_local_s": 7.69,
+       "asr_onset_take_s": 6.984,
+       "p": 0.915
+      },
+      {
+       "id": "B079.5.w24",
+       "w": "the",
+       "onset_beat_local_s": 7.69,
+       "end_beat_local_s": 7.77,
+       "asr_onset_take_s": 7.105,
+       "p": 0.996
+      },
+      {
+       "id": "B079.5.w25",
+       "w": "way",
+       "onset_beat_local_s": 7.77,
+       "end_beat_local_s": 7.95,
+       "asr_onset_take_s": 7.185,
+       "p": 0.997
+      },
+      {
+       "id": "B079.5.w26",
+       "w": "stay",
+       "onset_beat_local_s": 7.95,
+       "end_beat_local_s": 8.47,
+       "asr_onset_take_s": 7.365,
+       "p": 0.616
+      },
+      {
+       "id": "B079.5.w27",
+       "w": "hidden.",
+       "onset_beat_local_s": 8.47,
+       "end_beat_local_s": 8.83,
+       "asr_onset_take_s": 7.885,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

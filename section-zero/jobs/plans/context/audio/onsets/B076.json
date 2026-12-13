@@ -1,0 +1,232 @@
+{
+ "beat": "B076",
+ "beat_start_film_s": 543.995107,
+ "beat_end_film_s": 552.678774,
+ "locked_text": "But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b076",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b076",
+     "src": "assets/audio/voice/placeholder-ravi/B076_ravi.wav",
+     "clip_start_film_s": 544.245107,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.318,
+     "words": [
+      {
+       "id": "B076.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.318,
+       "p": 0.968
+      },
+      {
+       "id": "B076.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.99,
+       "asr_onset_take_s": 0.202,
+       "p": 0.963
+      },
+      {
+       "id": "B076.w03",
+       "w": "differences",
+       "onset_beat_local_s": 0.99,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.422,
+       "p": 0.939
+      },
+      {
+       "id": "B076.w04",
+       "w": "we",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.762,
+       "p": 0.997
+      },
+      {
+       "id": "B076.w05",
+       "w": "saw",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 1.022,
+       "p": 0.996
+      },
+      {
+       "id": "B076.w06",
+       "w": "up",
+       "onset_beat_local_s": 1.75,
+       "end_beat_local_s": 1.93,
+       "asr_onset_take_s": 1.182,
+       "p": 0.993
+      },
+      {
+       "id": "B076.w07",
+       "w": "close",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.19,
+       "asr_onset_take_s": 1.362,
+       "p": 0.993
+      },
+      {
+       "id": "B076.w08",
+       "w": "don't",
+       "onset_beat_local_s": 2.19,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.622,
+       "p": 0.98
+      },
+      {
+       "id": "B076.w09",
+       "w": "vanish.",
+       "onset_beat_local_s": 2.59,
+       "end_beat_local_s": 2.81,
+       "asr_onset_take_s": 2.022,
+       "p": 0.994
+      },
+      {
+       "id": "B076.w10",
+       "w": "Each",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 3.75,
+       "asr_onset_take_s": 3.002,
+       "p": 0.993
+      },
+      {
+       "id": "B076.w11",
+       "w": "material",
+       "onset_beat_local_s": 3.75,
+       "end_beat_local_s": 4.03,
+       "asr_onset_take_s": 3.182,
+       "p": 0.996
+      },
+      {
+       "id": "B076.w12",
+       "w": "leaves",
+       "onset_beat_local_s": 4.03,
+       "end_beat_local_s": 4.47,
+       "asr_onset_take_s": 3.462,
+       "p": 0.994
+      },
+      {
+       "id": "B076.w13",
+       "w": "a",
+       "onset_beat_local_s": 4.47,
+       "end_beat_local_s": 4.69,
+       "asr_onset_take_s": 3.902,
+       "p": 0.996
+      },
+      {
+       "id": "B076.w14",
+       "w": "small",
+       "onset_beat_local_s": 4.69,
+       "end_beat_local_s": 5.01,
+       "asr_onset_take_s": 4.122,
+       "p": 0.999
+      },
+      {
+       "id": "B076.w15",
+       "w": "step",
+       "onset_beat_local_s": 5.01,
+       "end_beat_local_s": 5.31,
+       "asr_onset_take_s": 4.442,
+       "p": 0.996
+      },
+      {
+       "id": "B076.w16",
+       "w": "of",
+       "onset_beat_local_s": 5.31,
+       "end_beat_local_s": 5.47,
+       "asr_onset_take_s": 4.742,
+       "p": 0.998
+      },
+      {
+       "id": "B076.w17",
+       "w": "its",
+       "onset_beat_local_s": 5.47,
+       "end_beat_local_s": 5.61,
+       "asr_onset_take_s": 4.902,
+       "p": 0.977
+      },
+      {
+       "id": "B076.w18",
+       "w": "own.",
+       "onset_beat_local_s": 5.61,
+       "end_beat_local_s": 5.81,
+       "asr_onset_take_s": 5.042,
+       "p": 0.999
+      },
+      {
+       "id": "B076.w19",
+       "w": "A",
+       "onset_beat_local_s": 6.13,
+       "end_beat_local_s": 6.15,
+       "asr_onset_take_s": 5.562,
+       "p": 0.984
+      },
+      {
+       "id": "B076.w20",
+       "w": "direction",
+       "onset_beat_local_s": 6.15,
+       "end_beat_local_s": 6.41,
+       "asr_onset_take_s": 5.582,
+       "p": 0.995
+      },
+      {
+       "id": "B076.w21",
+       "w": "for",
+       "onset_beat_local_s": 6.41,
+       "end_beat_local_s": 6.73,
+       "asr_onset_take_s": 5.842,
+       "p": 0.996
+      },
+      {
+       "id": "B076.w22",
+       "w": "wood,",
+       "onset_beat_local_s": 6.73,
+       "end_beat_local_s": 7.01,
+       "asr_onset_take_s": 6.162,
+       "p": 0.994
+      },
+      {
+       "id": "B076.w23",
+       "w": "for",
+       "onset_beat_local_s": 7.49,
+       "end_beat_local_s": 7.49,
+       "asr_onset_take_s": 6.922,
+       "p": 0.99
+      },
+      {
+       "id": "B076.w24",
+       "w": "brick,",
+       "onset_beat_local_s": 7.49,
+       "end_beat_local_s": 7.87,
+       "asr_onset_take_s": 6.922,
+       "p": 0.996
+      },
+      {
+       "id": "B076.w25",
+       "w": "for",
+       "onset_beat_local_s": 8.05,
+       "end_beat_local_s": 8.19,
+       "asr_onset_take_s": 7.482,
+       "p": 0.997
+      },
+      {
+       "id": "B076.w26",
+       "w": "stone.",
+       "onset_beat_local_s": 8.19,
+       "end_beat_local_s": 8.53,
+       "asr_onset_take_s": 7.622,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

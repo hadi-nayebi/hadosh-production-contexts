@@ -1,0 +1,144 @@
+{
+ "beat": "B103.4",
+ "beat_start_film_s": 1071.711027,
+ "beat_end_film_s": 1077.351444,
+ "locked_text": "Like every arrow, the guess shows up as a single point, where it reaches the surface.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b103.4",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b103.4",
+     "src": "assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
+     "clip_start_film_s": 1071.961027,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": -0.111,
+     "words": [
+      {
+       "id": "B103.4.w01",
+       "w": "every",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.69,
+       "asr_onset_take_s": 0.111,
+       "p": 0.938
+      },
+      {
+       "id": "B103.4.w02",
+       "w": "arrow,",
+       "onset_beat_local_s": 0.69,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.551,
+       "p": 0.967
+      },
+      {
+       "id": "B103.4.w03",
+       "w": "the",
+       "onset_beat_local_s": 1.29,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 1.151,
+       "p": 0.996
+      },
+      {
+       "id": "B103.4.w04",
+       "w": "gas",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.93,
+       "asr_onset_take_s": 1.271,
+       "p": 0.475
+      },
+      {
+       "id": "B103.4.w05",
+       "w": "shows",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.33,
+       "asr_onset_take_s": 1.791,
+       "p": 0.996
+      },
+      {
+       "id": "B103.4.w06",
+       "w": "up",
+       "onset_beat_local_s": 2.33,
+       "end_beat_local_s": 2.51,
+       "asr_onset_take_s": 2.191,
+       "p": 0.998
+      },
+      {
+       "id": "B103.4.w07",
+       "w": "as",
+       "onset_beat_local_s": 2.51,
+       "end_beat_local_s": 2.73,
+       "asr_onset_take_s": 2.371,
+       "p": 0.987
+      },
+      {
+       "id": "B103.4.w08",
+       "w": "a",
+       "onset_beat_local_s": 2.73,
+       "end_beat_local_s": 2.83,
+       "asr_onset_take_s": 2.591,
+       "p": 0.993
+      },
+      {
+       "id": "B103.4.w09",
+       "w": "single",
+       "onset_beat_local_s": 2.83,
+       "end_beat_local_s": 3.15,
+       "asr_onset_take_s": 2.691,
+       "p": 0.988
+      },
+      {
+       "id": "B103.4.w10",
+       "w": "point",
+       "onset_beat_local_s": 3.15,
+       "end_beat_local_s": 3.57,
+       "asr_onset_take_s": 3.011,
+       "p": 0.984
+      },
+      {
+       "id": "B103.4.w11",
+       "w": "where",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 4.01,
+       "asr_onset_take_s": 3.431,
+       "p": 0.605
+      },
+      {
+       "id": "B103.4.w12",
+       "w": "it",
+       "onset_beat_local_s": 4.01,
+       "end_beat_local_s": 4.19,
+       "asr_onset_take_s": 3.871,
+       "p": 0.996
+      },
+      {
+       "id": "B103.4.w13",
+       "w": "reaches",
+       "onset_beat_local_s": 4.19,
+       "end_beat_local_s": 4.53,
+       "asr_onset_take_s": 4.051,
+       "p": 0.998
+      },
+      {
+       "id": "B103.4.w14",
+       "w": "the",
+       "onset_beat_local_s": 4.53,
+       "end_beat_local_s": 4.77,
+       "asr_onset_take_s": 4.391,
+       "p": 0.993
+      },
+      {
+       "id": "B103.4.w15",
+       "w": "surface.",
+       "onset_beat_local_s": 4.77,
+       "end_beat_local_s": 5.15,
+       "asr_onset_take_s": 4.631,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

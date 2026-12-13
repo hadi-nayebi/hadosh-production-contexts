@@ -1,0 +1,216 @@
+{
+ "beat": "B100.2",
+ "beat_start_film_s": 983.997838,
+ "beat_end_film_s": 992.465213,
+ "locked_text": "It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b100.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b100.2",
+     "src": "assets/audio/voice/placeholder-ravi/B100.2_ravi.wav",
+     "clip_start_film_s": 984.247838,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.068,
+     "words": [
+      {
+       "id": "B100.2.w01",
+       "w": "It's",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.47,
+       "asr_onset_take_s": -0.068,
+       "p": 0.977
+      },
+      {
+       "id": "B100.2.w02",
+       "w": "still",
+       "onset_beat_local_s": 0.47,
+       "end_beat_local_s": 0.63,
+       "asr_onset_take_s": 0.152,
+       "p": 1.0
+      },
+      {
+       "id": "B100.2.w03",
+       "w": "adding",
+       "onset_beat_local_s": 0.63,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.312,
+       "p": 0.999
+      },
+      {
+       "id": "B100.2.w04",
+       "w": "but",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.612,
+       "p": 0.517
+      },
+      {
+       "id": "B100.2.w05",
+       "w": "not",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.052,
+       "p": 0.993
+      },
+      {
+       "id": "B100.2.w06",
+       "w": "one",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.17,
+       "asr_onset_take_s": 1.492,
+       "p": 0.994
+      },
+      {
+       "id": "B100.2.w07",
+       "w": "simple",
+       "onset_beat_local_s": 2.17,
+       "end_beat_local_s": 2.63,
+       "asr_onset_take_s": 1.852,
+       "p": 0.998
+      },
+      {
+       "id": "B100.2.w08",
+       "w": "sum",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.87,
+       "asr_onset_take_s": 2.312,
+       "p": 0.806
+      },
+      {
+       "id": "B100.2.w09",
+       "w": "anymore.",
+       "onset_beat_local_s": 2.87,
+       "end_beat_local_s": 3.13,
+       "asr_onset_take_s": 2.552,
+       "p": 0.982
+      },
+      {
+       "id": "B100.2.w10",
+       "w": "Every",
+       "onset_beat_local_s": 3.79,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.472,
+       "p": 0.987
+      },
+      {
+       "id": "B100.2.w11",
+       "w": "word",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.27,
+       "asr_onset_take_s": 3.632,
+       "p": 0.999
+      },
+      {
+       "id": "B100.2.w12",
+       "w": "takes",
+       "onset_beat_local_s": 4.27,
+       "end_beat_local_s": 4.57,
+       "asr_onset_take_s": 3.952,
+       "p": 0.997
+      },
+      {
+       "id": "B100.2.w13",
+       "w": "a",
+       "onset_beat_local_s": 4.57,
+       "end_beat_local_s": 4.77,
+       "asr_onset_take_s": 4.252,
+       "p": 0.998
+      },
+      {
+       "id": "B100.2.w14",
+       "w": "little",
+       "onset_beat_local_s": 4.77,
+       "end_beat_local_s": 5.03,
+       "asr_onset_take_s": 4.452,
+       "p": 0.988
+      },
+      {
+       "id": "B100.2.w15",
+       "w": "from",
+       "onset_beat_local_s": 5.03,
+       "end_beat_local_s": 5.29,
+       "asr_onset_take_s": 4.712,
+       "p": 0.998
+      },
+      {
+       "id": "B100.2.w16",
+       "w": "every",
+       "onset_beat_local_s": 5.29,
+       "end_beat_local_s": 5.67,
+       "asr_onset_take_s": 4.972,
+       "p": 0.99
+      },
+      {
+       "id": "B100.2.w17",
+       "w": "word",
+       "onset_beat_local_s": 5.67,
+       "end_beat_local_s": 5.91,
+       "asr_onset_take_s": 5.352,
+       "p": 0.999
+      },
+      {
+       "id": "B100.2.w18",
+       "w": "before",
+       "onset_beat_local_s": 5.91,
+       "end_beat_local_s": 6.21,
+       "asr_onset_take_s": 5.592,
+       "p": 0.998
+      },
+      {
+       "id": "B100.2.w19",
+       "w": "it",
+       "onset_beat_local_s": 6.21,
+       "end_beat_local_s": 6.45,
+       "asr_onset_take_s": 5.892,
+       "p": 0.992
+      },
+      {
+       "id": "B100.2.w20",
+       "w": "and",
+       "onset_beat_local_s": 6.45,
+       "end_beat_local_s": 6.93,
+       "asr_onset_take_s": 6.132,
+       "p": 0.835
+      },
+      {
+       "id": "B100.2.w21",
+       "w": "its",
+       "onset_beat_local_s": 6.93,
+       "end_beat_local_s": 7.13,
+       "asr_onset_take_s": 6.612,
+       "p": 0.87
+      },
+      {
+       "id": "B100.2.w22",
+       "w": "direction",
+       "onset_beat_local_s": 7.13,
+       "end_beat_local_s": 7.41,
+       "asr_onset_take_s": 6.812,
+       "p": 0.998
+      },
+      {
+       "id": "B100.2.w23",
+       "w": "keeps",
+       "onset_beat_local_s": 7.41,
+       "end_beat_local_s": 7.85,
+       "asr_onset_take_s": 7.092,
+       "p": 0.997
+      },
+      {
+       "id": "B100.2.w24",
+       "w": "turning.",
+       "onset_beat_local_s": 7.85,
+       "end_beat_local_s": 8.27,
+       "asr_onset_take_s": 7.532,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

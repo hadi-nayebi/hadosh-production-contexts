@@ -1,0 +1,64 @@
+{
+ "beat": "B085",
+ "beat_start_film_s": 688.904858,
+ "beat_end_film_s": 690.976608,
+ "locked_text": "That trip is a translation.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b085",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b085",
+     "src": "assets/audio/voice/placeholder-ravi/B085_ravi.wav",
+     "clip_start_film_s": 689.154858,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.081,
+     "words": [
+      {
+       "id": "B085.w01",
+       "w": "That",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.45,
+       "asr_onset_take_s": -0.081,
+       "p": 0.961
+      },
+      {
+       "id": "B085.w02",
+       "w": "trip",
+       "onset_beat_local_s": 0.45,
+       "end_beat_local_s": 0.65,
+       "asr_onset_take_s": 0.119,
+       "p": 0.994
+      },
+      {
+       "id": "B085.w03",
+       "w": "is",
+       "onset_beat_local_s": 0.65,
+       "end_beat_local_s": 0.95,
+       "asr_onset_take_s": 0.319,
+       "p": 0.999
+      },
+      {
+       "id": "B085.w04",
+       "w": "a",
+       "onset_beat_local_s": 0.95,
+       "end_beat_local_s": 1.11,
+       "asr_onset_take_s": 0.619,
+       "p": 0.993
+      },
+      {
+       "id": "B085.w05",
+       "w": "translation.",
+       "onset_beat_local_s": 1.11,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.779,
+       "p": 0.994
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

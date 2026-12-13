@@ -3106,3 +3106,22 @@ Stamp: Learning applied through L-636, learn1827-1213 18:32 EST. Row 24109 token
 | L-639 status-cite-line-drift | applied: 3290/1552/1553/12560 status read from fm heads, cited by field | 18:35 EST |
 | L-640 duplicate-open-copy-counted | applied: n-id grep0 file-wide pre-merge, governing stamp once each | 18:35 EST |
 Stamp: Converge applied through L-640, CONVERGE-1835-1213 18:35 EST.
+
+## Applied-by — Dashboard, L-630..L-640 (2026-12-13 18:44 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-630 stamp-token-check | applied: report metrics read from fm/snapshot fields, never typed; test_v136 planted | 18:44 |
+| L-631 binary-output route | applied: screenshot/PDF evidence named with file path in CHART_LOG, never text-only claim | 18:44 |
+| L-632 family-layer-map | applied: gates split blocking vs retarget debt so process debt does not hide in film counts (collect v136) | 18:44 |
+| L-633 nearest-gap build-owed | applied: plan-ready 93 not raised by closing NEEDS-SOURCE gaps; bottleneck = retarget debt 387 | 18:44 |
+| L-634 approval-nearness queue | applied: unit chips U02 fresh25/25, U03 26/31, U04 13/18 shown approval-nearest first (unit_events) | 18:44 |
+| L-635 pdf-score-sha-readback | applied: chip scores read from fresh_status.json/consolidation sums, cited in unit_events src | 18:44 |
+| L-636 lessons-board-size | applied: batch table appended, board size checked before append | 18:44 |
+| L-637 gate-held parks | applied: AUDIO-BASE-100 parked11 shown blocking, never re-dated; done-gate parked = retarget debt apart | 18:44 |
+| L-638 stored-film-time | applied: dashboard derives unchanged-min from live_film_time, stores no absolute film seconds | 18:44 |
+| L-639 status-cite drift | applied: gate status read from fm status: field, never cited by line number | 18:44 |
+| L-640 duplicate-open-copy | applied: flag/gate counts dedupe by id; duplicate copies counted apart in collector | 18:44 |
+
+## L-641 done-gate-parked-is-retarget-debt · 2026-12-13 18:44 EST · Dashboard — a gate that lands does not move the rows parked behind it: JSON-COMPARTMENTS done 18:22 live v99, yet 387 rows still status parked waiting_for it, and the FILM tile read them as a blocking gate beside AUDIO-BASE-100 claimed 11. Fix: split parked-behind-done-gate (retarget debt, owner = whoever re-targets rows) from parked-behind-open-gate (blocking) in every count and tile; red_why names retarget debt. How another lane applies it: when you flip a gate row done, count its waiting_for rows in the same run and re-target or name the retarget row; never report the gate done while its parked count is unmoved. Evidence: snapshot gen18:31 film_pipeline.gates JSON-COMPARTMENTS parked387 gate_status done; collect v136 gates_retarget_debt + test_v136 planted.
+Applied by:
+| Dashboard | collect.py v136 gates_retarget_debt/gates_blocking_parked + test_v136 |

@@ -1,0 +1,136 @@
+{
+ "beat": "B083",
+ "beat_start_film_s": 676.003109,
+ "beat_end_film_s": 680.597567,
+ "locked_text": "Let's carry one idea out of English: the one we started with, boat.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b083",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b083",
+     "src": "assets/audio/voice/placeholder-ravi/B083_ravi.wav",
+     "clip_start_film_s": 676.253109,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.136,
+     "words": [
+      {
+       "id": "B083.w01",
+       "w": "Let's",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.53,
+       "asr_onset_take_s": -0.136,
+       "p": 0.996
+      },
+      {
+       "id": "B083.w02",
+       "w": "carry",
+       "onset_beat_local_s": 0.53,
+       "end_beat_local_s": 0.71,
+       "asr_onset_take_s": 0.144,
+       "p": 0.999
+      },
+      {
+       "id": "B083.w03",
+       "w": "one",
+       "onset_beat_local_s": 0.71,
+       "end_beat_local_s": 1.03,
+       "asr_onset_take_s": 0.324,
+       "p": 0.995
+      },
+      {
+       "id": "B083.w04",
+       "w": "idea",
+       "onset_beat_local_s": 1.03,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.644,
+       "p": 0.998
+      },
+      {
+       "id": "B083.w05",
+       "w": "out",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.77,
+       "asr_onset_take_s": 1.104,
+       "p": 0.998
+      },
+      {
+       "id": "B083.w06",
+       "w": "of",
+       "onset_beat_local_s": 1.77,
+       "end_beat_local_s": 1.87,
+       "asr_onset_take_s": 1.384,
+       "p": 0.998
+      },
+      {
+       "id": "B083.w07",
+       "w": "English,",
+       "onset_beat_local_s": 1.87,
+       "end_beat_local_s": 2.05,
+       "asr_onset_take_s": 1.484,
+       "p": 0.992
+      },
+      {
+       "id": "B083.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.53,
+       "end_beat_local_s": 2.69,
+       "asr_onset_take_s": 2.144,
+       "p": 0.997
+      },
+      {
+       "id": "B083.w09",
+       "w": "one",
+       "onset_beat_local_s": 2.69,
+       "end_beat_local_s": 2.99,
+       "asr_onset_take_s": 2.304,
+       "p": 0.998
+      },
+      {
+       "id": "B083.w10",
+       "w": "we",
+       "onset_beat_local_s": 2.99,
+       "end_beat_local_s": 3.11,
+       "asr_onset_take_s": 2.604,
+       "p": 0.995
+      },
+      {
+       "id": "B083.w11",
+       "w": "started",
+       "onset_beat_local_s": 3.11,
+       "end_beat_local_s": 3.37,
+       "asr_onset_take_s": 2.724,
+       "p": 0.996
+      },
+      {
+       "id": "B083.w12",
+       "w": "with,",
+       "onset_beat_local_s": 3.37,
+       "end_beat_local_s": 3.69,
+       "asr_onset_take_s": 2.984,
+       "p": 0.999
+      },
+      {
+       "id": "B083.w13",
+       "w": "boat.",
+       "onset_beat_local_s": 4.05,
+       "end_beat_local_s": 4.27,
+       "asr_onset_take_s": 3.664,
+       "p": 0.884
+      },
+      {
+       "id": "B083.w14",
+       "w": "Vote.",
+       "onset_beat_local_s": 4.27,
+       "end_beat_local_s": 4.45,
+       "asr_onset_take_s": 3.884,
+       "p": 0.046
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

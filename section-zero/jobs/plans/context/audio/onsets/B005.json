@@ -1,0 +1,258 @@
+{
+ "beat": "B005",
+ "beat_start_film_s": 16.267,
+ "beat_end_film_s": 20.3,
+ "locked_text": "At a few points, we will stop just where that idea runs into trouble.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-05",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b005",
+     "src": "assets/audio/voice/placeholder-ravi/B005_ravi.wav",
+     "clip_start_film_s": 16.6666,
+     "beat_local_clip_start_s": 0.4,
+     "source_start_s": 0,
+     "onset_shift_s": 0.57,
+     "words": [
+      {
+       "id": "B005.w01",
+       "w": "At",
+       "onset_beat_local_s": 0.474,
+       "end_beat_local_s": 1.074,
+       "asr_onset_take_s": -0.495,
+       "p": 0.989
+      },
+      {
+       "id": "B005.w02",
+       "w": "a",
+       "onset_beat_local_s": 1.074,
+       "end_beat_local_s": 1.174,
+       "asr_onset_take_s": 0.105,
+       "p": 0.997
+      },
+      {
+       "id": "B005.w03",
+       "w": "few",
+       "onset_beat_local_s": 1.174,
+       "end_beat_local_s": 1.354,
+       "asr_onset_take_s": 0.205,
+       "p": 1.0
+      },
+      {
+       "id": "B005.w04",
+       "w": "points,",
+       "onset_beat_local_s": 1.354,
+       "end_beat_local_s": 1.654,
+       "asr_onset_take_s": 0.385,
+       "p": 0.998
+      },
+      {
+       "id": "B005.w05",
+       "w": "we",
+       "onset_beat_local_s": 1.694,
+       "end_beat_local_s": 2.054,
+       "asr_onset_take_s": 0.725,
+       "p": 0.998
+      },
+      {
+       "id": "B005.w06",
+       "w": "will",
+       "onset_beat_local_s": 2.054,
+       "end_beat_local_s": 2.174,
+       "asr_onset_take_s": 1.085,
+       "p": 0.995
+      },
+      {
+       "id": "B005.w07",
+       "w": "stop",
+       "onset_beat_local_s": 2.174,
+       "end_beat_local_s": 2.474,
+       "asr_onset_take_s": 1.205,
+       "p": 0.999
+      },
+      {
+       "id": "B005.w08",
+       "w": "just",
+       "onset_beat_local_s": 2.474,
+       "end_beat_local_s": 2.914,
+       "asr_onset_take_s": 1.505,
+       "p": 0.998
+      },
+      {
+       "id": "B005.w09",
+       "w": "where",
+       "onset_beat_local_s": 2.914,
+       "end_beat_local_s": 3.174,
+       "asr_onset_take_s": 1.945,
+       "p": 0.997
+      },
+      {
+       "id": "B005.w10",
+       "w": "that",
+       "onset_beat_local_s": 3.174,
+       "end_beat_local_s": 3.314,
+       "asr_onset_take_s": 2.205,
+       "p": 0.997
+      },
+      {
+       "id": "B005.w11",
+       "w": "idea",
+       "onset_beat_local_s": 3.314,
+       "end_beat_local_s": 3.614,
+       "asr_onset_take_s": 2.345,
+       "p": 0.999
+      },
+      {
+       "id": "B005.w12",
+       "w": "runs",
+       "onset_beat_local_s": 3.614,
+       "end_beat_local_s": 3.874,
+       "asr_onset_take_s": 2.645,
+       "p": 0.999
+      },
+      {
+       "id": "B005.w13",
+       "w": "into",
+       "onset_beat_local_s": 3.874,
+       "end_beat_local_s": 4.114,
+       "asr_onset_take_s": 2.905,
+       "p": 0.998
+      },
+      {
+       "id": "B005.w14",
+       "w": "trouble.",
+       "onset_beat_local_s": 4.114,
+       "end_beat_local_s": 4.414,
+       "asr_onset_take_s": 3.145,
+       "p": 0.999
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "voice-05",
+     "src": "assets/opening/assets/voice-05.wav",
+     "clip_start_film_s": 16.6666,
+     "beat_local_clip_start_s": 0.4,
+     "source_start_s": 0,
+     "onset_shift_s": 0.493,
+     "words": [
+      {
+       "id": "B005.w01",
+       "w": "At",
+       "onset_beat_local_s": 0.448,
+       "end_beat_local_s": 0.968,
+       "asr_onset_take_s": -0.445,
+       "p": 0.944
+      },
+      {
+       "id": "B005.w02",
+       "w": "a",
+       "onset_beat_local_s": 0.968,
+       "end_beat_local_s": 1.048,
+       "asr_onset_take_s": 0.075,
+       "p": 0.992
+      },
+      {
+       "id": "B005.w03",
+       "w": "few",
+       "onset_beat_local_s": 1.048,
+       "end_beat_local_s": 1.208,
+       "asr_onset_take_s": 0.155,
+       "p": 1.0
+      },
+      {
+       "id": "B005.w04",
+       "w": "points,",
+       "onset_beat_local_s": 1.208,
+       "end_beat_local_s": 1.528,
+       "asr_onset_take_s": 0.315,
+       "p": 0.969
+      },
+      {
+       "id": "B005.w05",
+       "w": "we",
+       "onset_beat_local_s": 1.688,
+       "end_beat_local_s": 1.768,
+       "asr_onset_take_s": 0.795,
+       "p": 0.997
+      },
+      {
+       "id": "B005.w06",
+       "w": "will",
+       "onset_beat_local_s": 1.768,
+       "end_beat_local_s": 1.888,
+       "asr_onset_take_s": 0.875,
+       "p": 0.983
+      },
+      {
+       "id": "B005.w07",
+       "w": "stop",
+       "onset_beat_local_s": 1.888,
+       "end_beat_local_s": 2.128,
+       "asr_onset_take_s": 0.995,
+       "p": 0.993
+      },
+      {
+       "id": "B005.w08",
+       "w": "just",
+       "onset_beat_local_s": 2.128,
+       "end_beat_local_s": 2.408,
+       "asr_onset_take_s": 1.235,
+       "p": 0.989
+      },
+      {
+       "id": "B005.w09",
+       "w": "where",
+       "onset_beat_local_s": 2.408,
+       "end_beat_local_s": 2.648,
+       "asr_onset_take_s": 1.515,
+       "p": 0.995
+      },
+      {
+       "id": "B005.w10",
+       "w": "that",
+       "onset_beat_local_s": 2.648,
+       "end_beat_local_s": 2.788,
+       "asr_onset_take_s": 1.755,
+       "p": 0.987
+      },
+      {
+       "id": "B005.w11",
+       "w": "idea",
+       "onset_beat_local_s": 2.788,
+       "end_beat_local_s": 3.068,
+       "asr_onset_take_s": 1.895,
+       "p": 0.996
+      },
+      {
+       "id": "B005.w12",
+       "w": "runs",
+       "onset_beat_local_s": 3.068,
+       "end_beat_local_s": 3.328,
+       "asr_onset_take_s": 2.175,
+       "p": 0.997
+      },
+      {
+       "id": "B005.w13",
+       "w": "into",
+       "onset_beat_local_s": 3.328,
+       "end_beat_local_s": 3.548,
+       "asr_onset_take_s": 2.435,
+       "p": 0.997
+      },
+      {
+       "id": "B005.w14",
+       "w": "trouble.",
+       "onset_beat_local_s": 3.548,
+       "end_beat_local_s": 3.868,
+       "asr_onset_take_s": 2.655,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

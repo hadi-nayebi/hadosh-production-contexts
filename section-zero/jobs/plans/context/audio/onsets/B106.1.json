@@ -1,0 +1,136 @@
+{
+ "beat": "B106.1",
+ "beat_start_film_s": 1164.550088,
+ "beat_end_film_s": 1168.371796,
+ "locked_text": "One number could name a word, but it couldn't hold what the word means.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b106.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b106.1",
+     "src": "assets/audio/voice/placeholder-ravi/B106.1_ravi.wav",
+     "clip_start_film_s": 1164.800088,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.356,
+     "words": [
+      {
+       "id": "B106.1.w01",
+       "w": "One",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.75,
+       "asr_onset_take_s": -0.356,
+       "p": 0.893
+      },
+      {
+       "id": "B106.1.w02",
+       "w": "number",
+       "onset_beat_local_s": 0.75,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.144,
+       "p": 0.99
+      },
+      {
+       "id": "B106.1.w03",
+       "w": "could",
+       "onset_beat_local_s": 1.01,
+       "end_beat_local_s": 1.19,
+       "asr_onset_take_s": 0.404,
+       "p": 0.984
+      },
+      {
+       "id": "B106.1.w04",
+       "w": "name",
+       "onset_beat_local_s": 1.19,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.584,
+       "p": 0.996
+      },
+      {
+       "id": "B106.1.w05",
+       "w": "a",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 0.884,
+       "p": 0.992
+      },
+      {
+       "id": "B106.1.w06",
+       "w": "word,",
+       "onset_beat_local_s": 1.63,
+       "end_beat_local_s": 1.83,
+       "asr_onset_take_s": 1.024,
+       "p": 0.999
+      },
+      {
+       "id": "B106.1.w07",
+       "w": "but",
+       "onset_beat_local_s": 2.09,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.484,
+       "p": 0.998
+      },
+      {
+       "id": "B106.1.w08",
+       "w": "it",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.47,
+       "asr_onset_take_s": 1.664,
+       "p": 0.981
+      },
+      {
+       "id": "B106.1.w09",
+       "w": "couldn't",
+       "onset_beat_local_s": 2.47,
+       "end_beat_local_s": 2.69,
+       "asr_onset_take_s": 1.864,
+       "p": 0.982
+      },
+      {
+       "id": "B106.1.w10",
+       "w": "hold",
+       "onset_beat_local_s": 2.69,
+       "end_beat_local_s": 2.91,
+       "asr_onset_take_s": 2.084,
+       "p": 0.999
+      },
+      {
+       "id": "B106.1.w11",
+       "w": "what",
+       "onset_beat_local_s": 2.91,
+       "end_beat_local_s": 3.13,
+       "asr_onset_take_s": 2.304,
+       "p": 0.938
+      },
+      {
+       "id": "B106.1.w12",
+       "w": "the",
+       "onset_beat_local_s": 3.13,
+       "end_beat_local_s": 3.19,
+       "asr_onset_take_s": 2.524,
+       "p": 0.986
+      },
+      {
+       "id": "B106.1.w13",
+       "w": "word",
+       "onset_beat_local_s": 3.19,
+       "end_beat_local_s": 3.37,
+       "asr_onset_take_s": 2.584,
+       "p": 0.998
+      },
+      {
+       "id": "B106.1.w14",
+       "w": "means.",
+       "onset_beat_local_s": 3.37,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 2.764,
+       "p": 0.993
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

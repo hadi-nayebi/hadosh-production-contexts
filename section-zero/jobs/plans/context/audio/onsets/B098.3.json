@@ -1,0 +1,136 @@
+{
+ "beat": "B098.3",
+ "beat_start_film_s": 946.689109,
+ "beat_end_film_s": 951.402901,
+ "locked_text": "But adding has a catch. The same word doesn't always point the same way.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b098.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b098.3",
+     "src": "assets/audio/voice/placeholder-ravi/B098.3_ravi.wav",
+     "clip_start_film_s": 946.939109,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.054,
+     "words": [
+      {
+       "id": "B098.3.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.53,
+       "asr_onset_take_s": -0.054,
+       "p": 0.986
+      },
+      {
+       "id": "B098.3.w02",
+       "w": "adding",
+       "onset_beat_local_s": 0.53,
+       "end_beat_local_s": 0.97,
+       "asr_onset_take_s": 0.226,
+       "p": 0.961
+      },
+      {
+       "id": "B098.3.w03",
+       "w": "has",
+       "onset_beat_local_s": 0.97,
+       "end_beat_local_s": 1.23,
+       "asr_onset_take_s": 0.666,
+       "p": 0.981
+      },
+      {
+       "id": "B098.3.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.926,
+       "p": 0.997
+      },
+      {
+       "id": "B098.3.w05",
+       "w": "catch.",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 1.026,
+       "p": 0.993
+      },
+      {
+       "id": "B098.3.w06",
+       "w": "The",
+       "onset_beat_local_s": 2.09,
+       "end_beat_local_s": 2.19,
+       "asr_onset_take_s": 1.786,
+       "p": 0.989
+      },
+      {
+       "id": "B098.3.w07",
+       "w": "same",
+       "onset_beat_local_s": 2.19,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.886,
+       "p": 0.999
+      },
+      {
+       "id": "B098.3.w08",
+       "w": "word",
+       "onset_beat_local_s": 2.59,
+       "end_beat_local_s": 2.89,
+       "asr_onset_take_s": 2.286,
+       "p": 0.997
+      },
+      {
+       "id": "B098.3.w09",
+       "w": "doesn't",
+       "onset_beat_local_s": 2.89,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.586,
+       "p": 0.998
+      },
+      {
+       "id": "B098.3.w10",
+       "w": "always",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.59,
+       "asr_onset_take_s": 2.946,
+       "p": 0.999
+      },
+      {
+       "id": "B098.3.w11",
+       "w": "point",
+       "onset_beat_local_s": 3.59,
+       "end_beat_local_s": 3.83,
+       "asr_onset_take_s": 3.286,
+       "p": 0.997
+      },
+      {
+       "id": "B098.3.w12",
+       "w": "the",
+       "onset_beat_local_s": 3.83,
+       "end_beat_local_s": 4.05,
+       "asr_onset_take_s": 3.526,
+       "p": 0.997
+      },
+      {
+       "id": "B098.3.w13",
+       "w": "same",
+       "onset_beat_local_s": 4.05,
+       "end_beat_local_s": 4.25,
+       "asr_onset_take_s": 3.746,
+       "p": 0.998
+      },
+      {
+       "id": "B098.3.w14",
+       "w": "way.",
+       "onset_beat_local_s": 4.25,
+       "end_beat_local_s": 4.53,
+       "asr_onset_take_s": 3.946,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

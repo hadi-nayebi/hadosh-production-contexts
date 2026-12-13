@@ -1,0 +1,208 @@
+{
+ "beat": "B058",
+ "beat_start_film_s": 447.166732,
+ "beat_end_film_s": 454.239607,
+ "locked_text": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b058",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b058",
+     "src": "assets/audio/voice/placeholder-ravi/B058_ravi.wav",
+     "clip_start_film_s": 447.416732,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.122,
+     "words": [
+      {
+       "id": "B058.w01",
+       "w": "One",
+       "onset_beat_local_s": 0.26,
+       "end_beat_local_s": 0.58,
+       "asr_onset_take_s": -0.112,
+       "p": 0.954
+      },
+      {
+       "id": "B058.w02",
+       "w": "was",
+       "onset_beat_local_s": 0.58,
+       "end_beat_local_s": 0.8,
+       "asr_onset_take_s": 0.208,
+       "p": 0.998
+      },
+      {
+       "id": "B058.w03",
+       "w": "designed",
+       "onset_beat_local_s": 0.8,
+       "end_beat_local_s": 1.08,
+       "asr_onset_take_s": 0.428,
+       "p": 0.995
+      },
+      {
+       "id": "B058.w04",
+       "w": "to",
+       "onset_beat_local_s": 1.08,
+       "end_beat_local_s": 1.28,
+       "asr_onset_take_s": 0.708,
+       "p": 0.998
+      },
+      {
+       "id": "B058.w05",
+       "w": "be",
+       "onset_beat_local_s": 1.28,
+       "end_beat_local_s": 1.38,
+       "asr_onset_take_s": 0.908,
+       "p": 0.999
+      },
+      {
+       "id": "B058.w06",
+       "w": "a",
+       "onset_beat_local_s": 1.38,
+       "end_beat_local_s": 1.48,
+       "asr_onset_take_s": 1.008,
+       "p": 0.978
+      },
+      {
+       "id": "B058.w07",
+       "w": "home,",
+       "onset_beat_local_s": 1.48,
+       "end_beat_local_s": 1.74,
+       "asr_onset_take_s": 1.108,
+       "p": 0.996
+      },
+      {
+       "id": "B058.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.12,
+       "end_beat_local_s": 2.24,
+       "asr_onset_take_s": 1.748,
+       "p": 0.985
+      },
+      {
+       "id": "B058.w09",
+       "w": "other",
+       "onset_beat_local_s": 2.24,
+       "end_beat_local_s": 2.48,
+       "asr_onset_take_s": 1.868,
+       "p": 0.999
+      },
+      {
+       "id": "B058.w10",
+       "w": "was",
+       "onset_beat_local_s": 2.48,
+       "end_beat_local_s": 2.7,
+       "asr_onset_take_s": 2.108,
+       "p": 0.99
+      },
+      {
+       "id": "B058.w11",
+       "w": "built",
+       "onset_beat_local_s": 2.7,
+       "end_beat_local_s": 3.12,
+       "asr_onset_take_s": 2.328,
+       "p": 0.988
+      },
+      {
+       "id": "B058.w12",
+       "w": "to",
+       "onset_beat_local_s": 3.12,
+       "end_beat_local_s": 3.3,
+       "asr_onset_take_s": 2.748,
+       "p": 0.991
+      },
+      {
+       "id": "B058.w13",
+       "w": "patrol.",
+       "onset_beat_local_s": 3.3,
+       "end_beat_local_s": 3.62,
+       "asr_onset_take_s": 2.928,
+       "p": 0.986
+      },
+      {
+       "id": "B058.w14",
+       "w": "Where",
+       "onset_beat_local_s": 4.28,
+       "end_beat_local_s": 4.6,
+       "asr_onset_take_s": 3.908,
+       "p": 0.993
+      },
+      {
+       "id": "B058.w15",
+       "w": "could",
+       "onset_beat_local_s": 4.6,
+       "end_beat_local_s": 4.76,
+       "asr_onset_take_s": 4.228,
+       "p": 0.985
+      },
+      {
+       "id": "B058.w16",
+       "w": "we",
+       "onset_beat_local_s": 4.76,
+       "end_beat_local_s": 4.86,
+       "asr_onset_take_s": 4.388,
+       "p": 0.998
+      },
+      {
+       "id": "B058.w17",
+       "w": "put",
+       "onset_beat_local_s": 4.86,
+       "end_beat_local_s": 5.06,
+       "asr_onset_take_s": 4.488,
+       "p": 0.998
+      },
+      {
+       "id": "B058.w18",
+       "w": "that",
+       "onset_beat_local_s": 5.06,
+       "end_beat_local_s": 5.18,
+       "asr_onset_take_s": 4.688,
+       "p": 0.979
+      },
+      {
+       "id": "B058.w19",
+       "w": "difference",
+       "onset_beat_local_s": 5.18,
+       "end_beat_local_s": 5.52,
+       "asr_onset_take_s": 4.808,
+       "p": 0.997
+      },
+      {
+       "id": "B058.w20",
+       "w": "on",
+       "onset_beat_local_s": 5.52,
+       "end_beat_local_s": 5.9,
+       "asr_onset_take_s": 5.148,
+       "p": 0.994
+      },
+      {
+       "id": "B058.w21",
+       "w": "our",
+       "onset_beat_local_s": 5.9,
+       "end_beat_local_s": 6.02,
+       "asr_onset_take_s": 5.528,
+       "p": 0.993
+      },
+      {
+       "id": "B058.w22",
+       "w": "three",
+       "onset_beat_local_s": 6.02,
+       "end_beat_local_s": 6.3,
+       "asr_onset_take_s": 5.648,
+       "p": 0.935
+      },
+      {
+       "id": "B058.w23",
+       "w": "axes?",
+       "onset_beat_local_s": 6.3,
+       "end_beat_local_s": 6.62,
+       "asr_onset_take_s": 5.928,
+       "p": 0.982
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

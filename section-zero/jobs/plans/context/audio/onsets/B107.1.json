@@ -1,0 +1,264 @@
+{
+ "beat": "B107.1",
+ "beat_start_film_s": 1196.444171,
+ "beat_end_film_s": 1204.445921,
+ "locked_text": "In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b107.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b107.1",
+     "src": "assets/audio/voice/placeholder-ravi/B107.1_ravi.wav",
+     "clip_start_film_s": 1196.694171,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.455,
+     "words": [
+      {
+       "id": "B107.1.w01",
+       "w": "In",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.455,
+       "p": 0.991
+      },
+      {
+       "id": "B107.1.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.83,
+       "asr_onset_take_s": 0.065,
+       "p": 0.996
+      },
+      {
+       "id": "B107.1.w03",
+       "w": "next",
+       "onset_beat_local_s": 0.83,
+       "end_beat_local_s": 0.97,
+       "asr_onset_take_s": 0.125,
+       "p": 0.999
+      },
+      {
+       "id": "B107.1.w04",
+       "w": "episodes,",
+       "onset_beat_local_s": 0.97,
+       "end_beat_local_s": 1.27,
+       "asr_onset_take_s": 0.265,
+       "p": 0.976
+      },
+      {
+       "id": "B107.1.w05",
+       "w": "we'll",
+       "onset_beat_local_s": 1.27,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 0.565,
+       "p": 0.993
+      },
+      {
+       "id": "B107.1.w06",
+       "w": "follow",
+       "onset_beat_local_s": 1.63,
+       "end_beat_local_s": 1.85,
+       "asr_onset_take_s": 0.925,
+       "p": 0.997
+      },
+      {
+       "id": "B107.1.w07",
+       "w": "that",
+       "onset_beat_local_s": 1.85,
+       "end_beat_local_s": 2.03,
+       "asr_onset_take_s": 1.145,
+       "p": 0.997
+      },
+      {
+       "id": "B107.1.w08",
+       "w": "one",
+       "onset_beat_local_s": 2.03,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.325,
+       "p": 0.973
+      },
+      {
+       "id": "B107.1.w09",
+       "w": "paper",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.565,
+       "p": 0.996
+      },
+      {
+       "id": "B107.1.w10",
+       "w": "all",
+       "onset_beat_local_s": 2.59,
+       "end_beat_local_s": 3.01,
+       "asr_onset_take_s": 1.885,
+       "p": 0.418
+      },
+      {
+       "id": "B107.1.w11",
+       "w": "the",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.17,
+       "asr_onset_take_s": 2.305,
+       "p": 0.998
+      },
+      {
+       "id": "B107.1.w12",
+       "w": "way",
+       "onset_beat_local_s": 3.17,
+       "end_beat_local_s": 3.27,
+       "asr_onset_take_s": 2.465,
+       "p": 0.999
+      },
+      {
+       "id": "B107.1.w13",
+       "w": "to",
+       "onset_beat_local_s": 3.27,
+       "end_beat_local_s": 3.39,
+       "asr_onset_take_s": 2.565,
+       "p": 0.996
+      },
+      {
+       "id": "B107.1.w14",
+       "w": "chat",
+       "onset_beat_local_s": 3.39,
+       "end_beat_local_s": 3.55,
+       "asr_onset_take_s": 2.685,
+       "p": 0.746
+      },
+      {
+       "id": "B107.1.w15",
+       "w": "GPT",
+       "onset_beat_local_s": 3.55,
+       "end_beat_local_s": 3.83,
+       "asr_onset_take_s": 2.845,
+       "p": 0.952
+      },
+      {
+       "id": "B107.1.w16",
+       "w": "and",
+       "onset_beat_local_s": 3.83,
+       "end_beat_local_s": 4.49,
+       "asr_onset_take_s": 3.125,
+       "p": 0.762
+      },
+      {
+       "id": "B107.1.w17",
+       "w": "see",
+       "onset_beat_local_s": 4.49,
+       "end_beat_local_s": 4.75,
+       "asr_onset_take_s": 3.785,
+       "p": 0.995
+      },
+      {
+       "id": "B107.1.w18",
+       "w": "how",
+       "onset_beat_local_s": 4.75,
+       "end_beat_local_s": 4.89,
+       "asr_onset_take_s": 4.045,
+       "p": 0.999
+      },
+      {
+       "id": "B107.1.w19",
+       "w": "language",
+       "onset_beat_local_s": 4.89,
+       "end_beat_local_s": 5.11,
+       "asr_onset_take_s": 4.185,
+       "p": 0.962
+      },
+      {
+       "id": "B107.1.w20",
+       "w": "models",
+       "onset_beat_local_s": 5.11,
+       "end_beat_local_s": 5.37,
+       "asr_onset_take_s": 4.405,
+       "p": 0.991
+      },
+      {
+       "id": "B107.1.w21",
+       "w": "grew",
+       "onset_beat_local_s": 5.37,
+       "end_beat_local_s": 5.63,
+       "asr_onset_take_s": 4.665,
+       "p": 0.97
+      },
+      {
+       "id": "B107.1.w22",
+       "w": "so",
+       "onset_beat_local_s": 5.63,
+       "end_beat_local_s": 5.97,
+       "asr_onset_take_s": 4.925,
+       "p": 0.974
+      },
+      {
+       "id": "B107.1.w23",
+       "w": "far,",
+       "onset_beat_local_s": 5.97,
+       "end_beat_local_s": 6.25,
+       "asr_onset_take_s": 5.265,
+       "p": 0.991
+      },
+      {
+       "id": "B107.1.w24",
+       "w": "so",
+       "onset_beat_local_s": 6.25,
+       "end_beat_local_s": 6.59,
+       "asr_onset_take_s": 5.545,
+       "p": 0.998
+      },
+      {
+       "id": "B107.1.w25",
+       "w": "fast",
+       "onset_beat_local_s": 6.59,
+       "end_beat_local_s": 6.91,
+       "asr_onset_take_s": 5.885,
+       "p": 0.999
+      },
+      {
+       "id": "B107.1.w26",
+       "w": "in",
+       "onset_beat_local_s": 6.91,
+       "end_beat_local_s": 7.31,
+       "asr_onset_take_s": 6.205,
+       "p": 0.712
+      },
+      {
+       "id": "B107.1.w27",
+       "w": "less",
+       "onset_beat_local_s": 7.31,
+       "end_beat_local_s": 7.43,
+       "asr_onset_take_s": 6.605,
+       "p": 0.998
+      },
+      {
+       "id": "B107.1.w28",
+       "w": "than",
+       "onset_beat_local_s": 7.43,
+       "end_beat_local_s": 7.59,
+       "asr_onset_take_s": 6.725,
+       "p": 0.995
+      },
+      {
+       "id": "B107.1.w29",
+       "w": "10",
+       "onset_beat_local_s": 7.59,
+       "end_beat_local_s": 7.83,
+       "asr_onset_take_s": 6.885,
+       "p": 0.798
+      },
+      {
+       "id": "B107.1.w30",
+       "w": "years.",
+       "onset_beat_local_s": 7.83,
+       "end_beat_local_s": 8.07,
+       "asr_onset_take_s": 7.125,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

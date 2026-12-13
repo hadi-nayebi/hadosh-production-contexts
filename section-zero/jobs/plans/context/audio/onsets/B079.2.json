@@ -1,0 +1,112 @@
+{
+ "beat": "B079.2",
+ "beat_start_film_s": 594.371483,
+ "beat_end_film_s": 599.42665,
+ "locked_text": "Together, they shape a ball. Not an ordinary ball: a hypersphere.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b079.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b079.2",
+     "src": "assets/audio/voice/placeholder-ravi/B079.2_ravi.wav",
+     "clip_start_film_s": 594.621483,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.351,
+     "words": [
+      {
+       "id": "B079.2.w01",
+       "w": "Together,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.351,
+       "p": 0.724
+      },
+      {
+       "id": "B079.2.w02",
+       "w": "they",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.31,
+       "asr_onset_take_s": 0.629,
+       "p": 0.991
+      },
+      {
+       "id": "B079.2.w03",
+       "w": "shape",
+       "onset_beat_local_s": 1.31,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 0.709,
+       "p": 0.991
+      },
+      {
+       "id": "B079.2.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.63,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.029,
+       "p": 0.994
+      },
+      {
+       "id": "B079.2.w05",
+       "w": "ball,",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.11,
+       "asr_onset_take_s": 1.209,
+       "p": 0.994
+      },
+      {
+       "id": "B079.2.w06",
+       "w": "not",
+       "onset_beat_local_s": 2.71,
+       "end_beat_local_s": 2.75,
+       "asr_onset_take_s": 2.109,
+       "p": 0.992
+      },
+      {
+       "id": "B079.2.w07",
+       "w": "an",
+       "onset_beat_local_s": 2.75,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.149,
+       "p": 0.986
+      },
+      {
+       "id": "B079.2.w08",
+       "w": "ordinary",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.23,
+       "asr_onset_take_s": 2.249,
+       "p": 0.992
+      },
+      {
+       "id": "B079.2.w09",
+       "w": "ball,",
+       "onset_beat_local_s": 3.23,
+       "end_beat_local_s": 3.83,
+       "asr_onset_take_s": 2.629,
+       "p": 0.997
+      },
+      {
+       "id": "B079.2.w10",
+       "w": "a",
+       "onset_beat_local_s": 4.21,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.609,
+       "p": 0.986
+      },
+      {
+       "id": "B079.2.w11",
+       "w": "hypersphere.",
+       "onset_beat_local_s": 4.29,
+       "end_beat_local_s": 5.19,
+       "asr_onset_take_s": 3.689,
+       "p": 0.577
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "beat": "B021",
+ "beat_start_film_s": 131.85915,
+ "beat_end_film_s": 139.79315,
+ "locked_text": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-021",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b021",
+     "src": "assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav",
+     "clip_start_film_s": 132.05615,
+     "beat_local_clip_start_s": 0.197,
+     "source_start_s": 0,
+     "onset_shift_s": 0.352,
+     "words": [
+      {
+       "id": "B021.w01",
+       "w": "You",
+       "onset_beat_local_s": 0.253,
+       "end_beat_local_s": 0.693,
+       "asr_onset_take_s": -0.296,
+       "p": 0.988
+      },
+      {
+       "id": "B021.w02",
+       "w": "guessed",
+       "onset_beat_local_s": 0.693,
+       "end_beat_local_s": 0.813,
+       "asr_onset_take_s": 0.144,
+       "p": 0.996
+      },
+      {
+       "id": "B021.w03",
+       "w": "it",
+       "onset_beat_local_s": 0.813,
+       "end_beat_local_s": 0.993,
+       "asr_onset_take_s": 0.264,
+       "p": 0.994
+      },
+      {
+       "id": "B021.w04",
+       "w": "right.",
+       "onset_beat_local_s": 0.993,
+       "end_beat_local_s": 1.113,
+       "asr_onset_take_s": 0.444,
+       "p": 0.988
+      },
+      {
+       "id": "B021.w05",
+       "w": "You",
+       "onset_beat_local_s": 1.433,
+       "end_beat_local_s": 1.453,
+       "asr_onset_take_s": 0.884,
+       "p": 0.997
+      },
+      {
+       "id": "B021.w06",
+       "w": "can",
+       "onset_beat_local_s": 1.453,
+       "end_beat_local_s": 1.553,
+       "asr_onset_take_s": 0.904,
+       "p": 0.995
+      },
+      {
+       "id": "B021.w07",
+       "w": "add",
+       "onset_beat_local_s": 1.553,
+       "end_beat_local_s": 1.773,
+       "asr_onset_take_s": 1.004,
+       "p": 0.999
+      },
+      {
+       "id": "B021.w08",
+       "w": "one",
+       "onset_beat_local_s": 1.773,
+       "end_beat_local_s": 2.093,
+       "asr_onset_take_s": 1.224,
+       "p": 0.997
+      },
+      {
+       "id": "B021.w09",
+       "w": "more",
+       "onset_beat_local_s": 2.093,
+       "end_beat_local_s": 2.353,
+       "asr_onset_take_s": 1.544,
+       "p": 0.999
+      },
+      {
+       "id": "B021.w10",
+       "w": "number",
+       "onset_beat_local_s": 2.353,
+       "end_beat_local_s": 2.593,
+       "asr_onset_take_s": 1.804,
+       "p": 0.997
+      },
+      {
+       "id": "B021.w11",
+       "w": "to",
+       "onset_beat_local_s": 2.593,
+       "end_beat_local_s": 2.793,
+       "asr_onset_take_s": 2.044,
+       "p": 0.999
+      },
+      {
+       "id": "B021.w12",
+       "w": "every",
+       "onset_beat_local_s": 2.793,
+       "end_beat_local_s": 3.213,
+       "asr_onset_take_s": 2.244,
+       "p": 0.994
+      },
+      {
+       "id": "B021.w13",
+       "w": "word.",
+       "onset_beat_local_s": 3.213,
+       "end_beat_local_s": 3.533,
+       "asr_onset_take_s": 2.664,
+       "p": 0.999
+      },
+      {
+       "id": "B021.w14",
+       "w": "With",
+       "onset_beat_local_s": 3.973,
+       "end_beat_local_s": 4.093,
+       "asr_onset_take_s": 3.424,
+       "p": 0.998
+      },
+      {
+       "id": "B021.w15",
+       "w": "two",
+       "onset_beat_local_s": 4.093,
+       "end_beat_local_s": 4.313,
+       "asr_onset_take_s": 3.544,
+       "p": 0.997
+      },
+      {
+       "id": "B021.w16",
+       "w": "numbers",
+       "onset_beat_local_s": 4.313,
+       "end_beat_local_s": 4.613,
+       "asr_onset_take_s": 3.764,
+       "p": 0.999
+      },
+      {
+       "id": "B021.w17",
+       "w": "we",
+       "onset_beat_local_s": 4.613,
+       "end_beat_local_s": 5.013,
+       "asr_onset_take_s": 4.064,
+       "p": 0.26
+      },
+      {
+       "id": "B021.w18",
+       "w": "can",
+       "onset_beat_local_s": 5.013,
+       "end_beat_local_s": 5.113,
+       "asr_onset_take_s": 4.464,
+       "p": 0.994
+      },
+      {
+       "id": "B021.w19",
+       "w": "now",
+       "onset_beat_local_s": 5.113,
+       "end_beat_local_s": 5.253,
+       "asr_onset_take_s": 4.564,
+       "p": 0.964
+      },
+      {
+       "id": "B021.w20",
+       "w": "place",
+       "onset_beat_local_s": 5.253,
+       "end_beat_local_s": 5.413,
+       "asr_onset_take_s": 4.704,
+       "p": 0.998
+      },
+      {
+       "id": "B021.w21",
+       "w": "every",
+       "onset_beat_local_s": 5.413,
+       "end_beat_local_s": 5.733,
+       "asr_onset_take_s": 4.864,
+       "p": 0.996
+      },
+      {
+       "id": "B021.w22",
+       "w": "word",
+       "onset_beat_local_s": 5.733,
+       "end_beat_local_s": 6.133,
+       "asr_onset_take_s": 5.184,
+       "p": 1.0
+      },
+      {
+       "id": "B021.w23",
+       "w": "at",
+       "onset_beat_local_s": 6.133,
+       "end_beat_local_s": 6.333,
+       "asr_onset_take_s": 5.584,
+       "p": 0.988
+      },
+      {
+       "id": "B021.w24",
+       "w": "a",
+       "onset_beat_local_s": 6.333,
+       "end_beat_local_s": 6.393,
+       "asr_onset_take_s": 5.784,
+       "p": 0.997
+      },
+      {
+       "id": "B021.w25",
+       "w": "point",
+       "onset_beat_local_s": 6.393,
+       "end_beat_local_s": 6.653,
+       "asr_onset_take_s": 5.844,
+       "p": 0.999
+      },
+      {
+       "id": "B021.w26",
+       "w": "on",
+       "onset_beat_local_s": 6.653,
+       "end_beat_local_s": 6.853,
+       "asr_onset_take_s": 6.104,
+       "p": 0.997
+      },
+      {
+       "id": "B021.w27",
+       "w": "a",
+       "onset_beat_local_s": 6.853,
+       "end_beat_local_s": 6.953,
+       "asr_onset_take_s": 6.304,
+       "p": 0.998
+      },
+      {
+       "id": "B021.w28",
+       "w": "plane.",
+       "onset_beat_local_s": 6.953,
+       "end_beat_local_s": 7.213,
+       "asr_onset_take_s": 6.404,
+       "p": 0.963
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

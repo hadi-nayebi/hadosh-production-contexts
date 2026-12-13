@@ -1,0 +1,128 @@
+{
+ "beat": "B106.2",
+ "beat_start_film_s": 1168.371796,
+ "beat_end_film_s": 1172.637338,
+ "locked_text": "A direction could. Two words can point alike in more than one way.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b106.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b106.2",
+     "src": "assets/audio/voice/placeholder-ravi/B106.2_ravi.wav",
+     "clip_start_film_s": 1168.621796,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.243,
+     "words": [
+      {
+       "id": "B106.2.w01",
+       "w": "A",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.55,
+       "asr_onset_take_s": -0.243,
+       "p": 0.819
+      },
+      {
+       "id": "B106.2.w02",
+       "w": "direction",
+       "onset_beat_local_s": 0.55,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": 0.057,
+       "p": 0.994
+      },
+      {
+       "id": "B106.2.w03",
+       "w": "could.",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.317,
+       "p": 0.982
+      },
+      {
+       "id": "B106.2.w04",
+       "w": "Two",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 1.87,
+       "asr_onset_take_s": 1.317,
+       "p": 0.973
+      },
+      {
+       "id": "B106.2.w05",
+       "w": "words",
+       "onset_beat_local_s": 1.87,
+       "end_beat_local_s": 2.15,
+       "asr_onset_take_s": 1.377,
+       "p": 0.995
+      },
+      {
+       "id": "B106.2.w06",
+       "w": "can",
+       "onset_beat_local_s": 2.15,
+       "end_beat_local_s": 2.41,
+       "asr_onset_take_s": 1.657,
+       "p": 0.995
+      },
+      {
+       "id": "B106.2.w07",
+       "w": "point",
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 1.917,
+       "p": 0.991
+      },
+      {
+       "id": "B106.2.w08",
+       "w": "alike",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 3.03,
+       "asr_onset_take_s": 2.277,
+       "p": 0.821
+      },
+      {
+       "id": "B106.2.w09",
+       "w": "in",
+       "onset_beat_local_s": 3.03,
+       "end_beat_local_s": 3.37,
+       "asr_onset_take_s": 2.537,
+       "p": 0.986
+      },
+      {
+       "id": "B106.2.w10",
+       "w": "more",
+       "onset_beat_local_s": 3.37,
+       "end_beat_local_s": 3.61,
+       "asr_onset_take_s": 2.877,
+       "p": 0.997
+      },
+      {
+       "id": "B106.2.w11",
+       "w": "than",
+       "onset_beat_local_s": 3.61,
+       "end_beat_local_s": 3.77,
+       "asr_onset_take_s": 3.117,
+       "p": 0.998
+      },
+      {
+       "id": "B106.2.w12",
+       "w": "one",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 3.93,
+       "asr_onset_take_s": 3.277,
+       "p": 0.997
+      },
+      {
+       "id": "B106.2.w13",
+       "w": "way.",
+       "onset_beat_local_s": 3.93,
+       "end_beat_local_s": 4.21,
+       "asr_onset_take_s": 3.437,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

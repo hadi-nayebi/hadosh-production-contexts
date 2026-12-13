@@ -1,0 +1,176 @@
+{
+ "beat": "B100.4",
+ "beat_start_film_s": 997.224338,
+ "beat_end_film_s": 1003.238921,
+ "locked_text": "And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b100.4",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b100.4",
+     "src": "assets/audio/voice/placeholder-ravi/B100.4_ravi.wav",
+     "clip_start_film_s": 997.474338,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.338,
+     "words": [
+      {
+       "id": "B100.4.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.69,
+       "asr_onset_take_s": -0.338,
+       "p": 0.896
+      },
+      {
+       "id": "B100.4.w02",
+       "w": "they",
+       "onset_beat_local_s": 0.69,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": 0.102,
+       "p": 0.986
+      },
+      {
+       "id": "B100.4.w03",
+       "w": "don't",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.282,
+       "p": 0.992
+      },
+      {
+       "id": "B100.4.w04",
+       "w": "look",
+       "onset_beat_local_s": 1.01,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.422,
+       "p": 0.994
+      },
+      {
+       "id": "B100.4.w05",
+       "w": "back",
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.35,
+       "asr_onset_take_s": 0.582,
+       "p": 0.996
+      },
+      {
+       "id": "B100.4.w06",
+       "w": "just",
+       "onset_beat_local_s": 1.35,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 0.762,
+       "p": 0.967
+      },
+      {
+       "id": "B100.4.w07",
+       "w": "once.",
+       "onset_beat_local_s": 1.63,
+       "end_beat_local_s": 1.89,
+       "asr_onset_take_s": 1.042,
+       "p": 0.999
+      },
+      {
+       "id": "B100.4.w08",
+       "w": "Again",
+       "onset_beat_local_s": 2.37,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.782,
+       "p": 0.992
+      },
+      {
+       "id": "B100.4.w09",
+       "w": "and",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.95,
+       "asr_onset_take_s": 2.022,
+       "p": 0.943
+      },
+      {
+       "id": "B100.4.w10",
+       "w": "again,",
+       "onset_beat_local_s": 2.95,
+       "end_beat_local_s": 3.27,
+       "asr_onset_take_s": 2.362,
+       "p": 0.999
+      },
+      {
+       "id": "B100.4.w11",
+       "w": "each",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 2.982,
+       "p": 0.997
+      },
+      {
+       "id": "B100.4.w12",
+       "w": "word",
+       "onset_beat_local_s": 3.67,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.082,
+       "p": 0.996
+      },
+      {
+       "id": "B100.4.w13",
+       "w": "looks",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.19,
+       "asr_onset_take_s": 3.362,
+       "p": 0.99
+      },
+      {
+       "id": "B100.4.w14",
+       "w": "back",
+       "onset_beat_local_s": 4.19,
+       "end_beat_local_s": 4.43,
+       "asr_onset_take_s": 3.602,
+       "p": 0.999
+      },
+      {
+       "id": "B100.4.w15",
+       "w": "and",
+       "onset_beat_local_s": 4.43,
+       "end_beat_local_s": 4.93,
+       "asr_onset_take_s": 3.842,
+       "p": 0.503
+      },
+      {
+       "id": "B100.4.w16",
+       "w": "its",
+       "onset_beat_local_s": 4.93,
+       "end_beat_local_s": 5.05,
+       "asr_onset_take_s": 4.342,
+       "p": 0.91
+      },
+      {
+       "id": "B100.4.w17",
+       "w": "meaning",
+       "onset_beat_local_s": 5.05,
+       "end_beat_local_s": 5.29,
+       "asr_onset_take_s": 4.462,
+       "p": 0.999
+      },
+      {
+       "id": "B100.4.w18",
+       "w": "gets",
+       "onset_beat_local_s": 5.29,
+       "end_beat_local_s": 5.61,
+       "asr_onset_take_s": 4.702,
+       "p": 0.988
+      },
+      {
+       "id": "B100.4.w19",
+       "w": "deeper.",
+       "onset_beat_local_s": 5.61,
+       "end_beat_local_s": 6.05,
+       "asr_onset_take_s": 5.022,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

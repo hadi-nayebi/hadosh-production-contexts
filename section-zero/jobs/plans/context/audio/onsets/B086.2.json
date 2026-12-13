@@ -1,0 +1,200 @@
+{
+ "beat": "B086.2",
+ "beat_start_film_s": 702.703774,
+ "beat_end_film_s": 711.111482,
+ "locked_text": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b086.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b086.2",
+     "src": "assets/audio/voice/placeholder-ravi/B086.2_ravi.wav",
+     "clip_start_film_s": 702.953774,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.384,
+     "words": [
+      {
+       "id": "B086.2.w01",
+       "w": "No",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.73,
+       "asr_onset_take_s": -0.384,
+       "p": 0.955
+      },
+      {
+       "id": "B086.2.w02",
+       "w": "one",
+       "onset_beat_local_s": 0.73,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": 0.096,
+       "p": 0.981
+      },
+      {
+       "id": "B086.2.w03",
+       "w": "drew",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.03,
+       "asr_onset_take_s": 0.216,
+       "p": 0.995
+      },
+      {
+       "id": "B086.2.w04",
+       "w": "these",
+       "onset_beat_local_s": 1.03,
+       "end_beat_local_s": 1.29,
+       "asr_onset_take_s": 0.396,
+       "p": 0.987
+      },
+      {
+       "id": "B086.2.w05",
+       "w": "directions.",
+       "onset_beat_local_s": 1.29,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.656,
+       "p": 0.997
+      },
+      {
+       "id": "B086.2.w06",
+       "w": "A",
+       "onset_beat_local_s": 2.05,
+       "end_beat_local_s": 2.05,
+       "asr_onset_take_s": 1.416,
+       "p": 0.993
+      },
+      {
+       "id": "B086.2.w07",
+       "w": "model",
+       "onset_beat_local_s": 2.05,
+       "end_beat_local_s": 2.43,
+       "asr_onset_take_s": 1.416,
+       "p": 0.995
+      },
+      {
+       "id": "B086.2.w08",
+       "w": "learns",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.71,
+       "asr_onset_take_s": 1.796,
+       "p": 0.991
+      },
+      {
+       "id": "B086.2.w09",
+       "w": "them",
+       "onset_beat_local_s": 2.71,
+       "end_beat_local_s": 2.93,
+       "asr_onset_take_s": 2.076,
+       "p": 0.978
+      },
+      {
+       "id": "B086.2.w10",
+       "w": "from",
+       "onset_beat_local_s": 2.93,
+       "end_beat_local_s": 3.09,
+       "asr_onset_take_s": 2.296,
+       "p": 0.998
+      },
+      {
+       "id": "B086.2.w11",
+       "w": "translations,",
+       "onset_beat_local_s": 3.09,
+       "end_beat_local_s": 3.45,
+       "asr_onset_take_s": 2.456,
+       "p": 0.989
+      },
+      {
+       "id": "B086.2.w12",
+       "w": "books,",
+       "onset_beat_local_s": 3.91,
+       "end_beat_local_s": 4.13,
+       "asr_onset_take_s": 3.276,
+       "p": 0.993
+      },
+      {
+       "id": "B086.2.w13",
+       "w": "laws,",
+       "onset_beat_local_s": 4.43,
+       "end_beat_local_s": 4.55,
+       "asr_onset_take_s": 3.796,
+       "p": 0.994
+      },
+      {
+       "id": "B086.2.w14",
+       "w": "websites,",
+       "onset_beat_local_s": 4.93,
+       "end_beat_local_s": 5.23,
+       "asr_onset_take_s": 4.296,
+       "p": 0.965
+      },
+      {
+       "id": "B086.2.w15",
+       "w": "subtitles,",
+       "onset_beat_local_s": 5.93,
+       "end_beat_local_s": 5.93,
+       "asr_onset_take_s": 5.296,
+       "p": 0.983
+      },
+      {
+       "id": "B086.2.w16",
+       "w": "millions",
+       "onset_beat_local_s": 6.27,
+       "end_beat_local_s": 6.55,
+       "asr_onset_take_s": 5.636,
+       "p": 0.986
+      },
+      {
+       "id": "B086.2.w17",
+       "w": "of",
+       "onset_beat_local_s": 6.55,
+       "end_beat_local_s": 6.87,
+       "asr_onset_take_s": 5.916,
+       "p": 0.999
+      },
+      {
+       "id": "B086.2.w18",
+       "w": "sentences",
+       "onset_beat_local_s": 6.87,
+       "end_beat_local_s": 7.13,
+       "asr_onset_take_s": 6.236,
+       "p": 0.998
+      },
+      {
+       "id": "B086.2.w19",
+       "w": "said",
+       "onset_beat_local_s": 7.13,
+       "end_beat_local_s": 7.59,
+       "asr_onset_take_s": 6.496,
+       "p": 0.39
+      },
+      {
+       "id": "B086.2.w20",
+       "w": "in",
+       "onset_beat_local_s": 7.59,
+       "end_beat_local_s": 7.73,
+       "asr_onset_take_s": 6.956,
+       "p": 0.998
+      },
+      {
+       "id": "B086.2.w21",
+       "w": "multiple",
+       "onset_beat_local_s": 7.73,
+       "end_beat_local_s": 7.99,
+       "asr_onset_take_s": 7.096,
+       "p": 0.999
+      },
+      {
+       "id": "B086.2.w22",
+       "w": "languages.",
+       "onset_beat_local_s": 7.99,
+       "end_beat_local_s": 8.53,
+       "asr_onset_take_s": 7.356,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

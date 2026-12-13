@@ -1,0 +1,216 @@
+{
+ "beat": "B052",
+ "beat_start_film_s": 361.430253,
+ "beat_end_film_s": 369.769753,
+ "locked_text": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b052",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b052",
+     "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+     "clip_start_film_s": 361.680253,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.128,
+     "words": [
+      {
+       "id": "B052.w01",
+       "w": "What",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.51,
+       "asr_onset_take_s": -0.128,
+       "p": 0.972
+      },
+      {
+       "id": "B052.w02",
+       "w": "they",
+       "onset_beat_local_s": 0.51,
+       "end_beat_local_s": 0.65,
+       "asr_onset_take_s": 0.132,
+       "p": 0.998
+      },
+      {
+       "id": "B052.w03",
+       "w": "share",
+       "onset_beat_local_s": 0.65,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.272,
+       "p": 0.755
+      },
+      {
+       "id": "B052.w04",
+       "w": "needs",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.23,
+       "asr_onset_take_s": 0.512,
+       "p": 0.995
+      },
+      {
+       "id": "B052.w05",
+       "w": "one",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.73,
+       "asr_onset_take_s": 0.852,
+       "p": 0.992
+      },
+      {
+       "id": "B052.w06",
+       "w": "more",
+       "onset_beat_local_s": 1.73,
+       "end_beat_local_s": 1.97,
+       "asr_onset_take_s": 1.352,
+       "p": 0.999
+      },
+      {
+       "id": "B052.w07",
+       "w": "direction,",
+       "onset_beat_local_s": 1.97,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.592,
+       "p": 0.999
+      },
+      {
+       "id": "B052.w08",
+       "w": "perpendicular",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.97,
+       "asr_onset_take_s": 2.252,
+       "p": 0.994
+      },
+      {
+       "id": "B052.w09",
+       "w": "to",
+       "onset_beat_local_s": 2.97,
+       "end_beat_local_s": 3.61,
+       "asr_onset_take_s": 2.592,
+       "p": 0.995
+      },
+      {
+       "id": "B052.w10",
+       "w": "all",
+       "onset_beat_local_s": 3.61,
+       "end_beat_local_s": 3.81,
+       "asr_onset_take_s": 3.232,
+       "p": 0.998
+      },
+      {
+       "id": "B052.w11",
+       "w": "three.",
+       "onset_beat_local_s": 3.81,
+       "end_beat_local_s": 4.09,
+       "asr_onset_take_s": 3.432,
+       "p": 0.977
+      },
+      {
+       "id": "B052.w12",
+       "w": "In",
+       "onset_beat_local_s": 4.75,
+       "end_beat_local_s": 4.83,
+       "asr_onset_take_s": 4.372,
+       "p": 0.994
+      },
+      {
+       "id": "B052.w13",
+       "w": "the",
+       "onset_beat_local_s": 4.83,
+       "end_beat_local_s": 4.91,
+       "asr_onset_take_s": 4.452,
+       "p": 0.996
+      },
+      {
+       "id": "B052.w14",
+       "w": "workshop",
+       "onset_beat_local_s": 4.91,
+       "end_beat_local_s": 5.13,
+       "asr_onset_take_s": 4.532,
+       "p": 0.992
+      },
+      {
+       "id": "B052.w15",
+       "w": "there",
+       "onset_beat_local_s": 5.13,
+       "end_beat_local_s": 5.51,
+       "asr_onset_take_s": 4.752,
+       "p": 0.524
+      },
+      {
+       "id": "B052.w16",
+       "w": "was",
+       "onset_beat_local_s": 5.51,
+       "end_beat_local_s": 5.63,
+       "asr_onset_take_s": 5.132,
+       "p": 0.996
+      },
+      {
+       "id": "B052.w17",
+       "w": "no",
+       "onset_beat_local_s": 5.63,
+       "end_beat_local_s": 5.91,
+       "asr_onset_take_s": 5.252,
+       "p": 0.996
+      },
+      {
+       "id": "B052.w18",
+       "w": "room",
+       "onset_beat_local_s": 5.91,
+       "end_beat_local_s": 6.15,
+       "asr_onset_take_s": 5.532,
+       "p": 1.0
+      },
+      {
+       "id": "B052.w19",
+       "w": "for",
+       "onset_beat_local_s": 6.15,
+       "end_beat_local_s": 6.39,
+       "asr_onset_take_s": 5.772,
+       "p": 0.998
+      },
+      {
+       "id": "B052.w20",
+       "w": "it.",
+       "onset_beat_local_s": 6.39,
+       "end_beat_local_s": 6.53,
+       "asr_onset_take_s": 6.012,
+       "p": 0.998
+      },
+      {
+       "id": "B052.w21",
+       "w": "And",
+       "onset_beat_local_s": 6.93,
+       "end_beat_local_s": 6.97,
+       "asr_onset_take_s": 6.552,
+       "p": 0.673
+      },
+      {
+       "id": "B052.w22",
+       "w": "here",
+       "onset_beat_local_s": 6.97,
+       "end_beat_local_s": 7.23,
+       "asr_onset_take_s": 6.592,
+       "p": 0.994
+      },
+      {
+       "id": "B052.w23",
+       "w": "there",
+       "onset_beat_local_s": 7.23,
+       "end_beat_local_s": 7.85,
+       "asr_onset_take_s": 6.852,
+       "p": 0.652
+      },
+      {
+       "id": "B052.w24",
+       "w": "is.",
+       "onset_beat_local_s": 7.85,
+       "end_beat_local_s": 8.07,
+       "asr_onset_take_s": 7.472,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

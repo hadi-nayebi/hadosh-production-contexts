@@ -1,0 +1,354 @@
+{
+ "beat": "B034",
+ "beat_start_film_s": 238.51615,
+ "beat_end_film_s": 245.81615,
+ "locked_text": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-034",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b034",
+     "src": "assets/audio/voice/placeholder-ravi/B034_ravi.wav",
+     "clip_start_film_s": 238.654492,
+     "beat_local_clip_start_s": 0.138,
+     "source_start_s": 0,
+     "onset_shift_s": 0.128,
+     "words": [
+      {
+       "id": "B034.w01",
+       "w": "Look",
+       "onset_beat_local_s": 0.455,
+       "end_beat_local_s": 0.715,
+       "asr_onset_take_s": 0.189,
+       "p": 0.967
+      },
+      {
+       "id": "B034.w02",
+       "w": "at",
+       "onset_beat_local_s": 0.715,
+       "end_beat_local_s": 0.835,
+       "asr_onset_take_s": 0.449,
+       "p": 0.996
+      },
+      {
+       "id": "B034.w03",
+       "w": "houseboat",
+       "onset_beat_local_s": 0.835,
+       "end_beat_local_s": 1.395,
+       "asr_onset_take_s": 0.569,
+       "p": 0.732
+      },
+      {
+       "id": "B034.w04",
+       "w": "and",
+       "onset_beat_local_s": 1.395,
+       "end_beat_local_s": 1.635,
+       "asr_onset_take_s": 1.129,
+       "p": 0.991
+      },
+      {
+       "id": "B034.w05",
+       "w": "speedboat.",
+       "onset_beat_local_s": 1.635,
+       "end_beat_local_s": 2.155,
+       "asr_onset_take_s": 1.369,
+       "p": 0.959
+      },
+      {
+       "id": "B034.w06",
+       "w": "Their",
+       "onset_beat_local_s": 2.555,
+       "end_beat_local_s": 2.615,
+       "asr_onset_take_s": 2.289,
+       "p": 0.828
+      },
+      {
+       "id": "B034.w07",
+       "w": "arrows",
+       "onset_beat_local_s": 2.615,
+       "end_beat_local_s": 2.975,
+       "asr_onset_take_s": 2.349,
+       "p": 0.981
+      },
+      {
+       "id": "B034.w08",
+       "w": "point",
+       "onset_beat_local_s": 2.975,
+       "end_beat_local_s": 3.255,
+       "asr_onset_take_s": 2.709,
+       "p": 0.989
+      },
+      {
+       "id": "B034.w09",
+       "w": "almost",
+       "onset_beat_local_s": 3.255,
+       "end_beat_local_s": 3.715,
+       "asr_onset_take_s": 2.989,
+       "p": 0.997
+      },
+      {
+       "id": "B034.w10",
+       "w": "the",
+       "onset_beat_local_s": 3.715,
+       "end_beat_local_s": 3.995,
+       "asr_onset_take_s": 3.449,
+       "p": 0.997
+      },
+      {
+       "id": "B034.w11",
+       "w": "same",
+       "onset_beat_local_s": 3.995,
+       "end_beat_local_s": 4.195,
+       "asr_onset_take_s": 3.729,
+       "p": 0.999
+      },
+      {
+       "id": "B034.w12",
+       "w": "way.",
+       "onset_beat_local_s": 4.195,
+       "end_beat_local_s": 4.415,
+       "asr_onset_take_s": 3.929,
+       "p": 0.999
+      },
+      {
+       "id": "B034.w13",
+       "w": "Which",
+       "onset_beat_local_s": 4.955,
+       "end_beat_local_s": 5.155,
+       "asr_onset_take_s": 4.689,
+       "p": 0.989
+      },
+      {
+       "id": "B034.w14",
+       "w": "one",
+       "onset_beat_local_s": 5.155,
+       "end_beat_local_s": 5.335,
+       "asr_onset_take_s": 4.889,
+       "p": 0.985
+      },
+      {
+       "id": "B034.w15",
+       "w": "would",
+       "onset_beat_local_s": 5.335,
+       "end_beat_local_s": 5.495,
+       "asr_onset_take_s": 5.069,
+       "p": 0.996
+      },
+      {
+       "id": "B034.w16",
+       "w": "you",
+       "onset_beat_local_s": 5.495,
+       "end_beat_local_s": 5.575,
+       "asr_onset_take_s": 5.229,
+       "p": 0.994
+      },
+      {
+       "id": "B034.w17",
+       "w": "expect",
+       "onset_beat_local_s": 5.575,
+       "end_beat_local_s": 5.855,
+       "asr_onset_take_s": 5.309,
+       "p": 0.998
+      },
+      {
+       "id": "B034.w18",
+       "w": "to",
+       "onset_beat_local_s": 5.855,
+       "end_beat_local_s": 6.055,
+       "asr_onset_take_s": 5.589,
+       "p": 0.995
+      },
+      {
+       "id": "B034.w19",
+       "w": "move",
+       "onset_beat_local_s": 6.055,
+       "end_beat_local_s": 6.295,
+       "asr_onset_take_s": 5.789,
+       "p": 0.999
+      },
+      {
+       "id": "B034.w20",
+       "w": "faster?",
+       "onset_beat_local_s": 6.295,
+       "end_beat_local_s": 6.755,
+       "asr_onset_take_s": 6.029,
+       "p": 0.994
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b034",
+     "src": "assets/voice/lines/B034_houseboat-and-speedboat.wav",
+     "clip_start_film_s": 238.654492,
+     "beat_local_clip_start_s": 0.138,
+     "source_start_s": 0,
+     "onset_shift_s": 0.138,
+     "words": [
+      {
+       "id": "B034.w01",
+       "w": "Look",
+       "onset_beat_local_s": 0.438,
+       "end_beat_local_s": 0.698,
+       "asr_onset_take_s": 0.161,
+       "p": 0.989
+      },
+      {
+       "id": "B034.w02",
+       "w": "at",
+       "onset_beat_local_s": 0.698,
+       "end_beat_local_s": 0.858,
+       "asr_onset_take_s": 0.421,
+       "p": 0.998
+      },
+      {
+       "id": "B034.w03",
+       "w": "houseboat",
+       "onset_beat_local_s": 0.858,
+       "end_beat_local_s": 1.378,
+       "asr_onset_take_s": 0.581,
+       "p": 0.839
+      },
+      {
+       "id": "B034.w04",
+       "w": "and",
+       "onset_beat_local_s": 1.378,
+       "end_beat_local_s": 1.698,
+       "asr_onset_take_s": 1.101,
+       "p": 0.99
+      },
+      {
+       "id": "B034.w05",
+       "w": "speedboat.",
+       "onset_beat_local_s": 1.698,
+       "end_beat_local_s": 2.198,
+       "asr_onset_take_s": 1.421,
+       "p": 0.973
+      },
+      {
+       "id": "B034.w06",
+       "w": "Their",
+       "onset_beat_local_s": 2.558,
+       "end_beat_local_s": 2.598,
+       "asr_onset_take_s": 2.281,
+       "p": 0.618
+      },
+      {
+       "id": "B034.w07",
+       "w": "arrows",
+       "onset_beat_local_s": 2.598,
+       "end_beat_local_s": 2.898,
+       "asr_onset_take_s": 2.321,
+       "p": 0.985
+      },
+      {
+       "id": "B034.w08",
+       "w": "point",
+       "onset_beat_local_s": 2.898,
+       "end_beat_local_s": 3.238,
+       "asr_onset_take_s": 2.621,
+       "p": 0.99
+      },
+      {
+       "id": "B034.w09",
+       "w": "almost",
+       "onset_beat_local_s": 3.238,
+       "end_beat_local_s": 3.618,
+       "asr_onset_take_s": 2.961,
+       "p": 0.992
+      },
+      {
+       "id": "B034.w10",
+       "w": "the",
+       "onset_beat_local_s": 3.618,
+       "end_beat_local_s": 3.818,
+       "asr_onset_take_s": 3.341,
+       "p": 0.997
+      },
+      {
+       "id": "B034.w11",
+       "w": "same",
+       "onset_beat_local_s": 3.818,
+       "end_beat_local_s": 4.038,
+       "asr_onset_take_s": 3.541,
+       "p": 0.999
+      },
+      {
+       "id": "B034.w12",
+       "w": "way.",
+       "onset_beat_local_s": 4.038,
+       "end_beat_local_s": 4.278,
+       "asr_onset_take_s": 3.761,
+       "p": 0.999
+      },
+      {
+       "id": "B034.w13",
+       "w": "Which",
+       "onset_beat_local_s": 5.078,
+       "end_beat_local_s": 5.218,
+       "asr_onset_take_s": 4.801,
+       "p": 0.989
+      },
+      {
+       "id": "B034.w14",
+       "w": "one",
+       "onset_beat_local_s": 5.218,
+       "end_beat_local_s": 5.438,
+       "asr_onset_take_s": 4.941,
+       "p": 0.989
+      },
+      {
+       "id": "B034.w15",
+       "w": "would",
+       "onset_beat_local_s": 5.438,
+       "end_beat_local_s": 5.598,
+       "asr_onset_take_s": 5.161,
+       "p": 0.991
+      },
+      {
+       "id": "B034.w16",
+       "w": "you",
+       "onset_beat_local_s": 5.598,
+       "end_beat_local_s": 5.678,
+       "asr_onset_take_s": 5.321,
+       "p": 0.992
+      },
+      {
+       "id": "B034.w17",
+       "w": "expect",
+       "onset_beat_local_s": 5.678,
+       "end_beat_local_s": 5.918,
+       "asr_onset_take_s": 5.401,
+       "p": 0.996
+      },
+      {
+       "id": "B034.w18",
+       "w": "to",
+       "onset_beat_local_s": 5.918,
+       "end_beat_local_s": 6.118,
+       "asr_onset_take_s": 5.641,
+       "p": 0.995
+      },
+      {
+       "id": "B034.w19",
+       "w": "move",
+       "onset_beat_local_s": 6.118,
+       "end_beat_local_s": 6.258,
+       "asr_onset_take_s": 5.841,
+       "p": 0.996
+      },
+      {
+       "id": "B034.w20",
+       "w": "faster?",
+       "onset_beat_local_s": 6.258,
+       "end_beat_local_s": 6.518,
+       "asr_onset_take_s": 5.981,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

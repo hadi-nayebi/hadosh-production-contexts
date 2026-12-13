@@ -1,0 +1,290 @@
+{
+ "beat": "B010",
+ "beat_start_film_s": 46.112,
+ "beat_end_film_s": 50.812,
+ "locked_text": "Give the computer a four and this list, and it can look up the word yacht.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-10",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b010",
+     "src": "assets/audio/voice/placeholder-ravi/B010_ravi.wav",
+     "clip_start_film_s": 46.0567,
+     "beat_local_clip_start_s": -0.055,
+     "source_start_s": 0,
+     "onset_shift_s": 0.366,
+     "words": [
+      {
+       "id": "B010.w01",
+       "w": "Give",
+       "onset_beat_local_s": 0.196,
+       "end_beat_local_s": 0.716,
+       "asr_onset_take_s": -0.115,
+       "p": 0.982
+      },
+      {
+       "id": "B010.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.716,
+       "end_beat_local_s": 0.856,
+       "asr_onset_take_s": 0.405,
+       "p": 0.997
+      },
+      {
+       "id": "B010.w03",
+       "w": "computer",
+       "onset_beat_local_s": 0.856,
+       "end_beat_local_s": 1.116,
+       "asr_onset_take_s": 0.545,
+       "p": 0.997
+      },
+      {
+       "id": "B010.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.116,
+       "end_beat_local_s": 1.376,
+       "asr_onset_take_s": 0.805,
+       "p": 0.995
+      },
+      {
+       "id": "B010.w05",
+       "w": "four",
+       "onset_beat_local_s": 1.376,
+       "end_beat_local_s": 1.716,
+       "asr_onset_take_s": 1.065,
+       "p": 0.4
+      },
+      {
+       "id": "B010.w06",
+       "w": "and",
+       "onset_beat_local_s": 1.716,
+       "end_beat_local_s": 2.136,
+       "asr_onset_take_s": 1.405,
+       "p": 0.653
+      },
+      {
+       "id": "B010.w07",
+       "w": "this",
+       "onset_beat_local_s": 2.136,
+       "end_beat_local_s": 2.516,
+       "asr_onset_take_s": 1.825,
+       "p": 0.995
+      },
+      {
+       "id": "B010.w08",
+       "w": "list",
+       "onset_beat_local_s": 2.516,
+       "end_beat_local_s": 2.796,
+       "asr_onset_take_s": 2.205,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w09",
+       "w": "and",
+       "onset_beat_local_s": 2.796,
+       "end_beat_local_s": 3.376,
+       "asr_onset_take_s": 2.485,
+       "p": 0.503
+      },
+      {
+       "id": "B010.w10",
+       "w": "it",
+       "onset_beat_local_s": 3.376,
+       "end_beat_local_s": 3.596,
+       "asr_onset_take_s": 3.065,
+       "p": 0.996
+      },
+      {
+       "id": "B010.w11",
+       "w": "can",
+       "onset_beat_local_s": 3.596,
+       "end_beat_local_s": 3.696,
+       "asr_onset_take_s": 3.285,
+       "p": 0.996
+      },
+      {
+       "id": "B010.w12",
+       "w": "look",
+       "onset_beat_local_s": 3.696,
+       "end_beat_local_s": 3.896,
+       "asr_onset_take_s": 3.385,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w13",
+       "w": "up",
+       "onset_beat_local_s": 3.896,
+       "end_beat_local_s": 4.016,
+       "asr_onset_take_s": 3.585,
+       "p": 0.997
+      },
+      {
+       "id": "B010.w14",
+       "w": "the",
+       "onset_beat_local_s": 4.016,
+       "end_beat_local_s": 4.156,
+       "asr_onset_take_s": 3.705,
+       "p": 0.999
+      },
+      {
+       "id": "B010.w15",
+       "w": "word",
+       "onset_beat_local_s": 4.156,
+       "end_beat_local_s": 4.336,
+       "asr_onset_take_s": 3.845,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w16",
+       "w": "yacht.",
+       "onset_beat_local_s": 4.336,
+       "end_beat_local_s": 4.636,
+       "asr_onset_take_s": 4.025,
+       "p": 0.239
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "voice-10-revised",
+     "src": "assets/opening/review-source/voice-10-revised.wav",
+     "clip_start_film_s": 46.0567,
+     "beat_local_clip_start_s": -0.055,
+     "source_start_s": 0,
+     "onset_shift_s": 0.385,
+     "words": [
+      {
+       "id": "B010.w01",
+       "w": "Give",
+       "onset_beat_local_s": 0.174,
+       "end_beat_local_s": 0.654,
+       "asr_onset_take_s": -0.155,
+       "p": 0.975
+      },
+      {
+       "id": "B010.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.654,
+       "end_beat_local_s": 0.814,
+       "asr_onset_take_s": 0.325,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w03",
+       "w": "computer",
+       "onset_beat_local_s": 0.814,
+       "end_beat_local_s": 1.134,
+       "asr_onset_take_s": 0.485,
+       "p": 0.987
+      },
+      {
+       "id": "B010.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.134,
+       "end_beat_local_s": 1.374,
+       "asr_onset_take_s": 0.805,
+       "p": 0.977
+      },
+      {
+       "id": "B010.w05",
+       "w": "four",
+       "onset_beat_local_s": 1.374,
+       "end_beat_local_s": 1.674,
+       "asr_onset_take_s": 1.045,
+       "p": 0.531
+      },
+      {
+       "id": "B010.w06",
+       "w": "in",
+       "onset_beat_local_s": 1.674,
+       "end_beat_local_s": 2.134,
+       "asr_onset_take_s": 1.345,
+       "p": 0.801
+      },
+      {
+       "id": "B010.w07",
+       "w": "this",
+       "onset_beat_local_s": 2.134,
+       "end_beat_local_s": 2.294,
+       "asr_onset_take_s": 1.805,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w08",
+       "w": "list",
+       "onset_beat_local_s": 2.294,
+       "end_beat_local_s": 2.594,
+       "asr_onset_take_s": 1.965,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w09",
+       "w": "and",
+       "onset_beat_local_s": 2.594,
+       "end_beat_local_s": 3.254,
+       "asr_onset_take_s": 2.265,
+       "p": 0.509
+      },
+      {
+       "id": "B010.w10",
+       "w": "it",
+       "onset_beat_local_s": 3.254,
+       "end_beat_local_s": 3.354,
+       "asr_onset_take_s": 2.925,
+       "p": 0.995
+      },
+      {
+       "id": "B010.w11",
+       "w": "can",
+       "onset_beat_local_s": 3.354,
+       "end_beat_local_s": 3.474,
+       "asr_onset_take_s": 3.025,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w12",
+       "w": "look",
+       "onset_beat_local_s": 3.474,
+       "end_beat_local_s": 3.634,
+       "asr_onset_take_s": 3.145,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w13",
+       "w": "up",
+       "onset_beat_local_s": 3.634,
+       "end_beat_local_s": 3.774,
+       "asr_onset_take_s": 3.305,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w14",
+       "w": "the",
+       "onset_beat_local_s": 3.774,
+       "end_beat_local_s": 3.934,
+       "asr_onset_take_s": 3.445,
+       "p": 0.999
+      },
+      {
+       "id": "B010.w15",
+       "w": "word",
+       "onset_beat_local_s": 3.934,
+       "end_beat_local_s": 4.154,
+       "asr_onset_take_s": 3.605,
+       "p": 0.998
+      },
+      {
+       "id": "B010.w16",
+       "w": "yacht.",
+       "onset_beat_local_s": 4.154,
+       "end_beat_local_s": 4.634,
+       "asr_onset_take_s": 3.825,
+       "p": 0.361
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

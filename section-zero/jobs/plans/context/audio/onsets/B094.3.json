@@ -1,0 +1,160 @@
+{
+ "beat": "B094.3",
+ "beat_start_film_s": 815.529565,
+ "beat_end_film_s": 820.711732,
+ "locked_text": "All of these ness steps point the same way. That's the direction boat borrowed to make boatness.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b094.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b094.3",
+     "src": "assets/audio/voice/placeholder-ravi/B094.3_ravi.wav",
+     "clip_start_film_s": 815.779565,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.478,
+     "words": [
+      {
+       "id": "B094.3.w01",
+       "w": "All",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.478,
+       "p": 0.968
+      },
+      {
+       "id": "B094.3.w02",
+       "w": "of",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.082,
+       "p": 0.971
+      },
+      {
+       "id": "B094.3.w03",
+       "w": "these",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.03,
+       "asr_onset_take_s": 0.182,
+       "p": 0.993
+      },
+      {
+       "id": "B094.3.w04",
+       "w": "NES",
+       "onset_beat_local_s": 1.03,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.302,
+       "p": 0.161
+      },
+      {
+       "id": "B094.3.w05",
+       "w": "steps",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.89,
+       "asr_onset_take_s": 0.642,
+       "p": 0.977
+      },
+      {
+       "id": "B094.3.w06",
+       "w": "point",
+       "onset_beat_local_s": 1.89,
+       "end_beat_local_s": 2.11,
+       "asr_onset_take_s": 1.162,
+       "p": 0.986
+      },
+      {
+       "id": "B094.3.w07",
+       "w": "the",
+       "onset_beat_local_s": 2.11,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.382,
+       "p": 0.99
+      },
+      {
+       "id": "B094.3.w08",
+       "w": "same",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.47,
+       "asr_onset_take_s": 1.562,
+       "p": 0.998
+      },
+      {
+       "id": "B094.3.w09",
+       "w": "way.",
+       "onset_beat_local_s": 2.47,
+       "end_beat_local_s": 2.65,
+       "asr_onset_take_s": 1.742,
+       "p": 0.998
+      },
+      {
+       "id": "B094.3.w10",
+       "w": "That's",
+       "onset_beat_local_s": 3.07,
+       "end_beat_local_s": 3.31,
+       "asr_onset_take_s": 2.342,
+       "p": 0.981
+      },
+      {
+       "id": "B094.3.w11",
+       "w": "the",
+       "onset_beat_local_s": 3.31,
+       "end_beat_local_s": 3.41,
+       "asr_onset_take_s": 2.582,
+       "p": 0.996
+      },
+      {
+       "id": "B094.3.w12",
+       "w": "direction",
+       "onset_beat_local_s": 3.41,
+       "end_beat_local_s": 3.65,
+       "asr_onset_take_s": 2.682,
+       "p": 0.992
+      },
+      {
+       "id": "B094.3.w13",
+       "w": "boat",
+       "onset_beat_local_s": 3.65,
+       "end_beat_local_s": 4.05,
+       "asr_onset_take_s": 2.922,
+       "p": 0.712
+      },
+      {
+       "id": "B094.3.w14",
+       "w": "borrowed",
+       "onset_beat_local_s": 4.05,
+       "end_beat_local_s": 4.37,
+       "asr_onset_take_s": 3.322,
+       "p": 0.883
+      },
+      {
+       "id": "B094.3.w15",
+       "w": "to",
+       "onset_beat_local_s": 4.37,
+       "end_beat_local_s": 4.65,
+       "asr_onset_take_s": 3.642,
+       "p": 0.97
+      },
+      {
+       "id": "B094.3.w16",
+       "w": "make",
+       "onset_beat_local_s": 4.65,
+       "end_beat_local_s": 4.79,
+       "asr_onset_take_s": 3.922,
+       "p": 0.997
+      },
+      {
+       "id": "B094.3.w17",
+       "w": "boatness.",
+       "onset_beat_local_s": 4.79,
+       "end_beat_local_s": 5.29,
+       "asr_onset_take_s": 4.062,
+       "p": 0.84
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

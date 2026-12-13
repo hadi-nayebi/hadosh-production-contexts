@@ -1,0 +1,232 @@
+{
+ "beat": "B038",
+ "beat_start_film_s": 278.08615,
+ "beat_end_film_s": 287.09815,
+ "locked_text": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b038",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b038",
+     "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
+     "clip_start_film_s": 278.336325,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.436,
+     "words": [
+      {
+       "id": "B038.w01",
+       "w": "Watch",
+       "onset_beat_local_s": 0.325,
+       "end_beat_local_s": 0.905,
+       "asr_onset_take_s": -0.361,
+       "p": 0.917
+      },
+      {
+       "id": "B038.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.905,
+       "end_beat_local_s": 1.105,
+       "asr_onset_take_s": 0.219,
+       "p": 0.985
+      },
+      {
+       "id": "B038.w03",
+       "w": "speedboat",
+       "onset_beat_local_s": 1.105,
+       "end_beat_local_s": 1.645,
+       "asr_onset_take_s": 0.419,
+       "p": 0.985
+      },
+      {
+       "id": "B038.w04",
+       "w": "rise.",
+       "onset_beat_local_s": 1.645,
+       "end_beat_local_s": 1.865,
+       "asr_onset_take_s": 0.959,
+       "p": 0.998
+      },
+      {
+       "id": "B038.w05",
+       "w": "Its",
+       "onset_beat_local_s": 2.325,
+       "end_beat_local_s": 2.365,
+       "asr_onset_take_s": 1.639,
+       "p": 0.925
+      },
+      {
+       "id": "B038.w06",
+       "w": "mark",
+       "onset_beat_local_s": 2.365,
+       "end_beat_local_s": 2.585,
+       "asr_onset_take_s": 1.679,
+       "p": 0.902
+      },
+      {
+       "id": "B038.w07",
+       "w": "stays",
+       "onset_beat_local_s": 2.585,
+       "end_beat_local_s": 2.965,
+       "asr_onset_take_s": 1.899,
+       "p": 0.997
+      },
+      {
+       "id": "B038.w08",
+       "w": "put.",
+       "onset_beat_local_s": 2.965,
+       "end_beat_local_s": 3.285,
+       "asr_onset_take_s": 2.279,
+       "p": 0.996
+      },
+      {
+       "id": "B038.w09",
+       "w": "but",
+       "onset_beat_local_s": 3.285,
+       "end_beat_local_s": 3.405,
+       "asr_onset_take_s": 2.599,
+       "p": 0.127
+      },
+      {
+       "id": "B038.w10",
+       "w": "speed",
+       "onset_beat_local_s": 3.405,
+       "end_beat_local_s": 4.125,
+       "asr_onset_take_s": 2.719,
+       "p": 0.909
+      },
+      {
+       "id": "B038.w11",
+       "w": "can",
+       "onset_beat_local_s": 4.125,
+       "end_beat_local_s": 4.405,
+       "asr_onset_take_s": 3.439,
+       "p": 0.994
+      },
+      {
+       "id": "B038.w12",
+       "w": "change",
+       "onset_beat_local_s": 4.405,
+       "end_beat_local_s": 4.745,
+       "asr_onset_take_s": 3.719,
+       "p": 0.998
+      },
+      {
+       "id": "B038.w13",
+       "w": "on",
+       "onset_beat_local_s": 4.745,
+       "end_beat_local_s": 4.985,
+       "asr_onset_take_s": 4.059,
+       "p": 0.989
+      },
+      {
+       "id": "B038.w14",
+       "w": "its",
+       "onset_beat_local_s": 4.985,
+       "end_beat_local_s": 5.125,
+       "asr_onset_take_s": 4.299,
+       "p": 0.914
+      },
+      {
+       "id": "B038.w15",
+       "w": "own",
+       "onset_beat_local_s": 5.125,
+       "end_beat_local_s": 5.345,
+       "asr_onset_take_s": 4.439,
+       "p": 0.999
+      },
+      {
+       "id": "B038.w16",
+       "w": "because",
+       "onset_beat_local_s": 5.345,
+       "end_beat_local_s": 5.725,
+       "asr_onset_take_s": 4.659,
+       "p": 0.841
+      },
+      {
+       "id": "B038.w17",
+       "w": "its",
+       "onset_beat_local_s": 5.725,
+       "end_beat_local_s": 6.065,
+       "asr_onset_take_s": 5.039,
+       "p": 0.901
+      },
+      {
+       "id": "B038.w18",
+       "w": "axis",
+       "onset_beat_local_s": 6.065,
+       "end_beat_local_s": 6.485,
+       "asr_onset_take_s": 5.379,
+       "p": 0.962
+      },
+      {
+       "id": "B038.w19",
+       "w": "is",
+       "onset_beat_local_s": 6.485,
+       "end_beat_local_s": 6.685,
+       "asr_onset_take_s": 5.799,
+       "p": 0.996
+      },
+      {
+       "id": "B038.w20",
+       "w": "perpendicular",
+       "onset_beat_local_s": 6.685,
+       "end_beat_local_s": 7.245,
+       "asr_onset_take_s": 5.999,
+       "p": 0.993
+      },
+      {
+       "id": "B038.w21",
+       "w": "to",
+       "onset_beat_local_s": 7.245,
+       "end_beat_local_s": 7.685,
+       "asr_onset_take_s": 6.559,
+       "p": 0.998
+      },
+      {
+       "id": "B038.w22",
+       "w": "both",
+       "onset_beat_local_s": 7.685,
+       "end_beat_local_s": 7.985,
+       "asr_onset_take_s": 6.999,
+       "p": 0.997
+      },
+      {
+       "id": "B038.w23",
+       "w": "directions",
+       "onset_beat_local_s": 7.985,
+       "end_beat_local_s": 8.425,
+       "asr_onset_take_s": 7.299,
+       "p": 0.997
+      },
+      {
+       "id": "B038.w24",
+       "w": "on",
+       "onset_beat_local_s": 8.425,
+       "end_beat_local_s": 8.725,
+       "asr_onset_take_s": 7.739,
+       "p": 0.992
+      },
+      {
+       "id": "B038.w25",
+       "w": "the",
+       "onset_beat_local_s": 8.725,
+       "end_beat_local_s": 8.825,
+       "asr_onset_take_s": 8.039,
+       "p": 0.998
+      },
+      {
+       "id": "B038.w26",
+       "w": "tray.",
+       "onset_beat_local_s": 8.825,
+       "end_beat_local_s": 9.045,
+       "asr_onset_take_s": 8.139,
+       "p": 0.981
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

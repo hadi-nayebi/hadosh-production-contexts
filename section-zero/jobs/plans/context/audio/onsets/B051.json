@@ -1,0 +1,240 @@
+{
+ "beat": "B051",
+ "beat_start_film_s": 352.719545,
+ "beat_end_film_s": 361.430253,
+ "locked_text": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b051",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b051",
+     "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+     "clip_start_film_s": 352.969545,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.177,
+     "words": [
+      {
+       "id": "B051.w01",
+       "w": "Here,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.63,
+       "asr_onset_take_s": -0.177,
+       "p": 0.909
+      },
+      {
+       "id": "B051.w02",
+       "w": "each",
+       "onset_beat_local_s": 0.809,
+       "end_beat_local_s": 0.989,
+       "asr_onset_take_s": 0.382,
+       "p": 0.996
+      },
+      {
+       "id": "B051.w03",
+       "w": "boat",
+       "onset_beat_local_s": 0.989,
+       "end_beat_local_s": 1.229,
+       "asr_onset_take_s": 0.562,
+       "p": 0.987
+      },
+      {
+       "id": "B051.w04",
+       "w": "sits",
+       "onset_beat_local_s": 1.229,
+       "end_beat_local_s": 1.569,
+       "asr_onset_take_s": 0.802,
+       "p": 0.997
+      },
+      {
+       "id": "B051.w05",
+       "w": "at",
+       "onset_beat_local_s": 1.569,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 1.142,
+       "p": 0.993
+      },
+      {
+       "id": "B051.w06",
+       "w": "the",
+       "onset_beat_local_s": 1.75,
+       "end_beat_local_s": 1.869,
+       "asr_onset_take_s": 1.323,
+       "p": 0.995
+      },
+      {
+       "id": "B051.w07",
+       "w": "tip",
+       "onset_beat_local_s": 1.869,
+       "end_beat_local_s": 2.19,
+       "asr_onset_take_s": 1.442,
+       "p": 0.985
+      },
+      {
+       "id": "B051.w08",
+       "w": "of",
+       "onset_beat_local_s": 2.19,
+       "end_beat_local_s": 2.289,
+       "asr_onset_take_s": 1.763,
+       "p": 0.997
+      },
+      {
+       "id": "B051.w09",
+       "w": "its",
+       "onset_beat_local_s": 2.289,
+       "end_beat_local_s": 2.41,
+       "asr_onset_take_s": 1.862,
+       "p": 0.932
+      },
+      {
+       "id": "B051.w10",
+       "w": "arrow.",
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.983,
+       "p": 0.944
+      },
+      {
+       "id": "B051.w11",
+       "w": "Size,",
+       "onset_beat_local_s": 3.209,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.782,
+       "p": 0.918
+      },
+      {
+       "id": "B051.w12",
+       "w": "history,",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 3.929,
+       "asr_onset_take_s": 3.343,
+       "p": 0.957
+      },
+      {
+       "id": "B051.w13",
+       "w": "and",
+       "onset_beat_local_s": 4.33,
+       "end_beat_local_s": 4.349,
+       "asr_onset_take_s": 3.903,
+       "p": 0.991
+      },
+      {
+       "id": "B051.w14",
+       "w": "speed",
+       "onset_beat_local_s": 4.349,
+       "end_beat_local_s": 4.589,
+       "asr_onset_take_s": 3.922,
+       "p": 0.99
+      },
+      {
+       "id": "B051.w15",
+       "w": "show",
+       "onset_beat_local_s": 4.589,
+       "end_beat_local_s": 4.949,
+       "asr_onset_take_s": 4.162,
+       "p": 0.987
+      },
+      {
+       "id": "B051.w16",
+       "w": "how",
+       "onset_beat_local_s": 4.949,
+       "end_beat_local_s": 5.209,
+       "asr_onset_take_s": 4.522,
+       "p": 0.997
+      },
+      {
+       "id": "B051.w17",
+       "w": "one",
+       "onset_beat_local_s": 5.209,
+       "end_beat_local_s": 5.489,
+       "asr_onset_take_s": 4.782,
+       "p": 0.948
+      },
+      {
+       "id": "B051.w18",
+       "w": "differs",
+       "onset_beat_local_s": 5.489,
+       "end_beat_local_s": 5.869,
+       "asr_onset_take_s": 5.062,
+       "p": 0.994
+      },
+      {
+       "id": "B051.w19",
+       "w": "from",
+       "onset_beat_local_s": 5.869,
+       "end_beat_local_s": 6.19,
+       "asr_onset_take_s": 5.442,
+       "p": 0.997
+      },
+      {
+       "id": "B051.w20",
+       "w": "the",
+       "onset_beat_local_s": 6.19,
+       "end_beat_local_s": 6.289,
+       "asr_onset_take_s": 5.763,
+       "p": 0.99
+      },
+      {
+       "id": "B051.w21",
+       "w": "next,",
+       "onset_beat_local_s": 6.289,
+       "end_beat_local_s": 6.449,
+       "asr_onset_take_s": 5.862,
+       "p": 0.994
+      },
+      {
+       "id": "B051.w22",
+       "w": "but",
+       "onset_beat_local_s": 6.75,
+       "end_beat_local_s": 6.83,
+       "asr_onset_take_s": 6.323,
+       "p": 0.996
+      },
+      {
+       "id": "B051.w23",
+       "w": "what",
+       "onset_beat_local_s": 6.83,
+       "end_beat_local_s": 7.309,
+       "asr_onset_take_s": 6.403,
+       "p": 0.974
+      },
+      {
+       "id": "B051.w24",
+       "w": "makes",
+       "onset_beat_local_s": 7.309,
+       "end_beat_local_s": 7.47,
+       "asr_onset_take_s": 6.882,
+       "p": 0.997
+      },
+      {
+       "id": "B051.w25",
+       "w": "them",
+       "onset_beat_local_s": 7.47,
+       "end_beat_local_s": 7.649,
+       "asr_onset_take_s": 7.043,
+       "p": 0.994
+      },
+      {
+       "id": "B051.w26",
+       "w": "all",
+       "onset_beat_local_s": 7.649,
+       "end_beat_local_s": 8.009,
+       "asr_onset_take_s": 7.222,
+       "p": 0.964
+      },
+      {
+       "id": "B051.w27",
+       "w": "boats?",
+       "onset_beat_local_s": 8.009,
+       "end_beat_local_s": 8.369,
+       "asr_onset_take_s": 7.582,
+       "p": 0.995
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

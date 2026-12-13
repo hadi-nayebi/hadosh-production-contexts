@@ -1,0 +1,256 @@
+{
+ "beat": "B035",
+ "beat_start_film_s": 245.81615,
+ "beat_end_film_s": 258.91615,
+ "locked_text": "They're similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-035",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b035",
+     "src": "assets/audio/voice/placeholder-ravi/B035_ravi.wav",
+     "clip_start_film_s": 246.099492,
+     "beat_local_clip_start_s": 0.283,
+     "source_start_s": 0,
+     "onset_shift_s": 0.422,
+     "words": [
+      {
+       "id": "B035.w01",
+       "w": "They're",
+       "onset_beat_local_s": 0.609,
+       "end_beat_local_s": 1.189,
+       "asr_onset_take_s": -0.096,
+       "p": 0.912
+      },
+      {
+       "id": "B035.w02",
+       "w": "similar",
+       "onset_beat_local_s": 1.189,
+       "end_beat_local_s": 1.469,
+       "asr_onset_take_s": 0.484,
+       "p": 0.997
+      },
+      {
+       "id": "B035.w03",
+       "w": "in",
+       "onset_beat_local_s": 1.469,
+       "end_beat_local_s": 1.669,
+       "asr_onset_take_s": 0.764,
+       "p": 0.997
+      },
+      {
+       "id": "B035.w04",
+       "w": "size",
+       "onset_beat_local_s": 1.669,
+       "end_beat_local_s": 1.909,
+       "asr_onset_take_s": 0.964,
+       "p": 0.992
+      },
+      {
+       "id": "B035.w05",
+       "w": "and",
+       "onset_beat_local_s": 1.909,
+       "end_beat_local_s": 2.189,
+       "asr_onset_take_s": 1.204,
+       "p": 0.969
+      },
+      {
+       "id": "B035.w06",
+       "w": "history,",
+       "onset_beat_local_s": 2.189,
+       "end_beat_local_s": 2.409,
+       "asr_onset_take_s": 1.484,
+       "p": 0.997
+      },
+      {
+       "id": "B035.w07",
+       "w": "but",
+       "onset_beat_local_s": 2.509,
+       "end_beat_local_s": 2.869,
+       "asr_onset_take_s": 1.804,
+       "p": 0.997
+      },
+      {
+       "id": "B035.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.869,
+       "end_beat_local_s": 3.309,
+       "asr_onset_take_s": 2.164,
+       "p": 0.987
+      },
+      {
+       "id": "B035.w09",
+       "w": "speedboat",
+       "onset_beat_local_s": 3.309,
+       "end_beat_local_s": 3.769,
+       "asr_onset_take_s": 2.604,
+       "p": 0.877
+      },
+      {
+       "id": "B035.w10",
+       "w": "is",
+       "onset_beat_local_s": 3.769,
+       "end_beat_local_s": 3.909,
+       "asr_onset_take_s": 3.064,
+       "p": 0.999
+      },
+      {
+       "id": "B035.w11",
+       "w": "faster.",
+       "onset_beat_local_s": 3.909,
+       "end_beat_local_s": 4.149,
+       "asr_onset_take_s": 3.204,
+       "p": 0.993
+      },
+      {
+       "id": "B035.w12",
+       "w": "Where",
+       "onset_beat_local_s": 4.889,
+       "end_beat_local_s": 4.969,
+       "asr_onset_take_s": 4.184,
+       "p": 0.988
+      },
+      {
+       "id": "B035.w13",
+       "w": "could",
+       "onset_beat_local_s": 4.969,
+       "end_beat_local_s": 5.129,
+       "asr_onset_take_s": 4.264,
+       "p": 0.985
+      },
+      {
+       "id": "B035.w14",
+       "w": "that",
+       "onset_beat_local_s": 5.129,
+       "end_beat_local_s": 5.349,
+       "asr_onset_take_s": 4.424,
+       "p": 0.985
+      },
+      {
+       "id": "B035.w15",
+       "w": "show",
+       "onset_beat_local_s": 5.349,
+       "end_beat_local_s": 5.629,
+       "asr_onset_take_s": 4.644,
+       "p": 0.997
+      },
+      {
+       "id": "B035.w16",
+       "w": "on",
+       "onset_beat_local_s": 5.629,
+       "end_beat_local_s": 5.889,
+       "asr_onset_take_s": 4.924,
+       "p": 0.974
+      },
+      {
+       "id": "B035.w17",
+       "w": "this",
+       "onset_beat_local_s": 5.889,
+       "end_beat_local_s": 6.069,
+       "asr_onset_take_s": 5.184,
+       "p": 0.992
+      },
+      {
+       "id": "B035.w18",
+       "w": "map?",
+       "onset_beat_local_s": 6.069,
+       "end_beat_local_s": 6.329,
+       "asr_onset_take_s": 5.364,
+       "p": 0.999
+      },
+      {
+       "id": "B035.w19",
+       "w": "Slide",
+       "onset_beat_local_s": 8.569,
+       "end_beat_local_s": 9.149,
+       "asr_onset_take_s": 7.864,
+       "p": 0.979
+      },
+      {
+       "id": "B035.w20",
+       "w": "the",
+       "onset_beat_local_s": 9.149,
+       "end_beat_local_s": 9.349,
+       "asr_onset_take_s": 8.444,
+       "p": 0.989
+      },
+      {
+       "id": "B035.w21",
+       "w": "speedboat",
+       "onset_beat_local_s": 9.349,
+       "end_beat_local_s": 9.789,
+       "asr_onset_take_s": 8.644,
+       "p": 0.979
+      },
+      {
+       "id": "B035.w22",
+       "w": "across",
+       "onset_beat_local_s": 9.789,
+       "end_beat_local_s": 9.989,
+       "asr_onset_take_s": 9.084,
+       "p": 0.993
+      },
+      {
+       "id": "B035.w23",
+       "w": "the",
+       "onset_beat_local_s": 9.989,
+       "end_beat_local_s": 10.189,
+       "asr_onset_take_s": 9.284,
+       "p": 0.997
+      },
+      {
+       "id": "B035.w24",
+       "w": "tray.",
+       "onset_beat_local_s": 10.189,
+       "end_beat_local_s": 10.329,
+       "asr_onset_take_s": 9.484,
+       "p": 0.912
+      },
+      {
+       "id": "B035.w25",
+       "w": "Its",
+       "onset_beat_local_s": 10.769,
+       "end_beat_local_s": 10.789,
+       "asr_onset_take_s": 10.064,
+       "p": 0.85
+      },
+      {
+       "id": "B035.w26",
+       "w": "size",
+       "onset_beat_local_s": 10.789,
+       "end_beat_local_s": 11.249,
+       "asr_onset_take_s": 10.084,
+       "p": 0.998
+      },
+      {
+       "id": "B035.w27",
+       "w": "or",
+       "onset_beat_local_s": 11.249,
+       "end_beat_local_s": 11.509,
+       "asr_onset_take_s": 10.544,
+       "p": 0.948
+      },
+      {
+       "id": "B035.w28",
+       "w": "history",
+       "onset_beat_local_s": 11.509,
+       "end_beat_local_s": 11.809,
+       "asr_onset_take_s": 10.804,
+       "p": 0.989
+      },
+      {
+       "id": "B035.w29",
+       "w": "changes.",
+       "onset_beat_local_s": 11.809,
+       "end_beat_local_s": 12.249,
+       "asr_onset_take_s": 11.104,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

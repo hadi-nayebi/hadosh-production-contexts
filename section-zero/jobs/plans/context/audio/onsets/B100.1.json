@@ -1,0 +1,144 @@
+{
+ "beat": "B100.1",
+ "beat_start_film_s": 979.13238,
+ "beat_end_film_s": 983.997838,
+ "locked_text": "Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b100.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b100.1",
+     "src": "assets/audio/voice/placeholder-ravi/B100.1_ravi.wav",
+     "clip_start_film_s": 979.38238,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.342,
+     "words": [
+      {
+       "id": "B100.1.w01",
+       "w": "Bank",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.342,
+       "p": 0.931
+      },
+      {
+       "id": "B100.1.w02",
+       "w": "borrows",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.218,
+       "p": 0.944
+      },
+      {
+       "id": "B100.1.w03",
+       "w": "some",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.778,
+       "p": 0.993
+      },
+      {
+       "id": "B100.1.w04",
+       "w": "of",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.57,
+       "asr_onset_take_s": 0.898,
+       "p": 0.995
+      },
+      {
+       "id": "B100.1.w05",
+       "w": "theirs.",
+       "onset_beat_local_s": 1.57,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 0.978,
+       "p": 0.978
+      },
+      {
+       "id": "B100.1.w06",
+       "w": "River",
+       "onset_beat_local_s": 2.25,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.658,
+       "p": 0.912
+      },
+      {
+       "id": "B100.1.w07",
+       "w": "pulls",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.69,
+       "asr_onset_take_s": 1.698,
+       "p": 0.996
+      },
+      {
+       "id": "B100.1.w08",
+       "w": "it",
+       "onset_beat_local_s": 2.69,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.098,
+       "p": 0.994
+      },
+      {
+       "id": "B100.1.w09",
+       "w": "toward",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.01,
+       "asr_onset_take_s": 2.258,
+       "p": 0.937
+      },
+      {
+       "id": "B100.1.w10",
+       "w": "water.",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.35,
+       "asr_onset_take_s": 2.418,
+       "p": 0.996
+      },
+      {
+       "id": "B100.1.w11",
+       "w": "Cash",
+       "onset_beat_local_s": 3.81,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.218,
+       "p": 0.968
+      },
+      {
+       "id": "B100.1.w12",
+       "w": "pulls",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.31,
+       "asr_onset_take_s": 3.358,
+       "p": 0.997
+      },
+      {
+       "id": "B100.1.w13",
+       "w": "it",
+       "onset_beat_local_s": 4.31,
+       "end_beat_local_s": 4.49,
+       "asr_onset_take_s": 3.718,
+       "p": 0.994
+      },
+      {
+       "id": "B100.1.w14",
+       "w": "toward",
+       "onset_beat_local_s": 4.49,
+       "end_beat_local_s": 4.65,
+       "asr_onset_take_s": 3.898,
+       "p": 0.972
+      },
+      {
+       "id": "B100.1.w15",
+       "w": "money.",
+       "onset_beat_local_s": 4.65,
+       "end_beat_local_s": 4.87,
+       "asr_onset_take_s": 4.058,
+       "p": 0.996
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

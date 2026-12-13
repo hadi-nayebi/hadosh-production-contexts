@@ -1,0 +1,176 @@
+{
+ "beat": "B067",
+ "beat_start_film_s": 518.491315,
+ "beat_end_film_s": 525.045523,
+ "locked_text": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b067",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b067",
+     "src": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
+     "clip_start_film_s": 518.741315,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.254,
+     "words": [
+      {
+       "id": "B067.w01",
+       "w": "A",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.59,
+       "asr_onset_take_s": -0.254,
+       "p": 0.939
+      },
+      {
+       "id": "B067.w02",
+       "w": "timber",
+       "onset_beat_local_s": 0.59,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.086,
+       "p": 0.992
+      },
+      {
+       "id": "B067.w03",
+       "w": "cabin",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.386,
+       "p": 0.975
+      },
+      {
+       "id": "B067.w04",
+       "w": "and",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.57,
+       "asr_onset_take_s": 0.706,
+       "p": 0.934
+      },
+      {
+       "id": "B067.w05",
+       "w": "a",
+       "onset_beat_local_s": 1.57,
+       "end_beat_local_s": 1.73,
+       "asr_onset_take_s": 1.066,
+       "p": 0.98
+      },
+      {
+       "id": "B067.w06",
+       "w": "stone",
+       "onset_beat_local_s": 1.73,
+       "end_beat_local_s": 1.99,
+       "asr_onset_take_s": 1.226,
+       "p": 0.994
+      },
+      {
+       "id": "B067.w07",
+       "w": "cottage",
+       "onset_beat_local_s": 1.99,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.486,
+       "p": 0.942
+      },
+      {
+       "id": "B067.w08",
+       "w": "land",
+       "onset_beat_local_s": 2.31,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 1.806,
+       "p": 0.056
+      },
+      {
+       "id": "B067.w09",
+       "w": "close",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 3.11,
+       "asr_onset_take_s": 2.266,
+       "p": 0.977
+      },
+      {
+       "id": "B067.w10",
+       "w": "together.",
+       "onset_beat_local_s": 3.11,
+       "end_beat_local_s": 3.43,
+       "asr_onset_take_s": 2.606,
+       "p": 0.996
+      },
+      {
+       "id": "B067.w11",
+       "w": "Same",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 3.87,
+       "asr_onset_take_s": 3.266,
+       "p": 0.949
+      },
+      {
+       "id": "B067.w12",
+       "w": "size,",
+       "onset_beat_local_s": 3.87,
+       "end_beat_local_s": 4.13,
+       "asr_onset_take_s": 3.366,
+       "p": 0.996
+      },
+      {
+       "id": "B067.w13",
+       "w": "same",
+       "onset_beat_local_s": 4.23,
+       "end_beat_local_s": 4.53,
+       "asr_onset_take_s": 3.726,
+       "p": 0.993
+      },
+      {
+       "id": "B067.w14",
+       "w": "age.",
+       "onset_beat_local_s": 4.53,
+       "end_beat_local_s": 4.77,
+       "asr_onset_take_s": 4.026,
+       "p": 0.999
+      },
+      {
+       "id": "B067.w15",
+       "w": "What",
+       "onset_beat_local_s": 5.23,
+       "end_beat_local_s": 5.49,
+       "asr_onset_take_s": 4.726,
+       "p": 0.99
+      },
+      {
+       "id": "B067.w16",
+       "w": "would",
+       "onset_beat_local_s": 5.49,
+       "end_beat_local_s": 5.65,
+       "asr_onset_take_s": 4.986,
+       "p": 0.997
+      },
+      {
+       "id": "B067.w17",
+       "w": "tell",
+       "onset_beat_local_s": 5.65,
+       "end_beat_local_s": 5.89,
+       "asr_onset_take_s": 5.146,
+       "p": 0.994
+      },
+      {
+       "id": "B067.w18",
+       "w": "them",
+       "onset_beat_local_s": 5.89,
+       "end_beat_local_s": 6.09,
+       "asr_onset_take_s": 5.386,
+       "p": 0.998
+      },
+      {
+       "id": "B067.w19",
+       "w": "apart?",
+       "onset_beat_local_s": 6.09,
+       "end_beat_local_s": 6.33,
+       "asr_onset_take_s": 5.586,
+       "p": 0.945
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

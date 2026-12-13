@@ -1,0 +1,88 @@
+{
+ "beat": "B080",
+ "beat_start_film_s": 635.984692,
+ "beat_end_film_s": 639.144692,
+ "locked_text": "Some neighborhoods up here, we can already read.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b080",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b080",
+     "src": "assets/audio/voice/placeholder-ravi/B080_ravi.wav",
+     "clip_start_film_s": 636.234692,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.42,
+     "words": [
+      {
+       "id": "B080.w01",
+       "w": "Some",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.42,
+       "p": 0.965
+      },
+      {
+       "id": "B080.w02",
+       "w": "neighborhoods",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 1.11,
+       "asr_onset_take_s": 0.14,
+       "p": 0.985
+      },
+      {
+       "id": "B080.w03",
+       "w": "up",
+       "onset_beat_local_s": 1.11,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.44,
+       "p": 0.996
+      },
+      {
+       "id": "B080.w04",
+       "w": "here",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 0.7,
+       "p": 0.999
+      },
+      {
+       "id": "B080.w05",
+       "w": "we",
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 2.13,
+       "asr_onset_take_s": 0.98,
+       "p": 0.632
+      },
+      {
+       "id": "B080.w06",
+       "w": "can",
+       "onset_beat_local_s": 2.13,
+       "end_beat_local_s": 2.25,
+       "asr_onset_take_s": 1.46,
+       "p": 0.998
+      },
+      {
+       "id": "B080.w07",
+       "w": "already",
+       "onset_beat_local_s": 2.25,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.58,
+       "p": 0.995
+      },
+      {
+       "id": "B080.w08",
+       "w": "read.",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 1.94,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "beat": "B104.5",
+ "beat_start_film_s": 1146.990151,
+ "beat_end_film_s": 1151.781484,
+ "locked_text": "Five thousand years of writing. Twelve thousand dimensions leave room for all of it.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b104.5",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b104.5",
+     "src": "assets/audio/voice/placeholder-ravi/B104.5_ravi.wav",
+     "clip_start_film_s": 1147.240151,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.422,
+     "words": [
+      {
+       "id": "B104.5.w01",
+       "w": "5",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.422,
+       "p": 0.356
+      },
+      {
+       "id": "B104.5.w02",
+       "w": ",000",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 1.19,
+       "asr_onset_take_s": 0.138,
+       "p": 0.993
+      },
+      {
+       "id": "B104.5.w03",
+       "w": "years",
+       "onset_beat_local_s": 1.19,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.518,
+       "p": 0.989
+      },
+      {
+       "id": "B104.5.w04",
+       "w": "of",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.658,
+       "p": 0.997
+      },
+      {
+       "id": "B104.5.w05",
+       "w": "writing,",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 0.818,
+       "p": 0.999
+      },
+      {
+       "id": "B104.5.w06",
+       "w": "12",
+       "onset_beat_local_s": 2.23,
+       "end_beat_local_s": 2.41,
+       "asr_onset_take_s": 1.558,
+       "p": 0.99
+      },
+      {
+       "id": "B104.5.w07",
+       "w": ",000",
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 2.99,
+       "asr_onset_take_s": 1.738,
+       "p": 0.997
+      },
+      {
+       "id": "B104.5.w08",
+       "w": "dimensions,",
+       "onset_beat_local_s": 2.99,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.318,
+       "p": 0.997
+      },
+      {
+       "id": "B104.5.w09",
+       "w": "leave",
+       "onset_beat_local_s": 3.87,
+       "end_beat_local_s": 3.91,
+       "asr_onset_take_s": 3.198,
+       "p": 0.992
+      },
+      {
+       "id": "B104.5.w10",
+       "w": "room",
+       "onset_beat_local_s": 3.91,
+       "end_beat_local_s": 4.09,
+       "asr_onset_take_s": 3.238,
+       "p": 0.998
+      },
+      {
+       "id": "B104.5.w11",
+       "w": "for",
+       "onset_beat_local_s": 4.09,
+       "end_beat_local_s": 4.33,
+       "asr_onset_take_s": 3.418,
+       "p": 0.998
+      },
+      {
+       "id": "B104.5.w12",
+       "w": "all",
+       "onset_beat_local_s": 4.33,
+       "end_beat_local_s": 4.75,
+       "asr_onset_take_s": 3.658,
+       "p": 0.993
+      },
+      {
+       "id": "B104.5.w13",
+       "w": "of",
+       "onset_beat_local_s": 4.75,
+       "end_beat_local_s": 4.87,
+       "asr_onset_take_s": 4.078,
+       "p": 0.998
+      },
+      {
+       "id": "B104.5.w14",
+       "w": "it.",
+       "onset_beat_local_s": 4.87,
+       "end_beat_local_s": 4.99,
+       "asr_onset_take_s": 4.198,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

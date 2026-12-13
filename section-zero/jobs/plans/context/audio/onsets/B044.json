@@ -1,0 +1,144 @@
+{
+ "beat": "B044",
+ "beat_start_film_s": 308.704087,
+ "beat_end_film_s": 313.999858,
+ "locked_text": "But the houseboat was designed to be a home. Where does that purpose show up?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b044",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b044",
+     "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
+     "clip_start_film_s": 308.704087,
+     "beat_local_clip_start_s": 0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.101,
+     "words": [
+      {
+       "id": "B044.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.0,
+       "end_beat_local_s": 0.3,
+       "asr_onset_take_s": -0.101,
+       "p": 0.95
+      },
+      {
+       "id": "B044.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.3,
+       "end_beat_local_s": 0.62,
+       "asr_onset_take_s": 0.199,
+       "p": 0.91
+      },
+      {
+       "id": "B044.w03",
+       "w": "houseboat",
+       "onset_beat_local_s": 0.62,
+       "end_beat_local_s": 1.06,
+       "asr_onset_take_s": 0.519,
+       "p": 0.886
+      },
+      {
+       "id": "B044.w04",
+       "w": "was",
+       "onset_beat_local_s": 1.06,
+       "end_beat_local_s": 1.28,
+       "asr_onset_take_s": 0.959,
+       "p": 0.998
+      },
+      {
+       "id": "B044.w05",
+       "w": "designed",
+       "onset_beat_local_s": 1.28,
+       "end_beat_local_s": 1.82,
+       "asr_onset_take_s": 1.179,
+       "p": 0.996
+      },
+      {
+       "id": "B044.w06",
+       "w": "to",
+       "onset_beat_local_s": 1.82,
+       "end_beat_local_s": 2.12,
+       "asr_onset_take_s": 1.719,
+       "p": 0.998
+      },
+      {
+       "id": "B044.w07",
+       "w": "be",
+       "onset_beat_local_s": 2.12,
+       "end_beat_local_s": 2.24,
+       "asr_onset_take_s": 2.019,
+       "p": 0.999
+      },
+      {
+       "id": "B044.w08",
+       "w": "a",
+       "onset_beat_local_s": 2.24,
+       "end_beat_local_s": 2.34,
+       "asr_onset_take_s": 2.139,
+       "p": 0.855
+      },
+      {
+       "id": "B044.w09",
+       "w": "home.",
+       "onset_beat_local_s": 2.34,
+       "end_beat_local_s": 2.56,
+       "asr_onset_take_s": 2.239,
+       "p": 0.997
+      },
+      {
+       "id": "B044.w10",
+       "w": "Where",
+       "onset_beat_local_s": 3.14,
+       "end_beat_local_s": 3.48,
+       "asr_onset_take_s": 3.039,
+       "p": 0.991
+      },
+      {
+       "id": "B044.w11",
+       "w": "does",
+       "onset_beat_local_s": 3.48,
+       "end_beat_local_s": 3.6,
+       "asr_onset_take_s": 3.379,
+       "p": 0.996
+      },
+      {
+       "id": "B044.w12",
+       "w": "that",
+       "onset_beat_local_s": 3.6,
+       "end_beat_local_s": 3.78,
+       "asr_onset_take_s": 3.499,
+       "p": 0.995
+      },
+      {
+       "id": "B044.w13",
+       "w": "purpose",
+       "onset_beat_local_s": 3.78,
+       "end_beat_local_s": 4.14,
+       "asr_onset_take_s": 3.679,
+       "p": 0.992
+      },
+      {
+       "id": "B044.w14",
+       "w": "show",
+       "onset_beat_local_s": 4.14,
+       "end_beat_local_s": 4.54,
+       "asr_onset_take_s": 4.039,
+       "p": 0.995
+      },
+      {
+       "id": "B044.w15",
+       "w": "up?",
+       "onset_beat_local_s": 4.54,
+       "end_beat_local_s": 4.72,
+       "asr_onset_take_s": 4.439,
+       "p": 0.993
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
