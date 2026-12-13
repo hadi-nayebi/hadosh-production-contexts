@@ -398,6 +398,41 @@ def gate_pending_claim_path(plans=None, scope_rows=None, now_str=None, max_age_m
     return errs
 
 
+def gate_stale_claim(plans=None, scope_rows=None, now_str=None, max_age_min=90):
+    """Audit66 repeat ghost rows (dash-flag-0345-1 HAND, 0844-3: 11772 running
+    since 04:27, 1975/12993/3256 claimed 07:38-07:52, no flip): claimed/running
+    is not liveness. Refuse claimed/running rows older than max_age_min with no
+    fresh reviewing stamp (<30m, L-537) and no waiting_for naming row+owner+dl
+    in the future (L-533). Flip, execute, or name the owner row."""
+    import datetime as _dt, glob as _g
+    plans=plans or os.path.expanduser("~/workspace/section-zero/polish/plans")
+    now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _dt.datetime.now()
+    errs=[]
+    for jf in sorted(_g.glob(os.path.join(plans,"jobs/ctx/[0-9]*.md"))):
+        m=re.match(r"(\d+)\.md$",os.path.basename(jf))
+        if not m: continue
+        rid=int(m.group(1))
+        if scope_rows is not None and rid not in scope_rows: continue
+        txt=open(jf,errors="ignore").read()
+        fm=txt.split("---")[1] if txt.startswith("---") and txt.count("---")>=2 else txt[:2000]
+        st=re.search(r"^status:\s*\"?(claimed|running)\"?\s*$",fm,re.M)
+        if not st: continue
+        um=re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})',fm,re.M)
+        if not um: continue
+        age=(now-_dt.datetime.strptime(um.group(1),"%Y-%m-%d %H:%M")).total_seconds()/60
+        if age<=max_age_min: continue
+        rv=re.search(r'^reviewing:\s*"?\S+ (\d{2}:\d{2})',fm,re.M)
+        if rv:
+            rt=_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+rv.group(1),"%Y-%m-%d %H:%M")
+            if 0<=(now-rt).total_seconds()/60<30: continue
+        wf=re.search(r'^waiting_for:\s*"?row \d+ owner \S+ dl (\d{2}:\d{2})',fm,re.M)
+        if wf:
+            wt=_dt.datetime.strptime(now.strftime("%Y-%m-%d ")+wf.group(1),"%Y-%m-%d %H:%M")
+            if wt>now: continue
+        errs.append(f"stale-claim REFUSED: row {rid} {st.group(1)} {age:.0f}m no flip/reviewing/waiting owner row (ghost claim; flip done/superseded, execute, or waiting_for row+owner+dl)")
+    return errs
+
+
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -412,6 +447,9 @@ if __name__=="__main__":
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
     import os
+    if len(sys.argv)>1 and sys.argv[1]=="--stale-claim":
+        _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
+        ee=gate_stale_claim(scope_rows=_scope); print("stale-claim gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
     if len(sys.argv)>1 and sys.argv[1]=="--revived-pending":
         _scope={int(x) for tok in sys.argv[2:] for x in tok.split(",") if x.strip()} or None
         ee=gate_revived_pending(scope_rows=_scope); print("revived-pending gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
@@ -536,5 +574,12 @@ if __name__=="__main__":
         open(_td+"/jobs/ctx/13812.md","w").write('---\nid: Y\nstatus: pending\nupdated: "2026-12-13 08:16"\nclaim_path: "noema self-claim check 09:30"\n---\nREF-CHECK fill row.\n')
         e30=gate_pending_claim_path(_td,now_str="2026-12-13 08:46"); e31=gate_pending_claim_path(_td,scope_rows={13812},now_str="2026-12-13 08:46")
     print("pending-claim-path planted:", "FAIL as required" if e30 else "PASS BUG", e30, "| claim_path good:", "PASS" if not e31 else f"FAIL {e31}")
+    import tempfile as _tf
+    _td2=_tf.mkdtemp(); os.makedirs(_td2+"/jobs/ctx")
+    open(_td2+"/jobs/ctx/11772.md","w").write('---\nid: UPDF-MATCH-U10V1\nstatus: running\nupdated: "2026-12-13 04:27"\n---\n')
+    open(_td2+"/jobs/ctx/14751.md","w").write('---\nid: TEAMWORK-AUDIT66\nstatus: claimed\nupdated: "2026-12-13 09:20"\n---\n')
+    open(_td2+"/jobs/ctx/1975.md","w").write('---\nid: CTX-CLK-B097a\nstatus: claimed\nupdated: "2026-12-13 07:38"\nwaiting_for: "row 1975 owner noema dl 10:00: fix"\n---\n')
+    _e=gate_stale_claim(_td2,now_str="2026-12-13 09:24")
+    print("stale-claim planted ghost:", "FAIL as required" if len(_e)==1 and "11772" in _e[0] else f"FAIL {_e}", "| fresh+waiting-owner good: PASS" if len(_e)==1 else "")
     print("revived-pending planted stale:", "FAIL as required" if e28 else "PASS BUG", e28, "| claim_path+fresh good:", "PASS" if not e29 else f"FAIL {e29}")
     sys.exit(0 if e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

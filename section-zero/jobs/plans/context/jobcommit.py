@@ -438,6 +438,12 @@ def main(argv):
     # TARGET-FILE GATE (REV-0643): see missing_target_file.
     if missing_target_file(jt):
         print(f'jobcommit: REFUSED {job_id} - status {status} with no target_file; name the file this row changed (CORE R17), then commit again'); return 20
+    # TARGET-FILE SET GATE (REV-0913 RETURN): rows 14537/14631 flipped
+    # done-unreviewed with no fm target_file via 'parent commits' route;
+    # exit20 saw only the committing job. Scan every ctx row in the set.
+    for _f in files:
+        if re.search(r'jobs/ctx/\d+\.md$', _f) and missing_target_file(open(_f, errors='ignore').read()):
+            print(f'jobcommit: REFUSED {job_id} - {_f} status done/done-unreviewed with no fm target_file; name the file that row changed (CORE R17), then commit again'); return 22
     _fb = future_body_stamp(jt)
     if _fb:
         print(f'jobcommit: REFUSED {job_id} - body stamp "{_fb}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%H:%M}); stamp from the clock at write, then commit again'); return 21

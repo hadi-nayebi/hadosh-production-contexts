@@ -1,0 +1,618 @@
+{
+ "version": "v1",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B087",
+   "img": "p01.jpg",
+   "src": "v1work/render/p01.png",
+   "visual": "new",
+   "balloons": [],
+   "tags": [
+    "boatness",
+    "houseness",
+    "wood",
+    "size",
+    "sport"
+   ],
+   "balloon_boxes": [],
+   "area": 0
+  },
+  {
+   "panel": 2,
+   "beat": "B087.1",
+   "img": "p02.jpg",
+   "src": "v1work/render/p02.png",
+   "visual": "new",
+   "balloons": [
+    "When we started building this concept space, the first idea we named was boatness."
+   ],
+   "tags": [
+    "boatness"
+   ],
+   "balloon_boxes": [
+    [
+     0.434,
+     0.724,
+     0.859,
+     0.959
+    ]
+   ],
+   "area": 0.1
+  },
+  {
+   "panel": 3,
+   "beat": "B087.2",
+   "img": "p03.jpg",
+   "src": "v1work/render/p03.png",
+   "visual": "new",
+   "balloons": [
+    "We made that word up.",
+    "We could have simply used boat for what all boats share."
+   ],
+   "tags": [
+    "boatness"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.291,
+     0.139
+    ],
+    [
+     0.59,
+     0.53,
+     0.992,
+     0.702
+    ]
+   ],
+   "area": 0.099
+  },
+  {
+   "panel": 4,
+   "beat": "B087.3",
+   "img": "p04.jpg",
+   "src": "v1work/render/p04.png",
+   "visual": "new",
+   "balloons": [
+    "But a text calculator can join any two pieces.",
+    "Boat, plus ness."
+   ],
+   "tags": [
+    "boat",
+    "ness",
+    "boatness"
+   ],
+   "balloon_boxes": [
+    [
+     0.293,
+     0.03,
+     0.592,
+     0.202
+    ],
+    [
+     0.02,
+     0.071,
+     0.223,
+     0.181
+    ]
+   ],
+   "area": 0.074
+  },
+  {
+   "panel": 5,
+   "beat": "B087.4",
+   "img": "p05.jpg",
+   "src": "v1work/render/p05.png",
+   "visual": "new",
+   "balloons": [
+    "Pieces like these are called tokens.",
+    "The same tokens our last video counted in the quadrillions."
+   ],
+   "tags": [
+    "boat",
+    "ness"
+   ],
+   "balloon_boxes": [
+    [
+     0.402,
+     0.03,
+     0.804,
+     0.139
+    ],
+    [
+     0.02,
+     0.182,
+     0.379,
+     0.355
+    ]
+   ],
+   "area": 0.106
+  },
+  {
+   "panel": 6,
+   "beat": "B090",
+   "img": "p06.jpg",
+   "src": "v1work/render/p06.png",
+   "visual": "new",
+   "balloons": [
+    "So what does ness mean on its own?",
+    "To find out, we follow boat home."
+   ],
+   "tags": [
+    "boat",
+    "ness"
+   ],
+   "balloon_boxes": [
+    [
+     0.48,
+     0.141,
+     0.89,
+     0.25
+    ],
+    [
+     0.613,
+     0.766,
+     0.994,
+     0.875
+    ]
+   ],
+   "area": 0.086
+  },
+  {
+   "panel": 7,
+   "beat": "B090.1",
+   "img": "p07.jpg",
+   "src": "v1work/render/p07.png",
+   "visual": "new",
+   "balloons": [
+    "Every word belongs to bigger and bigger families, all the way back to the center."
+   ],
+   "tags": [
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.699,
+     0.03,
+     0.982,
+     0.227
+    ]
+   ],
+   "area": 0.056
+  },
+  {
+   "panel": 8,
+   "beat": "B091",
+   "img": "p08.jpg",
+   "src": "v1work/render/p08.png",
+   "visual": "new",
+   "balloons": [
+    "A boat is an invention."
+   ],
+   "tags": [
+    "inventions",
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.293,
+     0.139
+    ]
+   ],
+   "area": 0.03
+  },
+  {
+   "panel": 9,
+   "beat": "B091.1",
+   "img": "p09.jpg",
+   "src": "v1work/render/p09.png",
+   "visual": "new",
+   "balloons": [
+    "So is a house. And house takes the same ending:",
+    "houseness, what makes a house a house."
+   ],
+   "tags": [
+    "house",
+    "houseness",
+    "boatness"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.415,
+     0.202
+    ],
+    [
+     0.02,
+     0.238,
+     0.394,
+     0.411
+    ]
+   ],
+   "area": 0.133
+  },
+  {
+   "panel": 10,
+   "beat": "B091.2",
+   "img": "p10.jpg",
+   "src": "v1work/render/p10.png",
+   "visual": "new",
+   "balloons": [
+    "Boatness, houseness:",
+    "different words, the same kind of idea."
+   ],
+   "tags": [
+    "boatness",
+    "houseness"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.271,
+     0.139
+    ],
+    [
+     0.02,
+     0.168,
+     0.457,
+     0.278
+    ]
+   ],
+   "area": 0.075
+  },
+  {
+   "panel": 11,
+   "beat": "B091.3",
+   "img": "p11.jpg",
+   "src": "v1work/render/p11.png",
+   "visual": "new",
+   "balloons": [
+    "And every invention starts as an idea."
+   ],
+   "tags": [
+    "ideas"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.627,
+     0.396,
+     0.799
+    ]
+   ],
+   "area": 0.065
+  },
+  {
+   "panel": 12,
+   "beat": "B091.4",
+   "img": "p12.jpg",
+   "src": "v1work/render/p12.png",
+   "visual": "new",
+   "balloons": [
+    "Ideas can be new, useful, clever.",
+    "Newness, usefulness, cleverness."
+   ],
+   "tags": [
+    "newness",
+    "usefulness",
+    "cleverness"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.389,
+     0.139
+    ],
+    [
+     0.551,
+     0.668,
+     0.919,
+     0.778
+    ]
+   ],
+   "area": 0.081
+  },
+  {
+   "panel": 13,
+   "beat": "B091.5",
+   "img": "p13.jpg",
+   "src": "v1work/render/p13.png",
+   "visual": "new",
+   "balloons": [],
+   "tags": [],
+   "balloon_boxes": [],
+   "area": 0
+  },
+  {
+   "panel": 14,
+   "beat": "B094",
+   "img": "p14.jpg",
+   "src": "v1work/render/p14.png",
+   "visual": "new",
+   "balloons": [
+    "Take away the words, and what's left is ness itself:",
+    "the quality of being."
+   ],
+   "tags": [
+    "ness"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.458,
+     0.202
+    ],
+    [
+     0.02,
+     0.238,
+     0.271,
+     0.347
+    ]
+   ],
+   "area": 0.103
+  },
+  {
+   "panel": 15,
+   "beat": "B094.3",
+   "img": "p15.jpg",
+   "src": "v1work/render/p15.png",
+   "visual": "new",
+   "balloons": [
+    "All of these ness steps point the same way.",
+    "That's the direction boat borrowed to make boatness."
+   ],
+   "tags": [
+    "ness"
+   ],
+   "balloon_boxes": [
+    [
+     0.426,
+     0.03,
+     0.865,
+     0.202
+    ],
+    [
+     0.473,
+     0.71,
+     0.892,
+     0.883
+    ]
+   ],
+   "area": 0.148
+  },
+  {
+   "panel": 16,
+   "beat": "B094.2",
+   "img": "p16.jpg",
+   "src": "v1work/render/p16.png",
+   "visual": "new",
+   "balloons": [],
+   "tags": [],
+   "balloon_boxes": [],
+   "area": 0
+  },
+  {
+   "panel": 17,
+   "beat": "B088",
+   "img": "p17.jpg",
+   "src": "v1work/render/p17.png",
+   "visual": "new",
+   "balloons": [
+    "As we step back from the center, the path we just traveled comes into view."
+   ],
+   "tags": [
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.48,
+     0.03,
+     0.911,
+     0.202
+    ]
+   ],
+   "area": 0.074
+  },
+  {
+   "panel": 18,
+   "beat": "B088.1",
+   "img": "p18.jpg",
+   "src": "v1work/render/p18.png",
+   "visual": "new",
+   "balloons": [
+    "Every step of that ride was boat's direction."
+   ],
+   "tags": [
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.496,
+     0.03,
+     0.885,
+     0.202
+    ]
+   ],
+   "area": 0.067
+  },
+  {
+   "panel": 19,
+   "beat": "B088.2",
+   "img": "p19.jpg",
+   "src": "v1work/render/p19.png",
+   "visual": "new",
+   "balloons": [
+    "We can only picture three dimensions at a time.",
+    "To show more, we move the origin."
+   ],
+   "tags": [
+    "center"
+   ],
+   "balloon_boxes": [
+    [
+     0.527,
+     0.585,
+     0.95,
+     0.758
+    ],
+    [
+     0.535,
+     0.793,
+     0.929,
+     0.903
+    ]
+   ],
+   "area": 0.116
+  },
+  {
+   "panel": 20,
+   "beat": "B088.3",
+   "img": "p20.jpg",
+   "src": "v1work/render/p20.png",
+   "visual": "new",
+   "balloons": [
+    "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses."
+   ],
+   "tags": [
+    "inventions",
+    "ideas",
+    "nature"
+   ],
+   "balloon_boxes": [
+    [
+     0.34,
+     0.668,
+     0.779,
+     0.967
+    ]
+   ],
+   "area": 0.131
+  },
+  {
+   "panel": 21,
+   "beat": "B088.4",
+   "img": "p21.jpg",
+   "src": "v1work/render/p21.png",
+   "visual": "new",
+   "balloons": [
+    "Each one spreads its family apart, so differences too small to see become easy to see."
+   ],
+   "tags": [
+    "inventions"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.442,
+     0.265
+    ]
+   ],
+   "area": 0.099
+  },
+  {
+   "panel": 22,
+   "beat": "B088.5",
+   "img": "p22.jpg",
+   "src": "v1work/render/p22.png",
+   "visual": "new",
+   "balloons": [
+    "Count the directions on screen, and this one picture holds about fifty dimensions."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.543,
+     0.03,
+     0.948,
+     0.265
+    ]
+   ],
+   "area": 0.095
+  },
+  {
+   "panel": 23,
+   "beat": "B088.6",
+   "img": "p23.jpg",
+   "src": "v1work/render/p23.png",
+   "visual": "new",
+   "balloons": [
+    "Boat's direction passes through every one of them.",
+    "In twelve thousand dimensions, it's still one straight direction."
+   ],
+   "tags": [
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.449,
+     0.03,
+     0.872,
+     0.202
+    ],
+    [
+     0.449,
+     0.668,
+     0.893,
+     0.841
+    ]
+   ],
+   "area": 0.15
+  },
+  {
+   "panel": 24,
+   "beat": "B088.7",
+   "img": "p24.jpg",
+   "src": "v1work/render/p24.png",
+   "visual": "new",
+   "balloons": [
+    "And inside a language model, this concept space is a token space."
+   ],
+   "tags": [
+    "token space"
+   ],
+   "balloon_boxes": [
+    [
+     0.473,
+     0.585,
+     0.854,
+     0.758
+    ]
+   ],
+   "area": 0.066
+  },
+  {
+   "panel": 25,
+   "beat": "B094.1",
+   "img": "p25.jpg",
+   "src": "v1work/render/p25.png",
+   "visual": "new",
+   "balloons": [
+    "And if small pieces like ness can add up, so can whole words."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.559,
+     0.03,
+     0.979,
+     0.202
+    ]
+   ],
+   "area": 0.073
+  }
+ ],
+ "dimension_count": {
+  "drawn": 50,
+  "tips_in_frame": 50,
+  "missing": []
+ }
+}

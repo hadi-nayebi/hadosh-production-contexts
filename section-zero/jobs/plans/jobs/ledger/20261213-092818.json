@@ -1,0 +1,163 @@
+[
+ {
+  "job_id": "REF-U02-0843",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B010.md",
+   "context/B011.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B014.md",
+   "context/B016.md",
+   "context/B018.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B021.md",
+   "jobs/ctx/14631.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B009.md": [
+    31665,
+    31665
+   ],
+   "B010.md": [
+    28981,
+    28981
+   ],
+   "B011.md": [
+    30950,
+    30950
+   ],
+   "B012.md": [
+    30561,
+    30785
+   ],
+   "B013.md": [
+    28568,
+    28568
+   ],
+   "B014.md": [
+    31212,
+    31212
+   ],
+   "B016.md": [
+    32612,
+    32612
+   ],
+   "B018.md": [
+    38308,
+    38308
+   ],
+   "B019.md": [
+    40686,
+    41106
+   ],
+   "B020.md": [
+    38229,
+    38229
+   ],
+   "B021.md": [
+    31366,
+    31366
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797171995.61155
+ },
+ {
+  "job_id": "STD-B079-5-1",
+  "author": "ravi",
+  "files": [
+   "context/B079.5.md",
+   "jobs/ctx/14791.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.5.md": [
+    1250,
+    8688
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done: B079.5 STANDARDS TARGETS 15 unique std bullets, CPS 21.0 BREACH hold cards >=8.94s, min window 9.7s, deferred ATOM named",
+  "enqueued_at": 1797171996.8865552
+ },
+ {
+  "job_id": "UPDF-MATCH-U12V1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12820.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review self-check: agree effective yes",
+  "enqueued_at": 1797172000.112954
+ },
+ {
+  "job_id": "SYNC-MERGE-0928",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12254.md",
+   "jobs/ctx/12570.md",
+   "jobs/ctx/12850.md",
+   "jobs/ctx/12993.md",
+   "jobs/ctx/13108.md",
+   "jobs/ctx/14357.md",
+   "jobs/ctx/14537.md",
+   "jobs/ctx/1975.md",
+   "jobs/ctx/3256.md",
+   "jobs/ctx/3268.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/3289.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0928",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/jobcommit.py",
+   "context/units/unit-03/REF.md",
+   "context/units/unit-05/v4work/render/p25.proj.json",
+   "context/units/unit-10/panels_v1.json",
+   "context/units/unit-10/v1work/check/nofresh.md"
+  ],
+  "lines_added": 692,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "REF.md": [
+    5542,
+    10359
+   ],
+   "nofresh.md": [
+    0,
+    7
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
