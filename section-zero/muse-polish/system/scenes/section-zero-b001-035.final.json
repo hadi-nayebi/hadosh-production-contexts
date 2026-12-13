@@ -25,7 +25,8 @@
   "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 locked beats B087-B094.1 (25 beats, locked order) replace the pre-lock span at 743.988731; later film +10.147478 s via time_insert at 846.756462, clock hold removed and later node local times shifted (local = global - 60.829333). Retired-beat alt groups alt-b087/b089/b092a/b093/b094a/b094e/b094g/b094i un-included from variants (pre-lock wording; files kept, revertible by re-adding the $include lines). U07 beat span now B087-B094.1.",
   "TX-U10-LOCK row 11762: music bar-9 cue anchor B087 -> B087.1 (B087 silent); gainKeys ride moved to the regenerated cue.",
   "TX-U11-LOCK (row 11822, 2026-12-13): Unit 11 locked beats B095-B098.3 (16 beats, locked order) replace the pre-lock span at 856.90394; later film +52.780918 s via time_insert at 887.610232, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt groups alt-b095/alt-b097 un-included from variants (pre-lock wording; files kept, revertible by re-adding the $include lines). Music anchor B095 -> B095.1 (B095 silent). U08 end fixed to runtime.",
-  "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 locked beats B099-B102.3 (16 beats, locked order) replace the pre-lock B099+B102 span at 940.39115; later film +84.56748 s via time_insert at 957.05817, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt group alt-b099 un-included from variants (pre-lock wording; file kept, revertible by re-adding the $include line). U08 end fixed to runtime."
+  "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 locked beats B099-B102.3 (16 beats, locked order) replace the pre-lock B099+B102 span at 940.39115; later film +84.56748 s via time_insert at 957.05817, clock hold removed and later node local times shifted (local = global - 60.829333). Pre-lock alt group alt-b099 un-included from variants (pre-lock wording; file kept, revertible by re-adding the $include line). U08 end fixed to runtime.",
+  "TX-U13-LOCK (row 12560, 2026-12-13): Unit 13 locked beats B103-B104.6 (17 beats, locked order) replace retired pre-lock B105 at 1041.62565; later film +99.083228 s via time_insert at 1046.325713, clock hold removed and later node local times shifted (local = global - 60.829333). B103 pause_after 2.0 s silent blank hold in JSON. Retired alt group alt-b105 un-included from variants/assets (file kept, revertible by re-adding the $include lines). U08 end fixed to runtime."
  ],
  "format": "muse-scene/2",
  "fps": 30,
@@ -33,7 +34,7 @@
   1280,
   720
  ],
- "duration": 1077.51063,
+ "duration": 1176.593858,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1977,7 +1978,7 @@
     "B109"
    ],
    "start": 856.90394,
-   "end": 1077.51063,
+   "end": 1176.593858,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -2254,8 +2255,7 @@
    "section-zero/alt-b084.json#/variants",
    "section-zero/alt-b086.json#/variants",
    "section-zero/alt-b086b.json#/variants",
-   "section-zero/alt-b086d.json#/variants",
-   "section-zero/alt-b105.json#/variants"
+   "section-zero/alt-b086d.json#/variants"
   ]
  },
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9623,8 +9623,7 @@
    "section-zero/alt-b094i.json#/assets",
    "section-zero/alt-b095.json#/assets",
    "section-zero/alt-b097.json#/assets",
-   "section-zero/alt-b099.json#/assets",
-   "section-zero/alt-b105.json#/assets"
+   "section-zero/alt-b099.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -12187,6 +12186,10 @@
    [
     957.05817,
     896.228835
+   ],
+   [
+    1046.325713,
+    985.496378
    ]
   ],
   "clock_why": "un-held film clock (p054bc): the P051 inserts are holds INSIDE the held-* wrappers, so the b026-030 plane groups animated by P054b/P054c can move during the new narration. ONE CLOCK (Unit 1 approved PDF v9, row 7178 UPDF-APPLY-U01-6): root film clock pairs [screen, local] = [[0,0],[29.4,29.4],[31.35,29.78],[33.466333,31.333]] are KEPT, not re-keyed (re-keying the whole film is not atomic; R9 default, revertible). The 29.4-33.466333 screen stretch is slowed (local time advances only 29.4->31.333) for the B007 sign/Google hold; after screen 33.466333 every later key plays at screen = local + 2.133333 s. Mapping rule: screen = film(clock, local), piecewise-linear through the pairs read as [screen, local]; a JSON key at local t >= 31.333 is seen at t + 2.133333. Quote both screen and local times in beat files and plans (plans/context/units/unit-01/CLOCK_TABLE.md)."
@@ -12740,6 +12743,14 @@
     [
      1041.62565,
      734.606878
+    ],
+    [
+     1046.325713,
+     739.306941
+    ],
+    [
+     1145.408941,
+     739.306941
     ]
    ],
    "mats": [
@@ -13454,6 +13465,14 @@
     [
      1041.62565,
      734.606878
+    ],
+    [
+     1046.325713,
+     739.306941
+    ],
+    [
+     1145.408941,
+     739.306941
     ]
    ],
    "mats": [
@@ -14168,6 +14187,14 @@
     [
      1041.62565,
      734.606878
+    ],
+    [
+     1046.325713,
+     739.306941
+    ],
+    [
+     1145.408941,
+     739.306941
     ]
    ],
    "clock_why": "ONE CLOCK (Unit 1 approved PDF v9, row 7178 UPDF-APPLY-U01-6): cameras.push clock pairs [screen, local] start [[0,0],[29.4,29.4],[31.35,29.78],[33.466333,31.333]] (then [170.435,168.301667],[178.135,168.301667],[201.935,192.101667],[204.725,192.101667] holds), the same slow stretch as the root film clock, KEPT not re-keyed (R9 default, revertible). The 29.4-33.466333 screen stretch is slowed (local time advances only 29.4->31.333) for the B007 sign/Google hold; after screen 33.466333 camera keys play at screen = local + 2.133333 s (push keys 36.60-38.97 are seen 38.74-41.10, storyboard P14). Mapping rule: screen = film(clock, local), piecewise-linear through the pairs read as [screen, local]. Quote both screen and local times in beat files and plans (plans/context/units/unit-01/CLOCK_TABLE.md).",
@@ -15634,7 +15661,7 @@
    {
     "bars": [
      45,
-     60
+     68
     ],
     "at": 861.1539,
     "cue": {
@@ -15648,20 +15675,20 @@
    },
    {
     "bars": [
-     29,
+     9,
      74
     ],
-    "at": 917.6297,
-    "xfade_beats": 1,
-    "seam": 0.637,
-    "why": "fill: loop seam 0.64 (bar 60 -> 29)"
+    "at": 945.8676,
+    "xfade_beats": 2,
+    "seam": 0.319,
+    "why": "fill: loop seam 0.32 (bar 68 -> 9)"
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 1077.511,
-   "closing_downbeat_s": 1079.998
+   "end_s": 1176.594,
+   "closing_downbeat_s": 1178.83
   }
  },
  "spaces": {
