@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "CTX-P-B003",
+  "author": "ravi",
+  "files": [
+   "context/B003.md",
+   "context/reports/CTX-P-B003.md",
+   "jobs/ctx/1508.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B003.md": [
+    39079,
+    41917
+   ],
+   "CTX-P-B003.md": [
+    0,
+    2147
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "render-blocked probe crash, cut grid EVENTS + gap, done-unreviewed grep=9",
+  "enqueued_at": 1797156285.9684393
+ },
+ {
+  "job_id": "SYNC-MERGE-0505",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1509.md",
+   "jobs/ctx/3266.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0506",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p22.proj.json",
+   "context/units/unit-10/v1work/render/p12.proj.json",
+   "context/units/unit-10/v1work/render/p13.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
