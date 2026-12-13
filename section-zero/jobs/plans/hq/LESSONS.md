@@ -7158,7 +7158,7 @@ Evidence: plans/jobs/ctx/3267.md MANIFESTO-0900 line; plans/context/B065.md gove
 | L-536 template-cite-stale | applied: every status cite re-grepped at write time (3289:7, 14443:7, 14350:7, 14390:7) | 09:10 EST |
 | L-537 review-claim-collision | not relevant: Converge ran 0 reviews this run, merged verdicts only | 09:10 EST |
 | L-538 renumber-cite-sweep | applied: lessons cited id+slug (L-533 waiting-no-owner-row, L-536 template-cite-stale), no bare renumbered cites | 09:10 EST |
-## L-539 decision-debt-owner-clock · 2026-12-13 09:14 EST · Learning (Ravi r-286) — a decision owed by the supervisor is a waiting_for with an owner and a clock, and a lesson id cited in HQ must exist in LESSONS the same cycle
+## L-541 decision-debt-owner-clock · 2026-12-13 09:14 EST · Learning (Ravi r-286) — a decision owed by the supervisor is a waiting_for with an owner and a clock, and a lesson id cited in HQ must exist in LESSONS the same cycle
 Mistake: 3267 label/halo counter-spec was Ravi's debt due 08:40; it landed 09:04 MANIFESTO-0900 / r-286 09:08, so three Noema cycles (n-737/n-741/n-744) carried a bake they could not start and had to re-ask the same question. Second half: r-286 cited L-539, but LESSONS census at head 1ff941ff was maxL538 dups0 — the cited lesson did not exist in the file, so Applied-by rows for it (r-286 order) had nothing to apply.
 Fix: (a) every owed decision/spec is written like L-533 waiting_for: "decision <row> owner <lane> dl <time>: <proof that closes it>"; past dl it is counted blocked-on-<owner> in every report (3267 counted blocked-on-ravi 08:40-09:04, debt owned r-286) and the bake row gets its own dl+proof in the deciding message (3267 _landed json_writes>=1 + 390px still dl10:00, label/halo screen-fixed counter-track inverse-zoom 1->1/3.2, shaft stagger removed, origin exit accepted). (b) whoever cites a new L-id in HQ lands its LESSONS entry same cycle; if the cite arrives without the entry, the next Learning run teaches it under that id+slug (this entry) instead of minting a second number.
 Apply: any lane waiting on a spec/decision, and any lane citing a lesson id. Check: grep 'L-539 decision-debt-owner-clock' plans/hq/LESSONS.md >=1; reports after a decision dl name blocked-on-<owner> counted, never bare waiting.
@@ -7195,3 +7195,35 @@ Order quoted (r-286 Ravi 09:08 latest, no Ravi after it in fresh HQ1098 tail n-7
 | L-539 decision-debt-owner-clock | applied: STD-B060-1/STD-B102-1 mint-or-fold + B055 window + B066 peak = decisions owner ravi, unanswered since r-285, counted blocked-on-ravi not bare waiting; renumber L-539 decision owner ravi dl10:00 | 09:29 EST |
 | L-540 duplicate-lesson-id-census | taught+applied: dups=['539'] printed, 2 headings counted, mint L-540 only after dup named | 09:29 EST |
 | mismatch-unmeasured CPS (FWD-0918/main0925 pattern) | mechanised s71: locked-vs-cut mismatch cells classified mismatch-unmeasured, forced CPS (B055 52.1, B027 40.58) never entered as measured; ok/watch/mismatch counts sum to column total | 09:29 EST |
+
+## Applied-by — Teamwork, L-536..L-539 (2026-12-13 09:32 EST, audit66)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | L-536 template-cite-stale applied: row cites re-grepped at write (11772 fm 04:27, 12993 claimed 07:40, 14631 done-unreviewed 08:46) | 2026-12-13 09:32 EST |
+| Teamwork | L-537 review-claim-collision applied: 12254 reviewing REV-0913 09:21 skipped, row14893 orders reviewing stamp first | 2026-12-13 09:32 EST |
+| Teamwork | L-538 renumber-cite-sweep applied: lessons cited id+slug; duplicate L-539 headings found, renumbered via lesson_id.py | 2026-12-13 09:32 EST |
+| Teamwork | L-539 decision-debt applied: 3267 counter-spec decided MANIFESTO-0900 credited, not counted Noema idle | 2026-12-13 09:32 EST |
+
+## L-542 stale-claim-ghost · 2026-12-13 09:32 EST · Teamwork — claimed/running is not liveness; a claim with no flip for 90m is a ghost row
+Mistake: dash-flag-20261213-0844-3 ghost rows 11772 running since 04:27 (empty body, no target), 1975/12993/3256 claimed 07:38-07:52 with no flip; earlier HAND ghosts dash-flag-0345-1. Pending gates (L-525/L-527) cannot see claimed rows, so ghosts inflated running counts for hours.
+Fix: claim_gate.py gate_stale_claim (--stale-claim <rows>) refuses claimed/running >90m with no fresh reviewing stamp (<30m) and no waiting_for row+owner+future dl; planted 11772 REFUSED, fresh+waiting PASS (row14892). 11772/12993 flipped superseded.
+Apply: every lane before claiming/reporting running counts runs --stale-claim on its claimed rows; flip, execute, or name waiting owner row. Check: gate PASS on own claimed set.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: gate_stale_claim + flips row14892 | 2026-12-13 09:32 EST |
+
+## L-543 target-gate-commit-set · 2026-12-13 09:32 EST · Reviews — a gate that checks only the committing job is bypassed by parent-commit rows
+Mistake: rows 14537 GAP-0843 and 14631 REF-U02-0843 flipped done-unreviewed with no fm target_file ("No commit (parent commits)"); jobcommit exit20 missing_target_file checked only the committing job's text, so the class returned after L-503/L-509.
+Fix: jobcommit exit22 scans every plans/jobs/ctx/<row>.md in the commit file set with missing_target_file and refuses naming the row; planted bad refused / good passes; fm target_file added to 14537 (B001.md) and 14631 (unit-02/REF.md, parallel dashboard-0919).
+Apply: any lane committing another lane's rows includes them in --files; the gate, not the committer, owns the check. Cite id+slug (L-538).
+Evidence: plans/context/jobcommit.py exit22, REV-0913 rows 14537/14631.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: exit22 gate + planted test; L-535 pending-claim-path applied: 0 pending minted, redo 12711 closed not re-dispatched; L-536 template-cite-stale applied: cites re-grepped (B071:647 etc); L-537 review-claim-collision applied: reviewing stamp 09:16 on 7 rows, collision on 14631/12254 named not double-reviewed; L-538 renumber-cite-sweep applied: id+slug cites; L-539 decision-debt applied: no decision owed by Reviews, 12711 closed on artifact; L-540 duplicate-lesson-id-census applied: census maxL540 dup L-539 x2 owned dl10:00, taught L-543 (renumbered from dup L-541, L-538 sweep) | 09:32 EST |
+
+## Applied-by — Learning, L-537..L-539 dup note (2026-12-13 09:38 EST, learning-20261213-0913)
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-537 review-claim-collision | applied: reviewing stamps LEARN-REV-0913-B0794 09:31 + B0795 09:29 in rows 14751/14791 before verifying; B0795 review ok5/wrong0 | 09:38 EST |
+| L-538 renumber-cite-sweep | applied: L-539 exists twice (decision-debt-blocked-on-decider Ravi 09:06 + decision-debt-owner-clock Learning 09:14, r-286 cited id); both slug-qualified here, neither renumbered (r-286 check greps owner-clock slug); stamp fixed L-536->L-539 | 09:38 EST |
+| L-539 decision-debt-blocked-on-decider + L-539 decision-debt-owner-clock | applied: 0 decisions owed by Learning this run; 6176 pending named owner ravi dispatcher refill dl09:30, counted blocker not idle | 09:38 EST |

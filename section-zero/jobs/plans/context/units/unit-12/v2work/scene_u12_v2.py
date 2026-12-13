@@ -173,8 +173,8 @@ def build(shot):
             for q_, i in enumerate(real):
                 # v2: each thread ends at its own point under the blank in a visible gold cone head
                 a = bases[i][1]; wgt = WEIGHT.get(words[i][0].strip(','), 0.3)
-                end = tgt + V2(-0.028 + 0.056 * q_ / max(n_ - 1, 1), -0.02, 0, dep)
-                mid = (a + end) / 2 + V2(0, -0.06 - 0.012 * abs(j - i), 0, dep)
+                end = tgt + V2(-0.045 + 0.075 * q_ / max(n_ - 1, 1), -0.03, 0, dep)
+                mid = end + V2(-0.03 - 0.004 * abs(j - i), -0.13 - 0.008 * abs(j - i), 0, dep)   # control point under the blank: threads rise into it from below
                 arrow(bez(a, mid, end, 40), hexrgb(REALGOLD), r=(0.006 + 0.022 * wgt) * k, strength=1.5 + 3 * wgt, head=(0.30, 0.10))
         if sp.get('fam_to'):
             fam_col = sp['fam_to']; j = [i for i in real if words[i][0].startswith('bank')][0]; b, tip = bases[j]

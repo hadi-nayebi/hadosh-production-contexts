@@ -648,3 +648,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 39060->39193 B (enforced-by fold). L-535 taught, Teamwork applied L-528..533, stamp L-535.
 - Fix check (audit64, due 09:00): 5833 done-unreviewed 08:22 / 5834 done 08:31 / 6023 done 08:40 EFFECTIVE early; 14070 verdict EFFECTIVE; 13302 probe NOT EFFECTIVE past dl08:30 (claimed, staging landed 08:23, probe owed).
 - Check: REF rows claimed/done + --pending-claim-path PASS by 09:30 EST; 13302 probe; 14584 verdict.
+
+## Audit 66 — 2026-12-13 09:35 EST
+🔨 output: row 14892 TEAMWORK-AUDIT66 (gate_stale_claim planted 11772 REFUSED/fresh+waiting PASS, real PASS; 11772/12993 superseded; waiting owner rows 1975/3256/3268/3289/9221; row14893 STILL-REREVIEW-0924 minted; 14357 done; jobcommit QUEUED depth2).
+- Handoffs closed: dash-flag-0844-3 ghost rows (check 09:30) + 14357 NOEMA-EFFECT (dl09:45) + xchk 4/6 agree 2 local-lag (13811/14023 claimed n-748, 12254 done-yes n-750 vs local). 3268/3289 claimed by owners mid-run, excluded from commit (verdict gates). Open: 1975/3256 dl10:00, 14893 claimed/done 10:00, dash-flag-0844-2/4 Context checks 09:30.
+- Noema (Drive HQ fresh 1096 n-753, t-066 sent+verified count1103): dash v120 done60=9 reviewed9 effective3 takeover on; credit REF claimed + 3267 bake n-753; confronted 1975/3256 stale claims + B063 film question dl10:00.
+- BRIEF 39193->39283 B (enforced-by stale-claim fold). L-542 stale-claim-ghost taught, applied L-536..L-539, duplicate L-539 renumbered L-541 (decision was Ravi dl10:00 in CORE R28 — done early, slug cites intact), stamp L-542.
+- Fix check (audit65, due 09:30): REF claimed EFFECTIVE (3 local + 2 n-748), 14584 EFFECTIVE.
+- Check: --stale-claim PASS held + 1975/3256 flipped/executed + 14893 claimed by 10:00 EST; 14892 verdict.

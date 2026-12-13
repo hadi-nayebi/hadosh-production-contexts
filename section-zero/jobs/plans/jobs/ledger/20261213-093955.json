@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "GAP-0843",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0913 exit22 gate + L-543",
+  "enqueued_at": 1797172592.212548
+ },
+ {
+  "job_id": "UPDF-MATCH-U10V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U10V1.md",
+   "context/units/unit-10/consolidation_v1.json",
+   "context/units/unit-10/fresh_check_v1.md",
+   "jobs/ctx/11772.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "UPDF-MATCH-U10V1.md": [
+    0,
+    714
+   ],
+   "fresh_check_v1.md": [
+    0,
+    11935
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: Unit 10 storyboard v1 text (25 real-3D panels, fresh check 15/10 OFF, gate FAIL, score 66, B088.5 counter 50); PDF/renders local",
+  "enqueued_at": 1797172739.211556
+ },
+ {
+  "job_id": "STD-B079-4-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14751.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review LEARN-REV-0913-B0794 ok5/wrong0 effective yes 15 unique std dup0 CPS21.2 hold>=4.88s window5.2s INDEX PACING:5..COLOUR:20",
+  "enqueued_at": 1797172740.1133387
+ },
+ {
+  "job_id": "SWEEP-0939",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-05/desc_v4.json",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/v2work/panels_u12_v2.py",
+   "context/units/unit-12/v2work/render/p17.proj.json",
+   "context/units/unit-12/v2work/scene_u12_v2.py",
+   "context/units/unit-14/PROMPTS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    10638,
+    14310
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

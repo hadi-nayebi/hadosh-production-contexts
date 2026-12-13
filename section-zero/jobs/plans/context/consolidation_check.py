@@ -156,6 +156,21 @@ if _descs:
     except Exception as _e:  # CTXREV-0613: unparseable desc passed keepout clean (except: pass)
         _beat_defects.append(f"keepout: {_descs[-1].name} unparseable ({type(_e).__name__}); "
                              f"balloon placement unmeasured")
+# REF gate (CTXREV-0913): PIPELINE v2 REF is the verification source, but
+# units 12-14 locked with no REF.md and no gate named it (dash-flag-0844-2
+# REF skeleton U03-U09; U12-U14 absent entirely). Locked transcript with no
+# REF.md, or REF line1 without ok/missing/mismatch counts, is a defect.
+if (unit / "TRANSCRIPT_LOCKED.md").exists():
+    _ref = unit / "REF.md"
+    if not _ref.exists():
+        _beat_defects.append(f"REF: {unit.name} TRANSCRIPT_LOCKED.md exists but REF.md missing "
+                             f"(pipeline v2 verification source absent)")
+    else:
+        _l1 = _ref.read_text(errors="ignore").splitlines()[:1]
+        _l1 = _l1[0] if _l1 else ""
+        if not all(k in _l1 for k in ("ok", "missing", "mismatch")):
+            _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks ok/missing/mismatch counts "
+                                 f"(header not machine-readable): {_l1[:80]!r}")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

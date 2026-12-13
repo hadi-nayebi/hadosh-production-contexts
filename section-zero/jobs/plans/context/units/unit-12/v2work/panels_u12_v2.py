@@ -8,8 +8,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); U = os.path.join(H, '..')
 sys.path.insert(0, os.path.join(U, '..', 'unit-01')); import lettering as Lt
-R = os.path.join(H, 'render'); O = os.path.join(U, 'panels_v1'); os.makedirs(O, exist_ok=True)
-D = json.load(open(os.path.join(U, 'desc_v1.json'))); SH = {s['panel']: s for s in json.load(open(os.path.join(H, 'shots_u12_v1.json')))['shots']}
+R = os.path.join(H, 'render'); O = os.path.join(U, 'panels_v2'); os.makedirs(O, exist_ok=True)
+D = json.load(open(os.path.join(U, 'desc_v1.json'))); SH = {s['panel']: s for s in json.load(open(os.path.join(H, 'shots_u12_v2.json')))['shots']}
 W, HH = 2048, 1152
 HAND = os.path.join(U, '..', 'unit-01', 'fonts', 'Kalam-Bold.ttf')
 def sent(n, key='s1', size=40, b=1.0):
@@ -22,8 +22,8 @@ LAB = {  # key in proj, text, dx, dy (px at 2048), size, brightness
  7: sent(7, size=52), 8: sent(8, size=52),
  9: [(f'L2{i}', w, 0, -8, 40, 1.0) for i, (w, _) in enumerate(SH[9]['stack_words'])] + [('fam_water', 'water', 0, -10, 40, 1.0)],
  10: [('attention', 'ATTENTION', 0, 0, 76, 1.0), ('paper_title', 'Attention Is All You Need', 0, 0, 50, 1.0), ('link', '3.2 Quadrillion Tokens', 0, -6, 34, 1.0)],
- 11: [(f'r{i}', w, 0, -6, 28, 1.0) for i, (w, _) in enumerate(SH[11]['river'])] + [('window_top', 'context window', 0, -40, 38, 0.8)],
- 12: [(f'r{i}', w, 0, -6, 28, 1.0) for i, (w, _) in enumerate(SH[12]['river'])] + [('window_top', 'context window', 0, -40, 38, 0.8)],
+ 11: [(f'r{i}', w, 0, -6, 28, 1.0) for i, (w, _) in enumerate(SH[11]['river'])] ,
+ 12: [(f'r{i}', w, 0, -6, 28, 1.0) for i, (w, _) in enumerate(SH[12]['river'])],
  13: sent(13, size=52), 14: sent(14, size=24, b=0.6), 15: sent(15, size=44), 17: sent(17, size=44),
 }
 F = lambda s: ImageFont.truetype(HAND, s)
@@ -34,10 +34,10 @@ def label(img, xy, text, size=44, b=1.0):
     d.text((x, y), text, font=f, fill=tuple(int(c * b + 40 * (1 - b)) for c in (245, 238, 214))); return (x, y, x + tw, y + size * 1.3)
 def mask(img):
     L = img.convert('L'); a = np.asarray(L, float); e = np.asarray(L.filter(ImageFilter.FIND_EDGES), float)
-    m0 = ((a > 60) | (e > 50)).astype('uint8') * 255
+    m0 = ((a > 28) | (e > 30)).astype('uint8') * 255   # v2: dim arrow tips count as picture
     d = np.asarray(Image.fromarray(m0).filter(ImageFilter.BoxBlur(4)), float) / 255
     return d > 0.06
-def fits(m, x, y, w, h, pad=10):
+def fits(m, x, y, w, h, pad=40):   # v2: 40 px clearance, balloons never touch an arrow tip
     H_, W_ = m.shape; x0, y0, x1, y1 = int(x - pad), int(y - pad), int(x + w + pad), int(y + h + pad)
     if x0 < 0 or y0 < 0 or x1 > W_ or y1 > H_: return False
     return not m[y0:y1, x0:x1].any()
@@ -80,6 +80,6 @@ for p in D['panels']:
     img.save(os.path.join(O, p['img']), quality=92)
     log.append(dict(panel=n, beat=p['beat'], img=p['img'], visual='new', balloons=p['balloons'], tags=tags, balloon_boxes=bx, area=round(area, 3)))
     print(n, p['beat'], len(p['balloons']), 'balloons area', round(area, 3), 'tags', len(tags))
-pf = os.path.join(U, 'panels_v1.json'); old = json.load(open(pf))['panels'] if os.path.exists(pf) else []
+pf = os.path.join(U, 'panels_v2.json'); old = json.load(open(pf))['panels'] if os.path.exists(pf) else []
 keep = {x['panel']: x for x in old}; keep.update({x['panel']: x for x in log})
-json.dump(dict(version='v1', panels=[keep[k] for k in sorted(keep)]), open(pf, 'w'), indent=1, ensure_ascii=False)
+json.dump(dict(version='v2', panels=[keep[k] for k in sorted(keep)]), open(pf, 'w'), indent=1, ensure_ascii=False)
