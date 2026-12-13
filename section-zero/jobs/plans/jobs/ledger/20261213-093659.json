@@ -1,0 +1,269 @@
+[
+ {
+  "job_id": "GAP-0913",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/reports/GAP-0913.md",
+   "jobs/ctx/14852.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B002.md": [
+    43396,
+    43732
+   ],
+   "B003.md": [
+    42883,
+    43555
+   ],
+   "B004.md": [
+    28391,
+    28952
+   ],
+   "B005.md": [
+    33459,
+    34020
+   ],
+   "B006.md": [
+    32135,
+    32696
+   ],
+   "B007.md": [
+    36924,
+    37485
+   ],
+   "B008.md": [
+    35951,
+    36512
+   ],
+   "GAP-0913.md": [
+    0,
+    563
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close 5 render-blocked gaps B004-B008 on row13302 probe, fix fm B002-B008",
+  "enqueued_at": 1797172405.3090923
+ },
+ {
+  "job_id": "UPDF-MATCH-U13V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-MATCH-U13V1.md",
+   "jobs/ctx/12570.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-UPDF-MATCH-U13V1.md": [
+    0,
+    538
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-MATCH-U13V1 REV-0913",
+  "enqueued_at": 1797172454.2802625
+ },
+ {
+  "job_id": "GAP-0843",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAP-0843.md",
+   "jobs/ctx/14537.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAP-0843.md": [
+    0,
+    483
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAP-0843 REV-0913",
+  "enqueued_at": 1797172456.7071457
+ },
+ {
+  "job_id": "VAL-CONTIG-B066",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-VAL-CONTIG-B066.md",
+   "jobs/ctx/12764.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-VAL-CONTIG-B066.md": [
+    0,
+    415
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review VAL-CONTIG-B066 REV-0913",
+  "enqueued_at": 1797172458.8047028
+ },
+ {
+  "job_id": "RENDER-QUEUE-TIMEOUT-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-RENDER-QUEUE-TIMEOUT-R.md",
+   "jobs/ctx/13302.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-RENDER-QUEUE-TIMEOUT-R.md": [
+    0,
+    451
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review RENDER-QUEUE-TIMEOUT-R REV-0913",
+  "enqueued_at": 1797172461.2981634
+ },
+ {
+  "job_id": "REF-U10",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REF-U10.md",
+   "jobs/ctx/13098.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-REF-U10.md": [
+    0,
+    394
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REF-U10 REV-0913",
+  "enqueued_at": 1797172463.2119172
+ },
+ {
+  "job_id": "CONVERGE-0905-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-0905-1213.md",
+   "jobs/ctx/14671.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-0905-1213.md": [
+    0,
+    464
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CONVERGE-0905-1213 REV-0913",
+  "enqueued_at": 1797172465.2840576
+ },
+ {
+  "job_id": "REF-U12",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U12.md",
+   "jobs/ctx/13118.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REF-U12.md": [
+    0,
+    2123
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF Unit 12 built: 16 rows ok0 missing14 mismatch2",
+  "enqueued_at": 1797172467.7870498
+ },
+ {
+  "job_id": "LAYER-B077-3-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B077-3-R.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B077-3-R.md": [
+    0,
+    1550
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B077 camera 0 moves frozen pose keyed+landed staging 43058c8, validator 1->1, identity exact, json_writes=1",
+  "enqueued_at": 1797172468.217972
+ },
+ {
+  "job_id": "LAYER-B063-3-R2-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12711.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review LAYER-B063-3-R2-R REV-0913",
+  "enqueued_at": 1797172468.5864499
+ },
+ {
+  "job_id": "SYNC-MERGE-0936",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13128.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0936",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p03.proj.json",
+   "context/units/unit-05/v4work/render/p16.proj.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
