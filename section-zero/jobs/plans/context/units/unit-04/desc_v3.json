@@ -1605,82 +1605,10 @@
    "moves": "NEW VISUAL (film: held + placeholder caption): the right-angle corner of the three axes with tick marks; three dashed orange trial arrows lean between the axes and fade = no direction left perpendicular to all three.",
    "keepout": [
     [
-     0.213,
-     -0.015,
-     0.41200000000000003,
-     0.115
-    ],
-    [
-     0.063,
-     0.05500000000000001,
-     0.247,
-     0.175
-    ],
-    [
-     0.363,
-     0.05500000000000001,
-     0.5670000000000001,
-     0.175
-    ],
-    [
-     0.493,
-     0.15500000000000003,
-     0.627,
-     0.265
-    ],
-    [
-     0.603,
-     0.14500000000000002,
-     0.767,
-     0.255
-    ],
-    [
-     0.538,
-     0.255,
-     0.712,
-     0.365
-    ],
-    [
-     0.633,
-     0.345,
-     0.792,
-     0.455
-    ],
-    [
-     0.663,
-     0.435,
-     0.8220000000000001,
-     0.555
-    ],
-    [
-     0.20299999999999999,
-     0.365,
-     0.342,
-     0.47500000000000003
-    ],
-    [
-     0.268,
-     0.45499999999999996,
-     0.402,
-     0.5650000000000001
-    ],
-    [
-     0.243,
-     0.565,
-     0.397,
-     0.675
-    ],
-    [
-     0.16799999999999998,
-     0.635,
-     0.372,
-     0.745
-    ],
-    [
-     0.318,
-     0.645,
-     0.452,
-     0.755
+     0.03,
+     0.02,
+     0.56,
+     0.54
     ]
    ],
    "zones": [
@@ -1704,8 +1632,9 @@
    "proposed": "A ghost fourth arrow tries three directions and is pushed back each time by the three lit axes (perpendicular test fails), ending on \"all three\".",
    "pad": 6,
    "visual": "new",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p14.jpg",
-   "free_order": true
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/comic_v3/media-generation-u04-n17b-v3-0-e27208e3-1afe-4409-9cdb-3051f42f9f5c.jpg",
+   "free_order": false,
+   "source_comic": "media-generation-u04-n17b-v3-0-e27208e3-1afe-4409-9cdb-3051f42f9f5c.jpg"
   },
   {
    "panel": 18,

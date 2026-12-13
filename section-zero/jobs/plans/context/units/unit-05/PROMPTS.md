@@ -99,3 +99,5 @@ E5 = "Edit this comic-book panel, keeping its exact look: a near-black deep-navy
 - M22 = resume M21 snapshot (fe565c07-…:kznxks) with the M22 CHANGE above.
 - M17b kept with note: a visible glowing local origin, faint straight shafts from the far left curving into it, the arrows bursting out of it as a flower bunch (some tips to the left). Fresh check decides vs the locked line.
 - M22 kept (tag small, sits on the arrowhead). M23/M24/M25 = resume M22 snapshot (fe565c07-…:f7vag4) with their CHANGE lines above.
+- M23 kept. M25 kept. M24 REJECTED: a stray extra "ness" word floats under "kindness". Code removal tried (M24b, a smear left visible: not used). M24c = resume M24 snapshot (fe565c07-…:x057nk) CHANGE "remove the extra separate word ness under kindness; kindness/darkness dim ghostly cream tags; nothing else" — check.
+- M24c kept (kindness 'ness' not glowing as strongly as darkness'; minor, fresh check notes).

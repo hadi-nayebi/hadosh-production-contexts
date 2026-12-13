@@ -6,7 +6,7 @@
 sourced=6 gaps_closed=0 gaps_opened=0 plan_ready=yes (B099 completeness gaps_open 0->0, score 1.0->1.0, plan_ready True->True) json_writes=0
 
 ## CLAIMS
-- 6 PROPOSED raw bullets appended to plans/context/B099.md; arc v4 is a proposal, not approved — src: plans/B087-107.md:5
+- 6 PROPOSED raw bullets appended to plans/context/B099.md; arc v4 is a proposal, not approved — src: plans/B087-107.md:6 (reviewer fix REVIEW-CTXREV-0043-RES5: was :5, frames line)
 - B099 opens b099-107 Borrow and context / M12 book line to borrow to bank to river — src: plans/observe/OBS_story-arc-after-concepts.md:30; plans/B087-107.md:66
 - Paragraphs main point, book one line, B099 reworded 8.93->6.00 s, chapter step gone — src: plans/B087-107.md:15; plans/observe/OBS_story-arc-after-concepts.md:91
 - Cut defect D4 lone gold line, all context gone B099->B100 — src: plans/B087-107.md:102
