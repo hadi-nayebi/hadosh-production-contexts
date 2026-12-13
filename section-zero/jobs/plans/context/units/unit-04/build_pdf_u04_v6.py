@@ -40,7 +40,8 @@ d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"{C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
-d.text((mar + 60, 470), ('80% GATE (actual visuals, Hadi 00:23): PASS — every panel has a visual; ' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]} · ') + 'LAYOUT: 2x2 storyboard only, each comic image appears once (no collage pages)', font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
+d.text((mar + 60, 458), ('80% GATE (actual visuals, Hadi 00:23): PASS — every panel has a visual; ' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]} · ') + 'LAYOUT: 2x2 storyboard only, each comic image appears once (no collage pages)', font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
+d.text((mar + 60, 492), 'PANELS (row 10081): panels_v5 18/18 distinct md5, P11-P18 labelled NEW VISUAL, desc_v6 keepout 18/18; panels_v2 13/18 + groundtruth/v1 15/18 duplicate md5 documented in appendix - no pixel tweaks', font=fnt(27, True), fill=(30, 60, 150))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
 d.text((bx0, 315), 'CLOCK: live v97 (12f52f4b), mixed mode · + beat-local offsets', font=fnt(36, True), fill=RED)
@@ -139,7 +140,8 @@ GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.g
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     COMIC['path'] = os.path.join(fr, p['img'])
-    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p['panel'] in (12, 13, 14, 16, 17) else []);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log COMIC['new'] = p.get('visual') == 'new'
+    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p['panel'] in (12, 13, 14, 16, 17) else []);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
+    COMIC['new'] = p.get('visual') == 'new'  # restored v6 fix (fresh_check_v9: was swallowed by the comment)
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 2:  # v6: other split points of the same words, so a left-to-right / top-to-bottom order can be found (P17)
@@ -160,7 +162,7 @@ def panel_at(pg, d, p, x, yv):
     tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge→U5' if n.startswith('hinge-out') else \
           ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ''
     NEWV = p.get('visual') == 'new'
-    if NEWV: tag += ' · NEW VISUAL (not in live)'
+    if NEWV: tag += ' · NEW VISUAL'
     d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · live {p['t0']:.1f}–{p['t1']:.1f} s (beat +{p['local0']:.2f}) · moment {p['frame_t']:.1f} s{tag}",
            font=fnt(32, NEWV), fill=(30, 60, 150) if NEWV else (RED if 'OWED' in tag else GREY))
 def draw_timeline(d, ty):

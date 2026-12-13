@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "DISPATCH-SLOTCOUNT-1740",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23310.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "dispatcher busy = own claimed rows only (claimed_by: dispatcher) + load guard; tool dispatch_busy.py; L-628",
+  "enqueued_at": 1797201772.408308
+ },
+ {
+  "job_id": "SYNC-MERGE-1804",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1549.md",
+   "jobs/ctx/1550.md",
+   "jobs/ctx/GAPCLOSE-LEARN1747-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1748-1213.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1805",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-08/panels_v2.py"
+  ],
+  "lines_added": 13,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

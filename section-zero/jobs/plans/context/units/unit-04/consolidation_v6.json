@@ -73,7 +73,7 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "eta_final_est": "97.6% after fresh check · 99% after tag fix",
+ "eta_final_est": "~98.5% after fresh check · 99% after tag fix",
  "cover_note": "STAMPED 02:46 (v4) · clock = live v97 (12f52f4b) mixed mode + beat-local · build rows 11151–11201 landed staging",
  "left": [
   "[fresh] Ravi's fresh check of v6: P13, P14, P17 split balloons (now top-to-bottom) + all panels → fresh_status.json, re-run build",
@@ -87,9 +87,8 @@
   "One clock = LIVE v97 (12f52f4b), mixed mode (was staging): every line timed from word times of the live takes, with its beat-local offset (survives the JSON re-compartment); CLOCK_TABLE rebuilt; panel moment defined for every panel (own span end − 0.25 s).",
   "Live film check page: live B036 and B038 still play PRE-LOCK takes (heard vs locked recorded per beat); no narration overlaps (min gap +0.32 s); live B036–B039 picture = older live build (5 live frames), B040–B048 audio-only.",
   "P17 description now matches the picture: faint dashed orange trial lines on the tray floor (crop evidence), the fade marked PROPOSED (Noema's 17/18 fixed).",
-  "Split balloons on P12/P13/P14/P16/P17 re-placed by code to read left-to-right / top-to-bottom (Unit 1 v9); art unchanged.",
-  "Noema's sheet F1–F8 fixed: B036 s1/s2 timed separately (P1/P2); stale '4:16–5:30' and all cut/staging times removed from panel text; 8/3/0 tally restated from the table; frame time defined for P1/P3/P5/P11/P14; skeleton takes no longer claimed.",
-  "Appendix: real status of build rows 11151–11201 and asset rows 13148/13158/13168 (landed proof, review verdict, VERIFY owed); Noema credited (NOEMA_XCHECK_U04.md).",
-  "Panel distinctness (row 10081): panels_v2 13/18 distinct md5 (p10=p13=p18, p11=p12, p14=p15=p16) mirrored groundtruth/v1 15/18 (p11=p12, p14=p15=p16); panels_v5 used here is 18/18 distinct, P11-P18 labelled NEW VISUAL, desc_v6 keepout 18/18. No pixel-tweak distinctness."
+  "Balloons re-lettered by code (art unchanged): P13/P14/P17 splits now read top-to-bottom, P12/P16 fit one balloon; after fresh_check_v9 the lost new-visual flag was restored so balloons keep clear of the comic's own drawn boats, bracket and orange lines; P18 caption shortened to fit.",
+  "Noema's sheet F1–F8 fixed: B036 s1/s2 timed separately (P1/P2); stale '4:16–5:30' and all cut/staging times removed from panel text; tally recounted from the table as 9/2/2 (old 8/3/0 was a miscount); frame time defined for P1/P3/P5/P11/P14; skeleton takes no longer claimed.",
+  "Appendix: real status of build rows 11151–11201 and asset rows 13148/13158/13168 (landed proof, review verdict, VERIFY owed); Noema credited (NOEMA_XCHECK_U04.md)."
  ]
 }

@@ -298,10 +298,12 @@ def place(img,balloons):
     for xx,yy,w,h,L in out: Lt.draw(img,L,xx,yy)
     return [dict(box=[round(xx/W,3),round(yy/HH,3),round((xx+w)/W,3),round((yy+h)/HH,3)],words=len(L.get('text','').split())) for xx,yy,w,h,L in out],area
 if __name__=='__main__':
-    lo,hi=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (1,17)
+    if len(sys.argv)>2: lo,hi=int(sys.argv[1]),int(sys.argv[2]); want=set(range(lo,hi+1))
+    elif len(sys.argv)>1: want=set(int(x) for x in sys.argv[1].split(',')); lo,hi=min(want),max(want)
+    else: lo,hi,want=1,17,set(range(1,18))
     log=[]
     for n,(fn,beat,bal) in enumerate(zip(BUILDERS,BEATS,BALLOONS),1):
-        if not lo<=n<=hi: continue
+        if n not in want: continue
         img,tags=fn(); assert len(tags)<=6,(n,tags)
         tb=[tag(img,t,x,y) for t,x,y in tags]
         bx,area=place(img,bal) if bal else ([],0)
