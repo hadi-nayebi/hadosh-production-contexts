@@ -24,7 +24,7 @@
    "label": "Fresh independent panel check",
    "weight": 10,
    "done": 1.0,
-   "evidence": "fresh_check_v1.md: different fresh worker, first pass 14 CONFIRMED / 3 OFF (P3, P9, P13); fixed + re-rendered; second fresh re-checker 07:58: 17/17 CONFIRMED."
+   "evidence": "fresh_check_v2.md: three different fresh checkers (none made the panels): Batch A P1-P10 10/10 CONFIRMED; Batch B P11-P17 6 CONFIRMED / P13 OFF -> P13 rebuilt (v2b) -> third checker CONFIRMED: 17/17 on the v2 images."
   },
   {
    "label": "Strengths and weaknesses",
@@ -68,13 +68,15 @@
   "Balloons re-placed with a 40 px clearance and a stricter picture mask: no balloon touches an arrow tip (v1: P1, P3, P5, P10).",
   "P11/P12: unplanned 'context window' label removed (the balloon speaks it).",
   "P13: unsure threads split into a gold low arc and a blue high arc with spaced dashes, so each pair can be traced; bank's arrow lilac.",
-  "P15/P16: blank and answer arrows real gold (v1 read cream). P17: every thread ends in its own gold cone head on a half-ring, pointing at the blank."
+  "P15/P16: blank and answer arrows real gold (v1 read cream). P17: every thread ends in its own gold cone head on a half-ring, pointing at the blank.",
+  "P13 rebuilt after the second fresh check (v2b): only bank's threads back to each earlier word, gold low arc + blue high arc per pair, traceable."
  ],
  "left": [
   "Hadi reviews the visuals (cap 79 until then).",
   "TX-U12-LOCK row 12810: Ravi TTS (never the clone), ASR exact, pace 4.8-5.4, retime the clock.",
   "Noema independent description + cross-check.",
   "Build rows for the new visuals, check against real renders.",
-  "Weaknesses in STRENGTHS_WEAKNESSES.md (sentence label budget, dense all-to-all threads, B102 language colours vs Unit 9)."
+  "Weaknesses in STRENGTHS_WEAKNESSES.md (sentence label budget, dense all-to-all threads, B102 language colours vs Unit 9).",
+  "Optional polish from fresh_check_v2: P13 gold leans lemon and arcs crowd at bank; P17 'the' thread leaves the frame edge; P11/P12 sentence sits on the box edge; P2/P4 crossings carried from v1."
  ]
 }

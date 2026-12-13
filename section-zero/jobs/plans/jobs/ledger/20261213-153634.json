@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U12V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U12V1.md",
+   "context/units/unit-12/consolidation_v2.json",
+   "context/units/unit-12/fresh_check_v2.md",
+   "context/units/unit-12/v2work/run_render_v2.sh",
+   "context/units/unit-14/v2work/run_render_v2.sh"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-MATCH-U12V1.md": [
+    0,
+    1099
+   ],
+   "fresh_check_v2.md": [
+    10570,
+    12464
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UNIT12-14-V2: storyboard v1->v2 defect fixes, U12 17/17 + U14 13/13 fresh CONFIRMED, gate PASS, score 66 (PDFs local)",
+  "enqueued_at": 1797194012.6925826
+ },
+ {
+  "job_id": "REF-U04-ARROW-COUNTS",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U04-ARROW-COUNTS.md",
+   "context/units/unit-04/REF.md",
+   "jobs/ctx/20355.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "REF-U04-ARROW-COUNTS.md": [
+    0,
+    1295
+   ],
+   "REF.md": [
+    12390,
+    14299
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row20355 REF-U04 arrow counts P11-P16/P18 from panel frames: 12 shafts/13 tags B043-B046 mismatch, P18 2 heads ok; cells ok42/mismatch24/missing12",
+  "enqueued_at": 1797194073.5128357
+ },
+ {
+  "job_id": "SYNC-MERGE-1536",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13175.md",
+   "jobs/ctx/13192.md",
+   "jobs/ctx/19193.md",
+   "jobs/ctx/3290.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1536",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/panels_v2.json"
+  ],
+  "lines_added": 424,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
