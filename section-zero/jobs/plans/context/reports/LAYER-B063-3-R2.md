@@ -1,0 +1,2 @@
+# LAYER-B063-3-R2 report — REV-0908 09:10 EST
+Redo of 12088 per r-258. _landed LAYER-B063-3-R validator 90->90 json_writes=1 credited; b061-065.json byte-identical 365690B sha256 d5bcbb7c8937f85daeefda787aa4cc72ac8eac44fd7c6f16a66326fe3d1bcb71, diff 10 paths 0 out-of-scope. 390px still settled work/13302/b063_424.8_390px.png 390x219 55720B MANIFESTO-0900/r-286. REV-0908 W1 ok3/wrong2-as-found, metadata fixed, flipped done effective yes. gaps_closed=0 plan_ready=no.
