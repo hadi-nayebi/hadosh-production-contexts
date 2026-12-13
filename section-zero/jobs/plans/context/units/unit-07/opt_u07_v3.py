@@ -40,6 +40,7 @@ def fit(h, p0, n_rep, start_cam, rng):
             if k in (1, 2):
                 base = (S_for(p0).JIT if h == 0 else np.zeros(13))[i] if False else 0
                 q[key][i] = float(np.clip(q[key][i] + rng.normal(0, 6), -lim if h else -lim, lim if h else lim)) if h else float(np.clip(q[key][i] + rng.normal(0, 6), -lim, lim))
+            elif os.environ.get('FIXLEN'): q[key][i] = float(np.clip(q[key][i] + rng.normal(0, 3), -lim, lim))
             else: q['len'][i] = float(np.clip(q['len'][i] + rng.normal(0, 0.12), 1.35, 2.0))
             if h == 0: q['jit0'][8] = q['jit0'][0] + q.get('cott', 30)
             q['len'][8] = q['len'][0]
@@ -57,7 +58,9 @@ if __name__ == '__main__':
         def orb(c): v = np.array(c['loc']) - np.array(c['look']); d = np.linalg.norm(v); return (math.degrees(math.atan2(v[1], v[0])), math.degrees(math.asin(v[2] / d)), d)
         s0, s1 = orb(p.pop('cam0')), orb(p.pop('cam1')); p.pop('metrics', None)
     b0 = fit(0, p, 1, s0, rng); p = b0[1]
-    b1 = fit(1, p, 8, s1, rng); p = b1[1]
+    if os.environ.get('ONLY0'): b1 = (0, p, s1, *penal(S_for(p).arrows(8), cam_from([0.3, 0, 0], *s1), 1)[1:])
+    else: b1 = fit(1, p, 8, s1, rng)
+    p = b1[1]
     p['cam0'] = cam_from([0.3, 0, 0], *b0[2]); p['cam1'] = cam_from([0.3, 0, 0], *b1[2])
     p['metrics'] = {'h0': {k: b0[3][k] for k in ('head_clear', 'worst', 'view', 'gap', 'tipsep')} | {'pair_px': round(float(b0[4]))}, 'h1': {k: b1[3][k] for k in ('head_clear', 'worst', 'view', 'gap', 'tipsep')} | {'pair_px': round(float(b1[4]))}}
     json.dump(p, open('chk_u07_v3.json', 'w'), indent=1); print('WROTE', p['metrics'])

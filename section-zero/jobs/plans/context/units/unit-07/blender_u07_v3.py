@@ -37,7 +37,7 @@ def emis(col, strength, name, lit=None):
         e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = lc; e.inputs[1].default_value = strength * 0.55; nt.links.new(e.outputs[0], o.inputs[0]); return m
     b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = lc; b.inputs['Roughness'].default_value = 0.32
     b.inputs['Metallic'].default_value = 0.15; b.inputs['Coat Weight'].default_value = 0.35
-    b.inputs['Emission Color'].default_value = lc; b.inputs['Emission Strength'].default_value = strength * 0.11   # glow kept, but shading dominates
+    b.inputs['Emission Color'].default_value = lc; b.inputs['Emission Strength'].default_value = strength * 0.15   # glow kept, but shading dominates
     nt.links.new(b.outputs[0], o.inputs[0]); return m
 def srgb2lin(c):
     c = c / 255; return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
