@@ -16,6 +16,7 @@
    ],
    "written": {
     "narration": "Before the answer appears, try to find the next move.",
+    "caption": "Before the answer appears, try to find the next move.",
     "on_screen_text": [
      "LLM"
     ],
@@ -74,6 +75,7 @@
    ],
    "written": {
     "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+    "caption": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
     "on_screen_text": [
      "LANGUAGE MODELS",
      "Google"
@@ -141,6 +143,7 @@
    ],
    "written": {
     "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+    "caption": "And the picture you develop here will be one of our tools throughout the rest of the series.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
@@ -206,6 +209,7 @@
    ],
    "written": {
     "narration": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+    "caption": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -258,6 +262,7 @@
    "motifs": [],
    "written": {
     "narration": "Give the computer a four and this list, and it can look up the word yacht.",
+    "caption": "Give the computer a four and this list, and it can look up the word yacht.",
     "on_screen_text": [
      "4",
      "yacht"

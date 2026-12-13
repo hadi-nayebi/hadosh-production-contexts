@@ -174,11 +174,12 @@
     "job": "SKEL-B071",
     "context": "plans/context/B071.md",
     "plan_ready": "no",
-    "maturity": "layer-assets",
+    "maturity": "layer-camera",
     "next": "LAYER-B071-1..5 (background/space, main assets, camera, pulses, pace check)",
     "layers_done": [
      "LAYER-B071-1 background (b071-void)",
-     "LAYER-B071-2 main assets (13 cream rays + centre glow, static; camera/re-base shared arrow, pulses, house label owed LAYER-B071-3/4)"
+     "LAYER-B071-2 main assets (13 cream rays + centre glow, static; camera/re-base shared arrow, pulses, house label owed LAYER-B071-3/4)",
+     "LAYER-B071-3 camera (one eased pull-back scale 1.00->0.72, rays dim 0.45, centre glow 1.8x; origin-travel/mean-recolour gaps named in node why)"
     ]
    }
   }
@@ -4145,7 +4146,7 @@
      519.370856,
      525.349899
     ],
-    "why": "LAYER-B071-2 main1345 row3290: main assets for ARC-9 pull-back - 13 cream home rays carried at B068 tips (material colours drained, axes/legend/labels exited per B071.md:52,60; no second ray set B071.md:62) + centre glow (shared direction end-on). Static placement only: pull-back/convergence camera = LAYER-B071-3, pulses = LAYER-B071-4, house label re-entry owned b061-065 (B071.md:61). Node time = b071-void window (film beat 527.104189-532.983356).",
+    "why": "LAYER-B071-2 main1345 row3290: main assets for ARC-9 pull-back - 13 cream home rays carried at B068 tips (material colours drained, axes/legend/labels exited per B071.md:52,60; no second ray set B071.md:62) + centre glow (shared direction end-on). Static placement only: pull-back/convergence camera = LAYER-B071-3, pulses = LAYER-B071-4, house label re-entry owned b061-065 (B071.md:61). Node time = b071-void window (film beat 527.104189-532.983356). LAYER-B071-3 fwd1403 row3291 camera: one eased pull-back (dolly-out) scale 1.00->0.72 node 521.259->525.05 (film 528.992->532.783), 0 interior stops, peak tip speed ~0.33px/frame <=6 (B071.md:254,413); start anchored proportionally to decided cut 455.59 'draw together' (B071.md:413) on locked narration (no word timings B071.md:641, re-anchor on new audio); 13 rays dim to 0.45, centre glow (shared direction end-on) scales 1.0->1.8 so WHY 13 become one reads (t-075); seeded ray13 tip (768,326) is NOT mean direction (centred mean ~0.4px) so it was NOT recoloured as mean - 12+mean (B071.md:161) vs fragment 13 homes+glow reconciliation owed Ravi, named not falsified; origin travel centre->top-left (B071.md:56,60) not encodable in scale/opacity tracks only - named gap, no invented camera keys/FOV (none in sources B071.md:258). No house label in B071 (B071.md:625).",
     "data": {
      "homes": [
       {
@@ -4259,7 +4260,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 1 'timber cabin' (48 m2, 75 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 1 'timber cabin' (48 m2, 75 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray02",
@@ -4290,7 +4308,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 2 'wood bungalow' (92 m2, 32 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 2 'wood bungalow' (92 m2, 32 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray03",
@@ -4321,7 +4356,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 3 'frame farmhouse' (185 m2, 115 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 3 'frame farmhouse' (185 m2, 115 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray04",
@@ -4352,7 +4404,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 4 'timber lodge' (260 m2, 22 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 4 'timber lodge' (260 m2, 22 yr, wood); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray05",
@@ -4387,7 +4456,24 @@
       "origin": [
        0.5,
        0.497222
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray06",
@@ -4422,7 +4508,24 @@
       "origin": [
        0.5,
        0.497222
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray07",
@@ -4457,7 +4560,24 @@
       "origin": [
        0.5,
        0.497222
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray08",
@@ -4492,7 +4612,24 @@
       "origin": [
        0.5,
        0.497222
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray13",
@@ -4527,7 +4664,24 @@
       "origin": [
        0.5,
        0.497222
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray09",
@@ -4558,7 +4712,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 9 'stone cottage' (65 m2, 143 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 9 'stone cottage' (65 m2, 143 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray10",
@@ -4589,7 +4760,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 10 'stone farmhouse' (174 m2, 94 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 10 'stone farmhouse' (174 m2, 94 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray11",
@@ -4620,7 +4808,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 11 'stone manor' (284 m2, 135 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 11 'stone manor' (284 m2, 135 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-ray12",
@@ -4651,7 +4856,24 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 12 'stone courtyard house' (135 m2, 56 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62)."
+      "why": "LAYER-B071-2 main1345: home 12 'stone courtyard house' (135 m2, 56 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "tracks": {
+       "opacity": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         0.45,
+         "smooth"
+        ],
+        [
+         525.349899,
+         0.45
+        ]
+       ]
+      }
      },
      {
       "id": "b071-centre-glow",
@@ -4677,13 +4899,55 @@
       "fill": {
        "color": "#F9D274"
       },
-      "why": "LAYER-B071-2 main1345: shared/mean house direction seen end-on at local origin (cloned b066-centre-glow geometry/ink #F9D274; centred B068 tips mean vector measured 0.4px, so no invented mean-arrow direction - re-based shared arrow geometry is LAYER-B071-3 camera/re-base, cut 459.4 brighter yellow centre B071.md:56).",
+      "why": "LAYER-B071-2 main1345: shared/mean house direction seen end-on at local origin (cloned b066-centre-glow geometry/ink #F9D274; centred B068 tips mean vector measured 0.4px, so no invented mean-arrow direction - re-based shared arrow geometry is LAYER-B071-3 camera/re-base, cut 459.4 brighter yellow centre B071.md:56). LAYER-B071-3 fwd1403: glow grows 1.0->1.8 during pull-back, shared direction end-on brightens as rays dim.",
       "origin": [
        0.5,
        0.497222
-      ]
+      ],
+      "tracks": {
+       "scale": [
+        [
+         521.259,
+         1
+        ],
+        [
+         525.05,
+         1.8,
+         "smooth"
+        ],
+        [
+         525.349899,
+         1.8
+        ]
+       ]
+      }
      }
-    ]
+    ],
+    "origin": [
+     0.5,
+     0.497222
+    ],
+    "tracks": {
+     "scale": [
+      [
+       519.370856,
+       1
+      ],
+      [
+       521.259,
+       1
+      ],
+      [
+       525.05,
+       0.72,
+       "smooth"
+      ],
+      [
+       525.349899,
+       0.72
+      ]
+     ]
+    }
    },
    {
     "id": "skel-cap-b071",
