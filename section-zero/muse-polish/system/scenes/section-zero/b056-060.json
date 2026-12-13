@@ -3,7 +3,8 @@
   "b056-060: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "TX-U06-LOCK (row 10372, 2026-12-13): Unit 6 LOCKED transcript (Hadi 2026-12-12 23:53, plans/context/units/unit-06/TRANSCRIPT_LOCKED.md): new B059.1 \"So let's choose a different three.\" + 2.0 s silent slot-machine roll, B060 new wording (price / carrying / time on board); B057-B059 verbatim unchanged, B061-B065 verbatim (retimed +5.740041 s with everything after B060). Ravi TTS takes B059.1_ravi.wav (speed 142, pace 5.281) + B060_ravi.wav (speed 109, pace 4.935), ASR exact, never clone voice.",
   "VAL-CONTIG-B056 (row 12762, 2026-12-13): whole fragment retimed +0.595522s (beats, audio clip windows, node/caption times + track keys) so B056 start 373.743401 == B055 end after row 12761 b051-055 -4.501416s shift; B060 end now 412.574900 (B061 edge is row 12763).",
-  "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026)."
+  "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026).",
+  "LAYER-B059-1-SLOT (row 11742, 2026-12-13): B059.1 slot-machine dials built in staging — three-window strip + lever, dials roll decelerating in the ~2 s silent roll, zero readable labels, settles node 446.30/446.70/447.00 before B060; old axis words fade to 0.25; fan/void held."
  ],
  "beats": [
   {
@@ -157,7 +158,11 @@
      },
      {
       "layer": "b059-fan",
-      "why": "slot-machine roll: B059 fan held while dials roll ~2 s through other properties with no narration, landing on price / carrying / time on board for B060 (Hadi locked Unit 6 transcript 2026-12-12 23:53; roll animation is a later LAYER job, fan pose held here)"
+      "why": "fan held beneath the slot strip while the dials roll (LAYER-B059-1-SLOT row 11742 built the roll deferred by TX-U06-LOCK row 10372)"
+     },
+     {
+      "layer": "b0591-slot",
+      "why": "slot-machine dials (LAYER-B059-1-SLOT row 11742): strip+lever in during the line, three dials roll decelerating through the ~2 s silent roll with zero readable labels, settle one by one before B060; fan/void held beneath"
      },
      {
       "layer": "skel-cap-b059.1",
@@ -170,7 +175,7 @@
     "context": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
     "maturity": "skeleton",
-    "next": "LAYER slot-machine roll + B060 axis relabel"
+    "next": "B060 axis relabel (price/carry/time) + ear/phone check"
    }
   },
   {
@@ -4033,7 +4038,7 @@
        1280,
        720
       ],
-      "why": "measurement axis 'size' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.165, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). LAYER-B059-2: continued unchanged at full strength across B058>B059 seam film 382.624187 and held static through B059 to B059>B060 seam film 389.351666, the same pose b060-fan regroup starts from (B059.md:357 static fan hold, GAPCLOSE-B059-1045; B058.md HANDOFF; b056-060.style.md rule 1 one held local space, no re-entry/re-pulse at either edge). LAYER-B059-4 pulse on 'dimensions' (row 3232): 1->1.10->1 scale of the whole axis (line + plaque) about fan origin (640,360) so lines lengthen radially and plaques stay on their line ends, peak node 385.825854 = film 387.959187, 20 ms before /m/ onset of stressed -MEN- at clip 5.105 s (di/MEN dip 5.100, 5 ms RMS); the size/age/speed axes are the three dimensions; one pulse for 'three dimensions'; SYNC.md rules 1/9, no colour change.",
+      "why": "measurement axis 'size' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.165, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). LAYER-B059-2: continued unchanged at full strength across B058>B059 seam film 382.624187 and held static through B059 to B059>B060 seam film 389.351666, the same pose b060-fan regroup starts from (B059.md:357 static fan hold, GAPCLOSE-B059-1045; B058.md HANDOFF; b056-060.style.md rule 1 one held local space, no re-entry/re-pulse at either edge). LAYER-B059-4 pulse on 'dimensions' (row 3232): 1->1.10->1 scale of the whole axis (line + plaque) about fan origin (640,360) so lines lengthen radially and plaques stay on their line ends, peak node 385.825854 = film 387.959187, 20 ms before /m/ onset of stressed -MEN- at clip 5.105 s (di/MEN dip 5.100, 5 ms RMS); the size/age/speed axes are the three dimensions; one pulse for 'three dimensions'; SYNC.md rules 1/9, no colour change. | LAYER-B059-1-SLOT (row 11742): old axis word fades to 0.25 during the B059.1 dial roll (desc_v2 panel 8).",
       "children": [
        {
         "id": "b059-axisline-size",
@@ -4085,6 +4090,25 @@
          1,
          "smooth"
         ]
+       ],
+       "opacity": [
+        [
+         436.816983,
+         1
+        ],
+        [
+         445.49117,
+         1
+        ],
+        [
+         446.0,
+         0.25,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0.25
+        ]
        ]
       },
       "origin": [
@@ -4101,7 +4125,7 @@
        1280,
        720
       ],
-      "why": "measurement axis 'age' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.412, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). LAYER-B059-2: continued unchanged at full strength across B058>B059 seam film 382.624187 and held static through B059 to B059>B060 seam film 389.351666, the same pose b060-fan regroup starts from (B059.md:357 static fan hold, GAPCLOSE-B059-1045; B058.md HANDOFF; b056-060.style.md rule 1 one held local space, no re-entry/re-pulse at either edge). LAYER-B059-4 pulse on 'dimensions' (row 3232): 1->1.10->1 scale of the whole axis (line + plaque) about fan origin (640,360) so lines lengthen radially and plaques stay on their line ends, peak node 385.825854 = film 387.959187, 20 ms before /m/ onset of stressed -MEN- at clip 5.105 s (di/MEN dip 5.100, 5 ms RMS); the size/age/speed axes are the three dimensions; one pulse for 'three dimensions'; SYNC.md rules 1/9, no colour change.",
+      "why": "measurement axis 'age' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.412, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). LAYER-B059-2: continued unchanged at full strength across B058>B059 seam film 382.624187 and held static through B059 to B059>B060 seam film 389.351666, the same pose b060-fan regroup starts from (B059.md:357 static fan hold, GAPCLOSE-B059-1045; B058.md HANDOFF; b056-060.style.md rule 1 one held local space, no re-entry/re-pulse at either edge). LAYER-B059-4 pulse on 'dimensions' (row 3232): 1->1.10->1 scale of the whole axis (line + plaque) about fan origin (640,360) so lines lengthen radially and plaques stay on their line ends, peak node 385.825854 = film 387.959187, 20 ms before /m/ onset of stressed -MEN- at clip 5.105 s (di/MEN dip 5.100, 5 ms RMS); the size/age/speed axes are the three dimensions; one pulse for 'three dimensions'; SYNC.md rules 1/9, no colour change. | LAYER-B059-1-SLOT (row 11742): old axis word fades to 0.25 during the B059.1 dial roll (desc_v2 panel 8).",
       "children": [
        {
         "id": "b059-axisline-age",
@@ -4153,6 +4177,25 @@
          1,
          "smooth"
         ]
+       ],
+       "opacity": [
+        [
+         436.816983,
+         1
+        ],
+        [
+         445.49117,
+         1
+        ],
+        [
+         446.0,
+         0.25,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0.25
+        ]
        ]
       },
       "origin": [
@@ -4169,7 +4212,7 @@
        1280,
        720
       ],
-      "why": "measurement axis 'speed' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.905, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). LAYER-B059-2: continued unchanged at full strength across B058>B059 seam film 382.624187 and held static through B059 to B059>B060 seam film 389.351666, the same pose b060-fan regroup starts from (B059.md:357 static fan hold, GAPCLOSE-B059-1045; B058.md HANDOFF; b056-060.style.md rule 1 one held local space, no re-entry/re-pulse at either edge). LAYER-B059-4 pulse on 'dimensions' (row 3232): 1->1.10->1 scale of the whole axis (line + plaque) about fan origin (640,360) so lines lengthen radially and plaques stay on their line ends, peak node 385.825854 = film 387.959187, 20 ms before /m/ onset of stressed -MEN- at clip 5.105 s (di/MEN dip 5.100, 5 ms RMS); the size/age/speed axes are the three dimensions; one pulse for 'three dimensions'; SYNC.md rules 1/9, no colour change.",
+      "why": "measurement axis 'speed' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.905, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). LAYER-B059-2: continued unchanged at full strength across B058>B059 seam film 382.624187 and held static through B059 to B059>B060 seam film 389.351666, the same pose b060-fan regroup starts from (B059.md:357 static fan hold, GAPCLOSE-B059-1045; B058.md HANDOFF; b056-060.style.md rule 1 one held local space, no re-entry/re-pulse at either edge). LAYER-B059-4 pulse on 'dimensions' (row 3232): 1->1.10->1 scale of the whole axis (line + plaque) about fan origin (640,360) so lines lengthen radially and plaques stay on their line ends, peak node 385.825854 = film 387.959187, 20 ms before /m/ onset of stressed -MEN- at clip 5.105 s (di/MEN dip 5.100, 5 ms RMS); the size/age/speed axes are the three dimensions; one pulse for 'three dimensions'; SYNC.md rules 1/9, no colour change. | LAYER-B059-1-SLOT (row 11742): old axis word fades to 0.25 during the B059.1 dial roll (desc_v2 panel 8).",
       "children": [
        {
         "id": "b059-axisline-speed",
@@ -4220,6 +4263,25 @@
          442.351983,
          1,
          "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         436.816983,
+         1
+        ],
+        [
+         445.49117,
+         1
+        ],
+        [
+         446.0,
+         0.25,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0.25
         ]
        ]
       },
@@ -13846,6 +13908,750 @@
      456.240357
     ],
     "why": "SKEL-B060: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "b0591-slot",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     443.544462,
+     447.24117
+    ],
+    "why": "LAYER-B059-1-SLOT (row 11742): B059.1 slot machine — dark three-window strip + lever slides in along the top during \"So let's choose a different three.\", dials roll decelerating through the ~2 s silent roll (zero readable labels; price/carry/time first readable at B060), settling one by one node 446.30/446.70/447.00, fan/void held beneath, old axis words fading to 0.25. src: plans/context/units/unit-06/desc_v2.json panel 8; plans/context/B059.1.md gaps[2]",
+    "children": [
+     {
+      "id": "b0591-slot-strip",
+      "type": "path",
+      "box": [
+       340,
+       28,
+       600,
+       104
+      ],
+      "path": {
+       "d": "M 16 0 L 584 0 Q 600 0 600 16 L 600 88 Q 600 104 584 104 L 16 104 Q 0 104 0 88 L 0 16 Q 0 0 16 0 Z",
+       "strokes": [
+        {
+         "color": "#8fd8ff",
+         "width": 3.0,
+         "opacity": 0.85
+        }
+       ],
+       "fill": {
+        "color": "#101820",
+        "opacity": 0.92
+       }
+      },
+      "why": "slot-machine strip along the top where the '?' chips sat (desc_v2 panel 8 keepout top strip)",
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ],
+       "y": [
+        [
+         443.544462,
+         6
+        ],
+        [
+         443.9,
+         6
+        ],
+        [
+         444.5,
+         28,
+         "smooth"
+        ],
+        [
+         447.24117,
+         28
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-lever",
+      "type": "path",
+      "box": [
+       952,
+       28,
+       56,
+       104
+      ],
+      "path": {
+       "d": "M 14 88 L 30 30 M 30 30 m -13 0 a 13 13 0 1 0 26 0 a 13 13 0 1 0 -26 0 Z",
+       "strokes": [
+        {
+         "color": "#e9d584",
+         "width": 6.0,
+         "cap": "round"
+        }
+       ],
+       "fill": {
+        "color": "#e9d584"
+       }
+      },
+      "why": "slot lever, pulled as the line lands so the roll reads as choosing (desc_v2 panel 8)",
+      "origin": [
+       0.25,
+       0.85
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ],
+       "angle": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         445.2,
+         0
+        ],
+        [
+         445.49117,
+         38,
+         "smooth"
+        ],
+        [
+         445.9,
+         0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-window-1",
+      "type": "path",
+      "box": [
+       370,
+       48,
+       150,
+       64
+      ],
+      "path": {
+       "d": "M 10 0 L 140 0 Q 150 0 150 10 L 150 54 Q 150 64 140 64 L 10 64 Q 0 64 0 54 L 0 10 Q 0 0 10 0 Z",
+       "strokes": [
+        {
+         "color": "#5eb7e6",
+         "width": 2.5,
+         "opacity": 0.9
+        }
+       ],
+       "fill": {
+        "color": "#0a0f16",
+        "opacity": 0.95
+       }
+      },
+      "why": "slot window 1 of 3: one window per chosen property, no label during the roll",
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-dial-1",
+      "type": "path",
+      "box": [
+       370,
+       48,
+       150,
+       64
+      ],
+      "path": {
+       "d": "M 87.0 32.0 L 99.0 32.0 M 83.5 40.5 L 96.2 53.2 M 75.0 44.0 L 75.0 56.0 M 66.5 40.5 L 53.8 53.2 M 63.0 32.0 L 51.0 32.0 M 66.5 23.5 L 53.8 10.8 M 75.0 20.0 L 75.0 8.0 M 83.5 23.5 L 96.2 10.8 M 75 32 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z",
+       "strokes": [
+        {
+         "color": "#77d4ae",
+         "width": 5.0,
+         "cap": "round"
+        }
+       ],
+       "fill": {
+        "color": "#77d4ae"
+       }
+      },
+      "why": "dial 1 rolls 270 deg decelerating from speech end (node 445.49117) and settles node 446.3, before B060 names the landed three; unlabelled ticks only, zero readable labels in the roll",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ],
+       "angle": [
+        [
+         445.49117,
+         0.0
+        ],
+        [
+         445.59117,
+         88.273,
+         "smooth"
+        ],
+        [
+         445.69117,
+         154.846,
+         "smooth"
+        ],
+        [
+         445.79117,
+         202.778,
+         "smooth"
+        ],
+        [
+         445.89117,
+         235.133,
+         "smooth"
+        ],
+        [
+         445.99117,
+         254.97,
+         "smooth"
+        ],
+        [
+         446.09117,
+         265.353,
+         "smooth"
+        ],
+        [
+         446.19117,
+         269.342,
+         "smooth"
+        ],
+        [
+         446.29117,
+         270.0,
+         "smooth"
+        ],
+        [
+         446.3,
+         270.0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         270.0
+        ]
+       ],
+       "blur": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         445.49117,
+         0
+        ],
+        [
+         445.64117,
+         1.5,
+         "smooth"
+        ],
+        [
+         446.2,
+         1.5
+        ],
+        [
+         446.3,
+         0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-window-2",
+      "type": "path",
+      "box": [
+       550,
+       48,
+       150,
+       64
+      ],
+      "path": {
+       "d": "M 10 0 L 140 0 Q 150 0 150 10 L 150 54 Q 150 64 140 64 L 10 64 Q 0 64 0 54 L 0 10 Q 0 0 10 0 Z",
+       "strokes": [
+        {
+         "color": "#5eb7e6",
+         "width": 2.5,
+         "opacity": 0.9
+        }
+       ],
+       "fill": {
+        "color": "#0a0f16",
+        "opacity": 0.95
+       }
+      },
+      "why": "slot window 2 of 3: one window per chosen property, no label during the roll",
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-dial-2",
+      "type": "path",
+      "box": [
+       550,
+       48,
+       150,
+       64
+      ],
+      "path": {
+       "d": "M 86.5 35.5 L 98.0 39.0 M 80.6 42.6 L 89.1 58.5 M 71.5 43.5 L 68.0 55.0 M 64.4 37.6 L 48.5 46.1 M 63.5 28.5 L 52.0 25.0 M 69.4 21.4 L 60.9 5.5 M 78.5 20.5 L 82.0 9.0 M 85.6 26.4 L 101.5 17.9 M 75 32 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z",
+       "strokes": [
+        {
+         "color": "#70ceef",
+         "width": 5.0,
+         "cap": "round"
+        }
+       ],
+       "fill": {
+        "color": "#70ceef"
+       }
+      },
+      "why": "dial 2 rolls 360 deg decelerating from speech end (node 445.49117) and settles node 446.7, before B060 names the landed three; unlabelled ticks only, zero readable labels in the roll",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ],
+       "angle": [
+        [
+         445.49117,
+         0.0
+        ],
+        [
+         445.59117,
+         82.156,
+         "smooth"
+        ],
+        [
+         445.69117,
+         150.752,
+         "smooth"
+        ],
+        [
+         445.79117,
+         207.013,
+         "smooth"
+        ],
+        [
+         445.89117,
+         252.16,
+         "smooth"
+        ],
+        [
+         445.99117,
+         287.417,
+         "smooth"
+        ],
+        [
+         446.09117,
+         314.007,
+         "smooth"
+        ],
+        [
+         446.19117,
+         333.151,
+         "smooth"
+        ],
+        [
+         446.29117,
+         346.074,
+         "smooth"
+        ],
+        [
+         446.39117,
+         353.997,
+         "smooth"
+        ],
+        [
+         446.49117,
+         358.144,
+         "smooth"
+        ],
+        [
+         446.59117,
+         359.737,
+         "smooth"
+        ],
+        [
+         446.69117,
+         360.0,
+         "smooth"
+        ],
+        [
+         446.7,
+         360.0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         360.0
+        ]
+       ],
+       "blur": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         445.49117,
+         0
+        ],
+        [
+         445.64117,
+         1.5,
+         "smooth"
+        ],
+        [
+         446.59999999999997,
+         1.5
+        ],
+        [
+         446.7,
+         0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-window-3",
+      "type": "path",
+      "box": [
+       730,
+       48,
+       150,
+       64
+      ],
+      "path": {
+       "d": "M 10 0 L 140 0 Q 150 0 150 10 L 150 54 Q 150 64 140 64 L 10 64 Q 0 64 0 54 L 0 10 Q 0 0 10 0 Z",
+       "strokes": [
+        {
+         "color": "#5eb7e6",
+         "width": 2.5,
+         "opacity": 0.9
+        }
+       ],
+       "fill": {
+        "color": "#0a0f16",
+        "opacity": 0.95
+       }
+      },
+      "why": "slot window 3 of 3: one window per chosen property, no label during the roll",
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b0591-slot-dial-3",
+      "type": "path",
+      "box": [
+       730,
+       48,
+       150,
+       64
+      ],
+      "path": {
+       "d": "M 84.9 38.7 L 94.9 45.4 M 77.3 43.8 L 80.7 61.4 M 68.3 41.9 L 61.6 51.9 M 63.2 34.3 L 45.6 37.7 M 65.1 25.3 L 55.1 18.6 M 72.7 20.2 L 69.3 2.6 M 81.7 22.1 L 88.4 12.1 M 86.8 29.7 L 104.4 26.3 M 75 32 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z",
+       "strokes": [
+        {
+         "color": "#efb26a",
+         "width": 5.0,
+         "cap": "round"
+        }
+       ],
+       "fill": {
+        "color": "#efb26a"
+       }
+      },
+      "why": "dial 3 rolls 450 deg decelerating from speech end (node 445.49117) and settles node 447.0, before B060 names the landed three; unlabelled ticks only, zero readable labels in the roll",
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         443.9,
+         0
+        ],
+        [
+         444.5,
+         1,
+         "smooth"
+        ],
+        [
+         447.24117,
+         1
+        ]
+       ],
+       "angle": [
+        [
+         445.49117,
+         0.0
+        ],
+        [
+         445.59117,
+         83.674,
+         "smooth"
+        ],
+        [
+         445.69117,
+         156.275,
+         "smooth"
+        ],
+        [
+         445.79117,
+         218.587,
+         "smooth"
+        ],
+        [
+         445.89117,
+         271.398,
+         "smooth"
+        ],
+        [
+         445.99117,
+         315.493,
+         "smooth"
+        ],
+        [
+         446.09117,
+         351.658,
+         "smooth"
+        ],
+        [
+         446.19117,
+         380.679,
+         "smooth"
+        ],
+        [
+         446.29117,
+         403.343,
+         "smooth"
+        ],
+        [
+         446.39117,
+         420.435,
+         "smooth"
+        ],
+        [
+         446.49117,
+         432.741,
+         "smooth"
+        ],
+        [
+         446.59117,
+         441.048,
+         "smooth"
+        ],
+        [
+         446.69117,
+         446.141,
+         "smooth"
+        ],
+        [
+         446.79117,
+         448.807,
+         "smooth"
+        ],
+        [
+         446.89117,
+         449.831,
+         "smooth"
+        ],
+        [
+         446.99117,
+         450.0,
+         "smooth"
+        ],
+        [
+         447.0,
+         450.0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         450.0
+        ]
+       ],
+       "blur": [
+        [
+         443.544462,
+         0
+        ],
+        [
+         445.49117,
+         0
+        ],
+        [
+         445.64117,
+         1.5,
+         "smooth"
+        ],
+        [
+         446.9,
+         1.5
+        ],
+        [
+         447.0,
+         0,
+         "smooth"
+        ],
+        [
+         447.24117,
+         0
+        ]
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "skel-cap-b059.1",
