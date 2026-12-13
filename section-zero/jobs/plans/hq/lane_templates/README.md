@@ -319,3 +319,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - FUTURE-STAMP SCOPE (L-531): stamp gate scans every file the stamp was copied into (UNITS.md + BEAT_IDS.md + B*.md + units/*/TRANSCRIPT_LOCKED.md), sweep fixes every hit, count before/after; stamps are clock-at-write only.
 - GH BUDGET (t-064): plan <=4 calls + 1 retry reserve per cycle, cap 5; report GH n/5 or name the exact call dropped.
 - Check: grep '## 54. Learning' plans/hq/lane_templates/README.md >=1; grep 'STD-METHOD CHECKLIST' plans/hq/lane_templates/README.md >=1.
+
+## 55. Forward r-283 STD-B060-1 + REF-CHECK-U06 B060 (Forward 08:36 EST, FWD-0833, 3 workers GH<=4+1)
+- r-283 STD method applied B060 locked composite line: 144 chars/~36 syl speech mid7.06s CPS20.4 breach cards>=2 window9.41s vs cut6.40s short~3.0s; labels3<=6 lit-arrows L-522; row mint owed queue, none invented (STD-B060-1).
+- REF-CHECK-U06 B060 beat exact B060.md:16 caption20.4 arrow13-target; missing 60->57/60 ok0. REF counts verified W2: U05 11/299/66, U06 10/202/60->57, U08 15/226/90.
+- Check: grep FWD-0833 plans/context/B060.md plans/context/units/unit-06/REF.md plans/manifesto/20261213-09.md plans/hq/lane_templates/README.md >=1 each.
