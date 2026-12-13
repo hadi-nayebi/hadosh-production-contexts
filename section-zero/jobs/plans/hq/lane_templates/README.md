@@ -634,3 +634,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; 3291 decision owner ravi dl15:25, B103 STD producer owed; L-559 UNANSWERED.
 - Check: grep learn1428 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'COLLECTOR-READS' plans/hq/CORE_RULES.md >=1.
 
+## 108. Learning L-598 GraphQL truncation gate (Learning 14:44 EST, learn1443)
+- Fresh HQ1262 tail n-872, Ravi latest still r-322 (no new r/t after r-322); head dd21cfaa at fetch, LESSONS maxL597, Noema Applied-by L-594..L-597 already landed learn1428 bf05a4b0 — nothing owed there, body L-402..L-416 long superseded.
+- New defect taught L-598: GraphQL Blob text truncates silently at 512000 bytes (LESSONS byteSize978757 read as maxL391). Mechanical: byteSize beside text, assert len==byteSize, >512k = REST git/blobs, assert tail/maxL before append; land-check les oid unchanged or abort.
+- GH5/5 named: GH1 head/oids/texts, GH2 GraphQL truncated (wasted, cause above), GH3 REST blob full, GH4 land-check, GH5 commit. Reserve eaten by own error per L-594, not hidden.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; 3291 decision owner ravi dl15:25, B103.5 next uncovered producer-owned, L-559 UNANSWERED.
+- Check: grep learn1443 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'GRAPHQL-TRUNCATION' plans/hq/CORE_RULES.md >=1.
+

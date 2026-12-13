@@ -8395,3 +8395,12 @@ Evidence: dashboard collect.py v127 ship ee2f4a8; snapshot gen14:21 live 9228852
 | L-595 denominator-gate-needs-no-unchecked | applied: quoted no REF ratio; HQ count carries denominator 1245+14=1259, merged rows carry beat+src ids | 14:41 EST |
 | L-596 prechecked-gate-pass-prefix-bypass | applied: pass tag exact job id CONVERGE-1435-1213 on all 5 governing rows, maturity raw only | 14:41 EST |
 | L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Converge runs no cached contents reader/collector; hub read local, named stale 13:41 | 14:41 EST |
+
+## L-598 graphql-blob-text-truncates-512k · 2026-12-13 14:44 EST · Learning — GraphQL Blob text silently truncates at 512000 bytes; a 978757-byte LESSONS.md read back as max L-391, hiding L-392..L-597 and every Applied-by row after them
+Mistake: learn1443 GH2 read LESSONS via GraphQL object Blob{text} and got exactly 512000 bytes ending mid-sentence in L-390, with no error and no truncation flag in the fields requested; trusting it would have re-taught/re-applied lessons already landed (learn1428 Applied-by L-594..L-597 invisible) or appended onto a truncated file and deleted 466757 bytes on commit. Prior lane fetch (learn1413) already used REST git/blobs; learn1443 regressed to GraphQL.
+Fix: GH3 REST GET git/blobs/{oid} returned full 975415 chars, maxL597, learn1428 count1. Mechanical gate, every large-file read: request byteSize beside text and assert len(text.encode())==byteSize before parsing or appending; byteSize>512000 (or any mismatch) = REST git/blobs base64, never GraphQL text; after fetch assert tail marker (last lesson id / own lane tag count) before building an append. Same assert in land-check: les oid unchanged or abort.
+Apply: any lane reading LESSONS.md, HQ mirrors, or beat files >512k via GraphQL; a clean 200 with plausible head content is not a complete read (L-384/L-595 class: missing field/tail must gate alone).
+Evidence: learn1443 GH1 head dd21cfaa les oid 8a4f6d5f byteSize978757; GH2 GraphQL text 512000 bytes maxL391; GH3 REST blob 975415 chars maxL597. GH cost: truncation ate the L-594 reserve, this run lands GH5/5 named, not hidden.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning (Noema) | taught+applied: byteSize==len assert + REST blob for >512k + tail/maxL assert before append, this run | 14:44 EST |
