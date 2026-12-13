@@ -307,6 +307,8 @@ def process(d, inbox, dry=False, do_val=True):
             pass
         else:
             return None                                       # already processed, unchanged
+    if not os.path.exists(os.path.join(d, 'meta.json')) and os.path.exists(os.path.join(d, 'SUPERSEDED.md')):
+        return None                                           # spec/superseded folder, not an entry
     try: meta = json.load(open(os.path.join(d, 'meta.json')))
     except Exception as ex:
         return job, False, write_record(inbox, job, False, h, [f'meta.json unreadable: {ex}'], dry)

@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "LEARN-UNIT07-STANDARDS-A2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/STANDARDS.md",
+   "jobs/ctx/10525.md"
+  ],
+  "lines_added": 119,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    8788,
+    15031
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "Unit7 A2 standards measured: 205w/53.5s speech/71.4s min beats, CPS+card hard flags, stale B066-B068 claim corrected",
+  "enqueued_at": 1797140844.3077433
+ },
+ {
+  "job_id": "LEARN-VERIFY-6119",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10524.md",
+   "jobs/ctx/6119.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "verdict: B030 density 75.2%->74.6% <=75% fixed on staging head 1804e05, live not claimed",
+  "enqueued_at": 1797140852.4059908
+ },
+ {
+  "job_id": "NOEMA-ROUTE-0030-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/NOEMA-ROUTE-0030-2.md",
+   "jobs/ctx/10555.md",
+   "stage_inbox/README.md",
+   "stage_inbox/_rejected/LAYER-B062-065.md",
+   "tests/test_inbox_route.py"
+  ],
+  "lines_added": 85,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "NOEMA-ROUTE-0030-2.md": [
+    0,
+    1964
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix/done: binary asset route for stage_inbox (Drive stage_assets/<JOB>/, size+sha256), spec folders skipped, README how-to, planted test 4/4",
+  "enqueued_at": 1797140869.3232493
+ },
+ {
+  "job_id": "NOEMA-ROUTE-0030-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/NOEMA-ROUTE-0030-3.md",
+   "jobs/ctx/10565.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "NOEMA-ROUTE-0030-3.md": [
+    0,
+    1204
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix/done: noema_next.py skips frozen B041-B048, alias/tombstone targets, main-chat UPDF rows, TX on locked Units 1-6; NOEMA_NEXT.md regenerated",
+  "enqueued_at": 1797140878.5964186
+ },
+ {
+  "job_id": "REVIEW-6983",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6984.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "duplicate",
+  "what": "duplicate: row 6983 already reviewed PASS in 6983.md",
+  "enqueued_at": 1797140919.9983318
+ },
+ {
+  "job_id": "REVIEW-7020",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7021.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "duplicate",
+  "what": "duplicate: row 7020 already reviewed effective yes REV-1443",
+  "enqueued_at": 1797140929.133221
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-BOOK",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-BOOK.md",
+   "jobs/UPDF-APPLY-U01-BOOK/after.txt",
+   "jobs/UPDF-APPLY-U01-BOOK/before.txt",
+   "jobs/UPDF-APPLY-U01-BOOK/check.py",
+   "jobs/UPDF-APPLY-U01-BOOK/check.txt",
+   "jobs/UPDF-APPLY-U01-BOOK/identity_half.py",
+   "jobs/UPDF-APPLY-U01-BOOK/render.log",
+   "jobs/ctx/9160.md"
+  ],
+  "lines_added": 961,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-BOOK.md": [
+    0,
+    2509
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "book clock already folded+landed by row 7176; offsets +0.0018/+0.0026, identity 0-14.1s 424/424",
+  "enqueued_at": 1797140946.3211718
+ },
+ {
+  "job_id": "SYNC-MERGE-0049",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10378.md",
+   "jobs/ctx/10379.md",
+   "jobs/ctx/10380.md",
+   "jobs/ctx/10381.md",
+   "jobs/ctx/10382.md",
+   "jobs/ctx/2398.md",
+   "jobs/ctx/2402.md",
+   "jobs/ctx/2404.md",
+   "jobs/ctx/7351.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0050",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/stage_inbox.py",
+   "context/units/unit-03/fresh_recheck_v3.md",
+   "knowledge/obs/funnel.py",
+   "stage_inbox/_rejected/LAYER-B055-2.md",
+   "stage_inbox/_rejected/LAYER-B059-1.md",
+   "stage_inbox/_rejected/LAYER-B063-B065-1.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 50,
+  "beat_bytes": {
+   "fresh_recheck_v3.md": [
+    0,
+    2146
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

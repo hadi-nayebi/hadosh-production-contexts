@@ -7,7 +7,9 @@ block (both spellings exist in old rows; counting only one undercounts).
 Live is not derivable locally (needs live-branch check) -> reported as given
 by caller, never invented here. Usage: funnel.py [--check]
 --check exits 2 if a LEARN-VERIFY row is done but its target ATOM row has
-no verdict block (verdict lost / wrong heading)."""
+no verdict block, OR any done Learning ATOM has no verdict block at all
+(2026-12-13: 6119 done 00:23 passed the old check with no verdict — the
+check only audited verify targets, never the done set itself)."""
 import glob, os, re, sys
 from collections import Counter
 
@@ -29,6 +31,7 @@ def main():
         print("usage: funnel.py [--check]", file=sys.stderr)
         return 2
     c, verified, verify_targets, atom_ids = Counter(), [], {}, set()
+    done_atoms = []
     learning_ids = set()
     verified_status = Counter()
     for num, rid, fam, status, txt in rows():
@@ -36,6 +39,7 @@ def main():
             atom_ids.add(num)
             if "std." in txt or "BREACHES" in txt:
                 c[status] += 1; learning_ids.add(num)
+                if status == 'done': done_atoms.append(num)
                 # verified must use the SAME universe as the status counts:
                 # counting every ATOM verdict (6140/6191 cite no std rule)
                 # inflated verified past done (L-328 family, 2026-12-12 18:20).
@@ -52,11 +56,12 @@ def main():
           f"verified {len(verified)} ({vb}) {sorted(verified, key=int)}")
     if "--check" in sys.argv:
         missing = [t for t in verify_targets if t not in verified and t in learning_ids]
-        # 6219 flipped blocked with verdict block: counted above via block, ok
-        if missing:
-            print(f"REFUSED: LEARN-VERIFY done but no verdict block on {missing}")
+        unverdicted = [n for n in done_atoms if n not in verified]
+        if missing or unverdicted:
+            print(f"REFUSED: LEARN-VERIFY done but no verdict block on {missing}; "
+                  f"done Learning ATOMs with no verdict {unverdicted}")
             return 2
-        print("check ok: every done LEARN-VERIFY target carries a verdict block")
+        print("check ok: every done Learning ATOM carries a verdict block")
     return 0
 
 if __name__ == "__main__":
