@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 10:46 EST",
+ "generated": "2026-12-13 11:29 EST",
  "beats": 216,
  "overall": 55.2,
  "schema": "v2-11rows",
@@ -94,7 +94,7 @@
   "assets"
  ],
  "gaps_open": 228,
- "checked_rows": 4082,
+ "checked_rows": 4085,
  "units": [
   {
    "name": "Opening and the task",
@@ -373,7 +373,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 56,
-   "checked": 609,
+   "checked": 611,
    "collections": [
     "b086-090",
     "b091-095"
@@ -516,7 +516,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 6,
-   "checked": 113,
+   "checked": 114,
    "collections": [
     "b091-095",
     "b096-100",
@@ -4745,7 +4745,7 @@
    ],
    "needed_gaps": 3,
    "ceremony_missing": [],
-   "checked": 2,
+   "checked": 3,
    "clock_note": "no measured row in CLOCK.md",
    "live": false,
    "built": false
@@ -4784,7 +4784,7 @@
    ],
    "needed_gaps": 3,
    "ceremony_missing": [],
-   "checked": 1,
+   "checked": 2,
    "clock_note": "no measured row in CLOCK.md",
    "live": false,
    "built": false
@@ -6290,7 +6290,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 6,
+   "checked": 7,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
    "live": false,
    "built": false

@@ -32,7 +32,9 @@ def homes(n):
         cb = prop(pc, CABIN, T['timber cabin'], 92 if n == 1 else 104); mn = prop(pc, MANOR, T['stone manor'], 92 if n == 1 else 104, side=-1)   # v2b: manor prop left of its tip, so it never covers the timber lodge head
         cap(pc, (cb[0] + cb[2] + 10, cb[1] + cb[3] / 2 - 12), 'timber cabin', 21, anchor='lm'); cap(pc, (cb[0] + cb[2] + 10, cb[1] + cb[3] / 2 + 14), '48 sq m, 75 yr', 19, anchor='lm')
         cap(pc, (mn[0] - 10, mn[1] + mn[3] / 2 - 12), 'stone manor', 21, anchor='rm'); cap(pc, (mn[0] - 10, mn[1] + mn[3] / 2 + 14), '284 sq m, 135 yr', 19, anchor='rm')
-        if n == 1: cap(pc, (O[0] - 190, O[1] - 46), 'house', 30, col=(246, 207, 117), font=F_B)
+        if n == 1:   # v3: 'house' sits just BELOW the incoming bundle on screen (v3 bundle rises to the left; the v2 spot was on the shaft)
+            fb = proj(n, [[-4.0, 0, 0]])[0][0]; u = (np.array(fb) - np.array(O)); u = u / (np.linalg.norm(u) + 1e-6); nv = np.array([-u[1], u[0]]); nv = nv if nv[1] > 0 else -nv
+            p = np.array(O) + u * 250 + nv * 78; cap(pc, (p[0], p[1]), 'house', 30, col=(246, 207, 117), font=F_B)
         if n == 2:   # v2d: floor area = how far a home leans from plain 'house' (theta), age = which way round it turns (phi); words beside the halo, no axis lines
             cap(pc, (O[0] - 40, O[1] + 70), 'floor area: how far it leans', 23, col=(226, 224, 232), anchor='rm')
             cap(pc, (O[0] - 40, O[1] + 104), 'age: which way round', 23, col=(226, 224, 232), anchor='rm')
