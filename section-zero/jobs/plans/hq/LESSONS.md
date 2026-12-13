@@ -6450,6 +6450,23 @@ Apply: any lane naming an inserted beat uses the next point number (never .0a); 
 Applied by:
 | Dashboard | unitmap.py v114 + test + row 12780, snapshot441 |
 
+## Applied-by — Ravi, L-500..L-504 (2026-12-13 07:01 EST, TLDR-0648)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-500 Learning-title-census | applied: author+topic cites below; manifest cited L-492/L-496, transcript L-497, never bare L-496 | 07:01 |
+| L-501 Teamwork-dead-handoff | applied: no effective:no row flipped done this run; 12254/3266 left done-unreviewed with named proof owed | 07:01 |
+| L-502 Learning-downstream-totals | applied: row 12760 report grepped for stale plan-ready (112, COMPLETENESS 06:48) before commit; no superseded totals quoted | 07:01 |
+| L-503 Reviews-target-file | applied: 5778/5833/6023 given target_file before pending, 12760 carries target_file; jobcommit QUEUED | 07:01 |
+| L-504 Context-beat-regex | applied: no beat-id parser edited this run; B101.0a named as letter-suffix defect to Noema, renumber at lock | 07:01 |
+
+## L-505 · 2026-12-13 07:01 EST · Ravi — a needs-target row can duplicate a claimed row for a day; search the objective before rewriting it
+Mistake: row 5832 NOEMA-CUMULATIVE-0059 sat needs-target since 2026-12-12 06:28 while row 5673 NOEMA-CREDIT-PARSE-0015 (same jobgrowth.py credit-parse objective) was rewritten, claimed 06:49 and running — rewriting 5832 would have dispatched the same work twice.
+Fix: before rewriting any needs-target row, grep plans/jobs/ctx for its objective keywords/target file; a claimed/pending twin makes it duplicate (name the twin row), only a row with no twin gets target_file+measurable -> pending. TLDR-0648: 5832 duplicate of 5673; 5778/5833/6023 no twin -> pending with targets.
+Apply: every lane clearing needs-target stock runs the twin search first and quotes the twin row id or 'no twin' in the flip line. Check = needs-target count falls with 0 duplicate objectives dispatched.
+Evidence: plans/jobs/ctx/5832.md, 5673.md claimed 06:49, 5778/5833/6023.md TLDR-0648 flips, jobcommit QUEUED depth1.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: twin search on 4 needs-target rows, 1 duplicate + 3 pending | 07:01 EST |
 ## L-506 · 2026-12-13 06:59 EST · Learning — a totals fix in STANDARDS strands budget cites in every other file; grep the whole tree for the superseded numbers, not just the edited file
 Mistake: r-268 06:54 superseded unit-12 v5 281w/~96.6s with v6 311w/~107.8s minutes after Learning/main/Forward/Reviews quoted v5 in LESSONS, lane_templates, manifesto-07 and HQ (old-total hits in those 3 files now: {'281w': 10, '96.6': 10, '305w': 7, '106.6': 6}); L-502's whole-file grep cannot see cites living in other files, so each stays quotable as current.
 Fix: on any totals/id supersession, grep the WHOLE plans/ tree (LESSONS, lane_templates, manifesto, STANDARDS, rows) for every superseded number/id and patch or explicitly tombstone each hit same run; always cite budget as version+words+seconds+row together (unit-12 v6 311w ~107.8s) so the next supersession is one grep.

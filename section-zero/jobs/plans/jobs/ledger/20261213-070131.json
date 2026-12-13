@@ -1,0 +1,165 @@
+[
+ {
+  "job_id": "LEARN-0654",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-0654.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/12770.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LEARN-0654.md": [
+    0,
+    436
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learning 0643 bookkeeping: L-502, uptake, HQ",
+  "enqueued_at": 1797162961.1423566
+ },
+ {
+  "job_id": "CTX-B101-RENUMBER",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12780.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint renumber B101.0a deadline 07:55",
+  "enqueued_at": 1797163098.9185646
+ },
+ {
+  "job_id": "NOEMA-CREDIT-PARSE-0015",
+  "author": "ravi",
+  "files": [
+   "context/reports/NOEMA-CREDIT-PARSE-0015.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "NOEMA-CREDIT-PARSE-0015.md": [
+    0,
+    2843
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "non-batch sz-jobs credit parser: named ids/rows + beat-range job counts (b971208 12 jobs B041-B048), unattributed 223->105, done_but_no_growth 792->664, self-test planted a426f41/b971208 pass",
+  "enqueued_at": 1797163112.3625724
+ },
+ {
+  "job_id": "LEARN-UNIT13-STANDARDS-LOCK-REVIEW",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12630.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797163130.2358532
+ },
+ {
+  "job_id": "TLDR-0633-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12620.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797163153.1502686
+ },
+ {
+  "job_id": "ATOM-B050-1-X-R-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B050-1-X-R-R.md",
+   "jobs/ctx/12023.md",
+   "jobs/ctx/12384.md",
+   "jobs/ctx/12761.md",
+   "jobs/ctx/12762.md",
+   "jobs/ctx/12763.md",
+   "jobs/ctx/12764.md",
+   "jobs/ctx/12765.md",
+   "jobs/ctx/12766.md"
+  ],
+  "lines_added": 138,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B050-1-X-R-R.md": [
+    0,
+    827
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "validator leg: absolute 18/36 before+after delta 0, 17 real errors assigned rows 12761-12766, 1 mirror artifact proven on staging, no film re-enqueue",
+  "enqueued_at": 1797163193.225474
+ },
+ {
+  "job_id": "SYNC-MERGE-0701",
+  "author": "ravi",
+  "files": [
+   "context/B065.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B065.md": [
+    141581,
+    142541
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0701",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p27.proj.json",
+   "context/units/unit-10/v1work/render/p21.proj.json",
+   "context/units/unit-10/v1work/render/p22.proj.json",
+   "context/units/unit-12/TRANSCRIPT_LOCKED.md",
+   "context/units/unit-13/panels_v1.json",
+   "context/units/unit-13/v1work/render/p04.proj.json",
+   "context/units/unit-13/v1work/render/p05.proj.json",
+   "context/units/unit-13/v1work/render/p06.proj.json",
+   "context/units/unit-13/v1work/render/p07.proj.json",
+   "context/units/unit-14/TRANSCRIPT_LOCKED.md"
+  ],
+  "lines_added": 220,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TRANSCRIPT_LOCKED.md": [
+    0,
+    3697
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
