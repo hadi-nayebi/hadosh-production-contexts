@@ -85,6 +85,7 @@ def build():
     except Exception:
         events = {}
     override = {s['json']: s for s in layout.get('slots', [])}
+    drop = {s['json'] for s in layout.get('drop', [])}  # old containers absorbed by a unit split (03:23 Unit10->10+11): beats folded, no tile
     slot_dirs = {s.get('transcript_dir') for s in layout.get('slots', [])}
     units, owner, folded_pool = [], {}, []
     # v103: Context re-used struck container files (unit-08.json now = NEW Unit 8 concept sphere,
@@ -104,6 +105,9 @@ def build():
         if d.get('retired'):
             continue
         listed = [b for b in d.get('beats', []) if re.match(r'B\d', b)]
+        if uid in drop:
+            folded_pool += [canon(b)[0] for b in listed]
+            continue
         if not listed and uid not in override:
             continue  # emptied container (unit-09/10 after the 02:20 re-use): no beats, no tile
         others = set().union(*[v for k, v in lock_ids.items() if k != uid]) if lock_ids else set()
@@ -127,7 +131,7 @@ def build():
                 src_ids, src = ti, os.path.relpath(newest, CTX)
         n += 1
         ev = events.get(uid, {})
-        state = 'approved' if ev.get('approved') else 'locked' if lock else ('proposed' if (newest or ev.get('proposed')) else 'not discussed')
+        state = 'approved' if ev.get('approved') else 'locked' if lock else ('held' if ev.get('held') else 'proposed' if (newest or ev.get('proposed')) else 'not discussed')
         chips = [state]
         if ev.get('visuals_stamped'):
             chips.append('visuals stamped')
@@ -183,7 +187,7 @@ def build():
     return {'units': units, 'beats': beats, 'beats_total': len(beats), 'folded': folded,
             'versions': versions, 'alias_files': alias_files, 'orphan_files': orphan,
             'units_total': len(units),
-            'units_by_state': {s: sum(1 for u in units if u['state'] == s) for s in ('approved', 'locked', 'proposed', 'not discussed')},
+            'units_by_state': {s: sum(1 for u in units if u['state'] == s) for s in ('approved', 'locked', 'proposed', 'held', 'not discussed')},
             'source': 'UNITS.md + units/unit-NN json + TRANSCRIPT_LOCKED/v* + BEAT_IDS.md aliases + dashboard unit_layout.json/unit_events.json',
             'rule': 'letters = versions, point numbers = inserted beats, old letter ids = aliases only (BEAT_IDS.md, Hadi 23:08)'}
 
@@ -200,6 +204,11 @@ def self_test(um=None, planted=False):
     ids = list(um['beats'])
     if planted:
         ids = ids + ['B094j', 'B060-ALT-a']
+        import copy
+        um = copy.deepcopy(um)
+        for u in um['units']:
+            if 'TRANSCRIPT_v' in (u.get('beat_source') or ''):
+                u['title'] = u['title'] + ' transcript v1 proposed'; break
     for b in ids:
         if b in al:
             errs.append(f'alias as beat: {b} (= {al[b]})')
@@ -207,6 +216,12 @@ def self_test(um=None, planted=False):
             errs.append(f'not a beat id (version/letter?): {b}')
     if len(set(ids)) != len(ids):
         errs.append('duplicate beat ids')
+    for u in um['units']:  # stale-version gate: title/chips must name the newest transcript version read
+        m = re.search(r'TRANSCRIPT_v(\d+)', u.get('beat_source') or '')
+        if m:
+            named = re.findall(r'transcript v(\d+)', (u.get('title') or '') + ' ' + ' '.join(u.get('chips') or []), re.I)
+            if named and any(x != m.group(1) for x in named):
+                errs.append(f"stale transcript version: {u['label']} title/chips name v{named} but source is v{m.group(1)}")
     seen = set(ids)
     for u in um['units']:
         for b in u['beats']:

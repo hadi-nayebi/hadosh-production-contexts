@@ -8,7 +8,7 @@
  "unit-02": {
   "locked": "2026-12-12 19:19",
   "visuals_stamped": "2026-12-12 23:02",
-  "pdf": "PDF v2 89% \u00b7 v3 building",
+  "pdf": "PDF v3 built 03:38 · v2 visuals stamped",
   "src": "units/unit-02/TRANSCRIPT_v1.md header + MEMORY Unit 2 stamp"
  },
  "unit-03": {
@@ -24,12 +24,12 @@
  },
  "unit-05": {
   "locked": "2026-12-12 22:25",
-  "pdf": "PDF v2 not shown (10/17 new panels OFF) \u00b7 v3 building",
-  "src": "TRANSCRIPT_LOCKED.md + main chat 01:42"
+  "pdf": "PDF v3 91.9% shown 03:33 · awaiting Hadi visual stamp (before Unit 6)",
+  "src": "TRANSCRIPT_LOCKED.md + main chat 03:33 Unit5 v3 shown"
  },
  "unit-06": {
   "locked": "2026-12-12 23:53",
-  "pdf": "PDF row 8534",
+  "pdf": "PDF v2 built 03:33 (houseboat+cruise arrows fix) · stamp after Unit 5",
   "src": "TRANSCRIPT_LOCKED.md"
  },
  "unit-07": {
@@ -39,12 +39,23 @@
  },
  "unit-08": {
   "locked": "2026-12-13 02:18",
-  "pdf": "transcript LOCKED 02:18 (v10) \u00b7 PDF v1 worker 02:20",
+  "pdf": "PDF v1 78.8 built 03:12 (17/17 visuals gate PASS, no audio yet)",
   "src": "units/unit-08/TRANSCRIPT_LOCKED.md + main chat 02:18"
  },
  "unit-11": {
-  "proposed": "2026-12-13 02:25",
-  "pdf": "transcript v3 FINAL CANDIDATE 02:50 (Hadi 02:45 ~90% fixes applied; awaiting lock)",
-  "src": "units/unit-09/TRANSCRIPT_v3.md + main chat 02:45-02:48"
+  "proposed": "2026-12-13 03:25",
+  "pdf": "transcript v6 proposed 03:40 (Hadi 03:35 visual walk; ending = direction boat borrowed to form boatness)",
+  "src": "units/unit-10/TRANSCRIPT_v6.md + main chat 03:35-03:36"
+ },
+ "unit-09": {
+  "locked": "2026-12-13 03:03",
+  "pdf": "transcript LOCKED 03:03 (v3) · PDF v1 building",
+  "src": "units/unit-09/TRANSCRIPT_LOCKED.md + main chat 03:03"
+ },
+ "unit-12": {
+  "proposed": "2026-12-13 03:25",
+  "pdf": "HELD by Hadi 03:36: don't give Unit 11 yet — stabilize Unit 10 first (transcript v1 exists, not presented)",
+  "src": "main chat 03:36 Hadi + units/unit-11/TRANSCRIPT_v1.md",
+  "held": "2026-12-13 03:36"
  }
 }
