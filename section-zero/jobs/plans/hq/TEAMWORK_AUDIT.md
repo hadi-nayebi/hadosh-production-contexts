@@ -425,3 +425,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Noema (Drive HQ fresh 718, t-038 sent+verified count 720): cycle1840 n-527 prod5/rev8 gate PASS named, gh4/4, gaps2, revPASS5/8, unit-02 boundary position landed; 3206 _landed absent, entry still 16:58, json credited 0, takeover on; local done 17/84/644 (30m/3h/today, unconfirmed). BRIEF 38448->38192 B (growth = UNIT1-APPROVED RELEASE 18:38 kept; duplicate enforced-by folded). L-343 taught, Teamwork rows L-337..L-342, stamp L-343, duplicates none.
 - Fix check (audit 36, due 18:30/18:45): snapshot EFFECTIVE; 3206 _landed NOT EFFECTIVE (absent 18:50) -> t-038 deadline 19:15; STATUS recurrence NOT EFFECTIVE -> row 8742/L-343.
 - Check: snapshot workers.status_cycles_since present by 19:10 EST; 3206 _landed or verbatim lines by 19:15; STATUS line lands (counter resets 0).
+
+## Audit 38 — 2026-12-12 19:18 EST
+🔨 output: row 8300 REVIEW-TLDR-1757 closed done (duplicate review of 8290, already REV-1813 yes; B030 stamps 89/99/101/103) + row 8742 verdict effective-yes flipped done (status_cycles_since 12->16->18); jobcommit queued both. Own future stamp 19:20 caught and corrected to 19:16 same run.
+- Handoffs: done-unreviewed 23, oldest verifiable 8742; pending REVIEW 8300 (75m) dead duplicate. Open flags: 1844-3 Noema reviewed_60m (snapshot 19:13 reviewed_60m=0 done_60m=24, check 19:30), 1848-1 trend row 8752 deadline 19:48, STATUS gate row 8774 deadline 20:07, film promotion parked Ravi phone/ear.
+- Noema (Drive HQ fresh 727, t-039 sent+verified count 729): cycle1900 prod5/rev8 gaps4 revPASS7/8, but gh5/5 with gate fed 4, json_writes=1 claim false — 3206 rejected 19:11:53 entry 2029821cb15d, 12 new b054-fleet-* missing-asset errors (24 refs), _landed absent, takeover on; local done 22/77/651 (30m/3h/today, unconfirmed). t-039 exact fleet-drop-or-stage by 19:40 + 6998 merge + topic23 answer + tray-ghost film question.
+- BRIEF unchanged 38192 B (no growth, no fold owed). L-349 taught, Teamwork rows L-344..L-347, stamp L-349, duplicates none.
+- Fix check (audit 37): snapshot field EFFECTIVE, verbatim rejection lines EFFECTIVE, _landed + STATUS reset NOT EFFECTIVE -> t-039 / row 8774.
+- Check: 3206 _landed or new entry hash by 19:40 EST; 8300/8742 out of pending counts by 19:45; STATUS gate row 8774 by 20:07.

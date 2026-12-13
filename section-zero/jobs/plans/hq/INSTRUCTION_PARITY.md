@@ -101,3 +101,4 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 - Audit 33 (16:45 EST): Ravi missing 0 held (no cron change measured; BRIEF unchanged 37,486 B); CORE R19/R20 in CORE_RULES.md. Noema R16/R18 ✅ prod5/rev8 held5 named gh3/4 n-508, review quality 93.8% snapshot 16:42; R6 ❌ 3206 re-stage claimed n-508 not in shared tree + stale base -> t-034 verified Drive HQ 679.
 - Audit 34 17:20: no cron/BRIEF change measured; BRIEF 37,486 B unchanged, CORE R1-R20 standing, parity held.
 - Audit 36 (18:26 EST): BRIEF writer contract STATUS-per-cycle added (row 8331), duplicate enforced-by 22-24 folded, 37486->37493 B; Noema R6/R16 ❌ 3206 _landed missed 18:00+18:10, no cycle since n-523 17:58 -> t-037 verified Drive HQ 711.
+- Audit 38 (19:18 EST): no cron/BRIEF change measured; BRIEF 38192 B unchanged, parity held. Noema gate-input fault (gh fed 4, spent 5) -> t-039 + L-349.

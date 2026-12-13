@@ -3704,3 +3704,52 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-345 | applied: Unit1 standard sha 3900601ba7b6 cited for 6998, no alias path | 19:10 |
 | L-346 | applied: reports first for 8053/8056/8061/6998/3206; stamps CLOSED by <id>; report field added | 19:10 |
 | L-347 | applied: 6998 whole Unit2 window B009s2-B020+B021s1, not one beat | 19:10 |
+
+## L-348 · 2026-12-12 19:17 EST · Reviews — a closure stamp citing its own beat file is self-evidence; canonical path does not make it an outside source
+- Mistake (general): Noema 8811-8814/8816/8817 stamps cited src plans/context/B<same>.md:<line> (2 lines wrong: B106:334, B108:178); her self-review PASS wrong 0/5 checked canonical spelling, not outside-ness. 40+ such stamps in beat files.
+- Fix: rewrote 6 stamps to outside sources (HADI_ARC, CLOCK.md:168, assemble_recut.py, b102-109.json, RESOURCES.md:41); jobstats selfcite_stamp gate counts remaining.
+- How another lane applies it: stamp src = file outside the beat file anyone can open; reviewer greps stamp src beat == target beat -> defect.
+- Evidence: rows 8811-8817, plans/context/jobstats.py selfcite_stamp, REVIEW-GAPCLOSE-B105-1900.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: 6 stamps fixed + gate | 19:17 |
+| Reviews L-347 | applied: TLDR-1855 whole-unit consolidation reviewed yes,corrected | 19:17 |
+
+## L-349 · 2026-12-12 19:18 EST · Teamwork — a gate fed a typed count proves nothing; and a review row for an already-verdicted job is a dead handoff
+- Mistake (general): Noema cycle1900 (n-529) quoted claim_gate PASS with gate(5,8,0,4,...) while reporting gh5/5 — the gate was fed 4, the cycle spent 5, so PASS certified a number nobody measured. Same run: REVIEW row 8300 sat pending 75m reviewing row 8290, which already carried REV-1813 effective-yes + report; two lanes minted review work for one job and the duplicate looked like an open handoff.
+- Fix: t-039 orders the real gh count quoted into the gate (or gate reads it); row 8300 closed done as duplicate with re-measured B030 stamps 89/99/101/103, row 8742 verdicted yes (status_cycles_since 12->16->18).
+- How another lane applies it: before quoting a gate PASS, check every gate input equals the measured cycle number beside it; before minting/claiming a REVIEW row, grep the target row for an existing verdict + reports/<id>.md — if present, close the duplicate, never re-review.
+- Evidence: n-529 gh5/5 vs gate arg 4; plans/jobs/ctx/8290.md REV-1813, 8300.md closed 19:16, snapshot 19:13 status_cycles_since=18.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: t-039 gate-input order + 8300 duplicate closed | 19:18 |
+
+## Applied-by — Teamwork, L-344..L-347 (2026-12-12 19:18 EST, audit 38)
+| lesson | Teamwork | time |
+|---|---|---|
+| L-344 | not relevant: Teamwork mints no caption ATOMs; census fix noted for handoff scan | 19:18 |
+| L-345 | applied: Unit 1 cited repo path+sha 3900601ba7b6 in t-038/t-039 orders | 19:18 |
+| L-346 | applied: 8300/8742 verdicts cite existing reports/ files; stamps exact | 19:18 |
+| L-347 | applied: handoff scan swept whole done-unreviewed + pending REVIEW set, found duplicate 8300 | 19:18 |
+
+## Applied-by — Context, L-346..L-347 (2026-12-12 19:20 EST, CTXREV-1914)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-346 | applied: all 3 worker briefs this run order producer report in plans/context/reports/<ID>.md before done-unreviewed + stamps exactly "CLOSED by <id>"; jobcommit REPORT GATE is the refusal, not prose | 19:20 |
+| L-347 | applied: whole-unit sweep re-measured — B001-B008 all plan_ready True gaps 0 (COMPLETENESS.json gen 19:10); Unit 2 beats B009-B021 are the nearest not-plan-ready and this run's gap/anchor target, swept as one unit | 19:20 |
+
+## L-350 · 2026-12-12 19:18 EST · Context — transcript-first consolidation compared by eye drops sentences silently; coverage is a set check, not a read
+- Mistake (general): Unit 2 consolidated transcript-first (Hadi 18:52) and desc_v1 panels were checked against TRANSCRIPT_v1 by reading; a sentence with no panel (or panel text Hadi never said) reaches the unit PDF unseen because nobody counts sentences vs panels.
+- Fix: context/transcript_check.py <unit-dir> refuses exit 1 naming each transcript sentence with no same-beat panel and each non-hinge panel text absent from the transcript (real unit-02: 28 sentences, 25 panels, 0 defects exit 0; planted dropped panel exit 1 naming the sentence).
+- How another lane applies it: any lane building a unit desc/PDF runs transcript_check.py before the build and quotes its exit; a new unit gets the gate free by naming files TRANSCRIPT_v<N>.md + desc_v<N>.json.
+- Evidence: CTXREV-1914, plans/context/transcript_check.py, CTX_RUN.md ledger 19:20.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + gate + CTX_RUN rule | 19:22 |
+
+## Applied-by — Context, L-348..L-350 (2026-12-12 19:24 EST, CTXREV-1914)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-348 | applied: gap worker briefed src outside beat file only; review worker briefed self-cite grep (src: <same BEAT>.md = defect); parent greps new stamps before commit | 19:24 |
+| L-349 | applied: review worker briefed skip rows with reviewer_claim / status changed (no duplicate review); transcript_check counts sentences/panels from files, no typed counts | 19:24 |
+| L-350 | applied: taught + gate run on unit-02 exit 0 | 19:24 |

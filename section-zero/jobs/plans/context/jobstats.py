@@ -102,6 +102,13 @@ for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstri
     for _i,_l in enumerate(open(_bf,errors='ignore'),1):
         if re.search(r'src:? (src/|arc\.md|clock\.md)',_l): _alias.append(os.path.basename(_bf)+':'+str(_i))
 res['alias_stamp_cites']=len(_alias); res['alias_stamp_cite_ids']=_alias[:20]
+# REV-1913 RETURN: closure stamp citing only its own beat file (Noema 8811-8814, 40+ lines) is not an outside source -> count in code.
+_selfcite=[]
+for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','B*.md'))):
+    _bn=os.path.basename(_bf)[:-3]
+    for _i,_l in enumerate(open(_bf,errors='ignore'),1):
+        if re.search(r'CLOSED (by )?\S+.*?src[: ]+plans/context/'+_bn+r'\.md',_l): _selfcite.append(os.path.basename(_bf)+':'+str(_i))
+res['selfcite_stamp']=len(_selfcite); res['selfcite_stamp_ids']=_selfcite[:20]
 # REV-1613 RETURN: stale-evidence in Unit1 consolidation recurred 4 runs (L-286/L-295/L-299/L-304 class):
 # evidence saying a check is "running" when its file already exists, or citing a superseded fresh_check.
 import glob as _glob

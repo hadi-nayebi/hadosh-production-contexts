@@ -1,108 +1,527 @@
 {
-  "job": "UPDF-DESC-U02",
-  "row": 6998,
-  "cycle": "cycle1905",
-  "version": "desc_v1",
-  "boundary": {
-    "unit": "Unit 2",
-    "opens": "B009 sentence 2: 'One number for every word.' (B009 sentence 1 'Let\\'s try the simplest thing.' closes Unit 1; unit1_anchor screen 38.21-40.09s, Unit 1 ends 40.09, Unit 2 continues the camera push — src/B009.md:113; src/unit02pos.md)",
-    "closes": "Through B020 ('...size and era independently?') plus B021 sentence 1 'You guessed it right.' as closing line; Unit 3 opens on camera move on word 'add' in B021 (src/B021.md:61)",
-    "note": "Beat boundary and unit boundary offset by one line at both ends (straddles in B009 and B021), deliberate hinge."
+ "version": "v1",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B009",
+   "text": "Let's try the simplest thing.",
+   "balloons": [
+    "Let's try the simplest thing."
+   ],
+   "words": 5,
+   "t0": 38.21,
+   "t1": 39.97,
+   "frame_t": 40.0,
+   "frame": 1200,
+   "note": "hinge-in (Unit 1 last line)",
+   "keepout": [],
+   "moves": ""
   },
-  "arithmetic_line_note": "B015: arithmetic line restored after the 'twice' sentence. Evidenced wording: cut 2nd sentence 'The arithmetic relationship was there before we put a single word on the line.' vs script 'That \"twice\" belongs to the numbers, not to the words.' (src/clock.md B015). Clock times 72.64-80.22 are for cut predecessor wording; restored/new wording must time from its own take — do not re-anchor silently. Full B015 line UNKNOWN in sources given.",
-  "clock_source": "src/clock.md lines 14-26 (B009-B021 cut speech, review-cut-2e35928.mp4 ASR+RMS); speech_start/speech_end are full-beat cut speech times, including for part-beats B009/B021 (part ranges noted in line_summary)",
-  "beats": [
-    {
-      "beat": "B009(part)",
-      "speech_start": 36.62,
-      "speech_end": 43.32,
-      "line_summary": "\"One number for every word. Say canoe is two, yacht is four, and galleon is eight.\" (Unit 2 part only; sentence 1 \"Let's try the simplest thing.\" is Unit 1 close, excluded)",
-      "screen_movement_note": "Camera push wide->overhead tray (rise ~36.5-37.0, overhead settle 38.5 cut); ruled line/ticks draw ~39.1-39.5; canoe print+stone ~40.4, value 2 ~41.0, yacht ~41.6, value 4 ~42.1, galleon far right ~42.7, value 8 ~43.3; book crops upper-left, CRT/keyboard exit right, never cross tray (src/B009.md:22-32,40-43)"
-    },
-    {
-      "beat": "B010",
-      "speech_start": 44.34,
-      "speech_end": 48.32,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"Give\", ends \"yacht,\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B011",
-      "speech_start": 48.92,
-      "speech_end": 50.96,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"so\", ends \"tag.\" (src/clock.md); B009 file sets up \"name tag B011\" (src/B009.md:16)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B012",
-      "speech_start": 52.2,
-      "speech_end": 56.66,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"But\", ends \"words?\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B013",
-      "speech_start": 57.84,
-      "speech_end": 63.84,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"Look\", ends \"yacht?\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B014",
-      "speech_start": 64.96,
-      "speech_end": 71.72,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"Watch\", ends \"canoes?\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B015",
-      "speech_start": 72.64,
-      "speech_end": 80.22,
-      "line_summary": "UNKNOWN full line; evidenced: starts \"We\", ends \"line.\"; cut 2nd sentence \"The arithmetic relationship was there before we put a single word on the line.\" vs script \"That \\\"twice\\\" belongs to the numbers, not to the words.\" (src/clock.md B015 note) — see arithmetic_line_note",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B016",
-      "speech_start": 81.57,
-      "speech_end": 88.46,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"Maybe\", ends \"larger.\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B017",
-      "speech_start": 89.76,
-      "speech_end": 95.46,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"But\", ends \"that?\" (src/clock.md); B009 sets up galleon era break B017-B020 (src/B009.md:16)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B018",
-      "speech_start": 96.98,
-      "speech_end": 103.96,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"Move\", ends \"size.\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B019",
-      "speech_start": 104.91,
-      "speech_end": 111.78,
-      "line_summary": "UNKNOWN full line; evidenced only: starts \"So\", ends \"meaning.\" (src/clock.md)",
-      "screen_movement_note": "UNKNOWN"
-    },
-    {
-      "beat": "B020",
-      "speech_start": 112.8,
-      "speech_end": 119.38,
-      "line_summary": "\"We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?\" (src/B020.md:56; ALT variant adds \"else\" after \"What\" per src/B020.md:105-106 — variant status not resolved in sources given)",
-      "screen_movement_note": "Hold size rail + green marker beneath galleon, on-screen canoe/yacht/galleon/c.1600, question left open; ~2.46s tail hold after speech ends 119.38 before B021 (src/B020.md:51,70,75)"
-    },
-    {
-      "beat": "B021(part)",
-      "speech_start": 121.84,
-      "speech_end": 128.68,
-      "line_summary": "Unit 2 closing part only: sentence 1 \"You guessed it right.\" cut 121.84-122.64 (src/B021.md:41); remainder of B021 (from \"add\" onward) is Unit 3, excluded. Full-beat speech_end 128.68 shown for clock completeness.",
-      "screen_movement_note": "Hold overhead 1D view (galleon size mark + date stay) through \"You guessed it right.\"; camera move starts on word \"add\" = Unit 3 opening (src/B021.md:61)"
-    }
-  ],
-  "unknowns": "B010-B019 full lines and screen/movement UNKNOWN from sources given (only clock first/last words, plus B015 sentences above); B020 'else' ALT unresolved; B009 sentence-2 exact speech onset within 36.62-43.32 not in sources (screen anchor 40.09 is Unit1 close, not speech onset)."
+  {
+   "panel": 2,
+   "beat": "B009",
+   "text": "One number for every word.",
+   "balloons": [
+    "One number for every word."
+   ],
+   "words": 5,
+   "t0": 39.97,
+   "t1": 41.73,
+   "frame_t": 42.5,
+   "frame": 1275,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 3,
+   "beat": "B009",
+   "text": "Say canoe is two, yacht is four, and galleon is eight.",
+   "balloons": [
+    "Say canoe is two, yacht is four, and galleon is eight."
+   ],
+   "words": 11,
+   "t0": 41.73,
+   "t1": 45.6,
+   "frame_t": 45.3,
+   "frame": 1359,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 4,
+   "beat": "B010",
+   "text": "Give the computer a four and this list, and it can look up the word yacht.",
+   "balloons": [
+    "Give the computer a four and this list, and it can look up the word yacht."
+   ],
+   "words": 16,
+   "t0": 46.06,
+   "t1": 50.81,
+   "frame_t": 49.5,
+   "frame": 1485,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 5,
+   "beat": "B011",
+   "text": "So one number can serve as a name tag.",
+   "balloons": [
+    "So one number can serve as a name tag."
+   ],
+   "words": 9,
+   "t0": 50.99,
+   "t1": 53.27,
+   "frame_t": 52.8,
+   "frame": 1584,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 6,
+   "beat": "B012",
+   "text": "But suppose you only had the numbers.",
+   "balloons": [
+    "But suppose you only had the numbers."
+   ],
+   "words": 7,
+   "t0": 54.18,
+   "t1": 56.14,
+   "frame_t": 56.0,
+   "frame": 1680,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 7,
+   "beat": "B012",
+   "text": "What could they tell you about the meanings of the words?",
+   "balloons": [
+    "What could they tell you about the meanings of the words?"
+   ],
+   "words": 11,
+   "t0": 56.14,
+   "t1": 59.22,
+   "frame_t": 58.9,
+   "frame": 1767,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 8,
+   "beat": "B013",
+   "text": "Look at four and eight. Eight is twice four.",
+   "balloons": [
+    "Look at four and eight. Eight is twice four."
+   ],
+   "words": 9,
+   "t0": 60.08,
+   "t1": 62.75,
+   "frame_t": 62.8,
+   "frame": 1884,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 9,
+   "beat": "B013",
+   "text": "Was there anything in the word galleon that meant twice a yacht?",
+   "balloons": [
+    "Was there anything in the word galleon that meant twice a yacht?"
+   ],
+   "words": 12,
+   "t0": 62.75,
+   "t1": 66.31,
+   "frame_t": 66.0,
+   "frame": 1980,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 10,
+   "beat": "B014",
+   "text": "Watch what happens if we trade two labels.",
+   "balloons": [
+    "Watch what happens if we trade two labels."
+   ],
+   "words": 8,
+   "t0": 66.94,
+   "t1": 69.54,
+   "frame_t": 69.0,
+   "frame": 2070,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 11,
+   "beat": "B014",
+   "text": "Now a canoe is twice a yacht. Did we just discover something about canoes?",
+   "balloons": [
+    "Now a canoe is twice a yacht.",
+    "Did we just discover something about canoes?"
+   ],
+   "words": 14,
+   "t0": 69.54,
+   "t1": 74.08,
+   "frame_t": 73.5,
+   "frame": 2205,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 12,
+   "beat": "B015",
+   "text": "We could give anything twice yacht's number by putting its name over eight.",
+   "balloons": [
+    "We could give anything twice yacht's number by putting its name over eight."
+   ],
+   "words": 13,
+   "t0": 75.04,
+   "t1": 78.4,
+   "frame_t": 77.5,
+   "frame": 2325,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 13,
+   "beat": "B015",
+   "text": "That \"twice\" belongs to the numbers, not to the words.",
+   "balloons": [
+    "That \"twice\" belongs to the numbers, not to the words."
+   ],
+   "words": 10,
+   "t0": 78.4,
+   "t1": 80.99,
+   "frame_t": 80.7,
+   "frame": 2421,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 14,
+   "beat": "B015",
+   "text": "The arithmetic relationship was there before we put a single word on the line.",
+   "balloons": [
+    "The arithmetic relationship was there before we put a single word on the line."
+   ],
+   "words": 14,
+   "t0": 81.0,
+   "t1": 83.4,
+   "frame_t": 82.6,
+   "frame": 2478,
+   "note": "RESTORED",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 15,
+   "beat": "B016",
+   "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size.",
+   "balloons": [
+    "Maybe we could choose the numbers more carefully.",
+    "Suppose we put these three vessels in order by size."
+   ],
+   "words": 18,
+   "t0": 83.61,
+   "t1": 89.4,
+   "frame_t": 86.0,
+   "frame": 2580,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 16,
+   "beat": "B016",
+   "text": "Now farther right means larger.",
+   "balloons": [
+    "Now farther right means larger."
+   ],
+   "words": 5,
+   "t0": 89.4,
+   "t1": 91.01,
+   "frame_t": 90.5,
+   "frame": 2715,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 17,
+   "beat": "B017",
+   "text": "But a galleon also brings to mind an earlier era.",
+   "balloons": [
+    "But a galleon also brings to mind an earlier era."
+   ],
+   "words": 10,
+   "t0": 91.81,
+   "t1": 94.59,
+   "frame_t": 94.0,
+   "frame": 2820,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 18,
+   "beat": "B017",
+   "text": "Where on this size line could you move it to show that?",
+   "balloons": [
+    "Where on this size line could you move it to show that?"
+   ],
+   "words": 12,
+   "t0": 94.59,
+   "t1": 97.93,
+   "frame_t": 97.5,
+   "frame": 2925,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 19,
+   "beat": "B018",
+   "text": "Move it left and the size number gets smaller. Move it right and it gets larger.",
+   "balloons": [
+    "Move it left and the size number gets smaller.",
+    "Move it right and it gets larger."
+   ],
+   "words": 16,
+   "t0": 99.08,
+   "t1": 103.9,
+   "frame_t": 102.0,
+   "frame": 3060,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 20,
+   "beat": "B018",
+   "text": "Both moves change what we're saying about size.",
+   "balloons": [
+    "Both moves change what we're saying about size."
+   ],
+   "words": 8,
+   "t0": 103.9,
+   "t1": 106.31,
+   "frame_t": 105.8,
+   "frame": 3174,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 21,
+   "beat": "B019",
+   "text": "So one number can identify a word.",
+   "balloons": [
+    "So one number can identify a word."
+   ],
+   "words": 7,
+   "t0": 106.81,
+   "t1": 109.09,
+   "frame_t": 110.0,
+   "frame": 3300,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 22,
+   "beat": "B019",
+   "text": "And if we assign the numbers by size, their order can express one aspect of meaning.",
+   "balloons": [
+    "And if we assign the numbers by size, their order can express one aspect of meaning."
+   ],
+   "words": 16,
+   "t0": 109.09,
+   "t1": 114.31,
+   "frame_t": 114.0,
+   "frame": 3420,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 23,
+   "beat": "B020",
+   "text": "We want to build a map of meaning for all words.",
+   "balloons": [
+    "We want to build a map of meaning for all words."
+   ],
+   "words": 11,
+   "t0": 114.75,
+   "t1": 118.13,
+   "frame_t": 117.0,
+   "frame": 3510,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 24,
+   "beat": "B020",
+   "text": "What could we add to represent the galleon's size and era independently?",
+   "balloons": [
+    "What could we add to represent the galleon's size and era independently?"
+   ],
+   "words": 12,
+   "t0": 118.13,
+   "t1": 121.83,
+   "frame_t": 121.5,
+   "frame": 3645,
+   "note": "",
+   "keepout": [],
+   "moves": ""
+  },
+  {
+   "panel": 25,
+   "beat": "B021",
+   "text": "You guessed it right.",
+   "balloons": [
+    "You guessed it right."
+   ],
+   "words": 4,
+   "t0": 123.78,
+   "t1": 124.86,
+   "frame_t": 125.0,
+   "frame": 3750,
+   "note": "hinge-out (last line of Unit 2)",
+   "keepout": [],
+   "moves": ""
+  }
+ ],
+ "beats": {
+  "B009": {
+   "t0": 38.2117,
+   "t1": 45.605,
+   "text": "(Let's try the simplest thing.) One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+   "win": [
+    38.2117,
+    45.605
+   ]
+  },
+  "B010": {
+   "t0": 46.0567,
+   "t1": 50.8117,
+   "text": "Give the computer a four and this list, and it can look up the word yacht.",
+   "win": [
+    46.0567,
+    50.8117
+   ]
+  },
+  "B011": {
+   "t0": 50.986667,
+   "t1": 53.266667,
+   "text": "So one number can serve as a name tag.",
+   "win": [
+    50.986667,
+    53.266667
+   ]
+  },
+  "B012": {
+   "t0": 54.178333,
+   "t1": 59.218333,
+   "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+   "win": [
+    54.178333,
+    59.218333
+   ]
+  },
+  "B013": {
+   "t0": 60.078333,
+   "t1": 66.308333,
+   "text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+   "win": [
+    60.078333,
+    66.308333
+   ]
+  },
+  "B014": {
+   "t0": 66.945,
+   "t1": 74.075,
+   "text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+   "win": [
+    66.945,
+    74.075
+   ]
+  },
+  "B015": {
+   "t0": 75.0371,
+   "t1": 80.9858,
+   "text": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+   "win": [
+    75.0371,
+    80.9858
+   ]
+  },
+  "B016": {
+   "t0": 83.611667,
+   "t1": 91.011667,
+   "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+   "win": [
+    83.611667,
+    91.011667
+   ]
+  },
+  "B017": {
+   "t0": 91.811667,
+   "t1": 97.931667,
+   "text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+   "win": [
+    91.811667,
+    97.931667
+   ]
+  },
+  "B018": {
+   "t0": 99.078333,
+   "t1": 106.313333,
+   "text": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+   "win": [
+    99.078333,
+    106.313333
+   ]
+  },
+  "B019": {
+   "t0": 106.811667,
+   "t1": 114.311667,
+   "text": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
+   "win": [
+    106.811667,
+    114.311667
+   ]
+  },
+  "B020": {
+   "t0": 114.745,
+   "t1": 121.825,
+   "text": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+   "win": [
+    114.745,
+    121.825
+   ]
+  },
+  "B021": {
+   "t0": 123.775,
+   "t1": 131.365,
+   "text": "You guessed it right.",
+   "win": [
+    123.775,
+    131.365
+   ]
+  }
+ }
 }

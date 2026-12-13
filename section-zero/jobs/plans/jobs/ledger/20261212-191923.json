@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "REVIEW-TLDR-1757",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8300.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: audit38 close duplicate review row 8300: 8290 already REV-1813 yes, B030 stamps 89/99/101/103 re-measured"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "audit38 stamp correction 19:20->19:16 (no future stamps)",
+  "enqueued_at": 1797121003.6978505
+ },
+ {
+  "job_id": "TEAMWORK-STATUS-CYCLES-1847",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/8742.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: audit38 verdict effective yes: snapshot 19:13 status_cycles_since=18 status_missing=true, gate row 8774",
+   "?/done: audit38 stamp correction 19:20->19:16"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "audit38 L-349 + TEAMWORK_AUDIT + parity + HQ report",
+  "enqueued_at": 1797121005.4537373
+ },
+ {
+  "job_id": "LAYER-B092-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3469.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-effective",
+  "what": "review: effective yes",
+  "enqueued_at": 1797121059.988226
+ },
+ {
+  "job_id": "TLDR-1915",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B011.md",
+   "context/B012.md",
+   "context/reports/TLDR-1915.md",
+   "jobs/ctx/8880.md",
+   "jobs/ctx/8890.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B009.md": [
+    26561,
+    27853
+   ],
+   "B011.md": [
+    21645,
+    23598
+   ],
+   "B012.md": [
+    23547,
+    25445
+   ],
+   "TLDR-1915.md": [
+    0,
+    396
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B009/B011/B012 counted STABLE/AUDIO/chatgpt rows, score 0.818 frames-only",
+  "enqueued_at": 1797121065.9694066
+ },
+ {
+  "job_id": "TLDR-1855",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1855.md",
+   "jobs/ctx/8763.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-TLDR-1855.md": [
+    0,
+    206
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1855 REV-1913",
+  "enqueued_at": 1797121110.5705664
+ },
+ {
+  "job_id": "GAPCLOSE-1843",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-1843.md",
+   "jobs/ctx/8722.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-1843.md": [
+    0,
+    227
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-1843 REV-1913",
+  "enqueued_at": 1797121111.5575435
+ },
+ {
+  "job_id": "SYNC-MERGE-1919",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3463.md",
+   "jobs/ctx/5971.md",
+   "jobs/ctx/6003.md",
+   "jobs/ctx/7204.md",
+   "jobs/ctx/7205.md",
+   "jobs/ctx/7206.md",
+   "jobs/ctx/7207.md",
+   "jobs/ctx/8811.md",
+   "jobs/ctx/8813.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1919",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/jobstats.py",
+   "context/units/unit-02/desc_v1.json",
+   "context/units/unit-02/groundtruth/v1/INDEX.csv",
+   "context/units/unit-02/make_desc_v1.py"
+  ],
+  "lines_added": 713,
+  "lines_removed": 152,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
