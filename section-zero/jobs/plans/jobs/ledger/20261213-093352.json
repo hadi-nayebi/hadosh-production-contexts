@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "REF-U03-BUILD-0913",
+  "author": "ravi",
+  "files": [
+   "context/B031.md",
+   "context/reports/REF-U03-BUILD-0913.md",
+   "jobs/ctx/14805.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B031.md": [
+    26675,
+    27293
+   ],
+   "REF-U03-BUILD-0913.md": [
+    0,
+    1377
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U03 built true: 17 lines 387w ok0 missing11 mismatch6 missing_cells18/136",
+  "enqueued_at": 1797172325.2955492
+ },
+ {
+  "job_id": "SYNC-MERGE-0933",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14751.md",
+   "jobs/ctx/14791.md",
+   "jobs/ctx/6064.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0933",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v4work/render/p14.proj.json",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/REF.md",
+   "context/units/unit-12/v2work/gen_shots_u12_v2.py",
+   "context/units/unit-12/v2work/scene_u12_v2.py",
+   "context/units/unit-12/v2work/shots_u12_v2.json"
+  ],
+  "lines_added": 1314,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    4502,
+    6371
+   ],
+   "REF.md": [
+    0,
+    14741
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

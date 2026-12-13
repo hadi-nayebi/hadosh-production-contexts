@@ -37,3 +37,13 @@ No local space is shown in Unit 12 (13-arrow rule does not trigger). Families = 
 - P3: totals drawn as separate gold (#ffcf4a) parallel arrows below each chain (never over the pieces); both lilac bank pieces bold (r 0.036, strength 6); chains start at u 0.64 clear of the word rows.
 - P9: the three passes recede in real depth (dz 14 / 7 / 0 → perspective, smaller and fainter at the back), offset up-right; labels on the front copy only; bank turns lilac → lilac-teal → teal pass by pass.
 - P13: new 'unsure' thread mode: every pair drawn as two ghost alternatives (bright thick gold low arc vs faint thin blue high arc), both broken into flicker dashes; each word also has a faint ghost second arrow at another angle. Visibly different from P7.
+
+## v2 (row 12820 UPDF-MATCH-U12V1 follow-up) — written 2026-12-13 09:35 EST, BEFORE any v2 render
+Scripts: v2work/scene_u12_v2.py, v2work/gen_shots_u12_v2.py (-> shots_u12_v2.json), v2work/panels_u12_v2.py -> panels_v2/. v1 files untouched.
+Defects from v1 review (09:22): arrows emission-only (reads flat, L-522); balloons touch arrow tips P1/P3/P5/P10; unplanned "context window" label P11; P13 dashes run together; P15/P16 glow cream not gold; P17 threads have no cone heads.
+- ALL 17 panels: every arrow (shaft tube + cone) is a lit Principled surface (base colour, roughness 0.28, clear coat 0.6, emission 0.22×strength for the film glow) lit by camera-relative key + rim + fill suns (same recipe as unit-14 scene_u14_v1.py, L-522). Threads, origin cores, blanks and wireframes stay emissive. max_bounces 2, samples 96, OpenImageDenoise on (no grain).
+- Balloon placement: picture mask threshold lowered (luma >28 or edge >30, so dim arrow tips count as picture) and clearance pad 10 → 40 px at 2048 px, so no balloon touches any arrow tip, label or thread.
+- P11/P12: "context window" code label removed (the balloon already speaks the words; the Visual column asks for the window, not a label).
+- P13: unsure threads redrawn as separate arcs: gold alternative = low arc, blue alternative = clearly higher arc (lift 0.06 + 0.02×distance, above the gold), dashes 2-on/3-off with each pair's arc depth spread by distance so pairs can be traced; bank's main arrow lilac.
+- P15/P16: blank and answer arrows real gold #ffb627 (blank emission 2.2 so it reads gold, not clipped to cream; answer arrow lit gold, strength 3).
+- P17: threads end before the blank in visible gold cone heads (head length 0.30, radius 0.10 world units ≈ 31×10 px at 1280) at spread points along the blank, so each thread visibly leans in as an arrow; thickness still = amount lent.
