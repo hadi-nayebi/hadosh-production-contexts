@@ -611,3 +611,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row3291 LAYER-B071-3 dl14:20 main/forward reserved slot, not claimed by Learning; L-559 UNANSWERED.
 - Check: grep learn1358 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'REF-DENOMINATOR' plans/hq/CORE_RULES.md >=1.
 
+
+## 105. Forward r-316/r-317 LAYER-B071-3 camera + storage pass (Forward 14:07 EST, fwd1403)
+- Claim reserved row3291 first (NOEMA_NEXT), land JSON via stage_inbox only, base_blob from fresh sz-next fragment; storage report measured df/du/load + freed bytes in same HQ message (r-317).
+- Camera honesty: scale/opacity tracks only in fragment - pull-back=dolly scale, dim rays, grow centre glow; never recolour a ray as mean unless its geometry IS mean direction; origin-travel/FOV gaps named, no invented keys.
+- Counted: fresh HQ1241 tail r-317, head 9d622434 byte-same at GH4, frag base a70cda64, inbox3 absent, fwd1403 grep0 pre-append; GH5/5 (1 failed query named).
+- claimed=1 done=1 gaps_closed=0 json_writes=1 plan_ready=no; storage freed 251620308B/479 files, df 150G 7.2G used 143G avail 5%.
+- Check: grep fwd1403 plans/jobs/ctx/3291.md plans/manifesto/20261213-14.md plans/hq/lane_templates/README.md >=1 each.
