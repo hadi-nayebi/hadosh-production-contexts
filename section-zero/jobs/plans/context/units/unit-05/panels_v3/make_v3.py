@@ -181,27 +181,33 @@ def p03():
     k, vy = 1.18, 0.82
     tipv = [np.array([dx * k, dy * k * vy]) for ((dx, dy), _) in FAN]
     unit = lambda i: tipv[i] / np.linalg.norm(tipv[i])
-    new1 = np.array(O) + unit(9) * 200; new2 = np.array(O) + unit(7) * 318
+    new1 = np.array(O) + unit(10) * 205; new2 = np.array(O) + unit(7) * 318
     sh1 = tuple(int(round(v)) for v in (new1 - np.array(E1[0]))); sh2 = tuple(int(round(v)) for v in (new2 - np.array(E2[0])))
     def shifted(m, sh): mm = Image.new('L', (W, HH)); mm.paste(Image.fromarray(m), sh); return np.asarray(mm) > 60
     nb1, nb2 = shifted(m1, sh1), shifted(m2, sh2)
+    nb1 = shifted((((a_src.max(2) < 110) & (m1 > 0)) * 255).astype('uint8'), sh1)   # rowing boat: its drawn hull outline (r4)
+    def draw(cv, i, tip):
+        col2 = tuple(int(v * 0.86) for v in FAN[i][1])
+        cv.td.line([cv.P(O), cv.P(tip)], fill=(40, 40, 45, 190), width=int(4.4 * SS))
+        cv.td.line([cv.P(O), cv.P(tip)], fill=col2 + (255,), width=int(2.8 * SS))
+        cv.head(tip, O, col2, 14)
     c = Canvas(out); c.boats = []
-    for i, ((dx, dy), col) in enumerate(FAN):
-        tip = np.array(O) + tipv[i]
-        if i in (7, 9):
-            bm = nb2 if i == 7 else nb1; far = np.array(O) + unit(i) * 420
-            for t in np.linspace(0, 1, 840):
-                p = np.array(O) + (far - np.array(O)) * t
-                if bm[int(p[1]), int(p[0])]: tip = p + unit(i) * 3; break
-        tip = tuple(tip); col2 = tuple(int(v * 0.86) for v in col)
-        c.td.line([c.P(O), c.P(tip)], fill=(40, 40, 45, 190), width=int(4.4 * SS))
-        c.td.line([c.P(O), c.P(tip)], fill=col2 + (255,), width=int(2.8 * SS))
-        c.head(tip, O, col2, 14)
+    for i in range(13):
+        if i not in (7, 10): draw(c, i, tuple(np.array(O) + tipv[i]))
     c.dot(O, 3.4, (250, 250, 250), glow=False)
     out = c.render()
-    for m, sh in ((m1, sh1), (m2, sh2)):   # boats on top; the head that touches each hull stays visible at its edge
+    for m, sh in ((m1, sh1), (m2, sh2)):   # boats first ...
         layer = Image.new('RGB', (W, HH)); layer.paste(src, sh); mm = Image.new('L', (W, HH)); mm.paste(Image.fromarray(m), sh)
         out.paste(layer, (0, 0), mm)
+    c = Canvas(out); c.boats = []   # ... then rays 7 and 9 on top, each head ending exactly at its boat's hull (r4: fresh_check_v5 P3)
+    for i in (7, 10):
+        bm = nb2 if i == 7 else nb1; far = np.array(O) + unit(i) * 420; tip = np.array(O) + tipv[i]
+        for t in np.linspace(0, 1, 840):
+            p = np.array(O) + (far - np.array(O)) * t
+            if bm[int(p[1]), int(p[0])]: tip = p - unit(i) * 1; break
+        draw(c, i, tuple(tip))
+    c.dot(O, 3.4, (250, 250, 250), glow=False)
+    out = c.render()
     save(out, 3)
 
 def p05():

@@ -9,7 +9,10 @@ Refuses a file when it contains:
   1. a real invented-prefix cite `src: src/<path>` (not inside backticks);
   2. a '✅ CLOSED by <id> (<src>)' stamp whose cited files do not exist anywhere
      we keep sources (basename lookup) - L-249;
-  3. a CLOSED stamp whose only cited files are beat files (sibling-only / own file) - L-256/L-266.
+  3. a CLOSED stamp whose only cited files are beat files (sibling-only / own file) - L-256/L-266;
+  4. a pointer cite jobs/ctx/<row>.md:<line> whose cited line is blank/'---', or a
+     status claim (pending/running/done/owed) citing a line without 'status:' - L-449/L-450
+     (CTXREV-0313: 7 gap pointers cited owner/beat/blank lines, existence gate passed).
 Hadi's dated chat words, ARC cites, CLOCK.md and timecodes are valid outside sources.
 
 Usage: citegate.py <file>...        exit 0 clean, 5 refused (NEW defects only; legacy lines in citegate_baseline.txt)
@@ -44,12 +47,30 @@ def names():
     return _names
 
 _rebuilt = False
+ROWCITE = re.compile(r'jobs/ctx/(\d+)\.md:(\d+)')
+STATUSCLAIM = re.compile(r'\b(pending|running|done|owed|status)\b', re.I)
+PLANS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def rowcite_defects(n, line):
+    out = []
+    for row, ln in ROWCITE.findall(line):
+        p = os.path.join(PLANS, 'jobs', 'ctx', row + '.md')
+        if not os.path.exists(p):
+            continue
+        lines = open(p, errors='replace').read().splitlines()
+        cited = lines[int(ln) - 1] if 1 <= int(ln) <= len(lines) else ''
+        if not cited.strip() or cited.strip() == '---':
+            out.append((n, f'pointer cite {row}.md:{ln} is blank/separator', line))
+        elif STATUSCLAIM.search(line) and 'status:' not in cited:
+            out.append((n, f'status claim cites {row}.md:{ln} without status: ({cited.strip()[:60]})', line))
+    return out
 
 def check_text(text):
     bad = []
     for n, line in enumerate(text.splitlines(), 1):
         if SRCSRC.search(line) and 'defect' not in line.lower():
             bad.append((n, 'invented src: src/ prefix', line))
+        bad.extend(rowcite_defects(n, line))
         m = STAMP.search(line)
         if not m:
             continue
