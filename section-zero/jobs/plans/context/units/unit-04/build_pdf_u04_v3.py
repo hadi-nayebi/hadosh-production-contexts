@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
 D = json.load(open(os.path.join(H, 'desc_v3.json'))); C = json.load(open(os.path.join(H, 'consolidation_v3.json')))
 sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG; P = D['panels']
+if os.environ.get('ONLY'): P = [p for p in P if str(p['panel']) in os.environ['ONLY'].split(',')]
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
@@ -50,26 +51,29 @@ for b, v in D['beats'].items():
 pages.append(pg)
 # storyboard
 def occupancy(frame_path, iw, ih, thr=34, grow=9, free_below=None):
-    """content mask from OUR frame: sharp edges (tags, arrows, boats, tray rim, text) dilated; blurred still background = free."""
+    """content mask from OUR frame: sharp edges dilated; blurred still background = free. v3: free_below clears only the
+    FRAME's still table/rim below the content; the comic's own drawn content (thr+16) is ORed in afterwards, so NEW VISUAL
+    content (toy boats on the tray) is never covered and clearance is measured against what is drawn."""
     import numpy as np
     from PIL import ImageFilter
-    a = np.asarray(Image.open(frame_path).convert('L').resize((iw, ih)), float)
-    m = np.zeros_like(a); m[:, :-1] = np.abs(np.diff(a, axis=1)); m[:-1, :] = np.maximum(m[:-1, :], np.abs(np.diff(a, axis=0)))
-    occ = Image.fromarray(((m > thr) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(grow))
-    if COMIC.get('path'):  # v3: the comic's own content counts too (balloon clearance >=4 px vs what is DRAWN, fresh_check_v5 finding)
-        c = np.asarray(Image.open(COMIC['path']).convert('L').resize((iw, ih)), float)
-        mc = np.zeros_like(c); mc[:, :-1] = np.abs(np.diff(c, axis=1)); mc[:-1, :] = np.maximum(mc[:-1, :], np.abs(np.diff(c, axis=0)))
-        occ2 = Image.fromarray(((mc > thr + 16) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(grow))
-        occ = Image.fromarray(np.maximum(np.asarray(occ), np.asarray(occ2)))
-    o = (np.asarray(occ) > 0).astype('int64')
-    if free_below: o[int(free_below * ih):, :] = 0   # tray front rim + table wood below the content: still setting, never content
+    def edges(path, t):
+        a = np.asarray(Image.open(path).convert('L').resize((iw, ih)), float)
+        m = np.zeros_like(a); m[:, :-1] = np.abs(np.diff(a, axis=1)); m[:-1, :] = np.maximum(m[:-1, :], np.abs(np.diff(a, axis=0)))
+        return (np.asarray(Image.fromarray(((m > t) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(grow))) > 0)
+    o = edges(frame_path, thr)
+    if free_below: o[int(free_below * ih):, :] = False
+    if COMIC.get('path'):
+        c = edges(COMIC['path'], thr + 16)
+        if free_below and not COMIC.get('new'): c[int(free_below * ih):, :] = False  # frame panels: same still-setting rule
+        o = o | c
+    o = o.astype('int64')
     return np.pad(o.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
 def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
     free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
     for bi, text in enumerate(balloons):
         best = None
         for B in (Lt.B_MAIN, 48, 46, 44):  # 44 px = still above the LETTERING_STANDARD 42 px floor
-            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.16, 0.14, 0.75, 0.88):
+            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.17, 0.16, 0.14, 0.75, 0.88):
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
                 for yy in range(8, ih - h - 8, 8):
@@ -80,7 +84,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
                         if any(Lt.overlap(fb, k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
-                        if bi and placed and not (yy >= placed[0][1] + 0.02 * ih or (xx >= placed[0][2][2] + 20 and yy >= placed[0][1] - 0.02 * ih)): continue  # reading order (fresh check v3): 2nd starts lower than the 1st, or level and to its right  # reading order: 2nd right of (not above) or below the 1st
+                        if bi and placed and not COMIC.get('free_order') and not (yy >= placed[0][1] + 0.02 * ih or (xx >= placed[0][2][2] + 20 and yy >= placed[0][1] - 0.02 * ih)): continue  # reading order (fresh check v3): 2nd starts lower than the 1st, or level and to its right  # reading order: 2nd right of (not above) or below the 1st
                         best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
                     if best and best[1] == yy: break
             if best: break
@@ -116,6 +120,7 @@ GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.g
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     COMIC['path'] = os.path.join(fr, p['img'])
+    COMIC['free_order'] = p.get('free_order', False); COMIC['new'] = p.get('visual') == 'new'
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"

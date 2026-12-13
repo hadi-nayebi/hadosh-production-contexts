@@ -513,3 +513,10 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 38779 B. Gates tombstone-target/xchk-age/dup-review/landed-pending/verdict-pending all PASS.
 - Fix check (audit47, due 00:05/00:20): --xchk-age PASS EFFECTIVE; 10362 done EFFECTIVE; 9160 NOT flipped (claimed, worker active) UNVERIFIABLE; Noema 6111/3229 NOT EFFECTIVE -> t-order + r-216 01:00.
 - Check: --tombstone-target exit0 by 00:50 EST; Noema desc_noema_v1.json + gaps>=1 or json>=1 by 01:00; 10499 verdict.
+
+## Audit 49 — 2026-12-13 00:55 EST
+🔨 output: row 10526 TEAMWORK-AUDIT49-0052 (landed gate scoped to committing job in claim_gate.py+jobcommit.py; unrelated PASS/own REFUSED/standalone REFUSED2) + row 10527 LAYER-B063-B065-1 minted owner noema; jobcommit queued.
+- Handoffs closed: dash-gate-block-0040 all-lane commit block (row=null entry + 3229 FAIL review). Open: 10512 done_60m=2 deadline 01:30, flag 0043-1 dispatcher stall check 01:15, promotion 1804e05 Ravi check 01:43, done-unreviewed 10378+ refilling.
+- Noema (Drive HQ fresh 846, n-584): desc_noema_v1 landed 91b2072b credited; 3229 _landed receipt hash=rejected 10da1534bc50 validator 15->15 done-unreviewed, not merged proof; B062-065 rejected meta missing; B063-B065 row null -> 10527. done 2/h, takeover on.
+- BRIEF unchanged 38779 B. Fix check audit48: --tombstone-target PASS EFFECTIVE; desc present + 3229 receipt EFFECTIVE (merged proof NOT, rev0038 FAIL stands).
+- Check: unrelated jobcommit exit0 by 01:15; Noema 10527 proof/flip + done_60m by 01:30; 10526 verdict.

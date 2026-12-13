@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT49-0052",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/jobcommit.py",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/10512.md",
+   "jobs/ctx/10526.md",
+   "jobs/ctx/10527.md"
+  ],
+  "lines_added": 113,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "landed gate scoped to committing job; row 10527 minted; lesson heading shapes fixed",
+  "enqueued_at": 1797140978.4220555
+ },
+ {
+  "job_id": "LEARN-0049",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/10617.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "learning 0049 funnel gate L-420 uptake HQ lessons",
+  "enqueued_at": 1797141026.5107887
+ },
+ {
+  "job_id": "REVIEW-TLDR-1538",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7351.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "effective yes: 3/3 closures, B107 gaps 1->0 B099 2->0, both score 1.0 plan_ready True, 5/5 cites verified",
+  "enqueued_at": 1797141089.432238
+ },
+ {
+  "job_id": "CTX-STYLE-B041-045",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/reports/CTX-STYLE-B041-045.md",
+   "jobs/ctx/2404.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B041.md": [
+    62667,
+    65533
+   ],
+   "CTX-STYLE-B041-045.md": [
+    0,
+    1030
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B041 only: 7 STYLE rows from STYLE-b041-045 report+sheet, row 2404 done-unreviewed",
+  "enqueued_at": 1797141133.1925702
+ },
+ {
+  "job_id": "SYNC-MERGE-0052",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0004.md",
+   "jobs/ctx/0007.md",
+   "jobs/ctx/10398.md",
+   "jobs/ctx/10510.md",
+   "jobs/ctx/10511.md",
+   "jobs/ctx/2398.md",
+   "jobs/ctx/2399.md",
+   "jobs/ctx/2402.md",
+   "jobs/ctx/3229.md",
+   "jobs/ctx/5034.md",
+   "jobs/ctx/9160.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 36,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0052",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-03/fresh_recheck2_v3.md",
+   "context/units/unit-04/build_pdf_u04_v3.py",
+   "context/units/unit-04/desc_v3.json",
+   "context/units/unit-04/review-v3-reviews.md",
+   "context/units/unit-06/review-v1-reviews.md",
+   "context/units/unit-07/TRANSCRIPT_vA3.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "fresh_recheck2_v3.md": [
+    0,
+    678
+   ],
+   "review-v3-reviews.md": [
+    0,
+    1096
+   ],
+   "review-v1-reviews.md": [
+    0,
+    795
+   ],
+   "TRANSCRIPT_vA3.md": [
+    0,
+    3344
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

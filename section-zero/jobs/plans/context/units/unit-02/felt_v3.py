@@ -12,6 +12,7 @@ H = os.path.dirname(os.path.abspath(__file__)); src, out = sys.argv[1], sys.argv
 W, HH, TOL = 1280, 720, 10
 TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (rim excluded)
 TRAYS = {'p01': (395, 305, 1035, 640)}   # P1 = wide room view, tray smaller (fresh_recheck_v3: P1 tray specks)
+BAND = {'p03': [], 'p05': [(730, 385, 810, 445)], 'p10': [(600, 495, 625, 515)], 'p12': [], 'p13': [(528, 418, 558, 444)], 'p14': []}
 SHADOW = {'p22'}   # fresh_check_v3: P23 hatched shadow ovals + ghost galleon outline
 LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 330)]}   # re-inked labels
 PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is still fading in on the frame
@@ -50,15 +51,30 @@ for nm in sys.argv[3:]:
     for bx in LABEL.get(nm, []): dl.rectangle(bx, fill=255)
     lm = np.asarray(lm.filter(ImageFilter.GaussianBlur(3)), float)[..., None] / 255
     o2 = o2 * (1 - lm) + np.asarray(fr, float) * lm      # labels: the frame itself, sharp (P13 'anything' softer than frame)
-    # small-blob despeckle (fresh_recheck_v3): comic dots >40 luma darker than the frame, under 60 px each, anywhere in
-    # the tray (incl. on lines and next to objects) take the softened frame; long ink outlines are big blobs and stay
+    # small-blob gate (fresh_recheck_v3 + recheck2): any isolated mark under 80 px, lighter OR darker than the RAW frame
+    # by >35 luma, anywhere in the tray, takes the raw frame (not the softened one — that blurred text and broke axes).
+    # Long comic outlines are big connected blobs and stay. Applied to every panel, every run.
     from scipy import ndimage
-    dk = (so.mean(2) - o2.mean(2) > 40) & inside
+    fa = np.asarray(fr, float)
+    dk = (np.abs(fa.mean(2) - o2.mean(2)) > 35) & inside
     lab, nl = ndimage.label(dk); sz = ndimage.sum(dk, lab, range(1, nl + 1))
-    small = np.isin(lab, np.where(sz < 60)[0] + 1)
+    small = np.isin(lab, np.where(sz < 80)[0] + 1)
     small = ndimage.binary_dilation(small, iterations=2)[..., None]
-    o2 = np.where(small, so, o2)
-    print(f'  {nm}: despeckled blobs {int((sz < 60).sum())}')
+    o2 = np.where(small, fa, o2)
+    print(f'  {nm}: gated blobs {int((sz < 80).sum())}')
+    # RAW BAND (fresh_recheck2_v3): on panels whose ruler/axis/'4' disc came out speckled or uneven in the cel pass,
+    # the axis + ruler rows (found from the frame's own green/gold pixels) and named boxes take the raw frame.
+    if nm in BAND:
+        fa = np.asarray(fr, float); r, g, bb = fa[..., 0], fa[..., 1], fa[..., 2]
+        green = (g > r + 15) & (g < 110) & (bb < 110); gold = (r > 150) & (g > 100) & (bb < 90) & (r - bb > 80)
+        bm = np.zeros(green.shape, bool); x0, y0, x1, y1 = TRAYS.get(nm, TRAY)
+        dkr = (fa.mean(2)[:, x0:x1] < 110).sum(1); dkr[:y0 + 70] = 0; dkr[y1 - 70:] = 0; ax = int(dkr.argmax())   # the axis = the longest dark row (measured: y 453-456)
+        allr = [ax - 41, ax + 1]                                   # ruler + pins sit in the 40 rows above the axis
+        if allr: bm[min(allr) - 9:max(allr) + 10, x0:x1] = True     # one contiguous span: ruler, pins and axis together
+        for bx in BAND[nm]: bm[bx[1]:bx[3], bx[0]:bx[2]] = True
+        bmf = np.asarray(Image.fromarray((bm * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
+        o2 = o2 * (1 - bmf) + fa * bmf
+        print(f'  {nm}: raw band rows {int(bm.any(1).sum())} axis y {ax}')
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
     L = np.asarray(fr.convert('L'), float)
     for (a, b, c, e) in LABEL.get(nm, []):          # re-ink the patched label's outline like every other comic label

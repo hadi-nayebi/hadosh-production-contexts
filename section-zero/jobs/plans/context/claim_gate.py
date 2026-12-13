@@ -103,17 +103,24 @@ def gate_status_log(log_text):
     if any(re.search(r'\bSTATUS slots=\d+ busy=\d+ at=\d\d:\d\d\b',l) for l in tail): return []
     return [f"status-log REFUSED: newest cycle '{tail[0][:40]}' has no STATUS slots=/busy=/at= line after it"]
 
-def gate_landed_pending(plans=None):
+def gate_landed_pending(plans=None, scope_rows=None, scope_jobs=None):
     """Audit41/L-361 repeat: 3206 landed 19:53 left pending (audit40 flip), 3207
     landed 20:44 left done-unreviewed. A _landed entry whose shared row is not
-    status done is a dead handoff; refuse until flipped with a verdict."""
+    status done is a dead handoff; refuse until flipped with a verdict.
+    Audit49/dash-gate-block-0040: unscoped in jobcommit, one lane's unflippable
+    entry (row=null, or running with FAIL review naming rejected hash) blocked
+    ALL lanes' commits. scope_rows/scope_jobs (the committing job + its files)
+    refuse only entries that commit owns; standalone CLI stays unscoped so
+    audits still see every dead handoff."""
     import os, json, glob
     plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errs=[]
     for f in sorted(glob.glob(os.path.join(plans,'stage_inbox','_landed','*.json'))):
         try: e=json.load(open(f))
         except Exception: continue
-        row=e.get('row'); jf=os.path.join(plans,'jobs','ctx',f'{row}.md')
+        row=e.get('row')
+        if scope_rows is not None and row not in scope_rows and e.get('job') not in (scope_jobs or set()): continue
+        jf=os.path.join(plans,'jobs','ctx',f'{row}.md')
         if not os.path.exists(jf): errs.append(f"landed-pending REFUSED: {e.get('job')} row {row} has no job file"); continue
         m=re.search(r'^status:\s*(\S+)',open(jf,errors='ignore').read(2000),re.M)
         st=m.group(1) if m else '?'

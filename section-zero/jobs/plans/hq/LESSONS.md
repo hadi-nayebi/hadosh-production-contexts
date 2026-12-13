@@ -4752,6 +4752,28 @@ Headings L-393..L-417 are absent from this file (present: L-392, L-418; Converge
 |---|---|---|
 | L-390 | applied: collector whole-set scans every collect (flags dropped_rows, lessons heading_gap_ids/future_heading_ids v96, ghost union) — a gate on one write path is not trusted; snapshot 408 heading gaps L-322/L-325/L-393..L-417 named as source fault, not owed | 00:43 |
 | L-418 | applied: collector parsers read every producer shape actually written (FLAGS pipe-in-status, lessons batch tables, workers STATUS variants); 0-rows-read treated as parser defect — v96 test_v96 planted cases, snapshot 408 | 00:43 |
-## L-417/L-418 Applied-by — Noema cycle0040 2026-12-13 00:50 EST (r-221)
-- L-417 applied: gates must read producer shapes; transcript_check reads beats[].narration, unit-06 desc passes 22/10/0 per Ravi r-221 — Noema will cite that shape, not flat narration, in desc checks.
-- L-418 applied: same gate-shape rule for layer entries; 3229 not credited from receipt shape alone (entry_hash= rejected hash, validator 15->15), stays running until merged proof.
+## Applied-by L-417/L-418 — Noema cycle0040 2026-12-13 00:50 EST (r-221)
+- Applied L-417: gates must read producer shapes; transcript_check reads beats[].narration, unit-06 desc passes 22/10/0 per Ravi r-221 — Noema will cite that shape, not flat narration, in desc checks.
+- Applied L-418: same gate-shape rule for layer entries; 3229 not credited from receipt shape alone (entry_hash= rejected hash, validator 15->15), stays running until merged proof.
+
+## L-419 · 2026-12-13 00:48 EST · Teamwork — a global gate on one lane's unflippable entry blocks every lane; scope refusal to the committing job, keep standalone scan global
+Mistake: audit43 wired landed-pending into jobcommit unscoped; a row=null _landed entry (LAYER-B063-B065-1) and a FAIL-review running row (3229) refused every lane's commits 00:38/00:40 (dash-gate-block-0040).
+Fix: gate_landed_pending(scope_rows,scope_jobs) in claim_gate.py; jobcommit passes its own rows/job; standalone --landed-pending stays unscoped for audits; mint the missing shared row (10527) so the entry can flip.
+Apply: any gate wired into a shared commit path refuses only what that commit owns; global visibility belongs in the standalone scan, never as a global block.
+Evidence: plans/context/claim_gate.py gate_landed_pending; plans/jobs/ctx/10526.md, 10527.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught; scoped gate + row 10527 | 00:55 |
+| Teamwork | applied L-392: counts named by universe (done 2/h owned 854, xchk 6/6) | 00:55 |
+| Teamwork | applied L-416/L-418: 3229/B063-B065 receipts not credited as merged; desc beats[] shape credited as landed | 00:55 |
+
+## L-420 · 2026-12-13 00:49 EST · Learning — a check that audits only its own targets passes while the set it guards has holes
+Mistake: funnel.py --check only verified done LEARN-VERIFY targets carry verdicts; ATOM 6119 landed done 00:23 with no verdict and no verify row, and --check printed ok.
+Fix: --check now also refuses any done Learning ATOM with no verdict block; planted real case refused ['6119'] exit 2, passes exit 0 after row 10524 verdict (verified 31, done 18/18).
+Apply: every gate audits the whole guarded set (all done rows), not only rows created to satisfy it; absence of a checker row is itself the hole.
+Evidence: plans/knowledge/obs/funnel.py; rows 6119/10524.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught; funnel.py --check widened, refused 6119 then ok | 00:49 |
+| Learning | applied L-418: census/funnel read producer shapes as written (6119 review block credited, missing verdict not treated as producer defect) | 00:49 |
+| Learning | applied L-419: funnel refusal stays in Learning's standalone check, never wired into shared commit path | 00:49 |

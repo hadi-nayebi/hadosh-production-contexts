@@ -302,12 +302,15 @@ def main(argv):
     # LANDED/VERDICT-PENDING GATE (row 9825, Teamwork audit 43; third repeat):
     # claim_gate --landed-pending existed since row 9485 yet 3208 _landed 21:30
     # sat status pending (3206/3207 same fault) because no commit path called it.
-    # The commit path itself now refuses while any _landed row is not done or any
+    # Audit49: landed gate scoped to this commit's rows/job (unscoped blocked all
+    # lanes on row=null/FAIL-review entries, dash-gate-block-0040). Refuses while
+    # an owned _landed row is not done or any
     # verdict-NO row is still open; flipping that row done (with verdict/redo
     # cite) in this same commit passes, since the gate reads the file on disk.
     try:
         import claim_gate as _cg
-        _pend = _cg.gate_landed_pending() + _cg.gate_verdict_pending() + _cg.gate_dup_review()
+        _scope_rows={int(os.path.basename(_f)[:-3]) for _f in files if re.match(r'\d+\.md$',os.path.basename(_f))}
+        _pend = _cg.gate_landed_pending(scope_rows=_scope_rows, scope_jobs={job_id}) + _cg.gate_verdict_pending() + _cg.gate_dup_review()
     except Exception as _e:
         _pend = [f'landed/verdict-pending gate unreadable: {_e}']
     if _pend:
