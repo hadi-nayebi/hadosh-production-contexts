@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "REVIEW-5673",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12790.md",
+   "jobs/ctx/5673.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "R18 verdict effective yes: self-test PASS, planted a426f41/b971208 12 claimed B041-B048 0 invented ids, live b971208 named, nonbatch 118/377/28 exact, a426f41 cache caveat honest, batch 5451 no regression; 5673 done",
+  "enqueued_at": 1797163399.3271902
+ },
+ {
+  "job_id": "SWEEP-0704",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/v1work/render/p23.proj.json",
+   "context/units/unit-10/v1work/render/p24.proj.json",
+   "context/units/unit-13/v1work/render/p08.proj.json",
+   "context/units/unit-13/v1work/render/p09.proj.json",
+   "context/units/unit-13/v1work/render/p10.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
