@@ -86,14 +86,24 @@ def build(plans_dir, beats_panel=None):
         if os.path.exists(ref_path):
             try:
                 with open(ref_path, errors="ignore") as f:
-                    ref_line1 = f.readline().strip()[:200]
+                    ref_line1 = f.readline().strip()
             except OSError:
                 pass
-            ref["ref_md_line1"] = ref_line1
+            ref["ref_md_line1"] = (ref_line1 or "")[:200] or None
             mm = re.search(r"lines\s+(\d+).*?ok\s+(\d+)", ref_line1 or "")
+            kv = dict(re.findall(r"(?<![\w-])(rows|mismatches|gaps_closed|status)=([\w.-]+)", ref_line1 or ""))  # v117 mismatch_rows= must not overwrite rows=
             if mm and int(mm.group(1)):
                 ref["pct"] = round(100.0 * int(mm.group(2)) / int(mm.group(1)))
                 ref["stage"] = "REF.md %s/%s ok" % (mm.group(2), mm.group(1))
+            elif kv.get("rows", "").isdigit() and int(kv["rows"]):
+                # v117: REF-U02 line1 is key=value (rows=13 mismatches=8
+                # status=not_done); the lines/ok regex read it pending 0%.
+                _rows = int(kv["rows"])
+                _mis = int(kv["mismatches"]) if kv.get("mismatches", "").isdigit() else None
+                # mismatches=unknown (REF-U03) is unknown, never 0/guessed
+                ref["pct"] = round(100.0 * max(0, _rows - _mis) / _rows) if _mis is not None else None
+                ref["stage"] = ("%d mismatches" % _mis) if _mis else ("REF " + kv["status"].replace("_", " ") if kv.get("status") else "REF.md ok")
+                ref["ref_rows"], ref["ref_mismatches"] = _rows, _mis
         else:
             ref["ref_md_line1"] = None
         updf = _stage(per[n]["UPDF"])
@@ -119,5 +129,5 @@ def build(plans_dir, beats_panel=None):
         "hinge_parts": hinge,
         "parked_pipeline_v2": parked,
         "source": "plans/jobs/ctx/*.md front matter (REF-U/TX-U-LOCK/UPDF-MATCH-U/ASSET-U/UPDF-APPLY-U) + units/unit-NN/REF.md line 1; beats from unitmap panel",
-        "note": "stage % = done rows / stage rows (REF % = ok/lines from REF.md line 1 once built); 'no row' = no job row exists yet, not 0% progress; parked PIPELINE_V2 counted apart",
+        "note": "stage % = done rows / stage rows (REF % = ok rows / rows from REF.md line 1 (lines/ok or rows=/mismatches= key=value) once built); 'no row' = no job row exists yet, not 0% progress; parked PIPELINE_V2 counted apart",
     }
