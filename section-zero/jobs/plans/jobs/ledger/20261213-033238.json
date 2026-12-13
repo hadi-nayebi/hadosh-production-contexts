@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0332",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/3255.md",
+   "jobs/ctx/4025.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0332",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/fresh_check_v2.md",
+   "context/units/unit-07/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-09/PROMPTS.md",
+   "context/units/unit-09/comic_v1/media-generation-u09-n12b-v1-1797150543.json",
+   "context/units/unit-09/fresh_check_v1.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    6597,
+    9548
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    2179,
+    2998
+   ],
+   "PROMPTS.md": [
+    8720,
+    9569
+   ],
+   "fresh_check_v1.md": [
+    0,
+    6416
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

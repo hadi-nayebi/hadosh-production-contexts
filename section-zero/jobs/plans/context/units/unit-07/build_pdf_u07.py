@@ -29,8 +29,8 @@ d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(50, True), fi
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
-d.text((bx0, 315), 'AUDIO OWED: all 13 beats (locked lines + new order not recorded)', font=fnt(36, True), fill=RED)
-d.text((bx0, 360), '(staging plays pre-lock takes; no B067/B068.1 slot) — row 10628 TX-U07-LOCK', font=fnt(36, True), fill=RED)
+d.text((bx0, 315), 'AUDIO OWED: all 13 beats, locked lines not recorded', font=fnt(34, True), fill=RED)
+d.text((bx0, 360), 'row 10628 TX-U07-LOCK (staging plays pre-lock takes)', font=fnt(34, True), fill=RED)
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -190,11 +190,14 @@ for k, (title, ns, big) in enumerate(CPAGES):
             hit = any(Lt.overlap((x0, y0, x1, y1), tuple(v * sc for v in b)) for b in bx)
             return (hit, S0[y1, x1] - S0[y0, x1] - S0[y1, x0] + S0[y0, x0])
         cx, cy = min(cands, key=cost)
-        dd.rounded_rectangle([cx, cy, cx + tw + 24, cy + th], 10, fill=(255, 248, 231), outline=RED if ('owed' in t or 'skeleton' in t or 'NEW VISUAL' in t) else INK, width=3)
-        dd.text((cx + 12, cy + 6), t, font=f, fill=RED if ('owed' in t or 'skeleton' in t or 'NEW VISUAL' in t) else INK)
-        LOG.append(f'collage P{n} {w}x{h} tag at {cx},{cy} cost {cost((cx, cy))}')
+        if cost((cx, cy))[1] > 300:   # PDF v1 fix: no clear spot -> no in-picture tag (it would cover a label); the caption under the panel carries beat/time/NEW VISUAL
+            LOG.append(f'collage P{n} tag skipped (cost {cost((cx, cy))})')
+        else:
+            dd.rounded_rectangle([cx, cy, cx + tw + 24, cy + th], 10, fill=(255, 248, 231), outline=RED if ('owed' in t or 'skeleton' in t or 'NEW VISUAL' in t) else INK, width=3)
+            dd.text((cx + 12, cy + 6), t, font=f, fill=RED if ('owed' in t or 'skeleton' in t or 'NEW VISUAL' in t) else INK)
+            LOG.append(f'collage P{n} {w}x{h} tag at {cx},{cy} cost {cost((cx, cy))}')
         pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)
-        cap = f"P{n} · {p['beat']} · {p['t0']:.1f}–{p['t1']:.1f} s (proposed) · " + {'built': 'film frame', 'new visual': 'NEW VISUAL (not yet in film)'}.get(p['status'], p['status']) + (' · audio owed' if p.get('audio_owed') else '')
+        cap = f"P{n} · {p['beat']} · " + {'built': 'film frame', 'new visual': 'NEW VISUAL (not yet in film)'}.get(p['status'], p['status']) + (' · audio owed' if p.get('audio_owed') else '') + f" · {p['t0']:.1f}–{p['t1']:.1f} s (proposed)"
         f28 = fnt(28); cut = False
         while d.textlength(cap + ('…' if cut else ''), font=f28) > w - 8: cap = cap[:-1]; cut = True   # PDF v1 fix: caption fits its own panel width
         d.text((x + 4, y + h + 8), cap + ('…' if cut else ''), font=f28, fill=RED if (p.get('audio_owed') or p['status'] in ('new visual', 'skeleton')) else GREY)

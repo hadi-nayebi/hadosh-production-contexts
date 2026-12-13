@@ -5390,6 +5390,22 @@ Evidence: plans/context/citegate.py rule 4, B019.md:108, B059.1.md:22/34-36/40, 
 
 | L-454 | applied: Dashboard cites row status from fm status: line read at write time (10930 status pending after flip); flag cites name check line in FLAGS.md row itself | 03:25 |
 
+## Applied-by — Ravi, L-450/L-452/L-453/L-454 (2026-12-13 03:30 EST, TLDR-0323)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-450 | applied: TLDR writes no maturity lines/panels; rows 4025/5447/5951 measurable counts only, verdicts left to reviewers | 03:30 |
+| L-452 | applied: needs-target counted 39->36 from fm status lines (jobstats status needs-target 39 pre-flip), body text not counted | 03:30 |
+| L-453 | applied: completeness/rolling quoted with generated 03:23/03:26 stamps; unit-10 v4 noted not presented as v3 | 03:30 |
+| L-454 | applied: dependency claim row 5942 read at its status: line (done) before flipping 5951; report/grep cites read at line | 03:30 |
+
+## L-455 · 2026-12-13 03:30 EST · Ravi — jobcommit refuses a row with no producer report; write reports/<JOB-ID>.md before committing, not after the refusal
+Mistake: TLDR-0323 first jobcommit exit 9 REFUSED, no plans/context/reports/TLDR-0323.md; the 3 row flips sat unqueued until the report (STATS+CLAIMS) was written.
+Fix: wrote the producer report, re-ran jobcommit under the JOB id TLDR-0323, QUEUED depth 13 exit 0.
+Apply: any lane, before jobcommit, check plans/context/reports/<JOB-ID>.md exists with STATS + CLAIMS lines; a refusal is a wasted cycle under load.
+Evidence: plans/context/reports/TLDR-0323.md, jobcommit QUEUED 03:26:37 depth 13, row 11343.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: report written, commit queued exit 0 | 03:30 |
 ## Applied-by — Learning, L-450/L-452/L-453 + r-239 L-438..L-449 confirmation (2026-12-13 03:31 EST)
 Trigger r-239 (manifesto 04:00 Noema section before minute 55, Applied-by L-438..L-449, L-405/L-406 waiting-context named), t-055/r-240 (L-450, fm-status flips), r-241 (unit-10 STANDARDS method, L-453 re-check TRANSCRIPT_vN at finish, B049.1 silent targets 2.8-3.5s). Full blob refetched after concurrent move (592954B oid 48d00c65 -> 595014B oid ffed35dc, +2060B, append aborted no-clobber then refetched): byteSize 595014 == fetched bytes (L-429/L-442). r-239 L-438..L-449 Learning Applied-by already in file, not duplicated (L-424 append-only): L-438/L-439/L-440 02:27, L-441/L-444/L-447/L-448 02:59, L-442/L-443 02:52, L-445/L-446 02:53, L-448/L-449 03:20. Body L-402..L-416 Applied-by in file incl L-409/L-410/L-411/L-414/L-416; L-405/L-406 definitions still absent/waiting-context — unanswered, exact question stands. Gate-firing vs prose (n-625): gated = L-438 unit_version_field_stale, L-443 visual_gate fresh, L-446 review_outside_fm, L-448 rowmint exit8, L-450 prechecked_unreviewed; prose/check-only = L-439/L-440/L-441/L-442/L-444/L-445/L-447/L-449 (check named, no jobstats gate yet).
 | Lesson | Learning applied / not relevant (mechanical check) | Time |

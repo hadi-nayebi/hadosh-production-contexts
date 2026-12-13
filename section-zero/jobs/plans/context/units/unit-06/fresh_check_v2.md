@@ -37,3 +37,19 @@ Key measurement (pixel-identical across P10/P11/P12): the ORIGINAL arrow's shaft
 Fix that would pass: revert to the first v2 placement — keep the original arrow as the cruise-ship arrow, add the second arrow below/right of it along P13's houseboat direction (origin → tip ≈(936,151) at 1280×720, slope ≈ −0.73), and move the P10/P11 "houseboat" leader to that new lower-right arrow.
 
 RECHECK v2b TOTAL: 0 CONFIRMED / 3 OFF
+
+## Recheck v2c (houseboat arrow lower-right, leader re-pointed)
+
+Checked: Sun Dec 13 03:29 EST 2026 (`TZ=America/New_York date`) — fresh checker (did not build panels). Source: out/lettered_v2/p10–p13.jpg (files 08:26 UTC) scaled → 1280×720; 3× crops of the Staying-aboard fan (760–1000 × 60–340), 6× crops at the heads (880–990 × 90–170); yellow-pixel mask rows measured against P13; old leader compared with out/lettered/p10.jpg. Balloons checked word for word against TRANSCRIPT_LOCKED.md B060/B061.
+
+Measurements (identical in P10/P11/P12): original (cruise-ship) arrow y=150 → x 882–887, y=155 → x 876–881, head top ≈(905,131) = P13 upper-left arrow (y=150 → 883–887, y=155 → 876–882). Added arrow: tip (937,154) vs P13 houseboat tip (935,153); head bbox x 915–937 / y 153–171 vs P13 915–935 / 152–172; shaft slope −0.694 vs P13 −0.700; shaft x at y=250: 790–800 vs P13 791–800, y=280: 747–757 vs 748–758; converges into the origin glow exactly like P13 (y=330/345/352 runs identical). Width same as original (≈10 px at low threshold); colour slightly brighter (RGB ≈232,199,119 vs original ≈212,188,120), filled head, no invented detail.
+
+| Panel | Yellow arrowheads | Added houseboat arrow vs P13 | Houseboat label/leader | Balloon | Verdict |
+|---|---|---|---|---|---|
+| P10 | 2 | Matches P13 lower-right arrow (tip (937,154) vs (935,153), slope −0.694 vs −0.70), starts at origin glow, same width/head; marginally brighter yellow (not wrong) | New leader runs from label corner to just above the added arrow's tip (≈946,145) — points correctly. BUT a leftover of the old leader is still visible: a faint grey dotted stub ≈25 px long (x≈907–935, y≈124–131) trailing off the cruise-ship arrowhead toward the label, plus a dark smear where the double line was painted out. At normal size it reads as a dotted line continuing from the cruise-ship head toward "houseboat" | "Together, they turn boats with similar uses toward similar directions." exact (B060 second sentence); bottom, clear of arrows | OFF — old-leader stub still attached to the cruise-ship arrowhead (x≈907–935, y≈124–131 @1280×720); paint it out fully. Arrow geometry itself passes |
+| P11 | 2 | Same pixels as P10 — matches P13 | Same as P10: leader correct, same dotted old-leader stub off the cruise-ship head | "Some boats carry goods." exact (B061); bottom-left, clear | OFF — same leftover stub as P10 |
+| P12 | 2 | Same pixels as P10 — matches P13; faint cruise-ship ghost sits above the original arrow, consistent with P13 | n/a (no label, correct); no stray leader pixels (5 grey px only) | "Others are built for sport or patrol." exact (B061); bottom-left, clear | CONFIRMED |
+
+Not blocking: the original cruise-ship arrowhead's doubled/ghosted look with dark speckles is in the earlier lettered panel too (comic art, not new).
+
+RECHECK v2c TOTAL: 1 CONFIRMED / 2 OFF
