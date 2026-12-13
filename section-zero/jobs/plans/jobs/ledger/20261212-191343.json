@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "LEARN-1855",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/8753.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "legibility census live.js cue split, BREACHES 191->189, lessons L-337..L-344, uptake+HQ",
+  "enqueued_at": 1797119727.46176
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-191015.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch dd4299c ledger (1 jobs)",
+  "enqueued_at": 1797120615.1478608
+ },
+ {
+  "job_id": "DASH-WORKERS-STATUS-GATE-1907",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8774.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "root-cause row: STATUS gate, recurrence snapshot 364",
+  "enqueued_at": 1797120733.6996143
+ },
+ {
+  "job_id": "SYNC-MERGE-1913",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/3583.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B102.md": [
+    71511,
+    72515
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1913",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/PROMPTS.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    0,
+    4153
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
