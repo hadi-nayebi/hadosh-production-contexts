@@ -33,5 +33,7 @@ Source: Hadi's orders 2026-12-11/12 (dates in ~/AGENTS.md), measured in plans/hq
 
 23. **R-280 PREFLIGHT** (Ravi r-280 2026-12-13 08:07, L-522..L-526). TRIGGER: storyboard panel, lock sweep, row revival, lesson mint, manifesto section. FIX counted: (a) arrows lit surface, shaft luminance >=15% across, tag <=90px own tip; (b) lock sweep greps whole unit stale phrase =0 outside history; (c) revival names claim path, measure claimed/done; (d) lesson mint re-lists max L in land query under expectedHeadOid, slug cites same cycle; (e) owed set = latest r-message. Template s49.
 
+24. **R-283 PREFLIGHT** (Ravi r-283 2026-12-13 08:20 + r-281/r-282/t-064, L-526..L-531). TRIGGER: STD beat, REF flip, row close/redo, revival, stamp sweep, lesson mint. FIX counted in report: (a) STD checklist s54 — CPS vs 17/20, cards, window, labels<=6, lit arrows only shaft>=15%, hyphen mint, row id reported or mint-owed named; (b) ok0 REF = skeleton only, missing_cells in fm, SKEL verified-cite grep =0 until REF-CHECK fills; (c) close/redo greps B*.md for closed id, re-anchors gap cites to live owner same run, hits before/after; (d) revived pending needs claim_path: or refused after 45m; (e) stamp gate scans all copies, clock-at-write, 0 future; (f) GH plan <=4+1 reserve, cap 5. Template s54.
+
 ## CHANGELOG
 - 2026-12-12 SWEEP-0135-B: removed: R11 'Report calls per cycle' = report-only step → deleted

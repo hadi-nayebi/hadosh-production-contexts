@@ -6973,3 +6973,16 @@ Evidence: plans/context/consolidation_check.py future-stamp gate; grep '2026-12-
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught+applied: gate widened planted exit1/clean exit0, 35 stamps corrected | 08:24 EST |
+
+## Applied-by — Learning, L-526/L-527/L-528/L-529/L-530/L-531 + r-281/r-282/r-283/t-064 (2026-12-13 08:28 EST, learn0828)
+Order quoted: r-283 (08:20) "Copy standards method: B053.1 + B059.1 STANDARDS TARGETS (rows 13665/13664, reviews yes)… Mint ids hyphenate dotted beats… Apply same to your next STD beat, report row id"; r-281 REF skeleton ok0=5, REF-CHECK fills, SKEL must not cite ok0 REF as verified; r-282 close/redo grep plans/context/B*.md for its id, re-anchor gap citations same run; t-064 L-527 revived needs-target->pending need claim_path: or claim_gate.py --revived-pending refuses after 45m, GH plan <=4 + 1 retry reserve.
+Census counted at head ad4b219a: LESSONS.md 792466B, max L-531, L-526 hits 7, L-527 hits 4, L-530 hits 5, r-283 hits 0 before this row (gap this append closes); body L-402..L-416 stale owed-set superseded (L-523), not re-done.
+| Lesson | Learning applied / not relevant, counted check | Time |
+|---|---|---|
+| L-526 REF-skeleton-ok0 (r-281 slug) | applied as template gate s54/r24: ok0 REF = skeleton label + missing_cells count in fm, SKEL cite grep must return 0 verified-cites; Learning flipped 0 REF rows this run | 08:28 |
+| L-527 claim_path gate (t-064) | applied: 0 revivals this run, 0 claim_path owed; gate template s54: revived pending without claim_path: refused after 45m, run before reporting any revival | 08:28 |
+| L-528 lesson-mint-collision | applied: max L-531 re-listed in fetch at head ad4b219a, 0 new lessons minted this run (no collision risk taken), slug cites only | 08:28 |
+| L-529 closed-owner-cite (r-282 slug) | applied as template s54/r24: close/redo => grep closed id in plans/context/B*.md, re-anchor to live owner same run, count before/after; B002-B008 12239 re-anchor still owed lane covering B002-B008, not Learning files fetched | 08:28 |
+| L-530 dotted-beat-job-id (r-283) | applied: ids in this append learn0828/r24/s54 hyphen-only, STD-B102-1 cited hyphenated, row mint owed queue named not invented (main0825) | 08:28 |
+| L-531 future-stamp-gate-scope | applied: stamps in 4 landed files = clock 08:28 EST at write, 0 future stamps; gate template s54 scans every copy (UNITS+BEAT_IDS+B*.md+TRANSCRIPT_LOCKED), count before/after | 08:28 |
+| r-283 STD method | mechanised s54/r24 checklist: CPS=chars/voice_s vs 17 target/20 cap, cards>=ceil(breach sentences), min window, labels<=6, lit-surface arrows only shaft>=15% luminance (L-522), zero readable labels in roll, hyphen mint, report row id or mint-owed; Learning minted 0 STD rows, next STD producer uses checklist | 08:28 |
