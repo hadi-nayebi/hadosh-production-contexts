@@ -16,6 +16,9 @@ URL, so swapped images are picked up) and draws the requested frames.
       --section resolves the beat in each scene; with --time use --before-shift S if the old timeline differs)
 Options: --fps 15  --scale 0.5  --quality 70  --crf 26  --pad 0  --words WORD_TIMES.json  --tag "text"
          --no-overlay  --no-audio  --cold (don't use the server)
+         --queue-timeout S (default 15, env MUSE_REVIEW_QUEUE_TIMEOUT; -1 = wait forever): if the warm
+         server has not STARTED this job within S seconds (it replies busy/queue_depth at once), render
+         cold in-process instead of queueing behind a long render (adds ~35 s browser start + asset load).
 If no server is running the job runs cold in-process (adds ~35 s browser start + asset load).
 """
 import argparse, hashlib, json, mimetypes, os, pathlib, socket, subprocess, sys, tempfile, threading, time
@@ -291,26 +294,77 @@ def make_job(args, scene, ab=None):
     spec = scene_include.load(scene)
     a, b, label, beats = parse_section(spec, args.section, args.time, args.pad)
     return spec, {'scene': str(scene), 't0': a, 't1': b, 'fps': args.fps, 'scale': args.scale, 'quality': args.quality, 'crf': args.crf,
+                  'queue_timeout': getattr(args, 'queue_timeout', None),
                   'overlay': not args.no_overlay, 'overlay_data': overlay_data(scene, spec, label, a, b, beats, args.words, args.tag, ab)}
+
+def _queue_timeout(job):
+    """Seconds to wait for the warm server to START this job before rendering cold; None = wait forever.
+    The timeout covers queueing only: once the server sends 'started' (or a first log, from an older
+    server) the render itself may take as long as it takes."""
+    v = job.pop('queue_timeout', None)
+    if v is None: v = os.environ.get('MUSE_REVIEW_QUEUE_TIMEOUT', '15')
+    try: v = float(v)
+    except (TypeError, ValueError): v = 15.0
+    return None if v < 0 else v
+
+def _cold(job, log, why):
+    log(why + ': rendering cold in-process')
+    # Unique output: a server that started this job after we gave up (older server, no 'started')
+    # must not write the same file as the cold render. Callers read job['video_out'] after run_job.
+    if job.get('video_out'):
+        p = pathlib.Path(job['video_out']); job['video_out'] = str(p.with_name(p.stem + '.cold' + p.suffix))
+    if job.get('png_dir'): job['png_dir'] = str(job['png_dir']).rstrip('/') + '.cold'
+    r = Renderer()
+    try: return (r.png if job.get('kind') == 'png' else r.render)(job, log)
+    finally: r.b.close(); r.pw.stop()
 
 def run_job(job, renderer=None, log=print):
     """render frames (warm renderer or via server) -> mp4"""
-    if renderer: return renderer.render(job, log)
+    if renderer: return (renderer.png if job.get('kind') == 'png' else renderer.render)(job, log)
+    qt = _queue_timeout(job)
     try:
         port = json.loads(PORTFILE.read_text())['port']
-        with socket.create_connection(('127.0.0.1', port), timeout=5) as s:
-            s.settimeout(None); s.sendall((json.dumps(job) + '\n').encode()); f = s.makefile()
-            for line in f:
+        s = socket.create_connection(('127.0.0.1', port), timeout=5)
+    except (FileNotFoundError, ConnectionRefusedError, KeyError, OSError):
+        return _cold(job, log, 'no warm server running (start one with `review.py serve`)')
+    with s:
+        s.sendall((json.dumps(job) + '\n').encode())
+        # qt=0 still allows a moment for the busy/started reply, then goes cold if busy.
+        deadline = None if qt is None else time.time() + max(qt, 2.0)
+        started = False; buf = b''
+        def give_up(why):
+            s.close()   # tell the server at once, so it skips this job instead of rendering it later
+            return _cold(job, log, why)
+        while True:
+            if not started and deadline is not None:
+                left = deadline - time.time()
+                if left <= 0: return give_up(f'warm server queue timeout ({qt:g}s, job not started)')
+                s.settimeout(left)
+            else: s.settimeout(None)
+            try: chunk = s.recv(65536)
+            except socket.timeout:
+                return give_up(f'warm server queue timeout ({qt:g}s, job not started)')
+            except OSError:
+                if started: raise
+                return give_up('warm server connection lost before job started')
+            if not chunk:
+                if started: raise RuntimeError('warm server closed the connection mid-render')
+                return give_up('warm server closed the connection before job started')
+            buf += chunk
+            while b'\n' in buf:
+                line, buf = buf.split(b'\n', 1)
+                if not line.strip(): continue
                 m = json.loads(line)
-                if 'log' in m: log('[server] ' + m['log'])
+                if 'queued' in m:
+                    ahead = m.get('queue_depth', m.get('ahead', 0))
+                    log(f"[server] queued: busy={bool(m.get('busy'))} queue_depth={ahead}")
+                    if m.get('busy') and (qt == 0 or ahead >= 3):
+                        return give_up(f'warm server busy, queue_depth={ahead}')
+                if 'started' in m: started = True; log('[server] started')
+                if 'log' in m: started = True; log('[server] ' + m['log'])
                 if 'done' in m:
                     if not m['done']: raise RuntimeError(m.get('error'))
                     return m.get('info')
-    except (FileNotFoundError, ConnectionRefusedError, KeyError, socket.timeout):
-        log('no warm server running: rendering cold (start one with `review.py serve`)')
-        r = Renderer()
-        try: return r.render(job, log)
-        finally: r.b.close(); r.pw.stop()
 
 def _drop_render_locks():
     """J0081: a long-lived server must never hold a render-queue lock (plans/render*.lock). If it was started inside a
@@ -333,22 +387,44 @@ def serve_forever():
         print('review server REFUSED: started holding render lock fd(s) ' + ', '.join(f'{fd}->{t}' for fd, t in held)
               + ' (closed). Start it OUTSIDE render_slot: bash plans/jobs/J0067-warm-activate/restart.sh', file=sys.stderr, flush=True)
         sys.exit(3)
-    r = Renderer(); lock = threading.Lock()
-    srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(4)
+    r = Renderer(); lock = threading.Lock()          # render lock: one job on the warm page at a time
+    state = {'running': 0, 'waiting': 0}; state_lock = threading.Lock()
+    srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(16)
     PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid(), 'root': str(ROOT)}))   # root: warm_png compares players
     print('review server ready on port', srv.getsockname()[1], flush=True)
+    def handle(c):
+        # Accept + reply in a thread per client: a queued client hears busy/queue_depth AT ONCE and can
+        # time out and render cold, instead of sitting in the listen backlog behind a long render.
+        with c:
+            f = c.makefile('rw')
+            try: job = json.loads(f.readline())
+            except Exception: return
+            send = lambda m: (f.write(json.dumps(m) + '\n'), f.flush())
+            with state_lock:
+                ahead = state['running'] + state['waiting']; busy = state['running'] > 0
+                state['waiting'] += 1
+            try:
+                send({'queued': True, 'busy': busy, 'queue_depth': ahead, 'ahead': ahead})
+            except Exception:
+                with state_lock: state['waiting'] -= 1
+                return
+            with lock:
+                with state_lock: state['waiting'] -= 1; state['running'] += 1
+                try:
+                    try: send({'started': True, 'queue_depth': 0})
+                    except Exception: return   # client queue-timed-out and went cold: never render its job
+                    info = (r.png if job.get('kind') == 'png' else r.render)(job, lambda s: send({'log': s}))
+                    send({'done': True, 'info': info})
+                except (BrokenPipeError, ConnectionResetError):
+                    pass                        # client left mid-render; the next job still runs
+                except Exception as e:
+                    try: send({'done': False, 'error': repr(e)})
+                    except Exception: pass
+                finally:
+                    with state_lock: state['running'] -= 1
     while True:
         c, _ = srv.accept()
-        with c, lock:
-            f = c.makefile('rw')
-            try:
-                job = json.loads(f.readline())
-                send = lambda m: (f.write(json.dumps(m) + '\n'), f.flush())
-                info = (r.png if job.get('kind') == 'png' else r.render)(job, lambda s: send({'log': s}))
-                send({'done': True, 'info': info})
-            except Exception as e:
-                try: f.write(json.dumps({'done': False, 'error': repr(e)}) + '\n'); f.flush()
-                except Exception: pass
+        threading.Thread(target=handle, args=(c,), daemon=True).start()
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'serve': return serve_forever()
@@ -363,6 +439,8 @@ def main():
     ap.add_argument('--before', help='older scene JSON: render it too and stack BEFORE above AFTER')
     ap.add_argument('--before-shift', type=float, default=0.0, help='with --time: render BEFORE at t+shift (timelines that moved); --section resolves beats in each scene')
     ap.add_argument('--no-overlay', action='store_true'); ap.add_argument('--no-audio', action='store_true')
+    ap.add_argument('--queue-timeout', type=float, default=None, metavar='S',
+                    help='seconds to wait for the warm server to start this job before rendering cold (default 15, -1 = wait forever)')
     ap.add_argument('--cold', action='store_true')
     args = ap.parse_args(); T = time.time()
     scene = pathlib.Path(args.scene).resolve(); out = pathlib.Path(args.out).resolve()

@@ -126,6 +126,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b071-void",
+      "why": "LAYER-B071-1 main0815: computer void background seamless B068>B071, replaces skeleton black under caption (B071.md:451)"
+     },
+     {
       "layer": "skel-cap-b071",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -4018,6 +4022,44 @@
       }
      }
     ]
+   },
+   {
+    "id": "b071-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     457.151149,
+     463.130192
+    ],
+    "why": "LAYER-B071-1 main0815: computer void under B071 pull-back, seamless from b068-void end 457.151149 to skel-cap-b071 end 463.130192 (node clock), same asset computer-void grade/box as b066/b067/b068-void; B071.md:451 keep void.png through beat never copy cut splice drop 457.23-457.40, :465 void missing in staging caption-on-black. ARC-9 re-basing not new local space B071.md:161."
    },
    {
     "id": "skel-cap-b071",
