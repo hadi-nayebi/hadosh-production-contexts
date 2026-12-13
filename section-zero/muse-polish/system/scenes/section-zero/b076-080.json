@@ -7,8 +7,8 @@
   {
    "id": "B076",
    "unit": "U05",
-   "start": 487.349427,
-   "end": 494.068427,
+   "start": 493.353227,
+   "end": 500.072227,
    "arc": "ARC-9",
    "written": {
     "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house."
@@ -32,8 +32,8 @@
   {
    "id": "B077",
    "unit": "U05",
-   "start": 494.068427,
-   "end": 500.658427,
+   "start": 500.072227,
+   "end": 506.662227,
    "arc": "ARC-9",
    "written": {
     "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone."
@@ -61,8 +61,8 @@
   {
    "id": "B078",
    "unit": "U06",
-   "start": 500.658427,
-   "end": 506.928427,
+   "start": 506.662227,
+   "end": 512.932227,
    "arc": "ARC-10",
    "written": {
     "narration": "Size and age can have directions too. So can location, or speed, the third number we gave each boat."
@@ -90,8 +90,8 @@
   {
    "id": "B079",
    "unit": "U06",
-   "start": 506.928427,
-   "end": 514.258427,
+   "start": 512.932227,
+   "end": 520.262227,
    "arc": "ARC-10",
    "written": {
     "narration": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more."
@@ -119,8 +119,8 @@
   {
    "id": "B079.1",
    "unit": "U06",
-   "start": 514.258427,
-   "end": 519.848427,
+   "start": 520.262227,
+   "end": 525.852227,
    "arc": "ARC-10",
    "written": {
     "narration": "Now add every concept we know. Keep only where each arrow points: the tips cover a ball."
@@ -148,8 +148,8 @@
   {
    "id": "B080",
    "unit": "U06",
-   "start": 519.848427,
-   "end": 527.143427,
+   "start": 525.852227,
+   "end": 533.147227,
    "arc": "ARC-10",
    "written": {
     "narration": "These are a few examples from English. A language model learns directions like these from patterns in its training text."
@@ -188,8 +188,8 @@
      720
     ],
     "time": [
-     485.216094,
-     525.010094
+     491.219894,
+     531.013894
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -205,8 +205,8 @@
      720
     ],
     "time": [
-     491.935094,
-     498.525094
+     497.938894,
+     504.528894
     ],
     "why": "LAYER-B077-1-R: shared computer void under B077, kept not re-established (context/B077.md space.decision/space.continuity/space.camera rows, row 3331: keep shared b076-080 void, frozen pose, 0 camera moves B076-B078, cut zoom-out is drift/defect; b076-080.style.md void background + camera rows). No void node existed in this fragment (only skel-black + caption cards), so added following b060-void/b061-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = beat B077 film [492.027719, 498.617719] - 2.133333 (node clock). No new motion, no camera move; cabin/manor, arrows and labels are later LAYER jobs."
    },
@@ -222,8 +222,8 @@
      720
     ],
     "time": [
-     498.525094,
-     505.045094
+     504.528894,
+     511.048894
     ],
     "why": "LAYER-B078-1: shared computer void under B078, replacing skeleton black (plans/context/b076-080.style.md:6 void background near-black teal-black, inherited void family, grade to one level; :18 rule 1 void + coloured line work throughout; plans/context/B078.md:98 PLAN decides clean thick-arrow void/fan held, :412 incoming neighbour holds the same void/fan grammar, :564 camera 0 moves B076-B078 inherited pose). Follows b077-void/b079a-void/b080-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, identical grade matrix so the B077>B078 seam has no brightness step (B078.md:577 decided an identity-grade void at cut pre-step level; not applied here because it would step against the three graded neighbour voids - a collection-wide grade change is a separate job), after skel-black and before caption cards. time = from b077-void end 496.484386 (B078 beat start film 498.617719 - 2.133333) to the end of caption card skel-cap-b078 503.004386 (beat end film 504.887719 + 0.25 - 2.133333), so the whole B078 card sits on void; B079 (film 505.137719-512.217719 under its card) is still black until LAYER-B079-1, so the void->black seam sits at the B078>B079 caption swap (film 505.137719). No new motion, no camera move; property stems size/age/location/speed, labels and the 13-arrow fan are later LAYER jobs."
    },
@@ -239,8 +239,8 @@
      720
     ],
     "time": [
-     505.045094,
-     512.375094
+     511.048894,
+     518.378894
     ],
     "why": "LAYER-B079-1: shared computer void under B079, replacing skeleton black, closing the last black step in b076-080 (plans/context/b076-080.style.md:6 void background near-black teal-black, inherited void family, grade to one level; :18 rule 1 void + coloured line work throughout; plans/context/B079.md:85 B079 hands B079a the same house view and takes B078's property directions as already inside the named space; :364 computer-void asset present in staging, not used by B079). Follows b078-void/b079a-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, identical grade matrix so neither the B078>B079 nor the B079>B079a seam steps, after skel-black and before caption cards. Grade question OPEN: B079.md:368,413 (GAPCLOSE-B079-1025) decided a raw ungraded void and B078.md:577 likewise for B078; not applied here, same call as LAYER-B078-1, because identity grade would step against the graded neighbour voids - a collection-wide grade change is a separate job for Ravi to decide. time = [503.004386, 510.334386] node clock (film 505.137719-512.467719): starts exactly where b078-void ends / skel-cap-b079 starts, ends at skel-cap-b079 end (beat end film 512.217719 + 0.25 - 2.133333), overlapping b079a-void (from 510.084386) identically for 0.25 s, so the whole B079 card sits on void with no gap. No new motion, no camera move; 13-arrow fan, house view, labels and pull-back are later LAYER jobs."
    },
@@ -256,8 +256,8 @@
      720
     ],
     "time": [
-     512.125094,
-     517.715094
+     518.128894,
+     523.718894
     ],
     "why": "LAYER-B079a-1: shared computer void under B079a, replacing skeleton black (plans/context/b076-080.style.md void background row near-black teal-black + rule 4: B079a (new, no cut picture) inherits this sheet whole, same void/palette/origin, graded to one brightness level; plans/context/B079a.md HANDOFF handoff_in + DECIDED entry/exit picture: grows from and returns to the fan on the void, hands B080 its fan). Closes the black->void step at B079a>B080 (reviewer: B079a side luma 4.58 through film 517.5). Follows b077-void/b080-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, identical grade matrix, after skel-black and before caption cards. time = beat B079a film [512.217719, 517.807719] - 2.133333 (node clock), ending exactly where b080-void starts (515.674386), no gap/overlap. B079 (film 504.887719-512.217719) is still black, so the black->void seam now sits at B079>B079a (film 512.217719) until LAYER-B079-1. No new motion, no camera move; stems/sphere, arrows, labels are later LAYER jobs."
    },
@@ -273,8 +273,8 @@
      720
     ],
     "time": [
-     517.715094,
-     525.010094
+     523.718894,
+     531.013894
     ],
     "why": "LAYER-B080-1: shared computer void under B080, replacing skeleton black (plans/context/B080.md picture_at_audio: one static fan of coloured 3D arrows in the black void, no motion/new element across the beat; DECIDED space: return tips to fan, do not redesign on the ball; plans/context/b076-080.style.md void background row near-black teal-black + rule 1 void and coloured line work throughout). No void node existed for B080 in this fragment (only skel-black + caption card), so added following b077-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, same grade matrix, after skel-black/b077-void and before caption cards. time = beat B080 film [517.807719, 525.102719] - 2.133333 (node clock). No new motion, no camera move; arrow fan and labels are later LAYER jobs."
    },
@@ -289,8 +289,8 @@
      720
     ],
     "time": [
-     485.466094,
-     492.046698
+     491.469894,
+     498.050498
     ],
     "why": "SKEL-B076: caption card = the approved words, on black, until picture layers land."
    },
@@ -305,8 +305,8 @@
      720
     ],
     "time": [
-     492.046698,
-     498.775094
+     498.050498,
+     504.778894
     ],
     "why": "SKEL-B077: caption card = the approved words, on black, until picture layers land."
    },
@@ -321,8 +321,8 @@
      720
     ],
     "time": [
-     498.775094,
-     505.045094
+     504.778894,
+     511.048894
     ],
     "why": "SKEL-B078: caption card = the approved words, on black, until picture layers land."
    },
@@ -337,8 +337,8 @@
      720
     ],
     "time": [
-     505.045094,
-     512.375094
+     511.048894,
+     518.378894
     ],
     "why": "SKEL-B079: caption card = the approved words, on black, until picture layers land."
    },
@@ -353,8 +353,8 @@
      720
     ],
     "time": [
-     512.375094,
-     517.965094
+     518.378894,
+     523.968894
     ],
     "why": "SKEL-B079a: caption card = the approved words, on black, until picture layers land."
    },
@@ -369,8 +369,8 @@
      720
     ],
     "time": [
-     517.965094,
-     525.39249
+     523.968894,
+     531.39629
     ],
     "why": "SKEL-B080: caption card = the approved words, on black, until picture layers land."
    }
@@ -444,8 +444,8 @@
     "id": "voice-b076",
     "asset": "ravi-b076",
     "time": [
-     487.599427,
-     493.868927
+     493.603227,
+     499.872727
     ],
     "gain": 0.891,
     "why": "B076 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -459,8 +459,8 @@
     "id": "voice-b077",
     "asset": "ravi-b077",
     "time": [
-     494.180031,
-     500.461656
+     500.183831,
+     506.465456
     ],
     "gain": 0.891,
     "why": "B077 line, Ravi placeholder re-take (SKEL-FIX-B077: pace 5.61->4.97 syl/s speech-only), clip pinned for 0.650 s gap after B076 speech end (494.117604) and 0.657 s before B078 onset (501.706708); beat/caption unchanged. Gain = -1 dB rule.",
@@ -474,8 +474,8 @@
     "id": "voice-b078",
     "asset": "ravi-b078",
     "time": [
-     500.908427,
-     506.72826
+     506.912227,
+     512.73206
     ],
     "gain": 0.891,
     "why": "B078 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -489,8 +489,8 @@
     "id": "voice-b079",
     "asset": "ravi-b079",
     "time": [
-     507.178427,
-     514.058427
+     513.182227,
+     520.062227
     ],
     "gain": 0.891,
     "why": "B079 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -504,8 +504,8 @@
     "id": "voice-b079a",
     "asset": "ravi-b079a",
     "time": [
-     514.508427,
-     519.648135
+     520.512227,
+     525.651935
     ],
     "gain": 0.891,
     "why": "B079a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -519,8 +519,8 @@
     "id": "voice-b080",
     "asset": "ravi-b080",
     "time": [
-     520.098427,
-     526.943552
+     526.102227,
+     532.947352
     ],
     "gain": 0.891,
     "why": "B080 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

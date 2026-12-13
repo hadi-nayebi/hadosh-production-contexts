@@ -6,8 +6,8 @@
   {
    "id": "B046",
    "unit": "U04",
-   "start": 298.014917,
-   "end": 301.50223,
+   "start": 304.018717,
+   "end": 307.50603,
    "arc": "ARC-4",
    "written": {
     "narration": "To give purpose a direction of its own, we’d need a fourth number."
@@ -43,8 +43,8 @@
   {
    "id": "B047",
    "unit": "U04",
-   "start": 301.50223,
-   "end": 307.076313,
+   "start": 307.50603,
+   "end": 313.080113,
    "arc": "ARC-4",
    "written": {
     "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three."
@@ -88,8 +88,8 @@
   {
    "id": "B048",
    "unit": "U04",
-   "start": 307.076313,
-   "end": 311.115438,
+   "start": 313.080113,
+   "end": 317.119238,
    "arc": "ARC-4",
    "written": {
     "narration": "Let’s step inside the computer and look at our map another way."
@@ -125,8 +125,8 @@
   {
    "id": "B049",
    "unit": "U05",
-   "start": 311.115438,
-   "end": 319.448876,
+   "start": 317.119238,
+   "end": 325.452676,
    "arc": "ARC-5",
    "written": {
     "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction."
@@ -150,8 +150,8 @@
   {
    "id": "B050",
    "unit": "U05",
-   "start": 319.448876,
-   "end": 326.046251,
+   "start": 325.452676,
+   "end": 332.050051,
    "arc": "ARC-5",
    "written": {
     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
@@ -190,8 +190,8 @@
      720
     ],
     "time": [
-     308.982105,
-     323.912918
+     314.985905,
+     329.916718
     ],
     "why": "LAYER-B048-1 2026-12-12 13:48: second half of the split skel-black-b046-050, from B048 end (film 314.814771) to the old end, so B049-B050 keep exactly the skeleton black they had (node time = film - 2.133333)."
    },
@@ -207,8 +207,8 @@
      720
     ],
     "time": [
-     317.315543,
-     323.912918
+     323.319343,
+     329.916718
     ],
     "why": "ATOM-B050-2: computer void under B050 (render.py:17-19; cut@317.3-320.3 arrows on dark void, B050.md visual.cut_sequence); node clock = film - 2.133333, same window as skel-cap-b050; ARC-5"
    },
@@ -223,26 +223,26 @@
      720
     ],
     "time": [
-     303.038897,
-     304.92298
+     309.042697,
+     310.92678
     ],
     "tracks": {
      "opacity": [
       [
-       303.038897,
+       309.042697,
        0
       ],
       [
-       303.288897,
+       309.292697,
        1,
        "smoothstep"
       ],
       [
-       304.27298,
+       310.27678,
        1
       ],
       [
-       304.92298,
+       310.92678,
        0,
        "smoothstep"
       ]
@@ -267,11 +267,11 @@
       "tracks": {
        "draw": [
         [
-         303.038897,
+         309.042697,
          0
         ],
         [
-         303.488897,
+         309.492697,
          1,
          "smoothstep"
         ]
@@ -297,11 +297,11 @@
       "tracks": {
        "draw": [
         [
-         303.188897,
+         309.192697,
          0
         ],
         [
-         303.638897,
+         309.642697,
          1,
          "smoothstep"
         ]
@@ -327,11 +327,11 @@
       "tracks": {
        "draw": [
         [
-         303.338897,
+         309.342697,
          0
         ],
         [
-         303.788897,
+         309.792697,
          1,
          "smoothstep"
         ]
@@ -364,11 +364,11 @@
       "tracks": {
        "draw": [
         [
-         303.438897,
+         309.442697,
          0
         ],
         [
-         303.958897,
+         309.962697,
          1,
          "smoothstep"
         ]
@@ -401,11 +401,11 @@
       "tracks": {
        "draw": [
         [
-         303.438897,
+         309.442697,
          0
         ],
         [
-         303.958897,
+         309.962697,
          1,
          "smoothstep"
         ]
@@ -427,8 +427,8 @@
      720
     ],
     "time": [
-     299.618897,
-     305.19298
+     305.622697,
+     311.19678
     ],
     "why": "SKEL-B047: caption card = the approved words, on black, until picture layers land."
    },
@@ -443,8 +443,8 @@
      720
     ],
     "time": [
-     305.19298,
-     309.232105
+     311.19678,
+     315.235905
     ],
     "why": "SKEL-B048: caption card = the approved words, on black, until picture layers land."
    },
@@ -459,8 +459,8 @@
      720
     ],
     "time": [
-     309.232105,
-     317.565543
+     315.235905,
+     323.569343
     ],
     "why": "SKEL-B049: caption card = the approved words, on black, until picture layers land."
    },
@@ -475,8 +475,8 @@
      720
     ],
     "time": [
-     317.565543,
-     324.162918
+     323.569343,
+     330.166718
     ],
     "why": "SKEL-B050: caption card = the approved words, on black, until picture layers land."
    }
@@ -539,8 +539,8 @@
     "id": "voice-b046",
     "asset": "ravi-b046",
     "time": [
-     298.014917,
-     301.368667
+     304.018717,
+     307.372467
     ],
     "gain": 0.891,
     "why": "B046 line, Ravi placeholder, SKEL-FIX-B046: new Ravi TTS take (speed 122, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B045 speech = 0.65 s. Gain = -1 dB rule.",
@@ -554,8 +554,8 @@
     "id": "voice-b047",
     "asset": "ravi-b047",
     "time": [
-     301.75223,
-     306.952938
+     307.75603,
+     312.956738
     ],
     "gain": 0.891,
     "why": "B047 line, Ravi placeholder, SKEL-FIX-B047: existing take kept (pace in band), clip shifted earlier by 4.640104 so onset (clip start + 0.266437 lead) = 305.403333, gap after B046 speech = 0.65 s. Gain = -1 dB rule.",
@@ -569,8 +569,8 @@
     "id": "voice-b048",
     "asset": "ravi-b048",
     "time": [
-     307.326313,
-     310.715438
+     313.330113,
+     316.719238
     ],
     "gain": 0.891,
     "why": "B048 line, Ravi placeholder, SKEL-FIX-B048: new Ravi TTS take (speed 121, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 310.710979, gap after B047 speech = 0.65 s. Gain = -1 dB rule.",
@@ -584,8 +584,8 @@
     "id": "voice-b049",
     "asset": "ravi-b049",
     "time": [
-     311.365438,
-     319.048876
+     317.369238,
+     325.052676
     ],
     "gain": 0.891,
     "why": "B049 line, Ravi placeholder, SKEL-FIX-B049: new Ravi TTS take (speed 110, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 314.750104, gap after B048 speech = 0.65 s. Gain = -1 dB rule.",
@@ -599,8 +599,8 @@
     "id": "voice-b050",
     "asset": "ravi-b050",
     "time": [
-     319.698876,
-     325.887709
+     325.702676,
+     331.891509
     ],
     "gain": 0.891,
     "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",

@@ -9,8 +9,8 @@
   {
    "id": "B083",
    "unit": "U06",
-   "start": 563.138843,
-   "end": 569.980614,
+   "start": 569.142643,
+   "end": 575.984414,
    "arc": "ARC-12",
    "written": {
     "narration": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?"
@@ -38,8 +38,8 @@
   {
    "id": "B084",
    "unit": "U06",
-   "start": 569.980614,
-   "end": 575.225447,
+   "start": 575.984414,
+   "end": 581.229247,
    "arc": "ARC-12",
    "written": {
     "narration": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands."
@@ -67,8 +67,8 @@
   {
    "id": "B085",
    "unit": "U06",
-   "start": 575.225447,
-   "end": 581.521968,
+   "start": 581.229247,
+   "end": 587.525768,
    "arc": "ARC-12",
    "written": {
     "narration": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages."
@@ -96,8 +96,8 @@
   {
    "id": "B086",
    "unit": "U06",
-   "start": 581.521968,
-   "end": 585.884885,
+   "start": 587.525768,
+   "end": 591.888685,
    "arc": "ARC-12",
    "written": {
     "narration": "That gives us a way to follow one meaning from one language to another."
@@ -125,8 +125,8 @@
   {
    "id": "B086.1",
    "unit": "U06",
-   "start": 585.884885,
-   "end": 591.072364,
+   "start": 591.888685,
+   "end": 597.076164,
    "arc": "ARC-12",
    "written": {
     "narration": "That step is a translation. Take the same step from house, and you land on casa."
@@ -161,8 +161,8 @@
      720
     ],
     "time": [
-     561.00551,
-     588.939031
+     567.00931,
+     594.942831
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -199,8 +199,8 @@
      720
     ],
     "time": [
-     561.00551,
-     568.097281
+     567.00931,
+     574.101081
     ],
     "why": "LAYER-B083-1 (row 3397, taken from Noema): computer void under B083, replacing skeleton black with the settled inside-computer space. Sources: plans/context/B083.md:438 asset.void-plate (stage 4 inside-computer void, MISSING under B083, asset computer-void defined b046-050.json, graded node example there; cut@537.2 corner near-black teal) and B083.md:87 style cite; plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere, beige prototype only). Precedent b077-void/b080-void/b081-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a and before caption cards. time = film [561.098135, 568.189906] - 2.133333 (root picture clock) = [558.964802, 566.056573]: beat B083 start to skel-cap-b083 card end (beat end 567.939906 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B083 card, under the B082d card tail (skel-cap-b082d ends 559.214802), so no black flash at B082d>B083; at B083>B084 the void ends exactly as skel-cap-b084 starts (566.056573), stepping to B084's still-black skeleton until LAYER-B084-1. Arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
@@ -237,8 +237,8 @@
      720
     ],
     "time": [
-     567.847281,
-     573.342114
+     573.851081,
+     579.345914
     ],
     "why": "LAYER-B084-1 (row 3403): computer void under B084, replacing skeleton black with the settled inside-computer space and closing the B083>B084 void->black seam left by LAYER-B083-1. Sources: plans/context/B084.md:101 style cite (b081-085.style.md collection sheet: void plate) and B084.md:33-38 PICTURE (12 language local charts fanning out in language space, ARC-12); plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere for B083-B085, beige prototype only). Precedent b077-void/b080-void/b081-void/b083-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a (here directly after b083-void) and before caption cards. time = film [567.939906, 573.434739] - 2.133333 (root picture clock) = [565.806573, 571.301406]: beat B084 start to skel-cap-b084 card end (beat end 573.184739 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B084 card, under the B083 card tail and overlapping the identical b083-void plate, so no black flash at B083>B084; at B084>B085 the void ends exactly as skel-cap-b085 starts (571.301406), stepping to B085's still-black skeleton until LAYER-B085-1. Charts/arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
@@ -275,8 +275,8 @@
      720
     ],
     "time": [
-     573.092114,
-     579.638635
+     579.095914,
+     585.642435
     ],
     "why": "LAYER-B085-1 (row 3409, taken from Noema): computer void under B085, replacing skeleton black with the settled inside-computer space and closing the B084>B085 void->black seam left by LAYER-B084-1. Sources: plans/context/B085.md:323 void-plate row (assets/computer/void.png, registered computer-void at b046-050.json:278-280, stage 4 inside-computer void, render.py:17-19,110 void.copy() every frame, PRESENT as file but NOT referenced by B085) and B085.md:73 style cite + B085.md:220 brightness (no splice jump at either B085 boundary in the cut); plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere for B083-B085, beige prototype only). Precedent b077-void/b080-void/b081-void/b083-void/b084-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a (here directly after b084-void) and before caption cards. time = film [573.184739, 579.731260] - 2.133333 (root picture clock) = [571.051406, 577.597927]: beat B085 start to skel-cap-b085 card end (beat end 579.481260 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B085 card, under the B084 card tail and overlapping the identical b084-void plate (ends 571.301406), so no black flash at B084>B085; at B085>B086 the void ends exactly as skel-cap-b086 starts (577.597927), stepping to B086's still-black skeleton until LAYER-B086-1. Charts/arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
@@ -313,8 +313,8 @@
      720
     ],
     "time": [
-     579.388635,
-     584.001552
+     585.392435,
+     590.005352
     ],
     "why": "LAYER-B086-1 (row 3415): computer void under B086, replacing skeleton black with the settled inside-computer space and closing the B085>B086 void->black seam left by LAYER-B085-1. Sources: plans/context/B086.md:298 asset.void_bg row (assets/computer/void.png, asset id computer-void defined b046-050.json:278-280, stage 4 void, MISSING for B086, B086 sits on skel-black; cut corners RGB(0,4,6)) + B086.md:460 handoff (cut brightness no splice step at B085>B086; staging inherits only black) + B086.md:66/469 (settled 12-language map handed to B086a, staging skel-black continuous); plans/context/b086-090.style.md:6 void background row (near-black teal-black constant, corners (0,4,6) at cut 555/562/575/583, no grade change across B086-B089) + rule 1 at b086-090.style.md:17 (void (0,4,6) + coloured line work throughout). Precedent b083-void/b084-void/b085-void: asset computer-void, full-frame box [0,0,1280,720], grade copied exactly from b085-void, inserted after skel-black-b083-086a/b085-void and before caption cards. time = film [579.481260, 584.094177] - 2.133333 (root picture clock) = [577.347927, 581.960844]: beat B086 start to skel-cap-b086 card end (beat end 583.844177 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B086 card, under the B085 card tail and overlapping the identical b085-void plate (ends 577.597927), so no black flash at B085>B086; at B086>B086a the void ends exactly as skel-cap-b086a starts (581.960844), stepping to B086a's still-black skeleton until LAYER-B086a-1. Charts/arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
@@ -329,8 +329,8 @@
      720
     ],
     "time": [
-     561.25551,
-     568.097281
+     567.25931,
+     574.101081
     ],
     "why": "SKEL-B083: caption card = the approved words, on black, until picture layers land."
    },
@@ -345,8 +345,8 @@
      720
     ],
     "time": [
-     568.097281,
-     573.342114
+     574.101081,
+     579.345914
     ],
     "why": "SKEL-B084: caption card = the approved words, on black, until picture layers land."
    },
@@ -361,8 +361,8 @@
      720
     ],
     "time": [
-     573.342114,
-     579.638635
+     579.345914,
+     585.642435
     ],
     "why": "SKEL-B085: caption card = the approved words, on black, until picture layers land."
    },
@@ -377,8 +377,8 @@
      720
     ],
     "time": [
-     579.638635,
-     584.001552
+     585.642435,
+     590.005352
     ],
     "why": "SKEL-B086: caption card = the approved words, on black, until picture layers land."
    },
@@ -393,8 +393,8 @@
      720
     ],
     "time": [
-     584.001552,
-     589.129969
+     590.005352,
+     595.133769
     ],
     "why": "SKEL-B086a: caption card = the approved words, on black, until picture layers land."
    }
@@ -458,8 +458,8 @@
     "id": "voice-b083",
     "asset": "ravi-b083",
     "time": [
-     563.388843,
-     569.668531
+     569.392643,
+     575.672331
     ],
     "gain": 0.891,
     "why": "B083 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi TTS take, same words (pace 5.83->4.89 syl/s at 26 hand syl / 5.27 at 28, -35 dBFS d=0.05), clip [565.477135, 571.756823] so B082d->B083 speech gap = 0.650 s; no stretch, no clone.",
@@ -473,8 +473,8 @@
     "id": "voice-b084",
     "asset": "ravi-b084",
     "time": [
-     570.230614,
-     575.314572
+     576.234414,
+     581.318372
     ],
     "gain": 0.891,
     "why": "B084 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi TTS take, same words (pace 3.94->4.86 syl/s, 20 hand syl), clip [572.318906, 577.402864] so B083->B084 and B084->B085 speech gaps = 0.650 s; B085+ shifted -2.37198 s across later fragments, alts, units, duration. No stretch, no clone.",
@@ -488,8 +488,8 @@
     "id": "voice-b085",
     "asset": "ravi-b085",
     "time": [
-     575.475447,
-     581.515572
+     581.479247,
+     587.519372
     ],
     "gain": 0.891,
     "why": "B085 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -503,8 +503,8 @@
     "id": "voice-b086",
     "asset": "ravi-b086",
     "time": [
-     581.771968,
-     585.662385
+     587.775768,
+     591.666185
     ],
     "gain": 0.891,
     "why": "B086 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B086 (row 5751): clip shifted -0.193479 s (JSON timing only, take untouched, not time-stretched) so B085->B086 speech gap = 0.650 s at -35 dBFS; B086a moved with it to hold B086->B086a gap at 0.627 s.",
@@ -518,8 +518,8 @@
     "id": "voice-b086a",
     "asset": "ravi-b086a",
     "time": [
-     586.134885,
-     590.678427
+     592.138685,
+     596.682227
     ],
     "gain": 0.891,
     "why": "B086a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B086 (row 5751): clip shifted -0.193479 s (JSON timing only, take untouched, not time-stretched) so B085->B086 speech gap = 0.650 s at -35 dBFS; B086a moved with it to hold B086->B086a gap at 0.627 s.",

@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 799.388618,
+ "duration": 805.392418,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -868,7 +868,7 @@
     "B020"
    ],
    "start": 38.578,
-   "end": 123.113,
+   "end": 129.1168,
    "theme_rules": {
     "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
     "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
@@ -889,8 +889,8 @@
     "B021",
     "B033"
    ],
-   "start": 123.113,
-   "end": 229.77,
+   "start": 129.1168,
+   "end": 235.7738,
    "theme_rules": {
     "motion_style": "tabletop-physical; arrows draw from a shared center",
     "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
@@ -911,8 +911,8 @@
     "B034",
     "B048"
    ],
-   "start": 229.77,
-   "end": 311.115438,
+   "start": 235.7738,
+   "end": 317.119238,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1084,8 +1084,8 @@
     "B049",
     "B077"
    ],
-   "start": 311.115438,
-   "end": 500.658427,
+   "start": 317.119238,
+   "end": 506.662227,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1543,8 +1543,8 @@
     "B078",
     "B086.5"
    ],
-   "start": 500.658427,
-   "end": 613.362595,
+   "start": 506.662227,
+   "end": 619.366395,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094.10"
    ],
-   "start": 613.362595,
-   "end": 716.130326,
+   "start": 619.366395,
+   "end": 722.134126,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 716.130326,
-   "end": 799.388618,
+   "start": 722.134126,
+   "end": 805.392418,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -9743,71 +9743,71 @@
   "arithmetic-line": 78.7733333333,
   "bare-tell": 53.9933333333,
   "bare-meanings": 54.7333333333,
-  "size-maybe": 80.1733333333,
-  "size-choose": 80.6533333333,
-  "size-numbers": 80.9533333333,
-  "size-more": 81.2333333333,
-  "size-carefully": 81.4333333333,
-  "size-suppose": 82.3333333333,
-  "size-these": 83.0733333333,
-  "size-three": 83.2733333333,
-  "size-vessels": 83.5133333333,
-  "size-order": 84.0533333333,
-  "size-size": 84.5733333333,
-  "size-now": 85.4933333333,
-  "size-farther": 85.7533333333,
-  "size-right": 86.1333333333,
-  "size-larger": 86.8133333333,
-  "size-cut": 88.2333333333,
-  "era-cut": 95.53333333333333,
-  "era-but": 88.393333,
-  "era-a": 88.513333,
-  "era-galleon": 88.633333,
-  "era-also": 89.093333,
-  "era-brings": 89.373333,
-  "era-to": 89.653333,
-  "era-mind": 89.793333,
-  "era-an": 90.113333,
-  "era-earlier": 90.253333,
-  "era-era": 90.693333,
-  "era-where": 91.633333,
-  "era-on": 91.893333,
-  "era-this": 92.073333,
-  "era-size": 92.273333,
-  "era-line": 92.593333,
-  "era-could": 92.873333,
-  "era-you": 93.053333,
-  "era-move": 93.193333,
-  "era-it": 93.353333,
-  "era-show": 93.593333,
-  "era-that": 93.853333,
-  "trial-cut": 103.93333333333334,
-  "trial-pickup": 95.7133333,
-  "trial-left": 96.0733333,
-  "trial-smaller": 97.3133333,
-  "trial-reverse": 98.1533333,
-  "trial-right": 98.5133333,
-  "trial-bigger": 99.7133333,
-  "trial-either": 100.4733333,
-  "trial-changes": 101.0133333,
-  "trial-line": 101.6333333,
-  "trial-size": 102.4333333,
-  "trial-start": 95.53333333333333,
-  "recap-cut": 112.23333333333333,
-  "recap-start": 103.93333333333334,
-  "recap-one": 104.3933333,
-  "recap-number": 104.5533333,
-  "recap-identify": 105.0333333,
-  "recap-word": 105.7333333,
-  "recap-and": 106.6933333,
-  "recap-assign": 107.0533333,
-  "recap-numbers": 107.5133333,
-  "recap-size": 108.0933333,
-  "recap-their": 108.8533333,
-  "recap-order": 109.0933333,
-  "recap-express": 109.5133333,
-  "recap-aspect": 110.3533333,
-  "recap-meaning": 110.8533333,
+  "size-maybe": 86.177133,
+  "size-choose": 86.657133,
+  "size-numbers": 86.957133,
+  "size-more": 87.237133,
+  "size-carefully": 87.437133,
+  "size-suppose": 88.337133,
+  "size-these": 89.077133,
+  "size-three": 89.277133,
+  "size-vessels": 89.517133,
+  "size-order": 90.057133,
+  "size-size": 90.577133,
+  "size-now": 91.497133,
+  "size-farther": 91.757133,
+  "size-right": 92.137133,
+  "size-larger": 92.817133,
+  "size-cut": 94.237133,
+  "era-cut": 101.537133,
+  "era-but": 94.397133,
+  "era-a": 94.517133,
+  "era-galleon": 94.637133,
+  "era-also": 95.097133,
+  "era-brings": 95.377133,
+  "era-to": 95.657133,
+  "era-mind": 95.797133,
+  "era-an": 96.117133,
+  "era-earlier": 96.257133,
+  "era-era": 96.697133,
+  "era-where": 97.637133,
+  "era-on": 97.897133,
+  "era-this": 98.077133,
+  "era-size": 98.277133,
+  "era-line": 98.597133,
+  "era-could": 98.877133,
+  "era-you": 99.057133,
+  "era-move": 99.197133,
+  "era-it": 99.357133,
+  "era-show": 99.597133,
+  "era-that": 99.857133,
+  "trial-cut": 109.937133,
+  "trial-pickup": 101.717133,
+  "trial-left": 102.077133,
+  "trial-smaller": 103.317133,
+  "trial-reverse": 104.157133,
+  "trial-right": 104.517133,
+  "trial-bigger": 105.717133,
+  "trial-either": 106.477133,
+  "trial-changes": 107.017133,
+  "trial-line": 107.637133,
+  "trial-size": 108.437133,
+  "trial-start": 101.537133,
+  "recap-cut": 118.237133,
+  "recap-start": 109.937133,
+  "recap-one": 110.397133,
+  "recap-number": 110.557133,
+  "recap-identify": 111.037133,
+  "recap-word": 111.737133,
+  "recap-and": 112.697133,
+  "recap-assign": 113.057133,
+  "recap-numbers": 113.517133,
+  "recap-size": 114.097133,
+  "recap-their": 114.857133,
+  "recap-order": 115.097133,
+  "recap-express": 115.517133,
+  "recap-aspect": 116.357133,
+  "recap-meaning": 116.857133,
   "recap-contact-canoe": [
    "recap-size",
    0.22
@@ -9820,20 +9820,20 @@
    "recap-aspect",
    0.04
   ],
-  "closing-cut": 120.46666666666667,
-  "closing-start": 112.23333333333333,
-  "closing-build": 112.8533333,
-  "closing-map": 113.1733333,
-  "closing-meaning": 113.5933333,
-  "closing-all": 114.1533333,
-  "closing-words": 114.3533333,
-  "closing-what": 115.4333333,
-  "closing-add": 115.9333333,
-  "closing-represent": 116.2533333,
-  "closing-galleon": 116.8933333,
-  "closing-size": 117.4133333,
-  "closing-era": 118.0333333,
-  "closing-independently": 118.3133333,
+  "closing-cut": 126.470467,
+  "closing-start": 118.237133,
+  "closing-build": 118.857133,
+  "closing-map": 119.177133,
+  "closing-meaning": 119.597133,
+  "closing-all": 120.157133,
+  "closing-words": 120.357133,
+  "closing-what": 121.437133,
+  "closing-add": 121.937133,
+  "closing-represent": 122.257133,
+  "closing-galleon": 122.897133,
+  "closing-size": 123.417133,
+  "closing-era": 124.037133,
+  "closing-independently": 124.317133,
   "closing-edge": [
    "closing-map",
    0.53
@@ -10470,677 +10470,677 @@
   ],
   "closing-folio-turn": [
    [
-    113.1733333,
+    119.177133,
     -179.5
    ],
    [
-    113.2,
+    119.2038,
     -179.062874,
     "linear"
    ],
    [
-    113.233333,
+    119.237133,
     -177.357617,
     "linear"
    ],
    [
-    113.266666,
+    119.270466,
     -174.486764,
     "linear"
    ],
    [
-    113.3,
+    119.3038,
     -170.581043,
     "linear"
    ],
    [
-    113.333333,
+    119.337133,
     -165.771185,
     "linear"
    ],
    [
-    113.366666,
+    119.370466,
     -160.187919,
     "linear"
    ],
    [
-    113.4,
+    119.4038,
     -153.961976,
     "linear"
    ],
    [
-    113.433333,
+    119.437133,
     -147.224084,
     "linear"
    ],
    [
-    113.466666,
+    119.470466,
     -140.104974,
     "linear"
    ],
    [
-    113.5,
+    119.5038,
     -132.735374,
     "linear"
    ],
    [
-    113.533333,
+    119.537133,
     -125.246016,
     "linear"
    ],
    [
-    113.566666,
+    119.570466,
     -117.767628,
     "linear"
    ],
    [
-    113.6,
+    119.6038,
     -110.43094,
     "linear"
    ],
    [
-    113.633333,
+    119.637133,
     -103.366683,
     "linear"
    ],
    [
-    113.666666,
+    119.670466,
     -96.705584,
     "linear"
    ],
    [
-    113.7,
+    119.7038,
     -90.578376,
     "linear"
    ],
    [
-    113.733333,
+    119.737133,
     -84.648872,
     "linear"
    ],
    [
-    113.766666,
+    119.770466,
     -78.347501,
     "linear"
    ],
    [
-    113.8,
+    119.8038,
     -71.765901,
     "linear"
    ],
    [
-    113.833333,
+    119.837133,
     -65.001418,
     "linear"
    ],
    [
-    113.866666,
+    119.870466,
     -58.151399,
     "linear"
    ],
    [
-    113.9,
+    119.9038,
     -51.313193,
     "linear"
    ],
    [
-    113.933333,
+    119.937133,
     -44.584147,
     "linear"
    ],
    [
-    113.966666,
+    119.970466,
     -38.061607,
     "linear"
    ],
    [
-    114.0,
+    120.0038,
     -31.842921,
     "linear"
    ],
    [
-    114.033333,
+    120.037133,
     -26.025436,
     "linear"
    ],
    [
-    114.066666,
+    120.070466,
     -20.7065,
     "linear"
    ],
    [
-    114.1,
+    120.1038,
     -15.98346,
     "linear"
    ],
    [
-    114.133333,
+    120.137133,
     -11.953663,
     "linear"
    ],
    [
-    114.166666,
+    120.170466,
     -8.708631,
     "linear"
    ],
    [
-    114.2,
+    120.2038,
     -5.733638,
     "linear"
    ],
    [
-    114.233333,
+    120.237133,
     -2.977648,
     "linear"
    ],
    [
-    114.266666,
+    120.270466,
     -0.912072,
     "linear"
    ],
    [
-    114.3,
+    120.3038,
     -0.008325,
     "linear"
    ],
    [
-    114.303333,
+    120.307133,
     0.0,
     "linear"
    ]
   ],
   "closing-keeper-angle": [
    [
-    117.4133333,
+    123.417133,
     -89
    ],
    [
-    117.433333,
+    123.437133,
     -80.958968,
     "linear"
    ],
    [
-    117.466666,
+    123.470466,
     -76.824937,
     "linear"
    ],
    [
-    117.5,
+    123.5038,
     -71.575329,
     "linear"
    ],
    [
-    117.533333,
+    123.537133,
     -65.277012,
     "linear"
    ],
    [
-    117.566666,
+    123.570466,
     -58.089986,
     "linear"
    ],
    [
-    117.6,
+    123.6038,
     -50.255453,
     "linear"
    ],
    [
-    117.633333,
+    123.637133,
     -42.083568,
     "linear"
    ],
    [
-    117.666666,
+    123.670466,
     -33.938692,
     "linear"
    ],
    [
-    117.7,
+    123.7038,
     -26.211596,
     "linear"
    ],
    [
-    117.733333,
+    123.737133,
     -19.271766,
     "linear"
    ],
    [
-    117.766666,
+    123.770466,
     -13.407414,
     "linear"
    ],
    [
-    117.8,
+    123.8038,
     -8.773814,
     "linear"
    ],
    [
-    117.813333,
+    123.817133,
     0.0,
     "linear"
    ]
   ],
   "tilt-pose": [
    [
-    125.401667,
+    131.405467,
     0.4
    ],
    [
-    125.435,
+    131.4388,
     3.1,
     "linear"
    ],
    [
-    125.468333,
+    131.472133,
     5.87,
     "linear"
    ],
    [
-    125.535,
+    131.5388,
     9.6,
     "linear"
    ],
    [
-    125.601667,
+    131.605467,
     12.98,
     "linear"
    ],
    [
-    125.668333,
+    131.672133,
     17.55,
     "linear"
    ],
    [
-    125.735,
+    131.7388,
     21.98,
     "linear"
    ],
    [
-    125.801667,
+    131.805467,
     24.74,
     "linear"
    ],
    [
-    125.868333,
+    131.872133,
     28.2,
     "linear"
    ],
    [
-    125.935,
+    131.9388,
     30.91,
     "linear"
    ],
    [
-    126.001667,
+    132.005467,
     33.31,
     "linear"
    ],
    [
-    126.068333,
+    132.072133,
     36.62,
     "linear"
    ],
    [
-    126.135,
+    132.1388,
     38.32,
     "linear"
    ],
    [
-    126.201667,
+    132.205467,
     41.78,
     "linear"
    ],
    [
-    126.268333,
+    132.272133,
     43.23,
     "linear"
    ],
    [
-    126.335,
+    132.3388,
     46.36,
     "linear"
    ],
    [
-    126.401667,
+    132.405467,
     49.88,
     "linear"
    ],
    [
-    126.468333,
+    132.472133,
     51.98,
     "linear"
    ],
    [
-    126.535,
+    132.5388,
     53.51,
     "linear"
    ],
    [
-    126.601667,
+    132.605467,
     55.9,
     "linear"
    ],
    [
-    126.668333,
+    132.672133,
     57.11,
     "linear"
    ],
    [
-    126.735,
+    132.7388,
     59.94,
     "linear"
    ],
    [
-    126.801667,
+    132.805467,
     62.89,
     "linear"
    ],
    [
-    126.868333,
+    132.872133,
     63.5,
     "linear"
    ],
    [
-    126.935,
+    132.9388,
     66.26,
     "linear"
    ],
    [
-    127.001667,
+    133.005467,
     66.47,
     "linear"
    ],
    [
-    127.068333,
+    133.072133,
     67.69,
     "linear"
    ],
    [
-    127.135,
+    133.1388,
     68.0,
     "linear"
    ]
   ],
   "tilt-room-x": [
    [
-    125.401667,
+    131.405467,
     -0.0148,
     "hold"
    ],
    [
-    125.435,
+    131.4388,
     0.0996,
     "linear"
    ],
    [
-    125.468333,
+    131.472133,
     0.5796,
     "linear"
    ],
    [
-    125.535,
+    131.5388,
     1.7449,
     "linear"
    ],
    [
-    125.601667,
+    131.605467,
     3.2549,
     "linear"
    ],
    [
-    125.668333,
+    131.672133,
     5.8825,
     "linear"
    ],
    [
-    125.735,
+    131.7388,
     8.9629,
     "linear"
    ],
    [
-    125.801667,
+    131.805467,
     11.0976,
     "linear"
    ],
    [
-    125.868333,
+    131.872133,
     13.9591,
     "linear"
    ],
    [
-    125.935,
+    131.9388,
     16.3126,
     "linear"
    ],
    [
-    126.001667,
+    132.005467,
     18.4565,
     "linear"
    ],
    [
-    126.068333,
+    132.072133,
     21.4693,
     "linear"
    ],
    [
-    126.135,
+    132.1388,
     23.0271,
     "linear"
    ],
    [
-    126.201667,
+    132.205467,
     26.182,
     "linear"
    ],
    [
-    126.268333,
+    132.272133,
     27.4857,
     "linear"
    ],
    [
-    126.335,
+    132.3388,
     30.2304,
     "linear"
    ],
    [
-    126.401667,
+    132.405467,
     33.1474,
     "linear"
    ],
    [
-    126.468333,
+    132.472133,
     34.7688,
     "linear"
    ],
    [
-    126.535,
+    132.5388,
     35.8805,
     "linear"
    ],
    [
-    126.601667,
+    132.605467,
     37.4787,
     "linear"
    ],
    [
-    126.668333,
+    132.672133,
     38.2148,
     "linear"
    ],
    [
-    126.735,
+    132.7388,
     39.7144,
     "linear"
    ],
    [
-    126.801667,
+    132.805467,
     40.8934,
     "linear"
    ],
    [
-    126.868333,
+    132.872133,
     41.0818,
     "linear"
    ],
    [
-    126.935,
+    132.9388,
     41.6672,
     "linear"
    ],
    [
-    127.001667,
+    133.005467,
     41.6927,
     "linear"
    ],
    [
-    127.068333,
+    133.072133,
     41.7833,
     "linear"
    ],
    [
-    127.135,
+    133.1388,
     41.7903,
     "linear"
    ]
   ],
   "tilt-room-y": [
    [
-    125.401667,
+    131.405467,
     -0.3145,
     "hold"
    ],
    [
-    125.435,
+    131.4388,
     -1.8731,
     "linear"
    ],
    [
-    125.468333,
+    131.472133,
     -2.6744,
     "linear"
    ],
    [
-    125.535,
+    131.5388,
     -2.9641,
     "linear"
    ],
    [
-    125.601667,
+    131.605467,
     -2.8666,
     "linear"
    ],
    [
-    125.668333,
+    131.672133,
     -2.7643,
     "linear"
    ],
    [
-    125.735,
+    131.7388,
     -3.153,
     "linear"
    ],
    [
-    125.801667,
+    131.805467,
     -3.7698,
     "linear"
    ],
    [
-    125.868333,
+    131.872133,
     -5.0061,
     "linear"
    ],
    [
-    125.935,
+    131.9388,
     -6.3355,
     "linear"
    ],
    [
-    126.001667,
+    132.005467,
     -7.7599,
     "linear"
    ],
    [
-    126.068333,
+    132.072133,
     -10.0533,
     "linear"
    ],
    [
-    126.135,
+    132.1388,
     -11.3517,
     "linear"
    ],
    [
-    126.201667,
+    132.205467,
     -14.1659,
     "linear"
    ],
    [
-    126.268333,
+    132.272133,
     -15.385,
     "linear"
    ],
    [
-    126.335,
+    132.3388,
     -18.0209,
     "linear"
    ],
    [
-    126.401667,
+    132.405467,
     -20.861,
     "linear"
    ],
    [
-    126.468333,
+    132.472133,
     -22.4202,
     "linear"
    ],
    [
-    126.535,
+    132.5388,
     -23.4651,
     "linear"
    ],
    [
-    126.601667,
+    132.605467,
     -24.9063,
     "linear"
    ],
    [
-    126.668333,
+    132.672133,
     -25.5329,
     "linear"
    ],
    [
-    126.735,
+    132.7388,
     -26.6853,
     "linear"
    ],
    [
-    126.801667,
+    132.805467,
     -27.3587,
     "linear"
    ],
    [
-    126.868333,
+    132.872133,
     -27.4247,
     "linear"
    ],
    [
-    126.935,
+    132.9388,
     -27.3892,
     "linear"
    ],
    [
-    127.001667,
+    133.005467,
     -27.3635,
     "linear"
    ],
    [
-    127.068333,
+    133.072133,
     -27.1488,
     "linear"
    ],
    [
-    127.135,
+    133.1388,
     -27.0763,
     "linear"
    ]
@@ -12593,7 +12593,7 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": 273.829334,
+  "playUntil": 279.833134,
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
   "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
   "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
@@ -12636,19 +12636,19 @@
      31.333
     ],
     [
-     170.435,
+     176.4388,
      168.301667
     ],
     [
-     178.135,
+     184.1388,
      168.301667
     ],
     [
-     201.935,
+     207.9388,
      192.101667
     ],
     [
-     204.725,
+     210.7288,
      192.101667
     ]
    ],
@@ -13294,19 +13294,19 @@
      31.333
     ],
     [
-     170.435,
+     176.4388,
      168.301667
     ],
     [
-     178.135,
+     184.1388,
      168.301667
     ],
     [
-     201.935,
+     207.9388,
      192.101667
     ],
     [
-     204.725,
+     210.7288,
      192.101667
     ]
    ],
@@ -13952,19 +13952,19 @@
      31.333
     ],
     [
-     170.435,
+     176.4388,
      168.301667
     ],
     [
-     178.135,
+     184.1388,
      168.301667
     ],
     [
-     201.935,
+     207.9388,
      192.101667
     ],
     [
-     204.725,
+     210.7288,
      192.101667
     ]
    ],
@@ -15172,51 +15172,51 @@
   "gain": 0.06,
   "gainKeys": [
    [
-    239.5823,
+    245.5861,
     1.0
    ],
    [
-    239.5873,
+    245.5911,
     0.3548
    ],
    [
-    246.6468,
+    252.6506,
     1.0
    ],
    [
-    311.360467,
+    317.364267,
     1.0
    ],
    [
-    311.365467,
+    317.369267,
     0.7079
    ],
    [
-    318.424967,
+    324.428767,
     1.0
    ],
    [
-    585.827808,
+    591.831608,
     1.0
    ],
    [
-    585.832808,
+    591.836608,
     0.3548
    ],
    [
-    592.892308,
+    598.896108,
     1.0
    ],
    [
-    613.859408,
+    619.863208,
     1.0
    ],
    [
-    613.864408,
+    619.868208,
     0.7079
    ],
    [
-    620.923908,
+    626.927708,
     1.0
    ]
   ],
@@ -15343,35 +15343,35 @@
    },
    {
     "bars": [
-     25,
-     45
+     45,
+     66
     ],
     "at": 240.0523,
     "xfade_beats": 1,
-    "seam": 0.648,
-    "why": "fill: loop seam 0.65 (bar 68 -> 25)"
+    "seam": 0.497,
+    "why": "fill: loop seam 0.50 (bar 68 -> 45)"
    },
    {
     "bars": [
      9,
      59
     ],
-    "at": 311.3654,
+    "at": 317.3692,
     "cue": {
-     "out_from": 307.1173,
+     "out_from": 314.1768,
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
     },
-    "seam": 0.166,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (311.365 s; B049 beat start 311.115); outgoing bar 45 fades from its downbeat 307.117 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "seam": 0.017,
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (317.369 s; B049 beat start 317.119); outgoing bar 66 fades from its downbeat 314.177 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
      43,
      45
     ],
-    "at": 491.3821,
+    "at": 497.3859,
     "xfade_beats": 1,
     "seam": 0.631,
     "why": "fill: loop seam 0.63 (bar 59 -> 43)"
@@ -15381,22 +15381,22 @@
      45,
      68
     ],
-    "at": 501.1191,
+    "at": 507.1229,
     "cue": {
-     "out_from": 498.4416,
+     "out_from": 504.4454,
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
     },
     "seam": -0.253,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (501.119 s; B078 beat start 500.658); outgoing bar 45 fades from its downbeat 498.442 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (507.123 s; B078 beat start 506.662); outgoing bar 45 fades from its downbeat 504.445 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
      45,
      52
     ],
-    "at": 585.8328,
+    "at": 591.8366,
     "xfade_beats": 1,
     "seam": 0.497,
     "why": "fill: loop seam 0.50 (bar 68 -> 45)"
@@ -15406,47 +15406,47 @@
      9,
      38
     ],
-    "at": 613.8644,
+    "at": 619.8682,
     "cue": {
-     "out_from": 610.541,
+     "out_from": 616.5448,
      "in_s": 0.01,
      "clip": "voice-b087",
      "onset_s": 0.251792
     },
     "seam": 0.36,
-    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (613.864 s; B087 beat start 613.363); outgoing bar 52 fades from its downbeat 610.541 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "why": "cue: bar 9 downbeat ON voice-b087 voice onset (619.868 s; B087 beat start 619.366); outgoing bar 52 fades from its downbeat 616.545 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
      45,
      62
     ],
-    "at": 716.6522,
+    "at": 722.656,
     "cue": {
-     "out_from": 712.6971,
+     "out_from": 718.7009,
      "in_s": 0.01,
      "clip": "voice-b095",
      "onset_s": 0.271896
     },
     "seam": -0.048,
-    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (716.652 s; B095 beat start 716.130); outgoing bar 38 fades from its downbeat 712.697 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b095 voice onset (722.656 s; B095 beat start 722.134); outgoing bar 38 fades from its downbeat 718.701 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 780.1875,
+    "at": 786.1913,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (799.389 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (805.392 s, downbeat -19.201 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 799.389,
-   "closing_downbeat_s": 801.366
+   "end_s": 805.392,
+   "closing_downbeat_s": 807.37
   }
  },
  "spaces": {

@@ -8,8 +8,8 @@
   {
    "id": "B088",
    "unit": "U07",
-   "start": 617.796637,
-   "end": 622.02897,
+   "start": 623.800437,
+   "end": 628.03277,
    "arc": "ARC-12",
    "written": {
     "narration": "A vessel made to travel on water. Each word brings its own direction."
@@ -37,8 +37,8 @@
   {
    "id": "B089",
    "unit": "U07",
-   "start": 622.02897,
-   "end": 625.086304,
+   "start": 628.03277,
+   "end": 631.090104,
    "arc": "ARC-12",
    "written": {
     "narration": "Together, they point back toward the same idea."
@@ -66,8 +66,8 @@
   {
    "id": "B092",
    "unit": "U07",
-   "start": 625.086304,
-   "end": 632.871409,
+   "start": 631.090104,
+   "end": 638.875209,
    "arc": "ARC-12",
    "written": {
     "narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close."
@@ -95,8 +95,8 @@
   {
    "id": "B092.1",
    "unit": "U07",
-   "start": 632.871409,
-   "end": 640.193701,
+   "start": 638.875209,
+   "end": 646.197501,
    "arc": "ARC-12",
    "written": {
     "narration": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points."
@@ -124,8 +124,8 @@
   {
    "id": "B092.2",
    "unit": "U07",
-   "start": 640.193701,
-   "end": 645.506701,
+   "start": 646.197501,
+   "end": 651.510501,
    "arc": "ARC-12",
    "written": {
     "narration": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way."
@@ -164,8 +164,8 @@
      720
     ],
     "time": [
-     615.663304,
-     643.373368
+     621.667104,
+     649.377168
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -202,8 +202,8 @@
      720
     ],
     "time": [
-     615.663304,
-     620.145637
+     621.667104,
+     626.149437
     ],
     "why": "LAYER-B088-1 (row 3457): computer void under B088, replacing skeleton black with the settled inside-computer space; continues b087-void (b086b-087.json) unbroken across the B087>B088 seam. Grade copied exactly from neighbouring b087-void (b086b-087.json, itself = b086-void). Root time [613.622596, 618.104929] = film [615.755929, 620.238262] - 2.133333 (B088 beat start to skel-cap-b088 card end = beat end 619.988262 + 0.25). Sources: plans/context/b086-090.style.md:6 void background row (near-black teal-black constant, corners (0,4,6) at cut 555/562/575/583, no grade change across B086-B089) + rule 1 at b086-090.style.md:17 (void + coloured line work throughout); plans/context/B088.md:60 (cut 575.5-578.5 card/words/beads/gold arrow hold on void) + B088.md:136 (space = ARC-12 language space, no local-space fan)."
    },
@@ -240,8 +240,8 @@
      720
     ],
     "time": [
-     620.145637,
-     623.202971
+     626.149437,
+     629.206771
     ],
     "why": "LAYER-B089-1 (row 3463): computer void under B089, replacing skeleton black with the settled inside-computer space; starts exactly where b088-void ends (root 618.104929, no gap, no overlap) so the B088>B089 seam is unbroken. Grade copied exactly from b088-void (= b087-void = b086-void). Root time [618.104929, 621.162263] = film [620.238262, 623.295596] - 2.133333 (b088-void end to skel-cap-b089 card end = B089 beat end 623.045596 + 0.25). Sources: plans/context/b086-090.style.md:6 void background row (corners (0,4,6) at cut 575 and 583, constant, no grade change across B086-B089) + rule 1 at b086-090.style.md:17; plans/context/B089.md:468 asset.void_bg (cut corner (0,0,60,60) RGB (0,4,6) every frame 577.5-585.4, MISSING in b088-092b.json, beat on skel-black) + B089.md EVENTS (card + gold ray hold on void 576.5-585.0)."
    },
@@ -278,8 +278,8 @@
      720
     ],
     "time": [
-     623.202971,
-     630.988076
+     629.206771,
+     636.991876
     ],
     "why": "LAYER-B092-1 (row 3469): computer void under B092, replacing skeleton black with the settled inside-computer space; continues b089-void unbroken across the B089>B092 seam (this fragment has no B090/B091; B092 follows B089). Grade copied exactly from b089-void (= b088-void). Root time [621.162263, 628.947368] = film [623.295596, 631.080701] - 2.133333: starts exactly at b089-void end (no gap, no overlap), runs to skel-cap-b092 card end (B092 beat end 630.830701 + 0.25); no later void node exists in this fragment, so B092a/B092b stay on skeleton black until their own LAYER rows. Sources: plans/context/b091-095.style.md:6 void background row (near-black teal-black, corners (0,2,4) at cut 607.0/625.0, inherit b076-080 void family, no tray/room until B106-B107) + rule 1 at b091-095.style.md:18 (void + coloured line work throughout); plans/context/B092.md:477 asset.void_bg (assets/computer/void.png MISSING for B092, beat on skel-black; cut corner (0,2,4) 603.7-612.0); plans/context/B092.md:462 PLAN (build B092 directly after B089, stays inside language space)."
    },
@@ -316,8 +316,8 @@
      720
     ],
     "time": [
-     630.988076,
-     638.310368
+     636.991876,
+     644.314168
     ],
     "why": "LAYER-B092a-1 (row 3475): computer void under B092a, replacing skeleton black with the settled inside-computer space; continues b092-void unbroken across the B092>B092a seam. Grade copied exactly from b092-void (= b089-void = b088-void). Root time [628.947368, 636.26966] = film [631.080701, 638.402993] - 2.133333: starts exactly at b092-void end (no gap, no overlap), runs to skel-cap-b092a card end (swap at B092b voice start). Sources: plans/context/b091-095.style.md:6 void background (cut corners (0,2,4) at 607.0/625.0), rule 1 :18 void + line work throughout; plans/context/B092a.md:53 same panel material B092->B092a->B092b, no material break; plans/context/B092a.md:303 assets/computer/void.png within 5/channel of cut seam void; plans/context/B092a.md:309 stage 4 inside the computer."
    },
@@ -354,8 +354,8 @@
      720
     ],
     "time": [
-     638.310368,
-     643.623368
+     644.314168,
+     649.627168
     ],
     "why": "LAYER-B092b-1 (row 3481): computer void under B092b, replacing skeleton black with the settled inside-computer space; continues b092a-void unbroken across the B092a>B092b seam. Grade copied exactly from b092a-void (= b092-void = b089-void = b088-void). Root time [636.26966, 641.58266] = film [638.402993, 643.715993] - 2.133333: starts exactly at b092a-void end (no gap, no overlap), runs to skel-cap-b092b card end (B092b beat end 643.465993 + 0.25); overlaps b093-void (b093-094d.json, root start 641.33266 = film 643.465993) by 0.25 s at the seam, same asset computer-void and same grade, so the overlap is identical picture. Sources: plans/context/b091-095.style.md:6 void background (near-black teal-black, cut corners (0,2,4) at 607.0/625.0, no tray/room until B106-B107), rule 1 :18 void + coloured line work throughout; plans/context/B092b.md:54 fixed dictionary panel + fan, no camera move; plans/context/B092b.md:56 same panel+fan across B092a->B092b->B093, insertion ends on the frozen travel panel B093 starts from; plans/context/B092b.md:174 no style reset, tray, or room returns inside the insert."
    },
@@ -370,8 +370,8 @@
      720
     ],
     "time": [
-     615.913304,
-     620.145637
+     621.917104,
+     626.149437
     ],
     "why": "SKEL-B088: caption card = the approved words, on black, until picture layers land."
    },
@@ -386,8 +386,8 @@
      720
     ],
     "time": [
-     620.145637,
-     623.202971
+     626.149437,
+     629.206771
     ],
     "why": "SKEL-B089: caption card = the approved words, on black, until picture layers land."
    },
@@ -402,8 +402,8 @@
      720
     ],
     "time": [
-     623.202971,
-     630.988076
+     629.206771,
+     636.991876
     ],
     "why": "SKEL-B092: caption card = the approved words, on black, until picture layers land."
    },
@@ -418,8 +418,8 @@
      720
     ],
     "time": [
-     630.988076,
-     638.310368
+     636.991876,
+     644.314168
     ],
     "why": "SKEL-B092a: caption card = the approved words, on black, until picture layers land."
    },
@@ -434,8 +434,8 @@
      720
     ],
     "time": [
-     638.310368,
-     643.623368
+     644.314168,
+     649.627168
     ],
     "why": "SKEL-B092b: caption card = the approved words, on black, until picture layers land."
    }
@@ -499,8 +499,8 @@
     "id": "voice-b088",
     "asset": "ravi-b088",
     "time": [
-     618.046637,
-     622.486429
+     624.050437,
+     628.490229
     ],
     "gain": 0.891,
     "why": "B088 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -514,8 +514,8 @@
     "id": "voice-b089",
     "asset": "ravi-b089",
     "time": [
-     622.27897,
-     625.159553
+     628.28277,
+     631.163353
     ],
     "gain": 0.891,
     "why": "B089 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -529,8 +529,8 @@
     "id": "voice-b092",
     "asset": "ravi-b092",
     "time": [
-     625.336304,
-     632.616971
+     631.340104,
+     638.620771
     ],
     "gain": 0.891,
     "why": "B092 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -544,8 +544,8 @@
     "id": "voice-b092a",
     "asset": "ravi-b092a",
     "time": [
-     633.121409,
-     639.949992
+     639.125209,
+     645.953792
     ],
     "gain": 0.891,
     "why": "B092a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -559,8 +559,8 @@
     "id": "voice-b092b",
     "asset": "ravi-b092b",
     "time": [
-     640.443701,
-     645.306659
+     646.447501,
+     651.310459
     ],
     "gain": 0.891,
     "why": "B092b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
