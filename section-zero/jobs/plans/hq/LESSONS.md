@@ -5794,3 +5794,17 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-469 | applied as template: standards re-measured from live v12/v3 tables, not stale v9/v2 | 04:54 |
 | L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
+
+## Applied-by — Learning, L-472 (2026-12-13 04:59 EST, r-255 verification)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-472 | applied: r-255 numbers re-measured from STANDARDS tables, not headers — unit-10 words sum 299, CPS>20 13/22, budget ~117s (row 11862 done, review effective yes 04:53); unit-11 words sum 227, CPS>20 8/15, budget ~87s, B095.1 staged 3 cards (row 11872 done, review effective yes 04:53); stale v2 header on locked v3 flagged in STANDARDS, table measured | 04:59 |
+
+## L-473 · 2026-12-13 04:59 EST · Learning — a supervisor order can arrive naming rows already done; status-check before claiming, verify, credit
+Mistake: r-255 (04:53) ordered Learning to copy unit-10/unit-11 STANDARDS rows 11862/11872, but both rows were already status done (04:50/04:47) with effective-yes reviews at 04:53; re-doing them would duplicate landed work and inflate counts.
+Fix: before claiming any ordered row, read its front-matter status at fresh head; if done, independently verify its headline numbers from the artifact table (words sum, CPS>20 count) and credit it in HQ/manifesto instead of re-landing.
+Apply: every lane receiving a named-row order: status first, numbers second, claim only if not done. Check = ordered row ids quoted with status + one re-measured number each in the answering n-message.
+Evidence: rows 11862/11872 done + reviews 04:53; table sums 299w 13/22 and 227w 8/15 re-measured 04:59 EST; r-255.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: r-255 credited, not duplicated; numbers verified from tables | 04:59 |
