@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "REVIEW-TLDR-1458",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1458.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-TLDR-1458.md": [
+    0,
+    1299
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "done dup-review: row 7104 already carries REVIEW-1543 effective yes; report before flip",
+  "enqueued_at": 1797135231.5622737
+ },
+ {
+  "job_id": "SYNC-MERGE-2316",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10062.md",
+   "jobs/ctx/10079.md",
+   "jobs/ctx/6057.md",
+   "jobs/ctx/7176.md",
+   "jobs/ctx/7310.md",
+   "jobs/ctx/9442.md",
+   "jobs/ctx/9929.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2316",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/branchsync.py",
+   "context/claim_gate.py",
+   "context/hub.py",
+   "context/units/unit-02/build_pdf_u02_v3.py",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/felt_v3.py",
+   "context/units/unit-03/unit-03.json",
+   "context/units/unit-05/unit-05.json",
+   "context/units/unit-06/unit-06.json",
+   "context/units/unit-09/unit-09.json",
+   "context/units/unit-11/unit-11.json",
+   "context/units/unit-12/unit-12.json",
+   "context/units/unit-13/unit-13.json",
+   "context/units/unit-14/unit-14.json",
+   "context/units/unit-15/unit-15.json",
+   "context/units/unit-16/unit-16.json"
+  ],
+  "lines_added": 309,
+  "lines_removed": 74,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

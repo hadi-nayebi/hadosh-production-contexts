@@ -7,7 +7,7 @@
     "B073",
     "B074",
     "B075",
-    "B075a"
+    "B075.1"
   ],
   "beat_count": 6,
   "boundary": {
@@ -27,5 +27,6 @@
   "plan_ready": false,
   "json_writes": 0,
   "prev_unit_id_21map": "unit-12",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-12; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-12; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5",
+  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
 }

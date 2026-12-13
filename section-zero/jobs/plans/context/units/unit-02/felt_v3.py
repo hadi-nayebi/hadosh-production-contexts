@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Unit 2 v3 felt clean-up (deterministic, frame-driven, no generation). fresh_recheck_v2.md: P5/P10/P12/P14/P23 OFF
+for invented felt specks, a dot band (P12) and a cream glow behind the boats (P10/P23); P5 'galleon' n smeared.
+Method: panels_v2 are already aligned to their frame (grade_v2). Where the FRAME is plain felt at pixel scale
+(local detail low within a 5 px neighbourhood, inside the tray), any comic pixel that departs from the cel-softened
+frame by > TOL luma (a speck, dot or glow the frame does not have) takes the softened frame value. Objects, labels,
+lines and ink stay comic because the frame has detail there. P5 also gets the label exact-content patch (frame,
+regular weight) used for P3 in grade_v2. usage: felt_v3.py <in_dir> <out_dir> img...   (e.g. p05 p10 p12 p14 p22)"""
+import sys, os, numpy as np
+from PIL import Image, ImageFilter, ImageOps, ImageDraw
+H = os.path.dirname(os.path.abspath(__file__)); src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
+W, HH, TOL = 1280, 720, 10
+TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (rim excluded)
+LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)]}
+def soft(fr):
+    sm = fr.filter(ImageFilter.SMOOTH_MORE); return Image.blend(sm, ImageOps.posterize(sm, 5), 0.3)
+for nm in sys.argv[3:]:
+    fr = Image.open(os.path.join(H, 'groundtruth/v1', nm + '.jpg')).convert('RGB').resize((W, HH))
+    pa = Image.open(os.path.join(src, nm + '.jpg')).convert('RGB').resize((W, HH))
+    # object mask: frame pixels that differ from the local felt colour (grain removed by a small blur first);
+    # felt grain itself is not detail, so every felt pixel away from an object is restored from the frame
+    fa = np.asarray(fr.filter(ImageFilter.GaussianBlur(1.5)), float)
+    x0, y0, x1, y1 = TRAY; reg = fa[y0:y1, x0:x1].reshape(-1, 3)
+    med = np.median(reg, 0); near = reg[np.abs(reg - med).max(1) < 14]; felt = np.median(near, 0)[None, None, :]
+    dist = np.abs(fa - felt).max(2)
+    obj = Image.fromarray(((dist > 24) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))
+    plain = np.asarray(obj, float) < 128
+    inside = np.zeros(dist.shape, bool); x0, y0, x1, y1 = TRAY; inside[y0:y1, x0:x1] = True
+    so = np.asarray(soft(fr), float); o = np.asarray(pa, float)
+    diff = np.abs(o.mean(2) - so.mean(2)); g = diff
+    bad = plain & inside & (diff > TOL)
+    m = np.asarray(Image.fromarray((plain & inside).astype('uint8') * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2)), float) / 255
+    # whole plain felt takes the soft frame (felt texture = frame's), feathered at object edges
+    w = m[..., None]
+    o2 = o * (1 - w) + so * w
+    pm = Image.new('L', (W, HH), 0); dd = ImageDraw.Draw(pm)
+    for bx in LABEL.get(nm, []): dd.rectangle(bx, fill=255)
+    pm = np.asarray(pm.filter(ImageFilter.GaussianBlur(4)), float)[..., None] / 255
+    o2 = o2 * (1 - pm) + so * pm
+    res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
+    L = np.asarray(fr.convert('L'), float)
+    for (a, b, c, e) in LABEL.get(nm, []):          # re-ink the patched label's outline like every other comic label
+        ys, xs = np.where(L[b:e, a:c] > 200)
+        if len(xs) > 50:
+            bb = (a + xs.min() - 1, b + ys.min() - 1, a + xs.max() + 1, b + ys.max() + 1); dr.rounded_rectangle(bb, 7, outline=(58, 44, 30), width=2)
+    res.save(os.path.join(out, nm + '.jpg'), quality=93)
+    print(f'{nm}: plain-felt px {int((plain & inside).sum())}, departures fixed {int(bad.sum())}, label patch {nm in LABEL}')

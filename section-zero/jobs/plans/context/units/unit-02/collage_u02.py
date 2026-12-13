@@ -1,4 +1,4 @@
-"""Unit 2 comic-collage storyboard pages (v2, Ravi 2026-12-12). Unit 1 collage standard (unit-01/collage.py:
+"""Unit 2 comic-collage storyboard pages (v2, Ravi 2026-12-12; v3: the only comic pages — 2x2 repeat removed, Unit 1 v9 layout). Unit 1 collage standard (unit-01/collage.py:
 mixed panel sizes per page, thin white gutters, number+time tag in a clear panel corner, balloons by lettering.place,
 max 2, keep-outs respected). Unit 2 is one overhead tray camera, so every panel stays a full uncropped 16:9 frame
 (no crop can cut a label off): per page one large key-moment panel + a column of two small panels, then a row of
@@ -37,7 +37,7 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
             try: C1.tag(im, n, fnt, keep, p, av)
             except SystemExit: C1.tag(im, n, fnt, keep, None, av); LOG.append(f'collage P{n}: short tag (number only, times on 2x2 page)')
             if p.get('audio_owed'):
-                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = 'line LOCKED · audio owed (row 8954)'
+                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = 'line LOCKED · audio owed (row ' + ('10092' if p['beat'] == 'B019' else '8954') + ')'
                 tw = dd.textlength(t, font=f); dd.rounded_rectangle([w - tw - 50, h - 70, w - 14, h - 18], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
                 dd.text((w - tw - 32, h - 64), t, font=f, fill=(150, 40, 20))
             pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)

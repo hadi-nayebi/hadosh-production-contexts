@@ -31,6 +31,20 @@ def gate_yield(runway, claimed_order, runway_cause, minted_open_counts, claimed,
     if claimed!=landed+held: errs.append(f"claimed {claimed}!=landed {landed}+held {held}")
     return errs
 
+import os as _os; sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+
+
+def beat_ok(bid):
+    """BEAT-IDS-2308: True for B035 / B094.10 / B019a / B036s1 and old aliases (resolved by beatids.canon)."""
+    import re as _re
+    try:
+        import beatids
+        bid = beatids.canon(bid)
+    except ImportError:
+        pass
+    return bool(_re.match(r'^B\d{3}(?:\.\d+)?[a-z]?(?:\(?s\d\)?)?$', bid or ''))
+
+
 def gate_mint(beat_texts):
     """Audit 30: gate_yield trusted the minter's supplied OPEN counts, so n-489 minted
     7107-7110 on B052-B055 (gaps_open=0, stamps already-CLOSED) while reporting

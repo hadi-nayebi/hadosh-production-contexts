@@ -2,10 +2,10 @@
   "unit_id": "unit-14",
   "title": "The ball bursts: semi-origins",
   "beats": [
-    "B094a",
-    "B094b",
-    "B094c",
-    "B094d"
+    "B094.1",
+    "B094.2",
+    "B094.3",
+    "B094.4"
   ],
   "beat_count": 4,
   "boundary": {
@@ -26,5 +26,6 @@
   "json_writes": 0,
   "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON",
   "prev_unit_id_21map": "unit-17",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-17; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-17; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5",
+  "beat_ids_note": "BEAT-IDS-2308: ids per plans/context/BEAT_IDS.md (Hadi 23:08; inserted beats = point numbers, letters = versions)"
 }

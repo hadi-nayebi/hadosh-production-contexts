@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 03:38 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-13 04:14 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -3308,28 +3308,28 @@
 | 3657 | B071 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B071-1 |
 | 3658 | B072 | PLAN-ATOM-pulse | done 22:25 ATOM-B072-1 |
 | 3659 | B072 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B072-2 |
-| 3660 | B073 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B073's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3660 | B073 | PLAN-ATOM-pulse | done 22:50 ATOM-B073-1 |
 | 3661 | B073 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B073-2 |
-| 3662 | B074 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B074's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3662 | B074 | PLAN-ATOM-pulse | done 23:05 ATOM-B074-1 |
 | 3663 | B075a | PLAN-ATOM-space | waiting-context 20:22 ATOM-B075a-1 |
 | 3664 | B078 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B078-1 |
 | 3665 | B079 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B079-1 |
 | 3666 | B079a | PLAN-ATOM-space | waiting-context 20:22 ATOM-B079a-1 |
 | 3667 | B080 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B080-1 |
-| 3668 | B081 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B081's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3668 | B081 | PLAN-ATOM-pulse | done 23:05 ATOM-B081-1 |
 | 3669 | B081 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B081-2 |
 | 3670 | B082d | PLAN-ATOM-space | waiting-context 20:22 ATOM-B082d-1 |
 | 3671 | B083 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B083-1 |
-| 3672 | B084 | PLAN-ATOM-text | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B084's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
-| 3673 | B085 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B085's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3672 | B084 | PLAN-ATOM-text | done-partial 22:55 ATOM-B084-1 |
+| 3673 | B085 | PLAN-ATOM-pulse | done-partial 22:58 ATOM-B085-1 |
 | 3674 | B085 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B085-2 |
-| 3675 | B086 | PLAN-ATOM-text | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B086's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3675 | B086 | PLAN-ATOM-text | done-partial 23:01 ATOM-B086-1 |
 | 3676 | B088 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B088-1 |
 | 3677 | B094a | PLAN-ATOM-space | waiting-context 20:22 ATOM-B094a-1 |
 | 3678 | B095 | PLAN-ATOM-text | waiting-context 20:22 ATOM-B095-1 |
 | 3679 | B105 | PLAN-ATOM-camera | waiting-context 20:22 ATOM-B105-1 |
 | 3680 | B105 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B105-2 |
-| 3681 | B106 | PLAN-ATOM-pulse | pending 20:13 LAYERED Lane C BUILD-NOW (Hadi 20:07): one surgical change to B106's SKELETON unit on staging branch muse/sz-next (serialized: one video writer at a time, rebase on the current head, fragment files touch only their own beats), from context that is already checked. |
+| 3681 | B106 | PLAN-ATOM-pulse | done-partial 23:04 ATOM-B106-1 |
 | 3682 | B109 | PLAN-ATOM-space | waiting-context 20:22 ATOM-B109-1 |
 | 3683 | B040-B109 | LAYERED | done 23:26 LAYERED-BC-JOBS |
 | 4000 | B036 | H | done 00:25 CTX-H-B036-R |
@@ -4199,7 +4199,7 @@
 | 5893 | B021 | ATOM | withdrawn 20:17 ATOM-GAP-B021 |
 | 5894 | B022 | ATOM | duplicate-done 05:42 ATOM-DENSITY-B022 |
 | 5895 | B051 | RECIPE-HADI | pending 9 EST RECIPE-HADI-B051-RECALL |
-| 5896 | B021 | ATOM | pending 17:12 ATOM-CAPTION-B021 |
+| 5896 | B021 | ATOM | done-partial 23:10 ATOM-CAPTION-B021 |
 | 5897 | B021 | LEARN | done 01:50 LEARN-0148 uptake/lessons/HQ for STD-B021 (2161) + STD-B022 (2162) |
 | 5898 | B042 | REVIEW | done 01:48 REVIEW-SKEL-FIX-B042-PACE |
 | 5899 | ALL | FIX | review-failed 08:24 FIX-0140-GROWTH-CREDIT |
@@ -4344,7 +4344,7 @@
 | 6054 | B054 | GAPCLOSE | review-failed 08:50 TLDR-0842 |
 | 6055 | B054 | REVIEW | done-skip 21:28 REVIEW-TLDR-0842 |
 | 6056 | B057 | LAYER-assets | done 05:00 LAYER-B057-PICTURE |
-| 6057 | B076 | ATOM | pending 2026-12-12 08:50 ATOM-B076-ENTRY-SYNC |
+| 6057 | B076 | ATOM | claimed 08:50 ATOM-B076-ENTRY-SYNC |
 | 6058 | B085 | ATOM | duplicate-done 21:28 ATOM-B085-LABEL-PERSISTENCE |
 | 6059 | ALL | CTXREV | done 12:36 CTXREV-0843 |
 | 6060 | B064 | GAPCLOSE | done 12:20 GAPCLOSE-0843-A |
@@ -4358,7 +4358,7 @@
 | 6068 | B044 | W | pending 13:49 N-261-R-R |
 | 6069 | B054 | GAPCLOSE | done 12:20 TLDR-0842-R |
 | 6070 | B036 | GAPCLOSE | done 12:52 TLDR-0857 |
-| 6071 | B036 | REVIEW | pending 09:05 REVIEW-TLDR-0857 |
+| 6071 | B036 | REVIEW | done 22:49 REVIEW-TLDR-0857 |
 | 6072 | B051 | MANIFESTO | done 12:52 MANIFESTO-0900 |
 | 6073 | B055 | CONVERGE | done 12:52 CONVERGE-0905 |
 | 6074 | b066-070 | STD-T | done 09:17 STD-T-b066-070-R |
@@ -4375,7 +4375,7 @@
 | 6085 | B048 | TX | pending 09:24 TX-B048-R |
 | 6086 | B065 | GAPCLOSE | done 12:52 TLDR-0912 |
 | 6087 | B093 | GAPCLOSE | done 12:52 TLDR-0927 |
-| 6088 | B093 | REVIEW | pending 09:33 REVIEW-TLDR-0927 |
+| 6088 | B093 | REVIEW | done 22:49 REVIEW-TLDR-0927 |
 | 6089 | B093 | CONVERGE | done 09:36 CONVERGE-0935 |
 | 6090 | ALL | CTXREV | done 09:51 CTXREV-0943 |
 | 6091 | B050,B074 | CTXREV | done 13:04 GAPCLOSE-B050-B074-0943 |
@@ -4572,17 +4572,17 @@
 | 6283 | B080,B072 | GAPCLOSE | done 13:17 GAPCLOSE-B080-B072-1013 |
 | 6284 | ALL | REVIEW | done 10:18 REVIEW-CTXREV-1013 |
 | 6285 | B080 | GAPCLOSE | done 13:17 TLDR-1012 |
-| 6286 | B080 | REVIEW | pending 10:20 REVIEW-TLDR-1012 |
+| 6286 | B080 | REVIEW | done 22:49 REVIEW-TLDR-1012 |
 | 6287 | B077 | GAPCLOSE | done 13:17 GAPCLOSE-B077-1013 |
 | 6288 | B072 | GAPCLOSE | done 13:21 TLDR-1032 |
 | 6289 | B072 | REVIEW | done-skip 21:28 REVIEW-TLDR-1032 |
 | 6290 | B079a | GAPCLOSE | done 13:21 TLDR-1042 |
-| 6291 | B079a | GAPCLOSE | pending 10:49 REVIEW-TLDR-1042 |
+| 6291 | B079a | GAPCLOSE | done 23:06 REVIEW-TLDR-1042 |
 | 6292 | B078 | GAPCLOSE | done 13:21 TLDR-1057 |
-| 6293 | B078 | GAPCLOSE | pending 11:02 REVIEW-TLDR-1057 |
+| 6293 | B078 | GAPCLOSE | done 23:08 REVIEW-TLDR-1057 |
 | 6294 | B092 | MANIFESTO | done 13:21 MANIFESTO-1100 |
 | 6295 | B092a | GAPCLOSE | done 13:21 TLDR-1112 |
-| 6296 | B092a | GAPCLOSE | pending 11:20 REVIEW-TLDR-1112 |
+| 6296 | B092a | GAPCLOSE | done 23:09 REVIEW-TLDR-1112 |
 | 6297 | B079a | GAPCLOSE | done 13:24 TLDR-1127 |
 | 6298 | B079a | REVIEW | done-skip 21:28 REVIEW-TLDR-1127 |
 | 6299 | B080 | GAPCLOSE | done 13:24 TLDR-1142 |
@@ -4951,7 +4951,7 @@
 | 6872 | B082d+B083 | GAPCLOSE | needs-target 21:28 GAPCLOSE-1143-B |
 | 6873 | ALL | REVIEW | done 11:58 REVIEW-1143 |
 | 6874 |  | LEARN | done 11:58 LEARN-1158 uptake row, lessons L-244..L-246 applied stamp L-246, STD.md one-stamp gate, HQ learning-20261212-1158. STD rows 6866/6867 done reviewed effective=yes; ATOM 6868/6869 pending. |
-| 6875 | B084 | GAPCLOSE | pending 0 EST GAPCLOSE-B084-FANOUT-1143 |
+| 6875 | B084 | GAPCLOSE | done-partial 22:43 GAPCLOSE-B084-FANOUT-1143 |
 | 6876 | B056 | GAPCLOSE | done 11:58 GAPCLOSE-B056-1155 |
 | 6877 | B058 | GAPCLOSE | done 11:58 GAPCLOSE-B058-1155 |
 | 6878 | B059 | GAPCLOSE | done 11:58 GAPCLOSE-B059-1155 |
@@ -5026,7 +5026,7 @@
 | 6949 | ALL | REVIEW | needs-target 21:28 REVIEW-1243 |
 | 6950 |  | STD | done 12:52 LEARN-1252 |
 | 6951 | B086e | GAPCLOSE | done 13:52 TLDR-1253 |
-| 6952 | B086e | REVIEW | pending 12:53 REVIEW-TLDR-1253 |
+| 6952 | B086e | REVIEW | done 22:49 REVIEW-TLDR-1253 |
 | 6953 | B071 | GAPCLOSE | done 13:52 GAPCLOSE-B071-1300 |
 | 6954 | B073 | GAPCLOSE | done 14:03 GAPCLOSE-B073-1300 |
 | 6955 | B074 | GAPCLOSE | done 13:52 GAPCLOSE-B074-1300 |
@@ -5035,7 +5035,7 @@
 | 6958 | B095 | MANIFESTO | done 14:03 MANIFESTO-1300 |
 | 6959 | B078 | CONVERGE | done 14:10 CONVERGE-1305 |
 | 6960 | B082b/B082c/B094 | GAPCLOSE | done 14:10 TLDR-1300 |
-| 6961 | B082b/B082c/B094 | REVIEW | pending 13:12 REVIEW-TLDR-1300 |
+| 6961 | B082b/B082c/B094 | REVIEW | done 23:11 REVIEW-TLDR-1300 |
 | 6962 |  | STAGE | done 14:16 STAGE-SYNC-1310 |
 | 6963 | B085 | STD | done 13:16 STD-CANON-B085 |
 | 6964 | B085 | ATOM | pending 13:15 ATOM-B085-LABEL-PERSIST |
@@ -5174,7 +5174,7 @@
 | 7108 | B053 | GAPCLOSE | done 15:20 GAPCLOSE-B053-1510 |
 | 7109 | B054 | GAPCLOSE | reviewed-ineffective 16:16 GAPCLOSE-B054-1510 |
 | 7110 | B055 | GAPCLOSE | done 15:25 GAPCLOSE-B055-1510 |
-| 7114 | B084+B105 | REVIEW | pending 14:56 REVIEW-TLDR-1458 |
+| 7114 | B084+B105 | REVIEW | done 23:13 REVIEW-TLDR-1458 |
 | 7115 | ALL | DASH | done 15:42 DASH-UNITS-7115 |
 | 7125 | ALL | CTXFIX | done 15:03 CTX-IMPROVE-1502 |
 | 7135 | B082a | MANIFESTO | done 15:47 MANIFESTO-1500 |
@@ -5182,18 +5182,18 @@
 | 7146 | B065 | GAPCLOSE | done 15:25 GAPCLOSE-B065-1515 |
 | 7147 | B075 | GAPCLOSE | done 15:25 GAPCLOSE-B075-1515 |
 | 7155 | B082a+B107+B099 | TLDR | done 15:18 TLDR-1512 |
-| 7165 | B082a+B107+B099 | REVIEW | pending 15:11 REVIEW-TLDR-1512 |
+| 7165 | B082a+B107+B099 | REVIEW | done 22:49 REVIEW-TLDR-1512 |
 | 7166 |  | TOOL | done 15:47 NOEMA-RESERVED-SLOT |
 | 7167 | B001-B008 | UPDF-APPLY | done 15:47 UPDF-APPLY-PREP-U01 |
 | 7168 | B001-B003 | UPDF-APPLY | done 05:00 UPDF-APPLY-U01-1 |
-| 7169 | B001-B003 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7169 | B001-B003 | UPDF-VERIFY | done-partial 23:03 UPDF-VERIFY-U01-1 |
 | 7170 | B004-B005 | UPDF-APPLY | done 22:17 UPDF-APPLY-U01-2 |
 | 7171 | B004-B005 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7172 | B006 | UPDF-APPLY | claimed 22:22 dispatcher cron sz-dispatch-5min |
+| 7172 | B006 | UPDF-APPLY | done 22:40 UPDF-APPLY-U01-3 |
 | 7173 | B006 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7174 | B007 | UPDF-APPLY | done 20:52 UPDF-APPLY-U01-4 |
 | 7175 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7176 | B008 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7176 | B008 | UPDF-APPLY | claimed 23:03 UPDF-APPLY-U01-5 |
 | 7177 | B008 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7178 | B007-B009 | UPDF-APPLY | done 22:37 UPDF-APPLY-U01-6 |
 | 7179 | B007-B009 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
@@ -5331,7 +5331,7 @@
 | 8004 | B064 | GAPCLOSE | done 17:21 GAPCLOSE-B064-1705 |
 | 8008 | B002-B055 | CONVERGE | done 17:21 CONVERGE-1705 |
 | 8018 | B026-B035 | GAPCLOSE | done 17:16 TLDR-1710 |
-| 8028 | B026-B035 | REVIEW | pending 17:08 REVIEW-TLDR-1710 |
+| 8028 | B026-B035 | REVIEW | done 22:49 REVIEW-TLDR-1710 |
 | 8029 | B089 | GAPCLOSE | done 17:47 GAPCLOSE-B089-1710 |
 | 8030 | B092 | GAPCLOSE | done 17:50 GAPCLOSE-B092-1710 |
 | 8031 | B093 | GAPCLOSE | done 17:50 GAPCLOSE-B093-1710 |
@@ -5411,7 +5411,7 @@
 | 8383 | B028 | STD | done 18:21 LEARN-UNBLOCK-6029 |
 | 8384 | none | FIX | pending 18:22 DASH-COLLECT-TIMEOUT-1822 |
 | 8394 | B019 | GAPCLOSE | done 18:47 TLDR-1812 |
-| 8404 | B019 | REVIEW | pending 18:26 REVIEW-TLDR-1812 |
+| 8404 | B019 | REVIEW | done 22:49 REVIEW-TLDR-1812 |
 | 8405 | B092 | GAPCLOSE | done 18:47 GAPCLOSE-B092-1830 |
 | 8406 | B095 | GAPCLOSE | done 18:47 GAPCLOSE-B095-1830 |
 | 8407 | B093 | GAPCLOSE | done 18:47 GAPCLOSE-B093-1840 |
@@ -5557,7 +5557,7 @@
 | 9430 | B090 | AUDIT | done 20:51 ABSENT-B090-B091-2040 |
 | 9431 | B035 | DOC | done 21:18 UNIT3-DESC-STATUS-2040 |
 | 9441 | B086 |  | done 20:54 FIX-9414-HEADER |
-| 9442 | ALL | REVIEW | done-partial 20:54 REVIEW-2043 |
+| 9442 | ALL | REVIEW | done 22:46 REVIEW-2043 |
 | 9443 | - | LESSONS | done 22:05 LESSONS-367-371-2050 |
 | 9444 | B099 | AUDIT | done 21:18 AUDIT-B099-2050 |
 | 9445 | B102 | AUDIT | done 21:18 AUDIT-B102-2050 |
@@ -5565,7 +5565,7 @@
 | 9447 | B101-B103 | ABSENT | done 22:22 ABSENT-B101-B103-2050 |
 | 9448 | B040 |  | done 21:22 UNIT4-PANEL-2050 |
 | 9449 | - | CLAIM-GATE | done 22:22 CLAIM-GATE-LANDED-2050 |
-| 9459 | B025-B028 | GAPCLOSE | done-partial 20:46 GAPCLOSE-2043 |
+| 9459 | B025-B028 | GAPCLOSE | done 20:46 GAPCLOSE-2043 |
 | 9476 | B021-B036 | UPDF-CTX | done 21:22 UPDF-CTX-2043 |
 | 9485 | none | FIX | done 21:18 TEAMWORK-LANDED-XCHK-2046 |
 | 9491 | B031 | STD | done 20:49 LEARN-UNBLOCK-6136 — 6136 unblocked blocked->pending with ## LEARNING VERDICT builder spec; report plans/context/reports/9491.md written before flipping; json_writes 0; ## REVIEW left to a different reviewer |
@@ -5617,12 +5617,33 @@
 | 9876 | none | FIX | done 22:22 TEAMWORK-DUPREVIEW-SCAN-2213 |
 | 9878 | ALL | CTXREV | done 22:15 CTXREV-2213 |
 | 9895 | B036-B048 | UPDF-CTX | done 22:37 UPDF-CTX-2213 |
-| 9912 | B049-B056 | GAPCLOSE | done-partial 22:25 GAPCLOSE-2213 |
-| 9929 | ALL | REVIEW | done-partial 22:22 REVIEW-2213 |
+| 9912 | B049-B056 | GAPCLOSE | done 22:25 GAPCLOSE-2213 |
+| 9929 | ALL | REVIEW | done 22:22 REVIEW-2213 |
 | 9935 | B049-B054 | TLDR | done 22:15 TLDR-2215 |
 | 9936 | B072 | EXEC-ATOM | pending 22:25 ATOM-B072-1 (row 3658): EXEC-ATOM for the B072 4-pulse plan. |
 | 9946 | B049 | TX | pending 22:26 TX-U05-LOCK |
 | 9956 | B049-B056 | TLDR | done 22:27 TLDR-2227 |
 | 9966 | B049-B056 | REVIEW | pending 22:27 REVIEW-TLDR-2227 |
-| 9967 | none | FIX | pending 22:37 DASH-XCHK-STALE-2230 |
+| 9967 | none | FIX | done 22:46 DASH-XCHK-STALE-2230 |
 | 9977 | B049 | CONVERGE | done 22:37 CONVERGE-2235-1212 |
+| 9987 | B049-B068 | TLDR | done 0 EST TLDR-2234 |
+| 9997 | B049-B068 | REVIEW | done 22:52 REVIEW-TLDR-2234 |
+| 9998 | B073 | EXEC-ATOM | pending 22:43 ATOM-B073-1 (row 3660): EXEC-ATOM for the B073 4-pulse plan. |
+| 9999 | B074 | EXEC-ATOM | pending 22:49 ATOM-B074-1 (row 3662): EXEC-ATOM for the B074 2-pulse plan. |
+| 10000 | B081 | EXEC-ATOM | pending 22:53 ATOM-B081-1 (row 3668): EXEC-ATOM for the B081 tag-sync + 4-pulse plan. |
+| 10001 | B084 | EXEC-ATOM | pending 22:55 ATOM-B084-1 (row 3672): EXEC-ATOM for the B084 language name-label plan. |
+| 10002 | B085 | EXEC-ATOM | pending 22:58 ATOM-B085-1 (row 3673): EXEC-ATOM for the B085 callout-pulse plan. |
+| 10003 | B086 | EXEC-ATOM | pending 23:00 ATOM-B086-1 (row 3675): EXEC-ATOM for the B086 on-screen-text plan. |
+| 10004 | B106 | EXEC-ATOM | pending 23:04 ATOM-B106-1 (row 3681): EXEC-ATOM for the B106 pulse plan. |
+| 10008 | B049-B056 | STD | done 22:49 LEARN-UNIT05-STANDARDS-LOCKED |
+| 10018 | B001-B008 | STD | done 22:49 LEARN-UNIT01-STANDARDS |
+| 10028 | ALL | CTXREV | done 22:44 CTXREV-2243 |
+| 10045 | B049-B056 | UPDF-CTX | done 22:50 UPDF-CTX-U05-DESC-2243 |
+| 10062 | B051-B056 | GAPCLOSE | done-partial 22:47 GAPCLOSE-U05-2243 |
+| 10079 | ALL | REVIEW | done-partial 22:49 REVIEW-CTX-2243 |
+| 10080 | B036-B056 | FIX | done-partial 22:56 REV-FIX-2243 |
+| 10081 | B043-B048 | FIX | pending 22:56 U04-PANELS-PROPOSED-2256 split from REV-FIX-2243 row 10080 part 1 |
+| 10082 | B063-B067 | GAPCLOSE | done-partial 23:00 GAPCLOSE-DUP-B063-B067-2257 |
+| 10092 | B019 | TX | pending 23:03 TX-B019-PROPERTY |
+| 10093 |  | FIX | pending 23:05 DASH-PLANREADY-CHURN-2300 |
+| 10103 | B059-B071 | CONVERGE | done 23:09 CONVERGE-2305-1212 |

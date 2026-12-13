@@ -117,6 +117,20 @@ def merge3(local, base, remote):
     return p.stdout, p.returncode   # rc 0 clean, >0 = number of conflicts, <0 error
 
 
+def _retired(rel):
+    """BEAT-IDS-2308 (Hadi 23:08): context/B094j.md|json etc. were renamed to point ids (B094.10.md); the
+    old remote copy must not be pulled back as a local file (would double-count the beat)."""
+    import re as _re, sys as _sys
+    m = _re.match(r'^context/(B\d{3}[a-z])\.(md|json)$', rel)
+    if not m: return False
+    _sys.path.insert(0, HERE)
+    try:
+        import beatids
+        return beatids.is_old_alias(m.group(1))
+    except ImportError:
+        return False
+
+
 def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
     """Returns dict(pulled, merged, local_wins, conflicts, skip=set(rels), push=set(rels), base=dict)."""
     import sys; sys.path.insert(0, HERE); import jobguard
@@ -129,6 +143,7 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
         p = L + rel
         b = base.get(rp)
         if not os.path.isfile(p):
+            if _retired(rel): res['kept'] += 0; continue        # BEAT-IDS-2308: renamed letter-alias beat file, never resurrect
             d = get_blob(rs)
             if d is None: continue
             os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(d)

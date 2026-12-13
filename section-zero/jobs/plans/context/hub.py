@@ -12,6 +12,8 @@ Local data is always live (beat files, job files, completeness.score_beat, DECIS
 GitHub data (branches, last commits, merge check) comes from the cache and shows its age.
 """
 import os, re, sys, json, glob, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beatids  # BEAT-IDS-2308: B###.N point ids, letters = versions, old aliases via BEAT_IDS.md
 from zoneinfo import ZoneInfo
 
 P = os.path.expanduser('~/workspace/section-zero/polish/plans/')
@@ -184,8 +186,8 @@ def build():
     from completeness import score_beat
     dec = json.load(open(CTX + 'DECISIONS.json'))
     arcs = dec['arc_steps']
-    beat_arc = {b['beat']: (b.get('arc') or [None])[0] for b in dec['per_beat']}
-    beatfiles = sorted(glob.glob(CTX + 'B[0-9][0-9][0-9]*.md'))
+    beat_arc = {beatids.canon(b['beat']): (b.get('arc') or [None])[0] for b in dec['per_beat']}
+    beatfiles = sorted((f for f in glob.glob(CTX + 'B[0-9][0-9][0-9]*.md') if not beatids.is_old_alias(os.path.basename(f)[:-3])), key=beatids.sort_key)
     main_files = [f for f in beatfiles if '-ALT-' not in f]
     alt_files = [f for f in beatfiles if '-ALT-' in f]
     scores = {}
@@ -201,7 +203,7 @@ def build():
     st = Counter(j.get('status', '?') for j in J)
     by_beat = {}
     for j in J:
-        for b in re.findall(r'B\d{3}[a-z]?', j.get('beat', '')):
+        for b in [beatids.canon(x) for x in beatids.ID_RX.findall(j.get('beat', ''))]:
             if j.get('status') in ('done', 'done-unreviewed', 'running', 'claimed') and j.get('updated', '') > by_beat.get(b, ('', ''))[0]:
                 by_beat[b] = (j.get('updated', ''), j['id'], j.get('status'))
     plan_ready = sum(1 for s in scores.values() if s['plan_ready'])
