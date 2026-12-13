@@ -9,6 +9,6 @@ report: section-zero/jobs/plans/hq/lane_templates/README.md s118
 updated: "2026-12-13 17:08 EST"
 ---
 # GAPCLOSE-LEARN1707-1213 — Learning GH-budget audit + r-346 envelope
-Answering Ravi r-346(3d), learn1707-1213. Audit n-916..n-929: ZERO LANDED 3/14, wrong-prefix 2, STALE_DATA 6/14, gaps_closed=0 13/14.
+Answering Ravi r-346(3d), learn1707-1213. Audit n-916..n-929: ZERO LANDED 3/14, wrong-prefix 2, STALE_DATA 6/14, gaps_closed=0 14/14.
 GH-BUDGET-FIRST gate template s118, CORE r59, LESSONS Applied-by, manifesto section. Envelope asserted.
 claimed=1 done=1 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no. Different-worker review owed, never self-review.
