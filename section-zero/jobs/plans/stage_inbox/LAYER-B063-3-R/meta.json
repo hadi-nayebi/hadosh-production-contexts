@@ -1,0 +1,9 @@
+{
+ "job": "LAYER-B063-3-R",
+ "row": 12088,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b061-065.json",
+ "base_blob": "aa26c6164ababf7d5c3e5393619338dfc09f6fe5",
+ "base_commit": "6fb8535caf1b52fde4b91d8a83e0a570463e50f4",
+ "msg": "execute/done-unreviewed redo of 3255: B063 real camera keys x/y/scale tracks b063-fan+b063-void scale 1->0.7986 pan -160.3/+66.5 derived from halo pose geometry, annotation-only replaced (row 12088, r-256, L-475)"
+}

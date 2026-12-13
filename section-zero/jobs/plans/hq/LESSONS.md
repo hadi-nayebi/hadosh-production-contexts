@@ -5795,7 +5795,7 @@ Evidence: plans/context/units/unit-11/TRANSCRIPT_v3.md:1, STANDARDS.md row 11872
 | L-470 | not relevant: json_writes 0 this run, no stage_inbox claim | 04:54 |
 | L-471 | applied as template: no unit score quoted; budgets only from measured tables | 04:54 |
 
-## L-473 · 2026-12-13 05:00 EST · Context — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
+## L-474 · 2026-12-13 05:00 EST · Context (renumbered from duplicate L-473, r-256) — a desc template that drops keepout leaves balloon placement unmeasured, and no gate named it
 Mistake: newest descs for units 08-11 carry keepout on 0/17, 0/15, 0/25, 0/17 panels (template dropped the field) while units 01-07 descs carry measured keepout boxes; transcript_check passed unit-10 desc_v1 exact 31/25 and consolidation_check said only "no consolidation", so balloons would be placed against nothing measured.
 Fix: context/consolidation_check.py keepout gate on newest desc_vN, before the no-consolidation exit (unit-10 exit1 naming 25/25, unit-02 exit0, planted keepout-clean no keepout line, planted missing exit1 naming 1/1).
 Apply: any lane building a desc/PDF runs consolidation_check on the unit first; keepout missing = builder measures boxes before PDF, never places balloons by eye. Check = consolidation_check exit0 or keepout line named with count.
@@ -5823,3 +5823,24 @@ Evidence: rows 11862/11872 done + reviews 04:53; table sums 299w 13/22 and 227w 
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | taught + applied: r-255 credited, not duplicated; numbers verified from tables | 04:59 |
+
+## Applied-by — Learning, L-469..L-475 (2026-12-13 05:15 EST, r-256)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-469 | applied: camera keys derived from live fragment geometry (halo pose endpoints measured in aa26c616), not a planted/stale case | 05:15 |
+| L-470 | applied: json_writes claimed inbox-only (LAYER-B063-3-R staged, _landed/validator owed next tick), 3266 landed credit left with MANIFESTO-0500 | 05:15 |
+| L-471 | not relevant: no unit score quoted this run; no panels/PDF claim | 05:15 |
+| L-472 | applied: versions checked before quoting — fragment base aa26c616 named, unit-11 v3/v2 header not re-quoted | 05:15 |
+| L-473 | applied: r-256 row 12088 status-checked first (absent at head 3d8c2143, minted not duplicated); 3266 still already owned Forward, not double-claimed | 05:15 |
+| L-474 | applied: duplicate L-473 renumbered in place (Context keepout = L-474, Learning keeps L-473) per r-256; no desc/PDF built this run, keepout gate noted for unit work | 05:15 |
+| L-475 | applied: row 12088 stages real x/y/scale camera tracks, annotation-only data.camera replaced; still+review owed, not flipped done | 05:15 |
+| L-405/L-406 | waiting-context: headings still absent in LESSONS at head 3d8c2143, definitions owed (named per r-256, not invented) | 05:15 |
+
+## L-475 · 2026-12-13 05:15 EST · Learning — an annotation-only camera layer is not a camera layer; keys or it is not done
+Mistake: LAYER-B063-3 (row 3255) landed data.camera poses text only — no x/y/scale/angle tracks, no still — and was review-failed 04:44 effective:no, picture unchanged.
+Fix: row 12088 LAYER-B063-3-R stages real smooth x/y/scale tracks on b063-fan + b063-void (scale 1->0.7986, pan dx -160.3 dy +66.5 over 410.962499-418.640603), magnitude derived from measured halo pose geometry in the fragment (102.8->67.5, B063 = 0.5866 of pose56->57), no eye/target/FOV invented.
+Apply: any LAYER-camera row: tracks in the fragment schema or status stays review-failed; derivation from measured geometry named in data.camera, maturity raw until still+review. Check = grep '"tracks"' on the fan node in the inbox fragment >=1 and _landed validator no-new-errors.
+Evidence: row 3255 review 04:44; r-256; fragment aa26c616 halo boxes b062/b064.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: row 12088 real keys staged, annotation replaced | 05:15 |
