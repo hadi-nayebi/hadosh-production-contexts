@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "ATOM-B106-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B106-1.md",
+   "jobs/ctx/10004.md",
+   "jobs/ctx/3681.md",
+   "plan/atoms/ATOM-B106-1.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B106-1.md": [
+    0,
+    1536
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan ATOM-B106-1 (9 lines, B106.md:36) + EXEC row 10004 pending depends_on picture nodes + report; done-unreviewed",
+  "enqueued_at": 1797134714.532464
+ },
+ {
+  "job_id": "GAPCLOSE-DUP-B063-B067-2257",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B067.md",
+   "context/reports/GAPCLOSE-DUP-B063-B067-2257.md",
+   "jobs/ctx/10082.md"
+  ],
+  "lines_added": 160,
+  "lines_removed": 77,
+  "beat_bytes": {
+   "B063.md": [
+    100262,
+    101556
+   ],
+   "B067.md": [
+    135212,
+    136461
+   ],
+   "GAPCLOSE-DUP-B063-B067-2257.md": [
+    0,
+    3943
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stamp unstamped duplicate copies B063:312/B067:457 with identical twin stamps + B063:585 audit OPEN record + expand alias cites for citegate; dup=[] gaps_open=0 plan_ready=True both",
+  "enqueued_at": 1797134717.8901093
+ },
+ {
+  "job_id": "ATOM-B074-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3662.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797134788.6019151
+ },
+ {
+  "job_id": "ATOM-B081-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3668.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797134791.8982093
+ },
+ {
+  "job_id": "DASH-PLANREADY-CHURN-2300",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/10093.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row for flag 2215-2/2248-1 plan_ready churn",
+  "enqueued_at": 1797134795.0539098
+ },
+ {
+  "job_id": "REVIEW-TLDR-1042",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1042.md",
+   "jobs/ctx/6291.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-TLDR-1042.md": [
+    0,
+    840
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "dup-review gate: row 6290 already effective=yes by REVIEW-1313 ok4 wrong1; close 6291 done, no re-review",
+  "enqueued_at": 1797134806.2123103
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U01-1.md",
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7169.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U01-1.md": [
+    0,
+    1513
+   ],
+   "VERIFY.md": [
+    0,
+    1701
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "VERIFY U01-1 PASS: panel diff 0.90-0.91%, offsets 0.000 x16, VERIFY.md row",
+  "enqueued_at": 1797134807.3250084
+ },
+ {
+  "job_id": "SYNC-MERGE-2307",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5896.md",
+   "jobs/ctx/6293.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2307",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/build_pdf_u04.py",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

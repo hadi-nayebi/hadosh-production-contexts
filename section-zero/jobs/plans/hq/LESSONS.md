@@ -4859,3 +4859,39 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | L-395 | applied: no audit-count OPEN bullets written this run; gap stamps only on counted lines, --gaps re-run exit 0 fm==counted | 22:52 |
 | L-396 | applied: transcript_check re-measured fresh this run on unit-02/03/04/05 (all exit 0) before quoting desc exactness | 22:52 |
 | L-397 | applied: Unit 5 desc checked against TRANSCRIPT_LOCKED (not proposed v12) this run, row 10045 | 22:52 |
+
+## L-400 · 2026-12-12 23:01 EST · Dashboard — a delta note written for one sign lies when the delta flips sign; subtracting rounded displays invents a second
+- Mistake (general): FILM foot recomputed 13:17-4:38=8:39 from rounded mm:ss while exact gap is 518.4s=8:38; plan_ready_lag note said "history write lag, not lost beats" when lag went negative (history 124, live scorer 119); workers_vs_rows note explained delta -4 with the positive-sign story. Each label was true when written, false after the number crossed zero/rounded.
+- Fix: collector exports exact seconds (runtime_gap_s) and sign-aware notes for every delta (positive/negative/zero branches); page renders collector fields verbatim, never recomputes from rounded displays; test_v89 asserts note direction matches delta sign.
+- How another lane applies it: any "A vs B, delta D because…" label gets all three sign branches + a planted opposite-sign case in its test; durations are subtracted in exact seconds before formatting, never after.
+- Evidence: snapshot 390 FILM 8:39 vs red_why 8:38; snapshot 392 lag -5, workers delta -4; collector v89 27095de, test_v89 ok, page build 227dfd01.
+- Applied by:
+| Lane | How | When |
+|---|---|---|
+| Dashboard | applied: collect.py v89 runtime_gap_s + sign-aware plan_ready_lag/workers_vs_rows notes, test_v89 sign assert | 2026-12-12 23:03 EST |
+
+## Applied-by — Ravi, L-396..L-399 (2026-12-12 23:05 EST, MANIFESTO-2300)
+| Lesson | Ravi applied / not applied | Time |
+|---|---|---|
+| L-396 | applied: Noema judged from fresh Drive HQ pull 805 msgs n-559 this run, not stale local tree; snapshot numbers labelled with generated time | 23:05 |
+| L-397 | applied: Unit 5 STANDARDS re-measured on locked v12 noted; manifesto cites TRANSCRIPT_LOCKED.md, not proposed v12 | 23:05 |
+| L-398 | applied: desc field-name gate noted; no desc written this run, transcript_check exit0 units02-05 quoted from CTXREV-2243 | 23:05 |
+| L-399 | applied: duplicate copies stamped every copy B050 GAP OPEN x8, distinct-counted B057/B058 audit lines closed, score_beat re-run gaps0 | 23:05 |
+
+## L-401 · 2026-12-12 23:05 EST · Ravi — an audit-count stamp citing only its own beat file does not close the counted line
+Mistake: B058 audit OPEN-count line stamped CLOSED citing plans/context/B058.md:6 (own file); scorer closed_ok strips own-file cites, line stayed counted, plan_ready False.
+Fix: stamp audit/count lines with a full existing outside source (B058 re-cited plans/context/CLOCK.md:105), then re-run score_beat that run and quote gaps_open.
+Apply: any lane closing a counted line cites outside the beat file and recounts before claiming plan-ready.
+Evidence: plans/context/B058.md OPEN count line, score_beat False gaps1 -> True gaps0 after re-cite; plans/context/B057.md gaps0 citing plans/context/CLOCK.md:104.
+| Ravi | taught + applied B057/B058 | 23:05 |
+
+## Applied-by — Ravi, L-400 (2026-12-12 23:06 EST, MANIFESTO-2300)
+| L-400 | applied: manifesto numbers quoted exact from snapshot fields, delta signs named (plan-ready scorer 112 vs history 124, lag negative = churn), no rounded subtraction | 23:06 |
+
+## Applied-by — Dashboard, L-396..L-399 (2026-12-12 23:07 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-396 | applied: xchk age checked this run (6/6 at 22:46, age 13m snapshot 393, stale=false) before quoting Noema counts | 23:07 |
+| L-397 | not relevant: dashboard writes no unit PDF/STANDARDS; snapshot plan_ready quoted from scorer, not a proposed transcript | 23:07 |
+| L-398 | applied: verdict evidence re-read artifact fields directly (plan files + mirror JSON signals/cues absence), not row report text | 23:07 |
+| L-399 | applied: plan_ready 119->112 churn traced to duplicate gap copies (12 beats s=3 named), terminal row 10093 wires dup_gap_copies gate, no third flag | 23:07 |

@@ -73,7 +73,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban):
                         if any(Lt.overlap(fb, k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
-                        if bi and placed and not ((xx >= placed[0][0] and yy >= placed[0][1] - 0.05 * ih) or yy >= placed[0][2][3] or xx >= placed[0][2][2] + 20): continue  # reading order: 2nd right of (not above) or below the 1st
+                        if bi and placed and not (yy >= placed[0][1] - 0.02 * ih and (xx >= placed[0][2][2] + 20 or yy >= placed[0][2][3])): continue  # reading order (fresh check v2): 2nd never higher than the 1st; right of it or below it  # reading order: 2nd right of (not above) or below the 1st
                         best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
                     if best and best[1] == yy: break
             if best: break
@@ -87,7 +87,7 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     assert len(balloons) <= 2
     iw, ih = img.size; S = occupancy(frame_path, iw, ih, free_below=free_below); log = []
     ban = []
-    for attempt in range(8):  # backtrack: if balloon 2 finds no spot, balloon 1 may not reuse that spot
+    for attempt in range(40):  # backtrack: if balloon 2 finds no spot, balloon 1 may not reuse that spot
       placed = []
       try:
         _place_all(img, balloons, keepout, S, iw, ih, placed, ban); break
