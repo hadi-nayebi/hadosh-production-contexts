@@ -18,3 +18,16 @@ Who: fresh independent checker (did not make these panels) · 2026-12-13 12:25 E
 
 ## Fixes needed
 None. No panel is OFF. Optional polish: make the P11 page position monotonic with P10 (at or near the window); add a faint glow to the tray on P1/P13 per moves; start P6's rose thread a few px further from the river thread so it separates at a glance.
+
+## Batch B (2026-12-13 14:22 EST, second fresh checker, did not make the panels)
+Scope: unit-14/panels_v2/p03.jpg and p05.jpg (2048x1152) against desc_v1.json panels 3 and 5, PROMPTS.md "## v2" section, fresh_check_v1.md. Both panels were viewed at full size. Upscaled crops: P3 balloon junction and arrows+origin, P5 two shaft regions (grain check). Background noise sample on P5: mean adjacent-pixel difference 1.15 levels (clean). Both balloon sets match desc_v1.json word for word, nothing is cut off, ≤2 balloons. No "13" appears anywhere.
+
+**Result: 2 CONFIRMED · 0 OFF**
+
+| Panel | Beat | Verdict | Notes |
+|---|---|---|---|
+| P3 | B106.2 | CONFIRMED | **v2 fix done:** exactly ONE origin (a white sphere at ~765,938) sits inside the tray's lower-left corner, ~50–60 px in from the left and bottom inner rims. Two arrows, teal and amber, leave that origin and point up-right almost the same way, close but not identical. The tray matches the approved design: rectangular, grey-cream flat floor, slim slate-green rim, no handles or metal. The arrows are lit tubes, with a highlight band along the upper side and a darker underside, and the cone heads are shaded with a visible rim. The balloons sit over the back wall and shelf, clear of the tray, book and monitor. Minor: the two balloons meet end to end at x≈510, outline to outline at one diamond point, with no fill overlap. |
+| P5 | B106.3 | CONFIRMED | **v2 fix done:** no render grain. The dark background is clean (adjacent-pixel difference 1.15), and the shafts are smooth in the upscaled crops. Hundreds of coloured lit tubes with cone heads burst in depth, so "rushes past" reads. The balloon is exact. Minor: the denoiser leaves faint dark smudges along a few shafts (e.g. the blue and amber shafts near x400–650, y720–900). The balloon necessarily sits over the arrow field, and some shafts pass behind it, but no balloon edge lands on a visible head. |
+
+## Fixes needed (Batch B)
+None. No panel is OFF. Optional: leave a small gap between the P3 balloons; raise the P5 samples to remove the denoiser smudges.

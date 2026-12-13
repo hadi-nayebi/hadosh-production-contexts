@@ -231,8 +231,15 @@ def prechecked_gate(text, job_id, status):
     flipping own row to done-unreviewed may not carry maturity: checked on its
     own pass lines - checked is the reviewer's flip, in the done commit."""
     if status != 'done-unreviewed': return 0
-    return sum(1 for ln in text.splitlines()
-               if 'maturity: checked' in ln and re.search(r'pass:\s*' + re.escape(job_id) + r'\b', ln))
+    # REV-1413 RETURN: pass tag MANIFESTO-1400 (job MANIFESTO-1400-1213)
+    # bypassed exact-id match, B099 caption_hold pre-checked landed.
+    # Count pass token == job_id OR a hyphen-prefix of it.
+    n=0
+    for ln in text.splitlines():
+        if 'maturity: checked' not in ln: continue
+        m=re.search(r'pass:\s*([A-Za-z0-9_.-]+)',ln)
+        if m and (m.group(1)==job_id or job_id.startswith(m.group(1)+'-')): n+=1
+    return n
 
 def empty_verdict_block(text):
     """REV-0613 RETURN: producer-written review block with empty effective/reviewer

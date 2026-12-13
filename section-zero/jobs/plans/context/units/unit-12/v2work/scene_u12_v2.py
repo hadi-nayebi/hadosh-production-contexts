@@ -153,17 +153,17 @@ def build(shot):
                             a, b = bases[j][1], bases[i][1]; mid = (a + b) / 2 + V2(rng.uniform(-0.01, 0.01), -0.03 - 0.012 * abs(j - i) - rng.uniform(0, 0.03), 0, dep)
                             tube(bez(a, mid, b), rng.uniform(0.003, 0.016) * k, emis(hexrgb(GOLD), rng.uniform(0.6, 2.6), rng.uniform(0.25, 0.6)))
         elif th_ == 'unsure':
-            for j in real:
-                for i in real:
-                    if i < j:
-                        a, b = bases[j][1], bases[i][1]
-                        dist = abs(j - i)
-                        # v2: gold alternative = low arc below the row, blue alternative = high arc above the row; arc depth spread by distance
-                        for sgn, rad, st, al, col in ((-1, 0.014, 2.6, 0.9, GOLD), (1, 0.006, 1.4, 0.6, '#9dc0ff')):
-                            mid = (a + b) / 2 + V2(0, sgn * (0.04 + 0.03 * dist), 0, dep)
-                            if sgn > 0: mid = mid + V2(0, 0.10, 0, dep)   # clear of the word arrows/labels
-                            pts = bez(a, mid, b, 50)
-                            for q in range(0, 50, 5): tube(pts[q:q + 3], rad * k, emis(hexrgb(col), st, al))   # 2 on / 3 off dashes
+            # v2b (fresh check Batch B OFF): only bank's threads back to each earlier word, so every pair is traceable:
+            # gold (#ffb627) low arc below the row + blue high arc above the row, each pair at its own arc depth, short spaced dashes
+            jb = real[-1]
+            for i in real[:-1]:
+                a, b = bases[jb][1], bases[i][1]; dist = jb - i
+                for sgn, rad, st, al, col in ((-1, 0.012, 2.2, 0.95, REALGOLD), (1, 0.006, 1.6, 0.8, '#9dc0ff')):
+                    if sgn < 0: mid = (a + b) / 2 + V2(0, -(0.03 + 0.045 * dist), 0, dep)
+                    else: mid = (bases[jb][0] + bases[i][0]) / 2 + V2(0, 0.10 + 0.035 * dist, 0, dep)
+                    a2, b2 = (a, b) if sgn < 0 else (bases[jb][0] + V2(0, 0.012, 0, dep), bases[i][0] + V2(0, 0.012, 0, dep))
+                    pts = bez(a2, mid, b2, 60)
+                    for q in range(0, 60, 4): tube(pts[q:q + 3], rad * k, emis(hexrgb(col), st, al))
             for i in real:
                 b0, tip = bases[i]; vec2 = Matrix.Rotation(0.45 if i % 2 else -0.45, 3, f) @ (tip - b0)
                 arrow([b0, b0 + vec2], hexrgb(PAL[i % len(PAL)]), r=0.02 * k, strength=0.9, alpha=0.4)

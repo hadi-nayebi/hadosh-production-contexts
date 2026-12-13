@@ -24,7 +24,7 @@
    "label": "Fresh independent panel check",
    "weight": 10,
    "done": 1.0,
-   "evidence": "fresh_check_v1.md: different fresh workers 07:41 first pass, re-checks 08:08/08:30/09:06/re-check 4 (P13); visual_gate decides from the main table."
+   "evidence": "fresh_check_v2.md: two different fresh checkers (did not make the panels): Batch A 11/11 CONFIRMED, Batch B P3+P5 CONFIRMED -> 13/13 CONFIRMED on the v2 images."
   },
   {
    "label": "Strengths and weaknesses",
@@ -75,6 +75,7 @@
   "TX-U14-LOCK row 12840: Ravi TTS (never the clone), ASR exact, pace 4.8-5.4, retime the clock.",
   "Noema independent description + cross-check.",
   "Build rows for the new visuals, check against real renders.",
-  "Workshop panels are image edits of our Unit 1/2 player frames: the build must remake them with real assets and real 3D tray arrows from one origin."
+  "Workshop panels are image edits of our Unit 1/2 player frames: the build must remake them with real assets and real 3D tray arrows from one origin.",
+  "Optional polish from fresh_check_v2: P1/P13 tray glow, P4 tilt slight, P6 rose thread close to river's, P11 page position vs P10, P7/P8 props carried over from v1."
  ]
 }

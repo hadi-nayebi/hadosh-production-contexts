@@ -215,6 +215,13 @@ elif _ref.exists():
             _beat_defects.append(f"REF: {unit.name} REF.md denominator drift "
                                  f"missing_cells {_mc.group(1)}/{_mc.group(2)} vs unchecked "
                                  f"0/{_unc.group(2)} (filled REF = 6 cols x rows, restate)")
+    # CTXREV-1413: drift gate above only fired with unchecked present, so
+    # 8-col headers without unchecked (unit-02 13/104, unit-03 17/136) were
+    # named only for missing unchecked, hiding the column-count drift.
+    elif _mc and int(_mc.group(2)) % 6:
+        _beat_defects.append(f"REF: {unit.name} REF.md denominator drift "
+                             f"missing_cells {_mc.group(1)}/{_mc.group(2)} not divisible by 6 "
+                             f"(filled REF = 6 cols x rows, restate)")
     # CTXREV-1043: REF citing a superseded storyboard/desc version read clean
     # (unit-07 REF sat on v1 OFF verdicts after v2 landed 20/20; unit-06 same
     # class, filled 10:24). Newest landed version in the unit dir wins.

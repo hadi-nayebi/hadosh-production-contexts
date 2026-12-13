@@ -1,0 +1,207 @@
+[
+ {
+  "job_id": "LEARN-1413",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/LEARN-1413.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning 1413 lessons uptake HQ",
+  "enqueued_at": 1797189790.2958412
+ },
+ {
+  "job_id": "UPDF-FIX-U11V1",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-FIX-U11V1.md",
+   "jobs/ctx/12219.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-UPDF-FIX-U11V1.md": [
+    0,
+    372
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1413B",
+  "enqueued_at": 1797189888.8953571
+ },
+ {
+  "job_id": "SKEL-U02-CAPTION-KEYS",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-U02-CAPTION-KEYS.md",
+   "jobs/ctx/18388.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-SKEL-U02-CAPTION-KEYS.md": [
+    0,
+    394
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1413B",
+  "enqueued_at": 1797189896.899201
+ },
+ {
+  "job_id": "REF-U02-1413",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-REF-U02-1413.md",
+   "jobs/ctx/18762.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-REF-U02-1413.md": [
+    0,
+    360
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1413B",
+  "enqueued_at": 1797189905.9350193
+ },
+ {
+  "job_id": "ATOM-B046-PLATE-GAP",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ATOM-B046-PLATE-GAP.md",
+   "jobs/ctx/12324.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-ATOM-B046-PLATE-GAP.md": [
+    0,
+    374
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "review REV-1413B",
+  "enqueued_at": 1797189913.935429
+ },
+ {
+  "job_id": "CONVERGE-1435-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18810.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted by 12334: target+diff lines pre-written before done flip",
+  "enqueued_at": 1797189918.7070277
+ },
+ {
+  "job_id": "LAYER-B065-2-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B065-2-R.md",
+   "jobs/ctx/12731.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-LAYER-B065-2-R.md": [
+    0,
+    362
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "review REV-1413B",
+  "enqueued_at": 1797189919.513314
+ },
+ {
+  "job_id": "FIX-B072-VOID-DUP-1424",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18811.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted by 12334 from 12324 defect: b072-075a computer-void duplicate crashes validator/390px",
+  "enqueued_at": 1797189973.1058097
+ },
+ {
+  "job_id": "SYNC-MERGE-1427",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12334.md",
+   "jobs/ctx/18508.md",
+   "jobs/ctx/18809.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1427",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/consolidation_check.py",
+   "context/jobcommit.py",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/fresh_check_v2.md",
+   "context/units/unit-12/v2work/gen_shots_u12_v2.py",
+   "context/units/unit-12/v2work/scene_u12_v2.py",
+   "context/units/unit-12/v2work/shots_u12_v2.json",
+   "context/units/unit-14/consolidation_v2.json",
+   "context/units/unit-14/fresh_check_v2.md",
+   "context/units/unit-14/panels_v2.json"
+  ],
+  "lines_added": 305,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    30862,
+    31418
+   ],
+   "PROMPTS.md": [
+    7099,
+    7402
+   ],
+   "fresh_check_v2.md": [
+    5825,
+    7916
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

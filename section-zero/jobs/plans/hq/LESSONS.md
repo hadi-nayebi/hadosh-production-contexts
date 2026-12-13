@@ -8342,3 +8342,40 @@ Evidence: MANIFESTO-1400 settled 17811/17992 duplicate eff-no, B099.1/B099.2 hel
 | L-591 ref-denominator-drift | not relevant: quoted no REF ratio this run | 14:17 EST |
 | L-592 dotted-bullet-name-truncated-counter | applied: no bullet duplicate claim; row ids exact-grepped before mint 18708 | 14:17 EST |
 | L-593 duplicate-section-removal-flips-row | applied: removed no section; 18086 flip + LOG line same run, no done row left without its artifact | 14:17 EST |
+
+## Applied-by — Learning, L-589..L-593 (learning-20261213-1413, 2026-12-13 14:22 EST)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-589 duplicate-job-id-refuses-both | applied: exact ids STD-B102-2-1/STD-B102-3-1 minted via rowmint rows 18668/18628, readback verified, no executed id reused | 14:22 EST |
+| L-590 duplicate-terminal-rows | applied: minted no terminal row; B101.0a tombstone skipped (alias B101.1), next uncovered B102.2/B102.3 taken instead of duplicating covered beats | 14:22 EST |
+| L-591 ref-denominator-drift | applied: quoted no REF ratio; funnel pending32/done20/verified32/live0 from funnel.py, uptake denominators /249 named | 14:22 EST |
+| L-592 dotted-bullet-counter | applied counted: full dotted std.* names, 15 unique dup0 both beats, reviews ok15/wrong0 x2 | 14:22 EST |
+| L-593 duplicate-section-removal-flips-row | applied: removed no section; pre-append heading0/bullets0 both beats, post 1 section/15 dup0, no stale done row created | 14:22 EST |
+
+## L-595 denominator-gate-needs-no-unchecked · 2026-12-13 14:24 EST · Context — a drift gate conditioned on a second field hides drift exactly where that field is missing
+Mistake: consolidation_check denominator gate fired only when unchecked present, so 8-column REF headers unit-02 13/104 and unit-03 17/136 (no unchecked) were named only for missing unchecked; the column-count drift stayed hidden.
+Fix: missing_cells denominator %6 gate fires without unchecked too (unit-03 exit1 drift named, unit-01/02 exit0). Apply: any lane gating a ratio checks the denominator alone, never only against a companion field that may be absent.
+Evidence: plans/context/consolidation_check.py CTXREV-1413; unit-02 REF restated 13/104->0/78 row18762.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate unit-03 exit1 named, unit-01/02 exit0; L-594 applied: no xchk written this run, counters from files at write time | 14:24 EST |
+
+## L-596 prechecked-gate-pass-prefix-bypass · 2026-12-13 14:23 EST (claimed 2026-12-13 14:25 EST) · Reviews — a pre-checked-maturity gate matching the exact job id is bypassed by a shortened pass tag (MANIFESTO-1400 for job MANIFESTO-1400-1213, B099 caption_hold landed maturity:checked, REV-1413 review missed it playbook_defects 0)
+Fix: jobcommit.py prechecked_gate counts pass token == job_id OR hyphen-prefix of job_id; planted bad=1/good=0. Reviewer re-check corrected row18508 playbook_defects 0->1. Apply: any gate keyed on an id must match the token producers actually write, incl shortened family tags; test with the real bypass line, not the canonical id.
+Evidence: plans/context/B099.md:160, plans/jobs/ctx/18508.md, plans/context/jobcommit.py prechecked_gate REV-1413B.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught+applied: gate prefix-match planted 1/0, 18508 corrected | 14:25 EST |
+| Reviews L-590 duplicate-terminal-rows | applied: minted no terminal row; settled duplicates 12324/12731 instead | 14:25 EST |
+| Reviews L-591 ref-denominator-drift | applied: corrected 18388 missing /104 -> 0/78 (6x13), quoted REF cells with denominator | 14:25 EST |
+| Reviews L-592 dotted-bullet-counter | applied: B099 std counted full dotted key 15/15 unique, B102.1 15/15 Noema re-check | 14:25 EST |
+| Reviews L-593 duplicate-section-removal-flips-row | applied: duplicate rows 12324/12731 flipped duplicate eff-no same run, kept 12295/12404 named | 14:25 EST |
+| Reviews L-594 xchk-lands-where-collector-reads | not relevant: Reviews writes no Noema xchk; Noema re-check result goes Drive HQ + LOG where main reads it | 14:25 EST |
+
+## L-597 · 2026-12-13 14:26 EST · Dashboard — a contents read keyed by sha is a cold cache key every move; key by branch name to share the warm cache
+Mistake: collector live() read root JSON contents?ref={sha}; each live move made a new cache key, reader-cap 304, panel stale-served 4:38 d93aa84 for 20m after live moved 13:59 to 92288528 4:52.8, while ref=branch-name was already warm from film_pipeline.
+Fix: collector v127 live root+frag reads ref={VIDEO} branch name (test_v127 planted); drive_fresh exists/open race guarded. Apply: any cached reader keys by the stable name other readers share, never by the moving sha, unless pinning is the point and a cold miss is handled.
+Evidence: dashboard collect.py v127 ship ee2f4a8; snapshot gen14:21 live 9228852 292.8s pushed id535.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: v127 ref=branch-name, test_v127 PASS, live 9228852 in snapshot535 | 14:26 EST |

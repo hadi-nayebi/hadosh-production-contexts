@@ -28,7 +28,7 @@ shots = [
  dict(panel=10, beat='B101', kind='p10_paper', **E),
  dict(panel=11, beat='B101.1', kind='p11_window', river=row(R, u0=0.40, cw=0.0105, gap=0.017), **E),
  dict(panel=12, beat='B101.1', kind='p11_window', reach=True, river=row(R, u0=0.40, cw=0.0105, gap=0.017), **E),
- dict(panel=13, beat='B101.2', kind='one', s1=dict(words=row(R, u0=0.12, cw=0.02, gap=0.035), v=0.62, k=1.25, threads='unsure', dim=0.8, col={'5': '#c9a8ff'}), **E),
+ dict(panel=13, beat='B101.2', kind='one', s1=dict(words=row(R, u0=0.12, cw=0.02, gap=0.035), v=0.62, k=1.25, threads='unsure', dim=0.8, col={'5': '#c9a8ff'}), samples=96, **E),
  dict(panel=14, beat='B102', kind='p14_lang', s1=dict(words=row(R, u0=0.62, cw=0.0105, gap=0.017), v=0.14, k=0.7, dim=0.6), **E),
  dict(panel=15, beat='B102.1', kind='one', s1=dict(words=row(R[:-1] + ['bank,', 'and', 'flooded', 'the', '____'], u0=0.08, cw=0.0150, gap=0.026), v=0.62, k=1.1), **E),
  dict(panel=16, beat='B102.2', kind='p16_streams', **E),
