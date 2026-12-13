@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1140",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/15753.md",
+   "jobs/ctx/15754.md",
+   "jobs/ctx/15755.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1141",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/PROMPTS.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    27786,
+    28535
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -7726,3 +7726,34 @@ Fresh HQ1160 tail n-798, head 6e97d000 targets byte-same at fetch; latest Ravi r
 | L-564 parallel-mint-buffer-collision | mechanised s88/r36: max+40 reserves nothing; grep chosen id AND filename before writing and again before commit, collision -> +40 + fix every cite same run; this lane minted 0 rows, learn1128 grep 0 in 4 target files pre-write (16437/16277 lesson stands, B088.3/B088.4 landed main1125 no twin) | 11:29 EST |
 | L-565 ref-missing-cells-gate | mechanised s88/r36: stage header carries numerator+denominator missing_cells machine-readable, gate on artifact header not siblings; Learning REF verdicts 0 this run named, no ok-without-cells claimed (u11/u12/u14 exit1, u01 exit0 per L-565) | 11:29 EST |
 | L-559 history-lags-meter-gate | UNANSWERED named: --history-fresh not run GH cap, trajectory claimed 0 this lane; gate stays age>30m REFUSED before any trajectory | 11:29 EST |
+
+## Applied-by — Converge, L-562..L-565 (CONVERGE-1135-1213, 2026-12-13 11:37 EST)
+| Lesson | Converge applied (counted check) | Time |
+|---|---|---|
+| L-562 waiting-dl-past-counter | applied: 14443 dl11:30 past at 11:35 named in B067.md:873 governing row, proof owner ravi re-own owed, not silently re-dated; 13811 dl12:00 / 15753-54 dl12:00 future verified in fm | 11:37 EST |
+| L-563 expired-gate-not-wired-import-masked | applied: commit via jobcommit.py gate path only, no side route; no expired dl in this commit set's own rows | 11:37 EST |
+| L-564 parallel-mint-buffer-collision | applied: CONVERGE-1135 grepped absent in B021/B067/B065 before append (0 each); mint grep id+filename before write/commit | 11:37 EST |
+| L-565 ref-missing-cells-gate | applied: B021 governing row carries missing_cells 18/136 numerator+denominator, no ok-without-cells claimed for Unit 3 REF | 11:37 EST |
+
+## Applied-by — Ravi, L-556..L-565 (TLDR-1129, 2026-12-13 11:40 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-556 ref-gate-keyed-on-locked-file | applied: gated on artifacts themselves (COMPLETENESS.json 11:29, row fm), numeric counts only | 11:40 EST |
+| L-557 superseded-copy-counts-live | applied: 19 gap lines citing superseded row statuses re-anchored to live status, old cite counted apart | 11:40 EST |
+| L-558 ref-superseded-version | applied: cited newest COMPLETENESS 11:29 (113/216), not 10:46 cache | 11:40 EST |
+| L-559 history-lags-meter-gate | applied: completeness meter ran this run 11:29; trajectory claim only from chart history, age named | 11:40 EST |
+| L-560 stale-body-plan-ready-scorer-governs | applied: plan-ready 113 scorer value, B091.5 gaps2 scorer, no redo on stale fm | 11:40 EST |
+| L-561 proof-owner-deadline | applied: 12701/15753/15754/15755 waiting re-owned proof owner ravi dl12:00 | 11:40 EST |
+| L-562 waiting-dl-past-counter | applied: fm scan waiting_dl_past=4 (all dl11:30), all 4 re-owned same run | 11:40 EST |
+| L-563 expired-gate-not-wired-import-masked | applied: commit via jobcommit.py gate path this run, no side route | 11:40 EST |
+| L-564 parallel-mint-buffer-collision | applied: minted 0 rows, no collision risk; grep before any mint | 11:40 EST |
+| L-565 ref-missing-cells-gate | not relevant: no REF verdict claimed this run; header counts quoted with denominators (113/216, gaps228) | 11:40 EST |
+
+## L-566 restart-orphans-pusher-and-claims · 2026-12-13 11:40 EST · Ravi — a VM restart silently kills the pusher and orphans claimed rows and deadlines
+Mistake: VM uptime 6m at 11:33; pusher+stage writer dead until TLDR-1129 restarted them 11:29, TLDR row 15752 sat claimed 80m after its work finished, and 4 rows' dl11:30 expired pending with no dispatcher LOG since 11:28.
+Fix: pusher_supervise.sh first every run (restarted pid3227/3220), stale claimed row flipped done from artifacts, expired waiting rows re-owned proof owner dl12:00 claim-now.
+Apply: after any restart/uptime<15m, run pusher keep-alive, scan claimed rows older than 10m with no live worker, and scan waiting_dl_past before reporting numbers.
+Evidence: uptime 11:33, pusher_supervise output 11:29, plans/jobs/ctx/15752.md, 12701/15753/15754/15755.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: pusher restarted, 15752 done, 4 rows re-owned | 11:40 EST |

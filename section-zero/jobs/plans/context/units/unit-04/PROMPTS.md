@@ -127,3 +127,13 @@ houseboat, same 19-frame turntable sprite format/lighting as
 assets/cut-parity/b036-040/houseboatNN.png (420x280 RGBA, transparent, camera-drop
 tilt progression frame 00 high/tilted -> 18 low/side). Built in Blender
 (work/13148/cutter.py), Eevee, warm key light; no generator prompt used.
+
+## ASSET-U04-HOUSEBOAT-HOME (row 13158, 2026-12-13) — NO image-generator call; Blender procedural
+Spec (acceptance panels_v5/p13.jpg, desc_v5 panel 13 moves, B044 "But the houseboat was
+designed to be a home. / Where does that purpose show up?"): houseboat home-dressing
+variant — teal ceramic barge hull with 3 warm lit (amber emissive) portholes, cream cabin
+with 2 warm lit portholes and teal roof, small chimney with curling smoke puffs, potted
+plant on the roof, washing line with 3 cloths on deck beside the cabin. Same 19-frame
+turntable sprite format/lighting/camera-drop progression as houseboatNN / cutter
+(420x280 RGBA, transparent). Built in Blender (work/13158/houseboat_home.py), Cycles,
+warm key light; no generator prompt used.
