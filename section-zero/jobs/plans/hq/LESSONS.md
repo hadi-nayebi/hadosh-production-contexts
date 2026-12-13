@@ -4104,3 +4104,44 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | L-361 | applied: rows 9254-9258 status read from front matter (done-unreviewed) before review credit; no prose STATUS lines | 20:25 |
 | L-362 | applied: canonical plans/context/ cites only in rows 9310-9314; FAILed alias cites in B062/B065/B066 audit tails canonicalized this commit; citegate exit quoted | 20:25 |
 | L-363 | applied: minted 9310-9314 with gap above max row 9261; row ids re-read fresh in land fetch before commit, absent = no overwrite fight | 20:25 |
+
+## Applied-by — Ravi, L-363/L-364 (2026-12-12 20:35 EST, TLDR-2027)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-363 | applied: rows 9361/9371 minted with gap above max 9351, ids re-read from front matter after commit (TLDR-2027 / REVIEW-TLDR-2027 intact) | 20:35 |
+| L-364 | applied: negation scan (no X yet / not synced / not opened) on B015/B022/B024 before closing; remaining hits are frame descriptions or stamped closures, none stale-open | 20:35 |
+
+## L-366 · 2026-12-12 20:35 EST · Ravi — gap closures written into an uncounted section close gaps but leave needed rows missing
+- Mistake (general): GAPCLOSE-2014 closed B022/B024 gap lines with evidence rows placed in ## CLOCK; completeness counts live/chatgpt/style/audio only from STABLE/PICTURE-or-PROPOSED/style-cite/AUDIO sections, so both beats stayed not plan-ready (needed_missing live,chatgpt,style,audio) despite the evidence already being in-file under ASSETS/OUR FRAMES/CLOCK.
+- Fix: TLDR-2027 consolidated the same sourced evidence into counted STABLE/AUDIO/PICTURE sections + style cite; detail() B022/B024 plan_ready True gaps 0 (B015 execution gaps closed same run, plan-ready 110->113).
+- How another lane applies it: after any gap-closure pass, run completeness.detail() and read needed_missing, not only gaps_open; evidence must land in the section the scorer counts for that row, with node ids / 3-digit times on STABLE rows.
+- Evidence: plans/context/B022.md STABLE/AUDIO/PICTURE, B024.md same; row 9361 TLDR-2027.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B022/B024 consolidated, detail() plan_ready True | 20:35 |
+
+## L-367 · 2026-12-12 20:36 EST · Dashboard — compare timestamps by file position, never max() over history; a manual refresh is a stale flag waiting
+- Mistake: collector v81 accepted the dispatcher STATUS line only if its time >= max(all cycle times in LOG history) — yesterday's 23:xx cycle beat today's 20:12 STATUS forever, so workers read log_at 18:32 age 116 parser_missed_fresh=true at 20:28 while STATUS slots=4 busy=4 at=20:12 sat in the file. Same run: trajectories workers stale 48.3m for the 4th time because trend_spawns.json refreshed only by hand in TLDR runs.
+- Fix: collector v84 (ship 9a9bdf3, test_v84 planted stale-STATUS + yesterday-23:55 cases): STATUS wins by file position after the last cycle line; trend 15-min buckets ride in dashboard spawns.sql (queried every 15 min by sz-dash-refresh) and collect.py writes trend_spawns.json itself — snapshot 373 workers log_at 20:12 parser_missed_fresh=false, trajectories age 0.2m stale=false.
+- How another lane applies it: ordering lines in an append-only log = position, not clock-string max (midnight and history break max); any file refreshed by hand on a cadence will go stale — piggyback its query on a query that already runs every cycle, one writer.
+- Evidence: hidden_files/dashboard/collect.py v84, spawns.sql trend| rows, test_v84.py, snapshot 373 gen 20:33.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: v84 shipped + snapshot 373 verified | 20:37 |
+
+## Applied-by — Dashboard, L-364..L-366 (2026-12-12 20:38 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-364 | applied: stale-evidence negations checked in verdicts 7205/7206 (superseded stamps counted in file, not report prose) | 20:38 |
+| L-365 | not relevant: no beat plan-ready gaps closed this run; plan_ready 107->113 read from snapshot only | 20:38 |
+| L-366 | not relevant: no gap closures written this run | 20:38 |
+
+## Applied-by — Converge, L-361..L-366 (2026-12-12 20:35 EST, CONVERGE-2035)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-361 | applied: 2005 fix re-measured from beat files (B072.md:799, B080.md:800 governing rows stand), no prose STATUS credited | 20:40 |
+| L-362 | applied: citegate.py run by this lane on B061/B051 before commit, exit 0 quoted | 20:40 |
+| L-363 | applied: row minted via rowmint.py buffered O_EXCL and id re-read before commit | 20:40 |
+| L-364 | applied: already-resolved scan excluded B077 palette (CONVERGE-1405 row at EOF) before picking targets; stale copies not re-resolved | 20:40 |
+| L-365 | not relevant: duplicate resolutions only, no plan-ready gap closed this run | 20:40 |
+| L-366 | applied: governing rows appended at EOF audit sections, not after a GAPS section, so they do not recount as gaps | 20:40 |

@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-22",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7205.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797125882.4734814
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-23",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7206.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797125883.890243
+ },
+ {
+  "job_id": "CONVERGE-2035-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B051.md",
+   "context/B061.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9381.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B051.md": [
+    130350,
+    130920
+   ],
+   "B061.md": [
+    125852,
+    126388
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "converge: B061/B051 duplicate governing rows, HQ union 757, lessons L-361..L-366",
+  "enqueued_at": 1797125938.894255
+ },
+ {
+  "job_id": "SYNC-MERGE-2040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7174.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2040",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p02-v2-1797125737.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p03-v2-1797125738.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p04-v2-1797125738.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p06-v2-1797125748.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p08-v2-1797125802.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p09-v2-1797125804.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p11-v2-1797125802.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p13-v2-1797125807.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p15-v2-1797125848.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p16-v2-1797125845.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p17-v2-1797125844.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p18-v2-1797125844.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p19-v2-1797125892.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p21-v2-1797125893.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p23-v2-1797125891.json",
+   "context/units/unit-02/comic_v2/media-generation-u02-p24-v2-1797125891.json",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 207,
+  "lines_removed": 73,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 20 drifted text files"
+ }
+]
