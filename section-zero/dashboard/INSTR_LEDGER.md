@@ -34,3 +34,5 @@
 | 2026-12-13 06:55 | New: denominator gate test_v112 planted 186->190 + takeover-effective gate; cross-panel denominator mismatch now corrected+labelled, never shown | film beats_total == beats.total next 3 collects | 2026-12-13 07:55 EST |
 | 2026-12-13 07:48 | Verified 06:55 denominator+takeover gates: kept — snapshot453 film beats_total 195 = beats.total 195, noema effective=false takeover on | film==beats next 3 collects | 2026-12-13 08:48 EST |
 | 2026-12-13 07:48 | New: count==len(ids) + key-boundary parse gate test_v117 planted (flags substring parked, REF mismatch_rows overwriting rows, mismatches=unknown) — L-517 | flags parked==len(parked_ids) and REF cells match REF.md next 3 collects | 2026-12-13 08:48 EST |
+| 2026-12-13 08:50 | Verified 07:48 count==len(ids)+key-boundary gate: kept — snapshot v120 flags/lessons counts match id lists, REF cells match REF.md | test_v117/v120 exit0 next collect | 2026-12-13 09:50 EST |
+| 2026-12-13 08:50 | New: dead-row denominator gate test_v120 planted (duplicate+done, superseded-only, rows cap) + lag semantics assert | no stage % with dead rows in denominator next 3 collects | 2026-12-13 09:50 EST |

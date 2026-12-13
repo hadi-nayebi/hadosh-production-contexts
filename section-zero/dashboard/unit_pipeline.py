@@ -12,6 +12,7 @@ parts = 197 transcript lines); this module never recounts the universe.
 import os, re, glob
 
 DONE = ("done", "done-unreviewed", "reviewed-effective", "landed-staging")
+DEAD = ("duplicate", "superseded", "skipped")  # v120: dead rows are not stage work
 
 def _fm(path):
     try:
@@ -33,18 +34,26 @@ def _stage(rows):
     """rows: list of (id, status). -> cell dict with stage + % done."""
     if not rows:
         return {"stage": "no row", "pct": None, "done": 0, "total": 0, "rows": []}
-    done = sum(1 for _, s in rows if s in DONE)
-    total = len(rows)
+    live = [(i, s) for i, s in rows if s not in DEAD]
+    excluded = len(rows) - len(live)
+    if not live:
+        return {"stage": rows[0][1], "pct": None, "done": 0, "total": 0,
+                "excluded_dead": excluded, "rows_total": len(rows),
+                "rows_shown": min(6, len(rows)),
+                "rows": [{"id": i, "status": s} for i, s in rows[:6]]}
+    done = sum(1 for _, s in live if s in DONE)
+    total = len(live)
     if done == total:
         stage = "done"
-    elif any(s in ("running", "claimed") for _, s in rows):
+    elif any(s in ("running", "claimed") for _, s in live):
         stage = "running"
     elif done:
         stage = "part done"
     else:
-        stage = rows[0][1] if total == 1 else "pending"
+        stage = live[0][1] if total == 1 else "pending"
     return {"stage": stage, "pct": round(100.0 * done / total),
-            "done": done, "total": total,
+            "done": done, "total": total, "excluded_dead": excluded,
+            "rows_total": len(rows), "rows_shown": min(6, len(rows)),
             "rows": [{"id": i, "status": s} for i, s in rows[:6]]}
 
 def build(plans_dir, beats_panel=None):
@@ -129,5 +138,5 @@ def build(plans_dir, beats_panel=None):
         "hinge_parts": hinge,
         "parked_pipeline_v2": parked,
         "source": "plans/jobs/ctx/*.md front matter (REF-U/TX-U-LOCK/UPDF-MATCH-U/ASSET-U/UPDF-APPLY-U) + units/unit-NN/REF.md line 1; beats from unitmap panel",
-        "note": "stage % = done rows / stage rows (REF % = ok rows / rows from REF.md line 1 (lines/ok or rows=/mismatches= key=value) once built); 'no row' = no job row exists yet, not 0% progress; parked PIPELINE_V2 counted apart",
+        "note": "stage % = done rows / live stage rows (duplicate/superseded/skipped excluded from denominator, counted in excluded_dead; rows capped at 6, rows_total/rows_shown name the cap); REF % = ok rows / rows from REF.md line 1 (lines/ok or rows=/mismatches= key=value) once built); 'no row' = no job row exists yet, not 0% progress; parked PIPELINE_V2 counted apart",
     }
