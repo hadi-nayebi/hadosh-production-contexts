@@ -41,3 +41,7 @@ Source sharing (film is static between these times; each panel is graded to its 
 ## s21 (P21, NEW VISUAL)
 > T with PROPS = s20 props but "the thirteen thin yellow arrows spread wider around the thick one, which sits in the middle of them as their average"
 (Expansion of "sNN props without the tags" = the referenced prop text with the tag sentence deleted; exact sent strings in work/u06-pdf/prompts_v1.json, copied into comic_v1/PROMPTS_SENT_v1.json at build.)
+
+## v1 verdicts after fresh checks (2026-12-13 ~02:40 EST)
+- fresh_check_v1.md: v1 12/21 confirmed; v1b recheck 3/9; v1c recheck 1/6. Generator ghosts (offset arrowheads, ghost stripes beside yellow arrows, invented origin rings) kept surviving pixel patches on P01, P04, P12, P13, P19.
+- Decision: P01, P04, P12, P13, P19 fall back to `code` (deterministic soft cel pass of the panel's own nocap frame, grade_v1_u06.py styled()) — faithful by construction; comic generator credit drops to 16/21. Generator calls s02/s04/s10/s13/s18 stay recorded above; s02/s10/s18 remain in use for other panels.
