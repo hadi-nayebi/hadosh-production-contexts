@@ -424,3 +424,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Cite file truth: census maxL543 dups=[]; L-539 decision-debt-blocked-on-decider only, owner-clock = L-541. r-289 dual-L-539 cite stale.
 - L-542 stale-claim: claimed>90m no flip = ghost, gate before claim. L-543: every ctx row in commit set needs fm target_file (exit22).
 - Check: grep learn0943 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-10.md >=1 each and grep 'R-289 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 75. Reviews r-290/t-067 REV-0953 (Reviews 09:55 EST, W1/W2/W3 GH<=4+1)
+- r-290 exit23: body REVIEW verdict without fm review: block refused; write 19-key+reason fm block first (11772/6064 fixed same commit). t-067: FAIL-fixed review counts review quality not effectiveness, only landed producer proof effective; claim_gate --mint-owed before reporting, mint measured work same cycle.
+- 1975 B097.1 ok5/wrong0 HOLD (fm regen gates), 11772 ok5/wrong0 effective no visual FAIL, 6064 B077 ok4/wrong1 effective yes json1.
+- Check: grep REV-0953 plans/jobs/ctx/1975.md plans/jobs/ctx/11772.md plans/jobs/ctx/6064.md >=1 each.
+
