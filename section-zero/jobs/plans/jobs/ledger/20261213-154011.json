@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "LAYER-B071-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B071-2.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B071-2.md": [
+    0,
+    750
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective no (landed 003fb5c, validator/390 owed) + producer report",
+  "enqueued_at": 1797194171.7033288
+ },
+ {
+  "job_id": "AUDIO-U05-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U05-PAUSE.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U05-PAUSE.md": [
+    0,
+    482
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "AUDIO-U05-PAUSE done-unreviewed: unit-05 pause tuning enqueued staging 1797194145032-19193, live-promotion candidate",
+  "enqueued_at": 1797194192.701977
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-153732.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d5b30b6 ledger (1 jobs)",
+  "enqueued_at": 1797194252.3010755
+ },
+ {
+  "job_id": "SWEEP-1540",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v5work/overlay_spec_u05_v5.json",
+   "context/units/unit-05/v5work/render/p20.proj.json",
+   "context/units/unit-10/v2work/render/p22.proj.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
