@@ -40,3 +40,30 @@ TEMPLATE (T) = "Restyle this exact video frame as a comic-book panel (modern gra
 
 ## P12
 > T with PROPS = "tilted tray with faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; three thin brown arrows start at the centre where the axes cross: one up-right ending at the galleon high at top right, one down-right ending at the white-and-teal yacht below the axis at right, one down-left ending at the small cream runabout at left; thin dashed teal-green projection lines from each arrow tip to the axes; red book top-left, leaf-and-key card lower left"
+
+## P13
+> T with PROPS = "tilted tray with faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; three thin brown arrows from the centre where the axes cross: up-right to the galleon high at top right, down-right to the white-and-teal yacht just below the axis at right, down-left to the small cream runabout at left; a thin dashed teal-green line from the galleon down to the yacht and from the runabout across to the yacht; red book top-left, leaf-and-key card lower left"
+
+## P14
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; three thin brown arrows from the centre to the galleon (top right), the white-and-teal yacht (right, below the axis) and the cream runabout (left, below the axis); NEW in the upper-left quarter: a slim teal kayak and a small red-brown canoe side by side above the axis, each with a tiny dashed tick under it; red book top-left, leaf-and-key card lower left"
+
+## P16
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; two clear brown arrows from the centre up-left ending at the teal kayak and the red-brown canoe in the upper-left quarter, pointing almost the same way; the arrows to the galleon (top right), the yacht (right) and the runabout (left) are faded pale; red book top-left, leaf-and-key card lower left"
+
+## P17
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; a strong dark brown arrow from the centre down-right to the white-and-teal yacht below the axis at right; the two brown arrows up-left to the teal kayak and red-brown canoe stay visible; the arrows to the galleon and runabout are pale; red book top-left, leaf-and-key card lower left"
+
+## P18
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; all boats and arrows faded to pale ghosts except two thin dashed teal-green lines dropping straight down from the kayak and the canoe in the upper-left quarter to the horizontal axis, with a tiny double chevron mark on the axis between their feet; red book top-left, leaf-and-key card lower left"
+
+## P19
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; the teal kayak and red-brown canoe in the upper-left quarter enclosed together by a thin brown hand-drawn oval; dashed teal-green lines from them down to the horizontal axis and a short dotted line from them across to the right; a strong brown arrow from the centre down-right to the white-and-teal yacht; pale faded arrows to the galleon (top right) and the cream runabout (left, below the axis); red book top-left, leaf-and-key card lower left"
+
+## P20
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; no boat figures now: thin dark brown lines fan out from the centre where the axes cross to small cream paper word tags reading \"coracle\", \"kayak\", \"canoe\", \"longship\" (upper left), \"galleon\" (upper right), \"runabout\" (lower left) and \"yacht\" (lower right); red book top-left, leaf-and-key card lower left"
+
+## P21
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; thin dark brown lines fan out from the centre to cream paper word tags reading \"coracle\", \"kayak\", \"canoe\", \"longship\", \"trireme\", \"carrack\", \"galleon\" (upper half) and \"runabout\", \"speedboat\", \"houseboat\", \"hovercraft\", \"yacht\" (lower half); the two lines to \"kayak\" and \"canoe\" are highlighted as a soft green band, and the line down-right to \"hovercraft\" is also highlighted soft green; red book top-left, leaf-and-key card lower left"
+
+## P24
+> T with PROPS = "same tilted tray, faint grid, teal-green axes, handwritten \"Longer history\" upper left, \"More recent designs\" lower left, \"Size\" at right; thin dark brown lines fan out from the centre to cream paper word tags \"coracle\", \"kayak\", \"canoe\", \"longship\", \"trireme\", \"carrack\", \"galleon\", \"runabout\", \"speedboat\", \"houseboat\", \"hovercraft\", \"yacht\"; in the top-left corner over the wood a small snapshot photo of the same tray with a thin white border, as if just taken; red book top-left behind it, leaf-and-key card lower left"

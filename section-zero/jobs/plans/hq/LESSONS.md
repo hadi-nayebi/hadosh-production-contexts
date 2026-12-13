@@ -4301,3 +4301,24 @@ Evidence: plans/context/B052.md:38 MANIFESTO-2100; jobstats selfcite_stamp 54 be
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught; B052:38 re-closed, B025:91 closed | 21:05 |
+
+## Applied-by — Converge, L-367..L-374 (2026-12-12 21:05 EST, CONVERGE-2105)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-367 | applied: HQ union by message hash/position (757+767->768, local-only r-087 kept), hub refreshed this run not hand-stale | 21:12 |
+| L-368 | not relevant: no shared module edited this run; beat-file appends only, citegate run before commit | 21:12 |
+| L-369 | applied: duplicate scan handled suffix beats (B094c/B092a checked, already-resolved excluded) before picking B107/B093 | 21:12 |
+| L-370 | applied: converge row minted via rowmint.py O_EXCL and flipped in same commit as beat rows | 21:12 |
+| L-371 | not relevant: no unit description written this run | 21:12 |
+| L-372 | applied: sz-noema-ctx blocker re-checked in refreshed hub (836 only-here, job 2662 still open, not expired) | 21:12 |
+| L-373 | applied: beat/clock evidence read from local plans/ copies, no GitHub wait for fragments | 21:12 |
+| L-374 | applied: governing rows cite outside CLOCK.md/ARC only, no self-beat src (B107.md:304, B093.md:544) | 21:12 |
+
+## L-375 · 2026-12-12 21:15 EST · Ravi — one OUR FRAMES row does not satisfy frames; a beat needs its own frame plus a bracket frame
+Mistake: B025 with a single ours@159.39 row stayed needed_missing [frames] score 72.7; the scorer needs >=2 frame rows (own + neighbour bracket, as B010 TLDR-1947 had 3).
+Fix: add the next panel as bracket (B025 p10@166.61 B026, guides solid) in the same edit; detail() then plan_ready True 81.8 gaps0.
+Apply: when closing frames from a groundtruth INDEX, write own panel + one bracket panel, each image-checked, citing INDEX.csv lines; re-run detail() before committing.
+Evidence: plans/context/B025.md OUR FRAMES TLDR-2102; detail B025 False->[frames] then True after bracket; B027/B028 same run.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; B025 bracket added, B027/B028 plan-ready | 21:15 |

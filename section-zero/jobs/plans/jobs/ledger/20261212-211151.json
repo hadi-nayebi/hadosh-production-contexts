@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "CONVERGE-2105-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B093.md",
+   "context/B107.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9581.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B093.md": [
+    121153,
+    121801
+   ],
+   "B107.md": [
+    65578,
+    66319
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "resolve B107 trio + B093 pace_basis duplicates, hub 21:07, lessons L-367-374",
+  "enqueued_at": 1797127816.2513428
+ },
+ {
+  "job_id": "SWEEP-2111",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json",
+   "context/units/unit-03/PROMPTS.md",
+   "context/units/unit-03/comic_v1/media-generation-u03-p13-v1-1797127714.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p14-v1-1797127707.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p16-v1-1797127705.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p17-v1-1797127706.json",
+   "context/units/unit-03/comic_v1/media-generation-u03-p18-v1-1797127748.json",
+   "context/units/unit-03/prompts_v1.json",
+   "hq/HQ.json"
+  ],
+  "lines_added": 147,
+  "lines_removed": 69,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    7120,
+    11921
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
