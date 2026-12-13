@@ -1,0 +1,11 @@
+# CYCLE2245-REV-A — different-worker review of CYCLE2235 (B049/B050/B051)
+
+Sampled 5 claims from the CYCLE2235 locked-transcript recheck sections; each verified against the locked transcript line and the cited beat-file line.
+
+1. **B049 locked line vs primary — OK.** Locked: "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction." — plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:47. Primary differs exactly as claimed ("each boat" without "word", comma after "Together", "its arrow" for "each word") — plans/context/B049.md:24. B049a silent line follows — plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:48.
+2. **B049 caption estimate — OK.** Locked line recomputed: 137 chars / 24 words / 3 sentences → 137/17 ≈ 8.1 s at target, 137/20 ≈ 6.9 s at cap; CPS limits as cited — plans/context/B049.md:513; cut voice window 308.20–315.26 as cited — plans/context/B049.md:131; locked text — plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:47.
+3. **B050 exact match — OK.** Locked B050 line is word- and punctuation-identical to the primary narration row — plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:49; plans/context/B050.md:25. No wording/caption-text change owed follows.
+4. **B050 still-open honesty — OK.** Audio gap line carries the REOPENED stamp (dry-stem duck measurement, onsets ±0.1 s) — plans/context/B050.md:122; front matter plan_ready yes — plans/context/B050.md:4 — against computed plan_ready no — plans/context/B050.md:12. Locked wording alone not plan-ready: correct.
+5. **B051 locked replaces primary, leftovers open — OK.** Locked: "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?" — plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:50 — replacing primary "Those three properties help us tell boats apart…" — plans/context/B051.md:24. TX alternate superseded, not adopted — plans/context/B051.md:92; cut clock 325.19–331.06 and identified cut take belong to old wording, locked take/re-timing still owed — plans/context/B051.md:15; plans/context/B051.md:108.
+
+**wrong: 0/5.** All sampled quotes, diffs, arithmetic, and open/closed statuses verified at the cited lines. json_writes=0.
