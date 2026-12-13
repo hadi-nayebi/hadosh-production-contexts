@@ -37,8 +37,14 @@
   "pdf": "PDF worker 01:01",
   "src": "TRANSCRIPT_LOCKED.md (A5)"
  },
- "unit-10": {
-  "pdf": "transcript v7 02:15, awaiting Hadi's full listen",
-  "src": "units/unit-08/TRANSCRIPT_v7.md + main chat 02:15"
+ "unit-08": {
+  "locked": "2026-12-13 02:18",
+  "pdf": "transcript LOCKED 02:18 (v10) · PDF v1 worker 02:20",
+  "src": "units/unit-08/TRANSCRIPT_LOCKED.md + main chat 02:18"
+ },
+ "unit-11": {
+  "proposed": "2026-12-13 02:25",
+  "pdf": "boundary v1 proposed 02:25 (B083 → back in English)",
+  "src": "units/unit-09/BOUNDARY_PROPOSAL_v1.md + main chat 02:18-02:25"
  }
 }

@@ -87,6 +87,12 @@ def build():
     override = {s['json']: s for s in layout.get('slots', [])}
     slot_dirs = {s.get('transcript_dir') for s in layout.get('slots', [])}
     units, owner, folded_pool = [], {}, []
+    # v103: Context re-used struck container files (unit-08.json now = NEW Unit 8 concept sphere,
+    # unit-09/10.json emptied, 02:20). A struck row is absorbed only while its json beats are
+    # held by ANOTHER unit's TRANSCRIPT_LOCKED; a re-filled container is a live unit again.
+    lock_ids = {}
+    for lf in glob.glob(f'{CTX}/units/unit-*/TRANSCRIPT_LOCKED.md'):
+        lock_ids[os.path.basename(os.path.dirname(lf))] = {canon(x)[0] for x in _transcript_ids(lf)}
     n = 0
     for i in range(1, 100):
         uid = 'unit-%02d' % i
@@ -98,7 +104,10 @@ def build():
         if d.get('retired'):
             continue
         listed = [b for b in d.get('beats', []) if re.match(r'B\d', b)]
-        if uid in absorbed and uid not in override:
+        if not listed and uid not in override:
+            continue  # emptied container (unit-09/10 after the 02:20 re-use): no beats, no tile
+        others = set().union(*[v for k, v in lock_ids.items() if k != uid]) if lock_ids else set()
+        if uid in absorbed and uid not in override and {canon(b)[0] for b in listed} <= others:
             folded_pool += [canon(b)[0] for b in listed]
             continue
         slot = override.get(uid)
@@ -118,7 +127,7 @@ def build():
                 src_ids, src = ti, os.path.relpath(newest, CTX)
         n += 1
         ev = events.get(uid, {})
-        state = 'approved' if ev.get('approved') else 'locked' if lock else ('proposed' if newest else 'not discussed')
+        state = 'approved' if ev.get('approved') else 'locked' if lock else ('proposed' if (newest or ev.get('proposed')) else 'not discussed')
         chips = [state]
         if ev.get('visuals_stamped'):
             chips.append('visuals stamped')
@@ -148,6 +157,12 @@ def build():
             if b.get('part') == 's1':
                 b['hinge'] = True
     beats = [b['id'] for u in units for b in u['beats'] if not b.get('hinge')]
+    # v103: folded beats named in UNITS.md lock rows ('B074/B075/B077 folded into rewritten lines')
+    try:
+        for m in re.finditer(r'((?:B\d{3}(?:\.\d+)?/)*B\d{3}(?:\.\d+)?) folded', open(f'{CTX}/UNITS.md', encoding='utf-8').read()):
+            folded_pool += m.group(1).split('/')
+    except OSError:
+        pass
     folded = sorted({b for b in folded_pool if b not in owner}, key=sort_key)
     al = aliases()
     files = sorted(os.path.basename(f)[:-3] for f in glob.glob(CTX + '/B*.md') if re.match(r'B\d', os.path.basename(f)))
