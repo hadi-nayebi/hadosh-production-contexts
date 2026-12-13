@@ -1,5 +1,5 @@
 diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
-index 11512a6..0033c11 100644
+index 11512a6..d74903e 100644
 --- a/cut/plan/build/build_u3.py
 +++ b/cut/plan/build/build_u3.py
 @@ -390,6 +390,10 @@ def wood_bar(id_, x0, cy, length):
@@ -13,7 +13,7 @@ index 11512a6..0033c11 100644
  assert CAND_BAR + BAR_U * CANDS[0][1] <= 945, 'the longest bar leaves title-safe (T5)'
  for k, (w, p) in enumerate(CANDS):
      y = R3(ROW_Y - 80 - CAND_PITCH * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
-@@ -405,10 +409,29 @@ for k, (w, p) in enumerate(CANDS):
+@@ -405,10 +409,31 @@ for k, (w, p) in enumerate(CANDS):
                    'children': wood_bar(f'c-bar-{w}', CAND_BAR, y, BAR_U * p),
                    '_why': 'gates 4bp/4bu: the share as a wooden bar of the tiles\' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent',
                    'tracks': {'scaleX': [[R3(t0 + 0.1), 0], [R3(t0 + 0.6), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.1), 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
@@ -37,17 +37,19 @@ index 11512a6..0033c11 100644
 +    k = [[R3(_br0 - 0.3), 0], [_br0, hi, 'enter']]; tt, up = _br0, False
 +    while tt + BREATH / 2 < _br1 - 0.3: tt = R3(tt + BREATH / 2); k.append([tt, hi if up else lo]); up = not up
 +    k.append([_br1, 0, 'exit']); return k
-+for gid, cx, cy, rx, ry, z in [('oven-breath', CAND_BAR + _ov_len / 2, _ov_y + 6, _ov_len / 2 + 40, 34, LABEL_Z - 0.5), ('blank-breath', BX, ROW_Y, R3(ws[-1] / 2 + 36), 46, 13)]:
++# Gate run 12 (fresh agent): the pool under the oven bar measured static (169.9-169.3 luma: the bar covers most of it), so it
++# is wider and deeper (52 u, 0 to 1) and shows round the bar's ends and edges; the blank keeps 0.15-0.75 (it moved +-6%).
++for gid, cx, cy, rx, ry, z, lv in [('oven-breath', CAND_BAR + _ov_len / 2, _ov_y + 6, _ov_len / 2 + 70, 52, LABEL_Z - 0.5, (0.0, 1.0)), ('blank-breath', BX, ROW_Y, R3(ws[-1] / 2 + 36), 46, 13, (0.15, 0.75))]:
 +    nodes.append({'id': gid, 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(_br0 - 0.3), _br1], 'z': z, 'depth': {'d': 1}, 'blend': 'add',
 +                  'center': [R3(cx), R3(cy)], 'radius': [R3(rx), ry],
 +                  'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB45A80'], [0.55, '#FFB45A38'], [1, '#FFB45A00']]}},
-+                  'tracks': {'opacity': _breath(0.15, 0.75)},
++                  'tracks': {'opacity': _breath(*lv)},
 +                  '_why': 'gate 4bx (a): the lamp light breathes on the winning candidate and the blank it will fill, in one phase (secondary motion layer, skill §2; sine loop, skill §4)'})
  
  # ---- the stamp and the blocks (3.4) ----
  # The impression sits wholly on the small paper, tilted with it (its lower edge measures -9.9 deg; -8 leaves a hand-pressed
 diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
-index 466b284..604f659 100644
+index 466b284..e87cb1b 100644
 --- a/cut/units/03-origin/desk.json
 +++ b/cut/units/03-origin/desk.json
 @@ -3119,7 +3119,7 @@
@@ -175,8 +177,8 @@ index 466b284..604f659 100644
 +      378
 +     ],
 +     "radius": [
-+      272.5,
-+      34
++      302.5,
++      52
 +     ],
 +     "fill": {
 +      "radial": {
@@ -205,16 +207,16 @@ index 466b284..604f659 100644
 +       ],
 +       [
 +        13.48,
-+        0.75,
++        1.0,
 +        "enter"
 +       ],
 +       [
 +        14.28,
-+        0.15
++        0.0
 +       ],
 +       [
 +        15.08,
-+        0.75
++        1.0
 +       ],
 +       [
 +        15.7,

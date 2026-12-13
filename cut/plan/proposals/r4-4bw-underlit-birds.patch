@@ -39,37 +39,40 @@ index 0462a99..ea9318a 100644
            g.globalAlpha = Math.min(1, a); g.fillStyle = c; g.save(); g.translate(x, y); g.rotate(rot); g.fillRect(-sz / 2, -sz * .4, sz, sz * .8); g.restore(); continue; }
          if (p.halo) drawGlow(g, x, y, p.halo.radius * band.size, c, Math.min(1, a * p.halo.alpha * 1.6));
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index b5a8afb..dd4954b 100644
+index b5a8afb..f02798a 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
-@@ -116,11 +116,19 @@ NB = len(HAND_POINTS) + 1
+@@ -116,11 +116,22 @@ NB = len(HAND_POINTS) + 1
  # gate 4bt (the rest): on the facade the flock read as an overlay. The scene's light here is the street below (the birds are
  # lit from below, r4 #31), so a bird a little in front of the wall casts its shadow up the brick: 14 u up and 3 u left of
  # the bird at the median distance (the street lamps stand left of frame centre in U2-facade-A-lit's light falloff).
 -SHADOW_OFF = [-3, -14]
 +SHADOW_OFF = [-5, -24]
++# Gate run 12 (fresh agent, stills): at blur 3 sprite px (0.8 output px) and alpha 0.75 the shadows were as sharp as the birds
++# and read as a second, dark flock. blur 4 sprite px (the silhouette's blur thins it: 8 and above left only a faint wash) at the flock's 17 u (128 px frames drawn ~33 px), softer than the birds' edges;
++# alpha 0.85 (blur 26 at 0.5, 12 at 0.62 and 8 at 0.7 vanished again, 4bt's complaint); a bird farther from the wall casts a larger (scaleBySpread 0.3), fainter (fadeBySpread 0.35) shadow.
 +# gate 4bw (Gate run 11): one flat cream (tint 1.0 over a near-black sprite: mean RGB 17/22/28, sd < 2, so the sheet has no
 +# shading of its own to keep) read as cut-out shapes and the dense lead group as one solid blob. Lit from below, a bird is
 +# bright on its belly and darker on its back: compiler sprite `underlight`, light from the street (dir 0, 1), sunlit amber on
 +# the lit side to a warm brown on the far side, so neighbours separate by their dark backs. `mix` fades in from the sky's flat
 +# tint (0 at the cut, so the handoff's look carries across, gate 4g) as the flock drops into the street light. The shade is
 +# chosen so the bird's median pixel keeps I12's 3:1 on the brick (measured in the gate row).
-+UNDERLIGHT = {'dir': [0, 1], 'lit': 'sunlitAmber', 'litAmount': 1.0, 'shade': '#8A5A30', 'shadeAmount': 1.0, 'spread': 0.45, 'bins': 16,
++UNDERLIGHT = {'dir': [0, 1], 'lit': '#FFF2D6', 'litAmount': 1.0, 'shade': '#6A4024', 'shadeAmount': 1.0, 'spread': 0.3, 'bins': 16,
 +              'mix': [[0.1, 0], [0.9, 1]], '_rule': 'I8 (light from the scene\'s source), I12; gate 4bw'}
  land = {'id': 'land-birds', 'type': 'swarm', 'space': 'world', 'time': [0, s(t_work + 0.6)], 'z': 8, 'seed': 2208, 'step': 1 / 60,
    'depth': {'d': 1},
 -  'populations': [{'id': 'B', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [15, 19], 'shape': 'sprite', 'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 1.0},
 -                   'shadow': {'offset': SHADOW_OFF, 'spread': [0.5, 1.8], 'scale': 1.25, 'scaleBySpread': 0.2, 'fadeBySpread': 0.35, 'blur': 5, 'alpha': 0.5, 'rect': FA,
 +  'populations': [{'id': 'B', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [15, 19], 'shape': 'sprite', 'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 1.0, 'underlight': UNDERLIGHT},
-+                   'shadow': {'offset': SHADOW_OFF, 'spread': [0.5, 1.8], 'scale': 1.25, 'scaleBySpread': 0.2, 'fadeBySpread': 0.35, 'blur': 3, 'alpha': 0.75, 'rect': FA,
++                   'shadow': {'offset': SHADOW_OFF, 'spread': [0.5, 1.8], 'scale': 1.25, 'scaleBySpread': 0.3, 'fadeBySpread': 0.35, 'blur': 4, 'alpha': 0.85, 'rect': FA,
                                '_rule': 'I8 (cast shadows); gate 4bt', '_why': 'the street light below throws each bird\'s shadow up onto the brick, larger and softer the farther the bird is from the wall, so the flock flies in front of the facade instead of lying on it as an overlay; only on the facade (FA), never on the sky'},   # r4 #31: warm, lit birds at night (a 0.35 grey tint read as white scratches); 1.0 = the sky flock's tint on its last frame (gate 4g)
                     '_why': 'at night the birds are lit from below by the street, as the room birds were lit by the dial: dark birds vanish against a night sky',
                     'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.92, 'parallax': 1.0, '_why': 'the sky flock\'s middle band (its far band\'s 0.62 and near 0.95 average to it); size is per bird from the handoff'}]}],
 diff --git a/cut/units/02-work/street.json b/cut/units/02-work/street.json
-index 6d6eb28..d3dd4db 100644
+index 6d6eb28..132887c 100644
 --- a/cut/units/02-work/street.json
 +++ b/cut/units/02-work/street.json
-@@ -1625,12 +1625,35 @@
+@@ -1625,22 +1625,45 @@
           "period": 2.4
          },
          "tint": "sunlitAmber",
@@ -80,11 +83,11 @@ index 6d6eb28..d3dd4db 100644
 +          0,
 +          1
 +         ],
-+         "lit": "sunlitAmber",
++         "lit": "#FFF2D6",
 +         "litAmount": 1.0,
-+         "shade": "#8A5A30",
++         "shade": "#6A4024",
 +         "shadeAmount": 1.0,
-+         "spread": 0.45,
++         "spread": 0.3,
 +         "bins": 16,
 +         "mix": [
 +          [
@@ -108,14 +111,16 @@ index 6d6eb28..d3dd4db 100644
          ],
          "spread": [
           0.5,
-@@ -1639,8 +1662,8 @@
+          1.8
+         ],
          "scale": 1.25,
-         "scaleBySpread": 0.2,
+-        "scaleBySpread": 0.2,
++        "scaleBySpread": 0.3,
          "fadeBySpread": 0.35,
 -        "blur": 5,
 -        "alpha": 0.5,
-+        "blur": 3,
-+        "alpha": 0.75,
++        "blur": 4,
++        "alpha": 0.85,
          "rect": [
           80,
           30,
