@@ -35,11 +35,9 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
             im, keep, bx = render(p, fr, w, h, Lt, LOG)
             av = [(a / w, b / h, c / w, e / h) for (a, b, c, e) in bx]
             try: C1.tag(im, n, fnt, keep, p, av)
-            except SystemExit: C1.tag(im, n, fnt, keep, None, av); LOG.append(f'collage P{n}: short tag (number only, times on 2x2 page)')
-            if p.get('audio_owed'):
-                dd = ImageDraw.Draw(im); f = fnt(30 if w > 2000 else 24, True); t = 'line LOCKED · audio owed (row ' + ('10092' if p['beat'] == 'B019' else '8954') + ')'
-                tw = dd.textlength(t, font=f); dd.rounded_rectangle([w - tw - 50, h - 70, w - 14, h - 18], 10, fill=(255, 236, 200), outline=(190, 60, 30), width=4)
-                dd.text((w - tw - 32, h - 64), t, font=f, fill=(150, 40, 20))
+            except SystemExit: short_tag(im, n, fnt, keep, p, av); LOG.append(f'collage P{n}: compact tag (v3: no 2x2 pages, so the full strip must be on the collage)')
+            # v3: no 'audio owed' badge on the art (fresh_check_v3: extra label on a comic panel); audio owed lives in the
+            # timeline page, the written description and page 1
             pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)
         out.append(pg)
     return out
@@ -68,3 +66,17 @@ def place_scaled(im, balloons, keep, band, sc, Lt):
     log, boxes = place_any(big, p, band, 0.80)
     im.paste(big.resize((w, h), Image.LANCZOS))
     return log, [tuple(round(v * sc) for v in b) for b in boxes]
+
+def short_tag(im, n, fnt, keep, p, avoid):
+    """compact full strip (number, beat, spoken a-b, frame) at smaller sizes when the Unit 1 strip finds no clear corner"""
+    d = ImageDraw.Draw(im); iw, ih = im.size
+    t = f"P{n} · {p['beat']} · {p['t0']:.2f}–{p['t1']:.2f} s · fr {p['frame_t']:.1f} s"
+    ks = [k for k in keep if not (k[0] <= 0 and k[2] >= 1)] + list(avoid)
+    for sz in (24, 21, 18, 16):
+        f = fnt(sz, True); tw = d.textlength(t, font=f); bh = sz + 12
+        for (x, y) in [(10, ih - bh - 10), (iw - tw - 34, ih - bh - 10), (10, 10), (iw - tw - 34, 10)] + [(round((iw - tw - 24) * q), yy) for yy in (10, ih - bh - 10) for q in (0.5, 0.25, 0.75)]:
+            fb = (x / iw, y / ih, (x + tw + 24) / iw, (y + bh) / ih)
+            if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in ks):
+                d.rounded_rectangle([x, y, x + tw + 24, y + bh], 8, fill=(255, 255, 255), outline=(25, 25, 25), width=3)
+                d.text((x + 12, y + 5), t, font=f, fill=(25, 25, 25)); return True
+    raise SystemExit(f"P{n}: no clear spot for compact strip")

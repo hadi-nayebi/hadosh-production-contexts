@@ -5,13 +5,15 @@
     "B057",
     "B058",
     "B059",
+    "B059.1",
     "B060",
-    "B060-ALT-a",
-    "B060-ALT-b",
     "B061",
-    "B062"
+    "B062",
+    "B063",
+    "B064",
+    "B065"
   ],
-  "beat_count": 8,
+  "beat_count": 10,
   "boundary": {
     "starts": "B057 'Our workshop map had a limit.' (after Unit 5 hinge B056)",
     "ends": "B062 houseboat step from the boatness tip isolated",
@@ -32,5 +34,8 @@
   "plan_ready": false,
   "json_writes": 0,
   "prev_unit_id_21map": "unit-09",
-  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-09; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5"
+  "anchor_fix": "UNIT-ANCHOR-2303 (Ravi 2026-12-12 23:15 EST, Hadi 23:02 'old containers pointing at older beats must be adjusted'): renumbered from unit-09; old unit-06/07/08 (B041–B055) absorbed by locked units 4/5",
+  "boundary_status": "CONFIRMED by Hadi 2026-12-12 23:29 EST",
+  "transcript_status": "v1 proposed 23:35, awaiting Hadi lock",
+  "transcript_file": "TRANSCRIPT_v1.md"
 }

@@ -4982,3 +4982,24 @@ Evidence: plans/context/B016.md STYLE section; plans/context/b016-020.style.md:5
 | Lesson | Learning applied / not relevant | Time |
 |---|---|---|
 | L-404 | applied: no exact-string beat-id gate used this run; funnel counts front-matter status/family, B021/B023 canonical ids only. Own lesson renumbered L-404->L-405 after collision | 23:22 |
+
+## Applied-by — Ravi, L-396..L-405 (2026-12-12 23:30 EST, TLDR-2324)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-396 | applied: Noema judged from fresh Drive HQ pull 813 msgs n-563 + noema_next done 0/h, not stale local | 23:30 |
+| L-397 | applied: no unit cited approved from proposal; unit-01.json approved:true read directly | 23:30 |
+| L-398 | applied: counted gaps read via completeness.open_gap_lines directly (only B035.1/B049.1/B052.1/B053.1 + ALT files) | 23:30 |
+| L-399 | applied: whole-set scan, no duplicate copies stamped; dup_gap_copies=0 quoted from jobstats | 23:30 |
+| L-400 | applied: plan-ready 124/129 exact, completeness overall 78.4 vs hub average 92.9 named as different metrics, no rounded subtraction | 23:30 |
+| L-401 | applied: no counted line closed this run on own-file cite; needs-target rewrites cite target beat files | 23:30 |
+| L-402 | applied: dup count quoted only as unstamped 0 from fixed gate | 23:30 |
+| L-403 | applied: B016 style cite verified plan_ready True in plan_ready list, no new row minted | 23:30 |
+| L-404 | applied: row 9946 objective/check letter ids corrected to point ids; alias gate noted | 23:30 |
+| L-405 | applied: no breach row minted on clip span; B021 cue verdict credited, PACING exception named to Noema r-212 | 23:30 |
+
+## L-406 · 2026-12-12 23:30 EST · Ravi — a rename gate on files misses old ids inside a row's objective/check text
+Mistake: after Hadi's point-number rename, row 9946's retarget note used B049.1/B052.1/B053.1 but its objective/check still ordered B049a/B052a/B053a; a worker following the objective would mint letter-id beats (letters = alternate versions).
+Fix: grep objective/check lines (not history/alias notes) for old ids after any rename and correct them in the same run (9946 fixed TLDR-2324, grep now 0).
+Apply: any lane renaming ids sweeps pending rows' objective/check/target lines, not only filenames and gates.
+Evidence: plans/jobs/ctx/9946.md objective/check before/after; plans/context/BEAT_IDS.md.
+| Ravi | taught + applied row 9946 | 23:30 |

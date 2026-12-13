@@ -1,0 +1,124 @@
+[
+ {
+  "job_id": "TLDR-2324",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2324.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/10214.md",
+   "jobs/ctx/10224.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "TLDR-2324.md": [
+    0,
+    397
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "9946 point ids + 2203/2205/2206 pending targets + L-406",
+  "enqueued_at": 1797136221.4209857
+ },
+ {
+  "job_id": "UPDF-MATCH-U06",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-06/TRANSCRIPT_v1.md",
+   "context/units/unit-06/unit-06.json",
+   "jobs/ctx/8504.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "UNITS.md": [
+    11507,
+    11625
+   ],
+   "TRANSCRIPT_v1.md": [
+    0,
+    3211
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "Unit 6 boundary confirmed by Hadi 23:29 (B057-B065+B059.1); transcript v1 proposed",
+  "enqueued_at": 1797136260.698621
+ },
+ {
+  "job_id": "SYNC-MERGE-2331",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "context/B092.md",
+   "context/B093.md",
+   "context/B094.md",
+   "jobs/ctx/3229.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "B089.md": [
+    157858,
+    157908
+   ],
+   "B092.md": [
+    134937,
+    134987
+   ],
+   "B093.md": [
+    123236,
+    123436
+   ],
+   "B094.md": [
+    118400,
+    118620
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2332",
+  "author": "ravi",
+  "files": [
+   "context/citegate.py",
+   "context/units/unit-02/collage_u02.py",
+   "context/units/unit-02/fresh_check_v3.md",
+   "context/units/unit-05/PROMPTS.md",
+   "context/units/unit-05/comic_v1/media-generation-last-upload-handles.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p16-v2l-1797136035.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p18-v2l-1797136033.json",
+   "context/units/unit-05/comic_v1/media-generation-u05-p20-v2l-1797136034.json",
+   "context/units/unit-05/fresh_check_v1.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "fresh_check_v3.md": [
+    0,
+    5291
+   ],
+   "PROMPTS.md": [
+    7353,
+    8525
+   ],
+   "fresh_check_v1.md": [
+    0,
+    4680
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

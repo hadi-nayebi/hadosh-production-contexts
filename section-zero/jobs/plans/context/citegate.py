@@ -68,7 +68,13 @@ def check_text(text):
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'citegate_baseline.txt')
 
 def key(f, line):
-    return os.path.basename(f) + '\t' + line.strip()
+    b = os.path.basename(f)
+    try:  # BEAT-IDS-2308: renamed letter files (B094j.md -> B094.10.md) keep their legacy baseline entries
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import beatids
+        if b.endswith('.md') and beatids.is_old_alias(b[:-3]): b = beatids.canon(b[:-3]) + '.md'
+    except ImportError:
+        pass
+    return b + '\t' + line.strip()
 
 def baseline():
     return set(open(BASE).read().splitlines()) if os.path.exists(BASE) else set()
