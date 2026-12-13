@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "CTXREV-1843",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B016.md",
+   "context/B017.md",
+   "context/COMPLETENESS.json",
+   "context/reports/CTXREV-1843.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/8705.md",
+   "jobs/ctx/8722.md",
+   "jobs/ctx/8739.md",
+   "jobs/ctx/8751.md"
+  ],
+  "lines_added": 301,
+  "lines_removed": 138,
+  "beat_bytes": {
+   "B001.md": [
+    33788,
+    34601
+   ],
+   "B002.md": [
+    38819,
+    39621
+   ],
+   "B003.md": [
+    34939,
+    38530
+   ],
+   "B004.md": [
+    18158,
+    21918
+   ],
+   "B016.md": [
+    20606,
+    22465
+   ],
+   "B017.md": [
+    19370,
+    21657
+   ],
+   "CTXREV-1843.md": [
+    0,
+    428
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "7200-7203 anchor B001-B004 approved Unit1 v9; 8722 B016 gaps0 B017 gaps2; 8739 REVIEW yes x5 redo 8751; consolidation_check approved-pdf gate L-345; plan-ready 96/125 gaps90",
+  "enqueued_at": 1797119661.8426578
+ },
+ {
+  "job_id": "GAPCLOSE-B071-1735",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "context/reports/REVIEW-GAPCLOSE-B071-1735.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B071.md": [
+    110252,
+    110981
+   ],
+   "REVIEW-GAPCLOSE-B071-1735.md": [
+    0,
+    499
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B071-1735 (REV-1843)",
+  "enqueued_at": 1797119797.0343227
+ },
+ {
+  "job_id": "SYNC-MERGE-1911",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "context/B108.md",
+   "jobs/ctx/3463.md",
+   "jobs/ctx/3469.md",
+   "jobs/ctx/3577.md",
+   "jobs/ctx/3583.md",
+   "jobs/ctx/6997.md",
+   "jobs/ctx/6998.md",
+   "jobs/ctx/6999.md",
+   "jobs/ctx/7000.md",
+   "jobs/ctx/7001.md",
+   "jobs/ctx/7002.md",
+   "jobs/ctx/7168.md",
+   "jobs/ctx/8424.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B106.md": [
+    76611,
+    81869
+   ],
+   "B108.md": [
+    48534,
+    52039
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1911",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/hub_cache.json",
+   "context/units/unit-02/TRANSCRIPT_v1.md",
+   "context/units/unit-02/unit-02.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 76,
+  "beat_bytes": {
+   "UNITS.md": [
+    11250,
+    11306
+   ],
+   "TRANSCRIPT_v1.md": [
+    0,
+    1977
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

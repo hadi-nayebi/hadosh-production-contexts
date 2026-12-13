@@ -13,14 +13,17 @@
     "B017",
     "B018",
     "B019",
-    "B020"
+    "B020",
+    "B021(s1)"
   ],
-  "beat_count": 12,
+  "beat_count": 13,
   "boundary": {
-    "starts": "B009 camera push from wide to overhead tray (B009 camera row)",
-    "ends": "B020 held overhead tray; chip [8] widens to [8,-5]",
-    "excludes": "B008 and earlier = unit-01; B021 onward = unit-03",
-    "status": "proposed — Hadi discussing 2026-12-12 18:26 (B009-B020: after \"Let's try the simplest thing.\" to before the camera move on \"add\" that opens Unit 3)"
+    "starts": "after the Unit 1 hinge \"Let's try the simplest thing.\" (B009 sentence 1, 38.21-40.09 s screen) -> Unit 2 opens on \"One number for every word.\" (B009 sentence 2)",
+    "ends": "B021 sentence 1 \"You guessed it right.\" is the Unit 2 closing hinge; Unit 3 opens on \"You can add one more number to every word.\" with the camera lift/reveal",
+    "hinge_in": "B009 s1 \"Let's try the simplest thing.\" (shown as hinge panel, belongs to Unit 1)",
+    "hinge_out": "B021 s1 \"You guessed it right.\" (belongs to Unit 2)",
+    "beats_full": "B009 (s2-s3) through B020, plus B021 s1",
+    "status": "AGREED by Hadi 2026-12-12 18:59 EST: 'you guessed it right is part of this unit and then that's when we end it; reveal is part of the next unit because it adds another number and makes the camera move'"
   },
   "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
   "cut_range_s": "36.4–121.4",
@@ -34,7 +37,7 @@
   ],
   "low_hadi_words": false,
   "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
-  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "maturity": "boundary agreed 18:59; transcript consolidating (TRANSCRIPT FIRST)",
   "plan_ready": false,
   "json_writes": 0,
   "match_rows": [
@@ -46,5 +49,6 @@
     7002,
     8424
   ],
-  "standard": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf"
+  "standard": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+  "transcript_note": "Hadi 18:59: the arithmetic-relationship line is missing from the consolidated transcript. Old B015 s2 'The arithmetic relationship was there before we put a single word on the line.' (ChatGPT voice-15, ASR-verified 18:59) is restored into the consolidated transcript after 'That \"twice\" belongs to the numbers, not to the words.' pending Hadi confirm in PDF v1."
 }

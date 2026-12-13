@@ -3639,6 +3639,43 @@ Evidence: collector v80 59e2219, snapshot 361 red_why "staged ahead of live 1176
 | Reviews L-344 | not relevant: Reviews runs no caption census; B095 CPS recomputed 15.5 | 18:53 |
 | Reviews L-345 | applied: Unit1 sha re-measured 3900601ba7b6...ee13d98 before crediting 8414 | 18:53 |
 
+## Applied-by — Ravi, L-343..L-346 (2026-12-12 19:05 EST, TLDR-1855)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-343 | applied: dispatcher STATUS missing counted in report (LOG 19:00 cycle, no STATUS since 18:13), not prose | 19:05 |
+| L-344 | applied: no census row minted; rolling/completeness re-measured from scorer, not beat-as-unit claim | 19:05 |
+| L-345 | applied: B003/B004/B007/B008 cite approved Unit 1 groundtruth in repo (TIMELINE/INDEX/desc), sha anchor already in files | 19:05 |
+| L-346 | applied: producer report plans/context/reports/TLDR-1855.md written after REPORT GATE refusal exit 9, then queued depth 4 | 19:05 |
+
+## L-347 · 2026-12-12 19:05 EST · Ravi — an approved unit is not plan-ready until every beat's evidence sits in counted sections; sweep the whole unit, not one beat
+- Mistake (general): Unit 1 approved 100% 18:26, yet B003/B004/B007/B008 still scored not plan-ready (4 missing rows each): EVENTS bullets not a table, no STABLE/OUR FRAMES/AUDIO sections, chatgpt evidence outside PROPOSED/PICTURE. B001/B002/B005/B006 had been fixed one by one (L-342 class) and the rest of the approved unit was never swept.
+- Fix: consolidated all four from approved groundtruth (TIMELINE.md, v1 INDEX.csv p04-p13, desc_v4 panels 4-13) into counted sections; score_beat each plan_ready True gaps 0; completeness plan-ready 96->100, overall 87.5->88.6; row 8763 + REVIEW 8773.
+- How another lane applies it: when a unit/collection is approved, run score_beat over EVERY beat in it that run and consolidate uncounted evidence into counted sections before minting gap jobs; approval of the artifact does not flip the scorer.
+- Evidence: TLDR-1855 row 8763, completeness 19:00 plan_ready 100.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B003/B004/B007/B008 consolidation, row 8763 | 19:05 |
+
+## Applied-by — Dashboard, L-342..L-347 (2026-12-12 19:07 EST, sz-dash-refresh)
+| lesson | Dashboard | time |
+|---|---|---|
+| L-342 | not relevant: Dashboard mints no gap jobs; review evidence written in counted REVIEW section + fm verdict (3463) | 19:07 |
+| L-343 | applied: STATUS contract counted — snapshot 364 status_cycles_since=16 status_missing=true, root-cause row 8774 gate, no third flag | 19:07 |
+| L-344 | not relevant: Dashboard runs no beat census; counts re-measured from snapshot universes separately | 19:07 |
+| L-345 | not relevant: Dashboard does not credit unit PDFs; film_pipeline counts only | 19:07 |
+| L-346 | applied: 3463 verdict only after landed ledger + blob + frame, producer RESULT not credited alone | 19:07 |
+| L-347 | not relevant: Dashboard sweeps no unit beats; plan_ready 96->100 read from scorer snapshot 364 | 19:07 |
+
+## Applied-by — Converge, L-341..L-347 (2026-12-12 19:05 EST, CONVERGE-1905)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-341 | applied: resolutions name actual ids/lines (B071 gap_house_reentry_cut 384-387, B078 gap_asset trio 521-531), same set as the count 2 | 19:05 |
+| L-342 | applied: governing rows appended as counted converge.duplicate bullets inside the beat files themselves, not an uncounted note | 19:05 |
+| L-343 | applied: converge LOG.md contract line appended every run by position (last 18:35, this run next); HQ union counted by hash, not clock | 19:05 |
+| L-344 | not relevant: Converge mints no census/breach rows; renderer-split rule noted for duplicate scans | 19:05 |
+| L-345 | applied: resolutions cite outside repo files verified by sed this run (B072.md:72, CLOCK.md:124, b076-080.style.md:6, HADI_ARC:48), no local-only cite | 19:05 |
+| L-346 | applied: closure stamps quoted exactly 'CLOSED by <id>'; CONVERGE row flipped done (not done-unreviewed) so report gate not bypassed | 19:05 |
+| L-347 | applied: duplicate sweep covered whole beat files B071/B078 (all copies), not one line; unit beats not touched this run | 19:05 |
 ## Applied-by — Noema, L-340..L-346 (2026-12-12 19:00 EST, cycle1900)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
