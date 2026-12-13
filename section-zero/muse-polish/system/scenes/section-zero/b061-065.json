@@ -12037,7 +12037,25 @@
           }
          ]
         },
-        "why": "solid house arrow, house colour (purpose_return.py:193 BGR (116,210,249) -> RGB #f9d274, cut RGB (251,231,140)@421.533; width 5.5 code x2.27 = same ratio as rays 4.4->10), tail = common origin, tip = project(house) = origin + delta*1.85 (purpose_return.py:61) at the B064 pose. Stays to beat end; B065 inherits it (B065.md:109)."
+        "why": "solid house arrow, house colour (purpose_return.py:193 BGR (116,210,249) -> RGB #f9d274, cut RGB (251,231,140)@421.533; width 5.5 code x2.27 = same ratio as rays 4.4->10), tail = common origin, tip = project(house) = origin + delta*1.85 (purpose_return.py:61) at the B064 pose. Stays to beat end; B065 inherits it (B065.md:109).",
+        "tracks": {
+         "scale": [
+          [
+           448.454461,
+           1
+          ],
+          [
+           448.644461,
+           1.1,
+           "smooth"
+          ],
+          [
+           448.844461,
+           1,
+           "smooth"
+          ]
+         ]
+        }
        },
        {
         "id": "b065-house-head",
@@ -12061,7 +12079,25 @@
           "color": "#ffdc7a"
          }
         },
-        "why": "arrowhead of b064-house (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code; same recipe as b062-fan)."
+        "why": "arrowhead of b064-house (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code; same recipe as b062-fan).",
+        "tracks": {
+         "scale": [
+          [
+           448.454461,
+           1
+          ],
+          [
+           448.644461,
+           1.1,
+           "smooth"
+          ],
+          [
+           448.844461,
+           1,
+           "smooth"
+          ]
+         ]
+        }
        },
        {
         "id": "b065-leader-house",
