@@ -435,3 +435,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-290 exit23 / L-545: body REVIEW without fm review: 19-key+reason block refused — fm block first. t-067: FAIL-fixed = review quality, NOT effectiveness; only landed producer proof counts. claim_gate --mint-owed before reporting; mint measured work same cycle.
 - L-547: redo mint = id grep in plans/jobs/ctx + running-worker check counted. L-548: heading grep at write time (learn0958 0 in 4 files), section1 dup0. L-549: path gate is_dir first, refuse named. L-550: stage label numerator first, never ends ok below 100%.
 - Check: grep learn0958 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-10.md >=1 each and grep 'R-291 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 77. Reviews r-292/r-293 REV-1008 (Reviews 10:10 EST, W1/W2/W3 GH<=4+1)
+- r-293: manifesto-11 Noema section before :55 🔨/✅ + Applied-by L-549..L-552 + mint-owed STD B079.6/B080.1/B082.5/B082.6/B082.7/B082.8 owner ravi no twins; LESSONS full-blob append owed (GraphQL text truncated 850338B, never overwrite). Inbox json_writes=1 != effective: _landed+validator+still+flip gate (3301/3267). Local snapshot != landed file: verify paste/sweep on fresh blob before FAIL stands (2263/3301).
+- 3301 B073 ok4/wrong1 eff-no inbox, 2263 B079 ok4/wrong1 eff-no paste/provenance, 3267 B065 ok5/wrong0 eff-no still14893 dl11:00.
+- Check: grep REV-1008 plans/jobs/ctx/3301.md plans/jobs/ctx/2263.md plans/jobs/ctx/3267.md >=1 each.
+
