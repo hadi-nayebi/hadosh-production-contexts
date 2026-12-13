@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "LEARN-UNBLOCK-6172",
+  "author": "ravi",
+  "files": [
+   "context/reports/10163.md",
+   "hq/HQ.json",
+   "jobs/ctx/10163.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "10163.md": [
+    0,
+    1678
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B023 density exception PACING, 6172 withdrawn, L-405 uptake HQ",
+  "enqueued_at": 1797135754.0029252
+ },
+ {
+  "job_id": "ATOM-B072-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3658.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797135862.0106323
+ },
+ {
+  "job_id": "REV-FIX-2243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10080.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-partial",
+  "what": "review: effective yes",
+  "enqueued_at": 1797135865.6236382
+ },
+ {
+  "job_id": "SYNC-MERGE-2325",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "context/B086.md",
+   "context/B087.md",
+   "context/B088.md",
+   "jobs/ctx/2203.md",
+   "jobs/ctx/2205.md",
+   "jobs/ctx/2206.md",
+   "jobs/ctx/3229.md",
+   "jobs/ctx/9946.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "B085.md": [
+    122392,
+    122482
+   ],
+   "B086.md": [
+    109754,
+    109824
+   ],
+   "B087.md": [
+    135031,
+    135091
+   ],
+   "B088.md": [
+    124718,
+    124818
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2325",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-02/check_v3/MAP.md",
+   "context/units/unit-03/fresh_recheck_v2.md",
+   "context/units/unit-03/patches_v2.json",
+   "context/units/unit-05/build_pdf_u05.py",
+   "context/units/unit-05/consolidation_v1.json",
+   "context/units/unit-05/make_consol_v1.py"
+  ],
+  "lines_added": 76,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    12670,
+    13630
+   ],
+   "MAP.md": [
+    0,
+    2363
+   ],
+   "fresh_recheck_v2.md": [
+    0,
+    5525
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

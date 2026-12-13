@@ -22,7 +22,7 @@ items = [
  dict(id='approval', label='Hadi approval', weight=1, done=0.0, evidence="Hadi's last 1%"),
 ]
 C = dict(unit='unit-05', version='v1', items=items,
- eta_final_est="v2 after Hadi's visual stamp/feedback (est., not a commitment)",
+ eta_final_est="v2 after Hadi's stamp (est.)",
  cover_note='Boundary confirmed 21:15 · transcript LOCKED 22:25 · frames = our staging player · film mostly skeleton (under construction)',
  left=['Hadi: stamp the visual layer or give feedback (80% checkpoint, 20:36 rule)',
   'Audio: locked takes for 9 beats (row 9946), incl. the two new B055 sentences; then re-time every panel from the new takes',

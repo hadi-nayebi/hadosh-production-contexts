@@ -129,6 +129,7 @@ def panel_at(pg, d, p, x, yv):
             if i == len(tries) - 1: raise
     BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))
     LETTERED[p['panel']] = (im.copy(), BOXES.get(p['panel'], []))
+    os.makedirs(os.path.join(H, 'out', 'lettered'), exist_ok=True); im.save(os.path.join(H, 'out', 'lettered', f"p{p['panel']:02d}.jpg"), quality=90)
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=INK, width=7)
     n = p['note']
     tag = ' · hinge-in (Unit 4)' if n.startswith('hinge-in') else (' · AUDIO OWED' if p.get('audio_owed') else '')
@@ -211,7 +212,7 @@ textpage('Written description: what is said, and what moves while it is said (ex
          [(f"P{p['panel']} · {p['beat']} · {sp(p)} · frame {p['frame_t']:.1f} s   “{' '.join(p['balloon_text']) or '(silent)'}”", 'On screen / moving: ' + p['moves'] + ('  [' + p['note'] + ']' if p['note'] else '')) for p in P])
 textpage('PROPOSED motion — one idea per beat (NOT in the video; for Hadi, sourced)',
          [(f"{b} · " + (f"old take {v['t0']:.1f}–{v['t1']:.1f} s" if v.get('t0') is not None else f"proposed slot {v['proposed_slot'][0]:.1f}–{v['proposed_slot'][1]:.1f} s") + f" · “{v['text']}”", 'PROPOSED: ' + v['proposed'] + '  [src: ' + v['proposed_src'] + ']  Noema keep-out: ' + v['noema_keepout']) for b, v in D['beats'].items()])
-_r = Image.open(os.path.join(H, 'groundtruth', 'cutref', 'sheet.jpg')).convert('RGB'); _r.thumbnail((W - 2 * mar, HH - 300)); pg, d = newp(); header(d, 'REFERENCE ONLY · ChatGPT cut (not our video)'); pg.paste(_r, (mar, 200)); d.text((mar, 130), 'REFERENCE ONLY: ChatGPT cut review-cut-2e35928.mp4, cut ~309-352 s. Not our video, not a panel. Shows what the PROPOSED motion refers to (photo grows, arrows lift to 3D, rotate, side view from a far origin).', font=fnt(40, True), fill=RED); pages.append(pg)
+_r = Image.open(os.path.join(H, 'groundtruth', 'cutref', 'sheet.jpg')).convert('RGB'); _sc = min((W - 2 * mar) / _r.size[0], (HH - 330) / _r.size[1]); _r = _r.resize((int(_r.size[0] * _sc), int(_r.size[1] * _sc)), Image.LANCZOS); pg, d = newp(); header(d, 'REFERENCE ONLY · ChatGPT cut (not our video)'); pg.paste(_r, (mar, 260)); d.text((mar, 110), 'REFERENCE ONLY: ChatGPT cut review-cut-2e35928.mp4, cut ~309-352 s. Not our video, not a panel.', font=fnt(44, True), fill=RED); d.text((mar, 180), 'Shows what the PROPOSED motion refers to: photo grows in the void, arrows lift into 3D, fan rotates, side view from a far origin.', font=fnt(38), fill=RED); pages.append(pg)
 sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n')
 items, sec = [], ''
 for l in sw:
