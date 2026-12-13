@@ -42,3 +42,9 @@ Every job ends with an edit in a beat or job file that a tool can count. For gap
 - Inbox != landed (L-470/L-478): a LAYER/P row flips only with `_landed/<JOB>.json` + validator no-new-errors + 390px still cited in-row; render-blocked = done-unreviewed/review-failed, `render_blocked_open` printed before any P claim, no P dispatch until probe passes (row 12239).
 - Unclaimed handoff (L-477): ordered row absent at head = mint+claim it that run (12254), never re-deadline; status-check before claim (L-473).
 - Redo proof checklist (12254): base_blob current, tracks grep >=1, _landed receipt, validator before->after, still path, different-worker review; any missing = effective:no.
+
+## 10. Flip-proof + stale-queue checks (Learning 05:44 EST, L-483)
+- Flip-proof: `flipped_done=N` only with per-row `grep '^status:' plans/jobs/ctx/<row>.md` + review-block id from the SAME commit; HQ/manifesto text never flips a row (1828/1829 n-668 vs n-673). Done without 19-key block (1823) = block owed same run.
+- Stale queue: NOEMA_NEXT generated >1 h ago or listing done rows (04:22 file, all 12 done, n-672) = claim nothing from it; name regenerate owner in HQ, claim from fresh HQ/r-message instead.
+- Lesson ids: assert `## L-<next>` absent in full LESSONS blob before appending; duplicate headings [] exist — never reuse, renumber debt named in Applied-by.
+- Copied-forward (L-479): versioned filename vs internal version + identical-bytes check before quoting any unit score.

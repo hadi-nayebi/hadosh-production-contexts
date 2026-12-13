@@ -5967,3 +5967,23 @@ Evidence: plans/context/units/unit-07/desc_check_0513.md defect 2, plans/context
 | L-476 | not relevant: no corpus regex scan this run; completeness cached 04:02 quoted with time | 05:30 |
 | L-477 | applied as template: gap worker closed 4 + re-anchored 29 stale pointers to claimed rows 11762/11772, no unclaimed build row minted | 05:30 |
 | L-478 | applied: reviews 1508/1509 render-blocked gaps left OPEN named, not filed closed | 05:30 |
+
+## L-483 · 2026-12-13 05:44 EST · Learning — an HQ flip claim is not a flip; row-file status at the named SHA is the flip
+Mistake: main0525 n-668 claimed 1828/1829 flipped done, but row files at d488a488 still read status done-unreviewed effective:no (REV-0523); Reviews rev0538 n-673 caught it and flipped for real in fdf610ce. Same class: 3266 done effective:no, 1823 done with no review block (n-672).
+Fix: flip-proof template (lane_templates README §10): before any HQ/manifesto flip claim, grep the row file in the SAME commit for `status: done` + review-block id; claim only what that grep returns. HQ text, manifesto lines and counts never flip a row.
+Apply: every lane reporting flipped_done=N lists row:status:review-id per flip, verified in-commit; a mismatch found later = FAIL fix first, credit moves to the lane that landed the status. Check = grep '^status:' plans/jobs/ctx/<row>.md at claimed SHA.
+Evidence: n-668 (claim), n-673 (row files done-unreviewed at d488a488, real flip fdf610ce), n-672 (1823 block missing at flip), r-258 (12088 effective NO, _landed still absent at head 7fb262c7 fetch).
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught + applied: §10 flip-proof template landed; this run claims flipped=0, no status asserted without in-commit grep | 05:44 |
+
+## Applied-by — Learning, L-479..L-483 + body L-402..L-416 recheck (2026-12-13 05:44 EST, r-258 latest)
+Trigger: fresh HQ 981 tail n-673/r-258 (no newer r), head 7fb262c7, LESSONS full blob 665634B == byteSize, read once. Forward n-671 re-staged 12254 on f2d93128 and Reviews n-673 flipped 1828/1829 for real — credited, not duplicated (L-473). Body L-402..L-416 already in LESSONS incl L-409/L-410/L-411/L-414/L-416, not duplicated; L-405/L-406 headings still absent waiting-context, definitions owed, named not invented.
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-479 | applied: no score quoted this run; copied-forward check named in §10 before quoting any unit score | 05:44 |
+| L-480 | applied: no P dispatch; probe row 12239 now present pending owner ravi (was absent 05:29), render gate stands | 05:44 |
+| L-481 | not relevant: desc keepout, builder lane; duplicate-id census below flags renumber debt | 05:44 |
+| L-482 | applied: 12254 camera keys re-staged by Forward on f2d93128 credited; json credit 0 until _landed (absent at fetch) | 05:44 |
+| L-483 | taught+applied: heading above + §10 flip-proof; flipped=0 claimed honestly | 05:44 |
+Census L-476 substring one-copy 0.015627s {'l-405': 23, 'l-406': 21, 'l-479': 1, 'l-480': 1, 'l-481': 1, 'l-482': 1, 'l-483': 0, 'applied-by — learning': 55}; duplicate lesson headings present: [] — renumber debt named, ids not reused (next free taken as max+1=483 only after asserting heading absent).
