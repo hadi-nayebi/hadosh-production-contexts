@@ -32,7 +32,9 @@ The writer (run by the pusher supervisor or by hand; serialized by a lock):
 One cycle = free /rate_limit, 1 ref GET (+ commit GET + tree GET only if the head moved since the
 last cycle), 1 blob POST per changed BINARY file (text goes inline), 1 tree POST, 1 commit POST,
 1 PATCH (force=False). On 422: re-read the ref ONCE, re-check bases, rebuild, PATCH once; else back
-in the queue. A path whose staging content changed since the worker's base is NOT overwritten:
+in the queue. ANY failure after take_all() (Stop or generic exception, e.g. RemoteDisconnected)
+puts the taken entries back in the queue for the next cycle (FIX-STAGEWRITER-PUTBACK, row 18813);
+only a landed batch is consumed. A path whose staging content changed since the worker's base is NOT overwritten:
 the entry goes to STAGE_CONFLICTS.jsonl (redo on the new head), the rest of the batch lands.
 Per-job ledger: plans/jobs/ledger/stage-<YYYYMMDD-HHMMSS>.json, enqueued to the jobs pusher (rides its
 next batch commit on muse/sz-jobs, zero extra calls) + one line per job in the commit message.
@@ -258,6 +260,7 @@ def main_cycle(dry=False):
         entries = take_all()
     if not entries: return 'queue empty'
     # latest snapshot per path wins (film order = enqueue order)
+    landed = False   # PATCH succeeded: batch is on staging, never re-queue it
     try:
         if dry:
             head, rem = st.get('head') or 'DRYRUN', dict(st.get('rem', {}))
@@ -281,6 +284,7 @@ def main_cycle(dry=False):
         if not ok:
             put_back(entries); save_state(st); log(f'NOT LANDED (head moved twice) {len(entries)} entries back in queue | calls {n[0]}')
             return 'not landed'
+        landed = True
         for rel, (d, _) in by_path.items(): st['rem'][rel] = gsha(d)
         st['head'] = sha; st['tree'] = globals().get('_last_tree', st.get('tree'))
         record_conflicts(conflicts)
@@ -290,7 +294,28 @@ def main_cycle(dry=False):
         s = f'BATCH {sha[:7]} on {BR}: {len(batch)} jobs, {len(by_path)} files, conflicts {len(conflicts)} | calls {n[0]} | ledger {led}'
         log(s); return s
     except Stop as ex:
-        put_back(entries); save_state(st); log(f'STOP {ex} | calls {n[0]}'); return f'STOP {ex}'
+        if not dry and not landed: put_back(entries)
+        save_state(st); log(f'STOP {ex} | calls {n[0]}'); return f'STOP {ex}'
+    except Exception as ex:
+        # FIX-STAGEWRITER-PUTBACK (row 18813): a generic failure after take_all()
+        # emptied the queue (14:37 RemoteDisconnected from gh.call) used to
+        # propagate to the --loop handler, which only logged LOOP ERROR, so the
+        # taken entries were silently dropped (spools 1797190385607 +
+        # 1797190341145-11161). Put them back so the next cycle retries them.
+        # Dry-run entries were never taken (put_back would duplicate them) and
+        # a landed batch is already on staging, so neither is re-queued.
+        restored = 0
+        if not dry and not landed:
+            try:
+                put_back(entries); restored = len(entries)
+            except Exception as pb:
+                log(f'PUT_BACK FAILED {type(pb).__name__}: {pb} | entries NOT restored: '
+                    + ','.join(e.get('id', '?') for e in entries)[:400]
+                    + ' (spool dirs kept; re-enqueue by hand)')
+        try: save_state(st)
+        except Exception: pass
+        log(f'ERROR {type(ex).__name__}: {ex} | {restored}/{len(entries)} entries back in queue | calls {n[0]}')
+        return f'ERROR {type(ex).__name__}: {ex} ({restored} entries back in queue)'
 
 
 def read_head(api, st, force=False):

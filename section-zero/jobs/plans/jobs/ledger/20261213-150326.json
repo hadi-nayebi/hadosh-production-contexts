@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1503",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3291.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1503",
+  "author": "ravi",
+  "files": [
+   "context/stage_writer.py",
+   "context/units/unit-07/render_v3/log_r16.txt",
+   "context/units/unit-07/render_v3/log_r17.txt",
+   "context/units/unit-07/render_v3/r17.json",
+   "context/units/unit-07/render_v3/r18.json",
+   "context/units/unit-07/render_v3/rt16.json",
+   "context/units/unit-07/render_v3/rt17.json",
+   "context/units/unit-10/v2work/render/p15.proj.json"
+  ],
+  "lines_added": 308,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
