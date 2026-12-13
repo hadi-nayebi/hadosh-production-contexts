@@ -1,0 +1,63 @@
+{
+ "version": "v2",
+ "panels": [
+  {
+   "panel": 12,
+   "beat": "B107.3",
+   "img": "p12.jpg",
+   "visual": "new",
+   "source": "v1work/gen/media-generation-u14-p11-0-8ea0a6c9-ba87-4836-a030-2e17145f97d3.webp",
+   "balloons": [
+    "That journey starts in Chapter One.",
+    "Subscribe and follow along, so you don't miss it."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.03,
+     0.035,
+     0.439,
+     0.144
+    ],
+    [
+     0.45,
+     0.035,
+     0.897,
+     0.207
+    ]
+   ],
+   "area": 0.122,
+   "lettering": [
+    "B 50px, min 50px, keywords 0, words 6, box (0.03, 0.03, 0.44, 0.14), hand-switch 2/30",
+    "B 50px, min 50px, keywords 0, words 9, box (0.45, 0.03, 0.9, 0.21), hand-switch 0/41",
+    "area 12%, keep-outs clear"
+   ]
+  },
+  {
+   "panel": 13,
+   "beat": "B107.4",
+   "img": "p13.jpg",
+   "visual": "new",
+   "source": "v2work/gen/media-generation-u14v2-p13-empty-0-f52079d3-3f88-4687-bd6d-3b6c5f213848.webp",
+   "balloons": [
+    "And the picture you developed here comes with us."
+   ],
+   "tags": [
+    "3D arrows (Blender) from one origin inside the tray corner"
+   ],
+   "balloon_boxes": [
+    [
+     0.03,
+     0.035,
+     0.584,
+     0.144
+    ]
+   ],
+   "area": 0.061,
+   "lettering": [
+    "B 50px, min 50px, keywords 0, words 9, box (0.03, 0.03, 0.58, 0.14), hand-switch 1/41",
+    "area 6%, keep-outs clear"
+   ]
+  }
+ ]
+}

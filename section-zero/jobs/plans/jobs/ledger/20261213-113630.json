@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "LAYER-B067-1-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14443.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797179548.919515
+ },
+ {
+  "job_id": "REF-OK-CLOSE-1130",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/16484.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row for dash-flag-1042-2",
+  "enqueued_at": 1797179561.7944753
+ },
+ {
+  "job_id": "SYNC-MERGE-1136",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11236.md",
+   "jobs/ctx/13158.md",
+   "jobs/ctx/2263.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1136",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-14/panels_v2.json"
+  ],
+  "lines_added": 84,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
