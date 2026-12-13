@@ -53,7 +53,7 @@ def mask(img):
     m0 = ((a > 75) | (e > 60)).astype('uint8') * 255  # isolated specks (stars, grain) are not content: density over 9 px
     d = np.asarray(Image.fromarray(m0).filter(ImageFilter.BoxBlur(4)), float) / 255
     return d > 0.10
-PAD = {}
+PAD = {12: 14}  # P12: cloud-outline bumps reach ~5 px past the layout box; fresh check round 3 measured 4-5 px clear, so pad 14 guarantees >=6 px to the drawn outline
 XRANGE = {7: [(0.0, 0.40), (0.45, 1.0)], 12: [(0.0, 0.30), (0.0, 1.0)]}  # reading order: first balloon left, second right (fresh lettering check)
 def fits(m, x, y, w, h, pad=6):
     H_, W_ = m.shape; x0, y0, x1, y1 = int(x - pad), int(y - pad), int(x + w + pad), int(y + h + pad)

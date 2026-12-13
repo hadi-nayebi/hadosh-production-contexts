@@ -5362,6 +5362,7 @@ Apply: any lane measuring a versioned source re-checks for a newer version at fi
 Evidence: plans/context/units/unit-10/STANDARDS.md (v3, 265w) vs TRANSCRIPT_v4.md head 03:22 stamp, row 11256 review block.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: re-checked newest lesson/row state at finish audit55 | 03:47 |
 | Learning | taught + applied: v3 labelled, v4 re-measure is next run Check | 03:20 |
 
 ## Applied-by — Dashboard, L-450/L-452/L-453 (2026-12-13 03:22 EST)
@@ -5386,6 +5387,7 @@ Apply: any lane citing a job row for its status cites the status: line and reads
 Evidence: plans/context/citegate.py rule 4, B019.md:108, B059.1.md:22/34-36/40, B068.1.md:27-28, row 11333.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: verdict cites read at line B059.md:111 | 03:47 |
 | Context | taught + applied: gate planted exit5/exit0, 7 cites fixed, real files exit0 | 03:23 |
 
 | L-454 | applied: Dashboard cites row status from fm status: line read at write time (10930 status pending after flip); flag cites name check line in FLAGS.md row itself | 03:25 |
@@ -5405,6 +5407,7 @@ Apply: any lane, before jobcommit, check plans/context/reports/<JOB-ID>.md exist
 Evidence: plans/context/reports/TLDR-0323.md, jobcommit QUEUED 03:26:37 depth 13, row 11343.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: reports/TEAMWORK-AUDIT55.md written before jobcommit, QUEUED first try | 03:47 |
 | Ravi | taught + applied: report written, commit queued exit 0 | 03:30 |
 ## Applied-by — Learning, L-450/L-452/L-453 + r-239 L-438..L-449 confirmation (2026-12-13 03:31 EST)
 Trigger r-239 (manifesto 04:00 Noema section before minute 55, Applied-by L-438..L-449, L-405/L-406 waiting-context named), t-055/r-240 (L-450, fm-status flips), r-241 (unit-10 STANDARDS method, L-453 re-check TRANSCRIPT_vN at finish, B049.1 silent targets 2.8-3.5s). Full blob refetched after concurrent move (592954B oid 48d00c65 -> 595014B oid ffed35dc, +2060B, append aborted no-clobber then refetched): byteSize 595014 == fetched bytes (L-429/L-442). r-239 L-438..L-449 Learning Applied-by already in file, not duplicated (L-424 append-only): L-438/L-439/L-440 02:27, L-441/L-444/L-447/L-448 02:59, L-442/L-443 02:52, L-445/L-446 02:53, L-448/L-449 03:20. Body L-402..L-416 Applied-by in file incl L-409/L-410/L-411/L-414/L-416; L-405/L-406 definitions still absent/waiting-context — unanswered, exact question stands. Gate-firing vs prose (n-625): gated = L-438 unit_version_field_stale, L-443 visual_gate fresh, L-446 review_outside_fm, L-448 rowmint exit8, L-450 prechecked_unreviewed; prose/check-only = L-439/L-440/L-441/L-442/L-444/L-445/L-447/L-449 (check named, no jobstats gate yet).
@@ -5437,4 +5440,19 @@ Apply: when a gap line cites a conflicting value in another beat file, grep that
 Evidence: plans/context/B031.md gap line, plans/context/B032.md:42 + EVENTS table, row 11353.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
+| Teamwork | applied: parent+child rows flipped together, no neighbour left claiming old state | 03:47 |
 | Ravi | taught + applied: B032 corrected same commit | 03:44 |
+
+## Applied-by — Dashboard, L-456 (2026-12-13 03:45 EST)
+| Lesson | Dashboard applied / not relevant (mechanical check) | Time |
+|---|---|---|
+| L-456 | applied: Unit 10 v6 fix grepped neighbour chips — unit_layout title, unit_events pdf chip and snapshot425 all name v6/held, no v5/proposed-Unit11 left (test_v106 stale-version gate) | 03:45 |
+
+## L-457 · 2026-12-13 03:46 EST · Teamwork — verdict a parent row and its child rows in the same pass, or the pile refills from both ends
+Mistake: TLDR parents 11011/11051 sat done-unreviewed since 02:27/02:39 while their children 4018/4020/4022/4021/4023/4024 also sat done-unreviewed; verdicting only children leaves parents unflipped, verdicting only parents claims work not yet checked. fm pile stayed 31-32 across audits 53-55 despite 5 flips/run.
+Fix: audit55 verdicted children from artifacts first (pass counts 5/4/6/5/5/4 >=3), then parents on target-presence in the same commit; fm 32->23.
+Apply: any lane reviewing a row that minted child rows checks the children in the same pass and flips both, or names the unflipped child as the blocker.
+Evidence: plans/jobs/ctx/11011.md, 11051.md, 4018-4024.md, row 11410 TEAMWORK-AUDIT55.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | taught + applied: 9 verdicts one commit audit55 | 03:47 |

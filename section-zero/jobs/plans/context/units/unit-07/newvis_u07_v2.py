@@ -59,7 +59,7 @@ def proj3(C, yaw=35, pitch=45):
     ya, pi = math.radians(yaw), math.radians(pitch)
     return lambda x, y, lvl: (C[0] + x * math.cos(ya) - y * math.sin(ya), C[1] + (x * math.sin(ya) + y * math.cos(ya)) * math.cos(pi) - lvl * math.sin(pi))
 def map3d(n, h, mat, hilite=False, axis_rise=None, tiers=False):
-    C = (700, 400); pc = Pic(nv.void(), n); P = proj3(C)
+    C = (820, 440) if n == 5 else (700, 400); pc = Pic(nv.void(), n); P = proj3(C)   # v2 P5: shifted right/down so the balloon gets a clear top-left zone
     aa = np.array([(a, b) for _, a, b, _ in HOMES], float); v = (aa - aa[:12].mean(0)) * [1.55, -1.63] * K
     z = np.array([{'wood': 1, 'brick': 0, 'stone': -1}[m] for *_, m in HOMES], float) * 150 * h
     if not tiers and not hilite: z = z * 0
@@ -72,7 +72,7 @@ def map3d(n, h, mat, hilite=False, axis_rise=None, tiers=False):
         pc.poly(q, col, a); [pc.line(q[i], q[(i + 1) % 4], edge, 1.2) for i in range(4)]
     if tiers:
         for m in ('stone', 'brick', 'wood'): plane(lvls[m], INK[m], 14, tuple(int(c * .6) for c in INK[m]), 290, 150)
-    else: plane(0, (90, 120, 130), 22, (70, 92, 98))
+    else: plane(0, (90, 120, 130), 22, (70, 92, 98), *((300, 150) if n == 5 else (330, 170)))
     fa = P(360, 0, 0); ag = P(0, -230, 0)
     pc.line(C, fa, (120, 140, 134), 1.8); pc.line(C, ag, (120, 140, 134), 1.8)
     if not tiers:   # P8 v2: axis words collided with the tier labels and a wood shaft ran along 'age'; P5/P7 carry the axis names

@@ -42,3 +42,11 @@ Checker: fresh independent subagent (did not make the panels), 2026-12-13 03:39 
 - P12: give the frame a calculator identity without touching the carry: in code, add a display strip inside the top of the frame (thin rounded rectangle ≈(260–1790, 335–370) px or a short slot top-left, ≥6 px from balloon 2 and beads) and a small key grid (e.g. 3×3 rounded squares ≈1600–1780, 950–1110 px, bottom-right, mirroring the chat bubble at bottom-left), same thin orange line style. Keep balloons, beads, beams, tags and chat bubble unchanged.
 
 Round-2 tally: CONFIRMED 3 / OFF 1 / MISSING 0. Unit 9 overall now CONFIRMED 14 / OFF 1 / MISSING 0.
+
+
+## Re-check (round 3)
+Checker: fresh independent subagent (had not seen p12 before), 2026-12-13 03:45 EST. Method: viewed p12.jpg (2048×1152) at full size; per-pixel column reads with PIL at x=1000–1800, y=298–320 for the balloon-2-to-frame gap; balloons read by eye word for word.
+
+| Panel | Verdict (CONFIRMED/OFF/MISSING) | Evidence |
+|---|---|---|
+| P12 (B086.4) | OFF | Everything reads except one thing: an English (white-gold) tip and a Spanish (orange) tip, both tagged, with a bead string carried along an arc from English to Spanish; the frame now reads as a calculator (display strip ≈600–1450, 340–372 px, 3×3 key grid bottom-right); a small chat-bubble outline sits apart at bottom-left; 2 balloons, exact text, in order; no other labels. The problem is the gap: balloon 2's dark outline ends at y=307 and the frame's orange line starts glowing at y=312–313 (x=1000–1400), so only ~4–5 px are clear, under the 6 px minimum (the 9 px earlier passes measured to the cream fill, not to the outline). Fix: move the calculator frame top down ≥6 px (e.g. top edge from y≈313 to ≈321, display strip with it), or move balloon 2 up 6 px. Change nothing else. |

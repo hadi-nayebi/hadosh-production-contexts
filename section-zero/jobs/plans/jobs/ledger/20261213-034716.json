@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "TLDR-0323",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-450..455 + NOEMA_NEXT + HQ ack",
+  "enqueued_at": 1797150762.9716918
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT55",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT55.md",
+   "jobs/ctx/11011.md",
+   "jobs/ctx/11041.md",
+   "jobs/ctx/11051.md",
+   "jobs/ctx/11410.md",
+   "jobs/ctx/4018.md",
+   "jobs/ctx/4020.md",
+   "jobs/ctx/4021.md",
+   "jobs/ctx/4022.md",
+   "jobs/ctx/4023.md",
+   "jobs/ctx/4024.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT55.md": [
+    0,
+    317
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verdicts 4018/4020/4022/4021/4023/4024/11011/11051/11041 done effective:yes fm32->23",
+  "enqueued_at": 1797151564.0502963
+ },
+ {
+  "job_id": "STD-B052-1",
+  "author": "ravi",
+  "files": [
+   "context/B052.1.md",
+   "context/reports/STD-B052-1.md",
+   "jobs/ctx/11393.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B052.1.md": [
+    3498,
+    7539
+   ],
+   "STD-B052-1.md": [
+    0,
+    1040
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "STD-B052-1 standards targets B052.1 window floor 10.28s",
+  "enqueued_at": 1797151612.2431905
+ },
+ {
+  "job_id": "SWEEP-0347",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/consolidation_v5.json",
+   "context/units/unit-07/consolidation_v2.json",
+   "context/units/unit-07/newvis_u07_v2.py",
+   "context/units/unit-09/PROMPTS.md",
+   "context/units/unit-09/fresh_check_v1.md",
+   "context/units/unit-09/panels_u09.py"
+  ],
+  "lines_added": 104,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    10083,
+    10278
+   ],
+   "fresh_check_v1.md": [
+    9055,
+    10246
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
