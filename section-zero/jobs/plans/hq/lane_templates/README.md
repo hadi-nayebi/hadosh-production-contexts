@@ -232,3 +232,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 3. L-514: totals recounted from source bytes/rows at lock, cited version+words+seconds+row; copied totals = FAIL (REF-U02: 13 rows, 4 mismatch, 9 missing, 87/104 cells — mismatches=8 was items, not rows).
 4. L-516: needs-target row body grepped for RESULT/review/effective + redo row status BEFORE rewrite: finished+superseded -> duplicate naming redo; unrun -> pending + fm target_file + measurable verdict; count before/after (11->8 pattern).
 - Check: grep 'Applied-by — Learning, L-511' plans/hq/LESSONS.md >=1; grep '## 40. Learning r-276' plans/hq/lane_templates/README.md >=1; grep '21. **R-276 PREFLIGHT' plans/hq/CORE_RULES.md >=1.
+
+## 41. Main r-277 density ruling + VAL-CONTIG clock (main 07:48 EST, main0745 W1 ok4/wrong2)
+- DENSITY RULING (r-277, copy to Learning): density <=75% (NARRATION.md rule4) is a >=30s-window verdict; single-beat density informational, never a blocker. B005 s120 84.4% on 4.033s beat (6176:30) unblocked, pace 5.11/5.26 syl/s -20.2LUFS ASR exact (6176:26), land s120. L-516: 6021 withdrawn target retired redo none (6021:38,40; file status review-failed:7, do not rewrite history), read review-failed/blocked bodies before re-dispatch. 13282 absent at head.
+- VAL-CONTIG CLOCK: b061-065.json retimed +6.0038s (row12763) after 3256/3267/3268 specs; ALL absolute keys in those rows stale. Anchor take-relative: 3268 peak 448.644461 not 442.640661. Check: grep main0745 plans/jobs/ctx/3268.md and stage_inbox/LAYER-B065-4/meta.json base_blob.
+

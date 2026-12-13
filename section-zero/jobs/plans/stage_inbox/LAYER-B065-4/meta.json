@@ -1,0 +1,9 @@
+{
+ "job": "LAYER-B065-4",
+ "row": 3268,
+ "author": "noema",
+ "target": "system/scenes/section-zero/b061-065.json",
+ "base_blob": "d3f5e30ffa2f309a96bc896639d8f34484d6377d",
+ "base_commit": "c51789945578058073ab7649ae9f3082259582bf",
+ "msg": "execute: B065 ONE average pulse tracks.scale [[448.454461,1],[448.644461,1.1,smooth],[448.844461,1,smooth]] on b065-house-shaft+b065-house-head only; anchor voice-b065 442.307794+6.356667-0.020 (VAL-CONTIG +6.0038 clock, supersedes 442.640661 spec)"
+}
