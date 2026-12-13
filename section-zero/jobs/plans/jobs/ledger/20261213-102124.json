@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-0957",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1013",
+  "enqueued_at": 1797175029.021284
+ },
+ {
+  "job_id": "STD-B060-1",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1013",
+  "enqueued_at": 1797175033.2837713
+ },
+ {
+  "job_id": "REF-U05-FILL-1013",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/REF-U05-FILL-1013.md",
+   "context/units/unit-05/REF.md",
+   "jobs/ctx/15578.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B056.md": [
+    151867,
+    152559
+   ],
+   "REF-U05-FILL-1013.md": [
+    0,
+    1778
+   ],
+   "REF.md": [
+    6310,
+    11052
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U05 fill 44 cells missing44->0/66 ok0 mismatch11 PROPOSED B056",
+  "enqueued_at": 1797175110.1935909
+ },
+ {
+  "job_id": "SYNC-MERGE-1021",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3302.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1021",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/STANDARDS.md",
+   "context/units/unit-12/v2work/render/p06.proj.json",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "STANDARDS.md": [
+    7697,
+    8259
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

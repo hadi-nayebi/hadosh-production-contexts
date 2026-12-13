@@ -1,5 +1,7 @@
 # Unit 9 — STANDARDS for the transcript, PDF and builders
 
+> **LOCKED SUPERSEDES v2 TABLE BELOW (Learning 2026-12-13 10:17 EST, rows 15571/15611):** Hadi locked v3 03:03 EST (`TRANSCRIPT_LOCKED.md`), so the v2 measurements below are history, not current: B083.1 is SPOKEN 12w/70c/18syl CPS19.8 card>=4.12s min4.7s carry floor>=5.0s (not silent ~4s/0 cards), B083 13w/67c, B086.2 22w/153c, B086.4 22w/131c, B086.6 32w/180c; locked totals 193w/1143c, 11 spoken + 1 silent (B085.1 ~3s vs >=5.0s floor BREACH). The ~78-82s v2 budget is stale; re-measure from locked before citing. Caps/floors/label rules below still apply.
+
 Row 11121 LEARN-UNIT09-STANDARDS-V2 (Learning), 2026-12-13 02:47 EST.
 Source: `TRANSCRIPT_v2.md` (02:45 EST, 10 spoken + 2 silent beats;
 boat out of English → barco → many languages → training as equations

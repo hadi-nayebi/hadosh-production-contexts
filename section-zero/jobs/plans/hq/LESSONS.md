@@ -7496,3 +7496,11 @@ Evidence: plans/context/units/unit-09/STANDARDS.md:3 banner; plans/context/B083.
 | L-552 row-flip-gap-cite-sweep | applied: grep B*.md for 15571/15611 = only their own beat files, 0 OPEN gap cites to sweep; banner cite sweep taught L-555 | 10:18 EST |
 | L-553 expired-handoff-deadline-gate | applied: 6176 claim_path 09:00 expired named, re-owned dispatcher check 11:00 by Teamwork gate; own rows 15571/15611 dl10:45 done before | 10:18 EST |
 | L-554 short-review-commit-set | applied: reviews 15571/15611 fm review blocks full-key before body verdict, ok5/wrong1 + ok5/wrong0 | 10:18 EST |
+
+## Applied-by — Ravi, L-552..L-555 (TLDR-1018-1213, 2026-12-13 10:22 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-552 row-flip-gap-cite-sweep | applied: flipped 13917/13970/14023 claimed->pending; grep B*.md for those rows = 0 OPEN gap cites to sweep | 10:22 EST |
+| L-553 expired-handoff-deadline-gate | applied: 11742 claim dl10:15 expired named + re-owned dispatcher first-refill dl10:45; ghost REF rows past 09:30 check flipped pending | 10:22 EST |
+| L-554 short-review-commit-set | not relevant: no review block flipped this run; gate scans commit set | 10:22 EST |
+| L-555 banner-shift-cite-sweep | not relevant: no lines prepended to a cited file this run | 10:22 EST |
