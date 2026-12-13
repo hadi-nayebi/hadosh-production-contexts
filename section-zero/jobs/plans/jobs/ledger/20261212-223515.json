@@ -1,0 +1,404 @@
+[
+ {
+  "job_id": "CONVERGE-2135-1212",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9728.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge Noema n-547 Unit5 checks into B052/B054 NOEMA sections with TRANSCRIPT_v3 governing lines; lessons L-375..L-380 Converge rows; hub regen",
+  "enqueued_at": 1797129587.1672566
+ },
+ {
+  "job_id": "UPDF-MATCH-U03",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/render_frames_v1.sh",
+   "context/units/unit-03/render_frames_v1b.sh"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 3 storyboard v1: 33 panels from staging frames (6bc68b44), ASR times, locked words, B035/B035a audio owed, B035a motion PROPOSED, fresh check 0/31 confirmed (rim + 23 content faults), score 60%",
+  "enqueued_at": 1797129723.8411384
+ },
+ {
+  "job_id": "LAYER-B105-1",
+  "author": "ravi",
+  "files": [
+   "context/B105.md",
+   "context/reports/LAYER-B105-1.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B105.md": [
+    55083,
+    55122
+   ],
+   "LAYER-B105-1.md": [
+    0,
+    2358
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: done-unreviewed: b105-void queued 1797129722640, spool!=base, validator 0 new, identity md5 x2, seam luma flat; report LAYER-B105-1.md"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797129868.558602
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-214530.json",
+   "jobs/ledger/stage-20261212-215027.json",
+   "jobs/ledger/stage-20261212-221527.json",
+   "jobs/ledger/stage-20261212-222029.json"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 4e70623 ledger (1 jobs)",
+   "sync/done: staging batch 6160fa4 ledger (1 jobs)",
+   "sync/done: staging batch 1cf83b6 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 22e207d ledger (1 jobs)",
+  "enqueued_at": 1797129930.027488
+ },
+ {
+  "job_id": "UPDF-DESC-U03-MOVES-FILL",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-UPDF-DESC-U03-MOVES-FILL.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-UPDF-DESC-U03-MOVES-FILL.md": [
+    0,
+    507
+   ]
+  },
+  "steps": [],
+  "stage": "producer",
+  "status": "done",
+  "what": "review UPDF-DESC-U03-MOVES-FILL (REV-2143)",
+  "enqueued_at": 1797130083.444239
+ },
+ {
+  "job_id": "TLDR-2133",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "context/B035.md",
+   "context/reports/TLDR-2133.md",
+   "jobs/ctx/9718.md",
+   "jobs/ctx/9738.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B034.md": [
+    27153,
+    31991
+   ],
+   "B035.md": [
+    23075,
+    30779
+   ],
+   "TLDR-2133.md": [
+    0,
+    682
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B034+B035 plan-ready 100pct",
+  "enqueued_at": 1797130087.8503711
+ },
+ {
+  "job_id": "TEAMWORK-LANDED-COMMITGATE-2146",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-LANDED-COMMITGATE-2146.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/9825.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-LANDED-COMMITGATE-2146.md": [
+    0,
+    530
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: landed/verdict-pending gate exit11 in commit path; verdicts 3208/9541/9678 yes, 9371 duplicate of REV-2043",
+   "?/done-unreviewed: L-384 lesson + citegate baseline 41 legacy LESSONS lines (widened regex refused all LESSONS commits)",
+   "?/done-unreviewed: audit43 entry + parity line"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2213 19-key block added to prose verdict",
+  "enqueued_at": 1797130095.04132
+ },
+ {
+  "job_id": "LAYER-B094d-1",
+  "author": "ravi",
+  "files": [
+   "context/B094d.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B094d.md": [
+    94327,
+    94896
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797130096.7573452
+ },
+ {
+  "job_id": "LEARN-UNIT03-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/9798.md",
+   "jobs/ctx/9798.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "9798.md": [
+    0,
+    1954
+   ]
+  },
+  "steps": [
+   "?/done: 9798 done: unit-03 STANDARDS.md 64 breaches B021-B035 hard caps first, B035a unmeasured"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review 9798",
+  "enqueued_at": 1797130107.8287334
+ },
+ {
+  "job_id": "LEARN-UNIT04-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/9788.md",
+   "jobs/ctx/9788.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "9788.md": [
+    0,
+    1494
+   ]
+  },
+  "steps": [
+   "?/done: Unit 4 STANDARDS.md: 31 B036-B040 breaches, B041-B048 targets only"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review 9788",
+  "enqueued_at": 1797130110.0426438
+ },
+ {
+  "job_id": "DASH-WORKERS-WRITER-STALL-2205",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9856.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "create: recurrence terminal row 9856 workers writer stall",
+  "enqueued_at": 1797131144.5641158
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-2.md",
+   "jobs/UPDF-APPLY-U01-2/after1.txt",
+   "jobs/UPDF-APPLY-U01-2/before.txt",
+   "jobs/UPDF-APPLY-U01-2/equiv.py",
+   "jobs/UPDF-APPLY-U01-2/equiv.txt",
+   "jobs/UPDF-APPLY-U01-2/fold_clocks.py",
+   "jobs/UPDF-APPLY-U01-2/identity_png.py",
+   "jobs/UPDF-APPLY-U01-2/offsets.md",
+   "jobs/UPDF-APPLY-U01-2/offsets.py",
+   "jobs/UPDF-APPLY-U01-2/removed_clocks.json",
+   "jobs/UPDF-APPLY-U01-2/render2.log",
+   "jobs/UPDF-APPLY-U01-2/validator-7170-root-pristine.txt",
+   "jobs/UPDF-APPLY-U01-2/validator-7170-root.txt"
+  ],
+  "lines_added": 1037,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-2.md": [
+    0,
+    1836
+   ]
+  },
+  "steps": [
+   "pending/done-unreviewed: done-unreviewed: writing clock folded fork 19.40/19.49 identity 295/295 queued 1797131549357"
+  ],
+  "stage": "pending",
+  "status": "done",
+  "what": "REV-2213 review verdict yes 19-key block",
+  "enqueued_at": 1797131609.6421545
+ },
+ {
+  "job_id": "LAYER-B094e-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B094e-1.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B094e-1.md": [
+    0,
+    2189
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B094e-1 (row 3523) done-unreviewed: b094e-void film [677.779264,684.469472] grade=b094d-void landed batch 6160fa4 blob 708b0ad3, validator 1 known/37 0 new, identity d8bd2c82 x2, seam luma flat"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797131677.544179
+ },
+ {
+  "job_id": "LEARN-UNIT02-STANDARDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/9867.md",
+   "jobs/ctx/9867.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "9867.md": [
+    0,
+    1477
+   ]
+  },
+  "steps": [
+   "?/done: LEARN-UNIT02-STANDARDS unit-02 STANDARDS.md"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review 9867",
+  "enqueued_at": 1797131845.6040711
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-6",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-6.md",
+   "jobs/UPDF-APPLY-U01-6/after-png.txt",
+   "jobs/UPDF-APPLY-U01-6/after.framemd5.txt",
+   "jobs/UPDF-APPLY-U01-6/before-png.txt",
+   "jobs/UPDF-APPLY-U01-6/before.framemd5.txt",
+   "jobs/UPDF-APPLY-U01-6/before2-png.txt",
+   "jobs/UPDF-APPLY-U01-6/diff.txt",
+   "jobs/UPDF-APPLY-U01-6/identity_png.py",
+   "jobs/UPDF-APPLY-U01-6/render.log",
+   "jobs/UPDF-APPLY-U01-6/validator-after.txt",
+   "jobs/UPDF-APPLY-U01-6/validator-before.txt"
+  ],
+  "lines_added": 1681,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-6.md": [
+    0,
+    3984
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "one clock documented in JSON (root+cameras.push clock_why), enqueued 1797131986140, identity+validator evidence in report",
+  "enqueued_at": 1797132053.5816548
+ },
+ {
+  "job_id": "ATOM-B072-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9936.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "PLAN-ATOM B072 pulses: plan/atoms/ATOM-B072-1.md + EXEC row 9936 gated on picture nodes",
+  "enqueued_at": 1797132348.3253472
+ },
+ {
+  "job_id": "TX-U05-LOCK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9946.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 5 transcript locked by Hadi 22:25 (v12, 11 beats); row 8494 released; staging row 9946",
+  "enqueued_at": 1797132380.2642615
+ },
+ {
+  "job_id": "SWEEP-2235",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/fix_v2.py",
+   "context/units/unit-04/fresh_check_v1.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "fresh_check_v1.md": [
+    0,
+    8574
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

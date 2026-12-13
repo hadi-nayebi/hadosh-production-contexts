@@ -1,0 +1,13 @@
+samples 1380000 span/frame mismatches 0
+  max|diff| 7.05e-08 at T=32.2083 ('writing', 'writing-b008/restage-handoff-writing-set/handoff-writing-set', 'y')
+  max|diff| 3.89e-08 at T=17.0000 ('writing', 'writing-set/writing-set-2/junction-ring', 'x')
+  max|diff| 3.21e-08 at T=16.9000 ('writing', 'writing-set/writing-set-2/pencil-placement-3/pencil-flight-2', 'x')
+  max|diff| 1.05e-08 at T=32.2083 ('writing', 'writing-b008/restage-handoff-writing-set/handoff-writing-set', 'x')
+  max|diff| 7.27e-09 at T=16.3333 ('writing', 'writing-set/writing-set-2/pencil-placement-3/pencil-flight-2', 'y')
+  max|diff| 6.16e-09 at T=17.0000 ('writing', 'writing-set/writing-set-2/junction-ring', 'y')
+  max|diff| 3.81e-09 at T=19.5083 ('writing', 'writing-set/writing-set-2/option-lower', 'revealRight')
+  max|diff| 2.95e-09 at T=16.8292 ('writing', 'writing-set/writing-set-2/junction-ring', 'opacity')
+  max|diff| 2.89e-09 at T=19.4750 ('writing', 'writing-set/writing-set-2/option-upper', 'revealRight')
+  max|diff| 2.85e-09 at T=16.7958 ('writing', 'writing-set/writing-set-2/pencil-placement-3/pencil-flight-2/writing-angle', 'angle')
+  max|diff| 5.28e-10 at T=14.7875 ('writing', 'card-placement/card-placement-2/card', 'opacity')
+  max|diff| 3.37e-10 at T=14.7333 ('writing', 'card-placement/card-placement-2/paper-contact', 'pose')

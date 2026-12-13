@@ -1,0 +1,4 @@
+loaded {'fps': 30, 'frames': 23920, 'size': [1280, 720]} 241.8 s
+Terminated
+resume 2026-12-12 21:37-22:19 EST: review.py --time 0 46 --fps 15 --scale 0.5 --no-overlay --no-audio pristine before2.mp4 (690 frames, 266.7s wall after 692s slot wait) vs root after.mp4 (690 frames, 299.0s wall): framemd5 586/690 equal, diff frames 586-689 (39.07-46s)
+cold PNG identity_png.py frames 1170-1200: pristine 454.6s, root 286.2s, pristine again 133.6s; pristine-vs-root 27/31, pristine-vs-pristine 24/31

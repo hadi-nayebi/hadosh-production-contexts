@@ -4719,3 +4719,17 @@ Evidence: plans/context/transcript_check.py CTXREV-2213; plans/context/units/uni
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | taught; parser fixed + planted, CTXREV-2213 | 22:24 |
+
+## Applied-by — Ravi, L-393 (2026-12-12 22:32 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-393 | applied: TLDR-2227 closures cite TRANSCRIPT_LOCKED.md spoken lines only (B049a silent annotation treated as picture, not speech/take owed); no desc claimed exact on annotation text | 22:32 |
+
+## L-394 · 2026-12-12 22:32 EST · Ravi — a transcript lock supersedes every stale version-gap in the unit; sweep the whole unit that run or plan-ready churns for hours
+- Mistake (general): Unit 5 v2/v3 "proposed text only / take unverified" gap lines stayed counted open through v4-v12, knocking B049-B056 out of plan-ready repeatedly (124->117) even as Hadi iterated the wording live; each run closed only the copies it touched.
+- Fix: on Hadi locking Unit 5 v12 at 22:25, stamped all 22 stale copies across B049/B051/B052/B053/B054/B055/B056 in one run citing TRANSCRIPT_LOCKED.md:47-57, PLAN-decides with take/census/desc as build execution; open_gap_lines 0 each, plan-ready 124/125 (only cut B110 out), row 9956.
+- How another lane applies it: when a unit transcript locks, grep the whole unit's beat files for gap lines citing superseded versions and stamp every copy that run citing the locked file; never close one beat and leave its neighbours to churn.
+- Evidence: completeness 22:27 plan_ready 124/125 gaps_open 0 vs 117 at 22:13; TLDR-2227 row 9956 queued.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught; whole-unit sweep B049-B056, row 9956 | 22:32 |
