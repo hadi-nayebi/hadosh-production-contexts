@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-0714-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0714-1213.md",
+   "jobs/ctx/12907.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0714-1213.md": [
+    0,
+    706
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B099 false gap stamped counted 4->3, 7019/5834 pending targets, 5835 duplicate, L-510",
+  "enqueued_at": 1797164696.7588983
+ },
+ {
+  "job_id": "SYNC-MERGE-0734",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7657.md",
+   "jobs/ctx/8280.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0734",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v2/log_r01.txt",
+   "context/units/unit-07/render_v2/log_r07.txt",
+   "context/units/unit-07/render_v2/r07.json",
+   "context/units/unit-07/render_v2/r08.json",
+   "context/units/unit-07/render_v2/rt01.json",
+   "context/units/unit-07/render_v2/rt07.json",
+   "context/units/unit-11/fresh_check_v2.md",
+   "context/units/unit-12/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-12/build_pdf_u12.py",
+   "context/units/unit-12/v1work/render/p03.proj.json",
+   "context/units/unit-12/v1work/render/p04.proj.json",
+   "context/units/unit-14/STRENGTHS_WEAKNESSES.md",
+   "context/units/unit-14/build_pdf_u14.py",
+   "context/units/unit-14/v1work/render/p06.proj.json"
+  ],
+  "lines_added": 436,
+  "lines_removed": 189,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    6887
+   ],
+   "STRENGTHS_WEAKNESSES.md": [
+    0,
+    1989
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
