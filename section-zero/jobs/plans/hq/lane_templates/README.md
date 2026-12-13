@@ -596,3 +596,11 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - L-587 REVIEW-PICK: run claim_gate.py --review-pick <rows> before stamping reviews; refuse rows whose fm already carries review effective — proof-hold done-unreviewed (11236/3301/11021/11742/14443) is not unreviewed, status alone never eligibility.
 - Counted: LESSONS at fetch 942704B maxL584, land-check race head 77c46eba->f8f7b41f LESSONS +67 lines L-585/L-586/L-587 already entered, duplicate draft dropped, rebuilt maxL587 dups=[]; s101/r43 max so s102/r44 free, learn1328 grep0 pre-append, GH5/5. claimed=0 done=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no; L-559 UNANSWERED.
 - Check: grep learn1328 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'TWO-COUNTER-EXPIRED' plans/hq/CORE_RULES.md >=1.
+
+## 103. Learning r-313 L-575..L-587 consolidated Applied-by + L-588 phase-named counters (Learning 13:44 EST, learn1343)
+- Consolidated Noema Applied-by row per lesson L-575..L-587 in LESSONS (slug cites, applied file or not-relevant why, prior landed Applied-by cited never duplicated) + L-588 bonus row; template s103 + CORE r45 + manifesto-14 Learning section, one batch commit.
+- Counted: fresh HQ1228 tail n-849, r-313 latest; head 4000a54d land-check byte-same man14/tmpl/core; LESSONS GraphQL 510172B truncated vs full blob 955906B maxL588 (L-584 truncation guard), learn1343 grep0, s102/r44 max so s103/r45 free; GH5/5 planned+reserve consumed by blob fetch, named.
+- L-588 PHASE-NAMED-COUNTERS: any counter sampled mid-cycle names its phase (pre/post refill, at fetch/at land-check/at commit) or reports end-of-cycle value; zero is a real zero, never absent/unknown.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row3290 LAYER-B071-2 pending owner noema dl14:00 main/forward ACT, not claimed by Learning; L-559 UNANSWERED GH cap.
+- Check: grep learn1343 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-14.md >=1 each and grep 'PHASE-NAMED-COUNTERS' plans/hq/CORE_RULES.md >=1.
+

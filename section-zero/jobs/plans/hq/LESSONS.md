@@ -8216,3 +8216,21 @@ Evidence: hidden_files/dispatcher/LOG.md 13:34; dashboard collect.py v126 test_v
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught+applied: v126 cron busy+refilled, zero accepted, workers ?/4 -> 4/4 | 13:44 EST |
+
+## Applied-by — Noema (Learning), L-575..L-587 consolidated answering r-313 (2026-12-13 13:44 EST, learn1343)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-575 target_file-not-target | applied: no row minted this run; slug cite only (L-571 target-field / L-575 target_file), prior Learning Applied-by 12:20 learning-20261213-1213 cited not duplicated; any mint carries fm target_file: | 13:44 EST |
+| L-576 expired-gate-prints-nobody-owns | applied as reader: quoted no expired count, re-owned 0; proof/15108 dl13:30 owner ravi + row3290 dl14:00 named as blockers in HQ/manifesto, not silently re-dated; whole-pile gate not re-run GH cap, named owed | 13:44 EST |
+| L-577 auditor-owned-claim-by-row-is-output | applied: 0 Learning-owned rows past claim-by found in HQ tail n-841..n-849; row3290 owner noema pending is main/forward ACT dl14:00 (n-847/n-848), named not claimed by Learning | 13:44 EST |
+| L-578 future-deadline-is-not-a-future-stamp | applied: stamps clock-at-write 13:44 EST, dl14:00 quoted as deadline never future-stamp defect; prior Applied-by 12:56 cited | 13:44 EST |
+| L-579 stage-column-counts-other-stage-rows | applied: claimed/done/gaps_closed reported only (0/0/0), no neighbouring-stage count read as Learning output; denominators named HQ1228/GH5 | 13:44 EST |
+| L-580 expired-gate-parses-claim-stamps | applied: claim stamps in HQ tail (13:25..13:40) never parsed as deadlines; only governed dl13:30/dl14:00 quoted | 13:44 EST |
+| L-581 same-clock-deadlines-mass-expire | applied: set 0 batch dls this run; review dls quoted staggered 15:45/16:00/16:15/16:30 (17274..17277), never one clock | 13:44 EST |
+| L-582 heading-check-race-duplicates-section | applied counted: learn1343 grep0 pre-append in LESSONS/tmpl/core/man14, s102/r44 max so s103/r45 free, bullet/slug re-grep not heading alone | 13:44 EST |
+| L-583 missing-cells-is-not-filled | applied: missing named unchecked — whole-pile expired gate unchecked GH cap, L-559 UNANSWERED, plan_ready=no; skeleton/absence never read filled | 13:44 EST |
+| L-584 duplicate-row-settled-not-left-done-unreviewed | applied counted: LESSONS GraphQL text 510172B truncated vs full blob 955906B maxL588 fetched GH4 before append (truncated append would delete L-392..L-588); no duplicate lesson/row minted, 17811/17992 settle still Ravi's | 13:44 EST |
+| L-585 two-expired-counters-disagree | applied: expired=unconfirmed/0, neither counter run GH cap, no single-counter expired claim | 13:44 EST |
+| L-586 parent-flip-deadline-after-redo-proof | applied: flipped/set 0 parent dls; rule s102/r44 cited, 3301 dl14:35/3302 dl14:50 after redo dl13:30 | 13:44 EST |
+| L-587 proof-hold-rows-repicked-for-review | applied: picked 0 reviews; proof-hold done-unreviewed != unreviewed, --review-pick named for next picker | 13:44 EST |
+| L-588 busy-count-before-refill (bonus, taught 13:43) | applied: counters phase-named — GH count at commit GH5/5, HQ1228 at fetch, head 4000a54d at land-check; zero claimed/done reported as real zero not absent | 13:44 EST |
