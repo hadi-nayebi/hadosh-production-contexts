@@ -6,8 +6,9 @@
       "beat": "B049",
       "keepout": "No speed/third axis yet; no boatness label; no average arrow.",
       "panel": 1,
-      "transcript": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
-      "visual_move": "Workshop photograph reappears inside computer void, then dissolves to the flat 2-number arrow plane; size/history axes light in turn, arrows settle as directions. Recap, no new object."
+      "transcript": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.",
+      "visual_move": "Workshop photograph reappears inside computer void, then dissolves to the flat 2-number arrow plane; size/history axes light in turn, arrows settle as directions. Recap, no new object.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:47"
     },
     {
       "arc": "ARC-5",
@@ -15,8 +16,9 @@
       "keepout": "Silent beat: no narration, no new label, no speed/third axis yet.",
       "panel": 2,
       "transcript": "",
-      "transcript_status": "pending locked file absent at HEAD, wording not invented",
-      "visual_move": "Silent arrow lift: the arrows lift from the photograph/plane in silence, held long enough to read the lift before narration resumes."
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:48",
+      "visual_move": "Silent arrow lift: the arrows lift from the photograph/plane in silence, held long enough to read the lift before narration resumes.",
+      "silent_note": "(no narration: the arrows lift out of the photo in the picture only)"
     },
     {
       "arc": "ARC-5",
@@ -24,54 +26,62 @@
       "keepout": "No fourth direction; tips must not spread sideways — only the new axis separates them.",
       "panel": 3,
       "transcript": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
-      "visual_move": "Speed axis grows through the plane; tips lift above / sink below it in one continuous move, camera tilts just enough to read above-vs-below."
+      "visual_move": "Speed axis grows through the plane; tips lift above / sink below it in one continuous move, camera tilts just enough to read above-vs-below.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:49"
     },
     {
       "arc": "ARC-5→6 hinge",
       "beat": "B051",
       "keepout": "No average/middle arrow yet — question must hang unanswered; no boatness word.",
       "panel": 4,
-      "transcript": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
-      "visual_move": "Hold the 3D bundle; brief highlight passes tip-to-tip (differences), then fades, leaving the whole bundle as the question. Stillness on \"in common?\""
+      "transcript": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?",
+      "visual_move": "Hold the 3D bundle; brief highlight passes tip-to-tip (differences), then fades, leaving the whole bundle as the question. Stillness on \"in common?\"",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:50"
     },
     {
       "arc": "ARC-6 (4th dimension, all arrows perpendicular to it)",
       "beat": "B052",
       "keepout": "Tips do not move; arrows do not actually bend; no boatness/concept-space naming yet.",
       "panel": 5,
-      "transcript": "This time, there's room for one more direction. Keep the tips where they are, and move the shared starting point back along it.",
-      "visual_move": "Tips lock in place (visible freeze); shared origin recedes back along the new direction, shafts lengthen and swing into a fan. The payoff move of the unit."
+      "transcript": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.",
+      "visual_move": "Tips lock in place (visible freeze); shared origin recedes back along the new direction, shafts lengthen and swing into a fan. The payoff move of the unit.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:51"
     },
     {
       "arc": "ARC-6",
       "beat": "B052a",
       "keepout": "Reveal only; no boatness/concept-space naming yet, tips do not move.",
       "panel": 6,
-      "transcript": "Look closer.",
-      "transcript_status": "pending locked file absent at HEAD, wording not invented",
-      "visual_move": "Reveal after the origin recedes: camera/view settles on the fan and holds about 3s on 'Look closer.' so the shared direction can be inspected."
+      "transcript": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:52",
+      "visual_move": "Reveal after the origin recedes: camera/view settles on the fan and holds about 3s on 'Look closer.' so the shared direction can be inspected.",
+      "hold_annotation": "(hold ~3 s: slow reveal begins, camera pulls back along the arrows)"
     },
     {
       "arc": "ARC-6",
       "beat": "B053",
       "keepout": "No new arrows added; tip spread stays small vs shaft length; no labels beyond need.",
       "panel": 7,
-      "transcript": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
-      "visual_move": "Camera orbits to side view of the fan: small tip spread at the far end, long near-parallel shafts dominating the frame."
+      "transcript": "From the side, most of each arrow runs together.",
+      "visual_move": "Camera orbits to side view of the fan: small tip spread at the far end, long near-parallel shafts dominating the frame.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:53"
     },
     {
       "arc": "ARC-6",
       "beat": "B053a",
       "caption_cards": [
-        "[pending caption 1]",
-        "[pending caption 2]",
-        "[pending caption 3]",
-        "[pending caption 4]"
+        "There are two ways to draw these arrows.",
+        "As straight lines from the distant origin.",
+        "Or curving in toward a local origin,",
+        "the one every three-dimensional view needs,",
+        "where they differ only at their tips.",
+        "We'll stay with the straight lines,",
+        "and bring the local view back when we need it."
       ],
-      "keepout": "No new arrows added; wording pending, do not invent narration or labels beyond the two-ways comparison.",
+      "keepout": "No new arrows added; locked wording only, no labels beyond the two-ways comparison.",
       "panel": 8,
-      "transcript": "",
-      "transcript_status": "pending locked file absent at HEAD, wording not invented",
+      "transcript": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
       "visual_move": "Two ways to draw arrows shown in turn for comparison, same arrows and tips, so the drawing convention changes while the directions do not."
     },
     {
@@ -79,33 +89,42 @@
       "beat": "B054",
       "keepout": "The fan itself is never drawn as/on a tray — \"tray\" is the past view only; no average highlight yet.",
       "panel": 9,
-      "transcript": "On the tray, those arrowheads looked far apart. From here, we can see how closely they travel together.",
-      "visual_move": "Brief memory-inset / look-back of the tray view (arrowheads far apart), cut back to present fan travelling together; contrast is the panel."
+      "transcript": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.",
+      "visual_move": "Brief memory-inset / look-back of the tray view (arrowheads far apart), cut back to present fan travelling together; contrast is the panel.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:55"
     },
     {
       "arc": "ARC-7 (boatness plant; concept space named per Hadi 21:15, superseding ARC-8 not-named-yet)",
       "beat": "B055",
       "caption_cards": [
-        "This middle arrow",
-        "is their average.",
+        "This middle arrow is their average.",
         "Here in concept space,",
-        "it stands for",
-        "what these boats share.",
-        "We'll call it boatness,",
-        "a word you rarely hear."
+        "it stands for what these boats share.",
+        "We'll call it boatness.",
+        "You won't find it in a typical dictionary.",
+        "We made it up.",
+        "Ness usually goes on qualities,",
+        "like kindness or darkness,",
+        "not on things like boats.",
+        "Still, you can guess what it means:",
+        "what makes a boat a boat.",
+        "Hold on to that word.",
+        "We'll come back to it."
       ],
       "keepout": "Only the middle arrow is new; no -ness generalisation, no house/other concepts; label ≤3 words.",
       "panel": 10,
-      "transcript": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear.",
-      "visual_move": "Middle/average arrow fades in at bundle centre, others dim slightly; \"boatness\" label lands on \"boatness\" and holds. Naming panel of the unit."
+      "transcript": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it. (picture, proposed: small handwritten side note beside the word, \"made-up word\")",
+      "visual_move": "Middle/average arrow fades in at bundle centre, others dim slightly; \"boatness\" label lands on \"boatness\" and holds. Naming panel of the unit.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:56"
     },
     {
       "arc": "ARC-8 (return look-back)",
       "beat": "B056",
       "keepout": "No Unit 6 \"limit\" line/visual yet; do not leave the computer.",
       "panel": 11,
-      "transcript": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
-      "visual_move": "Camera swings to look back along the boatness arrow; shafts align, end-on pattern resolves into the second workshop photograph pattern. Closing rhyme with B049."
+      "transcript": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.",
+      "visual_move": "Camera swings to look back along the boatness arrow; shafts align, end-on pattern resolves into the second workshop photograph pattern. Closing rhyme with B049.",
+      "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:57"
     }
   ],
   "panels_count": 11,
@@ -114,7 +133,7 @@
     "plans/context/units/unit-05/STANDARDS.md"
   ],
   "span": "B049-B056",
-  "transcript_status": "Existing beats reused verbatim from prior desc; B049a/B052a/B053a pending locked file absent at HEAD, wording not invented (B052a 'Look closer.' from HQ r-204 summary); TRANSCRIPT_LOCKED.md absent at HEAD bbc40671 (0 bytes verified)",
+  "transcript_status": "locked: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:47-57",
   "unit": 5,
   "version": "v1"
 }
