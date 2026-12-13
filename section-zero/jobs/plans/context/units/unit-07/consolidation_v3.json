@@ -1,0 +1,100 @@
+{
+ "unit": "unit-07",
+ "version": "v3",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 0.6,
+   "evidence": "v2: staging has a picture only for B066-B068 and it is a flat 2D fan (Hadi 03:47 rule: no 2D fans), so P1/P2/P6 are now 3D redraws of those moments, not staging frames; all 20 panels are Blender 3D renders from seeded data (spec_u07_v2.py, spec_b064_u07_v2.py, spec_concept_u07_v2.py). Panels match the locked transcript but no panel is a frame of our player: staging rebuild row LAYER-U07-3D"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 2026-12-13 01:00): 13 beats, 20 panels, every locked word exactly once (asserted in panels_u07.py), max 2 balloons, max 17 words per balloon, Unit 1 lettering module"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames/transcript: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "v3: fresh check by a different fresh worker on out/u07_v3.pdf (fresh_check_v3*.md); see report"
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "desc_v2.json: 20 panels, moves 20/20 (film from frames + node whys; NEW VISUAL with \"film today\" on every new panel), one sourced PROPOSED per beat; times are PROPOSED slots (5.0 syl/s), not real take times: no take of the locked lines exists; v2 moves rewritten for all 20 redraws (equations, seeds, cottage 48/75)"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.5,
+   "evidence": "clock_v1.json + CLOCK_TABLE.md: proposed back-to-back slots 433.12-502.62 s beside the staging windows of the old takes; no staging window exists yet for the locked order (B067/B068.1 none) until row 10628 lands and the fragments are re-timed"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "v2: no comic cel restyle on the 3D panels (a posterize pass would flatten the real 3D geometry Hadi asked for); film style instead: dark void, emissive glowing arrows, soft origin halo, word labels only; props = b066 ceramics + A0 cottage"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "4 collage pages (big key panel + 2 small + a row) = the storyboard; every comic image appears once; 4 collage pages viewed at 60 dpi in a dry build: 20 panels once each, balloons in clear areas, no grid set; captions clipped to panel width after the dry check"
+  },
+  {
+   "id": "noema",
+   "label": "Noema cross-check / description",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "units/unit-07/desc_noema_v1.json does not exist: no credit"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 2026-12-13 01:00 EST: TRANSCRIPT_LOCKED.md (A5, flipped order)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "raw": 79.25,
+ "total": 79.25,
+ "score": 79.25,
+ "gate": "80% gate: units/visual_gate.py PASSED on fresh_check_v2d.md (20/20 NEW VISUAL panels CONFIRMED, no empty or duplicate panel); 3D rule (Hadi 03:47) met on all 20 per the fresh check, so no 79 cap; total is below 80 on its own (frames 0.6: no player frame; clock 0.5; Noema 0)",
+ "cap79": false,
+ "eta_final_est": "to 99: staging 3D rebuild (LAYER-U07-3D) gives player frames + one clock once row 10628 takes land; Noema description; then Hadi 1% (est.)",
+ "cover_note": "Transcript LOCKED 01:00 · all 20 panels lit 3D (13 bending arrows per local space, opening all round) · not yet in film (LAYER-U07-3D) · audio owed (row 10628)",
+ "left": [
+  "Hadi: stamp the visual layer, above all the 17 NEW VISUAL panels (B067 pair glow, B068 third axis, B068.1 split/regroup, pull-back, material + purpose steps, families, 13 directions)",
+  "Film: rebuild B066–B068 staging as the 3D homes space shown here (row LAYER-U07-3D) and apply DATA-U07-COTTAGE",
+  "Audio: all 13 locked lines (row 10628 TX-U07-LOCK); then re-time every panel from the real takes (clock + description go to 1.0)",
+  "Asset: stone-cottage ceramic (PROMPTS.md A0) is a proposal, not in assets/",
+  "Film gaps (not PDF gaps): B067-B082 in the locked order are not built (black/void on staging); B068 third axis not built",
+  "Noema: desc_noema_v1.json (independent description) for the cross-check",
+  "Hadi's last 1%"
+ ],
+ "changes_title": "v2 → v3 (what changed)",
+ "changes": [
+  "Homes local space P1–P8 re-solved in 3D: it now opens ALL ROUND the local origin (v2 opened mostly one way, like a wide fan). Same data and equation family: theta = 30° + 80°·rank(floor area)/12 (v2 22°+46°), phi = a full turn by age rank, no 0.75 depth squash (spec_u07_v3.py)",
+  "Every one of the 13 heads fully visible: offsets, lengths and camera fitted on the exact projected geometry so each head is ≥25 px (P1–P6) / ≥15.8 px (P7–P8) clear of every other shaft and head (v2: one head ~50% hidden in P1–P6); no arrow within 40° of the view ray",
+  "All 20 panels re-rendered with LIT, SHADED tubes and shaded cone heads (key, rim and fill light, soft same-colour glow), not emission-only (L-522); origin halo still glows (blender_u07_v3.py)",
+  "Labels re-placed for the new pictures: P1 \"house\" beside the incoming bundle, P2 axis words in the bottom-left corner, P19 \"things people do\" moved clear of \"transport\"; balloons re-placed by the same occupancy rule",
+  "Unchanged: locked beat order, exact locked balloons, cottage = cabin 48 sq m / 75 yr, P9–P20 geometry"
+ ]
+}

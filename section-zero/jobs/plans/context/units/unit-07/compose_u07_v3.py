@@ -36,8 +36,8 @@ def homes(n):
             fb = proj(n, [[-4.0, 0, 0]])[0][0]; u = (np.array(fb) - np.array(O)); u = u / (np.linalg.norm(u) + 1e-6); nv = np.array([-u[1], u[0]]); nv = nv if nv[1] > 0 else -nv
             p = np.array(O) + u * 250 + nv * 78; cap(pc, (p[0], p[1]), 'house', 30, col=(246, 207, 117), font=F_B)
         if n == 2:   # v2d: floor area = how far a home leans from plain 'house' (theta), age = which way round it turns (phi); words beside the halo, no axis lines
-            cap(pc, (O[0] - 40, O[1] + 70), 'floor area: how far it leans', 23, col=(226, 224, 232), anchor='rm')
-            cap(pc, (O[0] - 40, O[1] + 104), 'age: which way round', 23, col=(226, 224, 232), anchor='rm')
+            cap(pc, (44, 612), 'floor area: how far it leans', 23, col=(226, 224, 232), anchor='lm')   # v3: bottom-left corner, clear of the all-round arrows
+            cap(pc, (44, 646), 'age: which way round', 23, col=(226, 224, 232), anchor='lm')
     if n in (3, 4, 5, 7):
         a, b = T['timber cabin'], T['stone cottage']
         up, lo = (a, b) if a[1] < b[1] else (b, a); cab_up = a[1] < b[1]
@@ -89,6 +89,7 @@ def concept(n):
     for fname, mem, col in FAMS:
         if fname in SHOWF[n]:
             c = np.mean([T[m] for m in mem], 0); d = c - O; d = d / (np.linalg.norm(d) + 1e-6); p = O + d * (np.max([np.linalg.norm(np.array(T[m]) - O) for m in mem]) + 95)   # beyond the farthest member tip + its name label
+            if fname == 'things people do': p = p + np.array([120, -40])   # v3: v2d risk 3 — label sat ~7 px above 'transport'; moved right/up into clear void
             cap(pc, (min(max(p[0], 150), 1130), min(max(p[1], 36), 690)), fname, 28, col=col, font=F_B)
     return pc.finish()
 if __name__ == '__main__':

@@ -1,0 +1,289 @@
+[
+ {
+  "job_id": "AUDIO-U07-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/19273.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B066.md": [
+    104879,
+    105595
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192539.5283165
+ },
+ {
+  "job_id": "CONVERGE-1505-1213",
+  "author": "ravi",
+  "files": [
+   "context/B103.3.md",
+   "context/B103.4.md",
+   "context/B103.7.md",
+   "context/B104.1.md",
+   "context/B104.2.md",
+   "context/B104.md",
+   "context/reports/CONVERGE-1505-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/19920.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B103.3.md": [
+    9943,
+    10339
+   ],
+   "B103.4.md": [
+    9767,
+    10174
+   ],
+   "B103.7.md": [
+    9659,
+    10048
+   ],
+   "B104.1.md": [
+    12461,
+    12895
+   ],
+   "B104.2.md": [
+    11234,
+    11614
+   ],
+   "B104.md": [
+    12138,
+    12740
+   ],
+   "CONVERGE-1505-1213.md": [
+    0,
+    984
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 6 governing STD rows B103.3 B103.4 B104 B104.1 B103.7 B104.2 n-869..n-877 HQ union1274 lessons598-604",
+  "enqueued_at": 1797192571.9260206
+ },
+ {
+  "job_id": "AUDIO-U10-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19393.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192651.1452456
+ },
+ {
+  "job_id": "AUDIO-U11-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19433.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192655.5173988
+ },
+ {
+  "job_id": "AUDIO-U12-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19473.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192659.3990884
+ },
+ {
+  "job_id": "AUDIO-U13-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19560.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192662.8143997
+ },
+ {
+  "job_id": "AUDIO-U14-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19600.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192667.704905
+ },
+ {
+  "job_id": "AUDIO-LOAD",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19640.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192671.398561
+ },
+ {
+  "job_id": "AUDIO-B103-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19800.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192682.502879
+ },
+ {
+  "job_id": "AUDIO-NOCLIPS",
+  "author": "ravi",
+  "files": [
+   "jobs/QUEUE_TIERS.md",
+   "jobs/ctx/19760.md"
+  ],
+  "lines_added": 163,
+  "lines_removed": 154,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "no review clips: playbooks proxy steps removed, RND-R retired, AUDIO T0 in queue tiers (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192686.4073155
+ },
+ {
+  "job_id": "AUDIO-U05-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19193.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192694.90472
+ },
+ {
+  "job_id": "AUDIO-U08-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19313.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192698.410065
+ },
+ {
+  "job_id": "AUDIO-U09-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19353.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192700.8193855
+ },
+ {
+  "job_id": "AUDIO-RUNTIME",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19680.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192703.816677
+ },
+ {
+  "job_id": "AUDIO-MUSIC",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19720.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audio layer T0 row minted (Hadi 2026-12-13 14:04)",
+  "enqueued_at": 1797192705.7394333
+ },
+ {
+  "job_id": "SWEEP-1512",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v5work/render/p14.proj.json",
+   "context/units/unit-07/compose_u07_v3.py",
+   "context/units/unit-07/consolidation_v3.json",
+   "context/units/unit-07/restore_boxes_v1.json",
+   "context/units/unit-10/v2work/render/p17.proj.json"
+  ],
+  "lines_added": 166,
+  "lines_removed": 66,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

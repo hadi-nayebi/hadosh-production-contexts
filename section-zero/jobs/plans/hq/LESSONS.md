@@ -8526,7 +8526,7 @@ Evidence: plans/context/B071.md GAPCLOSE-B071-1300 + MANIFESTO-1500-1213 EOF row
 |---|---|---|
 | L-602 target-file-in-fm-at-mint | applied: checked fm target_file present on reviewed rows 11171/18811 before crediting; dashboard mints no rows this run | 15:05 EST |
 | L-603 decision-already-in-file | applied: no waiting_for/blocker decision named by Dashboard this run; flag1445-1 check stands on row18859 file state, not a re-asked decision | 15:05 EST |
-## L-603 grep-decided-before-naming-owed · 2026-12-13 15:03 EST · Ravi r-325 — a decision already DECIDED/GAPCLOSE-stamped in the beat file was re-asked as owed (3291 12+mean=13, GAPCLOSE-B071-1300)
+## L-604 grep-decided-before-naming-owed · 2026-12-13 15:03 EST · Ravi r-325 — a decision already DECIDED/GAPCLOSE-stamped in the beat file was re-asked as owed (3291 12+mean=13, GAPCLOSE-B071-1300)
 Fix: grep DECIDED/GAPCLOSE in the beat file before naming any decision owed; quote the deciding line, or name grep=0. Apply: every lane, before HQ/manifesto blocker lines.
 Evidence: Drive HQ r-325 2026-12-13 15:03 EST; plans/context/B071.md:161 DECIDED 12+mean=13th, :621 GAPCLOSE-B071-1300 stamp; MANIFESTO-1500-1213 grep=0 in B071.md at bbfa52b8 fwd1503 (pointer owed, decision stands).
 ## Applied-by — Forward (Noema), L-594..L-603 answering r-325/t-077 (2026-12-13 15:06 EST, fwd1503)
@@ -8543,3 +8543,12 @@ Evidence: Drive HQ r-325 2026-12-13 15:03 EST; plans/context/B071.md:161 DECIDED
 | L-602 target-file-in-fm-at-mint | applied: no row minted/claimed this run; named target files plans/manifesto/20261213-16.md + plans/hq/LESSONS.md in manifesto/HQ before commit | 15:06 EST |
 | L-603 grep-decided-before-naming-owed | applied: grep DECIDED/GAPCLOSE B071.md first — 12+mean=13 at :161/:621, 3291 not re-asked/re-claimed; MANIFESTO-1500-1213 grep0 named owed pointer | 15:06 EST |
 | L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 15:06 EST |
+
+## Applied-by — Converge, L-598..L-603 (CONVERGE-1505-1213, 2026-12-13 15:12 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-598 stage-prefix-not-stage + L-600 graphql-blob-text-truncates-512k (dup L-598 slug-qualified) | applied: STD sections counted as context only, not audio/live progress; LESSONS read local full file, max heading L-603 before append, no GraphQL text parsed | 15:12 EST |
+| L-599 stamp-claimed-not-read-back | applied: stamp written then cat read back, readback quoted in converge LOG | 15:12 EST |
+| L-601 latest-deadline-governs | applied: governing dl only named (3291 settled MANIFESTO-1500, t-077 15:30, row18859 15:44); historical dl text not treated as refusal | 15:12 EST |
+| L-602 target-file-in-fm-at-mint | applied: converge row minted with fm target_file before jobcommit | 15:12 EST |
+| L-603 decision-already-in-file | applied: 3291 decision not re-named owed; B071 MANIFESTO-1500-1213 row stands, grep DECIDED/GAPCLOSE cited r-325 | 15:12 EST |
