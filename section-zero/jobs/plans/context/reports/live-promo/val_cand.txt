@@ -1,0 +1,26 @@
+WARN    integration.playUntil 282.110484 is not a beat end
+WARN    root layer flash-b040: not referenced by any beat
+WARN    root layer b036-world: not referenced by any beat
+WARN    root layer print-b040: not referenced by any beat
+WARN    audio voice-11: voice key hadi_held used by no mode
+WARN    audio voice-12: voice key hadi_held used by no mode
+WARN    audio voice-13: voice key hadi_held used by no mode
+WARN    audio voice-14: voice key hadi_held used by no mode
+WARN    audio voice-16: voice key hadi_held used by no mode
+WARN    audio voice-17: voice key hadi_held used by no mode
+WARN    audio voice-18: voice key hadi_held used by no mode
+WARN    audio voice-18: voices.hadi_held take 7.75s longer than its window 7.23s (end cut)
+WARN    audio voice-20: voice key hadi_held used by no mode
+WARN    audio voice-021: voice key hadi_held used by no mode
+WARN    audio voice-022: voice key hadi_held used by no mode
+WARN    audio voice-023: voice key hadi_held used by no mode
+WARN    audio voice-024: voice key hadi_held used by no mode
+WARN    audio voice-025: voice key hadi_held used by no mode
+WARN    audio voice-026: voice key hadi_held used by no mode
+WARN    audio voice-028: voice key hadi_held used by no mode
+WARN    audio voice-029: voice key hadi_held used by no mode
+WARN    audio voice-031: voice key hadi_held used by no mode
+WARN    voice mode mixed: 29 clip(s) have no "hadi" take yet and fall back (voice-07, voice-11, voice-12, voice-13, voice-14, voice-15, ...)
+INFO    151 fields marked "draft: needs Hadi"
+RUNTIME default-only 4:47.040 (287.040 s) | with ALT-SEQUENCE groups in full 4:47.040 (287.040 s) [no sequence groups] | cap 20:00, reserve line 17:00, reserve left 12:12.960
+SUMMARY 0 errors, 23 warnings; 40 beats, 10 units, 6 motifs, 8 root layers

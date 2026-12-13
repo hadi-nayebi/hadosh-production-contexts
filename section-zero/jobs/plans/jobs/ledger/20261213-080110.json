@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "LIVE-PROMO-PREP",
+  "author": "ravi",
+  "files": [
+   "context/reports/LIVE-PROMO-PREP.md",
+   "context/reports/live-promo/asr_check.py",
+   "context/reports/live-promo/asr_results.json",
+   "context/reports/live-promo/assets_taken.json",
+   "context/reports/live-promo/audio_review.py",
+   "context/reports/live-promo/build_trees.py",
+   "context/reports/live-promo/cand_vs_live.json",
+   "context/reports/live-promo/treesha.py",
+   "context/reports/live-promo/trim_candidate.py",
+   "context/reports/live-promo/val_cand.txt",
+   "context/reports/live-promo/val_live.txt",
+   "jobs/ctx/13416.md"
+  ],
+  "lines_added": 481,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LIVE-PROMO-PREP.md": [
+    0,
+    5244
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "live candidate fe210aad = live d93aa846 + staging 8dfbde11 B001-B039 (B035.1 incl), 287.04 s; validator 0 err; ASR 6/6 exact; identity render owed (render pipeline down); audio review clip; not pushed",
+  "enqueued_at": 1797166658.120526
+ },
+ {
+  "job_id": "SYNC-MERGE-0801",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/6821.md",
+   "jobs/ctx/6843.md",
+   "jobs/ctx/6904.md",
+   "jobs/ctx/6949.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0801",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/v4work/lesson_lit_tubes.md",
+   "context/units/unit-05/v4work/render/p17.proj.json",
+   "context/units/unit-05/v4work/shots_u05_v4.json",
+   "context/units/unit-12/fresh_check_v1.md",
+   "context/units/unit-12/panels_v1.json",
+   "context/units/unit-13/v1work/render/p03.proj.json",
+   "context/units/unit-13/v1work/render/p17.proj.json",
+   "context/units/unit-13/v1work/render/p18.proj.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p04-empty-1797166722.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p12-empty-1797166720.json"
+  ],
+  "lines_added": 47,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "lesson_lit_tubes.md": [
+    0,
+    2499
+   ],
+   "fresh_check_v1.md": [
+    6006,
+    7815
+   ],
+   "PROMPTS.md": [
+    6799,
+    8174
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
