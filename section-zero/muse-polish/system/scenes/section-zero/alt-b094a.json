@@ -15,16 +15,16 @@
   }
  },
  "variants": {
-  "alt-b094a": {
+  "alt-b094.1": {
    "decided": null,
    "default": "a",
    "fork": 657.083452,
-   "fork_beat": "B094a",
+   "fork_beat": "B094.1",
    "job": "ALT-ADD-B094a",
    "options": [
     {
      "beats": [
-      "B094a"
+      "B094.1"
      ],
      "id": "a",
      "inline": true,
@@ -57,7 +57,7 @@
         "voice": "voice-alt-b094a-b"
        },
        "end": 5.66,
-       "id": "B094a",
+       "id": "B094.1",
        "start": 0,
        "unit": "U07",
        "visual": {
@@ -118,7 +118,7 @@
     }
    ],
    "rejoin": 661.951285,
-   "rejoin_beat": "B094b",
+   "rejoin_beat": "B094.2",
    "why": "B094a wording: A = current line (19 syl manual recount, 4.22 syl/s est, below band); B = 'and so the ball bursts wide open' (22 syl manual recount 4+10+8, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
   }
  }

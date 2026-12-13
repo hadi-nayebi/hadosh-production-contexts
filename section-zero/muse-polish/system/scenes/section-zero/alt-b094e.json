@@ -15,16 +15,16 @@
   }
  },
  "variants": {
-  "alt-b094e": {
+  "alt-b094.5": {
    "decided": null,
    "default": "a",
    "fork": 677.779264,
-   "fork_beat": "B094e",
+   "fork_beat": "B094.5",
    "job": "ALT-ADD-B094e",
    "options": [
     {
      "beats": [
-      "B094e"
+      "B094.5"
      ],
      "id": "a",
      "inline": true,
@@ -57,7 +57,7 @@
         "voice": "voice-alt-b094e-b"
        },
        "end": 7.64,
-       "id": "B094e",
+       "id": "B094.5",
        "start": 0,
        "unit": "U07",
        "visual": {
@@ -118,7 +118,7 @@
     }
    ],
    "rejoin": 684.219472,
-   "rejoin_beat": "B094f",
+   "rejoin_beat": "B094.6",
    "why": "B094e wording: A = current line (27 syl manual recount, 4.22 syl/s est, below band); B = 'simply add up to boatness' (31 syl manual recount 5+3+23, Ravi take 5.18 syl/s speech-only at -35 dB governing, 4.97 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
   }
  }

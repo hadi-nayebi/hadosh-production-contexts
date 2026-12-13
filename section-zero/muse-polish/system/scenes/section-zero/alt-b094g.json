@@ -15,16 +15,16 @@
   }
  },
  "variants": {
-  "alt-b094g": {
+  "alt-b094.7": {
    "decided": null,
    "default": "a",
    "fork": 689.168201,
-   "fork_beat": "B094g",
+   "fork_beat": "B094.7",
    "job": "ALT-ADD-B094g",
    "options": [
     {
      "beats": [
-      "B094g"
+      "B094.7"
      ],
      "id": "a",
      "inline": true,
@@ -57,7 +57,7 @@
         "voice": "voice-alt-b094g-b"
        },
        "end": 6.386,
-       "id": "B094g",
+       "id": "B094.7",
        "start": 0,
        "unit": "U07",
        "visual": {
@@ -118,7 +118,7 @@
     }
    ],
    "rejoin": 694.892389,
-   "rejoin_beat": "B094h",
+   "rejoin_beat": "B094.8",
    "why": "B094g wording: A = current line (20 syl manual recount, script 21 overcount, 3.85 syl/s est, below band); B = 'as its word' (23 syl manual recount, Ravi take 5.03 syl/s speech-only at -35 dB governing, 4.81 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
   }
  }

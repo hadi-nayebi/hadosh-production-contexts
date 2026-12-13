@@ -3,11 +3,11 @@
   "A/B variants for B086b (ALT-ADD-B086b row 5389, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md (landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b086b-087.json skeleton clock (B086b 594.009-599.193 U06, B086c starts 599.193), writer re-reads head, adds root variants/assets $include for alt-b086b.json, validates + identity-checks before landing."
  ],
  "variants": {
-  "alt-b086b": {
+  "alt-b086.2": {
    "why": "B086b wording: A = current line (\"How does a model learn steps like this? Its training text holds millions of translated sentences.\", 23 syl, est 4.51 syl/s below band); B = \"How does a language model learn steps like this? Its training text holds millions of translated sentences.\" (25 syl, Ravi take 5.01 syl/s speech-only in band), one-word insertion 'language' naming the subject entering ARC-12 language space. Hadi picks in the video.",
    "job": "ALT-ADD-B086b",
-   "fork_beat": "B086b",
-   "rejoin_beat": "B086c",
+   "fork_beat": "B086.2",
+   "rejoin_beat": "B086.3",
    "fork": 589.031656,
    "rejoin": 594.220657,
    "default": "a",
@@ -18,7 +18,7 @@
      "label": "A · now",
      "inline": true,
      "beats": [
-      "B086b"
+      "B086.2"
      ],
      "why": "The current film: B086b in b086b-087.json, OLD wording stays default, never replaced."
     },
@@ -31,7 +31,7 @@
      "src": "src: jobs/ctx/5389.md ALT-ADD-B086b (from TX-B086b row 5216); context/B086b.md CONCEPTS C086-090-3 + PICTURE/PROPOSED; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md ARC-12",
      "beats": [
       {
-       "id": "B086b",
+       "id": "B086.2",
        "unit": "U06",
        "start": 0,
        "end": 6.08,

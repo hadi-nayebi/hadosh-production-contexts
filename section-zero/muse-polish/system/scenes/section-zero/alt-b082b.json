@@ -4,11 +4,11 @@
   "SKEL-FIX-B081 (row 5335, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts 546.846042/553.698458 (validator alt pin check)."
  ],
  "variants": {
-  "alt-b082b": {
+  "alt-b082.2": {
    "why": "B082b wording: A = current line (25 syl recount, 'sail becomes sailed'); B = parallel 'sail to sailed' (24 syl recount, Ravi take 5.22 syl/s speech-only at -35 dB governing, 5.03 at -40 disclosed, band 4.8-5.4) matching boat to boats and the one reusable step arrow + category tags (ARC-10 Sphere). Hadi picks in the video.",
    "job": "ALT-ADD-B082b",
-   "fork_beat": "B082b",
-   "rejoin_beat": "B082c",
+   "fork_beat": "B082.2",
+   "rejoin_beat": "B082.3",
    "fork": 544.217761,
    "rejoin": 551.070177,
    "default": "a",
@@ -19,7 +19,7 @@
      "label": "A · now",
      "inline": true,
      "beats": [
-      "B082b"
+      "B082.2"
      ],
      "why": "The current film: B082b in b081-082d.json, OLD wording stays default, never replaced."
     },
@@ -32,7 +32,7 @@
      "src": "src: jobs/ctx/5385.md ALT-ADD-B082b (from TX-B082b row 5208); context/B082b.md ## TX + concept.C081-085-4; context/B081.md style.step_symbol/style.colours/style.type; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
-       "id": "B082b",
+       "id": "B082.2",
        "unit": "U06",
        "start": 0,
        "end": 6.39,

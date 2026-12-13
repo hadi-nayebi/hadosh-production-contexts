@@ -3,11 +3,11 @@
   "A/B variants for B086d (ALT-ADD-B086d row 5393, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md (landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b086b-087.json skeleton clock (B086d 604.876-610.244 U06, B086e starts 610.244), writer re-reads head, adds root variants/assets $include for alt-b086d.json, validates + identity-checks before landing."
  ],
  "variants": {
-  "alt-b086d": {
+  "alt-b086.4": {
    "why": "B086d wording: A = current line (\"Keep the meaning, change the language. That's a text calculator, and translation is its first job.\", 23 syl, est 4.51 syl/s below band); B = \"Keep the meaning, change the language. A text calculator does it, and translation is its first job.\" (24 syl, Ravi take 5.27 syl/s speech-only at -35 dBFS governing, in band), calculator as actor doing the meaning-keeping step, answering CALC-DOUBT. Hadi picks in the video.",
    "job": "ALT-ADD-B086d",
-   "fork_beat": "B086d",
-   "rejoin_beat": "B086e",
+   "fork_beat": "B086.4",
+   "rejoin_beat": "B086.5",
    "fork": 599.961699,
    "rejoin": 605.389887,
    "default": "a",
@@ -18,7 +18,7 @@
      "label": "A · now",
      "inline": true,
      "beats": [
-      "B086d"
+      "B086.4"
      ],
      "why": "The current film: B086d in b086b-087.json, OLD wording stays default, never replaced."
     },
@@ -31,7 +31,7 @@
      "src": "src: jobs/ctx/5393.md ALT-ADD-B086d (from TX-B086d row 5218); context/B086d.md EVENTS/CONCEPTS (boat/barco pair, CALC-DOUBT); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md:35 ARC-12",
      "beats": [
       {
-       "id": "B086d",
+       "id": "B086.4",
        "unit": "U06",
        "start": 0,
        "end": 5.9,

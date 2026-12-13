@@ -85,7 +85,7 @@
       "how": "A third number, straight up from the tray."
      },
      {
-      "beat": "B092b",
+      "beat": "B092.2",
       "how": "GPT-3 uses 12,288 coordinates per position. (was B104, retired in arc v4; carried by B092b)"
      }
     ],
@@ -432,7 +432,7 @@
       "how": "The model has many more coordinates than we can show. (was B103, retired in arc v4; carried by B102)"
      },
      {
-      "beat": "B092b",
+      "beat": "B092.2",
       "how": "12,288 dimensions. (was B104, retired in arc v4; carried by B092b)"
      }
     ],
@@ -635,7 +635,7 @@
    },
    {
     "units": "U07",
-    "beats": "B087–B094d (cut ~575–640 s, ±12 s)",
+    "beats": "B087–B094.4 (cut ~575–640 s, ±12 s)",
     "space": "Fixed 2D panel beside a 3D fan in the void",
     "camera": "Mostly locked on panels",
     "material": "Dark-olive dictionary card 'boat / A vessel made to travel on water' with word-glyph icons; token glyphs boat + ness; yellow boatness arrow swinging on a translucent fan; 'store water' with pink container arrow",
@@ -643,7 +643,7 @@
    },
    {
     "units": "U07",
-    "beats": "B094e–B094j",
+    "beats": "B094.5–B094.10",
     "space": "unverified (no cut equivalent; new boatness ride to be drawn in the void language)",
     "camera": "unverified",
     "material": "unverified; must use void/glowing-arrow language",
@@ -715,7 +715,7 @@
    {
     "id": "M01",
     "setup_beat": "B001/B003",
-    "payoff_beat": "B009, B021, B036, B092b",
+    "payoff_beat": "B009, B021, B036, B092.2",
     "what": "Words to numbers: one, two, three, then 12,288 numbers becoming a direction",
     "why": "The central conversion"
    },
@@ -785,7 +785,7 @@
    {
     "id": "M12",
     "setup_beat": "B051–B056 boatness bundle; B055 'a word you rarely hear'",
-    "payoff_beat": "B087–B092 boat+ness tokens; B094e–j",
+    "payoff_beat": "B087–B092 boat+ness tokens; B094.5–B094.10",
     "what": "Boatness",
     "why": "What the boat arrows share"
    },
@@ -1478,7 +1478,7 @@
       "cut_time": "unverified"
      },
      {
-      "id": "B075a",
+      "id": "B075.1",
       "picture": "smaller directions inside one category",
       "camera": "unverified",
       "assets": [
@@ -1541,7 +1541,7 @@
    "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
    "beats": [
     "B078",
-    "B086e"
+    "B086.5"
    ],
    "start": 498.617719,
    "end": 611.321887,
@@ -1557,7 +1557,7 @@
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
    "beats_planned": [
     "B078",
-    "B086e"
+    "B086.5"
    ],
    "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut).",
    "visual_story": {
@@ -1715,7 +1715,7 @@
       "why": "A phrase can reach the same direction as the word (sets up U07)."
      },
      {
-      "id": "B082a",
+      "id": "B082.1",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1723,7 +1723,7 @@
       "why": "unverified"
      },
      {
-      "id": "B082b",
+      "id": "B082.2",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1731,7 +1731,7 @@
       "why": "unverified"
      },
      {
-      "id": "B082c",
+      "id": "B082.3",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1739,7 +1739,7 @@
       "why": "unverified"
      },
      {
-      "id": "B082d",
+      "id": "B082.4",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1747,7 +1747,7 @@
       "why": "unverified"
      },
      {
-      "id": "B086a",
+      "id": "B086.1",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1755,7 +1755,7 @@
       "why": "unverified"
      },
      {
-      "id": "B086b",
+      "id": "B086.2",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1763,7 +1763,7 @@
       "why": "unverified"
      },
      {
-      "id": "B086c",
+      "id": "B086.3",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1771,7 +1771,7 @@
       "why": "unverified"
      },
      {
-      "id": "B086d",
+      "id": "B086.4",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1779,7 +1779,7 @@
       "why": "unverified"
      },
      {
-      "id": "B086e",
+      "id": "B086.5",
       "cut_time": null,
       "picture": "unverified: new line, not in cut; per PLN S7/S8 drawn on the same radial/fans in cut look",
       "camera": "unverified",
@@ -1807,7 +1807,7 @@
    "serves_objective": "Generalises word directions to text of any length. Hadi is not yet convinced this concept lands; open for later iteration.",
    "beats": [
     "B087",
-    "B094j"
+    "B094.10"
    ],
    "start": 611.321887,
    "end": 714.089618,

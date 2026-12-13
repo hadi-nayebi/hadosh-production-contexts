@@ -5,10 +5,10 @@
   "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts (559.797385/565.227135)."
  ],
  "variants": {
-  "alt-b082d": {
+  "alt-b082.4": {
    "why": "B082d wording: A = current line (22 syl, 'then just a handful: boat, houseboat, house' implies 3 arrows); B names thirteen with boat/houseboat/house among them (24 syl manual recount, Ravi take 5.30 syl/s speech-only at -35 dBFS governing, 5.11 at -40 dBFS disclosed, band 4.8-5.4), matching ARC-11/THIRTEEN-ARROW RULE 13-arrow local view and setting up B083. Hadi picks in the video.",
    "job": "ALT-ADD-B082d",
-   "fork_beat": "B082d",
+   "fork_beat": "B082.4",
    "rejoin_beat": "B083",
    "fork": 555.668385,
    "rejoin": 561.098135,
@@ -20,7 +20,7 @@
      "label": "A · now",
      "inline": true,
      "beats": [
-      "B082d"
+      "B082.4"
      ],
      "why": "The current film: B082d in b081-082d.json, OLD wording stays default, never replaced."
     },
@@ -33,7 +33,7 @@
      "src": "src: jobs/ctx/5387.md ALT-ADD-B082d (from TX-B082d row 5210); context/HADI_ARC_20261211-1635.md:34 ARC-11 + :48 THIRTEEN-ARROW RULE; context/B082d.md CONCEPTS C081-085-6 + OPEN gap; final_script.json B082d 22 syl/5.4 s est; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
-       "id": "B082d",
+       "id": "B082.4",
        "unit": "U06",
        "start": 0,
        "end": 6.12,

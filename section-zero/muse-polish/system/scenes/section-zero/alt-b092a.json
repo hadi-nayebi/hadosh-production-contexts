@@ -3,11 +3,11 @@
   "A/B variants for B092a (ALT-ADD-B092a row 5396, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md (landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b088-092b.json skeleton clock (B092a 636.818-644.097 U07, B092b starts 644.097), writer re-reads head, adds root variants/assets $include for alt-b092a.json, validates + identity-checks before landing."
  ],
  "variants": {
-  "alt-b092a": {
+  "alt-b092.1": {
    "why": "B092a wording: A = current line (\"Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.\", 32 syl, 4.64 syl/s in the 6.9 s slot quoted by TX, below band); B = \"Dictionaries go in circles. Every word is explained with other words, and each explanation should point the same way its word points.\" (34 syl, Ravi take 5.02 syl/s speech-only at -35 dBFS governing, in band), \"the same way\" naming what the loop panel shows and echoing B092/B092b. Hadi picks in the video.",
    "job": "ALT-ADD-B092a",
-   "fork_beat": "B092a",
-   "rejoin_beat": "B092b",
+   "fork_beat": "B092.1",
+   "rejoin_beat": "B092.2",
    "fork": 630.830701,
    "rejoin": 638.152993,
    "default": "a",
@@ -18,7 +18,7 @@
      "label": "A · now",
      "inline": true,
      "beats": [
-      "B092a"
+      "B092.1"
      ],
      "why": "The current film: B092a in b088-092b.json, OLD wording stays default, never replaced."
     },
@@ -31,7 +31,7 @@
      "src": "src: jobs/ctx/5396.md ALT-ADD-B092a (from TX-B092a row 5224); context/B092a.md hadi_direction[3] DICTIONARY; jobs/ctx/5224.md LINE/BEFORE/AFTER; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md ARC-12",
      "beats": [
       {
-       "id": "B092a",
+       "id": "B092.1",
        "unit": "U07",
        "start": 0,
        "end": 8.01,
