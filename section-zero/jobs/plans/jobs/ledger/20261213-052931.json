@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "CTX-P-B005",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/reports/CTX-P-B005.md",
+   "jobs/ctx/1510.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B005.md": [
+    29242,
+    32541
+   ],
+   "CTX-P-B005.md": [
+    0,
+    2162
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "render-blocked probe 90s timeout; cut grid EVENTS B005",
+  "enqueued_at": 1797157476.0145273
+ },
+ {
+  "job_id": "LAYER-B065-2",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "jobs/ctx/3266.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B065.md": [
+    138208,
+    138967
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797157502.3228173
+ },
+ {
+  "job_id": "SYNC-MERGE-0529",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12145.md",
+   "jobs/ctx/12209.md",
+   "jobs/ctx/1507.md",
+   "jobs/ctx/1511.md",
+   "jobs/ctx/3208.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0529",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-05/v4work/render/p08.proj.json",
+   "context/units/unit-07/render_v2/log_r03.txt",
+   "context/units/unit-07/render_v2/log_r07.txt",
+   "context/units/unit-07/render_v2/r07.json",
+   "context/units/unit-07/render_v2/rt03.json",
+   "context/units/unit-11/review-v1-reviews.md",
+   "context/units/unit-11/v1work/render/p05.proj.json",
+   "hq/LESSONS.md",
+   "stage_inbox/_rejected/LAYER-B063-3-R.md"
+  ],
+  "lines_added": 247,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "review-v1-reviews.md": [
+    0,
+    526
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -206,6 +206,15 @@ for _bf in glob.glob(os.path.join(os.path.dirname(__file__),'B*.md')):
                 if _m and _m.group(1) in _unrev: _pre.append(_m.group(1))
     except Exception: pass
 res['prechecked_unreviewed']=len(set(_pre)); res['prechecked_unreviewed_ids']=sorted(set(_pre))[:20]
+# REV-0513 RETURN: render-blocked P rows filed done B002-B005, warm server dead, dispatcher kept sending P rows; count OPEN render-blocked lines so the pile is a number
+_rb=[]
+for _bf in glob.glob(os.path.join(os.path.dirname(__file__),'B*.md')):
+    try:
+        for _ln in open(_bf,errors='ignore'):
+            if 'OPEN render-blocked' in _ln:
+                _m=re.search(r'pass:\s*(\S+)',_ln); _rb.append(_m.group(1) if _m else os.path.basename(_bf))
+    except Exception: pass
+res['render_blocked_open']=len(_rb); res['render_blocked_open_ids']=_rb[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

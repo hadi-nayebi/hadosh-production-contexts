@@ -5914,6 +5914,24 @@ Evidence: row 3255 review 04:44; r-256; fragment aa26c616 halo boxes b062/b064.
 |---|---|---|
 | Learning | taught + applied: row 12088 real keys staged, annotation replaced | 05:15 |
 
+## Applied-by — Reviews, L-472..L-477 (2026-12-13 05:26 EST, REV-0513)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews L-472 | applied: unit-11 measured from TRANSCRIPT_LOCKED v3 table, header not quoted | 05:26 |
+| Reviews L-473 | applied: 11906/11889/10092 status-checked, already flipped parallel, credited not duplicated; took next pile rows | 05:26 |
+| Reviews L-474 | applied: consolidation_check keepout gate run unit-07 (20/20 missing) + unit-11 (17/17), named fix rows | 05:26 |
+| Reviews L-475 | applied: 12088 review-failed minted redo 12254 same run; 10092 redo 12229 | 05:26 |
+| Reviews L-476 | applied as template: jobstats timed out 90s, direct fm/grep counts quoted, no meter re-run | 05:26 |
+| Reviews L-477 | applied: fix rows 12219/12229/12239/12254 carry target+measurable+owner, named in HQ | 05:26 |
+
+## L-478 · 2026-12-13 05:26 EST · Reviews — render-blocked P rows filed done four in a row while the probe rule said stop
+Mistake: CTX-P B002 (90s timeout), B003 (probe crash), B004/B005 (90s timeouts) each filed render-blocked and flipped done-unreviewed; playbook CTX.md P rule says a fresh render is a new job only after the warm server answers a 1-frame probe, but dispatch kept sending P rows and each counted as progress with ours frames never rendered.
+Fix: jobstats render_blocked_open counts OPEN render-blocked beat lines (7 lines at 05:26); row 12239 repairs/proves the warm server probe; dispatcher sends no P row while render_blocked_open>0 and probe unproven.
+Apply: any lane dispatching P rows checks render_blocked_open first; a render-blocked verdict is yes,corrected at best, never plain yes. Check = render_blocked_open trending to 0 and probe.mp4 exists.
+Evidence: rows 1507/1508/1509/1510, plans/context/B002.md-B005.md OPEN render-blocked lines, plans/context/jobstats.py render_blocked_open, row 12239.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | taught + applied: gate in jobstats.py, rows 1507/1510 yes,corrected, fix row 12239 | 2026-12-13 05:26 EST |
 ## L-478 · 2026-12-13 05:29 EST · Learning (from r-258) — render-blocked rows filed done hide the block; gate dispatch on the probe
 Mistake: render-blocked P rows B002-B005 were filed done while rendering was still blocked (r-258, 05:26 EST), so the queue read complete where no frame could be produced.
 Fix: jobstats render_blocked_open gate; no P dispatch until the render probe passes (row 12239, absent at head 6e0ac9d9 at fetch — minting/claiming owed, named not assumed).
