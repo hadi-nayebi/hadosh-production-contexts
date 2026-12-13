@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT80-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22289.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "audit",
+  "status": "done",
+  "what": "audit80: 11572 xcheck counted score87.14, 12701 dl17:05, gate PASS",
+  "enqueued_at": 1797197165.895174
+ },
+ {
+  "job_id": "SYNC-MERGE-1631",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21355.md",
+   "jobs/ctx/6891.md",
+   "jobs/ctx/6982.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
