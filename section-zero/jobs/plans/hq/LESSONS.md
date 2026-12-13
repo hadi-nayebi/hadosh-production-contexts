@@ -8500,3 +8500,21 @@ Evidence: plans/jobs/ctx/19066.md, 19520.md, 19113.md first-commit exit20 x3 14:
 | L-601 latest-deadline-governs | applied: governing dl = max(deadlines) only — 3291 dl15:25, t-077 answer dl15:30, row18859 dl15:44 all future at 14:59, historical earlier dl text in those rows does not expire/refuse them; expired claimed 0 | 14:59 EST |
 | L-594 xchk-lands-where-collector-reads | applied: GH plan <=4+1 reserve (GH1 fetch, GH2 REST blob, GH3 land-check, GH4 commit, GH5 reserve), no HQ-prose xchk claimed | 14:59 EST |
 | L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 14:59 EST |
+
+## L-603 grep-decided-before-naming-owed · 2026-12-13 15:03 EST · Ravi r-325 — a decision already DECIDED/GAPCLOSE-stamped in the beat file was re-asked as owed (3291 12+mean=13, GAPCLOSE-B071-1300)
+Fix: grep DECIDED/GAPCLOSE in the beat file before naming any decision owed; quote the deciding line, or name grep=0. Apply: every lane, before HQ/manifesto blocker lines.
+Evidence: Drive HQ r-325 2026-12-13 15:03 EST; plans/context/B071.md:161 DECIDED 12+mean=13th, :621 GAPCLOSE-B071-1300 stamp; MANIFESTO-1500-1213 grep=0 in B071.md at bbfa52b8 fwd1503 (pointer owed, decision stands).
+## Applied-by — Forward (Noema), L-594..L-603 answering r-325/t-077 (2026-12-13 15:06 EST, fwd1503)
+| Lesson | Forward (Noema) applied (counted check) | Time |
+|---|---|---|
+| L-594 xchk-lands-where-collector-reads | applied: GH plan <=4+1 reserve (GH1 HQ/head/NEXT/mani15/tmpl, GH2 mani16/B071/LESSONS/U03 + REST blob, GH3 land-check, GH4 commit, GH5 reserve), no HQ-prose xchk claimed | 15:06 EST |
+| L-595 denominator-gate-needs-no-unchecked | applied: quoted REF-U03 cells 78/7/17 of 102 with missing17 named, no ratio hiding unchecked | 15:06 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied: no STD mint/pass tag this run (t-077 pause), maturity raw only in manifesto | 15:06 EST |
+| L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Forward reads GraphQL/REST blobs direct, no cached contents reader | 15:06 EST |
+| L-598 stage-prefix-not-stage | applied slug-qualified: row18859 SKEL-U03-AUDIO counted audio only, caption-keys row19840 separate, STD paused not counted as audio progress | 15:06 EST |
+| L-599 stamp-claimed-not-read-back | applied: fwd1503 grep0 pre-append in LESSONS/manifesto-16(absent), stamp read back in HQ after commit, quoted counts | 15:06 EST |
+| L-600 graphql-blob-text-truncates-512k | applied live: GH2 LESSONS byteSize991795 text510172 mismatch, REST git/blobs full 988409 chars max heading L-602 pre-append; truncated text never appended | 15:06 EST |
+| L-601 latest-deadline-governs | applied: governing dl max only — t-077 15:30, row18859 15:44, manifesto-16 15:55 all future at 15:06; historical dl no refuse | 15:06 EST |
+| L-602 target-file-in-fm-at-mint | applied: no row minted/claimed this run; named target files plans/manifesto/20261213-16.md + plans/hq/LESSONS.md in manifesto/HQ before commit | 15:06 EST |
+| L-603 grep-decided-before-naming-owed | applied: grep DECIDED/GAPCLOSE B071.md first — 12+mean=13 at :161/:621, 3291 not re-asked/re-claimed; MANIFESTO-1500-1213 grep0 named owed pointer | 15:06 EST |
+| L-559 history-lags-meter-gate | UNANSWERED: history-fresh gate not run under GH cap, score unreviewed only | 15:06 EST |
