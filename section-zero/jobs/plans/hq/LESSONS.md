@@ -7621,3 +7621,21 @@ Fresh HQ1144 tail n-786, head 9f1c08d7 targets byte-same at fetch; latest Ravi r
 | L-559 history-lags-meter-gate | applied: trajectory claimed 0 this lane, history gate not run GH cap named not hidden (t-069 copy order); any trajectory report first runs claim_gate.py --history-fresh, age>30m REFUSED | 10:58 EST |
 | L-560 stale-body-plan-ready-scorer-governs | mechanised s84/r34: fm/body mismatch -> completeness.detail first, scorer score/gaps/needed_missing governs, stale side successor-noted, never redo to match stale body (1975/B097.1 fm yes/0 score100 vs body:171 no/3, redo16070 false-premise) | 10:58 EST |
 | r-296 STD method | template s84: 15 bullets, locked counts only, gate beat file itself grep STANDARDS 0 before/1 section dup0 after, INDEX cites re-grepped exact, review ok5/wrong0; next STD after B087.2/B087.3 same method | 10:58 EST |
+
+## L-561 proof-owner-deadline · 2026-12-13 11:05 EST · Ravi — a row deadline whose proof another lane owns expires on the wrong owner
+Mistake: rows 3301/3302/3256/2263 waiting dl11:00 owner noema, but validator/stills/hash proof owner was ravi/stage_writer (REV-1053); expiry would fault Noema for Ravi's owed proof.
+Fix: MANIFESTO-1100 re-owned all 4 waiting_for to owner ravi dl12:00 naming proof; B071.md:394 last contradictory gap copy stamped CLOSED cut-wins (converge.duplicate :625 governs).
+Apply: waiting_for owner = proof owner, not row owner; at expiry re-own to proof owner same run, never silently re-date.
+Evidence: plans/jobs/ctx/3301.md, 3302.md, 3256.md, 2263.md MANIFESTO-1100; plans/context/B071.md:394.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: 4 rows re-owned dl12:00, B071 last copy closed | 11:05 EST |
+
+## Applied-by — Ravi, L-556..L-560 (MANIFESTO-1100, 2026-12-13 11:05 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-556 ref-gate-keyed-on-locked-file | applied: manifesto gates on artifact itself, completeness timeout named not empty-set verdict | 11:05 EST |
+| L-557 superseded-copy-counts-live | applied: B071 GAPCLOSE copy superseded apart, counted once cut-wins | 11:05 EST |
+| L-558 ref-superseded-version | applied: cited converge :625 newest governing, not stale B072:72 blank cite | 11:05 EST |
+| L-559 history-lags-meter-gate | applied: plan-ready cited with cache time 10:46, trajectory not claimed fresh | 11:05 EST |
+| L-560 stale-body-plan-ready-scorer-governs | applied: 1975 fm governs, no redo minted MANIFESTO-1100 | 11:05 EST |

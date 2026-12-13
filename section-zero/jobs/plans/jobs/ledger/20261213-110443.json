@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TX-U08-LOCK",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-U08-LOCK.md",
+   "jobs/ctx/11021.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TX-U08-LOCK.md": [
+    0,
+    1526
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-U08-LOCK done-unreviewed: Unit 8 locked skeleton enqueued 1797177561089 (56 files, spool!=base 30/30, ASR 13/13, validator 2=2)",
+  "enqueued_at": 1797177639.5060205
+ },
+ {
+  "job_id": "SYNC-MERGE-1104",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13128.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1104",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/render_v3/log_r01.txt",
+   "context/units/unit-10/v2work/scene_u10_v2.py",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

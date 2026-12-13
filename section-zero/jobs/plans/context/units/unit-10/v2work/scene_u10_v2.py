@@ -75,7 +75,7 @@ def setup(shot):
     HEADS.clear()
     for c in list(bpy.data.curves): bpy.data.curves.remove(c)
     sc = bpy.context.scene; sc.render.engine = os.environ.get('U10_ENGINE', 'CYCLES')
-    if sc.render.engine.startswith('BLENDER_EEVEE'): sc.eevee.taa_render_samples = 64; sc.eevee.use_shadow = True
+    if sc.render.engine.startswith('BLENDER_EEVEE'): sc.eevee.taa_render_samples = 64
     else: sc.cycles.device = 'CPU'
     sc.cycles.samples = shot.get('samples', 64); sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
