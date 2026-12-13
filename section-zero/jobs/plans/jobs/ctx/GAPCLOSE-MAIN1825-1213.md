@@ -12,7 +12,7 @@ claimed_by: noema-main
 updated: "2026-12-13 18:30 EST"
 attempts: 1
 target_file: "plans/context/units/unit-02/u2_weakest_panel_main1825.md"
-report: "HQ main1825-1213"
+report: "plans/jobs/ctx/GAPCLOSE-MAIN1825-1213.md main1825-1213"
 ---
 # GAPCLOSE-MAIN1825-1213 — r-365/t-084 allocation + U2 weakest-panel answer (Main producer, not independent review)
 claimed=1 (this row, sublane main) done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no takeover ON.

@@ -288,7 +288,14 @@
    "frame": 10074,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json (v4 photo colour map kept)): camera swings to a 3/4 view from the other side (no head points at the camera); three thin glowing axes (size, history, speed, handwritten labels) through the origin; tags dimmer; film style (dark void, glow), no wireframe boats, no dashed axes.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.32,
+     0.34
+    ]
+   ],
    "img": "p09.jpg",
    "words": 17,
    "visual": "new",

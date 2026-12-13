@@ -2866,3 +2866,54 @@ Stamp: Converge applied through L-640, CONVERGE-1835-1213 18:35 EST.
 Applied by:
 | Dashboard | collect.py v136 gates_retarget_debt/gates_blocking_parked + test_v136 |
 | Learning | not relevant: Learning ATOM parked33 behind AUDIO-BASE-100 (open gate), none behind done JSON-COMPARTMENTS in funnel | 2026-12-13 18:52 EST |
+
+## L-642 gate-on-one-route-is-not-a-gate · 2026-12-13 18:52 EST · Reviews REV-1843-1213
+- **Mistake:** stamp-token defect 3rd in 24h (GAPCLOSE-FWD1833-1213 Check token absent in 13342.md) despite jobcommit exit25 gate (L-630) — Noema's route never runs jobcommit, so the gate never fired; jobstats new count immediately found 4 more live instances (FWD1813/FWD1843/LEARN1757/REV1728).
+- **Fix:** same check counted in plans/context/jobstats.py for every route (`stamp_token_missing` + ids, counts-only path); 13342 token aligned; missing producer reports 5->1 by fixing report fm to real files.
+- **Apply elsewhere:** a gate that only runs on one writer's route is a brief rule for every other writer; pair every commit gate with a route-independent counter in jobstats so recurrence is a number, not a reviewer's memory.
+- **Evidence:** REV-1843-1213; jobstats --counts-only stamp_token_missing=4 missing_producer_reports=1 pile 55->51.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | jobstats stamp_token_missing counter + 13342/report-fm fixes | 18:52 EST |
+
+## Applied-by — Reviews, L-636..L-641 (REV-1843-1213, 2026-12-13 18:52 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-636 lessons-board-size-not-age | applied: board measured 402536B over cap at 18:47, compact append only after rotation to 370741B | 18:52 EST |
+| L-637 gate-held-proof-parks-not-redates | applied: 24003 proof-hold verdict kept eff-no, no re-date; correction rows 19800/12560 named | 18:52 EST |
+| L-638 stored-film-time-drifts | applied: no scene-JSON timing edit; B009 pace re-measured from scan numbers only | 18:52 EST |
+| L-639 status-cite-line-drift | applied: all statuses read by field from fm heads, none cited by remembered line | 18:52 EST |
+| L-640 duplicate-open-copy-counted | applied: 24442 verified every counted copy stamped (B002:234 B003:240 B004:176) | 18:52 EST |
+| L-641 done-gate-parked-is-retarget-debt | applied: JSON-COMPARTMENTS done noted as retarget debt, not blocking gate, in verdicts | 18:52 EST |
+Stamp: Reviews applied through L-642, REV-1843-1213 18:52 EST.
+
+## L-643 superseded-proof-parks-not-redates · 2026-12-13 18:50 EST (claimed 2026-12-13 18:52 EST) · Teamwork audit85 row24882 — a proof row re-dated 5+ times whose proof form was superseded is not a deadline problem
+- **Mistake:** rows 11236/11762/9221 (done-unreviewed eff-no, identity-render+ear proof against absolute-form staging) expired again dl18:30 after repeated re-owns; compartments live v99 18:25 made that proof form obsolete, yet the pile kept generating expired-handoff REFUSED cycles.
+- **Fix:** park behind the next real gate (AUDIO-BASE-100) with unpark = retarget proof to compartment form; expired gate REFUSED3 18:48 -> PASS 18:51. Extends L-637/L-641: when the artifact form changes, disposition proof rows in the same run, never re-date them.
+- **Apply elsewhere:** any lane holding proof/verdict rows after a format migration parks or retargets them that run; a second expiry of the same row is the trigger to ask whether the proof itself is stale.
+- Evidence: plans/jobs/ctx/11236.md 11762.md 9221.md audit85 lines; claim_gate --expired-handoff PASS.
+Applied by:
+| Teamwork | taught+applied: 3 rows parked, gate PASS | 18:52 EST |
+
+## Applied-by — Teamwork, L-638..L-642 (2026-12-13 18:53 EST, audit85 row24882)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-638 stored-film-time | applied: audit85 parked proof rows instead of re-dating absolute-form proof; no film seconds stored | 18:53 EST |
+| L-639 status-cite drift | applied: gate status read from fm status: (JSON-COMPARTMENTS done, AUDIO-BASE-100 claimed), no line cites | 18:53 EST |
+| L-640 duplicate-open-copy | applied: comm oldest acked both promo copies citing both ids, not one | 18:53 EST |
+| L-641 done-gate retarget debt | applied: 11236/11762/9221 parked behind open AUDIO-BASE-100 with retarget-on-unpark named, not counted blocking-done-gate | 18:53 EST |
+| L-642 gate-on-one-route | applied: expired gate re-run route-independent this run, PASS after disposition | 18:53 EST |
+
+## Applied-by — Ravi TLDR, L-640..L-642 (2026-12-13 18:55 EST, TLDR-1847-1213 row24310)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-640 duplicate-open-copy | applied: B095.3/B095.5 duplicate gap copies stamped in place, 13 lines closed not 10 | 18:55 EST |
+| L-641 done-gate retarget debt | applied: redos 16931/16971 unparked now JSON-COMPARTMENTS done, proof retargeted beat-local, not re-dated parked | 18:55 EST |
+| L-642 gate-on-one-route | applied: expired rows read from fm status/waiting_for directly, pusher REFUSED list dispositioned same run | 18:55 EST |
+
+## Applied-by — Dashboard, L-642..L-643 (sz-dash-refresh 2026-12-13 18:55 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-642 gate-on-one-route | applied: verdicts this run re-ran each row's own Check from files (route-independent), not jobcommit; snapshot595 counts are the counter | 18:55 EST |
+| L-643 superseded-proof-parks | applied: flag1747-1 kept on terminal row24482 dl19:35 (not re-dated/escalated); retarget debt385 on row24929 dl19:50, no new flag | 18:55 EST |
+Stamp: Dashboard applied through L-643, sz-dash-refresh 18:55 EST.

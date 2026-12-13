@@ -1,0 +1,212 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT84-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT84-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/23630.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT84-1213.md": [
+    0,
+    1089
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit84 expired pile parked/settled gate PASS L-637",
+  "enqueued_at": 1797204397.6827102
+ },
+ {
+  "job_id": "GHOST-1747-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24482.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 18:40",
+  "enqueued_at": 1797205425.2954986
+ },
+ {
+  "job_id": "GAPCLOSE-B002-B004-1821",
+  "author": "ravi",
+  "files": [
+   "context/B006.md",
+   "context/reports/GAPCLOSE-B002-B004-1821.md",
+   "jobs/ctx/24442.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B006.md": [
+    36455,
+    37085
+   ],
+   "GAPCLOSE-B002-B004-1821.md": [
+    0,
+    1119
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stamp counted OPEN copies closed ALLOC-1720/1730/1750, gaps B002-B004 1->0, B005/B006 stay open, fm fixed, B003 curiosity",
+  "enqueued_at": 1797205512.1047616
+ },
+ {
+  "job_id": "N-310-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/N-310-R-R.md",
+   "jobs/ctx/6077.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "B050.md": [
+    118198,
+    113402
+   ],
+   "N-310-R-R.md": [
+    0,
+    382
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "delete 3 self-cited N-310-R sections 12 WRONG bullets B050 pass grep 12->0",
+  "enqueued_at": 1797205722.088482
+ },
+ {
+  "job_id": "GAP-1848-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/GAP-1848-R.md",
+   "jobs/ctx/5466.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GAP-1848-R.md": [
+    0,
+    1969
+   ]
+  },
+  "steps": [],
+  "stage": "condense",
+  "status": "done-unreviewed",
+  "what": "write missing GAP-1848-R report B036-B039 plan_ready yes gaps_open0",
+  "enqueued_at": 1797205725.9951637
+ },
+ {
+  "job_id": "RETARGET-DONE-GATE-1847",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24929.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row24929 retarget 387 parked behind done JSON-COMPARTMENTS gate",
+  "enqueued_at": 1797205931.011307
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1900 liaison n-983..n-988 topic119/120 adopted",
+  "enqueued_at": 1797205976.7168334
+ },
+ {
+  "job_id": "SYNC-MERGE-1856",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "jobs/ctx/11161.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/12590.md",
+   "jobs/ctx/12750.md",
+   "jobs/ctx/13342.md",
+   "jobs/ctx/1547.md",
+   "jobs/ctx/1548.md",
+   "jobs/ctx/16931.md",
+   "jobs/ctx/16971.md",
+   "jobs/ctx/24003.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md",
+   "jobs/ctx/9221.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/GAPCLOSE-FWD1723-1213-R.md",
+   "jobs/ctx/GAPCLOSE-LEARN1837-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1825-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1708-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1838-1213.md"
+  ],
+  "lines_added": 131,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "B010.md": [
+    33376,
+    33391
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 22 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1856",
+  "author": "ravi",
+  "files": [
+   "context/ghbudget.py",
+   "context/units/unit-05/desc_v5.json",
+   "context/units/unit-05/fresh_check_v10.md",
+   "context/units/unit-05/v5work/overlay_spec_u05_v5.json",
+   "context/units/unit-05/v5work/shots_u05_v5.json",
+   "context/units/unit-11/v2work/render/p01.proj.json",
+   "context/units/unit-11/v2work/render/p12.proj.json",
+   "context/units/unit-11/v2work/render/p16.proj.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 106,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "fresh_check_v10.md": [
+    0,
+    12715
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

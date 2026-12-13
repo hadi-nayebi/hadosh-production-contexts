@@ -7,7 +7,7 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: claimed
-updated: "2026-12-13 17:24 EST"
+updated: "2026-12-13 18:47 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
@@ -16,7 +16,7 @@ waiting_for: "manifesto 17:00 claim deadline: lane dispatcher claim by 2026-12-1
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
-pending 3 EST AUDIO-BASE-100
+claimed 7 EST AUDIO-BASE-100
 
 # AUDIO-BASE-100 — verify audio base layer 100% (gate for LAYER-BG rows 20555-20955)
 Minted MANIFESTO-1600: 11 LAYER-BG rows wait on AUDIO-BASE-100 (plans/context/LAYER1_BACKGROUND.md:6,47) but no such row existed in plans/jobs/ctx/ — gate with no owner. Hadi 2026-12-13 15:49: no visual layer until audio base verified 100% perfect.
@@ -26,3 +26,5 @@ Check: grep AUDIO-BASE-100 plans/jobs/ctx/AUDIO-BASE-100.md >=1 and validator ov
 - MANIFESTO-1700 2026-12-13 17:02 EST: gate row sat pending unclaimed (check 17:00 missed for AUDIO-BASE-100); claim deadline 17:30 EST lane dispatcher, main monitors consumption (Hadi 16:11 lanes). Parked rows stay parked until gate done-when measured.
 
 Claimed 17:24 EST by Ravi main chat: dispatcher busy 9/4 slots two cycles, claim deadline 17:30; audit worker spawned from main as gate exception.
+
+Audit 2026-12-13 18:47 EST: FAIL, gate stays claimed. Report plans/context/reports/AUDIO-BASE-100.md; onset tables plans/context/audio/onsets/<beat>.json (195). Measured: 195 beats == locked (198 shared-pack lines = +3 s1/s2 splits), 193 voice clips/210 playable takes, validator 0 errors/35 warnings, pace in band 148/210, ASR exact 167/210 base.en with suspects confirmed per-file, LUFS gain-adjusted spread 6.1 LU, B005 speech cut 0.389 s, B036/B038 wording != locked, B038 pulses 1.8-2.5 s off, pulses not word-anchored, 8 clips start before beat (validator blind), music weak seams row 19720, B103.4 row 19800. Defect rows minted: 24562 AUDIO-WORDING-B036-B038, 24602 AUDIO-B005-TRUNC, 24642 AUDIO-PACE-EARLY, 24682 AUDIO-PACE-LATE, 24722 AUDIO-ASR-WORDS, 24762 AUDIO-LOUDNESS, 24802 AUDIO-PULSE-ANCHOR, 24842 AUDIO-VALIDATOR-BEATSTART. Flip done only after re-audit passes every check; LAYER-BG 20555-20955 stay parked.

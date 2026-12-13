@@ -805,3 +805,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 43344->44232 B (other lanes' lines, not teamwork prose; no deletion).
 - Fix check audit83: expired PASS did not hold (REFUSED7 18:19) NOT EFFECTIVE, fixed audit84 by parking not re-dating (L-637); comm 24->23 EFFECTIVE; 22910 verdict eff-yes 18:18 EFFECTIVE.
 - Check: expired PASS held + 12314 by 19:00 + comm oldest falls + 23630 verdict by 19:15 EST.
+
+## Audit 85 — 2026-12-13 18:52 EST
+🔨 output: row24882 TEAMWORK-AUDIT85-1213 (expired pile 11236/11762/9221 parked waiting AUDIO-BASE-100, proof form superseded by compartments v99; 12590 re-owned dispatcher dl19:30; gate REFUSED3 18:48 -> PASS 18:51). queue: claimed 0 / finished 0 / left 0 (self-minted, queue empty).
+- Lane table 18:51: context claimable58 done1h15, learning10/9, reviews0/4, noema39/44 held347, teamwork0/2, dispatcher44/1, main8/13 — no lane >3x lease with 0 finished; dispatcher claimable44 vs done1 is the watch item, 12590 claim-now named.
+- 💬 comm_audit 18:45: open asks 24, faults>30m 19, oldest dash-promo-20261213-1251 354m; one-way dashboard->dispatcher/context, liaison->main, teamwork->noema. Fix: acked dash-promo-1251+1332 citing both ids, terminal evidence v99 live; t-085 citing n-893.
+- Noema: done1h44 (lane_queue), json_writes shared 0, takeover on (gate-blocked); t-085 verified Drive HQ1435, Unit 2 panel film question.
+- Fix check audit84: expired PASS did not hold (REFUSED3 18:48) NOT EFFECTIVE, fixed audit85 by parking superseded proof (L-643); comm 23->24 NOT EFFECTIVE (new liaison asks), oldest acked this run.
+- Check: expired gate PASS held + 12590 claimed/flipped by 19:30 + comm oldest < dash-flag-1344-2 by 19:45 EST; 24882 verdict.

@@ -3,9 +3,9 @@
   "panel": 8,
   "kind": "speed",
   "eye": [
-   -1.967,
-   -2.372,
-   6.15
+   -0.7,
+   -5.268,
+   4.202
   ],
   "target": [
    0.283,
@@ -16,7 +16,7 @@
   "lens": 35,
   "r": 0.0261,
   "col_v4": true,
-  "why": "v5 fresh v9: raised to el 60 same side (az -130) so every arrow shows a side-on cone (min 38 deg vs 19.7 in v4)"
+  "why": "v5 fresh v10: canoe cone hid behind the kayak shaft (1 px head clearance) -> camera search az -100 el 36: every head >=6.9 px from other shafts, min side-on angle 32 deg"
  },
  {
   "panel": 9,

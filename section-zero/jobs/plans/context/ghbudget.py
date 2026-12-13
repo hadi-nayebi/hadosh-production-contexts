@@ -148,7 +148,8 @@ def gated(raw, caller, ttl=None):
         key = norm(path)
         hit = cache_get(key)
         pointer = ('/branches/' in path or '/git/ref/' in path
-                   or ('/contents/' in path and 'ref=muse/' in path))
+                   or ('/contents/' in path and 'ref=muse/' in path)
+                   or '/commits?sha=muse/' in path)  # dash v136: live commits list is a mutable pointer; reader-cap 304 staled live panel 60m+ beside v99 landing
         ttl_eff = min(ttl, 240) if pointer else ttl  # v129 mutable pointer
         if hit and time.time() - hit[0] < ttl_eff:
             return hit[1], hit[2]
