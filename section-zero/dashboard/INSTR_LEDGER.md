@@ -43,3 +43,5 @@
 | 2026-12-13 11:02 | Verified 10:42 superseded-copy gate: kept — snapshot493 parked1 rows_shown2==open_total2 superseded2 snapshot660KB | parked==1 rows_shown==open_total next 3 collects | 2026-12-13 12:02 EST |
 | 2026-12-13 11:44 | Verified 10:42 superseded-copy gate: kept — snapshot502 parked1 open0 open_total1 promo_stale=true named | parked==1 rows_shown==open_total next 3 collects | 2026-12-13 12:44 EST |
 | 2026-12-13 11:44 | New: STATUS-vs-cron same-minute mismatch gate test_v123 planted (busy4 boilerplate vs busy2 named) L-568 | workers running == cron busy whenever status_mismatch, next 3 collects | 2026-12-13 12:44 EST |
+| 2026-12-13 12:49 | Verified 11:44 STATUS-vs-cron gate: kept — snapshot gen12:32/12:38 workers 4/4 status_mismatch=false, flag1144-1 closed 12:24 by moved number | workers running == cron busy whenever status_mismatch, next 3 collects | 2026-12-13 13:49 EST |
+| 2026-12-13 12:49 | New: stage-column row-family gate test_v125 planted (TX-only SKEL-U cell = no row) L-579 | no stage cell done without a row of its own family, next 3 collects | 2026-12-13 13:49 EST |

@@ -120,3 +120,9 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v47 · 2026-12-13 02:40 EST · BEATS grouped by unit (state chips, point ids, locked order, Unit 7 flipped), Stretches = units with Transcript/Seen/Live/Verify/Hadi stages, denominator-change labels, faster first paint (get_latest snapshot-only + separate get_growth) — Hadi 01:40 staleness screenshot. Builder probe pass at phone width, 0 overflow; open: cold paint >8 s under load not proven.
 - v48 · 2026-12-13 03:55 EST · held chip red style (Unit 11 HELD), BEATS Unit10 v6/Unit11 held/Unit5 91.9 chips snapshot425; builder probe 390px 0 overflow, expanded BEATS verified. Lesson: new unit state needs chip colour same run.
 - v49 · 2026-12-13 10:54 EST · FILM held IDs deep + funnel cue + exact gap, FLAGS headline total 3, TRENDS amber stale edge + sparkline min/max, UNIT PIPELINE part-ok U6 8/10, BEATS scorer source; builder probe 390px overflow0, expanded FILM IDs verified. Lesson L-557.
+
+## v50 — 2026-12-13 12:13 EST (hourly improve, collector v123 snapshot502)
+- UPDF cells show PDF version+score from stage_label (v9 100%, v3 94.25, v4 92.75...), full label in detail; was generic pend/run/part.
+- FILM closed foot = chain line only; counts-overlap/held/red_why deep. STRETCHES renamed UNITS LIVE.
+- WORKERS 2/4 + amber STATUS busy=4 ≠ cron busy 2; FLAGS promo-stale sub (candidate refreshed 73b32e0 14:24).
+- Builder probe 390px overflow 0, expanded UNIT PIPELINE/FILM/FLAGS verified. Lesson L-568.

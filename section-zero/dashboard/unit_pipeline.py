@@ -56,9 +56,17 @@ def _stage(rows):
             "rows_total": len(rows), "rows_shown": min(6, len(rows)),
             "rows": [{"id": i, "status": s} for i, s in rows[:6]]}
 
+def _skel_cell(per_n):
+    cell = _stage(per_n["SKEL-U"])
+    tx = per_n["TX"]
+    cell["tx_rows"] = [{"id": i, "status": s} for i, s in tx]
+    cell["stage_label"] = cell["stage"] if per_n["SKEL-U"] else (
+        "no skeleton row · TX " + tx[0][1] if tx else "no skeleton row")
+    return cell
+
 def build(plans_dir, beats_panel=None):
     ctx = os.path.join(plans_dir, "jobs", "ctx")
-    per = {n: {"REF": [], "SKEL-U": [], "UPDF": [], "ASSET": [], "APPLY": []}
+    per = {n: {"REF": [], "SKEL-U": [], "TX": [], "UPDF": [], "ASSET": [], "APPLY": []}
            for n in range(1, 15)}
     parked = 0
     for path in glob.glob(os.path.join(ctx, "*.md")):
@@ -70,6 +78,11 @@ def build(plans_dir, beats_panel=None):
         if m and 1 <= int(m.group(1)) <= 14:
             per[int(m.group(1))]["REF"].append((jid, status)); continue
         m = re.match(r"TX-U(\d\d)-LOCK$", jid)
+        if m and 1 <= int(m.group(1)) <= 14:
+            # v125: TX lock is not a skeleton (audio+caption JSON unit);
+            # counting it read U4-U9 SKEL-U done with no skeleton row.
+            per[int(m.group(1))]["TX"].append((jid, status)); continue
+        m = re.match(r"SKEL-U(\d\d)(?:-|$)", jid)
         if m and 1 <= int(m.group(1)) <= 14:
             per[int(m.group(1))]["SKEL-U"].append((jid, status)); continue
         m = re.match(r"UPDF-MATCH-U(\d\d)", jid)
@@ -107,7 +120,7 @@ def build(plans_dir, beats_panel=None):
             if mm and int(mm.group(1)):
                 ref["done"], ref["total"] = int(mm.group(2)), int(mm.group(1))
                 ref["pct"] = round(100.0 * ref["done"] / ref["total"])
-                ref["stage"] = "REF ok %s/%s" % (mm.group(2), mm.group(1))
+                ref["stage"] = "REF ok %s/%s rows" % (mm.group(2), mm.group(1))  # v125 denominator is REF rows (beats+hinge), not beats
                 ref["ref_rows"], ref["ref_ok"] = ref["total"], ref["done"]
             elif kv.get("rows", "").isdigit() and int(kv["rows"]):
                 _rows = int(kv["rows"])
@@ -116,7 +129,7 @@ def build(plans_dir, beats_panel=None):
                     _ok = int(kv["ok"])
                     ref["done"], ref["total"] = _ok, _rows
                     ref["pct"] = round(100.0 * _ok / _rows)
-                    ref["stage"] = "REF ok %d/%d" % (_ok, _rows)
+                    ref["stage"] = "REF ok %d/%d rows" % (_ok, _rows)
                     ref["ref_ok"] = _ok
                 else:
                     # mismatches=unknown is unknown, never 0/guessed
@@ -137,14 +150,17 @@ def build(plans_dir, beats_panel=None):
         # v123: generic pending/done/running hid the PDF version+score
         # (U02 pending beside PDF v3 94.25). stage_label is what the page
         # shows; stage stays the row-state for colour/counts.
-        updf["stage_label"] = updf.get("pdf_chip") or updf["stage"]
+        # v125: cell label = short chip (PDF v5 95.25); full chip deep.
+        _chip = updf.get("pdf_chip") or ""
+        _sm = re.match(r"(PDF v\S+ (?:score\d+|[\d.]+%?)|PDF v\S+)", _chip)
+        updf["stage_label"] = (_sm.group(1) if _sm else _chip.split(" · ")[0][:28]) or updf["stage"]
         if ref.get("ref_rows") is not None and meta.get("beats") and ref["ref_rows"] != len(meta["beats"]):
             ref["ref_rows_note"] = ("REF rows %d vs unit beats %d — hinge part counted in REF (see REF.md line 1), not an extra beat" % (ref["ref_rows"], len(meta["beats"])))
         rows.append({
             "unit": n, "label": meta.get("label", "Unit %d" % n),
             "title": meta.get("title"), "state": meta.get("state"),
             "beats": len(meta.get("beats", [])) or None,
-            "REF": ref, "SKEL-U": _stage(per[n]["SKEL-U"]),
+            "REF": ref, "SKEL-U": _skel_cell(per[n]), "TX": _stage(per[n]["TX"]),
             "UPDF": updf, "ASSET": _stage(per[n]["ASSET"]),
             "APPLY": _stage(per[n]["APPLY"]),
         })
