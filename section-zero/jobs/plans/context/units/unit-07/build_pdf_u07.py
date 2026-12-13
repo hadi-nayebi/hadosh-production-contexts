@@ -154,7 +154,7 @@ def draw_timeline(d, ty):
         d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
         d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (p['panel'] % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
     for t in (433.12, 502.62): d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
-    d.text((x0, ty + 540), 'Red lines: proposed Unit 7 window 433.12–502.62 s (B066 start on staging … B079 end at 5.0 syl/s; staging still runs the old order to 536.5 s). Pink = AUDIO OWED (all 13 beats). Film frames only at P1, P2, P6 (B066/B068); P12 borrows our B064 frame; the other 16 panels are NEW VISUALS.', font=fnt(30), fill=GREY)
+    d.text((x0, ty + 540), 'Red lines: proposed Unit 7 window 433.12–502.62 s (B066 start on staging … B079 end at 5.0 syl/s; staging still runs the old order to 536.5 s). Pink = AUDIO OWED (all 13 beats). Film frames only at P1, P2, P6 (B066/B068); the other 17 panels are NEW VISUALS.', font=fnt(30), fill=GREY)
 tl_done = False
 _dummy, _dd = newp()
 for p in P: panel_at(_dummy, _dd, p, 0, 0)   # letters every panel once at storyboard size (LETTERED); nothing pasted on a page

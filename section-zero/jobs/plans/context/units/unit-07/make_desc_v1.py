@@ -78,7 +78,6 @@ for p in P:
     p['moves'], p['keepout'] = MOVES[p['panel']]
     p['img'] = f"p{p['panel']:02d}.jpg"
     if p['panel'] in NEWV: p['status'] = 'new visual'
-    if p['panel'] == 12: p['status'] = 'borrowed (B064)'
     b = beats.setdefault(p['beat'], {'t0': p['t0'], 't1': p['t1'], 'text': [], 'status': p['status']})
     b['t1'] = p['t1']; b['text'] += p['balloons']; b['audio_owed'] = True
 for b, v in beats.items():

@@ -18,7 +18,7 @@ raw_ok = all(os.path.exists(os.path.join(H, 'groundtruth/v1/nocap_p', f'p{n:02d}
 noema = os.path.exists(os.path.join(H, 'desc_noema_v1.json'))
 items = [
  dict(id='frames', label='Frames from our own player', weight=15, done=0.9 if raw_ok else 0.5,
-      evidence=f'staging player (work/u04-staging; fragments b066-071/b072-075a/b076-080/b081-082d blob-exact to muse/sz-next fc7667ab; root differs, Unit 7 picture unchanged but root unproven): film panels {film} rendered via capture2 --only through render_slot (nocap scratch = only skel-cap-* nodes removed). Staging has a picture only for B066-B068; every other beat is black/void on staging, so 16 panels are NEW VISUALS and P12 borrows our B064 frame'),
+      evidence=f'staging player (work/u04-staging; fragments b066-071/b072-075a/b076-080/b081-082d blob-exact to muse/sz-next fc7667ab; root differs, Unit 7 picture unchanged but root unproven): film panels {film} rendered via capture2 --only through render_slot (nocap scratch = only skel-cap-* nodes removed). Staging has a picture only for B066-B068; every other beat is black/void on staging, so 17 panels are NEW VISUALS (P9-P15 composed on our own Unit 6 B064 frame)'),
  dict(id='words', label='Balloon words exact (locked transcript)', weight=10, done=1.0, evidence='balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 2026-12-13 01:00): 13 beats, 20 panels, every locked word exactly once (asserted in panels_u07.py), max 2 balloons, max 17 words per balloon, Unit 1 lettering module'),
  dict(id='fresh_check', label='Panels vs frames/transcript: 0 content, 0 look issues', weight=14, done=round(conf / tot, 3), evidence=f'fresh_check: {fc_ev}'),
  dict(id='description', label='Every line: time + what moves', weight=15, done=0.85, evidence='desc_v1.json: 20 panels, moves 20/20 (film from frames + node whys; NEW VISUAL with "film today" on every new panel), one sourced PROPOSED per beat; times are PROPOSED slots (5.0 syl/s), not real take times: no take of the locked lines exists'),
@@ -30,12 +30,12 @@ items = [
  dict(id='approval', label='Hadi approval', weight=1, done=0.0, evidence="Hadi's last 1%"),
 ]
 raw = sum(i['weight'] * i['done'] for i in items)
-gate = f'80% gate: {len(visual)}/{len(P)} panels have an actual visual ({len(film) - 1} staging frames + 1 borrowed B064 frame + {len(NEWV)} NEW VISUALS)' + (f'; NO VISUAL on {no_visual} -> capped at 79' if no_visual else '; gate passed')
+gate = f'80% gate: {len(visual)}/{len(P)} panels have an actual visual ({len(film)} staging frames + {len(NEWV)} NEW VISUALS)' + (f'; NO VISUAL on {no_visual} -> capped at 79' if no_visual else '; gate passed')
 total = round(min(raw, 79.0) if no_visual else raw, 1)
 C = dict(unit='unit-07', version='v1', items=items, raw=round(raw, 1), total=total, gate=gate, cap79=bool(no_visual),
  eta_final_est="v2 after Hadi's visual stamp + row 10628 takes (est.)",
- cover_note='Transcript LOCKED 01:00 · film frames only for B066/B068 · 16 NEW VISUAL panels where staging is black/void',
- left=['Hadi: stamp the visual layer, above all the 16 NEW VISUAL panels (B067 pair glow, B068 third axis, B068.1 split/regroup, pull-back, material + purpose steps, families, 13 directions)',
+ cover_note='Transcript LOCKED 01:00 · film frames only for B066/B068 · 17 NEW VISUAL panels where staging is black/void',
+ left=['Hadi: stamp the visual layer, above all the 17 NEW VISUAL panels (B067 pair glow, B068 third axis, B068.1 split/regroup, pull-back, material + purpose steps, families, 13 directions)',
   'Audio: all 13 locked lines (row 10628 TX-U07-LOCK); then re-time every panel from the real takes (clock + description go to 1.0)',
   'Data ATOM: intake home_space.py has the stone cottage at 65 m2 / 143 yr vs timber cabin 48 m2 / 75 yr; the locked line says "same size, same age" (panels place them together as proposed data)',
   'Asset: stone-cottage ceramic (PROMPTS.md A0) is a proposal, not in assets/',
@@ -47,7 +47,7 @@ A = [
  ('Boundary', 'Unit 7 = B066 "At the tip of the house arrow…" … B079 "…room for many more." 13 beats in the FLIPPED order locked by Hadi 2026-12-13 01:00 (A5): B066, B067, B068, B068.1, B071, B076, B073, B075.1, B072, B078, B081, B082, B079. Unit 8 (concept sphere) opens next.'),
  ('Ground truth', 'Our staging player only: work/u04-staging/system; fragments b066-071, b072-075a, b076-080, b081-082d blob-exact to muse/sz-next head fc7667ab (goal hidden_files/stage/state.json); root JSON differs (Unit 1 clock/cue rows), so "picture unchanged, root unproven". Staging still has the OLD order and wording.'),
  ('What the film has', 'B066: built 2D homes map (13 cream rays, cabin + manor ceramics, floor area / age). B067 (old slot): same map + "?" chip, no glow, no cottage. B068: material recolour + wood/brick/stone labels, flat. B071 onward: black/void or caption-only. So film frames back P1, P2, P6 only.'),
- ('NEW VISUAL panels (Hadi 00:23)', 'P3-P5, P7-P11, P13-P20 built by code (newvis_u07.py) from our film (computer void, B064 frame, b066 ceramics, b068 label PNGs, b059 "?" chip) + intake geometry (home_space.py HOMES/inks/local_geometry tilt + material tiers; purpose_return.py groups), then comic-restyled; labelled on every page. P12 borrows our B064 frame. One new prop proposal: stone-cottage ceramic (A0).'),
+ ('NEW VISUAL panels (Hadi 00:23)', 'P3-P5, P7-P20 built by code (newvis_u07.py) from our film (computer void, B064 frame, b066 ceramics, b068 label PNGs, b059 "?" chip) + intake geometry (home_space.py HOMES/inks/local_geometry tilt + material tiers; purpose_return.py groups), then comic-restyled; labelled on every page. P9-P15 are composed on our own Unit 6 B064 frame. One new prop proposal: stone-cottage ceramic (A0).'),
  ('Clock', 'No take of the locked lines exists, so each beat has a PROPOSED slot on the screen clock: from 433.12 s (B066 start on staging) at 5.0 syllables/s + 0.5 s padding, back to back -> 433.12-502.62 s (~69.5 s; the locked file estimates ~75 s). Staging windows of the old takes listed beside them (CLOCK_TABLE.md). Fragment node time = screen - 2.133333.'),
  ('Audio owed', 'All 13 beats: every staging take says a pre-lock line and B067-rewrite/B068.1 have no slot. Row 10628 TX-U07-LOCK.'),
  ('Data mismatch', 'home_space.py: timber cabin 48 m2 / 75 yr, stone cottage 65 m2 / 143 yr: not "same size, same age". P3/P4/P7 place the cottage at a proposed 55 m2 / 82 yr; a data ATOM must change the intake row (or the pair) before the beat is built.'),

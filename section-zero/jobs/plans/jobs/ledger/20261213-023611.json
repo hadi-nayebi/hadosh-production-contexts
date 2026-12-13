@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0235",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7184.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0236",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/make_consol_v1.py",
+   "context/units/unit-07/make_desc_v1.py",
+   "context/units/unit-08/comic_v1/media-generation-u08-n04-v1-1797147126.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n06b-v1-1797147155.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n07b-v1-1797147114.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n08b-v1-1797147115.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n09b-v1-1797147197.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n10b-v1-1797147192.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n11b-v1-1797147186.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n12b-v1-1797147194.json",
+   "context/units/unit-08/comic_v1/media-generation-u08-n13b-v1-1797147227.json"
+  ],
+  "lines_added": 78,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
