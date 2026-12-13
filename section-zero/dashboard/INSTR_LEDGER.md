@@ -45,3 +45,5 @@
 | 2026-12-13 11:44 | New: STATUS-vs-cron same-minute mismatch gate test_v123 planted (busy4 boilerplate vs busy2 named) L-568 | workers running == cron busy whenever status_mismatch, next 3 collects | 2026-12-13 12:44 EST |
 | 2026-12-13 12:49 | Verified 11:44 STATUS-vs-cron gate: kept — snapshot gen12:32/12:38 workers 4/4 status_mismatch=false, flag1144-1 closed 12:24 by moved number | workers running == cron busy whenever status_mismatch, next 3 collects | 2026-12-13 13:49 EST |
 | 2026-12-13 12:49 | New: stage-column row-family gate test_v125 planted (TX-only SKEL-U cell = no row) L-579 | no stage cell done without a row of its own family, next 3 collects | 2026-12-13 13:49 EST |
+| 2026-12-13 13:44 | Verified 11:44 STATUS-vs-cron gate: NOT kept as-is — 13:34 cron busy0 was pre-refill, gate read false mismatch + ?/4; reverted cron-wins to busy+refilled v126 | workers running == STATUS busy when refilled named, next 3 collects | 2026-12-13 14:44 EST |
+| 2026-12-13 13:44 | New: pre-refill busy + zero-is-value + parked-promo dedupe gate test_v126 planted (L-588) | no ?/slots beside named refilled rows, parked promo ==1, next 3 collects | 2026-12-13 14:44 EST |

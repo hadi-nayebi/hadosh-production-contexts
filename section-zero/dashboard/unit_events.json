@@ -14,8 +14,8 @@
  "unit-03": {
   "locked": "2026-12-12 20:28",
   "visuals_stamped": "2026-12-13 00:10",
-  "pdf": "PDF v4 92.75 re-timed to staging e190d55 (not shown to Hadi yet) · v3 91.25",
-  "src": "TRANSCRIPT_LOCKED.md + MEMORY Unit 3 stamp 00:10 + Unit 3 worker report 06:13 (unit-03-storyboard-v4.pdf)"
+  "pdf": "PDF v4 92.75 · v4 fix running row11956 13:34 (panels_v4 rebuilding) · not shown to Hadi yet",
+  "src": "TRANSCRIPT_LOCKED.md + row11956 claimed 13:33 + panels_v4 13:37"
  },
  "unit-04": {
   "locked": "2026-12-12 21:03",
@@ -34,8 +34,8 @@
  },
  "unit-07": {
   "locked": "2026-12-13 01:00",
-  "pdf": "PDF v2 79.25 built 10:14 · fresh 20/20 · v3 building 10:42 · audio owed row10628",
-  "src": "units/unit-07/consolidation_v2.json + fresh_check_v2_final.md + unit-07-storyboard-v2.pdf 10:14"
+  "pdf": "PDF v2 79.25 fresh 20/20 · v3 render retry 13:19 (run3 log empty) · audio owed row10628",
+  "src": "units/unit-07/consolidation_v2.json + render_v3_run3.log 13:19"
  },
  "unit-08": {
   "locked": "2026-12-13 02:18",
