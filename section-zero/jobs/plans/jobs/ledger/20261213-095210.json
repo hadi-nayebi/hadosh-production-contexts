@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "REF-U14",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-U14.md",
+   "context/units/unit-14/REF.md",
+   "jobs/ctx/13138.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REF-U14.md": [
+    0,
+    2056
+   ],
+   "REF.md": [
+    0,
+    11955
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REF-U14 row 13138 Unit 14 reference layer: 11 rows ok0 missing9 mismatch2",
+  "enqueued_at": 1797173433.577676
+ },
+ {
+  "job_id": "SYNC-MERGE-0952",
+  "author": "ravi",
+  "files": [
+   "context/B082.6.md",
+   "jobs/ctx/11772.md",
+   "jobs/ctx/13118.md",
+   "jobs/ctx/14711.md",
+   "jobs/ctx/14758.md",
+   "jobs/ctx/14805.md",
+   "jobs/ctx/14852.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/6064.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 162,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B082.6.md": [
+    7512,
+    14381
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0952",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/desc_v2.json",
+   "context/units/unit-10/panels_u10_v2.py",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/build_pdf_u12_v2.py",
+   "context/units/unit-12/panels_v2.json",
+   "context/units/unit-12/v2work/render/p04.proj.json",
+   "context/units/unit-12/v2work/scene_u12_v2.py",
+   "context/units/unit-14/build_pdf_u14_v2.py"
+  ],
+  "lines_added": 1046,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    6643,
+    6908
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

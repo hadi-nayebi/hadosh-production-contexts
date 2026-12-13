@@ -1,0 +1,104 @@
+{
+ "version": "v2",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B099",
+   "img": "p01.jpg",
+   "visual": "new",
+   "balloons": [
+    "Language is tricky.",
+    "Some words are spelled the same, but mean different things. Take bank."
+   ],
+   "tags": [
+    "bank",
+    "river",
+    "money"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.253,
+     0.153
+    ],
+    [
+     0.215,
+     0.724,
+     0.641,
+     0.897
+    ]
+   ],
+   "area": 0.099
+  },
+  {
+   "panel": 3,
+   "beat": "B099.2",
+   "img": "p03.jpg",
+   "visual": "new",
+   "balloons": [
+    "On its own, bank brings the same direction to both.",
+    "Add it the way we have so far, and the two sentences can't tell their banks apart."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.377,
+     0.403,
+     0.549
+    ],
+    [
+     0.418,
+     0.766,
+     0.896,
+     0.938
+    ]
+   ],
+   "area": 0.149
+  },
+  {
+   "panel": 17,
+   "beat": "B102.3",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the"
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.415,
+     0.279
+    ]
+   ],
+   "area": 0.093
+  }
+ ]
+}
