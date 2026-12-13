@@ -7,7 +7,7 @@
  ],
  "variants": {
   "alt-b032": {
-   "why": "B032 wording: A = current line (OLD, 'arrows point almost opposite ways'); B = NEW 'arrows point in almost opposite directions' - direction is the beat's teaching word and B033 hands off with 'arrows point in similar directions?'. OLD stays default, NEW is variant only, never replace (Hadi 2026-12-11 21:29).",
+   "why": "B032 wording: A = current line (OLD, 'arrows point almost opposite ways'); B = NEW 'arrows point in almost opposite directions' - direction is the beat's teaching word and B033 hands off with 'arrows point in similar directions?'. OLD stays default, NEW is variant only, never replace (Hadi 2026-12-11 21:29). Contrast alts (row 9109, Hadi 2026-12-12 19:39/19:46): c = + 'So how can two boats point opposite ways?' (proposed default among contrast alts), d = + 'Isn't that strange?'; default a unchanged, no contrast line in the film until Hadi picks.",
    "job": "ALT-ADD-B032",
    "fork_beat": "B032",
    "rejoin_beat": "B033",
@@ -66,6 +66,88 @@
        }
       }
      ]
+    },
+    {
+     "id": "c",
+     "label": "C · + “So how can two boats point opposite ways?”",
+     "picture": "base",
+     "length": 13.1,
+     "why": "Contrast A (proposed default among the contrast alts; film default stays a = no contrast line): B032 narration unchanged plus 'So how can two boats point opposite ways?' before B033. Picture base retimed linearly over 13.10 s (+1.867 vs inline 11.233) so the word-map visuals hold under the added line; rejoin B033 shifts only if this option is picked.",
+     "src": "src: hadi-chat 2026-12-12 19:39 contrast line between 'Yet both are boats.' and 'Let's keep that picture for later.' + 19:46 ALT-ADD only, default unchanged; plans/jobs/ctx/9109.md TX-B032-CONTRAST",
+     "beats": [
+      {
+       "id": "B032",
+       "unit": "U03",
+       "start": 0,
+       "end": 13.1,
+       "written": {
+        "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats. So how can two boats point opposite ways?"
+       },
+       "audio": {
+        "voice": "voice-alt-b032-c",
+        "pace_syll_s": 4.87
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [
+      {
+       "id": "voice-alt-b032-c",
+       "asset": "alt-b032-c-voice",
+       "time": [
+        0.25,
+        12.697
+       ],
+       "gain": 0.891,
+       "why": "Ravi TTS placeholder take (row 9109 TX-B032-CONTRAST), 0.25 s lead; contrast line after 'Yet both are boats.' before B033 'Let's keep that picture for later.'; ASR exact WER 0; pace 4.87 syl/s in 4.8-5.4 band",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b032-c-voice",
+        "previous": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "label": "D · + “Isn’t that strange?”",
+     "picture": "base",
+     "length": 11.13,
+     "why": "Contrast B (Hadi's phrasing): B032 narration unchanged plus 'Isn't that strange?' before B033. Picture base retimed linearly over 11.13 s (-0.103 vs inline 11.233); rejoin B033 shifts only if this option is picked.",
+     "src": "src: hadi-chat 2026-12-12 19:39 contrast line between 'Yet both are boats.' and 'Let's keep that picture for later.' + 19:46 ALT-ADD only, default unchanged; plans/jobs/ctx/9109.md TX-B032-CONTRAST",
+     "beats": [
+      {
+       "id": "B032",
+       "unit": "U03",
+       "start": 0,
+       "end": 11.13,
+       "written": {
+        "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats. Isn't that strange?"
+       },
+       "audio": {
+        "voice": "voice-alt-b032-d",
+        "pace_syll_s": 5.19
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [
+      {
+       "id": "voice-alt-b032-d",
+       "asset": "alt-b032-d-voice",
+       "time": [
+        0.25,
+        10.728
+       ],
+       "gain": 0.891,
+       "why": "Ravi TTS placeholder take (row 9109 TX-B032-CONTRAST), 0.25 s lead; contrast line after 'Yet both are boats.' before B033 'Let's keep that picture for later.'; ASR exact WER 0; pace 5.19 syl/s in 4.8-5.4 band",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b032-d-voice",
+        "previous": null
+       }
+      }
+     ]
     }
    ]
   }
@@ -75,6 +157,16 @@
    "src": "assets/audio/voice/alt/B032-b_ravi.wav",
    "sha256": "68df3a09c07d59f22e0ce18a33034255d761a0e43881f66b2ed0b69ddfb9aee0",
    "note": "Ravi TTS draft for A/B (tts speak --speed 125, NEW verbatim, never fal/clone, never time-stretched; loudnorm I=-18.4 TP=-2.0; 48 kHz mono 24-bit, 10.576 s, 1523046 B; silencedetect -35 dB d=0.05 speech 0.066-10.450 = 10.384 s; syllable recount 53 (13+12+11+13+4; job/final_script count 50/47 undercounts by 3) / 10.384 = 5.10 syll/s in 4.8-5.4 band, and 4.82 even on the 50 count; speech mean -19.8 dBFS, peak -2.0 dBFS). Clone swap later = B032-b_hadi.wav only after Hadi approves wording."
+  },
+  "alt-b032-c-voice": {
+   "src": "assets/audio/voice/alt/B032-c_ravi.wav",
+   "sha256": "5897b78263d21a3d406f92ff5254acff0d3f25f2d216c0ce146fc0bd838e1c71",
+   "note": "Ravi TTS placeholder for contrast alt c (row 9109; tts speak --speed 130, full B032 narration + contrast line, never fal/clone, never time-stretched; loudnorm I=-18.4 TP=-2.0; 48 kHz mono 24-bit, 12.447 s, 1792500 B; silencedetect -35 dB d=0.05 speech span 12.309 s; 60 syllables / 12.309 = 4.87 syll/s in 4.8-5.4 band; mean -19.3 dBFS, peak -2.0 dBFS; ASR faster-whisper-small.en exact, WER 0, 0 missing/extra/substitutions). Clone swap later only after Hadi approves wording."
+  },
+  "alt-b032-d-voice": {
+   "src": "assets/audio/voice/alt/B032-d_ravi.wav",
+   "sha256": "523bc17497a376f68eba1581051abdfa8c8ecf29b1862739bd3a55d923ed1b05",
+   "note": "Ravi TTS placeholder for contrast alt d (row 9109; tts speak --speed 125, full B032 narration + contrast line, never fal/clone, never time-stretched; loudnorm I=-18.4 TP=-2.0; 48 kHz mono 24-bit, 10.478 s, 1508934 B; silencedetect -35 dB d=0.05 speech span 10.403 s; 54 syllables / 10.403 = 5.19 syll/s in 4.8-5.4 band; mean -19.6 dBFS, peak -2.0 dBFS; ASR faster-whisper-small.en exact, WER 0, 0 missing/extra/substitutions). Clone swap later only after Hadi approves wording."
   }
  }
 }
