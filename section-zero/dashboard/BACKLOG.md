@@ -1,3 +1,19 @@
+## 2026-12-13 10:42 batch (collector v122, snapshot488)
+- [x] FLAGS parked 3/open_total 5 = superseded promo copies counted live -> v122 supersede parse, parked1 total3 superseded2, test_v122 planted
+- [x] FLAGS rows shipped 91/114KB closed history bloating first paint -> open/parked rows only rows_total91 rows_shown3, snapshot 780->676KB
+- [x] Ghost rows claimed 10:28 read ghost=true 10:33 -> ghost unknown <10m claimed, ghost 6->1
+- [x] LESSONS 11 owed L-545..556 -> applied in L-557 table, taught L-557 superseded-copy-counts-live, stamp L-557
+- [x] Page face batch built v49 10:54 probe390 overflow0: FILM held IDs off face + funnel cue, FLAGS headline=open_total, TRENDS amber edge when stale + sparkline min/max, UNIT PIPELINE part-ok subline, BEATS credited wording off face (inspect 390px v122)
+- [ ] Expanded UNIT PIPELINE/BEATS/TRENDS capture at 412 wide still open (harness 390px)
+- [ ] REF ok0 13/14 (U06 ok8/10), ASSET no-row 13/14 row15202 claim dl10:48, traj context stale40m row15842 dl11:42, Noema done8 eff2 flag0958-2 check10:48, live promotion parked Ravi phone/ear staged14:24 vs live4:38
+
+## 2026-12-13 09:58 batch (collector v121, snapshot479)
+- [x] REF ok= unparsed + redo rows invisible + label ends ok = 9/14 REF done false -> v121 REF ok 0/N, test_v121, ship 97df149
+- [x] trajectories stale dict overwritten True on deadline fallback (context_age None) -> panel_stale apart, dict preserved
+- [ ] Page face: FILM held 14 IDs enumerated, staged91>built88 funnel note aria-only, gap 9:45 vs 9:46 lengths, FLAGS headline 4 vs 7 total, TRENDS green edge beside stale pill, sparkline no min/max (inspect 09:52)
+- [ ] Expanded UNIT PIPELINE/BEATS/TRENDS capture at 412 wide still open
+- [ ] REF ok=0 units2-14, ASSET no-row 13/14 row15202 dl10:48, Noema ineffective row15249 dl10:48, live promotion parked Ravi phone/ear
+
 - [x] 2026-12-13 08:44 v120 five problems: (1) Unit12 UPDF part-done 50% from duplicate denominator + stale PDF-not-yet chip -> dead rows excluded, chip PDF v1 score66 row12820, done100 excl1; (2) traj lag_vs_film 0 beside history113 vs film94 -> lag_vs_all_files 0 + universe_delta 19; (3) workers running rows unnamed -> job_rows_running_ids (job/row key, first cut all None caught+fixed); (4) APPLY rows capped 6 of 26 unlabelled -> rows_total/rows_shown; (5) lessons owed 12 -> applied L-520..535, taught L-532 dead-row denominator. OPEN: expanded UNIT PIPELINE 412 capture unverified (inspect 390px collapsed only); context traj stale 43m flag 0844-4; ghost rows flag 0844-3.
 - [x] 2026-12-13 07:48 v117 five problems: (1) flags parked substring double-count 4 vs ids3 total4!=5 -> state-only, snapshot453 3/3/6; (2) REF-U02 key=value REF.md read pending0% -> '8 mismatches' 38%; (3) REF-U03 mismatches=unknown+mismatch_rows overwrote rows, truncated line cut status -> boundary parse full line, 'REF not done' pct null; (4) Unit11 title stale lock suffix -> cleaned; (5) PIPELINE tile data not on page -> running builder steered (14 rows REF/SKEL-U/UPDF/ASSET/APPLY, no-row dash). Lessons L-492..519 applied, L-517 taught. OPEN: loaded 412 capture after builder; REF pending12/14 flag 0745-1 Context; Noema done60=3 flag 0745-2 Teamwork.
 - [x] 2026-12-13 06:55 v112+v113 (ship 4fd29c5, snapshot442): Noema effective=false while takeover on (counts_pass kept); film denominator gate + film panel essential/before tree (186 stale vs 190 -> 195=195); env budget SZ_DASH_BUDGET; build gap stamped units only (14 held Units7-9); U12v6/U13 locked/U14v4 sync beats195; flags open0
@@ -292,3 +308,4 @@
 - [x] flags 2215-2/2248-1 closed corrected-measurement; workers stall flag 00:43 routed Dispatcher
 - [ ] page: TRENDS pill clipped, BEATS credited no-data, Δ3 plain words, mobile blank loading — repair via inspection, verify screenshot
 - [ ] ship mirror non-FF muse/sz-dashboard (9eb5ea9 local only) — branch decision owed
+- [ ] Mirror owed: 510caf0 mirror FAILED 422 non-fast-forward; next ship mirrors HEAD, never force

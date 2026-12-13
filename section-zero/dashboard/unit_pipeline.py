@@ -134,6 +134,12 @@ def build(plans_dir, beats_panel=None):
             updf["pdf_chip"] = chips[0]
             if updf["stage"] == "no row":
                 updf["stage"] = chips[0]
+        # v123: generic pending/done/running hid the PDF version+score
+        # (U02 pending beside PDF v3 94.25). stage_label is what the page
+        # shows; stage stays the row-state for colour/counts.
+        updf["stage_label"] = updf.get("pdf_chip") or updf["stage"]
+        if ref.get("ref_rows") is not None and meta.get("beats") and ref["ref_rows"] != len(meta["beats"]):
+            ref["ref_rows_note"] = ("REF rows %d vs unit beats %d — hinge part counted in REF (see REF.md line 1), not an extra beat" % (ref["ref_rows"], len(meta["beats"])))
         rows.append({
             "unit": n, "label": meta.get("label", "Unit %d" % n),
             "title": meta.get("title"), "state": meta.get("state"),
