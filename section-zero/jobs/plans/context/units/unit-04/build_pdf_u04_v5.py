@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Unit 4 storyboard PDF (copied from unit-03/build_pdf_u03.py as of ~21:05; Unit 1 v9 / Unit 2 v1 recipe: A4 landscape
+300 dpi, status page, 2x2 storyboard, timeline, written description, strengths/weaknesses, PROPOSED motion, appendices).
+Balloons: Unit 1 lettering (LETTERING_STANDARD) placed by code in still-background zones (place_zones below).
+usage: build_pdf_u04.py <panels_dir> <out.pdf> <ver>"""
+import json, sys, os, math, textwrap
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'unit-01'))
+import lettering as Lt
+from PIL import Image, ImageDraw, ImageFont
+fr, out, ver = sys.argv[1:4]
+D = json.load(open(os.path.join(H, 'desc_v5.json'))); C = json.load(open(os.path.join(H, 'consolidation_v5.json')))
+sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG; P = D['panels']
+if os.environ.get('ONLY'): P = [p for p in P if str(p['panel']) in os.environ['ONLY'].split(',')]
+W, HH = 3508, 2480; MM = W / 297
+F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
+mar, gut, strip = int(10 * MM), int(5 * MM), int(8 * MM); pw = (W - 2 * mar - gut) // 2; ph = int(pw * 9 / 16)
+GREY, INK, RED = (105, 105, 105), (25, 25, 25), (185, 40, 40)
+GATE_OK, GATE = VG.gate(P, fr); raw_score = sum(i['weight'] * i['done'] for i in C['items']); score = VG.capped(raw_score, GATE_OK); mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
+pages, LOG = [], []
+def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
+def header(d, t): d.text((mar, 36), f'Section Zero · Unit 4 · {ver} · {t}', font=fnt(40, True), fill=GREY)
+# page 1: status
+pg, d = newp(); header(d, 'status')
+d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
+d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
+d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
+d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
+d.text((mar + 60, 470), ('80% GATE (actual visuals, Hadi 00:23): PASS — every panel has a visual; ' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]} · ') + 'LAYOUT: 2x2 storyboard only, each comic image appears once (no collage pages)', font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
+bx0, bx1 = mar + 1900, W - mar - 60
+d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
+d.text((bx0, 315), 'AUDIO: locked takes on staging (row 9551)', font=fnt(36, True), fill=RED)
+d.text((bx0, 360), 'STAMPED by Hadi 02:46 · v5 consolidation', font=fnt(36, True), fill=RED)
+y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
+for k, it in enumerate(C['items']):
+    cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
+    d.text((cx, cy), m, font=fnt(56, True), fill=(30, 130, 50) if m == '✓' else ((190, 130, 20) if m == '◐' else RED))
+    d.text((cx + 80, cy + 6), f"{it['label']}  ({it['weight'] * it['done']:.0f}/{it['weight']})", font=fnt(44), fill=INK)
+y += math.ceil(len(C['items']) / 2) * 78 + 40
+d.rounded_rectangle([mar, y, W // 2 - 40, HH - 90], 24, outline=(150, 150, 150), width=4)
+d.text((mar + 40, y + 30), "What changed v4 → v5 (consolidation after stamp)", font=fnt(44, True), fill=(30, 60, 150)); yy = y + 95
+for c in C.get('changed', []):
+    for i, l in enumerate(textwrap.wrap(c, 82)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(30), fill=(30, 60, 150)); yy += 38
+    yy += 6
+yy += 14; d.text((mar + 40, yy), "What's left to 99%", font=fnt(44, True), fill=INK); yy += 70
+for c in C['left']:
+    for i, l in enumerate(textwrap.wrap(c, 80)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(30), fill=(50, 50, 50)); yy += 38
+    yy += 8
+tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript — LOCKED by Hadi 21:03 (screen s)', font=fnt(44, True), fill=INK); yy = y + 95
+for b, v in D['beats'].items():
+    owed = v.get('audio_owed', False)
+    s = f"{v['t0']:6.1f}  {b}  {v['text']}" + ('  [AUDIO OWED]' if owed else '')
+    for i, l in enumerate(textwrap.wrap(s, 88)): d.text((tx + (0 if i == 0 else 40), yy), l, font=fnt(26), fill=RED if owed else (40, 40, 40)); yy += 31
+    yy += 3
+pages.append(pg)
+# storyboard
+def occupancy(frame_path, iw, ih, thr=34, grow=9, free_below=None):
+    """content mask from OUR frame: sharp edges dilated; blurred still background = free. v3: free_below clears only the
+    FRAME's still table/rim below the content; the comic's own drawn content (thr+16) is ORed in afterwards, so NEW VISUAL
+    content (toy boats on the tray) is never covered and clearance is measured against what is drawn."""
+    import numpy as np
+    from PIL import ImageFilter
+    def edges(path, t):
+        a = np.asarray(Image.open(path).convert('L').resize((iw, ih)), float)
+        m = np.zeros_like(a); m[:, :-1] = np.abs(np.diff(a, axis=1)); m[:-1, :] = np.maximum(m[:-1, :], np.abs(np.diff(a, axis=0)))
+        return (np.asarray(Image.fromarray(((m > t) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(grow))) > 0)
+    o = edges(frame_path, thr)
+    if free_below: o[int(free_below * ih):, :] = False
+    if COMIC.get('path'):
+        c = edges(COMIC['path'], thr + 16)
+        if free_below and not COMIC.get('new'): c[int(free_below * ih):, :] = False  # frame panels: same still-setting rule
+        o = o | c
+    o = o.astype('int64')
+    return np.pad(o.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
+    free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
+    for bi, text in enumerate(balloons):
+        best = None
+        for B in (Lt.B_MAIN, 48, 46, 44):  # 44 px = still above the LETTERING_STANDARD 42 px floor
+            for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.17, 0.16, 0.14, 0.75, 0.88):
+                L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
+                if w > 0.9 * iw: continue
+                for yy in range(8, ih - h - 8, 8):
+                    if best and yy >= best[1]: break
+                    for xx in range(8, iw - w - 8, 8):
+                        if not free(max(0, xx - pad), max(0, yy - pad), min(iw - 1, xx + w + pad), min(ih - 1, yy + h + pad)): continue  # fresh check v4: >=5 px clearance from frame content
+                        fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
+                        if any(Lt.overlap(fb, k) for k in keepout): continue
+                        if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
+                        if bi == 0 and any(Lt.overlap(fb, k) for k in COMIC.get('ban1', [])): continue  # v4: per-panel zone balloon 1 may not use (reading order: first half on the left)
+                        if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue
+                        if bi and placed and not COMIC.get('free_order') and not (yy >= placed[0][1] + 0.02 * ih or (xx >= placed[0][2][2] + 20 and yy >= placed[0][1] - 0.02 * ih)): continue  # reading order (fresh check v3): 2nd starts lower than the 1st, or level and to its right  # reading order: 2nd right of (not above) or below the 1st
+                        best = (xx, yy, (xx, yy, xx + w, yy + h), L); break
+                    if best and best[1] == yy: break
+            if best: break
+        if not best: raise SystemExit(f'no clear balloon spot for: {text}')
+        placed.append(best)
+
+def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=None, pad=5):
+    """Unit 1 lettering (Lt.layout/Lt.draw, LETTERING_STANDARD sizes) placed by code where OUR frame is still, empty background:
+    a balloon may not touch any sharp content in the frame (occupancy mask) nor a keep-out box, nor the other balloon.
+    Top-most then left-most spot wins (reading order: balloon 2 right of / below balloon 1). Raises if impossible."""
+    assert len(balloons) <= 2
+    iw, ih = img.size; S = occupancy(frame_path, iw, ih, free_below=free_below); log = []
+    ban = []
+    for attempt in range(40):  # backtrack: if balloon 2 finds no spot, balloon 1 may not reuse that spot
+      placed = []
+      try:
+        _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad); break
+      except SystemExit:
+        if len(placed) == 1 and len(balloons) == 2: ban.append(placed[0][2]); continue
+        raise
+    else: raise SystemExit(f'no clear balloon spot for: {balloons[-1]}')
+
+    area = sum(q[3]['w'] * q[3]['h'] for q in placed) / (iw * ih)
+    assert area <= area_max, f'balloon area {area:.0%} > {area_max:.0%}'
+    BOXES['_last'] = [q[2] for q in placed]
+    for xx, yy, box, L in placed:
+        Lt.draw(img, L, xx, yy)
+        log.append(f"B {L['B']}px, words {L['nwords']}, box {tuple(round(v / s, 2) for v, s in zip(box, (iw, ih, iw, ih)))}")
+    log.append(f'area {area:.0%}, keep-outs + frame content clear')
+    return log
+LETTERED, BOXES, COMIC = {}, {}, {}
+GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.get('occ_frame', p['panel']):02d}.jpg")
+def panel_at(pg, d, p, x, yv):
+    im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
+    COMIC['path'] = os.path.join(fr, p['img'])
+    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []); COMIC['new'] = p.get('visual') == 'new'
+    base = im.copy(); tries = [p['balloons']]
+    if len(p['balloons']) == 2 and p['words'] <= 20: tries.append([' '.join(p['balloons'])])
+    if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"
+        w = p['balloons'][0].split(); c = [i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + [len(w) // 2]; k = min(c, key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
+        tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
+    for i, bl in enumerate(tries):
+        im = base.copy()
+        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 5)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
+        except SystemExit as e:
+            if i == len(tries) - 1: raise
+    BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))
+    LETTERED[p['panel']] = (im.copy(), BOXES.get(p['panel'], []))
+    pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=(30, 60, 150) if p.get('visual') == 'new' else INK, width=7 if p.get('visual') != 'new' else 12)
+    n = p['note']
+    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge→U5' if n.startswith('hinge-out') else \
+          ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ''
+    NEWV = p.get('visual') == 'new'
+    if NEWV: tag += ' · NEW VISUAL (not yet in film)'
+    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.1f}–{p['t1']:.1f} s · frame {p['frame_t']:.1f} s{tag}",
+           font=fnt(32, NEWV), fill=(30, 60, 150) if NEWV else (RED if 'OWED' in tag else GREY))
+def draw_timeline(d, ty):
+    d.text((mar, ty), 'Unit 4 timeline (screen seconds): beats, speech, panel moments', font=fnt(48, True), fill=INK)
+    x0, x1, T0, T1 = mar + 230, W - mar - 20, 249.0, 313.0; X = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0)
+    rows = {'beats': ty + 110, 'speech': ty + 230, 'panels': ty + 360}
+    for n, ry in rows.items(): d.text((mar, ry + 12), n, font=fnt(40, True), fill=GREY)
+    for t in range(250, 313, 5): d.line([X(t), ty + 95, X(t), ty + 470], fill=(225, 225, 225), width=3); d.text((X(t) - 30, ty + 480), f"{t}s", font=fnt(32), fill=GREY)
+    pal = [(238, 214, 170), (205, 225, 240)]
+    for i, (b, v) in enumerate(D['beats'].items()):
+        a, z = v['win']
+        d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=(250, 210, 210) if v.get('audio_owed') else pal[i % 2], outline=(150, 150, 150), width=2)
+        d.text((X(a) + 4, rows['beats'] + 22), b[1:], font=fnt(26, True), fill=INK)
+        d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], fill=(120, 150, 110))
+        if v.get('audio_owed'): d.rectangle([X(a), rows['speech'], X(z), rows['speech'] + 60], outline=RED, width=6)
+    for p in P:
+        d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 12, rows['panels'] + 26), (X(p['frame_t']) + 12, rows['panels'] + 26)], fill=INK)
+        d.text((X(p['frame_t']) - 12, rows['panels'] + 32 + (p['panel'] % 2) * 34), str(p['panel']), font=fnt(26, True), fill=INK)
+    for t in (251.10, 310.82): d.line([X(t), ty + 95, X(t), ty + 470], fill=RED, width=6)
+    d.text((x0, ty + 540), 'Red lines: unit speech starts 251.4 s (after "You guessed it again." 250.3–251.1) · ends 310.8 s ("…another way."). Pink beat / red outline = AUDIO OWED (old take). B043 281.6–287.1 s = black skeleton card in film (P11/P12 NEW VISUAL).', font=fnt(30), fill=GREY)
+top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
+npg = math.ceil(len(P) / 4); tl_done = False
+for s in range(0, len(P), 4):
+    pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{npg}'); chunk = P[s:s + 4]
+    for k, p in enumerate(chunk): panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut))
+    if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 60); tl_done = True
+    pages.append(pg)
+if not tl_done:
+    pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 300); pages.append(pg)
+def textpage(title, items, hw=100, bw=112):
+    pg, d = newp(); header(d, title); y = 120; d.text((mar, y), title, font=fnt(54, True), fill=INK); y += 100
+    for head, body in items:
+        need = 52 * len(textwrap.wrap(head, hw)) + 48 * len(textwrap.wrap(body, bw)) + 30
+        if y + need > HH - 80: pages.append(pg); pg, d = newp(); header(d, title + ' (cont.)'); y = 120
+        for l in textwrap.wrap(head, hw): d.text((mar, y), l, font=fnt(40, True), fill=INK); y += 52
+        for l in textwrap.wrap(body, bw): d.text((mar + 50, y), l, font=fnt(37), fill=(45, 45, 45)); y += 48
+        y += 30
+    pages.append(pg)
+textpage('Written description: what is said, and what moves while it is said (existing video; NEW VISUAL panels name what the film still lacks)',
+         [(f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.1f}–{p['t1']:.1f} s · frame {p['frame_t']:.1f} s   “{' '.join(p['balloon_text'])}”", 'On screen / moving: ' + p['moves'] + '  [' + p['film'] + ']') for p in P])
+textpage('PROPOSED motion — one idea per beat (NOT in the video; for Hadi, sourced)',
+         [(f"{b} · spoken {v['t0']:.1f}–{v['t1']:.1f} s · “{v['text']}”", 'PROPOSED: ' + v['proposed'] + '  [src: ' + v['proposed_src'] + ']') for b, v in D['beats'].items()])
+sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n')
+items, sec = [], ''
+for l in sw:
+    if l.startswith('## '): sec = l[3:]
+    elif l[:1].isdigit() and '. ' in l[:4]:
+        n, rest = l.split('. ', 1); rest = rest.replace('**', ''); h, _, b = rest.partition(' — ')
+        items.append((f"{'PROTECT' if 'lands' in sec else 'WEAK'} {n}. {h}", b))
+textpage('Strengths & weaknesses (seed for A/B later; default unchanged)', items)
+A = json.load(open(os.path.join(H, 'appendix_v5.json')))
+textpage('Appendix: boundary, sources, clock, conventions, score', [(a[0], a[1]) for a in A] +
+         [("80% gate (visual_gate.py)", ('PASS' if GATE_OK else 'FAIL') + ': ' + '; '.join(f"P{n} {v} {st}" + (' FAIL ' + ', '.join(w) if w else '') for n, v, st, w in GATE['rows'])), ("Score", '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.1f}/{i['weight']} ({i['evidence']})" for i in C['items']) + f". Raw {raw_score:.1f}%; gate {'pass' if GATE_OK else 'FAIL → capped 79'}; total {score:.1f}%.")])
+pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)
+print('\n'.join(LOG)); print('gate', GATE_OK, GATE['fails']); print(len(pages), 'pages', f'raw {raw_score:.1f} score {score:.1f}')

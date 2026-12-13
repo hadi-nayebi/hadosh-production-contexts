@@ -1,9 +1,9 @@
 {
  "unit": "unit-02",
  "version": "v3",
- "eta_final_est": "Hadi's last 1% (+ audio rows 8954 / 10092 land in the video separately)",
- "eta_note": "open: B015 audio take (row 8954) then re-time P14; Noema cross-check; fresh check of collage pages; Hadi's 1%",
- "cover_note": "Visual layer STAMPED by Hadi 23:02 · transcript LOCKED (+B019 fix 23:02) · fresh check 21/26 panels, 0/5 collage pages",
+ "eta_final_est": "To 99%: Noema cross-check (+3.5) + takes 8954/10092 with P14/P23 re-time (+1.25); then Hadi's last 1%",
+ "eta_note": "open: Noema cross-check of her row-6998 description (not on disk; +3.5); B015 take row 8954 then re-time P14 and B019 take row 10092 then re-time P23 (+1.25); Hadi's 1%",
+ "cover_note": "Visual layer STAMPED by Hadi 23:02 · transcript LOCKED (+B019 fix 23:02) · fresh check 26/26 panels, 5/5 collage pages",
  "items": [
   {
    "id": "frames",
@@ -23,8 +23,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.8076923076923077,
-   "evidence": "provisional: recheck pending"
+   "done": 1.0,
+   "evidence": "fresh_recheck6_v3.md: 25/26 panels, 4/5 pages (only P9 OFF); fresh_recheck7_v3.md: P9 CONFIRMED, page 3 CONFIRMED -> 26/26 panels, 5/5 collage pages, each panel once"
   },
   {
    "id": "description",
@@ -44,22 +44,22 @@
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.95,
-   "evidence": "26/26 panels restyled from their own frame (PROMPTS.md) + grade_v2.py; v3 felt_v3.py: plain felt from the frame on P5/P10/P12/P13/P14/P23, P5 galleon + P13 anything labels patched from the frame and re-inked"
+   "done": 1.0,
+   "evidence": "26/26 panels restyled from their own frame (PROMPTS.md); v3 felt_v3.py (deterministic, frame-driven): felt from the frame, axis/ruler band and boats/tags/discs from the frame's own pixels with one traced ink outline, straight wood strokes removed; 6 fresh-check rounds (fresh_check_v3 … fresh_recheck7_v3)"
   },
   {
    "id": "collage",
    "label": "Final pages as a real comic collage",
    "weight": 10,
-   "done": 0.7,
-   "evidence": "v3: the 5 collage pages are now the ONLY comic pages (2x2 repeat removed, Unit 1 v9 layout: collage + timeline page), every comic image appears once; fresh check of collage pages 0/5 confirmed"
+   "done": 1.0,
+   "evidence": "v3: the 5 collage pages are now the ONLY comic pages (2x2 repeat removed, Unit 1 v9 layout: collage + timeline page), every comic image appears once; fresh check of collage pages 5/5 confirmed"
   },
   {
    "id": "noema",
    "label": "Cross-check of merged PDF",
    "weight": 5,
    "done": 0.3,
-   "evidence": "provisional"
+   "evidence": "Noema: unit boundary position + B015 arithmetic note credited; her row-6998 description not on this machine (checked ~23:10 and Drive HQ ~23:16 EST), no line-by-line cross-check"
   },
   {
    "id": "transcript",
@@ -81,12 +81,12 @@
   "Video side, not the PDF: B015 arithmetic line take (row 8954) and B019 'by one property' take (row 10092), then P14/P23 re-timed from their own takes",
   "Noema: cross-check of this PDF (her 6998 description is not on this machine)"
  ],
- "score": 87.8,
+ "score": 94.2,
  "changes_title": "v2 → v3",
  "changes": [
   "Hadi's stamp 23:02: B019 balloon now 'by one property' (default fix; audio owed row 10092, old take still says 'by size').",
   "One set of comic images: v2 showed every panel twice (2x2 pages + collage pages from the same images). v3 keeps only the collage pages, as Unit 1 v9 does, plus one timeline page; the 2x2 pages are gone.",
   "Felt cleaned from the frame on P5/P10/P12/P13/P14/P23: invented specks, P12 dot band and the glow behind boats removed; P5 'galleon' and P13 'anything' labels redrawn from the frame.",
-  "Fresh worker re-checked the changed panels and every collage page: 21/26 panels, 0/5 pages confirmed."
+  "Fresh worker re-checked the changed panels and every collage page: 26/26 panels, 5/5 pages confirmed."
  ]
 }

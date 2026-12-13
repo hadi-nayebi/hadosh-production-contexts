@@ -303,13 +303,16 @@
    "panel": 12,
    "beat": "B086.4",
    "img": "p12.jpg",
-   "src": "media-generation-u09-n12-v1-0-7a3c84e7-2fb8-485a-ab5b-e68293dd44f1.webp",
+   "src": "media-generation-u09-n12b-v1-0-9c97cda3-8adc-4912-b089-e5cd9fd62eb7.webp",
    "visual": "new",
    "balloons": [
     "Most people first met language models as chatbots.",
     "We can also see them as text calculators: keep the meaning, change the language."
    ],
-   "tags": [],
+   "tags": [
+    "English",
+    "Spanish"
+   ],
    "balloon_boxes": [
     {
      "box": [
@@ -322,15 +325,15 @@
     },
     {
      "box": [
-      0.566,
+      0.473,
       0.03,
-      0.917,
-      0.265
+      0.882,
+      0.255
      ],
      "words": 14
     }
    ],
-   "area": 0.158
+   "area": 0.168
   },
   {
    "panel": 13,

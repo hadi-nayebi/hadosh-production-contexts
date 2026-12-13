@@ -5429,3 +5429,12 @@ Template: TRIGGER r-239/t-055/r-240/r-241 -> FIX append-only Applied-by + manife
 | L-453 | applied: HQ re-pulled at run start (917 msgs, 9 new) and hub stamp 03:24 re-checked before merging; no stale version presented as current | 03:40 |
 | L-454 | applied: status cites point at status: lines plans/jobs/ctx/3231.md:7 / plans/jobs/ctx/3254.md:7 read at line; superseded validator clauses named in place | 03:40 |
 | L-455 | applied: plans/context/reports/CONVERGE-0335-1213.md STATS+CLAIMS written before jobcommit | 03:40 |
+
+## L-456 — a gap that names a wrong row in a neighbour beat is closed only when that neighbour row is corrected too
+Mistake: B031's gap said labels complete 196.9 not 196.5 and named B032's EVENTS row; stamping B031 alone would leave the wrong 196.5 claim live in B032.md (two places) for the next PLAN to copy.
+Fix: TLDR-0334 corrected B032.md cut-labels line + EVENTS table 196.5->196.9 in the same commit as the B031 closure stamp.
+Apply: when a gap line cites a conflicting value in another beat file, grep that value in the neighbour and fix every occurrence in the same commit; check = grep of the old value in the neighbour returns only the correction note.
+Evidence: plans/context/B031.md gap line, plans/context/B032.md:42 + EVENTS table, row 11353.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught + applied: B032 corrected same commit | 03:44 |

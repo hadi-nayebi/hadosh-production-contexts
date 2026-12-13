@@ -26,3 +26,19 @@ Checker: fresh independent subagent (did not make the panels), 2026-12-13 03:27 
 - P15: move the "English" tag right beside the gold beam/arrow cluster, e.g. centered ≈(1200, 520) px just right of the cluster, ≥6 px clear of the arrows. Optional: dim the side language lines further so the "others fade" reads.
 
 Tally: CONFIRMED 11 / OFF 4 / MISSING 0.
+
+
+## Re-check (round 2)
+Checker: fresh independent subagent (did not make the panels), 2026-12-13 03:39 EST. Method: viewed redone p03/p05/p12/p15.jpg (2048×1152) at full size; PIL crops in /tmp of p05 boat tag, p12 balloon-to-frame gap and p12 lower frame; checked each against desc_v1.json "moves" and panels_v1.json balloons/tags; read balloons by eye (all 5 strings word-for-word exact).
+
+| Panel | Beat | Verdict | Reason |
+|---|---|---|---|
+| P3 | B083.1 | CONFIRMED | Fix applied: "Spanish" tag (≈900–1085, 770–825 px) now sits just below the orange beam on the near side of the balloon, ~110 px under it with nothing between, reads as the beam's label; "English" on its beam. Carry through the origin out along orange toward the cluster reads. 1 balloon exact, ~60 px clear of the beam. 2 tags. |
+| P5 | B085 | CONFIRMED | Fix applied: "boat" (≈340–458, 587–640) and "barco" (≈1700–1838, 587–640) now just below their clusters, ~30 px under the lowest arrows, clear of local origins, yellow shapes and the beams (crop checked). Both local spaces on directions from one origin + soft arc reads as translation. 1 balloon exact, clear. |
+| P12 | B086.4 | OFF | Main idea now reads: bead string travels along an arc from the English (cream) tip to the Spanish (orange) tip of two beams from one origin, tags beside each tip, small chat-bubble outline bottom-left as the earlier idea. Both balloons exact, left→right order, balloon 2 ≈11 px above the frame (passes). But the "calculator outline" is only a plain rounded rectangle with no calculator cue (no display, no keys), so it reads as a screen/window, not a calculator; the chatbot→text-calculator contrast the balloons name is not visible. |
+| P15 | B086.6 | CONFIRMED | Fix applied: "English" tag (≈1200–1372, 520–577) now right beside the arrow cluster at the head of the gold beam, ~90 px right, clear of the arrows (sits over faint streak lines only). Push forward along English reads; side lines dimmer. 1 balloon exact, clear. |
+
+### Exact fixes for OFF panels (round 2)
+- P12: give the frame a calculator identity without touching the carry: in code, add a display strip inside the top of the frame (thin rounded rectangle ≈(260–1790, 335–370) px or a short slot top-left, ≥6 px from balloon 2 and beads) and a small key grid (e.g. 3×3 rounded squares ≈1600–1780, 950–1110 px, bottom-right, mirroring the chat bubble at bottom-left), same thin orange line style. Keep balloons, beads, beams, tags and chat bubble unchanged.
+
+Round-2 tally: CONFIRMED 3 / OFF 1 / MISSING 0. Unit 9 overall now CONFIRMED 14 / OFF 1 / MISSING 0.

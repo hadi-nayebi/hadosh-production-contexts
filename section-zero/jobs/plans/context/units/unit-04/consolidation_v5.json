@@ -1,0 +1,92 @@
+{
+ "unit": "unit-04",
+ "version": "v5",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 24 staging renders 250.9-316.0 s (capture2 --only, work/u04-staging, fragments blob-exact to muse/sz-next 92fbad7), INDEX.csv time/beat/JSON path; every panel frame inside its spoken window"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 21:03): 13 beats + hinge-in, 18 panels, max 2 balloons, Unit 1 lettering; locked text lettered on the 3 audio-owed panels"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px); v4: P18 CONFIRMED (fresh_check_v7.md, vs cut 303.4 s), P17 OFF in v7 → redone → CONFIRMED (fresh_check_v8.md, different fresh workers), balloons clear, reading order as P16; v5: only P17 bracket \"]\" moved 20 px left (diff box 37×29 px at the bracket, by code) — no picture content changed, checked by pixel diff, not re-sent to a fresh worker"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v5.json: 18/18 panels, every spoken line with real screen time (post-9551) + what moves + film status per panel; 0 audio-owed lines (locked takes on staging, ASR exact, pace 4.96–5.20)"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "CLOCK_TABLE.md: 13/13 beats, JSON window vs screen speech vs cut; v5 times re-measured after row 9551 landed (staging f290aca): B036/B038/B044 new takes from ASR, later beats shifted exactly by the retime (−1.75 / −4.613 / −3.699 s)"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "12 panels restyled from their own frame (prompts in PROMPTS.md before each call, rejected calls logged) + grade_v1_u04.py colour pass + fix_v2.py exact-content patches from our frames (P4, P5, P7, P8, P9, P14-P17, from fresh_check_v1/v2 findings); reuse panels documented; fresh_check_v3/v4/v5: 18/18 CONFIRMED; left: long arrows on P7-P9 slightly greener than the frame (look note, not counted); v3: 8 NEW VISUAL panels (N11-N18) generated with prompts recorded first, 2 rejected+redone (N15 scale, N16 comma fixed by code); v4: P17 = N17 round-1 image (layout matches P16/frames), P18 = N18v4 restyle of cut frame 303.4 s (prompt in PROMPTS.md before the call)"
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py (planted test passes: black card, empty void, proposal-only and duplicate all refused): 18/18 panels have a visual, 0 duplicate images; P11-P18 are NEW VISUAL panels (not yet in film) created in the established comic look from P10/P14 + toy boats P2-P6 (PROMPTS.md v3); one layout (2x2), collage pages removed"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.4,
+   "evidence": "NOEMA_CROSSCHECK_v5.md: Noema's independent description diffed beat by beat — 8 agree, 3 partial (she lacked the locked text), 0 contradictions; her B048 camera-into-computer timing independently confirms P18. Her review of the finished v5 PDF still open"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 21:03 EST: TRANSCRIPT_LOCKED.md"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "99% reached in v5 except Noema's review of the PDF (est. one Noema cycle); then Hadi's 1%",
+ "cover_note": "STAMPED by Hadi 02:46 (v4) · transcript LOCKED 21:03 · locked audio ON staging (f290aca) · P11–P18 NEW VISUALS, build rows 11151–11201",
+ "left": [
+  "Noema's review of the finished v5 PDF (0.6 of the 5-pt item)",
+  "Hadi's last 1%",
+  "Not counted in the PDF score (film work): build rows 11151–11201 put P11–P18 into staging; ear/phone check of the new B036/B038/B044 takes (B036 has a ~1.66 s pause after \"tray\" to keep the camera move)",
+  "Unit 5 PDF P1 to open on the same computer push-in (sent to the Unit 5 v3 worker)"
+ ],
+ "changed": [
+  "Locked audio landed on staging (row 9551, f290aca): B036 s2, B038, B044 now play the locked words (ASR exact, pace 5.20 / 5.03 / 4.96); AUDIO OWED tags removed.",
+  "One clock: every time re-measured on the new staging film (Unit 4 now ~3.7 s shorter); CLOCK_TABLE.md added (JSON window vs screen vs cut, 13/13).",
+  "P17: bracket gap before \"]\" closed (by code). Second tick and upward trial arrow tested and declined: both collide with the hull/corner square.",
+  "Film status per panel: P1–P10 in film; P11–P18 each have a staging build row (11151–11201) anchored to this PDF.",
+  "Noema's independent description diffed and credited (NOEMA_CROSSCHECK_v5.md).",
+  "Everything else (panel art, balloons) unchanged from the stamped v4."
+ ]
+}

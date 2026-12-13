@@ -21,10 +21,17 @@ def relead(im):
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle([913, 114, 944, 138], fill=255); ImageDraw.Draw(m).polygon([(912, 132), (913, 120), (919, 120), (919, 134)], fill=255); m = m.filter(ImageFilter.GaussianBlur(1.2))
     im.paste(Image.new('RGB', im.size, (7, 12, 16)), (0, 0), m); d = ImageDraw.Draw(im)
     d.line([(975, 102), (945, 146)], fill=(138, 149, 143), width=2)   # new leader -> houseboat tip, leader colour measured from the frame
+def unlabel_line(im):
+    # recheck v2d: P11's comic art (already in v1) carries the old leader THROUGH the 'houseboat' label. P10 and P11 share the same
+    # comic source (s10) and the label is restored pixel-exact from the frame in both, so P11's label box (x 920-1188, y 38-100)
+    # is replaced by P10's clean one (only ~111 px differ = the line).
+    ref = Image.open(os.path.join(S, 'p10.jpg')).convert('RGB')
+    im.paste(ref.crop((920, 38, 1189, 101)), (920, 38))
 CH = {}
 for n in (10, 11, 12):
     im = Image.open(os.path.join(D, f'p{n:02d}.jpg')).convert('RGB'); arrow(im, (637, 360), (938, 152))
     if n in (10, 11): relead(im)
+    if n == 11: unlabel_line(im)
     im.save(os.path.join(D, f'p{n:02d}.jpg'), quality=95)
     CH[n] = 'second Staying-aboard arrow added (cruise ship + houseboat), houseboat arrow added lower-right (P13 geometry, tip ~936,151); the existing arrow is the cruise-ship arrow' + (' ; houseboat label leader re-pointed to the new arrow' if n in (10, 11) else '')
 # P18/P19 checked at 3x zoom: BOTH yellow arrowheads already present (stacked, as in the film frame) -> unchanged (adding one made three).

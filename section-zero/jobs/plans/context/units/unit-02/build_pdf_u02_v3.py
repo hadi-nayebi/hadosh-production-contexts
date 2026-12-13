@@ -34,7 +34,7 @@ def header(d, t): d.text((mar, 36), f'Section Zero · Unit 2 · {ver} · {t}', f
 pg, d = newp(); header(d, 'status')
 d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
-d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
+d.text((mar + 60, 340), C['eta_final_est'], font=fnt(46, True), fill=(120, 80, 10))   # honest headline, no hard-coded 99%
 d.text((mar + 60, 425), C['cover_note'], font=fnt(40, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))

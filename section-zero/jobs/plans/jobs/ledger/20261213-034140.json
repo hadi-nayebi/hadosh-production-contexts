@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "CTXREV-0313-1213",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/11276.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-09 anchor 12/12 + gaps pointers + reviews x5 + citegate rule4 L-454",
+  "enqueued_at": 1797150270.8729827
+ },
+ {
+  "job_id": "UPDF-MATCH-U05",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 5 storyboard v3: 91.9 gate PASS, 27/27 fresh-confirmed (18 NEW VISUAL incl. Unit 4 hinge push-in P1), visual_gate OFF=no visual + planted test, 6px faint-line balloon clearance, L-443",
+  "enqueued_at": 1797150709.1747262
+ },
+ {
+  "job_id": "GAPCLOSE-B042-R",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/GAPCLOSE-B042-R.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B042.md": [
+    67058,
+    69927
+   ],
+   "GAPCLOSE-B042-R.md": [
+    0,
+    887
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "re-close 4 B042 gaps measured: OPEN-2 locked-transcript boundary, film_range/film_t0 from staging b040-045 beats[2], dim/green 0.1s cut grabs onset 272.04 plateau 272.52",
+  "enqueued_at": 1797151098.567277
+ },
+ {
+  "job_id": "UPDF-MATCH-U02",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/build_pdf_u02_v3.py",
+   "context/units/unit-02/consolidation_v3.json",
+   "jobs/ctx/8424.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 2 storyboard v3: 94.25 honest, 26/26 panels + 5/5 collage pages fresh-confirmed, one comic set, B019 by one property (audio row 10092)",
+  "enqueued_at": 1797151156.8580499
+ },
+ {
+  "job_id": "SYNC-MERGE-0341",
+  "author": "ravi",
+  "files": [
+   "context/B063.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    112592,
+    113504
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0341",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/appendix_v5.json",
+   "context/units/unit-04/build_pdf_u04_v5.py",
+   "context/units/unit-04/consolidation_v5.json",
+   "context/units/unit-04/desc_v5.json",
+   "context/units/unit-06/fix_cruise_v2.py",
+   "context/units/unit-07/fresh_check_independent_v1.md",
+   "context/units/unit-09/fresh_check_v1.md",
+   "context/units/unit-09/panels_v1.json",
+   "context/units/unit-10/TRANSCRIPT_v6.md"
+  ],
+  "lines_added": 2395,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "fresh_check_independent_v1.md": [
+    0,
+    5738
+   ],
+   "fresh_check_v1.md": [
+    6416,
+    9055
+   ],
+   "TRANSCRIPT_v6.md": [
+    0,
+    3647
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
