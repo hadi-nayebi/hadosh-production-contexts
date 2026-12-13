@@ -13,9 +13,10 @@ PAN = [
  (6, 'B106.4', ["So a language model doesn't give a word one number.", "It gives it a direction, and lets the words before it adjust that direction."], 'One word\'s arrow (bank, in the river sentence): threads arrive from the words before it, thickest from river, and its arrow turns teal toward its meaning.'),
  (7, 'B106.5', ["That's how meaning survives the trip into numbers."], 'Hold in the workshop: the computer screen shows one glowing arrow where the letters used to be. Key-idea hold.'),
  (8, 'B107', ["That design was the birth of transformers, the language models behind today's chatbots."], 'The 2017 paper, Attention Is All You Need, fills the computer screen under the LANGUAGE MODELS sign; the name transformers is lettered once.'),
- (9, 'B107.1', ["In the next episodes, we'll follow that one paper all the way to ChatGPT,", "and see how language models grew so far, so fast, in less than ten years."], 'A timeline track runs across the table: the little paper page slides from its left end toward a glowing chat window at the right end.'),
- (10, 'B107.2', ["What changed along the way, and what stayed the same."], 'Markers along the timeline light one by one, unlabelled.'),
- (11, 'B107.3', ["That journey starts in Chapter One.", "Subscribe and follow along, so you don't miss it."], 'CHAPTER ONE title card on the computer screen; a small subscribe card stands beside it.'),
- (12, 'B107.4', ["And the picture you developed here comes with us."], 'The tray, small, glowing on the workshop table with three arrows standing in it; the frame darkens toward an end card (≥3 s settled hold).'),
+ (9, 'B107.1', ["In the next episodes, we'll follow that one paper all the way to ChatGPT,"], 'A timeline track runs across the table: the little paper page starts sliding from its left end toward a glowing chat window at the right end.'),
+ (10, 'B107.1', ["and see how language models grew so far, so fast, in less than ten years."], 'The page has slid most of the way along the track, a warm trail behind it, and nears the chat window (fast: under ten years).'),
+ (11, 'B107.2', ["What changed along the way, and what stayed the same."], 'Markers along the timeline light one by one, unlabelled.'),
+ (12, 'B107.3', ["That journey starts in Chapter One.", "Subscribe and follow along, so you don't miss it."], 'CHAPTER ONE title card on the computer screen; a small subscribe card stands beside it.'),
+ (13, 'B107.4', ["And the picture you developed here comes with us."], 'The tray, small, glowing on the workshop table with three arrows standing in it; the frame darkens toward an end card (≥3 s settled hold).'),
 ]
 M.build(PAN, {'B107.4': 2.2}, 'unit-14', os.path.join(U, 'desc_v1.json'))

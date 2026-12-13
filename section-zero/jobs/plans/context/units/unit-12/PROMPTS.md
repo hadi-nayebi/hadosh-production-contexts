@@ -29,3 +29,5 @@ No local space is shown in Unit 12 (13-arrow rule does not trigger). Families = 
 | P15 | B102.1 | sentence "The river rose over its bank, and flooded the ____" with a gold blank |
 | P16 | B102.2 | text chains stream past; each chain's last arrow lights gold (each word is the answer) |
 | P17 | B102.3 | the blank pulses; threads from every word lean in as arrows toward it → Unit 13 |
+
+### v1 render revision (07:27 EST, before re-render): own look-check of the first renders — P3 tip-to-tail chains ran off the bottom of the frame (word arrows point down; chain now turned 90° so it runs left→right, every word keeps its own identical arrow, scale 0.75); P4 'glows as a whole' was not visible (added one gold tube underline beneath the river sentence; cash sentence stays dim). Re-render P3, P4.

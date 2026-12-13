@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "LEARN-UNIT12-STANDARDS-LOCKED",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "lessons L-514 uptake hq locked standards",
+  "enqueued_at": 1797164673.934452
+ },
+ {
+  "job_id": "VAL-CONTIG-B066",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12764.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "blocked-by-12763: B066 gap 6.003800s root cause b061-065 clock; b066-only shift 17->21 new errors, b061 +6.0038 experiment 17->10 closes B066; no enqueue, pending",
+  "enqueued_at": 1797164788.8142083
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-072833.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 09f15e8 ledger (1 jobs)",
+  "enqueued_at": 1797164913.2249277
+ },
+ {
+  "job_id": "REVIEW-12404",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12404.md",
+   "jobs/ctx/13212.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "R18 review 12404 effective yes 7ok/0wrong landed 2d09b0f7 blob 2a9e4c64 420 leaf +7.733333 fan436.054-443.036 voice inside validator90=90 390x219",
+  "enqueued_at": 1797164949.7488897
+ },
+ {
+  "job_id": "SYNC-MERGE-0731",
+  "author": "ravi",
+  "files": [
+   "context/B101.1.md",
+   "jobs/ctx/12860.md",
+   "jobs/ctx/1975.md",
+   "jobs/ctx/6044.md",
+   "jobs/ctx/6064.md",
+   "jobs/ctx/7657.md",
+   "jobs/ctx/8280.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 37,
+  "beat_bytes": {
+   "B101.1.md": [
+    2828,
+    4888
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0731",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/build_pdf_u07.py",
+   "context/units/unit-07/compose_u07_v2.py",
+   "context/units/unit-07/fresh_check_v2.md",
+   "context/units/unit-07/render_v2/log_r03.txt",
+   "context/units/unit-07/render_v2/r01.json",
+   "context/units/unit-07/render_v2/r03.json",
+   "context/units/unit-07/render_v2/rt03.json",
+   "context/units/unit-07/render_v2/spec_p01.json",
+   "context/units/unit-07/render_v2/spec_p02.json",
+   "context/units/unit-07/render_v2/spec_p03.json",
+   "context/units/unit-07/render_v2/spec_p04.json",
+   "context/units/unit-07/render_v2/spec_p05.json",
+   "context/units/unit-07/render_v2/spec_p06.json",
+   "context/units/unit-07/render_v2/spec_p07.json",
+   "context/units/unit-07/render_v2/spec_p08.json",
+   "context/units/unit-07/render_v2/spec_p14.json",
+   "context/units/unit-07/spec_b064_u07_v2.py",
+   "context/units/unit-07/spec_u07_v2.py",
+   "context/units/unit-11/consolidation_v1.json",
+   "context/units/unit-11/panels_v1.json",
+   "context/units/unit-11/v1work/panels_u11.py",
+   "context/units/unit-11/v1work/render/p14.proj.json",
+   "context/units/unit-12/PROMPTS.md",
+   "context/units/unit-12/v1work/gen_shots_u12.py",
+   "context/units/unit-12/v1work/panels_u12.py",
+   "context/units/unit-12/v1work/render/p11.proj.json",
+   "context/units/unit-12/v1work/render/p12.proj.json",
+   "context/units/unit-12/v1work/render/p13.proj.json",
+   "context/units/unit-12/v1work/render/p14.proj.json",
+   "context/units/unit-12/v1work/render/p15.proj.json",
+   "context/units/unit-12/v1work/render/p16.proj.json",
+   "context/units/unit-12/v1work/render/p17.proj.json",
+   "context/units/unit-12/v1work/scene_u12_v1.py",
+   "context/units/unit-12/v1work/shots_u12_v1.json",
+   "context/units/unit-13/PROMPTS.md",
+   "context/units/unit-13/v1work/gen_shots_u13.py",
+   "context/units/unit-13/v1work/shots_u13_v1.json",
+   "context/units/unit-14/PROMPTS.md",
+   "context/units/unit-14/desc_v1.json",
+   "context/units/unit-14/panels_v1.json",
+   "context/units/unit-14/v1work/gen/media-generation-last-upload-handles.json",
+   "context/units/unit-14/v1work/gen/media-generation-u14-p09b-1797164612.json",
+   "context/units/unit-14/v1work/make_desc_u14.py",
+   "context/units/unit-14/v1work/panels_u14.py",
+   "context/units/unit-14/v1work/prompts_u14_v1.json",
+   "context/units/unit-14/v1work/render/p05.proj.json"
+  ],
+  "lines_added": 707,
+  "lines_removed": 119,
+  "beat_bytes": {
+   "fresh_check_v2.md": [
+    0,
+    6852
+   ],
+   "PROMPTS.md": [
+    6028,
+    6799
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 46 drifted text files"
+ }
+]

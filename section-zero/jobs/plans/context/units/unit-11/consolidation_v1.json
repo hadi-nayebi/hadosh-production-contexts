@@ -1,15 +1,78 @@
-{"eta_final_est": "after Hadi's visual review + TX-U11-LOCK audio (row 11822) + Noema cross-check",
+{
+ "eta_final_est": "after Hadi's visual review + TX-U11-LOCK audio (row 11822) + Noema cross-check",
  "cover_note": "v1 = first version. Visuals NOT reviewed by Hadi: capped at 79 until he reviews clear visuals (Hadi 03:47).",
  "items": [
-  {"label": "Locked transcript, every line, exact balloons", "weight": 15, "done": 1.0, "evidence": "16 beats from TRANSCRIPT_LOCKED.md (Hadi 04:37); make_desc_u11.py asserts balloons of each beat join to the locked text exactly."},
-  {"label": "Actual visual on every panel (real 3D, NEW VISUAL)", "weight": 25, "done": 1.0, "evidence": "17 Blender renders from seeded data (tubes + cones, no planes, no fans); fresh-check verdicts decide via visual_gate."},
-  {"label": "Timed description (one clock)", "weight": 10, "done": 0.6, "evidence": "Estimated at 5.1 syl/s (73.4 s); no audio yet (row 11822)."},
-  {"label": "Fresh independent panel check", "weight": 10, "done": 1.0, "evidence": "Different fresh worker; verdict table in fresh_check_v1.md."},
-  {"label": "Strengths and weaknesses", "weight": 5, "done": 1.0, "evidence": "STRENGTHS_WEAKNESSES.md"},
-  {"label": "Appendix: boundary, sources, standards, prompts", "weight": 5, "done": 1.0, "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"},
-  {"label": "Audio in staging (Ravi TTS, ASR exact, pace)", "weight": 10, "done": 0.0, "evidence": "TX-U11-LOCK row 11822 pending."},
-  {"label": "Noema cross-check (independent description)", "weight": 5, "done": 0.0, "evidence": "not yet requested/landed."},
-  {"label": "Built in the film / checked against real renders", "weight": 10, "done": 0.0, "evidence": "nothing in staging yet."},
-  {"label": "Hadi visual review", "weight": 5, "done": 0.0, "evidence": "not shown; cap 79 until he reviews."}],
- "changes": ["v1 = first version: 17 NEW VISUAL panels, real 3D (Blender), map left / words with arrows right (Hadi 03:59)."],
- "left": ["Hadi reviews the visuals (cap 79 until then).", "TX-U11-LOCK row 11822: Ravi TTS, ASR exact, pace 4.8-5.4, retime the clock.", "Noema independent description + cross-check.", "Build rows for the 17 new visuals, check against real renders.", "Weaknesses in STRENGTHS_WEAKNESSES.md (phrase label budget, nest density at phone size)."]}
+  {
+   "label": "Locked transcript, every line, exact balloons",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "16 beats from TRANSCRIPT_LOCKED.md (Hadi 04:37); make_desc_u11.py asserts balloons of each beat join to the locked text exactly."
+  },
+  {
+   "label": "Actual visual on every panel (real 3D, NEW VISUAL)",
+   "weight": 25,
+   "done": 1.0,
+   "evidence": "17 Blender renders from seeded data (tubes + cones, no planes, no fans); fresh-check verdicts decide via visual_gate."
+  },
+  {
+   "label": "Timed description (one clock)",
+   "weight": 10,
+   "done": 0.6,
+   "evidence": "Estimated at 5.1 syl/s (73.4 s); no audio yet (row 11822)."
+  },
+  {
+   "label": "Fresh independent panel check",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Different fresh worker; verdict table in fresh_check_v1.md."
+  },
+  {
+   "label": "Strengths and weaknesses",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "STRENGTHS_WEAKNESSES.md"
+  },
+  {
+   "label": "Appendix: boundary, sources, standards, prompts",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "appendix_v1.json; PROMPTS.md; STANDARDS.md"
+  },
+  {
+   "label": "Audio in staging (Ravi TTS, ASR exact, pace)",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "TX-U11-LOCK row 11822 pending."
+  },
+  {
+   "label": "Noema cross-check (independent description)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not yet requested/landed."
+  },
+  {
+   "label": "Built in the film / checked against real renders",
+   "weight": 10,
+   "done": 0.0,
+   "evidence": "nothing in staging yet."
+  },
+  {
+   "label": "Hadi visual review",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "not shown; cap 79 until he reviews."
+  }
+ ],
+ "changes": [
+  "v1 = first version: 17 NEW VISUAL panels, real 3D tubes+cones (Blender), map left / words with arrows right (Hadi 03:59).",
+  "Round-1 fresh check (fresh_check_v1.md) found 13 OFF: balloon order P7/P15, labels on totals P4/P6/P8/P9/P10/P11, P10 missing 'to bring the keeper home', P11 first total not dimmed, P12 not two sentence arrows, P13 no paragraph layer, P14 prompt blob/spill, P17 both branches bright, P5 crushed house chain.",
+  "All 13 fixed and re-rendered; round-2 check by a different fresh checker (fresh_check_v2.md)."
+ ],
+ "left": [
+  "Hadi reviews the visuals (cap 79 until then).",
+  "TX-U11-LOCK row 11822: Ravi TTS, ASR exact, pace 4.8-5.4, retime the clock.",
+  "Noema independent description + cross-check.",
+  "Build rows for the 17 new visuals, check against real renders.",
+  "Weaknesses in STRENGTHS_WEAKNESSES.md (phrase label budget, nest density at phone size)."
+ ]
+}

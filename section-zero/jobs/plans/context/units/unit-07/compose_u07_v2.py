@@ -17,7 +17,7 @@ def spec(n): return json.load(open(f'{R}/r{n:02d}.json' if os.path.exists(f'{R}/
 def proj(n, P):
     c = spec(n)['cam']; return CF.proj(np.atleast_2d(np.array(P, float)), np.array(c['loc']), np.array(c['look']), c['lens'])
 def prop(pc, img, at, h, side=1):
-    w = img.width / img.height * h; x = at[0] + (14 if side > 0 else -14 - w); y = at[1] - h / 2
+    w = img.width / img.height * h; x = at[0] + (34 if side > 0 else -34 - w); y = at[1] - h / 2
     x = min(max(8, x), 1272 - w); y = min(max(8, y), 712 - h); pc.paste(img, (x, y, w, h)); return (x, y, w, h)
 def cap(pc, xy, t, size=22, col=(232, 230, 238), font=NV0.F_SB, anchor='mm'): return pc.text(xy, t, size, col=col, font=font, anchor=anchor)
 def homes(n):
@@ -66,7 +66,7 @@ def b064(n):   # P9-P15: shared-origin 3D view; labels only (no haze, no planes)
         else: off = {'houseboat': (110, -10), 'boatness': (40, 58)}[w]
         cap(pc, (min(max(t[0] + off[0], 80), 1200), min(max(t[1] + off[1], 30), 690)), w, 30, col=(236, 236, 240), font=F_B)
     for st, col in STEPC.items():
-        if st in T:
+        if st in T and not (n == 11 and st in ('wood', 'brick', 'stone')):   # P11: materials labelled once, at the origin copies
             t = np.array(T[st]); src = np.array(T['house'] if st in ('wood', 'brick', 'stone') else T[{'home': 'houseboat', 'patrol': 'cutter', 'sport': 'sport boat', 'transport': 'boatness'}[st]])
             d = t - src; d = d / (np.linalg.norm(d) + 1e-6); p = t + d * 34
             p = p + {'patrol': np.array([-40, 8]), 'home': np.array([48, 0]), 'transport': np.array([30, 6])}.get(st, 0)

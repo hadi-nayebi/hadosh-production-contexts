@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Unit 14 v1 panels: workshop panels = image-edit results (gen/*.webp, prompts in PROMPTS.md) and Blender renders (render/p05,p06),
+upscaled to 2048x1152; balloons by unit-01 lettering.place in the top band, never over keep-out boxes (props that carry the beat);
+one code-placed word: 'transformers' on P8 (B107: name lettered once)."""
+import os, sys, json, glob
+from PIL import Image, ImageDraw, ImageFont
+H = os.path.dirname(os.path.abspath(__file__)); U = os.path.join(H, '..')
+sys.path.insert(0, os.path.join(U, '..', 'unit-01')); import lettering as Lt
+O = os.path.join(U, 'panels_v1'); os.makedirs(O, exist_ok=True)
+D = json.load(open(os.path.join(U, 'desc_v1.json'))); W, HH = 2048, 1152
+HAND = os.path.join(U, '..', 'unit-01', 'fonts', 'Kalam-Bold.ttf')
+def src(n):
+    stem = {1: 'p01', 2: 'p02', 3: 'p03', 4: 'p04', 7: 'p07', 8: 'p08', 9: 'p09', 10: 'p09b', 11: 'p10', 12: 'p11', 13: 'p12'}.get(n)
+    g = glob.glob(os.path.join(H, 'gen', 'media-generation-u14-%s-*.webp' % stem)) if stem else []
+    return g[0] if g else os.path.join(H, 'render', 'p%02d.png' % n)
+KEEP = {1: [(0.58, 0.30, 0.86, 0.62)], 2: [(0.48, 0.10, 0.92, 0.62)], 3: [(0.84, 0.0, 1.0, 0.40), (0.0, 0.25, 0.30, 0.75)],
+        4: [(0.42, 0.06, 0.70, 0.70)], 5: [], 6: [], 7: [(0.62, 0.30, 0.84, 0.62)], 8: [(0.38, 0.26, 0.86, 0.60)],
+        9: [(0.62, 0.30, 0.95, 0.75)], 10: [(0.62, 0.30, 0.95, 0.75)], 11: [(0.62, 0.30, 0.95, 0.75)], 12: [(0.60, 0.12, 0.86, 0.62), (0.20, 0.27, 0.60, 0.40)], 13: [(0.30, 0.45, 0.80, 0.80)]}
+BAND = {9: 0.34, 10: 0.34, 11: 0.34, 12: 0.34}
+LAB = {8: [('transformers', 0.57, 0.62, 74)]}
+def label(img, text, u, v, size):
+    d = ImageDraw.Draw(img); f = ImageFont.truetype(HAND, size); tw = d.textlength(text, font=f); x, y = u * W - tw / 2, v * HH - size / 2
+    d.text((x, y), text, font=f, fill=(255, 241, 194), stroke_width=max(2, size // 14), stroke_fill=(40, 26, 12))
+log = []
+only = set(sys.argv[1].split(',')) if len(sys.argv) > 1 else None
+for p in D['panels']:
+    n = p['panel']
+    if only and str(n) not in only: continue
+    s = src(n)
+    if not os.path.exists(s): print('missing', n); continue
+    img = Image.open(s).convert('RGB').resize((W, HH), Image.LANCZOS); tags = []
+    for t, u, v, sz in LAB.get(n, []): label(img, t, u, v, sz); tags.append(t)
+    try:
+        probe = img.copy(); Lt.place(probe, p['balloons'], KEEP.get(n, []), band=BAND.get(n, 0.30))
+        bl, boxes = Lt.place(img, p['balloons'], KEEP.get(n, []), band=BAND.get(n, 0.30))
+    except SystemExit:   # two long balloons: second one goes on its own row below the first (unit-02 v3 recipe)
+        bl, boxes = Lt.place(img, p['balloons'][:1], KEEP.get(n, []), band=0.30)
+        b0 = boxes[0]; y1 = b0[3] / HH + 0.015
+        bl2, boxes2 = Lt.place(img, p['balloons'][1:], KEEP.get(n, []) + [(b0[0] / W, b0[1] / HH, b0[2] / W, b0[3] / HH)], band=y1 + 0.22, start_y=y1)
+        bl, boxes = bl + bl2, boxes + boxes2
+    area = sum((b[2] - b[0]) * (b[3] - b[1]) for b in boxes) / (W * HH)
+    assert area <= 0.20, (n, area)
+    img.save(os.path.join(O, p['img']), quality=92)
+    log.append(dict(panel=n, beat=p['beat'], img=p['img'], visual='new', source=os.path.relpath(s, U), balloons=p['balloons'], tags=tags,
+                    balloon_boxes=[[round(b[0] / W, 3), round(b[1] / HH, 3), round(b[2] / W, 3), round(b[3] / HH, 3)] for b in boxes], area=round(area, 3), lettering=bl))
+    print(n, p['beat'], 'area', round(area, 3))
+pf = os.path.join(U, 'panels_v1.json'); old = json.load(open(pf))['panels'] if os.path.exists(pf) else []
+keep = {x['panel']: x for x in old}; keep.update({x['panel']: x for x in log})
+json.dump(dict(version='v1', panels=[keep[k] for k in sorted(keep)]), open(pf, 'w'), indent=1, ensure_ascii=False)

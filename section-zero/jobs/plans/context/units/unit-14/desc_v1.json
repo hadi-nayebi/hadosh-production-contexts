@@ -239,23 +239,38 @@
    "img": "p09.jpg",
    "visual": "new",
    "balloons": [
-    "In the next episodes, we'll follow that one paper all the way to ChatGPT,",
-    "and see how language models grew so far, so fast, in less than ten years."
+    "In the next episodes, we'll follow that one paper all the way to ChatGPT,"
    ],
    "balloon_text": [
-    "In the next episodes, we'll follow that one paper all the way to ChatGPT,",
-    "and see how language models grew so far, so fast, in less than ten years."
+    "In the next episodes, we'll follow that one paper all the way to ChatGPT,"
    ],
    "t0": 42.35,
-   "t1": 52.03,
-   "frame_t": 47.19,
-   "moves": "NEW VISUAL (not yet in film): A timeline track runs across the table: the little paper page slides from its left end toward a glowing chat window at the right end.",
+   "t1": 47.19,
+   "frame_t": 44.77,
+   "moves": "NEW VISUAL (not yet in film): A timeline track runs across the table: the little paper page starts sliding from its left end toward a glowing chat window at the right end.",
    "src": "units/unit-14/TRANSCRIPT_LOCKED.md:16"
   },
   {
    "panel": 10,
-   "beat": "B107.2",
+   "beat": "B107.1",
    "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "and see how language models grew so far, so fast, in less than ten years."
+   ],
+   "balloon_text": [
+    "and see how language models grew so far, so fast, in less than ten years."
+   ],
+   "t0": 47.19,
+   "t1": 52.03,
+   "frame_t": 49.61,
+   "moves": "NEW VISUAL (not yet in film): The page has slid most of the way along the track, a warm trail behind it, and nears the chat window (fast: under ten years).",
+   "src": "units/unit-14/TRANSCRIPT_LOCKED.md:16"
+  },
+  {
+   "panel": 11,
+   "beat": "B107.2",
+   "img": "p11.jpg",
    "visual": "new",
    "balloons": [
     "What changed along the way, and what stayed the same."
@@ -270,9 +285,9 @@
    "src": "units/unit-14/TRANSCRIPT_LOCKED.md:17"
   },
   {
-   "panel": 11,
+   "panel": 12,
    "beat": "B107.3",
-   "img": "p11.jpg",
+   "img": "p12.jpg",
    "visual": "new",
    "balloons": [
     "That journey starts in Chapter One.",
@@ -289,9 +304,9 @@
    "src": "units/unit-14/TRANSCRIPT_LOCKED.md:18"
   },
   {
-   "panel": 12,
+   "panel": 13,
    "beat": "B107.4",
-   "img": "p12.jpg",
+   "img": "p13.jpg",
    "visual": "new",
    "balloons": [
     "And the picture you developed here comes with us."

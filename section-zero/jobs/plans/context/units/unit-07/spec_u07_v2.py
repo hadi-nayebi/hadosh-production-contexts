@@ -5,7 +5,7 @@ from the shared far origin, then each arrow bends near the local origin into its
   d_i = cos(theta_i) F + sin(theta_i) (cos(phi_i) U + 0.75 sin(phi_i) V)
   theta_i = 22 deg + 46 deg * rank(floor area_i)/12                  (bigger homes lean further from plain 'house')
   phi_i   = 360 deg * rank(age_i)/13 + jitter_i            before B068.1 (h=0)
-  phi_i   = SECTOR[material_i] + 27 deg * (rank of age within material - centre) after B068.1 (h=1): the third number, material, turns
+  phi_i   = SECTOR[material_i] + 33 deg * (rank of age within material - centre) after B068.1 (h=1): the third number, material, turns
             wood / brick / stone into three sectors, so the cabin and cottage pull apart and same-material homes point together.
 U = up, V = depth (squashed 0.75 so no arrow points at the camera). Cottage = cabin data: at h=0 it differs only by a 9 deg seeded nudge."""
 import json, math, os, numpy as np
@@ -17,12 +17,12 @@ INK = {'wood': (237, 197, 136), 'brick': (227, 146, 170), 'stone': (148, 199, 20
 F = np.array([1.0, 0, 0]); U = np.array([0, 0, 1.0]); V = np.array([0, 1.0, 0])
 def rank(vals): o = sorted(range(len(vals)), key=lambda i: (vals[i], i)); r = [0] * len(vals); [r.__setitem__(i, k) for k, i in enumerate(o)]; return r
 RA = rank([h[1] for h in HOMES]); RG = rank([h[2] for h in HOMES]); RA[8] = RA[0]; RG[8] = RG[0]
-rng = np.random.default_rng(1307); JIT = rng.uniform(-9, 9, 13); JIT[8] = JIT[0] + 13
+rng = np.random.default_rng(1307); JIT = rng.uniform(-9, 9, 13); JIT[8] = JIT[0] + 30   # cottage turns 30 deg from the cabin: same numbers land close, but two visible heads (v2 fresh check: 19 px read as one)
 SECTOR = {'wood': 345, 'brick': 95, 'stone': 185}   # wood up, brick into depth, stone down (none toward the camera)
 def phi(i, h):
     if not h: return 360 * RG[i] / 13 + JIT[i]
     m = HOMES[i][3]; same = [j for j in range(13) if HOMES[j][3] == m]; k = sorted(same, key=lambda j: (HOMES[j][2], j)).index(i)
-    return SECTOR[m] + 27 * (k - (len(same) - 1) / 2)
+    return SECTOR[m] + 33 * (k - (len(same) - 1) / 2)
 def d3(i, h):
     t = math.radians(22 + 46 * RA[i] / 12); p = math.radians(phi(i, h))
     v = math.cos(t) * F + math.sin(t) * (math.cos(p) * U + 0.75 * math.sin(p) * V); return list(v / np.linalg.norm(v))
@@ -34,7 +34,7 @@ def spec(n):
     arr = []
     for i, (nm, *_, m) in enumerate(HOMES):
         col = INK[m] if n in (6, 7, 8) else CREAM; al = 1.0
-        if n in (1, 2, 3, 4, 5): al = 1.45 if i in hi else 0.8
+        if n in (1, 2, 3, 4, 5): al = 1.6 if i in hi else 1.1
         if n == 7: al = 1.6 if i in hi else 0.6
         if n in (1, 2, 3, 4, 5) and i in hi: col = (255, 232, 186)
         arr.append({'name': nm, 'dir': D[i], 'len': LEN[i], 'col': col, 'alpha': al, 'w': 0.03 if i in hi else 0.024, 'far_off': [float(JIT[i]) / 9, 0]})

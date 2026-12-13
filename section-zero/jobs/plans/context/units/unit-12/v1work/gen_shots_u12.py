@@ -17,7 +17,7 @@ shots = [
  dict(panel=1, beat='B099', kind='p1_bank', **E),
  dict(panel=2, beat='B099.1', kind='two', s1=dict(words=RW, v=0.78), s2=dict(words=CW, v=0.38), **E),
  dict(panel=3, beat='B099.2', kind='p3_sums', s1=dict(words=RW, v=0.80, k=0.8), s2=dict(words=CW, v=0.40, k=0.8), **E),
- dict(panel=4, beat='B099.3', kind='two', s1=dict(words=RW, v=0.78, glow_all=True, threads=None), s2=dict(words=CW, v=0.38, dim=0.35), **E),
+ dict(panel=4, beat='B099.3', kind='two', s1=dict(words=RW, v=0.78, glow_all=True, underline=True, threads=None), s2=dict(words=CW, v=0.38, dim=0.35), **E),
  dict(panel=5, beat='B100', kind='two', s1=dict(words=RW, v=0.78, bright=[0, 1, 2, 3, 4], dimw=[5]), s2=dict(words=CW, v=0.38, bright=[0, 1, 2, 3, 4, 5], dimw=[6]), **E),
  dict(panel=6, beat='B100.1', kind='p6_borrow', s1=dict(words=RW, v=0.78, threads='from_bank', col={'5': '#5fe0d6'}, turn={'5': -0.5}),
       s2=dict(words=CW, v=0.38, threads='from_bank', col={'6': '#ffc46b'}, turn={'6': 0.6}), **E),

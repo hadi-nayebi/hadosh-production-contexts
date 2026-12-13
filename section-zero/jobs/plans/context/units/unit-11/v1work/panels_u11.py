@@ -52,7 +52,7 @@ def place(img, balloons):
                 L = Lt.layout(t, mw * W, Bz); w, h = int(L['w']), int(L['h'])
                 ys = list(range(int(0.03 * HH), HH - h - 10, 16))
                 if bi: ys = [yy for yy in ys if yy >= out[-1][1] + out[-1][3] or abs(yy - out[-1][1]) < out[-1][3]]  # reading order: below, or same row to the right
-                elif len(balloons) > 1: ys = [yy for yy in ys if yy < HH * 0.45]  # first of two starts in the top part
+                elif len(balloons) > 1: ys = [yy for yy in ys if yy < HH * 0.62]  # first of two starts in the top part
                 for yy in ys:
                     xs = range(int(0.02 * W), W - w - 10, 16)
                     if bi and abs(yy - out[-1][1]) < out[-1][3]: xs = [xx for xx in xs if xx > out[-1][0] + out[-1][2]]

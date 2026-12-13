@@ -30,3 +30,6 @@ Words: sentence words, candidate names and family names are code-placed (Kalam B
 | P16 | B104.4 | pull-back: the river sentence small in the middle of a sea of text chains (texture) |
 | P17 | B104.5 | the whole sphere, dense with points |
 | P18 | B104.6 | two bank sentences; river-bank arrow turns into the water family, cash-bank arrow into the money family |
+
+### v1 render note (2026-12-13 ~07:25 EST)
+P16 sea of text reduced from 420 to 150 text chains before its final render: 420 chains (~2,000 cone objects) had not finished building after >1 min of CPU on the loaded machine. Same look (unlabelled chains at every depth), fewer chains. Re-rendered as its own call after the batch.
