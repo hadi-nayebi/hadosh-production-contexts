@@ -1,0 +1,65 @@
+{
+ "title": "3.2 Quadrillion Tokens \u00b7 Claude scale cut",
+ "frame": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "duration": 151.0,
+ "background": "#070607",
+ "audio": "assets/audio/mix.wav",
+ "seqCache": 160,
+ "fonts": [
+  {
+   "family": "Plex Sans",
+   "weight": 400,
+   "src": "assets/fonts/IBMPlexSans-Regular.ttf"
+  },
+  {
+   "family": "Plex Sans",
+   "weight": 500,
+   "src": "assets/fonts/IBMPlexSans-Medium.ttf"
+  },
+  {
+   "family": "Plex Sans",
+   "weight": 600,
+   "src": "assets/fonts/IBMPlexSans-SemiBold.ttf"
+  },
+  {
+   "family": "Plex Mono",
+   "weight": 400,
+   "src": "assets/fonts/IBMPlexMono-Regular.ttf"
+  },
+  {
+   "family": "Plex Mono",
+   "weight": 500,
+   "src": "assets/fonts/IBMPlexMono-Medium.ttf"
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Measure",
+   "start": 0.0,
+   "src": "units/u1/direction.json"
+  },
+  {
+   "id": "u2",
+   "title": "Work",
+   "start": 39.9,
+   "src": "units/u2/direction.json"
+  },
+  {
+   "id": "u3",
+   "title": "Origin",
+   "start": 87.8,
+   "src": "units/u3/direction.json"
+  },
+  {
+   "id": "u4",
+   "title": "The road ahead",
+   "start": 125.24,
+   "src": "units/u4/direction.json"
+  }
+ ]
+}
