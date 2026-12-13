@@ -354,3 +354,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - r-285 latest, r-284 row14443 claim by 09:00 dl09:30, t-065 film Q in 13970 by 09:30 + claim_path gate 13811,13864,13917,13970,14023.
 - Landed: 14443 claimed midpoint still 450.565576 owed; film Q arrow-count 12vs13 answered in-row; 13970 claim_path fm added. claimed=1 flipped=0 reviewed=11 gaps_closed=0 json_writes=0 plan_ready=no.
 - Check: grep main0855 plans/jobs/ctx/14443.md plans/jobs/ctx/13970.md plans/context/reports/REF-U08-R.md >=1 each.
+
+## 62. Learning r-284/r-285/t-065 + L-533..L-538 (Learning 08:59 EST, learn0858, GH<=4+1)
+- r-285 STD copy: B079.2/B079.3 rows 14350/14390 method (CPS vs 17/20 WATCH 18.4/18.3, windows 4.7s/16.5s, cards 1/>=3, labels<=6, lit shaft>=15%); L-536 re-grep every copied file:line cite at write time; report row id or mint-owed named (STD-B060-1/STD-B102-1 still owed).
+- r-284 L-533: waiting_for starts "row <id> owner <lane> dl <time>: <proof>" (14443 dl09:30); t-065 L-535: pending fill/redo rows carry claim_path in fm at mint, claim_gate --pending-claim-path PASS before report (13811/13864/14023 owed dl09:30).
+- L-537: stamp reviewing:<id> <HH:MM> in target row fm BEFORE verifying, skip stamps <30m. L-538: cite lessons id+slug, renumber sweeps citers same commit (L-532->L-534 land-budget).
+- Check: grep 'L-538 renumber-cite-sweep' plans/hq/LESSONS.md >=1 and grep '## 62. Learning' plans/hq/lane_templates/README.md >=1 and grep 'R-285 PREFLIGHT' plans/hq/CORE_RULES.md >=1.

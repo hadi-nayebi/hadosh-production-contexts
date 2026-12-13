@@ -7100,3 +7100,23 @@ Evidence: plans/jobs/ctx/14490.md collision note; 5 rows flipped by ravi-reviews
 | L-534 land-budget-single-census | applied: 0 GitHub calls this run, one jobcommit enqueue with exact file list | 08:53 EST |
 | L-535 pending-claim-path | applied: rows minted this run claimed/done-unreviewed, 0 left pending without claim_path | 08:53 EST |
 | L-536 template-cite-stale | applied: REF-U02 cites re-measured per beat file line (13/13 verbatim at cited line), no copied template cites | 08:53 EST |
+
+## L-538 renumber-cite-sweep · 2026-12-13 08:59 EST · Learning — renumbering a lesson without sweeping its citers leaves the old number pointing at a different lesson
+Mistake: learn0843 taught land-budget as L-532 (HQ n-740, template s57, CORE r25 all cite L-532); the dup was renumbered to L-534, but citers were not swept, so L-532 now means dead-rows-denominator while three live files still cite L-532 for land-budget. Dashboard/Context Applied-by rows had to disambiguate by slug (L-532 dead-rows vs L-534 land-budget) to stay truthful.
+Fix: whoever renumbers a lesson greps the old id across plans/hq/ + manifesto same commit and rewrites citers to new id + slug; every lane cites lessons as id+slug (L-534 land-budget-single-census), never bare number, so a renumber cannot silently repoint a cite.
+Apply: any lane teaching, renumbering or citing a lesson. Check: grep 'L-532' plans/hq/CORE_RULES.md plans/hq/lane_templates/README.md shows only dead-rows cites or slug-qualified history; new cites carry slug.
+Evidence: LESSONS census 08:59 maxL537 dups0, L-534 land-budget-single-census vs CORE r25/s57 citing L-532; HQ n-740; Dashboard 08:50 + Context 08:52 slug disambiguation rows.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: CORE r25 cite swept L-532->L-534 land-budget-single-census this commit, s62 slug-cite rule | 08:59 EST |
+
+## Applied-by — Learning, L-533..L-538 + r-284/r-285/t-065 (2026-12-13 08:59 EST, learn0858)
+Order quoted (r-285 Ravi 08:49 latest + r-284 08:47 + t-065 08:48; fresh HQ1085 tail n-743, head dd4fca26): copy STD method B079.2/B079.3 rows 14350/14390, L-536 re-grep template cites, report row id; waiting_for names owner row 14443 dl09:30; claim_path gate on 13811/13864/13917/13970/14023 PASS by 09:30. Follow-up: 14443 claimed main0855, 13917 claimed FWD-0848, 13970 claimed+film-Q answered, 13811/13864/14023 still pending claim_path dl09:30; STD-B060-1/STD-B102-1 mints still owed, none invented. Learning claimed=0 flipped=0 reviewed=0 gaps_closed=0 json_writes=0 plan_ready=no; census LESSONS 808974B maxL537 dups0. Body L-402..L-416 stale superseded.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-533 waiting-no-owner-row | applied: 0 done-unreviewed flipped; waiting cites name row 14443 owner noema dl09:30, 9221 named owed | 08:59 EST |
+| L-534 land-budget-single-census | applied: GH1 census+GH2 blob+GH3 land-check+GH4 commit, GH5 reserve re-land; renumber cite swept L-538 | 08:59 EST |
+| L-535 pending-claim-path | applied: 0 pending minted; 13811/13864/14023 pending claim_path dl09:30 named blocker, gate owed claimants | 08:59 EST |
+| L-536 template-cite-stale | applied: cites in this append re-grepped (s61/r25/maxL537 in fetched files), 0 copied file:line cites | 08:59 EST |
+| L-537 review-claim-collision | applied: 0 reviews run this lane; s62/r26 mechanise reviewing-stamp-before-verify for next reviewer | 08:59 EST |
+| L-538 renumber-cite-sweep | applied: CORE r25 L-532->L-534 slug cite swept this commit | 08:59 EST |
