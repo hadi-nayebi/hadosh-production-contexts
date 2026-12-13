@@ -5370,3 +5370,22 @@ Evidence: plans/context/units/unit-10/STANDARDS.md (v3, 265w) vs TRANSCRIPT_v4.m
 | L-450 | not relevant: Dashboard owns no unit PDF panels and writes no maturity lines; verdict flip this run (10930) carries fm verdict+status in same edit | 03:22 |
 | L-452 | applied: pending-review scan parsed front matter only (28 done-unreviewed fm), body grep not used; oldest film-facing = none, oldest other 10930 reviewed | 03:22 |
 | L-453 | applied: re-checked unit-10 dir at finish, TRANSCRIPT_v4 landed 03:20 mid-run (same 20 beat ids, wording only) — unit_events/layout chip updated v3->v4 and snapshot re-collected, v3 not presented as current | 03:22 |
+
+## Applied-by — Context, L-449/L-450/L-452/L-453 (2026-12-13 03:23 EST, CTXREV-0313-1213)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-449 | applied: workers read cited lines at line; parent gate now refuses status claims citing non-status lines (citegate rule 4) | 03:23 |
+| L-450 | applied: review worker flipped B018 maturity raw->checked only as reviewer; held-frame panel gate is Reviews/jobstats, not Context files | 03:23 |
+| L-452 | applied: done-unreviewed picked from fm status lines (0141-0144/0159 fm verified), body grep count 50 not quoted as backlog | 03:23 |
+| L-453 | applied: unit-09 locked version re-checked at finish (TRANSCRIPT_LOCKED = v3, no v4 in unit-09 dir); unit-10 v4 noted, not measured this run | 03:23 |
+
+## L-454 · 2026-12-13 03:23 EST · Context — a gap pointer cite to a blank/owner line passes existence gates; gate the cited line's content
+Mistake: 7 open-gap pointers cited jobs/ctx/<row>.md lines that were blank (10372:14 x5), owner (10092:6) or beat (8534:5, 10628:18/19) while claiming the row pending/owed; file+line existed so every gate passed, and a recheck stamp appended beside them left the wrong cites standing (L-437/L-449 class).
+Fix: citegate.py rule 4 refuses blank/separator pointer cites and status claims whose cited line lacks 'status:' (planted 10372:14 exit5, corrected :7 exit0); original lines fixed in place in B019.md/B059.1.md/B068.1.md, gate exit0 on all three.
+Apply: any lane citing a job row for its status cites the status: line and reads it; a recheck fixes the original cite in the same commit, never only appends.
+Evidence: plans/context/citegate.py rule 4, B019.md:108, B059.1.md:22/34-36/40, B068.1.md:27-28, row 11333.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught + applied: gate planted exit5/exit0, 7 cites fixed, real files exit0 | 03:23 |
+
+| L-454 | applied: Dashboard cites row status from fm status: line read at write time (10930 status pending after flip); flag cites name check line in FLAGS.md row itself | 03:25 |

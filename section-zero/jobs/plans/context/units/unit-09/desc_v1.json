@@ -1,0 +1,370 @@
+{
+ "version": "v1",
+ "clock": "unit clock, estimated from syllables (no audio yet)",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B083",
+   "balloons": [
+    "Let's carry one idea out of English: the one we started with, boat."
+   ],
+   "balloon_text": [
+    "Let's carry one idea out of English: the one we started with, boat."
+   ],
+   "t0": 0.0,
+   "t1": 3.3,
+   "frame_t": 1.6,
+   "img": "p01.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Opens where Unit 8 ended (English beam tagged): camera settles in English local space at the beam tip; the yellow boat arrow (the idea we started with) lifts out of its cluster, tag boat, small wireframe boat at its tip.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:6",
+   "note": ""
+  },
+  {
+   "panel": 2,
+   "beat": "B083.1",
+   "balloons": [
+    "The idea stays the same."
+   ],
+   "balloon_text": [
+    "The idea stays the same."
+   ],
+   "t0": 3.9,
+   "t1": 5.6,
+   "frame_t": 4.8,
+   "img": "p02.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The carry, first half (~2 s, faster than the Unit 7 house move): the boat arrow slides down the English shared direction toward the one shared origin, dotted trail behind; spoken line fills the travel.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:7",
+   "note": ""
+  },
+  {
+   "panel": 3,
+   "beat": "B083.1",
+   "balloons": [
+    "Only the language it travels through changes."
+   ],
+   "balloon_text": [
+    "Only the language it travels through changes."
+   ],
+   "t0": 5.6,
+   "t1": 7.3,
+   "frame_t": 6.4,
+   "img": "p03.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The carry, second half (~2 s): through the shared origin and out along the Spanish (orange) direction toward its local cluster; English and Spanish tags on the two directions.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:7",
+   "note": ""
+  },
+  {
+   "panel": 4,
+   "beat": "B084",
+   "balloons": [
+    "Barco.",
+    "Same idea, same direction, in Spanish."
+   ],
+   "balloon_text": [
+    "Barco.",
+    "Same idea, same direction, in Spanish."
+   ],
+   "t0": 7.9,
+   "t1": 10.2,
+   "frame_t": 9.1,
+   "img": "p04.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Lands in Spanish local space: the yellow arrow settles onto the Spanish word arrow and they glow as one; tag barco appears at the shared tip.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:8",
+   "note": ""
+  },
+  {
+   "panel": 5,
+   "beat": "B085",
+   "balloons": [
+    "That trip is a translation."
+   ],
+   "balloon_text": [
+    "That trip is a translation."
+   ],
+   "t0": 10.8,
+   "t1": 12.2,
+   "frame_t": 11.5,
+   "img": "p05.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Hold: both local spaces (English left, Spanish right) glow on their directions from the shared origin, a soft arc links boat and barco: that trip = translation.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:9",
+   "note": ""
+  },
+  {
+   "panel": 6,
+   "beat": "B085.1",
+   "balloons": [],
+   "balloon_text": [],
+   "t0": 12.8,
+   "t1": 15.8,
+   "frame_t": 14.3,
+   "img": "p06.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Silent ~3 s pullback: both local clusters fade into single averaged points at their tips; new language directions fade in around the origin (teal, lilac, pink, green), words pop at their tips, beams settle into loose families (picture only, never narrated).",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:10",
+   "note": ""
+  },
+  {
+   "panel": 7,
+   "beat": "B086",
+   "balloons": [
+    "Every language has a direction of its own,",
+    "and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+   ],
+   "balloon_text": [
+    "Every language has a direction of its own,",
+    "and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+   ],
+   "t0": 16.2,
+   "t1": 22.1,
+   "frame_t": 19.1,
+   "img": "p07.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The boat idea lights at each language tip as it is named: bateau (French, teal), Boot (German, lilac), fune (Japanese, pink), ghayegh (Persian, green), with barco and boat already lit; each tip gets a tiny wireframe boat.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:11",
+   "note": ""
+  },
+  {
+   "panel": 8,
+   "beat": "B086.1",
+   "balloons": [
+    "This is language space."
+   ],
+   "balloon_text": [
+    "This is language space."
+   ],
+   "t0": 22.7,
+   "t1": 23.7,
+   "frame_t": 23.2,
+   "img": "p08.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Wide reveal: dozens of language directions in families from one origin; the naming line lands on the whole picture.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:12",
+   "note": ""
+  },
+  {
+   "panel": 9,
+   "beat": "B086.2",
+   "balloons": [
+    "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles.",
+    "Millions of sentences, said in multiple languages."
+   ],
+   "balloon_text": [
+    "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles.",
+    "Millions of sentences, said in multiple languages."
+   ],
+   "t0": 24.3,
+   "t1": 31.5,
+   "frame_t": 27.9,
+   "img": "p09.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Sentence pairs stream as strings of beads between language tips (books, laws, websites, subtitles): the training data, no hand-drawn directions.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:13",
+   "note": ""
+  },
+  {
+   "panel": 10,
+   "beat": "B086.3",
+   "balloons": [
+    "Each pair is a small equation the directions have to satisfy.",
+    "Like in algebra, one equation can't pin the unknowns down. Millions can."
+   ],
+   "balloon_text": [
+    "Each pair is a small equation the directions have to satisfy.",
+    "Like in algebra, one equation can't pin the unknowns down. Millions can."
+   ],
+   "t0": 32.1,
+   "t1": 38.2,
+   "frame_t": 35.2,
+   "img": "p10.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Every direction wobbles (ghost copies at nearby angles): each streamed pair becomes a thread pulling two directions; one thread cannot fix them.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:14",
+   "note": ""
+  },
+  {
+   "panel": 11,
+   "beat": "B086.3",
+   "balloons": [
+    "Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+   ],
+   "balloon_text": [
+    "Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+   ],
+   "t0": 38.2,
+   "t1": 44.3,
+   "frame_t": 41.2,
+   "img": "p11.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Millions of threads pull taut: ghosts collapse, each direction becomes one crisp line; because languages lean alike, one pair tightens several directions at once.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:14",
+   "note": ""
+  },
+  {
+   "panel": 12,
+   "beat": "B086.4",
+   "balloons": [
+    "Most people first met language models as chatbots.",
+    "We can also see them as text calculators: keep the meaning, change the language."
+   ],
+   "balloon_text": [
+    "Most people first met language models as chatbots.",
+    "We can also see them as text calculators: keep the meaning, change the language."
+   ],
+   "t0": 44.9,
+   "t1": 50.9,
+   "frame_t": 47.9,
+   "img": "p12.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): A faint chat-bubble outline (how most people met language models) gives way to a calculator outline: a sentence (bead string) is carried from the English tip to the Spanish tip — keep the meaning, change the language.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:15",
+   "note": ""
+  },
+  {
+   "panel": 13,
+   "beat": "B086.5",
+   "balloons": [
+    "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+   ],
+   "balloon_text": [
+    "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+   ],
+   "t0": 51.5,
+   "t1": 56.8,
+   "frame_t": 54.1,
+   "img": "p13.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Brief card: a glowing paper page, Attention Is All You Need · Google · 2017, with the translation arc behind it (the paper was first tested on translation). Card is code-lettered; it leaves within the beat.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:16",
+   "note": ""
+  },
+  {
+   "panel": 14,
+   "beat": "B086.6",
+   "balloons": [
+    "But translation is just one thing a text calculator can do.",
+    "Every relationship we add pins the directions down a little more."
+   ],
+   "balloon_text": [
+    "But translation is just one thing a text calculator can do.",
+    "Every relationship we add pins the directions down a little more."
+   ],
+   "t0": 57.4,
+   "t1": 62.0,
+   "frame_t": 59.7,
+   "img": "p14.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): New pins and threads are added around the origin, including in directions that are not translation pairs: every relationship pins the directions down further.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:17",
+   "note": ""
+  },
+  {
+   "panel": 15,
+   "beat": "B086.6",
+   "balloons": [
+    "Back in English, let's see what else it can calculate."
+   ],
+   "balloon_text": [
+    "Back in English, let's see what else it can calculate."
+   ],
+   "t0": 62.0,
+   "t1": 66.7,
+   "frame_t": 64.3,
+   "img": "p15.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Push forward along the English direction to its local cluster; all other languages fade into the dark → next unit opens back in English.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:17",
+   "note": ""
+  }
+ ],
+ "beats": {
+  "B083": {
+   "text": "Let's carry one idea out of English: the one we started with, boat.",
+   "t0": 0.0,
+   "t1": 3.3,
+   "syl": 17,
+   "line": 6
+  },
+  "B083.1": {
+   "text": "The idea stays the same. Only the language it travels through changes.",
+   "t0": 3.9,
+   "t1": 7.3,
+   "syl": 17,
+   "line": 7
+  },
+  "B084": {
+   "text": "Barco. Same idea, same direction, in Spanish.",
+   "t0": 7.9,
+   "t1": 10.2,
+   "syl": 12,
+   "line": 8
+  },
+  "B085": {
+   "text": "That trip is a translation.",
+   "t0": 10.8,
+   "t1": 12.2,
+   "syl": 7,
+   "line": 9
+  },
+  "B085.1": {
+   "text": "(silent, ~3 s)",
+   "t0": 12.8,
+   "t1": 15.8,
+   "syl": 0,
+   "line": 10
+  },
+  "B086": {
+   "text": "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh.",
+   "t0": 16.2,
+   "t1": 22.1,
+   "syl": 30,
+   "line": 11
+  },
+  "B086.1": {
+   "text": "This is language space.",
+   "t0": 22.7,
+   "t1": 23.7,
+   "syl": 5,
+   "line": 12
+  },
+  "B086.2": {
+   "text": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.",
+   "t0": 24.3,
+   "t1": 31.5,
+   "syl": 37,
+   "line": 13
+  },
+  "B086.3": {
+   "text": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+   "t0": 32.1,
+   "t1": 44.3,
+   "syl": 62,
+   "line": 14
+  },
+  "B086.4": {
+   "text": "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language.",
+   "t0": 44.9,
+   "t1": 50.9,
+   "syl": 31,
+   "line": 15
+  },
+  "B086.5": {
+   "text": "In fact, the 2017 Google paper behind today's language models was first tested on translation.",
+   "t0": 51.5,
+   "t1": 56.8,
+   "syl": 27,
+   "line": 16
+  },
+  "B086.6": {
+   "text": "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate.",
+   "t0": 57.4,
+   "t1": 66.7,
+   "syl": 47,
+   "line": 17
+  }
+ }
+}

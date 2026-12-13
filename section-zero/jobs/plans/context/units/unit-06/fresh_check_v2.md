@@ -21,3 +21,19 @@ Notes (not blocking):
 - P19's second arrowhead is barely visible at normal size; P18 shows it better.
 
 FRESH v2 TOTAL: 10 CONFIRMED / 0 OFF
+
+## Recheck v2b (cruise-ship arrow moved up-left)
+
+Checked: Sun Dec 13 03:22 EST 2026 (`TZ=America/New_York date`) — fresh checker (did not build panels). Source: out/lettered_v2/p10–p12.jpg scaled 1606×903 → 1280×720; 3× crops of the Staying-aboard fan (600–1000 × 60–340), 4× crops at the origin (610–790 × 230–380); yellow-pixel mask rows/columns measured against P13 (same 1280×720 scale). Balloons checked word for word against TRANSCRIPT_LOCKED.md B060/B061.
+
+Key measurement (pixel-identical across P10/P11/P12): the ORIGINAL arrow's shaft sits at y=150 → x 882–887, y=155 → x 876–881, tip ≈(905,132) — exactly the same pixels as P13's UPPER-LEFT arrow (the cruise-ship arrow: y=150 → x 882–887, y=155 → x 876–882, tip ≈(905,140)). P13's LOWER-RIGHT houseboat arrow (y=155 → x 926–934, tip ≈(936,151)) has no counterpart in P10–P12. The added arrow (slope ≈ −0.99, tip ≈(877,118)) is steeper than both film arrows (slopes ≈ −0.85 and −0.73), so it matches neither P13 direction. In other words, the original arrow already WAS the cruise-ship arrow; the v2b arrow is an invented third direction, and the film's houseboat arrow is still missing. (The first v2 try, tip ≈(938,152), did match P13's houseboat arrow.)
+
+| Panel | Yellow arrowheads | Added arrow | Houseboat label | Balloon | Verdict |
+|---|---|---|---|---|---|
+| P10 | 2 | Starts at the origin glow; width 5 px = original; same yellow, filled head (slightly brighter, dotted dark edge at head like the panel's comic arrows). But direction (tip ≈(877,118), slope −0.99) matches NO P13 arrow: made-up direction. Original arrow = P13 cruise-ship arrow pixel for pixel, so P13's houseboat arrow (tip ≈(936,151)) is absent | Leader goes to the lower-right (original) arrow as intended, but that arrow is the film's cruise-ship direction, so the label maps houseboat onto the cruise-ship arrow | "Together, they turn boats with similar uses toward similar directions." exact (B060); bottom, clear of arrows | OFF — added arrow is an invented direction; houseboat arrow (P13 lower-right, tip ≈(936,151)) missing; label lands on cruise-ship geometry |
+| P11 | 2 | Identical geometry to P10 (same pixels); same fault | Same as P10 | "Some boats carry goods." exact (B061); bottom-left, clear of yellow | OFF — same as P10 |
+| P12 | 2 | Identical geometry to P10; same fault (faint cruise-ship ghost sits above the ORIGINAL arrow's tip, confirming the original is the cruise-ship arrow) | n/a (no label, correct) | "Others are built for sport or patrol." exact (B061); bottom-left, clear | OFF — added arrow is an invented direction; houseboat arrow missing |
+
+Fix that would pass: revert to the first v2 placement — keep the original arrow as the cruise-ship arrow, add the second arrow below/right of it along P13's houseboat direction (origin → tip ≈(936,151) at 1280×720, slope ≈ −0.73), and move the P10/P11 "houseboat" leader to that new lower-right arrow.
+
+RECHECK v2b TOTAL: 0 CONFIRMED / 3 OFF

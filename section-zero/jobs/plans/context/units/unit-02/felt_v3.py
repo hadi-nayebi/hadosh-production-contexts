@@ -14,8 +14,9 @@ TRAY = (285, 70, 1110, 665)          # felt interior of the fixed tray camera (r
 TRAYS = {'p01': (395, 305, 1035, 640)}   # P1 = wide room view, tray smaller (fresh_recheck_v3: P1 tray specks)
 BAND = {'p03': [], 'p05': [(730, 385, 810, 445)], 'p10': [(600, 495, 625, 515)], 'p12': [], 'p13': [(528, 418, 558, 444)], 'p14': []}
 L_ = [(0, 616, 268, 628), (1128, 616, 1279, 628)]
-RAWBOX = {'p04': L_ + [(140, 86, 268, 96), (1128, 86, 1279, 96)], 'p09': L_ + [(124, 205, 265, 215), (1126, 205, 1279, 215)],
+RAWBOX = {'p04': L_ + [(140, 86, 268, 96), (1128, 86, 1279, 96)], 'p09': L_ + [(124, 205, 265, 215), (1126, 205, 1279, 215), ],
           'p14': L_, 'p16': L_ + [(0, 510, 180, 519)], 'p23': [(0, 295, 128, 524)], 'p24': [(0, 295, 128, 524)], 'p25': [(0, 295, 128, 524)]}
+STROKE = {'p09': [(0, 356, 272, 370), (1118, 356, 1280, 371)]}
 SHADOW = {'p22'}   # fresh_check_v3: P23 hatched shadow ovals + ghost galleon outline
 LABEL = {'p05': [(900, 345, 1075, 405)], 'p13': [(888, 334, 1082, 404)], 'p12': [(893, 228, 1082, 330)], 'p22': [(905, 360, 1035, 398)]}   # re-inked labels
 PATCH = {'p03': [(944, 462, 1022, 560)],   # fresh_check_v3 minor: the 8 is still fading in on the frame
@@ -107,6 +108,13 @@ for nm in sys.argv[3:]:
         rm = np.asarray(rm.filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
         o2 = o2 * (1 - rm) + np.asarray(fr, float) * rm
         print(f'  {nm}: raw boxes {len(RAWBOX[nm])}')
+    # STROKE FIX (fresh_recheck6_v3): a straight wood stroke is removed by a vertical median of the panel itself, so the
+    # cel wood colour stays (a raw-frame box would show photo wood inside cel wood)
+    for (a, b_, c, e) in STROKE.get(nm, []):
+        reg = o2[b_ - 8:e + 8, a:c]; med = ndimage.median_filter(reg, size=(17, 1, 1))
+        wv = np.zeros(reg.shape[:2]); wv[8:-8] = 1; wv = ndimage.gaussian_filter(wv, 2)[..., None]
+        o2[b_ - 8:e + 8, a:c] = reg * (1 - wv) + med * wv
+        print(f'  {nm}: stroke fix {a, b_, c, e}')
     res = Image.fromarray(o2.clip(0, 255).astype('uint8')); dr = ImageDraw.Draw(res)
     L = np.asarray(fr.convert('L'), float)
     for (a, b, c, e) in []:          # recheck4: tilted tags got a floating flat outline; objects are now ink-traced instead. re-ink the patched label's outline like every other comic label

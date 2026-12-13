@@ -1,0 +1,88 @@
+{
+ "unit": "unit-09",
+ "version": "v1",
+ "eta_final_est": "v2 after Hadi's visual stamp/feedback (est., not a commitment)",
+ "cover_note": "Transcript LOCKED 03:03 · nothing in film yet → all 15 panels NEW VISUAL · 80% gate = actual visuals",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 0.7,
+   "evidence": "No player frames exist (Unit 9 not built in live or staging). Every panel is a NEW VISUAL in the computer-void style (style in text, no reference image — Unit 8 lesson); 0.7 because none is checked against a real render yet."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 03:03): 11 spoken beats over 14 lettered panels (B083.1, B086.3, B086.6 split at sentence breaks), silent B085.1 no balloon."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "PENDING"
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.8,
+   "evidence": "desc_v1.json: 15 panels, every locked line with its estimated unit-clock window and NEW VISUAL motion design; times are syllable estimates (no audio yet), so 0.8."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.3,
+   "evidence": "Only an estimated unit clock (~67 s; B083.1 carry ≈3.3 s of speech vs ~4 s assumed). Film position and real times wait on staging row TX-U09-LOCK (11236) Ravi TTS takes."
+  },
+  {
+   "id": "comic",
+   "label": "Comic style applied, prompts logged",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "PROMPTS.md: every prompt written before its call; 3 rounds, 4 images redone (N02 flat cartoon arrow; N09/N10/N11 too full for a clear balloon spot); tags and the paper-card title drawn by code for exact text."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py with fresh=fresh_check_v1.md decides (PASS required; any OFF caps the score at 79)."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema cross-check not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "LOCKED 2026-12-13 03:03 EST (TRANSCRIPT_LOCKED.md = v3)."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not yet seen by Hadi."
+  }
+ ],
+ "changes": [
+  "First version: 15 panels (11 spoken beats + B083.1/B086.3/B086.6 split over two panels + 1 silent), all NEW VISUAL; boundary B083 → B086.6."
+ ],
+ "left": [
+  "Hadi: stamp the visual layer or give feedback (80% checkpoint)",
+  "Staging row TX-U09-LOCK (11236): Ravi TTS takes for 11 spoken lines (foreign words by ear), then re-time this PDF from real audio",
+  "Film build rows for all 15 NEW VISUALS after the stamp (carry move, language fan, family clustering, threads/pins, paper card, push to English)",
+  "Noema cross-check of this PDF (5 pts)",
+  "Real-render check of the carry speed (~3.3–4 s) against the Unit 7 house move"
+ ]
+}
