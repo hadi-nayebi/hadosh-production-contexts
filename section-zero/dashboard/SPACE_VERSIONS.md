@@ -1,6 +1,7 @@
 # Space page versions (section-zero-dashboard)
 Page source is managed by the artifact builder, so its history lives here: one line per version, newest first.
 Ask: artifact_status slug section-zero-dashboard lists the full request text per version.
+- page edit 2026-12-13 16:24 (collector v130 snapshot555) — VISUAL UNITS 2/14 + audio 14/14 live sub, FILM chain frags read 14/19 · not a funnel, staged<live amber, QUALITY/BEATS/WORKERS sublines one line, history tap-deep. Builder probe 390px overflow0, audit pass.
 
 - v17 (2026-12-11 21:57) — activity dashes for unknown median/wasted, hq-silent amber + quiet grey, Noema 6 of 74 reviewed (8%), TX normal swarm row + sum/delta footnote deep, Live tile edge from staging freshness (green 4m) not live push age. Top 9 tiles unchanged. Builder probe 390px, 0 overflow; quiet state in code, not in live data to screenshot.
 - v16 (2026-12-11 ~20:49) — Waiting/Deferred states, staging sz-next row, swarm waiting counts, owners. Builder verified 390px. (Backfilled 21:44 from git 17d162c — line was never written.)

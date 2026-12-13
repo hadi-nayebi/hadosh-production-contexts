@@ -9,7 +9,7 @@ Parked PIPELINE_V2 rows are counted apart, never as stage progress.
 Beats come from the caller's unitmap beats panel (195 beats + 2 hinge
 parts = 197 transcript lines); this module never recounts the universe.
 """
-import os, re, glob
+import os, re, glob, time, datetime
 
 DONE = ("done", "done-unreviewed", "reviewed-effective", "landed-staging")
 DEAD = ("duplicate", "superseded", "skipped")  # v120: dead rows are not stage work
@@ -131,6 +131,11 @@ def build(plans_dir, beats_panel=None, live_frags=None):
             except OSError:
                 pass
             ref["ref_md_line1"] = (ref_line1 or "")[:200] or None
+            # v132: REF ok0 from a pre-audio-live REF.md read as current
+            _mt = os.path.getmtime(ref_path)
+            ref["ref_age_min"] = max(0, round((time.time() - _mt) / 60))
+            ref["ref_at"] = datetime.datetime.fromtimestamp(_mt).strftime("%H:%M")
+            ref["ref_stale"] = ref["ref_age_min"] > 120
             mm = re.search(r"lines\s+(\d+).*?ok[=\s](\d+)", ref_line1 or "")  # v128: U02 'lines 13 · ok=9 mismatch=4' missed ok\\s, REF read job-done 100% beside mismatch4
             kv = dict(re.findall(r"(?<![\w-])(rows|ok|mismatches|mismatch_rows|missing_rows|gaps_closed|status)=([\w.-]+)", ref_line1 or ""))  # v117 mismatch_rows= must not overwrite rows=; v121 ok= is the REF numerator (U02/U03 ok=0 read done-unreviewed, pct null)
             # v121: REF done/total are REF.md ok/rows, never the job-row

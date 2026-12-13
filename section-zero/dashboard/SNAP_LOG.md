@@ -68,3 +68,11 @@
 15:52 ok=true collect_s=107.3 generated=15:47 stale_panels=1 pushed=556 err=-
 16:03 ok=true collect_s=151.5 generated=15:59 stale_panels=1 pushed=558 err=-
 16:10 ok=false collect_s=151.5 generated=15:59 stale_panels=1 pushed=none err=push_timeout_space_worker_startup+spawns_query_timeout_collect_reused
+16:20 ok=true collect_s=243.3 generated=16:15 stale_panels=7 pushed=561 err=-
+16:29 ok=true collect_s=156.3 generated=16:26 stale_panels=1 pushed=562 err=-
+16:33 ok=true collect_s=86.7 generated=16:31 stale_panels=1 pushed=564 err=-
+16:40 ok=true collect_s=53.4 generated=16:39 stale_panels=1 pushed=566 err=-
+16:51 ok=false collect_s=78.2 generated=16:49 stale_panels=2 pushed=569 err=live:GitHub-304
+17:04 ok=false collect_s=198.6 generated=17:00 stale_panels=2 pushed=570 err=live:GitHub-304
+17:09 ok=false collect_s=116.6 generated=17:06 stale_panels=2 pushed=571 err=live:GitHub-304+collect-syntax
+17:13 ok=true collect_s=98.6 generated=17:10 stale_panels=8 pushed=573 err=-
