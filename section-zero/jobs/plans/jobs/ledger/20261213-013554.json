@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "TLDR-0125",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-419..428 applied, HQ ack",
+  "enqueued_at": 1797143610.3423262
+ },
+ {
+  "job_id": "SYNC-MERGE-0135",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10234.md",
+   "jobs/ctx/6085.md",
+   "jobs/ctx/6096.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0135",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/newvis_panels_v1.json",
+   "context/units/unit-07/restore_boxes_v1.json"
+  ],
+  "lines_added": 659,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
