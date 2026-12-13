@@ -8,8 +8,8 @@
    "id": "B021",
    "title": "One more number",
    "unit": "U03",
-   "start": 123.578,
-   "end": 131.512,
+   "start": 131.85915,
+   "end": 139.79315,
    "purpose": "One more number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -64,8 +64,8 @@
    "id": "B022",
    "title": "A place for galleon",
    "unit": "U03",
-   "start": 131.512,
-   "end": 139.245,
+   "start": 139.79315,
+   "end": 147.52615,
    "purpose": "A place for galleon — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
@@ -127,8 +127,8 @@
    "id": "B023",
    "title": "A direction for history",
    "unit": "U03",
-   "start": 139.245,
-   "end": 146.745,
+   "start": 147.52615,
+   "end": 155.02615,
    "purpose": "A direction for history — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
@@ -191,8 +191,8 @@
    "id": "B024",
    "title": "Place a modern yacht",
    "unit": "U03",
-   "start": 146.745,
-   "end": 152.645,
+   "start": 155.02615,
+   "end": 160.92615,
    "purpose": "Place a modern yacht — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -234,8 +234,8 @@
    "id": "B025",
    "title": "Place the runabout",
    "unit": "U03",
-   "start": 152.645,
-   "end": 160.112,
+   "start": 160.92615,
+   "end": 168.39315,
    "purpose": "Place the runabout — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -72861,10 +72861,10 @@
   }
  },
  "cues": {
-  "say-numbers-b021": 127.64,
-  "say-galleon-b024": 150.427,
-  "say-yacht-b025": 158.21,
-  "say-galleon-b022": 131.94
+  "say-numbers-b021": 135.92115,
+  "say-galleon-b024": 158.70815,
+  "say-yacht-b025": 166.49115,
+  "say-galleon-b022": 140.22115
  },
  "tracks": {},
  "assets": {
@@ -72943,8 +72943,8 @@
     "id": "voice-021",
     "asset": "line-b021",
     "time": [
-     123.775,
-     131.365
+     132.05615,
+     139.64615
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B021 Ravi placeholder take (tts speed 118, 4.91 syl/s), speech onset 123.980 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8736,
@@ -72969,8 +72969,8 @@
     "id": "voice-022",
     "asset": "line-b022",
     "time": [
-     131.48,
-     138.58
+     139.76115,
+     146.86115
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B022 Ravi placeholder take (tts speed 117, 5.3 syl/s), speech onset 131.795 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.871,
@@ -72995,8 +72995,8 @@
     "id": "voice-023",
     "asset": "line-b023",
     "time": [
-     139.18,
-     146.475
+     147.46115,
+     154.75615
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B023 Ravi placeholder take (tts speed 114, 5.03 syl/s), speech onset 139.470 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8765,
@@ -73021,8 +73021,8 @@
     "id": "voice-024",
     "asset": "line-b024",
     "time": [
-     146.83,
-     152.44
+     155.11115,
+     160.72115
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B024 Ravi placeholder take (tts speed 122, 5.07 syl/s), speech onset 147.126 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.867,
@@ -73047,8 +73047,8 @@
     "id": "voice-025",
     "asset": "line-b025",
     "time": [
-     152.74,
-     160.715
+     161.02115,
+     168.99615
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B025 Ravi placeholder take (tts speed 113, 5.16 syl/s), speech onset 153.036 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8727,

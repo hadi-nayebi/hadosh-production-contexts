@@ -8,8 +8,8 @@
    "id": "B026",
    "title": "From a line to a plane",
    "unit": "U03",
-   "start": 160.112,
-   "end": 167.212,
+   "start": 168.39315,
+   "end": 175.49315,
    "purpose": "From a line to a plane — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -66,8 +66,8 @@
    "id": "B027",
    "title": "Draw from one center",
    "unit": "U03",
-   "start": 167.212,
-   "end": 179.545,
+   "start": 175.49315,
+   "end": 187.82615,
    "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
@@ -137,8 +137,8 @@
    "id": "B028",
    "title": "Canoe and kayak",
    "unit": "U03",
-   "start": 179.545,
-   "end": 186.612,
+   "start": 187.82615,
+   "end": 194.89315,
    "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
@@ -183,8 +183,8 @@
    "id": "B029",
    "title": "Two arrows point almost alike",
    "unit": "U03",
-   "start": 186.612,
-   "end": 195.945,
+   "start": 194.89315,
+   "end": 204.22615,
    "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -239,8 +239,8 @@
    "id": "B030",
    "title": "Why directions help",
    "unit": "U03",
-   "start": 195.945,
-   "end": 206.368,
+   "start": 204.22615,
+   "end": 214.64915,
    "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
@@ -16362,24 +16362,24 @@
    -9.833333
   ],
   "w27-center": 169.7057,
-  "w27-direction": 174.1057,
-  "w27-meanings": 176.4707,
+  "w27-direction": 182.38685,
+  "w27-meanings": 184.75185,
   "w27-single": 171.6507,
   "w27-start": 173.0307,
   "w27-two": 172.5507,
   "w27-value": 177.9177,
-  "w27-word": 170.4137,
-  "w27-words": 175.7137,
-  "w29-its-arrow": 193.3815,
+  "w27-word": 178.69485,
+  "w27-words": 183.99485,
+  "w29-its-arrow": 201.66265,
   "w29-larger": 190.5215,
   "w29-recent": 192.3015,
   "w30-alike": 202.1443,
   "w30-bigger": 197.7153,
-  "w30-canoe": 201.1973,
+  "w30-canoe": 209.47845,
   "w30-direction": 199.7673,
   "w30-end": 205.8373,
   "w30-history": 204.6373,
-  "w30-kayak": 201.5843,
+  "w30-kayak": 209.86545,
   "w30-one": 196.4803,
   "w30-size": 203.7723,
   "w30-smaller": 198.6373
@@ -16417,8 +16417,8 @@
     "id": "voice-026",
     "asset": "line-b026",
     "time": [
-     160.825,
-     167.79
+     169.10615,
+     176.07115
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B026 Ravi placeholder take (tts speed 124, 4.8 syl/s), speech onset 161.120 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8696,
@@ -16443,8 +16443,8 @@
     "id": "voice-027",
     "asset": "ravi-b027",
     "time": [
-     168.2457,
-     178.4561
+     176.52685,
+     186.73725
     ],
     "gain": 0.871,
     "fadeIn": 0.01,
@@ -16461,8 +16461,8 @@
     "id": "voice-028",
     "asset": "line-b028",
     "time": [
-     179.685,
-     186.265
+     187.96615,
+     194.54615
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8745,
@@ -16487,8 +16487,8 @@
     "id": "voice-029",
     "asset": "line-b029",
     "time": [
-     186.6925,
-     195.5225
+     194.97365,
+     203.80365
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8737,
@@ -16513,8 +16513,8 @@
     "id": "take-30",
     "asset": "ravi-b030",
     "time": [
-     196.4323,
-     205.0585
+     204.71345,
+     213.33965
     ],
     "gain": 0.871,
     "fadeIn": 0.01,
@@ -16531,8 +16531,8 @@
     "id": "voice-031",
     "asset": "line-b031",
     "time": [
-     206.203342,
-     208.355842
+     214.484492,
+     216.636992
     ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.877,

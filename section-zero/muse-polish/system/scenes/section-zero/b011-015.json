@@ -166,11 +166,11 @@
    "title": "Anything over eight",
    "unit": "U02",
    "start": 74.945,
-   "end": 83.412,
+   "end": 89.4158,
    "purpose": "Anything over eight — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words.",
+    "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
     "on_screen_text": [
      "galleon",
      "yacht",
@@ -9088,13 +9088,13 @@
    "at": [
     55.338,
     61.673,
-    78.022
+    78.4671
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
-   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset) | B015 firing moved to the NEW Ravi take (row 8954): EIGHT onset 3.60 s in clip at 75.0371 -> film 78.6371, at = onset - 0.17."
   },
   "pulse-canoe-b014": {
    "type": "pulse",
@@ -9121,7 +9121,7 @@
   },
   "ravi-b015": {
    "src": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
-   "note": "RAVI-ONLY: wording changed (Hadi 02:41-02:43, P062 final_script); Hadi clone take pending. Ravi TTS placeholder, never ships."
+   "note": "RAVI-ONLY: locked Unit 2 wording incl. arithmetic sentence (TX-B015-ARITH row 8954); Hadi clone take pending. Ravi TTS placeholder (speed 100, 11.953 s, pace 5.253 syl/s), never ships, one-for-one swap."
   },
   "ravi-b011": {
    "src": "assets/voice/lines/placeholder-ravi/voice-11-revised.wav",
@@ -9249,13 +9249,13 @@
     "asset": "ravi-b015",
     "time": [
      75.0371,
-     80.9858
+     86.9896
     ],
     "gain": 0.871,
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "B015 Ravi placeholder take (tts speed 130, 5.35 syl/s), speech onset 75.037 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+    "why": "B015 Ravi placeholder take of the LOCKED Unit 2 wording incl. restored arithmetic sentence (TX-B015-ARITH row 8954, 2026-12-13; tts speed 100, 52 syl, pace 5.253 syl/s speech-only -35dB d=0.05, 11.9525 s, not time-stretched, ASR word-for-word match faster-whisper small.en), speech onset 75.037 kept, later beats +6.0038 s. Gain -1.2 dB so the mix peaks below -1 dBFS. Voices: wording locked, Ravi take only until a Hadi clone of this wording exists (clone owed). src: plans/context/units/unit-02/TRANSCRIPT_v1.md:12 (Hadi locked 2026-12-12 19:19 EST).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b015",

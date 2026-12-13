@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 278.907,
+ "duration": 292.78815,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -867,7 +867,7 @@
     "B020"
    ],
    "start": 38.578,
-   "end": 123.578,
+   "end": 131.85915,
    "theme_rules": {
     "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
     "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
@@ -888,8 +888,8 @@
     "B021",
     "B033"
    ],
-   "start": 123.578,
-   "end": 230.235,
+   "start": 131.85915,
+   "end": 238.51615,
    "theme_rules": {
     "motion_style": "tabletop-physical; arrows draw from a shared center",
     "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
@@ -910,8 +910,8 @@
     "B034",
     "B039"
    ],
-   "start": 230.235,
-   "end": 322.365,
+   "start": 238.51615,
+   "end": 336.24615,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1080,8 +1080,8 @@
    "purpose": "In concept space, recall the workshop maps, find what the boat arrows share (boatness), and read the steps off its tip: house (houseboat) and patrol (cutter), then the house cluster and its own local properties (area, age, materials).",
    "serves_objective": "Shows that shared meaning is a direction and differences are small steps toward other concepts.",
    "beats": [],
-   "start": 322.365,
-   "end": 524.707,
+   "start": 336.24615,
+   "end": 538.58815,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1536,8 +1536,8 @@
    "purpose": "Name the concept space, say a language model learns these directions from text, group concept families, then show the same idea is found from another language (boat to barco).",
    "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
    "beats": [],
-   "start": 524.707,
-   "end": 646.269,
+   "start": 538.58815,
+   "end": 660.15015,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1799,8 +1799,8 @@
    "purpose": "Show that a phrase can reach the same direction as a word (dictionary test), introduce tokens (boat + ness), and build up the text calculator from phrase to sentence to paragraph to chapter to book.",
    "serves_objective": "Generalises word directions to text of any length. Hadi is not yet convinced this concept lands; open for later iteration.",
    "beats": [],
-   "start": 646.269,
-   "end": 793.028,
+   "start": 660.15015,
+   "end": 806.90915,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1958,8 +1958,8 @@
    "purpose": "Return to the concept map (houseboat as boat and home, a wooden boat borrowing two directions), admit there are more directions than we can show (12,288 in the largest GPT-3), then pose the next problem: can context change a word's direction (bank at the computer vs by the river).",
    "serves_objective": "Closes this section and hands off to the next one with an open question.",
    "beats": [],
-   "start": 793.028,
-   "end": 840.201,
+   "start": 806.90915,
+   "end": 854.08215,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -2154,7 +2154,7 @@
    "$include": "section-zero/b036-040.json#/beats"
   }
  ],
- "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
+ "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py). | LIVE CANDIDATE v2 (LIVE-PROMO-PREP-V2): live d93aa84 + rows 8954 TX-B015-ARITH, 10092 TX-B019-PROPERTY, 9221 TX-B035-BRIDGE only; time_insert holds at 83.412+6.0038, 120.6158+2.27735, 255.97115+5.6 (B035.1 window 258.91615-264.51615); every other staging change not carried; built by work/live-promo-v2/build_v2.py.",
  "set": {
   "source": "Centered-Tabletop-Study.blend (ChatGPT 1D-Approved), read as data with autoexec disabled by tools/blender/export_set.py",
   "units": "Blender metres; screen in film px (1280x720, y down)",
@@ -2354,7 +2354,7 @@
     ]
    ],
    [
-    128.0,
+    136.28115,
     [
      0.986,
      0,
@@ -2380,7 +2380,7 @@
     "hold"
    ],
    [
-    129.8,
+    138.08115,
     [
      0.998,
      0.0,
@@ -2405,7 +2405,7 @@
     ]
    ],
    [
-    250.635,
+    264.51615,
     [
      0.998,
      0.0,
@@ -9581,62 +9581,62 @@
   "size-these": 83.0733333333,
   "size-three": 83.2733333333,
   "size-vessels": 83.5133333333,
-  "size-order": 84.0533333333,
-  "size-size": 84.5733333333,
-  "size-now": 85.4933333333,
-  "size-farther": 85.7533333333,
-  "size-right": 86.1333333333,
-  "size-larger": 86.8133333333,
-  "size-cut": 88.2333333333,
-  "era-cut": 95.53333333333333,
-  "era-but": 88.393333,
-  "era-a": 88.513333,
+  "size-order": 90.0571333333,
+  "size-size": 90.5771333333,
+  "size-now": 91.4971333333,
+  "size-farther": 91.7571333333,
+  "size-right": 92.1371333333,
+  "size-larger": 92.8171333333,
+  "size-cut": 94.2371333333,
+  "era-cut": 101.53713333333333,
+  "era-but": 94.397133,
+  "era-a": 94.517133,
   "era-galleon": 88.633333,
-  "era-also": 89.093333,
-  "era-brings": 89.373333,
-  "era-to": 89.653333,
-  "era-mind": 89.793333,
-  "era-an": 90.113333,
+  "era-also": 95.097133,
+  "era-brings": 95.377133,
+  "era-to": 95.657133,
+  "era-mind": 95.797133,
+  "era-an": 96.117133,
   "era-earlier": 90.253333,
-  "era-era": 90.693333,
-  "era-where": 91.633333,
-  "era-on": 91.893333,
-  "era-this": 92.073333,
-  "era-size": 92.273333,
-  "era-line": 92.593333,
-  "era-could": 92.873333,
-  "era-you": 93.053333,
+  "era-era": 96.697133,
+  "era-where": 97.637133,
+  "era-on": 97.897133,
+  "era-this": 98.077133,
+  "era-size": 98.277133,
+  "era-line": 98.597133,
+  "era-could": 98.877133,
+  "era-you": 99.057133,
   "era-move": 93.193333,
-  "era-it": 93.353333,
-  "era-show": 93.593333,
-  "era-that": 93.853333,
-  "trial-cut": 103.93333333333334,
-  "trial-pickup": 95.7133333,
-  "trial-left": 96.0733333,
-  "trial-smaller": 97.3133333,
-  "trial-reverse": 98.1533333,
-  "trial-right": 98.5133333,
-  "trial-bigger": 99.7133333,
-  "trial-either": 100.4733333,
-  "trial-changes": 101.0133333,
-  "trial-line": 101.6333333,
-  "trial-size": 102.4333333,
-  "trial-start": 95.53333333333333,
-  "recap-cut": 112.23333333333333,
-  "recap-start": 103.93333333333334,
+  "era-it": 99.357133,
+  "era-show": 99.597133,
+  "era-that": 99.857133,
+  "trial-cut": 109.93713333333334,
+  "trial-pickup": 101.7171333,
+  "trial-left": 102.0771333,
+  "trial-smaller": 103.3171333,
+  "trial-reverse": 104.1571333,
+  "trial-right": 104.5171333,
+  "trial-bigger": 105.7171333,
+  "trial-either": 106.4771333,
+  "trial-changes": 107.0171333,
+  "trial-line": 107.6371333,
+  "trial-size": 108.4371333,
+  "trial-start": 101.53713333333333,
+  "recap-cut": 118.23713333333333,
+  "recap-start": 109.93713333333334,
   "recap-one": 104.3933333,
   "recap-number": 104.5533333,
   "recap-identify": 105.0333333,
-  "recap-word": 105.7333333,
+  "recap-word": 111.7371333,
   "recap-and": 106.6933333,
   "recap-assign": 107.0533333,
-  "recap-numbers": 107.5133333,
+  "recap-numbers": 113.5171333,
   "recap-size": 108.0933333,
-  "recap-their": 108.8533333,
+  "recap-their": 114.8571333,
   "recap-order": 109.0933333,
-  "recap-express": 109.5133333,
+  "recap-express": 115.5171333,
   "recap-aspect": 110.3533333,
-  "recap-meaning": 110.8533333,
+  "recap-meaning": 116.8571333,
   "recap-contact-canoe": [
    "recap-size",
    0.22
@@ -9650,19 +9650,19 @@
    0.04
   ],
   "closing-cut": 120.46666666666667,
-  "closing-start": 112.23333333333333,
+  "closing-start": 118.23713333333333,
   "closing-build": 112.8533333,
   "closing-map": 113.1733333,
-  "closing-meaning": 113.5933333,
-  "closing-all": 114.1533333,
-  "closing-words": 114.3533333,
-  "closing-what": 115.4333333,
-  "closing-add": 115.9333333,
-  "closing-represent": 116.2533333,
-  "closing-galleon": 116.8933333,
+  "closing-meaning": 119.5971333,
+  "closing-all": 120.1571333,
+  "closing-words": 120.3571333,
+  "closing-what": 123.7144833,
+  "closing-add": 124.2144833,
+  "closing-represent": 124.5344833,
+  "closing-galleon": 125.1744833,
   "closing-size": 117.4133333,
   "closing-era": 118.0333333,
-  "closing-independently": 118.3133333,
+  "closing-independently": 126.5944833,
   "closing-edge": [
    "closing-map",
    0.53
@@ -11882,6 +11882,30 @@
    [
     33.466333,
     31.333
+   ],
+   [
+    83.412,
+    81.278667
+   ],
+   [
+    89.4158,
+    81.278667
+   ],
+   [
+    120.6158,
+    112.478667
+   ],
+   [
+    122.89315,
+    112.478667
+   ],
+   [
+    255.97115,
+    245.556667
+   ],
+   [
+    261.57115,
+    245.556667
    ]
   ],
   "clock_why": "un-held film clock (p054bc): the P051 inserts are holds INSIDE the held-* wrappers, so the b026-030 plane groups animated by P054b/P054c can move during the new narration"
@@ -12318,7 +12342,7 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": 278.907,
+  "playUntil": 292.78815,
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
   "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
   "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
@@ -12361,20 +12385,44 @@
      31.333
     ],
     [
-     170.9,
+     83.412,
+     81.278667
+    ],
+    [
+     89.4158,
+     81.278667
+    ],
+    [
+     120.6158,
+     112.478667
+    ],
+    [
+     122.89315,
+     112.478667
+    ],
+    [
+     179.18115,
      168.766667
     ],
     [
-     178.6,
+     186.88115,
      168.766667
     ],
     [
-     202.4,
+     210.68115,
      192.566667
     ],
     [
-     205.19,
+     213.47115,
      192.566667
+    ],
+    [
+     255.97115,
+     235.066667
+    ],
+    [
+     261.57115,
+     235.066667
     ]
    ],
    "mats": [
@@ -13019,20 +13067,44 @@
      31.333
     ],
     [
-     170.9,
+     83.412,
+     81.278667
+    ],
+    [
+     89.4158,
+     81.278667
+    ],
+    [
+     120.6158,
+     112.478667
+    ],
+    [
+     122.89315,
+     112.478667
+    ],
+    [
+     179.18115,
      168.766667
     ],
     [
-     178.6,
+     186.88115,
      168.766667
     ],
     [
-     202.4,
+     210.68115,
      192.566667
     ],
     [
-     205.19,
+     213.47115,
      192.566667
+    ],
+    [
+     255.97115,
+     235.066667
+    ],
+    [
+     261.57115,
+     235.066667
     ]
    ],
    "mats": [
@@ -13677,20 +13749,44 @@
      31.333
     ],
     [
-     170.9,
+     83.412,
+     81.278667
+    ],
+    [
+     89.4158,
+     81.278667
+    ],
+    [
+     120.6158,
+     112.478667
+    ],
+    [
+     122.89315,
+     112.478667
+    ],
+    [
+     179.18115,
      168.766667
     ],
     [
-     178.6,
+     186.88115,
      168.766667
     ],
     [
-     202.4,
+     210.68115,
      192.566667
     ],
     [
-     205.19,
+     213.47115,
      192.566667
+    ],
+    [
+     255.97115,
+     235.066667
+    ],
+    [
+     261.57115,
+     235.066667
     ]
    ],
    "centre": [
@@ -14954,7 +15050,7 @@
    {
     "bars": [
      1,
-     68
+     59
     ],
     "at": 0.03,
     "pre_s": 0.03,
@@ -14962,30 +15058,30 @@
    },
    {
     "bars": [
-     49,
-     54
+     35,
+     52
     ],
-    "at": 240.0523,
+    "at": 208.2846,
     "xfade_beats": 1,
-    "seam": 0.789,
-    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
+    "seam": 0.599,
+    "why": "fill: loop seam 0.60 (bar 59 -> 35)"
    },
    {
     "bars": [
      69,
      74
     ],
-    "at": 261.2307,
+    "at": 271.8199,
     "xfade_beats": 2,
-    "seam": 0.109,
-    "why": "anchor: bar 69 on (end) (278.907 s, downbeat -17.676 s) - BA-B039 2026-12-11: film continues through B039 (voice ends 277.707); the score's own outro closes on its downbeat after the last line, no fade."
+    "seam": 0.761,
+    "why": "anchor: bar 69 on (end) (292.788 s, downbeat -20.968 s) - BA-B039 2026-12-11: film continues through B039 (voice ends 277.707); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 278.907,
-   "closing_downbeat_s": 282.409
+   "end_s": 292.788,
+   "closing_downbeat_s": 292.998
   }
  },
  "spaces": {

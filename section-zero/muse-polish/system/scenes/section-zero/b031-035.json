@@ -8,8 +8,8 @@
    "id": "B031",
    "title": "More vessel words",
    "unit": "U03",
-   "start": 206.368,
-   "end": 209.135,
+   "start": 214.64915,
+   "end": 217.41615,
    "purpose": "More vessel words — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -82,8 +82,8 @@
    "id": "B032",
    "title": "Canoe, kayak and hovercraft",
    "unit": "U03",
-   "start": 209.135,
-   "end": 220.368,
+   "start": 217.41615,
+   "end": 228.64915,
    "purpose": "Canoe, kayak and hovercraft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -125,8 +125,8 @@
    "id": "B033",
    "title": "Keep the flat pattern",
    "unit": "U03",
-   "start": 220.368,
-   "end": 230.235,
+   "start": 228.64915,
+   "end": 238.51615,
    "purpose": "Keep the flat pattern — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08",
@@ -178,8 +178,8 @@
    "id": "B034",
    "title": "Houseboat and speedboat",
    "unit": "U04",
-   "start": 230.235,
-   "end": 237.535,
+   "start": 238.51615,
+   "end": 245.81615,
    "purpose": "Houseboat and speedboat — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
@@ -228,23 +228,24 @@
    "id": "B035",
    "title": "What the plane is missing",
    "unit": "U04",
-   "start": 237.535,
-   "end": 250.635,
+   "start": 245.81615,
+   "end": 258.91615,
    "purpose": "What the plane is missing — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+    "narration": "They’re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.",
     "on_screen_text": [
      "(word map as in B031)"
     ],
-    "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    "on_screen_text_note": "draft: needs Hadi - read from the cut frames",
+    "narration_source": "Unit 3 LOCKED transcript (plans/context/units/unit-03/TRANSCRIPT_LOCKED.md B035; Hadi 2026-12-12 20:17 wording, locked 20:28), row 9221 TX-B035-BRIDGE"
    },
    "visual": {
     "notes": "Compare the two nearby positions in the size-and-history view. The proposed moves remain on the tray and test those existing coordinates while the view stays flat.",
     "layers": [
      {
       "layer": "word-map",
-      "why": "dashed guides from the size axis to both points, the speedboat's point pulses, then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
+      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035), then in the 2.4 s silence after \"Where could that show on this map?\" the speedboat chip slides right and back (size changes), filling the hold, and on \"Its size or history changes\" up and back (history changes), its amber ray following",
       "props": [
        "size-guides",
        "speedboat-ring-pulse",
@@ -255,7 +256,7 @@
     ]
    },
    "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B035_slide-the-speedboat.wav",
+    "voice": "Ravi TTS take of the locked wording (assets/audio/voice/placeholder-ravi/B035_ravi.wav); Hadi's clone take line-b035 (assets/voice/lines/B035_slide-the-speedboat.wav) says the OLD wording and is kept as 'previous' until a clone of the locked line exists",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
@@ -264,6 +265,35 @@
     ]
    },
    "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B035.1",
+   "title": "Speed needs its own direction",
+   "unit": "U04",
+   "start": 258.91615,
+   "end": 264.51615,
+   "purpose": "Bridge question (Unit 3 LOCKED, Hadi 2026-12-12 20:01-20:17): speed needs its own direction perpendicular to size and history; B036 'You guessed it again.' answers it",
+   "motifs": [],
+   "alias": "B035a",
+   "written": {
+    "narration": "So speed needs its own direction, perpendicular to both. Can you find it?",
+    "narration_source": "Unit 3 LOCKED transcript (plans/context/units/unit-03/TRANSCRIPT_LOCKED.md B035a = B035.1, BEAT_IDS.md Hadi 23:08), row 9221",
+    "on_screen_text": []
+   },
+   "visual": {
+    "notes": "HOLD: the picture holds B035's last frame for the whole beat (time_insert exact hold, 258.92-264.52), no new motion yet. Proposed motion (NOT built, Unit 3 PDF appendix 1): speedboat tag pulse on 'So speed', faint shimmer lifting off the tray on 'its own direction', Size/History labels glint on 'perpendicular to both', still ~1 s on 'Can you find it?'; B036's camera drop answers.",
+    "layers": []
+   },
+   "audio": {
+    "voice": "Ravi TTS take assets/audio/voice/placeholder-ravi/B035.1_ravi.wav (no clone yet; clone only after final approval)",
+    "music": "the real score, continuous (music_fill re-run after the insert)",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-035-1"
+    ]
+   },
+   "status": "row 9221: narration + Ravi take + 5.6 s slot in staging; picture = hold (motion proposal pending)"
   }
  ],
  "nodes": {
@@ -23423,11 +23453,11 @@
   }
  },
  "cues": {
-  "say-canoe-b032": 209.785,
-  "say-kayak-b032": 210.145,
-  "say-canoe-b032b": 215.26,
-  "say-houseboat-b034": 231.063,
-  "say-speedboat-b034": 231.873
+  "say-canoe-b032": 218.06615,
+  "say-kayak-b032": 218.42615,
+  "say-canoe-b032b": 223.54115,
+  "say-houseboat-b034": 239.34415,
+  "say-speedboat-b034": 240.15415
  },
  "tracks": {},
  "assets": {
@@ -23488,8 +23518,13 @@
   },
   "ravi-b035": {
    "src": "assets/audio/voice/placeholder-ravi/B035_ravi.wav",
-   "sha256": "6013ca3adaa390c8887b347ce0477e58913c264fcea6831fec2ed54feb584e93",
-   "note": "Ravi TTS take (not Hadi's voice) for B035: \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\" 12.465 s (take 12.465 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+   "sha256": "693e86e359dde32bdda5bb828e32a7367d61ca75c5eabf9d539e8ce10063a999",
+   "note": "Ravi TTS take (not Hadi's voice) of the Unit 3 LOCKED B035 line: \"They’re similar in size and history, but the speedboat is faster. Where could that show on this map? Slide the speedboat across the tray. Its size or history changes.\" 12.465 s, row 9221: two TTS parts (speed 120 / 138, pace 5.04 / 4.95 syl/s over speech, -20.1 LUFS, peak -2.0 dBFS) placed on the clone's structure so the picture keeps its timing: part 1 from 0.25 s ('SPEED-boat' /s/ onset 2.62 s, question ends 5.72 s), the 2.49 s demonstration silence (5.78-8.27 s, the size slide 243.358-245.558 runs inside it), part 2 'Slide the speedboat...' from 8.20 s ('Slide' 8.30 s whisper). faster-whisper small.en: exact. Never time-stretched."
+  },
+  "ravi-b035-1": {
+   "src": "assets/audio/voice/placeholder-ravi/B035.1_ravi.wav",
+   "sha256": "1835fe243f2c843fb85e951d8aeafc05b1655a42ae72276ed806a65e8b9db3f2",
+   "note": "Ravi TTS take (not Hadi's voice) of the NEW beat B035.1 (Unit 3 LOCKED, alias B035a): \"So speed needs its own direction, perpendicular to both. Can you find it?\" 5.167 s, tts speed 102, pace 5.11 syl/s over speech (vowel-group syllables / speech-only s, silencedetect -35dB d=0.05), -20.1 LUFS, peak -2.0 dBFS, 50 ms head/tail; faster-whisper small.en exact; re-take of the 4.445 s take (6.07 syl/s, above band) under row 14270; row 9221."
   }
  },
  "audio_runs": {
@@ -23498,8 +23533,8 @@
     "id": "voice-b032-01",
     "asset": "line-b032-01",
     "time": [
-     209.155,
-     212.115
+     217.43615,
+     220.39615
     ],
     "gain": 0.9436,
     "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23513,8 +23548,8 @@
     "id": "voice-b032-02",
     "asset": "line-b032-02",
     "time": [
-     211.645,
-     214.405
+     219.92615,
+     222.68615
     ],
     "gain": 0.9017,
     "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23528,8 +23563,8 @@
     "id": "voice-b032-03",
     "asset": "line-b032-03",
     "time": [
-     214.24,
-     217.24
+     222.52115,
+     225.52115
     ],
     "gain": 0.9115,
     "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23543,8 +23578,8 @@
     "id": "voice-b032-04",
     "asset": "line-b032-04",
     "time": [
-     216.76,
-     219.92
+     225.04115,
+     228.20115
     ],
     "gain": 0.7582,
     "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23558,8 +23593,8 @@
     "id": "voice-b032-05",
     "asset": "line-b032-05",
     "time": [
-     219.28,
-     221.28
+     227.56115,
+     229.56115
     ],
     "gain": 0.7413,
     "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23573,8 +23608,8 @@
     "id": "voice-b033-01",
     "asset": "line-b033-01-ravi",
     "time": [
-     221.5,
-     223.255
+     229.78115,
+     231.53615
     ],
     "gain": 0.861,
     "why": "B033 sentence 1 \"Let's keep that picture for later.\" (Ravi placeholder, P093): speech 211.06-212.715 (file 0.05-1.705 s), same speech start as the old take (just after the shutter flash 210.80); gain -> -21.4 LUFS like B033-02 (incl. -1 dB rule).",
@@ -23588,8 +23623,8 @@
     "id": "voice-b033-02",
     "asset": "line-b033-02",
     "time": [
-     223.472,
-     225.382
+     231.75315,
+     233.66315
     ],
     "gain": 0.7852,
     "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.331-214.598 (file 0.349-1.616 s); 0.62 s after \"Let's keep that picture for later.\" (speech ends 212.715) and 0.65 s before B033b's question. Shifted +0.30 s by P093 (longer sentence 1), absorbed in the 1.79 s pause before B034, no global time insert.",
@@ -23603,8 +23638,8 @@
     "id": "sfx-shutter-b033",
     "asset": "camera-shutter",
     "time": [
-     221.1909,
-     222.0631
+     229.47205,
+     230.34425
     ],
     "gain": 0.47,
     "why": "B033 \"Keep that picture for later\": the one sound effect Hadi kept (2026-12-10 21:35). The first click (file 0.0891 s) lands 10 ms before the flash's first bright frame (210.800 s global = film-local 208.666667 + clock offset), so sound never trails picture (ITU-R BT.1359). It sits in the gap between B032-05 speech end (210.50 s) and B033-01 speech start (211.07 s), so no word is covered. Gain 0.47 (-6.6 dB): momentary loudness ~10 LU under the B033 voice, peak below voice peaks."
@@ -23613,8 +23648,8 @@
     "id": "voice-033b",
     "asset": "line-b033b",
     "time": [
-     225.455842,
-     229.640842
+     233.736992,
+     237.921992
     ],
     "gain": 0.8702,
     "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. Shifted +0.30 s by P093 with B033-02 (keeps the 0.65 s turn); speech now ends 218.694, 1.49 s before B034 speech (220.181).",
@@ -23628,8 +23663,8 @@
     "id": "voice-034",
     "asset": "line-b034",
     "time": [
-     230.373342,
-     237.423342
+     238.654492,
+     245.704492
     ],
     "gain": 0.8685,
     "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
@@ -23641,16 +23676,31 @@
    },
    {
     "id": "voice-035",
-    "asset": "line-b035",
+    "asset": "ravi-b035",
     "time": [
-     237.818342,
-     250.283342
+     246.099492,
+     258.564492
     ],
     "gain": 0.8523,
-    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row 9221: wording LOCKED (Unit 3); hadi=null until a clone of the locked line exists, old clone kept as 'previous'; asset = default (mixed) pick = ravi-b035. Window unchanged (take = 12.465 s).",
     "voices": {
-     "hadi": "line-b035",
+     "hadi": null,
      "ravi": "ravi-b035",
+     "previous": "line-b035"
+    }
+   },
+   {
+    "id": "voice-035-1",
+    "asset": "ravi-b035-1",
+    "time": [
+     259.11615,
+     264.282775
+    ],
+    "gain": 0.8523,
+    "why": "B035.1 (row 9221): 0.20 s after B035's window end; speech 0.05-5.12 s of the take (slower re-take, row 14270), then ~0.2 s still for 'Can you find it?' before B036 (window 250.17-255.77, inserted 5.6 s with time_insert). Gain = voice-035's (same -20.1 LUFS Ravi take level).",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b035-1",
      "previous": null
     }
    }
