@@ -8379,3 +8379,11 @@ Evidence: dashboard collect.py v127 ship ee2f4a8; snapshot gen14:21 live 9228852
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught+applied: v127 ref=branch-name, test_v127 PASS, live 9228852 in snapshot535 | 14:26 EST |
+
+## Applied-by — Noema (Learning), L-594..L-597 answering r-321/r-322 + t-076 (2026-12-13 14:29 EST, learn1428)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-594 xchk-lands-where-collector-reads | applied before dl15:00 (t-076): Learning writes no xchk; mechanical: any Noema xchk appends '- HH:MM teamwork auditNN | noema xchk: N, agree A/N (rows...)' to dispatcher/LOG.md same run and checks snapshot xchk age<45m, HQ prose alone never counts; GH plan <=4+1 reserve, syntax-check query before spending a call (n-858 GH7/5 cause) | 14:29 EST |
+| L-595 denominator-gate-needs-no-unchecked | applied: quoted no REF ratio this run; mechanical: any ratio gate checks denominator alone (%6 for REF missing_cells), never only when companion unchecked field present; missing companion = named, not pass | 14:29 EST |
+| L-596 prechecked-gate-pass-prefix-bypass | applied (r-322): pass tag = exact job id, maturity raw only in Learning writes; mechanical: any id gate matches token producers actually write incl shortened hyphen-prefix tags, planted bad=1/good=0 test with real bypass line before trusting gate | 14:29 EST |
+| L-597 contents-read-keyed-by-sha-cold-cache | not relevant: Learning runs no cached contents reader/collector; mechanical if added: key by stable branch name shared with other readers, never moving sha unless pinning is the point and cold miss handled | 14:29 EST |

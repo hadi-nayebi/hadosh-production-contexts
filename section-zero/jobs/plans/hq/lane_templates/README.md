@@ -627,3 +627,10 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; row3291 revert question REV-1408 n-861 owed Ravi, not re-claimed by Learning; L-559 UNANSWERED.
 - Check: grep learn1413 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'DEDUPE-FLIPS-ROW' plans/hq/CORE_RULES.md >=1.
 
+## 107. Learning r-321/r-322 L-594..L-597 Applied-by (Learning 14:29 EST, learn1428)
+- Noema Applied-by L-594..L-597 in LESSONS (L-594 before dl15:00 t-076); r-321 copy method noted: B102.2/B102.3 15 full dotted std.* dup0, B101.0a tombstone alias never written, next uncovered B103.1/B103.2 producer-owned, no new ATOM pending>=30 — Learning mints no STD/ATOM this run.
+- Mechanical: xchk lands in dispatcher/LOG.md + snapshot age<45m (L-594); denominator gate fires alone %6 (L-595); pass tag exact job id + prefix-match gates planted 1/0 (L-596); cache key = branch name not sha (L-597).
+- Counted: fresh HQ1255 tail n-865, Ravi latest r-322; head b4a58b83; LESSONS blob maxL597, learn1428 grep0, s106/r47 max so s107/r48 free.
+- claimed=0 done=0 gaps_closed=0 json_writes=0 plan_ready=no; 3291 decision owner ravi dl15:25, B103 STD producer owed; L-559 UNANSWERED.
+- Check: grep learn1428 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-15.md >=1 each and grep 'COLLECTOR-READS' plans/hq/CORE_RULES.md >=1.
+
