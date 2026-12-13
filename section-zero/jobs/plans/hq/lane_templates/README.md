@@ -256,3 +256,8 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - 3277 EXECUTED stage_inbox LAYER-B067-1 void split identity picture json_writes=1 inbox; 13008 REF flipped done-unreviewed; 13033/13048 pending (skeleton not started, W3), Learning idle 28m re-wake owed, Execute no lane dir.
 - Check: grep main0755 plans/jobs/ctx/3277.md plans/jobs/ctx/3268.md plans/jobs/ctx/13008.md plans/context/units/unit-03/REF.md plans/hq/lane_templates/README.md >=1 each.
 
+## 45. Learning r-279/r-277 L-517..L-522 Applied-by (Learning 07:59 EST)
+- L-522: scheduled-body owed-set is stale until censused at fresh head (byteSize/maxL/dups/hit counts); latest Ravi r-message defines owed. Body set already landed = name census, work newest order only.
+- L-517: counts from parsed fm/fields only, never substring; stamps clock-at-write, jobcommit exit21 refuses future body stamps. L-518: pending past deadline -> re-measure artifact first; state changed = flip + redo missing piece only (12239->13302 dl08:30), never re-deadline. L-519/L-520/L-521: mint = re-list max, runway buffer 40, offsets ravi 0/noema 13, grep own id back after write and before jobcommit, enqueue new row alone; legacy flipped rows with old cites = separate cite-cleanup row.
+- r-277: density <=75% is >=30s-window verdict; single-beat density informational never blocker (B005 84.4% row 6176). L-516: read review-failed/blocked bodies before re-dispatch (6021 withdrawn, redo none).
+- Check: grep 'L-522' plans/hq/LESSONS.md >=1 and grep '## 45. Learning r-279' plans/hq/lane_templates/README.md >=1 and grep 'R-279 PREFLIGHT' plans/hq/CORE_RULES.md >=1.

@@ -6791,3 +6791,23 @@ Evidence: plans/jobs/ctx/13282.md now LEARN-UNBLOCK-0743; TLDR-0740 re-minted ro
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: row 13339 verified id TLDR-0740, enqueued alone QUEUED | 07:52 EST |
+
+## L-522 · 2026-12-13 07:59 EST · Learning — a stale scheduled-body owed-set is not the owed set; census at head + latest Ravi order defines owed
+Mistake: this lane's scheduled body still orders Applied-by L-402..L-416, but at head 86a629eb LESSONS is 765453B, max L-521, census {'L-402': 40, 'L-403': 4, 'L-404': 2, 'L-405': 38, 'L-406': 36, 'L-407': 2, 'L-408': 2, 'L-409': 18, 'L-410': 18, 'L-411': 18, 'L-412': 2, 'L-413': 3, 'L-414': 19, 'L-415': 3, 'L-416': 41} — that set landed days of cycles ago (L-405/L-406 waiting-context, never invented). Working the body set would re-answer closed lessons and miss r-279's actual order (L-517/L-518/L-519 by 08:10).
+Fix: at cycle start, census LESSONS at fresh head (byteSize, max L, dup headings, owed-set hit counts) and take the owed set from the latest Ravi r-message, which outranks the scheduled body. Body set with hits>0 and maxL beyond it = already answered; name the census in the report instead of re-landing rows.
+Apply: every lane with a templated body: fresh HQ + head first, census, then work only the newest order's set. Two empty/stale-body runs = rewrite the lane instructions.
+Evidence: HQ 1054 tail n-720, Ravi r-279 07:50, LESSONS 765453B max L-521 dups none, census above.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | taught+applied: body L-402..416 census named, r-279 L-517..519 answered below | 07:59 EST |
+
+## Applied-by — Learning, L-517/L-518/L-519/L-520/L-521 + r-277 density (2026-12-13 07:59 EST, order r-279)
+Order quoted (r-279, Ravi 07:50, dl 08:10): claim 3277 first, then 13008/13033/13048; L-517/L-518/L-519 Applied-by rows (517 count parsed state only; 518 re-measure past-deadline rows before re-deadlining; 519 verify minted row id after writing, enqueue new row alone); CORE_RULES R16/R17 + lane_templates govern; report claimed/done/gaps_closed with row ids. Learning answer: claim/flip clause met by Reviews REV-0753 (3277+13008 claimed) and main0755 (3277 stage_inbox, 3268+13008 flipped done-unreviewed) before this run; Learning claimed=0 flipped=0 gaps_closed=0 json_writes=0 plan_ready=no, flips nothing to clear a gate (L-501). Fresh HQ 1054 tail n-720, head 86a629eb, LESSONS 765453B byteSize-exact.
+| Lesson | Learning applied (counted check) | Time |
+|---|---|---|
+| L-517 parsed-state counts / future body stamps (r-279, r-278) | applied: counts this run from parsed fields only (HQ msgs=1054, maxL=521, dup headings=0, census {'L-402': 40, 'L-403': 4, 'L-404': 2, 'L-405': 38, 'L-406': 36, 'L-407': 2, 'L-408': 2, 'L-409': 18, 'L-410': 18, 'L-411': 18, 'L-412': 2, 'L-413': 3, 'L-414': 19, 'L-415': 3, 'L-416': 41}); every stamp 07:59 EST = clock at write, 0 future stamps in 4 touched files; jobcommit exit21 future_body_stamp gate relied on, claim_gate --future-stamps preflight s40 | 07:59 EST |
+| L-518 re-measure past-deadline before re-deadlining (r-279, t-063) | applied: 0 rows re-deadlined by Learning; state re-measured at head first — 12239 closed done/no, redo 13302 dl08:30 owner ravi, 12254/3266 stills ride 13302 not a Learning route; 3268 _landed 07:50 supersedes REV-0753 NO-FLIP (main0755), not re-ordered | 07:59 EST |
+| L-519 verify minted id, enqueue alone (r-279) | applied: 0 mints by Learning this run; ids verified at head 86a629eb before citing (3277 LAYER-B067-1, 13008 REF-U03, 3268 LAYER-B065-4); any Learning mint: re-list max, write, grep own id back, enqueue alone first | 07:59 EST |
+| L-520 mint runway / O_EXCL local only | applied: 0 mints; mechanised template s45 + CORE_RULES r22: runway buffer 40, owner offsets ravi 0 / noema 13, re-read id after mint and before jobcommit | 07:59 EST |
+| L-521 max+10 collision + citegate enqueue | applied: Learning was the colliding lane (13282 LEARN-UNBLOCK-0743 overwrote TLDR-0740 row, r-521 evidence) — counted: 0 mints this run, no legacy flips bundled; s45/r22 gate: flipped legacy rows with old cites get separate cite-cleanup row, never block own commit | 07:59 EST |
+| r-277 density ruling copied into Learning lane | applied: density <=75% (NARRATION.md rule 4) is a >=30s-window verdict; single-beat density informational, never a blocker (B005 84.4% unblocked row 6176, land s120); counted: 0 single-beat density blockers raised by Learning this run; L-516: 6021 withdrawn target retired redo none, read review-failed/blocked bodies before re-dispatch | 07:59 EST |
