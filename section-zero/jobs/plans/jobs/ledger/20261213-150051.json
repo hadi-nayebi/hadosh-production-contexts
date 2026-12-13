@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "REF-U03-1443",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/REF-U03-1443.md",
+   "jobs/ctx/19066.md",
+   "jobs/ctx/19840.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B036.md": [
+    96417,
+    97148
+   ],
+   "REF-U03-1443.md": [
+    0,
+    1687
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF-U03 recount 17/136->17/102 cells ok78/mismatch7/missing17 rows ok0/missing11/mismatch6 unchecked0/102 drift0, SKEL-U03-CAPTION-KEYS row19840 minted, B036 curiosity",
+  "enqueued_at": 1797191719.101633
+ },
+ {
+  "job_id": "FIX-B072-VOID-DUP-1424",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-B072-VOID-DUP-1424.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-B072-VOID-DUP-1424.md": [
+    0,
+    3993
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: duplicate computer-void removed landed bc74e5d validator SUMMARY 390px still",
+  "enqueued_at": 1797191830.7947185
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-145741.json"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 961fcc6 ledger (2 jobs)",
+  "enqueued_at": 1797191861.3010082
+ },
+ {
+  "job_id": "CTXREV-1443-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1443-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/18899.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    31418,
+    32404
+   ],
+   "CTXREV-1443-1213.md": [
+    0,
+    513
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTXREV-1443 REF-U03 17/102 gate0 gaps9 reviews3 L-602",
+  "enqueued_at": 1797191958.2250543
+ },
+ {
+  "job_id": "SWEEP-1500",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-10/v2work/render/p14.proj.json"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

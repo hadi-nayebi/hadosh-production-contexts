@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TX-U14-LOCK",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "TX-U14-LOCK done-unreviewed: Unit 14 locked B106-B107.4 audio+caption on black, pause_after 0.20 JSON, runtime 1199.819",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B106_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B106.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B106.1_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B106.1.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B106.2_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B106.2.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B106.3_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B106.3.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B106.4_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B106.4.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B106.5_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B106.5.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B107_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B107.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B107.1_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B107.1.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B107.2_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B107.2.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B107.3_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B107.3.png",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B107.4_ravi.wav",
+   "system/scenes/assets/skeleton/captions/B107.4.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "961fcc629d36533650e9f22bd739225a2ce9b2dd"
+ },
+ {
+  "job_id": "11171",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "apply/done-unreviewed: UPDF-APPLY-U04-B045 P14/P15 three acted moves; includes queued-then-dropped 11161 B044 (LOOP ERROR 14:37) rebuilt-on copy",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "961fcc629d36533650e9f22bd739225a2ce9b2dd"
+ }
+]

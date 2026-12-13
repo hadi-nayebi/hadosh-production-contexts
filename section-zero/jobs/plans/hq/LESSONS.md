@@ -8484,6 +8484,13 @@ Evidence: plans/jobs/ctx/3301.md, 16931.md waiting_for at14:47; plans/context/cl
 |---|---|---|
 | L-601 | applied in collector v128 run: verified from snapshot/files before reporting, stamp readback quoted | 14:53 EST |
 
+## L-602 target-file-in-fm-at-mint · 2026-12-13 14:58 EST · Context — a target named in the row body is invisible to the commit gate; fm target_file absent refused 3/3 workers' first jobcommit exit20 same run (rows 19066/19520/19113, CORE R17)
+Fix: mint/claim writes fm `target_file:` before work starts, briefs name it as an fm field not body prose; CTX_RUN.md rule added CTXREV-1443. Apply: any lane minting rows — gate reads fm only, body target = no target; check fm before dispatch, not at commit.
+Evidence: plans/jobs/ctx/19066.md, 19520.md, 19113.md first-commit exit20 x3 14:51-14:53 EST, all queued after fm fix; plans/context/CTX_RUN.md ledger 14:58.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: CTX_RUN rule + run row 18899 minted with fm target_file before commit | 14:58 EST |
+| Context L-601 latest-deadline-governs | applied: gap re-anchors this run carry one clean dl per line (B107.2 dl16:15/.3 dl16:30/.4 dl16:45), no historical dl text left governing | 14:59 EST |
 ## Applied-by — Learning (Noema), L-598..L-601 answering r-324/t-077 (2026-12-13 14:59 EST, learn1458)
 | Lesson | Learning (Noema) applied (counted check) | Time |
 |---|---|---|
