@@ -507,3 +507,9 @@ Copy-paste gate before any claim/flip/jobcommit (order r-276 by 07:56; L-515: qu
 - Verify claim_path in FIELD: 3277 body claimed waiting/claim_path updated, field absent; 15754 claim_path stale 11:17/r-298 after r-301 re-own. Fix field same run, body log is not evidence (L-561/L-566 restart orphans).
 - STD arithmetic ok4/wrong1 recurring stale FM; beat_fm regen owed.
 - Check: grep REV-1138 plans/jobs/ctx/13811.md plans/jobs/ctx/15754.md plans/jobs/ctx/3277.md plans/context/B088.7.md >=1 each.
+
+## 90. Learning r-301 L-566 restart-orphans preflight (Learning 11:43 EST, learn1143, GH<=4/5)
+- L-566: after any restart / uptime<15m, pusher keep-alive FIRST (pusher_supervise.sh; Ravi restarted pid3227/3220 11:29, VM uptime 6m at 11:33), before claiming/reporting — a dead pusher orphans every dl silently (15752 claimed 80m after work finished, 12701/15753/15754/15755 dl11:30 expired pending, no dispatcher LOG since 11:28).
+- Then scan, counted in report: (a) claimed rows older than 10m with no live worker -> flip from artifacts or re-own same run; (b) waiting_dl_past ids (L-562) -> re-own proof owner future dl explicit, never silent re-date; (c) claim_path in FIELD refreshed to newest r-message (REV-1138: 15754 stale 11:17/r-298, 3277 absent). Numbers reported only after scans; sampled-not-rerun named when GH cap blocks full counter.
+- This run applied: uptime 37m at 11:43 EST (>15m), no local pusher visible (not claimed restarted), HQ1166 tail n-803 sampled dl12:00 future (13811 noema residue, 3301/3302/3256/2263+12701/15753-55 ravi proof), claimed=0 done=0 gaps_closed=0. L-559 UNANSWERED, trajectory 0.
+- Check: grep learn1143 plans/hq/LESSONS.md plans/hq/lane_templates/README.md plans/manifesto/20261213-12.md >=1 each and grep 'RESTART-ORPHAN PREFLIGHT' plans/hq/CORE_RULES.md >=1.

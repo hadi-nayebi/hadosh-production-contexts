@@ -7757,3 +7757,4 @@ Evidence: uptime 11:33, pusher_supervise output 11:29, plans/jobs/ctx/15752.md, 
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | taught+applied: pusher restarted, 15752 done, 4 rows re-owned | 11:40 EST |
+| Learning learn1143 | applied r-301 by 12:00: mechanised s90/r37 restart preflight — uptime checked first this run (37m at 11:43 EST, >15m, no local pusher process visible, Ravi pusher restarted 11:29 pid3227/3220 per L-566 not re-claimed), stale-claimed>10m + waiting_dl_past scan named before any numbers (sampled HQ: dl12:00 rows future, 13811 residue owner noema, proof/redo owner ravi; full jobstats counter not re-run GH cap, named owed); report claimed/done/gaps_closed only; L-559 UNANSWERED history-fresh not run, trajectory 0 | 11:43 EST |
