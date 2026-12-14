@@ -32,3 +32,9 @@
 # Caption mismatch stands from 18:32 header: B081 20.5 CPS and B079 20.0 CPS over 20 cap (target 17), other 11 ok; real-take timing owed, no caption claim changed here.
 # Risks carried from v3b for Hadi review: P7/P8 incoming bundle blunt stubs ~160px from origin (extend to frame edge as P6), P7/P8 bend/depth flattest house local space, P10/P14/P15 step-head overlap at house tip.
 # gaps_closed=0 json_writes=0 plan_ready=no status prep-note token fwd0653-1214
+
+# PREP2 2026-12-14 07:05 EST Forward fwd0703-1214 P9-P15 arrow-count job spec (Main n-1321 dl07:15; converts fwd0653 uncounted 5/13 into one claimable Execute/Reviews job, NO mint FLOOD207/noema, no JSON write)
+# Claimable spec (owner: next Execute or Reviews worker, NOT Forward producer): count arrow heads on landed v3 renders P9 B071, P10/P11 B076, P12/P13 B073, P14 B075.1, P15 B072 in plans/context/units/unit-07/ (desc_v3.json + fresh_check_v3b.md + unit-07-storyboard-v3.pdf sha256 4233e804 per fwd0653 note).
+# Method per panel: (1) desc_v3 moves text for that panel quoted file:line; (2) head count on the panel image itself (13 expected, bundle/step panels: count distinct heads at the house/boat tip separately from step stubs, name overlaps P10/P14/P15 risk); (3) verdict per beat arrow-ok / arrow-missing / bundle-exempt with reason - exemption only if desc moves state the bundle as one shared direction AND no individual heads are drawn.
+# Acceptance: 5 beats each with panel, count, verdict, src; REF header arrow cell recomputed from 8/13 counted + these 5 (never carry missing13/13 method artefact); caption B081 20.5/B079 20.0 CPS unchanged unless real-take timing lands. Done = prep note appended here + different-worker flip; gaps_closed only if a beat verdict changes a REF cell.
+# gaps_closed=0 json_writes=0 plan_ready=no status prep-spec token fwd0703-1214
