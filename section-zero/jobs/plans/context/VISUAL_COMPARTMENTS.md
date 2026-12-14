@@ -367,16 +367,24 @@ belongs to the onset generator (regenerate per take), not to the visual layer.
 ## Rows (minted this run; none waits on AUDIO-BASE-100)
 | Row | Id | Lane | Tier | Target |
 |---|---|---|---|---|
-| 51101 | VC-SKEL-U01 | noema | T0 | visual/unit-01.visual.json (legacy_picture, workshop) |
-| 51154 | VC-SKEL-U02 | noema | T0 | visual/unit-02.visual.json |
-| 51207 | VC-SKEL-U03 | noema | T0 | visual/unit-03.visual.json |
-| 51260 | VC-SKEL-U04 | noema | T0 | visual/unit-04.visual.json (b036-world) |
-| 51048 | VC-SKEL-U05 | noema | T0 | visual/unit-05.visual.json (computer void first) |
-| 51313–51525 | VC-CHOREO-U01..U05 | noema | T1 | same files; depends_on the unit's skeleton row only |
-| 51565 | VC-WIRE-VALIDATOR | learning | T1 | tools/validate_compartments.py + test_compartments.py |
+| 51101 | VC-SKEL-U01 | noema | T0 | compartments/unit-01.json (compartments/3; was visual/unit-01.visual.json, now the converter input) (legacy_picture, workshop) |
+| 51154 | VC-SKEL-U02 | noema | T0 | compartments/unit-02.json (compartments/3; was visual/unit-02.visual.json, now the converter input) |
+| 51207 | VC-SKEL-U03 | noema | T0 | compartments/unit-03.json (compartments/3; was visual/unit-03.visual.json, now the converter input) |
+| 51260 | VC-SKEL-U04 | noema | T0 | compartments/unit-04.json (compartments/3; was visual/unit-04.visual.json, now the converter input) (b036-world) |
+| 51048 | VC-SKEL-U05 | noema | T0 | compartments/unit-05.json (compartments/3; was visual/unit-05.visual.json, now the converter input) (computer void first) |
+| 51313–51525 | VC-CHOREO-U01..U05 | noema | T1 | visual blocks inside the same compartments/unit-NN.json; depends_on the unit's skeleton row only |
+| 51565 | VC-WIRE-VALIDATOR | learning | T1 | tools/validate_compartments.py calls the generic core plans/core/compartments/ + test |
 | 51605 | VC-SRC-RESOLVE | learning | T1 | src resolves (file/anchor/panel), planted typos refused |
-| 51645 | VC-PLAYER-MAP | learning | T1 | generic player mapping, staging only, identity test |
+| 51645 | VC-PLAYER-MAP | learning | T1 | generic loader reads compartments/3 unit includes; resolver = core, identity <=1 ms |
 | 51685 | VC-CARRY-INVENTORY | context | T1 | visual/CARRY.md cross-unit carry contract U1–U14 |
+
+### compartments/3 rows (C3-HIER-1414, 2026-12-14)
+| Row | Id | Lane | Tier | Target |
+|---|---|---|---|---|
+| 52727 | C3-ONSET-DRIFT | learning | T0 | visual_audio_block.py writes take-local words INTO beat.audio; U5 C02/C03 -> 0 |
+| 52647, 52767, 52807, 52847, 52887, 52927, 52967, 53007, 53047, 53087, 53128, 53169, 53209, 53249 | C3-MIGRATE-U01..U14 | dispatcher | T1 | work/c3-staging/system/scenes/section-zero/unit-NN.json via stage_writer; 1 ms identity; scene_load.js |
+| 53289 | C3-ROOT | dispatcher | T1 | staging root = video level, unit includes, one music track |
+| 53329 | CHECK-LOOP | reviews | T0 | check_all.py -> one fix row per finding class -> rerun to 0 |
 Units 6–14 skeletons follow the same recipe from their PDFs (minted as each PDF reaches its 80% stamp; Unit 7 next).
 
 ## CHANGELOG

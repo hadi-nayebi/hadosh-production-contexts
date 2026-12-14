@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "ESC-AUD-MACHINE-ASR-PACE-1320",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/ESC-AUD-MACHINE-ASR-PACE-1320.md",
+   "jobs/ctx/53489.md",
+   "jobs/ctx/53529.md",
+   "jobs/ctx/53569.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    48622,
+    50420
+   ],
+   "ESC-AUD-MACHINE-ASR-PACE-1320.md": [
+    0,
+    841
+   ]
+  },
+  "steps": [
+   "?/pending: row 51805 claim stale (worker died at dispatcher timeout, no result): re-owned pending"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "machine checks done: 374 ASR mode-checks 0 word defects, pace 17/20 IN, 3 ESC pace rows minted",
+  "enqueued_at": 1797275034.220699
+ },
+ {
+  "job_id": "VC-SKEL-U03",
+  "author": "ravi",
+  "files": [
+   "context/B022.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B022.md": [
+    39261,
+    39261
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797276703.272987
+ },
+ {
+  "job_id": "C3-HIER-1414",
+  "author": "ravi",
+  "files": [
+   "context/VISUAL_COMPARTMENTS.md",
+   "context/reports/C3-HIER-1414.md",
+   "core/compartments/README.md",
+   "core/compartments/check_all.py",
+   "core/compartments/compartments_core.py",
+   "core/compartments/selftest_synthetic.py",
+   "jobs/ctx/52647.md",
+   "jobs/ctx/52727.md",
+   "jobs/ctx/52767.md",
+   "jobs/ctx/52807.md",
+   "jobs/ctx/52847.md",
+   "jobs/ctx/52887.md",
+   "jobs/ctx/52927.md",
+   "jobs/ctx/52967.md",
+   "jobs/ctx/53007.md",
+   "jobs/ctx/53047.md",
+   "jobs/ctx/53087.md",
+   "jobs/ctx/53128.md",
+   "jobs/ctx/53169.md",
+   "jobs/ctx/53209.md",
+   "jobs/ctx/53249.md",
+   "jobs/ctx/53289.md",
+   "jobs/ctx/53329.md",
+   "jobs/ctx/53449.md"
+  ],
+  "lines_added": 1418,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "VISUAL_COMPARTMENTS.md": [
+    29051,
+    30204
+   ],
+   "C3-HIER-1414.md": [
+    0,
+    2873
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "compartments/3: story-hierarchy unit files + generic timing core (25 checks/43 plants) + SZ profile v3 62/62 + converter + config + 17 migration/check rows + VC retargets + L-820 (Hadi 13:56+14:12)",
+  "enqueued_at": 1797276745.1405203
+ },
+ {
+  "job_id": "SYNC-MERGE-1433",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/LEARN-1343-1214.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1433",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/slot_options_u06.py"
+  ],
+  "lines_added": 200,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

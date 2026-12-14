@@ -643,3 +643,21 @@ Tree: work/ag46314-live (= live after 1922d0af; B005_ravi.wav sha 52830ced…, B
 Gate state: plans/jobs/ctx/AUDIO-BASE-100.md status done, effective yes, waiting_for removed, not_a_gate (Hadi 13:04/13:13). Structural part (compartment schema live, all 195 beat windows exist with length) is what visuals consume; it passes.
 Ear (Hadi): rows 45051, 34787-R, 46354, 19720 parked FINAL-RUN (no deadline, no escalation); beat list plans/context/reports/EAR-FINAL.md.
 Unpark 13:15–13:17: 86 rows pending (incl. LAYER-BG 20555 Unit 4, 20595 Unit 5; ATOM/LAYER/TX rows); 40 kept parked on their real other input only (predecessor rows, plan_ready gaps, Units 6–14 visual stamp, schema row 39651, pristine copy) with the AUDIO-BASE-100 part replaced. List: work/ab100-1304/unpark_result.json.
+
+## Row 51805 ESC-AUD-MACHINE-ASR-PACE-1320 — machine checks finished 2026-12-14 14:05–14:29 EST (dispatcher worker; dl 13:50 missed, prior worker timed out 13:57 with 0 shard outputs)
+
+Tree work/ag46314-live (= live 1922d0af). Method: work/ab100-1304/machine_check_fast.py, 4 shards,
+deduped equivalent of machine_check.py (ASR once per unique (beat, srcs), expanded to ravi+mixed modes;
+base.en beam 5, small.en confirms suspects; checkpoint jsonl per job). Full numbers: work/ab100-1304/result.json.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Beats / beats with takes | 195 beats, 187 with voice takes, 8 silent hold beats (B049.1 B082.4 B082.7 B085.1 B087 B091.5 B094.2 B095; narration field "(no narration: …)", hold_s 2.0–4.0) | PASS (missing_clip raw 8 = false positives) |
+| Missing files / duration vs declared dur_s / no timing | 0 / 0 / 0 | PASS |
+| Music bed | workshop-score exists, 13 edits | PASS |
+| ASR words == locked | 374 mode-checks (198 unique jobs); base.en mismatch 62 mode-checks, 32 suspect beats; small.en mismatch 19 mode-checks, ALL ASR orthography (digits vs number-words, possessive -s B073, ChatGPT spacing) except B086 foreign bateau/Boot/fune/ghayegh (ASR-unverifiable → ear FINAL-RUN). B009 mixed base "yada"→small "yacht" cleared | PASS, 0 confirmed word defects |
+| Pace 4.8–5.4 (audited/CANDIDATE set, settled pace_counter, speech-only) | 20 measured (B040 voice-only 10/1.973=5.068 IN), 17 IN, 3 OUT slow: B042 4.519, B043 4.631, B047 4.686 | 3 defects → ESC rows below |
+
+Defect rows minted (lane dispatcher, dl 15:00 EST, hold nothing): 53489 ESC-AUD-PACE-B042-1430,
+53529 ESC-AUD-PACE-B043-1430, 53569 ESC-AUD-PACE-B047-1430 (faster Ravi retake, never time-stretch/clone).
+Ear checks remain FINAL-RUN only; nothing is gated on this row.
