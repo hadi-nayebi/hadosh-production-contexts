@@ -1,0 +1,141 @@
+[
+ {
+  "job_id": "ATOM-B049-2-V-R",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1643 eff-no landed b049-void=0 redo55444",
+  "enqueued_at": 1797284898.1367881
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-170108.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 28d8640 ledger (1 jobs)",
+  "enqueued_at": 1797285668.4184642
+ },
+ {
+  "job_id": "C3-MIGRATE-U05",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-05.json",
+   "context/reports/C3-MIGRATE-U05.md"
+  ],
+  "lines_added": 237,
+  "lines_removed": 59,
+  "beat_bytes": {
+   "C3-MIGRATE-U05.md": [
+    0,
+    1234
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-05 one compartments/3 file staged, core exit 0, staging identity max|dt|=0",
+  "enqueued_at": 1797285819.323395
+ },
+ {
+  "job_id": "SYNC-MERGE-1705",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13272.md",
+   "jobs/ctx/28257.md",
+   "jobs/ctx/29772.md",
+   "jobs/ctx/30025.md",
+   "jobs/ctx/32604.md",
+   "jobs/ctx/32644.md",
+   "jobs/ctx/3285.md",
+   "jobs/ctx/32964.md",
+   "jobs/ctx/3392.md",
+   "jobs/ctx/3422.md",
+   "jobs/ctx/3423.md",
+   "jobs/ctx/3439.md",
+   "jobs/ctx/3440.md",
+   "jobs/ctx/3441.md",
+   "jobs/ctx/3442.md",
+   "jobs/ctx/3445.md",
+   "jobs/ctx/3446.md",
+   "jobs/ctx/3447.md",
+   "jobs/ctx/3448.md",
+   "jobs/ctx/3458.md",
+   "jobs/ctx/3459.md",
+   "jobs/ctx/3460.md",
+   "jobs/ctx/3494.md",
+   "jobs/ctx/3495.md",
+   "jobs/ctx/3496.md",
+   "jobs/ctx/3500.md",
+   "jobs/ctx/3501.md",
+   "jobs/ctx/3502.md",
+   "jobs/ctx/3506.md",
+   "jobs/ctx/3507.md",
+   "jobs/ctx/3508.md",
+   "jobs/ctx/3512.md",
+   "jobs/ctx/3513.md",
+   "jobs/ctx/3514.md",
+   "jobs/ctx/3566.md",
+   "jobs/ctx/3567.md",
+   "jobs/ctx/3568.md",
+   "jobs/ctx/3585.md",
+   "jobs/ctx/3590.md",
+   "jobs/ctx/3591.md",
+   "jobs/ctx/3592.md",
+   "jobs/ctx/37757.md",
+   "jobs/ctx/37797.md",
+   "jobs/ctx/37877.md",
+   "jobs/ctx/37917.md",
+   "jobs/ctx/37957.md",
+   "jobs/ctx/51965.md",
+   "jobs/ctx/52847.md",
+   "jobs/ctx/52967.md",
+   "jobs/ctx/55143.md",
+   "jobs/ctx/55364.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/6137.md",
+   "jobs/ctx/6473.md",
+   "jobs/ctx/6900.md",
+   "jobs/ctx/9221.md",
+   "jobs/ctx/9998.md",
+   "jobs/ctx/B072-PICTURE-NODES.md"
+  ],
+  "lines_added": 450,
+  "lines_removed": 124,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 58 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1706",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-02.json",
+   "hq/CORE_RULES.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/lane_templates/NOEMA_SELF_REVIEW.md"
+  ],
+  "lines_added": 4679,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -112,4 +112,4 @@ See the full file: `plans/jobs/ctx/5644.md`, lines 32–62.
 
 Ravi's reviewers re-check **1 in 5** of your `effective: yes` verdicts, picked at random, with the same method. The re-check is recorded in the job file as `## CROSS-CHECK … agree|disagree`.
 - **Agreement under 70%** (n ≥ 5 in the last 2 h) → your yes verdicts don't count, takeover stays on, and you get the disagreeing rows as redo rows with causes.
-- **Agreement ≥70%** → your self-reviews count toward the effectiveness bar (≥10 file-countable rows in 60 min, ≥5 reviewed ≥70% effective).
+- **Agreement ≥70%** → your self-reviews count toward the effectiveness bar (≥10 done in 60 min counting only film-delta rows + genuine different-worker review flips, hygiene/restates/duplicate flips = 0, ≥5 reviewed ≥70% effective; CORE_RULES R60).

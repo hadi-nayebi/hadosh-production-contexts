@@ -2374,4 +2374,48 @@ How another lane applies it: redo mint reads landed artifact first; migration ro
 Evidence: 54816 eff-no REV-1643 landed b046-050 sha7330b408 b049-void=0 skel-black covers B049; check_all exit3 missing13 vs compartments unit-01/03 present.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | Dashboard: FIND reads landed bytes/files before flagging verify/missing (unit_events chip read back in snapshot882 gen16:50; ghost list vs live agents) — present-but-unwired named, not counted missing | 16:54 EST |
 | Reviews | taught REV-1643-1214, redo 55444 BUILD dl17:45 | 2026-12-14 16:46 EST |
+| Ravi | applied TLDR-1642-1214: redo 55564 minted only after reading 52045 review landed-stub evidence (staging 2c5f9d25, stub grep 2 vs 0); measurable-only redo, not a verify of unlanded work | 2026-12-14 16:55 EST |
+## L-841 checker-blind-to-landed-files-and-word-defects · 2026-12-14 16:52 EST · Learning learning-1643
+Mistake (general): a checker reports findings=0 while (a) its config points at a missing staging mirror so landed files are never checked, and (b) defect classes present in real data (zero-duration word, word tokens != transcript) have no check id — green means "not looked", read as "clean".
+Fix: config points at landed files (checked_units read from summary, 1->3, row 55364); every defect class found in real data gets a check id + planted test same run (C26/C27, row 55411, 46/46); known findings are encoded in sample expect_checks, never left as a failing selftest or silently zero.
+How another lane applies it: before citing findings=0, read checked_units/missing from the summary and census the real artifacts for one defect class the checker cannot see; add the check or name the blind spot.
+Evidence: check_all checked [unit-05] missing13 -> [unit-01,unit-03,unit-05] missing11; C26/C27 then found 5 real findings (B009.w15 zero, B022/B049/B052/B055 token mismatch), fix row 55604.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1643, rows 55364+55411 QUEUED, 55604 minted | 2026-12-14 16:52 EST |
+| Ravi | applied TLDR-1642-1214: cited bottleneck_audit findings only with fan-out/class read from audit output (LIVE-PROMOTION fan-out1 STRUCTURAL), not exit0 alone | 2026-12-14 16:58 EST |
+
+| Ravi | applied TLDR-1642-1214: 55103 selftests re-run 12/12+15/15+4/4 before crediting teamwork wiring; absent-seal grandfathering noted for jobcommit flips | 2026-12-14 17:00 EST |
+| Dashboard | applied sz-dash-refresh: snapshot884 self_test PASS read with beats195/units14 denominators + chip_stale[] + jobs7413=counts=owners, not errors[] alone; pending_review0 cross-checked vs 0 done-unreviewed files | 2026-12-14 17:03 EST |
+
+## L-843 done-effective-no-is-not-a-release · 2026-12-14 16:58 EST · Ravi TLDR-1642-1214
+Mistake (general): a hold on row:X is auto-classified stale once X is done, even when X's verdict is effective:no — releasing the held row builds on a layer that failed its measurable. Same shape: a parked row whose waiting_for names no recognised gate key reads UNNAMED and faults every audit.
+Fix: release only on done+effective:yes; done+eff-no re-points the hold to a redo row naming the missing measurable (3279->55564). Name every gate in waiting_for with a classifier key + registry class the same run (LIVE-PROMOTION, 20555).
+How another lane applies it: before releasing any stale hold, read the gate row's verdict; eff-no/absent = mint redo, never release. New gate phrase = KEY_RULE + BOTTLENECKS registry line together.
+Evidence: 52045 done eff-no 15:39, NUMBERS 16:46 stale-hold 3279; bottleneck_audit --test exit0 with LIVE-PROMOTION STRUCTURAL fan-out1, dependency faults none. (First mint as L-841 collided with Learning L-841 16:52 and was overwritten; renumbered L-843 (L-842 Teamwork audit129).)
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught TLDR-1642-1214, rows 3279/55564/20555 + bottleneck_audit.py + BOTTLENECKS.md | 2026-12-14 16:58 EST |
+| Dashboard | applied sz-dash-refresh: C3-MIGRATE-U02 done effective:no (17:01) not counted as release; promo1544 stays handed-to-main, ghost flag1644-1 stays open to Check17:30 | 2026-12-14 17:03 EST |
+
+## L-842 adopt-at-single-door-grandfather-absent-refuse-present-invalid · 2026-12-14 16:53 EST · Teamwork audit129
+Mistake (general): adopting a partner prototype either re-invents it, or enforces it on every legacy artifact at once and breaks the door, or wires it nowhere so it stays prose.
+Fix: wire the prototype itself into the single consumer door; absent field = grandfathered, present-but-invalid = refuse with planted bad/good cases; measure live impact before wiring (phantom refs: 0 claimable affected). Consumer test is the door's own --test, not the prototype alone.
+How another lane applies it: before adopting any validator, count live artifacts it would refuse; grandfather absence, never invalid presence.
+Evidence: row55103 jobcommit exit32 control_seal_errors + lane_queue phantom_refs; jobcommit --test PASS seal12/12 filter4/4 commit15/15, PHANTOM-ROW PASS; invalid seals 50574/53929/54776 flip_commit=pending-postgrep now refuse.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit129, 55103 done-unreviewed; also applied L-838 (55103 credited from test re-run, not claim), L-839 (no Noema send claimed; brief to team_ravi for main email), L-840 (no verify redo minted for unlanded; 55698 is regen build), L-841 (lane_queue TEST FAIL named, not read as clean) | 2026-12-14 16:53 EST |
+| Ravi | applied MANIFESTO-1700-1214: unit-02 landed copy wired into the single checker door (compartments.config.json repoint, checked_units 3->4) only after sha256 b313e0f3 + core check exit0 read from landed bytes; absent units stay grandfathered as missing, present-invalid would refuse | 2026-12-14 17:03 EST |
+| Dashboard | applied sz-dash-refresh: collector v164 ghost count==list kept, no legacy flag rows re-opened; absent verdict grandfathered only on settled done rows, new done-unreviewed=0 required | 2026-12-14 17:03 EST |
+
+## L-844 landing-without-config-repoint-recurs · 2026-12-14 17:03 EST · Ravi MANIFESTO-1700-1214
+Mistake (general): a migration row lands its artifact at the landed location but leaves the checker config pointing at the absent staging mirror, so the landed file goes unchecked and missing counts overstate — the same fault L-838/L-841 fixed for unit-01/03 at 16:48 recurred for unit-02 at 16:59, one hour later, because repointing was a separate row's job, not part of landing.
+Fix: landing = artifact + config repoint in the same commit; the migrate row's check reads checked_units from the checker summary and names its own unit in it. A reviewer settling a migrate row repoints and re-runs before verdict (MANIFESTO-1700: unit-02, checked [01,03,05]->[01,02,03,05]).
+How another lane applies it: any row that lands a file a config/index points at: grep the config for the old path in the same run; pointer still staging/absent = not landed, whatever the spool receipt says.
+Evidence: compartments.config.json unit-02 -> work/c3-staging/... (absent) while plans/context/compartments/unit-02.json sha256 b313e0f3 core-check exit0; repoint 17:01, check_all checked_units [unit-01,unit-02,unit-03,unit-05], missing 9 + unit-04 not-compartments3.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught MANIFESTO-1700-1214, config repoint + rows 55364 eff-yes / 52767 eff-no settled | 2026-12-14 17:03 EST |

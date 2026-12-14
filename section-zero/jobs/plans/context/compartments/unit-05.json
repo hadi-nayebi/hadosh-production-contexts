@@ -1,6 +1,6 @@
 {
  "schema": "compartments/3",
- "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + beats; each beat = speech audio block with words inline + SFX + visual layers. Music at video level (root). C3-MIGRATE-U05 row 52887: merged staging unit-05 (timing/gain/assets/written) + VC skeleton/choreo; C27 word fixes noted per beat.",
  "unit": {
   "id": "unit-05",
   "visual": {
@@ -16,6 +16,106 @@
     "computer-void": {
      "path": "assets/computer/void.png",
      "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
+    },
+    "ravi-b049": {
+     "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+     "sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B049: \"Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.\" 8.444833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, not time-stretched, 35 syl pace 5.218 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 8.444833,
+     "speech_s": [
+      0.0,
+      8.44
+     ]
+    },
+    "ravi-b050": {
+     "src": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+     "sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+     "note": "Ravi TTS placeholder (SKEL-FIX-B050 2026-12-11: new take speed 112, words == final_script B050 exactly, not time-stretched; pace 5.30 syl/s manual 28 syl speech-only -35dB, 5.07 at -40dB, -21.0 LUFS). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 6.188833,
+     "speech_s": [
+      0.0,
+      6.18
+     ]
+    },
+    "ravi-b051": {
+     "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+     "sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B051: \"Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?\" 8.260708 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 31 syl pace 4.85 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 8.260708,
+     "speech_s": [
+      0.0,
+      8.26
+     ]
+    },
+    "ravi-b052": {
+     "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+     "sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B052: \"What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.\" 7.8895 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, not time-stretched, 31 syl pace 5.265 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 7.8895,
+     "speech_s": [
+      0.0,
+      7.88
+     ]
+    },
+    "ravi-b052.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+     "sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B052.1: \"Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.\" 9.965833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), not time-stretched, 31 syl pace 5.109 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 9.965833,
+     "speech_s": [
+      0.0,
+      9.96
+     ]
+    },
+    "ravi-b053": {
+     "src": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+     "sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B053: \"From the side, most of each arrow runs together.\" 2.630958 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 12 syl pace 4.819 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 2.630958,
+     "speech_s": [
+      0.0,
+      2.63
+     ]
+    },
+    "ravi-b053.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+     "sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B053.1: \"There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.\" 16.871896 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, not time-stretched, 68 syl pace 4.989 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 16.871896,
+     "speech_s": [
+      0.0,
+      16.87
+     ]
+    },
+    "ravi-b054": {
+     "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+     "sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B054: \"On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.\" 7.574917 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, not time-stretched, 28 syl pace 4.814 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 7.574917,
+     "speech_s": [
+      0.0,
+      7.57
+     ]
+    },
+    "ravi-b055": {
+     "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+     "sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B055: \"This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.\" 23.940208 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, not time-stretched, 88 syl pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 23.940208,
+     "speech_s": [
+      0.0,
+      23.94
+     ]
+    },
+    "ravi-b056": {
+     "src": "assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+     "sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B056: \"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.\" 7.984542 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, not time-stretched, 34 syl pace 5.272 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 7.984542,
+     "speech_s": [
+      0.0,
+      7.98
+     ]
     }
    },
    "carry_in": [
@@ -134,109 +234,117 @@
        },
        {
         "id": "B049.w07",
-        "w": "boatward",
+        "w": "boat",
         "t0": 2.5835,
-        "t1": 3.0371
+        "t1": 2.8103
        },
        {
         "id": "B049.w08",
+        "w": "word",
+        "t0": 2.8103,
+        "t1": 3.0371
+       },
+       {
+        "id": "B049.w09",
         "w": "two",
         "t0": 3.0371,
         "t1": 3.4315
        },
        {
-        "id": "B049.w09",
+        "id": "B049.w10",
         "w": "numbers,",
         "t0": 3.4315,
         "t1": 3.8259
        },
        {
-        "id": "B049.w10",
+        "id": "B049.w11",
         "w": "one",
         "t0": 4.1809,
         "t1": 4.3387
        },
        {
-        "id": "B049.w11",
+        "id": "B049.w12",
         "w": "for",
         "t0": 4.3387,
         "t1": 4.4964
        },
        {
-        "id": "B049.w12",
+        "id": "B049.w13",
         "w": "size",
         "t0": 4.4964,
         "t1": 4.6936
        },
        {
-        "id": "B049.w13",
+        "id": "B049.w14",
         "w": "and",
         "t0": 4.6936,
         "t1": 5.1472
        },
        {
-        "id": "B049.w14",
+        "id": "B049.w15",
         "w": "one",
         "t0": 5.1472,
         "t1": 5.3642
        },
        {
-        "id": "B049.w15",
+        "id": "B049.w16",
         "w": "for",
         "t0": 5.3642,
         "t1": 5.5614
        },
        {
-        "id": "B049.w16",
+        "id": "B049.w17",
         "w": "history.",
         "t0": 5.5614,
         "t1": 5.7783
        },
        {
-        "id": "B049.w17",
+        "id": "B049.w18",
         "w": "Together",
         "t0": 6.508,
         "t1": 6.7446
        },
        {
-        "id": "B049.w18",
+        "id": "B049.w19",
         "w": "they",
         "t0": 6.7446,
         "t1": 7.1193
        },
        {
-        "id": "B049.w19",
+        "id": "B049.w20",
         "w": "gave",
         "t0": 7.1193,
         "t1": 7.2771
        },
        {
-        "id": "B049.w20",
+        "id": "B049.w21",
         "w": "each",
         "t0": 7.2771,
         "t1": 7.6321
        },
        {
-        "id": "B049.w21",
+        "id": "B049.w22",
         "w": "word",
         "t0": 7.6321,
         "t1": 7.9279
        },
        {
-        "id": "B049.w22",
+        "id": "B049.w23",
         "w": "a",
         "t0": 7.9279,
         "t1": 8.1448
        },
        {
-        "id": "B049.w23",
+        "id": "B049.w24",
         "w": "direction.",
         "t0": 8.1448,
         "t1": 8.4448
        }
-      ]
+      ],
+      "fix": "C27: ASR token boatward split into locked transcript boat+word at span midpoint"
      },
-     "src": "plans/context/audio/onsets/B049.json + assets/audio/voice/placeholder-ravi/B049_ravi.wav"
+     "src": "plans/context/audio/onsets/B049.json + assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
@@ -284,12 +392,17 @@
        "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049"
       }
      ]
-    }
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049"
    },
    {
     "id": "B049.1",
     "audio": {
-     "silent_s": 2.5,
+     "silent_s": 2.0,
      "src": "plans/context/audio/onsets/B049.1.json (no voice)"
     },
     "visual": {
@@ -320,7 +433,7 @@
        "role": "element",
        "time": [
         0.0,
-        2.5
+        2.0
        ],
        "entry": {
         "kind": "extract"
@@ -332,7 +445,12 @@
        "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1"
       }
      ]
-    }
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "(no narration: the arrows lift out of the photo in the picture only)"
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049.1"
    },
    {
     "id": "B050",
@@ -481,7 +599,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B050.json + assets/audio/voice/placeholder-ravi/B050_ravi.wav"
+     "src": "plans/context/audio/onsets/B050.json + assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
@@ -529,7 +648,12 @@
        "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050"
       }
      ]
-    }
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B050"
    },
    {
     "id": "B051",
@@ -538,7 +662,7 @@
      "take_sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
      "take_dur_s": 8.260708,
      "lead_s": 0.25,
-     "tail_s": 0.2,
+     "tail_s": 0.4,
      "transcript": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?",
      "words": {
       "take_sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
@@ -713,7 +837,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B051.json + assets/audio/voice/placeholder-ravi/B051_ravi.wav"
+     "src": "plans/context/audio/onsets/B051.json + assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051",
@@ -761,7 +886,12 @@
        "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051"
       }
      ]
-    }
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?"
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B051"
    },
    {
     "id": "B052",
@@ -903,7 +1033,7 @@
        },
        {
         "id": "B052.w21",
-        "w": "And",
+        "w": "In",
         "t0": 6.68,
         "t1": 6.72
        },
@@ -925,9 +1055,11 @@
         "t0": 7.6,
         "t1": 7.82
        }
-      ]
+      ],
+      "fix": "C27: ASR heard And; locked transcript line is In here, token renamed, timing unchanged"
      },
-     "src": "plans/context/audio/onsets/B052.json + assets/audio/voice/placeholder-ravi/B052_ravi.wav"
+     "src": "plans/context/audio/onsets/B052.json + assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052",
@@ -975,7 +1107,12 @@
        "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052"
       }
      ]
-    }
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B052"
    },
    {
     "id": "B052.1",
@@ -1142,7 +1279,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B052.1.json + assets/audio/voice/placeholder-ravi/B052.1_ravi.wav"
+     "src": "plans/context/audio/onsets/B052.1.json + assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
@@ -1190,7 +1328,12 @@
        "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1"
       }
      ]
-    }
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B052.1"
    },
    {
     "id": "B053",
@@ -1267,7 +1410,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B053.json + assets/audio/voice/placeholder-ravi/B053_ravi.wav"
+     "src": "plans/context/audio/onsets/B053.json + assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053",
@@ -1315,7 +1459,12 @@
        "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053"
       }
      ]
-    }
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "From the side, most of each arrow runs together."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B053"
    },
    {
     "id": "B053.1",
@@ -1650,7 +1799,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B053.1.json + assets/audio/voice/placeholder-ravi/B053.1_ravi.wav"
+     "src": "plans/context/audio/onsets/B053.1.json + assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1",
@@ -1698,7 +1848,12 @@
        "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1"
       }
      ]
-    }
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B053.1"
    },
    {
     "id": "B054",
@@ -1865,7 +2020,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B054.json + assets/audio/voice/placeholder-ravi/B054_ravi.wav"
+     "src": "plans/context/audio/onsets/B054.json + assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
@@ -1913,7 +2069,12 @@
        "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054"
       }
      ]
-    }
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B054"
    },
    {
     "id": "B055",
@@ -2340,29 +2501,25 @@
         "id": "B055.w68",
         "w": "back",
         "t0": 23.2468,
-        "t1": 23.4438
-       },
-       {
-        "id": "B055.w69",
-        "w": "back",
-        "t0": 23.4438,
         "t1": 23.5029
        },
        {
-        "id": "B055.w70",
+        "id": "B055.w69",
         "w": "to",
         "t0": 23.5029,
         "t1": 23.6802
        },
        {
-        "id": "B055.w71",
+        "id": "B055.w70",
         "w": "it.",
         "t0": 23.6802,
         "t1": 23.9402
        }
-      ]
+      ],
+      "fix": "C27: duplicate ASR back removed, first back span extended to cover it"
      },
-     "src": "plans/context/audio/onsets/B055.json + assets/audio/voice/placeholder-ravi/B055_ravi.wav"
+     "src": "plans/context/audio/onsets/B055.json + assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055",
@@ -2429,7 +2586,12 @@
        "src": "unit-05 PDF v7 P131, P132 + CHOREOGRAPHY_v7 B055"
       }
      ]
-    }
+    },
+    "arc": "ARC-7",
+    "written": {
+     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B055"
    },
    {
     "id": "B056",
@@ -2438,7 +2600,7 @@
      "take_sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
      "take_dur_s": 7.984542,
      "lead_s": 0.25,
-     "tail_s": 0.2,
+     "tail_s": 0.4,
      "transcript": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.",
      "words": {
       "take_sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
@@ -2602,7 +2764,8 @@
        }
       ]
      },
-     "src": "plans/context/audio/onsets/B056.json + assets/audio/voice/placeholder-ravi/B056_ravi.wav"
+     "src": "plans/context/audio/onsets/B056.json + assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+     "gain": 0.891
     },
     "visual": {
      "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
@@ -2663,8 +2826,15 @@
        "src": "CHOREOGRAPHY_v7 persist B055-B056"
       }
      ]
-    }
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B056"
    }
-  ]
+  ],
+  "name": "Unit 5: inside the computer, shared starting point, boatness, concept space",
+  "purpose": "locked transcript unit-05, audio layer"
  }
 }
