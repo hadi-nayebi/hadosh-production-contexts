@@ -20,7 +20,9 @@ measures a staging snapshot instead (Learning 2026-12-12, row 7026: the
 census silently omitted B040 because live wt has no b040-045 fragment).
 Also prints rendered-cue CPS and longest cue: cues replicate live.js
 captions() exactly (split at >80 chars / sentence end / >0.6 s pause,
-+0.25 s hold, clamp to next cue). Treating a whole beat as one cue
++0.25 s hold, min-hold end = min(max(end, start+1, start+chars/17),
+next cue start) — row 7027). Compartment trees (no beat start/end in
+fragments) are materialised via the tree's own scene_include.load(). Treating a whole beat as one cue
 invented caption_time BREACHes on B023/B025 (7.23/7.37 s claimed,
 longest real cue 4.65/4.44 s; Learning 2026-12-12 rows 8740/8741).
 A requested beat absent from the tree exits 2, never a silent empty table.
@@ -42,8 +44,19 @@ def rel_lum(rgb):
     r, g, b = (f(c) for c in rgb)
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
-beats = {}
-for f in sorted(glob.glob(os.path.join(WT, "section-zero", "b*.json"))):
+beats, clips = {}, []
+_tree = os.path.dirname(os.path.dirname(WT))
+_root_scene = os.path.join(WT, "section-zero-b001-035.final.json")
+if os.path.exists(_root_scene) and os.path.exists(os.path.join(_tree, "system/capture/scene_include.py")):
+    sys.path.insert(0, os.path.join(_tree, "system/capture"))
+    import scene_include
+    _spec = scene_include.load(_root_scene)
+    for b in _spec.get("beats", []):
+        if "start" in b and "end" in b:
+            beats.setdefault(b["id"], b)
+    clips = [c for c in _spec.get("audio", [])
+             if str(c.get("id", "")).startswith("voice") and "time" in c]
+for f in sorted(glob.glob(os.path.join(WT, "section-zero", "b*.json"))) if not beats else []:
     d = json.load(open(f))
     for b in d.get("beats", []):
         beats.setdefault(b["id"], b)
@@ -51,8 +64,7 @@ for f in sorted(glob.glob(os.path.join(WT, "section-zero", "b*.json"))):
     for runs in (d.get("audio_runs") or {}).values():
         pass
 # clip spans per beat: audio_runs live on fragments; collect (beat-ish) by time
-clips = []
-for f in sorted(glob.glob(os.path.join(WT, "section-zero", "b*.json"))):
+for f in sorted(glob.glob(os.path.join(WT, "section-zero", "b*.json"))) if not clips else []:
     d = json.load(open(f))
     for v in (d.get("audio_runs") or {}).values():
         if isinstance(v, list):
@@ -142,10 +154,10 @@ for b in blist:
                if cues and c["time"][0] > cues[-1][0]), default=None)
     cue_durs = []
     for i, (c0, c1, cn) in enumerate(cues):
-        end = c1
+        end = max(c1, c0 + 1, c0 + cn / 17)  # min-hold, row 7027
         bound = cues[i + 1][0] if i + 1 < len(cues) else nxt
         if bound is not None:
-            end = min(max(end, c0 + 1), bound)
+            end = min(end, bound)
         cue_durs.append((end - c0, cn))
     cue_span = max((d for d, _ in cue_durs), default=0.0)
     rcps = max((cn / d for d, cn in cue_durs if d > 0), default=float("nan"))

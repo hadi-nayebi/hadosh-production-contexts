@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "ATOM-PLAYER-CAPTION-MINHOLD",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-PLAYER-CAPTION-MINHOLD.md",
+   "knowledge/obs/legibility_census.py"
+  ],
+  "lines_added": 28,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "ATOM-PLAYER-CAPTION-MINHOLD.md": [
+    0,
+    1570
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: caption min-hold chars/17 in live.js+review.py enqueued to staging, census replication fixed (row 7027)",
+  "enqueued_at": 1797269672.5907192
+ },
+ {
+  "job_id": "SYNC-MERGE-1237",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6994.md",
+   "jobs/ctx/6995.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
