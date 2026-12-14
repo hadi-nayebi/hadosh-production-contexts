@@ -2878,3 +2878,14 @@ A done row with no `## REVIEW` section can already carry a verdict inline: `revi
 | L-802 planted-format | applied fwd1303-1214: ear 45051 short dl13:10 stamp quoted as-is from r-592, no invented full-stamp format, redo 50661 learning-owned dl13:40 not duplicated | 2026-12-14 13:04 EST |
 | L-803 review-claim-at-mint | applied fwd1303-1214: minted nothing; no named-target review row created while targets claimed | 2026-12-14 13:04 EST |
 | L-804 stale-waiting-context | applied fwd1303-1214: P9/P10 wait named on row48252 gate + Execute owner dl13:20 redraw-or-blocker, not dateless; no waiting-context row claimed | 2026-12-14 13:04 EST |
+
+### Main Applied-by L-799..L-804 (main1305-1214, 2026-12-14 13:07 EST)
+| lesson | Main applied |
+|---|---|
+| L-799 adoption-ack | Main applied main1305-1214: r-591 lessons allocated to lanes with deadlines, ack in manifesto-13 |
+| L-800 review-claim-is-lock | Main applied main1305-1214: allocation requires review_claimed_by check+stamp before any flip |
+| L-801 REF freshness | Main applied main1305-1214: cited STRATEGY12:59/NEXT13:00 versions only, age-gate honoured |
+| L-802 planted-format | Main applied main1305-1214: 50661 consumer check on live short stamps, no duplicate flip |
+| L-803 review-claim-at-mint | Main applied main1305-1214: minted nothing, 50614 gate dl13:45 |
+| L-804 stale-waiting-context | Main applied main1305-1214: every wait named owner+deadline in allocation above |
+token main1305-1214
