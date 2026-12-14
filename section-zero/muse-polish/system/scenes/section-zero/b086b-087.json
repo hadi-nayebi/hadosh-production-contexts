@@ -8,7 +8,8 @@
   "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
   "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B087 B087.1 B087.2 B087.3 B087.4 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
   "LAYER-B086b-2 (row 3428, 2026-12-14): B086.2 visual.main_assets declaration only (sentence-pair stream between directions, one readable <=3-word fragment pair at a time + faint unlabelled pairs, books/laws/websites/subtitles source tags, direction anchors owed background row 3427, shared direction left brighter for B086.3), sourced unit-09 TRANSCRIPT_LOCKED.md:13 + B086.2.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local timing untouched, no absolute film second added.",
-  "LAYER-B086b-3 (row 3429, 2026-12-14): B086.2 visual.camera declaration only (hold B086.1 wide-reveal framing, no zoom/pan/cut, stream is the motion, exit unchanged into B086.3; donor panel shift = composition not camera) - AUDIO-BASE-100 pending + background row 3427 not built, so no camera node/keys placed and no picture/timing change; beat-local anchor [@B086.2, 0] only."
+  "LAYER-B086b-3 (row 3429, 2026-12-14): B086.2 visual.camera declaration only (hold B086.1 wide-reveal framing, no zoom/pan/cut, stream is the motion, exit unchanged into B086.3; donor panel shift = composition not camera) - AUDIO-BASE-100 pending + background row 3427 not built, so no camera node/keys placed and no picture/timing change; beat-local anchor [@B086.2, 0] only.",
+  "LAYER-B086b-4 (row 3430, 2026-12-14): B086.2 visual.pulses declaration only (4 word-anchored picks: directions w05 -> direction tips, translations w11 -> pair stream, millions w16 -> faint-pair quantity, languages w22 -> direction tips/labels; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; books/laws/websites/subtitles tags get appearance only, no pulse) - AUDIO-BASE-100 pending + background row 3427/main_assets row 3428 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.2, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -109,6 +110,63 @@
        "status": "owed-audio-gate",
        "why": "if a later approved move replaces the hold it is one smooth spline, 0 interior stops, ease both ends, >=1 s settle, never broken into parts",
        "src": "plans/context/B086.2.md std.motion.move (MOTION.md:11,13,14)"
+      }
+     ]
+    },
+    "pulses": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and the objects to pulse are not built yet (background row 3427 review-failed, main_assets declaration row 3428), so no pulse node placed; skeleton caption on black stays, nothing on screen to pulse",
+     "rule": "one pulse per spoken mention of an on-screen object, peak -40..0 ms vs the stressed syllable onset (target -20 ms, waveform-measured at build, never an ASR/Vosk word start), peaks >=0.5 s apart, never two at once; word-anchored at build as {beat, word_id, offset_s}",
+     "why": "four mentions name objects the locked picture holds: directions (tips), translations (pair stream), millions (stream quantity), languages (direction tips/labels); each pulse ties the claim to its object while the stream itself carries the list in between",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention); plans/context/audio/onsets/B086.2.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.2.md AUDIO pulses row + std.sync.pulse",
+     "items": [
+      {
+       "word_id": "B086.2.w05",
+       "word": "directions",
+       "target": "language direction tips/anchors (owed background row 3427)",
+       "status": "owed-background-and-audio-gate",
+       "why": "the things no one drew brighten as named, before the evidence stream starts",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13"
+      },
+      {
+       "word_id": "B086.2.w11",
+       "word": "translations",
+       "target": "sentence-pair stream / shared step (owed main_assets row 3428)",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "stream starts spending the claim: pairs between directions are the translations named",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream"
+      },
+      {
+       "word_id": "B086.2.w16",
+       "word": "millions",
+       "target": "faint unlabelled pair lines (quantity)",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "quantity swell on the faint pairs only, readable fragment pair unchanged, so millions reads as volume not a counter",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-labels + clutter decision"
+      },
+      {
+       "word_id": "B086.2.w22",
+       "word": "languages",
+       "target": "language direction tips/labels",
+       "status": "owed-background-and-audio-gate",
+       "why": "closing mention returns attention to the directions the pairs tightened, handing to B086.3 equations",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13-14"
+      }
+     ],
+     "spacing": "declared picks are >=0.5 s apart on the onset estimates (directions/translations/millions/languages); re-measure on the waveform at build, drop or retime any pick that lands <0.5 s from its neighbour",
+     "no_pulse": [
+      {
+       "words": "books / laws / websites / subtitles (B086.2.w12-w15)",
+       "why": "source tags appear one at a time (main_assets row 3428); the list runs ~0.5 s per item, so pulsing each risks <0.5 s peak spacing and clutter - appearance is the cue, no pulse"
+      },
+      {
+       "words": "model / learns / sentences",
+       "why": "no distinct on-screen object (model is not pictured; sentences is the same stream already pulsed on millions) - decorative pulses removed, one per mention of an object only"
       }
      ]
     }

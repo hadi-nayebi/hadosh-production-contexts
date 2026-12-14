@@ -10,7 +10,9 @@
   "LAYER-B083-4 (row 3400, 2026-12-14): B083 visual.pulses declaration - 'English' (B083.w07, peak beat-local 1.85) on the English shaft/label and 'boat' (B083.w13, peak 4.03) on the focal boat arrow, peak = onset-20ms, 2.18s apart; declaration only (geometry owed, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
   "LAYER-B084-2 (row 3404, 2026-12-14): B084 visual.main_assets declaration (Spanish local chart settling aligned with barco: 12 concept arrows + Spanish shaft as 13th, barco callout, English chart held dim, faceted surface, root glow, void reland owed; other ten languages wait for silent B085.1 per locked Unit 9), beat-local at [@B084,0], declaration only - no node/timing/picture change, no absolute film second.",
   "LAYER-B084-3 (row 3405, 2026-12-14): B084 visual.camera declaration - B083.1 carry settles (smoothstep, beat-fraction keys 0/0.25/0.85/1.0) into Spanish local space aligned with barco, then hold with English dim; no pull-back (silent B085.1) and pre-lock cut widening for the 12-chart fan superseded by locked Unit 9; declaration only, no node/key placed (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no absolute film second added.",
-  "LAYER-B084-4 (row 3406, 2026-12-14): B084 visual.pulses declaration - 'Barco' (B084.w01, peak beat-local 0.23) on the focal barco arrow/callout and 'Spanish' (B084.w07, peak 3.35) on the Spanish shaft/label, peak = onset-20ms, 3.12s apart; 'same idea, same direction' skipped (no distinct object, already cued on Barco); declaration only (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second."
+  "LAYER-B084-4 (row 3406, 2026-12-14): B084 visual.pulses declaration - 'Barco' (B084.w01, peak beat-local 0.23) on the focal barco arrow/callout and 'Spanish' (B084.w07, peak 3.35) on the Spanish shaft/label, peak = onset-20ms, 3.12s apart; 'same idea, same direction' skipped (no distinct object, already cued on Barco); declaration only (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
+  "LAYER-B085-2 (row 3410, 2026-12-14): B085 visual.main_assets declaration (hold, both English and Spanish local spaces glow equally, boat/barco callouts persist, no other languages/pull-back - that is silent B085.1, void reland owed), beat-local at [@B085,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B085-3 (row 3411, 2026-12-14): B085 visual.camera declaration - hold, no move: B084 settled framing kept through 'That trip is a translation.' while both local spaces glow equally; no zoom/focus-glide (pre-lock cut code beat 72 superseded by locked Unit 9, cut frame itself frozen through B085) and no pull-back (silent B085.1); beat-fraction keys 0/0.25/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no absolute film second added."
  ],
  "beats": [
   {
@@ -334,7 +336,78 @@
       "layer": "skel-cap-b085",
       "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
      }
-    ]
+    ],
+    "main_assets": {
+     "at": [
+      "@B085",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B085-2 (row 3410) main assets: locked Unit 9 picture is a hold - both local spaces glow (~2 s) as 'That trip is a translation.' lands. No new object enters: the English chart (12 concept arrows + common-to-English shaft as 13th, boat arrow focal, LAYER-B083-2) and the Spanish chart (same 12, barco arrow identical in direction and focal, common-to-Spanish shaft as 13th, LAYER-B084-2) are both held, and the emphasis flips from B084's Spanish-settled/English-dim to both glowing equally - that equal glow is the visual proof name changes, meaning stays. 'boat'/'barco' callouts and 'English'/'Spanish' labels persist through the hold (pulse windows are not label lifetimes, GAPCLOSE-B085-0850). The other ten language charts are NOT B085 assets and there is no pull-back: locked Unit 9 puts more languages + pull-back in silent B085.1, superseding the pre-lock 12-chart zoom/dim plan (B085.md emphasis/events) and cut code beat 72. Declaration only: fragment picture is still skeleton black + caption card (TX-U09-LOCK reset), arrows/surface/glow/shafts are procedural with the faceted-arrow primitive owed (LAYER-B083-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no node is placed and no absolute film second is stored; place each item beat-locally when geometry lands (camera/pulses are later LAYER rows).",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9 (hold; both local spaces glow); plans/context/B085.md:18 unit anchor, :43-44 emphasis/events (pre-lock dim/callouts, superseded in part), :225 12 arrowheads per fan + common shaft = 13; plans/context/b081-085.style.md void plate, faceted-arrow ratios, surface colour B084-085 BGR(184,172,146), root glow r12, emphasis by dimming, label rules",
+     "items": [
+      {
+       "item": "English local chart held: 12 concept arrows (boatness/boat focal, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location) + common-to-English shaft as full 13th arrow, 'English' label",
+       "status": "owed-procedural-primitive",
+       "why": "carry-over from LAYER-B083-2, no new geometry in B085; faceted 4-face arrow primitive owed (style sheet); rises from B084 dim to full glow with Spanish"
+      },
+      {
+       "item": "Spanish local chart held: same 12 concept arrows, barco arrow identical in direction to English boat and focal, common-to-Spanish shaft as full 13th arrow, 'Spanish' label",
+       "status": "owed-procedural-primitive",
+       "why": "carry-over from LAYER-B084-2, no new geometry in B085; non-boatness concepts varied +-18%, boatness kept identical - that identity, now glowing in both spaces, is the beat's point"
+      },
+      {
+       "item": "both-spaces glow emphasis (equal, ~2 s hold)",
+       "status": "owed",
+       "why": "locked picture; emphasis grammar is dimming/glow at common origin only (style sheet light/glow, root glow r12), never added light elsewhere; exact beat-local envelope with camera/pulse layers"
+      },
+      {
+       "item": "'boat' and 'barco' callouts (dot + leader) persisting through the hold",
+       "status": "owed",
+       "why": "labels persist continuously, not just pulse windows (GAPCLOSE-B085-0850, B085.md beat_watch closure); cut callout colour (233,218,163) r3.7 dot + 1px leader, film label standard replaces Hershey, never edge-dropped"
+      },
+      {
+       "item": "faceted surface envelopes (both charts) + common-origin root glows",
+       "status": "owed-procedural",
+       "why": "surface colour BGR(184,172,146) reversed before use; glow only at common origins"
+      },
+      {
+       "item": "void background plate (computer-void)",
+       "status": "owed-reland",
+       "why": "LAYER-B085-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, not beige"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B085",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B085-3 (row 3411) camera: a hold, not a move. The framing B084 settled into (Spanish local space aligned with 'barco', English chart dim beside it) is kept unchanged through 'That trip is a translation.' while both local spaces glow equally (~2 s, LAYER-B085-2 main_assets) - the stillness is the point: same idea, same direction, only the language changed, so the camera must not travel, zoom or reframe between the two spaces. No pull-back and no other languages here: locked Unit 9 puts the pull-back, more languages and family clusters in silent B085.1, and the wide reveal in B086.1. The pre-lock cut/code camera (zoom 1->2.05 over beat-fraction 0-.31, focus gliding 60% English->Spanish .19-.64, other ten languages dimming, B085.md camera/emphasis rows) served the 12-chart fan that locked Unit 9 superseded, and in the cut itself that zoom already played inside the B084 slot with B085's frame frozen throughout (B085.md EVENTS, GAPCLOSE-B085-1005: settled frame held, zoom/callouts not replayed) - so it is superseded, not copied; a frozen hold is also what the cut actually shows. Declaration only: picture is still skeleton black + caption card (TX-U09-LOCK reset), arrows/surface/glow/shaft geometry is owed-procedural (LAYER-B085-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no camera node/key is placed and no absolute film second is stored; keys are beat fractions, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:9-10 (B085 hold, both local spaces glow ~2 s; B085.1 silent pull back, more languages); plans/context/B085.md:18 unit anchor, camera row zoom 1->2.05 0-.31 + focus glide .19-.64 (pre-lock, superseded), EVENTS frozen frame through B085 + GAPCLOSE-B085-1005 settled-frame-held closure; plans/context/b081-085.style.md:8 smoothstep easing, :10 camera B083-B085 2D projection only, rule 5 B085->B086 same pair carries over; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "hold-both-spaces-glow",
+     "easing": "none (hold; any settle residue smoothstep u*u*(3-2u), never a new move)",
+     "keys": [
+      {
+       "frac": 0.0,
+       "why": "inherit B084 settled framing exactly (Spanish aligned with barco, English dim beside it); no cut, no jump, no reframe at the seam"
+      },
+      {
+       "frac": 0.25,
+       "why": "'That trip' - framing unchanged while English rises from dim to equal glow with Spanish; emphasis moves, camera does not"
+      },
+      {
+       "frac": 0.85,
+       "why": "'a translation.' - both spaces glowing equally in the same held framing; boat/barco callouts persist, labels never edge-dropped"
+      },
+      {
+       "frac": 1.0,
+       "why": "hold ends untouched; pull-back starts only in silent B085.1 (more languages, family clusters), never inside this line"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
+    }
    },
    "skeleton": {
     "job": "TX-U09-LOCK",

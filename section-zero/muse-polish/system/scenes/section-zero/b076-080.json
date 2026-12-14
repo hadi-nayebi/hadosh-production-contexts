@@ -263,6 +263,42 @@
       }
      ]
     },
+    "pulses": {
+     "rule": "LAYER-B079-4 (row 3346) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once (brighten/scale amount 0.10 attack 0.15 release 0.20). Beat-local peaks from plans/context/audio/onsets/B079.json (directions onset 1.21, concept onset 2.07): peaks 1.19 / 2.05, gap 0.86 s >=0.5. 'room' gets no pulse: the LAYER-B079-3 camera pull-back starting on 'room' (onset 3.79) IS that mention's cue, and 'more' (onset 4.25) is 0.46 s after it, inside the 0.5 s spacing, so no second cue stacks on the move. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row; wire each entry as a word-anchored signal {beat B079, word_id, offset_s} at final audio lock, re-measuring onsets on the locked take (onset file: corrected ASR estimates, verify by ear/energy). No absolute film second stored.",
+     "src": "plans/context/audio/onsets/B079.json (beat-local word onsets directions 1.21, concept 2.07, room 3.79, more 4.25) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:26 (locked B079 wording) + plans/context/B079.md:12 (unit-07 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079 visual.camera track (LAYER-B079-3 pull-back on 'room')",
+     "mentions": [
+      {
+       "mention": "directions",
+       "target": "b079-concept-space (held 13-arrow set; size/age/speed held brighter, no re-arrival)",
+       "anchor_word": "directions",
+       "word_id": "B079.w03",
+       "word_onset_s": 1.21,
+       "peak_s": 1.19,
+       "why": "'these directions' names the held set as one object; single group pulse, not one per arrow"
+      },
+      {
+       "mention": "concept space",
+       "target": "b079-concept-space",
+       "anchor_word": "concept",
+       "word_id": "B079.w06",
+       "word_onset_s": 2.07,
+       "peak_s": 2.05,
+       "why": "naming pulse on stressed CON-cept, 0.86 s after directions peak; 'space' is the same mention, no second pulse"
+      },
+      {
+       "mention": "room",
+       "target": "b079-concept-space unlabelled stems",
+       "pulse": "none",
+       "why": "camera pull-back (LAYER-B079-3) starts on 'room' onset 3.79 and is this mention's cue; a pulse would stack a second attention event on the move"
+      },
+      {
+       "mention": "many more",
+       "target": "b079-concept-space unlabelled stems",
+       "pulse": "none",
+       "why": "'more' onset 4.25 is 0.46 s after the 'room' camera cue, inside the >=0.5 s spacing; the continuing pull-back carries it"
+      }
+     ]
+    },
     "assets_declaration": {
      "job": "LAYER-B079-2 row 3344",
      "gate": "AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787): staging declaration only, no live promotion",
@@ -301,10 +337,49 @@
    "visual": {
     "layers": [
      {
+      "layer": "b079.1-concept-space",
+      "why": "main assets: regrouped 13 arrows + 117 added concept stems multiplying, each own direction (LAYER-B079a-2 row 3350; unit-08 TRANSCRIPT_LOCKED.md:34)"
+     },
+     {
+      "layer": "b079.1-arrow-size",
+      "why": "'size' direction held, one of 3 readable labels (LAYER-B079a-2 row 3350)"
+     },
+     {
+      "layer": "b079.1-label-size",
+      "why": "'size' tip label held (LAYER-B079a-2 row 3350)"
+     },
+     {
+      "layer": "b079.1-arrow-age",
+      "why": "'age' direction held (LAYER-B079a-2 row 3350)"
+     },
+     {
+      "layer": "b079.1-label-age",
+      "why": "'age' tip label held (LAYER-B079a-2 row 3350)"
+     },
+     {
+      "layer": "b079.1-arrow-speed",
+      "why": "'speed' direction held (LAYER-B079a-2 row 3350)"
+     },
+     {
+      "layer": "b079.1-label-speed",
+      "why": "'speed' tip label held (LAYER-B079a-2 row 3350)"
+     },
+     {
       "layer": "skel-cap-b079.1",
-      "why": "skeleton caption card on black (placeholder); locked Unit 8 concept-sphere beat, picture is a later LAYER job (TX-U08-LOCK row 11021)"
+      "why": "skeleton caption card (placeholder)"
      }
-    ]
+    ],
+    "assets_declaration": {
+     "job": "LAYER-B079a-2 row 3350",
+     "gate": "AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787): staging declaration only, no live promotion",
+     "anchor_words": {
+      "add": 0.77,
+      "every": 1.11,
+      "concept": 1.61,
+      "direction": 3.33
+     },
+     "src": "plans/context/audio/onsets/B079.1.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34"
+    }
    },
    "skeleton": {
     "job": "TX-U08-LOCK",
@@ -2316,6 +2391,1993 @@
      571.521482
     ],
     "why": "skeleton caption card B079 = locked Unit 7 words (TX-U07-LOCK row 10628)"
+   },
+   {
+    "id": "b079.1-concept-space",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "why": "LAYER-B079a-2 row 3350 main assets: arrows multiply from the regrouped set - the same 13-arrow concept space B079 held (geometry/colours identical, seam does not jump) plus 117 added concept stems, each its own direction from the one shared origin, thin family-coloured stems, no new labels (only size/age/speed held, <=3 readable); ball/hypersphere surface is B079.2, camera LAYER-B079a-3, pulses LAYER-B079a-4, void tail after b079-void ends is LAYER-BG-U08 row 20715. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion from this row; node-clock time is the fragment group clock, beat-local offsets in beat_local/data, no absolute film second in the compartment.",
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:8,9,12,13 + plans/context/audio/onsets/B079.1.json",
+    "data": {
+     "arrows": [
+      {
+       "name": "boat",
+       "dir": [
+        0.964099,
+        -0.168876,
+        0.204926
+       ],
+       "len": 1.652326,
+       "col": [
+        244,
+        214,
+        236
+       ]
+      },
+      {
+       "name": "house",
+       "dir": [
+        0.35135,
+        -0.59801,
+        0.720373
+       ],
+       "len": 1.45,
+       "col": [
+        246,
+        207,
+        117
+       ]
+      },
+      {
+       "name": "brick",
+       "dir": [
+        0.034886,
+        0.027959,
+        0.999
+       ],
+       "len": 1.180233,
+       "col": [
+        227,
+        146,
+        170
+       ]
+      },
+      {
+       "name": "wood",
+       "dir": [
+        -0.376924,
+        -0.375792,
+        0.846586
+       ],
+       "len": 1.281395,
+       "col": [
+        237,
+        197,
+        136
+       ]
+      },
+      {
+       "name": "stone",
+       "dir": [
+        -0.909859,
+        0.19241,
+        0.367607
+       ],
+       "len": 1.348837,
+       "col": [
+        148,
+        199,
+        204
+       ]
+      },
+      {
+       "name": "patrol",
+       "dir": [
+        0.990081,
+        -0.136178,
+        -0.034574
+       ],
+       "len": 1.348837,
+       "col": [
+        96,
+        176,
+        230
+       ]
+      },
+      {
+       "name": "sport",
+       "dir": [
+        0.865732,
+        -0.358,
+        -0.349778
+       ],
+       "len": 1.247674,
+       "col": [
+        232,
+        124,
+        170
+       ]
+      },
+      {
+       "name": "transport",
+       "dir": [
+        0.642756,
+        -0.277991,
+        -0.713853
+       ],
+       "len": 1.416279,
+       "col": [
+        104,
+        210,
+        150
+       ]
+      },
+      {
+       "name": "home",
+       "dir": [
+        0.516665,
+        -0.635448,
+        0.573814
+       ],
+       "len": 1.112791,
+       "col": [
+        244,
+        160,
+        112
+       ]
+      },
+      {
+       "name": "floor area",
+       "dir": [
+        -0.74169,
+        0.636133,
+        -0.212676
+       ],
+       "len": 1.213953,
+       "col": [
+        190,
+        204,
+        170
+       ]
+      },
+      {
+       "name": "size",
+       "dir": [
+        -0.650279,
+        -0.484057,
+        -0.585514
+       ],
+       "len": 1.348837,
+       "col": [
+        200,
+        188,
+        242
+       ]
+      },
+      {
+       "name": "age",
+       "dir": [
+        -0.313721,
+        -0.698457,
+        -0.643224
+       ],
+       "len": 1.247674,
+       "col": [
+        140,
+        214,
+        204
+       ]
+      },
+      {
+       "name": "speed",
+       "dir": [
+        -0.02792,
+        -0.6,
+        -0.799513
+       ],
+       "len": 1.534302,
+       "col": [
+        222,
+        224,
+        230
+       ]
+      }
+     ],
+     "cam": {
+      "loc": [
+       -1.006,
+       -5.708,
+       1.553
+      ],
+      "look": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lens": 34
+     },
+     "origin_screen": [
+      640.0,
+      360.0
+     ],
+     "added_concepts": [
+      {
+       "dir": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 0.77
+      },
+      {
+       "dir": [
+        -0.136334,
+        0.982759,
+        0.124894
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 0.792
+      },
+      {
+       "dir": [
+        0.02276,
+        0.965517,
+        -0.259342
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 0.814
+      },
+      {
+       "dir": [
+        0.193147,
+        0.948276,
+        0.251927
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 0.836
+      },
+      {
+       "dir": [
+        -0.359353,
+        0.931034,
+        -0.063564
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 0.858
+      },
+      {
+       "dir": [
+        0.342716,
+        0.913793,
+        -0.218008
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 0.88
+      },
+      {
+       "dir": [
+        -0.114989,
+        0.896552,
+        0.427753
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 0.902
+      },
+      {
+       "dir": [
+        -0.219507,
+        0.87931,
+        -0.422647
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 0.924
+      },
+      {
+       "dir": [
+        0.47604,
+        0.862069,
+        0.173849
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 0.947
+      },
+      {
+       "dir": [
+        -0.494561,
+        0.844828,
+        0.204147
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 0.969
+      },
+      {
+       "dir": [
+        0.237921,
+        0.827586,
+        -0.508424
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 0.991
+      },
+      {
+       "dir": [
+        0.175366,
+        0.810345,
+        0.559096
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.013
+      },
+      {
+       "dir": [
+        -0.526989,
+        0.793103,
+        -0.305401
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.035
+      },
+      {
+       "dir": [
+        0.616187,
+        0.775862,
+        -0.135467
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.057
+      },
+      {
+       "dir": [
+        -0.374716,
+        0.758621,
+        0.532994
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 1.079
+      },
+      {
+       "dir": [
+        -0.086242,
+        0.741379,
+        -0.665522
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 1.101
+      },
+      {
+       "dir": [
+        0.527344,
+        0.724138,
+        0.444446
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 1.123
+      },
+      {
+       "dir": [
+        -0.706713,
+        0.706897,
+        0.029225
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 1.145
+      },
+      {
+       "dir": [
+        0.51329,
+        0.689655,
+        -0.510792
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.167
+      },
+      {
+       "dir": [
+        -0.03419,
+        0.672414,
+        0.739385
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.189
+      },
+      {
+       "dir": [
+        -0.484043,
+        0.655172,
+        -0.580045
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.211
+      },
+      {
+       "dir": [
+        0.763216,
+        0.637931,
+        0.10269
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 1.233
+      },
+      {
+       "dir": [
+        -0.643599,
+        0.62069,
+        0.4478
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 1.256
+      },
+      {
+       "dir": [
+        0.175015,
+        0.603448,
+        -0.777959
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 1.278
+      },
+      {
+       "dir": [
+        0.402797,
+        0.586207,
+        0.702934
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 1.3
+      },
+      {
+       "dir": [
+        -0.783458,
+        0.568966,
+        -0.249944
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.322
+      },
+      {
+       "dir": [
+        0.757122,
+        0.551724,
+        -0.34981
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.344
+      },
+      {
+       "dir": [
+        -0.326291,
+        0.534483,
+        0.779655
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.366
+      },
+      {
+       "dir": [
+        -0.289661,
+        0.517241,
+        -0.805331
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 1.388
+      },
+      {
+       "dir": [
+        0.766597,
+        0.5,
+        0.402902
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 1.41
+      },
+      {
+       "dir": [
+        -0.846827,
+        0.482759,
+        0.223221
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 1.432
+      },
+      {
+       "dir": [
+        0.478662,
+        0.465517,
+        -0.74443
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 1.454
+      },
+      {
+       "dir": [
+        0.151405,
+        0.448276,
+        0.88098
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.476
+      },
+      {
+       "dir": [
+        -0.713407,
+        0.431034,
+        -0.552503
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.498
+      },
+      {
+       "dir": [
+        0.907263,
+        0.413793,
+        -0.075165
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.52
+      },
+      {
+       "dir": [
+        -0.623403,
+        0.396552,
+        0.673881
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 1.542
+      },
+      {
+       "dir": [
+        0.004514,
+        0.37931,
+        -0.925258
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 1.564
+      },
+      {
+       "dir": [
+        0.626299,
+        0.362069,
+        0.690403
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 1.587
+      },
+      {
+       "dir": [
+        -0.93466,
+        0.344828,
+        -0.086624
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 1.609
+      },
+      {
+       "dir": [
+        0.752606,
+        0.327586,
+        -0.571201
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.631
+      },
+      {
+       "dir": [
+        -0.170146,
+        0.310345,
+        0.935273
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.653
+      },
+      {
+       "dir": [
+        -0.509214,
+        0.293103,
+        -0.809192
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.675
+      },
+      {
+       "dir": [
+        0.927014,
+        0.275862,
+        0.254056
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 1.697
+      },
+      {
+       "dir": [
+        -0.859418,
+        0.258621,
+        0.441039
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 1.719
+      },
+      {
+       "dir": [
+        0.337338,
+        0.241379,
+        -0.909912
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 1.741
+      },
+      {
+       "dir": [
+        0.36745,
+        0.224138,
+        0.902631
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 1.763
+      },
+      {
+       "dir": [
+        -0.884103,
+        0.206897,
+        -0.418993
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.785
+      },
+      {
+       "dir": [
+        0.938269,
+        0.189655,
+        -0.289278
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.807
+      },
+      {
+       "dir": [
+        -0.49805,
+        0.172414,
+        0.849835
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.829
+      },
+      {
+       "dir": [
+        -0.207409,
+        0.155172,
+        -0.965869
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 1.851
+      },
+      {
+       "dir": [
+        0.807455,
+        0.137931,
+        0.573578
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 1.873
+      },
+      {
+       "dir": [
+        -0.98507,
+        0.12069,
+        0.122767
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 1.896
+      },
+      {
+       "dir": [
+        0.644692,
+        0.103448,
+        -0.757411
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 1.918
+      },
+      {
+       "dir": [
+        0.036308,
+        0.086207,
+        0.995615
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 1.94
+      },
+      {
+       "dir": [
+        -0.700242,
+        0.068966,
+        -0.710566
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 1.962
+      },
+      {
+       "dir": [
+        0.997359,
+        0.051724,
+        0.050996
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 1.984
+      },
+      {
+       "dir": [
+        -0.770442,
+        0.034483,
+        0.636577
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.006
+      },
+      {
+       "dir": [
+        0.13816,
+        0.017241,
+        -0.99026
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.028
+      },
+      {
+       "dir": [
+        0.567121,
+        0.0,
+        0.823635
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.05
+      },
+      {
+       "dir": [
+        -0.97439,
+        -0.017241,
+        -0.224205
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.072
+      },
+      {
+       "dir": [
+        0.869545,
+        -0.034483,
+        -0.492649
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 2.094
+      },
+      {
+       "dir": [
+        -0.308166,
+        -0.051724,
+        0.949925
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 2.116
+      },
+      {
+       "dir": [
+        -0.414001,
+        -0.068966,
+        -0.90766
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 2.138
+      },
+      {
+       "dir": [
+        0.917152,
+        -0.086207,
+        0.389103
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.16
+      },
+      {
+       "dir": [
+        -0.937566,
+        -0.103448,
+        0.332067
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.182
+      },
+      {
+       "dir": [
+        0.466111,
+        -0.12069,
+        -0.876456
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.204
+      },
+      {
+       "dir": [
+        0.247779,
+        -0.137931,
+        0.958948
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.227
+      },
+      {
+       "dir": [
+        -0.828322,
+        -0.155172,
+        -0.538334
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 2.249
+      },
+      {
+       "dir": [
+        0.971595,
+        -0.172414,
+        -0.162102
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 2.271
+      },
+      {
+       "dir": [
+        -0.60497,
+        -0.189655,
+        0.773332
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 2.293
+      },
+      {
+       "dir": [
+        -0.076021,
+        -0.206897,
+        -0.975405
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.315
+      },
+      {
+       "dir": [
+        0.712151,
+        -0.224138,
+        0.665284
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.337
+      },
+      {
+       "dir": [
+        -0.970385,
+        -0.241379,
+        -0.009468
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.359
+      },
+      {
+       "dir": [
+        0.718615,
+        -0.258621,
+        -0.645529
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.381
+      },
+      {
+       "dir": [
+        -0.093371,
+        -0.275862,
+        0.956651
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 2.403
+      },
+      {
+       "dir": [
+        -0.574286,
+        -0.293103,
+        -0.764386
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 2.425
+      },
+      {
+       "dir": [
+        0.934432,
+        -0.310345,
+        0.174707
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 2.447
+      },
+      {
+       "dir": [
+        -0.802108,
+        -0.327586,
+        0.49931
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.469
+      },
+      {
+       "dir": [
+        0.252514,
+        -0.344828,
+        -0.904063
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.491
+      },
+      {
+       "dir": [
+        0.421544,
+        -0.362069,
+        0.831389
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.513
+      },
+      {
+       "dir": [
+        -0.865987,
+        -0.37931,
+        -0.325868
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.536
+      },
+      {
+       "dir": [
+        0.851938,
+        -0.396552,
+        -0.341978
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 2.558
+      },
+      {
+       "dir": [
+        -0.393883,
+        -0.413793,
+        0.82075
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 2.58
+      },
+      {
+       "dir": [
+        -0.261642,
+        -0.431034,
+        -0.86357
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 2.602
+      },
+      {
+       "dir": [
+        0.768999,
+        -0.448276,
+        0.45573
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.624
+      },
+      {
+       "dir": [
+        -0.866209,
+        -0.465517,
+        0.181593
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.646
+      },
+      {
+       "dir": [
+        0.510637,
+        -0.482759,
+        -0.711473
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.668
+      },
+      {
+       "dir": [
+        0.102909,
+        -0.5,
+        0.859889
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.69
+      },
+      {
+       "dir": [
+        -0.649005,
+        -0.517241,
+        -0.557902
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 2.712
+      },
+      {
+       "dir": [
+        0.844758,
+        -0.534483,
+        -0.02668
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 2.734
+      },
+      {
+       "dir": [
+        -0.596894,
+        -0.551724,
+        0.58251
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 2.756
+      },
+      {
+       "dir": [
+        0.045999,
+        -0.568966,
+        -0.821074
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.778
+      },
+      {
+       "dir": [
+        0.512984,
+        -0.586207,
+        0.627063
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.8
+      },
+      {
+       "dir": [
+        -0.789206,
+        -0.603448,
+        -0.114036
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.822
+      },
+      {
+       "dir": [
+        0.647937,
+        -0.62069,
+        -0.441499
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.844
+      },
+      {
+       "dir": [
+        -0.176343,
+        -0.637931,
+        0.749631
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 2.867
+      },
+      {
+       "dir": [
+        -0.369197,
+        -0.655172,
+        -0.659123
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 2.889
+      },
+      {
+       "dir": [
+        0.702931,
+        -0.672414,
+        0.231834
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 2.911
+      },
+      {
+       "dir": [
+        -0.660298,
+        -0.689655,
+        0.297292
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 2.933
+      },
+      {
+       "dir": [
+        0.27942,
+        -0.706897,
+        -0.649786
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 2.955
+      },
+      {
+       "dir": [
+        0.227073,
+        -0.724138,
+        0.651201
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 2.977
+      },
+      {
+       "dir": [
+        -0.590964,
+        -0.741379,
+        -0.317991
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 2.999
+      },
+      {
+       "dir": [
+        0.631603,
+        -0.758621,
+        -0.159915
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 3.021
+      },
+      {
+       "dir": [
+        -0.346377,
+        -0.775862,
+        0.527315
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 3.043
+      },
+      {
+       "dir": [
+        -0.097303,
+        -0.793103,
+        -0.601264
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 3.065
+      },
+      {
+       "dir": [
+        0.459746,
+        -0.810345,
+        0.363284
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 3.087
+      },
+      {
+       "dir": [
+        -0.559848,
+        -0.827586,
+        0.040887
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 3.109
+      },
+      {
+       "dir": [
+        0.367148,
+        -0.844828,
+        -0.38919
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 3.131
+      },
+      {
+       "dir": [
+        -0.007417,
+        -0.862069,
+        0.506737
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 3.153
+      },
+      {
+       "dir": [
+        -0.316528,
+        -0.87931,
+        -0.355842
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 3.176
+      },
+      {
+       "dir": [
+        0.440629,
+        -0.896552,
+        0.045177
+       ],
+       "col": "#E392AA",
+       "appear_offset_s": 3.198
+      },
+      {
+       "dir": [
+        -0.325927,
+        -0.913793,
+        0.242392
+       ],
+       "col": "#94C7CC",
+       "appear_offset_s": 3.22
+      },
+      {
+       "dir": [
+        0.068817,
+        -0.931034,
+        -0.358384
+       ],
+       "col": "#EDCC97",
+       "appear_offset_s": 3.242
+      },
+      {
+       "dir": [
+        0.166445,
+        -0.948276,
+        0.270313
+       ],
+       "col": "#9BD0ED",
+       "appear_offset_s": 3.264
+      },
+      {
+       "dir": [
+        -0.250397,
+        -0.965517,
+        -0.071257
+       ],
+       "col": "#83D89E",
+       "appear_offset_s": 3.286
+      },
+      {
+       "dir": [
+        0.165313,
+        -0.982759,
+        -0.082808
+       ],
+       "col": "#D59FDC",
+       "appear_offset_s": 3.308
+      },
+      {
+       "dir": [
+        -0.0,
+        -1.0,
+        0.0
+       ],
+       "col": "#EDC588",
+       "appear_offset_s": 3.33
+      }
+     ],
+     "growth": {
+      "anchor_words": {
+       "add": 0.77,
+       "every": 1.11,
+       "concept": 1.61,
+       "direction": 3.33
+      },
+      "note": "beat-local onsets plans/context/audio/onsets/B079.1.json; stems appear staggered add->direction, inherited 13 held from beat start, labels fade to the 3 held (size/age/speed)"
+     }
+    },
+    "children": [
+     {
+      "id": "b079.1-origin-halo",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 626.0 360.0 A 14 14 0 1 0 654.0 360.0 A 14 14 0 1 0 626.0 360.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 12.0,
+         "opacity": 0.35,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): soft halo at the one shared origin (spec_p16 halo_r 0.08; desc_v5 panel 16 'soft origin halo'); screen centre (640,360) is the projected origin",
+      "src": "plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/units/unit-07/desc_v5.json panel 16"
+     },
+     {
+      "id": "b079.1-arrow-boat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 940.2 299.2 M 941.9 308.0 L 970.6 293.1 L 938.4 290.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F4D6EC",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F4D6EC"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'boat' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.9641, -0.1689, 0.2049], len 1.6523, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (970.6,293.1); colour #F4D6EC from spec col [244, 214, 236]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-house",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 778.7 187.5 M 785.8 193.2 L 798.0 163.6 L 771.7 181.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'house' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.3513, -0.598, 0.7204], len 1.4500, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (798.0,163.6); colour #F6CF75 from spec col [246, 207, 117]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-brick",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 646.4 149.7 M 655.4 150.0 L 647.3 117.7 L 637.4 149.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'brick' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.0349, 0.028, 0.999], len 1.1802, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (647.3,117.7); colour #E392AA from spec col [227, 146, 170]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-wood",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 560.7 177.3 M 568.9 173.7 L 548.5 149.2 L 552.4 180.8 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'wood' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.3769, -0.3758, 0.8466], len 1.2814, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (548.5,149.2); colour #EDC588 from spec col [237, 197, 136]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-stone",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 412.6 271.1 M 415.9 262.7 L 383.7 259.8 L 409.3 279.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'stone' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.9099, 0.1924, 0.3676], len 1.3488, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (383.7,259.8); colour #94C7CC from spec col [148, 199, 204]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-patrol",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 879.0 365.7 M 878.8 374.7 L 908.6 366.4 L 879.3 356.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#60B0E6",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#60B0E6"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'patrol' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.9901, -0.1362, -0.0346], len 1.3488, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (908.6,366.4); colour #60B0E6 from spec col [96, 176, 230]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-sport",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 846.2 448.0 M 842.7 456.3 L 875.1 460.3 L 849.8 439.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E87CAA",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E87CAA"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'sport' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.8657, -0.358, -0.3498], len 1.2477, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (875.1,460.3); colour #E87CAA from spec col [232, 124, 170]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-transport",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 812.8 545.5 M 806.2 551.7 L 833.1 567.4 L 819.4 539.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#68D296",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#68D296"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'transport' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.6428, -0.278, -0.7139], len 1.4163, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (833.1,567.4); colour #68D296 from spec col [104, 210, 150]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-home",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 774.5 269.8 M 779.5 277.2 L 798.4 253.7 L 769.5 262.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F4A070",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F4A070"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'home' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.5167, -0.6354, 0.5738], len 1.1128, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (798.4,253.7); colour #F4A070 from spec col [244, 160, 112]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-arrow-floor-area",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 475.4 375.0 M 474.6 366.0 L 454.5 376.9 L 476.2 384.0 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#BECCAA",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#BECCAA"
+       }
+      },
+      "why": "LAYER-B079a-2 row 3350 (inherited geometry from LAYER-B079-2 row 3344) (held from B078 row 3338): 'floor area' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.7417, 0.6361, -0.2127], len 1.2140, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (454.5,376.9); colour #BECCAA from spec col [190, 204, 170]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b079.1-added-stems-0",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 640.0 89.2 M 640.0 360.0 L 536.4 84.9 M 640.0 360.0 L 456.9 114.3 M 640.0 360.0 L 963.6 180.7 M 640.0 360.0 L 486.6 178.4 M 640.0 360.0 L 322.1 226.0 M 640.0 360.0 L 1054.1 278.3 M 640.0 360.0 L 525.1 303.0 M 640.0 360.0 L 251.5 348.5 M 640.0 360.0 L 1068.4 386.7 M 640.0 360.0 L 597.8 436.1 M 640.0 360.0 L 252.1 465.0 M 640.0 360.0 L 1006.9 501.7 M 640.0 360.0 L 664.5 560.6 M 640.0 360.0 L 340.7 567.2 M 640.0 360.0 L 852.9 608.8 M 640.0 360.0 L 671.8 645.4",
+       "strokes": [
+        {
+         "color": "#EDCC97",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     },
+     {
+      "id": "b079.1-added-stems-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 581.7 81.7 M 640.0 360.0 L 846.9 111.6 M 640.0 360.0 L 596.1 110.1 M 640.0 360.0 L 333.7 164.2 M 640.0 360.0 L 999.6 204.5 M 640.0 360.0 L 642.5 222.3 M 640.0 360.0 L 231.9 278.6 M 640.0 360.0 L 1039.5 314.8 M 640.0 360.0 L 717.0 353.6 M 640.0 360.0 L 210.1 391.4 M 640.0 360.0 L 1002.2 435.6 M 640.0 360.0 L 777.5 484.5 M 640.0 360.0 L 262.5 494.5 M 640.0 360.0 L 898.0 555.4 M 640.0 360.0 L 781.5 597.2 M 640.0 360.0 L 407.9 587.4 M 640.0 360.0 L 714.8 642.3",
+       "strokes": [
+        {
+         "color": "#9BD0ED",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     },
+     {
+      "id": "b079.1-added-stems-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 650.2 73.6 M 640.0 360.0 L 422.8 114.1 M 640.0 360.0 L 890.7 131.8 M 640.0 360.0 L 732.0 149.8 M 640.0 360.0 L 265.6 218.5 M 640.0 360.0 L 960.9 237.0 M 640.0 360.0 L 824.0 272.7 M 640.0 360.0 L 219.4 325.8 M 640.0 360.0 L 942.0 360.0 M 640.0 360.0 L 891.9 403.2 M 640.0 360.0 L 242.2 425.6 M 640.0 360.0 L 864.9 488.1 M 640.0 360.0 L 903.3 525.0 M 640.0 360.0 L 304.1 530.2 M 640.0 360.0 L 755.0 603.1 M 640.0 360.0 L 811.5 621.5 M 640.0 360.0 L 535.0 628.3",
+       "strokes": [
+        {
+         "color": "#83D89E",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     },
+     {
+      "id": "b079.1-added-stems-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 726.2 79.4 M 640.0 360.0 L 755.4 94.0 M 640.0 360.0 L 348.2 166.5 M 640.0 360.0 L 847.2 160.2 M 640.0 360.0 L 889.2 199.4 M 640.0 360.0 L 246.0 263.7 M 640.0 360.0 L 840.0 279.1 M 640.0 360.0 L 976.8 324.2 M 640.0 360.0 L 209.1 365.1 M 640.0 360.0 L 777.0 410.5 M 640.0 360.0 L 1003.4 446.7 M 640.0 360.0 L 243.8 475.0 M 640.0 360.0 L 695.4 538.3 M 640.0 360.0 L 947.7 555.4 M 640.0 360.0 L 370.3 584.2 M 640.0 360.0 L 636.4 637.0 M 640.0 360.0 L 709.6 634.2",
+       "strokes": [
+        {
+         "color": "#D59FDC",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     },
+     {
+      "id": "b079.1-added-stems-4",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 489.8 102.0 M 640.0 360.0 L 726.4 95.4 M 640.0 360.0 L 889.1 138.1 M 640.0 360.0 L 290.5 191.8 M 640.0 360.0 L 721.9 199.2 M 640.0 360.0 L 1012.1 252.6 M 640.0 360.0 L 223.1 295.3 M 640.0 360.0 L 660.3 328.1 M 640.0 360.0 L 1059.7 371.0 M 640.0 360.0 L 234.5 410.3 M 640.0 360.0 L 588.4 461.0 M 640.0 360.0 L 1031.9 480.9 M 640.0 360.0 L 320.4 528.8 M 640.0 360.0 L 548.1 580.4 M 640.0 360.0 L 913.2 577.5 M 640.0 360.0 L 493.7 629.3 M 640.0 360.0 L 640.0 630.8",
+       "strokes": [
+        {
+         "color": "#EDC588",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     },
+     {
+      "id": "b079.1-added-stems-5",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 791.2 92.7 M 640.0 360.0 L 400.5 121.1 M 640.0 360.0 L 622.2 128.4 M 640.0 360.0 L 989.1 191.4 M 640.0 360.0 L 289.3 219.5 M 640.0 360.0 L 546.5 247.0 M 640.0 360.0 L 1064.1 303.2 M 640.0 360.0 L 279.1 336.4 M 640.0 360.0 L 470.1 378.9 M 640.0 360.0 L 1060.6 409.5 M 640.0 360.0 L 339.3 461.7 M 640.0 360.0 L 430.4 505.9 M 640.0 360.0 L 988.5 506.1 M 640.0 360.0 L 452.6 580.5 M 640.0 360.0 L 471.0 610.9 M 640.0 360.0 L 823.0 606.8",
+       "strokes": [
+        {
+         "color": "#E392AA",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     },
+     {
+      "id": "b079.1-added-stems-6",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 585.6 79.0 M 640.0 360.0 L 904.3 139.5 M 640.0 360.0 L 400.0 144.7 M 640.0 360.0 L 468.4 173.7 M 640.0 360.0 L 1020.9 244.9 M 640.0 360.0 L 370.0 257.0 M 640.0 360.0 L 372.8 298.7 M 640.0 360.0 L 1055.1 345.7 M 640.0 360.0 L 414.3 384.9 M 640.0 360.0 L 322.5 426.0 M 640.0 360.0 L 1046.3 449.4 M 640.0 360.0 L 499.1 513.8 M 640.0 360.0 L 343.8 541.4 M 640.0 360.0 L 951.7 557.6 M 640.0 360.0 L 591.4 622.3 M 640.0 360.0 L 495.0 629.5",
+       "strokes": [
+        {
+         "color": "#94C7CC",
+         "width": 2.0,
+         "opacity": 0.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "LAYER-B079a-2 row 3350 main assets: added concept stems (every concept, each with a direction of its own) multiplying from the regrouped 13, thin coloured stems on the shared origin, no labels on added stems; end state shown, growth staggered beat-local 0.77 (add) to 3.33 (direction) in data.added_concepts, wired at AUDIO-BASE-100 lift",
+      "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 + plans/context/B079.1.md:17,479 + plans/context/b076-080.style.md:9,13"
+     }
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    }
+   },
+   {
+    "id": "b079.1-arrow-size",
+    "type": "path",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "path": {
+     "d": "M 640.0 360.0 L 493.4 549.3 M 484.7 542.5 L 473.1 575.4 L 502.1 556.0 Z",
+     "strokes": [
+      {
+       "color": "#000000",
+       "width": 10.0,
+       "opacity": 0.35,
+       "blur": 1.5,
+       "cap": "butt"
+      },
+      {
+       "color": "#C8BCF2",
+       "width": 7.0,
+       "cap": "butt"
+      }
+     ],
+     "fill": {
+      "color": "#C8BCF2"
+     }
+    },
+    "why": "LAYER-B079a-2 row 3350 (held from LAYER-B079-2 row 3344): 'size' property direction held brighter through B079 exactly as B078 placed it (no re-arrival, no recolour - colour changes only on its naming word, already spoken in B078); part of the 13-arrow concept space named in this beat.",
+    "src": "plans/context/b076-080.style.md:9,18 + plans/context/B079.md:85 + b078-arrow-size (row 3338)",
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    }
+   },
+   {
+    "id": "b079.1-label-size",
+    "type": "image",
+    "asset": "label-void-size",
+    "box": [
+     340,
+     600,
+     120,
+     95
+    ],
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    },
+    "why": "LAYER-B079a-2 row 3350 (held from LAYER-B079-2 row 3344): 'size' tip label held through B079 at the B078 position, void style; one of only three labels readable while the space is named (labels vary, arrows never).",
+    "src": "plans/context/b076-080.style.md:11 + plans/context/B079.md:85 + b078-label-size (row 3338)"
+   },
+   {
+    "id": "b079.1-arrow-age",
+    "type": "path",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "path": {
+     "d": "M 640.0 360.0 L 593.8 560.0 M 583.1 557.6 L 586.7 590.9 L 604.6 562.5 Z",
+     "strokes": [
+      {
+       "color": "#000000",
+       "width": 10.0,
+       "opacity": 0.35,
+       "blur": 1.5,
+       "cap": "butt"
+      },
+      {
+       "color": "#8CD6CC",
+       "width": 7.0,
+       "cap": "butt"
+      }
+     ],
+     "fill": {
+      "color": "#8CD6CC"
+     }
+    },
+    "why": "LAYER-B079a-2 row 3350 (held from LAYER-B079-2 row 3344): 'age' property direction held brighter through B079 exactly as B078 placed it (no re-arrival, no recolour - colour changes only on its naming word, already spoken in B078); part of the 13-arrow concept space named in this beat.",
+    "src": "plans/context/b076-080.style.md:9,18 + plans/context/B079.md:85 + b078-arrow-age (row 3338)",
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    }
+   },
+   {
+    "id": "b079.1-label-age",
+    "type": "image",
+    "asset": "label-void-age",
+    "box": [
+     475,
+     625,
+     117,
+     95
+    ],
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    },
+    "why": "LAYER-B079a-2 row 3350 (held from LAYER-B079-2 row 3344): 'age' tip label held through B079 at the B078 position, void style; one of only three labels readable while the space is named (labels vary, arrows never).",
+    "src": "plans/context/b076-080.style.md:11 + plans/context/B079.md:85 + b078-label-age (row 3338)"
+   },
+   {
+    "id": "b079.1-arrow-speed",
+    "type": "path",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "path": {
+     "d": "M 640.0 360.0 L 663.4 642.4 M 652.4 643.3 L 666.2 676.2 L 674.3 641.5 Z",
+     "strokes": [
+      {
+       "color": "#000000",
+       "width": 10.0,
+       "opacity": 0.35,
+       "blur": 1.5,
+       "cap": "butt"
+      },
+      {
+       "color": "#DEE0E6",
+       "width": 7.0,
+       "cap": "butt"
+      }
+     ],
+     "fill": {
+      "color": "#DEE0E6"
+     }
+    },
+    "why": "LAYER-B079a-2 row 3350 (held from LAYER-B079-2 row 3344): 'speed' property direction held brighter through B079 exactly as B078 placed it (no re-arrival, no recolour - colour changes only on its naming word, already spoken in B078); part of the 13-arrow concept space named in this beat.",
+    "src": "plans/context/b076-080.style.md:9,18 + plans/context/B079.md:85 + b078-arrow-speed (row 3338)",
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    }
+   },
+   {
+    "id": "b079.1-label-speed",
+    "type": "image",
+    "asset": "label-void-speed",
+    "box": [
+     700,
+     605,
+     173,
+     95
+    ],
+    "time": [
+     571.521482,
+     575.876399
+    ],
+    "beat_local": {
+     "beat": "B079.1",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    },
+    "why": "LAYER-B079a-2 row 3350 (held from LAYER-B079-2 row 3344): 'speed' tip label held through B079 at the B078 position, void style; one of only three labels readable while the space is named (labels vary, arrows never).",
+    "src": "plans/context/b076-080.style.md:11 + plans/context/B079.md:85 + b078-label-speed (row 3338)"
    },
    {
     "id": "skel-cap-b079.1",
