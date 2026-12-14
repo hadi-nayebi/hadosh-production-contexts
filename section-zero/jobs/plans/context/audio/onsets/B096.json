@@ -3,7 +3,7 @@
  "beat_start_film_s": 903.508275,
  "beat_end_film_s": 906.445775,
  "locked_text": "Now change one word. A vessel made to store water.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift. Prompt=locked text, beam5 (tiny split houseboat / inserted 'the' unprompted).",
  "clips": [
   {
    "clip": "voice-b096",
@@ -14,87 +14,87 @@
      "clip_start_film_s": 903.758275,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.39,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B096.w01",
        "w": "Now",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.73,
-       "asr_onset_take_s": -0.39,
-       "p": 0.96
+       "end_beat_local_s": 0.49,
+       "asr_onset_take_s": 0.0,
+       "p": 0.956
       },
       {
        "id": "B096.w02",
        "w": "change",
-       "onset_beat_local_s": 0.73,
-       "end_beat_local_s": 0.95,
-       "asr_onset_take_s": 0.09,
-       "p": 0.455
+       "onset_beat_local_s": 0.49,
+       "end_beat_local_s": 0.73,
+       "asr_onset_take_s": 0.24,
+       "p": 0.739
       },
       {
        "id": "B096.w03",
        "w": "one",
-       "onset_beat_local_s": 0.95,
-       "end_beat_local_s": 1.15,
-       "asr_onset_take_s": 0.31,
-       "p": 0.991
+       "onset_beat_local_s": 0.73,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.48,
+       "p": 0.962
       },
       {
        "id": "B096.w04",
-       "w": "word,",
-       "onset_beat_local_s": 1.15,
-       "end_beat_local_s": 1.35,
-       "asr_onset_take_s": 0.51,
-       "p": 0.999
+       "w": "word.",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.66,
+       "p": 0.997
       },
       {
        "id": "B096.w05",
-       "w": "a",
-       "onset_beat_local_s": 1.57,
-       "end_beat_local_s": 1.67,
-       "asr_onset_take_s": 0.93,
+       "w": "A",
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 1.4,
        "p": 0.978
       },
       {
        "id": "B096.w06",
        "w": "vessel",
-       "onset_beat_local_s": 1.67,
-       "end_beat_local_s": 2.03,
-       "asr_onset_take_s": 1.03,
-       "p": 0.996
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.4,
+       "p": 0.985
       },
       {
        "id": "B096.w07",
        "w": "made",
-       "onset_beat_local_s": 2.03,
-       "end_beat_local_s": 2.35,
-       "asr_onset_take_s": 1.39,
-       "p": 0.995
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.15,
+       "asr_onset_take_s": 1.56,
+       "p": 0.997
       },
       {
        "id": "B096.w08",
        "w": "to",
-       "onset_beat_local_s": 2.35,
-       "end_beat_local_s": 2.55,
-       "asr_onset_take_s": 1.71,
-       "p": 0.998
+       "onset_beat_local_s": 2.15,
+       "end_beat_local_s": 2.41,
+       "asr_onset_take_s": 1.9,
+       "p": 0.995
       },
       {
        "id": "B096.w09",
        "w": "store",
-       "onset_beat_local_s": 2.55,
-       "end_beat_local_s": 2.81,
-       "asr_onset_take_s": 1.91,
-       "p": 0.936
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 2.16,
+       "p": 0.315
       },
       {
        "id": "B096.w10",
        "w": "water.",
-       "onset_beat_local_s": 2.81,
-       "end_beat_local_s": 3.15,
-       "asr_onset_take_s": 2.17,
-       "p": 0.988
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.71,
+       "asr_onset_take_s": 2.36,
+       "p": 0.978
       }
      ]
     }

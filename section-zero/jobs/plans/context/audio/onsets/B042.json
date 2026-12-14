@@ -3,7 +3,7 @@
  "beat_start_film_s": 299.272128,
  "beat_end_film_s": 301.936962,
  "locked_text": "Look at the houseboat and the cutter.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift. Prompt=locked text, beam5 (tiny split houseboat / inserted 'the' unprompted).",
  "clips": [
   {
    "clip": "voice-b042",
@@ -14,63 +14,63 @@
      "clip_start_film_s": 299.272128,
      "beat_local_clip_start_s": 0.0,
      "source_start_s": 0,
-     "onset_shift_s": 0.342,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B042.w01",
        "w": "Look",
        "onset_beat_local_s": 0.0,
-       "end_beat_local_s": 0.52,
-       "asr_onset_take_s": -0.342,
-       "p": 0.977
+       "end_beat_local_s": 0.26,
+       "asr_onset_take_s": 0.0,
+       "p": 0.421
       },
       {
        "id": "B042.w02",
        "w": "at",
-       "onset_beat_local_s": 0.52,
-       "end_beat_local_s": 0.64,
-       "asr_onset_take_s": 0.178,
-       "p": 0.997
+       "onset_beat_local_s": 0.26,
+       "end_beat_local_s": 0.58,
+       "asr_onset_take_s": 0.26,
+       "p": 0.996
       },
       {
        "id": "B042.w03",
        "w": "the",
-       "onset_beat_local_s": 0.64,
+       "onset_beat_local_s": 0.58,
        "end_beat_local_s": 0.78,
-       "asr_onset_take_s": 0.298,
-       "p": 0.997
+       "asr_onset_take_s": 0.58,
+       "p": 0.993
       },
       {
        "id": "B042.w04",
        "w": "houseboat",
        "onset_beat_local_s": 0.78,
        "end_beat_local_s": 1.44,
-       "asr_onset_take_s": 0.438,
-       "p": 0.911
+       "asr_onset_take_s": 0.78,
+       "p": 0.691
       },
       {
        "id": "B042.w05",
        "w": "and",
        "onset_beat_local_s": 1.44,
-       "end_beat_local_s": 1.94,
-       "asr_onset_take_s": 1.098,
-       "p": 0.982
+       "end_beat_local_s": 1.84,
+       "asr_onset_take_s": 1.44,
+       "p": 0.985
       },
       {
        "id": "B042.w06",
        "w": "the",
-       "onset_beat_local_s": 1.94,
-       "end_beat_local_s": 2.16,
-       "asr_onset_take_s": 1.598,
-       "p": 0.995
+       "onset_beat_local_s": 1.84,
+       "end_beat_local_s": 2.04,
+       "asr_onset_take_s": 1.84,
+       "p": 0.994
       },
       {
        "id": "B042.w07",
        "w": "cutter.",
-       "onset_beat_local_s": 2.16,
-       "end_beat_local_s": 2.4,
-       "asr_onset_take_s": 1.818,
-       "p": 0.929
+       "onset_beat_local_s": 2.04,
+       "end_beat_local_s": 2.16,
+       "asr_onset_take_s": 2.04,
+       "p": 0.989
       }
      ]
     }

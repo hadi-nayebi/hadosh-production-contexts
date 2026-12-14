@@ -1,0 +1,116 @@
+[
+ {
+  "job_id": "ONSET-SUSPECT-GATE-1543",
+  "author": "ravi",
+  "files": [
+   "context/reports/ONSET-SUSPECT-GATE-1543.md",
+   "jobs/ctx/54736.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ONSET-SUSPECT-GATE-1543.md": [
+    0,
+    1010
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "row 54736: --check-all exits 1 on suspect>0 + planted --selftest",
+  "enqueued_at": 1797281903.2707098
+ },
+ {
+  "job_id": "ESC-GENAUDIO-U01U03-1535",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-GENAUDIO-U01U03-1535.md",
+   "jobs/ctx/54416.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-GENAUDIO-U01U03-1535.md": [
+    0,
+    1238
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 54416 gen-audio samples unit-01 (9 beats) + unit-03 (16 beats) from real take wavs; sha/dur/words verified, remaining visual-layer validator errors named in row",
+  "enqueued_at": 1797281964.4802644
+ },
+ {
+  "job_id": "ONSET-SUSPECT-SCALE-1448",
+  "author": "ravi",
+  "files": [
+   "context/audio/SUSPECT_SCALE_1448.md",
+   "context/audio/onsets/B042.json",
+   "context/audio/onsets/B096.json",
+   "context/reports/ONSET-SUSPECT-SCALE-1448.md"
+  ],
+  "lines_added": 153,
+  "lines_removed": 67,
+  "beat_bytes": {
+   "SUSPECT_SCALE_1448.md": [
+    0,
+    2802
+   ],
+   "ONSET-SUSPECT-SCALE-1448.md": [
+    0,
+    2802
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "row 54096: 23 suspect onset tables classified ASR-table-wrong (concat bleed) + regenerated per-take, suspect 23->0",
+  "enqueued_at": 1797282023.6463714
+ },
+ {
+  "job_id": "SYNC-MERGE-1602",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22249.md",
+   "jobs/ctx/2400.md",
+   "jobs/ctx/27897.md",
+   "jobs/ctx/50574.md",
+   "jobs/ctx/51845.md",
+   "jobs/ctx/52687.md",
+   "jobs/ctx/54136.md",
+   "jobs/ctx/54376.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1603",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-03/VERIFY.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "VERIFY.md": [
+    16535,
+    21961
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
