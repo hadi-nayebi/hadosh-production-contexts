@@ -7,6 +7,8 @@ status: done-unreviewed
 target_file: plans/context/lane_queue.py
 tier: T1
 updated: "2026-12-13 22:24 EST"
+review_claimed_by: "dispatcher"
+review_claimed_at: "2026-12-14 00:13 EST"
 ---
 
 done-partial 4 EST PRIORITY-2222

@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "GAPCLOSE-LEARN2127-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN2127-1213.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5/wrong0 flip done",
+  "enqueued_at": 1797225081.4422843
+ },
+ {
+  "job_id": "ESC-LIVE-B066-PROMO",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31682.md",
+   "jobs/ctx/31722.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: live validates (B036 fetch artifact); B066 lead/tail locally gives B078 +1.686 seg10 = rejected regen, not pushed; cue port or main override needed"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "correct evidence timestamp to 00:12 EST",
+  "enqueued_at": 1797225128.630506
+ },
+ {
+  "job_id": "GAPCLOSE-EXEC2131-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-EXEC2131-1213.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok6 wrong0 dispatcher",
+  "enqueued_at": 1797225136.6173174
+ },
+ {
+  "job_id": "UALT-ABUNIT-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UALT-ABUNIT-1.md",
+   "jobs/ctx/8464.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UALT-ABUNIT-1.md": [
+    0,
+    2160
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: scope:unit A/B machinery rebased onto landed compartments staging, 43/43 planted, identity md5 equal, enqueued 1797225139322 spool!=base x4",
+  "enqueued_at": 1797225170.2345886
+ },
+ {
+  "job_id": "SYNC-MERGE-0013",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MAIN-BOTTLENECK-2212.md",
+   "jobs/ctx/PRIORITY-2222.md",
+   "jobs/ctx/TLDR-2212-1213.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0013",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

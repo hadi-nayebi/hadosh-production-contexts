@@ -8,6 +8,8 @@ status: done-unreviewed
 target_file: "plans/context/branchsync.py + plans/context/jobguard.py + plans/context/pusher.py"
 check: "python3 plans/context/tests/test_stamp_loss.py exits 0 (4/4); no stamp loss reported by Noema postgrep after 22:20 EST; ESC rows 30392-30592 claimed by dispatcher before dl"
 updated: "2026-12-13 22:23 EST"
+review_claimed_by: "dispatcher"
+review_claimed_at: "2026-12-14 00:13 EST"
 ---
 
 done-partial 7 EST MAIN-BOTTLENECK-2212
