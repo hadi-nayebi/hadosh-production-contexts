@@ -297,3 +297,31 @@ adj TP <= -2.60). Validators: compartments 0 errors/0 warnings;
 validate_scene --no-smooth exit 0, 0 errors/47 warnings, 195 beats.
 Enqueued stage_writer AUDIO-PACE-LATE queue 1797218552113, 15 files based
 15, spool sha != base sha 15/15, spool == root 15/15. json_writes=6 enqueued.
+
+## Row 19800 AUDIO-B103-4 — guess/gas ASR check, candidate retake 2026-12-14 00:23 EST
+No human ear check was done by this worker (agent cannot ear-check; none
+claimed). Ear verdict still owed by Hadi/Ravi before any swap; B062 boatness
+ear confirm likewise still owed in AUDIO-U06-PAUSE, not done here.
+Locked line: "Like every arrow, the guess shows up as a single point, where
+it reaches the surface." (21 syl). ASR = faster-whisper base.en + small.en,
+beam 5, per-file (work/24722/asr.py); pace = pace_counter.py speech-only.
+- Current staging take (work/24762-root/.../placeholder-ravi/B103.4_ravi.wav,
+  sha256 72ce460f..., dur 5.166 s, pace 5.085 IN, -23.93 LUFS, TP -2.39):
+  base.en "the gas shows", small.en "the guess shows" (word-exact).
+  So the audit's both-models-gas no longer holds on staging; base.en alone
+  still hears gas. Not swapped, nothing pushed live in this row.
+- 13 Ravi TTS variants tried (locked words kept; punctuation/caps/speed
+  only; takes in work/19800/): pause-before, caps, comma-after, slow s95,
+  pause+caps, caps s100/s120, quoted, period, caps+comma s112/s116/s120/s124.
+  Only caps+comma passed BOTH models word-exact with pace in band:
+  k_caps_comma116.wav ("the GUESS, shows", s116, dur 4.642 s, speech
+  3.999 s, pace 5.252 IN, -23.85 LUFS, TP -1.12, sha256 cc3cde74...) and
+  k_caps_comma124.wav (s124, dur 4.379 s, pace 5.217 IN, sha256 7fdec4d1...).
+  All other variants: at least one model heard "gas" (caps+comma s120 also
+  pace 5.605 OUT; s112 pace 4.723 OUT slow).
+- Next step (not done here, no GitHub/live in this row): human ear-check
+  k_caps_comma116.wav vs current take; if ear agrees "guess" and phrasing
+  sounds natural, swap one-for-one via stage_writer (beat-local dur/gain to
+  AUDIO-LOUDNESS rule -23.0 LUFS adj, TP cap -1), regenerate onsets/B103.4,
+  gate re-audit after promotion. Until then defect stays open at gate level:
+  base.en gas on the current take.

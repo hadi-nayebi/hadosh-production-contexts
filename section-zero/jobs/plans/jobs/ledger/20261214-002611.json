@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "ESC-FIRST-2240",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-FIRST-2240.md",
+   "jobs/ctx/ESC-FIRST-2240-R.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "ESC-FIRST-2240.md": [
+    2960,
+    4751
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no ok4/wrong2 U04 v16 PASS false + ESC deadlines missed; redo ESC-FIRST-2240-R lane dispatcher",
+  "enqueued_at": 1797225674.4392235
+ },
+ {
+  "job_id": "AUDIO-B103-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-B103-4.md",
+   "context/reports/AUDIO-BASE-100.md",
+   "jobs/ctx/19800.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "AUDIO-B103-4.md": [
+    0,
+    1381
+   ],
+   "AUDIO-BASE-100.md": [
+    19329,
+    21264
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "guess/gas ASR check: current base gas/small guess pace 5.085, caps+comma s116 candidate both-exact pace 5.252, ear owed no swap",
+  "enqueued_at": 1797225838.7018616
+ },
+ {
+  "job_id": "ESC-FIRST-2240-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-FIRST-2240-R.md",
+   "context/reports/ESC-FIRST-2240.md",
+   "jobs/ctx/ESC-FIRST-2240-R.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-FIRST-2240-R.md": [
+    0,
+    1551
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "redo: retract U04 v16 claim, planted ESC-first overflow proof, postgrep unverifiable",
+  "enqueued_at": 1797225862.4212782
+ },
+ {
+  "job_id": "TLDR-2302-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2302-1213.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok8 wrong0 dispatcher claim-review",
+  "enqueued_at": 1797225895.7002094
+ },
+ {
+  "job_id": "MANIFESTO-2300-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-2300-1213.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective-yes ok5/wrong0 dispatcher",
+  "enqueued_at": 1797225901.4468958
+ },
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28845.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok5 wrong1 v6b Hadi1-5 confirmed round2, superseded v6e OFF0",
+  "enqueued_at": 1797225908.1821892
+ },
+ {
+  "job_id": "SYNC-MERGE-0026",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5674.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
