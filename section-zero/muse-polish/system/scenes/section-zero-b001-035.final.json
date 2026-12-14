@@ -35,7 +35,7 @@
   1280,
   720
  ],
- "duration": 1199.475587,
+ "duration": 1200.134607,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -15802,7 +15802,7 @@
    {
     "bars": [
      9,
-     62
+     68
     ],
     "at": [
      "B049",
@@ -15822,16 +15822,16 @@
    },
    {
     "bars": [
-     34,
-     46
+     49,
+     55
     ],
     "at": [
-     "B068",
-     1.818761
+     "B076",
+     3.388557
     ],
-    "xfade_beats": 2,
-    "seam": 0.22,
-    "why": "fill: loop seam 0.22 (bar 62 -> 34)"
+    "xfade_beats": 1,
+    "seam": 0.789,
+    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
    },
    {
     "bars": [
@@ -15840,19 +15840,19 @@
     ],
     "at": [
      "B078",
-     0.460736
+     0.460716
     ],
     "cue": {
      "out_from": [
-      "B075.1",
-      4.119402
+      "B072",
+      2.387974
      ],
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
     },
-    "seam": 0.282,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (559.134 s; B078 beat start 558.674); outgoing bar 46 fades from its downbeat 554.862 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "seam": -0.159,
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (559.793 s; B078 beat start 559.333); outgoing bar 55 fades from its downbeat 558.392 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
@@ -15861,7 +15861,7 @@
     ],
     "at": [
      "B079.5",
-     5.113159
+     5.113139
     ],
     "xfade_beats": 1,
     "seam": 0.637,
@@ -15874,19 +15874,19 @@
     ],
     "at": [
      "B087.1",
-     0.250011
+     0.249991
     ],
     "cue": {
      "out_from": [
       "B087",
-      1.582811
+      1.582791
      ],
      "in_s": 0.01,
      "clip": "voice-b087.1",
      "onset_s": 0.0
     },
     "seam": 0.017,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (748.878 s; B087.1 beat start 748.628); outgoing bar 66 fades from its downbeat 746.211 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (749.537 s; B087.1 beat start 749.287); outgoing bar 66 fades from its downbeat 746.870 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
    },
    {
     "bars": [
@@ -15895,7 +15895,7 @@
     ],
     "at": [
      "B088.6",
-     4.674419
+     4.674399
     ],
     "xfade_beats": 1,
     "seam": 0.644,
@@ -15908,19 +15908,19 @@
     ],
     "at": [
      "B095.1",
-     0.249952
+     0.250032
     ],
     "cue": {
      "out_from": [
       "B095",
-      1.217952
+      1.217932
      ],
      "in_s": 0.01,
      "clip": "voice-b095.1",
      "onset_s": 0.0
     },
     "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (861.332 s; B095.1 beat start 861.082); outgoing bar 44 fades from its downbeat 858.300 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (861.991 s; B095.1 beat start 861.741); outgoing bar 44 fades from its downbeat 858.959 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
    },
    {
     "bars": [
@@ -15929,7 +15929,7 @@
     ],
     "at": [
      "B098.3",
-     3.130834
+     3.130914
     ],
     "xfade_beats": 1,
     "seam": 0.415,
