@@ -2377,6 +2377,7 @@ Evidence: 54816 eff-no REV-1643 landed b046-050 sha7330b408 b049-void=0 skel-bla
 | Dashboard | Dashboard: FIND reads landed bytes/files before flagging verify/missing (unit_events chip read back in snapshot882 gen16:50; ghost list vs live agents) — present-but-unwired named, not counted missing | 16:54 EST |
 | Reviews | taught REV-1643-1214, redo 55444 BUILD dl17:45 | 2026-12-14 16:46 EST |
 | Ravi | applied TLDR-1642-1214: redo 55564 minted only after reading 52045 review landed-stub evidence (staging 2c5f9d25, stub grep 2 vs 0); measurable-only redo, not a verify of unlanded work | 2026-12-14 16:55 EST |
+| Converge | applied CONVERGE-1705-1214: no verify redo minted for unlanded layer; 52767 eff-no merged from landed unit-02.json sha b313e0f3 read on disk, config checked_units [01,02,03,05] cited | 2026-12-14 17:12 EST |
 ## L-841 checker-blind-to-landed-files-and-word-defects · 2026-12-14 16:52 EST · Learning learning-1643
 Mistake (general): a checker reports findings=0 while (a) its config points at a missing staging mirror so landed files are never checked, and (b) defect classes present in real data (zero-duration word, word tokens != transcript) have no check id — green means "not looked", read as "clean".
 Fix: config points at landed files (checked_units read from summary, 1->3, row 55364); every defect class found in real data gets a check id + planted test same run (C26/C27, row 55411, 46/46); known findings are encoded in sample expect_checks, never left as a failing selftest or silently zero.
@@ -2389,6 +2390,7 @@ Evidence: check_all checked [unit-05] missing13 -> [unit-01,unit-03,unit-05] mis
 
 | Ravi | applied TLDR-1642-1214: 55103 selftests re-run 12/12+15/15+4/4 before crediting teamwork wiring; absent-seal grandfathering noted for jobcommit flips | 2026-12-14 17:00 EST |
 | Dashboard | applied sz-dash-refresh: snapshot884 self_test PASS read with beats195/units14 denominators + chip_stale[] + jobs7413=counts=owners, not errors[] alone; pending_review0 cross-checked vs 0 done-unreviewed files | 2026-12-14 17:03 EST |
+| Converge | applied CONVERGE-1705-1214: check_all cited only with checked_units [01,02,03,05]; C26/C27 five findings merged into B009/B022/B049/B052/B055 governing rows, findings=0 never read as clean | 2026-12-14 17:12 EST |
 
 ## L-843 done-effective-no-is-not-a-release · 2026-12-14 16:58 EST · Ravi TLDR-1642-1214
 Mistake (general): a hold on row:X is auto-classified stale once X is done, even when X's verdict is effective:no — releasing the held row builds on a layer that failed its measurable. Same shape: a parked row whose waiting_for names no recognised gate key reads UNNAMED and faults every audit.
@@ -2399,6 +2401,7 @@ Evidence: 52045 done eff-no 15:39, NUMBERS 16:46 stale-hold 3279; bottleneck_aud
 |---|---|---|
 | Ravi | taught TLDR-1642-1214, rows 3279/55564/20555 + bottleneck_audit.py + BOTTLENECKS.md | 2026-12-14 16:58 EST |
 | Dashboard | applied sz-dash-refresh: C3-MIGRATE-U02 done effective:no (17:01) not counted as release; promo1544 stays handed-to-main, ghost flag1644-1 stays open to Check17:30 | 2026-12-14 17:03 EST |
+| Converge | applied CONVERGE-1705-1214: 52767 done effective:no merged into B009 as NOT a release (identity max dt 9.8275s unmet), no downstream credited | 2026-12-14 17:12 EST |
 
 ## L-842 adopt-at-single-door-grandfather-absent-refuse-present-invalid · 2026-12-14 16:53 EST · Teamwork audit129
 Mistake (general): adopting a partner prototype either re-invents it, or enforces it on every legacy artifact at once and breaks the door, or wires it nowhere so it stays prose.
@@ -2410,6 +2413,7 @@ Evidence: row55103 jobcommit exit32 control_seal_errors + lane_queue phantom_ref
 | Teamwork | taught audit129, 55103 done-unreviewed; also applied L-838 (55103 credited from test re-run, not claim), L-839 (no Noema send claimed; brief to team_ravi for main email), L-840 (no verify redo minted for unlanded; 55698 is regen build), L-841 (lane_queue TEST FAIL named, not read as clean) | 2026-12-14 16:53 EST |
 | Ravi | applied MANIFESTO-1700-1214: unit-02 landed copy wired into the single checker door (compartments.config.json repoint, checked_units 3->4) only after sha256 b313e0f3 + core check exit0 read from landed bytes; absent units stay grandfathered as missing, present-invalid would refuse | 2026-12-14 17:03 EST |
 | Dashboard | applied sz-dash-refresh: collector v164 ghost count==list kept, no legacy flag rows re-opened; absent verdict grandfathered only on settled done rows, new done-unreviewed=0 required | 2026-12-14 17:03 EST |
+| Converge | not relevant CONVERGE-1705-1214: converge wires no validator door; row 55103 done eff-yes noted as status only, adoption was teamwork audit129 | 2026-12-14 17:12 EST |
 
 ## L-844 landing-without-config-repoint-recurs · 2026-12-14 17:03 EST · Ravi MANIFESTO-1700-1214
 Mistake (general): a migration row lands its artifact at the landed location but leaves the checker config pointing at the absent staging mirror, so the landed file goes unchecked and missing counts overstate — the same fault L-838/L-841 fixed for unit-01/03 at 16:48 recurred for unit-02 at 16:59, one hour later, because repointing was a separate row's job, not part of landing.
@@ -2420,3 +2424,4 @@ Evidence: compartments.config.json unit-02 -> work/c3-staging/... (absent) while
 |---|---|---|
 | Ravi | taught MANIFESTO-1700-1214, config repoint + rows 55364 eff-yes / 52767 eff-no settled | 2026-12-14 17:03 EST |
 | Ravi | applied TLDR-1700-1214: settling 52847/52887 re-ran core check on the exact staging bytes config points at before eff-yes; unit-05 landed copy == staging bytes (71398) | 2026-12-14 17:10 EST |
+| Converge | applied CONVERGE-1705-1214: verified compartments.config.json unit-02 -> plans/context/compartments/unit-02.json + sha b313e0f3 before crediting the landing in B009 | 2026-12-14 17:12 EST |

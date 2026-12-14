@@ -182,6 +182,45 @@ def layer_counts():
             lay[layer_of(d)] += 1
     return fam, lay
 
+def _work_discriminator(rid):
+    # NOEMA-QUEUE-CLEAN-1702: LAYER/ATOM rows are numbered slices of one
+    # beat (1 background, 2 assets, 3 camera, 4 pulses, 5 declaration;
+    # ATOM-<beat>-<n> likewise). Same target+beat with a different slice
+    # number is sequential work, never a duplicate: 3439-3442
+    # LAYER-B086d-1..4 all flagged STALE? by done LAYER-B086D-5-R, and
+    # Noema's Execute lane idled nine wakes skipping flagged head rows.
+    m = re.match(r'(LAYER|ATOM)-(B\d+(?:\.\d+)?[A-Z]?)-(\d+)R?(?:-X|-R)?$',
+                 (rid or '').upper())
+    return m.groups() if m else None
+
+def _stale_work_differs(d, o):
+    wd, wo = _work_discriminator(d.get('id')), _work_discriminator(o.get('id'))
+    if wd and wo:
+        return wd != wo
+    if wd and wo:
+        return wd != wo
+    if bool(wd) != bool(wo):
+        return True  # B072-PICTURE-NODES (picture nodes) vs done ATOM-B072-1 (skeleton slice)
+    # Beat-named work vs a done row that never named the beat is different
+    # work (NEEDS-STEM-B050-0615 vs done N-169-R paste on B050.md). Rows
+    # neither naming the beat keep the old same-target+beat flag
+    # (VERIFY-DUP-2 vs ANCHOR-U99-P6 on VERIFY.md still flags).
+    beat = (d.get('beat') or '').upper()
+    if beat and ((beat in (d.get('id') or '').upper()) != (beat in (o.get('id') or '').upper())):
+        return True
+    # A VERIFY/REVIEW row checks work; a done non-verify row on the same
+    # shared target+beat is its prerequisite, not its duplicate
+    # (UPDF-VERIFY-U98-2 vs done ANCHOR-U98-P2 on VERIFY.md).
+    _v = lambda x: 'VERIFY' in (x.get('id') or '').upper() or 'REVIEW' in (x.get('id') or '').upper()
+    if _v(d) and not _v(o):
+        return True
+    # Beat files are shared append targets (like VERIFY.md): dozens of
+    # sequential rows target plans/context/B050.md, so same target+beat
+    # there proves nothing (NEEDS-STEM-B050-0615 vs done CTX-ASSET-B050).
+    if re.fullmatch(r'plans/context/B\d+(?:\.\d+)?[a-z]?\.md', d.get('target_file') or ''):
+        return True
+    return False
+
 def stale_flag(d, all_rows):
     # topic110 (n-926/n-930, adopted liaison 17:10): flag, never auto-close.
     # A pending row whose reviewed target already flipped, or whose target_file
@@ -213,6 +252,10 @@ def stale_flag(d, all_rows):
             if dv or ov:
                 if dv and dv == ov:
                     return f"STALE? verifies {dv} already done by {o.get('id')}"
+                if not dv and ov and 'VERIFY' in (d.get('id') or '').upper() \
+                        and 'VERIFY' in (o.get('id') or '').upper() \
+                        and (d.get('beat') or '') == (o.get('beat') or ''):
+                    return f"STALE? target already done by {o.get('id')}"
             elif (d.get('beat') or '') == (o.get('beat') or ''):
                 # CTXREV-0413-1214: distinct approved-panel anchors on one beat
                 # (ANCHOR-U04-P6/P7/P8) are sequential panels, not duplicates;
@@ -223,6 +266,8 @@ def stale_flag(d, all_rows):
                 _po = _re.search(r'-P(\d+)$', o.get('id') or '')
                 if _pd and (not _po or _pd.group(1) != _po.group(1)):
                     continue
+                if _stale_work_differs(d, o):
+                    continue  # NOEMA-QUEUE-CLEAN-1702: different slice/family, sequential work
                 # CTXREV-2143: a keyed row (key: anchor-B021) is new work on a
                 # beat file an older unkeyed/different-key row already touched
                 # (UPDF-APPLY-U03-1..8 flagged stale, unit_pdf grep=0). Stale
@@ -615,11 +660,14 @@ def claimable(lane):
         by_key[str(d.get('id'))] = d
         if d.get('row'): by_key[str(d.get('row'))] = d
     out = []
+    done_rows = [o for o in allr if str(o.get('status', '')).startswith('done')]
     for d in allr:
         if d.get('status') != 'pending' or held(d) or not d.get('target_file'):
             continue
         if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaim_due(d)):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
+        if stale_flag(d, done_rows):
+            continue  # NOEMA-QUEUE-CLEAN-1702: a truly stale duplicate (same slice/family, cited done row) is never claimable; flag-only surfacing idled Noema's Execute lane nine wakes. Retire/verify it, never claim it.
         if verifies_unlanded(d, by_id) or verify_anchor_unlanded(d, allr) or waiting_other_unfinished(d, by_key):
             continue
         if phantom_refs(d, by_key):
@@ -910,9 +958,25 @@ def test():
     c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
     ok &= ok_prio and ok_m99 and _dup_ok
-    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-13', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
+    # NOEMA-QUEUE-CLEAN-1702 planted: same slice duplicate of a done row is
+    # STALE and never claimable; next slice on same target+beat is claimable
+    # and unflagged (3439-3442 vs done LAYER-B086D-5-R class).
+    w('70', 'id: LAYER-B060-5\nfamily: LAYER\nlane: noema\nstatus: done\nbeat: B060\ntarget_file: "planted-stale.json"')
+    w('71', 'id: LAYER-B060-5-X\nfamily: LAYER\nlane: noema\nstatus: pending\nbeat: B060\ntarget_file: "planted-stale.json"')
+    w('72', 'id: LAYER-B060-2\nfamily: LAYER\nlane: noema\nstatus: pending\nbeat: B060\ntarget_file: "planted-stale.json"')
+    _ROWS_CACHE.clear(); _all70 = list(rows()); _by70 = {d['id']: d for d in _all70}
+    _nq70 = [d['id'] for d in claimable('noema')]
+    ok_stale_claimable = ('STALE?' in stale_flag(_by70['LAYER-B060-5-X'], _all70)
+                          and 'LAYER-B060-5-X' not in _nq70
+                          and stale_flag(_by70['LAYER-B060-2'], _all70) == ''
+                          and 'LAYER-B060-2' in _nq70)
+    print('STALE-NOT-CLAIMABLE', 'PASS' if ok_stale_claimable else 'FAIL', _nq70)
+    ok &= ok_stale_claimable
+    for _n in ('70', '71', '72'): os.remove(os.path.join(tmp, _n + '.md'))
+    _ROWS_CACHE.clear()
+    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'UPDF-APPLY-U04-13', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']  # REVIEW-14 stale (reviews_row done): excluded, NOEMA-QUEUE-CLEAN-1702
     ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
-    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
+    ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family; REVIEW-14 stale-excluded
     ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-13']  # GAPCLOSE producer, never reviews
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
     w('29', 'id: PARENT-EARLY-1\nfamily: REVIEW\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "row 24 owner noema dl 2026-12-14 12:00 EST: proof; then row 29 owner reviews dl 2026-12-14 12:00 EST: flip"')

@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "CTX-JOBLIST-REGEN-1653",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/ESC-CONTROL-ADOPT-1620.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/55651.md",
+   "jobs/ctx/55698.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-CONTROL-ADOPT-1620.md": [
+    0,
+    2288
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audit129 control gate wired exit32 + phantom_refs (55103 eff-yes dashboard16:54), ack dash flags, gate55651",
+  "enqueued_at": 1797285297.2931013
+ },
+ {
+  "job_id": "SYNC-MERGE-1711",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52847.md",
+   "jobs/ctx/52887.md",
+   "jobs/ctx/53047.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1711",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/compartments/unit-06.json",
+   "context/units/unit-06/panels_v5/spec_p03.json",
+   "context/units/unit-06/panels_v5/spec_p19.json",
+   "context/units/unit-06/panels_v5/spec_p20.json",
+   "context/units/unit-06/panels_v5/tips_p18.json",
+   "context/units/unit-06/panels_v5/tips_p19.json",
+   "context/units/unit-06/panels_v5/tips_p20.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/converge-20261214-1708__converge__1708.md"
+  ],
+  "lines_added": 3707,
+  "lines_removed": 1040,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

@@ -1,0 +1,1843 @@
+{
+ "schema": "compartments/3",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "unit": {
+  "id": "unit-06",
+  "name": "Unit 6: three at a time, the purpose view",
+  "purpose": "locked transcript unit-06, audio layer",
+  "visual": {
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
+   "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "assets": {
+    "computer-void": {
+     "path": "assets/computer/void.png",
+     "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
+    },
+    "ravi-b057": {
+     "src": "assets/audio/voice/placeholder-ravi/B057_ravi.wav",
+     "sha256": "c773f10a9314c9efe2a2451e4b812c0a9b917fb86c8cf90d1aa6d2141673333d",
+     "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B057 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 5.4,
+     "speech_s": [
+      0.13,
+      5.11
+     ]
+    },
+    "ravi-b058": {
+     "src": "assets/audio/voice/placeholder-ravi/B058_ravi.wav",
+     "sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
+     "note": "Ravi TTS placeholder, SKEL-FIX-B058 new take speed 108, same words as final_script B058, not time-stretched, pace 5.05 syl/s speech-only (-35dB; 4.87 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 6.640333,
+     "speech_s": [
+      0.0,
+      6.64
+     ]
+    },
+    "ravi-b059": {
+     "src": "assets/audio/voice/placeholder-ravi/B059_ravi.wav",
+     "sha256": "e738f28bd649c40463e47e0e13e2978f8516d7e1a66d98cae57d514eb8dbc3b4",
+     "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B059 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 6.3795,
+     "speech_s": [
+      0.21,
+      6.1
+     ]
+    },
+    "ravi-b059.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
+     "sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B059.1: \"So let's choose a different three.\" 1.697 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 142, not time-stretched, 8 syl pace 5.281 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 1.696708,
+     "speech_s": [
+      0.0,
+      1.69
+     ]
+    },
+    "ravi-b060": {
+     "src": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+     "sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B060: \"Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.\" 8.273 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 109, not time-stretched, 37 syl pace 4.935 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 8.273208,
+     "speech_s": [
+      0.04,
+      8.27
+     ]
+    },
+    "ravi-b061": {
+     "src": "assets/audio/voice/placeholder-ravi/B061_ravi.wav",
+     "sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
+     "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B061 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 7.740625,
+     "speech_s": [
+      0.17,
+      7.24
+     ]
+    },
+    "ravi-b062": {
+     "src": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
+     "sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
+     "note": "Ravi TTS placeholder, re-take SKEL-FIX-B062 2026-12-11 (tts speak --speed 104, words == final_script B062 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass -20.5 LUFS, peak -1.7 dBFS, 48 kHz s24 mono, 6.527417 s; 27 syl / 5.381707 s speech = 5.02 syl/s at -35 dB, 4.89 at -40 dB; old take 6.18 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 6.527417,
+     "speech_s": [
+      0.0,
+      6.51
+     ]
+    },
+    "ravi-b063": {
+     "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
+     "sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
+     "note": "Ravi TTS placeholder (SKEL-FIX-B063 new take: tts speak --speed 100, words == final_script B063 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 7.028104 s, never time-stretched; pace 5.18 syl/s at -35 dB / 5.01 at -40 dB, 29 syl). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 7.028104,
+     "speech_s": [
+      0.0,
+      7.02
+     ]
+    },
+    "ravi-b064": {
+     "src": "assets/audio/voice/placeholder-ravi/B064_ravi.wav",
+     "sha256": "d10b034f4abc3e15dc4029730e6e7f03b42dd8bf8fd7b5759c7311d959730409",
+     "note": "Ravi TTS placeholder (SKEL-FIX-B064 new take: tts speak --speed 94, words == final_script B064 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 6.752708 s, never time-stretched; pace 5.00 syl/s at -35 dB / 4.87 at -40 dB, 28 syl). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 6.752708,
+     "speech_s": [
+      0.0,
+      6.75
+     ]
+    },
+    "ravi-b065": {
+     "src": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
+     "sha256": "e35ff16695ef12266cc9f4a8b4e2faae9ab9676c5e333f157df8f562ca2c0f1f",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B065: \"As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.45 syl/s); new take tts speed 97, not time-stretched, pace 5.21 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
+     "dur_s": 6.901125,
+     "speech_s": [
+      0.0,
+      6.9
+     ]
+    }
+   },
+   "why": "Background ONCE at unit level (computer void, held from unit-05). Beats carry no visual layers yet (audio layer, Hadi 2026-12-13 14:04); layers arrive one element at a time from the approved unit-06 PDF.",
+   "material": "wire",
+   "background": {
+    "asset": "computer-void",
+    "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md:9 dark computer void held from unit-05; CARRY_CHECK_U5.md:40"
+   }
+  },
+  "beats": [
+   {
+    "id": "B057",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B057_ravi.wav",
+     "take_sha256": "c773f10a9314c9efe2a2451e4b812c0a9b917fb86c8cf90d1aa6d2141673333d",
+     "take_dur_s": 5.4,
+     "lead_s": 0.25,
+     "tail_s": 0.078625,
+     "transcript": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+     "words": {
+      "take_sha256": "c773f10a9314c9efe2a2451e4b812c0a9b917fb86c8cf90d1aa6d2141673333d",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B057.w01",
+        "w": "Our",
+        "t0": 0.14,
+        "t1": 0.66
+       },
+       {
+        "id": "B057.w02",
+        "w": "workshop",
+        "t0": 0.66,
+        "t1": 0.94
+       },
+       {
+        "id": "B057.w03",
+        "w": "map",
+        "t0": 0.94,
+        "t1": 1.24
+       },
+       {
+        "id": "B057.w04",
+        "w": "had",
+        "t0": 1.24,
+        "t1": 1.48
+       },
+       {
+        "id": "B057.w05",
+        "w": "a",
+        "t0": 1.48,
+        "t1": 1.56
+       },
+       {
+        "id": "B057.w06",
+        "w": "limit.",
+        "t0": 1.56,
+        "t1": 1.78
+       },
+       {
+        "id": "B057.w07",
+        "w": "The",
+        "t0": 2.18,
+        "t1": 2.2
+       },
+       {
+        "id": "B057.w08",
+        "w": "houseboat",
+        "t0": 2.2,
+        "t1": 2.7
+       },
+       {
+        "id": "B057.w09",
+        "w": "and",
+        "t0": 2.7,
+        "t1": 2.9
+       },
+       {
+        "id": "B057.w10",
+        "w": "the",
+        "t0": 2.9,
+        "t1": 2.98
+       },
+       {
+        "id": "B057.w11",
+        "w": "cutter",
+        "t0": 2.98,
+        "t1": 3.16
+       },
+       {
+        "id": "B057.w12",
+        "w": "came",
+        "t0": 3.16,
+        "t1": 3.5
+       },
+       {
+        "id": "B057.w13",
+        "w": "close",
+        "t0": 3.5,
+        "t1": 3.8
+       },
+       {
+        "id": "B057.w14",
+        "w": "on",
+        "t0": 3.8,
+        "t1": 4.02
+       },
+       {
+        "id": "B057.w15",
+        "w": "size,",
+        "t0": 4.02,
+        "t1": 4.32
+       },
+       {
+        "id": "B057.w16",
+        "w": "age,",
+        "t0": 4.8,
+        "t1": 4.9
+       },
+       {
+        "id": "B057.w17",
+        "w": "and",
+        "t0": 4.98,
+        "t1": 5.08
+       },
+       {
+        "id": "B057.w18",
+        "w": "speed.",
+        "t0": 5.08,
+        "t1": 5.34
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B057.json + assets/audio/voice/placeholder-ravi/B057_ravi.wav",
+     "gain": 0.7396
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B057.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B057"
+   },
+   {
+    "id": "B058",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B058_ravi.wav",
+     "take_sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
+     "take_dur_s": 6.640333,
+     "lead_s": 0.25,
+     "tail_s": 0.182542,
+     "transcript": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+     "words": {
+      "take_sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B058.w01",
+        "w": "One",
+        "t0": 0.01,
+        "t1": 0.33
+       },
+       {
+        "id": "B058.w02",
+        "w": "was",
+        "t0": 0.33,
+        "t1": 0.55
+       },
+       {
+        "id": "B058.w03",
+        "w": "designed",
+        "t0": 0.55,
+        "t1": 0.83
+       },
+       {
+        "id": "B058.w04",
+        "w": "to",
+        "t0": 0.83,
+        "t1": 1.03
+       },
+       {
+        "id": "B058.w05",
+        "w": "be",
+        "t0": 1.03,
+        "t1": 1.13
+       },
+       {
+        "id": "B058.w06",
+        "w": "a",
+        "t0": 1.13,
+        "t1": 1.23
+       },
+       {
+        "id": "B058.w07",
+        "w": "home,",
+        "t0": 1.23,
+        "t1": 1.49
+       },
+       {
+        "id": "B058.w08",
+        "w": "the",
+        "t0": 1.87,
+        "t1": 1.99
+       },
+       {
+        "id": "B058.w09",
+        "w": "other",
+        "t0": 1.99,
+        "t1": 2.23
+       },
+       {
+        "id": "B058.w10",
+        "w": "was",
+        "t0": 2.23,
+        "t1": 2.45
+       },
+       {
+        "id": "B058.w11",
+        "w": "built",
+        "t0": 2.45,
+        "t1": 2.87
+       },
+       {
+        "id": "B058.w12",
+        "w": "to",
+        "t0": 2.87,
+        "t1": 3.05
+       },
+       {
+        "id": "B058.w13",
+        "w": "patrol.",
+        "t0": 3.05,
+        "t1": 3.37
+       },
+       {
+        "id": "B058.w14",
+        "w": "Where",
+        "t0": 4.03,
+        "t1": 4.35
+       },
+       {
+        "id": "B058.w15",
+        "w": "could",
+        "t0": 4.35,
+        "t1": 4.51
+       },
+       {
+        "id": "B058.w16",
+        "w": "we",
+        "t0": 4.51,
+        "t1": 4.61
+       },
+       {
+        "id": "B058.w17",
+        "w": "put",
+        "t0": 4.61,
+        "t1": 4.81
+       },
+       {
+        "id": "B058.w18",
+        "w": "that",
+        "t0": 4.81,
+        "t1": 4.93
+       },
+       {
+        "id": "B058.w19",
+        "w": "difference",
+        "t0": 4.93,
+        "t1": 5.27
+       },
+       {
+        "id": "B058.w20",
+        "w": "on",
+        "t0": 5.27,
+        "t1": 5.65
+       },
+       {
+        "id": "B058.w21",
+        "w": "our",
+        "t0": 5.65,
+        "t1": 5.77
+       },
+       {
+        "id": "B058.w22",
+        "w": "three",
+        "t0": 5.77,
+        "t1": 6.05
+       },
+       {
+        "id": "B058.w23",
+        "w": "axes?",
+        "t0": 6.05,
+        "t1": 6.37
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B058.json + assets/audio/voice/placeholder-ravi/B058_ravi.wav",
+     "gain": 0.7595
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B058.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B058"
+   },
+   {
+    "id": "B059",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B059_ravi.wav",
+     "take_sha256": "e738f28bd649c40463e47e0e13e2978f8516d7e1a66d98cae57d514eb8dbc3b4",
+     "take_dur_s": 6.3795,
+     "lead_s": 0.25,
+     "tail_s": 0.097979,
+     "transcript": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+     "words": {
+      "take_sha256": "e738f28bd649c40463e47e0e13e2978f8516d7e1a66d98cae57d514eb8dbc3b4",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B059.w01",
+        "w": "We",
+        "t0": 0.217,
+        "t1": 0.457
+       },
+       {
+        "id": "B059.w02",
+        "w": "could",
+        "t0": 0.457,
+        "t1": 0.697
+       },
+       {
+        "id": "B059.w03",
+        "w": "describe",
+        "t0": 0.697,
+        "t1": 0.937
+       },
+       {
+        "id": "B059.w04",
+        "w": "these",
+        "t0": 0.937,
+        "t1": 1.237
+       },
+       {
+        "id": "B059.w05",
+        "w": "boats",
+        "t0": 1.237,
+        "t1": 1.417
+       },
+       {
+        "id": "B059.w06",
+        "w": "with",
+        "t0": 1.417,
+        "t1": 1.637
+       },
+       {
+        "id": "B059.w07",
+        "w": "many",
+        "t0": 1.637,
+        "t1": 1.977
+       },
+       {
+        "id": "B059.w08",
+        "w": "more",
+        "t0": 1.977,
+        "t1": 2.257
+       },
+       {
+        "id": "B059.w09",
+        "w": "properties.",
+        "t0": 2.257,
+        "t1": 2.537
+       },
+       {
+        "id": "B059.w10",
+        "w": "We",
+        "t0": 3.057,
+        "t1": 3.157
+       },
+       {
+        "id": "B059.w11",
+        "w": "chose",
+        "t0": 3.157,
+        "t1": 3.317
+       },
+       {
+        "id": "B059.w12",
+        "w": "three",
+        "t0": 3.317,
+        "t1": 3.637
+       },
+       {
+        "id": "B059.w13",
+        "w": "because",
+        "t0": 3.637,
+        "t1": 4.017
+       },
+       {
+        "id": "B059.w14",
+        "w": "we",
+        "t0": 4.017,
+        "t1": 4.337
+       },
+       {
+        "id": "B059.w15",
+        "w": "can",
+        "t0": 4.337,
+        "t1": 4.437
+       },
+       {
+        "id": "B059.w16",
+        "w": "picture",
+        "t0": 4.437,
+        "t1": 4.657
+       },
+       {
+        "id": "B059.w17",
+        "w": "three",
+        "t0": 4.657,
+        "t1": 5.037
+       },
+       {
+        "id": "B059.w18",
+        "w": "dimensions",
+        "t0": 5.037,
+        "t1": 5.437
+       },
+       {
+        "id": "B059.w19",
+        "w": "at",
+        "t0": 5.437,
+        "t1": 5.777
+       },
+       {
+        "id": "B059.w20",
+        "w": "once.",
+        "t0": 5.777,
+        "t1": 5.997
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B059.json + assets/audio/voice/placeholder-ravi/B059_ravi.wav",
+     "gain": 0.7718
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B059.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B059"
+   },
+   {
+    "id": "B059.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
+     "take_sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
+     "take_dur_s": 1.696708,
+     "lead_s": 0.25,
+     "tail_s": 1.75,
+     "transcript": "So let's choose a different three.",
+     "words": {
+      "take_sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B059.1.w01",
+        "w": "So",
+        "t0": 0.0,
+        "t1": 0.5
+       },
+       {
+        "id": "B059.1.w02",
+        "w": "let's",
+        "t0": 0.5,
+        "t1": 0.78
+       },
+       {
+        "id": "B059.1.w03",
+        "w": "choose",
+        "t0": 0.78,
+        "t1": 1.06
+       },
+       {
+        "id": "B059.1.w04",
+        "w": "a",
+        "t0": 1.06,
+        "t1": 1.34
+       },
+       {
+        "id": "B059.1.w05",
+        "w": "different",
+        "t0": 1.34,
+        "t1": 1.42
+       },
+       {
+        "id": "B059.1.w06",
+        "w": "three.",
+        "t0": 1.42,
+        "t1": 1.66
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B059.1.json + assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
+     "gain": 1.2023
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B059.1.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "So let's choose a different three."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B059.1"
+   },
+   {
+    "id": "B060",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+     "take_sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
+     "take_dur_s": 8.273208,
+     "lead_s": 0.25,
+     "tail_s": 0.225979,
+     "transcript": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.",
+     "words": {
+      "take_sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0352,
+       "offset_s": -0.0487,
+       "anchor": "first onset->0, last onset->take_dur-0.240 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0938
+      },
+      "items": [
+       {
+        "id": "B060.w01",
+        "w": "Try",
+        "t0": 0.0,
+        "t1": 0.5383
+       },
+       {
+        "id": "B060.w02",
+        "w": "price,",
+        "t0": 0.5383,
+        "t1": 0.9731
+       },
+       {
+        "id": "B060.w03",
+        "w": "how",
+        "t0": 1.0973,
+        "t1": 1.6977
+       },
+       {
+        "id": "B060.w04",
+        "w": "much",
+        "t0": 1.6977,
+        "t1": 1.822
+       },
+       {
+        "id": "B060.w05",
+        "w": "a",
+        "t0": 1.822,
+        "t1": 1.9255
+       },
+       {
+        "id": "B060.w06",
+        "w": "boat",
+        "t0": 1.9255,
+        "t1": 2.0704
+       },
+       {
+        "id": "B060.w07",
+        "w": "can",
+        "t0": 2.0704,
+        "t1": 2.2568
+       },
+       {
+        "id": "B060.w08",
+        "w": "carry,",
+        "t0": 2.2568,
+        "t1": 2.588
+       },
+       {
+        "id": "B060.w09",
+        "w": "and",
+        "t0": 2.9607,
+        "t1": 3.0849
+       },
+       {
+        "id": "B060.w10",
+        "w": "the",
+        "t0": 3.0849,
+        "t1": 3.292
+       },
+       {
+        "id": "B060.w11",
+        "w": "time",
+        "t0": 3.292,
+        "t1": 3.5404
+       },
+       {
+        "id": "B060.w12",
+        "w": "people",
+        "t0": 3.5404,
+        "t1": 3.7682
+       },
+       {
+        "id": "B060.w13",
+        "w": "spend",
+        "t0": 3.7682,
+        "t1": 4.0787
+       },
+       {
+        "id": "B060.w14",
+        "w": "on",
+        "t0": 4.0787,
+        "t1": 4.2651
+       },
+       {
+        "id": "B060.w15",
+        "w": "board.",
+        "t0": 4.2651,
+        "t1": 4.4928
+       },
+       {
+        "id": "B060.w16",
+        "w": "Together,",
+        "t0": 5.0932,
+        "t1": 5.2796
+       },
+       {
+        "id": "B060.w17",
+        "w": "they",
+        "t0": 5.6936,
+        "t1": 5.735
+       },
+       {
+        "id": "B060.w18",
+        "w": "turn",
+        "t0": 5.735,
+        "t1": 5.9421
+       },
+       {
+        "id": "B060.w19",
+        "w": "boats",
+        "t0": 5.9421,
+        "t1": 6.1905
+       },
+       {
+        "id": "B060.w20",
+        "w": "with",
+        "t0": 6.1905,
+        "t1": 6.439
+       },
+       {
+        "id": "B060.w21",
+        "w": "similar",
+        "t0": 6.439,
+        "t1": 6.8324
+       },
+       {
+        "id": "B060.w22",
+        "w": "uses",
+        "t0": 6.8324,
+        "t1": 7.205
+       },
+       {
+        "id": "B060.w23",
+        "w": "toward",
+        "t0": 7.205,
+        "t1": 7.557
+       },
+       {
+        "id": "B060.w24",
+        "w": "similar",
+        "t0": 7.557,
+        "t1": 8.0332
+       },
+       {
+        "id": "B060.w25",
+        "w": "directions.",
+        "t0": 8.0332,
+        "t1": 8.2732
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B060.json + assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+     "gain": 1.0268
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B060.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B060"
+   },
+   {
+    "id": "B061",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B061_ravi.wav",
+     "take_sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
+     "take_dur_s": 7.740625,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+     "words": {
+      "take_sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B061.w01",
+        "w": "Some",
+        "t0": 0.174,
+        "t1": 0.734
+       },
+       {
+        "id": "B061.w02",
+        "w": "boats",
+        "t0": 0.734,
+        "t1": 0.934
+       },
+       {
+        "id": "B061.w03",
+        "w": "carry",
+        "t0": 0.934,
+        "t1": 1.194
+       },
+       {
+        "id": "B061.w04",
+        "w": "goods,",
+        "t0": 1.194,
+        "t1": 1.514
+       },
+       {
+        "id": "B061.w05",
+        "w": "others",
+        "t0": 1.974,
+        "t1": 2.114
+       },
+       {
+        "id": "B061.w06",
+        "w": "are",
+        "t0": 2.114,
+        "t1": 2.274
+       },
+       {
+        "id": "B061.w07",
+        "w": "built",
+        "t0": 2.274,
+        "t1": 2.474
+       },
+       {
+        "id": "B061.w08",
+        "w": "for",
+        "t0": 2.474,
+        "t1": 2.674
+       },
+       {
+        "id": "B061.w09",
+        "w": "sport",
+        "t0": 2.674,
+        "t1": 3.074
+       },
+       {
+        "id": "B061.w10",
+        "w": "or",
+        "t0": 3.074,
+        "t1": 3.354
+       },
+       {
+        "id": "B061.w11",
+        "w": "patrol,",
+        "t0": 3.354,
+        "t1": 3.614
+       },
+       {
+        "id": "B061.w12",
+        "w": "a",
+        "t0": 4.334,
+        "t1": 4.374
+       },
+       {
+        "id": "B061.w13",
+        "w": "cruise",
+        "t0": 4.374,
+        "t1": 4.534
+       },
+       {
+        "id": "B061.w14",
+        "w": "ship",
+        "t0": 4.534,
+        "t1": 4.814
+       },
+       {
+        "id": "B061.w15",
+        "w": "and",
+        "t0": 4.814,
+        "t1": 5.034
+       },
+       {
+        "id": "B061.w16",
+        "w": "a",
+        "t0": 5.034,
+        "t1": 5.094
+       },
+       {
+        "id": "B061.w17",
+        "w": "houseboat",
+        "t0": 5.094,
+        "t1": 5.474
+       },
+       {
+        "id": "B061.w18",
+        "w": "both",
+        "t0": 5.474,
+        "t1": 5.914
+       },
+       {
+        "id": "B061.w19",
+        "w": "make",
+        "t0": 5.914,
+        "t1": 6.234
+       },
+       {
+        "id": "B061.w20",
+        "w": "room",
+        "t0": 6.234,
+        "t1": 6.414
+       },
+       {
+        "id": "B061.w21",
+        "w": "for",
+        "t0": 6.414,
+        "t1": 6.654
+       },
+       {
+        "id": "B061.w22",
+        "w": "people",
+        "t0": 6.654,
+        "t1": 6.934
+       },
+       {
+        "id": "B061.w23",
+        "w": "to",
+        "t0": 6.934,
+        "t1": 7.074
+       },
+       {
+        "id": "B061.w24",
+        "w": "stay",
+        "t0": 7.074,
+        "t1": 7.254
+       },
+       {
+        "id": "B061.w25",
+        "w": "aboard.",
+        "t0": 7.254,
+        "t1": 7.454
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B061.json + assets/audio/voice/placeholder-ravi/B061_ravi.wav",
+     "gain": 0.7595
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B061.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B061"
+   },
+   {
+    "id": "B062",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
+     "take_sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
+     "take_dur_s": 6.527417,
+     "lead_s": 0.25,
+     "tail_s": 0.3485,
+     "transcript": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+     "words": {
+      "take_sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9729,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.340 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1926
+      },
+      "items": [
+       {
+        "id": "B062.w01",
+        "w": "Look",
+        "t0": 0.0,
+        "t1": 0.3308
+       },
+       {
+        "id": "B062.w02",
+        "w": "at",
+        "t0": 0.3308,
+        "t1": 0.4281
+       },
+       {
+        "id": "B062.w03",
+        "w": "the",
+        "t0": 0.4281,
+        "t1": 0.5059
+       },
+       {
+        "id": "B062.w04",
+        "w": "houseboat,",
+        "t0": 0.5059,
+        "t1": 0.9923
+       },
+       {
+        "id": "B062.w05",
+        "w": "that",
+        "t0": 1.1869,
+        "t1": 1.3426
+       },
+       {
+        "id": "B062.w06",
+        "w": "little",
+        "t0": 1.3426,
+        "t1": 1.6928
+       },
+       {
+        "id": "B062.w07",
+        "w": "step",
+        "t0": 1.6928,
+        "t1": 2.0819
+       },
+       {
+        "id": "B062.w08",
+        "w": "from",
+        "t0": 2.0819,
+        "t1": 2.3932
+       },
+       {
+        "id": "B062.w09",
+        "w": "the",
+        "t0": 2.3932,
+        "t1": 2.6073
+       },
+       {
+        "id": "B062.w10",
+        "w": "tip",
+        "t0": 2.6073,
+        "t1": 2.977
+       },
+       {
+        "id": "B062.w11",
+        "w": "of",
+        "t0": 2.977,
+        "t1": 3.1715
+       },
+       {
+        "id": "B062.w12",
+        "w": "boatness",
+        "t0": 3.1715,
+        "t1": 3.5996
+       },
+       {
+        "id": "B062.w13",
+        "w": "sets",
+        "t0": 3.5996,
+        "t1": 3.8525
+       },
+       {
+        "id": "B062.w14",
+        "w": "it",
+        "t0": 3.8525,
+        "t1": 4.0277
+       },
+       {
+        "id": "B062.w15",
+        "w": "apart.",
+        "t0": 4.0277,
+        "t1": 4.2028
+       },
+       {
+        "id": "B062.w16",
+        "w": "Where",
+        "t0": 4.7476,
+        "t1": 5.0784
+       },
+       {
+        "id": "B062.w17",
+        "w": "does",
+        "t0": 5.0784,
+        "t1": 5.2146
+       },
+       {
+        "id": "B062.w18",
+        "w": "that",
+        "t0": 5.2146,
+        "t1": 5.4091
+       },
+       {
+        "id": "B062.w19",
+        "w": "direction",
+        "t0": 5.4091,
+        "t1": 5.8372
+       },
+       {
+        "id": "B062.w20",
+        "w": "come",
+        "t0": 5.8372,
+        "t1": 6.1874
+       },
+       {
+        "id": "B062.w21",
+        "w": "from?",
+        "t0": 6.1874,
+        "t1": 6.5274
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B062.json + assets/audio/voice/placeholder-ravi/B062_ravi.wav",
+     "gain": 0.7577
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B062.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?"
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B062"
+   },
+   {
+    "id": "B063",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
+     "take_sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
+     "take_dur_s": 7.028104,
+     "lead_s": 0.25,
+     "tail_s": 0.4,
+     "transcript": "Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+     "words": {
+      "take_sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9613,
+       "offset_s": -0.001,
+       "anchor": "first onset->0, last onset->take_dur-0.241 (median word dur), last t1=take_dur",
+       "overflow_s": 1.6929
+      },
+      "items": [
+       {
+        "id": "B063.w01",
+        "w": "Let's",
+        "t0": 0.0,
+        "t1": 0.5768
+       },
+       {
+        "id": "B063.w02",
+        "w": "take",
+        "t0": 0.5768,
+        "t1": 0.6922
+       },
+       {
+        "id": "B063.w03",
+        "w": "a",
+        "t0": 0.6922,
+        "t1": 0.8075
+       },
+       {
+        "id": "B063.w04",
+        "w": "copy",
+        "t0": 0.8075,
+        "t1": 1.2305
+       },
+       {
+        "id": "B063.w05",
+        "w": "of",
+        "t0": 1.2305,
+        "t1": 1.442
+       },
+       {
+        "id": "B063.w06",
+        "w": "that",
+        "t0": 1.442,
+        "t1": 1.6727
+       },
+       {
+        "id": "B063.w07",
+        "w": "little",
+        "t0": 1.6727,
+        "t1": 2.0957
+       },
+       {
+        "id": "B063.w08",
+        "w": "step",
+        "t0": 2.0957,
+        "t1": 2.4812
+       },
+       {
+        "id": "B063.w09",
+        "w": "back",
+        "t0": 2.4812,
+        "t1": 2.8264
+       },
+       {
+        "id": "B063.w10",
+        "w": "to",
+        "t0": 2.8264,
+        "t1": 3.0379
+       },
+       {
+        "id": "B063.w11",
+        "w": "the",
+        "t0": 3.0379,
+        "t1": 3.1532
+       },
+       {
+        "id": "B063.w12",
+        "w": "common",
+        "t0": 3.1532,
+        "t1": 3.4608
+       },
+       {
+        "id": "B063.w13",
+        "w": "origin.",
+        "t0": 3.4608,
+        "t1": 3.73
+       },
+       {
+        "id": "B063.w14",
+        "w": "As",
+        "t0": 4.3078,
+        "t1": 4.5376
+       },
+       {
+        "id": "B063.w15",
+        "w": "the",
+        "t0": 4.5376,
+        "t1": 4.6529
+       },
+       {
+        "id": "B063.w16",
+        "w": "copy",
+        "t0": 4.6529,
+        "t1": 4.826
+       },
+       {
+        "id": "B063.w17",
+        "w": "grows,",
+        "t0": 4.826,
+        "t1": 5.1538
+       },
+       {
+        "id": "B063.w18",
+        "w": "it",
+        "t0": 5.5768,
+        "t1": 5.6921
+       },
+       {
+        "id": "B063.w19",
+        "w": "still",
+        "t0": 5.6921,
+        "t1": 6.0757
+       },
+       {
+        "id": "B063.w20",
+        "w": "points",
+        "t0": 6.0757,
+        "t1": 6.3641
+       },
+       {
+        "id": "B063.w21",
+        "w": "the",
+        "t0": 6.3641,
+        "t1": 6.5958
+       },
+       {
+        "id": "B063.w22",
+        "w": "same",
+        "t0": 6.5958,
+        "t1": 6.7871
+       },
+       {
+        "id": "B063.w23",
+        "w": "way.",
+        "t0": 6.7871,
+        "t1": 7.0281
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B063.json + assets/audio/voice/placeholder-ravi/B063_ravi.wav",
+     "gain": 0.7736
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B063.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B063"
+   },
+   {
+    "id": "B064",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B064_ravi.wav",
+     "take_sha256": "d10b034f4abc3e15dc4029730e6e7f03b42dd8bf8fd7b5759c7311d959730409",
+     "take_dur_s": 6.752708,
+     "lead_s": 0.25,
+     "tail_s": 0.4,
+     "transcript": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+     "words": {
+      "take_sha256": "d10b034f4abc3e15dc4029730e6e7f03b42dd8bf8fd7b5759c7311d959730409",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B064.w01",
+        "w": "That",
+        "t0": 0.0,
+        "t1": 0.26
+       },
+       {
+        "id": "B064.w02",
+        "w": "step",
+        "t0": 0.26,
+        "t1": 0.66
+       },
+       {
+        "id": "B064.w03",
+        "w": "points",
+        "t0": 0.66,
+        "t1": 1.02
+       },
+       {
+        "id": "B064.w04",
+        "w": "toward",
+        "t0": 1.02,
+        "t1": 1.46
+       },
+       {
+        "id": "B064.w05",
+        "w": "the",
+        "t0": 1.46,
+        "t1": 1.82
+       },
+       {
+        "id": "B064.w06",
+        "w": "idea",
+        "t0": 1.82,
+        "t1": 2.08
+       },
+       {
+        "id": "B064.w07",
+        "w": "of",
+        "t0": 2.08,
+        "t1": 2.34
+       },
+       {
+        "id": "B064.w08",
+        "w": "a",
+        "t0": 2.34,
+        "t1": 2.42
+       },
+       {
+        "id": "B064.w09",
+        "w": "house.",
+        "t0": 2.42,
+        "t1": 2.76
+       },
+       {
+        "id": "B064.w10",
+        "w": "It",
+        "t0": 3.22,
+        "t1": 3.34
+       },
+       {
+        "id": "B064.w11",
+        "w": "is",
+        "t0": 3.34,
+        "t1": 3.7
+       },
+       {
+        "id": "B064.w12",
+        "w": "part",
+        "t0": 3.7,
+        "t1": 3.92
+       },
+       {
+        "id": "B064.w13",
+        "w": "of",
+        "t0": 3.92,
+        "t1": 4.08
+       },
+       {
+        "id": "B064.w14",
+        "w": "what",
+        "t0": 4.08,
+        "t1": 4.2
+       },
+       {
+        "id": "B064.w15",
+        "w": "makes",
+        "t0": 4.2,
+        "t1": 4.38
+       },
+       {
+        "id": "B064.w16",
+        "w": "the",
+        "t0": 4.38,
+        "t1": 4.58
+       },
+       {
+        "id": "B064.w17",
+        "w": "houseboat",
+        "t0": 4.58,
+        "t1": 5.06
+       },
+       {
+        "id": "B064.w18",
+        "w": "a",
+        "t0": 5.06,
+        "t1": 5.42
+       },
+       {
+        "id": "B064.w19",
+        "w": "boat",
+        "t0": 5.42,
+        "t1": 5.72
+       },
+       {
+        "id": "B064.w20",
+        "w": "you",
+        "t0": 5.72,
+        "t1": 6.04
+       },
+       {
+        "id": "B064.w21",
+        "w": "can",
+        "t0": 6.04,
+        "t1": 6.2
+       },
+       {
+        "id": "B064.w22",
+        "w": "live",
+        "t0": 6.2,
+        "t1": 6.44
+       },
+       {
+        "id": "B064.w23",
+        "w": "on.",
+        "t0": 6.44,
+        "t1": 6.74
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B064.json + assets/audio/voice/placeholder-ravi/B064_ravi.wav",
+     "gain": 0.7727
+    },
+    "visual": {
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B064.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B064"
+   },
+   {
+    "id": "B065",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
+     "take_sha256": "e35ff16695ef12266cc9f4a8b4e2faae9ab9676c5e333f157df8f562ca2c0f1f",
+     "take_dur_s": 6.901125,
+     "lead_s": 0.25,
+     "tail_s": 0.239188,
+     "transcript": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+     "words": {
+      "take_sha256": "e35ff16695ef12266cc9f4a8b4e2faae9ab9676c5e333f157df8f562ca2c0f1f",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9971,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.340 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1789
+      },
+      "items": [
+       {
+        "id": "B065.w01",
+        "w": "As",
+        "t0": 0.0,
+        "t1": 0.5584
+       },
+       {
+        "id": "B065.w02",
+        "w": "we",
+        "t0": 0.5584,
+        "t1": 0.7179
+       },
+       {
+        "id": "B065.w03",
+        "w": "draw",
+        "t0": 0.7179,
+        "t1": 0.9174
+       },
+       {
+        "id": "B065.w04",
+        "w": "closer,",
+        "t0": 0.9174,
+        "t1": 1.3362
+       },
+       {
+        "id": "B065.w05",
+        "w": "the",
+        "t0": 1.735,
+        "t1": 1.8746
+       },
+       {
+        "id": "B065.w06",
+        "w": "house",
+        "t0": 1.8746,
+        "t1": 2.2535
+       },
+       {
+        "id": "B065.w07",
+        "w": "arrow",
+        "t0": 2.2535,
+        "t1": 2.5925
+       },
+       {
+        "id": "B065.w08",
+        "w": "resolves",
+        "t0": 2.5925,
+        "t1": 3.1111
+       },
+       {
+        "id": "B065.w09",
+        "w": "into",
+        "t0": 3.1111,
+        "t1": 3.6694
+       },
+       {
+        "id": "B065.w10",
+        "w": "a",
+        "t0": 3.6694,
+        "t1": 3.8888
+       },
+       {
+        "id": "B065.w11",
+        "w": "cluster.",
+        "t0": 3.8888,
+        "t1": 4.2278
+       },
+       {
+        "id": "B065.w12",
+        "w": "The",
+        "t0": 4.9857,
+        "t1": 5.1053
+       },
+       {
+        "id": "B065.w13",
+        "w": "direction",
+        "t0": 5.1053,
+        "t1": 5.5042
+       },
+       {
+        "id": "B065.w14",
+        "w": "we",
+        "t0": 5.5042,
+        "t1": 5.7435
+       },
+       {
+        "id": "B065.w15",
+        "w": "followed",
+        "t0": 5.7435,
+        "t1": 6.0227
+       },
+       {
+        "id": "B065.w16",
+        "w": "was",
+        "t0": 6.0227,
+        "t1": 6.4016
+       },
+       {
+        "id": "B065.w17",
+        "w": "its",
+        "t0": 6.4016,
+        "t1": 6.5611
+       },
+       {
+        "id": "B065.w18",
+        "w": "average.",
+        "t0": 6.5611,
+        "t1": 6.9011
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B065.json + assets/audio/voice/placeholder-ravi/B065_ravi.wav",
+     "gain": 0.9258
+    },
+    "visual": {
+     "camera": {
+      "move": "push",
+      "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md (camera locked/holds; B065 push in along house arrow)",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held 13-arrow fan in computer void"
+       },
+       {
+        "at": {
+         "word": "B065.w01",
+         "off": 0
+        },
+        "pose": "held 13-arrow fan in computer void"
+       }
+      ]
+     },
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
+    },
+    "arc": "ARC-9",
+    "written": {
+     "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average."
+    },
+    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B065"
+   }
+  ]
+ }
+}
