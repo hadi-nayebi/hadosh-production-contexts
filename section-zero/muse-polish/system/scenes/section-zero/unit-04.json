@@ -366,7 +366,7 @@
      },
      "choreography": {
       "idea": "a reference speed",
-      "move": "camera holds low view; floating grid becomes reference level, speedboat above it readout [6, 2, 3], slower houseboat just below, thin guide lines to vertical axis, SPEED label handwritten beside axis; above/below read off boats, no word pulse",
+      "move": "camera holds low view; floating grid becomes reference level, speedboat above it readout [6, 2, 3], slower houseboat just below, thin guide lines to vertical axis, SPEED label handwritten beside axis; above/below read off boats, no word pulse; speedboat holds its above-grid pose to beat end, climb does not start in B037",
       "why": "grid is reference; above/below read off boats",
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md reference speed"
      },
@@ -481,25 +481,6 @@
        },
        "why": "handwritten SPEED up-arrow beside vertical axis",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
-       "exit": {
-        "kind": "fade"
-       }
-      },
-      {
-       "id": "speedboat-climb-start",
-       "role": "motion",
-       "time": [
-        4.7,
-        {
-         "voice_end": true,
-         "off": -0.19275
-        }
-       ],
-       "entry": {
-        "kind": "draw"
-       },
-       "why": "speedboat starts climbing toward top edge ~1s before named",
-       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P4",
        "exit": {
         "kind": "fade"
        }
@@ -701,16 +682,20 @@
        "id": "speedboat-rise",
        "role": "motion",
        "time": [
-        0.25,
+        {
+         "word": "B038.w01",
+         "edge": "onset",
+         "off": "std:cut-on-word"
+        },
         1.59
        ],
        "entry": {
         "kind": "draw"
        },
-       "why": "speedboat finishes climb to top of frame on Watch the speedboat rise",
+       "why": "speedboat climb starts on 'Watch' (B038.w01 onset, beat-local 0.250175), not in B037, and reaches top of frame by P5 end 1.59 on 'Watch the speedboat rise'",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
        "pulse": {
-        "at": 0.25,
+        "at": 0.250175,
         "word": "B038.w01",
         "kind": "TARGET"
        },
