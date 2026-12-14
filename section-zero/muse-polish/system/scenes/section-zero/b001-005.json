@@ -1,6 +1,7 @@
 {
  "_readme": [
   "Fragment of section-zero-b001-035.final.json: beats B001-005 and the render subtrees / clips / signals / cues this stretch owns.",
+  "ATOM-B003-MIN-GAP (row 6471, 2026-12-14): B002 timing.pause_after_s 0.25 added; B002->B003 inter-voice gap measured -35 dB gain-adjusted 10 ms RMS: hadi 0.497 s, ravi 0.517 s (band 0.6-1.2), now 0.747/0.767 s; same shift closes B002 density (row 6473): ravi speech 3.22 s / 4.35 s = 74.0% (<=75%); pause carries no scripted visual action (fragment nodes/signals/cues carry no B002/B003 anchor; B003 count-bounce entrance shifts with its beat); takes untouched, never time-stretched.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
@@ -133,7 +134,8 @@
     "src": [
      5.267,
      9.367
-    ]
+    ],
+    "pause_after_s": 0.25
    },
    "src": "plans/context/units/unit-01/transcript-beats.md#B002"
   },

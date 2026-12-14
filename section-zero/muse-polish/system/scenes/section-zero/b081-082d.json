@@ -1,5 +1,6 @@
 {
  "_readme": [
+  "ATOM-B082A-DENSITY (row 6450, 2026-12-14): B082.1 timing.pause_after_s 0.35 added; measured speech 3.68 s (-35 dB, pauses >=0.15 s excluded) in beat 4.728417 s = 77.8% density breach, now 3.68/5.078417 = 72.5% (<=75%), pace 19 syl/3.68 s = 5.16 syl/s in band, exit speech gap ~0.91 s; take untouched, never time-stretched.",
   "b081-082d: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B081 (row 5335, 2026-12-12): B081 pace 4.19->4.95 syl/s (new Ravi take, same words); B081-B082d re-timed inside fragment, speech gaps 0.650 s; outer beat boundaries held then; alt-b082/b082b/b082d fork/rejoin re-pinned in the same job.",
   "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): B082d end/B083 start 566.345719->565.227135, skel-cap-b082d end -> 563.343802; B082d->B083 speech gap 1.998792->0.650 s.",
@@ -33,7 +34,8 @@
     "src": [
      635.042524,
      639.770941
-    ]
+    ],
+    "pause_after_s": 0.35
    },
    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B082.1"
   },
