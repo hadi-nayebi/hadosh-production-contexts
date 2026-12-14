@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "ESC-BRANCHSYNC-0550",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/41251.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0613-1214 review effective yes ok6 wrong0 + L-746/L-747 Reviews applied rows",
+  "enqueued_at": 1797247021.8020792
+ },
+ {
+  "job_id": "SYNC-MERGE-0618",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30352.md",
+   "jobs/ctx/37717.md",
+   "jobs/ctx/40691.md",
+   "jobs/ctx/41211.md",
+   "jobs/ctx/41371.md",
+   "jobs/ctx/44811.md",
+   "jobs/ctx/MANIFESTO-0600-1214.md",
+   "jobs/ctx/TLDR-0557-1214.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0618",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-05/APPLY_WAVE.md",
+   "context/units/unit-05/APPROVED.md",
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/REQUESTS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 422,
+  "lines_removed": 97,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    0,
+    11874
+   ],
+   "APPROVED.md": [
+    986,
+    1483
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

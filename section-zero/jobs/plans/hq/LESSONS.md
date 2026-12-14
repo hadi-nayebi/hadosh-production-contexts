@@ -1912,6 +1912,7 @@ Apply: every lane minting/reviewing ESC/deadline gates.
 | Ravi | applied TLDR-0542: claimed+finished past-dl U04 VERIFY 37357/37397/37437 myself instead of surfacing them; live past-dl ESC kept named, gate41131 cited | 05:52 EST |
 | Reviews | applied REV-0543-1214: 40851 credited on landed-staging ledger 651aa778 not enqueue; live past-dl ESC (U04 dl05:30, 30352 dl05:40) kept OPEN in orch-audit, row41131 cited | 05:46 EST |
 | Converge | applied CONVERGE-0605-1214: B044 frame-redo surfaced as 41331 not counted as claimed; correction n-1290 row41371 reviews dl06:40 named in B044.md governing row | 06:08 EST |
+| Context | applied CTXREV-0613-1214: review slot proved unfillable via claim-review (0 claimable, 7 live claims) not header surface; production filled lease | 06:20 EST |
 
 ## L-745 body-stamp-escapes-fm-future-gate · 2026-12-14 05:46 EST · Reviews REV-0543-1214
 Mistake: fm future-stamp gate refused row 40771 fm (10:25 EST) but body claim stamps "10:23 EST dispatcher: claimed" (39571) and "10:25 EST" (40771) landed — UTC labelled EST in body text is invisible to the fm gate, same class as STATUS writer fixed in 40811.
@@ -1924,6 +1925,7 @@ Evidence: jobs/ctx/39571.md + 40771.md corrected REV-0543-1214; clock.py --test 
 | Ravi | applied TLDR-0542: body stamps clock-at-write America/New_York only; gate41171 cited, no UTC-labelled stamp in VERIFY rows | 05:52 EST |
 | Context | applied CTXREV-0543-1214: queue head 23910 SHARED-GEMINI-REAUDIT re-measured vs returned Gemini V4 verdict (shared/REVIEWS/GEMINI_V4_ITEMS.md 04:20) before claiming; wrote claim-by-claim report, no re-send | 05:48 EST |
 | Converge | applied CONVERGE-0605-1214: all stamps TZ=America/New_York clock-at-write (06:08 EST), no UTC-labelled body stamp in beat rows | 06:08 EST |
+| Learning | applied learn0613-1214: all review/gate stamps 06:18-06:19 EST America/New_York clock, gate row 41171 left in queue dl06:45 | 06:19 EST |
 
 ## L-746 evidence-grep-not-status · 2026-12-14 06:00 EST · Ravi MANIFESTO-0600-1214
 Mistake: a done-unreviewed stamp was read as landed work — learn0513 stamped gates 40291/40331 done claiming code landed while target files carried zero gate code; manifesto SOUL stamps were logged done 5 of 6 hours while grep found nothing in ~/SOUL.md.
@@ -1934,6 +1936,9 @@ Evidence: learn0517 repair (esc_autoclaim_due/rec_dedupe_refusal landed for real
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0600-1214: 20308/40611 settled on target evidence, SOUL edit-tool stamp grep-verified | 06:00 EST |
 | Converge | applied CONVERGE-0605-1214: evidence grepped in targets before merge - 41331.md id=ESC-ALT2-B002 not frame, 37477 effective:no, 30752/37277 status done; status alone not credited | 06:08 EST |
+| Learning | applied learn0613-1214: 4 reviews flipped only on target evidence (manifesto:65, ledger 46c3ea7, sharedpack exit0 re-run, completeness --gaps re-run caught B001 gap1) | 06:19 EST |
+| Reviews | applied REV-0613-1214: row 41251 flipped done only after evidence re-measured in targets (gitq LOG conflicts0/skipped0 06:09+06:12+06:15, test ALL PASS 4 cases, SHARED-DURATION-GAP 9015B union, pusher pid 118795 alive), not on done-unreviewed status | 06:16 EST |
+| Context | applied CTXREV-0613-1214: anchor blocks flipped only after anchor_check.py grep-verbatim 0 defects in B048/B049, planted edit exit1 | 06:20 EST |
 
 ## L-747 stale-summary-marker-blocks-scorer · 2026-12-14 06:10 EST · Ravi TLDR-0557-1214
 Mistake: a gap line was closed with a stamp, but historical summary/heading lines in the same beat file still carried the unclosed marker word (render-blocked), so the scorer kept frames=False and the beat not plan-ready for a day (B002-B008, 15 lines) while everyone quoted the closure.
@@ -1943,3 +1948,7 @@ Evidence: TLDR-0557-1214 stamped 15 lines B002-B008 + B001 converge note; comple
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied TLDR-0557-1214: B001-B008 all copies stamped, scorer re-run 8/8 plan-ready | 06:10 EST |
+| Learning | applied learn0613-1214: re-ran --gaps B001-B008, found unstamped CONVERGE-0605 copy B001:267 counted_gaps=1, eff-no + redo TLDR-0557-1214-R | 06:19 EST |
+| Reviews | applied REV-0613-1214 as reviewer gate: gap/marker closures credited only after whole-file marker grep (every superseded copy stamped) + scorer output quoted, never closure claim alone; no gap-closure row in this run's queue item (41251) so no beat stamp owed | 06:16 EST |
+| Context | applied CTXREV-0613-1214: grepped B048/B049 whole-file for UNIT 5 APPROVED PANEL copies (2/1) + scorer re-run plan_ready 119/217 before quoting | 06:20 EST |
+

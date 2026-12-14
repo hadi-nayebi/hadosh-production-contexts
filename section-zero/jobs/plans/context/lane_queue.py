@@ -672,7 +672,8 @@ def test():
                    and 'UPDF-FIX-U04-B042' not in cq3 and 'SKEL-U04-CAPTION-KEYS' not in cq3
                    and '36157' in _cq3_rows and '43' not in _cq3_rows
                    and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-13' in [d['id'] for d in claimable('noema')]
-                   and len(_u04_release_rows()) == 53
+                   and len({x for x in _u04_release_rows() if x[1].startswith(('UPDF-APPLY-U04', 'ANCHOR-U04', 'UPDF-VERIFY-U04'))}) == 44  # U05-RELEASE-0605: 13+18+13 U04 UPDF pairs; all waves now read
+                   and ('42211', 'ANCHOR-U05-P1') in _u04_release_rows() and ('42251', 'ANCHOR-U05-P100') in _u04_release_rows()  # U05 hinge P1/P100 on B048 pass the freeze
                    and ('20308', 'SKEL-U04-CAPTION-KEYS') not in _u04_release_rows())
     print('CLAIMABLE-FROZEN', 'PASS' if ok_frozen_q else 'FAIL', cq3)
     # GATE-GAP-AUTOSETTLE-0413 planted: settled GAP auto-settles, live OPEN keyword stays
@@ -915,13 +916,19 @@ _U04_RELEASE_CACHE = {}
 def _u04_release_rows():
     if U04_APPLY_WAVE not in _U04_RELEASE_CACHE:
         rel = set()
-        try:
-            for line in open(U04_APPLY_WAVE, errors='ignore'):
-                m = re.match(r'\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|', line)
-                if m:
-                    rel.add((m.group(1), m.group(2).strip()))
-        except OSError:
-            pass
+        # U05-RELEASE-0605: release rows of EVERY approved unit's APPLY_WAVE
+        # pass the freeze (Unit 5 ANCHOR P1/P100 sit on hinge beat B048 and
+        # were held as frozen). Env override (tests) reads that one file only.
+        waves = [U04_APPLY_WAVE] if os.environ.get('LANE_QUEUE_U04_APPLY_WAVE') else \
+            sorted(glob.glob(os.path.join(HERE, 'units', 'unit-*', 'APPLY_WAVE.md')))
+        for wf in waves:
+            try:
+                for line in open(wf, errors='ignore'):
+                    m = re.match(r'\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|', line)
+                    if m:
+                        rel.add((m.group(1), m.group(2).strip()))
+            except OSError:
+                pass
         _U04_RELEASE_CACHE[U04_APPLY_WAVE] = rel
     return _U04_RELEASE_CACHE[U04_APPLY_WAVE]
 def _is_u04_release(d):
