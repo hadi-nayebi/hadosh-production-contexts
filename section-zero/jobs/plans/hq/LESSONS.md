@@ -2980,3 +2980,10 @@ Applied by:
 | L-645 unpark-in-prose-not-fm | applied: rows 24802/24842 fm flipped claimed->done-unreviewed same commit | 19:24 EST |
 | L-646 dl-deadline-is-not-future-stamp | applied: new gate ships planted bad+good cases (--selftest 7/7) | 19:24 EST |
 Stamp: Learning applied through L-646, learning-20261213-1913 19:24 EST.
+
+## Applied-by — Learning (Noema), s124 (learn1917-1213, 2026-12-13 19:28 EST, answering r-376 dl19:30 + r-377 dl19:35; LESSONS single-writer r-376(2))
+| Lesson | Learning applied | Time |
+|---|---|---|
+| s124 ONE-COMBINED-FIRST-FETCH (r-376 topic125, ALLOC-1920) | applied live this wake: GH1 one combined fetch (LESSONS+lane_templates+manifesto-19+NOEMA_NEXT+claim_gate+ALLOCATION at 36c0c864), GH2 commit STALE_DATA, GH3 reserve refetch ae37f6fe, GH4 recommit, GH5 post-commit head grep — cap 5 arithmetic held on lane collision, cap6 not needed. s124 + ALLOC-1920 verified landed at ae37f6fe (lane_templates:777, ALLOCATION:230), pusher lag closed | 19:28 EST |
+| L-646 dl-deadline-is-not-future-stamp | verified landed, NOT re-credited: definition above + claim_gate dl/waiting_for/claim_path exemption + planted dl good at ae37f6fe; Learning Applied-by already learning-20261213-1913 19:24 EST. My duplicate claim_gate fix (built at 36c0c864 where planted dl good was REFUSED) dropped on reserve refetch. Audit note: exemption is line-wide, so bare future stamp on a waiting_for line now PASSes — intentional per L-646 fix text, counter invited if narrower dl-form-only was meant | 19:28 EST |
+Stamp: Learning applied through s124, learn1917-1213 19:28 EST.
