@@ -6,7 +6,7 @@ Writes:
   contact-NN.jpg     1 frame per second at 480x270 (25%), 4 columns, 40 frames a sheet
   phone-NN.jpg       the opening 15 s and every second with a label, at 390 px wide (phone view)
   seams.jpg          every shot change (a group or plate fading in) in the units: 0.2 s before, 0.4 s after
-  frozen.txt         stretches where consecutive frames are identical (unintended holds show up here)
+  frozen.txt         runs of 0.5 s or more with almost no change between frames (under 0.05 mean abs), opening and end card marked intended
 """
 import json, os, subprocess, sys, glob
 from PIL import Image, ImageDraw
@@ -59,12 +59,29 @@ if ims:
         ImageDraw.Draw(S).text((4, y+3), f'cut {c:.2f} s: -0.2 s | +0.4 s', fill=(255, 0, 255))
     S.save(os.path.join(out, 'seams.jpg'), quality=88)
 
-# 4. frozen stretches (mpdecimate keeps only frames that differ; gaps > 0.5 s are holds)
-log = subprocess.run(['ffmpeg', '-v', 'info', '-i', mp4, '-vf', 'mpdecimate=hi=64*4:lo=64*2:frac=0.33,showinfo', '-an', '-f', 'null', '-'],
-                     capture_output=True, text=True).stderr
-ts = [float(l.split('pts_time:')[1].split()[0]) for l in log.splitlines() if 'pts_time:' in l]
-holds = [(a, b) for a, b in zip(ts, ts[1:]) if b-a > 0.5]
+# 4. frozen stretches: the mean absolute change between consecutive frames (192x108 grey, 0-255) per frame.
+#    Moving shots measure 0.3-3; a camera at the flat end of a long ease measures under 0.05, which reads as frozen.
+#    Any run under FROZEN for HOLD s or more is listed; the film's first frames and its end card are the intended holds.
+FROZEN, HOLD = 0.05, 0.5
+import numpy as np
+W, H = 192, 108
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', mp4, '-vf', f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+prev, dd = None, []
+while True:
+    buf = p.stdout.read(W*H)
+    if len(buf) < W*H: break
+    f = np.frombuffer(buf, np.uint8).astype(np.int16)
+    if prev is not None: dd.append(float(np.abs(f-prev).mean()))
+    prev = f
+holds, st = [], None
+for i, v in enumerate(dd + [99.0]):
+    if v < FROZEN and st is None: st = i
+    if v >= FROZEN and st is not None:
+        a_, b_ = (st+1)/30, (i+1)/30
+        if b_-a_ >= HOLD: holds.append((a_, b_, 'intended: opening' if a_ < 0.5 else 'intended: end card' if b_ > len(dd)/30-1.6 else 'UNINTENDED'))
+        st = None
 with open(os.path.join(out, 'frozen.txt'), 'w') as f:
-    f.write('Stretches longer than 0.5 s with no visible change (start s, end s):\n')
-    for a, b in holds: f.write(f'{a:.2f}\t{b:.2f}\t{b-a:.2f} s\n')
-print(f'{int(dur)} contact frames, {len(cuts)} seams, {len(holds)} holds > 0.5 s -> {out}')
+    f.write(f'Runs of {HOLD} s or more where consecutive frames change by under {FROZEN} (mean abs, 192x108 grey, 0-255); moving shots measure 0.3-3:\n')
+    for a_, b_, why in holds: f.write(f'{a_:.2f}\t{b_:.2f}\t{b_-a_:.2f} s\t{why}\n')
+    if not holds: f.write('none\n')
+print(f'{int(dur)} contact frames, {len(cuts)} seams, {sum(h[2]=='UNINTENDED' for h in holds)} unintended holds -> {out}')

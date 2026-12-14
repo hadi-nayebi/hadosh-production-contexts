@@ -1351,7 +1351,7 @@
     {
      "type": "panel",
      "id": "win-room4",
-     "asset": "win_room",
+     "asset": "tower6",
      "size": [
       2304,
       1188
@@ -1367,7 +1367,7 @@
       "at": 155.6,
       "dur": "std"
      },
-     "why": "the same desk the camera entered at 96.7 s, now with the paper's title, authors and print on it as the chapter left it (tools/assets/window_layers.py draws the u3-paper shot's own text onto the plate); same size and depth behind the glass as on the way in"
+     "why": "review 3 blocker 5: the window shows the desk exactly as the chapter leaves it at 152.2 s, the finished layer stack (tower6, the plate the last U3 shot ends on), not the paper from 96.7 s; same plate size and camera, so the stack lines up through the glass"
     },
     {
      "type": "panel",

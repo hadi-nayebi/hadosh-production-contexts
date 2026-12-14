@@ -26,6 +26,7 @@ cx, cy = A['cube_base'][:2]
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); r = np.hypot(xx - cx, yy - cy)
 w1 = 1 - smooth((r - 520) / 200); w3 = smooth((r - 1150) / 200); w2 = np.clip(1 - w1 - w3, 0, 1)
 for k, wk in ((1, w1), (2, w2), (3, w3)): save(net * wk[..., None], f'city_net{k}')
+save(net, 'city_net')   # the whole network, for the step on 'cognitive'
 save(load('pool'), 'city_pool'); save(load('ind'), 'city_ind')
 json.dump(A, open('tools/blender/u2_city_anchors.json', 'w'), indent=1)
 print('city layers written', W, H, 'cube base at', cx, cy)

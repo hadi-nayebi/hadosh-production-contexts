@@ -8,18 +8,41 @@ For every readable text (texture is never logged) at every sample where it is at
   - no two readable boxes overlap (words on swarm tiles are checked against each other too)
   - no swarm tile is drawn over a word that is on screen (cross)
   - no on-screen string says 'learn' (narration may; on-screen claims about the model may not)
-Samples wholly outside the frame, words smeared by more than SMEAR px of whip-pan blur, and words past the read window their
+Samples wholly outside the frame, words smeared by more than SMEAR px of blur inside a declared whip window (a unit's mblur track), and words past the read window their
 node declares (readUntil: the narration and the camera have left them, and they ride out of frame with their object) are counted
 and listed by element, and checked only for overlap.
 Exit 1 on any failure."""
-import json, sys, re
+import json, sys, re, glob, os
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+def whips():
+    """Declared whip windows: every span of a unit's mblur track where the blur is above 0, merged."""
+    W = []
+    def walk(n):
+        if isinstance(n, dict):
+            m = n.get('mblur') if isinstance(n.get('mblur'), list) else (n.get('tracks') or {}).get('mblur')
+            if isinstance(m, list) and m and all(isinstance(k, list) for k in m):
+                ks = [k for k in m if isinstance(k[0], (int, float))]
+                for k0, k1 in zip(ks, ks[1:]):          # a segment blurs if either end is above 0
+                    if k0[1] > 0 or k1[1] > 0: W.append((k0[0], k1[0]))
+                if ks and ks[-1][1] > 0: W.append((ks[-1][0], ks[-1][0] + 0.1))
+            for v in n.values(): walk(v)
+        elif isinstance(n, list):
+            for v in n: walk(v)
+    for f in sorted(glob.glob(os.path.join(ROOT, 'units', '*', 'unit.json'))): walk(json.load(open(f)))
+    W = sorted(set(W)); M = []
+    for a, b in W:
+        if M and a <= M[-1][1]: M[-1] = (M[-1][0], max(M[-1][1], b))
+        else: M.append((a, b))
+    return M
+WHIPS = whips()
+def in_whip(t): return any(a - 0.05 <= t <= b + 0.05 for a, b in WHIPS)
 SAFE = (96, 54, 1824, 1026)
 SMEAR = 40   # px of on-screen motion blur above which a word is a streak (a whip pan), not text to read
 SECONDARY = {'source', 'sourceL', 'inkS'}; TITLE = {'title'}
 def minimum(tier): return 80 if tier in TITLE else 48 if tier in SECONDARY else 63
 def main():
     src = sys.argv[1]; out = sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else None
-    data = json.load(open(src)); fails = {}; n = 0; offframe = [0]; smeared = [0]; after = {}
+    data = json.load(open(src)); fails = {}; n = 0; offframe = [0]; smeared = {}; after = {}
     def fail(kind, key, t, msg):
         k = (kind, key); f = fails.setdefault(k, {'kind': kind, 'key': key, 'from': t, 'to': t, 'msg': msg}); f['to'] = t
     for s in data:
@@ -30,7 +53,7 @@ def main():
         for x in vis:
             b = x['box']
             if b[0] > 1920 or b[1] > 1080 or b[0]+b[2] < 0 or b[1]+b[3] < 0: offframe[0] += 1; continue   # wholly outside the frame: not seen
-            if x.get('smear', 0) > SMEAR: smeared[0] += 1; continue   # inside a whip pan's blur: a streak, not readable text
+            if x.get('smear', 0) > SMEAR and in_whip(t): m = smeared.setdefault(x['id'], [t, t, 0]); m[1] = t; m[2] += 1; continue   # inside a declared whip pan's blur: a streak, not readable text
             key = f"{x['id']}:{x['text']}"
             if x.get('after'): a = after.setdefault(x['id'], [t, t, 0]); a[1] = t; a[2] += 1; continue   # past its declared read window
             if x['px'] < minimum(x['tier']) - 0.5: fail('size', key, t, f"{x['px']:.0f}px < {minimum(x['tier'])} ({x['tier']})")
@@ -44,7 +67,7 @@ def main():
                 ox = min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0]); oy = min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1])
                 if ox > 2 and oy > 2: fail('overlap', f"{vis[i]['id']}:{vis[i]['text']} x {vis[j]['id']}:{vis[j]['text']}", t, f'{ox:.0f}x{oy:.0f}px')
     rows = sorted(fails.values(), key=lambda f: f['from'])
-    lines = [f"# Text check ({src}): {n} text samples, {len(rows)} failures", '', f"Not checked: {offframe[0]} samples wholly outside the frame, {smeared[0]} inside a whip pan's blur (more than {SMEAR} px), {sum(a[2] for a in after.values())} past their read window (overlap still checked).", ''] + [f"- after the read window: {k} {a[0]:.2f}-{a[1]:.2f} s ({a[2]} samples)" for k, a in sorted(after.items(), key=lambda kv: kv[1][0])] + ['', '| kind | element | from | to | detail |', '|---|---|---|---|---|']
+    lines = [f"# Text check ({src}): {n} text samples, {len(rows)} failures", '', f"Not checked: {offframe[0]} samples wholly outside the frame, {sum(m[2] for m in smeared.values())} inside a declared whip pan's blur (more than {SMEAR} px, whip windows {', '.join(f'{a:.2f}-{b:.2f}' for a, b in WHIPS)}), {sum(a[2] for a in after.values())} past their read window (overlap still checked).", ''] + [f"- smeared in a whip: {k} {m[0]:.2f}-{m[1]:.2f} s ({m[2]} samples)" for k, m in sorted(smeared.items(), key=lambda kv: kv[1][0])] + [f"- after the read window: {k} {a[0]:.2f}-{a[1]:.2f} s ({a[2]} samples)" for k, a in sorted(after.items(), key=lambda kv: kv[1][0])] + ['', '| kind | element | from | to | detail |', '|---|---|---|---|---|']
     lines += [f"| {f['kind']} | {f['key']} | {f['from']:.2f} | {f['to']:.2f} | {f['msg']} |" for f in rows]
     txt = '\n'.join(lines); print(txt)
     if out: open(out, 'w').write(txt + '\n')

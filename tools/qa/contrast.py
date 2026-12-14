@@ -36,5 +36,7 @@ for (nid, text), L in sorted(spans.items(), key=lambda kv: kv[1][0][0]):
     Lb = float(np.percentile(Lb, 75 if light else 25)); r = (max(Lt, Lb)+0.05)/(min(Lt, Lb)+0.05)
     need = 3.0 if x['tier'] in ('title', 'number') else 4.5; ok = r >= need; fails += not ok
     rows.append(f"| {t:.2f} | {nid} | {text[:40]} | {x['tier']} | {r:.1f} | {need} | {'pass' if ok else 'FAIL'} |")
-txt = '\n'.join([f'# Contrast on {os.path.basename(mp4)}: {len(rows)} elements, {fails} failures', '', '| t | id | text | tier | ratio | need | result |', '|---|---|---|---|---|---|---|'] + rows)
+import time
+TL = os.path.join(ROOT, 'qa', 'text.json')
+txt = '\n'.join([f'# Contrast on {os.path.relpath(os.path.abspath(mp4), ROOT)}: {len(rows)} elements, {fails} failures', '', f'Frames cut from {os.path.relpath(os.path.abspath(mp4), ROOT)} (written {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(os.path.getmtime(mp4)))}); text boxes from qa/text.json (written {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(os.path.getmtime(TL)))}).', '', '| t | id | text | tier | ratio | need | result |', '|---|---|---|---|---|---|---|'] + rows)
 print(txt); open(out, 'w').write(txt+'\n') if out else None; sys.exit(1 if fails else 0)

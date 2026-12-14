@@ -513,6 +513,10 @@ const Q = (() => {
         const loop = shape.kind === 'stream' || shape.loop; const speed = shape.speed || 0; const pts = shape.points;
         let u = (i/N + r1*(shape.jitterU||0.6)/N); if (speed) { const L = pathAt(pts, 0)[2] || 1; u += t*speed/L; }
         if (loop) u = ((u % 1) + 1) % 1; else u = clamp(u);
+        // reach / tail: a flow that grows out from its source (reach 0 -> 1) and drains away from it (tail 0 -> 1): tokens
+        // outside [tail, reach] along the path are not drawn, so a stream starts and ends as moving matter, not as a fade
+        if (shape.reach !== undefined && u > sample(shape.reach, t, 1)) return null;
+        if (shape.tail !== undefined && u < sample(shape.tail, t, 0)) return null;
         const [p, dir] = pathAt(pts, u); const sp = sample(shape.spread, t, 0);
         const side = nrm(cross(dir, [0,1,0])); const a = (r2-0.5)*sp, b = (r3-0.5)*sp*(shape.flat ? 0.15 : 1);
         const w = (shape.wave||0)*Math.sin(u*25 - t*3 + i*0.2);
@@ -529,13 +533,13 @@ const Q = (() => {
     const rankCache = e._rank || (e._rank = {});
     const pos = (tt, i) => {
       let kk = 0; while (kk+1 < F.length && tt >= F[kk+1].at) kk++;
-      const fo = F[kk]; let to = shapeAt(fo.shape, i, N, tt, seed);
+      const fo = F[kk]; let to = shapeAt(fo.shape, i, N, tt, seed); if (!to) return null;
       if (kk > 0 || fo.from) {
         const prevShape = kk > 0 ? F[kk-1].shape : fo.from;
         let rank = i/N; if (fo.order === 'random') rank = rnd(i, seed+9); else if (fo.order === 'reverse') rank = 1 - i/N;
         else if (fo.order === 'distance') { const key = kk; if (!rankCache[key]) { const o = fo.origin || [0,0,0]; const ds = []; for (let q=0;q<N;q++) ds.push(Math.hypot(...sub(shapeAt(fo.shape,q,N,fo.at,seed), o))); const mx = Math.max(...ds)||1; rankCache[key] = ds.map(d=>d/mx); } rank = rankCache[key][i]; }
         const delay = (fo.stagger || 0)*rank; const u = clamp((tt - fo.at - delay)/(fo.dur || 1));
-        if (u < 1) { const from = shapeAt(prevShape, i, N, tt, seed); const kE = ease(fo.ease || 'inoutquint')(u);
+        if (u < 1) { const from = shapeAt(prevShape, i, N, tt, seed) || to; const kE = ease(fo.ease || 'inoutquint')(u);
           to = [lerp(from[0],to[0],kE), lerp(from[1],to[1],kE) + (fo.arc||0)*Math.sin(Math.PI*u)*(0.6+0.8*rnd(i+7,seed)), lerp(from[2],to[2],kE)]; }
       }
       if (jit.amp) { const a = sample(jit.amp, tt, 0); to = [to[0] + a*noise1(tt*jit.freq + i*1.7, 11), to[1] + a*noise1(tt*jit.freq + i*1.3, 12), to[2] + a*noise1(tt*jit.freq + i*0.9, 13)]; }
@@ -543,11 +547,11 @@ const Q = (() => {
     };
     const nShow = Math.floor(N*show);
     for (let i = 0; i < nShow; i++) {
-      const p = pos(t, i); const pr = project(cam, p); if (!pr) continue; const [sx, sy, z, s] = pr;
+      const p = pos(t, i); if (!p) continue; const pr = project(cam, p); if (!pr) continue; const [sx, sy, z, s] = pr;
       const px = size*s*(0.92 + 0.16*rnd(i+33, seed)); if (px < 0.7 || sx < -px*4 || sx > cam.W+px*4 || sy < -px*4 || sy > cam.H+px*4) continue;
       const fa = fogK(cam, z); const blurPx = coc(cam, z); const lvl = blurPx < 1.2 ? 0 : blurPx < 3 ? 2 : blurPx < 6 ? 4 : blurPx < 12 ? 8 : 16;
       let streak = null;
-      if (e.streak) { const pp = project(cam, pos(t - 1/30, i)); if (pp) { const dx = sx - pp[0], dy = sy - pp[1]; if (Math.hypot(dx,dy) > px*(e.streakMin ?? 0.4)) streak = [dx, dy]; } }
+      if (e.streak) { const p0 = pos(t - 1/30, i); const pp = p0 && project(cam, p0); if (pp) { const dx = sx - pp[0], dy = sy - pp[1]; if (Math.hypot(dx,dy) > px*(e.streakMin ?? 0.4)) streak = [dx, dy]; } }
       const rotA = (e.spin || 0) * noise1(t*0.4 + i, 5) * Math.PI/180;
       items.push({z, draw: () => {
         ctx.globalAlpha = alpha*fa*(e.opacity ?? 1);

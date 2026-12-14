@@ -522,6 +522,10 @@
   "lease_clipboard": {
    "src": "assets/u2/paper.webp",
    "why": "a printed residential lease (tools/assets/lease_page.py, wording written for this film) on a hardboard clipboard with a steel clip, yaw 18 deg (tools/blender/u2_objects.py); page face corners in the panel's face field"
+  },
+  "city_net": {
+   "src": "assets/u2/city_net.webp",
+   "why": "the whole amber token network over the city in one layer (tools/assets/city_layers.py), added on 'cognitive' for the step in brightness"
   }
  },
  "beats": [

@@ -150,7 +150,7 @@
        30,
        92
       ],
-      "inoutquint"
+      "inout"
      ],
      [
       41.1,
@@ -290,7 +290,7 @@
        13,
        0
       ],
-      "inoutquint"
+      "inout"
      ],
      [
       41.1,
@@ -328,7 +328,8 @@
      ]
     ],
     "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe. For the public-text comparison the small cube sits 2 units in front of the flood cube's centre and the camera stands at x 10 looking at x 4.7: solved so that the drawn silhouettes compare at 0.45 in width and height (true side ratio 669/1474 = 0.454), because perspective otherwise shows the near cube's side face and inflates it. For the word wheel (42.6-46.2) the camera faces the wheel square on, so every word is the same size and sharp; the aperture closes so the month cube behind stays sharp too.",
-    "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them"
+    "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them",
+    "why_39": "gate evidence fix: the rise from the cube to the wide view eases out on a cubic, not a quint, so its tail does not sit still for 0.6 s before the creep to 41.1 s takes over"
    },
    "fog": {
     "near": 90,

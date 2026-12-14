@@ -196,56 +196,62 @@
   "assets/u2/city_base.webp": {
    "id": "city_base",
    "why": "b11/b12: the night city from above, moonlight and dim windows, the industrial district dark; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "4351f8541758b2c9ca5937ab680bc81d92834fee7d01873318d9eb82b9942cd7",
-   "bytes": 1253516
+   "sha256": "5672b7d6b7d6a08ac62001f22f1775f41b3b7ee762043d49aa527c688e35ea20",
+   "bytes": 1386390
   },
   "assets/u2/city_ind.webp": {
    "id": "city_ind",
    "why": "the industrial district by the river lit cold blue (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "a5e399df02d762af8c9319cd89ba2fc166854e5c5d60e0b63c906b0aea9e5576",
-   "bytes": 165646
+   "sha256": "5111a2715cdbd288701c00c26f852be9d1a3b2a49f9a8b5392224d8e207ce191",
+   "bytes": 139514
+  },
+  "assets/u2/city_net.webp": {
+   "id": "city_net",
+   "why": "the whole amber token network over the city in one layer (tools/assets/city_layers.py), added on 'cognitive' for the step in brightness",
+   "sha256": "2b1ea619890489deccaa03c71999bb982e21c2c6a7a803774cee3c3995081900",
+   "bytes": 826640
   },
   "assets/u2/city_net1.webp": {
    "id": "city_net1",
    "why": "the amber token network along every street, ring nearest the cube (light only, drawn 'lighter'); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "4901a4a00f04c0c4c8b75fa9885c4f735f507dad6f4cef6245855c574696f5d5",
-   "bytes": 306586
+   "sha256": "534769874513754e3a4d29d3fb16715b26b0641bd81004a819d9c364c655a63a",
+   "bytes": 207396
   },
   "assets/u2/city_net2.webp": {
    "id": "city_net2",
    "why": "the network, middle ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "506274c49a3a3c0d2b8859d9b0429b336567500d21b40dd15ad80252643aa55c",
-   "bytes": 557392
+   "sha256": "22454aaa4b921bd47cc0f574594f3e0e1063db0a296767c8f383e755d60b9cc8",
+   "bytes": 472636
   },
   "assets/u2/city_net3.webp": {
    "id": "city_net3",
    "why": "the network, far ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "00f6d7ff5ddc49e9554157a83da27d5f5dc63a2d49fd02037cb7d744e2614fda",
-   "bytes": 248822
+   "sha256": "940d7cff83f1f396d7fc4f635861fc9c402645f3f1785a146eda56697cc9e07c",
+   "bytes": 209668
   },
   "assets/u2/city_pool.webp": {
    "id": "city_pool",
    "why": "the hanging cube's warm light on the roofs below it (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "dd27d287fa689bb7221753e4592b126eb0c6175d73b3c880152b0bd1bffaed2e",
-   "bytes": 193444
+   "sha256": "25f63862ec74de6dfc55e29fa384cae4b5d42afa3159dc9fba681d9a795c4b5f",
+   "bytes": 75444
   },
   "assets/u2/laptop.webp": {
    "id": "laptop",
-   "why": "a laptop, screen face-on (tools/blender/u2_objects.py); screen area plate px [120, 93.3, 1360, 850]",
-   "sha256": "266752c2c1e4f10265961b20aa97c64ec9f0269bffb306798b1af5c01cb26911",
-   "bytes": 28280
+   "why": "a laptop at three-quarters, yaw 26 deg, keys and lid edge visible (tools/blender/u2_objects.py); screen face corners in the panel's face field",
+   "sha256": "b0a9a07a1e315724cca9758fd9b31198f57b66f31f15fb0a2aeaa6c2f1489c48",
+   "bytes": 68154
   },
   "assets/u2/paper.webp": {
-   "id": "paper_sheet",
-   "why": "a sheet of paper with a slight curl (tools/blender/u2_objects.py); sheet area plate px [30, 30, 720, 960]",
-   "sha256": "b7a780e0e56c78db552edacbfcd9f87aa67f6d6cd801bc12daa80dcc216c3c63",
-   "bytes": 8108
+   "id": "lease_clipboard",
+   "why": "a printed residential lease (tools/assets/lease_page.py, wording written for this film) on a hardboard clipboard with a steel clip, yaw 18 deg (tools/blender/u2_objects.py); page face corners in the panel's face field",
+   "sha256": "d6e99c3175219bf593ebea433313979ec1b1bd95508c1028a3d0bce73c7d856b",
+   "bytes": 69306
   },
   "assets/u2/tablet.webp": {
    "id": "tablet",
-   "why": "a white-fronted tablet (tools/blender/u2_objects.py); screen area plate px [50, 49.5, 900, 620]",
-   "sha256": "fdc4ffdb2006c79d27b6b14d7bd3a8954aeb6e5fed684f931f47e965bd5363e7",
-   "bytes": 11556
+   "why": "a white-fronted tablet at three-quarters, yaw 24 deg (tools/blender/u2_objects.py); screen face corners in the panel's face field",
+   "sha256": "5fba7df2bb1618df21966f98733ce7692cc6fe03f9573d274789d2c60209a7a2",
+   "bytes": 20886
   },
   "assets/u3/cards.webp": {
    "id": "desk_cards",

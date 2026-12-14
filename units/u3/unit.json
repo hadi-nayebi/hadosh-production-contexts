@@ -1780,23 +1780,18 @@
      "tracks": {
       "scale": [
        [
-        139.4,
+        139.0,
         1.0
        ],
        [
-        148.3,
-        1.07,
-        "sine"
-       ],
-       [
-        150.0,
-        1.1,
-        "inoutquint"
-       ],
-       [
         152.6,
-        1.14,
-        "sine"
+        1.15,
+        [
+         0.3,
+         0.25,
+         0.6,
+         0.9
+        ]
        ]
       ],
       "blur": [
@@ -1970,7 +1965,8 @@
        "why": "a small 3D space over the tower plate so the stream of text tiles can fall into the tower's top with real depth"
       }
      ],
-     "why": "a slow push on the tower while it is named; it dims and softens behind the ChatGPT line so the words carry the frame; the push continues gently through the ChatGPT line so the frame never freezes"
+     "why": "a slow push on the tower while it is named; it dims and softens behind the ChatGPT line so the words carry the frame; the push continues gently through the ChatGPT line so the frame never freezes",
+     "why_scale": "gate evidence fix: one continuous push from the shot's first frame to the cut (cubic bezier that starts already moving, 0.3/0.25 to 0.6/0.9), so the stack never sits frozen; the old three-key push slowed to a stop at 148.3 s and 150 s (frames identical for 0.3-0.8 s)"
     },
     {
      "type": "text",

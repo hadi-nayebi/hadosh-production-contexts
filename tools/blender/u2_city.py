@@ -32,6 +32,20 @@ reset()
 city(clear=(cx, cy, 0), extent=12000, core=(cx, cy), core_r=3200, carve=[(IND.x, IND.y, IR)])
 for o in list(bpy.data.objects):
     if o.name.startswith('doomed'): bpy.data.objects.remove(o)
+# massing (review 3 blocker 3: from 9 km the generator's 10-24 m blocks read as a flat grid, a circuit board): every block is
+# raised 1.8x, as the industry is, and four districts get towers, so the city has skylines that cast long moon shadows across
+# the streets. Each box is 8 vertices in a row (world_city.instanced_boxes), so a box is raised whole and never torn.
+TOWN = [((cx, cy), 2600, 1.0), ((cx+3600, cy+2300), 1500, 0.8), ((cx-4200, cy-1300), 1700, 0.75), ((cx+1700, cy-4400), 1300, 0.65)]
+rt = random.Random(23); me = bpy.data.objects['city'].data; V = me.vertices
+for k in range(0, len(V), 8):
+    zs = [V[k+q].co.z for q in range(8)]; top = max(zs)
+    if top <= 0: continue
+    x = sum(V[k+q].co.x for q in range(8))/8; y = sum(V[k+q].co.y for q in range(8))/8
+    c = max(w*math.exp(-((x-px)**2+(y-py)**2)/(R*R)) for (px, py), R, w in TOWN)
+    h = top*1.8 + (rt.choice([60, 110, 170, 240, 320])*c*rt.uniform(0.8, 1.2) if rt.random() < 0.45*c else 0.0)
+    for q in range(8):
+        if V[k+q].co.z > 0.5*top: V[k+q].co.z = h
+me.update()
 # night facades: a window grid at real floor scale, ~18% lit, dim warm white; WINK switches it off for light passes
 cm = bpy.data.objects['city'].data.materials[0]; nt = cm.node_tree; b = nt.nodes['Principled BSDF']
 b.inputs['Base Color'].default_value = (0.42, 0.41, 0.39, 1)
@@ -156,7 +170,7 @@ pd = bpy.data.lights.new('pool', 'AREA'); pd.shape = 'SQUARE'; pd.size = s; pd.e
 pool = bpy.data.objects.new('pool', pd); pool.location = B((400, 22.63, -110)); bpy.context.collection.objects.link(pool)
 
 # ---- moonlight, sky, haze ----
-sun(elev=26, azim=150, energy=0.9, angle=1.0, col=(0.60, 0.70, 1.0))
+sun(elev=15, azim=150, energy=1.7, angle=0.6, col=(0.60, 0.70, 1.0))   # a low moon: long shadows give the blocks mass (review 3 blocker 3)
 sky(top=(0.004, 0.006, 0.014), horizon=(0.018, 0.024, 0.044), strength=1.0)
 apply_haze(7000, 11000, col=(0.018, 0.024, 0.044), amount=1.0, power=1.2)
 sc = bpy.context.scene
