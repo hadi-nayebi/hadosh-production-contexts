@@ -25,7 +25,7 @@ Compound lane (learning+reviews) = primary lane first token, never family fallba
 """
 import glob, os, re, sys, datetime, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-CTX = os.path.join(HERE, '..', 'jobs', 'ctx')
+CTX = os.environ.get('LANE_QUEUE_CTX') or os.path.join(HERE, '..', 'jobs', 'ctx')  # env override: planted consumer tests
 LANES = ['context', 'learning', 'reviews', 'noema', 'teamwork', 'dispatcher', 'main']
 SUBLANES = ['execute', 'forward', 'reviews', 'learning']
 HOLD_KEYS = ('JSON-COMPARTMENTS', 'AUDIO-BASE-100', 'FINAL-RUN')
@@ -286,7 +286,7 @@ def pdf_priority_key(d, lane):
 # PDF-PRIORITY-1815: units a main-chat worker is taking to 99% (ALLOCATION.md section
 # "MAIN-CHAT 99% WORKERS", line "- U02, U03, U04: ...") are skipped by every context/overflow
 # consumer, so lane crons never duplicate that worker. Remove a unit from the list when shown to Hadi.
-ALLOC = os.path.join(HERE, '..', 'hq', 'ALLOCATION.md')
+ALLOC = os.environ.get('LANE_QUEUE_ALLOC') or os.path.join(HERE, '..', 'hq', 'ALLOCATION.md')
 _M99 = {}
 def main99_units():
     if ALLOC in _M99: return _M99[ALLOC]
@@ -334,15 +334,64 @@ def priority_key(d, lane):
     esc = 0 if (d.get('id') or '').upper().startswith('ESC-') else 1  # ESC-FIRST (<=30 min deadlines) stays on top
     return (esc, -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
 
-def overflow():
-    """Spare-capacity picks (dispatcher overflow): ESC deadline rows, then claimable
-    context-lane unit PDF rows in approval order, then the dispatcher's own rows."""
+def deadline_of(d):
+    """ESC-CLAIM-BEFORE-DL-0235 (row 34392): a re-own written only in
+    waiting_for never moved fm `deadline:`, so the machine deadline stayed
+    stale-past (10398/10512/10618 claimed past fm dl, before re-owned dl).
+    The deadline is the LATEST of fm deadline: and every waiting_for dl."""
+    cand = []
+    for s in [d.get('deadline') or ''] + re.findall(r'dl (\d{4}-\d\d-\d\d \d\d:\d\d)', d.get('waiting_for') or ''):
+        m = re.search(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', str(s))
+        if m:
+            try: cand.append(datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y-%m-%d %H:%M'))
+            except ValueError: pass
+    return max(cand) if cand else None
+
+def overflow(now=None, window_min=30):
+    """Spare-capacity picks (dispatcher overflow). ESC-CLAIM-BEFORE-DL-0235
+    (row 34392): overflow used to lead only with ESC-* rows from
+    claimable('dispatcher'), so non-ESC deadline rows (DASH-*/TX-*) and ESC
+    rows laned main/noema (31722 lane:main claimed 8 min past dl01:40) never
+    appeared in the listing the dispatcher claims from. Now EVERY pending
+    deadline row due <=30 min/past (deadline_of, any id prefix, any lane)
+    leads: dispatcher-claimable ones first (claimable dispatcher rows +
+    overflow context PDF rows), then other-lane ones NAMED
+    unclaimable-by-dispatcher with their lane -- never silently absent --
+    then remaining ESC dispatcher rows, context PDF rows, dispatcher rows."""
+    now = now or _now_est()
     pdf = [d for d in claimable('context') if is_pdf_row(d)]
     disp = claimable('dispatcher')
-    # ESC-FIRST-2240 (22:40): dispatcher reads overflow, so ESC rows (<=30 min deadlines) must lead
-    # it; PDF-first put 9 of them at position ~90 behind UPDF rows while dl22:45 passed unclaimed.
-    esc = [d for d in disp if str(d.get('id', '')).startswith('ESC-')]
-    return esc + pdf + [d for d in disp if d not in esc]
+    claimable_paths = {d['_path'] for d in disp + pdf}
+    due_claim, due_other = [], []
+    for d in rows():
+        if d.get('status') != 'pending':
+            continue
+        dl = deadline_of(d)
+        if not dl or (dl - now).total_seconds() > window_min * 60:
+            continue
+        d['_dl'] = dl
+        if d['_path'] in claimable_paths:
+            d['_overflow_note'] = f"DEADLINE dl{dl:%H:%M} claimable-by-dispatcher"
+            due_claim.append(d)
+        else:
+            why = []
+            if held(d): why.append('held')
+            if not d.get('target_file'): why.append('no target_file')
+            if str(d.get('claimed_by') or '').strip(): why.append(f"claimed_by={d['claimed_by']}")
+            try:
+                if 8484 <= int(d.get('row') or 0) <= 8654: why.append('main-chat PDF range 8484-8654')
+            except (TypeError, ValueError): pass
+            d['_overflow_note'] = (f"DEADLINE dl{dl:%H:%M} UNCLAIMABLE-BY-DISPATCHER lane={lane_of(d)}"
+                                   + (f" ({'; '.join(why)})" if why else ''))
+            due_other.append(d)
+    due_claim.sort(key=lambda d: (d['_dl'], age_key(d)))
+    due_other.sort(key=lambda d: (d['_dl'], age_key(d)))
+    seen = {d['_path'] for d in due_claim + due_other}
+    # ESC-FIRST-2240: dispatcher ESC rows without a due/parseable deadline still lead the rest.
+    esc = [d for d in disp if str(d.get('id', '')).startswith('ESC-') and d['_path'] not in seen]
+    seen |= {d['_path'] for d in esc}
+    rest = [d for d in pdf + disp if d['_path'] not in seen]
+    return due_claim + due_other + esc + rest
 
 def stale_claims(mins=90):
     """Claimed/running rows whose updated stamp is >mins old (CTXREV-2043: 12880 sat claimed 18:00->20:22 with renders done)."""
@@ -471,7 +520,54 @@ def test():
     ok &= layer_of({'family':'LAYER-BG','id':'x'})=='json-background'
     ok &= layer_of({'family':'FIX','id':'x'})=='process'
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
+    ok &= test_overflow_deadline()
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
+
+def test_overflow_deadline():
+    """ESC-CLAIM-BEFORE-DL-0235 planted (row 34392), through the consumer
+    command (L-694): a pending non-ESC deadline row re-owned in waiting_for
+    (fm deadline stale-past, waiting_for dl future <=30m) and a pending
+    lane:main ESC-* row due <=30m both lead `lane_queue.py overflow` ahead
+    of PDF/dispatcher rows, the main one named unclaimable with its lane;
+    a row re-owned to >30m out does NOT lead."""
+    import tempfile, shutil, subprocess
+    global CTX, ALLOC
+    old, oldA = CTX, ALLOC; tmp = tempfile.mkdtemp(); CTX = tmp
+    ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
+    now = _now_est()
+    def ts(mins): return (now + datetime.timedelta(minutes=mins)).strftime('%Y-%m-%d %H:%M')
+    def w(n, fm): open(os.path.join(tmp, n + '.md'), 'w').write('---\n' + fm + '\n---\nbody\n')
+    # non-ESC, dispatcher lane, fm stale-past, re-owned dl +10m -> due, dl = +10m (max wins)
+    w('901', f'id: DASH-DUE-1\nrow: 901\nfamily: DASH\nlane: dispatcher\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-180)} EST"\nwaiting_for: "row 901 owner dispatcher dl {ts(10)} EST: re-owned"')
+    # ESC laned main, due +15m -> named unclaimable, never absent
+    w('902', f'id: ESC-MAIN-DUE-1\nrow: 902\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "y"\nwaiting_for: "row 902 owner main dl {ts(15)} EST: owed"')
+    # re-owned to +120m: fm past must not make it due
+    w('903', f'id: TX-REOWNED-FAR\nrow: 903\nfamily: TX\nlane: dispatcher\nstatus: pending\ntarget_file: "z"\ndeadline: "{ts(-60)} EST"\nwaiting_for: "row 903 owner dispatcher dl {ts(120)} EST: re-owned far"')
+    w('904', 'id: UPDF-FIX-U11-PLAIN\nrow: 904\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-11/x.pdf"')
+    w('905', 'id: FIX-PLAIN-1\nrow: 905\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "w"')
+    _ROWS_CACHE.clear()
+    q = overflow(now=now); ids = [d['id'] for d in q]
+    by_id = {d['id']: d for d in q}
+    ok = (ids[:2] == ['DASH-DUE-1', 'ESC-MAIN-DUE-1']
+          and ids.index('ESC-MAIN-DUE-1') < ids.index('UPDF-FIX-U11-PLAIN') < ids.index('FIX-PLAIN-1')
+          and 'UNCLAIMABLE-BY-DISPATCHER lane=main' in by_id['ESC-MAIN-DUE-1']['_overflow_note']
+          and 'claimable-by-dispatcher' in by_id['DASH-DUE-1']['_overflow_note']
+          and by_id['DASH-DUE-1']['_dl'].strftime('%H:%M') == ts(10)[11:]
+          and 'TX-REOWNED-FAR' not in ids[:2])
+    # consumer command itself, pointed at the planted rows
+    env = dict(os.environ, LANE_QUEUE_CTX=tmp, LANE_QUEUE_ALLOC=ALLOC)
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), 'overflow'],
+                       capture_output=True, text=True, env=env)
+    lines = r.stdout.splitlines()
+    pos = {k: next((i for i, l in enumerate(lines) if k in l), -1)
+           for k in ('DASH-DUE-1', 'ESC-MAIN-DUE-1', 'UPDF-FIX-U11-PLAIN', 'FIX-PLAIN-1')}
+    ok_cli = (r.returncode == 0 and 0 <= pos['DASH-DUE-1'] < pos['ESC-MAIN-DUE-1']
+              < pos['UPDF-FIX-U11-PLAIN'] < pos['FIX-PLAIN-1']
+              and 'UNCLAIMABLE-BY-DISPATCHER lane=main' in r.stdout)
+    print('OVERFLOW-DEADLINE', 'PASS' if ok else 'FAIL', ids)
+    print('OVERFLOW-DEADLINE-CLI', 'PASS' if ok_cli else 'FAIL', pos, r.stdout.strip().splitlines()[:3])
+    CTX, ALLOC = old, oldA; _ROWS_CACHE.clear(); _M99.clear(); shutil.rmtree(tmp)
+    return ok and ok_cli
 
 # REVIEW-BACKLOG-2212 (Ravi main 2026-12-13 22:12): 156 done-unreviewed rows (80 Noema-owned)
 # were invisible to the reviews and learning queues, which only listed pending rows; only 1-2
@@ -697,9 +793,11 @@ if __name__ == '__main__':
     if '--n' in a: n = int(a[a.index('--n') + 1])
     if lane == 'overflow':
         q = overflow(); allr = list(rows())
-        print(f"# overflow (spare capacity): {len(q)} claimable (showing {min(n, len(q))})")
+        uncl = [d for d in q if 'UNCLAIMABLE-BY-DISPATCHER' in (d.get('_overflow_note') or '')]
+        print(f"# overflow (spare capacity): {len(q) - len(uncl)} claimable + {len(uncl)} named unclaimable deadline rows (showing {min(n, len(q))})")
         for d in q[:n]:
-            print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} U{unit_of(d) or '--'} {d.get('id','?'):40} → {d.get('target_file','')[:60]}")
+            note = f"  [{d['_overflow_note']}]" if d.get('_overflow_note') else ''
+            print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} U{unit_of(d) or '--'} {d.get('id','?'):40} → {d.get('target_file','')[:60]}{note}")
         sys.exit(0)
     if lane not in LANES and not (lane.startswith('noema-') and lane[6:] in SUBLANES): print('unknown lane', lane, LANES, SUBLANES); sys.exit(2)
     q = claimable(lane); allr = list(rows())

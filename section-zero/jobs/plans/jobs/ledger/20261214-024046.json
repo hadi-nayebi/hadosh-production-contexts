@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "ATOM-B042-1-V-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-1-V-R.md",
+   "jobs/ctx/33658-R.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B042-1-V-R.md": [
+    0,
+    1556
+   ]
+  },
+  "steps": [
+   "?/pending: TLDR-0227-1214 review/re-own"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B042 pulse-peak 390px stills obtained, rings eyeballed, control no-ring; scratch-copy blockers named",
+  "enqueued_at": 1797233396.7957675
+ },
+ {
+  "job_id": "MANIFESTO-0200-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-0200-1214.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:yes ok5/wrong0 strategy --test PASS rows settled L-714",
+  "enqueued_at": 1797233885.0556698
+ },
+ {
+  "job_id": "SYNC-MERGE-0240",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/1880.md",
+   "jobs/ctx/34392.md",
+   "jobs/ctx/4043.md",
+   "jobs/ctx/ORCH-AUDIT-2257-R.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 58,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]
