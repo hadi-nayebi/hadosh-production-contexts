@@ -99,6 +99,18 @@ def future_stamp_gate(body, now=None):
         if bad: return bad[0]
     return None
 
+def _pin_selftest_caller():
+    """47437-R filename partial (n-1427/r-550, learn0947-1214): selftests stub
+    transport, so their verdict must not depend on argv0 -- copied as
+    verify_gh.py, FIX-2235 build-worker gate refused the pass cases.
+    Pin GH_CALLER for the stubbed calls; returns previous value to restore."""
+    prev = os.environ.get("GH_CALLER")
+    os.environ["GH_CALLER"] = "selftest"
+    return prev
+def _restore_caller(prev):
+    if prev is None: os.environ.pop("GH_CALLER", None)
+    else: os.environ["GH_CALLER"] = prev
+
 def _selftest_future_stamp():
     """Planted refuse/pass test. Stubs _raw_call/_log: zero GitHub calls."""
     import datetime as _dt
@@ -125,6 +137,7 @@ def _selftest_future_stamp():
     real_raw, real_log = _raw_call, _log
     _raw_call = lambda method, path, body=None: (200, {"stub": True})
     _log = lambda *a: None
+    _prev_caller = _pin_selftest_caller()
     ok = True
     try:
         for name, method, path, body, want in cases:
@@ -135,6 +148,7 @@ def _selftest_future_stamp():
                   f"msg={str(res.get('message', res))[:110]}")
     finally:
         _raw_call, _log = real_raw, real_log
+        _restore_caller(_prev_caller)
     print("selftest-future-stamp: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
     return 0 if ok else 1
 
@@ -222,6 +236,7 @@ def _selftest_review_claim_flip():
     real_raw, real_log = _raw_call, _log
     _raw_call = lambda method, path, body=None: (200, {"stub": True})
     _log = lambda *a: None
+    _prev_caller = _pin_selftest_caller()
     ok = True
     try:
         for name, method, path, body, want in cases:
@@ -232,6 +247,7 @@ def _selftest_review_claim_flip():
                   f"msg={str(res.get('message', res))[:110]}")
     finally:
         _raw_call, _log = real_raw, real_log
+        _restore_caller(_prev_caller)
     print("selftest-review-claim-flip: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
     return 0 if ok else 1
 
@@ -270,6 +286,7 @@ def _selftest_wake_cap():
     real_raw, real_log = _raw_call, _log
     _raw_call = lambda method, path, body=None: (200, {"stub": True})
     _log = lambda *a: None
+    _prev_caller = _pin_selftest_caller()
     ok = True
     try:
         with tempfile.TemporaryDirectory() as td:
@@ -294,6 +311,7 @@ def _selftest_wake_cap():
             ok = c1 and c2 and c3 and c4
     finally:
         _raw_call, _log = real_raw, real_log
+        _restore_caller(_prev_caller)
         os.environ.pop("GH_WAKE_COUNTER", None); os.environ.pop("GH_WAKE_CAP", None)
     print("selftest-wake-cap: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
     return 0 if ok else 1
