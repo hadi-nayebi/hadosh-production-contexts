@@ -16,7 +16,7 @@ B041-B048 frozen, untouched. No absolute film second added by this slice; no tim
 
 - timing.src is SOURCE timecode, not a film second: validate_compartments.py:22
   "its internal times are source time, never film"; schema check :115-129 allows
-  exactly one of src/hold_s/lead_s plus tail_s/pause_after_s/dur_s.
+  exactly one of src / hold_s / lead_s plus tail_s/pause_after_s/dur_s.
 - Pause values: pause_after_s/lead_s/tail_s/hold_s count = 0/0/0/0 in file.
   Windows butt exactly (269.78815, 275.87115, 282.020484 shared edges), so inter-beat
   pause is implicit in voice `at` offsets (0.098/0.320/0.250/0.670), not a JSON value.
@@ -59,3 +59,63 @@ no pulses/variants/options — row 26497 owns, Execute checks end_state/rejoin i
 Verdict unchanged: row 18859 stays claimed, NOT done-unreviewed. Next: scene_sequence + root
 path fetch for resolved check; B040 BEAT-ADD; pause_after_s values; music anchor.
 exec2021 postgrep at head 8c924dbb: SKEL=2 18859=1 GAPCLOSE-EXEC2021=3 manifesto exec2021=3.
+
+## B040 compartment inputs — ESC-B040-INPUTS-2300 (row 31126, 2026-12-13 23:28 EST)
+
+For Noema Execute row 18859: the B040 beat is NOT missing from the staging
+film; it lives in the next included fragment. Root
+section-zero-b001-035.final.json includes both b036-040.json (beats
+B036-B039) and b040-045.json (beats B040-B045), so the exec2031 synthetic
+root over b036-040 alone necessarily reported "clip sfx-shutter-b040: beat
+B040 does not exist". Adding a second B040 record to b036-040 would be a
+duplicate beat id (validator identity error); no staging edit made.
+
+Measured on current staging copies, blob-identical to stage_writer rem at
+head fa0009e6: b036-040.json 305268B blob c9b629b871dc, b040-045.json
+40674B blob 12e7dcf17df0, b046-050.json blob 96923b5426a5, root blob
+0ec430a59d5c, tools/validate_compartments.py blob 1b55a1fe8aa1.
+
+B040 compartment (b040-045.json beats[B040], unit U04, src
+plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040):
+- narration/caption: "Let's keep a picture of this pattern, too."
+- timing: {"src": [287.040484, 289.976484], "dur_s": 3.118667}
+  (src = legacy picture source window, length 2.936; dur_s is the
+  compartment length, 0.182667 longer; no lead_s stored because the
+  schema allows exactly one of src / hold_s / lead_s)
+- take: voice-b040 (b040-045 audio_runs) asset ravi-b040, at 0.32,
+  gain 0.929, voices {hadi: null, ravi: ravi-b040}; asset
+  assets/audio/voice/placeholder-ravi/B040_ravi.wav sha256
+  9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5,
+  dur_s 2.218917, speech_s [0.0, 2.21] (locked wording, speed 110,
+  pace 5.068 syl/s, ASR exact; Ravi placeholder, never clone)
+- derived lead/tail equivalents (for the audio-layer form, do not store
+  beside src): lead_s 0.32 (= clip at; speech onset local 0.32),
+  speech end local 2.53, take end local 2.538917, tail_s 0.57975 after
+  the take (0.588667 after speech end), pause_after_s 0 (absent; the
+  tail is inside dur_s). Sum 0.32 + 2.218917 + 0.57975 = 3.118667 = dur_s.
+  Next speech: B041 voice at 0.02 + speech_s 0.02 = onset local 0.04,
+  so speech-to-speech gap B040->B041 = 0.628667.
+- sfx kept: sfx-shutter-b040 (b036-040 audio_runs) asset camera-shutter,
+  beat B040, at 0.5243, gain 0.47.
+- Note: unit-04.json (audio-layer compartment, not included by the root)
+  carries different B040 values lead_s 0.25 / tail_s 1.40475; those are
+  not the included film's values — use the ones above for 18859.
+
+Frozen B041-B048 beat-subtree sha256 (json.dumps sort_keys, first 12),
+unchanged by this row (no staging write): B041 fd7b73eb1ded,
+B042 52bc12791987, B043 99e4f42adaf1, B044 d1629705ffe7,
+B045 9547954b53d3, B046 fe8a540b9433, B047 2c6212eea7fb,
+B048 459ebe21553e. (Row 30472 report printed B041 as 2b1b9d2c3284;
+recomputed fd7b73eb1ded on both its pristine and edited copies —
+identical before/after either way.)
+
+Validator: `python3 tools/validate_compartments.py
+system/scenes/section-zero-b001-035.final.json` on the blob-matched
+staging tree: INFO {'beats': 195, 'clips': 195, 'duration': 1199.475587,
+'legacy_clock_wrappers': 6, 'manifest':
+'d0cc94a0a23a09cca2c41effe834a7012e903d9b045e01f15236337c245d36b7'};
+COMPARTMENTS 0 errors, 0 warnings (exit 0).
+
+18859 can close its B040 gap with these values; remaining 18859 gaps
+(pause values as stored fields for B036-B039, music anchor, U03/U04
+label) are untouched by this row.

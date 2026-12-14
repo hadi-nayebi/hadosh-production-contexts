@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "ESC-B040-INPUTS-2300",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B040-INPUTS-2300.md",
+   "context/reports/SKEL-U03-AUDIO.md",
+   "jobs/ctx/31126.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-B040-INPUTS-2300.md": [
+    0,
+    1584
+   ],
+   "SKEL-U03-AUDIO.md": [
+    4434,
+    7828
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B040 inputs for 18859 in SKEL-U03-AUDIO report, validator 0",
+  "enqueued_at": 1797222519.3177607
+ },
+ {
+  "job_id": "TLDR-2057-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2057-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok5 wrong0",
+  "enqueued_at": 1797222567.738541
+ },
+ {
+  "job_id": "ESC-MUSIC-B066-2210",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-MUSIC-B066-2210.md",
+   "jobs/ctx/30552.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-MUSIC-B066-2210.md": [
+    0,
+    1105
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "staging: B066 pause lead0.559687/tail0.549333 applied (src-beat form), music_fill B078 err0.0, enqueued 1797222579139-30552",
+  "enqueued_at": 1797222600.7169547
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2330 liaison no-new-n; 30352 re-owned dl00:00",
+  "enqueued_at": 1797222650.6113667
+ },
+ {
+  "job_id": "SYNC-MERGE-2331",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24602.md",
+   "jobs/ctx/24762.md",
+   "jobs/ctx/30592.md",
+   "jobs/ctx/GAPCLOSE-MAIN2045-1213.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2331",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-12/v3work/gen_shots_u12_v3.py",
+   "context/units/unit-12/v3work/scene_u12_v3.py",
+   "context/units/unit-12/v3work/shots_u12_v3.json"
+  ],
+  "lines_added": 1323,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
