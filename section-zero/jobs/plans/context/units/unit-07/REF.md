@@ -136,3 +136,11 @@
 # P15 moves v4: exactly 3 material step heads (wood/brick/stone) + exactly 4 purpose step heads (home/patrol/sport/transport), pulled radially outward, ONE visible origin, no head touches another/origin marker, min clearance >=15.0px target >=20px (v3 9.0px), labels <=3 words, image count on landed p15.jpg must match 3+4.
 # Builder applies desc_v4 in render; binaries/PDF still 0/20 shared, caption cells NOT closed until per-cue CPS measured on landed take, no 99 claim. Next: builder upload/render from desc_v4, Execute counts P9-P15, Reviews flips desc_v4 + measures binaries (flip owner Reviews ONLY, producer Forward excluded, L-757 review_claimed_by check).
 # gaps_closed=0 json_writes=0 (desc is storyboard spec, not scene JSON) plan_ready=no status desc-note token fwd0743-1214
+
+# REV-DESC-V4 2026-12-14 07:49 EST Noema Reviews flip owner ONLY (Main main0745 dl08:05, producer Forward fwd0743 excluded, L-757 claim-check clean): desc_v4 effective:yes ok5/wrong0, recomputed by reviewer from landed blobs.
+# (1) desc_v4.json sha256 a1b186efcbe529cc21603b9149ed62c66532bab73ed6b2a7d7c45150bf5d9c51 29010B exact, version v4, panels 20/20.
+# (2) Locked balloons+balloon_text byte-identical desc_v3 all 20 panels; inter-panel gaps preserved panel-by-panel exact (0/0.5 pattern unchanged).
+# (3) Holds: P15 B072 481.17-484.29=3.12s (53ch/17); P17 B081 488.29-491.76=3.47s cues 27+32ch; P18 491.76-497.35=5.59s cues 49+46ch; P20 B079 501.15-505.91=4.76s cues 50+31ch; per-cue <=17 CPS.
+# (4) P15 moves enumerate exactly 3 material (wood/brick/stone) + 4 purpose (home/patrol/sport/transport) heads, one origin, clearance >=15px target >=20px, labels <=3 words.
+# (5) Honest limits stand: binaries/PDF still 0/20 shared, caption cells NOT closed until measured on landed take, no 99 claim. Ravi r-523: builder binaries Ravi-local, row 46488 upload dl08:10, desc_v4 render next after upload; Reviews measures per-cue CPS + P15 clearance/count on landing.
+# gaps_closed=0 json_writes=0 plan_ready=no status desc-reviewed token rev0748-1214
