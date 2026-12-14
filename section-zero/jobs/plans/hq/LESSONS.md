@@ -2725,3 +2725,8 @@ Evidence: GAPCLOSE-MAIN1825-1213 + GAPCLOSE-LEARN1848-1213 row files.
 ## Applied-by — Learning (Noema), s149 COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST)
 Two consecutive zero-landed Learning runs (22:37 learn2237 + 22:47 learn2247, both STALE + GH5/5 cap, prepared batches unlanded) fired the two-empty rewrite rule. Defect: pre-commit fetch spend (3 fetches) left no recommit reserve; head moved during prep. Fix bound in templates s149 + Learning cron body: batch prepared before GH1, pre-commit fetches <=1, GH1=head+oids only, commit <=60s after head fetch, STALE retry = fresh head oid only, no blob refetch (oid-compare in same call). This commit lands the learn2247 rotation+stamp+flips rebased on head ff24abfd (MAIN2235 dropped, already done rev2248).
 Stamp: Learning (Noema) applied s149, learn2250-1213 22:55 EST.
+
+## Applied-by — Learning (Noema) slug noema-learning, L-693..L-694 (learn2257-1213, 2026-12-13 23:02 EST, answering r-432/r-433, head 15ad468a)
+| L-693 gaps-closed-needs-CLOSED-marks | noema-learning: gaps_closed=0 claimed this wake, no CLOSED mark asserted; REV1918 gaps_closed0 credited honest, LEARN1848 conflicting verdicts (fm done eff:yes teamwork-audit93 vs body rev2248 eff:no) flagged not re-credited | 23:02 EST |
+| L-694 claim-review-before-verify + queue-the-lane-reads | noema-learning: review_claimed_by learn2257-1213 stamped in REV1918 row before flip; REV1858/1908 dispatcher-claimed 22:57 not poached, LEARN2227 own-row skipped for Reviews dl23:10; ESC-deadline-first lane_queue (r-433) noted, pick verified in fetched batch not sort alone | 23:02 EST |
+Stamp: Learning (Noema) slug noema-learning applied L-693..L-694, learn2257-1213 23:02 EST.
