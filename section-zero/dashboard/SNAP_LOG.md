@@ -126,3 +126,17 @@
 23:34 ok=true collect_s=19.5 generated=23:34 stale_panels=1 pushed=658 err=-
 23:42 ok=true collect_s=12.7 generated=23:42 stale_panels=1 pushed=660 err=-
 23:51 ok=true collect_s=45.5 generated=23:50 stale_panels=1 pushed=662 err=-
+00:01 ok=true collect_s=18.4 generated=23:59 stale_panels=1 pushed=665 err=collect_reused_other_running
+00:08 ok=true collect_s=133.2 generated=00:06 stale_panels=1 pushed=666 err=-
+00:15 ok=true collect_s=48.8 generated=00:14 stale_panels=1 pushed=668 err=-
+00:23 ok=true collect_s=51.4 generated=00:22 stale_panels=1 pushed=669 err=-
+00:30 ok=true collect_s=14.5 generated=00:30 stale_panels=0 pushed=672 err=-
+00:40 ok=true collect_s=14.6 generated=00:40 stale_panels=1 pushed=674 err=-
+00:46 ok=true collect_s=17.7 generated=00:46 stale_panels=1 pushed=676 err=-
+00:55 ok=true collect_s=54.9 generated=00:54 stale_panels=1 pushed=677 err=-
+01:02 ok=true collect_s=27.0 generated=01:02 stale_panels=1 pushed=679 err=-
+01:11 ok=true collect_s=52.2 generated=01:10 stale_panels=1 pushed=680 err=-
+01:20 ok=true collect_s=99.9 generated=01:18 stale_panels=1 pushed=682 err=-
+01:45 ok=true collect_s=89.8 generated=01:42 stale_panels=1 pushed=683 err=-
+01:48 ok=true collect_s=56.4 generated=01:46 stale_panels=1 pushed=685 err=spawns_query_timeout_kept_existing
+01:51 ok=true collect_s=27.3 generated=01:50 stale_panels=1 pushed=687 err=-

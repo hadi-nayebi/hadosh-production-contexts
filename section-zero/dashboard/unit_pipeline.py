@@ -165,6 +165,11 @@ def build(plans_dir, beats_panel=None, live_frags=None):
                     ref["ref_missing_rows"] = int(kv["missing_rows"])
         else:
             ref["ref_md_line1"] = None
+        # v146: REF.md stale >120m (14/14, 217-692m) bar read as current 0-89%;
+        # stale pct apart, pct=null = no bar (UPDF no-score precedent)
+        if ref.get("ref_stale") and ref.get("pct") is not None:
+            ref["ref_pct_stale"] = ref["pct"]; ref["pct"] = None
+            ref["pct_label"] = f"REF stale {ref.get('ref_age_min')}m — last pct {ref['ref_pct_stale']} at {ref.get('ref_at')}, not current; no bar"
         updf = _stage(per[n]["UPDF"])
         chips = [c for c in meta.get("chips", []) if "PDF" in c]
         if chips:
@@ -178,6 +183,21 @@ def build(plans_dir, beats_panel=None, live_frags=None):
         _chip = updf.get("pdf_chip") or ""
         _sm = re.match(r"(PDF v\S+ (?:score\d+|[\d.]+%?)|PDF v\S+)", _chip)
         updf["stage_label"] = (_sm.group(1) if _sm else _chip.split(" · ")[0][:28]) or updf["stage"]
+        # v145: UPDF bar = PDF consolidation score from chip, not row-done
+        # (U04 pct0 beside PDF85, U12 pct100 beside score66 read as film truth)
+        _score = None
+        _ms = re.search(r"score\s*(\d+(?:\.\d+)?)", _chip) or re.search(r"PDF v\S+ (\d+(?:\.\d+)?)%?", _chip)
+        if _ms:
+            try: _score = float(_ms.group(1))
+            except Exception: _score = None
+        _cap = re.search(r"cap(?:ped)?\s*(\d+)", _chip)
+        if _score is not None and _cap: _score = min(_score, float(_cap.group(1)))
+        if _score is not None:
+            updf["row_pct"] = updf.get("pct"); updf["score"] = _score; updf["pct"] = round(_score)
+            updf["pct_label"] = f"PDF score {_score:g} (row state {updf.get('stage')}, row_pct {updf.get('row_pct')})"
+        elif _chip:
+            updf["row_pct"] = updf.get("pct"); updf["score"] = None; updf["pct"] = None
+            updf["pct_label"] = f"no PDF score in chip — no bar (row state {updf.get('stage')}, row_pct {updf.get('row_pct')})"
         if ref.get("ref_rows") is not None and meta.get("beats") and ref["ref_rows"] != len(meta["beats"]):
             ref["ref_rows_note"] = ("REF rows %d vs unit beats %d — hinge part counted in REF (see REF.md line 1), not an extra beat" % (ref["ref_rows"], len(meta["beats"])))
         rows.append({

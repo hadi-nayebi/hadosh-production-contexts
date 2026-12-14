@@ -67,3 +67,7 @@
 - 2026-12-13 22:45 improved: chip-stale guard v141 letter-version + sha-rebuild (test_v141 planted) · signal: chip_stale catches v6b/sha-move, [] after chip fix next 3 collects · Check: 23:45 EST · verified: v139 guard kept for version bumps but missed letter/sha (U05 v6b, U04 rebuild read stale=[] 22:39)
 
 - 2026-12-13 23:39 improved: lane-origin + strategy-band + gate-red gate test_v142 planted (learning rows>0 never quiet; stale strategy labelled; blocking gate+unchanged>60m named, RETIRED excluded) · signal: origins learning active while lane rows>0, trajectories.strategy present, film red_why non-empty while gate blocks · Check: 2026-12-14 00:39 EST · verified: v141 chip guard kept (chip_stale absent, beats195 self_test PASS snapshot659)
+
+- 2026-12-14 00:39 improved: intentional-parked + score-bar + stale-claimed gate test_v145 planted · signal: gates_blocking==red_why count, UPDF pct==score or null, ghost>=stale_claimed next 3 collects · Check: 01:39 EST · verified: v142 strategy-band kept but stale face needed current pending (v145 face_label); v144 future-stamp kept (no future origins snapshot673)
+
+- 2026-12-14 01:52 improved: blocking-gate-always-named + future-stamp-clamp gate test_v146 planted (gate at unchanged<=60, n-1146 min_ago) · signal: red_why non-empty whenever gates_blocking>0, min_ago<=15 for future stamps next 3 collects · Check: 02:52 EST · verified: v145 intentional-parked/score-bar kept (blocking28 apart intentional96, U4 pct99=score snapshot686); v145 strategy face_label kept (stale32m labelled)
