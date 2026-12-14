@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "UPDF-99-U05-V7",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40491.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 40491 effective yes 6 verified 0 wrong",
+  "enqueued_at": 1797243110.585857
+ },
+ {
+  "job_id": "SYNC-MERGE-0512",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33985.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/40411.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
