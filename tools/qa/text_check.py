@@ -5,7 +5,7 @@
 For every readable text (texture is never logged) at every sample where it is at least 60% opaque:
   - effective size >= its class minimum: titles 80, must-read 63, secondary (source/inkS tiers) 48
   - its box inside title-safe (90%: 96..1824 x 54..1026)
-  - no two readable boxes overlap (words on swarm tiles are checked against each other too)
+  - no two readable boxes overlap (words on swarm tiles are checked against each other too; words on an angled face by their drawn quads)
   - no swarm tile is drawn over a word that is on screen (cross)
   - no on-screen string says 'learn' (narration may; on-screen claims about the model may not)
 Samples wholly outside the frame, words smeared by more than SMEAR px of blur inside a declared whip window (a unit's mblur track), and words past the read window their
@@ -40,6 +40,21 @@ SAFE = (96, 54, 1824, 1026)
 SMEAR = 40   # px of on-screen motion blur above which a word is a streak (a whip pan), not text to read
 SECONDARY = {'source', 'sourceL', 'inkS'}; TITLE = {'title'}
 def minimum(tier): return 80 if tier in TITLE else 48 if tier in SECONDARY else 63
+def quad(x):
+    if x.get('quad'): return x['quad']
+    b = x['box']; return [[b[0], b[1]], [b[0]+b[2], b[1]], [b[0]+b[2], b[1]+b[3]], [b[0], b[1]+b[3]]]
+def sat_depth(P, Q):
+    """Penetration depth of two convex quads (separating-axis test): 0 or less means they do not overlap."""
+    best = 1e9
+    for poly in (P, Q):
+        for k in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[k], poly[(k+1) % len(poly)]
+            nx, ny = y1-y2, x2-x1; L = (nx*nx+ny*ny) ** 0.5
+            if L == 0: continue
+            nx, ny = nx/L, ny/L
+            a = [px*nx+py*ny for px, py in P]; b = [px*nx+py*ny for px, py in Q]
+            best = min(best, min(max(a), max(b)) - max(min(a), min(b)))
+    return best
 def main():
     src = sys.argv[1]; out = sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else None
     data = json.load(open(src)); fails = {}; n = 0; offframe = [0]; smeared = {}; after = {}
@@ -65,6 +80,10 @@ def main():
                 a, b = vis[i]['box'], vis[j]['box']
                 if vis[i]['id'] == vis[j]['id'] and not (vis[i].get('swarm') and vis[j].get('swarm')): continue
                 ox = min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0]); oy = min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1])
+                if ox > 2 and oy > 2 and (vis[i].get('quad') or vis[j].get('quad')):   # a word on an angled face: test the drawn quads, not their axis-aligned bounds
+                    d = sat_depth(quad(vis[i]), quad(vis[j]))
+                    if d <= 2: continue
+                    ox = oy = d
                 if ox > 2 and oy > 2: fail('overlap', f"{vis[i]['id']}:{vis[i]['text']} x {vis[j]['id']}:{vis[j]['text']}", t, f'{ox:.0f}x{oy:.0f}px')
     rows = sorted(fails.values(), key=lambda f: f['from'])
     lines = [f"# Text check ({src}): {n} text samples, {len(rows)} failures", '', f"Not checked: {offframe[0]} samples wholly outside the frame, {sum(m[2] for m in smeared.values())} inside a declared whip pan's blur (more than {SMEAR} px, whip windows {', '.join(f'{a:.2f}-{b:.2f}' for a, b in WHIPS)}), {sum(a[2] for a in after.values())} past their read window (overlap still checked).", ''] + [f"- smeared in a whip: {k} {m[0]:.2f}-{m[1]:.2f} s ({m[2]} samples)" for k, m in sorted(smeared.items(), key=lambda kv: kv[1][0])] + [f"- after the read window: {k} {a[0]:.2f}-{a[1]:.2f} s ({a[2]} samples)" for k, a in sorted(after.items(), key=lambda kv: kv[1][0])] + ['', '| kind | element | from | to | detail |', '|---|---|---|---|---|']

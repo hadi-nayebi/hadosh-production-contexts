@@ -240,7 +240,7 @@ const Q = (() => {
       const p = (px, py) => [m.a*px + m.c*py + m.e, m.b*px + m.d*py + m.f];
       const P = [p(x, y - size*0.78), p(x + w, y - size*0.78), p(x, y + size*0.22), p(x + w, y + size*0.22)];   // all four corners: a skewed word's box is their bounds
       const X = P.map(q => q[0]), Y = P.map(q => q[1]); const x0 = Math.min(...X), y0 = Math.min(...Y);
-      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0, y0, Math.max(...X)-x0, Math.max(...Y)-y0], smear: this._smear || 0, after: (n.readUntil !== undefined && this._now > (typeof n.readUntil === "number" ? n.readUntil : this.cues.time(n.readUntil))) || undefined});   // after: past its declared read window, riding out with its object   // smear: px of whip-pan motion blur on screen
+      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0, y0, Math.max(...X)-x0, Math.max(...Y)-y0], quad: (m.b || m.c) ? [P[0], P[1], P[3], P[2]] : undefined, smear: this._smear || 0, after: (n.readUntil !== undefined && this._now > (typeof n.readUntil === "number" ? n.readUntil : this.cues.time(n.readUntil))) || undefined});   // after: past its declared read window, riding out with its object   // smear: px of whip-pan motion blur on screen
     }
   }
 

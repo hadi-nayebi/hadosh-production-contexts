@@ -1,6 +1,6 @@
 """Measured text contrast on the delivered MP4 (WCAG 2.2 SC 1.4.3: 4.5:1, 3:1 for titles and 'number' type).
 For each readable text element (from the renderer's QA log, qa/text.json) one frame is cut where it is fully
-opaque, in the middle of its visible span. Inside its box, pixels close to the tier's colour are the text; the
+opaque and wholly in frame, in the middle of its read span (samples past a declared read window are left out). Inside its box, pixels close to the tier's colour are the text; the
 rest of the box, at least 2 px away from any glyph pixel (anti-aliased edges are neither), is the local background. The worst case is used: the 75th-percentile background luminance for
 light text, the 25th for dark text.   python3 tools/qa/contrast.py renders/x.mp4 [--out reviews/r4-contrast.md]"""
 import json, os, subprocess, sys, io
@@ -15,7 +15,9 @@ def hexrgb(h): h = h.lstrip('#'); return np.array([int(h[i:i+2], 16) for i in (0
 spans = {}
 for s in json.load(open(os.path.join(ROOT, 'qa', 'text.json'))):
     for x in s['texts']:
-        if x['alpha'] < 0.98: continue
+        if x['alpha'] < 0.98 or x.get('after'): continue   # measured while it is to be read, not as it rides out with its object
+        b = x['box']
+        if b[0] < 0 or b[1] < 0 or b[0]+b[2] > 1920 or b[1]+b[3] > 1080: continue   # wholly in frame only
         k = (x['id'], x['text']); spans.setdefault(k, []).append((s['t'], x))
 def frame(t):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', mp4, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True, check=True).stdout

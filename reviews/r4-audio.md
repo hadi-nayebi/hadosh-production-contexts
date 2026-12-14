@@ -1,57 +1,72 @@
-# Round 4 · measured mix (`renders/mix.report.json`, made by `engine/audio.js` from `video.json` `audio`)
+# Measured mix: `renders/quadrillion-claude-scale.mp4` (`renders/quadrillion-claude-scale.mix.report.json`, made by `engine/audio.js` from `video.json` `audio`)
 
 | Check | Measured | Limit | Result |
 |---|---|---|---|
-| Integrated loudness (ITU-R BS.1770) | -14.2 LUFS | −14 LUFS | pass |
-| True peak | -1.19 dBTP | ≤ −1 dBTP | pass |
+| Integrated loudness (ITU-R BS.1770, measured on the MP4) | -14.2 LUFS | -14 LUFS (±0.5) | pass |
+| True peak (MP4) | -1.2 dBTP | ≤ -1 dBTP | pass |
+| Loudness range (MP4) | 4.3 LU | for information |  |
 | Voice minus music, every line (mean over voiced frames) | lowest 22 dB | ≥ 20 dB (target 22) | pass |
-| Effects within 0.3 s of speech | none (the one effect starts 0.32 s after the nearest word and ends 0.33 s before the next) | none louder than −20 dB | pass |
-| Gap effect level | 12 dB under the voice reference | ≥ 10 dB under | pass |
-| Continuous noise bed | none (voice, score stems, one effect made from the score) | none | pass |
-| Human listen (phone speaker, headphones) | pending: no human listener in this session | | pending |
-
-Music level is set by the compiler: it trims the score so that the line with the least separation sits at
-22 dB (trim -15.3 dB), ducks 8 dB under the voice (attack 50 ms, release 700 ms).
+| Voice minus effects, every line (mean) | lowest 43 dB | ≥ 20 dB | pass |
+| Voice minus all effects, worst voiced 10 ms frame | 20 dB | ≥ 20 dB | pass |
+| Effects within 0.3 s of speech | 16, each placed at its local 20 dB limit or lower | ≥ 20 dB under the voice in every overlapping voiced frame | pass |
+| Effects in speech gaps | 4 (rewind, whip_131.50, whoosh_pull, score_tail) | ≥ 10 dB under the voice reference, ≥ 0.3 s from speech | pass |
+| Continuous noise bed | none (voice, score stems, discrete effects) | none | pass |
+| Human listen (phone speaker, headphones) | pending: no human listener in this session |  | pending |
 
 ## Per line
-p10 is the 10th percentile of the per-frame (400 ms) separation. Its low values come from the softest word
-endings at the −40 dBFS gate, not from music swells: the means are all above 20 dB.
 
-| Line | Voice (dBFS, short-term) | Voice − music (mean, dB) | p10 (dB) | Voice − effects | Result |
+| Line | voice dB | voice − music | music p10 | lowest frame (music) | voice − effects | lowest frame (effects) |
+|---|---|---|---|---|---|---|
+| L01 | -16.8 | 27.1 | 20.8 | 3.2 | 81.3 | 20 |
+| N02 | -16.8 | 27.9 | 22.1 | 13.3 | 93.9 | 22.3 |
+| N03 | -16.3 | 26.1 | 22.9 | 13.2 | 103.7 | None |
+| L03 | -16.7 | 27 | 20.2 | 10.6 | 103.3 | None |
+| L04 | -16.7 | 25.1 | 20.5 | 3.4 | 103.3 | None |
+| L05 | -16.3 | 26.4 | 22.4 | 19.6 | 103.7 | None |
+| L06 | -16.7 | 30.2 | 23.5 | 20.8 | 103.3 | None |
+| N10 | -16.2 | 24.3 | 19.6 | 15.3 | 103.8 | None |
+| L08 | -17.3 | 22 | 15.3 | 0.8 | 102.7 | None |
+| L09 | -17 | 22.9 | 16 | 6.6 | 103 | None |
+| L12 | -16.4 | 24.3 | 20.6 | 15 | 103.6 | None |
+| L10 | -17.6 | 23 | 15.5 | 0.7 | 102.4 | None |
+| L13 | -16.2 | 25.8 | 20.7 | 9.4 | 103.8 | None |
+| L14 | -16.2 | 24 | 18.9 | 9.2 | 103.8 | None |
+| L15 | -16.7 | 24 | 19.9 | 13.1 | 64.4 | 20 |
+| L16 | -19 | 90 | 67.7 | 58.7 | 101 | None |
+| L17 | -16.1 | 25.9 | 20.8 | 18.5 | 103.9 | None |
+| L18 | -17.7 | 24.1 | 16.3 | 9.6 | 74.7 | 20 |
+| L19 | -16.6 | 24.9 | 16 | 0.4 | 50.8 | 20 |
+| L20 | -16.5 | 24.1 | 19.7 | 14.2 | 84.3 | 20 |
+| L21 | -16.1 | 24.1 | 18.6 | 12.3 | 43 | 20 |
+| L22 | -16.5 | 24.8 | 19.3 | 15.9 | 92.2 | 20.4 |
+| N29 | -16.4 | 25.2 | 20.4 | 2.3 | 103.6 | None |
+| N30 | -16.1 | 23.6 | 20 | 8.5 | 65.7 | 20 |
+| L23 | -16.6 | 24.1 | 18.3 | 6.8 | 97.1 | 20.6 |
+| N32 | -16.7 | 24.1 | 18.8 | 15.1 | 103.3 | None |
+| L24 | -16.3 | 23.9 | 20.5 | 16.2 | 103.7 | None |
+| L25 | -17.4 | 23.8 | 18.3 | 4 | 102.6 | None |
+
+## Effects
+
+| Effect | at | end | dB under voice | nearest word (s) | lowest local separation (dB) |
 |---|---|---|---|---|---|
-| L01 | -16.8 | 27.1 | 20.8 | none | pass |
-| N02 | -16.8 | 27.9 | 22.1 | none | pass |
-| N03 | -16.3 | 26.1 | 22.9 | none | pass |
-| L03 | -16.7 | 27 | 20.2 | none | pass |
-| L04 | -16.7 | 25.1 | 20.5 | none | pass |
-| L05 | -16.3 | 26.4 | 22.4 | none | pass |
-| L06 | -16.7 | 30.2 | 23.5 | none | pass |
-| N10 | -16.2 | 24.3 | 19.6 | none | pass |
-| L08 | -17.3 | 22 | 15.3 | none | pass |
-| L09 | -17 | 22.9 | 16 | none | pass |
-| L12 | -16.4 | 24.3 | 20.6 | none | pass |
-| L10 | -17.6 | 23 | 15.5 | none | pass |
-| L13 | -16.2 | 25.8 | 20.7 | none | pass |
-| L14 | -16.2 | 24 | 18.9 | none | pass |
-| L15 | -16.7 | 24 | 19.9 | none | pass |
-| L16 | -19 | 90 | 67.7 | none | pass |
-| L17 | -16.1 | 25.9 | 20.8 | none | pass |
-| L18 | -17.7 | 24.1 | 16.3 | none | pass |
-| L19 | -16.6 | 24.9 | 16 | none | pass |
-| L20 | -16.5 | 24.1 | 19.7 | none | pass |
-| L21 | -16.1 | 24.1 | 18.6 | none | pass |
-| L22 | -16.5 | 24.8 | 19.3 | none | pass |
-| N29 | -16.4 | 25.2 | 20.4 | none | pass |
-| N30 | -16.1 | 23.6 | 20 | none | pass |
-| L23 | -16.6 | 24.1 | 18.3 | none | pass |
-| N32 | -16.7 | 24.1 | 18.8 | none | pass |
-| L24 | -16.3 | 23.9 | 20.5 | none | pass |
-| L25 | -17.4 | 23.8 | 18.3 | none | pass |
-
-L16 ("Think about it") plays over silence: the score is pulled out completely before it and returns after it
-(`video.json` `audio` automation), the one designed silence in the film.
-
-## Designed sound moments (`video.json` `audio`)
-- **Rewind:** "Let me say that again" is preceded by the score itself playing backwards for under a second, in the gap.
-- **Silence before "Think about it":** music and effects out, back only after the line lands.
-- **Lift into the series:** after "stands for Transformer" the score rises 2 dB under the opening of chapter four, then settles, and fades over the end titles.
+| rewind | 34.41 | 35.35 | 12 | 0.32 | None |
+| counter_l01 | 2.13 | 3.97 | 20 | 0 | 20 |
+| tile_n02 | 12.07 | 12.55 | 20 | 0 | 20 |
+| cascade_m2 | 77.02 | 79.11 | 20 | 0 | 20 |
+| counter_year | 94.21 | 95.39 | 20 | 0 | 20 |
+| whoosh_push | 95.05 | 96.55 | 20 | 0 | 20 |
+| whip_101.15 | 101.15 | 101.65 | 20 | 0 | 20 |
+| type_l19 | 102.17 | 103.47 | 20 | 0 | 20 |
+| flap_l19 | 103.00 | 106.67 | 20 | 0 | 20 |
+| whip_106.20 | 106.20 | 106.70 | 20 | 0 | 20 |
+| paper_l20 | 106.63 | 108.20 | 20 | 0 | 20 |
+| whip_111.35 | 111.35 | 111.85 | 20 | 0 | 20 |
+| block_tw | 111.81 | 115.09 | 20 | 0 | 20 |
+| whip_115.65 | 115.65 | 116.15 | 25 | 0 | 25 |
+| paper_l22 | 116.10 | 117.00 | 25 | 0 | 25 |
+| whip_131.50 | 131.50 | 132.00 | 12 | 0.32 | None |
+| flap_n30 | 133.70 | 137.50 | 20 | 0 | 20 |
+| whip_138.90 | 138.90 | 139.40 | 20 | 0 | 20 |
+| whoosh_pull | 152.05 | 153.35 | 12 | 0.33 | None |
+| score_tail | 173.60 | 176.97 | 22 | 1.63 | None |
