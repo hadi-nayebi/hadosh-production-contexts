@@ -89,7 +89,8 @@
     "layers_done": [
      "LAYER-B067-2 main assets (carried 13-ray homes map + '?' chip)",
      "LAYER-B067-4 pulses ('property' chip 440.716, 'homes' cabin+manor 441.756; Speed/boats off-screen, third = chip still entering; explicit scale keys)",
-     "LAYER-U07-3D row 12033: real 3D homes local space (space3d b066-homes-3d), flat fan retired"
+     "LAYER-U07-3D row 12033: real 3D homes local space (space3d b066-homes-3d), flat fan retired",
+     "LAYER-B067-2R row 52045: dashed '?' stub 3D line in space b066 (origin->mat-tip), solidifies into B068 material arrow"
     ]
    },
    "timing": {
@@ -3845,6 +3846,91 @@
       "_why": "brick home 13 (248 m2, 100 yr, brick): theta=60.3deg phi(h0)=241.2deg phi(h1)=128.0deg len=1.41 (spec_u07_v2.py); cream, material ink #e392aa on spoken \"brick\"; dims while pair/sector story plays"
      },
      {
+      "id": "b067-question-stub",
+      "kind": "line",
+      "from": "origin",
+      "to": "b067-stub-tip",
+      "widthMode": "depth",
+      "refDepth": 6.5,
+      "dash": [
+       10,
+       7
+      ],
+      "strokes": [
+       {
+        "width": 7,
+        "opacity": 0.25,
+        "cap": "round",
+        "dash": [
+         10,
+         7
+        ]
+       },
+       {
+        "width": 3.6,
+        "cap": "round",
+        "dash": [
+         10,
+         7
+        ]
+       }
+      ],
+      "color": "#d6f0ec",
+      "glow": {
+       "blur": 8,
+       "alpha": 0.4
+      },
+      "tracks": {
+       "draw": [
+        [
+         504.776,
+         0
+        ],
+        [
+         505.026,
+         1,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         504.776,
+         0
+        ],
+        [
+         505.026,
+         0.85,
+         "smooth"
+        ],
+        [
+         507.53,
+         0.85
+        ],
+        [
+         508.59,
+         0,
+         "smooth"
+        ]
+       ],
+       "solid": [
+        [
+         504.776,
+         0
+        ],
+        [
+         507.53,
+         0
+        ],
+        [
+         508.59,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "_why": "LAYER-B067-2R row 52045: dashed '?' stub as a true 3D line in space b066 along the local up/material direction (origin->b067-stub-tip (=0.45x mat-tip, same direction material-arrow takes in B068; short stub so its tip stays in frame at the B067 close camera, full mat-tip projects off-frame top)), entering with the '?' chip node 504.776-505.026 (full >=0.2 s before 'What would tell them apart?' and >2.5 s before B068 'third'), held through the question, then solid track 0->1 node 507.53-508.59 as material-arrow draws over the same geometry (B068 inherits the stub, no new axis object; plans/context/B067.md HANDOFF + GAPCLOSE-B067-1735). Beat-local/node-clock timing only, no absolute film seconds added."
+     },
+     {
       "id": "material-arrow",
       "kind": "arrow",
       "from": "origin",
@@ -4352,7 +4438,7 @@
       "_why": "\"stone\" label at its group tip on spoken \"stone\" (P6), rides to the stone sector bundle (P8)"
      }
     ],
-    "why": "LAYER-U07-3D row 12033: homes local map rebuilt as real 3D space3d (player 3D loader), replacing flat b066-house-map / b067-house-map / b068-house-fan 2D fans + black B068.1. One held node B066->B068.1, no seams: bundle bends at halo into 13 emissive cone-headed arrows (spec_u07_v2.py equations, storyboard v2 P1-P8), pair highlight B067, material arrow + inks on spoken wood/brick/stone B068, sector swing + split rod B068.1. No planes, no axis lines. Word events from onset tables (beat-local) on the preserved node clock; beat compartments/timing untouched."
+    "why": "LAYER-U07-3D row 12033: homes local map rebuilt as real 3D space3d (player 3D loader), replacing flat b066-house-map / b067-house-map / b068-house-fan 2D fans + black B068.1. One held node B066->B068.1, no seams: bundle bends at halo into 13 emissive cone-headed arrows (spec_u07_v2.py equations, storyboard v2 P1-P8), pair highlight B067, material arrow + inks on spoken wood/brick/stone B068, sector swing + split rod B068.1. No planes, no axis lines. Word events from onset tables (beat-local) on the preserved node clock; beat compartments/timing untouched. LAYER-B067-2R row 52045: dashed b067-question-stub 3D line added (see prim _why); one space3d node + camera keys already cover B066 tail..B068 (row 12033), verified not rebuilt."
    },
    {
     "id": "b067-question-slot",
@@ -6418,7 +6504,12 @@
        ]
       ]
      ]
-    }
+    },
+    "b067-stub-tip": [
+     -0.39375,
+     0.196875,
+     0.653625
+    ]
    },
    "why": "clock maps film seconds (sequence beat starts B066 502.349564 B067 510.299251 B068 516.853459 B068.1 523.372376 B071 529.923876) to the node-clock keys below, exact at beat boundaries (player samples space camera/points on global time). LAYER-U07-3D row 12033: homes local space, real 3D (Hadi 2026-12-13 03:47 rule, no 2D fan/planes/axis lines). Directions = spec_u07_v2.py equations: d=cos(theta)F+sin(theta)(cos(phi)U+0.75 sin(phi)V), theta=22+46*rank(floor area)/12 deg, phi=360*rank(age)/13+jitter (h=0); at B068.1 phi=SECTOR[material]+33*(age rank in material-centre) (wood 345 up, brick 95 depth, stone 185 down). Camera = spec CAMJ (az-70 el10 dist6.5 lens32 -> f=1138px), P2 closer x0.9, P4 push to cabin/cottage pair, P7/P8 spec cams. Tip points keyframed h0->h1 over \"pull apart\"."
   }
