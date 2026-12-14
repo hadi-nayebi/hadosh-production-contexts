@@ -35,6 +35,45 @@ rows.forEach((u,i)=>{
   box.patchPicture(u,alt.patches);
 });
 assert.equal(assets.size,Object.keys(v.assetHashes).length,'Unreferenced hashes');
+// Geometric invariants are authored with the display that owns the tracks.
+function checkDisplay(display) {
+  if(!display?.constraints)return;
+  const byName=new Map();
+  function index(o){ if(o.id)byName.set(o.id,o);for(const a of o.items||[])index(a) }
+  index(display);
+  const get=id=>{assert(byName.has(id),'Missing reference '+id);return byName.get(id)};
+  for(const test of display.constraints){
+    if(test.kind==='parallelTravel'){
+      const path=get(test.camera).keys.eye.filter(([t])=>t>=test.start&&t<=test.end);
+      assert(path.length>1,'Missing camera travel');
+      for(let i=1;i<path.length;i++){
+        assert.equal(path[i][2],'linear');
+        const a=path[i-1][1],b=path[i][1];
+        for(let j=0;j<3;j++)if(j!==test.axis)assert.equal(a[j],b[j],'Camera left axis at '+path[i][0]);
+        assert((b[test.axis]-a[test.axis])*test.sign>=0,'Camera reversed at '+path[i][0]);
+      }
+      let last;
+      for(const id of test.sections){
+        const section=get(id);
+        assert(section.sweep&&!section.keys?.sweep);
+        const [a,b]=section.sweep;
+        assert(b>a&&(last===undefined||a<=last),'Broken extrusion '+id);
+        last=b;
+      }
+      for(const id of test.extensions)for(const item of get(id).items){
+        assert(item.trace?.length&&!item.keys?.trace,'Missing fixed segment '+id);
+        for(const p of item.trace)for(let j=0;j<3;j++)if(j!==test.axis)
+          assert.equal(p[j],test.center[j],'Segment left axis '+id);
+      }
+    }else if(test.kind==='fixedPath'){
+      const p=get(test.path);
+      assert(p.points?.length>1&&!p.keys?.points,'Path changes shape '+test.path);
+      for(const [i,v] of test.anchors.entries())assert(p.points.some(q=>q.every((x,j)=>x===v[j])),'Missing path anchor '+i);
+    }else throw Error('Unknown geometric test '+test.kind);
+  }
+}
+for(const u of rows)for(const n of u.root.children)checkDisplay(n.display);
+
 function validate(data) {
   const plan=box.sequence(data,v.fps);
   assert.deepEqual(Array.from(plan.timeline,b=>b.id),Object.keys(guard.lines),'Locked order has changed');
@@ -66,6 +105,32 @@ function validate(data) {
   return {plan,minGap,checked};
 }
 const {plan,minGap,checked}=validate(rows);
+// Count continuous on-screen cards, including a cue carried over a cut.
+function checkCaptions(clock) {
+  const cards=[];
+  for(const b of clock.timeline) {
+    const cues=b.captionCues??[[0,0,b.narration.length]];
+    assert.equal(cues[0]?.[0],0,'Caption opening '+b.id);
+    let last=-1;
+    for(const [time,a,z,ref] of cues) {
+      const line=ref?clock.byId.get(ref):b;
+      assert(line&&Number.isInteger(a)&&Number.isInteger(z)&&a>=0&&z>=a&&z<=line.narration.length,'Caption range '+b.id);
+      const frame=b.startFrame+Math.ceil(time*v.fps-1e-6);
+      assert(frame>=b.startFrame&&frame>last&&frame<b.endFrameExclusive,'Caption timing '+b.id);
+      last=frame;
+      const text=line.narration.slice(a,z);
+      if(cards.at(-1)?.text!==text)cards.push({id:b.id,frame,text});
+    }
+  }
+  assert.equal(cards.map(c=>c.text).filter(Boolean).join(' '),clock.timeline.map(b=>b.narration).filter(Boolean).join(' '),'Caption words');
+  for(const [i,c] of cards.entries())if(c.text) {
+    const span=((cards[i+1]?.frame??clock.frameCount)-c.frame)/v.fps;
+    assert(span<=7&&c.text.length<=84&&c.text.length<=20*span+1e-6,'Caption length or rate '+c.id);
+  }
+}
+checkCaptions(plan);
+checkCaptions(box.sequence(rows,v.fps,()=>true));
+
 const pick=rows.flatMap(u=>u.beats).find(b=>b.id===guard.testBeat);
 function reject(fn,pattern){
  const copy=structuredClone(rows),b=copy.flatMap(u=>u.beats).find(b=>b.id===pick.id);

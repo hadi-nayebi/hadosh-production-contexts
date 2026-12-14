@@ -49,8 +49,9 @@
   {"id":"unit-13","src":"unit-13.json","title":"Prediction"},
   {"id":"unit-14","src":"unit-14.json","title":"Chapter One"}
  ],
- "revision": "Direction · Playback study 2",
+ "revision": "Direction · Follow boat home",
  "audio": {
+  "mix": {"gainDb":7.49,"peakDb":-2.12,"step":0.003,"lookahead":0.012,"release":0.047},
   "sampleRate": 24000,
   "beds": [
    {
@@ -70,7 +71,7 @@
    "bottom": "clamp(max(78px, env(safe-area-inset-bottom) + 72px, 14.5vh), 50vh - 28.125vw - 146px, 32vh)",
    "left": "3.5%",
    "right": "3.5%",
-   "font": "500 clamp(12px, min(1.69vw, 3vh), 30px)/1.2 system-ui",
+   "font": "500 clamp(16px, min(1.69vw, 3vh), 30px)/1.2 system-ui",
    "textAlign": "center",
    "textWrap": "balance"
   },
@@ -81,7 +82,7 @@
  "projection": {"depth":[1.0002,0.016]},
  "story": {
   "source": "section-zero/jobs/plans/shared/TRANSCRIPT_LOCKED_ALL.md",
-  "revision": "245c658c6757437dc91872d3504b5cc9c822b717",
+  "revision": "04414aa3f4279e58f9a2d3d007753f9d7b3b1420",
   "sha256": "c950359cd99632132d0e7b171bcbafc4b24f894bc40ea79992e484beb4f82f31"
  },
  "versions": {"default":"A","labels":{"A":"Revised","B":"Earlier"},"scopes":["beat","unit"]},
@@ -1329,6 +1330,8 @@
   "assets/word-and-order/rim-yacht.png": "ae2e2a923ea4ac71f4337ec2b1ea352b1ed09d0a4b2bcbaa45297f3dcd98a293",
   "assets/word-and-order/tag-clasp-shadow.png": "2b0967044285f179ef92d127ea18662fbe614ea8e41746aafc8753417d39e292",
   "assets/word-and-order/tag-clasp.png": "3c5a591f4b32f18e93c303fcd3a616b65a99751355e7a1533ecc24100d11d9ee",
-  "assets/words-seed-dark.webp": "fd1a47f3ea8c935f6a5c021922c79c025e7fc2ef9b5c0636fc204f9abb4775ea"
+  "assets/words-seed-dark.webp": "fd1a47f3ea8c935f6a5c021922c79c025e7fc2ef9b5c0636fc204f9abb4775ea",
+  "assets/wire/speedboat.svg": "2243f579be105127f658f202d9b802025de41bc20c5111a6d2ede4179d1929cd",
+  "assets/wire/carrack.svg": "c94abac9d1592d628772c9144c0f43761ff77835acc20112d998202821e5b1e2"
  }
 }
