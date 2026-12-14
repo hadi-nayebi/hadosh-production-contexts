@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "ESC-ALARM-DASH-0804-0846",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALARM-DASH-0804-0846.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALARM-DASH-0804-0846.md": [
+    0,
+    566
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "dispatcher ack dash-flag-20261214-0804-1 exact-id row47343",
+  "enqueued_at": 1797256936.73485
+ },
+ {
+  "job_id": "MANIFESTO-0900-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0900-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-0900-1214-R.md",
+   "jobs/ctx/MANIFESTO-0900-1214.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-0900-1214.md": [
+    0,
+    618
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: hourly manifesto"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective:no ok4/wrong1 token grep0 in manifesto, redo -R pending",
+  "enqueued_at": 1797256950.3517742
+ },
+ {
+  "job_id": "ANCHOR-U05-P133",
+  "author": "ravi",
+  "files": [
+   "context/B055.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B055.md": [
+    286640,
+    287463
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797256981.4260056
+ },
+ {
+  "job_id": "ESC-U07-BINARIES-0740",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U07-BINARIES-0740.md",
+   "jobs/ctx/46488.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-U07-BINARIES-0740.md": [
+    0,
+    574
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U07 v3 binaries uploaded shared Drive UNIT07-V3-BINARIES-46488 21 files manifest in row+REF v4 currency stated",
+  "enqueued_at": 1797256988.9009883
+ },
+ {
+  "job_id": "SYNC-MERGE-0908",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15753.md",
+   "jobs/ctx/3115.md",
+   "jobs/ctx/32924.md",
+   "jobs/ctx/44451-R.md",
+   "jobs/ctx/44691.md",
+   "jobs/ctx/44731.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]

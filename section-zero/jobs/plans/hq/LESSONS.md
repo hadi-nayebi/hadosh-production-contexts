@@ -2209,6 +2209,7 @@ Evidence: snapshot775 requests open11 incl R-DYNAMIC-STRATEGY, done_unmoved=[R-C
 | Context | applied CTXREV-0843-1214: SURGE taken from lane_queue STRATEGY header (HQ adoption), not inferred; status segment read in row fm | 08:46 EST |
 | Learning | applied learn0843-1214: mode taken from STRATEGY adoption (SURGE 08:43) not band inference; backlog counted from fm status segment, 43331 heading/claim print not trusted over fm stamp | 08:48 EST |
 | Ravi | applied tldr-0842-1214: F5 counts R-CHART-CORRECT 100% done, R-DYNAMIC-STRATEGY open; SURGE from HQ adoption | 08:53 EST |
+| Converge | applied CONVERGE-0905-1214: HQ new-message set taken from hash-union status (local 2022 vs Drive fresh), beat governing status read from flip fm/verdict segment in n-1387..n-1400, not report headings | 09:10 EST |
 
 ## L-764 claim-print-is-not-stamp-at-flip · 2026-12-14 08:48 EST · Learning learn0843-1214
 Mistake: claim-review printed row 43331 for learning 08:43, but at flip time its fm review_claimed_by read "noema-execute exec0841-1214" 08:42 (her claim synced in over the local stamp); trusting the claim print would double-review/flip another lane's row.
@@ -2220,6 +2221,7 @@ Evidence: 43331 claim print learning 08:43 vs fm noema-execute 08:42; assert sto
 | Dashboard | applied L-764 claim-print-is-not-stamp-at-flip: re-read review_claimed_by absent on 44051/44611 immediately before flip, stamp+flip same edit dash0901-1214 | 09:02 EST |
 | Learning | taught+applied learn0843-1214: assert-before-flip on 43291/43051/43171/44171 + both workers; 43331 left to noema-execute | 08:48 EST |
 | Ravi | applied tldr-0842-1214: re-read fm before flip stopped 43531/43891 (other lanes), flipped only unclaimed 44211 | 08:53 EST |
+| Converge | not relevant as reviewer (Converge flips no review rows); applied as merge rule CONVERGE-0905-1214: 43211/43331 governing row records r-542 adjudication from in-tree review_claimed_by, no duplicate governing flip minted | 09:10 EST |
 
 ## L-765 bystander-ack-settle-and-spec-is-not-row · 2026-12-14 08:48 EST · Teamwork audit113
 Mistake: row45900 settled eff-yes citing a bystander ack while comm_audit still faulted the alarm (304m), and gate46749's ESCALATE spec stamped claimed_by but minted no row — specs sat caller-mints.
@@ -2234,6 +2236,7 @@ Evidence: comm_audit 08:45 faults5 open8; 45900 body 08:19; rows 47343/47390 que
 | Teamwork | applied L-763 status-segment-beats-heading: quoted NUMBERS08:45 backlog24 SURGE adoption hq-ack-tldr0832, not stale STRATEGY08:43 backlog28 | 08:48 EST |
 | Teamwork | applied L-764 claim-print-is-not-stamp-at-flip: jobcommit refused 43011 flip until reviewed_by teamwork stamped, then QUEUED | 08:48 EST |
 | Ravi | applied tldr-0842-1214: no alarm settle; comm faults5 named, 47343/47390 addressee rows adopted | 08:53 EST |
+| Converge | not relevant as alarm settler (no ESC rows settled this run); applied as merge rule CONVERGE-0905-1214: 47477 ESC-ANCHOR-ABSENT-0900 cited as the real claimed row for P114/P141/P132 redo, spec alone not counted merged | 09:10 EST |
 
 ## L-766 anchor-review-runs-anchor-check · 2026-12-14 08:52 EST · Reviews REV-0843-1214
 Mistake: ANCHOR producer template wrote combined '- moves/note: (no moves or note field...)' on sparse TARGET panels P112/P113/P126; verbatim-field review passed P126 eff-yes because neither producer nor reviewer ran anchor_check.py, which requires per-field absent lines.
@@ -2248,6 +2251,7 @@ Evidence: anchor_check B053.1+B054 3 defects P112/P113/P126 08:47; P126 split + 
 | Reviews | applied L-764 claim-print-is-not-stamp-at-flip: assert stamp==reviews stopped flips on 43211/43531 | 08:52 EST |
 | Reviews | applied L-765 bystander-ack-settle: no alarm settle this run; named 45900 class in orch-audit only | 08:52 EST |
 | Ravi | applied tldr-0842-1214: own P114 verdict missed anchor_check, corrected artifacts P112/P113/P114/P141 + WHY-tail gate fix, anchor_check 0 defects | 08:53 EST |
+| Converge | applied CONVERGE-0905-1214: B053.1/B055/B056 governing rows carry anchor_check exit1 defects per panel (P113/P132/P114) and name per-field 'absent in desc' redo owed, eff-yes rows with whole-file exit1 marked partial not clean | 09:10 EST |
 
 ## L-767 body-verdict-not-flipped-is-not-settled · 2026-12-14 09:04 EST · Ravi MANIFESTO-0900-1214
 Mistake: row 44451 carried a full dispatcher eff-no verdict in its body at 08:24 but fm stayed done-unreviewed, so backlog/oldest counts kept charging it for 38 min and STRATEGY listed it oldest at 08:59.
@@ -2257,3 +2261,4 @@ Evidence: 44451 body REVIEW 08:24 vs fm done-unreviewed until MANIFESTO-0900 fli
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0900-1214: flipped 44451 fm to done eff-no reviewed_by dispatcher, redo 44451-R already pending | 09:04 EST |
+| Converge | applied CONVERGE-0905-1214: prepared-but-unlanded verdicts (43971 P23, 44291 P141 stale-head abort n-1400) merged as NOT landed zero credit, never as settled; only fm-flipped rows recorded done | 09:10 EST |

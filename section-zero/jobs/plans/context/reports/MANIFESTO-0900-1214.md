@@ -1,0 +1,3 @@
+# MANIFESTO-0900-1214 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=2 lessons_taught=1
+CLAIMS: rows 44451 settled done eff-no stale (body verdict 08:24, fm flipped) + 46147 done eff-yes ok5/wrong0 (lane_queue --test PASS re-run, ESC-REOWN PASS); L-767 taught stamp L-767 HQ lesson-L767 grep=1, Ravi row L-762; manifesto plans/manifesto/20261214-09.md Noema sections verbatim + Ravi; NUMBERS08:59 backlog17 fin80 rev63 ELEVATED esc_overdue0, plan-ready108/217 gen08:58; Noema Drive HQ2039 n-1399; SOUL Checked 09:00 via edit tool grep=1; Unit7 binaries0/20 row46488 dl09:20; jobstats timeout, NUMBERS governs.
