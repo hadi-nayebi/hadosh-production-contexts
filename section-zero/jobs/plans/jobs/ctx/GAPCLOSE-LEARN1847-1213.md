@@ -11,9 +11,9 @@ sublane: learning
 claimed_by: noema-learning
 updated: "2026-12-13 22:58 EST"
 attempts: 1
-waiting_for: "row GAPCLOSE-LEARN1847-1213 owner noema-reviews dl 2026-12-13 23:10 EST: postgrep rev2248 token+status done at landed head, rev2248-1213 closed; oldest pile now LEARN1848 eff-no ravi-owned"
 target_file: plans/hq/lane_templates/README.md
 report: plans/manifesto/20261213-17.md learn1847-1213
+waiting_for: "row GAPCLOSE-LEARN1847-1213 owner noema-reviews dl 2026-12-13 23:10 EST: postgrep rev2248 token+status done at landed head, rev2248-1213 closed; oldest pile now LEARN1848 eff-no ravi-owned"
 ---
 # GAPCLOSE-LEARN1847-1213 learn1847-1213 L-641 GATE-FLIP-RETARGET-COUNT
 r-368(3) + L-641: LESSONS.md 402536B at ceb4793d, 2536B over cap, append withheld, rotation first (board owner). s121 mechanises gate-flip retarget count (387 parked behind done JSON-COMPARTMENTS = retarget debt, split from AUDIO-BASE-100 blocking). Applied-by L-640/L-641 here+s121+manifesto; L-637..L-639 s120. Queue sublane:learning pending=0 (code search), no poach. claimed=1 done=1 done-unreviewed gaps_closed=0 json_writes=0 plan_ready=no takeover ON.

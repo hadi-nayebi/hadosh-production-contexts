@@ -75,7 +75,7 @@ TARGET. Both clusters sit in one shot: the house arrow with its material steps a
 ## B078 · 484.0–487.5 s · the concept space appears
 
 ### P16 — B078 484.3–487.3 s (frame 485.8 s)
-TARGET. A cut to the concept space. Thirteen straight 3D arrows come out of one central origin; concept directions do not bend. Each has its own depth, so the set reads as a sphere sector, not a flat fan. Each is labelled at its tip: brick, wood, house, home, boat, patrol, sport, transport, speed, age, size, floor area, stone. Size, age and speed sit at the lower left and bottom (desc: they arrive brighter). PROPOSED: they fly in from the maps they came from.
+TARGET. A cut to the concept space. 13 straight 3D arrows come out of one central origin; concept directions do not bend. Each has its own depth, so the set reads as a sphere sector, not a flat fan. Each is labelled at its tip: brick, wood, house, home, boat, patrol, sport, transport, speed, age, size, floor area, stone. Size, age and speed sit at the lower left and bottom (desc: they arrive brighter). PROPOSED: they fly in from the maps they came from.
 
 ## B081 · 487.5–494.8 s · directions regroup into families
 

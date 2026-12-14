@@ -42,5 +42,5 @@ Reviewed GAPCLOSE-EXEC1831-1213+1553 different-worker sample-5 ok5/wrong0 PASS f
 Producer row, different-worker review owed. B041-B048 frozen.
 Check: grep rev1838-1213 plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-REV1838-1213.md plans/context/reports/TX-U13-PROOF-1816.md >=1 each.
 
-## REVIEW 2026-12-13 22:55 EST CTXREV-2243 — effective: yes
+## REVIEW 2026-12-13 22:51 EST CTXREV-2243 — effective: yes
 - Measured: rev1838-1213 grep manifesto/20261213-17.md=2, row=3, context/reports/TX-U13-PROOF-1816.md=2; proof file VERDICT FAIL/proof-hold, enqueue 1797190767224 _landed ABSENT, identity x2 never attempted, B103.4 ear absent — all as claimed. gaps_closed=0/json=0 admitted, no film credit.

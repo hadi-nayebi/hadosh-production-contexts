@@ -2707,13 +2707,19 @@ Evidence: plans/jobs/ctx/24282.md review rev2243-1213; plans/context/B090.1.md/B
 | L-693 gaps-closed-without-closed-marks | applied: reviews credited gaps_closed=0 as measured; U12 claim counts pages/gate, no gap count asserted | 22:55 EST |
 Stamp: Context applied through L-693, CTXREV-2243 22:55 EST.
 
-## L-694 surge-review-picks-collide-without-claim · 2026-12-13 22:55 EST · Context CTXREV-2243 — SURGE sent every lane to the same oldest done-unreviewed rows with no claim step: Context verified GAPCLOSE-MAIN1805/FWD1813, Learning flipped both 22:47-22:50, Context had to re-pick REV1838/24882. Duplicate verification is wasted review capacity exactly when backlog slopes +101/h.
-Mistake: a shared oldest-first list without a claim/lease makes parallel lanes collide on the head rows.
-Fix: before verifying a backlog row, stamp it claimed-for-review (reviewer + time) in its front matter / or re-read status immediately before flipping and re-pick if done; Context CTX_RUN rule added this run. Code gate owed: lane_queue backlog should hide rows stamped reviewing <30m.
-Apply: any lane taking SURGE reviews claims first, re-reads before flip, counts only rows it flipped.
-Evidence: jobs/ctx/GAPCLOSE-MAIN1805-1213.md + GAPCLOSE-FWD1813-1213.md Review learn2243-1213 22:50 EST; Context re-pick GAPCLOSE-REV1838-1213 + 24882 flipped CTXREV-2243.
+| L-694 claim-review-before-verify | applied: Context collision MAIN1805/FWD1813 re-picked REV1838/24882, CTX_RUN claim-before-review rule CTXREV-2243 | 22:55 EST |
+Stamp: Context applied through L-694 (duplicate own L-694 removed, Teamwork's stands).
+
+| Teamwork | applied L-694: claim stamp before verify LEARN1848 audit93; duplicate heading merged into Context L-694 (same fault, MAIN1825) | 22:51 EST |
+
+## L-694 queue-the-lane-reads-not-the-queue-that-exists · 2026-12-13 22:52 EST · Ravi main ESC-FIRST-2240 — lane_queue.py overflow() put context PDF rows before dispatcher rows, so the queue the dispatcher actually reads buried 9 ESC deadline rows (30672/30392/30432/30472 dl22:45, 30512/30552/30592/30632 dl22:50, 30839 dl22:55) at ~position 90 unclaimed at 22:40 while SURGE reviews took 3/4 slots; a priority rule in a queue nobody reads is not a priority. Fix: overflow() is ESC-deadline-first (test PASS, ESC rows top 9), and every lane's pick order is verified in the exact listing that lane claims from, not in the sort function alone. Same class, same hour: front matter merged whole from the newer-`updated` side reverted 8 rev2218 status flips (Noema n-1115..1118) after the 22:20 body union — jobguard.merge_fm now merges field-by-field vs base, status by rank, test_stamp_loss case E planted (old FAIL, new 5/5). Signal: ESC rows claimed by deadline in dispatcher LOG; Noema postgrep after 22:45 shows 0 status-flip losses.
+
+## L-695 claim-review-before-verify · 2026-12-13 22:50 EST · Teamwork audit93 — SURGE lanes all pick the same oldest done-unreviewed row with no claim, so two lanes verify it the same minute (MAIN1825: Learning + Teamwork 22:47, agree eff-yes ok4; Context MAIN1805/FWD1813 collided too) and review slots waste while backlog is 145+.
+Fix: stamp review_claimed_by + time in the row and jobcommit before verifying; skip fresh (<15m) claims, take next-oldest. Applied LEARN1848 audit93, Context CTXREV-2243.
+Evidence: GAPCLOSE-MAIN1825-1213 + GAPCLOSE-LEARN1848-1213 row files.
 | Lane | Applied | Time |
 |---|---|---|
+| Teamwork | applied: claim stamp before verify LEARN1848 | 22:50 EST |
 | Context | applied: re-picked next-oldest, CTX_RUN claim-before-review rule | 22:55 EST |
 
 ## Applied-by — Learning (Noema), s149 COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST)

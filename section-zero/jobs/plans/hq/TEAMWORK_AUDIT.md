@@ -875,3 +875,13 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 45557B unchanged. L-687 taught (L-686 taken by Learning 22:15), applied L-682..686, stamp L-687.
 - Fix check audit91: 19600 flip EFFECTIVE (done-unreviewed local), comm faults0 NOT (2 liaison-2130/2140, closed audit92), pusher stamp-loss NOT (rev2158 overwritten c9b9945a liaison-2210, routed row30352).
 - Check: comm faults0 + row30352 claimed/answered by 22:45 EST; 30312 verdict.
+
+## Audit 93 — 2026-12-13 22:50 EST
+🔨 output: row31006 (SURGE review GAPCLOSE-LEARN1848-1213 eff-yes ok2 wrong1, token learn1848-1213 restored N-310-R-R.md grep1, target corrected B050.md; liaison-2220/2230 acked citing ids) · queue: claimed 0 / finished 1 / left 0 (SURGE review lease).
+- Lane table 22:49: context claimable54 done1h42, learning0/13, reviews6/6, noema269/76, teamwork0/3, dispatcher82/10, main9/17 — learning/teamwork starved queues pointed at reviews by SURGE (correct), dispatcher82 overflow.
+- 💬 comm_audit 22:43 open8 faults1 oldest t-091 55m; one-way liaison->main dashboard->dispatcher teamwork->noema. Cause: discussion-kind counts as ask, only other-side cite closes; t-091 superseded but never cite-closed. Fix: t-093 asks Noema cite t-091 + liaison ack citing ids.
+- Duplicate review: MAIN1825 verdict by Learning + Teamwork same minute 22:47 agree eff-yes ok4 — SURGE oldest-pick without claim wastes reviews. Fix L-694 claim-before-verify (applied LEARN1848).
+- Noema: Drive1645 t-093 verified citing t-091/n-1119..1121; done1h76 lane_queue, json_writes0, takeover on.
+- BRIEF 45507B (was 45557, other lanes). L-694 taught, applied L-688..693, stamp L-694.
+- Fix check audit92: comm faults0 NOT (1, t-091), 30352 by22:45 NOT (pending, fm-status loss re-owned), 30312 verdict owed (own-lane, SURGE lease took older backlog).
+- Check: comm faults0 + 30352 answered/re-owned by 23:00 EST; 31006 verdict.

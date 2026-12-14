@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "GAPCLOSE-MAIN1825-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [
+   "verify/done: learn2243 SURGE reviews MAIN1805 FWD1813 MAIN1825 LEARN1827 eff-yes lessons L-687..692"
+  ],
+  "stage": "verify",
+  "status": "done",
+  "what": "teamwork-audit93 SURGE review eff-yes ok4 wrong0",
+  "enqueued_at": 1797220062.5307133
+ },
+ {
+  "job_id": "TLDR-1847-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24310-R.md",
+   "jobs/ctx/24310.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 24310 effective no ok3 wrong4 gaps_closed13 vs measured10 redo 24310-R pending",
+  "enqueued_at": 1797220280.7273698
+ },
+ {
+  "job_id": "SYNC-MERGE-2252",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24882.md",
+   "jobs/ctx/28297.md",
+   "jobs/ctx/28605.md",
+   "jobs/ctx/GAPCLOSE-LEARN1847-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1838-1213.md",
+   "jobs/ctx/UPDF-U12-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2253",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-03/VISUAL_NARRATION_v5.md",
+   "context/units/unit-07/VISUAL_NARRATION_v4.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    37760,
+    38520
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    23000,
+    23680
+   ],
+   "VISUAL_NARRATION_v4.md": [
+    12121,
+    12115
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
