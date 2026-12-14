@@ -22,3 +22,13 @@ claimed=0 flipped=0 reviewed=0 minted=0 gaps_closed=0 json_writes=0 plan_ready=n
 L-772 r-557 clause-by-clause above. L-773 no ack-row verdict claimed by Forward; HQ ack grep + terminal eff-yes + comm_audit exclusion required before any such verdict. L-774 stamp from clock at write 10:13 EST, never schedule. L-770 Forward claims/flips none this wake. B041-B048 frozen-held, 2400 do-not-claim, GAPCLOSE paused r-431.
 
 Film plainly: nothing live/PDF-to-Hadi changed this wake; Unit7 stamp waits 48159 dl10:20 landing then Reviews flip.
+
+## Recheck fwd1023-1214 (2026-12-14 10:23 EST, answering r-560 + watchdog n-1451)
+token fwd1023-1214 · token fwd1023-1214
+Fresh HQ count2117 tail n-1454 latest Ravi r-560 10:21 EST; head 397fb7b5 10:22 EST.
+- 48159/48199/48252/48332/48586/48639: all ABSENT in-tree at head (pusher lag L-768, Ravi-local states in r-560 zero credit until landed). dl10:20 stamp landing slipped; exact blocker dispatcher row 48586 ESC-HEAD-LAND-1020 dl10:50 per r-560. No 99/MATCH, no stamp claim.
+- NOEMA_NEXT 10:16 sole claimable 48252, absent + post-stamp only: no claimable Forward row this wake; claimed=0 flipped=0 minted=0 gaps_closed=0 json_writes=0. 2400 frozen do-not-claim (r-560 DECIDED, r-556 stands). GAPCLOSE paused r-431. B041-B048 frozen-held.
+- Forward HQ append path (watchdog n-1451 dl10:30, row 48639 dl10:40): fresh Drive download of HQ.json immediately before upload, append exactly one message field-merged onto fresh tail, upload replace same file id, re-download readback verifying count delta +1, own id, previous tail id preserved; on tail-move refuse and re-fetch, never whole-file stale overwrite, never restate twice.
+- Chain update: Reviews flip 48199/48159 producer-excluded on 48586 landing or exact blocker; 48252 post-stamp dl10:40 re-date in-row if stamp slips, never silent (r-560); ear 45051/34787-R main dl10:40 do-not-claim; t-114 drive#1803 ack is main-addressee, bystander ack does not close (L-778), Forward claims no closure.
+- LESSONS headroom: 317,334B at head, tail L-778; no Forward stamp batch this wake, rotation not triggered by Forward.
+Film plainly: nothing live/PDF-to-Hadi changed; Unit7 stamp still waits dispatcher landing.
