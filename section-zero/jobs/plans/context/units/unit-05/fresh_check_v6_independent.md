@@ -112,3 +112,27 @@ Most OFFs here have one cause. The VISUAL STORY describes F-flag fixes as the ta
 - Paragraphs (10): VS B049→B049.1, B050, B051, B052, B052.1, B054, B055; WHY 3, 6, 7. Almost all describe F2/F4–F16 fixes as the target film with no target panel, while the v5 panels shown contradict them.
 - Confirmed: Hadi items 1, 3, 4 and 5a–5d meet the asks. The "TARGET — not yet in film" badges are on all 15 targets. Lit tube/cone 3D everywhere in the targets, no flat fans, 13 arrows wherever a local space shows. Balloons: 0 diffs vs locked transcript, max 2 per panel, none covering the picture.
 - Suggested fixes: re-crop P101 so both caption lines fit; render P120 stage 2 with the real camera match (print origin = 3D origin), or relabel it honestly as "not yet matched" and fix the narration; remove or explain P114's extra glow and turn the camera off-axis so the cyan head shows its side; either add target panels for F2/F8/F10/F13 (B054)/F14/F15/F16, or reword those VISUAL STORY/WHY lines as "planned (no panel yet)"; optionally pick a later-glide frame for P111.
+
+
+## Fix round 1 (2026-12-13, v6b — verdicts above unchanged)
+
+PDF: unit-05-storyboard-v6b.pdf (sha256 41ba1bddfafa1ecbd837f8927c3b9fc05660f5e53addb6a7b3ddd7531a537e1f). Narration: VISUAL_NARRATION_v6b.md. Panels: v6bwork/panels. Scripts: v6bwork/compose_v6b.py, make_shots_v6b.py, scene_u05_v6b.py, fit_p120.py.
+
+| OFF item | Fix in v6b | Where to check |
+|---|---|---|
+| P101 caption clipped; houseboat tag under heads | Picture now sits above its own 92 px caption band, so both lines are inside the panel. The houseboat, hovercraft, speedboat and yacht tags are cut from a print-only twin render (same camera, p191) and laid above the tubes, so no head covers a word. | v6bwork/panels/p101.jpg |
+| P120 stage 2 not registered; title clipped | One pinhole camera fitted to the speed print (fit_p120.py, arrows matched by data name, lens 169 mm, fit residual mean 43.4 px before snapping). Each 3D tip then moved onto the camera ray through its printed tip (mean move 0.28 units; largest cutter 1.26), origin snapped onto the printed origin. Rendered transparent at the print's 1280x713 and composited at identical pixels: origin on origin, 13 arrows on the 13 printed arrows. 4 steps: print → arrows on it → print 28% → arrows only. Shorter title fits. | v6bwork/panels/p120.jpg, v6bwork/fit_p120.json |
+| P114 second glow; cyan head a ball | Far global-origin sphere hidden (shot gcore 0); one marker, same r 0.03 / mcore 0.13 / strength 8 / alpha 0.7 as P112. Camera moved ~38° off the axis (candidates p1142/p1143/p1144 rendered, p1144 picked) so every head, cyan included, shows its cone side. P141 rebuilt on the same one-marker look (~9° off-axis). | v6bwork/panels/p114.jpg, p141.jpg |
+| VS B049→B049.1 | New TARGET P107: print gone, camera eased oblique, the print's tags riding with their tips dimmed (F2/F3). Text names P101/P107. | P107 |
+| VS B050 | Text now true to P120 (real match). Low side camera + 3+3 ghosts reworded PLANNED (no panel yet, flag F5); P7 named as the v5 version. | P120 |
+| VS B051 | New TARGET P121: three frames of one continuous orbit, the same tags riding their tips, thin dim lit axes in frame 3 (F6/F4). | P121 |
+| VS B052 | Print-frame ghost reworded PLANNED (no panel yet, flag F8); recede cites P10/P11. | — |
+| VS B052.1 | New TARGET P123: ~9° off-axis, shafts run back with no glow where they converge (F10). P13 named as the v5 hub this removes. | P123 |
+| VS B054 | First-print ghost + same far side shot reworded PLANNED (no panel yet, flags F13, F11); P19/P20 described as what they show. | — |
+| VS B055 | New TARGET P133: kind·ness / dark·ness / boat·ness column, ·ness aligned (F15). Average growth PLANNED (F14); glow + pulse PLANNED (F16). | P133 |
+| WHY 3 | Now true: P120 is a fitted camera match; P101 registered on the print data. | P101, P120 |
+| WHY 6 | Column shown in P133; persistent glow PLANNED (flag F16). | P133 |
+| WHY 7 | Second-print ghost (P141) kept; first-print ghost at B054 reworded PLANNED (flag F13). | P141 |
+| Minor | P141 narration 22% → 20% (matches caption and build). P111 block notes the sharp fan lands in P112. Panel blocks of P5, P8, P12, P13, P20, P24, P25, P131 that described unshown fixes now say PLANNED (or name the target panel). | VISUAL_NARRATION_v6b.md |
+
+Gates: visual_gate --narration v6b 79 → pass, 46/46 panel blocks, VISUAL STORY 4145 words, WHY 543, exit 0. Panel gate pass, 0 fails (v6bwork/gate_v6b.txt). Balloons: 27 v5 panels identical to v6, no balloons on targets. The 19 TARGET panels all carry the badge. A DIFFERENT fresh worker should re-check this round.

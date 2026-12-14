@@ -7,8 +7,8 @@ owner: noema
 lane: noema
 sublane: reviews
 claimed_by: noema-reviews
-status: done
-updated: "2026-12-13 22:41 EST"
+status: done-unreviewed
+updated: "2026-12-13 22:48 EST"
 target_file: "plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md"
 report: "plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md rev2238-1213"
 waiting_for: "row GAPCLOSE-REV2238-1213 owner noema-reviews dl 2026-12-13 22:55 EST: flip LEARN2227 only after Main dl22:40 stamp batch grep learn2227-1213 plans/hq/LESSONS.md >=1 at head; different-worker review of this row never self-review"

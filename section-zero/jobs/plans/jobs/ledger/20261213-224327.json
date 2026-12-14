@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-U05-V6-HADI2141.md",
+   "context/units/unit-05/fresh_check_v6_independent.md",
+   "context/units/unit-05/v6bwork/compose_v6b.py",
+   "context/units/unit-05/v6bwork/gate_v6b.txt",
+   "context/units/unit-05/v6bwork/run_v6b.sh"
+  ],
+  "lines_added": 70,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "UPDF-U05-V6-HADI2141.md": [
+    1138,
+    1967
+   ],
+   "fresh_check_v6_independent.md": [
+    14088,
+    17685
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "v6b: fix 13 OFF",
+  "enqueued_at": 1797219569.3106267
+ },
+ {
+  "job_id": "TLDR-2227-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2227-1213.md",
+   "hq/HQ.json",
+   "jobs/ctx/TLDR-2227-1213.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-2227-1213.md": [
+    0,
+    564
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "tldr 2227 anchors reviews lessons strategy",
+  "enqueued_at": 1797219589.5083582
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-7",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "context/reports/UPDF-APPLY-U03-7.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B027.md": [
+    30711,
+    32420
+   ],
+   "UPDF-APPLY-U03-7.md": [
+    0,
+    1420
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B027 to approved Unit 3 v5 PDF P11-P13",
+  "enqueued_at": 1797219619.1795254
+ },
+ {
+  "job_id": "GAPCLOSE-MAIN1755-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-MAIN1755-1213.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok5 wrong1 effective yes scoped audit; 3290 stamp claim false, corrected rev1758",
+  "enqueued_at": 1797219715.8331177
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN1757-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN1757-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "learning",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong0 SRC-RESOLVE check re-measured",
+  "enqueued_at": 1797219718.4317617
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/UPDF-U12-NARR-FWD2233-1213.md",
+   "jobs/ctx/UPDF-U14-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2240 liaison n-1119..n-1123 s149/s150 UPDF lane context",
+  "enqueued_at": 1797219721.3244298
+ },
+ {
+  "job_id": "REV-1743-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REV-1743-1213.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok6/wrong0 stamp-token gate verified",
+  "enqueued_at": 1797219767.4377584
+ },
+ {
+  "job_id": "SYNC-MERGE-2243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29932.md",
+   "jobs/ctx/30672.md",
+   "jobs/ctx/GAPCLOSE-REV2238-1213.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2243",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-04/fresh_check_v16.md",
+   "context/units/unit-04/fresh_status_v7.json"
+  ],
+  "lines_added": 78,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "fresh_check_v16.md": [
+    0,
+    5113
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -29,9 +29,20 @@ def band(pic, txt, title=None):
 
 def px(p, w=W, h=HH): return (p[0] * w, (1 - p[1]) * h)
 
+PLACED = []
 def tag(im, xy, text, size=20, alpha=1.0, off=(10, -30)):
+    """cream tag past its tip; tries offsets around the tip so no two tags overlap (PLACED); leader if moved far."""
     lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); f = ImageFont.truetype(SANS, size)
-    tw = d.textlength(text, font=f); x, y = xy[0] + off[0], xy[1] + off[1]; x = min(max(x, 6), im.width - tw - 22); y = min(max(y, 6), im.height - size - 14)
+    tw = d.textlength(text, font=f); bw, bh = tw + 14, size * 1.3; best = None
+    for dist in (8, 20, 36, 56, 80):
+        for ang in (-0.6, 0.6, -1.2, 1.2, 0, 3.14, -2.4, 2.4, -1.9, 1.9):
+            cx = xy[0] + math.cos(ang) * (dist + bw / 2); cy = xy[1] + math.sin(ang) * (dist + bh / 2); x, y = cx - bw / 2, cy - bh / 2
+            if x < 6 or y < 6 or x + bw > im.width - 6 or y + bh > im.height - 6: continue
+            if not any(x < q[2] and q[0] < x + bw and y < q[3] and q[1] < y + bh for q in PLACED): best = (x, y, dist); break
+        if best: break
+    if best is None: best = (min(max(xy[0] + off[0], 6), im.width - bw - 6), min(max(xy[1] + off[1], 6), im.height - bh - 6), 0)
+    x, y, dist = best; PLACED.append((x - 3, y - 3, x + bw + 3, y + bh + 3))
+    if dist >= 36: d.line([(min(max(xy[0], x), x + bw), min(max(xy[1], y), y + bh)), xy], fill=(242, 236, 214, int(200 * alpha)), width=2)
     a = int(255 * alpha); d.rounded_rectangle([x, y, x + tw + 14, y + size * 1.3], 5, fill=(242, 236, 214, a), outline=(120, 110, 80, a))
     d.text((x + 7, y + 1), text, font=f, fill=(48, 44, 36, a)); base = im.convert('RGBA'); base.alpha_composite(lay); return base.convert('RGB')
 
@@ -80,9 +91,9 @@ def p114():
 
 def p107():
     """F2 + F3: B049.1 end: print gone, camera eased oblique, the print's own cream tags ride with their tips at ~45%."""
-    im = Image.open(os.path.join(R, 'p107.png')).convert('RGB').resize((W, HH), Image.LANCZOS); pj = json.load(open(os.path.join(R, 'p107.proj.json')))
+    PLACED.clear(); im = Image.open(os.path.join(R, 'p107.png')).convert('RGB').resize((W, HH), Image.LANCZOS); pj = json.load(open(os.path.join(R, 'p107.proj.json')))
     for n, v in pj.items():
-        if '@' in n or n.startswith('axis'): continue
+        if '@' in n or n.startswith(('axis', 'sphere')): continue
         im = tag(im, px(v), n, size=19, alpha=0.5)
     band(im, 'B049.1 (silent) · the print is gone; the camera has eased from top-down to a low oblique angle, so the 13 arrows stand as objects. '
              'The print\'s own tags ride with their tips, dimmed (F2, F3)').save(os.path.join(OUT, 'p107.jpg'), quality=92)
@@ -90,21 +101,24 @@ def p107():
 def p121():
     """F6 + F4: B051 one continuous orbit from the print camera to a 3/4 view; same arrows, same colours, tags ride on their own tips."""
     im = Image.new('RGB', (W, HH), VOID); d = ImageDraw.Draw(im)
-    d.text((20, 78), 'B051 · one continuous orbit: tags ride on their own tips, nothing reshuffles', font=fnt(25), fill=(235, 238, 245))
-    fw, fh = 404, 227; labs = ['0.0 s: P120 end view', '≈1.1 s: orbit 35°', '≈2.2 s: 3/4 view, 3 thin dim axes']
+    d.text((20, 66), 'B051 · one continuous orbit: tags ride on their own tips, nothing reshuffles', font=fnt(25), fill=(235, 238, 245))
+    fw, fh = 480, 270; labs = ['0.0 s: P120 end view', '≈1.1 s: orbit 35°', '≈2.2 s: 3/4 view, 3 thin dim axes']
     for k in range(3):
         fr = Image.open(os.path.join(R, 'p%d.png' % (1210 + k))).convert('RGB').resize((W, HH), Image.LANCZOS)
         pj = json.load(open(os.path.join(R, 'p%d.proj.json' % (1210 + k))))
+        PLACED.clear()
         for n in ('runabout', 'speedboat', 'trireme', 'carrack', 'houseboat'):   # five tags followed through the move (all 13 ride in film)
             fr = tag(fr, px(pj[n]), n, size=30)
         if k == 2:
             for a in ('size', 'history', 'speed'):
                 if 'axis-' + a in pj: ImageDraw.Draw(fr).text(px(pj['axis-' + a]), a, font=ImageFont.truetype(HAND, 34), fill=(205, 212, 224))
-        x = 20 + k * (fw + 24); y = 150; im.paste(fr.resize((fw, fh), Image.LANCZOS), (x, y)); d.rectangle([x, y, x + fw, y + fh], outline=(90, 110, 140), width=2)
-        d.text((x + 4, y + fh + 10), labs[k], font=fnt(21, False), fill=(200, 210, 225))
-        if k < 2: d.polygon([(x + fw + 4, y + fh // 2 - 9), (x + fw + 18, y + fh // 2), (x + fw + 4, y + fh // 2 + 9)], fill=(255, 243, 196))
-    d.text((20, 470), 'Same 13 arrows and colours as the speed print (P120). The camera never cuts: P7 → P8 → P9 become one move.', font=fnt(22, False), fill=(255, 210, 120))
-    d.text((20, 506), 'Five tags shown here are tracked across the three frames; in the film all 13 ride on their tips.', font=fnt(20, False), fill=(170, 185, 205))
+        x, y = [(20, 104), (540, 104), (20, 104 + fh + 40)][k]; fr = fr.crop((224, 126, 1056, 594)); im.paste(fr.resize((fw, fh), Image.LANCZOS), (x, y)); d.rectangle([x, y, x + fw, y + fh], outline=(90, 110, 140), width=2)
+        d.text((x + 4, y + fh + 6), labs[k], font=fnt(20, False), fill=(200, 210, 225))
+        if k == 0: d.polygon([(x + fw + 6, y + fh // 2 - 10), (x + fw + 26, y + fh // 2), (x + fw + 6, y + fh // 2 + 10)], fill=(255, 243, 196))
+    for i, l in enumerate(textwrap.wrap('Same 13 arrows and colours as the speed print (P120). The camera never cuts: P7 → P8 → P9 become one move.', 46)):
+        d.text((540, 440 + i * 32), l, font=fnt(22, False), fill=(255, 210, 120))
+    for i, l in enumerate(textwrap.wrap('Five tags are tracked here across the three frames; in the film all 13 ride on their tips.', 52)):
+        d.text((540, 560 + i * 28), l, font=fnt(20, False), fill=(170, 185, 205))
     banner(im); im.save(os.path.join(OUT, 'p121.jpg'), quality=92)
 
 def p123():

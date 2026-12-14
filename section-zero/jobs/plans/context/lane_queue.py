@@ -4,7 +4,7 @@
   lane_queue.py <lane> [--n 10]   claimable rows for that lane, oldest tier first
   lane_queue.py --stats           per-lane pending/claimed/held/done-last-hour
   lane_queue.py --lane-of <row-file>   print derived lane (used by relabel)
-  lane_queue.py overflow          spare-capacity picks: context unit-PDF rows by approval order, then dispatcher rows
+  lane_queue.py overflow          spare-capacity picks: ESC deadline rows first, then context unit-PDF rows by approval order, then dispatcher rows
   lane_queue.py --test            planted test
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
@@ -331,10 +331,14 @@ def priority_key(d, lane):
     return (esc, -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
 
 def overflow():
-    """Spare-capacity picks (dispatcher overflow): claimable context-lane unit PDF rows in
-    approval order, then the dispatcher's own rows."""
+    """Spare-capacity picks (dispatcher overflow): ESC deadline rows, then claimable
+    context-lane unit PDF rows in approval order, then the dispatcher's own rows."""
     pdf = [d for d in claimable('context') if is_pdf_row(d)]
-    return pdf + claimable('dispatcher')
+    disp = claimable('dispatcher')
+    # ESC-FIRST-2240 (22:40): dispatcher reads overflow, so ESC rows (<=30 min deadlines) must lead
+    # it; PDF-first put 9 of them at position ~90 behind UPDF rows while dl22:45 passed unclaimed.
+    esc = [d for d in disp if str(d.get('id', '')).startswith('ESC-')]
+    return esc + pdf + [d for d in disp if d not in esc]
 
 def stale_claims(mins=90):
     """Claimed/running rows whose updated stamp is >mins old (CTXREV-2043: 12880 sat claimed 18:00->20:22 with renders done)."""
