@@ -1,0 +1,12 @@
+# LAYER-B097a-5 (row 3581) — B097.1 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Dependency: layer 5/5 (pace) after 3577-3580, staging file system/scenes/section-zero/b095-099.json. First built on blob 31096647 (3563 B095 pace copy); stage_writer refused stale base (current dc599428, 3569 B096 pace landed in between), rebuilt on dc599428 (pristine work/3581-pristine, root work/3581-root) and re-enqueued.
+- Gate: SKEL-B097a landed — B097.1 compartment + voice-b097.1 clip {beat B097.1, at 0.25} present in b095-099.json. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace is the audio layer itself and in band, so declaration only, nothing faked, no live promotion.
+- Finding: pace already in band, no re-take. Locked line "A lantern waited on the far shore." (unit-11 TRANSCRIPT_LOCKED.md:19). Ravi take ravi-b097.1 (B097.1_ravi.wav sha256 f048632cfb025c1421762ced636dc34a47ee5b0cd0acce21079bc759fb54a684 matching asset record, tts speed 145, never time-stretched, never clone until FINAL-RUN) re-measured own: ffprobe dur 1.876792 s, ffmpeg silencedetect -35dB:d=0.05 one silence 1.310542-1.438333 (0.127792 s), speech-only 1.749 s, 9 syl (A1 lantern2 waited2 on1 the1 far1 shore1) / 1.749 = 5.146 syl/s inside 4.8-5.4 (NARRATION.md:9), agreeing with the asset note.
+- Change (declaration only): B097.1 audio.pace {at ["@B097.1",0], status in-band-no-retake, take/syllables/speech_only_s/pace_syl_s/band/verdict/method/gate/why/src} plus a _readme entry; final-run clone swap must re-check pace 1-for-1. No take, timing, pause or picture byte changed; no absolute film second added; diff vs pristine = pace declaration + readme only (27 diff lines).
+- Landing: stage_writer enqueue 1797266953217-LAYER-B097a-5 based 1, system/scenes/section-zero/b095-099.json spool blob 54a9094e3a05911ef37f6d51b9a9c5b139d1e419 != base dc599428eb34872dbf03082ed1a510325e7373d1 (--base-from work/3581-pristine). Zero GitHub calls.
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, duration 1200.95869 both); validate_scene --no-smooth SUMMARY 24 errors/50 warnings pre-existing before and after (0 B097.1; only manifest hash + warning order differ). Outputs work/3581-out/val-{comp,scene}-{pristine,root}.txt (pristine run on the 31096647 base, same counts).
+- Still: 390px still not rendered (declaration only, picture identity by construction, same as sibling pace rows). Deep link ?t=B097.1 once landed.

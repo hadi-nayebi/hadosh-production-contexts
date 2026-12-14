@@ -93,3 +93,86 @@ These match the v97 measurement (2.3–8.3 s ahead) and the known voice moves
 
 ---
 Landed 2026-12-14 (row 47912 ESC-SYNC-REPORT-LAND-0930, token liaison0930-1214): this report was Ravi-local only (gitq QUEUE grep=0) and absent at Noema head 47253177 (n-1415); enqueued via jobcommit so 25182 Execute proceeds, B016 size-* first, beat-local/word-anchored values only.
+
+## REDO re-measure 2026-12-14 11:50 EST (row 49553 FIX-CUE-DRIFT-REDO-1149, dispatcher takeover noema->ravi)
+
+Finding: B016 size-*, B017 era-* and B020 closing-* slices are ALREADY LANDED on
+staging, not missing. The 11:49 review read only the B019 stage_inbox delta.
+Proof: staging head ee9ee73 (stage LOG 11:47:46, head-check match lag 0) root
+blob system/scenes/section-zero-b001-035.final.json =
+862fbfcd679d660580791de2ae3ddf51feb7356f, byte-identical to
+plans/stage_inbox/FIX-B016-B020-CUE-DRIFT-V99/section-zero-b001-035.final.json
+(git hash-object same), whose base fd3121d1 already carried size-more
+81.233->87.237133, era-earlier 90.253->96.257133, closing-build
+112.853->121.134483 (exec1051/rev1108 measured PASS), plus the B019 recap
+correction landed ec12118 11:37. Re-applying the prepared slices would
+double-move every cue (+6/+8.3 s again); json_writes=0 this redo, correctly.
+
+Re-measure (same cue-vs-ASR method as above: offset=(cue-ASR word)-beat
+baseline; ASR_WORDS_LIVE.json; baselines B016 -3.43 B017 -3.44 B018 -3.39
+B019 -3.53 B020 -2.43; one timeline/onset both voice modes per root
+voice_modes, so offsets are identical MIXED and RAVI ONLY):
+- B016 size-maybe -0.013, size-choose -0.093, size-numbers -0.113,
+  size-more -0.013, size-carefully -0.073, size-suppose -0.173,
+  size-these -0.053, size-three -0.093, size-vessels -0.073 (max 0.173)
+- B017 era-galleon -0.063, era-earlier -0.083, era-move -0.063 (max 0.083)
+- B018 untouched, trial-left +0.017 (principal; in sync as before)
+- B019 recap-one -0.007, recap-number +0.257, recap-identify +0.097,
+  recap-and -0.007, recap-assign +0.017, recap-order -0.007,
+  recap-aspect -0.007 (max 0.257)
+- B020 closing-build -0.046, closing-map -0.026, closing-size -0.006,
+  closing-era +0.034, closing-meaning -0.006, closing-all +0.034,
+  closing-words +0.014 (max 0.046)
+All 26 stale cues |offset|<=0.35 s, both voice modes. Max 0.257 s.
+
+Not run, named: frame checks / validator. Local validator mirror
+work/inbox-val is stale vs staging root (validate_scene.py exits 1,
+FileNotFound system/scenes/section-zero/alt-u01-2.json in overlay), and no
+current full staging tree exists locally to render frames from; the landed
+note likewise said "validator did not finish". Different-worker reviewer
+with staging tree owes frame checks at principal events + validator before
+effective=yes. No live claim: staging only, Ravi promotes after ear/phone.
+
+consumer-check: grep -c '87.237133\|96.257133\|121.134483\|110.053133' plans/stage_inbox/FIX-B016-B020-CUE-DRIFT-V99/section-zero-b001-035.final.json -> 4
+
+## ESC-CUE-LIVE-1150 checks 2026-12-14 12:02 EST (row 49593, dispatcher) — NO PUSH, exact blocker
+
+Gate result: staging-vs-live diff is NOT exactly the reviewed work, so no live
+push from this row. Evidence (local trees only, 0 GitHub calls):
+- Wholesale: staging root blob 862fbfcd = 582453 B, 68 fragment includes;
+  live-structure root (work/ag46314-live, head 1922d0af 08:45) = 522472 B,
+  19 fragments. Diverged by design (ALLOC-LIVE-PROMO-0151): no merge/ff.
+- Cue table (168 keys both): 63 differ. 26 = reviewed stale cues (B016 size-*
+  9, B017 era-* 3, B019 recap-* 7, B020 closing-* 7; B018 untouched).
+  6 substantive UNREVIEWED extra moves staging-vs-live: closing-cut
+  120.466667->128.747817, closing-start 118.237133->120.514483, recap-cut
+  118.237133->120.514483, recap-size 108.093333->114.097133, screen-diagram
+  21.789789->22.36, screen-step 22.349533->22.92. Remaining 31 = rounding
+  (~3e-7). Live still carries the stale values (size-more 81.233333 vs
+  staging 87.237133).
+- Curated port built: only the 26 reviewed cue values text-substituted into
+  the live root (522472->522422 B, blob 32459c08->e6c5ece2), tree at
+  work/49593-cue-live/live-curated/system, manifest
+  work/49593-cue-live/manifest.json. live_promote.py check PASS incl.
+  load_tree: "curated live commit allowed for main, 1 file(s) on base
+  1922d0af..., player load: OK duration 1209.917045 pulses 17".
+- Validators on curated tree: validate_compartments 0 errors 0 warnings
+  (195 beats, duration 1209.917045; baseline live root also 0).
+  validate_scene slim-tree run: 2181 errors = 2180 missing-asset + 1
+  music.edits stale, 0 cue errors; full-asset run timed out at 180 s with
+  buffered output (exit 124), not claimed. scene_load curated: OK.
+- Frames/stills NOT run: no local full staging tree (union of alt-land
+  mirrors still misses alt-b082b.json+; scene_load on landed root overlay
+  ENOENT alt-b082b.json), and review.py on the curated overlay failed
+  "scene error: unresolved cue [object Object]" from the warm server's own
+  tree (scene_load on same curated root passes) — stills owed by whoever
+  holds a current tree.
+- BLOCKER for main (route owner, ALLOC-LIVE-PROMO-0151: main executes after
+  phone/ear; live_promote never pushes): base 1922d0af/root 32459c08 is the
+  08:45 local tree and live has moved since (e.g. B099 pause fix), so the
+  curated file must be re-based onto the CURRENT live root (re-apply the 26
+  values only), live_promote check re-run with current base_live_sha +
+  load_tree, then pushed by main with readback. The 6 unreviewed cue moves
+  above need their own review before any port. Row parked on this blocker.
+
+consumer-check: grep -c '87.237133\|96.257133\|121.134483\|110.053133' work/49593-cue-live/live-curated/system/scenes/section-zero-b001-035.final.json -> 4

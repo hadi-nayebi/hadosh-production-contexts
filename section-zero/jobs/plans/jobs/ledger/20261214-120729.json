@@ -1,0 +1,300 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49553.md",
+   "jobs/ctx/49593.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-1130 addendum n-1492/r-573: 48252-R shared-binary flip, land gate closed, ELEVATED",
+   "?/done: ALLOC-1140 liaison n-1493..n-1499 ear re-own dl12:10",
+   "?/done: ALLOC-1150 liaison n-1500..n-1505: mint 49593 ESC-CUE-LIVE-1150 dispatcher dl12:20, 49553 waiting_for repoint"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1200 liaison answering n-1506..n-1511",
+  "enqueued_at": 1797265918.9367409
+ },
+ {
+  "job_id": "CONVERGE-1135-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B019.md",
+   "context/B072.md",
+   "context/B081.md",
+   "context/B086c.md",
+   "context/B086d.md",
+   "context/B087.md",
+   "context/B095.md",
+   "context/B097.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/49260.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B019.md": [
+    48700,
+    49937
+   ],
+   "B072.md": [
+    152759,
+    154575
+   ],
+   "B081.md": [
+    131409,
+    131770
+   ],
+   "B086c.md": [
+    191,
+    542
+   ],
+   "B086d.md": [
+    191,
+    518
+   ],
+   "B087.md": [
+    144842,
+    145191
+   ],
+   "B095.md": [
+    115117,
+    115658
+   ],
+   "B097.md": [
+    68182,
+    68455
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge HQ n-1479..n-1496 beat governing rows B019/B072/B081/B086c/B086d/B087/B095/B097 + lessons L-784..L-787 + hub",
+  "enqueued_at": 1797266204.3515012
+ },
+ {
+  "job_id": "LAYER-B094c-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B094c-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B094c-5.md": [
+    0,
+    2396
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B094.3 pace PASS 5.053 syl/s declaration, stage queued"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "learn1143-1214 review/gate flip 3515",
+  "enqueued_at": 1797266612.7274652
+ },
+ {
+  "job_id": "LAYER-B095-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B095-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B095-5.md": [
+    0,
+    2120
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B095-5 pace PASS silent declaration done-unreviewed (row 3563)"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-LEARN-1143-1 review effective yes ok5 partial2 wrong0",
+  "enqueued_at": 1797266684.621099
+ },
+ {
+  "job_id": "GATE-ESC-CLAIMED-PASTDL-1115",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ESC-CLAIMED-PASTDL-1115.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-ESC-CLAIMED-PASTDL-1115.md": [
+    0,
+    465
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learn1143 gate49140 comm_audit esc claimed past dl",
+  "enqueued_at": 1797266854.0983577
+ },
+ {
+  "job_id": "GATE-ELIGIBLE-DENOM-1113",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ELIGIBLE-DENOM-1113.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-ELIGIBLE-DENOM-1113.md": [
+    0,
+    398
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learn1143 settle49093 already implemented",
+  "enqueued_at": 1797266857.7969298
+ },
+ {
+  "job_id": "LAYER-B096-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B096-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B096-5.md": [
+    0,
+    2174
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B096 pace PASS 5.171 syl/s declaration queued to staging"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797266879.5315902
+ },
+ {
+  "job_id": "FIX-CUE-DRIFT-REDO-1149",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-CUE-DRIFT-REDO-1149.md",
+   "context/reports/REVIEW-B016-B021-SYNC-V99.md",
+   "jobs/ctx/49553.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-CUE-DRIFT-REDO-1149.md": [
+    0,
+    1181
+   ],
+   "REVIEW-B016-B021-SYNC-V99.md": [
+    6314,
+    11712
+   ]
+  },
+  "steps": [
+   "?/pending: redo minted from 25182 review no"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B016/B017/B020 cue slices already landed staging ee9ee73 root 862fbfcd, re-measure max|offset|0.257 both modes, frames/validator owed reviewer",
+  "enqueued_at": 1797266908.3176827
+ },
+ {
+  "job_id": "CTXREV-1143-1214",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/reports/CTXREV-1143-1214.md",
+   "context/reports/GAPCLOSE-B021-ASSETS-1143.md",
+   "context/reports/GAPCLOSE-B022-PACE-1143.md",
+   "context/reports/GATE-GOVERNING-GAP-1143.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/49300.md",
+   "jobs/ctx/49380.md",
+   "jobs/ctx/49420.md",
+   "jobs/ctx/49460.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B022.md": [
+    38330,
+    39261
+   ],
+   "CTXREV-1143-1214.md": [
+    0,
+    358
+   ],
+   "GAPCLOSE-B021-ASSETS-1143.md": [
+    0,
+    406
+   ],
+   "GAPCLOSE-B022-PACE-1143.md": [
+    0,
+    402
+   ],
+   "GATE-GOVERNING-GAP-1143.md": [
+    0,
+    387
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "governing-gap gate B019/B020 + B021 verify + B022 pace, plan-ready 110->114/217",
+  "enqueued_at": 1797266940.3186622
+ },
+ {
+  "job_id": "LAYER-B097a-5",
+  "author": "ravi",
+  "files": [
+   "context/B097.md",
+   "context/reports/LAYER-B097a-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B097a-5.md": [
+    0,
+    2484
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: execute/done-unreviewed: B097.1 pace in-band-no-retake 5.146 syl/s declaration, stage enqueue 1797266953217 (row 3581)"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797266987.1105812
+ },
+ {
+  "job_id": "SYNC-MERGE-1207",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3358.md",
+   "jobs/ctx/3433.md",
+   "jobs/ctx/3602.md",
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
