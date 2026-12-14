@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "LAYER-B082-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B082-2 main assets, concept space + four families in b076-080",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/computer/labels/void-family-do.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7195fe048574137ad5b84a399b3fd6a3009930aa"
+ },
+ {
+  "job_id": "LAYER-B082-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B082-3 row 3369 B082 camera inherited-pose hold [@B082,0], 0 moves",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7195fe048574137ad5b84a399b3fd6a3009930aa"
+ },
+ {
+  "job_id": "LAYER-B082-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B082-4 pulses declaration in b076-080",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7195fe048574137ad5b84a399b3fd6a3009930aa"
+ }
+]

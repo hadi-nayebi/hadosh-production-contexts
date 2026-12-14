@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-112246.json"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7195fe0 ledger (3 jobs)",
+  "enqueued_at": 1797265366.3803096
+ },
+ {
+  "job_id": "LAYER-B082d-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3393.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked AUDIO-BASE-100 gate pending, predecessors 3391/3392 not landed, unpark recipe in waiting_for",
+  "enqueued_at": 1797265369.1413465
+ },
+ {
+  "job_id": "ESC-U07-V6-SHARE-1120",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U07-V6-SHARE-1120.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U07-V6-SHARE-1120.md": [
+    0,
+    1307
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: render_v6 p15_lettered+p15 shared Drive UNIT07-V6-RENDER-49180, sha256 readback matches local (7b399727/87358c5a), proof in-row token esc49180-1122",
+  "enqueued_at": 1797265372.862875
+ },
+ {
+  "job_id": "LAYER-B082d-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3392.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked AUDIO-BASE-100 gate pending ears owed + predecessor 3391 background parked; unpark recipe in row",
+  "enqueued_at": 1797265373.1167278
+ },
+ {
+  "job_id": "LAYER-B086a-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3423.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked behind AUDIO-BASE-100 gate (pending 08:30, ears owed) + plan_ready(B086.1)=no; unpark recipe in fm; no JSON touched",
+  "enqueued_at": 1797265404.8148403
+ },
+ {
+  "job_id": "LAYER-B086a-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3422.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: AUDIO-BASE-100 pending + layer-1 not done + plan_ready no; unpark recipe in row",
+  "enqueued_at": 1797265406.1667664
+ },
+ {
+  "job_id": "LAYER-B086a-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3421.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked behind AUDIO-BASE-100 (pending, ears owed 46354/19720/45051/34787); background/space layer held, unpark recipe in row",
+  "enqueued_at": 1797265407.2536843
+ },
+ {
+  "job_id": "LAYER-B082d-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3394.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked AUDIO-BASE-100 gate pending, predecessors parked, silent beat no pulses",
+  "enqueued_at": 1797265408.502946
+ }
+]
