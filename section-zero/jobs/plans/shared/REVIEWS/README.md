@@ -5,7 +5,7 @@ New reviews land here as one file per review; this index tracks addressed vs ope
 
 | Review | Source | File | Addressed | Open |
 |---|---|---|---|---|
-| Gemini producer-core audit, 2026-12-13 | Gemini share FRnboJVdSUN7, via Hadi 2026-12-13 19:59 | ../REVIEW_NOEMA_GEMINI_20261213.md | Noema claim-by-claim verdicts landed 18:10 EST | Producer/deliverable + visual-requirements contract files (Hadi 19:59: add them); feel-and-pacing stays each producer's edge |
+| Gemini producer-core audit, 2026-12-13 | Gemini review, via Hadi Nayebi 2026-12-13 19:59 EST | GEMINI_20261213.md | Producer contract, visual requirements and feel-and-pacing docs landed 2026-12-13 evening (see ../CHANGELOG.md); L0 conformance clauses 1-8 checked PASS with a planted missing-clause case refused (2026-12-13 20:19 EST) | Cold-producer test, then Gemini re-audit; producers may still diverge on feel and pacing |
 
 Rules: stick to the locked transcript mostly, except improving its weakest
 parts; visual storytelling may be improved freely. Nothing private goes in

@@ -3,6 +3,7 @@
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
 ## 2026-12-13 (evening)
+- REVIEWS/README corrected (2026-12-13 20:20 EST): review index links the in-pack GEMINI_20261213.md, carries no share/private ids, and records L0 conformance as checked; cold-producer test is next. No narration changed.
 - **Pack expanded for all producer groups** at Hadi Nayebi's request (2026-12-13 19:59 EST), applying the Gemini review of this pack. New: `DELIVERABLE_CONTRACT.md`, `VISUAL_REQUIREMENTS.md`, `FEEL_AND_PACING.md`, `REVIEWS/`.
 - README: who reads the pack, what is shared vs yours (visual storytelling is open; narration changes allowed as marked proposals in the listed weakest parts), spoken word count 3,426, 198 lines = 195 beats with three s1/s2 splits.
 - STORY Unit 10: phantom-origin wording reconciled with B088.6 ("still one straight direction"): the picture may look bent, the direction is straight. No narration changed.

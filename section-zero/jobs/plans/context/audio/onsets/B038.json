@@ -1,9 +1,9 @@
 {
  "beat": "B038",
- "beat_start_film_s": 278.08615,
- "beat_end_film_s": 287.09815,
+ "beat_start_film_s": 275.87115,
+ "beat_end_film_s": 282.020484,
  "locked_text": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next eafe871, TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, b036-040.json audio_runs) + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. beat_start/end_film_s = legacy timing.src window. Regenerated row 24562 2026-12-13; ASR small.en also word-exact.",
  "clips": [
   {
    "clip": "voice-b038",
@@ -11,218 +11,154 @@
     "ravi": {
      "asset": "ravi-b038",
      "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
-     "clip_start_film_s": 278.336325,
-     "beat_local_clip_start_s": 0.25,
+     "sha256": "db8cebdd5b33d7f74f260f39d8177ea2a8c866def7faab919858a12d4562506f",
+     "beat_local_clip_start_s": 0.250175,
      "source_start_s": 0,
-     "onset_shift_s": 0.436,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B038.w01",
        "w": "Watch",
-       "onset_beat_local_s": 0.325,
-       "end_beat_local_s": 0.905,
-       "asr_onset_take_s": -0.361,
-       "p": 0.917
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.43,
+       "asr_onset_take_s": 0.0,
+       "p": 0.904
       },
       {
        "id": "B038.w02",
        "w": "the",
-       "onset_beat_local_s": 0.905,
-       "end_beat_local_s": 1.105,
-       "asr_onset_take_s": 0.219,
-       "p": 0.985
+       "onset_beat_local_s": 0.43,
+       "end_beat_local_s": 0.59,
+       "asr_onset_take_s": 0.18,
+       "p": 0.995
       },
       {
        "id": "B038.w03",
        "w": "speedboat",
-       "onset_beat_local_s": 1.105,
-       "end_beat_local_s": 1.645,
-       "asr_onset_take_s": 0.419,
-       "p": 0.985
+       "onset_beat_local_s": 0.59,
+       "end_beat_local_s": 1.07,
+       "asr_onset_take_s": 0.34,
+       "p": 0.89
       },
       {
        "id": "B038.w04",
        "w": "rise.",
-       "onset_beat_local_s": 1.645,
-       "end_beat_local_s": 1.865,
-       "asr_onset_take_s": 0.959,
-       "p": 0.998
+       "onset_beat_local_s": 1.07,
+       "end_beat_local_s": 1.29,
+       "asr_onset_take_s": 0.82,
+       "p": 0.997
       },
       {
        "id": "B038.w05",
        "w": "Its",
-       "onset_beat_local_s": 2.325,
-       "end_beat_local_s": 2.365,
-       "asr_onset_take_s": 1.639,
-       "p": 0.925
+       "onset_beat_local_s": 1.73,
+       "end_beat_local_s": 1.77,
+       "asr_onset_take_s": 1.48,
+       "p": 0.799
       },
       {
        "id": "B038.w06",
        "w": "mark",
-       "onset_beat_local_s": 2.365,
-       "end_beat_local_s": 2.585,
-       "asr_onset_take_s": 1.679,
-       "p": 0.902
+       "onset_beat_local_s": 1.77,
+       "end_beat_local_s": 2.03,
+       "asr_onset_take_s": 1.52,
+       "p": 0.986
       },
       {
        "id": "B038.w07",
-       "w": "stays",
-       "onset_beat_local_s": 2.585,
-       "end_beat_local_s": 2.965,
-       "asr_onset_take_s": 1.899,
-       "p": 0.997
+       "w": "on",
+       "onset_beat_local_s": 2.03,
+       "end_beat_local_s": 2.21,
+       "asr_onset_take_s": 1.78,
+       "p": 0.996
       },
       {
        "id": "B038.w08",
-       "w": "put.",
-       "onset_beat_local_s": 2.965,
-       "end_beat_local_s": 3.285,
-       "asr_onset_take_s": 2.279,
+       "w": "the",
+       "onset_beat_local_s": 2.21,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.96,
        "p": 0.996
       },
       {
        "id": "B038.w09",
-       "w": "but",
-       "onset_beat_local_s": 3.285,
-       "end_beat_local_s": 3.405,
-       "asr_onset_take_s": 2.599,
-       "p": 0.127
+       "w": "tray",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.43,
+       "asr_onset_take_s": 2.04,
+       "p": 0.976
       },
       {
        "id": "B038.w10",
-       "w": "speed",
-       "onset_beat_local_s": 3.405,
-       "end_beat_local_s": 4.125,
-       "asr_onset_take_s": 2.719,
-       "p": 0.909
+       "w": "stays",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.79,
+       "asr_onset_take_s": 2.18,
+       "p": 0.991
       },
       {
        "id": "B038.w11",
-       "w": "can",
-       "onset_beat_local_s": 4.125,
-       "end_beat_local_s": 4.405,
-       "asr_onset_take_s": 3.439,
-       "p": 0.994
+       "w": "put.",
+       "onset_beat_local_s": 2.79,
+       "end_beat_local_s": 3.03,
+       "asr_onset_take_s": 2.54,
+       "p": 0.977
       },
       {
        "id": "B038.w12",
-       "w": "change",
-       "onset_beat_local_s": 4.405,
-       "end_beat_local_s": 4.745,
-       "asr_onset_take_s": 3.719,
-       "p": 0.998
+       "w": "Speed",
+       "onset_beat_local_s": 3.49,
+       "end_beat_local_s": 3.65,
+       "asr_onset_take_s": 3.24,
+       "p": 0.99
       },
       {
        "id": "B038.w13",
-       "w": "on",
-       "onset_beat_local_s": 4.745,
-       "end_beat_local_s": 4.985,
-       "asr_onset_take_s": 4.059,
-       "p": 0.989
+       "w": "changes",
+       "onset_beat_local_s": 3.65,
+       "end_beat_local_s": 4.13,
+       "asr_onset_take_s": 3.4,
+       "p": 0.997
       },
       {
        "id": "B038.w14",
-       "w": "its",
-       "onset_beat_local_s": 4.985,
-       "end_beat_local_s": 5.125,
-       "asr_onset_take_s": 4.299,
-       "p": 0.914
+       "w": "without",
+       "onset_beat_local_s": 4.13,
+       "end_beat_local_s": 4.53,
+       "asr_onset_take_s": 3.88,
+       "p": 0.995
       },
       {
        "id": "B038.w15",
-       "w": "own",
-       "onset_beat_local_s": 5.125,
-       "end_beat_local_s": 5.345,
-       "asr_onset_take_s": 4.439,
-       "p": 0.999
+       "w": "touching",
+       "onset_beat_local_s": 4.53,
+       "end_beat_local_s": 4.93,
+       "asr_onset_take_s": 4.28,
+       "p": 0.997
       },
       {
        "id": "B038.w16",
-       "w": "because",
-       "onset_beat_local_s": 5.345,
-       "end_beat_local_s": 5.725,
-       "asr_onset_take_s": 4.659,
-       "p": 0.841
+       "w": "size",
+       "onset_beat_local_s": 4.93,
+       "end_beat_local_s": 5.27,
+       "asr_onset_take_s": 4.68,
+       "p": 0.995
       },
       {
        "id": "B038.w17",
-       "w": "its",
-       "onset_beat_local_s": 5.725,
-       "end_beat_local_s": 6.065,
-       "asr_onset_take_s": 5.039,
-       "p": 0.901
+       "w": "or",
+       "onset_beat_local_s": 5.27,
+       "end_beat_local_s": 5.57,
+       "asr_onset_take_s": 5.02,
+       "p": 0.994
       },
       {
        "id": "B038.w18",
-       "w": "axis",
-       "onset_beat_local_s": 6.065,
-       "end_beat_local_s": 6.485,
-       "asr_onset_take_s": 5.379,
-       "p": 0.962
-      },
-      {
-       "id": "B038.w19",
-       "w": "is",
-       "onset_beat_local_s": 6.485,
-       "end_beat_local_s": 6.685,
-       "asr_onset_take_s": 5.799,
-       "p": 0.996
-      },
-      {
-       "id": "B038.w20",
-       "w": "perpendicular",
-       "onset_beat_local_s": 6.685,
-       "end_beat_local_s": 7.245,
-       "asr_onset_take_s": 5.999,
-       "p": 0.993
-      },
-      {
-       "id": "B038.w21",
-       "w": "to",
-       "onset_beat_local_s": 7.245,
-       "end_beat_local_s": 7.685,
-       "asr_onset_take_s": 6.559,
-       "p": 0.998
-      },
-      {
-       "id": "B038.w22",
-       "w": "both",
-       "onset_beat_local_s": 7.685,
-       "end_beat_local_s": 7.985,
-       "asr_onset_take_s": 6.999,
-       "p": 0.997
-      },
-      {
-       "id": "B038.w23",
-       "w": "directions",
-       "onset_beat_local_s": 7.985,
-       "end_beat_local_s": 8.425,
-       "asr_onset_take_s": 7.299,
-       "p": 0.997
-      },
-      {
-       "id": "B038.w24",
-       "w": "on",
-       "onset_beat_local_s": 8.425,
-       "end_beat_local_s": 8.725,
-       "asr_onset_take_s": 7.739,
-       "p": 0.992
-      },
-      {
-       "id": "B038.w25",
-       "w": "the",
-       "onset_beat_local_s": 8.725,
-       "end_beat_local_s": 8.825,
-       "asr_onset_take_s": 8.039,
-       "p": 0.998
-      },
-      {
-       "id": "B038.w26",
-       "w": "tray.",
-       "onset_beat_local_s": 8.825,
-       "end_beat_local_s": 9.045,
-       "asr_onset_take_s": 8.139,
-       "p": 0.981
+       "w": "history.",
+       "onset_beat_local_s": 5.57,
+       "end_beat_local_s": 5.73,
+       "asr_onset_take_s": 5.32,
+       "p": 0.999
       }
      ]
     }
@@ -230,18 +166,66 @@
   }
  ],
  "pulse_anchor": {
-  "status": "BLOCKED wording: spoken take != locked_text, do not anchor pulses to these word ids",
+  "status": "ANCHORED row 24562: staging take speaks locked wording (18 words); all 7 B038 pulse peaks within 0.2 s of word onsets (base.en table)",
   "locked_words": 18,
-  "spoken_words": 26,
-  "spoken_text": "Watch the speedboat rise. Its mark stays put. but speed can change on its own because its axis is perpendicular to both directions on the tray.",
+  "spoken_words": 18,
+  "pulses": {
+   "pulse-speedboat-b038": {
+    "word_id": "B038.w03",
+    "word": "speedboat",
+    "peak_beat_local_s": 0.565,
+    "word_onset_beat_local_s": 0.59,
+    "peak_minus_onset_s": -0.025
+   },
+   "pulse-mark-b038": {
+    "word_id": "B038.w06",
+    "word": "mark",
+    "peak_beat_local_s": 1.873,
+    "word_onset_beat_local_s": 1.77,
+    "peak_minus_onset_s": 0.103
+   },
+   "pulse-speed-b038": {
+    "word_id": "B038.w12",
+    "word": "Speed",
+    "peak_beat_local_s": 3.468,
+    "word_onset_beat_local_s": 3.49,
+    "peak_minus_onset_s": -0.022
+   },
+   "pulse-axis-b038": {
+    "word_id": "B038.w12",
+    "word": "Speed",
+    "peak_beat_local_s": 3.468,
+    "word_onset_beat_local_s": 3.49,
+    "peak_minus_onset_s": -0.022
+   },
+   "pulse-perpendicular-b038": {
+    "word_id": "B038.w15",
+    "word": "touching",
+    "peak_beat_local_s": 4.68,
+    "word_onset_beat_local_s": 4.53,
+    "peak_minus_onset_s": 0.15
+   },
+   "pulse-directions-b038": {
+    "word_id": "B038.w16",
+    "word": "size",
+    "peak_beat_local_s": 4.743,
+    "word_onset_beat_local_s": 4.93,
+    "peak_minus_onset_s": -0.187
+   },
+   "pulse-history-b038": {
+    "word_id": "B038.w18",
+    "word": "history.",
+    "peak_beat_local_s": 5.675,
+    "word_onset_beat_local_s": 5.57,
+    "peak_minus_onset_s": 0.105
+   }
+  },
   "anchor_form": {
    "beat": "B038",
    "word_id": "B038.wNN",
    "offset_s": 0.0
   },
-  "check": "plans/knowledge/obs/audio_anchor_check.py --selftest (planted word-id typo ERROR)",
-  "blocked_by": "row 24562 AUDIO-WORDING-B036-B038 re-take, then re-run onsets and anchor",
-  "row": "24802 AUDIO-PULSE-ANCHOR",
-  "stamped": "2026-12-13 19:22 EST"
+  "row": "24562 AUDIO-WORDING-B036-B038",
+  "stamped": "2026-12-13 20:26 EST"
  }
 }

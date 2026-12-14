@@ -155,3 +155,11 @@ syl/s speech-only on all B001-B035 lines, regenerating the >6.0 / <4.4 takes
 (B003, B005, B006, B008, B009, B012, B022, B024, B032, B033 hadi, B032-05 ravi)
 first; never time-stretch. Pace-corrected ALT variants (B001/B002 precedent)
 remain the route for hearing a slower version before then.
+
+## Row 24562 resolution — 2026-12-13 20:24 EST
+Defect 1 (B036/B038 wording) is fixed on staging, not yet live: TX-U04-LOCK (row 9551)
+Ravi retakes of locked wording + compartment migration batch eafe871. Re-measured:
+ASR base.en+small.en word-exact both takes; validator 0 errors on staging tree;
+onsets/B036.json+B038.json regenerated from staging takes, all 7 B038 pulse peaks
+within 0.2 s of word onsets (max |Δ| 0.187 s, size). Gate re-audit must run after
+staging promotion; live v99 still speaks the old B036/B038 wording.

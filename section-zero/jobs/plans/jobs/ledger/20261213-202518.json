@@ -1,0 +1,163 @@
+[
+ {
+  "job_id": "MANIFESTO-2000-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2000-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-2000-1213.md",
+   "manifesto/20261213-20.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 66,
+  "beat_bytes": {
+   "MANIFESTO-2000-1213.md": [
+    0,
+    583
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 20:00",
+  "enqueued_at": 1797210330.0074778
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U01-4.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U01-4.md": [
+    0,
+    3256
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "7175 PASS p10 0.900% p09 1.108% explained by 7180/7182, keys offset 0",
+  "enqueued_at": 1797211347.8785744
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "playbooks/ALT.md",
+   "shared/CHANGELOG.md",
+   "shared/REVIEWS/README.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2020 liaison n-1029..n-1036: shared-core allocation agreed, B066 pause decided, topic133 does-not-prove, REVIEWS/README fixed",
+  "enqueued_at": 1797211348.5415902
+ },
+ {
+  "job_id": "JSONC-TESTS-REDTEAM",
+  "author": "ravi",
+  "files": [
+   "context/reports/JSONC-TESTS-REDTEAM.md",
+   "context/tests/jsonc/README.md",
+   "context/tests/jsonc/probe_missing_classes.py",
+   "jobs/ctx/22169.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "JSONC-TESTS-REDTEAM.md": [
+    0,
+    664
+   ],
+   "README.md": [
+    0,
+    3891
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "32-class coverage README + probe: 5 validator gaps proven",
+  "enqueued_at": 1797211353.546226
+ },
+ {
+  "job_id": "SHARED-DURATION-GAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23830.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "duration/gap evidence: 1214.906s median gap 0.458 in-band 31/192",
+  "enqueued_at": 1797211355.753623
+ },
+ {
+  "job_id": "JSONC-VALIDATOR-GAPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26497.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint: validator silent on classes 15/23/24/31/8-option",
+  "enqueued_at": 1797211357.7508945
+ },
+ {
+  "job_id": "AUDIO-WORDING-B036-B038",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B036.json",
+   "context/audio/onsets/B038.json",
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-WORDING-B036-B038.md",
+   "jobs/ctx/24562.md"
+  ],
+  "lines_added": 311,
+  "lines_removed": 318,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    10106,
+    10639
+   ],
+   "AUDIO-WORDING-B036-B038.md": [
+    0,
+    1554
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: staging retakes ASR-exact vs locked, validator 0, B038 onsets regenerated, pulse peaks within 0.2s",
+  "enqueued_at": 1797211490.645707
+ },
+ {
+  "job_id": "SYNC-MERGE-2025",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22209.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

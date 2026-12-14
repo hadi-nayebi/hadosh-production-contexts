@@ -1,9 +1,9 @@
 {
  "beat": "B036",
- "beat_start_film_s": 264.51615,
- "beat_end_film_s": 272.00315,
+ "beat_start_film_s": 264.05115,
+ "beat_end_film_s": 269.78815,
  "locked_text": "You guessed it again. We need a third number, pointing straight up from the tray.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next eafe871, TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, b036-040.json audio_runs) + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. beat_start/end_film_s = legacy timing.src window. Regenerated row 24562 2026-12-13; ASR small.en also word-exact.",
  "clips": [
   {
    "clip": "voice-b036",
@@ -11,186 +11,130 @@
     "ravi": {
      "asset": "ravi-b036",
      "src": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
-     "clip_start_film_s": 264.614492,
-     "beat_local_clip_start_s": 0.098,
+     "sha256": "41f592ed7a631465fc9e82336bfe9e86c6915a1bc39e81a818ebcab59ea9a32c",
+     "beat_local_clip_start_s": 0.098342,
      "source_start_s": 0,
-     "onset_shift_s": 0.095,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B036.w01",
-       "w": "You",
-       "onset_beat_local_s": 0.173,
-       "end_beat_local_s": 0.373,
-       "asr_onset_take_s": -0.021,
-       "p": 0.986
+       "w": "you",
+       "onset_beat_local_s": 0.098,
+       "end_beat_local_s": 0.258,
+       "asr_onset_take_s": 0.0,
+       "p": 0.367
       },
       {
        "id": "B036.w02",
        "w": "guessed",
-       "onset_beat_local_s": 0.373,
-       "end_beat_local_s": 0.513,
-       "asr_onset_take_s": 0.179,
-       "p": 0.977
+       "onset_beat_local_s": 0.258,
+       "end_beat_local_s": 0.498,
+       "asr_onset_take_s": 0.16,
+       "p": 0.995
       },
       {
        "id": "B036.w03",
        "w": "it",
-       "onset_beat_local_s": 0.513,
-       "end_beat_local_s": 0.733,
-       "asr_onset_take_s": 0.319,
-       "p": 0.993
+       "onset_beat_local_s": 0.498,
+       "end_beat_local_s": 0.678,
+       "asr_onset_take_s": 0.4,
+       "p": 0.995
       },
       {
        "id": "B036.w04",
-       "w": "again.",
-       "onset_beat_local_s": 0.733,
-       "end_beat_local_s": 0.933,
-       "asr_onset_take_s": 0.539,
-       "p": 0.985
+       "w": "again,",
+       "onset_beat_local_s": 0.678,
+       "end_beat_local_s": 0.898,
+       "asr_onset_take_s": 0.58,
+       "p": 0.974
       },
       {
        "id": "B036.w05",
-       "w": "We",
-       "onset_beat_local_s": 1.413,
-       "end_beat_local_s": 1.433,
-       "asr_onset_take_s": 1.219,
-       "p": 0.995
+       "w": "we",
+       "onset_beat_local_s": 1.158,
+       "end_beat_local_s": 1.338,
+       "asr_onset_take_s": 1.06,
+       "p": 0.992
       },
       {
        "id": "B036.w06",
        "w": "need",
-       "onset_beat_local_s": 1.433,
-       "end_beat_local_s": 1.613,
-       "asr_onset_take_s": 1.239,
-       "p": 0.998
+       "onset_beat_local_s": 1.338,
+       "end_beat_local_s": 1.498,
+       "asr_onset_take_s": 1.24,
+       "p": 0.997
       },
       {
        "id": "B036.w07",
        "w": "a",
-       "onset_beat_local_s": 1.613,
-       "end_beat_local_s": 1.913,
-       "asr_onset_take_s": 1.419,
-       "p": 0.978
+       "onset_beat_local_s": 1.498,
+       "end_beat_local_s": 1.738,
+       "asr_onset_take_s": 1.4,
+       "p": 0.99
       },
       {
        "id": "B036.w08",
        "w": "third",
-       "onset_beat_local_s": 1.913,
-       "end_beat_local_s": 2.173,
-       "asr_onset_take_s": 1.719,
+       "onset_beat_local_s": 1.738,
+       "end_beat_local_s": 2.018,
+       "asr_onset_take_s": 1.64,
        "p": 0.978
       },
       {
        "id": "B036.w09",
        "w": "number",
-       "onset_beat_local_s": 2.173,
-       "end_beat_local_s": 2.513,
-       "asr_onset_take_s": 1.979,
-       "p": 0.991
+       "onset_beat_local_s": 2.018,
+       "end_beat_local_s": 2.418,
+       "asr_onset_take_s": 1.92,
+       "p": 0.994
       },
       {
        "id": "B036.w10",
-       "w": "and",
-       "onset_beat_local_s": 2.513,
-       "end_beat_local_s": 3.033,
-       "asr_onset_take_s": 2.319,
-       "p": 0.707
+       "w": "pointing",
+       "onset_beat_local_s": 2.418,
+       "end_beat_local_s": 2.858,
+       "asr_onset_take_s": 2.32,
+       "p": 0.606
       },
       {
        "id": "B036.w11",
-       "w": "its",
-       "onset_beat_local_s": 3.033,
-       "end_beat_local_s": 3.333,
-       "asr_onset_take_s": 2.839,
-       "p": 0.575
+       "w": "straight",
+       "onset_beat_local_s": 2.858,
+       "end_beat_local_s": 3.418,
+       "asr_onset_take_s": 2.76,
+       "p": 0.997
       },
       {
        "id": "B036.w12",
-       "w": "direction",
-       "onset_beat_local_s": 3.333,
-       "end_beat_local_s": 3.653,
-       "asr_onset_take_s": 3.139,
-       "p": 0.997
+       "w": "up",
+       "onset_beat_local_s": 3.418,
+       "end_beat_local_s": 3.678,
+       "asr_onset_take_s": 3.32,
+       "p": 0.993
       },
       {
        "id": "B036.w13",
-       "w": "straight",
-       "onset_beat_local_s": 3.653,
-       "end_beat_local_s": 4.453,
-       "asr_onset_take_s": 3.459,
-       "p": 0.903
+       "w": "from",
+       "onset_beat_local_s": 3.678,
+       "end_beat_local_s": 3.878,
+       "asr_onset_take_s": 3.58,
+       "p": 0.997
       },
       {
        "id": "B036.w14",
-       "w": "up",
-       "onset_beat_local_s": 4.453,
-       "end_beat_local_s": 4.693,
-       "asr_onset_take_s": 4.259,
-       "p": 0.98
+       "w": "the",
+       "onset_beat_local_s": 3.878,
+       "end_beat_local_s": 4.018,
+       "asr_onset_take_s": 3.78,
+       "p": 0.998
       },
       {
        "id": "B036.w15",
-       "w": "from",
-       "onset_beat_local_s": 4.693,
-       "end_beat_local_s": 4.893,
-       "asr_onset_take_s": 4.499,
-       "p": 0.998
-      },
-      {
-       "id": "B036.w16",
-       "w": "the",
-       "onset_beat_local_s": 4.893,
-       "end_beat_local_s": 4.993,
-       "asr_onset_take_s": 4.699,
-       "p": 0.997
-      },
-      {
-       "id": "B036.w17",
-       "w": "tray",
-       "onset_beat_local_s": 4.993,
-       "end_beat_local_s": 5.273,
-       "asr_onset_take_s": 4.799,
-       "p": 0.995
-      },
-      {
-       "id": "B036.w18",
-       "w": "perpendicular",
-       "onset_beat_local_s": 5.273,
-       "end_beat_local_s": 5.913,
-       "asr_onset_take_s": 5.079,
-       "p": 0.561
-      },
-      {
-       "id": "B036.w19",
-       "w": "to",
-       "onset_beat_local_s": 5.913,
-       "end_beat_local_s": 6.593,
-       "asr_onset_take_s": 5.719,
-       "p": 0.997
-      },
-      {
-       "id": "B036.w20",
-       "w": "the",
-       "onset_beat_local_s": 6.593,
-       "end_beat_local_s": 6.713,
-       "asr_onset_take_s": 6.399,
-       "p": 0.998
-      },
-      {
-       "id": "B036.w21",
-       "w": "last",
-       "onset_beat_local_s": 6.713,
-       "end_beat_local_s": 6.913,
-       "asr_onset_take_s": 6.519,
-       "p": 0.997
-      },
-      {
-       "id": "B036.w22",
-       "w": "two.",
-       "onset_beat_local_s": 6.913,
-       "end_beat_local_s": 7.213,
-       "asr_onset_take_s": 6.719,
-       "p": 0.969
+       "w": "tray.",
+       "onset_beat_local_s": 4.018,
+       "end_beat_local_s": 4.178,
+       "asr_onset_take_s": 3.92,
+       "p": 0.884
       }
      ]
     }
