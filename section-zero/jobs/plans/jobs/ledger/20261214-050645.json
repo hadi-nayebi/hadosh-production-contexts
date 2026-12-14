@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-0457-1214",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/TLDR-0457-1214.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "settle 39011/39891 eff-yes, re-own expired rows, ghost release, FOCUS U5 real-99",
+  "enqueued_at": 1797242582.8000362
+ },
+ {
+  "job_id": "ESC-U04-CLEAN-LAND-0450",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40411.md",
+   "shared/approved_units/MANIFEST.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "pending blocker: clean unit-04.pdf verified local 10850459B 8a9d0298 but binary cannot ride text pusher (decode-skip), LANES gh.py route needs GitHub authorization brief forbade; MANIFEST README line fixed, sharedpack_check exit 0",
+  "enqueued_at": 1797242686.9961822
+ },
+ {
+  "job_id": "ANCHOR-U04-P3",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "context/reports/ANCHOR-U04-P3.md",
+   "jobs/ctx/36517.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B037.md": [
+    96349,
+    97990
+   ],
+   "ANCHOR-U04-P3.md": [
+    0,
+    901
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U04-P3 row 36517: Unit 4 approved panel P3 block into B037.md verbatim desc_v7 + narration, film-today owner 37757",
+  "enqueued_at": 1797242721.6249084
+ }
+]
