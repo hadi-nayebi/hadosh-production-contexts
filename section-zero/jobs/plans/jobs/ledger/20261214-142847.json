@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "LEARN-1413",
+  "author": "ravi",
+  "files": [
+   "context/compartment_player.js",
+   "context/reports/VC-PLAYER-MAP.md",
+   "context/scene_load.js",
+   "hq/HQ.json",
+   "jobs/ctx/51645.md"
+  ],
+  "lines_added": 223,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "VC-PLAYER-MAP.md": [
+    0,
+    840
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "51645 VC-PLAYER-MAP generic compartment resolver+mapping+patcher, scene_load compartments mode, lessons L-814..818, HQ learning-20261214-1413",
+  "enqueued_at": 1797276174.3515894
+ },
+ {
+  "job_id": "VC-WIRE-VALIDATOR",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51565.md",
+   "jobs/ctx/53369.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 51565 effective no: wire opt-in ok + selftest 62/62, but test/TEST_BLOCK crash on compartments/3 API (TEST_AUDIO gone) and staging never landed; redo 53369",
+  "enqueued_at": 1797276404.275657
+ },
+ {
+  "job_id": "SYNC-MERGE-1428",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51048.md",
+   "jobs/ctx/51154.md",
+   "jobs/ctx/51207.md",
+   "jobs/ctx/51260.md",
+   "jobs/ctx/51313.md",
+   "jobs/ctx/51366.md",
+   "jobs/ctx/51419.md",
+   "jobs/ctx/51472.md",
+   "jobs/ctx/51525.md",
+   "jobs/ctx/51605.md",
+   "jobs/ctx/TLDR-1342-1214.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 50,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ }
+]
