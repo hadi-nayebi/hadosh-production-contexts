@@ -1,6 +1,6 @@
-# Contrast on renders/quadrillion-claude-scale.mp4: 149 elements, 0 failures
+# Contrast on renders/quadrillion-claude-scale.mp4: 148 elements, 0 failures
 
-Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 UTC); text boxes from qa/text.json (written 2026-12-14 10:47 UTC).
+Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 16:12 UTC); text boxes from qa/text.json (written 2026-12-14 15:19 UTC).
 
 | t | id | text | tier | ratio | need | result |
 |---|---|---|---|---|---|---|
@@ -15,16 +15,16 @@ Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 U
 | 6.25 | l01-cap | every | must | 16.0 | 4.5 | pass |
 | 6.50 | l01-cap | month | must | 14.4 | 4.5 | pass |
 | 10.50 | n02-sentence | token | tile | 5.4 | 4.5 | pass |
-| 10.50 | n02-sentence | is | tile | 7.0 | 4.5 | pass |
+| 10.75 | n02-sentence | is | tile | 7.1 | 4.5 | pass |
 | 11.00 | n02-sentence | small | tile | 6.9 | 4.5 | pass |
-| 11.00 | n02-sentence | piece | tile | 7.1 | 4.5 | pass |
-| 11.25 | n02-sentence | of | tile | 6.9 | 4.5 | pass |
-| 11.25 | n02-sentence | text | tile | 5.7 | 4.5 | pass |
+| 11.25 | n02-sentence | piece | tile | 7.1 | 4.5 | pass |
+| 11.50 | n02-sentence | of | tile | 6.9 | 4.5 | pass |
+| 11.50 | n02-sentence | text | tile | 5.7 | 4.5 | pass |
 | 12.00 | n02-cat | cat | tile | 5.9 | 4.5 | pass |
 | 12.25 | n02-cat-l | 1 word, 1 token | source | 8.8 | 4.5 | pass |
 | 11.75 | n02-long | tokenization | tile | 6.8 | 4.5 | pass |
 | 13.00 | n02-split | token | tile | 7.0 | 4.5 | pass |
-| 13.00 | n02-split | ization | tile | 6.9 | 4.5 | pass |
+| 13.25 | n02-split | ization | tile | 6.9 | 4.5 | pass |
 | 13.25 | n02-split-l | 1 word, 2 tokens (illustrative) | source | 9.7 | 4.5 | pass |
 | 17.50 | n03-month | Google: 3.2 quadrillion tokens a month | amber | 12.3 | 4.5 | pass |
 | 17.75 | n03-src | Google's own count, Google I/O keynote,  | source | 10.3 | 4.5 | pass |
@@ -37,13 +37,12 @@ Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 U
 | 20.50 | l03-times | ×246 | number | 11.8 | 3.0 | pass |
 | 20.75 | l03-times | ×327 | number | 11.9 | 3.0 | pass |
 | 22.00 | l03-times | ×330 | number | 11.8 | 3.0 | pass |
-| 27.50 | l04-what | All | must | 16.8 | 4.5 | pass |
-| 29.75 | l04-google | Google, one month | source | 8.7 | 4.5 | pass |
-| 29.00 | l04-what | usable | must | 13.4 | 4.5 | pass |
-| 29.25 | l04-what | public | must | 14.2 | 4.5 | pass |
+| 29.75 | l04-google | Google, one month | source | 8.8 | 4.5 | pass |
+| 29.00 | l04-what | Usable | must | 16.8 | 4.5 | pass |
+| 29.25 | l04-what | public | must | 14.0 | 4.5 | pass |
 | 29.25 | l04-what | text | must | 15.0 | 4.5 | pass |
-| 29.50 | l04-what | written | must | 14.2 | 4.5 | pass |
-| 29.75 | l04-what | by | must | 13.4 | 4.5 | pass |
+| 29.50 | l04-what | written | must | 14.5 | 4.5 | pass |
+| 29.75 | l04-what | by | must | 13.5 | 4.5 | pass |
 | 29.75 | l04-what | people | must | 16.8 | 4.5 | pass |
 | 31.50 | l04-tag | usable public text (estimate) | source | 8.7 | 4.5 | pass |
 | 30.00 | l04-src | Epoch AI estimate (Villalobos et al.) | source | 10.6 | 4.5 | pass |
@@ -54,39 +53,39 @@ Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 U
 | 33.75 | l05-tenth | Google's | amber | 12.8 | 4.5 | pass |
 | 33.75 | l05-tenth | month | amber | 11.3 | 4.5 | pass |
 | 41.00 | n10-ten | more than 10 × that estimate, every mont | amber | 11.2 | 4.5 | pass |
-| 52.50 | p-search-q | how fa | inkL | 12.1 | 4.5 | pass |
-| 52.75 | p-search-q | how far awa | inkL | 12.8 | 4.5 | pass |
-| 53.00 | p-search-q | how far away is  | inkL | 13.2 | 4.5 | pass |
-| 53.25 | p-search-q | how far away is the m | inkL | 14.0 | 4.5 | pass |
-| 53.25 | p-search-a | The M | mustL | 8.1 | 4.5 | pass |
+| 52.25 | p-search-q | ho | inkL | 11.6 | 4.5 | pass |
+| 52.50 | p-search-q | how far a | inkL | 12.4 | 4.5 | pass |
+| 52.75 | p-search-q | how far away is  | inkL | 13.2 | 4.5 | pass |
+| 53.00 | p-search-q | how far away is the moo | inkL | 14.2 | 4.5 | pass |
 | 54.50 | p-search-q | how far away is the moon? | inkL | 14.5 | 4.5 | pass |
-| 53.50 | p-search-a | The Moon is about | mustL | 8.4 | 4.5 | pass |
+| 53.50 | p-search-a | The Moon i | mustL | 8.2 | 4.5 | pass |
+| 53.75 | p-search-a | The Moon is about 384, | mustL | 8.1 | 4.5 | pass |
 | 54.75 | p-search-a | The Moon is about 384,400 | mustL | 8.4 | 4.5 | pass |
-| 53.75 | p-search-a | km  | mustL | 8.1 | 4.5 | pass |
-| 54.00 | p-search-a | km from Earth,  | mustL | 8.6 | 4.5 | pass |
+| 54.00 | p-search-a | km from  | mustL | 8.4 | 4.5 | pass |
+| 54.25 | p-search-a | km from Earth, on av | mustL | 8.9 | 4.5 | pass |
 | 55.00 | p-search-a | km from Earth, on average. | mustL | 9.0 | 4.5 | pass |
 | 54.50 | p-search-range | It range | source | 5.9 | 4.5 | pass |
 | 54.75 | p-search-range | It ranges from 363,300  | source | 6.9 | 4.5 | pass |
 | 55.25 | p-search-range | It ranges from 363,300 to 405,500 km. | source | 7.2 | 4.5 | pass |
-| 57.00 | l12-cap | billions | must | 16.8 | 4.5 | pass |
-| 57.25 | l12-cap | of | must | 16.8 | 4.5 | pass |
-| 57.25 | l12-cap | searches, | must | 14.2 | 4.5 | pass |
-| 57.75 | l12-cap | answered | must | 15.1 | 4.5 | pass |
-| 58.00 | l12-cap | in | must | 13.9 | 4.5 | pass |
-| 58.00 | l12-cap | written | must | 13.4 | 4.5 | pass |
-| 58.00 | l12-cap | words | must | 16.8 | 4.5 | pass |
+| 56.75 | l12-cap | billions | must | 16.7 | 4.5 | pass |
+| 57.00 | l12-cap | of | must | 16.7 | 4.5 | pass |
+| 57.00 | l12-cap | searches, | must | 14.3 | 4.5 | pass |
+| 57.50 | l12-cap | answered | must | 15.0 | 4.5 | pass |
+| 57.75 | l12-cap | in | must | 13.9 | 4.5 | pass |
+| 57.75 | l12-cap | written | must | 13.4 | 4.5 | pass |
+| 57.75 | l12-cap | words | must | 16.8 | 4.5 | pass |
 | 59.25 | pv-text | See  | mustL | 9.2 | 4.5 | pass |
 | 59.50 | pv-text | See you at | mustL | 9.2 | 4.5 | pass |
 | 59.75 | pv-text | See you at noon. | mustL | 9.2 | 4.5 | pass |
-| 62.00 | pd-sum1 | 12-month lease | inkL | 7.3 | 4.5 | pass |
-| 62.00 | pd-sum2 | Rent due the 1st | inkL | 7.1 | 4.5 | pass |
 | 62.00 | pd-sum3 | 60 days’ notice | inkL | 7.0 | 4.5 | pass |
+| 62.00 | pd-sum2 | Rent due the 1st | inkL | 7.0 | 4.5 | pass |
+| 62.25 | pd-sum1 | 12-month lease | inkL | 7.3 | 4.5 | pass |
 | 63.50 | pt-en | English | source | 9.2 | 4.5 | pass |
 | 65.25 | pt-es | Spanish | source | 9.5 | 4.5 | pass |
 | 72.00 | l14-e | electricity: a general form of energy | cold | 8.6 | 4.5 | pass |
-| 74.00 | l14-t | tokens: a general form of intelligence | amber | 10.8 | 4.5 | pass |
-| 88.25 | c-phys | physical power | cold | 6.1 | 4.5 | pass |
-| 90.50 | c-cog | cognitive power | amber | 7.1 | 4.5 | pass |
+| 74.00 | l14-t | tokens: a general form of intelligence | amber | 11.0 | 4.5 | pass |
+| 88.25 | c-phys | physical power | cold | 9.6 | 4.5 | pass |
+| 90.50 | c-cog | cognitive power | amber | 10.6 | 4.5 | pass |
 | 93.75 | l18-year | 2026 | number | 13.9 | 3.0 | pass |
 | 94.75 | l18-year | 2023 | number | 13.9 | 3.0 | pass |
 | 95.50 | l18-year | 2017 | number | 13.0 | 3.0 | pass |
@@ -100,8 +99,8 @@ Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 U
 | 102.50 | l19-en | I tied my | ink | 8.9 | 4.5 | pass |
 | 104.50 | l19-en-l | English | source | 6.1 | 4.5 | pass |
 | 104.50 | l19-en | I tied my boat | ink | 9.4 | 4.5 | pass |
-| 102.75 | l19-en | at | ink | 8.9 | 4.5 | pass |
-| 103.00 | l19-en | at the do | ink | 9.5 | 4.5 | pass |
+| 102.75 | l19-en | at | ink | 8.8 | 4.5 | pass |
+| 103.00 | l19-en | at the do | ink | 9.4 | 4.5 | pass |
 | 104.75 | l19-en | at the dock. | ink | 9.5 | 4.5 | pass |
 | 109.25 | l20-tiles | Once | tile | 7.7 | 4.5 | pass |
 | 109.25 | l20-tiles | upon | tile | 7.8 | 4.5 | pass |
@@ -123,7 +122,7 @@ Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 U
 | 131.50 | l22-tiles | post | tile | 6.9 | 4.5 | pass |
 | 135.50 | n30-en-l | English | source | 6.1 | 4.5 | pass |
 | 135.75 | n30-en | I tied my boat | ink | 9.4 | 4.5 | pass |
-| 132.50 | n30-en | at the do | ink | 9.5 | 4.5 | pass |
+| 132.50 | n30-en | at the do | ink | 9.4 | 4.5 | pass |
 | 136.00 | n30-en | at the dock. | ink | 9.5 | 4.5 | pass |
 | 136.25 | n30-de | German: 28.4 BLEU | amberS | 13.3 | 4.5 | pass |
 | 136.50 | n30-de2 | a new record | source | 5.6 | 4.5 | pass |
@@ -141,13 +140,13 @@ Frames cut from renders/quadrillion-claude-scale.mp4 (written 2026-12-14 10:25 U
 | 166.00 | l24-first-wide | predicting | amber | 10.7 | 4.5 | pass |
 | 166.00 | l24-first-wide-2 | the next word | amber | 11.6 | 4.5 | pass |
 | 166.00 | l24-last-wide | agentic systems | amber | 11.6 | 4.5 | pass |
-| 166.00 | l24-last-wide-2 | doing jobs | amber | 10.6 | 4.5 | pass |
+| 166.00 | l24-last-wide-2 | doing jobs | amber | 13.7 | 4.5 | pass |
 | 166.25 | ab1-name | writing | amber | 12.6 | 4.5 | pass |
-| 166.25 | ab2-name | conversation | amber | 13.0 | 4.5 | pass |
+| 166.25 | ab2-name | conversation | amber | 13.1 | 4.5 | pass |
 | 166.50 | ab3-name | using tools | amber | 12.5 | 4.5 | pass |
 | 166.75 | l25-2017 | 2017 | cold | 9.1 | 4.5 | pass |
 | 167.25 | l25-today | today | cold | 9.2 | 4.5 | pass |
-| 170.25 | l25-u | understand | must | 12.4 | 4.5 | pass |
+| 170.25 | l25-u | understand | must | 12.3 | 4.5 | pass |
 | 171.25 | l25-use | use | must | 13.8 | 4.5 | pass |
 | 172.00 | l25-live | live through | must | 12.0 | 4.5 | pass |
 | 175.50 | end-num | 3.2 quadrillion | number | 12.6 | 3.0 | pass |

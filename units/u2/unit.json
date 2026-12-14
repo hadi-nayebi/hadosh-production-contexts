@@ -170,7 +170,7 @@
        [
         66.7,
         [
-         262,
+         272,
          32,
          96
         ],
@@ -347,7 +347,7 @@
        [
         66.7,
         [
-         305,
+         314,
          24,
          -20
         ],
@@ -437,7 +437,8 @@
       "why_75_92": "75-92 s: the camera rises over the city and then makes one slow push straight down its own axis toward T (1.25x closer by 91.6 s): the city plate (tools/blender/u2_city.py) is rendered from the 76.4 s position, so a push along the same axis keeps the plate and the 3D tokens in register; the frame holds the industrial district (left) and the hanging month cube (right) together for both fans (review 2, blocker 5); the target drifts 5.9 units to the right of T by 91.6 s, a pan of 4.7 degrees: a pure turn of the camera moves every depth alike, so the plate stays in register, and it leaves room right of the cube for 'cognitive power' inside title-safe",
       "why_92_94": "91.6-92.1 s (review 4 blocker 3): a whip pan right and down from the city to the hanging cube, 33 degrees in 0.5 s with motion blur; the city plates leave at the peak of the blur (91.78-91.92 s), so the shot changes inside a camera move instead of dissolving; the camera settles the last tenth of the move by 93.6 s. The fans have drained by 91.6 s",
       "why_jobs": "49-66 s (review 3 blocker 1): the camera finds each job where it stands on the river and holds while it is read: the laptop 52.3-55.6 (23.5 units, the answer typed by 54.2), a crane up and back on 'billions' to the wall of searches, a dive to the tablet for 'a voice becomes text' (58.6-59.75), a truck right past it to the lease for 'a long document, a summary' (60.4-62.55, highlights from 60.25, summary landed by 61.48), and on to the board for 'one language ... another' (63.15-65.85). Nothing fades in or out: objects enter and leave the frame by the camera's moves",
-      "why_75": "75.45-75.95 s (review 4 blocker 3): the camera finishes its climb looking out over the far city, then whips left and down onto the cube's site with motion blur (35 degrees in 0.5 s); the night city plate arrives at the peak of the blur, so the near city is found by a camera move, not a dissolve"
+      "why_75": "75.45-75.95 s (review 4 blocker 3): the camera finishes its climb looking out over the far city, then whips left and down onto the cube's site with motion blur (35 degrees in 0.5 s); the night city plate arrives at the peak of the blur, so the near city is found by a camera move, not a dissolve",
+      "why_66": "leaving the board (65.85-66.7 s): the camera swings right far enough that the departures board clears the left edge of the frame completely, so no cropped half-word ('ación?') hangs at the edge while the next line plays (review 6 note 1); the board is not faded, because it must not go blank on screen"
      },
      "fog": {
       "near": 90,

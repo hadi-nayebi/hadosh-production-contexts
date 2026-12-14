@@ -1,11 +1,26 @@
-# Text check (qa/text.json): 3626 text samples, 0 failures
+# Text check (qa/text.json): 3649 text samples, 0 failures
 
-Not checked: 778 samples wholly outside the frame, 54 inside a declared whip pan's blur (more than 40 px, whip windows 101.15-101.65, 106.20-106.70, 111.35-111.85, 115.65-116.15, 131.45-131.95, 138.90-139.40, 151.95-152.53), 122 past their read window (overlap still checked).
+Not checked: 785 samples wholly outside the frame, 73 inside a declared whip pan's blur (more than 40 px, whip windows 13.60-14.22, 57.60-58.60, 59.75-60.40, 62.55-63.15, 75.45-75.95, 91.60-92.10, 101.15-101.65, 106.20-106.70, 111.35-111.85, 115.65-116.15, 131.45-131.95, 138.90-139.40, 151.95-152.53), 72 past their read window (overlap still checked), 88 texture-flagged at 48 px or more (overlap still checked).
 
+- texture at a readable size: p-search-icon 51.75-56.25 s (19 samples)
+- texture at a readable size: pd-fly3 61.00-61.00 s (1 samples)
+- texture at a readable size: pd-fly2 61.25-61.25 s (1 samples)
+- texture at a readable size: l19-f1 103.25-106.25 s (38 samples)
+- texture at a readable size: l19-f2 103.50-106.25 s (29 samples)
+- smeared in a whip: n02-sentence 14.00-14.00 s (8 samples)
+- smeared in a whip: p-search-q 58.00-58.00 s (1 samples)
+- smeared in a whip: p-search-a 58.00-58.00 s (2 samples)
+- smeared in a whip: p-search-range 58.00-58.00 s (1 samples)
+- smeared in a whip: pv-text 60.00-60.00 s (1 samples)
+- smeared in a whip: pd-sum1 62.75-62.75 s (1 samples)
+- smeared in a whip: pd-sum2 62.75-62.75 s (1 samples)
+- smeared in a whip: pd-sum3 62.75-62.75 s (1 samples)
 - smeared in a whip: l18-t1 101.25-101.25 s (2 samples)
 - smeared in a whip: l18-t2 101.25-101.25 s (3 samples)
 - smeared in a whip: l18-a1 101.25-101.25 s (1 samples)
 - smeared in a whip: l18-a2 101.25-101.25 s (1 samples)
+- smeared in a whip: l19-f1 106.50-106.50 s (1 samples)
+- smeared in a whip: l19-f2 106.50-106.50 s (2 samples)
 - smeared in a whip: l20-tiles 111.50-111.50 s (4 samples)
 - smeared in a whip: l20-bars 111.50-111.50 s (3 samples)
 - smeared in a whip: l20-ill 111.50-111.50 s (1 samples)
@@ -19,14 +34,10 @@ Not checked: 778 samples wholly outside the frame, 54 inside a declared whip pan
 - smeared in a whip: n30-fr 139.00-139.00 s (1 samples)
 - smeared in a whip: n30-fr2 139.00-139.00 s (1 samples)
 - smeared in a whip: n30-src 139.00-139.00 s (1 samples)
-- after the read window: p-search-q 55.75-58.00 s (10 samples)
-- after the read window: p-search-a 55.75-58.00 s (20 samples)
-- after the read window: p-search-range 55.75-58.00 s (10 samples)
-- after the read window: pv-text 60.00-60.00 s (1 samples)
-- after the read window: pd-sum1 62.75-62.75 s (1 samples)
-- after the read window: pd-sum2 62.75-62.75 s (1 samples)
-- after the read window: pd-sum3 62.75-62.75 s (1 samples)
-- after the read window: pt-flap 66.00-68.25 s (76 samples)
+- after the read window: p-search-q 55.75-57.75 s (9 samples)
+- after the read window: p-search-a 55.75-57.75 s (18 samples)
+- after the read window: p-search-range 55.75-57.75 s (9 samples)
+- after the read window: pt-flap 66.00-66.25 s (34 samples)
 - after the read window: pt-es 66.00-66.25 s (2 samples)
 
 | kind | element | from | to | detail |

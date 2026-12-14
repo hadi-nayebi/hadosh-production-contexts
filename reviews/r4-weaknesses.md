@@ -300,3 +300,8 @@ The fifth independent gate (reviews/r4-gate-review-5.md) said do not deliver: 3 
 | n3 | Grid lines through "cognitive power"; caption over the search wall | Denser quiet zone on the label; a quiet zone behind the caption | u2 c-cog, l12-cap |
 | n4 | Hold reason at 145.6-148.4 s was wrong | Corrected | video.json holds |
 | n5 | U4 timeline stroke about 5 px | 7 px | u4 u4-path |
+
+## Review 6 (DELIVER), and the one change after it
+
+- Review 6 note 1, a cropped "ación?" on the departures board at the left edge for about 2 s (66.25–68.2 s): fixed by swinging the 66.7 s camera key further right so the board clears the frame during the move. Re-rendered and every measured check re-run: all pass. See reviews/r4-gate-review-6.md.
+- Left for a later pass, not rule breaks: the opening token's slow first 2 s, the blue ribbons reading as a tent around the plant, faint grid lines under "cognitive power".

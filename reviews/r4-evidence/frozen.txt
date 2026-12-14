@@ -1,2 +1,24 @@
-Runs of 0.5 s or more where consecutive frames change by under 0.05 (mean abs, 192x108 grey, 0-255); moving shots measure 0.3-3:
-175.47	176.37	0.90 s	intended: end card
+Runs of 0.5 s or more where consecutive frames change by under 0.25 (mean abs, 192x108 grey, 0-255); moving shots measure 0.3-3:
+0.03	2.17	2.13 s	intended: opening: the still token sits over the night city while 'did you know' is spoken; the counter starts on 'three'
+19.10	19.90	0.80 s	intended: the two dated labels (May 2024, 9.7 trillion; May 2026, 3.2 quadrillion) are read while 'grew' is spoken; camera still for reading, city lights keep moving
+21.80	22.67	0.87 s	intended: the x330 label is read before the leader exits; camera still for reading
+25.27	26.23	0.97 s	intended: the camera rests on the two cubes while 'consider this' is spoken, just before the heading starts on 'usable' (26.32 s)
+29.40	31.40	2.00 s	intended: heading, figure and source (about 15 words) are read; camera still for reading time
+31.63	32.90	1.27 s	intended: 'about a tenth of Google's month' types on and is read; camera still for reading
+33.00	34.47	1.47 s	intended: 'about a tenth of Google's month' types on and is read; camera still for reading
+96.60	98.77	2.17 s	intended: the paper's title types onto the page; camera still while it is written
+100.23	101.20	0.97 s	intended: title, authors and abstract are read before the whip
+101.67	102.57	0.90 s	intended: 'I tied' types into the translator; camera still while it is typed
+107.03	107.83	0.80 s	intended: 'Once upon a' is read before the guesses appear
+108.90	110.00	1.10 s	intended: the likely-next-word bars and labels are read; camera still for reading
+110.20	111.40	1.20 s	intended: the likely-next-word bars and labels are read; camera still for reading
+111.93	112.97	1.03 s	intended: the empty stack settles after the whip as 'a new architecture' is named; slow push continues, tiles land next
+126.03	126.77	0.73 s	intended: the attention arcs re-weight toward 'boat'; camera still so the arcs can be compared
+132.53	133.90	1.37 s	intended: the English sentence is read before it is translated
+137.73	138.93	1.20 s	intended: the BLEU scores and test label are read before the whip
+139.67	142.53	2.87 s	intended: 'Transformer' is read on the lit stack; slow push continues
+145.73	146.47	0.73 s	intended: 'Transformer' stays on the lit stack while 'That design is still inside the AI you hear about today' is spoken; slow push continues
+146.83	148.23	1.40 s	intended: 'Transformer' stays on the lit stack while 'That design is still inside the AI you hear about today' is spoken; slow push continues
+149.20	150.60	1.40 s	intended: 'ChatGPT' and 'Generative Pre-trained Transformer' are read; the stack is dimmed behind them on purpose (review 4: intended)
+150.80	152.00	1.20 s	intended: 'ChatGPT' and 'Generative Pre-trained Transformer' are read; the stack is dimmed behind them on purpose (review 4: intended)
+174.97	176.47	1.50 s	intended: end card: the closing card holds while the score's last chord fades
