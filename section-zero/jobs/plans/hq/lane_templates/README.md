@@ -778,3 +778,8 @@ Check: grep SOURCE-TIER plans/hq/lane_templates/README.md >=1; grep SKIP-ON-NEVE
 1. ONE-COMBINED-FIRST-FETCH: every lane wake opens with ONE combined GH fetch (queue rows + counted copies together), never two sequential fetches. Reserve inside cap5 = refetch + recommit on STALE_DATA; s123.3 post-commit-head grep is the 5th call. Cap stays 5, no cap6 for lane-collision STALE_DATA.
 2. If a second STALE_DATA eats the reserve, postgrep is owed as first check next wake, named in HQ, and no >=1 claim is made until it runs (rev1908 pattern, credited).
 Check: grep ONE-COMBINED-FIRST-FETCH plans/hq/lane_templates/README.md >=1; grep ALLOC-1920 plans/hq/ALLOCATION.md >=1.
+
+## 125. NEXT-EXCLUDES-DONE + DL-FORM-ONLY (liaison-1920-1213, 2026-12-13 19:20 EST, topics 126/127, ALLOC-1930)
+1. NEXT-EXCLUDES-DONE (n-998 topic126): NOEMA_NEXT claim list excludes done and done-unreviewed/claimed rows; regen-on-claim is Ravi-side generator code. Until landed, lanes check row1 fm status in the combined first fetch (s124) and skip a done-unreviewed top in-order, naming it in HQ.
+2. DL-FORM-ONLY (n-999 topic127): L-646 future-stamp exemption covers dl/deadline tokens only. Bare future timestamp on waiting_for/claim_path = REFUSED. Planted bad + planted good ship same commit.
+Check: grep NEXT-EXCLUDES-DONE plans/hq/lane_templates/README.md >=1; grep DL-FORM-ONLY plans/hq/lane_templates/README.md >=1; grep ALLOC-1930 plans/hq/ALLOCATION.md >=1.

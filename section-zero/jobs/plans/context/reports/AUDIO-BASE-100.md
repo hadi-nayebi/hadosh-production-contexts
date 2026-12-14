@@ -1,0 +1,145 @@
+# AUDIO-BASE-100 audit — 2026-12-13 (claimed 17:24 EST, measured 17:24–18:47 EST)
+
+Verdict: **FAIL — audio base is not 100%.** Gate row AUDIO-BASE-100 stays claimed;
+11 LAYER-BG rows stay parked. Defects are minted as laned rows (table at end).
+Read-only audit; nothing in live JSON was changed.
+
+Scope/method: live mirror `work/audio-layer/live` = v98 `f6ff596c` (20:14.9,
+B001–B107.4). During the audit JSON compartments landed live as v99 with identity
+vs v98 exact (195 windows, frames byte-identical), so take/pause/music
+measurements carry over; structural items (frozen picture, root clock) are noted
+as migration-owned and reported fixed in v99. Locked text = `plans/shared/TRANSCRIPT_LOCKED_ALL.md`
+(verbatim locked unit transcripts). Playable takes measured: 210 = 193 ravi
+(every clip) + 17 hadi (MIXED picks); `previous` (2) and `hadi_held` (17) never
+play in either mode. Pace = syllables / speech-only seconds (silences ≥0.05 s
+below −35 dBFS removed; syllable counter is heuristic ±1 syllable on some lines,
+so borderline pace is flagged, not convicted). ASR = faster-whisper base.en
+word timestamps on every take, suspects re-run per-file base.en + small.en
+beam 5. Loudness = ffmpeg ebur128 integrated LUFS.
+
+## 1. Beats, takes, pauses, music — PASS with defects below
+
+- Beat set: live 195 beats == locked 195 beats, same order, none missing/extra.
+  Shared-pack 198 lines = 195 beats + B009/B021/B036 each split s1/s2 across a
+  unit boundary. That is the whole 195-vs-198 difference.
+- Voice beats 187, silent beats 8 (B049.1, B082.4, B082.7, B085.1, B087,
+  B091.5, B094.2, B095 — all locked silent). Voice clips 193 (B032 = 5 sentence
+  clips, B033 = 3, rest 1 per beat). Every voice beat has its own take in its
+  unit compartment (Units 4–14 `layout.beats` with take/lead_s/tail_s/silent_s;
+  B001–B039 stretch fragments). 2 SFX clips (shutter B033/B040), nothing else.
+- JSON narration text == locked for 193/195 beats. **B036 and B038 differ**
+  (take says the JSON wording, not the locked wording) → row 24562.
+- Pauses are JSON values: `layout.lead_s/tail_s/silent_s/pause_after_s` in
+  Units 4–14; `tools/audio_layout.py ROOT --check` exit 0. Speech gaps between
+  consecutive clips: MIXED min 0.207 s, median 0.45 s, max 4.499 s
+  (B094.1→B095.1, silent B095); RAVI min 0.040 s (inside B032), median 0.45 s.
+  No negative speech gap in either mode.
+- Music: one bed (`workshop-score`), 11 edits, `music_fill.py --check` current,
+  duck −6 dB. Seam scores: 0.599, **0.264**, 0.789, **0.154**, 0.637, **0.017**,
+  0.644, 0.648, 0.417, **0.147**. Four weak joins (<0.3) at B049/B078/B087.1/B106
+  anchors → existing row 19720 AUDIO-MUSIC.
+
+## 2. Narration overlap validator — PASS (0 errors), warnings that matter
+
+`tools/validate_scene.py --no-smooth` on the v98 tree: **exit 0, 0 errors,
+35 warnings, 195 beats.** (Full run with smoothness was killed under load;
+smoothness is visual, not audio.) Warnings that matter:
+- voice-05 (B005) ravi take 0.45 s longer than window — real speech cut, §3.
+- voice-006, B032-01..04 end-cut warnings — measured speech beyond window = 0
+  (silent tails only).
+- 17 `hadi_held` keys used by no mode; MIXED fallback 176 clips have no hadi
+  take (expected until FINAL-RUN).
+- 3 pulse amounts outside 0.08–0.2 (B038 pulses 0.4/0.4/0.3).
+Blind spots found → row 24842: 8 clips start before their beat
+(B006 −0.130, B007 −0.295, B009 −0.366, B010 −0.055, B012 −0.100, B022 −0.032,
+B023 −0.065, B031 −0.165 s) and the validator assigns them to the previous
+beat, so its start-before-beat error never fires; speech end-cut is WARN only.
+
+## 3. Per-take pace / ASR / loudness / head-tail — FAIL
+
+- Pace in band 4.8–5.4 syl/s: **148/210** by the audit counter. Clear
+  outliers are mostly the approved early section (hadi clone + length-matched
+  ravi, B001–B035: e.g. B005 hadi 7.36, B032 hadi 7.02/6.82/6.12, B012 ravi
+  6.36, B024 ravi 6.40) → row 24642. Late clear outlier B103.7 ravi 5.68;
+  19 borderline B036+ lines listed in row 24682 (several clip notes claim
+  in-band with different syllable counts — one counter must be settled).
+  B036/B038 pace 3.16/3.31 is against locked text; against their actual
+  (longer) wording they are ~5.1/5.0 — wording defect, row 24562.
+- ASR word-exact vs locked line: **167/210 exact** on base.en concat pass.
+  Suspects re-run per-file base+small: most cleared (ASR artefacts: numbers,
+  boatness/ness splits, boundary words). Confirmed real defects:
+  B036/B038 wording (24562); B010 hadi "a four **in** this list" (locked
+  "and"); B032-05 hadi "**Yeah**, both are boats" (locked "Yet");
+  B094.1 "like **nests**", B094.3 "these **nest** steps" (locked "ness");
+  B103.4 "guess"→"gas" both models (existing row 19800). B062 boat-ness and
+  B107.1 ChatGPT exact on small.en. B086 foreign boat words unjudgeable by
+  ASR → ear check. Row 24722.
+- Loudness: integrated LUFS median −21.8, range −25.4…−18.8; gain-adjusted
+  median −22.9, range **−26.4 (B040)…−20.3 (B004 hadi) = 6.1 LU spread**;
+  ravi median −23.0 vs hadi −21.4. Row 24762.
+- Head silence max 0.594 s (B009 ravi); tail max 1.761 s (B007 ravi, then
+  B035 0.735, B033 0.724, B006 0.626). Speech beyond clip window >0.05 s:
+  exactly one take, **B005 ravi 0.389 s of speech cut** → row 24602.
+  Gain-adjusted peak max −1.63 dBFS (no clipping).
+
+## 4. Word onsets — tables written, pulses not word-anchored
+
+- `plans/context/audio/onsets/<beat>.json` written for all 195 beats (187 with
+  words, 8 silent): per clip, per voice, word ids `<beat>.wNN`, beat-local
+  onsets. Raw ASR onsets run median 0.36 s early (first-word bias), so tables
+  carry a per-take shift anchoring the first word to the first sample above
+  −35 dBFS, raw onset kept alongside; method + uncertainty in every file.
+  Treat corrected onsets as ±~0.15 s estimates until energy/ear refinement.
+- Word-triggered events: 21 pulse signals, **none anchored to a word ID** —
+  6 store raw second lists (9 firings), 14 store `say-*` cues whose values are
+  absolute film seconds, 1 cue+offset. Peak-vs-word-onset (corrected tables):
+  most within 0.55 s; **B038 pulses peak 1.8–2.5 s before their words**
+  (speed/axis/directions, old wording). Row 24802 (learning: word-id anchors
+  in beat-local JSON + validator), B038 re-anchor rides row 24562.
+
+## 5. Voice-mode parity — clip starts PASS, speech onsets one breach
+
+Clip start identical between MIXED and RAVI ONLY for all 193 clips.
+Speech onset (clip start + first speech − sourceStart) differs only where
+hadi plays: max **0.418 s at B032-01** (hadi head silence longer), then
+B032-02 0.321 s, B033b 0.150 s, B032-03 0.113 s, rest ≤0.038 s. One breach of
+the 0.35 s sync tolerance at speech level (validator checks clip starts).
+v99 compartments claim one speech onset for all modes — re-measure B032-01
+there; if still split, trim hadi head silence or shift ravi.
+
+## 6. Frozen picture / root clock — migration-owned, reported fixed in v99
+
+On v98: `b036-world` and `b039-map(-halo)` layers open-ended
+(`time [248.6/271.3, 1e9]`), root `film` clock trails film time by 16.01 s
+after 261.57 s. Not audio defects. v99 (landed during audit) reports frozen
+bleed structural and identity vs v98 exact; verify on the live link, not here.
+
+## Defect rows
+
+| Row | ID | Lane | Defect |
+|---|---|---|---|
+| 24562 | AUDIO-WORDING-B036-B038 | dispatcher | takes/JSON wording ≠ locked; B038 pulses ~2 s off |
+| 24602 | AUDIO-B005-TRUNC | dispatcher | 0.389 s of B005 ravi speech cut by window |
+| 24642 | AUDIO-PACE-EARLY | dispatcher | B001–B035 pace outliers (approved section, decide per beat) |
+| 24682 | AUDIO-PACE-LATE | dispatcher | B103.7 fast + 19 borderline, settle syllable counter |
+| 24722 | AUDIO-ASR-WORDS | dispatcher | B010/B032-05 hadi words, B094.1/B094.3 nest/ness, B086 ear |
+| 24762 | AUDIO-LOUDNESS | dispatcher | 6.1 LU gain-adjusted spread |
+| 24802 | AUDIO-PULSE-ANCHOR | learning | pulses anchored to seconds/cues, not word IDs |
+| 24842 | AUDIO-VALIDATOR-BEATSTART | learning | validator blind: early starts, speech end-cut WARN |
+| 19720 | AUDIO-MUSIC (existing) | main | 4 weak music seams 0.264/0.154/0.017/0.147 |
+| 19800 | AUDIO-B103-4 (existing) | main | B103.4 guess→gas ear check |
+
+Gate: AUDIO-BASE-100 flips done only when every check above passes on the live
+tree (re-audit), per Hadi 2026-12-13 15:49. Until then LAYER-BG rows
+20555–20955 stay parked (also waiting JSON-COMPARTMENTS re-targeting).
+
+## Learning 24802+24842 — checks landed as code (2026-12-13 19:22 EST)
+`plans/knowledge/obs/audio_anchor_check.py`: --selftest PASS 7/7 (planted
+early-start, speech-cut, word-id typo, absolute-seconds and say-* pulses all
+ERROR; silent tail WARN only; good word anchor passes). On the onset tables:
+210 voice clips, 11 errors = the 8 early beats (B006/B009/B010 both voices),
+exit 1 — the list validate_scene.py could not produce. Pulse anchor form is
+{beat, word_id, offset_s}; B038 NOT anchored: spoken 26 words != locked 18,
+stamped in onsets/B038.json pulse_anchor, blocked_by row 24562. Wiring these
+three rules into tools/validate_scene.py (beat-local form) is the remaining
+step for the staging-migration owner; until then this script is the gate.

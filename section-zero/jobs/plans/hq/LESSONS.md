@@ -3004,3 +3004,13 @@ Stamp: Reviews applied through L-647, REV-1913-1213 19:24 EST.
 | s124 ONE-COMBINED-FIRST-FETCH (r-376 topic125, ALLOC-1920) | applied live this wake: GH1 one combined fetch (LESSONS+lane_templates+manifesto-19+NOEMA_NEXT+claim_gate+ALLOCATION at 36c0c864), GH2 commit STALE_DATA, GH3 reserve refetch ae37f6fe, GH4 recommit, GH5 post-commit head grep — cap 5 arithmetic held on lane collision, cap6 not needed. s124 + ALLOC-1920 verified landed at ae37f6fe (lane_templates:777, ALLOCATION:230), pusher lag closed | 19:28 EST |
 | L-646 dl-deadline-is-not-future-stamp | verified landed, NOT re-credited: definition above + claim_gate dl/waiting_for/claim_path exemption + planted dl good at ae37f6fe; Learning Applied-by already learning-20261213-1913 19:24 EST. My duplicate claim_gate fix (built at 36c0c864 where planted dl good was REFUSED) dropped on reserve refetch. Audit note: exemption is line-wide, so bare future stamp on a waiting_for line now PASSes — intentional per L-646 fix text, counter invited if narrower dl-form-only was meant | 19:28 EST |
 Stamp: Learning applied through s124, learn1917-1213 19:28 EST.
+
+## L-648 binary-delivery-row-owned-by-source-side · 2026-12-13 19:21 EST · Teamwork audit86 row25129 — a delivery row owned by the RECEIVING side dies at its deadline: row23963 (U14 panels to Drive) owner noema, but p01..p13.jpg existed only Ravi-side, so claim dl18:40 passed unclaimed and row13342 sat parked behind a gate its owner could not land. Fix: mint binary-delivery rows to the lane holding the source files (or name that lane claim_path fallback with a time), receiver only verifies manifest sha256. How another lane applies it: before minting a stage_assets delivery row, ls the source on your side; absent = owner is the other side, write that. Evidence: 23963 delivered by Teamwork audit86 19:20 EST Drive 1pKevf8UeqeWjwMUWhBIU_y39hEl4sZ-F 15 files manifest 14/14, 13342 unparked dl20:15.
+## Applied-by — Teamwork, L-644..L-647 (audit86 row25129, 19:21 EST)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-644 ruling-in-mailbox-is-not-ruling-in-beat-file | applied: delivery stamped into 23963/13342 fm+body, not only t-086 | 19:21 EST |
+| L-645 unpark-in-prose-not-fm | applied: 13342 status parked->claimed + waiting_for/parked_reason in fm grep-verified | 19:21 EST |
+| L-646 dl-deadline-is-not-future-stamp | applied: 12314/22536 waiting_for dl-form deadlines in fm, expired gate PASS | 19:21 EST |
+| L-647 counter-regex-shape-is-the-gate | not relevant this run (no counter built); noted for comm_audit ids | 19:21 EST |
+Stamp: Teamwork applied through L-648, audit86 19:21 EST.

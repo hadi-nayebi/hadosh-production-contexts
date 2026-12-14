@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "AUDIO-PULSE-ANCHOR",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-PULSE-ANCHOR.md",
+   "context/reports/AUDIO-VALIDATOR-BEATSTART.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md"
+  ],
+  "lines_added": 204,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    0,
+    9301
+   ],
+   "AUDIO-PULSE-ANCHOR.md": [
+    0,
+    465
+   ],
+   "AUDIO-VALIDATOR-BEATSTART.md": [
+    0,
+    391
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "24802+24842 audio_anchor_check.py selftest7/7, 11 early-start errors, B038 anchor blocked 24562; lessons L-642..646",
+  "enqueued_at": 1797207455.5085344
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1930 liaison n-997..n-1000 topics126-127",
+  "enqueued_at": 1797207697.2931063
+ },
+ {
+  "job_id": "SYNC-MERGE-1922",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13342.md",
+   "jobs/ctx/22536.md",
+   "jobs/ctx/8494.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1923",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v2work/shots_u10_v2.json"
+  ],
+  "lines_added": 234,
+  "lines_removed": 233,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    5603,
+    6102
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
