@@ -27,6 +27,9 @@ UNITS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'units')
 def _v(p):
     m = re.search(r'[_-]v(\d+)', os.path.basename(p)); return int(m.group(1)) if m else -1
 
+def _vk(p):   # sort key: v6 < v6b < ... < v6f < v7 (U05 2026-12-14: letter builds tied on _v, newest picked by listdir luck)
+    m = re.search(r'[_-]v(\d+)([a-z]?)(?![a-z])', os.path.basename(p)); return (int(m.group(1)), m.group(2)) if m else (-1, '')
+
 def _sha(p):
     h = hashlib.sha256()
     with open(p, 'rb') as f:
@@ -41,16 +44,16 @@ def score_unit(u, units=UNITS):
     if appr:
         r.update(ver='v%d' % _v(sorted(appr, key=_v)[-1]), raw=100.0, score=100.0, label='approved')
         return r
-    pdfs = sorted(glob.glob(f'{d}/unit-{u:02d}-storyboard-v*.pdf'), key=_v)
-    cs = sorted(glob.glob(f'{d}/consolidation*.json'), key=_v)
-    if pdfs: r['ver'] = 'v%d' % _v(pdfs[-1])
+    pdfs = sorted(glob.glob(f'{d}/unit-{u:02d}-storyboard-v*.pdf'), key=_vk)
+    cs = sorted(glob.glob(f'{d}/consolidation*.json'), key=_vk)
+    if pdfs: r['ver'] = 'v%d%s' % _vk(pdfs[-1])
     if not cs:
         if pdfs: r['label'] = 'PDF, no score file'
         return r
     try: c = json.load(open(cs[-1]))
     except Exception as e:
         r['label'] = f'score file unreadable'; r['why'].append(str(e)); return r
-    fs = sorted(glob.glob(f'{d}/fresh_status*.json'), key=lambda p: (os.path.getmtime(p), _v(p)))
+    fs = sorted(glob.glob(f'{d}/fresh_status*.json'), key=lambda p: (os.path.getmtime(p), _vk(p)))
     fresh = None
     if fs:
         try: fresh = json.load(open(fs[-1]))

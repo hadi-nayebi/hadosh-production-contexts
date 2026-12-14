@@ -73,6 +73,34 @@ def backlog_rows(allr):
     # status string). Reviewable subset is reported separately, never swapped in.
     return [d for d in allr if d.get('status') == 'done-unreviewed']
 
+def review_eligible_by_lane(allr, lanes=None):
+    """GATE-REVIEW-ALLOC-0113 (2026-12-14): backlog counts per REVIEWER lane,
+    excluding rows that lane produced (lane_queue._review_skip_reason: producer
+    lane/owner/claimer, no target_file, live review claim). Allocating review
+    slots to a lane with 0 eligible rows silently turned SURGE/ELEVATED slots
+    into overflow production (dispatcher LOG 01:03-01:13 review 0/4)."""
+    import lane_queue as lq
+    lanes = lanes or list(LEASE)
+    du = backlog_rows(allr)
+    return {l: sum(1 for d in du if not lq._review_skip_reason(d, l, None)) for l in lanes}
+
+def review_alloc(mode, eligible, backlog):
+    """Base mode alloc, zeroed for lanes with no eligible rows; names who must
+    take producer-lane backlog instead. Returns (alloc, actions)."""
+    alloc = dict(REVIEW_ALLOC[mode]); acts = []
+    alloc['review_eligible'] = dict(eligible)
+    takers = sorted((l for l, n in eligible.items() if n > 0), key=lambda l: -eligible[l])
+    alloc['review_lanes'] = takers
+    if backlog and not eligible.get('dispatcher'):
+        alloc['dispatcher_review_slots'] = 0
+        acts.append('REVIEW-ALLOC dispatcher eligible 0/' + str(backlog) +
+                    ' (producer-lane backlog) → dispatcher review slots 0, overflow only; ' +
+                    ('/'.join(takers[:3]) if takers else 'NO lane') +
+                    ' must take the producer-lane backlog oldest-first (claim-review)')
+    if backlog and not eligible.get('learning') and not eligible.get('teamwork'):
+        alloc['learning_teamwork_review_share'] = 0.0
+    return alloc, acts
+
 def oldest_done_unreviewed(allr, now, n=10):
     """ESC-STRATEGY-OLDEST-2250 (n-1127): publish oldest ids+age so lanes take
     top-down; without ids lanes flip recent GAPCLOSEs and oldest age never falls.
@@ -137,6 +165,8 @@ def measure():
     try: load5 = float(open('/proc/loadavg').read().split()[1])
     except Exception: load5 = 0.0
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
+            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'oldest10': oldest_done_unreviewed(allr, now),
+            'review_eligible': review_eligible_by_lane(allr), 'load_ratio': round(load5 / CPUS, 2)}
             'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'review_eligible': review_eligible(allr, now), 'oldest10': oldest_done_unreviewed(allr, now),
             'load_ratio': round(load5 / CPUS, 2)}
 
@@ -163,6 +193,7 @@ def decide(m, hist):
     eu = m.get('esc_unclaimed') or []
     if eu: acts.append(f'ESC-UNCLAIMED {len(eu)} deadline rows due ≤30 min with no claim: ' + ', '.join(f"{x['row']}({x['lane']} dl{x['dl']})" for x in eu[:10]) + ' → dispatcher claims them NOW; main promises no time to Hadi on an unclaimed row (M-04)')
     if m['esc_overdue']: acts.append(f'ESC {m["esc_overdue"]} escalation rows past deadline → dispatcher takes them first; main checks why same run')
+    alloc, alloc_acts = review_alloc(mode, m.get('review_eligible') or {}, m['backlog']); acts += alloc_acts
     alloc = dict(REVIEW_ALLOC[mode])
     elig = m.get('review_eligible') or {}
     if elig:
@@ -203,6 +234,7 @@ def write(s):
     md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '',
           f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']} (ALL done-unreviewed rows, one denominator; {s.get('backlog_with_target', '?')} of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h",
           f"- dispatcher: {a['dispatcher_review_slots']} of 4 slots on oldest reviews",
+          f"- review-eligible backlog per lane (producer-excluded, GATE-REVIEW-ALLOC-0113): {a.get('review_eligible', {})} → review lanes {a.get('review_lanes', [])}",
           f"- review-eligible per lane (producer excluded, L-710): " + ', '.join(f"{l}:{n}" for l, n in (a.get('review_eligible') or {}).items()),
           f"- every lane: ≥{a['lane_min_reviews']} oldest reviews per run (rows it did not produce)",
           f"- learning + teamwork: {int(a['learning_teamwork_review_share']*100)}% of their lease on reviews",
@@ -230,7 +262,7 @@ def write_numbers(s):
          'backlog': s['backlog'], 'backlog_rule': 'ALL rows status done-unreviewed (front matter)',
          'oldest_h': s['oldest_h'], 'finished_1h': s['finished_1h'], 'reviewed_1h': s['reviewed_1h'],
          'slope_per_h': s['slope_per_h'], 'review_mode': s['review_mode'], 'claimable': s['claimable'],
-         'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
+         'review_eligible': s.get('review_eligible', {}), 'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
     json.dump(n, open(os.path.join(HQ, 'NUMBERS.json'), 'w'), indent=1, ensure_ascii=False)
 
 def history():
@@ -262,6 +294,17 @@ def test():
                    {'row': 98, 'id': 'PEND', 'status': 'pending', 'updated': '2026-12-13 02:00 EST'}]
     o10 = oldest_done_unreviewed(planted_old, datetime.datetime(2026, 12, 13, 23, 0))
     ok &= [x['row'] for x in o10] == list(range(10)) and o10[0]['age_h'] == 13.0 and o10[-1]['age_h'] == 4.0
+    # GATE-REVIEW-ALLOC-0113 planted: backlog all producer=dispatcher
+    prod = [{'status': 'done-unreviewed', 'lane': 'dispatcher', 'owner': 'ravi',
+             'claimed_by': 'dispatcher', 'target_file': 'x.md'} for _ in range(5)]
+    elig = review_eligible_by_lane(prod)
+    a0, acts0 = review_alloc('ELEVATED', elig, 5)
+    ok &= elig['dispatcher'] == 0 and elig['reviews'] == 5 and elig['context'] == 5
+    ok &= a0['dispatcher_review_slots'] == 0 and any('reviews' in x and 'context' in x for x in acts0)
+    elig2 = review_eligible_by_lane(prod + [{'status': 'done-unreviewed', 'lane': 'context',
+             'owner': 'ravi', 'target_file': 'y.md'}])
+    a1, _ = review_alloc('ELEVATED', elig2, 6)
+    ok &= elig2['dispatcher'] == 1 and a1['dispatcher_review_slots'] == 2  # eligible -> alloc > 0
     # row33618 planted: all backlog producer=dispatcher -> dispatcher alloc 0 + action names takers
     prod = [{'status': 'done-unreviewed', 'lane': 'dispatcher', 'owner': 'ravi', 'claimed_by': 'dispatcher', 'target_file': 'x.md'} for _ in range(5)]
     e = review_eligible(prod); ok &= e['dispatcher'] == 0 and e['reviews'] == 5 and e['context'] == 5
@@ -277,6 +320,7 @@ if __name__ == '__main__':
     s = decide(measure(), history()); s['recs'] = recs()
     if '--dry' not in sys.argv: write(s); write_numbers(s)
     print(f"🧭 review {s['review_mode']} (backlog {s['backlog']}, {s['slope_per_h']:+}/h, proj {s['projected_1h']}, oldest {s['oldest_h']}h) · dispatcher review slots {s['alloc']['dispatcher_review_slots']}/4 · lanes ≥{s['alloc']['lane_min_reviews']}/run · minting {s['alloc']['mint_production']}")
+    print('  review-eligible per lane:', s.get('review_eligible'), '→ review lanes', s['alloc'].get('review_lanes'))
     for a in s['actions']: print('  →', a)
     for r in s['recs']: print('  rec:', r)
     print('  recs received (60 min):', len(s['recs']))

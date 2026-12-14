@@ -1,0 +1,109 @@
+{
+ "unit": "unit-05",
+ "version": "v6f",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 26 staging renders 314.2-369.3 s (capture2 --only via render_slot, work/u04-staging copy of muse/sz-next 92fbad7) + the same frames with only the skel-cap nodes removed (nocap, scratch); INDEX.csv; every panel frame inside its beat window or at its proposed moment (CLOCK_TABLE.md check: none outside)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 22:25): 11 beats + hinge-in, 27 panels, max 2 balloons, Unit 1 lettering; B049.1 silent (no balloon); locked text lettered on all audio-owed and new lines"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.7,
+   "evidence": "15+4 TARGET panels not in film yet (by design); independent check v6 rounds reached 0 OFF on v6e (fresh_check_v6_independent.md); v6f exact-bytes check -> fresh_status_v6f.json (pdfscore takes done from it)"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "VISUAL_NARRATION_v6b.md: 46 per-panel blocks + VISUAL STORY + WHY IT WORKS; unshown fixes marked PLANNED"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "CLOCK_TABLE.md: staging JSON beat windows vs ASR speech per beat, lead/tail 0.08-0.57 s, no panel outside its window; left: new beats have no window until row 9946 lands"
+  },
+  {
+   "id": "comic",
+   "label": "Real 3D visuals (Hadi rules 03:47)",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "v5: all arrow panels real 3D Blender Cycles lit tube+cone arrows (shaft luminance gradient 31-64% measured by checkers v9/v10), P12-P27 on the film's held-frame arrangement (data_u05_v5.json, scene_u05_v5.py); thickness unchanged (Hadi's call); checkers note end-on heads read as beads on pins (P12 P16 P19 P26 P27), thin shafts in P26, runabout orange->lime after P9"
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py v3 + v4 fresh check; HARD CAP 79 (L-465) until Hadi re-review"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.4,
+   "evidence": "fresh_check_storyboard_v6.md (same-session independent pass; a DIFFERENT fresh worker still owed)"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 22:25 EST: TRANSCRIPT_LOCKED.md (v12)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "after Hadi's stamp of the v6 TARGET panels + film catch-up rows (est.)",
+ "cover_note": "v6f = v6e + arrow-count digit removed from the flag pages and two narration lines — capped 79 until Hadi stamps",
+ "left": [
+  "Hadi stamps (or corrects) the TARGET panels",
+  "Film rows LAYER U05 (noema, waiting AUDIO-BASE-100) build items 1-5 into scene JSON",
+  "PLANNED flag panels still owed: F5 low side lift, F8 print-frame ghost, F11 same far shot at B054, F13 first-print ghost, F14 average growth, F16 boatness glow/pulse, F7 one colour map",
+  "Wire set: carrack + speedboat wires owed (11 wires exist; B055.md:418)",
+  "A different fresh worker checks the exact v6f bytes (fresh_status_v6f.json, sha256_checked = delivered SHA)"
+ ],
+ "changes": [
+  "v6f: the arrow-count digit removed from the flag pages (F7, F14, F16 twice, H3 line: \"the same boats\", \"the rest of the arrow set\", \"the full set of word tags\", \"the other tags\", \"one wire per boat in the fan of arrows\") and from two narration lines (intro note, \"each printed tip\"); panels and balloons unchanged; build refuses the digit on every text page (guard + planted test)",
+  "v6e: the arrow-count digit removed from on-panel caption/note text on P120, P121, P112, P131 (same meaning: \"every printed tip on our tip\", \"Same arrows and colours\", \"every tag rides on its tip\", \"the short arrows\", \"the boats\"); compose_v6e refuses any drawn caption/note/label carrying the count (guard on every ImageDraw.text call, planted test)",
+  "v6d: P107 caption shortened to 2 lines (full text shows; \"(F2, F3)\" stays in the panel label); band() now raises on >2 lines instead of silently dropping text; P121 tracked tags kept inside each frame crop (carrack no longer clipped)",
+  "v6c: 5 OFF from re-check round 2 fixed (fresh_check_v6_independent.md § Fix round (v6c))",
+  "P107: cutter tag removed (the print has none: P2 unlabelled dot, P101 12 tags); caption, P107 block and VS B049→B049.1 now say 12 tags ride, cutter untagged",
+  "P121 frame 3: axes re-rendered as F4 lit tubes with cone heads; vertical speed axis now carries its handwritten \"speed\" label; VS B051 + P6/P121 blocks match",
+  "P123: re-rendered ~39° off-axis (cones show sides) with shafts fading into the dark; far origin out of frame, no vertex, no glow; P12 block cites the 38–39° look",
+  "Transcript page: B048 marked as Unit 4 hinge (unit-04/TRANSCRIPT_LOCKED.md); Unit 5 lock begins at B049; desc order = all 46 panels",
+  "v6b: every OFF from the first independent check fixed (fresh_check_v6_independent.md § Fix round 1)",
+  "P101: picture above its own caption band (both lines fit); printed tags sit above the tubes, so no head covers houseboat/hovercraft/speedboat/yacht",
+  "P120: REAL camera match to the speed print (fit_p120.json): print origin = 3D origin, every lit arrow on its printed arrow; 4 steps print -> on -> fade -> arrows only; title fits",
+  "P114: one ghosted marker only (far-origin glow hidden), same marker look as P111-P113; camera ~38 deg off-axis so every head is a cone",
+  "New TARGET panels: P107 (B049.1 oblique, tags riding, F2/F3), P121 (B051 one continuous orbit + thin lit axes, F6/F4), P123 (B052.1 off-axis, no hub glow, F10), P133 (B055 ·ness column aligned, F15)",
+  "Narration: every unshown F-fix reworded as PLANNED (no panel yet, flag F#): F4 growth, F5, F7, F8, F9 at P12, F11, F13 at B054, F14, F16",
+  "P141 rebuilt on the one-marker render (20%, matches its caption); P111 notes the sharp fan lands in P112",
+  "Hadi item 1 → P100: computer push + dot→first print on ONE ease (no 3 s dot hold as in the cut)",
+  "Hadi item 2 → P101–P103 (first print: arrows lifted from the exact printed lines in Blender, print fades, no flip) + P120 (second, speed print: 3D turned to its camera, print shown, dissolved)",
+  "Hadi item 3 → P131/P132: boat wire stream across the top over the whole shaft; 'boatness' lands as the LAST wire passes top-centre (B055.md:171 plan 363.40 s)",
+  "Hadi item 4 → P105 (zoom WAY out: tips differ ≤3.2% of a 100-unit shaft) then P106 (zoom back in at the tips)",
+  "Hadi item 5 (21:52 design, visual only, not deferred) → P110 straight bundle · P111 ghosted marker splits off and glides up · P112 short arrows fan in 3 local directions, dashed shared run · P113 marker returns, fan collapses · P114 B056 marker reappears, second-photo pattern",
+  "Ravi flags F1–F16 (FLAGS_V5.md); F13 payoff → P141: second print ghost registers on the opened fan (origin on the marker)",
+  "Visual narration: '## P<n>' description beside every panel + VISUAL STORY + WHY IT WORKS (Hadi 21:41/21:48); transcript unchanged"
+ ]
+}

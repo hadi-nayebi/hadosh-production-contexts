@@ -1,0 +1,5 @@
+# ATOM-B049-1-V producer report (row 33458, 2026-12-14 01:53 EST)
+STATS: new_items=1 sourced_items=1 gaps_closed=0 json_writes=0
+CLAIMS:
+1. VERIFY PASS: B049 compartment visual.camera.track = exactly one static key {"at": ["@B049", 0], "pose": "inherited", "hold": true} citing plans/context/B049.md:39 + B049.md:179 + units/unit-05/TRANSCRIPT_LOCKED.md:48 (edited tree work/32364-root b046-050.json sha1 5a37d5e7; persists in latest chain work/32444-root sha1 9e008f6c; stage queue 0 head c2a0f15). No camera-move key in B049, no absolute film second in camera track (timing.src window pre-existing unchanged). Exec diff = camera block only, picture bytes unchanged, identity render not required.
+2. validate_compartments.py exit 0 (0 errors 0 warnings, 195 beats); validate_scene.py --no-smooth exit 0 (0 errors 48 warnings); full validate_scene.py crashes scene_motion.py:78 TypeError identically on pristine tree — pre-existing. 390px still skipped: review.py warm queue timeout + cold fallback ModuleNotFoundError playwright.

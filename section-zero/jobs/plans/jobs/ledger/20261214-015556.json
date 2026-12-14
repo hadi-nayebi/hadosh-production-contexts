@@ -1,0 +1,179 @@
+[
+ {
+  "job_id": "GATE-CLAIMREVIEW-EMPTY-0043",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/32324.md",
+   "jobs/ctx/33825.md",
+   "plan/atoms/ATOM-B047-1.md",
+   "plan/atoms/ATOM-B048-1.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0143 reviews: 6 verdicts eff-yes, cite drift fixed, L-712, orch, gate 33825",
+  "enqueued_at": 1797230986.6935434
+ },
+ {
+  "job_id": "ATOM-B080-1",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "plan/atoms/ATOM-B080-1.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797230947.7193215
+ },
+ {
+  "job_id": "ATOM-B081-2",
+  "author": "ravi",
+  "files": [
+   "plan/atoms/ATOM-B081-2.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797230949.315382
+ },
+ {
+  "job_id": "ATOM-B049-1-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B049-1-V.md",
+   "jobs/ctx/33458.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B049-1-V.md": [
+    0,
+    1033
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify PASS: one static @B049 camera key, validators 0 errors (scene smooth crash pre-existing), still skipped render-env",
+  "enqueued_at": 1797231207.7788248
+ },
+ {
+  "job_id": "XCHK-CADENCE-2329",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31514.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 31514 effective yes xchk 6/6 verified",
+  "enqueued_at": 1797231260.0209126
+ },
+ {
+  "job_id": "SYNC-MERGE-0155",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19273.md",
+   "jobs/ctx/19313.md",
+   "jobs/ctx/28438.md",
+   "jobs/ctx/29052.md",
+   "jobs/ctx/29772.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/31722.md",
+   "jobs/ctx/31990.md",
+   "jobs/ctx/33258.md",
+   "jobs/ctx/33418.md",
+   "jobs/ctx/33618.md",
+   "jobs/ctx/3639.md",
+   "jobs/ctx/3640.md",
+   "jobs/ctx/3641.md",
+   "jobs/ctx/3645.md",
+   "jobs/ctx/3671.md",
+   "jobs/ctx/3674.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 63,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0155",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/live_promote.py",
+   "context/pdfscore.py",
+   "context/strategy.py",
+   "context/units/unit-05/FLAGS_V5.md",
+   "context/units/unit-05/VISUAL_NARRATION_v6f.md",
+   "context/units/unit-05/build_pdf_u05_v6f.py",
+   "context/units/unit-05/consolidation_v6f.json",
+   "context/units/unit-05/desc_v6f.json",
+   "context/units/unit-05/v6fwork/FLAGS_V5.pre-v6f.md",
+   "context/units/unit-05/v6fwork/gate_v6f.txt",
+   "context/units/unit-05/v6fwork/narr_sections_only.md",
+   "context/units/unit-05/v6fwork/transcript_page.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 2444,
+  "lines_removed": 343,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    41323,
+    42210
+   ],
+   "FLAGS_V5.md": [
+    11086,
+    11163
+   ],
+   "VISUAL_NARRATION_v6f.md": [
+    0,
+    26919
+   ],
+   "FLAGS_V5.pre-v6f.md": [
+    0,
+    11086
+   ],
+   "narr_sections_only.md": [
+    0,
+    11041
+   ],
+   "transcript_page.md": [
+    0,
+    1997
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

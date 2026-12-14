@@ -1,0 +1,1329 @@
+{
+ "unit": "unit-05",
+ "version": "v6e",
+ "order": [
+  1,
+  100,
+  2,
+  3,
+  101,
+  102,
+  4,
+  103,
+  107,
+  5,
+  6,
+  120,
+  7,
+  8,
+  121,
+  9,
+  10,
+  11,
+  12,
+  13,
+  123,
+  14,
+  105,
+  15,
+  106,
+  16,
+  110,
+  111,
+  17,
+  112,
+  18,
+  113,
+  19,
+  20,
+  21,
+  131,
+  22,
+  132,
+  23,
+  24,
+  133,
+  25,
+  26,
+  114,
+  27,
+  141
+ ],
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B048",
+   "balloons": [
+    "Let's step inside the computer…",
+    "…and look at our map another way."
+   ],
+   "balloon_text": [
+    "Let's step inside the computer and look at our map another way."
+   ],
+   "note": "hinge-in (Unit 4 last line; mix starts 312.0 s, mid-line)",
+   "t0": 312.0,
+   "t1": 314.48,
+   "status": "built",
+   "frame_t": 314.23,
+   "frame": 9427,
+   "audio_owed": false,
+   "moves": "NEW VISUAL (not yet in film; staging still holds the arrow flower over the tray, then black at 315.0 s). Hinge-in continuing Unit 4 P18's camera move from ChatGPT's cut 300.8→305.8 s: the camera has travelled along the table to the small cream retro computer and pushes into it; the dark screen fills the frame, one small glowing dot in its middle, zoom streaks at the edges; next the screen swallows the frame and Unit 5 opens in the dark space.",
+   "keepout": [
+    [
+     0.4,
+     0.5,
+     0.47,
+     0.62
+    ],
+    [
+     0.76,
+     0.66,
+     0.86,
+     0.95
+    ],
+    [
+     0,
+     0,
+     1,
+     0.283
+    ],
+    [
+     0,
+     0,
+     0.188,
+     1
+    ],
+    [
+     0,
+     0.782,
+     1,
+     1
+    ],
+    [
+     0.74,
+     0,
+     1,
+     1
+    ],
+    [
+     0.17,
+     0.425,
+     0.75,
+     0.475
+    ]
+   ],
+   "img": "p01.jpg",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p01.jpg",
+   "words": 12,
+   "visual": "new",
+   "sens_thr": 40,
+   "keepout_note": "v3 hinge r2 (fresh_check_v4: test boxes 3 px from the inner screen bezel): balloons confined to the screen interior with ≥8 px margin from the bezel; dot + knobs kept clear; r3 (fresh_check_v5): band 0.425–0.475 kept empty so the drawn cloud scallops of balloon 1 and 2 never meet",
+   "free_order": false,
+   "source_comic": "media-generation-u05-p01-hinge-v3-0-c1c35e74-a9d9-4144-901b-0f8b4fa25a89.webp",
+   "proposed": "Build the cut's push-in in JSON: continue Unit 4's table move into the computer screen, the screen's dot becomes the dark void Unit 5 opens in.",
+   "pad": 6,
+   "frame_note": "old flower frame kept at out/superseded/p01_flower_frame_v3.jpg (staging truth)",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p01.jpg"
+  },
+  {
+   "panel": 100,
+   "beat": "B048",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 1",
+   "img_v6": "v6work/panels/p100.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 2,
+   "beat": "B049",
+   "balloons": [
+    "Remember this photograph?"
+   ],
+   "balloon_text": [
+    "Remember this photograph?"
+   ],
+   "note": "",
+   "t0": 315.24,
+   "t1": 315.92,
+   "status": "skeleton",
+   "frame_t": 315.67,
+   "frame": 9470,
+   "audio_owed": false,
+   "moves": "NEW VISUAL (not yet in film): the actual B033 shutter photograph of the tray (asset J0065-snapshot-6322.webp: 12 printed cream word tags plus one unlabelled dot (the 13th direction, cutter), \"Longer history\" / \"More recent designs\" / \"Size\" handwritten, thin arrows from one dot) hangs as a cream-bordered print in the dark void, slightly tilted, softly glowing.",
+   "keepout": [],
+   "img": "p02.jpg",
+   "words": 3,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p02.jpg",
+   "source_comic": "media-generation-u05-m02-v2-0-3e627d77-3a52-4bfe-a1c8-8f7bd73e4892.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v4work/render/p02.png + overlay_u05_v4.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p02.jpg"
+  },
+  {
+   "panel": 3,
+   "beat": "B049",
+   "balloons": [
+    "We gave each boat word two numbers, one for size and one for history."
+   ],
+   "balloon_text": [
+    "We gave each boat word two numbers, one for size and one for history."
+   ],
+   "note": "AUDIO OWED: staging take says \"We gave each boat word two numbers. One for size, one for history.\"",
+   "t0": 316.26,
+   "t1": 320.02,
+   "status": "skeleton",
+   "frame_t": 319.77,
+   "frame": 9593,
+   "audio_owed": true,
+   "moves": "NEW VISUAL: camera moves closer and tilts over the same print; two lit 3D tubes (shaded, with highlight) trace the photo's two axes — Size across, history up — over the tray grid, so the two numbers per boat word are visible.",
+   "keepout": [],
+   "img": "p03.jpg",
+   "words": 14,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p03.jpg",
+   "source_comic": "media-generation-u05-m03-v2-0-4ba72865-4640-4ee0-b761-1e9af2151883.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v4work/render/p03.png + overlay_u05_v4.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p03.jpg"
+  },
+  {
+   "panel": 101,
+   "beat": "B049",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 2",
+   "img_v6": "v6bwork/panels/p101.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "v6b": "fixed in fix round 1"
+  },
+  {
+   "panel": 102,
+   "beat": "B049",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 2",
+   "img_v6": "v6work/panels/p102.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 4,
+   "beat": "B049",
+   "balloons": [
+    "Together they gave each word a direction."
+   ],
+   "balloon_text": [
+    "Together they gave each word a direction."
+   ],
+   "note": "AUDIO OWED: staging take says \"Together, they gave the word a direction.\"",
+   "t0": 320.62,
+   "t1": 322.58,
+   "status": "skeleton",
+   "frame_t": 322.33,
+   "frame": 9670,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): the print is gone; the boat directions stand as lit, shaded 3D tube arrows with cone heads from one glowing origin, in the size × history plane seen from above in perspective (near arrows thicker); tips where the photo's tags were. No board, no rectangle.",
+   "keepout": [],
+   "img": "p04.jpg",
+   "words": 7,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p04.jpg",
+   "source_comic": "media-generation-u05-m04b-v2-0-83049d79-80dd-4603-8b78-411f3e508f9e.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v4work/render/p04.png + overlay_u05_v4.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p04.jpg"
+  },
+  {
+   "panel": 103,
+   "beat": "B049.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 2 + F3",
+   "img_v6": "v6work/panels/p103.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 107,
+   "beat": "B049.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "F2 + F3",
+   "img_v6": "v6ework/panels/p107.jpg",
+   "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
+   "v6b": "new in fix round 1",
+   "v6e": "v6e: copy of v6d panel (byte-identical compose)"
+  },
+  {
+   "panel": 5,
+   "beat": "B049.1",
+   "balloons": [],
+   "balloon_text": [],
+   "note": "NEW (no take, no slot on staging): silent beat, arrows lift out of the photograph in the picture only; proposed slot right after B049 (staging gap 322.1-323.4 s)",
+   "t0": null,
+   "t1": null,
+   "status": "not built",
+   "frame_t": 322.9,
+   "frame": 9687,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): (silent) the camera tilts down to a clearly oblique, low view; the same arrows still lie flat in their plane — nothing under them, the plane is only implied by the arrows themselves.",
+   "keepout": [],
+   "img": "p05.jpg",
+   "words": 0,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p05.jpg",
+   "source_comic": "media-generation-u05-m05-v2-0-830b3f4a-2081-4d66-9603-daa70f8190cb.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v4work/render/p05.png + overlay_u05_v4.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p05.jpg"
+  },
+  {
+   "panel": 6,
+   "beat": "B050",
+   "balloons": [
+    "Then we gave speed its own axis."
+   ],
+   "balloon_text": [
+    "Then we gave speed its own axis."
+   ],
+   "note": "",
+   "t0": 323.38,
+   "t1": 324.94,
+   "status": "skeleton",
+   "frame_t": 324.69,
+   "frame": 9741,
+   "audio_owed": false,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): a thin white speed axis rises perpendicular out of the origin; arrows still flat; handwritten \"speed\" label at its top. No shaded area.",
+   "keepout": [],
+   "img": "p06.jpg",
+   "words": 7,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p06.jpg",
+   "source_comic": "media-generation-u05-m06-v2-0-b5b51227-74e0-49cc-9ac7-ad4ce2a46fcb.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v4work/render/p06.png + overlay_u05_v4.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p06.jpg"
+  },
+  {
+   "panel": 120,
+   "beat": "B050",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 2 (second photo)",
+   "img_v6": "v6ework/panels/p120.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "v6b": "fixed in fix round 1",
+   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)"
+  },
+  {
+   "panel": 7,
+   "beat": "B050",
+   "balloons": [
+    "That third number lifted some arrows above the plane and sent others below it."
+   ],
+   "balloon_text": [
+    "That third number lifted some arrows above the plane and sent others below it."
+   ],
+   "note": "",
+   "t0": 325.42,
+   "t1": 329.64,
+   "status": "skeleton",
+   "frame_t": 329.39,
+   "frame": 9882,
+   "audio_owed": false,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): each arrow lifts or sinks by its speed number: fast designs (speedboat, hovercraft, runabout) rise above, slow/old ones (coracle, houseboat, canoe) sink below; for the three fastest and three slowest a faint ghost of the flat arrow and a dashed link show how far it moved; handwritten speed label on the axis. No plane drawn.",
+   "keepout": [],
+   "img": "p07.jpg",
+   "words": 14,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p07.jpg",
+   "source_comic": "media-generation-u05-m07-v2-0-654e6ced-e57e-47e6-8242-bde8243216f1.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v4work/render/p07.png + overlay_u05_v4.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p07.jpg"
+  },
+  {
+   "panel": 8,
+   "beat": "B051",
+   "balloons": [
+    "Here, each boat sits at the tip of its arrow."
+   ],
+   "balloon_text": [
+    "Here, each boat sits at the tip of its arrow."
+   ],
+   "note": "AUDIO OWED: staging take says \"Those three properties help us tell boats apart,\"",
+   "t0": 330.26,
+   "t1": 332.34,
+   "status": "skeleton",
+   "frame_t": 332.09,
+   "frame": 9963,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json (v4 photo colour map kept)): same 3D arrows; a cream word tag (the photo's tag style) sits just past every arrowhead, placed from the data (thin leader line where tags crowd), so each boat word is readable at its arrow's tip.",
+   "keepout": [],
+   "img": "p08.jpg",
+   "words": 10,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p08.jpg",
+   "source_comic": "media-generation-u05-m08-v2-0-0ab35e2d-592b-4e21-816c-6d5fe8cfb08b.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p08.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p08.jpg"
+  },
+  {
+   "panel": 121,
+   "beat": "B051",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "F6 + F4",
+   "img_v6": "v6ework/panels/p121.jpg",
+   "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
+   "v6b": "new in fix round 1",
+   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)"
+  },
+  {
+   "panel": 9,
+   "beat": "B051",
+   "balloons": [
+    "Size, history, and speed show how one differs from the next.",
+    "But what makes them all boats?"
+   ],
+   "balloon_text": [
+    "Size, history, and speed show how one differs from the next.",
+    "But what makes them all boats?"
+   ],
+   "note": "AUDIO OWED: staging take says \"so where in these directions is the part they all have in common?\"",
+   "t0": 332.48,
+   "t1": 336.06,
+   "status": "skeleton",
+   "frame_t": 335.81,
+   "frame": 10074,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json (v4 photo colour map kept)): camera swings to a 3/4 view from the other side (no head points at the camera); three thin glowing axes (size, history, speed, handwritten labels) through the origin; tags dimmer; film style (dark void, glow), no wireframe boats, no dashed axes.",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.32,
+     0.34
+    ]
+   ],
+   "img": "p09.jpg",
+   "words": 17,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p09.jpg",
+   "source_comic": "media-generation-u05-m09c-v2-0-00c7c0f3-1dbc-4305-bbdb-3739d7439b86.jpg",
+   "pad": 6,
+   "free_order": true,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p09.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p09.jpg"
+  },
+  {
+   "panel": 10,
+   "beat": "B052",
+   "balloons": [
+    "What they share needs one more direction, perpendicular to all three."
+   ],
+   "balloon_text": [
+    "What they share needs one more direction, perpendicular to all three."
+   ],
+   "note": "AUDIO OWED: staging take says \"Look at the tips, keep them where they are,\"",
+   "t0": 336.76,
+   "t1": 338.32,
+   "status": "built",
+   "frame_t": 337.2,
+   "frame": 10116,
+   "audio_owed": true,
+   "moves": "The void returns with the head-on arrow fan (b052-fan, tagless, colours pink/teal/grey/lavender/yellow/orange) round a soft yellow origin glow at the centre; placeholder caption over the fan. Tips are fixed from here on.",
+   "keepout": [
+    [
+     0.3,
+     0.18,
+     0.8,
+     0.8
+    ]
+   ],
+   "img": "p10.jpg",
+   "words": 11,
+   "visual": "frame",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p10.jpg"
+  },
+  {
+   "panel": 11,
+   "beat": "B052",
+   "balloons": [
+    "In the workshop there was no room for it.",
+    "In here, there is."
+   ],
+   "balloon_text": [
+    "In the workshop there was no room for it.",
+    "In here, there is."
+   ],
+   "note": "AUDIO OWED: staging take says \"and move the shared starting point farther back.\"",
+   "t0": 338.42,
+   "t1": 340.5,
+   "status": "built",
+   "frame_t": 340.8,
+   "frame": 10224,
+   "audio_owed": true,
+   "moves": "Held film frame at the END of the B052 recede (staging 340.8 s, last frame of the B052 window; the style Hadi ticked). In the film the shared origin moves straight back along the view axis while the tips stay put, so head-on the picture barely changes; three faint comic recede rings shrinking into the origin mark that motion (fresh check v9: P11 was pixel-identical to P10).",
+   "keepout": [
+    [
+     0.3,
+     0.18,
+     0.8,
+     0.8
+    ]
+   ],
+   "img": "p11.jpg",
+   "words": 13,
+   "visual": "frame",
+   "source": "groundtruth/v1/nocap_p/p14.jpg (frame 10224, 340.8 s) + comic recede rings",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p11.jpg",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p11.jpg"
+  },
+  {
+   "panel": 12,
+   "beat": "B052.1",
+   "balloons": [
+    "Look closer."
+   ],
+   "balloon_text": [
+    "Look closer."
+   ],
+   "note": "NEW (no take, no slot on staging): reveal opens; ~3 s slow hold. Picture = the staging B052 recede (tips fixed, origin moves back), which is what B052.1 narrates",
+   "t0": null,
+   "t1": null,
+   "status": "built (at B052 time)",
+   "frame_t": 339.0,
+   "frame": 10170,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the camera pushes in head-on on the SAME tips the film just held in P10/P11 (same arrangement and colours, about 1.3x closer, origin glow at the centre where the film's was), the shafts running straight back behind the tips toward a far origin hidden behind them: a closer look at the held picture, nothing jumps.",
+   "keepout": [],
+   "img": "p12.jpg",
+   "words": 2,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p12.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p12.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p12.jpg"
+  },
+  {
+   "panel": 13,
+   "beat": "B052.1",
+   "balloons": [
+    "Keep the tips where they are, and follow the arrows back."
+   ],
+   "balloon_text": [
+    "Keep the tips where they are, and follow the arrows back."
+   ],
+   "note": "NEW (no take, no slot on staging): picture = staging B052 recede",
+   "t0": null,
+   "t1": null,
+   "status": "built (at B052 time)",
+   "frame_t": 339.8,
+   "frame": 10194,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 1/4: the P12 arrangement held (tips stay where they are), camera eases just off the axis so the shafts begin to show depth, running back toward the far origin behind the tips.",
+   "keepout": [],
+   "img": "p13.jpg",
+   "words": 11,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p13.jpg",
+   "source_comic": "media-generation-u05-m13-v2-0-6d2a9458-fb0c-4dec-b694-5f1b44ab1b91.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p13.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p13.jpg"
+  },
+  {
+   "panel": 123,
+   "beat": "B052.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "F10",
+   "img_v6": "v6ework/panels/p123.jpg",
+   "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
+   "v6b": "new in fix round 1",
+   "v6e": "v6e: copy of v6d panel (byte-identical compose)"
+  },
+  {
+   "panel": 14,
+   "beat": "B052.1",
+   "balloons": [
+    "They don't start here.",
+    "Their origin is much, much farther away."
+   ],
+   "balloon_text": [
+    "They don't start here.",
+    "Their origin is much, much farther away."
+   ],
+   "note": "NEW (no take, no slot on staging): picture = staging B052 recede end",
+   "t0": null,
+   "t1": null,
+   "status": "built (at B052 time)",
+   "frame_t": 340.8,
+   "frame": 10224,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 2/4: camera steps back and swings to a high 3/4 view from the tips side: the tips on the right, the shafts converging toward a small glowing far origin now visible on the left.",
+   "keepout": [],
+   "img": "p14.jpg",
+   "words": 11,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p14.jpg",
+   "source_comic": "media-generation-u05-m14-v2-0-926298ad-16e7-41f8-83de-dda9956419a3.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p14.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p14.jpg"
+  },
+  {
+   "panel": 105,
+   "beat": "B053",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 4",
+   "img_v6": "v6work/panels/p105.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 15,
+   "beat": "B053",
+   "balloons": [
+    "From the side, most of each arrow runs together."
+   ],
+   "balloon_text": [
+    "From the side, most of each arrow runs together."
+   ],
+   "note": "AUDIO OWED: staging take says \"We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.\"",
+   "t0": 342.9,
+   "t1": 347.38,
+   "status": "skeleton",
+   "frame_t": 347.13,
+   "frame": 10414,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 3/4: side view from far away; the arrows run together from the distant origin almost as one line and separate only near their tips.",
+   "keepout": [],
+   "img": "p15.jpg",
+   "words": 9,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p15.jpg",
+   "source_comic": "media-generation-u05-m15-v2-0-917cd455-86a9-467f-b9b4-e9756d057b43.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p15.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p15.jpg"
+  },
+  {
+   "panel": 106,
+   "beat": "B053",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 4",
+   "img_v6": "v6work/panels/p106.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 16,
+   "beat": "B053.1",
+   "balloons": [
+    "There are two ways to draw these arrows.",
+    "As straight lines from the distant origin."
+   ],
+   "balloon_text": [
+    "There are two ways to draw these arrows.",
+    "As straight lines from the distant origin."
+   ],
+   "note": "NEW (no take, no slot on staging): picture of straight lines from the distant origin exists only in the staging B054 side view (borrowed frame)",
+   "t0": null,
+   "t1": null,
+   "status": "borrowed (B054)",
+   "frame_t": 349.0,
+   "frame": 10470,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 4/4: camera drops low behind and below the far origin, looking up the whole length toward the tips — straight lines from the distant origin, a thin bundle that opens only at the tips.",
+   "keepout": [],
+   "img": "p16.jpg",
+   "words": 15,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p16.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p16.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p16.jpg"
+  },
+  {
+   "panel": 110,
+   "beat": "B053.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 5a",
+   "img_v6": "v6work/panels/p110.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 111,
+   "beat": "B053.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 5b",
+   "img_v6": "v6work/panels/p111.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 17,
+   "beat": "B053.1",
+   "balloons": [
+    "Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips."
+   ],
+   "balloon_text": [
+    "Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips."
+   ],
+   "note": "NEW (no take, no slot on staging): curves into a local origin are NOT BUILT anywhere on staging",
+   "t0": null,
+   "t1": null,
+   "status": "not built",
+   "frame_t": 349.0,
+   "frame": 10470,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the bundle arrives from the left as one shared straight stem and bends only near a small glowing local origin, each arrow curving (cubic Hermite tangent blend, k0=0.3R, k1=0.9R; end direction = the word minus the shared mean, so the directions surround the origin) into its own 3D direction — curling back, down-back, up, forward toward the viewer, sideways — a small 3D ball of directions, no flat fan; \"local origin\" label.",
+   "keepout": [],
+   "img": "p17.jpg",
+   "words": 20,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p17.jpg",
+   "source_comic": "media-generation-u05-m17b-v2-0-17f9cd91-bb87-4d62-b58a-1b1c4f77233f.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p17.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p17.jpg"
+  },
+  {
+   "panel": 112,
+   "beat": "B053.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 5c",
+   "img_v6": "v6ework/panels/p112.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)"
+  },
+  {
+   "panel": 18,
+   "beat": "B053.1",
+   "balloons": [
+    "We'll stay with the straight lines, and bring the local view back when we need it."
+   ],
+   "balloon_text": [
+    "We'll stay with the straight lines, and bring the local view back when we need it."
+   ],
+   "note": "NEW (no take, no slot on staging): back to the straight side view (staging B054 picture)",
+   "t0": null,
+   "t1": null,
+   "status": "borrowed (B054)",
+   "frame_t": 349.6,
+   "frame": 10488,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): back to the straight lines, seen high from behind the far origin: the bundle runs away from the viewer toward the tips.",
+   "keepout": [],
+   "img": "p18.jpg",
+   "words": 16,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p18.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p18.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p18.jpg"
+  },
+  {
+   "panel": 113,
+   "beat": "B053.1",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 5d",
+   "img_v6": "v6work/panels/p113.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 19,
+   "beat": "B054",
+   "balloons": [
+    "On the tray, those tips looked far apart, as if each boat pointed its own way."
+   ],
+   "balloon_text": [
+    "On the tray, those tips looked far apart, as if each boat pointed its own way."
+   ],
+   "note": "AUDIO OWED: staging take says \"On the workshop tile, those arrowheads looked far apart.\"",
+   "t0": 347.98,
+   "t1": 351.18,
+   "status": "built",
+   "frame_t": 350.93,
+   "frame": 10528,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): near head-on view at the tips from the other side: with the word tags back on, the tips of the film's arrangement look far apart, each boat pointing its own way.",
+   "keepout": [],
+   "img": "p19.jpg",
+   "words": 16,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p19.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p19.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p19.jpg"
+  },
+  {
+   "panel": 20,
+   "beat": "B054",
+   "balloons": [
+    "They've been pointing the same way all along."
+   ],
+   "balloon_text": [
+    "They've been pointing the same way all along."
+   ],
+   "note": "AUDIO OWED: staging take says \"From here, we can see how closely they travel together.\"",
+   "t0": 351.68,
+   "t1": 354.2,
+   "status": "built",
+   "frame_t": 353.95,
+   "frame": 10618,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): pull back to a view from above: the same arrows are one narrow bundle from the far origin on the left — pointing the same way all along.",
+   "keepout": [],
+   "img": "p20.jpg",
+   "words": 8,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p20.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p20.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p20.jpg"
+  },
+  {
+   "panel": 21,
+   "beat": "B055",
+   "balloons": [
+    "This middle arrow is their average."
+   ],
+   "balloon_text": [
+    "This middle arrow is their average."
+   ],
+   "note": "",
+   "t0": 354.9,
+   "t1": 356.42,
+   "status": "skeleton",
+   "frame_t": 356.17,
+   "frame": 10685,
+   "audio_owed": false,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): 3/4 side view of the bundle from the far origin; one thicker warm-white arrow runs through its middle = their average.",
+   "keepout": [],
+   "img": "p21.jpg",
+   "words": 6,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p21.jpg",
+   "source_comic": "media-generation-u05-m21-v2-0-64323265-f149-4fbc-b0e4-125b5d194db3.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p21.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p21.jpg"
+  },
+  {
+   "panel": 131,
+   "beat": "B055",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 3",
+   "img_v6": "v6ework/panels/p131.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)"
+  },
+  {
+   "panel": 22,
+   "beat": "B055",
+   "balloons": [
+    "Here in concept space, it stands for what these boats share.",
+    "We'll call it boatness."
+   ],
+   "balloon_text": [
+    "Here in concept space, it stands for what these boats share.",
+    "We'll call it boatness."
+   ],
+   "note": "",
+   "t0": 356.72,
+   "t1": 360.52,
+   "status": "skeleton",
+   "frame_t": 360.27,
+   "frame": 10808,
+   "audio_owed": false,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the coloured arrows dim; the white average arrow brightens and a glowing \"boatness\" tag appears at its tip.",
+   "keepout": [
+    [
+     0.59,
+     0.33,
+     0.67,
+     0.43
+    ]
+   ],
+   "img": "p22.jpg",
+   "words": 15,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p22.jpg",
+   "source_comic": "media-generation-u05-m22-v2-0-839c1ac9-1d37-4ff7-a712-d3fbb8fc2c98.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p22.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p22.jpg"
+  },
+  {
+   "panel": 132,
+   "beat": "B055",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 3",
+   "img_v6": "v6work/panels/p132.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+  },
+  {
+   "panel": 23,
+   "beat": "B055",
+   "balloons": [
+    "You won't find it in a typical dictionary.",
+    "We made it up."
+   ],
+   "balloon_text": [
+    "You won't find it in a typical dictionary.",
+    "We made it up."
+   ],
+   "note": "AUDIO OWED: staging take says \"a word you rarely hear.\"",
+   "t0": 361.18,
+   "t1": 362.54,
+   "status": "skeleton",
+   "frame_t": 362.29,
+   "frame": 10869,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): same, closer: a handwritten \"a made-up word\" note beside the boatness tag.",
+   "keepout": [],
+   "img": "p23.jpg",
+   "words": 12,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p23.jpg",
+   "source_comic": "media-generation-u05-m23-v2-0-27d27f58-be03-48ed-8b99-c973510de2c5.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p23.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p23.jpg"
+  },
+  {
+   "panel": 24,
+   "beat": "B055",
+   "balloons": [
+    "Ness usually goes on qualities, like kindness or darkness, not on things like boats."
+   ],
+   "balloon_text": [
+    "Ness usually goes on qualities, like kindness or darkness, not on things like boats."
+   ],
+   "note": "NEW (no take, no slot on staging): no take; proposed slot after \"We made it up.\"",
+   "t0": null,
+   "t1": null,
+   "status": "skeleton",
+   "frame_t": 362.5,
+   "frame": 10875,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): closer: the tag splits \"boat · ness\"; handwritten kind·ness and dark·ness appear above and below as the usual home of -ness.",
+   "keepout": [],
+   "img": "p24.jpg",
+   "words": 14,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p24.jpg",
+   "source_comic": "media-generation-u05-m24c-v2-0-a55495ff-fc71-47ca-a381-dadcc8f85f4d.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p24.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p24.jpg"
+  },
+  {
+   "panel": 133,
+   "beat": "B055",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "F15",
+   "img_v6": "v6bwork/panels/p133.jpg",
+   "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
+   "v6b": "new in fix round 1"
+  },
+  {
+   "panel": 25,
+   "beat": "B055",
+   "balloons": [
+    "Still, you can guess what it means: what makes a boat a boat.",
+    "Hold on to that word. We'll come back to it."
+   ],
+   "balloon_text": [
+    "Still, you can guess what it means: what makes a boat a boat.",
+    "Hold on to that word. We'll come back to it."
+   ],
+   "note": "NEW (no take, no slot on staging): no take; proposed slot, end of B055",
+   "t0": null,
+   "t1": null,
+   "status": "skeleton",
+   "frame_t": 362.8,
+   "frame": 10884,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the word tags return dimly at the tips; the boatness tag glows brightest on the average arrow.",
+   "keepout": [],
+   "img": "p25.jpg",
+   "words": 23,
+   "visual": "new",
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p25.jpg",
+   "source_comic": "media-generation-u05-m25-v2-0-ae86b541-a1af-40ac-96cb-4328b5ea5865.jpg",
+   "pad": 6,
+   "free_below": null,
+   "sens_thr": 12,
+   "source": "v5work/render/p25.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p25.jpg"
+  },
+  {
+   "panel": 26,
+   "beat": "B056",
+   "balloons": [
+    "Now look back down that arrow, toward the local origin."
+   ],
+   "balloon_text": [
+    "Now look back down that arrow, toward the local origin."
+   ],
+   "note": "AUDIO OWED: staging take says \"Look back along boatness.\"",
+   "t0": 363.2,
+   "t1": 364.56,
+   "status": "built",
+   "frame_t": 364.31,
+   "frame": 10929,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): camera just past the tips beside the white average arrow, looking back down it: strong perspective, the shafts recede to the far origin at the centre.",
+   "keepout": [],
+   "img": "p26.jpg",
+   "words": 10,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p26.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p26.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p26.jpg"
+  },
+  {
+   "panel": 114,
+   "beat": "B056",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "item 5e",
+   "img_v6": "v6bwork/panels/p114.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "v6b": "fixed in fix round 1"
+  },
+  {
+   "panel": 27,
+   "beat": "B056",
+   "balloons": [
+    "As the shafts line up, the pattern from our second photograph comes back into view."
+   ],
+   "balloon_text": [
+    "As the shafts line up, the pattern from our second photograph comes back into view."
+   ],
+   "note": "AUDIO OWED: staging take says \"As the shafts line up, the pattern from our second workshop photograph comes back into view.\"",
+   "t0": 364.82,
+   "t1": 369.52,
+   "status": "built",
+   "frame_t": 369.27,
+   "frame": 11078,
+   "audio_owed": true,
+   "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): camera swings back onto the axis, head-on from beyond the tips: the shafts line up behind the tips and the tips with their word tags spread out again in exactly the arrangement the film held at P10/P11.",
+   "keepout": [],
+   "img": "p27.jpg",
+   "words": 15,
+   "visual": "new",
+   "free_below": null,
+   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/panels_v5/p27.jpg",
+   "sens_thr": 12,
+   "pad": 6,
+   "source": "v5work/render/p27.png + overlay_u05_v5.py",
+   "v6": "v5 panel (lettered image unchanged)",
+   "img_v6": "out/lettered/p27.jpg"
+  },
+  {
+   "panel": 141,
+   "beat": "B056",
+   "visual": "target",
+   "status": "TARGET — not yet in film",
+   "balloons": [],
+   "balloon_text": [],
+   "target_for": "F13",
+   "img_v6": "v6bwork/panels/p141.jpg",
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "v6b": "fixed in fix round 1"
+  }
+ ],
+ "beats": {
+  "B048": {
+   "t0": 312.0,
+   "t1": 314.48,
+   "text": "Let's step inside the computer and look at our map another way.",
+   "status": "built",
+   "audio_owed": false,
+   "proposed": "(Unit 4 hinge) push into the computer: the room falls away to the void where the first photograph waits.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §6",
+   "noema_keepout": "(hinge, not in her file)",
+   "win": [
+    312.0,
+    314.48
+   ]
+  },
+  "B049": {
+   "t0": 315.24,
+   "t1": 322.58,
+   "text": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.",
+   "status": "skeleton",
+   "audio_owed": true,
+   "proposed": "The first photograph grows out of the void as a small card to full frame (the cut, 309-314 s); its tray arrows are redrawn as flat colourful arrows on the photo.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §7; cutref cut_309/cut_314",
+   "noema_keepout": "No speed/third axis yet; no boatness label; no average arrow.",
+   "win": [
+    315.24,
+    322.58
+   ]
+  },
+  "B049.1": {
+   "t0": null,
+   "t1": null,
+   "text": "(silent: picture only)",
+   "status": "not built",
+   "audio_owed": true,
+   "proposed": "Silent ~2 s: the colourful arrows lift off the photo into the void, the photo fades, arrows stay flat (2D) - picture only, no narration (Hadi 22:19).",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §7; TRANSCRIPT_LOCKED.md B049.1; cutref cut_320",
+   "noema_keepout": "(hinge, not in her file)",
+   "proposed_slot": [
+    322.6,
+    324.6
+   ],
+   "win": null
+  },
+  "B050": {
+   "t0": 323.38,
+   "t1": 329.64,
+   "text": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+   "status": "skeleton",
+   "audio_owed": false,
+   "proposed": "Rotate the flat arrows into 3D; the speed axis grows and on \"above\"/\"below\" some tips rise and some sink; the second photo overlays and its background dissolves, arrows stay.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §8; cutref cut_326",
+   "noema_keepout": "No fourth direction; tips must not spread sideways — only the new axis separates them.",
+   "win": [
+    323.38,
+    329.64
+   ]
+  },
+  "B051": {
+   "t0": 330.26,
+   "t1": 336.06,
+   "text": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?",
+   "status": "skeleton",
+   "audio_owed": true,
+   "proposed": "Boats sit at their tips (small wire boats); a light passes tip-to-tip on \"differs from the next\", then stillness on \"what makes them all boats?\".",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §9; HADI_ARC_20261211-1635.md ARC-5",
+   "noema_keepout": "No average/middle arrow yet — question must hang unanswered; no boatness word.",
+   "win": [
+    330.26,
+    336.06
+   ]
+  },
+  "B052": {
+   "t0": 336.76,
+   "t1": 340.5,
+   "text": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.",
+   "status": "built",
+   "audio_owed": true,
+   "proposed": "A faint fourth axis glints perpendicular to all three on \"one more direction\"; on \"In here, there is\" the void opens up (space breathes). Pays off Unit 4 B047.",
+   "proposed_src": "HADI_ARC_20261211-1635.md ARC-6; TRANSCRIPT_LOCKED.md B052",
+   "noema_keepout": "Tips do not move; arrows do not actually bend; no boatness/concept-space naming yet.",
+   "win": [
+    336.76,
+    340.5
+   ]
+  },
+  "B052.1": {
+   "t0": null,
+   "t1": null,
+   "text": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.",
+   "status": "built (at B052 time)",
+   "audio_owed": true,
+   "proposed": "\"Look closer.\" then ~3 s slow hold while the camera pulls back along the arrows (today's recede, slowed); tips stay locked; the origin is revealed far, far back - a controlled climax.",
+   "proposed_src": "Hadi 22:18/22:20 (TRANSCRIPT_v9/v11 headers); HADI_WALKTHROUGH_20261211-1352.md §10; ~/workspace/section-zero/assets-intake/computer/reveal.py + review-cut-2e35928.mp4 309-352 s (groundtruth/cutref)",
+   "noema_keepout": "(hinge, not in her file)",
+   "proposed_slot": [
+    340.5,
+    349.0
+   ],
+   "win": null
+  },
+  "B053": {
+   "t0": 342.9,
+   "t1": 347.38,
+   "text": "From the side, most of each arrow runs together.",
+   "status": "skeleton",
+   "audio_owed": true,
+   "proposed": "Camera orbits to the side: long near-parallel shafts fill the frame, tips spread only a little at the far end (cut 340-346 s).",
+   "proposed_src": "~/workspace/section-zero/assets-intake/computer/reveal.py + review-cut-2e35928.mp4 309-352 s (groundtruth/cutref); cutref cut_343/cut_346",
+   "noema_keepout": "No new arrows added; tip spread stays small vs shaft length; no labels beyond need.",
+   "win": [
+    342.9,
+    347.38
+   ]
+  },
+  "B053.1": {
+   "t0": null,
+   "t1": null,
+   "text": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.",
+   "status": "borrowed (B054)",
+   "audio_owed": true,
+   "proposed": "Two forms of the same arrows: straight from the distant origin (default), then a brief local view where they curve steeply into a nearby local origin ('flower bunch', exponential curves) and differ only at the tips; back to straight.",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §10 'exponential growth for the local angle'; HADI_ARC_20261211-1635.md ARC-6; Hadi 22:19",
+   "noema_keepout": "(hinge, not in her file)",
+   "proposed_slot": [
+    348.0,
+    362.0
+   ],
+   "win": null
+  },
+  "B054": {
+   "t0": 347.98,
+   "t1": 354.2,
+   "text": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.",
+   "status": "built",
+   "audio_owed": true,
+   "proposed": "On \"On the tray\" a small memory inset of the tray photo with tips far apart; cut back to the side view travelling together on \"the same way all along\".",
+   "proposed_src": "TRANSCRIPT_LOCKED.md B054; HADI_WALKTHROUGH_20261211-1352.md §10",
+   "noema_keepout": "The fan itself is never drawn as/on a tray — \"tray\" is the past view only; no average highlight yet.",
+   "win": [
+    347.98,
+    354.2
+   ]
+  },
+  "B055": {
+   "t0": 354.9,
+   "t1": 362.54,
+   "text": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.",
+   "status": "skeleton",
+   "audio_owed": true,
+   "proposed": "The middle (average) arrow brightens on \"average\"; label \"boatness\" written by the arrow on its name; a small handwritten 'made-up word' side note (proposal); a gentle pulse on \"Hold on to that word\".",
+   "proposed_src": "HADI_ARC_20261211-1635.md ARC-7; HADI_WALKTHROUGH_20261211-1352.md §11; TRANSCRIPT_LOCKED.md B055",
+   "noema_keepout": "Only the middle arrow is new; no -ness generalisation, no house/other concepts; label ≤3 words.",
+   "win": [
+    354.9,
+    362.54
+   ]
+  },
+  "B056": {
+   "t0": 363.2,
+   "t1": 369.52,
+   "text": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.",
+   "status": "built",
+   "audio_owed": true,
+   "proposed": "Look back down the boatness arrow toward the local origin: shafts line up end-on and the second photograph's ray pattern fades in over them (registered projection).",
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §12; context/B056.md (cut 366.9-370.9)",
+   "noema_keepout": "No Unit 6 \"limit\" line/visual yet; do not leave the computer.",
+   "win": [
+    363.2,
+    369.52
+   ]
+  }
+ }
+}
