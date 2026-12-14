@@ -6,7 +6,8 @@
   "TX-U08-LOCK (row 11021, 2026-12-13): Unit 8 LOCKED transcript (Hadi 2026-12-13 02:18, plans/context/units/unit-08/TRANSCRIPT_LOCKED.md) applied: 15 beats B079.1-B079.6 B080 B080.1 B082.1 B082.2 B082.4(silent rise) B082.5 B082.6 B082.7(silent ~3s pullback) B082.8 as audio+caption on black; pre-lock wording removed (old B079.1 tips-cover-a-ball, training-text line, sail-to-sailed, thin-it-out/thirteen); B082.3 already retired by TX-U07-LOCK; Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 8 PDF.",
   "AUDIO-U08-PAUSE row19313: B079+B079.1 timing.pause_after_s=0.35 each; B079.1 entry silence 0.20+0.35+0.25=0.80s, exit 0.20+0.35+0.25=0.80s (equiv lead0.6/tail0.55 simulation exec2041), src windows/onsets-in-beat unchanged, film +0.70s derived.",
   "LAYER-B078-4 (row 3340): B078 visual.pulses declaration - size/age/speed arrival pulses, beat-local peaks 0.23/1.129/1.65 (onset-20ms), >=0.5s apart, 'direction' no pulse; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock.",
-  "LAYER-B081-3 (row 3363): B081 visual.camera declaration - 0 moves, inherited static pose held across both seams, family regroups are the only motion; declaration only on staging, AUDIO-BASE-100 pending, no live promotion."
+  "LAYER-B081-3 (row 3363): B081 visual.camera declaration - 0 moves, inherited static pose held across both seams, family regroups are the only motion; declaration only on staging, AUDIO-BASE-100 pending, no live promotion.",
+  "LAYER-B081-4 (row 3364): B081 visual.pulses declaration - 8 word-anchored pulses (Wood/nature/Boats/bricks/make/Size/speed/describe), beat-local peaks onset-20ms, >=0.5s apart, stone/houses/age dropped for spacing; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock."
  ],
  "beats": [
   {
@@ -178,6 +179,114 @@
        "hold": true,
        "why": "LAYER-B081-3 (row 3363) camera: 0 camera moves through B081, one static pose key inherited unchanged at B081 entry from the B078 13-arrow concept-space framing (camera unmoved across the B078>B081 seam and held to the B081>B082 seam), hold/no interpolation and no camera-move key inside B081; the three family regroups (nature, things people make, how we describe) swinging in spoken order are the only motion, so the four groups can be read against a fixed origin. The cut's fan is likewise fixed-camera across both seams; its mid-beat brightness splice is a defect, not copied. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051), so no live promotion from this row.",
        "src": "plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83 (camera holds, wood/stone swing) + :91 (camera stays still so the four groups can be read) + plans/context/B081.md:133 (cut fixed camera B080>B081 and B081>B082, fan carried unchanged) + plans/context/B081.md:688 (same origin/framing across B081>B082) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B081-4 (row 3364) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once; each family regroup landing on its first spoken member (Wood/Boats/Size) IS that mention's pulse (brighten/scale amount 0.10 attack 0.15 release 0.20, no second cue stacked on the regroup), family labels pulse when their phrase is spoken (nature/make/describe), and bricks/speed pulse their family-coloured arrows. Beat-local peaks from plans/context/audio/onsets/B081.json word onsets (Wood 1.97, nature 2.95, Boats 3.65, bricks 4.47, make 5.39, Size 6.15, speed 6.87, describe 7.77): peaks 1.95/2.93/3.63/4.45/5.37/6.13/6.85/7.75, gaps 0.98/0.70/0.82/0.92/0.76/0.72/0.90 s, all >=0.5. stone/houses/age dropped for spacing (0.32/0.34/0.48 s after the previous peak), each already regrouping inside its family move; 'directions regroup' names the whole set, no pulse. Onsets are ASR estimates (onsets file method note): re-measure by ear/energy at final audio lock. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row; wire each entry as a word-anchored signal {beat B081, word_id, offset_s} at final audio lock. No absolute film second stored.",
+     "src": "plans/context/audio/onsets/B081.json (beat-local word onsets, locked text) + plans/context/B081.md:54-65 (pulse table rule, group tags at sentence first stressed onset) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24 (locked B081 wording) + plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83-91 (family regroups, family words) + this fragment nodes b081-family-*/b081-label-family-* (LAYER-B081-2 row 3362)",
+     "mentions": [
+      {
+       "mention": "directions/regroup",
+       "target": "b081-concept-space (all 13 arrows)",
+       "pulse": "none",
+       "why": "'Now the directions regroup' names the whole set, no single on-screen object; a group pulse would stack on the held B078 framing before the first family regroup"
+      },
+      {
+       "mention": "Wood",
+       "target": "b081-family-nature-arrow-wood + b081-label-family-nature",
+       "anchor_word": "Wood",
+       "word_onset_s": 1.97,
+       "peak_s": 1.95,
+       "why": "nature family regroup lands on its first spoken member; the regroup brighten IS this mention's pulse, no second cue stacked"
+      },
+      {
+       "mention": "stone",
+       "target": "b081-family-nature-arrow-stone",
+       "anchor_word": "stone",
+       "word_onset_s": 2.29,
+       "pulse": "none",
+       "why": "0.32 s after Wood peak, under the 0.5 s spacing floor; stone already regroups inside the nature family move pulsed on Wood"
+      },
+      {
+       "mention": "nature",
+       "target": "b081-label-family-nature",
+       "anchor_word": "nature",
+       "word_onset_s": 2.95,
+       "peak_s": 2.93,
+       "why": "family word spoken; pulse the family label already on screen, 0.98 s after Wood peak"
+      },
+      {
+       "mention": "Boats",
+       "target": "b081-family-make-arrow-boat + b081-label-family-make",
+       "anchor_word": "Boats",
+       "word_onset_s": 3.65,
+       "peak_s": 3.63,
+       "why": "make family regroup lands on its first spoken member; regroup brighten IS the pulse, 0.70 s after nature peak"
+      },
+      {
+       "mention": "houses",
+       "target": "b081-family-make-arrow-house",
+       "anchor_word": "houses",
+       "word_onset_s": 3.99,
+       "pulse": "none",
+       "why": "0.34 s after Boats peak, under spacing floor; house already regroups inside the make family move"
+      },
+      {
+       "mention": "bricks",
+       "target": "b081-family-make-arrow-brick",
+       "anchor_word": "bricks",
+       "word_onset_s": 4.47,
+       "peak_s": 4.45,
+       "why": "third made thing named, its arrow on screen in family colour; 0.82 s after Boats peak"
+      },
+      {
+       "mention": "things/people",
+       "target": "b081-label-family-make",
+       "anchor_word": "things",
+       "word_onset_s": 4.89,
+       "pulse": "none",
+       "why": "phrase 'things people make' pulses once on its stressed final word 'make', not three times; things is 0.42 s after bricks peak"
+      },
+      {
+       "mention": "make",
+       "target": "b081-label-family-make",
+       "anchor_word": "make",
+       "word_onset_s": 5.39,
+       "peak_s": 5.37,
+       "why": "family phrase completes; pulse the 'things people make' label, 0.92 s after bricks peak"
+      },
+      {
+       "mention": "Size",
+       "target": "b081-family-describe-arrow-size + b081-label-family-describe",
+       "anchor_word": "Size",
+       "word_onset_s": 6.15,
+       "peak_s": 6.13,
+       "why": "describe family regroup lands on its first spoken member; regroup brighten IS the pulse, 0.76 s after make peak"
+      },
+      {
+       "mention": "age",
+       "target": "b081-family-describe-arrow-age",
+       "anchor_word": "age",
+       "word_onset_s": 6.63,
+       "pulse": "none",
+       "why": "0.48 s after Size peak, under spacing floor; age already regroups inside the describe family move"
+      },
+      {
+       "mention": "speed",
+       "target": "b081-family-describe-arrow-speed",
+       "anchor_word": "speed",
+       "word_onset_s": 6.87,
+       "peak_s": 6.85,
+       "why": "third describing direction named, arrow on screen in family colour; 0.72 s after Size peak"
+      },
+      {
+       "mention": "describe",
+       "target": "b081-label-family-describe",
+       "anchor_word": "describe",
+       "word_onset_s": 7.77,
+       "peak_s": 7.75,
+       "why": "family phrase 'how we describe' spoken; pulse its label, 0.90 s after speed peak"
       }
      ]
     }

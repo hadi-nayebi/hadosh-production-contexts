@@ -6,7 +6,8 @@
   "TX-U09-LOCK row 11236: 11 node local times +28.773621 s with the Unit 9 insert (film clock hold removed; local = global - 60.829333).",
   "TX-U10-LOCK row 11762: 11 node local times +10.147478 s with the Unit 10 retime (film clock hold removed; local = global - 60.829333).",
   "TX-U11-LOCK (row 11822, 2026-12-13): Unit 11 LOCKED transcript (Hadi 2026-12-13 04:37, plans/context/units/unit-11/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B095 B095.1 B095.2 B095.3 B095.4 B095.5 B096 B096.1 B097 B097.1 B097.2 B097.3 B098 B098.1 B098.2 B098.3 as audio+caption on black (B095 silent ~4 s); pre-lock B095-B097.1 wording and the b095/b096/b097/b097a void nodes removed from the runtime (picture is later LAYER jobs per Unit 11 PDF row 11832); B099 stays as the Unit 12 anchor, shifted +52.780918 s (BEAT_IDS.md: B099/B102 not retired); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made.",
-  "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 LOCKED transcript (Hadi 2026-12-13 06:58, plans/context/units/unit-12/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B099 B099.1 B099.2 B099.3 B100 B100.1 B100.2 B100.3 B100.4 B101 B101.1 B101.2 as audio+caption on black; pre-lock B099 wording and b099-void removed from the runtime (picture is later LAYER jobs); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made."
+  "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 LOCKED transcript (Hadi 2026-12-13 06:58, plans/context/units/unit-12/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B099 B099.1 B099.2 B099.3 B100 B100.1 B100.2 B100.3 B100.4 B101 B101.1 B101.2 as audio+caption on black; pre-lock B099 wording and b099-void removed from the runtime (picture is later LAYER jobs); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made.",
+  "LAYER-B095-4 (row 3562, 2026-12-14): B095 pulses declared zero - locked silent beat, no spoken mentions, no pulse signal; camera pull-back (LAYER-B095-3) is the sole cue. AUDIO-BASE-100 pending, staging only."
  ],
  "beats": [
   {
@@ -26,7 +27,32 @@
       "layer": "skel-cap-b095",
       "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B095",
+        0
+       ],
+       "move": "pull_back_and_slide_left",
+       "dur_s": 3.4,
+       "settle_hold_s": 0.6,
+       "ease": "smooth",
+       "scale_from": 2.0,
+       "scale_to": 1.0,
+       "anchor": "ness origin at frame centre at start; map settled left, void open right at end",
+       "max_px_per_frame_720p": 4.9,
+       "why": "LAYER-B095-3 row 3561 camera: the silent beat's one continuous move - fused pull-back from ness (scale 2.0, ness origin centred) to the whole exploded token space while the map slides left and settles (identity, map_box x<=620), void opening right for B095.1 words; single smooth segment on b095-exploded-token-space tracks x/y/scale, no interior key, stop or cut, 0.6 s settle hold before speech. Beat-local anchor only, no absolute film second. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion from this row.",
+       "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 (silent ~4 s, zoom out from ness, map slides left) + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35 (one continuous pull back then lateral slide, no cut, hold a breath) + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B095-4 (row 3562) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once. B095 is locked silent (~4 s, no narration), so it has zero spoken mentions and therefore zero pulses: no signal node is wired and no decorative/glint pulse is added. The beat's sole cue is the LAYER-B095-3 continuous camera pull-back from ness with the map sliding left and space opening right; a pulse on ness or the map would stack a second cue on that move with no spoken mention to carry it. First spoken mentions of this picture belong to B095.1 and pulse there, not here. Declaration only on staging: AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787), so no live promotion from this row. No absolute film second stored; layers, camera, timing and picture unchanged.",
+     "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 (B095 silent ~4 s, zoom out from ness, map slides left, space opens right) + plans/context/B095.md UNIT anchor (locked silent line; pre-lock sentence-page narration superseded) + visual.camera LAYER-B095-3 row 3561 (sole cue) + visual.layers LAYER-B095-2 row 3560 (exploded token space, no labels in the silent beat)",
+     "mentions": []
+    }
    },
    "skeleton": {
     "job": "TX-U11-LOCK",
@@ -1158,7 +1184,17 @@
       0,
       1280,
       720
-     ]
+     ],
+     "camera": {
+      "job": "LAYER-B095-3",
+      "row": 3561,
+      "move": "one continuous fused pull-back + lateral slide, no interior key/stop: scale 2.0->1.0, x 20->0, y -360->0, smooth, beat-local 0->3.4s, then 0.6s settle hold to beat end",
+      "start": "ness origin (310,360) at frame centre (640,360) at scale 2.0 (close on ness carried from Unit 10)",
+      "end": "identity, exploded token space settled left (map_box x<=620), void open right for B095.1 words",
+      "peak_px_per_frame_720p": 4.9,
+      "why": "silent ~4s zoom out from ness to whole exploded token space, map slides left, space opens right; staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     }
     },
     "children": [
      {
@@ -1712,7 +1748,42 @@
       "why": "LAYER-B095-2 row 3560: the ness direction carried from Unit 10, white-gold and thicker than the map directions, the thing the silent zoom-out pulls back from (boat + ness combine in B095.1)",
       "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
      }
-    ]
+    ],
+    "tracks": {
+     "x": [
+      [
+       796.074607,
+       20
+      ],
+      [
+       799.474607,
+       0,
+       "smooth"
+      ]
+     ],
+     "y": [
+      [
+       796.074607,
+       -360
+      ],
+      [
+       799.474607,
+       0,
+       "smooth"
+      ]
+     ],
+     "scale": [
+      [
+       796.074607,
+       2.0
+      ],
+      [
+       799.474607,
+       1.0,
+       "smooth"
+      ]
+     ]
+    }
    },
    {
     "id": "skel-cap-b095",
