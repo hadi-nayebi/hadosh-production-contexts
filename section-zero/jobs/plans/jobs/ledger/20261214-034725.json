@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "CTX-W-B063",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0063.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review eff-yes ok4/wrong0 teamwork audit103",
+  "enqueued_at": 1797237928.0044768
+ },
+ {
+  "job_id": "TLDR-0344-1214",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "context/B030.md",
+   "context/B033.md",
+   "jobs/ctx/TLDR-0344-1214.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B024.md": [
+    35624,
+    35925
+   ],
+   "B030.md": [
+    34635,
+    34993
+   ],
+   "B033.md": [
+    32260,
+    32569
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close B024/B030/B033 PLAN-decides gaps counted_gaps 1->0 each",
+  "enqueued_at": 1797237931.9045599
+ },
+ {
+  "job_id": "CTX-AUD-B032",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/0058.md",
+   "jobs/ctx/0305.md",
+   "jobs/ctx/1569.md",
+   "jobs/ctx/1575.md",
+   "jobs/ctx/1577.md",
+   "jobs/ctx/1578.md",
+   "jobs/ctx/21075.md"
+  ],
+  "lines_added": 120,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "learning0343 reviews 21075 0058 0305 1577 1569 1575 1578 + claim-review flock L-728",
+  "enqueued_at": 1797237952.5109255
+ },
+ {
+  "job_id": "SYNC-MERGE-0347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1571.md",
+   "jobs/ctx/1573.md",
+   "jobs/ctx/1579.md",
+   "jobs/ctx/2406.md",
+   "jobs/ctx/25436-R.md",
+   "jobs/ctx/35368.md",
+   "jobs/ctx/35528.md",
+   "jobs/ctx/35670.md",
+   "jobs/ctx/4043-R-R.md"
+  ],
+  "lines_added": 166,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0347",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 248,
+  "lines_removed": 207,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

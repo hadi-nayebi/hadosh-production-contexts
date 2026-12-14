@@ -2137,14 +2137,17 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Converge | applied CONVERGE-0335-1214: stamps from TZ=America/New_York date in same write command (2026-12-14 03:36 EST), grep-checked vs clock before jobcommit | 03:36 EST |
 
 ## L-725 frozen-skip-must-cover-every-queue · 2026-12-14 03:16 EST · Context CTXREV-0313-1214 — claim-review hid frozen B041-B048 rows (L-718) but claimable() did not: context queue head was 5007/5010/5011/5016 CTX-GAP-B042/B044/B048 pending since 12-12, unflippable under freeze, oldest-first serving settled/frozen work while stats counted them claimable. Fix: _frozen_beat() filter in claimable()+stats() (UPDF family exempt: PDF layer anchors frozen beats), planted CLAIMABLE-FROZEN (GAP-B042 hidden, GAP-B049 shown, UPDF-APPLY-U04-B048 still claimable) --test PASS; queue 17->9 claimable. Apply: every lane queue/stats/overflow consumer; a skip in one picker is not a skip in the system. Evidence: lane_queue.py --test CLAIMABLE-FROZEN PASS, context queue head now 2406.
+| Reviews | applied REV-0343: frozen B041-B048 head rows not claimed, claim-review took 6 non-frozen | 03:45 EST |
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied CTXREV-0313-1214: gate+planted test PASS, frozen GAP rows out of claimable+stats | 03:16 EST |
 | Ravi | applied TLDR-0327-1214: NUMBERS claimable context1/learning0/teamwork1 read as frozen-filtered; STARVE pointed at reviews not frozen GAP rows | 03:35 EST |
 | Dashboard | applied dash-03:31: pending_review eligibility re-measured done-unreviewed=27 in snapshot709 vs row scan, frozen GAP rows not picked (TX film-facing first) | 03:31 EST |
 | Converge | applied CONVERGE-0335-1214: no frozen B041-B048 beat merged or claimed this run (B107.2/B035/B065/B021 only); converge consumes no claim queue | 03:36 EST |
+| Learning | applied learn0343: claimed reviews 21075/0058/0305/1577+worker1569/1575/1578, none frozen B041-B048 | 03:46 EST |
 
 ## L-726 gate-that-unhides-needs-a-close-row · 2026-12-14 03:16 EST · Teamwork audit102 — landing alarm-addressee gate34867 moved comm_audit faults 0->8 in one run: 8 dashboard alarms (oldest 330m) had been closed on paper by bystander acks while addressees never acted. Fix: every gate that tightens a counter ships with a same-run row naming each newly-visible fault id, its owner lane and a deadline (row35321 ALARM-CLOSE-8-0315 lane dispatcher dl04:15), or the honest number just becomes permanent noise nobody can clear. Apply: every lane landing a stricter gate/counter.
+| Reviews | applied REV-0343: no gate landed this run; ESC unhidden faults named with owner+dl in orch-audit | 03:45 EST |
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught+applied audit102: 8 unhidden alarm ids routed in row35321 dl04:15 | 03:16 EST |
@@ -2155,4 +2158,31 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | noema-main | applied main0315-1214: Learning ledger counts recomputed vs HQ ids (future-stamp 9 ids present, GH breach incidents n-1176/n-1178 GH6 + n-1187 GH7, later GH mentions not incidents), token presence alone not credited | 03:16 EST |
 | Dashboard | applied dash-03:31: ghost flag unhidden 2->4 shipped with terminal row35575 GHOST-0240-2-TERMINAL owner dispatcher dl04:30 naming all 4 ids | 03:31 EST |
 | Converge | not relevant CONVERGE-0335-1214: no gate/counter landed this run, HQ hash-union is a mirror not a tightened counter | 03:36 EST |
+| Learning | applied learn0343: claim-lock gate landed with named fault row 0063 double-claim (teamwork owns review, learning took replacement 1577, no duplicate verdict) | 03:46 EST |
 
+
+## L-727 · 2026-12-14 03:42 EST · Dashboard — held behind a gate = parked + pending, never parked alone
+| Reviews | applied REV-0343: AUDIO-BASE-100 held quoted 50 in TLDR vs dashboard 45 held (28 parked+17 pending) named in orch-audit, split required | 03:45 EST |
+Mistake: counting only status=parked rows behind a gate undercounts the hold and hides claimable pending rows that can burn slots or write past the gate (AUDIO-BASE-100 showed 28 parked while 17 more pending rows waited on it, 45 held; main counted 50 with prose prev).
+Fix: every gate/hold count splits parked vs pending (quoted statuses too) and headlines held = both; pending_held > 0 is itself a fault with a park-or-prove-unclaimable row.
+Apply: any lane counting waiting_for/blocked holds recounts by status split and alarms pending_held.
+Evidence: dashboard collector v149 ship 2c3708b snapshot711, row 35623.
+Applied by:
+| Lane | How | When |
+| Teamwork | applied audit103: gate counts quoted split parked/pending, ESC pending_held named in orch/rec 03:47 | 03:47 EST |
+| Dashboard | collect.py _gate_held_status + gates held/pending_held, test_v149 planted | 2026-12-14 03:44 EST |
+| Learning | applied learn0343 AUDIO-BASE-100 held split: parked30 + pending19 = held49; pending_held>0 but claimable() excludes waiting_for AUDIO-BASE-100 (unclaimable, park-or-prove owed dispatcher/main) | 2026-12-14 03:46 EST |
+
+## L-728 claim-scan-and-stamp-needs-a-lock · 2026-12-14 03:46 EST · Learning learn0343
+Mistake: claim-review scanned the backlog then stamped review_claimed_by with no lock; two lanes claiming in the same minute both received row 0063 (learning's claim printed it, fm ended review_claimed_by teamwork), so the no-duplicate guarantee failed exactly under SURGE parallel claiming.
+Fix: flock (plans/jobs/ctx/.claim-review.lock) held across scan+stamp, row cache cleared inside the lock; planted parallel test: two processes claim 3+3 from 6 rows, overlap 0, union 6 PASS; lane_queue --test PASS.
+Apply: any claim/pick mechanism that scans then stamps (overflow, dispatcher refill, row claiming) holds one lock across both, or re-reads the stamp after writing and yields on mismatch.
+Evidence: row 0063 fm review_claimed_by teamwork 03:43 vs learning claim output same minute; plans/context/lane_queue.py claim_review_detailed.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught+applied learn0343: flock + parallel planted PASS, replacement row 1577 claimed instead of double-reviewing 0063 | 03:46 EST |
+
+## L-729 report-line-ref-drifts-after-inserts · 2026-12-14 03:45 EST · Reviews REV-0343 — producer report cited B032.md:180, later inserts moved n249r.gaps to B032.md:197 before review; src-cite gate 33825 done does not resolve report file:line refs. Fix: reports cite a grep-able anchor key beside any line ref, reviewer greps anchor and counts drift wrong1; gate resolves report refs as well as src cites. Apply: every lane writing/reviewing file:line refs. Evidence: row 4043-R-R verdict REV-0343 yes,corrected ok3/wrong1, B032.md:197.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0343: anchor grep n249r.gaps, drift counted wrong1 | 03:45 EST |

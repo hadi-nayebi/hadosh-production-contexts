@@ -665,7 +665,19 @@ def _review_skip_reason(d, who, now):
 def claim_review_detailed(who, n=1, now=None, dry_run=False):
     """(got_paths, skipped[(label, reason)], backlog_total). skipped covers
     every done-unreviewed row not handed out when fewer than n were claimed,
-    so a short/empty claim always explains itself row by row."""
+    so a short/empty claim always explains itself row by row.
+    learn0343-1214: scan+stamp had no lock, so two lanes claiming in the same
+    minute both got row 0063 (learning claim printed it, fm ended teamwork).
+    Hold an flock across scan+stamp and clear the row cache inside it."""
+    if dry_run:
+        return _claim_review_locked(who, n, now, dry_run)
+    import fcntl
+    os.makedirs(CTX, exist_ok=True)
+    with open(os.path.join(CTX, '.claim-review.lock'), 'w') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        _ROWS_CACHE.clear()
+        return _claim_review_locked(who, n, now, dry_run)
+def _claim_review_locked(who, n=1, now=None, dry_run=False):
     now = now or _now_est()
     stamp = now.strftime('%Y-%m-%d %H:%M') + ' EST'
     backlog = sorted((d for d in rows() if d.get('status') == 'done-unreviewed'), key=age_key)
