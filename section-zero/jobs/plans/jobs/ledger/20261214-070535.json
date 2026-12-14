@@ -1,0 +1,197 @@
+[
+ {
+  "job_id": "ATOM-B022-PACE-ASR",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/45726.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted breach row + 4 reviews eff-yes 39971/1567/45279/42331 + lessons L-748/L-749 + HQ learn0643",
+  "enqueued_at": 1797248843.3249042
+ },
+ {
+  "job_id": "ANCHOR-U05-P101",
+  "author": "ravi",
+  "files": [
+   "context/B049.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B049.md": [
+    221258,
+    223023
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797249031.1913846
+ },
+ {
+  "job_id": "G4-SCHEMA-V2",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/G4-SCHEMA-V2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B001.md": [
+    54280,
+    54728
+   ],
+   "G4-SCHEMA-V2.md": [
+    0,
+    1210
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: v2 proposal (Gemini V4 \u00a76) in JSON_COMPARTMENTS.md, B1-B6 + planted validator tests, row 39651"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0656 review/stamp: verified from target artifacts, B001 counted_gaps=0",
+  "enqueued_at": 1797249081.7784379
+ },
+ {
+  "job_id": "ESC-U04-FRAME-EVIDENCE-0630",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-FRAME-EVIDENCE-0630.md",
+   "jobs/ctx/45439.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U04-FRAME-EVIDENCE-0630.md": [
+    0,
+    1547
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "VERIFY FRAME RENDER + frame_local mapping + frame41371 sha256 manifest; exact binary-route blocker pusher non-UTF8 skip",
+  "enqueued_at": 1797249118.1921806
+ },
+ {
+  "job_id": "FILM-U02-B009-CAMERA-P1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45940.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: mint P1 camera DIFF owner REV-0643"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "VERIFY P1 owner stamped 45940",
+  "enqueued_at": 1797249178.7853446
+ },
+ {
+  "job_id": "ESC-ALARM-DASH-0344-0652",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45900.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint gate40691 ESCALATE row for dash0344-1 fault192m dispatcher",
+  "enqueued_at": 1797249224.650004
+ },
+ {
+  "job_id": "GATE-COMM-SELFACK-0652",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/GATE-COMM-SELFACK-0652.md",
+   "jobs/ctx/45853.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GATE-COMM-SELFACK-0652.md": [
+    0,
+    491
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "comm_audit self-addressed/adoption ack closes, planted both ways, faults6->4",
+  "enqueued_at": 1797249235.662418
+ },
+ {
+  "job_id": "GATE-BINARY-QUEUE-0643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46020.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint binary-queue gate REV-0643",
+  "enqueued_at": 1797249247.578495
+ },
+ {
+  "job_id": "AUDIO-U05-LOCKED-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U05-LOCKED-WORDS.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U05-LOCKED-WORDS.md": [
+    0,
+    1941
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: U05 10 takes ASR small.en WER 0, live==staging sha, B049.1 silent, B048 retake located, validator 0",
+  "enqueued_at": 1797249252.5028563
+ },
+ {
+  "job_id": "TLDR-0557-1214-R",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/TLDR-0557-1214-R.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0557-1214-R.md": [
+    0,
+    352
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TLDR-0656 B001 governing copies stamped, counted_gaps=0",
+  "enqueued_at": 1797249367.9078634
+ }
+]

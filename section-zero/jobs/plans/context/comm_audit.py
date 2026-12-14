@@ -99,8 +99,13 @@ def audit(msgs, now, max_age, window_h=6):
             idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
             for later in ms[k + 1:]:
-                if later['frm'] == m['frm'] and later['kind'] not in ('flag-close', 'flag-terminal'):
+                if later['frm'] == m['frm'] and later['kind'] not in ('flag-close', 'flag-terminal',
+                                                                      'strategy-adoption') and m['frm'] != m['to']:
                     continue  # sender's own terminal close of its alarm counts (dash-terminal-0017)
+                    # GATE-COMM-SELFACK-0652 (M-13/M-16 audit109): a self-addressed escalation
+                    # (liaison main->main) acked by its owner in an adoption re-list IS answered;
+                    # sender==addressee or adoption citation closes it. Sender citing its own
+                    # order to another lane still does not (no self-close loophole).
                 if (m['kind'] == 'alarm' and m['to'] not in ('all', '?') and later['frm'] != m['to']
                         and later['kind'] not in ('flag-close', 'flag-terminal')):
                     # GATE-ALARM-ADDRESSEE-0250 (M-13/L-721): an alarm is answered only by
@@ -186,12 +191,19 @@ def selftest():
             dict(src='x', i=13, id='dash-5', frm='dashboard', to='dispatcher', kind='alarm', re='', body='idle3?', at=t0, status='open'),
             dict(src='x', i=15, id='teamwork-rec-20261214-0317', frm='teamwork', to='main', kind='strategy-rec', re='', body='keep ELEVATED', at=t0, status='open'),
             dict(src='x', i=16, id='adopt-2', frm='main', to='all', kind='strategy-adoption', re='teamwork-rec-20261214-0317', body='adopted', at=t0),
-            dict(src='x', i=14, id='term-1', frm='dashboard', to='all', kind='flag-terminal', re='dash-5', body='dash-5 closed terminal', at=t0)]
+            dict(src='x', i=14, id='term-1', frm='dashboard', to='all', kind='flag-terminal', re='dash-5', body='dash-5 closed terminal', at=t0),
+            # GATE-COMM-SELFACK-0652 planted: self-addressed liaison acked in adoption re closes;
+            # sender citing own order to another lane does NOT close it
+            dict(src='x', i=17, id='lia-1', frm='main', to='main', kind='liaison-escalation', re='', body='push overdue?', at=t0, status='open'),
+            dict(src='x', i=18, id='adopt-3', frm='main', to='all', kind='strategy-adoption', re='lia-1', body='acked lia-1 row done', at=t0),
+            dict(src='x', i=19, id='self-1', frm='main', to='noema', kind='order', re='', body='do it?', at=t0, status='open'),
+            dict(src='x', i=20, id='ack-4', frm='main', to='all', kind='ack', re='self-1', body='self-1 handled', at=t0)]
     r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
     ids = [f['id'] for f in r['faults']]
     ok = ('n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids
           and 'orch-1' not in ids and 'dash-3' in ids and 'dash-4' not in ids and 'adopt-1' not in ids
-          and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids)
+          and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids
+          and 'lia-1' not in ids and 'self-1' in ids)
     # GATE-ALARM-AGE-0520 planted: 91m named-lane fault mints, 89m passes, broadcast never mints
     esc = alarm_escalations([dict(id='dash-9', frm='dashboard', to='dispatcher', age=91),
                              dict(id='dash-10', frm='dashboard', to='dispatcher', age=89),
