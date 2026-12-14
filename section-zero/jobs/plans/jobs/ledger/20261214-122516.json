@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "GATE-ESC-FROZEN-PROOF-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ESC-FROZEN-PROOF-1213.md",
+   "jobs/ctx/49760.md",
+   "jobs/ctx/49807.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-ESC-FROZEN-PROOF-1213.md": [
+    0,
+    611
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: teamwork audit120 frozen-proof ESC split"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "Reviews verdict eff-yes REV-1213-1214",
+  "enqueued_at": 1797268630.1897142
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-1220 liaison answering n-1518..n-1522"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1220 addendum n-1523 r-584",
+  "enqueued_at": 1797268833.007317
+ },
+ {
+  "job_id": "ATOM-B003-MIN-GAP",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "context/reports/ATOM-B003-MIN-GAP.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    9760,
+    12008
+   ],
+   "ATOM-B003-MIN-GAP.md": [
+    0,
+    1585
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B002 pause_after_s 0.25 gap 0.497/0.517->0.747/0.767 spool 1797268852468",
+  "enqueued_at": 1797268881.6020977
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-122242.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 04107bb ledger (2 jobs)",
+  "enqueued_at": 1797268962.7733717
+ },
+ {
+  "job_id": "ATOM-B102-CLUTTER",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B102-CLUTTER.md",
+   "jobs/ctx/6816.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ATOM-B102-CLUTTER.md": [
+    0,
+    1247
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: staging B102 already 0 fan/inset labels (1 caption layer, blob ac823dfc==staging rem), compartments 0 errors; no staging edit",
+  "enqueued_at": 1797268976.8060951
+ },
+ {
+  "job_id": "ATOM-B011-GAP-BEFORE",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "context/reports/ATOM-B011-GAP-BEFORE.md",
+   "jobs/ctx/6472.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B011-GAP-BEFORE.md": [
+    0,
+    1871
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B010 pause_after_s 0.08, B010->B011 gap peak-35dB 0.57->0.65s, spool 1797269019813",
+  "enqueued_at": 1797269066.088025
+ },
+ {
+  "job_id": "SYNC-MERGE-1225",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49500.md",
+   "jobs/ctx/6784.md",
+   "jobs/ctx/6822.md",
+   "jobs/ctx/6844.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
