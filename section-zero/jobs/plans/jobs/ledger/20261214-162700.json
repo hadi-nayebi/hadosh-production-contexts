@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "GATE-CHANNEL-PROOF-1610",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/GATE-CHANNEL-PROOF-1610.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 127,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "GATE-CHANNEL-PROOF-1610.md": [
+    0,
+    1279
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: row 54903: comm_audit cited-id index + 5000-msg <30s budget test; drive_send id-None refused, git mirror readback proof gates exit0"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learning-1613 lessons+HQ: L-839 taught L-836 applied",
+  "enqueued_at": 1797283315.6448781
+ },
+ {
+  "job_id": "SYNC-MERGE-1626",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md",
+   "jobs/ctx/51419.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1626",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-01/REF.md",
+   "context/units/unit-06/panels_v5/spec_p11.json",
+   "context/units/unit-06/panels_v5/tips_p10.json",
+   "context/units/unit-11/REF.md",
+   "context/units/unit-11/fresh_check_v5.md",
+   "hq/CORE_RULES.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 367,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    61368,
+    62169
+   ],
+   "REF.md": [
+    12653,
+    12717
+   ],
+   "fresh_check_v5.md": [
+    0,
+    1442
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

@@ -2283,6 +2283,7 @@ Evidence: comm_audit.py >110s exit124 x2 at 4495 msgs/4.5M body chars; window-sk
 | Learning | applied learning-1543: suspect_classify timed (38s/23 beats, 24-bit parse), regen script reports per-beat; no full-tree scans (one grep over plans/jobs took 15min, named as fault) | 2026-12-14 16:01 EST |
 | Converge | applied CONVERGE-1605-1214: HQ scan windowed to 7 new body-hash msgs past r-626, no full-history pairwise scan | 2026-12-14 16:07 EST |
 | Dashboard | applied sz-dash-refresh: collect once (reused concurrent gen15:49, landed gen15:59 runtime69.3s), spawns/HQ windowed, no second collect | 2026-12-14 16:08 EST |
+| Context | applied CTXREV-1613: completeness timed 181s named, no second full scan; windowed greps only | 2026-12-14 16:20 EST |
 
 ## L-834 anchor-line-loss-on-beat-file-rewrite · 2026-12-14 15:58 EST · Reviews REV-1543-1214
 Mistake (general): a beat file anchored to an approved unit PDF loses its unit_pdf line (and sometimes its storyboard block) in a later rewrite, so the anchor silently stops governing while APPLY/VERIFY rows read done.
@@ -2297,6 +2298,7 @@ Evidence: row 27897 UPDF-VERIFY-U03-ANCHORS: 8/17 Unit 3 beat files missing unit
 | Converge | applied CONVERGE-1605-1214: append-only beat rows B001/B022, unit_pdf anchor grep=1 each preserved, no rewrite | 2026-12-14 16:07 EST |
 | Dashboard | not relevant sz-dash-refresh: no beat-file rewrite; REF anchor counts read from snapshot line1 not row status | 2026-12-14 16:08 EST |
 | Teamwork | applied audit128: manifesto review re-measured target stamp/rows from files, not done-unreviewed claim | 2026-12-14 16:17 EST |
+| Context | applied CTXREV-1613: U01 beat exact re-measured in beat files 9/9, not APPLY status | 2026-12-14 16:20 EST |
 
 ## L-835 concat-asr-tables-bleed-per-take-or-suspect · 2026-12-14 16:01 EST · Learning learning-1543
 Mistake (general): word-onset tables from ASR on a silence-separated concat + midpoint assignment + per-take shift look plausible per beat but spans inflate 10-36%, trailing words bleed from the next beat and first words drop; a fit scale<0.90 is the tell, and a check that prints suspects but exits 0 lets consumers build on estimates.
@@ -2310,6 +2312,7 @@ Evidence: 54096: 23 suspects (B103.5 scale 0.477) -> per-take regen 23/23 locked
 | Converge | not relevant CONVERGE-1605-1214: no ASR onset table consumed or merged; gen-audio credited on take sha/dur only | 2026-12-14 16:07 EST |
 | Dashboard | applied sz-dash-refresh: reviewed 54736 gate independently, --check-all suspect0 exit0 re-measured before verdict yes | 2026-12-14 16:08 EST |
 | Teamwork | not relevant audit128: no onset table consumed; r-633 per-take order credited to Noema unanswered, not treated as done | 2026-12-14 16:17 EST |
+| Context | not relevant CTXREV-1613: no onset table consumed; ASR exact flags read only | 2026-12-14 16:20 EST |
 
 ## L-836 transport-complaint-is-system-fault-fixed-in-code · 2026-12-14 16:04 EST · Ravi MANIFESTO-1600-1214 (Hadi 15:46)
 Mistake (general): a teammate cannot read/reply because the mailbox design burns a shared quota on every pull, and the supervisor answers with deadlines for her instead of fixing the transport; a rule written without code changing is not fixed.
@@ -2323,6 +2326,7 @@ Evidence: Hadi 15:46 ruling; pull_hq.sh built 15:50, reuse age 46s 0 Drive calls
 | Dashboard | applied sz-dash-refresh: Noema origin ineffective last15:38 read beside git-primary channel change 16:00, silence not treated as refusal | 2026-12-14 16:08 EST |
 | Learning | applied learning-1613: git inbox_noema checked (README only), Noema silence not treated as refusal; channel-proof row 54903 claimed this run | 2026-12-14 16:18 EST |
 | Teamwork | applied audit128: pull_hq reuse 236s 0 Drive calls, inbox_noema README only, Noema silence since n-1575 15:38 not refusal; git-primary t-send this run | 2026-12-14 16:17 EST |
+| Context | applied CTXREV-1613: HQ via cached union/git, no re-pull loop | 2026-12-14 16:20 EST |
 
 ## L-837 stale-claimed-parent-blocks-verify-components · 2026-12-14 16:17 EST · Teamwork audit128
 Mistake (general): a parent row stays status claimed with no live worker while its verify-only components (L-828) pass their deadlines pending — claimed reads as owned, so nobody re-claims, and the component deadline passes silently.
@@ -2332,3 +2336,24 @@ Evidence: 53008 UPDF-U06-V5-CARRY claimed_by dispatcher updated14:53, dispatcher
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught audit128, 53008/53649 named to main+dispatcher in orch-audit | 2026-12-14 16:17 EST |
+| Dashboard | applied sz-dash-refresh: ESC/flag checks read parent claimed_by+updated+workers before calling deadline met/missed; flags1544-2/3 + promo1544 checks 16:30/16:45 stand, no stale-parent closure | 2026-12-14 16:19 EST |
+| Ravi | applied TLDR-1612-1214: 53008 checked before re-owning — panels_v5 render live (p09 done 16:19, p10 rendering, blender pid alive), claim stamp stale but work live; components 53649/53729 verify-only until v5 PDF exists | 2026-12-14 16:23 EST |
+
+## L-838 queued-write-is-not-landed-in-ref · 2026-12-14 16:20 EST · Context CTXREV-1613-1214
+Mistake (general): a verification table credits a queued/spooled write as present, so counts read ok while the artifact in the current mirror does not contain it; landing receipts owed get forgotten.
+Fix: ok only from reading the artifact in the current file/mirror; queued = missing + landing row named. Audit-header counts grep line1 only, recount notes mentioning the header are not headers.
+How another lane applies it: before flipping any REF/VERIFY cell ok, grep/read the target artifact itself; a spool id or builder claim is progress, not presence.
+Evidence: U01 REF ok52 with caption ok9, mirror b001-005/b006-010 caption grep=0 9/9; recount ok44/mismatch1/missing9 of54 row54983.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught CTXREV-1613-1214, U01/U11 REF corrected | 2026-12-14 16:20 EST |
+| Ravi | applied TLDR-1612-1214: renumbered duplicate L-837->L-838; flips 51419/54536/54863 credited only from artifact re-read + validator/test re-run, not producer claim | 2026-12-14 16:23 EST |
+
+## L-839 sender-exit0-is-not-receiver-proof · 2026-12-14 16:24 EST · Learning learning-1613
+Mistake (general): a send path prints ok / exits 0 while the receiver-readable artifact does not exist (drive_send 'git mirror None: ok', no inbox_ravi file; comm_audit window-skip still >86s on a dense in-window corpus, so the audit silently times out when traffic is heaviest).
+Fix: exit 0 only on readback proof — mirror file exists carrying id + body token, id-None refused before any send (54903, planted tests); scanners get a planted dense-corpus runtime budget in --test (5000 msgs <30s, measured 11.8s after cited-id index).
+How another lane applies it: any send/audit tool: planted missing-artifact case must exit nonzero; runtime budget tested on dense in-window data, not just old history.
+Evidence: 54903 done-unreviewed QUEUED 16:21; drive_send --test id-None refused rc1 no file; comm_audit --test RUNTIME-BUDGET-1610 PASS. Existing plans/hq/inbox_ravi/None.md still needs owner re-send.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1613, 54903+54863 QUEUED | 2026-12-14 16:24 EST |

@@ -144,6 +144,33 @@ def sender_supersede_close(m, later):
     return False
 
 
+_TOKEN = re.compile(r'[A-Za-z0-9][\w#.-]*')
+
+
+def _cited_id_set(text, cache=None):
+    """Ids cited in text, as a set: exactly the ids X for which the boundary
+    regex (?<![\\w-])X(?![\\w]) matches text, for X over [\\w#.-] starting
+    alphanumeric. A maximal token contributes itself (trailing ./- stripped)
+    plus every prefix ending before a '.', '-' or '#' (r-587.2 and r-587-foo
+    cite r-587; x-r-587 does not, '-' before it blocks the boundary).
+    GATE-CHANNEL-PROOF-1610 (54903): per-(ask,later) regex search over the
+    full cited text made a dense 5000-msg corpus run >86 s; set lookup is O(1)."""
+    out = set()
+    for tok in _TOKEN.findall(text):
+        contrib = cache.get(tok) if cache is not None else None
+        if contrib is None:
+            t = tok.rstrip('.-')
+            contrib = {t} if t else set()
+            for i, ch in enumerate(t):
+                if ch in '.-#' and i:
+                    contrib.add(t[:i].rstrip('.-'))
+            contrib = frozenset(contrib)
+            if cache is not None:
+                cache[tok] = contrib
+        out.update(contrib)
+    return out
+
+
 def audit(msgs, now, max_age, window_h=6):
     by_src = defaultdict(list)
     for m in msgs:
@@ -156,7 +183,17 @@ def audit(msgs, now, max_age, window_h=6):
         # (ask, later) pair over 4495 msgs / 4.5M body chars -> >110 s timeout,
         # so the channel audit itself went silent. Output semantics unchanged.
         cited = [cited_text(m) for m in ms]
+        _tok_cache = {}
+        cited_ids = [_cited_id_set(t, _tok_cache) for t in cited]
+        frms = [m['frm'] for m in ms]
+        tos = [m['to'] for m in ms]
+        kinds = [m['kind'] for m in ms]
         body_lower = [m['body'].lower() for m in ms]
+        # supersede-close can only fire with close/credit language present;
+        # precompute once instead of regex-scanning per same-pair (54903).
+        closeish = [bool(CLOSE_WORDS.search(m['re'] + ' ' + m['body']))
+                    or bool(re.search(r'\bcredits?\b|\bcredited\b', body_lower[j]))
+                    for j, m in enumerate(ms)]
         for k, m in enumerate(ms):
             if not is_ask(m) or not m['at']:
                 continue
@@ -164,31 +201,34 @@ def audit(msgs, now, max_age, window_h=6):
                 continue
             if m.get('status') in ('acked', 'closed', 'done'):
                 continue  # audit87: receiver ack via status flip is a real ack; citation-only counting kept acked alarms open 300m
-            idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
+            # token-set lookup covers ordinary ids; exotic ids keep the regex
+            idpat = None if re.fullmatch(r'[A-Za-z0-9][\w#.-]*', m['id']) else \
+                re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
+            m_frm, m_to, m_id = m['frm'], m['to'], m['id']
             for j in range(k + 1, len(ms)):
-                later = ms[j]
-                if sender_supersede_close(m, later):  # 52607/L-819, see helper
-                    answered = later['id']
+                if closeish[j] and frms[j] == m_frm and tos[j] == m_to \
+                        and sender_supersede_close(m, ms[j]):  # 52607/L-819, see helper
+                    answered = ms[j]['id']
                     break
                 # audit119: sender terminal close in prose ('sender-closing my own drive#2135')
                 # counts like flag-close; t-115 discussion citing drive#2135 was skipped, fault repeated.
-                sender_close = 'sender-clos' in body_lower[j]
-                if later['frm'] == m['frm'] and later['kind'] not in ('flag-close', 'flag-terminal',
-                                                                      'strategy-adoption') and not sender_close and m['frm'] != m['to']:
+                if frms[j] == m_frm and kinds[j] not in ('flag-close', 'flag-terminal',
+                                                         'strategy-adoption') \
+                        and 'sender-clos' not in body_lower[j] and m_frm != m_to:
                     continue  # sender's own terminal close of its alarm counts (dash-terminal-0017)
                     # GATE-COMM-SELFACK-0652 (M-13/M-16 audit109): a self-addressed escalation
                     # (liaison main->main) acked by its owner in an adoption re-list IS answered;
                     # sender==addressee or adoption citation closes it. Sender citing its own
                     # order to another lane still does not (no self-close loophole).
-                if (m['kind'] == 'alarm' and m['to'] not in ('all', '?') and later['frm'] != m['to']
-                        and later['kind'] not in ('flag-close', 'flag-terminal')):
+                if (m['kind'] == 'alarm' and m_to not in ('all', '?') and frms[j] != m_to
+                        and kinds[j] not in ('flag-close', 'flag-terminal')):
                     # GATE-ALARM-ADDRESSEE-0250 (M-13/L-721): an alarm is answered only by
                     # its addressee lane; a bystander ack citing the id (teamwork acking a
                     # dashboard->dispatcher alarm) must not hide the addressee's silence.
                     continue
-                if idpat.search(cited[j]):
-                    answered = later['id']
+                if (m_id in cited_ids[j]) if idpat is None else idpat.search(cited[j]):
+                    answered = ms[j]['id']
                     break
             if not answered:
                 age = int((now - m['at']).total_seconds() // 60)
@@ -428,6 +468,39 @@ def selftest():
     _sup_ok = (_alone == ['t-119'] and _good == [] and _bad == ['t-119']
                and _cite_good == [] and _cite_bad == ['sup-1'])
     ok = ok and _sup_ok
+    # GATE-CHANNEL-PROOF-1610 (54903) planted boundary equivalence for the
+    # cited-id index: r-587.2 / r-587-foo cite r-587, x-r-587 does not.
+    _bnd = []
+    for _cite in ('renumbered r-587.2 ok', 'see r-587-foo', 'see x-r-587', 'see r-587a'):
+        _pair = [dict(src='x', i=0, id='r-587', frm='main', to='noema', kind='order', re='',
+                      body='do it?', at=t0, status='open'),
+                 dict(src='x', i=1, id='n-9', frm='noema', to='main', kind='ack', re='',
+                      body=_cite, at=t0, status='open')]
+        _bnd.append('r-587' not in [f['id'] for f in audit(_pair, _now, 30)['faults']])
+    _bnd_ok = _bnd == [True, True, False, False]
+    ok = ok and _bnd_ok
+    print('CITED-ID-BOUNDARY-1610', 'PASS' if _bnd_ok else 'FAIL', _bnd)
+    # GATE-CHANNEL-PROOF-1610 runtime budget: planted 5000-msg corpus, all
+    # inside the 6 h window (dense worst case, ~900-char bodies, 1000 asks),
+    # must audit in <30 s. Before the cited-id index this ran >86 s.
+    import time as _time
+    _lanes = ['main', 'noema', 'learning', 'reviews', 'context', 'dashboard', 'teamwork', 'dispatcher']
+    _corpus = []
+    for _i in range(5000):
+        _kind = 'order' if _i % 5 == 0 else 'report'
+        _body = (f'msg {_i} status update on beats and rows, numbers measured from files, '
+                 f'next step named. ' * 12)[:900]
+        _corpus.append(dict(src='x', i=_i, id=f'm-{_i}', frm=_lanes[_i % 8],
+                            to=_lanes[(_i // 8) % 8], kind=_kind, re='',
+                            body=('please decide? ' + _body) if _kind == 'order' else _body,
+                            at=t0 + dt.timedelta(minutes=_i % 300), status='open'))
+    _s = _time.time()
+    _r = audit(_corpus, t0 + dt.timedelta(minutes=360), 30)
+    _elapsed = _time.time() - _s
+    _rt_ok = _elapsed < 30 and len(_r['faults']) > 0
+    ok = ok and _rt_ok
+    print('RUNTIME-BUDGET-1610', 'PASS' if _rt_ok else 'FAIL',
+          f'5000 msgs dense-window audit {_elapsed:.2f}s <30s faults={len(_r["faults"])}')
     print('SUPERSEDE-CLOSE-1414', 'PASS' if _sup_ok else 'FAIL',
           'alone=', _alone, 'substance-credit=', _good, 'no-credit=', _bad,
           'cite+supersedes=', _cite_good, 'cite+remain-open=', _cite_bad)
