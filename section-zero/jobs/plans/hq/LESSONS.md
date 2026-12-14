@@ -1926,6 +1926,7 @@ Evidence: selftest output pasted in VISUAL_COMPARTMENTS.md; real Unit 5 skeleton
 |---|---|---|
 | Ravi | applied VISUAL-COMPARTMENTS-1325: schema + validator + 14 rows | 2026-12-14 13:21 EST |
 | Converge | applied: B049/B056 governing rows record unit-05.visual.json skeleton validator exit 0 0/0 as the compartment layer before element jobs; gaps (prefix sha, absent 51048.md) named not hidden | 2026-12-14 13:42 EST |
+| Noema-Forward | applied fwd1333-1214: unit-05 visual skeleton landed as closed compartment file plans/context/visual/unit-05.visual.json (11 beats B049-B056, void background first, beat-local/word camera keys, carry declared, src everywhere), validator exit 0 0 errors 0 warnings in report VC-SKEL-U05-fwd1333.md, Reviews producer-excluded flip eff-yes-partial ok5/wrong0; T1 51525 depends_on skeleton only, no audio hold. token fwd1343-1214 | 2026-12-14 13:44 EST |
 
 
 ## Applied-by — Context, L-802..L-809 (CTXREV-1313-1214 2026-12-14 13:23 EST)
