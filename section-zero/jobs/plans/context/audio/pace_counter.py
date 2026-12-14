@@ -32,7 +32,8 @@ MULTI = {'closer': 2, 'likely': 2, 'usually': 4, 'nearest': 2, 'sometimes': 2,
          'borrowing': 3, 'ahead': 2, 'bias': 2, 'sentence': 2, 'again': 2,
          'borrows': 2, 'somewhere': 2, 'episodes': 3, 'follow': 2, 'paper': 2,
          'chatgpt': 4, 'language': 2, 'other': 2, 'repeat': 2,
-         'houses': 2, 'plurality': 4}
+         'houses': 2, 'plurality': 4, 'people': 2, 'also': 2,
+         'calculators': 4, 'chatbot': 2, 'chatbots': 2}  # L-798 exec1241-1214
 
 def syl(text):
     """Hand/dictionary syllable count; unlisted words count 1 (verify new
@@ -63,6 +64,7 @@ SELFTEST = [
     ("Where could its arrow go? There's no direction left in this room that's perpendicular to all three.", 24),  # B047
     ("Boatness, houseness: different words, the same kind of idea.", 15),  # B091.2
     ("In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.", 38),  # B107.1
+    ("Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language.", 32),  # B086.4 hand count exec1231, L-798
     ("Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.", 23),  # B082.2
 ]
 
