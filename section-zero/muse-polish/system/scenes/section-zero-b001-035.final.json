@@ -35,7 +35,7 @@
   1280,
   720
  ],
- "duration": 1201.55869,
+ "duration": 1202.63869,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -9781,8 +9781,8 @@
  },
  "cues": {
   "question-start": 14.5667,
-  "card-reveal": 14.71,
-  "pencil-entry": 14.82,
+  "card-reveal": 14.36,
+  "pencil-entry": 14.47,
   "fork-motion": 16.1,
   "fork-upper": 18.83,
   "fork-lower": 18.9578,
@@ -15799,7 +15799,7 @@
     ],
     "at": [
      "B034",
-     1.10315
+     0.02315
     ],
     "xfade_beats": 1,
     "seam": 0.648,
@@ -15817,14 +15817,14 @@
     "cue": {
      "out_from": [
       "B048",
-      2.72787
+      1.64787
      ],
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
     },
     "seam": 0.087,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (326.327 s; B049 beat start 326.077); outgoing bar 49 fades from its downbeat 324.766 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (327.407 s; B049 beat start 327.157); outgoing bar 49 fades from its downbeat 324.766 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
@@ -15858,7 +15858,7 @@
      "onset_s": 0.210708
     },
     "seam": -0.159,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (560.691 s; B078 beat start 560.231); outgoing bar 55 fades from its downbeat 559.290 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (561.771 s; B078 beat start 561.311); outgoing bar 55 fades from its downbeat 560.370 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
@@ -15892,7 +15892,7 @@
      "onset_s": 0.0
     },
     "seam": 0.461,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (751.485 s; B087.1 beat start 751.235); outgoing bar 67 fades from its downbeat 747.768 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (752.565 s; B087.1 beat start 752.315); outgoing bar 67 fades from its downbeat 748.847 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
    },
    {
     "bars": [
@@ -15926,7 +15926,7 @@
      "onset_s": 0.0
     },
     "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (863.939 s; B095.1 beat start 863.689); outgoing bar 44 fades from its downbeat 860.907 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (865.019 s; B095.1 beat start 864.769); outgoing bar 44 fades from its downbeat 861.987 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
    },
    {
     "bars": [

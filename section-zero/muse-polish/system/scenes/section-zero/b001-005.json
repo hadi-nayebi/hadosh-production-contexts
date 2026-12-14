@@ -2,6 +2,7 @@
  "_readme": [
   "Fragment of section-zero-b001-035.final.json: beats B001-005 and the render subtrees / clips / signals / cues this stretch owns.",
   "ATOM-B003-MIN-GAP (row 6471, 2026-12-14): B002 timing.pause_after_s 0.25 added; B002->B003 inter-voice gap measured -35 dB gain-adjusted 10 ms RMS: hadi 0.497 s, ravi 0.517 s (band 0.6-1.2), now 0.747/0.767 s; same shift closes B002 density (row 6473): ravi speech 3.22 s / 4.35 s = 74.0% (<=75%); pause carries no scripted visual action (fragment nodes/signals/cues carry no B002/B003 anchor; B003 count-bounce entrance shifts with its beat); takes untouched, never time-stretched.",
+  "ATOM-B001-DENSITY (row 6784, 2026-12-14): B001 timing.pause_after_s 1.0 added, a deliberate post-opening-question hold (why: the opening question is the film's key idea, PACING rules 2/6 tagged hold; workshop wide holds, WORDS/NUMBERS already landed, B002 ENGLISH entrance shifts with its beat, no scripted visual action in the pause); measured -35 dB gain-adjusted 10 ms RMS, pauses >=0.15 s excluded: ravi speech 4.680 s / 5.267 s = 88.9% density breach, hadi 4.420/5.267 = 83.9%; now slot 6.267 s, ravi 74.7%, hadi 70.5% (<=75%); B001->B002 inter-voice gap hadi 0.570->1.570 s, ravi 0.670->1.670 s; takes untouched, never time-stretched, no wording change.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
@@ -80,7 +81,8 @@
     "src": [
      0.0,
      5.267
-    ]
+    ],
+    "pause_after_s": 1.0
    },
    "src": "plans/context/units/unit-01/transcript-beats.md#B001"
   },
