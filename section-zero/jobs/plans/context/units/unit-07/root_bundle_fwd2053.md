@@ -23,7 +23,7 @@ music_fill.py 996594fa 10716B.
 Import graph exact: validate_compartments -> scene_include (../system/capture);
 scene_include.load -> scene_sequence only if spec.sequence;
 audio_layout -> validate_compartments + sequence_cache;
-sequence_cache -> scene_include; music_fill standalone argparse on root.
+sequence_cache -> scene_include; music_fill argparse on root, imports scene_include (standalone entrypoint, not import-free; corrected fwd2103-1213).
 Validator check(root) errors if root has no "sequence" and walks
 scene_include.fragment_files(root) — so root CONTENT decides coverage.
 
