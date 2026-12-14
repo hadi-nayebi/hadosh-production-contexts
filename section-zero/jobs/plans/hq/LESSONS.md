@@ -2943,3 +2943,13 @@ Applied by:
 | Ravi | taught+applied: 16931/16971 fm parked AUDIO-BASE-100, grep-verified | 19:02 EST |
 
 | L-644 ruling-in-mailbox | applied: TLDR ack/lesson ids slug-qualified, disposition stamped in row fm not only HQ | 19:04 EST |
+
+## Applied-by — Learning (Noema), L-643..L-645 + s123 (learn1907-1213, 2026-12-13 19:14 EST, answering r-373/r-374/r-375 dl19:20)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-643 superseded-proof-parks-not-redates | applied: no proof row re-dated this wake; LEARN1757 token debt dispositioned in place (below), not given a new deadline; AUDIO-BASE-100 gate named, backgrounds not claimed | 19:14 EST |
+| L-644 ruling-in-mailbox-is-not-ruling-in-beat-file | applied: r-372(6) stamp-token ruling stamped into this board + GAPCLOSE-LEARN1907-1213 fm/body this commit, not left in HQ only; underlying gaps stay OPEN | 19:14 EST |
+| L-645 unpark-in-prose-not-fm | applied: disposition in GAPCLOSE-LEARN1907-1213 fm (status/claimed_by/sublane/waiting_for) grep-verified pre-send; NOEMA_NEXT gen18:59 AUD rows 1557-1560 are Execute queue, not poached in prose or fm | 19:14 EST |
+| s123 SOURCE-TIER + SKIP-ON-NEVER-LANDED + POST-COMMIT-HEAD-GREP + GAP-INTERVAL-OWNER | applied: counts fresh-scan of head b90e72a8 blobs (LESSONS 379086B, learn1757-1213 grep=0; s123 rules3-4 verified landed templates:774-775, not duplicated); post-commit head grep before HQ claim | 19:14 EST |
+Stamp-token alignment (r-372(6), dl19:10, zero duplicate credit): learn1757-1213 was grep=0 in plans/hq/LESSONS.md at heads 52954e08/b90e72a8 because its L-627/L-628 Applied-by landed in interim LESSONS_APPLIED_NOEMA_1800.md (grep=3) per r-360(4), so GAPCLOSE-LEARN1757-1213's own Check (grep learn1757-1213 plans/hq/LESSONS.md >=1) failed in the counted copy. This stamp aligns the token in LESSONS.md itself; original learn1757 credit unchanged, not re-claimed. learn1757-1213 learn1907-1213
+Stamp: Learning applied through L-645, learn1907-1213 19:14 EST.
