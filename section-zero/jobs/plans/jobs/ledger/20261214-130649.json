@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "ESC-HQ-MAILBOX-1255",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-HQ-MAILBOX-1255.md",
+   "hq/HQ.json",
+   "hq/noema/pull_hq.sh",
+   "jobs/ctx/50795.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "ESC-HQ-MAILBOX-1255.md": [
+    0,
+    2816
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "append-only Noema mailbox: drive_send.py/pull_hq.sh create-only files in Drive HQ-mailbox + union reader, selftest 11 PASS, live r-593 readback; M-21 GATED; L-806; hub line",
+  "enqueued_at": 1797271259.9011636
+ },
+ {
+  "job_id": "ESC-U07-P9P10-RENDER-1300",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U07-P9P10-RENDER-1300.md",
+   "context/units/unit-07/compose_u07_v7.py",
+   "context/units/unit-07/render_v7/log_r09.txt",
+   "context/units/unit-07/render_v7/log_r10.txt",
+   "context/units/unit-07/render_v7/r09.json",
+   "context/units/unit-07/render_v7/r10.json",
+   "context/units/unit-07/render_v7/rt09.json",
+   "context/units/unit-07/render_v7/rt10.json",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/50835.md"
+  ],
+  "lines_added": 419,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "ESC-U07-P9P10-RENDER-1300.md": [
+    0,
+    1353
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P9/P10 unlettered redraw rendered+shared Drive (binaries Drive-only), clearance P9 129.6 P10 196.0px, done-unreviewed",
+  "enqueued_at": 1797271520.9791746
+ },
+ {
+  "job_id": "TLDR-1301-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45051.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "park ear 45051 to FINAL-RUN per Hadi 13:04 ear-not-a-gate",
+  "enqueued_at": 1797271532.8099742
+ },
+ {
+  "job_id": "SYNC-MERGE-1306",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7190.md",
+   "jobs/ctx/7194.md",
+   "jobs/ctx/7195.md",
+   "jobs/ctx/7198.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
