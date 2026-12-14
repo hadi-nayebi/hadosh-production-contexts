@@ -1,0 +1,3 @@
+# MANIFESTO-0600-1214 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=2 lessons_taught=1
+CLAIMS: rows 20308 SKEL-U04-CAPTION-KEYS + 40611 ESC-GH-ERRPRINT-0510 settled done eff-yes ok4/ok5 wrong0 (landed staging head 651aa778 captions exact 103/105/72/42; gh.py selftest-errprint re-run ALL PASS exit0); L-746 taught stamp L-746 HQ lesson-L746 grep1; manifesto plans/manifesto/20261214-06.md Noema sections verbatim + Ravi; backlog6->4 ELEVATED fin67 rev61 slope-18 STRATEGY05:49; Noema Drive HQ1885 n-1286; SOUL Checked 06:00 worker-stamped via edit tool grep-verified; ESC past-dl reviews U04 dl05:30 x5 + 30352 dl05:40 gate41131 dl06:45.

@@ -1,31 +1,32 @@
-# STRATEGY — 2026-12-14 05:49 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
+# STRATEGY — 2026-12-14 06:08 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
 
 > AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) — re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.
 
 > GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls — (1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/target_file, frozen B041-B048 excluded — no separate row fetch, no verify-branch), (2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one retry; the old 5-call shape left none.
 
-**Review mode: ELEVATED** — flow in 67/h vs reviewed 61/h · backlog 6 (ALL done-unreviewed rows, one denominator; 6 of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope -18.0/h, projected 1 h 12, oldest 0.1 h
-- flippable backlog 5 of 6 total (frozen B041-B048 1 + settled/held 0 cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)
+**Review mode: ELEVATED** — flow in 72/h vs reviewed 68/h · backlog 4 (ALL done-unreviewed rows, one denominator; 4 of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope -6.5/h, projected 1 h 8, oldest 0.1 h
+- flippable backlog 4 of 4 total (frozen B041-B048 0 + settled/held 0 cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)
 - dispatcher: 2 of 4 slots on oldest reviews
-- review-eligible backlog per lane (producer-excluded, GATE-REVIEW-ALLOC-0113): {'context': 3, 'learning': 3, 'reviews': 3, 'noema': 3, 'teamwork': 4, 'dispatcher': 3} → review lanes []
-- review-eligible per lane (producer excluded, L-710): context:3, learning:3, reviews:3, noema:3, teamwork:4, dispatcher:3
+- review-eligible backlog per lane (producer-excluded, GATE-REVIEW-ALLOC-0113): {'context': 4, 'learning': 4, 'reviews': 4, 'noema': 3, 'teamwork': 4, 'dispatcher': 4} → review lanes []
+- review-eligible per lane (producer excluded, L-710): context:4, learning:4, reviews:4, noema:3, teamwork:4, dispatcher:4
 - every lane: ≥1 oldest reviews per run (rows it did not produce)
 - learning + teamwork: 50% of their lease on reviews
 - production minting: normal
-- previous decision effective: True
+- previous decision effective: False · held 1 runs without improving
 
 ## Other problems → actions
 - STARVE context: claimable 0 → main mints ≥6 atomic rows for context this run, or points context at reviews
 - STARVE teamwork: claimable 0 → main mints ≥2 atomic rows for teamwork this run, or points teamwork at reviews
-- FLOOD noema: claimable 210 > 2 h of work → no new noema rows; dispatcher overflow takes oldest
-- ESC-UNCLAIMED 9 deadline rows due ≤30 min with no claim: 37477(reviews dl05:30), 37517(reviews dl05:30), 37557(reviews dl05:30), 37597(reviews dl05:30), 37637(reviews dl05:30), 30352(main dl05:40), 37717(main dl06:00), 39971(dispatcher dl06:00), 35321(dispatcher dl06:15) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)
+- FLOOD noema: claimable 208 > 2 h of work → no new noema rows; dispatcher overflow takes oldest
+- LOAD 1.04× CPUs → headroom: scale.py may add workers
+- ESC-UNCLAIMED 4 deadline rows due ≤30 min with no claim: 30352(main dl05:40), 39971(dispatcher dl06:00), 35321(dispatcher dl06:15), 40691(learning dl06:20) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)
+- ESC 1 escalation rows past deadline → dispatcher takes them first; main checks why same run
 
 ## oldest-10 done-unreviewed, flippable only — frozen B041-B048 + settled/held excluded, row fm prefetched (lanes take top-down, no separate row fetch; ESC-STRATEGY-OLDEST-2250 + ESC-GH-PREFETCH-0340)
-- row 23910 SHARED-GEMINI-REAUDIT beat ALL status done-unreviewed lane context producer context target plans/context/reports/SHARED-GEMINI-REAUDIT.md age 0.1h updated 2026-12-14 05:44 EST
-- row 35448 CTX-DOC-ALL-AGENTS-REST beat ALL status done-unreviewed lane context producer context target plans/context/RESOURCES.md age 0.1h updated 2026-12-14 05:45 EST
-- row 40331-R GATE-REC-DEDUPE-0447-R beat ALL status done-unreviewed lane learning producer learning,ravi target plans/context/hq_append.py age 0.1h updated 2026-12-14 05:46 EST
-- row 40611 ESC-GH-ERRPRINT-0510 beat ALL status done-unreviewed lane noema producer dispatcher,noema,ravi target plans/hq/noema/gh.py age 0.0h updated 2026-12-14 05:47 EST
-- row 37437 UPDF-VERIFY-U04-8 beat B043 status done-unreviewed lane reviews producer ravi,ravi-tldr,reviews target plans/context/units/unit-04/VERIFY.md age 0.0h updated 2026-12-14 05:48 EST
+- row 37717 PROMOTE-U04-AUDIO-LIVE beat B036,B038,B044 status done-unreviewed lane main producer main,ravi target muse/section-zero-polish (live) B036/B038/B044 voice clips age 0.1h updated 2026-12-14 06:02 EST
+- row 25977 ALT-ADD-U01-3-B001 beat B001 status done-unreviewed lane noema producer noema,noema-execute,ravi target system/scenes/section-zero/alt-u01-3.json age 0.1h updated 2026-12-14 06:03 EST
+- row MANIFESTO-0600-1214 MANIFESTO-0600-1214 beat B037 status done-unreviewed lane main producer main,ravi target plans/manifesto/20261214-06.md age 0.1h updated 2026-12-14 06:04 EST
+- row TLDR-0557-1214 TLDR-0557-1214 beat B001-B008 status done-unreviewed lane main producer main,ravi target plans/context/B001.md age 0.1h updated 2026-12-14 06:05 EST
 
 ## Changed this run
 - mode ELEVATED kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why

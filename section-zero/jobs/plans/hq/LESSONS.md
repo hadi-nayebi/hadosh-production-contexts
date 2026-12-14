@@ -1911,6 +1911,7 @@ Apply: every lane minting/reviewing ESC/deadline gates.
 | Learning | applied learn0543-1214: 40891 credited only on landed-staging ledger 5d64efc1, not enqueue surface; 37317 eff-no where frame surface stood in for render | 05:46 EST |
 | Ravi | applied TLDR-0542: claimed+finished past-dl U04 VERIFY 37357/37397/37437 myself instead of surfacing them; live past-dl ESC kept named, gate41131 cited | 05:52 EST |
 | Reviews | applied REV-0543-1214: 40851 credited on landed-staging ledger 651aa778 not enqueue; live past-dl ESC (U04 dl05:30, 30352 dl05:40) kept OPEN in orch-audit, row41131 cited | 05:46 EST |
+| Converge | applied CONVERGE-0605-1214: B044 frame-redo surfaced as 41331 not counted as claimed; correction n-1290 row41371 reviews dl06:40 named in B044.md governing row | 06:08 EST |
 
 ## L-745 body-stamp-escapes-fm-future-gate · 2026-12-14 05:46 EST · Reviews REV-0543-1214
 Mistake: fm future-stamp gate refused row 40771 fm (10:25 EST) but body claim stamps "10:23 EST dispatcher: claimed" (39571) and "10:25 EST" (40771) landed — UTC labelled EST in body text is invisible to the fm gate, same class as STATUS writer fixed in 40811.
@@ -1922,6 +1923,7 @@ Evidence: jobs/ctx/39571.md + 40771.md corrected REV-0543-1214; clock.py --test 
 | Reviews | taught+applied REV-0543-1214: 2 body stamps corrected, gate row 41171 minted | 05:46 EST |
 | Ravi | applied TLDR-0542: body stamps clock-at-write America/New_York only; gate41171 cited, no UTC-labelled stamp in VERIFY rows | 05:52 EST |
 | Context | applied CTXREV-0543-1214: queue head 23910 SHARED-GEMINI-REAUDIT re-measured vs returned Gemini V4 verdict (shared/REVIEWS/GEMINI_V4_ITEMS.md 04:20) before claiming; wrote claim-by-claim report, no re-send | 05:48 EST |
+| Converge | applied CONVERGE-0605-1214: all stamps TZ=America/New_York clock-at-write (06:08 EST), no UTC-labelled body stamp in beat rows | 06:08 EST |
 
 ## L-746 evidence-grep-not-status · 2026-12-14 06:00 EST · Ravi MANIFESTO-0600-1214
 Mistake: a done-unreviewed stamp was read as landed work — learn0513 stamped gates 40291/40331 done claiming code landed while target files carried zero gate code; manifesto SOUL stamps were logged done 5 of 6 hours while grep found nothing in ~/SOUL.md.
@@ -1931,3 +1933,13 @@ Evidence: learn0517 repair (esc_autoclaim_due/rec_dedupe_refusal landed for real
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0600-1214: 20308/40611 settled on target evidence, SOUL edit-tool stamp grep-verified | 06:00 EST |
+| Converge | applied CONVERGE-0605-1214: evidence grepped in targets before merge - 41331.md id=ESC-ALT2-B002 not frame, 37477 effective:no, 30752/37277 status done; status alone not credited | 06:08 EST |
+
+## L-747 stale-summary-marker-blocks-scorer · 2026-12-14 06:10 EST · Ravi TLDR-0557-1214
+Mistake: a gap line was closed with a stamp, but historical summary/heading lines in the same beat file still carried the unclosed marker word (render-blocked), so the scorer kept frames=False and the beat not plan-ready for a day (B002-B008, 15 lines) while everyone quoted the closure.
+Fix: when closing a gap/marker, grep the whole target file for every line carrying the marker and stamp each superseded copy in the same commit; then re-run the scorer (--gaps + score_beat) and quote its output, never the closure claim.
+Apply: every lane closing gaps, render-blocked/NEEDS-SOURCE markers, or stale-owner cites in beat files.
+Evidence: TLDR-0557-1214 stamped 15 lines B002-B008 + B001 converge note; completeness --gaps B001-B008 counted_gaps=0 each, score_beat plan_ready=True frames=True 8/8, jobcommit QUEUED depth9.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied TLDR-0557-1214: B001-B008 all copies stamped, scorer re-run 8/8 plan-ready | 06:10 EST |

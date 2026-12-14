@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "MANIFESTO-0600-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0600-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-0600-1214.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "MANIFESTO-0600-1214.md": [
+    0,
+    647
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797246246.206336
+ },
+ {
+  "job_id": "ESC-ALT3-B001-APPLY-0540",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison-0540 ALLOC-0540 + parent 25977 repoint to 41011"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797244907.0733047
+ },
+ {
+  "job_id": "TLDR-0557-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MAIN-OWED-2213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12073.md",
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "MAIN-OWED-2213.md": [
+    0,
+    256
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "30352 done-unreviewed all items evidenced, 12073 re-owned dl06:40, L-747 taught",
+  "enqueued_at": 1797246544.806437
+ },
+ {
+  "job_id": "SWEEP-0612",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-05/APPROVED.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 206,
+  "lines_removed": 299,
+  "beat_bytes": {
+   "APPROVED.md": [
+    0,
+    986
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

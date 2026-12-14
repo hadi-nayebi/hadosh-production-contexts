@@ -1,208 +1,159 @@
 {
- "t": "2026-12-14 05:49",
- "backlog": 6,
- "backlog_with_target": 6,
+ "t": "2026-12-14 06:08",
+ "backlog": 4,
+ "backlog_with_target": 4,
  "oldest_h": 0.1,
- "finished_1h": 67,
- "reviewed_1h": 61,
+ "finished_1h": 72,
+ "reviewed_1h": 68,
  "claimable": {
   "context": 0,
   "learning": 5,
-  "reviews": 12,
-  "noema": 210,
+  "reviews": 7,
+  "noema": 208,
   "teamwork": 0,
   "dispatcher": 2
  },
- "esc_overdue": 0,
+ "esc_overdue": 1,
  "esc_unclaimed": [
-  {
-   "row": "37477",
-   "id": "UPDF-VERIFY-U04-9",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -19
-  },
-  {
-   "row": "37517",
-   "id": "UPDF-VERIFY-U04-10",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -19
-  },
-  {
-   "row": "37557",
-   "id": "UPDF-VERIFY-U04-11",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -19
-  },
-  {
-   "row": "37597",
-   "id": "UPDF-VERIFY-U04-12",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -19
-  },
-  {
-   "row": "37637",
-   "id": "UPDF-VERIFY-U04-13",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -19
-  },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "05:40",
-   "mins": -9
-  },
-  {
-   "row": "37717",
-   "id": "PROMOTE-U04-AUDIO-LIVE",
-   "lane": "main",
-   "dl": "06:00",
-   "mins": 11
+   "mins": -28
   },
   {
    "row": "39971",
    "id": "ESC-B021-VERIFY-0430",
    "lane": "dispatcher",
    "dl": "06:00",
-   "mins": 11
+   "mins": -8
   },
   {
    "row": "35321",
    "id": "ALARM-CLOSE-8-0315",
    "lane": "dispatcher",
    "dl": "06:15",
-   "mins": 26
+   "mins": 7
+  },
+  {
+   "row": "40691",
+   "id": "GATE-ALARM-AGE-0520",
+   "lane": "learning",
+   "dl": "06:20",
+   "mins": 12
   }
  ],
  "oldest10": [
   {
-   "row": "23910",
-   "id": "SHARED-GEMINI-REAUDIT",
-   "lane": "context",
-   "beat": "ALL",
+   "row": "37717",
+   "id": "PROMOTE-U04-AUDIO-LIVE",
+   "lane": "main",
+   "beat": "B036,B038,B044",
    "status": "done-unreviewed",
-   "family": "REVIEW",
-   "owner": "ravi-ctxrev",
-   "claimed_by": null,
-   "producer": [
-    "context"
-   ],
-   "target_file": "plans/context/reports/SHARED-GEMINI-REAUDIT.md",
-   "updated": "2026-12-14 05:44 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "35448",
-   "id": "CTX-DOC-ALL-AGENTS-REST",
-   "lane": "context",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "DOC",
-   "owner": "ravi-ctxrev",
-   "claimed_by": null,
-   "producer": [
-    "context"
-   ],
-   "target_file": "plans/context/RESOURCES.md",
-   "updated": "2026-12-14 05:45 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "40331-R",
-   "id": "GATE-REC-DEDUPE-0447-R",
-   "lane": "learning",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "GATE",
+   "family": "PROMOTE",
    "owner": "ravi",
-   "claimed_by": "learning",
+   "claimed_by": null,
    "producer": [
-    "learning",
+    "main",
     "ravi"
    ],
-   "target_file": "plans/context/hq_append.py",
-   "updated": "2026-12-14 05:46 EST",
+   "target_file": "muse/section-zero-polish (live) B036/B038/B044 voice clips",
+   "updated": "2026-12-14 06:02 EST",
    "age_h": 0.1
   },
   {
-   "row": "40611",
-   "id": "ESC-GH-ERRPRINT-0510",
+   "row": "25977",
+   "id": "ALT-ADD-U01-3-B001",
    "lane": "noema",
-   "beat": "ALL",
+   "beat": "B001",
    "status": "done-unreviewed",
-   "family": "ESC",
+   "family": "ALT",
    "owner": "ravi",
-   "claimed_by": "dispatcher",
+   "claimed_by": "noema-execute",
    "producer": [
-    "dispatcher",
     "noema",
+    "noema-execute",
     "ravi"
    ],
-   "target_file": "plans/hq/noema/gh.py",
-   "updated": "2026-12-14 05:47 EST",
-   "age_h": 0.0
+   "target_file": "system/scenes/section-zero/alt-u01-3.json",
+   "updated": "2026-12-14 06:03 EST",
+   "age_h": 0.1
   },
   {
-   "row": "37437",
-   "id": "UPDF-VERIFY-U04-8",
-   "lane": "reviews",
-   "beat": "B043",
+   "row": "MANIFESTO-0600-1214",
+   "id": "MANIFESTO-0600-1214",
+   "lane": "main",
+   "beat": "B037",
    "status": "done-unreviewed",
-   "family": "UPDF-VERIFY",
+   "family": "MANIFESTO",
    "owner": "ravi",
-   "claimed_by": "ravi-tldr",
+   "claimed_by": null,
    "producer": [
-    "ravi",
-    "ravi-tldr",
-    "reviews"
+    "main",
+    "ravi"
    ],
-   "target_file": "plans/context/units/unit-04/VERIFY.md",
-   "updated": "2026-12-14 05:48 EST",
-   "age_h": 0.0
+   "target_file": "plans/manifesto/20261214-06.md",
+   "updated": "2026-12-14 06:04 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "TLDR-0557-1214",
+   "id": "TLDR-0557-1214",
+   "lane": "main",
+   "beat": "B001-B008",
+   "status": "done-unreviewed",
+   "family": "TLDR",
+   "owner": "ravi",
+   "claimed_by": null,
+   "producer": [
+    "main",
+    "ravi"
+   ],
+   "target_file": "plans/context/B001.md",
+   "updated": "2026-12-14 06:05 EST",
+   "age_h": 0.1
   }
  ],
  "review_eligible": {
-  "context": 3,
-  "learning": 3,
-  "reviews": 3,
+  "context": 4,
+  "learning": 4,
+  "reviews": 4,
   "noema": 3,
   "teamwork": 4,
-  "dispatcher": 3
+  "dispatcher": 4
  },
- "backlog_flippable": 5,
- "backlog_frozen": 1,
+ "backlog_flippable": 4,
+ "backlog_frozen": 0,
  "backlog_settled": 0,
- "load_ratio": 2.37,
+ "load_ratio": 1.04,
  "review_mode": "ELEVATED",
- "slope_per_h": -18.0,
- "projected_1h": 12,
- "stuck_runs": 0,
+ "slope_per_h": -6.5,
+ "projected_1h": 8,
+ "stuck_runs": 1,
  "alloc": {
   "dispatcher_review_slots": 2,
   "lane_min_reviews": 1,
   "learning_teamwork_review_share": 0.5,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 3,
-   "learning": 3,
-   "reviews": 3,
+   "context": 4,
+   "learning": 4,
+   "reviews": 4,
    "noema": 3,
    "teamwork": 4,
-   "dispatcher": 3
+   "dispatcher": 4
   }
  },
  "actions": [
   "STARVE context: claimable 0 \u2192 main mints \u22656 atomic rows for context this run, or points context at reviews",
   "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
-  "FLOOD noema: claimable 210 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "ESC-UNCLAIMED 9 deadline rows due \u226430 min with no claim: 37477(reviews dl05:30), 37517(reviews dl05:30), 37557(reviews dl05:30), 37597(reviews dl05:30), 37637(reviews dl05:30), 30352(main dl05:40), 37717(main dl06:00), 39971(dispatcher dl06:00), 35321(dispatcher dl06:15) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)"
+  "FLOOD noema: claimable 208 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
+  "LOAD 1.04\u00d7 CPUs \u2192 headroom: scale.py may add workers",
+  "ESC-UNCLAIMED 4 deadline rows due \u226430 min with no claim: 30352(main dl05:40), 39971(dispatcher dl06:00), 35321(dispatcher dl06:15), 40691(learning dl06:20) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run"
  ],
- "prev_effective": true,
+ "prev_effective": false,
  "changed": [],
  "recs": [
   "Section Zero \u00b7 Reviews (41c38fbc) @05:15: keep ELEVATED because backlog7 dry slope-22.5/h but ESC unclaimed 18",
