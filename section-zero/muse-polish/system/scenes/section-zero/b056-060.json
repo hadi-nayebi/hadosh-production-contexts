@@ -4,7 +4,8 @@
   "TX-U06-LOCK (row 10372, 2026-12-13): Unit 6 LOCKED transcript (Hadi 2026-12-12 23:53, plans/context/units/unit-06/TRANSCRIPT_LOCKED.md): new B059.1 \"So let's choose a different three.\" + 2.0 s silent slot-machine roll, B060 new wording (price / carrying / time on board); B057-B059 verbatim unchanged, B061-B065 verbatim (retimed +5.740041 s with everything after B060). Ravi TTS takes B059.1_ravi.wav (speed 142, pace 5.281) + B060_ravi.wav (speed 109, pace 4.935), ASR exact, never clone voice.",
   "VAL-CONTIG-B056 (row 12762, 2026-12-13): whole fragment retimed +0.595522s (beats, audio clip windows, node/caption times + track keys) so B056 start 373.743401 == B055 end after row 12761 b051-055 -4.501416s shift; B060 end now 412.574900 (B061 edge is row 12763).",
   "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026).",
-  "LAYER-B059-1-SLOT (row 11742, 2026-12-13): B059.1 slot-machine dials built in staging — three-window strip + lever, dials roll decelerating in the ~2 s silent roll, zero readable labels, settles node 446.30/446.70/447.00 before B060; old axis words fade to 0.25; fan/void held."
+  "LAYER-B059-1-SLOT (row 11742, 2026-12-13): B059.1 slot-machine dials built in staging — three-window strip + lever, dials roll decelerating in the ~2 s silent roll, zero readable labels, settles node 446.30/446.70/447.00 before B060; old axis words fade to 0.25; fan/void held.",
+  "LAYER-B056-1 (row 3211, 2026-12-14): B056 background/space verified already built (b056-void node, computer-void asset, ATOM-B056-1) and continuous with b057-void; declaration order in the B056 compartment corrected to b056-void, b056-fan, skel-cap-b056 (was caption first with stale on-black why), matching nodes.film order and B057-B059. No node, timing or picture change; beat-local timing untouched, no absolute film second added."
  ],
  "beats": [
   {
@@ -17,16 +18,16 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b056",
-      "why": "skeleton caption card on black (placeholder)"
-     },
-     {
       "layer": "b056-void",
-      "why": "computer void background (ATOM-B056-1)"
+      "why": "LAYER-B056-1 background/space: near-black computer void under B056, no tray/room (b056-060.style.md background row; approved Unit 5 v7 panels P26/P27 look back down the average arrow in the void, B056.md unit_pdf_apply); node already built by ATOM-B056-1, declared first so the compartment order matches nodes.film and B057-B059"
      },
      {
       "layer": "b056-fan",
       "why": "LAYER-B056-2 main assets: held 13-arrow fan end-on round the shared origin, the pose the cut's look-back settles in (B056.md EVENTS CTX-C-B056, cut 366.9-370.9; notes.py:19 shot 51 registered projection around the mean); copies of b057-fan rays/origin so B057 inherits it unchanged (b056-060.style.md rule 1)"
+     },
+     {
+      "layer": "skel-cap-b056",
+      "why": "skeleton caption card on top of void+fan (placeholder, review only; final render has no burned captions)"
      }
     ]
    },
