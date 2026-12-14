@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<radialGradient id="air"><stop stop-color="#0e222d"/><stop offset=".62" stop-color="#07141d"/><stop offset="1" stop-color="#02070c"/></radialGradient>
+<radialGradient id="haze"><stop stop-color="#409cac" stop-opacity=".16"/><stop offset="1" stop-color="#103846" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#air)"/>
+<ellipse cx="640" cy="524" rx="670" ry="133" fill="url(#haze)"/>
+</svg>
