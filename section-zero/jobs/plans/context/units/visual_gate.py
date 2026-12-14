@@ -121,3 +121,99 @@ if __name__ == '__main__' and '--test' in sys.argv:
     res.update(good_passes=ok1, black_card_fails=not ok2, empty_void_fails=not ok3, proposal_only_fails=not ok4, duplicate_fails=not ok5,
                cap=capped(87.3, False) == 79.0)
     print(res); sys.exit(0 if all(res.values()) else 1)
+
+# ---- VISUAL NARRATION GATE (Hadi 2026-12-13 21:41, units/VISUAL_NARRATION_STANDARD.md) ----
+# A unit PDF scoring >= 80 must carry BOTH a 'VISUAL STORY' narration section and a 'WHY IT WORKS' section,
+# each with real prose (>= NARR_MIN_WORDS words / >= WHY_MIN_WORDS words). One-line 'On screen / moving' per panel
+# does not count. Usage: visual_gate.py --narration <pdf> [score]   |   visual_gate.py --narration-test
+NARR_MIN_WORDS, WHY_MIN_WORDS = 300, 120
+def _section_words(text, head, stops):
+    t = text.upper(); i = t.find(head)
+    if i < 0: return 0
+    j = min([k for k in (t.find(s, i + len(head)) for s in stops) if k > 0] or [len(t)])
+    return len(text[i + len(head):j].split())
+def narration_gate(text):
+    vs = _section_words(text, 'VISUAL STORY', ['WHY IT WORKS'])
+    wy = _section_words(text, 'WHY IT WORKS', ['APPENDIX', 'VISUAL STORY', 'CONSOLIDATED TRANSCRIPT'])
+    why = []
+    if vs < NARR_MIN_WORDS: why.append(f'VISUAL STORY narration missing/short ({vs} words < {NARR_MIN_WORDS})')
+    if wy < WHY_MIN_WORDS: why.append(f'WHY IT WORKS section missing/short ({wy} words < {WHY_MIN_WORDS})')
+    return (not why), {'visual_story_words': vs, 'why_words': wy, 'fails': why}
+def pdf_text(pdf):
+    import subprocess
+    return subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True, timeout=60).stdout
+def narration_source(pdf):
+    """Our unit PDFs are PIL-rendered (no text layer), so the narration pages are rendered from a sidecar
+    VISUAL_NARRATION_v<N>.md in the PDF's folder (or the unit folder for your_files copies). The gate reads the PDF
+    text layer if any, else that sidecar; the build must render the sidecar as pages in the PDF."""
+    import re as _re, glob as _g
+    t = pdf_text(pdf)
+    if 'VISUAL STORY' in t.upper(): return t, 'pdf-text'
+    m = _re.search(r'unit-(\d\d)-.*?v(\d+)', os.path.basename(pdf))
+    if not m: return t, 'pdf-text'
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in (os.path.dirname(os.path.abspath(pdf)), os.path.join(here, f'unit-{m.group(1)}')):
+        f = os.path.join(d, f'VISUAL_NARRATION_v{m.group(2)}.md')
+        if os.path.exists(f): return open(f, encoding='utf-8').read(), f
+    return t, 'none'
+def narration_capped(score, pdf):
+    t, src = narration_source(pdf); ok, r = narration_gate(t); r['source'] = src
+    return (score if ok or score < 80 else 79.0), ok, r
+
+if __name__ == '__main__' and '--narration-test' in sys.argv:
+    bad = 'P1 On screen: tray. Moving: tag slides.\n' * 40
+    good = 'VISUAL STORY\n' + ('The camera pushes in toward the tray while the yacht tag slides left. ' * 40) + '\nWHY IT WORKS\n' + ('The picture carries the order the words only name. ' * 20)
+    short = 'VISUAL STORY\ncamera moves.\nWHY IT WORKS\nit helps.'
+    res = dict(bad_fails=not narration_gate(bad)[0], short_fails=not narration_gate(short)[0], good_passes=narration_gate(good)[0])
+    print(res); sys.exit(0 if all(res.values()) else 1)
+
+# ---- PER-PANEL VISUAL DESCRIPTION (Hadi 2026-12-13 21:48 reinforcement) ----
+# Every panel gets its written visual description BESIDE it: in VISUAL_NARRATION_v<N>.md a block headed
+# '## P<n>' (one per panel of the unit's desc json) with >= PANEL_MIN_WORDS words naming what moves, how, the camera
+# move and the timing within the beat; plus the unit 'VISUAL STORY'/'WHY IT WORKS' (Visual Storytelling) sections.
+PANEL_MIN_WORDS = 25
+def panel_blocks(text):
+    import re as _re
+    out = {}; parts = _re.split(r'(?m)^#{2,4}\s*P(\d+)\b[^\n]*\n', text)
+    for k in range(1, len(parts) - 1, 2):
+        body = _re.split(r'(?m)^#{1,4}\s', parts[k + 1])[0]
+        out[int(parts[k])] = len(body.split())
+    return out
+def panel_gate(text, panel_ids):
+    pb = panel_blocks(text); miss = [n for n in panel_ids if pb.get(n, 0) < PANEL_MIN_WORDS]
+    return (not miss), {'panels_described': sum(1 for n in panel_ids if pb.get(n, 0) >= PANEL_MIN_WORDS), 'panels': len(panel_ids), 'missing_or_short': miss}
+def unit_panel_ids(pdf):
+    import re as _re, glob as _g, json as _j
+    m = _re.search(r'unit-(\d\d)-.*?v(\d+)', os.path.basename(pdf))
+    if not m: return None
+    here = os.path.dirname(os.path.abspath(__file__)); u = os.path.join(here, f'unit-{m.group(1)}')
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(pdf)), f'desc_v{m.group(2)}.json')): u = os.path.dirname(os.path.abspath(pdf))
+    for f in [os.path.join(u, f'desc_v{m.group(2)}.json')] + sorted(_g.glob(os.path.join(u, 'desc_v*.json')), key=lambda x: int(_re.search(r'v(\d+)', os.path.basename(x)).group(1)), reverse=True):
+        if os.path.exists(f):
+            d = _j.load(open(f)); P = d.get('panels', d) if isinstance(d, dict) else d
+            return [int(p['panel']) for p in P if str(p.get('panel', '')).isdigit()]
+    return None
+_old_narration_capped = narration_capped
+def narration_capped(score, pdf, panel_ids=None):
+    t, src = narration_source(pdf); ok, r = narration_gate(t); r['source'] = src
+    ids = panel_ids if panel_ids is not None else unit_panel_ids(pdf)
+    if ids:
+        ok2, r2 = panel_gate(t, ids); r.update(r2)
+        if not ok2: r['fails'].append(f"per-panel visual description missing/short (<{PANEL_MIN_WORDS} words) for P{r2['missing_or_short']}"); ok = False
+    else:
+        r['fails'].append('panel list not found (desc_v<N>.json) — per-panel check impossible'); ok = False
+    return (score if ok or score < 80 else 79.0), ok, r
+
+if __name__ == '__main__' and '--panel-test' in sys.argv:
+    vs = '# VISUAL STORY\n' + ('The camera pushes in toward the tray while the yacht tag slides left. ' * 45) + '\n# WHY IT WORKS\n' + ('The picture carries the order the words only name. ' * 25) + '\n'
+    blk = lambda n: f'## P{n} — B013 0.0–2.1 s\n' + ('The brass rule folds out from 4 to 8 while the camera holds still and the token pulses once. ' * 2) + '\n'
+    good = vs + ''.join(blk(n) for n in (1, 2, 3)); one_missing = vs + blk(1) + blk(3); section_only = vs
+    res = dict(good_passes=panel_gate(good, [1, 2, 3])[0], missing_panel_fails=not panel_gate(one_missing, [1, 2, 3])[0],
+               section_only_fails=not panel_gate(section_only, [1, 2, 3])[0], blocks_parse=panel_blocks(good) .keys() == {1, 2, 3})
+    print(res); sys.exit(0 if all(res.values()) else 1)
+
+if __name__ == '__main__' and '--narration' in sys.argv:
+    i = sys.argv.index('--narration'); pdf = sys.argv[i + 1]
+    sc = float(sys.argv[i + 2]) if len(sys.argv) > i + 2 else 80.0
+    s, ok, r = narration_capped(sc, pdf); print({'pdf': os.path.basename(pdf), 'pass': ok, 'score_in': sc, 'score_out': s, **r})
+    sys.exit(0 if ok else 1)

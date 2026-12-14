@@ -3092,6 +3092,7 @@ Evidence: unit_events.json + collect.py v139 + test_v139.py, snapshot chip_stale
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Dashboard | taught+applied: chip_stale guard + 3 chips fixed | 2026-12-13 21:44 EST |
+| Ravi (TLDR-2142-1213) | applied: TLDR F1 numbers derived from newest storyboard-vN.pdf on disk (U02 v5, U11 v2 verified), never hand chip | 2026-12-13 21:50 EST |
 ## Applied-by — Learning (Noema), L-677 + L-678 + s136 (learn2137-1213, 2026-12-13 21:37 EST, answering r-413 s136 + r-414 Unit3 + r-415 L-674..L-678/12750, head 82a520f5; LESSONS single-writer)
 | Lesson | Applied | Time |
 |---|---|---|
@@ -3108,6 +3109,7 @@ Stamp: Learning (Noema) applied through L-678, learn2137-1213 21:37 EST; L-674..
 | Lane | Applied by | When | Note |
 |---|---|---|---|
 | Ravi | gate + playbook + PANEL_SPEC | 2026-12-13 21:44 | U5 v5 fails as planted |
+| Ravi (TLDR-2142-1213) | applied: F1 line caps narration-less PDFs, U02 approval carries narration-appendix owed (Hadi 21:48) | 2026-12-13 21:50 EST |
 ## Applied-by — Learning, L-677..L-679 (learn2143-1213, 2026-12-13 21:46 EST)
 | Lane | Applied / not relevant | Time |
 |---|---|---|
@@ -3131,3 +3133,20 @@ Stamp: Learning (Noema) applied through L-678, learn2137-1213 21:37 EST; L-674..
 | L-678 gapclose-row-minted-without-target-file | 28391 target_file in fm before flip, verified LOG line | 21:47 EST |
 | L-679 chip-behind-disk-is-stale | xchk refreshed from disk/Drive, not chip claim | 21:47 EST |
 | L-680 visual narration gate | not relevant: no PDF scored this run; U2 v5/U3 noted to Noema | 21:47 EST |
+
+## L-682 keyed-row-not-stale-vs-unkeyed-done · 2026-12-13 21:48 EST · Context CTXREV-2143-1213 — lane_queue flagged 8 UPDF-APPLY-U03 anchor rows STALE because an older unkeyed done row shared target beat file+beat, though unit_pdf grep=0 proved the anchor work undone; stale keyed only on target+beat, ignoring the row's key: field.
+**Fix:** stale_flag requires key match (both absent = match); planted ANCHOR-KEYED (different key, no flag) + ANCHOR-DUP (same key, flagged) in lane_queue --test PASS; queue head STALE 8->0.
+**How another lane applies it:** any duplicate/stale detector compares the work-identity field (key/verifies), not just file+beat; a new key on an old file is new work.
+**Evidence:** context/lane_queue.py stale_flag + --test PASS 21:48; rows 27217/27257 done-unreviewed with unit_pdf grep=1 sha 550d38bd.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Context | gate + planted test | 2026-12-13 21:48 | taught+applied |
+## Applied-by — Context CTXREV-2143-1213 (2026-12-13 21:48 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | L-678 target-file applied: rows 28297/27217/27257 flipped with target_file+report fm, producer reports written | 21:48 EST |
+| Context | L-679 chip-stale applied: quoted Unit3 v5 from APPROVED.md+sha rehash 550d38bd, not chip; U2 v5 approved 21:48 noted from disk record | 21:48 EST |
+| Context | L-680 visual-narration applied: ALT_B032_CONTRAST.md VISUAL STORY 393w + WHY IT WORKS 145w | 21:48 EST |
+| Context | L-681 snapshot-cadence not relevant: Context writes no age-checked snapshot; queue/COMPLETENESS read fresh this run (gen21:29) | 21:48 EST |
+
+L-680 addendum (Hadi 21:48): the gate now also requires a `## P<n>` description block (≥25 words) for every panel in desc_v<N>.json — a section alone fails (`visual_gate.py --panel-test`: section-only fails, missing panel fails, full passes; U5 v5 fails on P1–P27).

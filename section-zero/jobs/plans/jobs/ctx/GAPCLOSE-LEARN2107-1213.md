@@ -10,7 +10,7 @@ status: done-unreviewed
 updated: "2026-12-13 21:07 EST"
 target_file: plans/hq/LESSONS.md
 report: plans/manifesto/20261213-22.md learn2107-1213
-waiting_for: "row GAPCLOSE-LEARN2107-1213 owner reviews dl 21:35 EST: different-worker review L-670 stamp + L-671/L-672 unanswered naming"
+waiting_for: "row GAPCLOSE-LEARN2107-1213 owner reviews dl 2026-12-13 22:10 EST: different-worker review L-670 stamp + L-671/L-672 unanswered naming"
 ---
 # GAPCLOSE-LEARN2107-1213 — L-660..L-672 Applied-by audit + s132/s133 bound (r-406/r-407)
 Audit at head 2d803277: L-660..L-664 Learning stamps learn2027 stand, L-665..L-669 learn2057 stand (L-665 bound only), L-670 body present no Learning stamp, L-671/L-672 grep=0 absent. Fix: L-670 stamped bound (claimed=lease, >90m requeue/finish, stale named with age), 671/672 named UNANSWERED pusher-lag, no duplicates, nothing invented.

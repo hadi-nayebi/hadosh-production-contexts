@@ -1,0 +1,170 @@
+[
+ {
+  "job_id": "TLDR-2112-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2112-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/TLDR-2112-1213.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "TLDR-2112-1213.md": [
+    0,
+    254
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "expired 7 re-owned, 15 bare waiting_for owner+dl, target fm x3, L-673",
+  "enqueued_at": 1797214676.999677
+ },
+ {
+  "job_id": "VISUAL-NARR-GATE-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/VISUAL-NARR-GATE-1213.md",
+   "context/units/VISUAL_NARRATION_STANDARD.md",
+   "context/units/unit-01/PANEL_SPEC.md",
+   "context/units/unit-05/HADI_FEEDBACK_20261213-2141.md",
+   "context/units/visual_gate.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/28605.md",
+   "jobs/ctx/28645.md",
+   "jobs/ctx/28685.md",
+   "jobs/ctx/28725.md",
+   "jobs/ctx/28765.md",
+   "jobs/ctx/28805.md",
+   "jobs/ctx/28845.md",
+   "jobs/ctx/28885.md",
+   "jobs/ctx/28965.md",
+   "playbooks/UNIT.md"
+  ],
+  "lines_added": 315,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VISUAL-NARR-GATE-1213.md": [
+    0,
+    1020
+   ],
+   "VISUAL_NARRATION_STANDARD.md": [
+    0,
+    1621
+   ],
+   "PANEL_SPEC.md": [
+    8552,
+    8923
+   ],
+   "HADI_FEEDBACK_20261213-2141.md": [
+    0,
+    2204
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Hadi 21:41 visual narration standard: visual_gate --narration (planted U5 v5 fails, sample passes), UNIT.md, PANEL_SPEC, L-680, rows 28605-28885",
+  "enqueued_at": 1797216411.3506925
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-1",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "context/reports/UPDF-APPLY-U03-1.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B021.md": [
+    31366,
+    34472
+   ],
+   "UPDF-APPLY-U03-1.md": [
+    0,
+    1334
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 27217 anchor B021 to approved Unit 3 v5 (unit_pdf grep=1 sha 550d38bdc501, P1-P3 4/4 verbatim desc_v5, citegate 0) done-unreviewed",
+  "enqueued_at": 1797216475.5245264
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-2",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/reports/UPDF-APPLY-U03-2.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B022.md": [
+    30083,
+    31726
+   ],
+   "UPDF-APPLY-U03-2.md": [
+    0,
+    1320
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B022 to approved Unit3 v5 P4-P5 verbatim",
+  "enqueued_at": 1797216489.5151966
+ },
+ {
+  "job_id": "SYNC-MERGE-2150",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19600.md",
+   "jobs/ctx/24682.md",
+   "jobs/ctx/27177.md",
+   "jobs/ctx/28391.md",
+   "jobs/ctx/9005.md",
+   "jobs/ctx/9039.md",
+   "jobs/ctx/GAPCLOSE-EXEC2131-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2141-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2123-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2107-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2117-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2135-1213.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 85,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2150",
+  "author": "ravi",
+  "files": [
+   "context/units/narr_pages.py",
+   "context/units/unit-03/ALT_B032_CONTRAST.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 240,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ALT_B032_CONTRAST.md": [
+    0,
+    7630
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

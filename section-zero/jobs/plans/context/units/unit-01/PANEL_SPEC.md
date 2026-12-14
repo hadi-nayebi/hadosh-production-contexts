@@ -70,3 +70,6 @@ Totals: 128 words, 14 panels, 1 balloon per panel, max 15 words per panel. Every
 - **OPEN-B009-BOUNDARY:** the unit ends on the first sentence of B009 (starts 38.578 s). The B009 beat itself belongs to Unit 2.
 - **OPEN-VISUAL-DRAFT:** most B006–B009 layer notes are tagged "draft: needs Hadi". The visual moments come from JSON notes and must be confirmed against our rendered frames before any image is made.
 - **Source staleness:** the narration was read from the local checkout `push/section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json`, file date 2026-12-11 03:05. The live head cc698c6 is from 2026-12-11 11:02. Re-verify the wording against the live head before lettering.
+
+## Written sections (Hadi 2026-12-13 21:41)
+After the panel pages: VISUAL STORY narration pages and WHY IT WORKS pages from `VISUAL_NARRATION_v<N>.md` (see playbooks/UNIT.md § VISUAL NARRATION). Readable type ≥11 pt, dyslexia-friendly lettering standard for headings, one beat block per paragraph with its time. visual_gate --narration must pass for any score ≥80.

@@ -857,3 +857,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 44880B unchanged (no new prose rule; L-674 escalation instead). L-674 taught, applied L-669..673, stamp L-674.
 - Fix check audit89: 12314 claimed/flipped by21:15 NOT EFFECTIVE (pending, dispatcher stalled); dispatcher ack by21:20 NOT EFFECTIVE; comm oldest fell EFFECTIVE (231->115 trajectory, faults2 both dispatcher orders).
 - Check: main acks audit86/87/89 + dispatcher LOG fresh + 12314 claimed/re-laned by 21:45 EST; comm faults0 by 21:50; 27017 verdict.
+
+## Audit 91 — 2026-12-13 21:47 EST
+🔨 output: row28391 claimed+finished (fresh Noema xchk agree4/6 in dispatcher LOG, age 435m->0); 27017 verdict eff-yes ok3 wrong1; liaison-2100/2110 acked citing ids · queue: claimed 1 / finished 1 / left 0.
+- Lane table 21:43: context claimable59 done1h28, learning2/15, reviews5/0 claimed1, noema264/44, teamwork1/3, dispatcher82/2, main8/11 — reviews claimable5 <3x lease3, dispatcher82 done1h2 but cycle fresh 21:26 (watchdog 21:26), no re-lane fault; dispatcher overflow is build rows.
+- 💬 comm_audit 21:45 open6 faults2 oldest41m liaison-2100; one-way dashboard->dispatcher liaison->main teamwork->dispatcher/noema. Cause: liaison escalations to main unacked citing id (repeat); fix ack both citing ids with evidence + pusher-cap ask routed main dl22:15.
+- Noema: Drive HQ1588 n-1090 fresh; done1h44 lane_queue, json_writes0 shared, takeover on. GH 3-5/5 reserve spent on STALE 3 cycles (n-1084..1087) named to her.
+- BRIEF 45557B (other lanes). L-681 taught, applied L-675..680, stamp L-681.
+- Fix check audit90: dispatcher LOG fresh EFFECTIVE (21:26), 12314 re-owned dl21:50 EFFECTIVE, main ack audit86/87/89 NOT seen, comm faults0 NOT (2 liaison).
+- Check: comm faults0 + 19600 local flip + pusher-cap answer by 22:15 EST; 28391 verdict.

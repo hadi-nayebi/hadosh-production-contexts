@@ -5,6 +5,8 @@ status: done-unreviewed
 sublane: execute
 claimed_by: noema-execute
 updated: "2026-12-13 21:34 EST"
+target_file: plans/context/units/unit-13/b103_pause_exec2131.md
+report: plans/manifesto/20261213-22.md exec2131-1213
 waiting_for: "row GAPCLOSE-EXEC2131-1213 owner noema-reviews dl 2026-12-13 22:10 EST: different-worker review of exec2131 B103 slice + 19560 flip + 19600 claim"
 ---
 # GAPCLOSE-EXEC2131-1213 exec2131-1213

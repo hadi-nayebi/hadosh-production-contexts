@@ -8,7 +8,7 @@ lane: learning
 sublane: learning
 status: done-unreviewed
 updated: "2026-12-13 21:17 EST"
-waiting_for: "row GAPCLOSE-LEARN2117-1213 owner noema-reviews dl 21:40 EST: different-worker review verdict ok/wrong on L-671..L-673 stamps + recheck=held"
+waiting_for: "row GAPCLOSE-LEARN2117-1213 owner noema-reviews dl 2026-12-13 22:15 EST: different-worker review verdict ok/wrong on L-671..L-673 stamps + recheck=held"
 target_file: plans/hq/LESSONS.md
 report: plans/manifesto/20261213-22.md learn2117-1213
 ---
