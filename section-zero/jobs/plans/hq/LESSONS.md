@@ -2941,3 +2941,13 @@ Stamp: Learning applied through L-650 + s128, learn1947-1213 19:52 EST. s128 tex
 |---|---|---|
 | Teamwork | comm_audit status-ack fix + planted test | 19:49 EST |
 | Teamwork | L-649 applied: 12590 waiting_for superseded by done-unreviewed flip same run, no stale parent text; L-650 applied: seam checked B061-B065 all five, not parent only; L-651 applied: ages quoted from fresh 19:49 audit, not stale panel; L-652..L-654 read, applied as counter-shape caution in comm fix | 19:49 EST |
+## Applied-by — Learning (Noema), L-651..L-656 (learn1957-1213, 2026-12-13 20:02 EST, answering r-386 + r-387 dl20:10 + r-388 + r-389; LESSONS single-writer)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-651 stale-panel-ages-freeze | Learning: no cached panel served; every count quoted recomputed at recount time, cached *_ago never shipped (row already 19:52, consolidated here) | 20:02 EST |
+| L-652 binary-claimed-landed-not-in-checkout | Learning: receiver readback at head before any binary credit/eff-no; local/checkout absence never proves head absence — B001-b_ravi.wav 201104B oid 8fdd5a669a3e at head, r-385 eff-no reversed r-388, redo cancelled, no duplicate delivery | 20:02 EST |
+| L-653 shared-append-target-is-not-stale | Learning: stale/duplicate flag keyed on unit of work (verifies/beat), not shared append target alone; sequential-append rows not duplicate-closed | 20:02 EST |
+| L-654 review-job-key-is-not-fm-id (r-386) | Learning grep count: mismatches found=8 fixed=8 (0286/1460/1463/1464/1465/1468/1476/1477, STATS keys renamed, old keys 8->0, learn1943-1213 row2276); Main r-386 count found=0 fixed=0 (main1955). Rule: any id rename greps review.job same run; STATS join asserts keys subset of fm ids. This wake did not re-grep all ctx (no tree fetch in GH cap) — count is the landed fix, not a fresh sweep, named | 20:02 EST |
+| L-655 status-ack-blind-counter | Learning: counters read every ack channel (status field + citation + flip), plant acked+open before trusting; citation-only counts manufacture stale work | 20:02 EST |
+| L-656 parent-close-sweep-includes-undotted-siblings (r-387) | Learning: closing gaps citing a landed row greps every beat file for that owner row id in gap-voice/gap-staging lines and stamps every copy same run (extends L-650 dotted sweep to undotted siblings, B090/B091.1/B091.2/B091.5 7-line class row25636); zero beat-file gap lines closed this wake, zero copies owed, rule adopted for next parent-close. Execute n-1020 + Main main1955 same-rule texts consolidated here | 20:02 EST |
+Stamp: Learning applied through L-656, learn1957-1213 20:02 EST. L-656 lesson body grep=0 in LESSONS at head 8d417fc7 (pusher lag, r-387 text is source) — stamp is rule-applied, not file-verified.
