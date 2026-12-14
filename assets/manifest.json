@@ -249,15 +249,21 @@
   },
   "assets/u3/win_facade.webp": {
    "id": "win_facade",
-   "why": "the 2017 office front with the glass cut out (tools/assets/window_layers.py from the Blender plate win.webp); the camera passes through it at 96.9 s and back out of it at 152.4 s",
-   "sha256": "9c7cbb0173eb83b99f707ffac3dedf651b3f22bd41d4e0397b82aa00535cc109",
-   "bytes": 26172
+   "why": "the 2017 office block at night with the hero window's glass cut out (tools/blender/u3_facade.py -> tools/assets/window_layers.py); the camera passes through it at 96.7 s and is seen outside it again from 152.15 s",
+   "sha256": "8b190fa0c3891d945aedd005940d76657da3cbdf70b5f1cb5a028f370d7531c1",
+   "bytes": 59794
+  },
+  "assets/u3/win_facade_close.webp": {
+   "id": "win_facade_close",
+   "why": "the facade's centre at 200 px per unit, feathered, laid over the wide plate so the window's reveals stay sharp at the end of the push (tools/assets/window_layers.py)",
+   "sha256": "6a909c19a6aff01096c01efc5e17f8db5fb066b58717bc63346b65d0becc52c6",
+   "bytes": 51188
   },
   "assets/u3/win_room.webp": {
    "id": "win_room",
-   "why": "the lit room behind that glass (same source), placed behind the facade for parallax",
-   "sha256": "f2a40c0cd19c13cdd58f7081df9e903bb77df3e7067db965d642225024bd1437",
-   "bytes": 6756
+   "why": "the desk plate with the paper's title as the u3-paper shot leaves it, seen through the glass on the way out (tools/assets/window_layers.py)",
+   "sha256": "cecfe368b4cc645a0ffbf86d839b878255b3b45536fec96437aa66e4fc8a0483",
+   "bytes": 53732
   },
   "assets/voice/L01.wav": {
    "id": "L01",

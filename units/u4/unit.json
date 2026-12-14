@@ -8,7 +8,7 @@
  ],
  "in": {
   "at": 152.15,
-  "dur": 0.6,
+  "dur": 0.06,
   "preset": "fade"
  },
  "out": {
@@ -16,7 +16,7 @@
   "dur": 0.77
  },
  "place": "today's night sky over the city, the same sky as chapter one",
- "why": "the promise of the series as a path through the sky, left to right, 2017 to today; then the film closes on the single token it opened on",
+ "why": "the promise of the series as a path through the sky, left to right, 2017 to today; then the film closes on the single token it opened on; it arrives on the desk shots' whip pan (in from the right as the desk leaves to the left), landing outside the lit window the film entered at 96.7 s",
  "children": [
   {
    "type": "gradient",
@@ -1351,21 +1351,21 @@
      "id": "win-room4",
      "asset": "win_room",
      "size": [
-      840,
-      702
+      2304,
+      1188
      ],
      "at": [
       -100,
-      17.82,
+      18,
       -13
      ],
-     "width": 11.4,
+     "width": 13.976,
      "noFog": true,
      "out": {
       "at": 155.6,
       "dur": "std"
      },
-     "why": "the same lit room the camera entered at 96.9 s; the film leaves it the way it came in"
+     "why": "the same desk the camera entered at 96.7 s, now with the paper's title, authors and print on it as the chapter left it (tools/assets/window_layers.py draws the u3-paper shot's own text onto the plate); same size and depth behind the glass as on the way in"
     },
     {
      "type": "panel",
@@ -1387,6 +1387,27 @@
       "dur": "std"
      },
      "why": "the 2017 office front at the left end of the path, where the series starts; it slides out of frame as the camera swings into today's sky"
+    },
+    {
+     "type": "panel",
+     "id": "win-facade-close4",
+     "asset": "win_facade_close",
+     "size": [
+      3200,
+      1800
+     ],
+     "at": [
+      -100,
+      18,
+      -9.99
+     ],
+     "width": 16,
+     "noFog": true,
+     "out": {
+      "at": 155.6,
+      "dur": "std"
+     },
+     "why": "the sharp centre of the same facade, as on the way in"
     }
    ],
    "why": "the same sky again, the path of the series drawn through it; the camera visits the first and newest ability and returns to the single token"
@@ -1518,5 +1539,33 @@
     ]
    ]
   }
- ]
+ ],
+ "tracks": {
+  "x": [
+   [
+    152.15,
+    1400
+   ],
+   [
+    152.53,
+    0,
+    "outquint"
+   ]
+  ],
+  "mblur": [
+   [
+    152.15,
+    420
+   ],
+   [
+    152.33,
+    200
+   ],
+   [
+    152.53,
+    0,
+    "outquint"
+   ]
+  ]
+ }
 }

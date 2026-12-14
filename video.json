@@ -398,11 +398,11 @@
   },
   "win_facade": {
    "src": "assets/u3/win_facade.webp",
-   "why": "the 2017 office front with the glass cut out (tools/assets/window_layers.py from the Blender plate win.webp); the camera passes through it at 96.9 s and back out of it at 152.4 s"
+   "why": "the 2017 office block at night with the hero window's glass cut out (tools/blender/u3_facade.py -> tools/assets/window_layers.py); the camera passes through it at 96.7 s and is seen outside it again from 152.15 s"
   },
   "win_room": {
    "src": "assets/u3/win_room.webp",
-   "why": "the lit room behind that glass (same source), placed behind the facade for parallax"
+   "why": "the desk plate with the paper's title as the u3-paper shot leaves it, seen through the glass on the way out (tools/assets/window_layers.py)"
   },
   "block_tw": {
    "kind": "audio",
@@ -478,6 +478,10 @@
    "kind": "audio",
    "src": "assets/audio/sfx/whoosh_whip_b.wav",
    "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "win_facade_close": {
+   "src": "assets/u3/win_facade_close.webp",
+   "why": "the facade's centre at 200 px per unit, feathered, laid over the wide plate so the window's reveals stay sharp at the end of the push (tools/assets/window_layers.py)"
   }
  },
  "beats": [

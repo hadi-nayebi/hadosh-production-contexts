@@ -47,8 +47,8 @@
     "preset": "rise"
    },
    "out": {
-    "at": 96.45,
-    "dur": "quick"
+    "at": 95.95,
+    "dur": 0.4
    },
    "why": "'the trail leads back': the year rolls back from 2026 to 2017 while the camera follows the amber thread down into the city; 2017 holds for 1.1 s before the camera passes through the window; it sits top left, clear of the cube and of the thread, which runs top right"
   },
@@ -61,7 +61,7 @@
    ],
    "in": {
     "at": 96.7,
-    "dur": "std",
+    "dur": 0.04,
     "preset": "fade"
    },
    "out": {
@@ -75,29 +75,13 @@
    "tracks": {
     "scale": [
      [
-      96.6,
-      1.14
-     ],
-     [
-      97.6,
-      1.02,
-      "outquint"
+      96.7,
+      1.0
      ],
      [
       101.9,
-      1.0,
+      1.05,
       "sine"
-     ]
-    ],
-    "blur": [
-     [
-      96.6,
-      12
-     ],
-     [
-      97.3,
-      0,
-      "quint"
      ]
     ],
     "x": [
@@ -283,7 +267,7 @@
      ]
     }
    ],
-   "why": "the desk by the window in 2017: the paper is the first thing seen inside, its title set as it is spoken; leaves on a whip pan at 101.15 s"
+   "why": "the desk by the window in 2017: the camera has come through the glass, so the shot opens on a cut from the identical frame (scale 1.0, no blur) and keeps the same slow push; the paper's title is set as it is spoken; leaves on a whip pan at 101.15 s"
   },
   {
    "type": "group",
@@ -1782,8 +1766,8 @@
     "preset": "fade"
    },
    "out": {
-    "at": 152.4,
-    "dur": "slow"
+    "at": 152.25,
+    "dur": 0.06
    },
    "children": [
     {
@@ -2123,7 +2107,7 @@
      }
     }
    ],
-   "why": "the finished layer stack on the desk: the Transformer is named, text pours in, and the T of ChatGPT is traced back to it; arrives on a whip pan along the same desk at 138.90 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5)",
+   "why": "the finished layer stack on the desk: the Transformer is named, text pours in, and the T of ChatGPT is traced back to it; arrives on a whip pan along the same desk at 138.90 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5); leaves on the same whip pan as every desk shot (151.95 s), into the window seen from outside",
    "tracks": {
     "x": [
      [
@@ -2134,6 +2118,15 @@
       139.4,
       0,
       "outquint"
+     ],
+     [
+      151.95,
+      0
+     ],
+     [
+      152.29,
+      -1400,
+      "in"
      ]
     ],
     "mblur": [
@@ -2149,6 +2142,19 @@
       139.4,
       0,
       "outquint"
+     ],
+     [
+      151.95,
+      0
+     ],
+     [
+      152.12,
+      260,
+      "in"
+     ],
+     [
+      152.29,
+      420
      ]
     ]
    }

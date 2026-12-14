@@ -240,11 +240,11 @@
         "inoutquint"
        ],
        [
-        96.85,
+        96.7,
         [
-         380.2,
-         4.2,
-         -181.5
+         380,
+         4,
+         -184.0
         ],
         "inoutquint"
        ]
@@ -424,16 +424,16 @@
         "inoutquint"
        ],
        [
-        96.85,
+        96.7,
         [
          380,
-         3.9,
+         4,
          -200
         ],
         "inoutquint"
        ]
       ],
-      "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away. From 73 s it follows the token stream into the month cube that forms over the city (L15), circles it slowly through \"think about it\", cranes up and back on \"industrialization\" to see the city under the two fans of power (L17), turns back to the cube on \"what set this in motion\", then follows the amber thread past the cube and down into the dark city beyond it and through one lit window (L18): a true push-through, the facade passing the lens while the room behind it holds."
+      "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away. From 73 s it follows the token stream into the month cube that forms over the city (L15), circles it slowly through \"think about it\", cranes up and back on \"industrialization\" to see the city under the two fans of power (L17), turns back to the cube on \"what set this in motion\", then follows the amber thread past the cube and down into the dark city beyond it and through one lit window (L18): a true push-through, the facade passing the lens while the room behind it holds. It ends centred on the lit window 6 units off the facade at 96.7 s, as 'attention' is spoken: the opening (7.92 units) just overfills the frame (7.77 at that distance), so the frame is all room, and the room plate there is drawn at exactly the size the desk chapter opens on; the cut is invisible."
      },
      "fog": {
       "near": 90,
@@ -499,8 +499,8 @@
         50
        ],
        [
-        96.95,
-        10
+        96.7,
+        9
        ]
       ],
       "aperture": [
@@ -553,7 +553,7 @@
         2.5
        ],
        [
-        96.95,
+        96.7,
         3
        ]
       ]
@@ -2811,16 +2811,17 @@
         ],
         "opacity": [
          [
-          96.5,
+          95.9,
           1
          ],
          [
-          96.9,
-          0
+          96.45,
+          0,
+          "in"
          ]
         ]
        },
-       "why": "'the trail leads back': an amber thread runs from the month cube down into the dark city and in through one lit window (review r4, blocker 7)"
+       "why": "'the trail leads back': an amber thread runs from the month cube down into the dark city and in through one lit window (review r4, blocker 7); it fades as it enters the glass, so nothing of it is left when the shot cuts into the room at 96.7 s"
       },
       {
        "type": "swarm",
@@ -2837,8 +2838,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 96.7,
-        "dur": "quick"
+        "at": 95.95,
+        "dur": 0.5
        },
        "formations": [
         {
@@ -2877,22 +2878,22 @@
          }
         }
        ],
-       "why": "secondary layer: tokens run back along the thread toward where they began"
+       "why": "secondary layer: tokens run back along the thread toward where they began; the tokens fade as they reach the glass, gone before the cut into the room at 96.7 s"
       },
       {
        "type": "panel",
        "id": "win-room",
-       "asset": "win_room",
+       "asset": "desk_paper",
        "size": [
-        840,
-        702
+        2304,
+        1188
        ],
        "at": [
         380,
-        3.82,
+        4,
         -193
        ],
-       "width": 11.4,
+       "width": 13.976,
        "noFog": true,
        "zBias": 0,
        "in": {
@@ -2900,7 +2901,7 @@
         "dur": "std",
         "preset": "fade"
        },
-       "why": "the lit room behind the glass, 3 units behind the facade: as the camera pushes in, the frame and mullions slide past faster than the room (real parallax)"
+       "why": "the desk room behind the glass, 3 units behind the facade: as the camera pushes in, the frame slides past faster than the room (real parallax). It is the desk chapter's own plate (desk_paper, with its overscan) at width 13.976, so from the push's end point (9 units away, fov 40) its central 1920 px fill the frame exactly as the u3-paper shot opens at scale 1.0: the hand-over at 96.7 s is a cut between identical frames"
       },
       {
        "type": "panel",
@@ -2922,7 +2923,29 @@
         "dur": "std",
         "preset": "fade"
        },
-       "why": "one office front in the dark city, 2017: its edges melt into the night so it reads as a building, not a card; the glass is cut out so the camera can pass through it"
+       "why": "the 2017 office block at night (tools/blender/u3_facade.py): concrete panels, sills, a few lit rooms; the hero window's glass is a holdout so the camera passes through it. It stands against the city with its own silhouette instead of a feathered card"
+      },
+      {
+       "type": "panel",
+       "id": "win-facade-close",
+       "asset": "win_facade_close",
+       "size": [
+        3200,
+        1800
+       ],
+       "at": [
+        380,
+        4,
+        -189.99
+       ],
+       "width": 16,
+       "noFog": true,
+       "in": {
+        "at": 94.4,
+        "dur": "std",
+        "preset": "fade"
+       },
+       "why": "the centre of the same facade rendered at 200 px per unit (same camera position, so it matches the wide plate pixel for pixel, its edges feathered): the reveals stay sharp when the window fills the frame instead of being the wide plate enlarged five times"
       }
      ],
      "why": "the same 3D space and city as chapter one; the river path runs left to right past each job panel"
@@ -3000,7 +3023,21 @@
        1,
        "rgba(0,0,0,0.5)"
       ]
-     ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        95.7,
+        1
+       ],
+       [
+        96.6,
+        0,
+        "inoutquint"
+       ]
+      ]
+     },
+     "why": "lifts as the camera passes through the glass into the lamp-lit room (the desk shots carry no vignette), so the frames either side of the cut at 96.7 s match"
     }
    ],
    "why": "the river journey in the same sky as chapter one: the month cube opens into the river and the camera follows it downstream It now runs on to the window at 96.9 s: the river, the month cube over the city, the two fans of power and the thread back to 2017 are one continuous camera in one place (review r4, blockers 4, 5 and 7)."
@@ -3029,7 +3066,21 @@
      1,
      "rgba(0,0,0,0.55)"
     ]
-   ]
+   ],
+   "tracks": {
+    "opacity": [
+     [
+      95.7,
+      1
+     ],
+     [
+      96.6,
+      0,
+      "inoutquint"
+     ]
+    ]
+   },
+   "why": "lifts as the camera passes through the glass into the lamp-lit room (the desk shots carry no vignette), so the frames either side of the cut at 96.7 s match"
   }
  ]
 }
