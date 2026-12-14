@@ -1,0 +1,1418 @@
+{
+ "schema": "visual-compartments/1",
+ "units": [
+  {
+   "id": "unit-03",
+   "visual": {
+    "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md",
+    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+    "material": "sticker",
+    "legacy_picture": true,
+    "palette": {
+     "tray": "pale-green felt",
+     "size-axis": "teal",
+     "history-labels": "handwritten brown",
+     "arrows": "brown",
+     "pair-glow": "green",
+     "speedboat": "orange",
+     "houseboat": "mint",
+     "book": "red-brown"
+    },
+    "camera_rig": {
+     "default_move": "hold",
+     "ease": "smooth"
+    },
+    "assets": {
+     "workshop-table": {
+      "path": "plans/context/units/unit-03/unit-03-storyboard-v5.pdf",
+      "sha256": "unmeasured-legacy-picture"
+     }
+    },
+    "carry_in": [
+     {
+      "node": "tray",
+      "state": {
+       "visible": true,
+       "pose": "overhead, camera lift Unit 3 excluded"
+      }
+     },
+     {
+      "node": "size-guide",
+      "state": {
+       "visible": true,
+       "pose": "lower tray, register set in"
+      }
+     },
+     {
+      "node": "era-tag",
+      "state": {
+       "visible": true,
+       "pose": "top centre with red ribbon"
+      }
+     },
+     {
+      "node": "order-register",
+      "state": {
+       "visible": true,
+       "pose": "three teal keys, keeper on galleon key"
+      }
+     },
+     {
+      "node": "readout-chip-8",
+      "state": {
+       "visible": true,
+       "pose": "lower right under register"
+      }
+     }
+    ],
+    "carry": [
+     {
+      "node": "tray-plane",
+      "from": "B022",
+      "until": "B036",
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4-P31"
+     }
+    ],
+    "carry_out": [
+     {
+      "node": "tray-plane",
+      "state": {
+       "visible": true,
+       "pose": "low tray Size/History axes TARGET P31"
+      }
+     },
+     {
+      "node": "houseboat-3d",
+      "state": {
+       "visible": true,
+       "pose": "lower-left TARGET"
+      }
+     },
+     {
+      "node": "speedboat-3d",
+      "state": {
+       "visible": true,
+       "pose": "lower-right teal TARGET"
+      }
+     },
+     {
+      "node": "readout-chip-62",
+      "state": {
+       "visible": true,
+       "pose": "under houseboat [6, 2] TARGET"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "B022",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4-P5 #B022",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4-P5"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4-P5",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique across tray"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the galleon alone",
+       "move": "hold",
+       "why": "one place on the line, freedom across it",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green tray in perspective, faint grid, teal size line",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "book-cards",
+        "role": "environment",
+        "time": [
+         0.0,
+         7.72
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed book and leaf/key cards at left edge",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "galleon",
+        "role": "element",
+        "time": [
+         0.0,
+         7.72
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "galleon alone at right end of teal line beside handwritten Size",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "history-guide",
+        "role": "element",
+        "time": [
+         4.76,
+         7.72
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "dashed teal vertical guide through galleon on Where could we move it",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P5",
+        "pulse": {
+         "at": 4.76,
+         "word": "B022.w18",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "canoe-yacht-readout-fade",
+        "role": "motion",
+        "time": [
+         0.02,
+         1.7
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "canoe, yacht and [8,-5] chip fade out on Think about the galleon",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "fade"
+        },
+        "pulse": {
+         "at": 0.02,
+         "word": "B022.w01",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "galleon-loop",
+        "role": "motion",
+        "time": [
+         1.72,
+         4.7
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "brown hand-drawn loop circles galleon base, its one place",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B023",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6 #B023",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "history gets the vertical",
+       "move": "hold",
+       "why": "up means longer history, right means larger",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "grid tray plane",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+       },
+       {
+        "id": "galleon",
+        "role": "element",
+        "time": [
+         0.0,
+         7.49
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "galleon lifts up dashed guide to top-right",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+       },
+       {
+        "id": "history-axis",
+        "role": "element",
+        "time": [
+         0.89,
+         7.49
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "vertical axis through centre crossing size line",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6",
+        "pulse": {
+         "at": 0.89,
+         "word": "B023.w04",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "history-labels",
+        "role": "element",
+        "time": [
+         3.69,
+         7.49
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "Longer history top-left, More recent designs bottom-left write on",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B024",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7-P8 #B024",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7-P8"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7-P8",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the yacht below it",
+       "move": "hold",
+       "why": "same size, modern, directly underneath; hold asks",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane with size/history axes",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7"
+       },
+       {
+        "id": "galleon",
+        "role": "element",
+        "time": [
+         0.0,
+         5.89
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "galleon top-right",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7"
+       },
+       {
+        "id": "yacht",
+        "role": "element",
+        "time": [
+         0.91,
+         5.89
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "white yacht arrives right below galleon, pin on size line",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7",
+        "pulse": {
+         "at": 0.91,
+         "word": "B024.w04",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "size-guide-v",
+        "role": "element",
+        "time": [
+         0.91,
+         5.89
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "dashed vertical guide galleon-yacht, same size",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7"
+       },
+       {
+        "id": "question-hold",
+        "role": "motion",
+        "time": [
+         4.59,
+         5.9
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "complete stillness on Where would it go, answer already placed",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P8",
+        "pulse": {
+         "at": 4.59,
+         "word": "B024.w17",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B025",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a-P9 #B025",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a-P9"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a-P9",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the runabout",
+       "move": "hold",
+       "why": "small and modern completes the triangle",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane axes",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9"
+       },
+       {
+        "id": "galleon",
+        "role": "element",
+        "time": [
+         0.0,
+         7.46
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "galleon top-right",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9"
+       },
+       {
+        "id": "yacht",
+        "role": "element",
+        "time": [
+         0.0,
+         7.46
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "yacht drops one grid row below size line",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a"
+       },
+       {
+        "id": "runabout",
+        "role": "element",
+        "time": [
+         1.58,
+         7.46
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "small cream runabout glides centre to lower-left, level with yacht",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9",
+        "pulse": {
+         "at": 1.58,
+         "word": "B025.w07",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "era-guide-h",
+        "role": "element",
+        "time": [
+         4.66,
+         7.46
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "dashed horizontal guide runabout-yacht, same era",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B026",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10a-P10 #B026",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10a-P10"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10a-P10",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "line against plane",
+       "move": "hold",
+       "why": "plane compares size and history at once",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane, three boats triangle",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "size-axis-highlight",
+        "role": "motion",
+        "time": [
+         0.81,
+         3.4
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "horizontal size axis highlights warm brown on On the line",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10a",
+        "pulse": {
+         "at": 0.81,
+         "word": "B026.w03",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "guides-solid",
+        "role": "motion",
+        "time": [
+         3.77,
+         7.09
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "dashed guides turn solid on On the plane: vertical history, horizontal era",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10",
+        "pulse": {
+         "at": 3.77,
+         "word": "B026.w13",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B027",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11-P13 #B027",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11-P13"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11-P13",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "arrows from the centre",
+       "move": "hold",
+       "why": "two numbers point in a direction",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane, guides back to dashed",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11"
+       },
+       {
+        "id": "centre-dot",
+        "role": "element",
+        "time": [
+         1.09,
+         12.32
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "centre dot where axes cross",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11",
+        "pulse": {
+         "at": 1.09,
+         "word": "B027.w01",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "arrows-three",
+        "role": "motion",
+        "time": [
+         2.19,
+         12.32
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "three brown arrows centre to galleon/yacht/runabout with dashed projections",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P12",
+        "pulse": {
+         "at": 2.19,
+         "word": "B027.w04",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "projections-fade",
+        "role": "motion",
+        "time": [
+         7.11,
+         12.33
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "projections fade, direction itself holds",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P13",
+        "exit": {
+         "kind": "fade"
+        },
+        "pulse": {
+         "at": 7.11,
+         "word": "B027.w22",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B028",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14-P15 #B028",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14-P15"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14-P15",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "canoe and kayak",
+       "move": "hold",
+       "why": "small, long history, upper-left",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane, three arrows hold",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14"
+       },
+       {
+        "id": "kayak-canoe",
+        "role": "element",
+        "time": [
+         1.02,
+         7.06
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "teal kayak and red-brown canoe upper-left on dotted tethers to pin rings",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14",
+        "pulse": {
+         "at": 1.02,
+         "word": "B028.w04",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "tether-lift",
+        "role": "motion",
+        "time": [
+         4.76,
+         7.06
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "pair lifts a little on Which way would their arrows point",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P15",
+        "pulse": {
+         "at": 4.76,
+         "word": "B028.w15",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B029",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16-P17 #B029",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16-P17"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16-P17",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "almost the same way",
+       "move": "hold",
+       "why": "near-parallel arrows mean alike",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16"
+       },
+       {
+        "id": "arrows-pair",
+        "role": "motion",
+        "time": [
+         0.14,
+         9.32
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "arrows centre to kayak/canoe almost on top of each other, older three dim",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16",
+        "pulse": {
+         "at": 0.14,
+         "word": "B029.w01",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "yacht-arrow-dark",
+        "role": "motion",
+        "time": [
+         3.12,
+         9.32
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "yacht arrow darkens, clearly different way: larger, recent",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P17",
+        "pulse": {
+         "at": 3.12,
+         "word": "B029.w11",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B030",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18-P19 #B030",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18-P19"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18-P19",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "alike in more than one way",
+       "move": "hold",
+       "why": "direction restores second likeness",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane dimmed",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18"
+       },
+       {
+        "id": "size-drops",
+        "role": "motion",
+        "time": [
+         0.54,
+         3.9
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "dashed drops kayak/canoe to size axis, double chevron: bigger or smaller only",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18",
+        "pulse": {
+         "at": 0.54,
+         "word": "B030.w01",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "pair-loop",
+        "role": "motion",
+        "time": [
+         4.12,
+         10.41
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "brown loop circles pair, guides to size and across to history",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P19",
+        "pulse": {
+         "at": 4.12,
+         "word": "B030.w13",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B031",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20 #B031",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the fan begins",
+       "move": "hold",
+       "why": "boats become word tags",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane centre dot",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20"
+       },
+       {
+        "id": "word-tags-seven",
+        "role": "element",
+        "time": [
+         0.46,
+         2.76
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "models clear, thin lines to tags coracle/kayak/canoe/longship/galleon/runabout/yacht",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20",
+        "pulse": {
+         "at": 0.46,
+         "word": "B031.w02",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B032",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21-P22 #B032",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21-P22"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21-P22",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "fan of twelve, opposite boats",
+       "move": "hold",
+       "why": "canoe-hovercraft opposite yet both boats",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "plane fan",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21"
+       },
+       {
+        "id": "word-tags-twelve",
+        "role": "element",
+        "time": [
+         0.15,
+         11.22
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "trireme/carrack top, speedboat/houseboat/hovercraft bottom, twelve tags; kayak/canoe lines glow green",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21",
+        "pulse": {
+         "at": 0.15,
+         "word": "B032.w01",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "canoe-hovercraft-bar",
+        "role": "motion",
+        "time": [
+         6.54,
+         11.22
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "green bar canoe through centre to hovercraft, wedge clears, lit through Yet both are boats",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P22",
+        "pulse": {
+         "at": 6.54,
+         "word": "B032.w05",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B033",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24-P25 #B033",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24-P25"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24-P25",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "keep that picture",
+       "move": "hold",
+       "why": "fan held as exercise, thumbnail kept",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "full twelve-tag fan",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "fan-thumbnail",
+        "role": "element",
+        "time": [
+         1.73,
+         9.86
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "shutter snap, photo thumbnail of fan pins top-left over book",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24",
+        "pulse": {
+         "at": 1.73,
+         "word": "B033.w02",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "spot-pair-hold",
+        "role": "motion",
+        "time": [
+         5.22,
+         9.86
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "nothing moves on Can you spot another pair",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P25",
+        "pulse": {
+         "at": 5.22,
+         "word": "B033.w01",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B034",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26-P27 #B034",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26-P27"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26-P27",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "speedboat and houseboat",
+       "move": "hold",
+       "why": "near-parallel pair found",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "fan, thumbnail gone",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "speed-house-tags",
+        "role": "element",
+        "time": [
+         0.83,
+         7.29
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "speedboat tag orange, houseboat mint, short red-orange/teal arrows side by side",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26",
+        "pulse": {
+         "at": 0.83,
+         "word": "B034.w03",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "faster-hold",
+        "role": "motion",
+        "time": [
+         4.96,
+         7.3
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "held picture on Which one would you expect to move faster",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27",
+        "pulse": {
+         "at": 4.96,
+         "word": "B034.w13",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B035",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27-P29 #B035",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27-P29"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27-P29",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "speed has nowhere to go",
+       "move": "hold",
+       "why": "slide falsifies size or history",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "fan",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27"
+       },
+       {
+        "id": "speedboat-pulse",
+        "role": "motion",
+        "time": [
+         3.31,
+         4.8
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "speedboat chip pulses once on speedboat is faster; dashed guides from size axis",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27",
+        "pulse": {
+         "at": 3.31,
+         "word": "B035.w09",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "speedboat-slide",
+        "role": "motion",
+        "time": [
+         8.57,
+         13.1
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "orange tag slides straight up toward centre, arrow swings from houseboat; live freeze 255.97s cuts slide (film defect)",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P29",
+        "pulse": {
+         "at": 8.57,
+         "word": "B035.w19",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B035.1",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30 #B035.1",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low oblique"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "its own direction",
+       "move": "hold",
+       "why": "perpendicular to both, shaped hole",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "frozen fan, speedboat slightly right of home mid-slide",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30"
+       },
+       {
+        "id": "slide-return",
+        "role": "motion",
+        "time": [
+         2.68,
+         5.6
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "hold ends 261.57s, tag returns home left of houseboat under perpendicular to both; shimmer/glint TARGET proposal only, not film",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B036",
+     "visual": {
+      "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31 #B036",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31"
+      },
+      "camera": {
+       "move": "tilt",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "drop toward tray to low inside view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "hinge-out",
+       "move": "tilt",
+       "why": "camera drop starts third direction",
+       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-plane",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "TARGET cleared low tray Size/History axes; live tag fan differs (pre-lock)",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31"
+       },
+       {
+        "id": "house-speed-3d",
+        "role": "element",
+        "time": [
+         0.1,
+         5.73
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "TARGET 3D houseboat lower-left, teal speedboat lower-right, readout [6, 2]",
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31",
+        "pulse": {
+         "at": 0.1,
+         "word": "B036.w01",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
