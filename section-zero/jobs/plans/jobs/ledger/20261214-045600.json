@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "ESC-U04-CLEAN-LAND-0450",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40411.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0450 mint dispatcher clean pdf land dl05:10 parent39731",
+  "enqueued_at": 1797241935.9034927
+ },
+ {
+  "job_id": "ESC-HQ-DUP-GATE-0450",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/40451.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0450 mint noema hq dup gate dl05:10 parent n-1244",
+  "enqueued_at": 1797241938.1809058
+ },
+ {
+  "job_id": "ESC-FM-UNDATED-0440",
+  "author": "ravi",
+  "files": [
+   "context/jobguard.py",
+   "context/reports/ESC-FM-UNDATED-0440.md",
+   "context/tests/test_stamp_loss.py",
+   "jobs/ctx/40211.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "ESC-FM-UNDATED-0440.md": [
+    0,
+    937
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "undated done beats dated pending in merge_row, planted J/K/L PASS 12/12",
+  "enqueued_at": 1797241990.8806777
+ },
+ {
+  "job_id": "ESC-B035-RENDER-0400",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/38037.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "esc38037b blocked exact: root clock hold diagnosis + local P29/P30 proof, root base 932c2cdc not on VM, nothing landed",
+  "enqueued_at": 1797241993.8397546
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-045321.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 54e536b ledger (1 jobs)",
+  "enqueued_at": 1797242001.6471584
+ },
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0450",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40371.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0450 fix waiting_for self-only so dispatcher queue claims 40371",
+  "enqueued_at": 1797242032.2419026
+ },
+ {
+  "job_id": "SYNC-MERGE-0455",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36997.md",
+   "jobs/ctx/37037.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0456",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py"
+  ],
+  "lines_added": 49,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

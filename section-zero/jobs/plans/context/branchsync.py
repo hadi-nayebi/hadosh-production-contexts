@@ -24,7 +24,7 @@ line); anything else -> conflict log, skipped.
 Remote contents come from ONE codeload tarball per head (public repo, 0 API calls); blobs whose
 sha does not match the read tree fall back to the pusher's cache_get (1 blob GET each).
 """
-import os, re, io, json, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request
+import os, re, io, json, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request, urllib.error, http.client
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 L = os.path.realpath(os.path.expanduser('~/workspace/section-zero/polish/plans')) + '/'
@@ -73,6 +73,37 @@ def bootstrap(rem):
     save_base(b); return b
 
 
+def _download(url, attempts=4):
+    """Chunked download with resume+backoff (PUSHER-INCOMPLETEREAD-0405, row 38284).
+
+    The old single urlopen().read() of the whole codeload tarball raised
+    http.client.IncompleteRead most cycles (gitq LOG 2026-12-14 02:19-04:53),
+    so pull-down fell back to <=20 blob GETs and local stayed stale. Now:
+    read in chunks; on IncompleteRead keep the partial bytes and retry with
+    a Range header (206 = append the rest; a 200 means Range was ignored,
+    restart from zero); transport errors retry with 2/4/8s backoff."""
+    data = bytearray(); last = None
+    for attempt in range(attempts):
+        headers = {'Range': 'bytes=%d-' % len(data)} if data else {}
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                if data and getattr(r, 'status', 200) != 206:
+                    data = bytearray()          # Range ignored: full body follows
+                while True:
+                    chunk = r.read(262144)
+                    if not chunk: break
+                    data += chunk
+            return bytes(data)
+        except http.client.IncompleteRead as ex:
+            if ex.partial: data += ex.partial  # bytes from THIS response, in order
+            last = ex
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as ex:
+            last = ex
+        if attempt + 1 < attempts: time.sleep(min(2 * 2 ** attempt, 15))
+    raise last
+
+
 def snapshot(head, rem):
     """ONE tarball of `head` -> every matching blob into the cache. Returns blobs added."""
     try:
@@ -80,15 +111,23 @@ def snapshot(head, rem):
     except Exception: pass
     want = {rs for rs in rem.values() if not cache_has(rs)}
     if not want: open(SNAP, 'w').write(head); return 0
-    data = urllib.request.urlopen(TAR_URL.format(head), timeout=120).read()
-    n = 0
-    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tf:
-        for m in tf:
-            if not m.isfile(): continue
-            parts = m.name.split('/', 1)
-            if len(parts) < 2 or not parts[1].startswith(PRE): continue
-            d = tf.extractfile(m).read(); s = blob_sha(d)
-            if s in want and not cache_has(s): cache_put(d); n += 1
+    n = 0; last = None
+    for attempt in range(3):                    # truncated gzip can slip past transport: re-download
+        data = _download(TAR_URL.format(head))
+        try:
+            with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tf:
+                for m in tf:
+                    if not m.isfile(): continue
+                    parts = m.name.split('/', 1)
+                    if len(parts) < 2 or not parts[1].startswith(PRE): continue
+                    d = tf.extractfile(m).read(); s = blob_sha(d)
+                    if s in want and not cache_has(s): cache_put(d); n += 1
+            break
+        except (tarfile.TarError, EOFError, OSError) as ex:
+            last = ex
+            if attempt + 1 < 3: time.sleep(2 * 2 ** attempt)
+    else:
+        raise last
     open(SNAP, 'w').write(head)
     return n
 

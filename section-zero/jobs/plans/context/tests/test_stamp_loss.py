@@ -67,4 +67,20 @@ case('I refuse symmetric: remote done same updated beats local pending', bd,
      row('pending', '2026-12-13 22:20 EST', '- created', '- local stale pending'),
      row('done', '2026-12-13 22:20 EST', '- created', '- remote done stamp'),
      ['local stale pending', 'remote done stamp'], 'done')
+# ESC-FM-UNDATED-0440 (row 40211): terminal status wins when one side is undated.
+# An undated done must not be reopened by a dated pending copy (J/K, both ways),
+# nor demoted by a dated done-unreviewed copy (L). Dated-newer pending reopening
+# a dated done stays allowed (H above).
+case('J refuse: undated local done beats dated pending', bd,
+     row('done', '', '- created', '- undated done stamp'),
+     row('pending', '2026-12-13 22:30 EST', '- created', '- dated pending stamp'),
+     ['undated done stamp', 'dated pending stamp', 'Objective: test row'], 'done')
+case('K refuse symmetric: undated remote done beats dated local pending', bd,
+     row('pending', '2026-12-13 22:30 EST', '- created', '- dated local pending stamp'),
+     row('done', '', '- created', '- undated remote done stamp'),
+     ['dated local pending stamp', 'undated remote done stamp'], 'done')
+case('L refuse: undated done beats dated done-unreviewed', bd,
+     row('done', '', '- created', '- undated done stamp'),
+     row('done-unreviewed', '2026-12-13 22:30 EST', '- created', '- dated unreviewed stamp'),
+     ['undated done stamp', 'dated unreviewed stamp'], 'done')
 print('RESULT', 'FAIL' if fails else 'ALL PASS', f'{total - fails}/{total}'); sys.exit(1 if fails else 0)

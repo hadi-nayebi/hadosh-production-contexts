@@ -122,12 +122,16 @@ def merge_fm(local, theirs, base=None):
     # after the done stamp, not a stale copy (planted case H).
     _ls, _tsv = _fm_val(lf.get('status')), _fm_val(tf.get('status'))
     _lt, _tt = ts(local), ts(theirs)
-    def _same_or_newer(a, b):
-        return a is not None and (b is None or a >= b)
+    def _done_wins(done_t, other_t):
+        # ESC-FM-UNDATED-0440 (row 40211): terminal status wins when one side is
+        # undated -- an undated done is not reopened/demoted by a dated pending or
+        # done-unreviewed copy, and a dated done beats an undated regression.
+        # Only a strictly newer dated regression reopens a dated done (case H).
+        return not (done_t is not None and other_t is not None and other_t > done_t)
     _done_pick = None
-    if _ls == 'done' and _tsv in ('done-unreviewed', 'pending') and _same_or_newer(_lt, _tt):
+    if _ls == 'done' and _tsv in ('done-unreviewed', 'pending') and _done_wins(_lt, _tt):
         _done_pick = lf.get('status')
-    elif _tsv == 'done' and _ls in ('done-unreviewed', 'pending') and _same_or_newer(_tt, _lt):
+    elif _tsv == 'done' and _ls in ('done-unreviewed', 'pending') and _done_wins(_tt, _lt):
         _done_pick = tf.get('status')
     keys = list(bo) + [k for k in lo if k not in bo] + [k for k in to if k not in bo and k not in lo]
     lines = []

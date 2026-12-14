@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ESC-B049-BASE-0430",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ESC-B049-BASE-0430/done-unreviewed: B049 written.caption = locked narration (137 chars) in b046-050.json, B046-B048 subtree hashes identical",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "54e536bb8ac469d58543bcf741558879f5a39be2"
+ }
+]
