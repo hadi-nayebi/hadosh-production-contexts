@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-1427-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1427-1214.md",
+   "hq/HQ.json",
+   "jobs/ctx/53809.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "TLDR-1427-1214.md": [
+    0,
+    319
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "50334+50374+50414 eff-yes, FROZEN decision, re-owns",
+  "enqueued_at": 1797277103.1744463
+ },
+ {
+  "job_id": "ESC-AUD-PACE-B042-1430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-AUD-PACE-B042-1430.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-AUD-PACE-B042-1430.md": [
+    0,
+    1433
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B042 Ravi retake speed115 pace 5.187 IN ASR base+small exact, stage queue 1797277157048 spool!=base",
+  "enqueued_at": 1797277246.5481355
+ },
+ {
+  "job_id": "SYNC-MERGE-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53529.md",
+   "jobs/ctx/MANIFESTO-1400-1214.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
