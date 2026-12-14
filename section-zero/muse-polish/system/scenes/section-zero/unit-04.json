@@ -1,440 +1,2188 @@
 {
- "_readme": [
-  "unit-04 AUDIO LAYER compartment (Hadi 2026-12-13 14:04 EST): Unit 4 (B040-B048): picture kept, purpose missing, step inside the computer.",
-  "Every beat = its own audio take + values for the pauses around it (layout.beats: lead_s before the voice, tail_s after it, silent_s for a beat with no narration; layout.pause_after_s after the unit). Times in beats/audio_runs/units are GENERATED from those values by tools/audio_layout.py --write (then tools/music_fill.py --write). Change spacing by editing a value, never a time.",
-  "No picture yet: beats carry no layers and no background image (the film background colour shows), so this unit plays as a podcast-style explainer. Visual layers are later atomic jobs from the approved unit PDF, one element at a time.",
-  "Takes: Ravi TTS placeholders of the LOCKED wording (pace 4.8-5.4 syl/s speech-only, never time-stretched, never clone); one-for-one swap when Hadi clone takes exist."
- ],
- "units": [
-  {
-   "id": "unit-04",
-   "name": "Unit 4 (B040-B048): picture kept, purpose missing, step inside the computer",
-   "purpose": "locked transcript unit-04, audio layer",
-   "beats": [
-    "B040",
-    "B048"
+ "schema": "compartments/3",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "unit": {
+  "id": "unit-04",
+  "visual": {
+   "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md",
+   "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "material": "solid3d",
+   "legacy_picture": true,
+   "palette": {
+    "tray": "celadon ceramic",
+    "grid": "teal-blue wireframe",
+    "plates": "cream",
+    "pair": "dark green / light green",
+    "foot-ring": "orange",
+    "trial-lines": "dashed orange",
+    "computer": "cream retro, dark screen"
+   },
+   "camera_rig": {
+    "default_move": "hold",
+    "ease": "smooth"
+   },
+   "assets": {
+    "b036-world": {
+     "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+     "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044"
+    }
+   },
+   "carry_in": [
+    {
+     "node": "tray-plane",
+     "state": {
+      "visible": true,
+      "pose": "low tray Size/History axes TARGET P31"
+     }
+    },
+    {
+     "node": "houseboat-3d",
+     "state": {
+      "visible": true,
+      "pose": "lower-left TARGET"
+     }
+    },
+    {
+     "node": "speedboat-3d",
+     "state": {
+      "visible": true,
+      "pose": "lower-right teal TARGET"
+     }
+    },
+    {
+     "node": "readout-chip-62",
+     "state": {
+      "visible": true,
+      "pose": "under houseboat [6, 2] TARGET"
+     }
+    }
    ],
-   "theme_rules": {
-    "look": "no picture yet (audio layer)"
-   },
-   "scope": "audio layer first; visuals from the approved unit PDF",
-   "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-   "src_complete": true
-  }
- ],
- "beats": [
-  {
-   "id": "B040",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "Let’s keep a picture of this pattern, too."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B040 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 1.40475
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040"
-  },
-  {
-   "id": "B041",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "Which two arrows still point almost the same way?"
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B041 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.0,
-    "tail_s": 1.236291
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B041"
-  },
-  {
-   "id": "B042",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "Look at the houseboat and the cutter."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B042 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.0,
-    "tail_s": 0.389126
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B042"
-  },
-  {
-   "id": "B043",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B043 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.0,
-    "tail_s": 1.740729
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B043"
-  },
-  {
-   "id": "B044",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "But the houseboat was designed to be a home. Where does that purpose show up?"
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B044 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.0,
-    "tail_s": 0.987271
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B044"
-  },
-  {
-   "id": "B045",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B045 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.0,
-    "tail_s": 0.65
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B045"
-  },
-  {
-   "id": "B046",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "To give purpose a direction of its own, we’d need a fourth number."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B046 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.0,
-    "tail_s": 0.661625
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B046"
-  },
-  {
-   "id": "B047",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B047 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 1.058
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B047"
-  },
-  {
-   "id": "B048",
-   "unit": "unit-04",
-   "arc": "ARC-4",
-   "written": {
-    "narration": "Let’s step inside the computer and look at our map another way."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B048 from the approved unit-04 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.691792
-   },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B048"
-  }
- ],
- "assets": {
-  "ravi-b040": {
-   "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
-   "sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let's keep a picture of this pattern, too.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 6.559 syl/s); new take tts speed 78, not time-stretched, pace 5.002 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 2.218917,
-   "speech_s": [
-    0.0,
-    2.21
-   ]
-  },
-  "ravi-b041": {
-   "src": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",
-   "sha256": "3d485ec450ec92bc29fe89be3a9f43c1d00671d1fccadf665867fdb8d33f322f",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B041: \"Which two arrows still point almost the same way?\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.735 syl/s); new take tts speed 124, not time-stretched, pace 5.073 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 2.435667,
-   "speech_s": [
-    0.02,
-    2.18
-   ]
-  },
-  "ravi-b042": {
-   "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
-   "sha256": "c8ed3155b85a53cd22943930dfbd2c70741933ee90e8c0d7c53435a5dbcf8524",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B042: \"Look at the houseboat and the cutter.\". ESC-AUD-PACE-B042-1430 retake 2026-12-14: live take measured 4.519 syl/s speech-only, below band 4.8-5.4; new take tts speed 115, not time-stretched, pace 5.187 syl/s speech-only (pace_counter.py, 9 syl / 1.735 speech-s), ASR base.en+small.en word-exact, LUFS -20.19 matched to prior staging take. One-for-one swap when the final clone take exists.",
-   "dur_s": 2.240917,
-   "speech_s": [
-    0.076,
-    2.047
-   ]
-  },
-  "ravi-b043": {
-   "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
-   "sha256": "012047de60df479642c73def381374f8a02ea43844602aabca69553a53707ffe",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B043: \"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.\". ESC-AUD-PACE-B043-1430 retake 2026-12-14: live take measured 4.631 syl/s (24 syl / 5.182 speech-s, pace_counter.py speech-only), below band 4.8-5.4; new Ravi TTS take speed 108, silences trimmed only, never time-stretched, never clone, pace 5.151 syl/s (24 / 4.660 speech-s), ASR base.en+small.en word-exact. One-for-one swap when the final clone take exists.",
-   "dur_s": 5.347917,
-   "speech_s": [
-    0.0,
-    5.3
-   ]
-  },
-  "ravi-b044": {
-   "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
-   "sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B044: \"But the houseboat was designed to be a home. Where does that purpose show up?\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.514 syl/s); new take tts speed 108, not time-stretched, pace 5.23 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 4.3085,
-   "speech_s": [
-    0.0,
-    4.24
-   ]
-  },
-  "ravi-b045": {
-   "src": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
-   "sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B045-PACE 2026-12-12: new take speed 134, same words as final_script B045, not time-stretched, no clone; pace 5.08 syl/s speech-only -35 dBFS d=0.05 at 24 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 5.324083,
-   "speech_s": [
-    0.0,
-    5.32
-   ]
-  },
-  "ravi-b046": {
-   "src": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
-   "sha256": "3870ffa753d9f00abc77588e4875aef0292c221cb0939f0e27a4e8f2a6d599df",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B046: \"To give purpose a direction of its own, we'd need a fourth number.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.663 syl/s); new take tts speed 112, not time-stretched, pace 5.273 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 3.35375,
-   "speech_s": [
-    0.0,
-    3.35
-   ]
-  },
-  "ravi-b047": {
-   "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
-   "sha256": "aa1a4db0926f9a84d9fe4a75b78b0e3012c028ebe86236bc9f4d7152e7c35754",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B047: \"Where could its arrow go? There's no direction left in this room that's perpendicular to all three.\". ESC-AUD-PACE-B047-1430 retake 2026-12-14: live take measured 4.686 syl/s speech-only, below band 4.8-5.4; new take tts speed 105, not time-stretched, pace 5.219 syl/s speech-only (pace_counter.py, 24 syl / 4.599 speech-s), ASR base.en+small.en word-exact, LUFS -20.64 matched to prior staging take. One-for-one swap when the final clone take exists.",
-   "dur_s": 5.308333,
-   "speech_s": [
-    0.085,
-    5.17
-   ]
-  },
-  "ravi-b048": {
-   "src": "assets/audio/voice/placeholder-ravi/B048_ravi.wav",
-   "sha256": "749206ec69ab2f45e96a3c950a939de387aaad957f6009800b9599c857edc5a0",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B048: \"Let's step inside the computer and look at our map another way.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.438 syl/s); new take tts speed 112, not time-stretched, pace 5.271 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 3.389125,
-   "speech_s": [
-    0.0,
-    3.38
-   ]
-  }
- },
- "audio_runs": {
-  "audio-unit-04": [
-   {
-    "id": "sfx-shutter-b040",
-    "asset": "camera-shutter",
-    "gain": 0.47,
-    "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before flash peak film 278.8333333333333 (EXEC-B040-REPLACE-SKEL, PLN-B040-043-v2 r2-J2).",
-    "beat": "B040",
-    "at": 0.5243
-   },
-   {
-    "id": "voice-b040",
-    "asset": "ravi-b040",
-    "gain": 0.891,
-    "why": "B040 line, Ravi placeholder (audio layer retake): locked wording, pace 5.002 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b040",
-     "previous": null
+   "carry": [
+    {
+     "node": "tray-world",
+     "from": "B037",
+     "until": "B048",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P18"
+    }
+   ],
+   "carry_out": [
+    {
+     "node": "retro-computer-screen",
+     "state": {
+      "visible": true,
+      "pose": "screen fills frame, one tiny pale dot, hinge into Unit 5"
+     }
     },
-    "beat": "B040"
+    {
+     "node": "keepsake-card-13ray",
+     "state": {
+      "visible": false,
+      "pose": "left frame B042; second photo computer rebuilds Unit 5"
+     }
+    }
+   ],
+   "background": {
+    "asset": "b036-world",
+    "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4"
    },
-   {
-    "id": "voice-b041",
-    "asset": "ravi-b041",
-    "gain": 0.891,
-    "why": "B041 line, Ravi placeholder (audio layer retake): locked wording, pace 5.073 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b041",
-     "previous": null
-    },
-    "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold)",
-    "beat": "B041"
-   },
-   {
-    "id": "voice-b042",
-    "asset": "ravi-b042",
-    "gain": 0.891,
-    "why": "B042 line, Ravi placeholder (audio layer retake): locked wording, pace 5.187 syl/s speech-only (ESC-AUD-PACE-B042-1430), never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": {
-      "asset": "ravi-b042",
-      "len": 2.186625
+   "nodes": [
+    {
+     "id": "tray-world",
+     "role": "environment",
+     "time": [
+      [
+       "@B037",
+       0.0
+      ],
+      [
+       "@B048",
+       4.330917
+      ]
+     ],
+     "entry": {
+      "kind": "carry"
      },
-     "previous": null
+     "why": "celadon tray, floating teal wireframe grid high over tray, vertical speed axis centre",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+     "exit": {
+      "kind": "carry"
+     }
     },
-    "beat": "B042"
+    {
+     "id": "drop-line-foot-ring",
+     "role": "element",
+     "time": [
+      [
+       "@B038",
+       0.25
+      ],
+      [
+       "@B038",
+       8.64
+      ]
+     ],
+     "entry": {
+      "kind": "draw"
+     },
+     "why": "dashed orange drop line to small orange foot ring on tray floor, its mark",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+     "exit": {
+      "kind": "fade"
+     }
+    },
+    {
+     "id": "houseboat-wait",
+     "role": "element",
+     "time": [
+      [
+       "@B038",
+       0.0
+      ],
+      [
+       "@B038",
+       8.64
+      ]
+     ],
+     "entry": {
+      "kind": "carry"
+     },
+     "why": "houseboat waits mid-air at axis",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+     "exit": {
+      "kind": "fade"
+     }
+    },
+    {
+     "id": "still-hold",
+     "role": "motion",
+     "time": [
+      [
+       "@B038",
+       1.89
+      ],
+      [
+       "@B038",
+       8.65
+      ]
+     ],
+     "entry": {
+      "kind": "carry"
+     },
+     "why": "long hold, no pulse on mark/stays put; ring fades late",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P6",
+     "exit": {
+      "kind": "fade"
+     }
+    }
+   ]
+  },
+  "beats": [
+   {
+    "id": "B037",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B037_ravi.wav",
+     "take_sha256": "c254df0ca7f9f527c92ae9fd021fe618fdc195b9fb678f69f7c136218fdedbad",
+     "take_dur_s": 5.63275,
+     "lead_s": 0.25,
+     "tail_s": 0.20025,
+     "transcript": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+     "words": {
+      "take_sha256": "c254df0ca7f9f527c92ae9fd021fe618fdc195b9fb678f69f7c136218fdedbad",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9323,
+       "offset_s": -0.0699,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2223,
+       "note": "duplicate ASR token below. merged (C27 vs locked transcript)"
+      },
+      "items": [
+       {
+        "id": "B037.w01",
+        "w": "Let",
+        "t0": 0.0,
+        "t1": 0.4475
+       },
+       {
+        "id": "B037.w02",
+        "w": "this",
+        "t0": 0.4475,
+        "t1": 0.6153
+       },
+       {
+        "id": "B037.w03",
+        "w": "grid",
+        "t0": 0.6153,
+        "t1": 0.8204
+       },
+       {
+        "id": "B037.w04",
+        "w": "mark",
+        "t0": 0.8204,
+        "t1": 1.1933
+       },
+       {
+        "id": "B037.w05",
+        "w": "a",
+        "t0": 1.1933,
+        "t1": 1.3984
+       },
+       {
+        "id": "B037.w06",
+        "w": "reference",
+        "t0": 1.3984,
+        "t1": 1.6222
+       },
+       {
+        "id": "B037.w07",
+        "w": "speed.",
+        "t0": 1.6222,
+        "t1": 1.9578
+       },
+       {
+        "id": "B037.w08",
+        "w": "The",
+        "t0": 2.3121,
+        "t1": 2.4053
+       },
+       {
+        "id": "B037.w09",
+        "w": "speedboat",
+        "t0": 2.4053,
+        "t1": 2.8901
+       },
+       {
+        "id": "B037.w10",
+        "w": "points",
+        "t0": 2.8901,
+        "t1": 3.0952
+       },
+       {
+        "id": "B037.w11",
+        "w": "above",
+        "t0": 3.0952,
+        "t1": 3.3936
+       },
+       {
+        "id": "B037.w12",
+        "w": "it,",
+        "t0": 3.3936,
+        "t1": 3.58
+       },
+       {
+        "id": "B037.w13",
+        "w": "the",
+        "t0": 3.7851,
+        "t1": 3.9716
+       },
+       {
+        "id": "B037.w14",
+        "w": "slower",
+        "t0": 3.9716,
+        "t1": 4.2326
+       },
+       {
+        "id": "B037.w15",
+        "w": "houseboat",
+        "t0": 4.2326,
+        "t1": 4.6801
+       },
+       {
+        "id": "B037.w16",
+        "w": "points",
+        "t0": 4.6801,
+        "t1": 4.9598
+       },
+       {
+        "id": "B037.w17",
+        "w": "below.",
+        "t0": 4.9598,
+        "t1": 5.6327
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B037.json + assets/audio/voice/placeholder-ravi/B037_ravi.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4 #B037",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low table-height view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "a reference speed",
+      "move": "camera holds low view; floating grid becomes reference level, speedboat above it readout [6, 2, 3], slower houseboat just below, thin guide lines to vertical axis, SPEED label handwritten beside axis; above/below read off boats, no word pulse",
+      "why": "grid is reference; above/below read off boats",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md reference speed"
+     },
+     "layers": [
+      {
+       "id": "speedboat-above",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "take": "B037",
+         "edge": "end",
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "speedboat above grid, readout [6, 2, 3], guide line to axis",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "houseboat-below",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "take": "B037",
+         "edge": "end",
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "slower houseboat just below grid, guide line to axis",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "speed-label",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "take": "B037",
+         "edge": "end",
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "handwritten SPEED up-arrow beside vertical axis",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "speedboat-climb-start",
+       "role": "motion",
+       "time": [
+        4.7,
+        {
+         "take": "B037",
+         "edge": "end",
+         "off": -0.19275
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "speedboat starts climbing toward top edge ~1s before named",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P4",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    },
    {
-    "id": "voice-b043",
-    "asset": "ravi-b043",
-    "gain": 0.932,
-    "why": "B043 line, Ravi placeholder (ESC-AUD-PACE-B043-1430 retake): locked wording, pace 5.151 syl/s speech-only (band 4.8-5.4), ASR base/small word-exact, never clone, never time-stretched. Gain = loudness rule -23.0 LUFS adj (take -22.39 LUFS, TP -2.65).",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b043",
-     "previous": null
+    "id": "B038",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
+     "take_sha256": "db8cebdd5b33d7f74f260f39d8177ea2a8c866def7faab919858a12d4562506f",
+     "take_dur_s": 5.699292,
+     "lead_s": 0.250175,
+     "tail_s": 0.199867,
+     "transcript": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.",
+     "words": {
+      "take_sha256": "db8cebdd5b33d7f74f260f39d8177ea2a8c866def7faab919858a12d4562506f",
+      "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next head e85f4e4, blob-verified vs stage state.json rem; TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, staging fragment audio_runs) + ASR word onset. beat_start/end_film_s = legacy timing.src window. Regenerated row 37677 AUDIO-U04-LOCKED-WORDS 2026-12-14; ASR small.en also WER 0.",
+      "fit": {
+       "scale": 1.0149,
+       "offset_s": 0.0002,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": -0.2195
+      },
+      "items": [
+       {
+        "id": "B038.w01",
+        "w": "Watch",
+        "t0": 0.0,
+        "t1": 0.1827
+       },
+       {
+        "id": "B038.w02",
+        "w": "the",
+        "t0": 0.1827,
+        "t1": 0.3451
+       },
+       {
+        "id": "B038.w03",
+        "w": "speedboat",
+        "t0": 0.3451,
+        "t1": 0.8322
+       },
+       {
+        "id": "B038.w04",
+        "w": "rise.",
+        "t0": 0.8322,
+        "t1": 1.0555
+       },
+       {
+        "id": "B038.w05",
+        "w": "Its",
+        "t0": 1.5021,
+        "t1": 1.5427
+       },
+       {
+        "id": "B038.w06",
+        "w": "mark",
+        "t0": 1.5427,
+        "t1": 1.7862
+       },
+       {
+        "id": "B038.w07",
+        "w": "on",
+        "t0": 1.7862,
+        "t1": 1.9892
+       },
+       {
+        "id": "B038.w08",
+        "w": "the",
+        "t0": 1.9892,
+        "t1": 2.0704
+       },
+       {
+        "id": "B038.w09",
+        "w": "tray",
+        "t0": 2.0704,
+        "t1": 2.2125
+       },
+       {
+        "id": "B038.w10",
+        "w": "stays",
+        "t0": 2.2125,
+        "t1": 2.5779
+       },
+       {
+        "id": "B038.w11",
+        "w": "put.",
+        "t0": 2.5779,
+        "t1": 2.8214
+       },
+       {
+        "id": "B038.w12",
+        "w": "Speed",
+        "t0": 3.2883,
+        "t1": 3.4507
+       },
+       {
+        "id": "B038.w13",
+        "w": "changes",
+        "t0": 3.4507,
+        "t1": 3.9378
+       },
+       {
+        "id": "B038.w14",
+        "w": "without",
+        "t0": 3.9378,
+        "t1": 4.3438
+       },
+       {
+        "id": "B038.w15",
+        "w": "touching",
+        "t0": 4.3438,
+        "t1": 4.7498
+       },
+       {
+        "id": "B038.w16",
+        "w": "size",
+        "t0": 4.7498,
+        "t1": 5.0948
+       },
+       {
+        "id": "B038.w17",
+        "w": "or",
+        "t0": 5.0948,
+        "t1": 5.3993
+       },
+       {
+        "id": "B038.w18",
+        "w": "history.",
+        "t0": 5.3993,
+        "t1": 5.6992
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B038.json + assets/audio/voice/placeholder-ravi/B038_ravi.wav",
+     "pause_after_s": 2.862666
     },
-    "beat": "B043"
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6 #B038",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the speedboat rises, mark stays",
+      "move": "on 'Watch the speedboat rise' speedboat climbs to top of frame tied by dashed drop line to foot ring on tray floor; then long still hold, boat and ring exactly put while mark/size/history line spoken, no pulse",
+      "why": "speed changes, size/history untouched; stillness is proof",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md mark that stays put"
+     },
+     "layers": [
+      {
+       "id": "speedboat-rise",
+       "role": "motion",
+       "time": [
+        0.25,
+        1.59
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "speedboat finishes climb to top of frame on Watch the speedboat rise",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+       "pulse": {
+        "at": 0.25,
+        "word": "B038.w01",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    },
    {
-    "id": "voice-b044",
-    "asset": "ravi-b044",
-    "gain": 0.891,
-    "why": "B044 line, Ravi placeholder (audio layer retake): locked wording, pace 5.23 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b044",
-     "previous": null
+    "id": "B039",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B039_ravi.wav",
+     "take_sha256": "658f3a1eec2dcd406a2323e7167f03e0f92a7161b232c10fc59fdb17b0d38077",
+     "take_dur_s": 4.240333,
+     "lead_s": 0.25,
+     "tail_s": 1.199667,
+     "transcript": "What would our map look like if we gave every vessel a number for speed?",
+     "words": {
+      "take_sha256": "658f3a1eec2dcd406a2323e7167f03e0f92a7161b232c10fc59fdb17b0d38077",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B039.w01",
+        "w": "What",
+        "t0": 0.432,
+        "t1": 0.932
+       },
+       {
+        "id": "B039.w02",
+        "w": "would",
+        "t0": 0.932,
+        "t1": 1.032
+       },
+       {
+        "id": "B039.w03",
+        "w": "our",
+        "t0": 1.032,
+        "t1": 1.132
+       },
+       {
+        "id": "B039.w04",
+        "w": "map",
+        "t0": 1.132,
+        "t1": 1.312
+       },
+       {
+        "id": "B039.w05",
+        "w": "look",
+        "t0": 1.312,
+        "t1": 1.532
+       },
+       {
+        "id": "B039.w06",
+        "w": "like",
+        "t0": 1.532,
+        "t1": 1.732
+       },
+       {
+        "id": "B039.w07",
+        "w": "if",
+        "t0": 1.732,
+        "t1": 2.112
+       },
+       {
+        "id": "B039.w08",
+        "w": "we",
+        "t0": 2.112,
+        "t1": 2.252
+       },
+       {
+        "id": "B039.w09",
+        "w": "gave",
+        "t0": 2.252,
+        "t1": 2.392
+       },
+       {
+        "id": "B039.w10",
+        "w": "every",
+        "t0": 2.392,
+        "t1": 2.812
+       },
+       {
+        "id": "B039.w11",
+        "w": "vessel",
+        "t0": 2.812,
+        "t1": 3.052
+       },
+       {
+        "id": "B039.w12",
+        "w": "a",
+        "t0": 3.052,
+        "t1": 3.372
+       },
+       {
+        "id": "B039.w13",
+        "w": "number",
+        "t0": 3.372,
+        "t1": 3.652
+       },
+       {
+        "id": "B039.w14",
+        "w": "for",
+        "t0": 3.652,
+        "t1": 3.892
+       },
+       {
+        "id": "B039.w15",
+        "w": "speed?",
+        "t0": 3.892,
+        "t1": 4.112
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B039.json + assets/audio/voice/placeholder-ravi/B039_ravi.wav"
     },
-    "beat": "B044"
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7 #B039",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the speed map flower",
+      "move": "boats and grid clear; from one point above tray flower of arrows grows ray by ray through the question, each ray ending in name plate, twelve vessels at panel moment; camera fixed so growth reads as map",
+      "why": "every vessel gets speed number; fan stood up in 3D",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md flower of arrows"
+     },
+     "layers": [
+      {
+       "id": "arrow-flower-twelve",
+       "role": "motion",
+       "time": [
+        0.25,
+        4.11
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "flower grows ray by ray from one point: speedboat runabout hovercraft yacht trireme longship galleon carrack kayak canoe coracle houseboat cream plates; cutter still to come",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    },
    {
-    "id": "voice-b045",
-    "asset": "ravi-b045",
-    "gain": 0.891,
-    "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b045",
-     "previous": null
+    "id": "B040",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
+     "take_sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
+     "take_dur_s": 2.218917,
+     "lead_s": 0.25,
+     "tail_s": 1.222083,
+     "transcript": "Let's keep a picture of this pattern, too.",
+     "words": {
+      "take_sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B040.w01",
+        "w": "Let's",
+        "t0": 0.0,
+        "t1": 0.36
+       },
+       {
+        "id": "B040.w02",
+        "w": "keep",
+        "t0": 0.36,
+        "t1": 0.54
+       },
+       {
+        "id": "B040.w03",
+        "w": "a",
+        "t0": 0.54,
+        "t1": 0.82
+       },
+       {
+        "id": "B040.w04",
+        "w": "picture",
+        "t0": 0.82,
+        "t1": 1.1
+       },
+       {
+        "id": "B040.w05",
+        "w": "of",
+        "t0": 1.1,
+        "t1": 1.32
+       },
+       {
+        "id": "B040.w06",
+        "w": "this",
+        "t0": 1.32,
+        "t1": 1.66
+       },
+       {
+        "id": "B040.w07",
+        "w": "pattern,",
+        "t0": 1.66,
+        "t1": 1.9
+       },
+       {
+        "id": "B040.w08",
+        "w": "too.",
+        "t0": 1.9,
+        "t1": 2.18
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B040.json + assets/audio/voice/placeholder-ravi/B040_ravi.wav"
     },
-    "beat": "B045"
+    "sfx": [
+     {
+      "id": "sfx-shutter-b040",
+      "asset": "camera-shutter",
+      "at": 0.5243,
+      "gain": 0.47,
+      "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35); from old unit-04 audio_runs"
+     }
+    ],
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8 #B040",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "keep a picture",
+      "move": "on 'picture' camera flash fires, bordered snapshot of 13-ray map fills frame then shrinks to small keepsake card beside tray; houseboat and cutter plates whole and readable",
+      "why": "second keepsake photo computer rebuilds in Unit 5",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md second kept picture"
+     },
+     "layers": [
+      {
+       "id": "snapshot-flash",
+       "role": "motion",
+       "time": [
+        0.25,
+        2.97
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "flash on picture, cream-bordered snapshot fills frame then shrinks lower-right keepsake card",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+       "pulse": {
+        "at": 0.25,
+        "word": "B040.w03",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    },
    {
-    "id": "voice-b046",
-    "asset": "ravi-b046",
-    "gain": 0.891,
-    "why": "B046 line, Ravi placeholder (audio layer retake): locked wording, pace 5.273 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b046",
-     "previous": null
+    "id": "B041",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",
+     "take_sha256": "7f04aeb7911581b1a9eadbe0cf02542111c4f1b7356b02049cf0af6c9eec8fc4",
+     "take_dur_s": 2.471958,
+     "lead_s": 0.0,
+     "tail_s": 0.32102,
+     "transcript": "Which two arrows still point almost the same way?",
+     "words": {
+      "take_sha256": "7f04aeb7911581b1a9eadbe0cf02542111c4f1b7356b02049cf0af6c9eec8fc4",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B041.w01",
+        "w": "Which",
+        "t0": 0.0,
+        "t1": 0.4
+       },
+       {
+        "id": "B041.w02",
+        "w": "two",
+        "t0": 0.4,
+        "t1": 0.68
+       },
+       {
+        "id": "B041.w03",
+        "w": "arrows",
+        "t0": 0.68,
+        "t1": 0.98
+       },
+       {
+        "id": "B041.w04",
+        "w": "still",
+        "t0": 0.98,
+        "t1": 1.36
+       },
+       {
+        "id": "B041.w05",
+        "w": "point",
+        "t0": 1.36,
+        "t1": 1.7
+       },
+       {
+        "id": "B041.w06",
+        "w": "almost",
+        "t0": 1.7,
+        "t1": 2.08
+       },
+       {
+        "id": "B041.w07",
+        "w": "the",
+        "t0": 2.08,
+        "t1": 2.26
+       },
+       {
+        "id": "B041.w08",
+        "w": "same",
+        "t0": 2.26,
+        "t1": 2.38
+       },
+       {
+        "id": "B041.w09",
+        "w": "way?",
+        "t0": 2.38,
+        "t1": 2.44
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B041.json + assets/audio/voice/placeholder-ravi/B041_ravi.wav"
     },
-    "beat": "B046"
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9 #B041",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the silent search",
+      "move": "everything holds: 13-ray flower, fixed camera, keepsake card, all plates equal, while question asked and deliberate silent pause leaves searching to viewer; nothing points answer out",
+      "why": "viewer searches; nothing points answer out",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md silent search"
+     },
+     "layers": [
+      {
+       "id": "search-hold",
+       "role": "motion",
+       "time": [
+        0.0,
+        2.44
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "everything holds, deliberate silent pause after question",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    },
    {
-    "id": "voice-b047",
-    "asset": "ravi-b047",
-    "gain": 0.891,
-    "why": "B047 line, Ravi placeholder (audio layer retake): locked wording, pace 5.219 syl/s speech-only (ESC-AUD-PACE-B047-1430), never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b047",
-     "previous": null
+    "id": "B042",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+     "take_sha256": "605e71ae12b0065ee4e84c746869a5ac286c7ee9c324dcd70e9a0f9304f90552",
+     "take_dur_s": 2.186625,
+     "lead_s": 0.0,
+     "tail_s": 0.478209,
+     "transcript": "Look at the houseboat and the cutter.",
+     "words": {
+      "take_sha256": "605e71ae12b0065ee4e84c746869a5ac286c7ee9c324dcd70e9a0f9304f90552",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift. Prompt=locked text, beam5 (tiny split houseboat / inserted 'the' unprompted).",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B042.w01",
+        "w": "Look",
+        "t0": 0.0,
+        "t1": 0.26
+       },
+       {
+        "id": "B042.w02",
+        "w": "at",
+        "t0": 0.26,
+        "t1": 0.58
+       },
+       {
+        "id": "B042.w03",
+        "w": "the",
+        "t0": 0.58,
+        "t1": 0.78
+       },
+       {
+        "id": "B042.w04",
+        "w": "houseboat",
+        "t0": 0.78,
+        "t1": 1.44
+       },
+       {
+        "id": "B042.w05",
+        "w": "and",
+        "t0": 1.44,
+        "t1": 1.84
+       },
+       {
+        "id": "B042.w06",
+        "w": "the",
+        "t0": 1.84,
+        "t1": 2.04
+       },
+       {
+        "id": "B042.w07",
+        "w": "cutter.",
+        "t0": 2.04,
+        "t1": 2.16
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B042.json + assets/audio/voice/placeholder-ravi/B042_ravi.wav"
     },
-    "beat": "B047"
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10 #B042",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the pair answers",
+      "move": "one focus ease: keepsake card leaves first, other eleven rays/plates dim, houseboat and cutter rays light, ring pulses at each arrow tip as its name spoken, houseboat then cutter",
+      "why": "houseboat and cutter almost same way",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md pair answers"
+     },
+     "layers": [
+      {
+       "id": "keepsake-leave",
+       "role": "motion",
+       "time": [
+        0.0,
+        0.8
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "why": "keepsake card leaves first in focus ease",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "pair-lit",
+       "role": "motion",
+       "time": [
+        0.3,
+        2.05
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "houseboat and cutter rays dark green, light-green active plates TARGET row 30025",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "tip-rings",
+       "role": "motion",
+       "time": [
+        0.8,
+        2.06
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "ring pulses at each tip as name spoken, houseboat then cutter",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "pulse": {
+        "at": 0.8,
+        "word": "B042.w03",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    },
    {
-    "id": "voice-b048",
-    "asset": "ravi-b048",
-    "gain": 0.891,
-    "why": "B048 line, Ravi placeholder (audio layer retake): locked wording, pace 5.271 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b048",
-     "previous": null
+    "id": "B043",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
+     "take_sha256": "efd939f94f28abbe9cea922338cf693e3ce98e39b76d7e8999d759d470ca15a1",
+     "take_dur_s": 6.399229,
+     "lead_s": 0.0,
+     "tail_s": 0.367896,
+     "transcript": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+     "words": {
+      "take_sha256": "efd939f94f28abbe9cea922338cf693e3ce98e39b76d7e8999d759d470ca15a1",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9589,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.320 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2608
+      },
+      "items": [
+       {
+        "id": "B043.w01",
+        "w": "This",
+        "t0": 0.0,
+        "t1": 0.5753
+       },
+       {
+        "id": "B043.w02",
+        "w": "cutter",
+        "t0": 0.5753,
+        "t1": 0.8822
+       },
+       {
+        "id": "B043.w03",
+        "w": "patrols",
+        "t0": 0.8822,
+        "t1": 1.2274
+       },
+       {
+        "id": "B043.w04",
+        "w": "the",
+        "t0": 1.2274,
+        "t1": 1.5725
+       },
+       {
+        "id": "B043.w05",
+        "w": "coast.",
+        "t0": 1.5725,
+        "t1": 1.7835
+       },
+       {
+        "id": "B043.w06",
+        "w": "On",
+        "t0": 2.2246,
+        "t1": 2.3972
+       },
+       {
+        "id": "B043.w07",
+        "w": "our",
+        "t0": 2.3972,
+        "t1": 2.5122
+       },
+       {
+        "id": "B043.w08",
+        "w": "map,",
+        "t0": 2.5122,
+        "t1": 2.7424
+       },
+       {
+        "id": "B043.w09",
+        "w": "it",
+        "t0": 3.0492,
+        "t1": 3.2218
+       },
+       {
+        "id": "B043.w10",
+        "w": "comes",
+        "t0": 3.2218,
+        "t1": 3.5286
+       },
+       {
+        "id": "B043.w11",
+        "w": "close",
+        "t0": 3.5286,
+        "t1": 3.7779
+       },
+       {
+        "id": "B043.w12",
+        "w": "to",
+        "t0": 3.7779,
+        "t1": 3.9505
+       },
+       {
+        "id": "B043.w13",
+        "w": "the",
+        "t0": 3.9505,
+        "t1": 4.0272
+       },
+       {
+        "id": "B043.w14",
+        "w": "houseboat",
+        "t0": 4.0272,
+        "t1": 4.4492
+       },
+       {
+        "id": "B043.w15",
+        "w": "in",
+        "t0": 4.4492,
+        "t1": 4.6793
+       },
+       {
+        "id": "B043.w16",
+        "w": "size,",
+        "t0": 4.6793,
+        "t1": 5.0437
+       },
+       {
+        "id": "B043.w17",
+        "w": "history,",
+        "t0": 5.7724,
+        "t1": 6.0409
+       },
+       {
+        "id": "B043.w18",
+        "w": "and",
+        "t0": 6.0409,
+        "t1": 6.0792
+       },
+       {
+        "id": "B043.w19",
+        "w": "speed.",
+        "t0": 6.0792,
+        "t1": 6.3992
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B043.json + assets/audio/voice/placeholder-ravi/B043_ravi.wav"
     },
-    "beat": "B048"
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12 #B043",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "cutter on the coast",
+      "move": "selected pair stays lit above; toy patrol cutter glides along front rim with pale wake beside houseboat, then both toys rest side by side almost same length, leader lines to plates, arrows nearly parallel tips glowing",
+      "why": "close in size history speed, toys and arrows",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md cutter on the coast"
+     },
+     "layers": [
+      {
+       "id": "toys-rest-leaders",
+       "role": "element",
+       "time": [
+        2.06,
+        6.35
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "toys side by side almost same length, dashed leaders to plates, arrows near-parallel tips glow on close",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P12",
+       "pulse": {
+        "at": 2.06,
+        "word": "B043.w07",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "cutter-patrol",
+       "role": "motion",
+       "time": [
+        0.0,
+        1.56
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "white-blue ceramic toy patrol cutter glides front rim, pale wake, houseboat beside",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B044",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
+     "take_sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
+     "take_dur_s": 4.3085,
+     "lead_s": 0.0,
+     "tail_s": 0.65,
+     "transcript": "But the houseboat was designed to be a home. Where does that purpose show up?",
+     "words": {
+      "take_sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
+      "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next head e85f4e4, blob-verified vs stage state.json rem; TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, staging fragment audio_runs) + ASR word onset. beat_start/end_film_s = legacy timing.src window. Regenerated row 37677 AUDIO-U04-LOCKED-WORDS 2026-12-14; ASR small.en also WER 0.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B044.w01",
+        "w": "But",
+        "t0": 0.0,
+        "t1": 0.16
+       },
+       {
+        "id": "B044.w02",
+        "w": "the",
+        "t0": 0.16,
+        "t1": 0.46
+       },
+       {
+        "id": "B044.w03",
+        "w": "houseboat",
+        "t0": 0.46,
+        "t1": 0.86
+       },
+       {
+        "id": "B044.w04",
+        "w": "was",
+        "t0": 0.86,
+        "t1": 1.06
+       },
+       {
+        "id": "B044.w05",
+        "w": "designed",
+        "t0": 1.06,
+        "t1": 1.46
+       },
+       {
+        "id": "B044.w06",
+        "w": "to",
+        "t0": 1.46,
+        "t1": 1.78
+       },
+       {
+        "id": "B044.w07",
+        "w": "be",
+        "t0": 1.78,
+        "t1": 1.9
+       },
+       {
+        "id": "B044.w08",
+        "w": "a",
+        "t0": 1.9,
+        "t1": 2.0
+       },
+       {
+        "id": "B044.w09",
+        "w": "home.",
+        "t0": 2.0,
+        "t1": 2.28
+       },
+       {
+        "id": "B044.w10",
+        "w": "Where",
+        "t0": 2.7,
+        "t1": 2.94
+       },
+       {
+        "id": "B044.w11",
+        "w": "does",
+        "t0": 2.94,
+        "t1": 3.08
+       },
+       {
+        "id": "B044.w12",
+        "w": "that",
+        "t0": 3.08,
+        "t1": 3.36
+       },
+       {
+        "id": "B044.w13",
+        "w": "purpose",
+        "t0": 3.36,
+        "t1": 3.68
+       },
+       {
+        "id": "B044.w14",
+        "w": "show",
+        "t0": 3.68,
+        "t1": 4.02
+       },
+       {
+        "id": "B044.w15",
+        "w": "up?",
+        "t0": 4.02,
+        "t1": 4.2
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B044.json + assets/audio/voice/placeholder-ravi/B044_ravi.wav",
+     "pause_after_s": 0.337271
+    },
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13 #B044",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "a home the map cannot hold",
+      "move": "houseboat shown as home: warm lit portholes, potted plant, chimney smoke, washing line, beside plain cutter; two arrows above stay exactly where they were",
+      "why": "purpose visible in picture, absent on map",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md home map cannot hold"
+     },
+     "layers": [
+      {
+       "id": "houseboat-home",
+       "role": "element",
+       "time": [
+        0.0,
+        4.61
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "warm lit portholes, potted plant, chimney smoke, washing line",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "arrows-refuse",
+       "role": "motion",
+       "time": [
+        0.0,
+        4.62
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "arrows refusing to move asks where purpose shows up",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B045",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
+     "take_sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755",
+     "take_dur_s": 5.324083,
+     "lead_s": 0.0,
+     "tail_s": 0.65,
+     "transcript": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+     "words": {
+      "take_sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0087,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.220 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0959
+      },
+      "items": [
+       {
+        "id": "B045.w01",
+        "w": "Move",
+        "t0": 0.0,
+        "t1": 0.5649
+       },
+       {
+        "id": "B045.w02",
+        "w": "it",
+        "t0": 0.5649,
+        "t1": 0.6658
+       },
+       {
+        "id": "B045.w03",
+        "w": "this",
+        "t0": 0.6658,
+        "t1": 0.8271
+       },
+       {
+        "id": "B045.w04",
+        "w": "way",
+        "t0": 0.8271,
+        "t1": 1.0491
+       },
+       {
+        "id": "B045.w05",
+        "w": "and",
+        "t0": 1.0491,
+        "t1": 1.3517
+       },
+       {
+        "id": "B045.w06",
+        "w": "its",
+        "t0": 1.3517,
+        "t1": 1.5736
+       },
+       {
+        "id": "B045.w07",
+        "w": "size",
+        "t0": 1.5736,
+        "t1": 1.7955
+       },
+       {
+        "id": "B045.w08",
+        "w": "changes.",
+        "t0": 1.7955,
+        "t1": 2.0779
+       },
+       {
+        "id": "B045.w09",
+        "w": "This",
+        "t0": 2.6025,
+        "t1": 2.6428
+       },
+       {
+        "id": "B045.w10",
+        "w": "way",
+        "t0": 2.6428,
+        "t1": 2.8244
+       },
+       {
+        "id": "B045.w11",
+        "w": "changes",
+        "t0": 2.8244,
+        "t1": 3.0463
+       },
+       {
+        "id": "B045.w12",
+        "w": "its",
+        "t0": 3.0463,
+        "t1": 3.2682
+       },
+       {
+        "id": "B045.w13",
+        "w": "history,",
+        "t0": 3.2682,
+        "t1": 3.5708
+       },
+       {
+        "id": "B045.w14",
+        "w": "lift",
+        "t0": 4.0752,
+        "t1": 4.1761
+       },
+       {
+        "id": "B045.w15",
+        "w": "it",
+        "t0": 4.1761,
+        "t1": 4.3576
+       },
+       {
+        "id": "B045.w16",
+        "w": "and",
+        "t0": 4.3576,
+        "t1": 4.5796
+       },
+       {
+        "id": "B045.w17",
+        "w": "its",
+        "t0": 4.5796,
+        "t1": 4.8216
+       },
+       {
+        "id": "B045.w18",
+        "w": "speed",
+        "t0": 4.8216,
+        "t1": 5.1041
+       },
+       {
+        "id": "B045.w19",
+        "w": "changes.",
+        "t0": 5.1041,
+        "t1": 5.324
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B045.json + assets/audio/voice/placeholder-ravi/B045_ravi.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15 #B045",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "three ways to move",
+      "move": "houseboat at tray centre, bracket [ size, history, speed ] under plates; floor arrows Size right and History back each with ghost copy slid along as named, then on 'Lift it' houseboat rises straight up, dashed drop line to ring/ghost, SPEED up arrow",
+      "why": "each move changes one number only",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md three ways to move"
+     },
+     "layers": [
+      {
+       "id": "size-ghost",
+       "role": "motion",
+       "time": [
+        0.0,
+        1.6
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "handwritten Size arrow right, ghost boat slides along it",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "history-ghost",
+       "role": "motion",
+       "time": [
+        1.7,
+        3.26
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "handwritten History arrow back, ghost slides along it",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "lift-speed",
+       "role": "motion",
+       "time": [
+        3.68,
+        5.14
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "on Lift it houseboat rises straight up, dashed drop line to ring+ghost, SPEED up-arrow",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P15",
+       "pulse": {
+        "at": 3.68,
+        "word": "B045.w13",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B046",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
+     "take_sha256": "ceda13f7510b85c99fad02bd7d682077b73b19192ac3828170045a26ec849808",
+     "take_dur_s": 3.815375,
+     "lead_s": 0.0,
+     "tail_s": 0.133563,
+     "transcript": "To give purpose a direction of its own, we'd need a fourth number.",
+     "words": {
+      "take_sha256": "ceda13f7510b85c99fad02bd7d682077b73b19192ac3828170045a26ec849808",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B046.w01",
+        "w": "To",
+        "t0": 0.0,
+        "t1": 0.32
+       },
+       {
+        "id": "B046.w02",
+        "w": "give",
+        "t0": 0.32,
+        "t1": 0.72
+       },
+       {
+        "id": "B046.w03",
+        "w": "purpose",
+        "t0": 0.72,
+        "t1": 1.1
+       },
+       {
+        "id": "B046.w04",
+        "w": "a",
+        "t0": 1.1,
+        "t1": 1.64
+       },
+       {
+        "id": "B046.w05",
+        "w": "direction",
+        "t0": 1.64,
+        "t1": 1.76
+       },
+       {
+        "id": "B046.w06",
+        "w": "of",
+        "t0": 1.76,
+        "t1": 1.94
+       },
+       {
+        "id": "B046.w07",
+        "w": "its",
+        "t0": 1.94,
+        "t1": 2.1
+       },
+       {
+        "id": "B046.w08",
+        "w": "own,",
+        "t0": 2.1,
+        "t1": 2.58
+       },
+       {
+        "id": "B046.w09",
+        "w": "we'd",
+        "t0": 2.92,
+        "t1": 3.03
+       },
+       {
+        "id": "B046.w10",
+        "w": "need",
+        "t0": 3.03,
+        "t1": 3.14
+       },
+       {
+        "id": "B046.w11",
+        "w": "a",
+        "t0": 3.14,
+        "t1": 3.4
+       },
+       {
+        "id": "B046.w12",
+        "w": "fourth",
+        "t0": 3.4,
+        "t1": 3.6
+       },
+       {
+        "id": "B046.w13",
+        "w": "number.",
+        "t0": 3.6,
+        "t1": 3.78
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B046.json + assets/audio/voice/placeholder-ravi/B046_ravi.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16 #B046",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the fourth number",
+      "move": "three axes meet at right angles at houseboat corner; bracket gains fourth slot with question mark on 'we'd need a fourth number', empty slot held",
+      "why": "purpose needs a fourth slot",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md empty fourth slot"
+     },
+     "layers": [
+      {
+       "id": "fourth-slot",
+       "role": "element",
+       "time": [
+        2.2,
+        3.71
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "bracket [ size, history, speed, ? ] orange question mark on fourth number",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+       "pulse": {
+        "at": 2.2,
+        "word": "B046.w11",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "three-axes-corner",
+       "role": "motion",
+       "time": [
+        0.0,
+        3.71
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "three teal axes at right angles from houseboat corner",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B047",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
+     "take_sha256": "f83ef7eb6918c1b29f4dfc39dabdf972dd1de4815fc5acfe6ac2f0182a47724b",
+     "take_dur_s": 6.058708,
+     "lead_s": 0.25,
+     "tail_s": 0.123375,
+     "transcript": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three.",
+     "words": {
+      "take_sha256": "f83ef7eb6918c1b29f4dfc39dabdf972dd1de4815fc5acfe6ac2f0182a47724b",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.986,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.320 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1613
+      },
+      "items": [
+       {
+        "id": "B047.w01",
+        "w": "Where",
+        "t0": 0.0,
+        "t1": 0.5916
+       },
+       {
+        "id": "B047.w02",
+        "w": "could",
+        "t0": 0.5916,
+        "t1": 0.848
+       },
+       {
+        "id": "B047.w03",
+        "w": "its",
+        "t0": 0.848,
+        "t1": 1.0255
+       },
+       {
+        "id": "B047.w04",
+        "w": "arrow",
+        "t0": 1.0255,
+        "t1": 1.2227
+       },
+       {
+        "id": "B047.w05",
+        "w": "go?",
+        "t0": 1.2227,
+        "t1": 1.5974
+       },
+       {
+        "id": "B047.w06",
+        "w": "There's",
+        "t0": 2.0312,
+        "t1": 2.2482
+       },
+       {
+        "id": "B047.w07",
+        "w": "no",
+        "t0": 2.2482,
+        "t1": 2.5637
+       },
+       {
+        "id": "B047.w08",
+        "w": "direction",
+        "t0": 2.5637,
+        "t1": 2.9187
+       },
+       {
+        "id": "B047.w09",
+        "w": "left",
+        "t0": 2.9187,
+        "t1": 3.3131
+       },
+       {
+        "id": "B047.w10",
+        "w": "in",
+        "t0": 3.3131,
+        "t1": 3.5497
+       },
+       {
+        "id": "B047.w11",
+        "w": "this",
+        "t0": 3.5497,
+        "t1": 3.668
+       },
+       {
+        "id": "B047.w12",
+        "w": "room",
+        "t0": 3.668,
+        "t1": 3.9441
+       },
+       {
+        "id": "B047.w13",
+        "w": "that's",
+        "t0": 3.9441,
+        "t1": 4.4371
+       },
+       {
+        "id": "B047.w14",
+        "w": "perpendicular",
+        "t0": 4.4371,
+        "t1": 4.8513
+       },
+       {
+        "id": "B047.w15",
+        "w": "to",
+        "t0": 4.8513,
+        "t1": 5.4429
+       },
+       {
+        "id": "B047.w16",
+        "w": "all",
+        "t0": 5.4429,
+        "t1": 5.7387
+       },
+       {
+        "id": "B047.w17",
+        "w": "three.",
+        "t0": 5.7387,
+        "t1": 6.0587
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B047.json + assets/audio/voice/placeholder-ravi/B047_ravi.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17 #B047",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked low view"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "no direction left",
+      "move": "same camera/layout, bracket back to three names, one right-angle mark at corner, three faint dashed trial lines from corner lying on tray floor, every candidate falling back into room, none perpendicular to all three",
+      "why": "trial directions all fall back into room",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md no direction left"
+     },
+     "layers": [
+      {
+       "id": "right-angle-mark",
+       "role": "element",
+       "time": [
+        0.25,
+        6.1
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "one small right-angle mark at houseboat corner",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "trial-lines",
+       "role": "motion",
+       "time": [
+        0.25,
+        6.11
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; fade on perpendicular PROPOSED not panel",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B048",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B048_ravi.wav",
+     "take_sha256": "6c280df52b34148a85f47a564e0d17470841964d6fcd85d90a479731b0d872ce",
+     "take_dur_s": 3.680917,
+     "lead_s": 0.25,
+     "tail_s": 0.4,
+     "transcript": "Let's step inside the computer and look at our map another way.",
+     "words": {
+      "take_sha256": "6c280df52b34148a85f47a564e0d17470841964d6fcd85d90a479731b0d872ce",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9019,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.380 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2791
+      },
+      "items": [
+       {
+        "id": "B048.w01",
+        "w": "Let's",
+        "t0": 0.0,
+        "t1": 0.5411
+       },
+       {
+        "id": "B048.w02",
+        "w": "step",
+        "t0": 0.5411,
+        "t1": 0.9199
+       },
+       {
+        "id": "B048.w03",
+        "w": "inside",
+        "t0": 0.9199,
+        "t1": 1.1003
+       },
+       {
+        "id": "B048.w04",
+        "w": "the",
+        "t0": 1.1003,
+        "t1": 1.443
+       },
+       {
+        "id": "B048.w05",
+        "w": "computer",
+        "t0": 1.443,
+        "t1": 1.7136
+       },
+       {
+        "id": "B048.w06",
+        "w": "and",
+        "t0": 1.7136,
+        "t1": 2.1104
+       },
+       {
+        "id": "B048.w07",
+        "w": "look",
+        "t0": 2.1104,
+        "t1": 2.5073
+       },
+       {
+        "id": "B048.w08",
+        "w": "at",
+        "t0": 2.5073,
+        "t1": 2.5974
+       },
+       {
+        "id": "B048.w09",
+        "w": "our",
+        "t0": 2.5974,
+        "t1": 2.6696
+       },
+       {
+        "id": "B048.w10",
+        "w": "map",
+        "t0": 2.6696,
+        "t1": 2.85
+       },
+       {
+        "id": "B048.w11",
+        "w": "another",
+        "t0": 2.85,
+        "t1": 3.3009
+       },
+       {
+        "id": "B048.w12",
+        "w": "way.",
+        "t0": 3.3009,
+        "t1": 3.6809
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B048.json + assets/audio/voice/placeholder-ravi/B048_ravi.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 #B048",
+     "legacy_picture": true,
+     "camera": {
+      "move": "push",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "leave tray, track right along table, push into screen"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "step inside the computer",
+      "move": "camera leaves tray and arrow flower, travels along table to small retro computer with one tiny pale dot on dark screen, pushes in until screen fills frame",
+      "why": "room has no direction left; hinge to Unit 5",
+      "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md hinge out"
+     },
+     "layers": [
+      {
+       "id": "retro-computer",
+       "role": "element",
+       "time": [
+        0.25,
+        3.9
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "small cream retro computer, dark screen one tiny pale dot",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "screen-push",
+       "role": "motion",
+       "time": [
+        1.5,
+        3.91
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "push in until screen fills frame, Unit 5 opens on same move",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+       "pulse": {
+        "at": 0.25,
+        "word": "B048.w01",
+        "kind": "TARGET"
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
    }
   ]
  }

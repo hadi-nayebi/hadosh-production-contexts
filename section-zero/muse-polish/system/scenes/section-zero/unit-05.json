@@ -1,494 +1,2840 @@
 {
- "_readme": [
-  "unit-05 AUDIO LAYER compartment (Hadi 2026-12-13 14:04 EST): Unit 5: inside the computer, shared starting point, boatness, concept space.",
-  "Every beat = its own audio take + values for the pauses around it (layout.beats: lead_s before the voice, tail_s after it, silent_s for a beat with no narration; layout.pause_after_s after the unit). Times in beats/audio_runs/units are GENERATED from those values by tools/audio_layout.py --write (then tools/music_fill.py --write). Change spacing by editing a value, never a time.",
-  "No picture yet: beats carry no layers and no background image (the film background colour shows), so this unit plays as a podcast-style explainer. Visual layers are later atomic jobs from the approved unit PDF, one element at a time.",
-  "Takes: Ravi TTS placeholders of the LOCKED wording (pace 4.8-5.4 syl/s speech-only, never time-stretched, never clone); one-for-one swap when Hadi clone takes exist."
- ],
- "units": [
-  {
-   "id": "unit-05",
-   "name": "Unit 5: inside the computer, shared starting point, boatness, concept space",
-   "purpose": "locked transcript unit-05, audio layer",
-   "beats": [
-    "B049",
-    "B056"
+ "schema": "compartments/3",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + beats; each beat = speech audio block with words inline + SFX + visual layers. Music at video level (root). C3-MIGRATE-U05 row 52887: merged staging unit-05 (timing/gain/assets/written) + VC skeleton/choreo; C27 word fixes noted per beat.",
+ "unit": {
+  "id": "unit-05",
+  "visual": {
+   "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md",
+   "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "material": "wire",
+   "camera_rig": {
+    "lens_mm": 35,
+    "default_move": "push",
+    "ease": "smooth"
+   },
+   "assets": {
+    "computer-void": {
+     "path": "assets/computer/void.png",
+     "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
+    },
+    "ravi-b049": {
+     "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+     "sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B049: \"Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.\" 8.444833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, not time-stretched, 35 syl pace 5.218 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 8.444833,
+     "speech_s": [
+      0.0,
+      8.44
+     ]
+    },
+    "ravi-b050": {
+     "src": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+     "sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+     "note": "Ravi TTS placeholder (SKEL-FIX-B050 2026-12-11: new take speed 112, words == final_script B050 exactly, not time-stretched; pace 5.30 syl/s manual 28 syl speech-only -35dB, 5.07 at -40dB, -21.0 LUFS). One-for-one swap when the Hadi clone take of this wording exists.",
+     "dur_s": 6.188833,
+     "speech_s": [
+      0.0,
+      6.18
+     ]
+    },
+    "ravi-b051": {
+     "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+     "sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B051: \"Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?\" 8.260708 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 31 syl pace 4.85 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 8.260708,
+     "speech_s": [
+      0.0,
+      8.26
+     ]
+    },
+    "ravi-b052": {
+     "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+     "sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B052: \"What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.\" 7.8895 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, not time-stretched, 31 syl pace 5.265 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 7.8895,
+     "speech_s": [
+      0.0,
+      7.88
+     ]
+    },
+    "ravi-b052.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+     "sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B052.1: \"Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.\" 9.965833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), not time-stretched, 31 syl pace 5.109 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 9.965833,
+     "speech_s": [
+      0.0,
+      9.96
+     ]
+    },
+    "ravi-b053": {
+     "src": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+     "sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B053: \"From the side, most of each arrow runs together.\" 2.630958 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 12 syl pace 4.819 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 2.630958,
+     "speech_s": [
+      0.0,
+      2.63
+     ]
+    },
+    "ravi-b053.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+     "sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B053.1: \"There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.\" 16.871896 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, not time-stretched, 68 syl pace 4.989 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 16.871896,
+     "speech_s": [
+      0.0,
+      16.87
+     ]
+    },
+    "ravi-b054": {
+     "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+     "sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B054: \"On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.\" 7.574917 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, not time-stretched, 28 syl pace 4.814 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 7.574917,
+     "speech_s": [
+      0.0,
+      7.57
+     ]
+    },
+    "ravi-b055": {
+     "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+     "sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B055: \"This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.\" 23.940208 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, not time-stretched, 88 syl pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 23.940208,
+     "speech_s": [
+      0.0,
+      23.94
+     ]
+    },
+    "ravi-b056": {
+     "src": "assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+     "sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B056: \"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.\" 7.984542 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, not time-stretched, 34 syl pace 5.272 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 7.984542,
+     "speech_s": [
+      0.0,
+      7.98
+     ]
+    }
+   },
+   "carry_in": [
+    {
+     "node": "kept-photos",
+     "state": {
+      "visible": true,
+      "pose": "two kept workshop pictures recalled in void"
+     }
+    }
    ],
-   "theme_rules": {
-    "look": "no picture yet (audio layer)"
-   },
-   "scope": "audio layer first; visuals from the approved unit PDF",
-   "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-   "src_complete": true
-  }
- ],
- "beats": [
-  {
-   "id": "B049",
-   "unit": "unit-05",
-   "arc": "ARC-5",
-   "written": {
-    "narration": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B049 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049"
-  },
-  {
-   "id": "B049.1",
-   "unit": "unit-05",
-   "arc": "ARC-5",
-   "written": {
-    "narration": "(no narration: the arrows lift out of the photo in the picture only)"
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B049.1 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "hold_s": 2.0
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049.1"
-  },
-  {
-   "id": "B050",
-   "unit": "unit-05",
-   "arc": "ARC-5",
-   "written": {
-    "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B050 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B050"
-  },
-  {
-   "id": "B051",
-   "unit": "unit-05",
-   "arc": "ARC-5",
-   "written": {
-    "narration": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?"
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B051 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.4
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B051"
-  },
-  {
-   "id": "B052",
-   "unit": "unit-05",
-   "arc": "ARC-6",
-   "written": {
-    "narration": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B052 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B052"
-  },
-  {
-   "id": "B052.1",
-   "unit": "unit-05",
-   "arc": "ARC-6",
-   "written": {
-    "narration": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B052.1 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B052.1"
-  },
-  {
-   "id": "B053",
-   "unit": "unit-05",
-   "arc": "ARC-6",
-   "written": {
-    "narration": "From the side, most of each arrow runs together."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B053 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B053"
-  },
-  {
-   "id": "B053.1",
-   "unit": "unit-05",
-   "arc": "ARC-6",
-   "written": {
-    "narration": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B053.1 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B053.1"
-  },
-  {
-   "id": "B054",
-   "unit": "unit-05",
-   "arc": "ARC-6",
-   "written": {
-    "narration": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B054 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B054"
-  },
-  {
-   "id": "B055",
-   "unit": "unit-05",
-   "arc": "ARC-7",
-   "written": {
-    "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B055 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.2
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B055"
-  },
-  {
-   "id": "B056",
-   "unit": "unit-05",
-   "arc": "ARC-8",
-   "written": {
-    "narration": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view."
-   },
-   "visual": {
-    "layers": [],
-    "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
-   },
-   "layer": {
-    "maturity": "audio",
-    "source": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "next": "VISUAL-B056 from the approved unit-05 PDF"
-   },
-   "timing": {
-    "lead_s": 0.25,
-    "tail_s": 0.4
-   },
-   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B056"
-  }
- ],
- "assets": {
-  "ravi-b049": {
-   "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
-   "sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B049: \"Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.\" 8.444833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, not time-stretched, 35 syl pace 5.218 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 8.444833,
-   "speech_s": [
-    0.0,
-    8.44
-   ]
-  },
-  "ravi-b050": {
-   "src": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
-   "sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B050 2026-12-11: new take speed 112, words == final_script B050 exactly, not time-stretched; pace 5.30 syl/s manual 28 syl speech-only -35dB, 5.07 at -40dB, -21.0 LUFS). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 6.188833,
-   "speech_s": [
-    0.0,
-    6.18
-   ]
-  },
-  "ravi-b051": {
-   "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
-   "sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B051: \"Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?\" 8.260708 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 31 syl pace 4.85 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 8.260708,
-   "speech_s": [
-    0.0,
-    8.26
-   ]
-  },
-  "ravi-b052": {
-   "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
-   "sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B052: \"What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.\" 7.8895 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, not time-stretched, 31 syl pace 5.265 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 7.8895,
-   "speech_s": [
-    0.0,
-    7.88
-   ]
-  },
-  "ravi-b052.1": {
-   "src": "assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
-   "sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B052.1: \"Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.\" 9.965833 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), not time-stretched, 31 syl pace 5.109 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 9.965833,
-   "speech_s": [
-    0.0,
-    9.96
-   ]
-  },
-  "ravi-b053": {
-   "src": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
-   "sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B053: \"From the side, most of each arrow runs together.\" 2.630958 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, not time-stretched, 12 syl pace 4.819 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 2.630958,
-   "speech_s": [
-    0.0,
-    2.63
-   ]
-  },
-  "ravi-b053.1": {
-   "src": "assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
-   "sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B053.1: \"There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.\" 16.871896 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, not time-stretched, 68 syl pace 4.989 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 16.871896,
-   "speech_s": [
-    0.0,
-    16.87
-   ]
-  },
-  "ravi-b054": {
-   "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
-   "sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B054: \"On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.\" 7.574917 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, not time-stretched, 28 syl pace 4.814 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 7.574917,
-   "speech_s": [
-    0.0,
-    7.57
-   ]
-  },
-  "ravi-b055": {
-   "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
-   "sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B055: \"This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.\" 23.940208 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, not time-stretched, 88 syl pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 23.940208,
-   "speech_s": [
-    0.0,
-    23.94
-   ]
-  },
-  "ravi-b056": {
-   "src": "assets/audio/voice/placeholder-ravi/B056_ravi.wav",
-   "sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B056: \"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.\" 7.984542 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, not time-stretched, 34 syl pace 5.272 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 7.984542,
-   "speech_s": [
-    0.0,
-    7.98
-   ]
-  }
- },
- "audio_runs": {
-  "audio-unit-05": [
-   {
-    "id": "voice-b049",
-    "asset": "ravi-b049",
-    "gain": 0.891,
-    "why": "B049 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, 35 syl pace 5.218 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b049",
-     "previous": null
+   "carry": [
+    {
+     "node": "arrow-set-boats",
+     "from": "B049",
+     "until": "B056",
+     "src": "CHOREOGRAPHY_v7 persist: same arrow set B049-B056"
     },
-    "beat": "B049"
-   },
-   {
-    "id": "voice-b050",
-    "asset": "ravi-b050",
-    "gain": 0.891,
-    "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b050",
-     "previous": null
+    {
+     "node": "wire-boat-stream",
+     "from": "B055",
+     "until": "B056",
+     "src": "CHOREOGRAPHY_v7 persist: wire-boat stream and average carry B055 into B056 and leave together"
+    }
+   ],
+   "carry_out": [
+    {
+     "node": "boatness-tag",
+     "state": {
+      "visible": true
+     }
     },
-    "beat": "B050"
-   },
-   {
-    "id": "voice-b051",
-    "asset": "ravi-b051",
-    "gain": 0.891,
-    "why": "B051 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 31 syl pace 4.85 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b051",
-     "previous": null
-    },
-    "beat": "B051"
-   },
-   {
-    "id": "voice-b052",
-    "asset": "ravi-b052",
-    "gain": 0.891,
-    "why": "B052 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, 31 syl pace 5.265 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b052",
-     "previous": null
-    },
-    "beat": "B052"
-   },
-   {
-    "id": "voice-b052.1",
-    "asset": "ravi-b052.1",
-    "gain": 0.891,
-    "why": "B052.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), 31 syl pace 5.109 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b052.1",
-     "previous": null
-    },
-    "beat": "B052.1"
-   },
-   {
-    "id": "voice-b053",
-    "asset": "ravi-b053",
-    "gain": 0.891,
-    "why": "B053 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 12 syl pace 4.819 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b053",
-     "previous": null
-    },
-    "beat": "B053"
-   },
-   {
-    "id": "voice-b053.1",
-    "asset": "ravi-b053.1",
-    "gain": 0.891,
-    "why": "B053.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, 68 syl pace 4.989 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b053.1",
-     "previous": null
-    },
-    "beat": "B053.1"
-   },
-   {
-    "id": "voice-b054",
-    "asset": "ravi-b054",
-    "gain": 0.891,
-    "why": "B054 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, 28 syl pace 4.814 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b054",
-     "previous": null
-    },
-    "beat": "B054"
-   },
-   {
-    "id": "voice-b055",
-    "asset": "ravi-b055",
-    "gain": 0.891,
-    "why": "B055 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, 88 syl pace 5.026 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b055",
-     "previous": null
-    },
-    "beat": "B055"
-   },
-   {
-    "id": "voice-b056",
-    "asset": "ravi-b056",
-    "gain": 0.891,
-    "why": "B056 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, 34 syl pace 5.272 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
-    "voices": {
-     "hadi": null,
-     "ravi": "ravi-b056",
-     "previous": null
-    },
-    "beat": "B056"
+    {
+     "node": "marker",
+     "state": {
+      "visible": true
+     }
+    }
+   ],
+   "nodes": [
+    {
+     "id": "boatness-tag",
+     "time": [
+      [
+       "@B055",
+       0.0
+      ],
+      [
+       "@B056",
+       8.0
+      ]
+     ],
+     "src": "unit-05 PDF v7 P134"
+    }
+   ],
+   "background": {
+    "asset": "computer-void",
+    "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
    }
-  ]
+  },
+  "beats": [
+   {
+    "id": "B049",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+     "take_sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+     "take_dur_s": 8.444833,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction.",
+     "words": {
+      "take_sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9861,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2152
+      },
+      "items": [
+       {
+        "id": "B049.w01",
+        "w": "Remember",
+        "t0": 0.0,
+        "t1": 0.5522
+       },
+       {
+        "id": "B049.w02",
+        "w": "this",
+        "t0": 0.5522,
+        "t1": 0.7888
+       },
+       {
+        "id": "B049.w03",
+        "w": "photograph?",
+        "t0": 0.7888,
+        "t1": 1.1241
+       },
+       {
+        "id": "B049.w04",
+        "w": "We",
+        "t0": 1.9721,
+        "t1": 2.0313
+       },
+       {
+        "id": "B049.w05",
+        "w": "gave",
+        "t0": 2.0313,
+        "t1": 2.1693
+       },
+       {
+        "id": "B049.w06",
+        "w": "each",
+        "t0": 2.1693,
+        "t1": 2.5835
+       },
+       {
+        "id": "B049.w07",
+        "w": "boat",
+        "t0": 2.5835,
+        "t1": 2.8103
+       },
+       {
+        "id": "B049.w08",
+        "w": "word",
+        "t0": 2.8103,
+        "t1": 3.0371
+       },
+       {
+        "id": "B049.w09",
+        "w": "two",
+        "t0": 3.0371,
+        "t1": 3.4315
+       },
+       {
+        "id": "B049.w10",
+        "w": "numbers,",
+        "t0": 3.4315,
+        "t1": 3.8259
+       },
+       {
+        "id": "B049.w11",
+        "w": "one",
+        "t0": 4.1809,
+        "t1": 4.3387
+       },
+       {
+        "id": "B049.w12",
+        "w": "for",
+        "t0": 4.3387,
+        "t1": 4.4964
+       },
+       {
+        "id": "B049.w13",
+        "w": "size",
+        "t0": 4.4964,
+        "t1": 4.6936
+       },
+       {
+        "id": "B049.w14",
+        "w": "and",
+        "t0": 4.6936,
+        "t1": 5.1472
+       },
+       {
+        "id": "B049.w15",
+        "w": "one",
+        "t0": 5.1472,
+        "t1": 5.3642
+       },
+       {
+        "id": "B049.w16",
+        "w": "for",
+        "t0": 5.3642,
+        "t1": 5.5614
+       },
+       {
+        "id": "B049.w17",
+        "w": "history.",
+        "t0": 5.5614,
+        "t1": 5.7783
+       },
+       {
+        "id": "B049.w18",
+        "w": "Together",
+        "t0": 6.508,
+        "t1": 6.7446
+       },
+       {
+        "id": "B049.w19",
+        "w": "they",
+        "t0": 6.7446,
+        "t1": 7.1193
+       },
+       {
+        "id": "B049.w20",
+        "w": "gave",
+        "t0": 7.1193,
+        "t1": 7.2771
+       },
+       {
+        "id": "B049.w21",
+        "w": "each",
+        "t0": 7.2771,
+        "t1": 7.6321
+       },
+       {
+        "id": "B049.w22",
+        "w": "word",
+        "t0": 7.6321,
+        "t1": 7.9279
+       },
+       {
+        "id": "B049.w23",
+        "w": "a",
+        "t0": 7.9279,
+        "t1": 8.1448
+       },
+       {
+        "id": "B049.w24",
+        "w": "direction.",
+        "t0": 8.1448,
+        "t1": 8.4448
+       }
+      ],
+      "fix": "C27: ASR token boatward split into locked transcript boat+word at span midpoint"
+     },
+     "src": "plans/context/audio/onsets/B049.json + assets/audio/voice/placeholder-ravi/B049_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+     "camera": {
+      "move": "push",
+      "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "top-down"
+       },
+       {
+        "at": {
+         "word": "B049.w03",
+         "off": -0.02
+        },
+        "pose": "low-oblique"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "first kept print comes close in the void",
+      "move": "push",
+      "why": "print recalled, arrows about to lift",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B049",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "extract"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049"
+      }
+     ]
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049"
+   },
+   {
+    "id": "B049.1",
+    "audio": {
+     "silent_s": 2.0,
+     "src": "plans/context/audio/onsets/B049.1.json (no voice)"
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
+     "camera": {
+      "move": "push",
+      "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "low-oblique"
+       },
+       {
+        "at": 2.0,
+        "pose": "low-oblique"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "arrows lift out of the first print",
+      "move": "push",
+      "why": "background drops away, arrows remain",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B049.1",
+       "role": "element",
+       "time": [
+        0.0,
+        2.0
+       ],
+       "entry": {
+        "kind": "extract"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1"
+      }
+     ]
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "(no narration: the arrows lift out of the photo in the picture only)"
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B049.1"
+   },
+   {
+    "id": "B050",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+     "take_sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+     "take_dur_s": 6.188833,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+     "words": {
+      "take_sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9655,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2102
+      },
+      "items": [
+       {
+        "id": "B050.w01",
+        "w": "Then",
+        "t0": 0.0,
+        "t1": 0.3659
+       },
+       {
+        "id": "B050.w02",
+        "w": "we",
+        "t0": 0.3659,
+        "t1": 0.5011
+       },
+       {
+        "id": "B050.w03",
+        "w": "gave",
+        "t0": 0.5011,
+        "t1": 0.6363
+       },
+       {
+        "id": "B050.w04",
+        "w": "speed",
+        "t0": 0.6363,
+        "t1": 0.868
+       },
+       {
+        "id": "B050.w05",
+        "w": "its",
+        "t0": 0.868,
+        "t1": 1.1383
+       },
+       {
+        "id": "B050.w06",
+        "w": "own",
+        "t0": 1.1383,
+        "t1": 1.3507
+       },
+       {
+        "id": "B050.w07",
+        "w": "axis.",
+        "t0": 1.3507,
+        "t1": 1.6413
+       },
+       {
+        "id": "B050.w08",
+        "w": "That",
+        "t0": 2.2593,
+        "t1": 2.3162
+       },
+       {
+        "id": "B050.w09",
+        "w": "third",
+        "t0": 2.3162,
+        "t1": 2.5093
+       },
+       {
+        "id": "B050.w10",
+        "w": "number",
+        "t0": 2.5093,
+        "t1": 2.9148
+       },
+       {
+        "id": "B050.w11",
+        "w": "lifted",
+        "t0": 2.9148,
+        "t1": 3.1852
+       },
+       {
+        "id": "B050.w12",
+        "w": "some",
+        "t0": 3.1852,
+        "t1": 3.61
+       },
+       {
+        "id": "B050.w13",
+        "w": "arrows",
+        "t0": 3.61,
+        "t1": 3.8224
+       },
+       {
+        "id": "B050.w14",
+        "w": "above",
+        "t0": 3.8224,
+        "t1": 4.1903
+       },
+       {
+        "id": "B050.w15",
+        "w": "the",
+        "t0": 4.1903,
+        "t1": 4.422
+       },
+       {
+        "id": "B050.w16",
+        "w": "plane",
+        "t0": 4.422,
+        "t1": 4.6334
+       },
+       {
+        "id": "B050.w17",
+        "w": "and",
+        "t0": 4.6334,
+        "t1": 5.0003
+       },
+       {
+        "id": "B050.w18",
+        "w": "sent",
+        "t0": 5.0003,
+        "t1": 5.3102
+       },
+       {
+        "id": "B050.w19",
+        "w": "others",
+        "t0": 5.3102,
+        "t1": 5.5806
+       },
+       {
+        "id": "B050.w20",
+        "w": "below",
+        "t0": 5.5806,
+        "t1": 5.9088
+       },
+       {
+        "id": "B050.w21",
+        "w": "it.",
+        "t0": 5.9088,
+        "t1": 6.1888
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B050.json + assets/audio/voice/placeholder-ravi/B050_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+     "camera": {
+      "move": "hold",
+      "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "speed-print viewpoint"
+       },
+       {
+        "at": {
+         "word": "B050.w03",
+         "off": -0.02
+        },
+        "pose": "low side"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "speed print same treatment, rise and sink",
+      "move": "hold",
+      "why": "no flip: camera preset to print viewpoint",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B050",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050"
+      }
+     ]
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B050"
+   },
+   {
+    "id": "B051",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+     "take_sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+     "take_dur_s": 8.260708,
+     "lead_s": 0.25,
+     "tail_s": 0.4,
+     "transcript": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?",
+     "words": {
+      "take_sha256": "e245fc7f6be2ed61c518a3cd74f503534cca64145c0195640ca27b31c3c2f4f3",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B051.w01",
+        "w": "Here,",
+        "t0": 0.0,
+        "t1": 0.38
+       },
+       {
+        "id": "B051.w02",
+        "w": "each",
+        "t0": 0.559,
+        "t1": 0.739
+       },
+       {
+        "id": "B051.w03",
+        "w": "boat",
+        "t0": 0.739,
+        "t1": 0.979
+       },
+       {
+        "id": "B051.w04",
+        "w": "sits",
+        "t0": 0.979,
+        "t1": 1.319
+       },
+       {
+        "id": "B051.w05",
+        "w": "at",
+        "t0": 1.319,
+        "t1": 1.5
+       },
+       {
+        "id": "B051.w06",
+        "w": "the",
+        "t0": 1.5,
+        "t1": 1.619
+       },
+       {
+        "id": "B051.w07",
+        "w": "tip",
+        "t0": 1.619,
+        "t1": 1.94
+       },
+       {
+        "id": "B051.w08",
+        "w": "of",
+        "t0": 1.94,
+        "t1": 2.039
+       },
+       {
+        "id": "B051.w09",
+        "w": "its",
+        "t0": 2.039,
+        "t1": 2.16
+       },
+       {
+        "id": "B051.w10",
+        "w": "arrow.",
+        "t0": 2.16,
+        "t1": 2.36
+       },
+       {
+        "id": "B051.w11",
+        "w": "Size,",
+        "t0": 2.959,
+        "t1": 3.08
+       },
+       {
+        "id": "B051.w12",
+        "w": "history,",
+        "t0": 3.52,
+        "t1": 3.679
+       },
+       {
+        "id": "B051.w13",
+        "w": "and",
+        "t0": 4.08,
+        "t1": 4.099
+       },
+       {
+        "id": "B051.w14",
+        "w": "speed",
+        "t0": 4.099,
+        "t1": 4.339
+       },
+       {
+        "id": "B051.w15",
+        "w": "show",
+        "t0": 4.339,
+        "t1": 4.699
+       },
+       {
+        "id": "B051.w16",
+        "w": "how",
+        "t0": 4.699,
+        "t1": 4.959
+       },
+       {
+        "id": "B051.w17",
+        "w": "one",
+        "t0": 4.959,
+        "t1": 5.239
+       },
+       {
+        "id": "B051.w18",
+        "w": "differs",
+        "t0": 5.239,
+        "t1": 5.619
+       },
+       {
+        "id": "B051.w19",
+        "w": "from",
+        "t0": 5.619,
+        "t1": 5.94
+       },
+       {
+        "id": "B051.w20",
+        "w": "the",
+        "t0": 5.94,
+        "t1": 6.039
+       },
+       {
+        "id": "B051.w21",
+        "w": "next,",
+        "t0": 6.039,
+        "t1": 6.199
+       },
+       {
+        "id": "B051.w22",
+        "w": "but",
+        "t0": 6.5,
+        "t1": 6.58
+       },
+       {
+        "id": "B051.w23",
+        "w": "what",
+        "t0": 6.58,
+        "t1": 7.059
+       },
+       {
+        "id": "B051.w24",
+        "w": "makes",
+        "t0": 7.059,
+        "t1": 7.22
+       },
+       {
+        "id": "B051.w25",
+        "w": "them",
+        "t0": 7.22,
+        "t1": 7.399
+       },
+       {
+        "id": "B051.w26",
+        "w": "all",
+        "t0": 7.399,
+        "t1": 7.759
+       },
+       {
+        "id": "B051.w27",
+        "w": "boats?",
+        "t0": 7.759,
+        "t1": 8.119
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B051.json + assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051",
+     "camera": {
+      "move": "orbit",
+      "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "low side"
+       },
+       {
+        "at": {
+         "word": "B051.w03",
+         "off": -0.02
+        },
+        "pose": "three-quarter"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "orbit to three-quarter view of the arrow set",
+      "move": "orbit",
+      "why": "differences seen close before pull-back",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B051",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051"
+      }
+     ]
+    },
+    "arc": "ARC-5",
+    "written": {
+     "narration": "Here, each boat sits at the tip of its arrow. Size, history, and speed show how one differs from the next. But what makes them all boats?"
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B051"
+   },
+   {
+    "id": "B052",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+     "take_sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+     "take_dur_s": 7.8895,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is.",
+     "words": {
+      "take_sha256": "4059f03b0952d4b33f70983b0b5ace0a43f743d2a2963213378639f0ea7bddd2",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B052.w01",
+        "w": "What",
+        "t0": 0.0,
+        "t1": 0.26
+       },
+       {
+        "id": "B052.w02",
+        "w": "they",
+        "t0": 0.26,
+        "t1": 0.4
+       },
+       {
+        "id": "B052.w03",
+        "w": "share",
+        "t0": 0.4,
+        "t1": 0.64
+       },
+       {
+        "id": "B052.w04",
+        "w": "needs",
+        "t0": 0.64,
+        "t1": 0.98
+       },
+       {
+        "id": "B052.w05",
+        "w": "one",
+        "t0": 0.98,
+        "t1": 1.48
+       },
+       {
+        "id": "B052.w06",
+        "w": "more",
+        "t0": 1.48,
+        "t1": 1.72
+       },
+       {
+        "id": "B052.w07",
+        "w": "direction,",
+        "t0": 1.72,
+        "t1": 2.06
+       },
+       {
+        "id": "B052.w08",
+        "w": "perpendicular",
+        "t0": 2.38,
+        "t1": 2.72
+       },
+       {
+        "id": "B052.w09",
+        "w": "to",
+        "t0": 2.72,
+        "t1": 3.36
+       },
+       {
+        "id": "B052.w10",
+        "w": "all",
+        "t0": 3.36,
+        "t1": 3.56
+       },
+       {
+        "id": "B052.w11",
+        "w": "three.",
+        "t0": 3.56,
+        "t1": 3.84
+       },
+       {
+        "id": "B052.w12",
+        "w": "In",
+        "t0": 4.5,
+        "t1": 4.58
+       },
+       {
+        "id": "B052.w13",
+        "w": "the",
+        "t0": 4.58,
+        "t1": 4.66
+       },
+       {
+        "id": "B052.w14",
+        "w": "workshop",
+        "t0": 4.66,
+        "t1": 4.88
+       },
+       {
+        "id": "B052.w15",
+        "w": "there",
+        "t0": 4.88,
+        "t1": 5.26
+       },
+       {
+        "id": "B052.w16",
+        "w": "was",
+        "t0": 5.26,
+        "t1": 5.38
+       },
+       {
+        "id": "B052.w17",
+        "w": "no",
+        "t0": 5.38,
+        "t1": 5.66
+       },
+       {
+        "id": "B052.w18",
+        "w": "room",
+        "t0": 5.66,
+        "t1": 5.9
+       },
+       {
+        "id": "B052.w19",
+        "w": "for",
+        "t0": 5.9,
+        "t1": 6.14
+       },
+       {
+        "id": "B052.w20",
+        "w": "it.",
+        "t0": 6.14,
+        "t1": 6.28
+       },
+       {
+        "id": "B052.w21",
+        "w": "In",
+        "t0": 6.68,
+        "t1": 6.72
+       },
+       {
+        "id": "B052.w22",
+        "w": "here",
+        "t0": 6.72,
+        "t1": 6.98
+       },
+       {
+        "id": "B052.w23",
+        "w": "there",
+        "t0": 6.98,
+        "t1": 7.6
+       },
+       {
+        "id": "B052.w24",
+        "w": "is.",
+        "t0": 7.6,
+        "t1": 7.82
+       }
+      ],
+      "fix": "C27: ASR heard And; locked transcript line is In here, token renamed, timing unchanged"
+     },
+     "src": "plans/context/audio/onsets/B052.json + assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052",
+     "camera": {
+      "move": "orbit",
+      "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "three-quarter"
+       },
+       {
+        "at": {
+         "word": "B052.w03",
+         "off": -0.02
+        },
+        "pose": "head-on, easing off-axis"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "swing back head-on; fourth direction past workshop frame",
+      "move": "orbit",
+      "why": "in here there is room",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B052",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052"
+      }
+     ]
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "What they share needs one more direction, perpendicular to all three. In the workshop there was no room for it. In here, there is."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B052"
+   },
+   {
+    "id": "B052.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+     "take_sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+     "take_dur_s": 9.965833,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away.",
+     "words": {
+      "take_sha256": "6514b5a3cd2ef8610bdfb30ec5322bb6a2b74041251165122aaee73cf325b5bb",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9924,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.260 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1742
+      },
+      "items": [
+       {
+        "id": "B052.1.w01",
+        "w": "Look",
+        "t0": 0.0,
+        "t1": 0.4168
+       },
+       {
+        "id": "B052.1.w02",
+        "w": "closer.",
+        "t0": 0.4168,
+        "t1": 0.7741
+       },
+       {
+        "id": "B052.1.w03",
+        "w": "Keep",
+        "t0": 3.5132,
+        "t1": 4.0689
+       },
+       {
+        "id": "B052.1.w04",
+        "w": "the",
+        "t0": 4.0689,
+        "t1": 4.2277
+       },
+       {
+        "id": "B052.1.w05",
+        "w": "tips",
+        "t0": 4.2277,
+        "t1": 4.3865
+       },
+       {
+        "id": "B052.1.w06",
+        "w": "where",
+        "t0": 4.3865,
+        "t1": 4.6247
+       },
+       {
+        "id": "B052.1.w07",
+        "w": "they",
+        "t0": 4.6247,
+        "t1": 4.7636
+       },
+       {
+        "id": "B052.1.w08",
+        "w": "are",
+        "t0": 4.7636,
+        "t1": 4.9621
+       },
+       {
+        "id": "B052.1.w09",
+        "w": "and",
+        "t0": 4.9621,
+        "t1": 5.3392
+       },
+       {
+        "id": "B052.1.w10",
+        "w": "follow",
+        "t0": 5.3392,
+        "t1": 5.7759
+       },
+       {
+        "id": "B052.1.w11",
+        "w": "the",
+        "t0": 5.7759,
+        "t1": 5.895
+       },
+       {
+        "id": "B052.1.w12",
+        "w": "arrows",
+        "t0": 5.895,
+        "t1": 6.1133
+       },
+       {
+        "id": "B052.1.w13",
+        "w": "back.",
+        "t0": 6.1133,
+        "t1": 6.4309
+       },
+       {
+        "id": "B052.1.w14",
+        "w": "They",
+        "t0": 6.8874,
+        "t1": 6.9668
+       },
+       {
+        "id": "B052.1.w15",
+        "w": "don't",
+        "t0": 6.9668,
+        "t1": 7.324
+       },
+       {
+        "id": "B052.1.w16",
+        "w": "start",
+        "t0": 7.324,
+        "t1": 7.5027
+       },
+       {
+        "id": "B052.1.w17",
+        "w": "here.",
+        "t0": 7.5027,
+        "t1": 7.7408
+       },
+       {
+        "id": "B052.1.w18",
+        "w": "Their",
+        "t0": 7.9592,
+        "t1": 8.0386
+       },
+       {
+        "id": "B052.1.w19",
+        "w": "origin",
+        "t0": 8.0386,
+        "t1": 8.4157
+       },
+       {
+        "id": "B052.1.w20",
+        "w": "is",
+        "t0": 8.4157,
+        "t1": 8.6142
+       },
+       {
+        "id": "B052.1.w21",
+        "w": "much,",
+        "t0": 8.6142,
+        "t1": 9.0111
+       },
+       {
+        "id": "B052.1.w22",
+        "w": "much",
+        "t0": 9.0111,
+        "t1": 9.4478
+       },
+       {
+        "id": "B052.1.w23",
+        "w": "farther",
+        "t0": 9.4478,
+        "t1": 9.7058
+       },
+       {
+        "id": "B052.1.w24",
+        "w": "away.",
+        "t0": 9.7058,
+        "t1": 9.9658
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B052.1.json + assets/audio/voice/placeholder-ravi/B052.1_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
+     "camera": {
+      "move": "pull",
+      "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "tips close"
+       },
+       {
+        "at": {
+         "word": "B052.1.w03",
+         "off": -0.02
+        },
+        "pose": "along shafts to far origin"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "push on tips then pull back along shafts",
+      "move": "pull",
+      "why": "origin is far away",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B052.1",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1"
+      }
+     ]
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "Look closer. Keep the tips where they are, and follow the arrows back. They don't start here. Their origin is much, much farther away."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B052.1"
+   },
+   {
+    "id": "B053",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+     "take_sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+     "take_dur_s": 2.630958,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "From the side, most of each arrow runs together.",
+     "words": {
+      "take_sha256": "1af1f3950a942bffaf6ad33dd462b8db627a0748452598eb0cf50ef1570a2685",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.8965,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.309
+      },
+      "items": [
+       {
+        "id": "B053.w01",
+        "w": "From",
+        "t0": 0.0,
+        "t1": 0.5379
+       },
+       {
+        "id": "B053.w02",
+        "w": "the",
+        "t0": 0.5379,
+        "t1": 0.6455
+       },
+       {
+        "id": "B053.w03",
+        "w": "side,",
+        "t0": 0.6455,
+        "t1": 0.9145
+       },
+       {
+        "id": "B053.w04",
+        "w": "most",
+        "t0": 0.9145,
+        "t1": 1.4344
+       },
+       {
+        "id": "B053.w05",
+        "w": "of",
+        "t0": 1.4344,
+        "t1": 1.6317
+       },
+       {
+        "id": "B053.w06",
+        "w": "each",
+        "t0": 1.6317,
+        "t1": 1.7572
+       },
+       {
+        "id": "B053.w07",
+        "w": "arrow",
+        "t0": 1.7572,
+        "t1": 2.0261
+       },
+       {
+        "id": "B053.w08",
+        "w": "runs",
+        "t0": 2.0261,
+        "t1": 2.331
+       },
+       {
+        "id": "B053.w09",
+        "w": "together.",
+        "t0": 2.331,
+        "t1": 2.6309
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B053.json + assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053",
+     "camera": {
+      "move": "pull",
+      "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "near"
+       },
+       {
+        "at": {
+         "word": "B053.w03",
+         "off": -0.02
+        },
+        "pose": "far side, tip spread under 5%"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "pull far out to the side, push back in",
+      "move": "pull",
+      "why": "parallel shafts converge to far origin",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B053",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053"
+      }
+     ]
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "From the side, most of each arrow runs together."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B053"
+   },
+   {
+    "id": "B053.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+     "take_sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+     "take_dur_s": 16.871896,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it.",
+     "words": {
+      "take_sha256": "bd30c1ff92ff280b8d7f12fead6a1e3b32b415278a59850f2486a8d3637979a6",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.968,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.4081
+      },
+      "items": [
+       {
+        "id": "B053.1.w01",
+        "w": "There",
+        "t0": 0.0,
+        "t1": 0.5034
+       },
+       {
+        "id": "B053.1.w02",
+        "w": "are",
+        "t0": 0.5034,
+        "t1": 0.6002
+       },
+       {
+        "id": "B053.1.w03",
+        "w": "two",
+        "t0": 0.6002,
+        "t1": 0.8519
+       },
+       {
+        "id": "B053.1.w04",
+        "w": "ways",
+        "t0": 0.8519,
+        "t1": 1.1423
+       },
+       {
+        "id": "B053.1.w05",
+        "w": "to",
+        "t0": 1.1423,
+        "t1": 1.394
+       },
+       {
+        "id": "B053.1.w06",
+        "w": "draw",
+        "t0": 1.394,
+        "t1": 1.5876
+       },
+       {
+        "id": "B053.1.w07",
+        "w": "these",
+        "t0": 1.5876,
+        "t1": 1.7618
+       },
+       {
+        "id": "B053.1.w08",
+        "w": "arrows,",
+        "t0": 1.7618,
+        "t1": 1.9748
+       },
+       {
+        "id": "B053.1.w09",
+        "w": "as",
+        "t0": 2.4588,
+        "t1": 2.633
+       },
+       {
+        "id": "B053.1.w10",
+        "w": "straight",
+        "t0": 2.633,
+        "t1": 3.1751
+       },
+       {
+        "id": "B053.1.w11",
+        "w": "lines",
+        "t0": 3.1751,
+        "t1": 3.4074
+       },
+       {
+        "id": "B053.1.w12",
+        "w": "from",
+        "t0": 3.4074,
+        "t1": 3.814
+       },
+       {
+        "id": "B053.1.w13",
+        "w": "the",
+        "t0": 3.814,
+        "t1": 3.9689
+       },
+       {
+        "id": "B053.1.w14",
+        "w": "distant",
+        "t0": 3.9689,
+        "t1": 4.3367
+       },
+       {
+        "id": "B053.1.w15",
+        "w": "origin,",
+        "t0": 4.3367,
+        "t1": 4.6659
+       },
+       {
+        "id": "B053.1.w16",
+        "w": "or",
+        "t0": 5.3048,
+        "t1": 5.4209
+       },
+       {
+        "id": "B053.1.w17",
+        "w": "curving",
+        "t0": 5.4209,
+        "t1": 6.0598
+       },
+       {
+        "id": "B053.1.w18",
+        "w": "in",
+        "t0": 6.0598,
+        "t1": 6.2921
+       },
+       {
+        "id": "B053.1.w19",
+        "w": "toward",
+        "t0": 6.2921,
+        "t1": 6.6213
+       },
+       {
+        "id": "B053.1.w20",
+        "w": "a",
+        "t0": 6.6213,
+        "t1": 6.7762
+       },
+       {
+        "id": "B053.1.w21",
+        "w": "local",
+        "t0": 6.7762,
+        "t1": 7.0859
+       },
+       {
+        "id": "B053.1.w22",
+        "w": "origin,",
+        "t0": 7.0859,
+        "t1": 7.5506
+       },
+       {
+        "id": "B053.1.w23",
+        "w": "the",
+        "t0": 7.8603,
+        "t1": 7.9571
+       },
+       {
+        "id": "B053.1.w24",
+        "w": "one",
+        "t0": 7.9571,
+        "t1": 8.3831
+       },
+       {
+        "id": "B053.1.w25",
+        "w": "every",
+        "t0": 8.3831,
+        "t1": 8.8477
+       },
+       {
+        "id": "B053.1.w26",
+        "w": "three",
+        "t0": 8.8477,
+        "t1": 9.1381
+       },
+       {
+        "id": "B053.1.w27",
+        "w": "-dimensional",
+        "t0": 9.1381,
+        "t1": 9.4092
+       },
+       {
+        "id": "B053.1.w28",
+        "w": "view",
+        "t0": 9.4092,
+        "t1": 9.7577
+       },
+       {
+        "id": "B053.1.w29",
+        "w": "needs,",
+        "t0": 9.7577,
+        "t1": 10.0093
+       },
+       {
+        "id": "B053.1.w30",
+        "w": "where",
+        "t0": 10.5127,
+        "t1": 10.7257
+       },
+       {
+        "id": "B053.1.w31",
+        "w": "they",
+        "t0": 10.7257,
+        "t1": 10.9967
+       },
+       {
+        "id": "B053.1.w32",
+        "w": "differ",
+        "t0": 10.9967,
+        "t1": 11.1903
+       },
+       {
+        "id": "B053.1.w33",
+        "w": "only",
+        "t0": 11.1903,
+        "t1": 11.5969
+       },
+       {
+        "id": "B053.1.w34",
+        "w": "at",
+        "t0": 11.5969,
+        "t1": 11.7711
+       },
+       {
+        "id": "B053.1.w35",
+        "w": "their",
+        "t0": 11.7711,
+        "t1": 11.8679
+       },
+       {
+        "id": "B053.1.w36",
+        "w": "tips.",
+        "t0": 11.8679,
+        "t1": 12.0809
+       },
+       {
+        "id": "B053.1.w37",
+        "w": "We'll",
+        "t0": 12.6617,
+        "t1": 12.9134
+       },
+       {
+        "id": "B053.1.w38",
+        "w": "stay",
+        "t0": 12.9134,
+        "t1": 13.0877
+       },
+       {
+        "id": "B053.1.w39",
+        "w": "with",
+        "t0": 13.0877,
+        "t1": 13.2619
+       },
+       {
+        "id": "B053.1.w40",
+        "w": "the",
+        "t0": 13.2619,
+        "t1": 13.4168
+       },
+       {
+        "id": "B053.1.w41",
+        "w": "straight",
+        "t0": 13.4168,
+        "t1": 13.7072
+       },
+       {
+        "id": "B053.1.w42",
+        "w": "lines",
+        "t0": 13.7072,
+        "t1": 13.9976
+       },
+       {
+        "id": "B053.1.w43",
+        "w": "and",
+        "t0": 13.9976,
+        "t1": 14.4042
+       },
+       {
+        "id": "B053.1.w44",
+        "w": "bring",
+        "t0": 14.4042,
+        "t1": 14.9463
+       },
+       {
+        "id": "B053.1.w45",
+        "w": "the",
+        "t0": 14.9463,
+        "t1": 15.0818
+       },
+       {
+        "id": "B053.1.w46",
+        "w": "local",
+        "t0": 15.0818,
+        "t1": 15.3528
+       },
+       {
+        "id": "B053.1.w47",
+        "w": "view",
+        "t0": 15.3528,
+        "t1": 15.6626
+       },
+       {
+        "id": "B053.1.w48",
+        "w": "back",
+        "t0": 15.6626,
+        "t1": 15.9917
+       },
+       {
+        "id": "B053.1.w49",
+        "w": "when",
+        "t0": 15.9917,
+        "t1": 16.2434
+       },
+       {
+        "id": "B053.1.w50",
+        "w": "we",
+        "t0": 16.2434,
+        "t1": 16.3983
+       },
+       {
+        "id": "B053.1.w51",
+        "w": "need",
+        "t0": 16.3983,
+        "t1": 16.5919
+       },
+       {
+        "id": "B053.1.w52",
+        "w": "it.",
+        "t0": 16.5919,
+        "t1": 16.8718
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B053.1.json + assets/audio/voice/placeholder-ravi/B053.1_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1",
+     "camera": {
+      "move": "hold",
+      "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "far side"
+       },
+       {
+        "at": {
+         "word": "B053.1.w03",
+         "off": -0.02
+        },
+        "pose": "far side"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "local-origin marker appears on far side shot",
+      "move": "hold",
+      "why": "phantom origin separates and glides",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B053.1",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1"
+      }
+     ]
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "There are two ways to draw these arrows. As straight lines from the distant origin. Or curving in toward a local origin, the one every three-dimensional view needs, where they differ only at their tips. We'll stay with the straight lines, and bring the local view back when we need it."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B053.1"
+   },
+   {
+    "id": "B054",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+     "take_sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+     "take_dur_s": 7.574917,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along.",
+     "words": {
+      "take_sha256": "39ee15b48c55293929880d98270d3b6df1b93656983c2b0a41833e8362a2a2ba",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9522,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.3451
+      },
+      "items": [
+       {
+        "id": "B054.w01",
+        "w": "On",
+        "t0": 0.0,
+        "t1": 0.5713
+       },
+       {
+        "id": "B054.w02",
+        "w": "the",
+        "t0": 0.5713,
+        "t1": 0.6856
+       },
+       {
+        "id": "B054.w03",
+        "w": "tray",
+        "t0": 0.6856,
+        "t1": 0.9522
+       },
+       {
+        "id": "B054.w04",
+        "w": "those",
+        "t0": 0.9522,
+        "t1": 1.3902
+       },
+       {
+        "id": "B054.w05",
+        "w": "tips",
+        "t0": 1.3902,
+        "t1": 1.6759
+       },
+       {
+        "id": "B054.w06",
+        "w": "looked",
+        "t0": 1.6759,
+        "t1": 1.9425
+       },
+       {
+        "id": "B054.w07",
+        "w": "far",
+        "t0": 1.9425,
+        "t1": 2.3044
+       },
+       {
+        "id": "B054.w08",
+        "w": "apart",
+        "t0": 2.3044,
+        "t1": 2.6091
+       },
+       {
+        "id": "B054.w09",
+        "w": "as",
+        "t0": 2.6091,
+        "t1": 3.028
+       },
+       {
+        "id": "B054.w10",
+        "w": "if",
+        "t0": 3.028,
+        "t1": 3.1804
+       },
+       {
+        "id": "B054.w11",
+        "w": "each",
+        "t0": 3.1804,
+        "t1": 3.5803
+       },
+       {
+        "id": "B054.w12",
+        "w": "boat",
+        "t0": 3.5803,
+        "t1": 3.885
+       },
+       {
+        "id": "B054.w13",
+        "w": "pointed",
+        "t0": 3.885,
+        "t1": 4.3231
+       },
+       {
+        "id": "B054.w14",
+        "w": "its",
+        "t0": 4.3231,
+        "t1": 4.5897
+       },
+       {
+        "id": "B054.w15",
+        "w": "own",
+        "t0": 4.5897,
+        "t1": 4.723
+       },
+       {
+        "id": "B054.w16",
+        "w": "way.",
+        "t0": 4.723,
+        "t1": 4.9706
+       },
+       {
+        "id": "B054.w17",
+        "w": "They've",
+        "t0": 5.58,
+        "t1": 5.8656
+       },
+       {
+        "id": "B054.w18",
+        "w": "been",
+        "t0": 5.8656,
+        "t1": 5.9799
+       },
+       {
+        "id": "B054.w19",
+        "w": "pointing",
+        "t0": 5.9799,
+        "t1": 6.1703
+       },
+       {
+        "id": "B054.w20",
+        "w": "the",
+        "t0": 6.1703,
+        "t1": 6.3989
+       },
+       {
+        "id": "B054.w21",
+        "w": "same",
+        "t0": 6.3989,
+        "t1": 6.6465
+       },
+       {
+        "id": "B054.w22",
+        "w": "way",
+        "t0": 6.6465,
+        "t1": 6.894
+       },
+       {
+        "id": "B054.w23",
+        "w": "all",
+        "t0": 6.894,
+        "t1": 7.2749
+       },
+       {
+        "id": "B054.w24",
+        "w": "along.",
+        "t0": 7.2749,
+        "t1": 7.5749
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B054.json + assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
+     "camera": {
+      "move": "hold",
+      "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "tips with first print ghost"
+       },
+       {
+        "at": {
+         "word": "B054.w03",
+         "off": -0.02
+        },
+        "pose": "far side, origin left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "tips, then same far side shot",
+      "move": "hold",
+      "why": "shared direction lights up",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B054",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054"
+      }
+     ]
+    },
+    "arc": "ARC-6",
+    "written": {
+     "narration": "On the tray, those tips looked far apart, as if each boat pointed its own way. They've been pointing the same way all along."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B054"
+   },
+   {
+    "id": "B055",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+     "take_sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+     "take_dur_s": 23.940208,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it.",
+     "words": {
+      "take_sha256": "7ef544154c881e4d591b541a1c6c925e306e4d266947477cd48d93a18606e99a",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.985,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.260 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2198
+      },
+      "items": [
+       {
+        "id": "B055.w01",
+        "w": "This",
+        "t0": 0.0,
+        "t1": 0.3546
+       },
+       {
+        "id": "B055.w02",
+        "w": "middle",
+        "t0": 0.3546,
+        "t1": 0.6698
+       },
+       {
+        "id": "B055.w03",
+        "w": "arrow",
+        "t0": 0.6698,
+        "t1": 1.0047
+       },
+       {
+        "id": "B055.w04",
+        "w": "is",
+        "t0": 1.0047,
+        "t1": 1.3593
+       },
+       {
+        "id": "B055.w05",
+        "w": "their",
+        "t0": 1.3593,
+        "t1": 1.517
+       },
+       {
+        "id": "B055.w06",
+        "w": "average.",
+        "t0": 1.517,
+        "t1": 1.9701
+       },
+       {
+        "id": "B055.w07",
+        "w": "Here",
+        "t0": 2.4823,
+        "t1": 2.7187
+       },
+       {
+        "id": "B055.w08",
+        "w": "in",
+        "t0": 2.7187,
+        "t1": 3.0142
+       },
+       {
+        "id": "B055.w09",
+        "w": "concept",
+        "t0": 3.0142,
+        "t1": 3.3491
+       },
+       {
+        "id": "B055.w10",
+        "w": "space,",
+        "t0": 3.3491,
+        "t1": 3.8219
+       },
+       {
+        "id": "B055.w11",
+        "w": "it",
+        "t0": 3.8219,
+        "t1": 4.2159
+       },
+       {
+        "id": "B055.w12",
+        "w": "stands",
+        "t0": 4.2159,
+        "t1": 4.5312
+       },
+       {
+        "id": "B055.w13",
+        "w": "for",
+        "t0": 4.5312,
+        "t1": 4.7676
+       },
+       {
+        "id": "B055.w14",
+        "w": "what",
+        "t0": 4.7676,
+        "t1": 4.9252
+       },
+       {
+        "id": "B055.w15",
+        "w": "these",
+        "t0": 4.9252,
+        "t1": 5.0828
+       },
+       {
+        "id": "B055.w16",
+        "w": "boats",
+        "t0": 5.0828,
+        "t1": 5.2601
+       },
+       {
+        "id": "B055.w17",
+        "w": "share.",
+        "t0": 5.2601,
+        "t1": 5.6344
+       },
+       {
+        "id": "B055.w18",
+        "w": "We'll",
+        "t0": 6.1663,
+        "t1": 6.2254
+       },
+       {
+        "id": "B055.w19",
+        "w": "call",
+        "t0": 6.2254,
+        "t1": 6.4027
+       },
+       {
+        "id": "B055.w20",
+        "w": "it",
+        "t0": 6.4027,
+        "t1": 6.58
+       },
+       {
+        "id": "B055.w21",
+        "w": "boatness.",
+        "t0": 6.58,
+        "t1": 7.2892
+       },
+       {
+        "id": "B055.w22",
+        "w": "You",
+        "t0": 7.9591,
+        "t1": 8.3137
+       },
+       {
+        "id": "B055.w23",
+        "w": "won't",
+        "t0": 8.3137,
+        "t1": 8.5895
+       },
+       {
+        "id": "B055.w24",
+        "w": "find",
+        "t0": 8.5895,
+        "t1": 8.885
+       },
+       {
+        "id": "B055.w25",
+        "w": "it",
+        "t0": 8.885,
+        "t1": 9.0426
+       },
+       {
+        "id": "B055.w26",
+        "w": "in",
+        "t0": 9.0426,
+        "t1": 9.1608
+       },
+       {
+        "id": "B055.w27",
+        "w": "a",
+        "t0": 9.1608,
+        "t1": 9.3184
+       },
+       {
+        "id": "B055.w28",
+        "w": "typical",
+        "t0": 9.3184,
+        "t1": 9.5745
+       },
+       {
+        "id": "B055.w29",
+        "w": "dictionary.",
+        "t0": 9.5745,
+        "t1": 9.9094
+       },
+       {
+        "id": "B055.w30",
+        "w": "We",
+        "t0": 10.4414,
+        "t1": 10.4808
+       },
+       {
+        "id": "B055.w31",
+        "w": "made",
+        "t0": 10.4808,
+        "t1": 10.7369
+       },
+       {
+        "id": "B055.w32",
+        "w": "it",
+        "t0": 10.7369,
+        "t1": 10.9536
+       },
+       {
+        "id": "B055.w33",
+        "w": "up.",
+        "t0": 10.9536,
+        "t1": 11.1309
+       },
+       {
+        "id": "B055.w34",
+        "w": "Ness",
+        "t0": 11.8204,
+        "t1": 11.8992
+       },
+       {
+        "id": "B055.w35",
+        "w": "usually",
+        "t0": 11.8992,
+        "t1": 12.372
+       },
+       {
+        "id": "B055.w36",
+        "w": "goes",
+        "t0": 12.372,
+        "t1": 12.6872
+       },
+       {
+        "id": "B055.w37",
+        "w": "on",
+        "t0": 12.6872,
+        "t1": 12.8645
+       },
+       {
+        "id": "B055.w38",
+        "w": "qualities",
+        "t0": 12.8645,
+        "t1": 13.3374
+       },
+       {
+        "id": "B055.w39",
+        "w": "like",
+        "t0": 13.3374,
+        "t1": 13.7117
+       },
+       {
+        "id": "B055.w40",
+        "w": "kindness",
+        "t0": 13.7117,
+        "t1": 14.1845
+       },
+       {
+        "id": "B055.w41",
+        "w": "or",
+        "t0": 14.1845,
+        "t1": 14.7361
+       },
+       {
+        "id": "B055.w42",
+        "w": "darkness,",
+        "t0": 14.7361,
+        "t1": 15.1892
+       },
+       {
+        "id": "B055.w43",
+        "w": "not",
+        "t0": 15.662,
+        "t1": 15.7999
+       },
+       {
+        "id": "B055.w44",
+        "w": "on",
+        "t0": 15.7999,
+        "t1": 15.9575
+       },
+       {
+        "id": "B055.w45",
+        "w": "things",
+        "t0": 15.9575,
+        "t1": 16.3122
+       },
+       {
+        "id": "B055.w46",
+        "w": "like",
+        "t0": 16.3122,
+        "t1": 16.588
+       },
+       {
+        "id": "B055.w47",
+        "w": "boats.",
+        "t0": 16.588,
+        "t1": 16.8441
+       },
+       {
+        "id": "B055.w48",
+        "w": "Still,",
+        "t0": 17.4351,
+        "t1": 17.8291
+       },
+       {
+        "id": "B055.w49",
+        "w": "you",
+        "t0": 18.0064,
+        "t1": 18.1246
+       },
+       {
+        "id": "B055.w50",
+        "w": "can",
+        "t0": 18.1246,
+        "t1": 18.2428
+       },
+       {
+        "id": "B055.w51",
+        "w": "guess",
+        "t0": 18.2428,
+        "t1": 18.4595
+       },
+       {
+        "id": "B055.w52",
+        "w": "what",
+        "t0": 18.4595,
+        "t1": 18.7353
+       },
+       {
+        "id": "B055.w53",
+        "w": "it",
+        "t0": 18.7353,
+        "t1": 18.8338
+       },
+       {
+        "id": "B055.w54",
+        "w": "means.",
+        "t0": 18.8338,
+        "t1": 19.0308
+       },
+       {
+        "id": "B055.w55",
+        "w": "What",
+        "t0": 19.484,
+        "t1": 19.6219
+       },
+       {
+        "id": "B055.w56",
+        "w": "makes",
+        "t0": 19.6219,
+        "t1": 19.8386
+       },
+       {
+        "id": "B055.w57",
+        "w": "a",
+        "t0": 19.8386,
+        "t1": 20.0356
+       },
+       {
+        "id": "B055.w58",
+        "w": "boat",
+        "t0": 20.0356,
+        "t1": 20.3114
+       },
+       {
+        "id": "B055.w59",
+        "w": "a",
+        "t0": 20.3114,
+        "t1": 20.7645
+       },
+       {
+        "id": "B055.w60",
+        "w": "boat.",
+        "t0": 20.7645,
+        "t1": 21.0206
+       },
+       {
+        "id": "B055.w61",
+        "w": "Hold",
+        "t0": 21.7692,
+        "t1": 21.8677
+       },
+       {
+        "id": "B055.w62",
+        "w": "on",
+        "t0": 21.8677,
+        "t1": 22.0057
+       },
+       {
+        "id": "B055.w63",
+        "w": "to",
+        "t0": 22.0057,
+        "t1": 22.1436
+       },
+       {
+        "id": "B055.w64",
+        "w": "that",
+        "t0": 22.1436,
+        "t1": 22.2815
+       },
+       {
+        "id": "B055.w65",
+        "w": "word.",
+        "t0": 22.2815,
+        "t1": 22.4982
+       },
+       {
+        "id": "B055.w66",
+        "w": "We'll",
+        "t0": 22.7346,
+        "t1": 22.9907
+       },
+       {
+        "id": "B055.w67",
+        "w": "come",
+        "t0": 22.9907,
+        "t1": 23.2468
+       },
+       {
+        "id": "B055.w68",
+        "w": "back",
+        "t0": 23.2468,
+        "t1": 23.5029
+       },
+       {
+        "id": "B055.w69",
+        "w": "to",
+        "t0": 23.5029,
+        "t1": 23.6802
+       },
+       {
+        "id": "B055.w70",
+        "w": "it.",
+        "t0": 23.6802,
+        "t1": 23.9402
+       }
+      ],
+      "fix": "C27: duplicate ASR back removed, first back span extended to cover it"
+     },
+     "src": "plans/context/audio/onsets/B055.json + assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055",
+     "camera": {
+      "move": "push",
+      "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "far side hold"
+       },
+       {
+        "at": {
+         "word": "B055.w03",
+         "off": -0.02
+        },
+        "pose": "tips keepsake"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "average grows, wire boats stream, boatness lands",
+      "move": "push",
+      "why": "shared part named boatness",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats@B055",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055"
+      },
+      {
+       "id": "wire-boat-stream@B055",
+       "role": "motion",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "wire boats stream across the top while the shaft holds; last boat lands the word boatness",
+       "src": "unit-05 PDF v7 P131, P132 + CHOREOGRAPHY_v7 B055"
+      }
+     ]
+    },
+    "arc": "ARC-7",
+    "written": {
+     "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness. You won't find it in a typical dictionary. We made it up. Ness usually goes on qualities, like kindness or darkness, not on things like boats. Still, you can guess what it means: what makes a boat a boat. Hold on to that word. We'll come back to it."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B055"
+   },
+   {
+    "id": "B056",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+     "take_sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
+     "take_dur_s": 7.984542,
+     "lead_s": 0.25,
+     "tail_s": 0.4,
+     "transcript": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.",
+     "words": {
+      "take_sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9103,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.320 (median word dur), last t1=take_dur",
+       "overflow_s": 0.6355
+      },
+      "items": [
+       {
+        "id": "B056.w01",
+        "w": "Now",
+        "t0": 0.0,
+        "t1": 0.5462
+       },
+       {
+        "id": "B056.w02",
+        "w": "look",
+        "t0": 0.5462,
+        "t1": 1.0923
+       },
+       {
+        "id": "B056.w03",
+        "w": "back",
+        "t0": 1.0923,
+        "t1": 1.2744
+       },
+       {
+        "id": "B056.w04",
+        "w": "down",
+        "t0": 1.2744,
+        "t1": 1.5657
+       },
+       {
+        "id": "B056.w05",
+        "w": "that",
+        "t0": 1.5657,
+        "t1": 1.7113
+       },
+       {
+        "id": "B056.w06",
+        "w": "arrow",
+        "t0": 1.7113,
+        "t1": 1.9662
+       },
+       {
+        "id": "B056.w07",
+        "w": "toward",
+        "t0": 1.9662,
+        "t1": 2.2575
+       },
+       {
+        "id": "B056.w08",
+        "w": "the",
+        "t0": 2.2575,
+        "t1": 2.476
+       },
+       {
+        "id": "B056.w09",
+        "w": "local",
+        "t0": 2.476,
+        "t1": 2.7672
+       },
+       {
+        "id": "B056.w10",
+        "w": "origin.",
+        "t0": 2.7672,
+        "t1": 3.0767
+       },
+       {
+        "id": "B056.w11",
+        "w": "As",
+        "t0": 3.7503,
+        "t1": 3.8596
+       },
+       {
+        "id": "B056.w12",
+        "w": "the",
+        "t0": 3.8596,
+        "t1": 4.0052
+       },
+       {
+        "id": "B056.w13",
+        "w": "shafts",
+        "t0": 4.0052,
+        "t1": 4.515
+       },
+       {
+        "id": "B056.w14",
+        "w": "line",
+        "t0": 4.515,
+        "t1": 4.697
+       },
+       {
+        "id": "B056.w15",
+        "w": "up,",
+        "t0": 4.697,
+        "t1": 4.9155
+       },
+       {
+        "id": "B056.w16",
+        "w": "the",
+        "t0": 5.1158,
+        "t1": 5.2432
+       },
+       {
+        "id": "B056.w17",
+        "w": "pattern",
+        "t0": 5.2432,
+        "t1": 5.6073
+       },
+       {
+        "id": "B056.w18",
+        "w": "from",
+        "t0": 5.6073,
+        "t1": 5.7894
+       },
+       {
+        "id": "B056.w19",
+        "w": "our",
+        "t0": 5.7894,
+        "t1": 5.9168
+       },
+       {
+        "id": "B056.w20",
+        "w": "second",
+        "t0": 5.9168,
+        "t1": 6.1535
+       },
+       {
+        "id": "B056.w21",
+        "w": "photograph",
+        "t0": 6.1535,
+        "t1": 6.645
+       },
+       {
+        "id": "B056.w22",
+        "w": "comes",
+        "t0": 6.645,
+        "t1": 7.0638
+       },
+       {
+        "id": "B056.w23",
+        "w": "back",
+        "t0": 7.0638,
+        "t1": 7.3733
+       },
+       {
+        "id": "B056.w24",
+        "w": "into",
+        "t0": 7.3733,
+        "t1": 7.6645
+       },
+       {
+        "id": "B056.w25",
+        "w": "view.",
+        "t0": 7.6645,
+        "t1": 7.9845
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B056.json + assets/audio/voice/placeholder-ravi/B056_ravi.wav",
+     "gain": 0.891
+    },
+    "visual": {
+     "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
+     "camera": {
+      "move": "orbit",
+      "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "off-axis at marker"
+       },
+       {
+        "at": {
+         "word": "B056.w03",
+         "off": -0.02
+        },
+        "pose": "settling toward axis"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "marker returns, speed print pattern comes back",
+      "move": "orbit",
+      "why": "reveal closes, tag persists",
+      "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+     },
+     "layers": [
+      {
+       "id": "arrow-set-boats",
+       "role": "element",
+       "time": [
+        0.0,
+        8.0
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "cut"
+       },
+       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056"
+      },
+      {
+       "id": "wire-boat-stream",
+       "role": "motion",
+       "time": [
+        0.0,
+        8.0
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "cut"
+       },
+       "why": "stream and average carried from B055 leave together in B056",
+       "src": "CHOREOGRAPHY_v7 persist B055-B056"
+      }
+     ]
+    },
+    "arc": "ARC-8",
+    "written": {
+     "narration": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view."
+    },
+    "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B056"
+   }
+  ],
+  "name": "Unit 5: inside the computer, shared starting point, boatness, concept space",
+  "purpose": "locked transcript unit-05, audio layer"
  }
 }
