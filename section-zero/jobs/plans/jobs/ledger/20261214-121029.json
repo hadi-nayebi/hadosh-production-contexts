@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "TLDR-1157-1214",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "context/B025.md",
+   "context/B031.md",
+   "jobs/ctx/49633.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B023.md": [
+    37943,
+    37441
+   ],
+   "B025.md": [
+    37321,
+    37902
+   ],
+   "B031.md": [
+    33182,
+    33801
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "B023+B025+B031 per-asset gaps closed from fragment reads, counted_gaps 1->0 each",
+  "enqueued_at": 1797267759.5763628
+ },
+ {
+  "job_id": "LAYER-B086c-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086c-1.md",
+   "jobs/ctx/3433.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B086c-1.md": [
+    0,
+    2158
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B086.3 visual.background declaration-only-owed, AUDIO-BASE-100 pending, stage 1797268100335",
+  "enqueued_at": 1797268128.7899604
+ },
+ {
+  "job_id": "LAYER-B080-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B080-4.md",
+   "jobs/ctx/3358.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B080-4.md": [
+    0,
+    1872
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B080 pulses declaration queued staging 1797268129037, blob 253d146a->f236d011",
+  "enqueued_at": 1797268147.3497646
+ },
+ {
+  "job_id": "LAYER-B106-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3603.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: plan_ready(B106)=False + AUDIO-BASE-100 not PASS (ears 46354/19720/45051 pending), predecessors 3601/3602 parked",
+  "enqueued_at": 1797268160.3110433
+ },
+ {
+  "job_id": "LAYER-B106-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3604.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: plan_ready(B106)=False, AUDIO-BASE-100 ears owed, no props on screen, bank/money pulse anchors stale vs locked wording",
+  "enqueued_at": 1797268170.7273943
+ },
+ {
+  "job_id": "SYNC-MERGE-1210",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3575.md",
+   "jobs/ctx/3587.md",
+   "jobs/ctx/6136.md",
+   "jobs/ctx/6268.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 47,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
