@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "ANCHOR-U04-P1",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/ANCHOR-U04-P1.md",
+   "jobs/ctx/36437.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B036.md": [
+    98886,
+    102536
+   ],
+   "ANCHOR-U04-P1.md": [
+    0,
+    799
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UNIT 4 APPROVED PANEL P1 block in B036.md verbatim desc_v7 5/5, film-today + owner 37757, citegate 0",
+  "enqueued_at": 1797238894.1186056
+ },
+ {
+  "job_id": "MANIFESTO-0400-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0400-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-0400-1214.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-0400-1214.md": [
+    0,
+    598
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 04:00 rows1606/1623 L-731",
+  "enqueued_at": 1797238927.9988384
+ },
+ {
+  "job_id": "CTX-AUD-B026",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "jobs/ctx/1571.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B026.md": [
+    39721,
+    40033
+   ]
+  },
+  "steps": [
+   "observe/done: TLDR-0404 close B026 size-onset gap PLAN draw-as-cue"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "TLDR-0402 stamp time fix",
+  "enqueued_at": 1797238931.1895533
+ },
+ {
+  "job_id": "DATA-U07-COTTAGE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: TLDR-0404 release ghost claimed idle38m pending ravi dl04:30"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0402 stamp fix",
+  "enqueued_at": 1797238932.605654
+ },
+ {
+  "job_id": "LAYER-B065-3-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15753.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: TLDR-0404 release ghost claimed idle47m pending proof dl12:00"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0402 stamp fix",
+  "enqueued_at": 1797238934.1031651
+ },
+ {
+  "job_id": "ESC-B035-RENDER-0400",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/18859.md",
+   "jobs/ctx/19273.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/31642.md",
+   "jobs/ctx/33985.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/38077.md",
+   "jobs/ctx/38117.md",
+   "jobs/ctx/38157.md",
+   "jobs/ctx/38197.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0400 answering n-1213..n-1216: 5 dispatcher ESC rows dl04:30 + parent stamps + ALLOC-0400",
+  "enqueued_at": 1797238977.2673495
+ },
+ {
+  "job_id": "ANCHOR-U04-P2",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/ANCHOR-U04-P2.md",
+   "jobs/ctx/36477.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U04-P2.md": [
+    0,
+    866
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UNIT 4 APPROVED PANEL P2 anchor in B036.md verbatim desc_v7, owning row 37757",
+  "enqueued_at": 1797238993.1477284
+ },
+ {
+  "job_id": "SYNC-MERGE-0404",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1622.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/35877.md",
+   "jobs/ctx/8484.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0404",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1946,3 +1946,16 @@ Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied CTXREV-0343: rolling.py append removed, universe aligned, labelled deltas | 03:49 EST |
+| Dashboard | applied dash-04:05 L-730: collect.py reads completeness_history only (grep append sites in collect.py =0, notes label all-files vs canonical universes, never subtract) | 04:05 EST |
+
+| Ravi | L-725 applied MANIFESTO-0400: oldest-10 read frozen-filtered (flippable10/frozen13), settled non-frozen 1606/1623, B041-B048 untouched | 04:02 EST |
+| Ravi | L-726 applied MANIFESTO-0400: no new gate landed; alarm close row35321 dl04:15 named in manifesto-04 | 04:02 EST |
+| Ravi | L-728 applied MANIFESTO-0400: no claim this run, review flips only on oldest flippable | 04:02 EST |
+| Ravi | L-729 applied MANIFESTO-0400: cites anchor by row/token (1606/B001.md ASSETS), not bare line | 04:02 EST |
+| Ravi | L-730 applied MANIFESTO-0400: plan-ready read from completeness_history labelled point 111/217, 92/195 canonical, no second writer | 04:02 EST |
+
+## L-731 inventory-pass-is-not-live-reference · 2026-12-14 04:02 EST · Ravi MANIFESTO-0400-1214 — B018 asset inventory (row1623) lists 11 pass rows with files on disk, but two dent/label/marker sets exist and which set the live fragment references was not checked; crediting the inventory as live-verified would plant a stale-set rebuild. Fix: reviewer flips inventory rows eff-yes only for what was measured (disk + cut/panel presence) and keeps the live-reference gap OPEN with its src until a fragment reference check names the live set. Apply: every lane reviewing ASSET/inventory rows. Evidence: row1623 settled done eff-yes ok5/wrong0 MANIFESTO-0400, B018.md GAPS OPEN duplicate-set line retained; row1606 B001 gap CLOSED with node srcs.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0400: 1623 flipped for measured inventory only, live-reference gap left OPEN | 04:02 EST |
+| Dashboard | applied dash-04:05 L-731: row1622 CTX-ASSET-B017 flipped eff-yes for measured disk/fragment inventory only, gap-asset-1/2 kept OPEN in B017.md:219-220 | 04:05 EST |
