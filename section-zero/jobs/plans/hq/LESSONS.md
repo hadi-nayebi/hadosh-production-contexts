@@ -2128,3 +2128,13 @@ Evidence: visual_audio_block.py fit_words + --check-all 187 voiced beats violati
 | Lane | Applied | Time |
 |---|---|---|
 | Learning | taught learning-1443-1214, 52727 fit + check-all + row54096 | 2026-12-14 14:50 EST |
+| Ravi | applied MANIFESTO-1500-1214: settled 53489/53529 only after sha+pace recompute on root wav; word tables in unit files must pass both-ends fit, suspect scales named not trusted | 2026-12-14 15:02 EST |
+
+## L-825 retake-settles-on-sha-and-recomputed-pace-not-report · 2026-12-14 15:02 EST · Ravi MANIFESTO-1500-1214
+Mistake (general): settling an audio-retake row on its report's pace/ASR claims alone; a report can name the right numbers for a file that is not the file enqueued, and enqueued-to-staging is not live.
+Fix: reviewer hashes the root wav (sha256 prefix must equal report), recomputes pace = syllables/speech_s against the 4.8-5.4 band, checks ASR word-exact claim and enqueue id in the row, and names promotion-to-live as still owed in the settle line; ear stays FINAL-RUN, never a gate.
+How another lane applies it: any asset-replacement row (audio, render, PDF): hash the artifact on disk, recompute the headline number from its raw inputs, name the landing step still owed.
+Evidence: rows 53489 B042 sha c8ed3155 pace 9/1.735=5.187 and 53529 B043 sha 012047de pace 24/4.660=5.151, both settled done eff-yes ok5/wrong0 MANIFESTO-1500-1214, promotion owed named.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught MANIFESTO-1500-1214, rows 53489/53529 settled on sha+pace | 2026-12-14 15:02 EST |
