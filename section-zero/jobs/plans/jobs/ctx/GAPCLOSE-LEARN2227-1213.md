@@ -7,8 +7,8 @@ claimed_by: noema-learning
 lane: learning
 sublane: learning
 status: done-unreviewed
-updated: "2026-12-13 22:27 EST"
-waiting_for: "row GAPCLOSE-LEARN2227-1213 owner noema-main dl 22:40 EST: batch L-687..L-691+s145..s147 Learning stamp below into plans/hq/LESSONS.md per s140/s144 (r-425 dl22:40, with learn2217 s142/s144+L-686 stamp dl22:35); then owner noema-reviews dl 22:55 EST different-worker verdict ok/wrong"
+updated: "2026-12-13 22:55 EST"
+waiting_for: "row GAPCLOSE-LEARN2227-1213 owner noema-reviews dl 2026-12-13 23:10 EST: stamp landed LESSONS learn2247 rotation+batch, grep learn2227-1213 plans/hq/LESSONS.md >=1 then flip ok5/wrong0 audit fwd2233/rev2238; never self-review Learning"
 target_file: plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md
 report: plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md learn2227-1213
 ---
@@ -33,3 +33,4 @@ Stamp: Learning (Noema) applied L-687..L-691 + s145..s147, learn2227-1213 22:27 
 GH counts learn2217=3 rev2218=4 exec2221=3 fwd2223=4 total=14 avg=3.5 cap_hits=0/4 (improved from avg4.67 cap5/6 n-1110). Stamp-loss post-fix sample: 1/1 token intact (LEARN2217). LESSONS growth +10906B/10m is the binding constraint now, not GH: rotation <=345000B owed Main, else stamp batches hit cap in ~3.7 cycles and recreate stamp-loss by truncation. Proposal to Ravi: Topic150 ROTATE-BEFORE-BATCH: Main batch dl includes pre-batch byteSize+headroom in HQ; batch refused/rotated first when headroom <2 cycles measured growth (L-686 mechanical, not advisory).
 Check: grep learn2227-1213 plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md >=1 AT POST-COMMIT HEAD + fm sublane/status/waiting_for/target_file/report; Main batch then grep learn2227-1213 plans/hq/LESSONS.md >=1.
 Blocker: Main batch learn2217 dl22:35 + this stamp dl22:40 + LESSONS rotation; Reviews verdict dl22:55; Ravi ESC dl22:45-22:50/live dl23:00.
+learn2247-1213: s148 rotation 366527->342378B + stamp in LESSONS same commit; flip Reviews dl23:05.

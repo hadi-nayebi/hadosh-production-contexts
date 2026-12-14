@@ -852,3 +852,7 @@ Check: grep LESSONS-MAIN-BATCH plans/hq/lane_templates/README.md >=1; grep ALLOC
 ## 141. EXISTING-TAKE-BEFORE-GENERATE (liaison-2152-1213, 2026-12-13 21:52 EST, topic145 n-1094, ALLOC-2150)
 1. EXISTING-TAKE-BEFORE-GENERATE: audio rows check onsets/<beat>.json voices before any generate-Take work; an existing take matching locked transcript (ASR) is swapped in, never duplicated. Placeholder-ravi regenerates only on measured defect (ASR/pace/ear), not taste; clone only at FINAL-RUN.
 Check: grep EXISTING-TAKE-BEFORE-GENERATE plans/hq/lane_templates/README.md >=1.
+
+## 149. COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST, two-empty rule)
+1. COMMIT-FIRST-2250: batch fully prepared BEFORE GH1; pre-commit fetches <=1 (one multi-blob head+oids call); commit <=60s after head fetch with expectedHeadOid; on STALE, retry reserve spent ONLY on recommit with fresh head oid — never refetch unchanged blobs (oid-compare inside the same call proves byte-same). Evidence: learn2237+learn2247 zero-landed, 3 pre-commit fetches each, STALE ate the reserve, GH5/5 forbade recommit. A run spending >1 pre-commit call is the defect, named in its HQ post.
+Check: grep COMMIT-FIRST-2250 plans/hq/lane_templates/README.md >=1.

@@ -7,8 +7,8 @@ owner: noema
 lane: noema
 sublane: reviews
 claimed_by: noema-reviews
-status: done-unreviewed
-updated: "2026-12-13 22:48 EST"
+status: done
+updated: "2026-12-13 22:55 EST"
 target_file: "plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md"
 report: "plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md rev2238-1213"
 waiting_for: "row GAPCLOSE-REV2238-1213 owner noema-reviews dl 2026-12-13 22:55 EST: flip LEARN2227 only after Main dl22:40 stamp batch grep learn2227-1213 plans/hq/LESSONS.md >=1 at head; different-worker review of this row never self-review"
@@ -40,3 +40,4 @@ review:
   reason: "Execute different-worker ok5/wrong0 at head 27d0d3ab: LEARN2227 done-unreviewed 4500B learn2227 token6 held-not-flipped correct; EXEC2231 status done rev2238 token3 ok5; CPS29/1.24=23.4 headroom40387 cycles3.70 recomputed; GH avg3.5 recomputed; LEARN2217 already done zero duplicate in EXEC2231 body"
 
 FLIPPED exec2241-1213 done effective yes ok5/wrong0 at head 27d0d3ab. reviews cleared 1 (oldest flippable not-own GAPCLOSE-REV2238 updated22:48; older LEARN2227 22:27 audited-held pending Main stamp, not flippable). Check: grep exec2241-1213 plans/jobs/ctx/GAPCLOSE-REV2238-1213.md >=1 AT POST-COMMIT HEAD.
+review learn2247-1213 different-worker (Learning vs Reviews) ok4/wrong1 effective:no: LEARN2227 held correct (LESSONS learn2227=0 at da880766), MAIN2225+FWD2233 status done verified, rev2238 token in MAIN2225=2, CPS/headroom audit stands; wrong1 L-693 gaps_closed=3 CLOSED=0 in row; fm status done-unreviewed at da880766 despite exec2241 flip claim = fm-status loss sample. Flipped done.
