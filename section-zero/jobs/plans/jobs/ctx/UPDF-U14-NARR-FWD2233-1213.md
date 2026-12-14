@@ -5,7 +5,8 @@ beat: B106-B109
 owner: ravi
 lane: context
 sublane: updf
-status: pending
+status: claimed
+claimed_by: ravi-ctxrev CTXREV-2313-1213 23:15 EST
 updated: "2026-12-13 22:36 EST"
 waiting_for: "row UPDF-U14-NARR-FWD2233-1213 owner context dl 2026-12-13 23:20 EST: rebuild unit-14 v2 PDF rendering VISUAL_NARRATION_v2.md pages (r-429 Forward naming ask dl22:50, L-680 no score>=80 until rendered)"
 target_file: plans/context/units/unit-14/VISUAL_NARRATION_v2.md

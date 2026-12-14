@@ -2,7 +2,7 @@
 """Unit 14 storyboard PDF (shape of Unit 3 v3 / Unit 4 v3: A4 landscape 300 dpi, page-1 status with score/ETA/changes/left,
 2x2 storyboard with each comic image ONCE, timeline, written description, appendix incl. visual_gate rows).
 usage: build_pdf_u13.py <out.pdf> <ver> <fresh_check.md>"""
-import json, sys, os, math, textwrap
+import json, sys, os, math, textwrap, re
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG
 out, ver, fresh = sys.argv[1:4]
@@ -75,6 +75,17 @@ def textpage(title, items, hw=100, bw=112):
         for l in textwrap.wrap(body, bw): d.text((mar + 50, y), l, font=fnt(37), fill=(45, 45, 45)); y += 48
         y += 30
     pages.append(pg)
+# VISUAL NARRATION pages (L-680: score>=80 only once narration is RENDERED in the PDF, not just sidecar)
+_narr = open(os.path.join(H, 'VISUAL_NARRATION_v2.md'), encoding='utf-8').read()
+def _sec(head, stops):
+    i = _narr.upper().find(head); j = min([k for k in (_narr.upper().find(s, i+len(head)) for s in stops) if k > 0] or [len(_narr)])
+    return _narr[i+len(head):j].strip().lstrip('#').strip()
+textpage('VISUAL STORY — Unit 14 visual narration (VISUAL_NARRATION_v2.md)', [('VISUAL STORY', _sec('VISUAL STORY', ['WHY IT WORKS'])), ('WHY IT WORKS', _sec('WHY IT WORKS', ['APPENDIX']))])
+_panels = []
+for _m in re.finditer(r'(?m)^## (P\d+[^\n]*)\n(.*?)(?=^## P\d+|\Z)', _narr, re.S):
+    _panels.append((_m.group(1).strip(), ' '.join(_m.group(2).split())))
+assert len(_panels) == 13, f'narration panel blocks {len(_panels)} != 13'
+textpage('Visual narration — per-panel description (VISUAL_NARRATION_v2.md appendix)', _panels)
 textpage('Written description: every locked line, its estimated time, and what moves meanwhile (all NEW VISUAL design)',
          [(f"P{p['panel']} · {p['beat']} · est. {p['t0']:.1f}–{p['t1']:.1f} s   “{' '.join(p['balloon_text']) or '(silent)'}”", p['moves'] + '  [src: ' + p['src'] + ']') for p in P])
 SW = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n'); cur = None; sw = []

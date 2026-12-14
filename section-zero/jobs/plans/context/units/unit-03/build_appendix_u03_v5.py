@@ -54,7 +54,9 @@ for k, p in enumerate(order):
     im = Image.open(os.path.join(FR, p['img'])).convert('RGB').resize((IW, IH))
     pg.paste(im, (mar, y)); d.rectangle([mar, y, mar + IW, y + IH], outline=INK, width=5)
     n = str(p['panel']); title, body = blocks[n]
-    label = title + ('  ·  NEW VISUAL (TARGET)' if p.get('new_visual') else '')
+    # P30 = live frozen frame, only the B035.1 shimmer is TARGET (re-check round 3 note, row 28805)
+    tag = 'LIVE FRAME + TARGET SHIMMER' if str(p['panel']) == '30' else 'NEW VISUAL (TARGET)'
+    label = title + (f'  ·  {tag}' if p.get('new_visual') else '')
     yy = y
     for l in wrap_px(d, label, fnt(46, True), tw): d.text((tx, yy), l, font=fnt(46, True), fill=INK); yy += 62
     yy += 4

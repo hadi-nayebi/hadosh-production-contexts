@@ -1,0 +1,201 @@
+[
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/VISUAL_NARRATION_v6d.md",
+   "context/units/unit-05/build_pdf_u05_v6d.py",
+   "context/units/unit-05/consolidation_v6d.json",
+   "context/units/unit-05/desc_v6d.json",
+   "context/units/unit-05/fresh_check_v6_independent.md",
+   "context/units/unit-05/v6dwork/compose_v6d.py",
+   "context/units/unit-05/v6dwork/gate_v6d.txt"
+  ],
+  "lines_added": 1896,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v6d.md": [
+    0,
+    26758
+   ],
+   "fresh_check_v6_independent.md": [
+    29530,
+    37554
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U5 v6d: P107 caption fit + band() overflow guard",
+  "enqueued_at": 1797221683.813314
+ },
+ {
+  "job_id": "UPDF-NARR-U09",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/VISUAL_NARRATION_v4.md",
+   "context/units/unit-09/fresh_check_v4_narration.md",
+   "jobs/ctx/28685.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v4.md": [
+    9004,
+    9027
+   ],
+   "fresh_check_v4_narration.md": [
+    13200,
+    14684
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U9 narration fix round 3 (P2/P3/P13 positions)",
+  "enqueued_at": 1797221689.7245355
+ },
+ {
+  "job_id": "GAPCLOSE-FWD2023-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/26457.md",
+   "jobs/ctx/GAPCLOSE-EXEC2021-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2023-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2025-1213.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "learning SURGE reviews 26457 EXEC2021 MAIN2025 FWD2023 done eff-yes, L-693..696 applied learn2313",
+  "enqueued_at": 1797221696.9500148
+ },
+ {
+  "job_id": "TLDR-2042-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26857.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok6/wrong0 row26857",
+  "enqueued_at": 1797221756.034644
+ },
+ {
+  "job_id": "CTX-TOOLS-JOBVIEWS-UTC",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2333.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review 2333 effective yes ok4 wrong0",
+  "enqueued_at": 1797221756.315287
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT89-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26817-R.md",
+   "jobs/ctx/26817.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective-no ok3 wrong2, redo 26817-R pending",
+  "enqueued_at": 1797221767.0578527
+ },
+ {
+  "job_id": "UPDF-NARR-U03",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/build_appendix_u03_v5.py",
+   "jobs/ctx/28805.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U3 narration row closed done (re-check 3: 0 OFF) + P30 appendix heading",
+  "enqueued_at": 1797221770.1178706
+ },
+ {
+  "job_id": "CTX-TOOLS-CREATE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2324.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW ok4 wrong1 effective yes",
+  "enqueued_at": 1797221774.4330065
+ },
+ {
+  "job_id": "SYNC-MERGE-2316",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26777.md",
+   "jobs/ctx/GAPCLOSE-FWD2033-1213.md",
+   "jobs/ctx/UPDF-U14-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2316",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/fresh_check_v5_narration.md",
+   "context/units/unit-05/v6dwork/narr_sections_only.md",
+   "context/units/unit-05/v6dwork/transcript_page.md",
+   "context/units/unit-14/build_pdf_u14_v2.py"
+  ],
+  "lines_added": 101,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v5_narration.md": [
+    20399,
+    24651
+   ],
+   "narr_sections_only.md": [
+    0,
+    10880
+   ],
+   "transcript_page.md": [
+    0,
+    1997
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

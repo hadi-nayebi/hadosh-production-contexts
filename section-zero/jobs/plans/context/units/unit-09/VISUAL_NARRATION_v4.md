@@ -14,10 +14,10 @@ TARGET. The camera settles in English local space. The thick gold English tube a
 The narration fills the travel. The move is about 2 s per half, faster than the Unit 7 house move.
 
 ## P2 — B083.1 4.84–6.79 s
-TARGET. The camera pulls wider: the English cluster sits at the upper right and the origin at the lower left. On "The idea stays the same" the boat arrow, with its wireframe boat, slides down the English shaft toward the origin, leaving a dotted trail of beads behind it. The cluster it left stays lit at the top right.
+TARGET. The camera pulls wider: the English cluster sits at the upper right and the origin at the bottom, left of centre. On "The idea stays the same" the boat arrow, with its wireframe boat, slides down the English shaft toward the origin, leaving a dotted trail of beads behind it. The cluster it left stays lit at the top right.
 
 ## P3 — B083.1 6.79–8.73 s
-TARGET. The camera turns so the origin sits at the bottom centre. The English direction now rises up-left to a small cluster, and a new orange Spanish direction rises up-right to its own cluster. Tags "English" and "Spanish" sit on the two shafts. On "travels through" the boat passes through the origin and rides out along the Spanish shaft, arriving near its tip.
+TARGET. The camera turns so the origin sits at the bottom, left of centre. The English direction now rises up-left to a small cluster, and a new orange Spanish direction rises up-right to its own cluster. Tags "English" and "Spanish" sit on the two shafts. On "travels through" the boat passes through the origin and rides out along the Spanish shaft, arriving near its tip.
 
 ## B084 · 9.18–12.70 s · Barco
 
@@ -65,7 +65,7 @@ TARGET. On "chatbots" a faint blue chat-bubble outline appears at the lower left
 ## B086.5 · 60.28–66.43 s · the 2017 paper
 
 ## P13 — B086.5 60.28–66.43 s
-TARGET. A brief card enters at the centre: a bent golden paper slab with real thickness, lit in strips, code-lettered "Attention Is All You Need" and "Google · 2017". Behind it the gold and orange directions and their dotted translation arc stay visible, since the paper was first tested on translation. The card leaves within the beat. Only the paper's title and "Google · 2017" are lettered on it.
+TARGET. A brief card enters right of centre: a bent golden paper slab with real thickness, lit in strips, code-lettered "Attention Is All You Need" and "Google · 2017". Behind it the gold and orange directions and their dotted translation arc stay visible, since the paper was first tested on translation. The card leaves within the beat. Only the paper's title and "Google · 2017" are lettered on it.
 
 ## B086.6 · 66.88–78.80 s · more relationships, then back to English
 

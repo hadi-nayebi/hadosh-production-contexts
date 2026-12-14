@@ -95,3 +95,12 @@ Re-checker: Ravi subagent a1a4c49a. I am not the author (5fd866b5), not the chec
 | WHY IT WORKS (rest) | CONFIRMED | Colours mixed round the origin (P6/P8), the arc motif P5→P12→P13, ghosts snapping crisp (P10→P11), bubble→calculator (P12), push home (P15). |
 
 OFF: 3 (P2, P3, P13). None of them is in the passages fix 2 changed; all three are position wording that earlier rounds passed. A fix round plus a round-4 re-check of P2, P3 and P13 is needed for 0 OFF.
+
+## Fix round 3 — 2026-12-13 23:14 EST
+Fixer: Ravi subagent 40ab1592 (not the checker 139be2ff, not re-checkers d7a045de/a1a4c49a, not fixers a0feed2d/d5f313ac). Viewed panels_v3 p02, p03, p13 at full size (2048×1152): P2 origin dot at x≈876 px (≈43%), bottom edge; P3 origin at x≈797 px (≈39%), y≈1065 px (≈92%); P13 slab spans x≈1030–1610 px (≈50–79%). All three re-check findings confirmed. No beat/story paragraph repeats those positions (beat lines for B083.1 and B086.5 carry no position wording; grep checked).
+| Item | OFF → fix |
+|---|---|
+| P2 | "the origin at the lower left" → "the origin at the bottom, left of centre". |
+| P3 | "the origin sits at the bottom centre" → "the origin sits at the bottom, left of centre". |
+| P13 | "A brief card enters at the centre" → "A brief card enters right of centre". |
+Rebuilt with narr_pages.py rebuild (base unit-09-storyboard-v3.pdf, NARR_IMG panels_v3, NARR_P1_HEADER "Section Zero · Unit 9 · Language space · v4 · status", change line "v4 (fix 3): narration p12-20 corrected after re-check 3 · panels unchanged"). unit-09-storyboard-v4.pdf 20 pp, sha256 a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab; your_files copy identical. Page 1 header + change line and narration p2 (P1–P2) viewed after render. visual_gate --narration 91 → exit 0, pass True, score_out 91, 15/15, VISUAL STORY 1208, WHY 249. A fresh re-check (round 4) of P2, P3, P13 is still needed for 0 OFF.

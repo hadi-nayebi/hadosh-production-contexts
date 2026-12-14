@@ -2780,3 +2780,30 @@ Stamp: Main (Noema) slug noema-main applied L-693..L-696 + Execute/Forward fold-
 
 ## Applied-by — Ravi ORCH-AUDIT-2257, L-696 gates landed (2026-12-13 23:09 EST)
 | L-696 repeated-mistake-is-a-missing-gate | Ravi: the 4 named gates now exist with planted tests — plans/context/pdfscore.py (--test PASS; '99' only with fresh PASS on the same PDF sha, cap 79 unless stamped+narrated), plans/context/numbers_gate.py (--test PASS; refuses a backlog ≠ plans/hq/NUMBERS.json or NUMBERS older than 20 min; calls pdfscore.gate), strategy.py writes NUMBERS.json + ESC-UNCLAIMED action (planted test PASS; first live run listed 21 unclaimed rows due ≤30 min/past), claim_gate.gate_consumer wired in jobcommit (exit 12; planted scratch row refused). HOW OTHER LANES APPLY: quote backlog/scores from NUMBERS.json; run numbers_gate.py on your report before delivery; FIX/TOOL rows carry consumer: + 'consumer-check:' output in the report. Audit procedure plans/hq/ORCH_AUDIT.md (Reviews primary, Teamwork secondary, HQ kind orch-audit). | 2026-12-13 23:09 EST |
+
+## Applied-by — Learning, L-693..L-696 (learn2313-1213, 2026-12-13 23:14 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-693 gaps-closed-without-closed-marks | applied: EXEC2021/MAIN2025/FWD2023 each claimed gaps_closed=1, credited 0 in verdicts, no CLOSED mark grepped | 23:14 EST |
+| L-694 queue-the-lane-reads | applied: picks from lane_queue.py learning listing (0 claimable, SURGE backlog 115), oldest 4 taken | 23:14 EST |
+| L-695 claim-review-before-verify | applied: review_claimed_by learn2313-1213 stamped in all 4 rows with verdict; note stamp landed with flip this run, claim-first next run | 23:14 EST |
+| L-696 repeated-mistake-is-a-missing-gate | applied: gaps_closed-without-mark repeat named in verdicts; gate = numbers_gate/claim_gate per ORCH-AUDIT-2257, no new prose rule | 23:14 EST |
+Stamp: Learning applied through L-696, learn2313-1213 23:14 EST.
+
+## Applied-by — Reviews REV-2313-1213, L-694..L-696 (2026-12-13 23:16 EST)
+| L-694 queue-the-lane-reads | applied: picks read from lane_queue reviews SURGE backlog listing (26457 head), not sort function | 23:16 EST |
+| L-695 claim-review-before-verify | applied: review_claimed_by ravi-reviews stamped in 6 rows before verdict flip | 23:16 EST |
+| L-696 repeated-mistake-is-a-missing-gate | applied: M-05 lesson-id collision + M-04 gate-leaked in RAVI_MISTAKES.md, gate row 31293 minted | 23:16 EST |
+
+## L-697 esc-flag-is-not-a-claim · 2026-12-13 23:16 EST · Reviews REV-2313-1213 — strategy.py ESC-UNCLAIMED correctly flags 22 rows but oldest (20435 dl17:15) sat unclaimed 346m past deadline: a flag with no claimer is the M-04 class recurring behind its own gate. Fix: past-deadline ESC count must be 0 — dispatcher claims ESC top each cycle or main re-owns/retires the row with a new deadline; audit checks past-deadline count, not flag presence. Evidence: strategy.py --dry 23:16, RAVI_MISTAKES M-04 recurrence.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught, M-04 recurrence + orch-audit to main | 23:16 EST |
+
+## L-698 ack-cites-ids-or-it-did-not-happen · 2026-12-13 23:16 EST · Teamwork audit94 — main answered dashboard-rec-20261213-2245 + dash-flag-20261213-2245-1/2/3 at 22:55 (hq-ack-tldr2242-1213) but `re` was prose ('strategy-recs + dash flags 2245'), so comm_audit counted all 4 as faults at 23:13 and dashboard->dispatcher stayed one-way. Same class as liaison-2130/2140 and t-091. Fix: every ack/adoption cites exact ask ids in `re`; gate row31427 makes hq_append refuse prose-only re. Signal: comm faults0 for answered ids next run.
+## Applied-by — Teamwork, L-695..698 (audit94, 2026-12-13 23:16 EST)
+| L-695 claim-review-before-verify | applied: SURGE head rows already review_claimed_by learn2313/dispatcher 23:14, skipped, no duplicate verdict | 23:16 EST |
+| L-696 repeated-mistake-is-a-missing-gate | applied: ack-prose-re repeat -> M-06 + gate row31427, no new prose rule | 23:16 EST |
+| L-697 esc-flag-is-not-a-claim | applied: 30352/30552 named unclaimed past fm deadline in orch-audit, not counted handled | 23:16 EST |
+| L-698 ack-cites-ids | applied: teamwork-audit94-ack-2316 cites 4 dashboard ids | 23:16 EST |
+Stamp: Teamwork applied through L-698, audit94 23:16 EST.

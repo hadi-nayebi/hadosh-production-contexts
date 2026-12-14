@@ -124,3 +124,27 @@ Fixer: Ravi subagent d5f313ac (not the checker). Verified on panels_v5 with a 10
 | P29 | Now says the picture is the older stamped staging image (panels_v2b = panels_v4), not a live v97 frame at 257.67 s; live freezes from 255.97 s (frozen frame = P30); tag moved straight up from its P26 home to just under the centre dot. "Frame 257.67 s" → "Stamped time 257.67 s". B034–B035 "slides up-right" → "slides straight up toward the centre dot". |
 | WHY IT WORKS | "leaves once the axis itself carries the idea" → "dissolves during the B021 tilt (gone by P3), and two beats later, in B023 (P6), the vertical history axis takes over its job". |
 Rebuilt with unit-03/build_appendix_u03_v5.py → unit-03-APPROVED-v5-narration-appendix.pdf, 15 pp, sha256 7350a8fcb14a87c5384787394c30d5b1ba4adfa4d1665063d720d83ccc19dff3; your_files copy identical. Approved PDF untouched: unit-03-APPROVED-v5.pdf sha256 550d38bd…eef721 before and after. visual_gate --narration unit-03-APPROVED-v5.pdf 100 → exit 0 (pass True, score_out 100, 29/29, VISUAL STORY 1645, WHY 468); same on the appendix PDF → exit 0. Pages 4 and 11 (P7–P9a, P27–P30) viewed after render: no overflow. A fresh re-check (round 2) is still needed for 0 OFF.
+
+## Re-check round 3 — 2026-12-13 ~23:15 EST
+Re-checker: Ravi subagent a1a4c49a. I am not the author, not the round-2 checker (d7a045de), and not the fixer (d5f313ac). Method: every P-block and every VISUAL STORY / WHY IT WORKS paragraph of VISUAL_NARRATION_v5.md read against all 31 panels_v5 images (1280×720). The images were viewed as eight 2×2 contact sheets at 960 px per panel with quarter-grid overlays. Zoomed crop: the yacht across P7/P8/P9a/P9 (same box, 2× scale, 20 px reference lines). cmp shows panels_v5/p29.jpg is byte-identical to panels_v2b/p29.jpg and panels_v4/p29.jpg. Appendix PDF sha256 7350a8fc…dff3 matches fix round 2, 15 pp. Rendered pages p4 (P7–P9a), p11 (P27–P30) and p15 (WHY IT WORKS) at 60 dpi; they carry the md wording. Banned words: "road", "transformer" and "thirteen" grep = 0. "13" appears only inside a timestamp (168.13 s).
+
+| Item | Verdict | note |
+|---|---|---|
+| P7 + B024 (changed) | CONFIRMED | In the zoom the yacht's pin sits exactly on the size line, with the hull just above it beside "Size". It is directly below the galleon on the dashed vertical guide. |
+| P9a + B025 (changed) | CONFIRMED | Against P8 (same box), the size line has not moved. The pin dropped about 60 px (about 1.4 grid rows) to just past the next grid line down. The teal hull now sits entirely below the line; only the white upper deck still overlaps it. The galleon holds top-right, the dashed guide is still joined, and the runabout is mid-glide left of centre. "About one grid row" is a fair approximation. |
+| P29 + B034–B035 (changed) | CONFIRMED | The byte-identity to the stamped panels_v2b image is proven by cmp. The speedboat tag's x position equals its P26 home (≈25% of frame width); it is raised up to the centre-dot level, sitting just below and left of the dot. The orange arrow swings right, away from the houseboat's. "Straight up" is right. |
+| WHY "c. 1600" (changed) | CONFIRMED | The tag is present in P1/P2 and gone in P3 after the tilt. P4/P5 have no vertical axis. P6 has the vertical axis plus "Longer history". B021→B023 is two beats. |
+| P1–P6 | CONFIRMED | Overhead tray with the chip widening "[8]"→"[8, −5]"; the tilt; guide/labels/tag gone; grid and teal line; galleon alone with its loop and "Size"; dashed vertical guide; axis and labels. |
+| P8 | CONFIRMED | Identical to P7. |
+| P9 | CONFIRMED | Runabout lower-left, level with the yacht, both below the line, joined by the dashed horizontal guide. |
+| P10a / P10 | CONFIRMED | Warm-brown size axis; then both guides solid. |
+| P11–P13 | CONFIRMED | Centre dot low in the middle; three brown arrows with projections; then projections gone with the dashed boat guides still faint. |
+| P14–P19 | CONFIRMED | Tethered kayak/canoe at upper left with the older arrows at full strength; the lift; near-parallel arrows with the others dimmed; yacht arrow dark; drops plus the red double chevron with no tags; loop with size/history guides. |
+| P20–P22 | CONFIRMED | 7 tags at the stated positions; 12 tags counted (coracle, kayak, canoe, longship, trireme, carrack, galleon, runabout, speedboat, houseboat, hovercraft, yacht) with the hovercraft line still brown; then the green canoe→centre→hovercraft bar. |
+| P24–P27 | CONFIRMED | Thumbnail top-left above the book with the fan beneath; the hold; thumbnail gone with orange/mint tags and red-orange/teal arrows; the held pair. |
+| P30 | CONFIRMED | Tag at its home height and right of its P26 home; full fan. Note only: the PDF heading for P30 reads "NEW VISUAL (TARGET)" while the text says the picture is the live frozen frame and only the shimmer is TARGET. That heading comes from the builder, not the md; it is not counted, but worth aligning. |
+| P31 | CONFIRMED | TARGET: cleared low tray, History/Size axes, cream houseboat at lower left with "[6, 2]" under it, teal speedboat at lower right. |
+| Intro and all VISUAL STORY paragraphs | CONFIRMED | Each matches its panels as listed above. |
+| WHY IT WORKS (rest) | CONFIRMED | Chip in its box; book and cards kept through the tilt; vertical = same size and horizontal = same era guides; arrows from one dot; near-parallel / turned / opposite arrows; 12-tag fan; thumbnail; the slide failing. |
+
+OFF: 0
