@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 02:57 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 03:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **6843** files — done 4323 · to review 24 · claimed 6 · pending 349 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 143 · ineffective 1 · machine-checked 16 · no-change 1 · parked 255 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 3 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **6847** files — done 4334 · to review 20 · claimed 9 · pending 343 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 143 · ineffective 1 · machine-checked 16 · no-change 1 · parked 255 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 3 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **110 / 217** beats · average completeness 55.0%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,21 +85,21 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 1 | AUDIO-PULSE-LEGACY-23 (02:55) |
+| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 1 | AUDIO-GATE-REAUDIT-0236 (03:01) |
 | 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | CTX-CLK-B009 (02:48) |
-| 3 | 2D | B021–B035 | 15/15 | 88 | 12 | 3 | ESC-B026-INPUTS-0250 (02:54) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | N-255-R (02:56) |
+| 3 | 2D | B021–B035 | 15/15 | 88 | 12 | 3 | TX-B035-BRIDGE-R (03:07) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | TX-B046-R (03:07) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CONVERGE-0235-1214 (02:36) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | ATOM-B053-1 (01:47) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | ATOM-B056-1-V-R (02:12) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B067-1-R2 (02:49) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | CONVERGE-0305-1214 (03:07) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | AUDIO-U08-PAUSE (02:16) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082d-1 (01:58) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | ATOM-B088-1 (02:02) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | ATOM-B094a-1 (02:02) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | UPDF-FIX-U12V3-P16 (02:49) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | GAPCLOSE-EXEC2121-1213-R (03:00) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | DESC-U14-V2-FWD2243-1213 (00:27) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | UPDF-U14-NARR-FWD2233-1213 (00:20) |
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 02:57 TLDR-0212-1214 (ALL, done)
-- 02:56 N-255-R (B038, done)
-- 02:56 TEAMWORK-AUDIT86-1213-R (-, done)
-- 02:56 GATE-STRATEGY-INFLOW-0213 (ALL, done)
-- 02:55 AUDIO-PULSE-LEGACY-23 (B001, done-unreviewed)
-- 02:54 ESC-B026-INPUTS-0250 (B026-B030, done-unreviewed)
-- 02:54 ESC-MUSIC-ANCHOR-0250 (B036, done-unreviewed)
-- 02:54 ESC-DRIVE-SEND-0250 (ALL, done-unreviewed)
-- 02:50 ESC-B021-RENDER-0240 (B021, done-unreviewed)
-- 02:50 AUDIO-VALIDATOR-17ERR-FIX (B006, done-unreviewed)
+- 03:07 CONVERGE-0305-1214 (B067, done)
+- 03:06 ASSET-U04-TRAY-AXES (B045, done-unreviewed)
+- 03:06 STRATEGY-2226-R (, done-unreviewed)
+- 03:05 TX-B047-R (B047, done-unreviewed)
+- 03:05 ESC-LESSONS-ROTATE-0300 (ALL, done-unreviewed)
+- 03:02 CTX-CLK-B034 (B034, done)
+- 03:02 CTX-CLK-B030 (B030, done)
+- 03:01 JSONC-VALIDATOR-GAPS (-, done)
+- 03:01 AUDIO-GATE-REAUDIT-0236 (B001, done)
+- 03:01 MANIFESTO-0300-1214 (B001, done-unreviewed)
 
 ## Cross-project
 

@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "13168",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ASSET-U04-TRAY-AXES handwritten teal Size/History/SPEED labels, bracket-3/4, axis arrows (P14-P16)",
+  "files": [
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/label-size.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/label-history.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/label-speed-up.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/bracket-3.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/bracket-4.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/axis-arrow-right.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/axis-arrow-back.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/axis-arrow-up.png",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/make_assets.py",
+   "system/scenes/assets/unit-04/asset-u04-tray-axes/README.md"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f4b58f60beefe27c681df882240d17009eabc87d"
+ }
+]

@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "CONVERGE-0305-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B009.md",
+   "context/B032.md",
+   "context/B033.md",
+   "context/B067.md",
+   "context/B102.2.md",
+   "jobs/ctx/35161.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B009.md": [
+    42074,
+    42453
+   ],
+   "B032.md": [
+    38731,
+    39055
+   ],
+   "B033.md": [
+    29255,
+    29542
+   ],
+   "B067.md": [
+    141213,
+    141609
+   ],
+   "B102.2.md": [
+    12009,
+    12326
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "governing rows B067/B009/B033/B032/B102.2 from n-1183/n-1186/n-1189/n-1192/n-1191, HQ union 1752, lessons L-718..L-723",
+  "enqueued_at": 1797235619.9481287
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-030834.json"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f4b58f6 ledger (1 jobs)",
+  "enqueued_at": 1797235714.2867768
+ },
+ {
+  "job_id": "SYNC-MERGE-0310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/14150.md",
+   "jobs/ctx/24202.md",
+   "jobs/ctx/35081.md",
+   "jobs/ctx/5003.md",
+   "jobs/ctx/5013.md",
+   "jobs/ctx/8384.md",
+   "jobs/ctx/8695.md",
+   "jobs/ctx/MANIFESTO-0300-1214.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 69,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ }
+]
