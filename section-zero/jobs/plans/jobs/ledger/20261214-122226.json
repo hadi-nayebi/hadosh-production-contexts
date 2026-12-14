@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "TLDR-1214-1214",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "context/B029.md",
+   "context/B035.md",
+   "context/reports/TLDR-1214-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/2400.md",
+   "jobs/ctx/TLDR-1214-1214.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B027.md": [
+    35883,
+    36369
+   ],
+   "B029.md": [
+    36196,
+    36725
+   ],
+   "B035.md": [
+    52629,
+    53181
+   ],
+   "TLDR-1214-1214.md": [
+    0,
+    358
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: close B027 B029 B035 live-presence gaps from fragment grep",
+   "?/done: review: effective yes",
+   "?/done: Reviews verdict eff-yes REV-1213-1214"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "lessons L-794..L-798 applied, 2400 frozen decision, NOEMA_NEXT regen",
+  "enqueued_at": 1797268576.811496
+ },
+ {
+  "job_id": "DASH-FUTURE-SETFM-1212",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49847.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "fix: _set_fm restamps future updated, planted PASS",
+  "enqueued_at": 1797268632.8687391
+ },
+ {
+  "job_id": "ATOM-B082A-DENSITY",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B082A-DENSITY.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B082A-DENSITY.md": [
+    0,
+    1014
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B082.1 pause_after_s 0.35 density 77.8->72.5% pace 5.16, stage queue 1797268679208",
+  "enqueued_at": 1797268721.2980697
+ },
+ {
+  "job_id": "ATOM-B076-ENTRY-SYNC",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6057.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: cabin/manor nodes absent on staging, wording superseded by locked U7 transcript, gated on B076 picture layer",
+  "enqueued_at": 1797268846.4020967
+ },
+ {
+  "job_id": "ATOM-B082D-PULSE",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B082D-PULSE.md",
+   "jobs/ctx/6495.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B082D-PULSE.md": [
+    0,
+    1616
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B082.4 silent in locked Unit 8, 0 voice clips 0 pulses measured on staging blob 562d718c, superseded no fake pulses",
+  "enqueued_at": 1797268865.4466581
+ },
+ {
+  "job_id": "SYNC-MERGE-1222",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6471.md",
+   "jobs/ctx/6784.md",
+   "jobs/ctx/6816.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1222",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 366,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

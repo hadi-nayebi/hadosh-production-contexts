@@ -1,32 +1,32 @@
 {
- "t": "2026-12-14 11:58",
+ "t": "2026-12-14 12:17",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 8,
- "backlog_flippable": 8,
+ "backlog": 0,
+ "backlog_flippable": 0,
  "backlog_frozen": 0,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.7,
- "finished_1h": 61,
- "reviewed_1h": 53,
- "slope_per_h": -4.0,
- "review_mode": "ELEVATED",
+ "oldest_h": 0,
+ "finished_1h": 49,
+ "reviewed_1h": 49,
+ "slope_per_h": -6.7,
+ "review_mode": "NORMAL",
  "claimable": {
   "context": 0,
-  "learning": 1,
+  "learning": 2,
   "reviews": 1,
-  "noema": 58,
+  "noema": 40,
   "teamwork": 0,
   "dispatcher": 0
  },
  "review_eligible": {
-  "context": 8,
-  "learning": 6,
-  "reviews": 8,
-  "noema": 3,
-  "teamwork": 8,
-  "dispatcher": 2
+  "context": 0,
+  "learning": 0,
+  "reviews": 0,
+  "noema": 0,
+  "teamwork": 0,
+  "dispatcher": 0
  },
  "esc_overdue": 1,
  "esc_unclaimed": [
@@ -34,153 +34,28 @@
    "row": "45051",
    "id": "PROMOTE-U04-AUDIO-LIVE-R",
    "lane": "main",
-   "dl": "12:10",
+   "dl": "12:40",
+   "mins": 22
+  },
+  {
+   "row": "49500",
+   "id": "LAYER-B086D-5-R",
+   "lane": "noema",
+   "dl": "12:45",
+   "mins": 27
+  }
+ ],
+ "esc_frozen_proof": [
+  {
+   "row": "2400",
+   "id": "CTX-C-B041-TILT",
+   "lane": "context",
+   "dl": "12:30",
    "mins": 12
   }
  ],
- "oldest10": [
-  {
-   "row": "49093",
-   "id": "GATE-ELIGIBLE-DENOM-1113",
-   "lane": "learning",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "GATE",
-   "owner": "ravi",
-   "claimed_by": null,
-   "producer": [
-    "learning",
-    "ravi"
-   ],
-   "target_file": "plans/context/strategy.py",
-   "updated": "2026-12-14 11:14",
-   "age_h": 0.7
-  },
-  {
-   "row": "49140",
-   "id": "GATE-ESC-CLAIMED-PASTDL-1115",
-   "lane": "learning",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "GATE",
-   "owner": "learning",
-   "claimed_by": "learning",
-   "producer": [
-    "learning"
-   ],
-   "target_file": "plans/context/comm_audit.py",
-   "updated": "2026-12-14 11:16 EST",
-   "age_h": 0.7
-  },
-  {
-   "row": "3569",
-   "id": "LAYER-B096-5",
-   "lane": "noema",
-   "beat": "B096",
-   "status": "done-unreviewed",
-   "family": "LAYER-pace",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next)",
-   "updated": "2026-12-14 11:47 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "3581",
-   "id": "LAYER-B097a-5",
-   "lane": "noema",
-   "beat": "B097.1",
-   "status": "done-unreviewed",
-   "family": "LAYER-pace",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next)",
-   "updated": "2026-12-14 11:49 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "3575",
-   "id": "LAYER-B097-5",
-   "lane": "noema",
-   "beat": "B097",
-   "status": "done-unreviewed",
-   "family": "LAYER-pace",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next)",
-   "updated": "2026-12-14 11:50 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "3587",
-   "id": "LAYER-B099-5",
-   "lane": "noema",
-   "beat": "B099",
-   "status": "done-unreviewed",
-   "family": "LAYER-pace",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next)",
-   "updated": "2026-12-14 11:51 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "49553",
-   "id": "FIX-CUE-DRIFT-REDO-1149",
-   "lane": null,
-   "beat": "B016",
-   "status": "done-unreviewed",
-   "family": "FIX",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/reports/REVIEW-B016-B021-SYNC-V99.md",
-   "updated": "2026-12-14 11:53 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "3593",
-   "id": "LAYER-B102-5",
-   "lane": "noema",
-   "beat": "B102",
-   "status": "done-unreviewed",
-   "family": "LAYER-pace",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b102-109.json (muse/sz-next)",
-   "updated": "2026-12-14 11:54 EST",
-   "age_h": 0.1
-  }
- ],
- "load_ratio": 1.8,
+ "oldest10": [],
+ "load_ratio": 3.27,
  "pdf": {
   "U01": {
    "ver": "v9",
@@ -226,8 +101,8 @@
   },
   "U07": {
    "ver": "v4",
-   "raw": 79.2,
-   "score": 79.0,
+   "raw": 77.6,
+   "score": 77.6,
    "label": "held≤79",
    "fresh": "unverified (no fresh_status json with sha)"
   },

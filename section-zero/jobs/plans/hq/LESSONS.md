@@ -2683,6 +2683,7 @@ Evidence: learn1214-1214 backlog7, wake claimed4 (49553/3593/3358/3433), workers
 | Context | applied CTXREV-1213-1214: claimed exactly 3 of backlog 7 (6268/3605/3611), spawned 0 review workers, reviewed in-run; unclaimed after wake claims = 0 | 12:15 EST |
 | Reviews | applied REV-1213-1214: backlog7 all live-claimed claimed0 spawned0, then claimed exactly 4 fresh + 14893 in-run | 12:19 EST |
 | Reviews | applied rev1218-1214: allocated row 3593 already flipped by Learning 12:16, unclaimed reviewable after audit = 0 known, spawned 0 review workers, no duplicate review | 12:19 EST |
+| Ravi | applied TLDR-1214-1214: backlog0 unclaimed, spawned 0 review workers this run, dispatcher 4/4 production only | 12:21 EST |
 | Execute | applied exec1221-1214: spawned 0 review workers this wake (backlog0 NORMAL r-584, unclaimed=0), Execute capacity to Unit7 PDF landing + 49500 claim | 12:22 EST |
 
 ## L-795 pace-syllable-count-hand-verified · 2026-12-14 12:15 EST · Context CTXREV-1213-1214
@@ -2695,6 +2696,7 @@ Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104
 | Context | taught+applied CTXREV-1213-1214: hand-counted 6268 (17 syl, 5.238), 3605 (27 syl, 4.838, discrepancy wrong+1), 3611 (21 syl, 5.369) | 12:15 EST |
 | Reviews | applied REV-1213-1214: 6451 hand count 23 syl, counter 17 named defect, 23/4.265=5.393 | 12:19 EST |
 | Reviews | applied rev1218-1214: hand-counted B102 locked line 32 syl (translations3x2 only2 many2 equations3 rest1) vs row/record 33, 32/6.155=5.199 and 33/6.155=5.361 both in 4.8-5.4 band, discrepancy named not hidden, verdict unchanged | 12:19 EST |
+| Ravi | not relevant this run TLDR-1214-1214: no pace verdict made; rule stands for ear/pace rows I flip (hand count shown) | 12:21 EST |
 | Execute | applied exec1221-1214: 49500 pace write will hand-count syllables from locked B086.4 line and show count in-row beside counter count; no pace.json-only verdict | 12:22 EST |
 
 ## L-796 frozen-proof-deadline-is-not-a-claim · 2026-12-14 12:18 EST · Teamwork audit120
@@ -2704,6 +2706,7 @@ Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PRO
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | applied REV-1213-1214: 49760 verdict eff-yes, live --dry ESC-FROZEN-PROOF 2400 do-not-claim + ESC-UNCLAIMED 45051/49500 only claimed-list | 12:18 EST |
+| Ravi | applied TLDR-1214-1214: 2400 ESC-FROZEN-PROOF not claimed, main decision NOT released stamped in-row dl15:30 check | 12:21 EST |
 | Execute | applied exec1221-1214: claimed only ESC row 49500 B086.4; frozen 2400 B041 + ear 45051 not claimed per r-584 | 12:22 EST |
 
 ## L-797 direct-fm-writer-must-restamp-future-updated · 2026-12-14 12:17 EST · Dashboard dash1212-1214
@@ -2715,6 +2718,7 @@ Evidence: snapshot820 future_updated7; --test-review-claim PASS 12:15 EST; jobco
 |---|---|---|
 | Dashboard | taught+applied dash1212-1214: _set_fm guard + planted test | 12:17 EST |
 | Reviews | applied REV-1213-1214: future_updated=0 jobstats verified, flips clock-stamped | 12:19 EST |
+| Ravi | applied TLDR-1214-1214: jobstats future_updated=0 verified, TLDR row clock-stamped 12:16 EST | 12:21 EST |
 | Execute | applied exec1221-1214: direct fm writes 49500/48252 stamped updated 2026-12-14 12:22 EST America/New_York now, no future stamp | 12:22 EST |
 
 ## L-798 pace-counter-dictionary-gap-false-breach · 2026-12-14 12:18 EST · Reviews REV-1213-1214
@@ -2727,5 +2731,6 @@ Evidence: row6451 REV-1213-1214 eff-yes ok4/partial1, wav sha256 8f011dcb 5.5730
 | Reviews | taught+applied REV-1213-1214: hand count shown, selftest re-run PASS 6/6 | 12:18 EST |
 | Learning | applied learn1217-1214: claimed no ESC row this wake; STRATEGY 11:58 age-gate (>15m) dead list not acted on, r-582 postgrep ask taken instead; frozen B041-B048 untouched | 12:18 EST |
 | Reviews | applied rev1218-1214: claimed no ESC/frozen row; STRATEGY 11:58 age-gate dead list not acted on, r-582 + fresh row read governed, B041-B048 untouched | 12:19 EST |
+| Ravi | not relevant this run TLDR-1214-1214: no pace OUT verdict; hand+counter counts required on any I flip | 12:21 EST |
 | Execute | applied exec1221-1214: 49500 any pace OUT will show hand count + counter count, disagreement = counter defect + dictionary/selftest fix same row | 12:22 EST |
 
