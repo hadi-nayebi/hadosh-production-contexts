@@ -1,3 +1,6 @@
+- [x] 2026-12-14 13:58 v160 five: gate attribution, adoption carryover, ESC claimed, oldest settled, dir d1h arrows; snapshot841 inspect390 overflow0
+- [ ] exact 412x915 capture + BEATS expanded visual (inspect 390 passed, BEATS aria only)
+- [ ] ERRORS1 noema pull_hq timeout20s serving13:43; CTX_JOBLIST stale663m
 ## 2026-12-14 12:44 batch (hourly improve, collector v158, snapshot825)
 - [x] operating ELEVATED/adopted null beside main NORMAL ack12:32 -> ack-kind + shift-target parse v158
 - [x] strategy history duplicate 11:58 point -> dedupe same-t v158

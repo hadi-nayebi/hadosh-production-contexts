@@ -93,3 +93,5 @@
 - 2026-12-14 11:44 EST improved: stale-read/universe label gate test_v157 planted (staging batch vs first-landed, ESC total, jobs view, noema unit, REF cells) · signal: snapshot814 flags3 lessons_missing=[] esc label recomputed governs · Check: 12:44 EST · verified: v156 desc-ahead kept (U07 desc v6 chip snapshot812), HQ verify-fail readback landed once not resent
 
 - 2026-12-14 12:44 EST improved: adoption-parse gate test_v158 planted (ack kind, shift target, duplicate history, delivered-before-opened) · signal: operating==adopted NORMAL + history no duplicate t next 3 collects · Check: 13:44 EST · verified: v157 stale-read kept (red_why STALE label snapshot825)
+
+- 2026-12-14 13:58 EST improved: current-gate planted test_v160 (held-by X, Y dropped) · signal: retarget_debt=0 + HADI-PDF-STAMP held named next 3 collects · Check: 14:58 EST · verified: v158 adoption kept (NORMAL adopted snapshot841), v159 REF kept
