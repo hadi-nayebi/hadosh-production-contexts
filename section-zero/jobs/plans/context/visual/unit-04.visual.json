@@ -104,9 +104,9 @@
       },
       "choreography": {
        "idea": "a reference speed",
-       "move": "hold",
+       "move": "camera holds low view; floating grid becomes reference level, speedboat above it readout [6, 2, 3], slower houseboat just below, thin guide lines to vertical axis, SPEED label handwritten beside axis; above/below read off boats, no word pulse",
        "why": "grid is reference; above/below read off boats",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md reference speed"
       },
       "layers": [
        {
@@ -120,7 +120,10 @@
          "kind": "carry"
         },
         "why": "celadon tray, floating teal wireframe grid high over tray, vertical speed axis centre",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "speedboat-above",
@@ -133,7 +136,10 @@
          "kind": "carry"
         },
         "why": "speedboat above grid, readout [6, 2, 3], guide line to axis",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "houseboat-below",
@@ -146,7 +152,10 @@
          "kind": "carry"
         },
         "why": "slower houseboat just below grid, guide line to axis",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "speed-label",
@@ -159,7 +168,10 @@
          "kind": "draw"
         },
         "why": "handwritten SPEED up-arrow beside vertical axis",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "speedboat-climb-start",
@@ -172,7 +184,10 @@
          "kind": "draw"
         },
         "why": "speedboat starts climbing toward top edge ~1s before named",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P4"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P4",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -198,9 +213,9 @@
       },
       "choreography": {
        "idea": "the speedboat rises, mark stays",
-       "move": "hold",
+       "move": "on 'Watch the speedboat rise' speedboat climbs to top of frame tied by dashed drop line to foot ring on tray floor; then long still hold, boat and ring exactly put while mark/size/history line spoken, no pulse",
        "why": "speed changes, size/history untouched; stillness is proof",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md mark that stays put"
       },
       "layers": [
        {
@@ -214,7 +229,10 @@
          "kind": "carry"
         },
         "why": "tray, floating grid, axis",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "drop-line-foot-ring",
@@ -227,7 +245,10 @@
          "kind": "draw"
         },
         "why": "dashed orange drop line to small orange foot ring on tray floor, its mark",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "houseboat-wait",
@@ -240,7 +261,10 @@
          "kind": "carry"
         },
         "why": "houseboat waits mid-air at axis",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "speedboat-rise",
@@ -258,6 +282,9 @@
          "at": 0.25,
          "word": "B038.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -300,9 +327,9 @@
       },
       "choreography": {
        "idea": "the speed map flower",
-       "move": "hold",
+       "move": "boats and grid clear; from one point above tray flower of arrows grows ray by ray through the question, each ray ending in name plate, twelve vessels at panel moment; camera fixed so growth reads as map",
        "why": "every vessel gets speed number; fan stood up in 3D",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md flower of arrows"
       },
       "layers": [
        {
@@ -316,7 +343,10 @@
          "kind": "carry"
         },
         "why": "boats and grid cleared, tray below",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "arrow-flower-twelve",
@@ -329,7 +359,10 @@
          "kind": "draw"
         },
         "why": "flower grows ray by ray from one point: speedboat runabout hovercraft yacht trireme longship galleon carrack kayak canoe coracle houseboat cream plates; cutter still to come",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -355,9 +388,9 @@
       },
       "choreography": {
        "idea": "keep a picture",
-       "move": "hold",
+       "move": "on 'picture' camera flash fires, bordered snapshot of 13-ray map fills frame then shrinks to small keepsake card beside tray; houseboat and cutter plates whole and readable",
        "why": "second keepsake photo computer rebuilds in Unit 5",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md second kept picture"
       },
       "layers": [
        {
@@ -371,7 +404,10 @@
          "kind": "carry"
         },
         "why": "13-ray map, cutter plate right of houseboat, both whole TARGET row 30025",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "snapshot-flash",
@@ -389,6 +425,9 @@
          "at": 0.25,
          "word": "B040.w03",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -415,9 +454,9 @@
       },
       "choreography": {
        "idea": "the silent search",
-       "move": "hold",
+       "move": "everything holds: 13-ray flower, fixed camera, keepsake card, all plates equal, while question asked and deliberate silent pause leaves searching to viewer; nothing points answer out",
        "why": "viewer searches; nothing points answer out",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md silent search"
       },
       "layers": [
        {
@@ -431,7 +470,10 @@
          "kind": "carry"
         },
         "why": "13-ray flower, keepsake card lower right, plates cream equal TARGET row 30025",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "search-hold",
@@ -444,7 +486,10 @@
          "kind": "carry"
         },
         "why": "everything holds, deliberate silent pause after question",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -470,9 +515,9 @@
       },
       "choreography": {
        "idea": "the pair answers",
-       "move": "hold",
+       "move": "one focus ease: keepsake card leaves first, other eleven rays/plates dim, houseboat and cutter rays light, ring pulses at each arrow tip as its name spoken, houseboat then cutter",
        "why": "houseboat and cutter almost same way",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md pair answers"
       },
       "layers": [
        {
@@ -486,7 +531,10 @@
          "kind": "carry"
         },
         "why": "flower, other eleven rays dim",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "keepsake-leave",
@@ -515,7 +563,10 @@
          "kind": "draw"
         },
         "why": "houseboat and cutter rays dark green, light-green active plates TARGET row 30025",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "tip-rings",
@@ -533,6 +584,9 @@
          "at": 0.8,
          "word": "B042.w03",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -559,9 +613,9 @@
       },
       "choreography": {
        "idea": "cutter on the coast",
-       "move": "hold",
+       "move": "selected pair stays lit above; toy patrol cutter glides along front rim with pale wake beside houseboat, then both toys rest side by side almost same length, leader lines to plates, arrows nearly parallel tips glowing",
        "why": "close in size history speed, toys and arrows",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md cutter on the coast"
       },
       "layers": [
        {
@@ -575,7 +629,10 @@
          "kind": "carry"
         },
         "why": "selected pair lit above, tray front rim",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "toys-rest-leaders",
@@ -593,6 +650,9 @@
          "at": 2.06,
          "word": "B043.w07",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -606,7 +666,10 @@
          "kind": "draw"
         },
         "why": "white-blue ceramic toy patrol cutter glides front rim, pale wake, houseboat beside",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -632,9 +695,9 @@
       },
       "choreography": {
        "idea": "a home the map cannot hold",
-       "move": "hold",
+       "move": "houseboat shown as home: warm lit portholes, potted plant, chimney smoke, washing line, beside plain cutter; two arrows above stay exactly where they were",
        "why": "purpose visible in picture, absent on map",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md home map cannot hold"
       },
       "layers": [
        {
@@ -648,7 +711,10 @@
          "kind": "carry"
         },
         "why": "pair arrows above stay exactly, plain cutter beside",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "houseboat-home",
@@ -661,7 +727,10 @@
          "kind": "carry"
         },
         "why": "warm lit portholes, potted plant, chimney smoke, washing line",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "arrows-refuse",
@@ -674,7 +743,10 @@
          "kind": "carry"
         },
         "why": "arrows refusing to move asks where purpose shows up",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -700,9 +772,9 @@
       },
       "choreography": {
        "idea": "three ways to move",
-       "move": "hold",
+       "move": "houseboat at tray centre, bracket [ size, history, speed ] under plates; floor arrows Size right and History back each with ghost copy slid along as named, then on 'Lift it' houseboat rises straight up, dashed drop line to ring/ghost, SPEED up arrow",
        "why": "each move changes one number only",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md three ways to move"
       },
       "layers": [
        {
@@ -716,7 +788,10 @@
          "kind": "carry"
         },
         "why": "houseboat tray centre, bracket [ size, history, speed ] under plates TARGET row 30025",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-ghost",
@@ -729,7 +804,10 @@
          "kind": "draw"
         },
         "why": "handwritten Size arrow right, ghost boat slides along it",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "history-ghost",
@@ -742,7 +820,10 @@
          "kind": "draw"
         },
         "why": "handwritten History arrow back, ghost slides along it",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "lift-speed",
@@ -760,6 +841,9 @@
          "at": 3.68,
          "word": "B045.w13",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -786,9 +870,9 @@
       },
       "choreography": {
        "idea": "the fourth number",
-       "move": "hold",
+       "move": "three axes meet at right angles at houseboat corner; bracket gains fourth slot with question mark on 'we'd need a fourth number', empty slot held",
        "why": "purpose needs a fourth slot",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md empty fourth slot"
       },
       "layers": [
        {
@@ -802,7 +886,10 @@
          "kind": "carry"
         },
         "why": "houseboat corner on tray TARGET row 30025",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "fourth-slot",
@@ -820,6 +907,9 @@
          "at": 2.2,
          "word": "B046.w11",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -833,7 +923,10 @@
          "kind": "draw"
         },
         "why": "three teal axes at right angles from houseboat corner",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -859,9 +952,9 @@
       },
       "choreography": {
        "idea": "no direction left",
-       "move": "hold",
+       "move": "same camera/layout, bracket back to three names, one right-angle mark at corner, three faint dashed trial lines from corner lying on tray floor, every candidate falling back into room, none perpendicular to all three",
        "why": "trial directions all fall back into room",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md no direction left"
       },
       "layers": [
        {
@@ -875,7 +968,10 @@
          "kind": "carry"
         },
         "why": "same layout, bracket back to three names TARGET row 30025",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "right-angle-mark",
@@ -888,7 +984,10 @@
          "kind": "draw"
         },
         "why": "one small right-angle mark at houseboat corner",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "trial-lines",
@@ -901,7 +1000,10 @@
          "kind": "draw"
         },
         "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; fade on perpendicular PROPOSED not panel",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -927,9 +1029,9 @@
       },
       "choreography": {
        "idea": "step inside the computer",
-       "move": "push",
+       "move": "camera leaves tray and arrow flower, travels along table to small retro computer with one tiny pale dot on dark screen, pushes in until screen fills frame",
        "why": "room has no direction left; hinge to Unit 5",
-       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md hinge out"
       },
       "layers": [
        {
@@ -943,7 +1045,10 @@
          "kind": "carry"
         },
         "why": "tray and flower left behind, galleon/carrack plates drift out upper left",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "retro-computer",
@@ -956,7 +1061,10 @@
          "kind": "carry"
         },
         "why": "small cream retro computer, dark screen one tiny pale dot",
-        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18"
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "screen-push",
@@ -974,6 +1082,9 @@
          "at": 0.25,
          "word": "B048.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
