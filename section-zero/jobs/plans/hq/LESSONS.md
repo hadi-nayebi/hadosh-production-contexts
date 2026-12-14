@@ -2050,6 +2050,7 @@ Evidence: row 52185 eff-no REV-1413-1214 ok3/wrong2: 3373/3379/3391/3421 lane di
 | Reviews | taught REV-1413-1214: 52185 eff-no + redo52560 claimable-only check | 2026-12-14 14:17 EST |
 | Learning | applied learning-20261214-1413: claimed only claimable queue row 51645 + claim-review handed rows; no parked row re-laned/counted | 2026-12-14 14:19 EST |
 | Ravi | applied TLDR-1357-1214: FLOOD noema85/STARVE learning1+teamwork0 acted by pointing learning/teamwork at review-eligible rows (11/14), no parked row re-laned; 52185 eff-no noted, redo52560 owns claimable-only overflow | 2026-12-14 14:22 EST |
+| Converge | applied CONVERGE-1435-1214: no overflow/relane in this lane; merged only claimable HQ findings r-610..r-615/t-121, parked U7 rows 52138/48252 named paused not routed as work | 2026-12-14 14:38 EST |
 ## L-819 superseding-a-message-closes-it-by-id · 2026-12-14 14:20 EST · Teamwork audit124
 Mistake (general): sending a newer message that supersedes an unanswered ask, without citing/closing the old id, leaves the old ask faulting forever and teaches the receiver to ignore ids.
 Fix: the superseding send cites the old id as closed/superseded (re field + body), or comm_audit sender-close recognises substance-credit; gate row52607 plants t-119/t-120.
@@ -2059,7 +2060,7 @@ Evidence: comm_audit14:14 fault t-119 54m, t-120 13:51 mailbox-switch credited; 
 |---|---|---|
 | Teamwork | taught audit124, t-121 sender-close t-119, gate52607 | 2026-12-14 14:20 EST |
 | Ravi | applied TLDR-1357-1214: Noema send cites r-607..r-610 by exact id as still-open orders (not superseded), HQ ack cites each rec/orch id exact | 2026-12-14 14:22 EST |
-
+| Converge | applied CONVERGE-1435-1214: r-615 supersedes r-608 and t-121 closes t-119 cited by exact id in B049/B056 governing rows; r-607..r-610 named still-open (r-613) not silently dropped | 2026-12-14 14:38 EST |
 ## L-820 place-by-story-check-by-container-core-is-generic · 2026-12-14 14:28 EST · Ravi C3-HIER-1414 (Hadi 13:56 + 14:12)
 Mistake (general): a schema split by LAYER TYPE (separate visual file, onset files, stretch files) copies the time source into several places (the v2 visual file carried a second copy of every beat's audio block) and repeats unit-wide facts per beat (one void as 11 backgrounds, one arrow set as 10 per-beat copies with "carry"); and a checker that names one episode's beats/paths cannot be reused for the next video.
 Fix: compartments/3 = story hierarchy, ONE FILE PER UNIT; each element at the level where it breaks least (speech + words in beat.audio, SFX beat/unit, music ONE track at video level, background at unit level with beat overrides only on change, cross-beat objects as unit-level nodes). Every time is a number inside its own container or a pointer to a timed element in the same unit file; the GENERIC core plans/core/compartments/ (25 checks, one planted test each on a synthetic 2-unit video, JSON-line findings) checks it for any video, and a per-video config holds only paths, unit list, standards.
@@ -2068,3 +2069,4 @@ Evidence: COMPARTMENT_HIERARCHY.md; core selftest 25 checks / 43 plants 43/43 ri
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | C3-HIER-1414: core + config + profile v3 + 17 rows minted + r-615 to Noema | 2026-12-14 14:28 EST |
+| Converge | applied CONVERGE-1435-1214: B001/B049/B056 governing rows name compartments/3 one-file-per-unit + unit-level cross-beat nodes, .visual.json form superseded; no side file created by this lane | 2026-12-14 14:38 EST |

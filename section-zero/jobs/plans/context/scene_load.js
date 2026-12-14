@@ -22,7 +22,12 @@ const sceneUrl = base + 'scenes/' + path.basename(sceneFile);
 const fetchJson = async u => { const rel = new URL(u).pathname.replace(/^\//, ''); return JSON.parse(fs.readFileSync(path.join(sysRoot, rel), 'utf8')); };
 (async () => {
   const doc = JSON.parse(fs.readFileSync(sceneFile, 'utf8'));
-  if (doc.units || (doc.unit && doc.unit.beats)) {  // compartments mode
+  // Compartments mode only when beats are compartment objects (audio/visual);
+  // the live root also has a story `units` list whose beats are id strings.
+  const isBeatObj = b => b && typeof b === 'object' && (b.audio || b.visual);
+  const isCompartments = (Array.isArray(doc.units) && doc.units.some(u => Array.isArray(u.beats) && u.beats.some(isBeatObj)))
+    || (doc.unit && Array.isArray(doc.unit.beats) && doc.unit.beats.some(isBeatObj));
+  if (isCompartments) {  // compartments mode
     if (!W.MuseScene.resolveCompartments) throw Error('player has no compartment resolver (patch_player_compartments.py)');
     const stds = JSON.parse(fs.readFileSync(standardsFile, 'utf8'));
     const resolved = W.MuseScene.resolveCompartments(doc, stds);

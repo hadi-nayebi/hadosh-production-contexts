@@ -1,0 +1,182 @@
+[
+ {
+  "job_id": "VC-SKEL-U04",
+  "author": "ravi",
+  "files": [
+   "context/B037.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B037.md": [
+    98626,
+    98626
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797277006.1605015
+ },
+ {
+  "job_id": "VC-CHOREO-U01",
+  "author": "ravi",
+  "files": [
+   "context/B001.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B001.md": [
+    55211,
+    55702
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797277012.6688423
+ },
+ {
+  "job_id": "DASH-FUTURE-READNOW-1343",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-FUTURE-READNOW-1343.md",
+   "jobs/ctx/52386.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-FUTURE-READNOW-1343.md": [
+    0,
+    1782
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "v161 branch_sync future/age vs panel read-now, test_v161 PASS, snapshot gen14:34:54 future_stamp=false; ship local 8b8c330 mirror 422 non-FF",
+  "enqueued_at": 1797277016.684588
+ },
+ {
+  "job_id": "ESC-CUE-LIVE-1150",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-CUE-LIVE-1150.md",
+   "context/reports/REVIEW-B016-B021-SYNC-V99.md",
+   "context/scene_load.js",
+   "jobs/ctx/49593.md",
+   "jobs/ctx/53769.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "ESC-CUE-LIVE-1150.md": [
+    0,
+    1277
+   ],
+   "REVIEW-B016-B021-SYNC-V99.md": [
+    11712,
+    12801
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B016-B020 26 reviewed cues live cac05d6c; scene_load compartments-detection fix; extras review row 53769",
+  "enqueued_at": 1797277094.9837923
+ },
+ {
+  "job_id": "CONVERGE-1435-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B049.md",
+   "context/B056.md",
+   "context/B057.md",
+   "context/B072.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/53769.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B049.md": [
+    252014,
+    252957
+   ],
+   "B056.md": [
+    228930,
+    229453
+   ],
+   "B057.md": [
+    102990,
+    103763
+   ],
+   "B072.md": [
+    158223,
+    158781
+   ]
+  },
+  "steps": [
+   "?/done: merge U6-next/U7-paused + compartments/3 governing rows B001/B049/B056/B057/B072 (r-613/r-614/r-615/t-121), lessons L-818..L-820"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "fix future lesson stamps 14:40->14:38 clock-at-write",
+  "enqueued_at": 1797277098.9526415
+ },
+ {
+  "job_id": "DASH-STAGED-SHORTER-1354",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-STAGED-SHORTER-1354.md",
+   "jobs/ctx/52433.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-STAGED-SHORTER-1354.md": [
+    0,
+    2634
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: staged 1202.63869 vs live 1209.917045 delta -7.278355 named per beat (34 beats: live lead/tail compartments -9.171, staged pause_after +3.028, src windows -1.135); staged truncates B043/B046/B047 takes, no pad, curated promotion only",
+  "enqueued_at": 1797277118.1748276
+ },
+ {
+  "job_id": "SYNC-MERGE-1440",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53489.md",
+   "jobs/ctx/53569.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1440",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_collage_u06.py"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -176,3 +176,20 @@ push from this row. Evidence (local trees only, 0 GitHub calls):
   above need their own review before any port. Row parked on this blocker.
 
 consumer-check: grep -c '87.237133\|96.257133\|121.134483\|110.053133' work/49593-cue-live/live-curated/system/scenes/section-zero-b001-035.final.json -> 4
+
+## ESC-CUE-LIVE-1150 promoted 2026-12-14 14:34 EST (row 49593) — LIVE cac05d6c
+
+Live head before push was still 1922d0af (ref read 14:34 EST): the 12:02
+"live has moved, re-base owed" blocker was false, and the row stalled through
+five re-owns (dl12:40/13:10/13:40/14:30/15:10) with no execution. Curated
+root verified vs base 32459c08: exactly the 26 reviewed cue diffs, non-cue
+identical, 6 unreviewed extras at base values. live_promote first REFUSED on
+a scene_load.js detection bug (14:18, row 51645: live root story `units`
+misread as compartments doc; unchanged live tree failed too); detection fixed
+(beats must be objects with audio/visual), then PASS incl. load_tree:
+player load OK duration 1209.917045 pulses 17. Pushed one file, root blob
+32459c08->e6c5ece2, commit cac05d6c46e1083665b9bea9f463fe4d35fe839e
+(parent 1922d0af, non-force PATCH 200). Readback at cac05d6c confirms blob
+e6c5ece2 and reviewed cue values live; closing-cut/screen-step still old
+values. The 6 extras stay on staging pending row 53769
+ESC-CUE-EXTRAS-REVIEW-1437 (reviews, dl 2026-12-14 16:30 EST).
