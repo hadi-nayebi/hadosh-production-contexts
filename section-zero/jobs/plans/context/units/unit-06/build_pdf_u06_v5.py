@@ -210,6 +210,11 @@ def textpage(title, items, hw=100, bw=112):
     pages.append(pg)
 textpage('Written description: what is said, and what moves while it is said (existing video)',
          [(f"P{p['panel']} · {p['beat']} · {sp(p)} · frame {p['frame_t']:.1f} s   “{' '.join(p['balloon_text']) or '(silent)'}”", 'On screen / moving: ' + p['moves'] + ('  [' + p['note'] + ']' if p['note'] else '')) for p in P])
+_vn=open(os.path.join(H,'VISUAL_NARRATION_v5.md')).read()
+_secs=_vn.split('# WHY IT WORKS'); _story=_secs[0].replace('# VISUAL STORY','').strip(); _rest=_secs[1]
+_why,_panels=_rest.split('## P1 ',1)
+textpage('Visual story + why it works (VISUAL_NARRATION_v5.md)', [('VISUAL STORY',_story),('WHY IT WORKS',_why.strip())])
+textpage('Per-panel visual narration (VISUAL_NARRATION_v5.md)', [(('P1 '+b.split(chr(10),1)[0]) if i==0 else b.split(chr(10),1)[0], b.split(chr(10),1)[1].strip()) for i,b in enumerate(_panels.split('## '))])
 textpage('PROPOSED motion — one idea per beat (NOT in the video; for Hadi, sourced)',
          [(f"{b} · " + (f"old take {v['t0']:.1f}–{v['t1']:.1f} s" if v.get('t0') is not None else f"proposed slot {v['proposed_slot'][0]:.1f}–{v['proposed_slot'][1]:.1f} s") + f" · “{v['text']}”", 'PROPOSED: ' + v['proposed'] + '  [src: ' + v['proposed_src'] + ']') for b, v in D['beats'].items()])
 sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n')

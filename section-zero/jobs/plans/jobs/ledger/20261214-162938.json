@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "ESC-CONTROL-ADOPT-1620",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55103.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison1620 adopt Noema v27/v29 seals commit-schema phantom gate row55103 CORE_RULES DELIVERY-SEAL rulings landing r-636",
+  "enqueued_at": 1797283443.190911
+ },
+ {
+  "job_id": "SWEEP-1629",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/VISUAL_NARRATION_v5.md",
+   "context/units/unit-06/build_pdf_u06_v5.py",
+   "context/units/unit-06/consolidation_v5.json",
+   "context/units/unit-06/panels_v5.py",
+   "context/units/unit-06/panels_v5/spec_p12.json",
+   "context/units/unit-06/panels_v5/tips_p11.json",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 398,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v5.md": [
+    0,
+    8889
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

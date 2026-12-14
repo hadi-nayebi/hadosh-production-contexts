@@ -137,12 +137,12 @@ for n, axes in ((8, ('speed', 'size', 'age')),
     PANELS[n] = spec(fan(lit=('houseboat', 'cutter'), dim=0.55, axes=axes, scale=0.88),
                      cam_loc=(0.7, -7.8, 1.5), look=(0.75, 0, 0.25),
                      boxes=b, cylinders=c, extra=e, spheres=sp)
-PANELS[10] = spec(bundles(), cam_loc=(2.4, -7.9, 1.6))
-PANELS[11] = spec(bundles(pulse=('Transport',)), cam_loc=(2.4, -7.9, 1.6))
-PANELS[12] = spec(bundles(pulse=('Sport', 'Patrol'), cruise=True), cam_loc=(2.4, -7.9, 1.6))
-PANELS[13] = spec(bundles(pulse=('Staying aboard',), cruise=True), cam_loc=(2.4, -7.9, 1.6),
-                  wire=[wire_boat(1.55, -0.5, 1.30, 0.50, 'cruise'),
-                        wire_boat(2.55, -0.5, 1.30, 0.45, 'houseboat')])
+PANELS[10] = spec(bundles(), cam_loc=(2.2, -9.6, 1.7), look=(0,0,-0.1))
+PANELS[11] = spec(bundles(pulse=('Transport',)), cam_loc=(2.2, -9.6, 1.7), look=(0,0,-0.1))
+PANELS[12] = spec(bundles(pulse=('Sport', 'Patrol'), cruise=True), cam_loc=(2.2, -9.6, 1.7), look=(0,0,-0.1))
+PANELS[13] = spec(bundles(pulse=('Staying aboard',), cruise=True), cam_loc=(2.2, -9.6, 1.7), look=(0,0,-0.1),
+                  wire=[wire_boat(1.15, -0.5, 1.05, 0.48, 'cruise'),
+                        wire_boat(2.25, -0.5, 1.05, 0.43, 'houseboat')])
 # P14 B062: bundle + boatness average + dashed step to houseboat tip (two yellows)
 A = bundles(cruise=True, dim=0.55)
 A = [a for a in A if a['name'] != 'boatness']
@@ -263,24 +263,11 @@ def composite(n, img, tips):
         axis_labels(d, tips, ['speed', 'size', 'age'] if n == 8 else
                     ['price', 'carrying', 'time on board'])
         tag(d, tips['boatness'][0] + 58, tips['boatness'][1] - 24, 'boatness', size=22)
-        words = ['price', 'carrying', 'time aboard']
-        rolls = [['weight', 'colour'], ['crew', 'engine'], ['hull', 'speed']]
-        for i in range(3):
-            x, y = tips[f'dial{i}']
-            if n == 9:
-                label(d, (x, y - 46), rolls[i][0], size=19, col=(175, 182, 188))
-                label(d, (x, y), words[i], size=26, col=(255, 255, 255))
-                label(d, (x, y + 46), rolls[i][1], size=19, col=(175, 182, 188))
-            else:
-                lay = Image.new('RGB', (150, 96), (18, 24, 30)); ld = ImageDraw.Draw(lay)
-                for k, wd in enumerate(rolls[i] + [words[i]]):
-                    ld.text((75, 16 + k * 32), wd, font=ImageFont.truetype(F, 24),
-                            fill=(205, 218, 208), anchor='mm')
-                lay = lay.resize((150, 5), Image.BOX).resize((150, 96), Image.BICUBIC)
-                lay = lay.filter(ImageFilter.GaussianBlur(2))
-                img.paste(lay, (int(x - 75), int(y - 48))); d = ImageDraw.Draw(img)
-        label(d, (tips['device'][0], tips['device'][1] - 128),
-              'classic reel machine — premium asset in slot_v2', size=19, col=(190, 200, 205))
+        # premium slot_v2 machine (classic grey reel, facing camera) composited right third
+        src = 'slot_v2/frame_1_rest.png' if n == 8 else 'slot_v2/frame_3_landed.png'
+        mac = Image.open(os.path.join(H, src)).convert('RGB').crop((1110, 60, 1900, 1010))
+        mac = mac.resize((400, 481), Image.LANCZOS)
+        img.paste(mac, (868, 96)); d = ImageDraw.Draw(img)
     elif n in (10, 11, 12, 13):
         for gname, (ang, col, members) in GROUPS.items():
             pts = [tips[m] for m in members if m in tips] or [tips['houseboat']]

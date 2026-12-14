@@ -42,7 +42,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 0.76,
-   "evidence": "v5: all 20 panels re-rendered once in Blender with C1-C10 + 53609/53649/53689/53729 applied (panels_v5/, blender_u06_v5.py, palette_v5.json); slot device is framing placeholder, premium asset in slot_v2 (Hadi 14:56)"
+   "evidence": "v5: all 20 panels re-rendered once in Blender with C1-C10 + 53609/53649/53689/53729; P8/P9 classic grey reel machine = premium slot_v2 asset facing camera, right third (Hadi 14:56)"
   },
   {
    "id": "collage",
@@ -80,8 +80,6 @@
  "cover_note": "B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 v5 fixes C1-C10+C12 (CARRY_CHECK_U5) + straight arrows/grid/palette/slot camera \u00b7 NOT STAMPED",
  "left": [
   "Fresh producer-excluded check on exact v5 sha incl. C1-C12 (row 53129)",
-  "Visual narration + why-it-works pages (C11, row 53088)",
-  "Premium slot-machine asset swap (slot_v2, Hadi 14:56)",
   "Noema cross-check (5 pts)",
   "Audio B059.1+B060 takes (row 10372)",
   "Hadi stamp + last 1%"
