@@ -63,7 +63,7 @@
    "timing": {
     "src": [
      20.3,
-     23.9
+     23.565
     ]
    },
    "src": "plans/context/units/unit-01/transcript-beats.md#B006"
@@ -135,7 +135,7 @@
    "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
    "timing": {
     "src": [
-     23.9,
+     23.565,
      33.478
     ]
    },
@@ -5381,7 +5381,7 @@
     "id": "voice-07",
     "asset": "ravi-b007",
     "gain": 0.7551,
-    "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: speech onset was -0.225 beat-local (head trim would cut speech), so B006/B007 boundary moved 0.335s earlier (src 23.9->23.565 both sides, picture continuous, total duration and all absolute onsets unchanged); at -0.225->0.11, file now starts exactly at B007 start.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b007",
@@ -5389,7 +5389,7 @@
     },
     "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012).",
     "beat": "B007",
-    "at": -0.225
+    "at": 0.11
    },
    {
     "id": "voice-08",
@@ -5414,37 +5414,45 @@
     "id": "voice-09",
     "asset": "voice-09",
     "gain": 0.7422,
-    "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: head silence trimmed per voice (hadi sourceStart=0.3663, ravi 0.3763; onset 0.2037 unchanged), clips no longer start 0.366/0.376s before B009.",
     "voices": {
      "hadi": {
       "asset": "voice-09",
-      "gain": 0.826
+      "gain": 0.826,
+      "sourceStart": 0.3663
      },
-     "ravi": "ravi-b009",
+     "ravi": {
+      "asset": "ravi-b009",
+      "sourceStart": 0.3763
+     },
      "previous": null
     },
     "beat": "B009",
-    "at": 0.2037
+    "at": 0.2037,
+    "sourceStart": 0.3663,
+    "fadeIn": 0.01
    },
    {
     "id": "voice-10",
     "asset": "ravi-b010",
     "gain": 0.7807,
-    "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi head silence trimmed sourceStart=0.0753 (onset 0.1647 unchanged), clip no longer starts 0.075s before B010.",
     "fadeIn": 0.01,
     "fadeCurve": "linear",
     "voices": {
      "hadi": null,
      "ravi": {
       "asset": "ravi-b010",
-      "len": 4.775
+      "len": 4.775,
+      "sourceStart": 0.0753
      },
      "previous": null
     },
     "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'a four IN this list' (locked AND), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'and'; four onset +0.057 s vs hadi, pulse-four-b010 within 0.2 s). Restore hadi at FINAL-RUN clone.",
     "beat": "B010",
     "at": 0.1647,
-    "len": 4.755
+    "len": 4.775,
+    "sourceStart": 0.0753
    }
   ]
  }

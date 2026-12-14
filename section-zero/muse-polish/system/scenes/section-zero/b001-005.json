@@ -12425,13 +12425,16 @@
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi head silence trimmed sourceStart=0.0404 (speech onset 0.0296 unchanged), clip no longer starts 0.040s before B003.",
     "voices": {
      "hadi": {
       "asset": "voice-03",
       "gain": 0.8213
      },
-     "ravi": "ravi-b003",
+     "ravi": {
+      "asset": "ravi-b003",
+      "sourceStart": 0.0404
+     },
      "previous": null
     },
     "beat": "B003",
@@ -12478,22 +12481,28 @@
     "id": "voice-006",
     "asset": "line-b006",
     "gain": 0.7943,
-    "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: head silence trimmed per voice (hadi sourceStart=0.13, ravi 0.15; onset 0.07 unchanged); windows set to speech_end+0.05 (hadi len 3.125->3.24 un-cuts 0.195s of audible speech, tail peak -15.6dBFS measured; ravi len 3.145->2.97).",
     "voices": {
      "hadi": {
       "asset": "line-b006",
-      "len": 3.125,
-      "gain": 0.9183
+      "len": 3.24,
+      "gain": 0.9183,
+      "sourceStart": 0.13,
+      "fadeOut": 0.05
      },
      "ravi": {
       "asset": "ravi-b006",
-      "len": 3.145
+      "len": 2.97,
+      "sourceStart": 0.15,
+      "fadeOut": 0.05
      },
      "previous": null
     },
     "beat": "B006",
     "at": 0.07,
-    "len": 3.125
+    "len": 3.24,
+    "sourceStart": 0.13,
+    "fadeIn": 0.01
    }
   ]
  }

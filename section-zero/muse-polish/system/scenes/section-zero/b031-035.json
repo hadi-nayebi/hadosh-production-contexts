@@ -23624,7 +23624,7 @@
     "id": "voice-b032-01",
     "asset": "line-b032-01",
     "gain": 0.7413,
-    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
+    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi window len 2.56->2.75 (speech_end+0.05) un-cuts 0.140s of real speech (peak -4.1dBFS measured past old cap); sentence onsets re-spaced below so no overlap.",
     "voices": {
      "hadi": {
       "asset": "line-b032-01",
@@ -23633,7 +23633,7 @@
      },
      "ravi": {
       "asset": "ravi-b032-01",
-      "len": 2.56,
+      "len": 2.75,
       "fadeOut": 0.08
      },
      "previous": null
@@ -23646,7 +23646,7 @@
     "id": "voice-b032-02",
     "asset": "line-b032-02",
     "gain": 0.7269,
-    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
+    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 3.06->3.2 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
     "voices": {
      "hadi": {
       "asset": "line-b032-02",
@@ -23662,7 +23662,7 @@
      "previous": null
     },
     "beat": "B032",
-    "at": 3.06,
+    "at": 3.2,
     "len": 2.03,
     "sourceStart": 0.5
    },
@@ -23670,7 +23670,7 @@
     "id": "voice-b032-03",
     "asset": "line-b032-03",
     "gain": 0.7137,
-    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
+    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 5.625->5.715 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
     "voices": {
      "hadi": {
       "asset": "line-b032-03",
@@ -23686,7 +23686,7 @@
      "previous": null
     },
     "beat": "B032",
-    "at": 5.625,
+    "at": 5.715,
     "len": 2.2,
     "sourceStart": 0.47
    },
@@ -23694,7 +23694,7 @@
     "id": "voice-b032-04",
     "asset": "line-b032-04",
     "gain": 0.7269,
-    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
+    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0. | row34693 AUDIO-VALIDATOR-17ERR-FIX: at 8.135->8.18 re-spaced after B032-01 ravi un-cut (ravi speech gaps stay >=0.05s, hadi larger; B032-05 and beat duration unchanged).",
     "voices": {
      "hadi": {
       "asset": "line-b032-04",
@@ -23710,7 +23710,7 @@
      "previous": null
     },
     "beat": "B032",
-    "at": 8.135,
+    "at": 8.18,
     "len": 2.2,
     "sourceStart": 0.46
    },

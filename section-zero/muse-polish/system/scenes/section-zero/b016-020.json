@@ -6067,7 +6067,7 @@
    {
     "id": "voice-18",
     "asset": "voice-18-revised",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B018 Ravi placeholder take (tts speed 108, 5.01 syl/s), speech onset 99.122 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B018 Ravi placeholder take (tts speed 108, 5.01 syl/s), speech onset 99.122 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: windows extended to speech_end+0.05 capped at file end (ravi len 7.065->7.182 un-cuts 0.080s decay tail peak -30.2dBFS; held hadi 7.235->7.345).",
     "gain": 0.5337,
     "fadeIn": 0.01,
     "fadeOut": 0.08,
@@ -6076,7 +6076,7 @@
     "voices": {
      "hadi_held": {
       "asset": "voice-18-revised",
-      "len": 7.235
+      "len": 7.345
      },
      "ravi": {
       "asset": "ravi-b018",
@@ -6084,14 +6084,14 @@
       "fadeIn": 0.01,
       "fadeOut": 0.02,
       "fadeCurve": "linear",
-      "len": 7.065
+      "len": 7.182042
      },
      "previous": null
     },
     "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
     "beat": "B018",
     "at": 0.245333,
-    "len": 7.235
+    "len": 7.345
    },
    {
     "id": "voice-19",

@@ -9218,21 +9218,26 @@
     "id": "voice-12",
     "asset": "voice-12",
     "gain": 0.8785,
-    "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B012 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B012 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: head silence trimmed (ravi sourceStart=0.119667, held hadi 0.099667; onset 0.060333 unchanged), ravi clip no longer starts 0.120s before B012.",
     "voices": {
-     "hadi_held": "voice-12",
+     "hadi_held": {
+      "asset": "voice-12",
+      "sourceStart": 0.099667
+     },
      "ravi": {
       "asset": "ravi-b012",
       "gain": 0.7328,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
-      "fadeCurve": "linear"
+      "fadeCurve": "linear",
+      "sourceStart": 0.119667
      },
      "previous": null
     },
     "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
     "beat": "B012",
-    "at": 0.060333
+    "at": 0.060333,
+    "sourceStart": 0.099667
    },
    {
     "id": "voice-13",

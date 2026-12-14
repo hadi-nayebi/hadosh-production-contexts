@@ -14935,18 +14935,18 @@
     "id": "voice-b060",
     "asset": "ravi-b060",
     "gain": 1.0268,
-    "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
+    "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md | row34693 AUDIO-VALIDATOR-17ERR-FIX: window extended len 8.153665->8.273208 (full file) un-cuts 0.116s decay tail of \"directions\" (peak -28.3dBFS measured); speech end still 0.054s before B061 onset.",
     "voices": {
      "hadi": null,
      "ravi": {
       "asset": "ravi-b060",
-      "len": 8.153665
+      "len": 8.273208
      },
      "previous": null
     },
     "beat": "B060",
     "at": 0.29,
-    "len": 8.153665
+    "len": 8.273208
    }
   ]
  }
