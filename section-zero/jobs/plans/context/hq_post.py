@@ -11,8 +11,13 @@ Gate, in code, before any upload:
   1. TOKEN must be the CURRENT wake token and the body must contain it
      verbatim (assert_wake_token). A stale/prior token, or a body missing
      the token, is REFUSED before the first upload — zero HQ writes.
-  2. A body already in HQ (same wake token + same body hash) is a planted
-     duplicate: REFUSED, existing id named (find_duplicate).
+  2. A body already in HQ is a planted duplicate: REFUSED, existing id
+     named (find_duplicate). Comparison is on the NORMALIZED body —
+     wake tokens, timestamps, HQ ids and commit shas stripped — by exact
+     normalized hash OR word-shingle similarity >= 0.85, so swapping the
+     token/time (n-1297 = n-1293 at 99.95%, learn0620-1214) cannot pass.
+     Hand-rolled per-wake poster copies that check only their own token
+     are the root cause this closes: lanes MUST import gate() here.
   3. Stop after the FIRST delta+1 readback that carries own id + previous
      tail id (readback_verdict == 'stop'), regardless of any later token
      check. Retry is allowed only on delta 0 with own id absent.
@@ -20,10 +25,34 @@ Lanes import these; hand-rolled Drive append loops are banned.
 Usage: hq_post.py --test   # planted duplicate / stale-token / stop tests
 token fwd0453-1214
 """
-import hashlib, sys
+import hashlib, re, sys
+
+def _normalize(body):
+    """Body with volatile identity stripped: wake tokens, timestamps,
+    HQ ids, commit shas. Two posts differing only in those normalize equal."""
+    t = str(body).lower()
+    t = re.sub(r'\b[a-z]{3,}\d{4}-\d{4}\b', ' ', t)          # wake tokens
+    t = re.sub(r'\b\d{4}-\d{2}-\d{2}[ t]\d{2}:\d{2}(:\d{2})?( est| edt)?\b', ' ', t)
+    t = re.sub(r'\b\d{2}:\d{2}(:\d{2})?\b', ' ', t)          # bare times
+    t = re.sub(r'\b[nr]-\d+\b', ' ', t)                        # HQ ids
+    t = re.sub(r'\b[0-9a-f]{7,40}\b', ' ', t)                  # commit shas
+    return ' '.join(t.split())
 
 def _hash(body):
-    return hashlib.sha256(' '.join(str(body).split()).encode()).hexdigest()
+    return hashlib.sha256(_normalize(body).encode()).hexdigest()
+
+def _shingles(norm, k=5):
+    w = norm.split()
+    if len(w) < k:
+        return set(w)
+    return {' '.join(w[i:i + k]) for i in range(len(w) - k + 1)}
+
+def body_similarity(a, b):
+    """Word-shingle Jaccard on normalized bodies, 0..1."""
+    sa, sb = _shingles(_normalize(a)), _shingles(_normalize(b))
+    if not sa or not sb:
+        return 0.0
+    return len(sa & sb) / len(sa | sb)
 
 def assert_wake_token(body, token, wake_token):
     """None if ok, else refusal string. Checked BEFORE first upload."""
@@ -34,11 +63,20 @@ def assert_wake_token(body, token, wake_token):
     return None
 
 def find_duplicate(existing, body, token):
-    """Existing message with same token+body-hash, or None (planted dup)."""
+    """Existing near-duplicate message, or None. Token is NOT part of the
+    comparison (learn0620-1214: n-1297 reposted n-1293 with token swapped;
+    same-token+exact-hash check passed it). Normalized-hash equality, or
+    shingle similarity >= 0.85 on a body of >= 8 normalized words, refuses.
+    Scans the last 300 messages."""
     h = _hash(body)
-    for m in existing:
+    long_enough = len(_normalize(body).split()) >= 8
+    for m in list(existing)[-300:]:
         b = str(m.get('body', ''))
-        if token in b and _hash(b) == h:
+        if not b:
+            continue
+        if _hash(b) == h:
+            return m
+        if long_enough and body_similarity(b, body) >= 0.85:
             return m
     return None
 
@@ -76,12 +114,27 @@ if __name__ == '__main__':
         assert gate(body, wake, wake, landed) and 'n-1240' in gate(body, wake, wake, landed), \
             'planted duplicate must refuse naming existing id'
         assert gate(body + ' distinct', wake, wake, landed) is None, 'distinct body must pass'
+        # planted near-duplicate (n-1293->n-1297 class, learn0620-1214):
+        # same long body, wake token + time + HQ id swapped, must refuse
+        long_body = ('hourly ledger stamp loss up hq race up churn up backlog '
+                     'falling slope negative oldest young gates installed '
+                     'unproven recurrence check next hour token learn0607-1214 '
+                     'at 2026-12-14 06:11 EST re n-1292')
+        repost = long_body.replace('learn0607-1214', 'learn0617-1214') \
+                          .replace('06:11', '06:18').replace('n-1292', 'n-1296')
+        landed2 = [{'id': 'n-1293', 'body': long_body}]
+        r = gate(repost, 'learn0617-1214', 'learn0617-1214', landed2)
+        assert r and 'n-1293' in r, f'near-duplicate repost must refuse naming n-1293, got {r}'
+        fresh = ('reviews flipped the frame row effective yes frames viewed '
+                 'panel match confirmed token learn0617-1214')
+        assert gate(fresh, 'learn0617-1214', 'learn0617-1214', landed2) is None, \
+            'genuinely new body must pass'
         # stop after first delta+1 regardless of token check; retry only delta0
         rb = [{'id': 'n-1247'}, {'id': 'r-491'}, {'id': 'n-1248'}]
         assert readback_verdict(2, rb, 'n-1248', 'r-491') == 'stop', 'delta+1 own+prev must stop'
         assert readback_verdict(2, rb[:2], 'n-1248', 'r-491') == 'retry', 'delta0 own absent may retry'
         assert readback_verdict(2, rb, 'n-1249', 'r-491') == 'stop-named', 'race must stop-named, never blind retry'
-        print('hq_post --test PASS stale-token/token-absent refused, planted duplicate '
+        print('hq_post --test PASS stale-token/token-absent refused, planted duplicate + near-duplicate repost '
               'refused naming n-1240, distinct passes, delta+1 stop / delta0 retry / race stop-named '
               '(ESC-HQ-DUP-GATE-0450 fwd0453-1214)')
         sys.exit(0)
