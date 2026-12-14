@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "CONVERGE-1035-1214",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/B071.md",
+   "context/B075.1.md",
+   "jobs/ctx/48679.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B017.md": [
+    45815,
+    47022
+   ],
+   "B071.md": [
+    123614,
+    124069
+   ],
+   "B075.1.md": [
+    80989,
+    81377
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B016/B017 slices + B071/B075.1/B079/B080/B084/B086 layer flips n-1445..n-1460",
+  "enqueued_at": 1797262660.4274192
+ },
+ {
+  "job_id": "CTXREV-1043-1214",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/B017.md",
+   "context/reports/GAPCLOSE-B015-PACE-1043.md",
+   "context/reports/GAPCLOSE-B016-PAUSE-1043.md",
+   "context/reports/GAPCLOSE-B017-ASSET-1043.md",
+   "jobs/ctx/48719.md",
+   "jobs/ctx/48853.md",
+   "jobs/ctx/48893.md",
+   "jobs/ctx/48933.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B015.md": [
+    44084,
+    44767
+   ],
+   "GAPCLOSE-B015-PACE-1043.md": [
+    0,
+    292
+   ],
+   "GAPCLOSE-B016-PAUSE-1043.md": [
+    0,
+    295
+   ],
+   "GAPCLOSE-B017-ASSET-1043.md": [
+    0,
+    261
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B015/B016 pace-pause gaps measured closed, B017 asset gaps PLAN-closed, absent-source rule L-782",
+  "enqueued_at": 1797263358.906871
+ },
+ {
+  "job_id": "LAYER-B043-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B043-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B043-3.md": [
+    0,
+    1610
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B043 camera hold declared P11/P12, staging enqueued 1797263653998",
+  "enqueued_at": 1797263672.0483944
+ },
+ {
+  "job_id": "LAYER-B107-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3608.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: plan_ready(B107)=False gap-picture + AUDIO-BASE-100 FAIL + 3607 background parked, unpark conditions in row",
+  "enqueued_at": 1797263735.4058774
+ },
+ {
+  "job_id": "SYNC-MERGE-1057",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3136.md",
+   "jobs/ctx/3572.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
