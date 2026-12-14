@@ -25,6 +25,10 @@
     "b036-world": {
      "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
      "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044"
+    },
+    "camera-shutter": {
+     "path": "assets/audio/sfx/camera-shutter.wav",
+     "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff"
     }
    },
    "carry_in": [
@@ -170,6 +174,50 @@
      },
      "why": "long hold, no pulse on mark/stays put; ring fades late",
      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P6",
+     "exit": {
+      "kind": "fade"
+     }
+    },
+    {
+     "id": "arrow-flower-13ray",
+     "role": "element",
+     "time": [
+      [
+       "@B040",
+       0.0
+      ],
+      [
+       "@B042",
+       2.664834
+      ]
+     ],
+     "entry": {
+      "kind": "carry"
+     },
+     "why": "13-ray flower held B040-B042: photographed, searched, then pair focus; fixed camera",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8-P10",
+     "exit": {
+      "kind": "carry"
+     }
+    },
+    {
+     "id": "keepsake-card",
+     "role": "element",
+     "time": [
+      [
+       "@B040",
+       0.95
+      ],
+      [
+       "@B042",
+       0.8
+      ]
+     ],
+     "entry": {
+      "kind": "pop"
+     },
+     "why": "keepsake snapshot card: fills frame at flash, settles lower right, held through search, leaves first in B042 focus ease",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8-P10",
      "exit": {
       "kind": "fade"
      }
@@ -933,9 +981,10 @@
      {
       "id": "sfx-shutter-b040",
       "asset": "camera-shutter",
-      "at": 0.5243,
+      "at": 0.94,
       "gain": 0.47,
-      "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35); from old unit-04 audio_runs"
+      "why": "camera shutter first click 10 ms before flash peak on 'picture'-0.12 (B040.w04); sole SFX, Hadi kept 2026-12-10 21:35",
+      "src": "plans/context/B040.md + plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8"
      }
     ],
     "visual": {
@@ -959,22 +1008,76 @@
      },
      "layers": [
       {
-       "id": "snapshot-flash",
-       "role": "motion",
+       "id": "b040-arrow-flower-13ray",
+       "role": "element",
        "time": [
-        0.25,
-        2.97
+        0.0,
+        {
+         "voice_end": true,
+         "off": 1.222083
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "13-ray flower held, fixed camera; thirteenth cutter plate arrives on its pole beside houseboat plate, all cream plates whole (tag placement itself row 30025, not duplicated)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b040-keepsake-card",
+       "role": "element",
+       "time": [
+        0.95,
+        {
+         "voice_end": true,
+         "off": 1.222083
+        }
        ],
        "entry": {
         "kind": "pop"
        },
-       "why": "flash on picture, cream-bordered snapshot fills frame then shrinks lower-right keepsake card",
+       "why": "cream-bordered snapshot of the 13-ray map fills frame at flash, shrinks toward lower right (mid-shrink at panel moment) and settles as small keepsake card beside tray; second photo computer rebuilds in Unit 5",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
-       "pulse": {
-        "at": 0.25,
-        "word": "B040.w03",
-        "kind": "TARGET"
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "snapshot-flash",
+       "role": "motion",
+       "time": [
+        0.95,
+        1.33
+       ],
+       "entry": {
+        "kind": "pop"
        },
+       "why": "camera flash on 'picture' minus 0.12 s with shutter; flash itself is the picture cue, no separate picture pulse",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+       "exit": {
+        "kind": "fade"
+       },
+       "pulse": {
+        "at": 0.95,
+        "word": "B040.w04",
+        "kind": "flash-shutter"
+       }
+      },
+      {
+       "id": "snapshot-shrink",
+       "role": "motion",
+       "time": [
+        1.07,
+        2.3
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "snapshot shrinks/slides to lower-right keepsake card (slide age 0.12-1.35 s after flash), then holds settled",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
        "exit": {
         "kind": "fade"
        }
@@ -1079,16 +1182,57 @@
      },
      "layers": [
       {
-       "id": "search-hold",
-       "role": "motion",
+       "id": "b041-arrow-flower-13ray",
+       "role": "element",
        "time": [
         0.0,
-        2.44
+        {
+         "voice_end": true,
+         "off": 0.32102
+        }
        ],
        "entry": {
         "kind": "carry"
        },
-       "why": "everything holds, deliberate silent pause after question",
+       "why": "13-ray flower held still, fixed camera, all plates cream and equal; nothing points the answer out yet",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b041-keepsake-card",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.32102
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "keepsake card held at lower right through the search",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "search-hold",
+       "role": "motion",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.32102
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "everything holds while question is asked, then deliberate silent pause to beat end leaves room for viewer to search the arrows themselves",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
        "exit": {
         "kind": "fade"
@@ -1182,16 +1326,54 @@
      },
      "layers": [
       {
-       "id": "keepsake-leave",
-       "role": "motion",
+       "id": "b042-arrow-flower-13ray",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "flower held under focus ease; houseboat and cutter rays turn dark green with light-green active plates, pair state holds to beat end into B043 (tag placement row 30025)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b042-keepsake-card-leave",
+       "role": "element",
        "time": [
         0.0,
         0.8
        ],
        "entry": {
-        "kind": "fade"
+        "kind": "carry"
        },
-       "why": "keepsake card leaves first in focus ease",
+       "why": "keepsake card leaves first in the focus ease, before the pair is named",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "dim-eleven",
+       "role": "motion",
+       "time": [
+        0.3,
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "other eleven rays and plates dim in one focus ease after the question",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
        "exit": {
         "kind": "fade"
@@ -1202,36 +1384,63 @@
        "role": "motion",
        "time": [
         0.3,
-        2.05
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
        ],
        "entry": {
         "kind": "draw"
        },
-       "why": "houseboat and cutter rays dark green, light-green active plates TARGET row 30025",
+       "why": "houseboat and cutter rays dark green, light-green active plates; selected pair stays lit to beat end",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
        "exit": {
         "kind": "fade"
        }
       },
       {
-       "id": "tip-rings",
+       "id": "tip-ring-houseboat",
        "role": "motion",
        "time": [
-        0.8,
-        2.06
+        0.76,
+        1.1
        ],
        "entry": {
         "kind": "pop"
        },
-       "why": "ring pulses at each tip as name spoken, houseboat then cutter",
+       "why": "ring pulses at houseboat arrow tip as its name is spoken",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
-       "pulse": {
-        "at": 0.8,
-        "word": "B042.w03",
-        "kind": "TARGET"
-       },
        "exit": {
         "kind": "fade"
+       },
+       "pulse": {
+        "at": 0.76,
+        "word": "B042.w04",
+        "kind": "tip-ring"
+       }
+      },
+      {
+       "id": "tip-ring-cutter",
+       "role": "motion",
+       "time": [
+        2.02,
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "ring pulses at cutter arrow tip as its name is spoken, ear and eye land together",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       },
+       "pulse": {
+        "at": 2.02,
+        "word": "B042.w07",
+        "kind": "tip-ring"
        }
       }
      ]
