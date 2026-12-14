@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "ESC-PROOF-B0591-390-2250",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-PROOF-B0591-390-2250.md",
+   "context/reports/PROOF-B0591-390.md",
+   "jobs/ctx/30592.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-PROOF-B0591-390-2250.md": [
+    0,
+    1070
+   ],
+   "PROOF-B0591-390.md": [
+    0,
+    2503
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "proof measured FAIL visual (dials absent current unit-06) PASS ear, report PROOF-B0591-390",
+  "enqueued_at": 1797222884.1552036
+ },
+ {
+  "job_id": "GAPCLOSE-FWD2053-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD2053-1213.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok6 wrong0 effective yes flip done",
+  "enqueued_at": 1797222985.4233794
+ },
+ {
+  "job_id": "SYNC-MERGE-2337",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30839.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2337",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-12/v3work/render/p13.proj.json",
+   "context/units/unit-12/v3work/scene_u12_v3.py"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -157,8 +157,8 @@ def build(shot):
             # behind/right of bank; one amber arc per earlier word, thickness = amount lent (WEIGHT),
             # each arc terminates at its own point on the door rim (spread 140-220 deg) so arcs uncrowd near bank.
             # No blue high arcs, no gold. Disc axis along camera forward f.
-            AMB = '#dd8a1d'; amb = emis(hexrgb(AMB), 1.5, 1.0, lit=True); amb_dim = emis(hexrgb(AMB), 0.8, 1.0, lit=True)
-            vc = S(0.875, 0.60, dep, 1.2); R = 1.05
+            AMB = '#c77414'; amb = emis(hexrgb(AMB), 0.55, 1.0, lit=True); amb_dim = emis(hexrgb('#8a4d12'), 0.30, 1.0, lit=True)
+            vc = S(0.855, 0.60, dep, 1.2); R = 0.92
             bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=R, depth=0.22, location=vc)
             disc = bpy.context.object; disc.rotation_mode = 'QUATERNION'; disc.rotation_quaternion = f.to_track_quat('Z', 'Y'); disc.data.materials.append(amb_dim)
             bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=0.09, major_segments=48, minor_segments=12, location=vc - f * 0.12)
@@ -167,18 +167,18 @@ def build(shot):
             for q in range(6):
                 a_ = math.radians(q * 60 + 15)
                 tube([vc - f * 0.20, vc - f * 0.20 + xa * (R * 0.92 * math.cos(a_)) + ya * (R * 0.92 * math.sin(a_))], 0.045, amb)
-            for dx in (-1.28, 1.28):  # pediment columns + beam, behind disc plane
-                tube([vc + xa * dx + ya * -1.45 + f * 0.25, vc + xa * dx + ya * 1.30 + f * 0.25], 0.09, amb_dim)
-            tube([vc + xa * -1.45 + ya * 1.42 + f * 0.25, vc + xa * 1.45 + ya * 1.42 + f * 0.25], 0.10, amb_dim)
+            for dx in (-1.12, 1.12):  # pediment columns + beam, behind disc plane, inside frame
+                tube([vc + xa * dx + ya * -1.18 + f * 0.25, vc + xa * dx + ya * 1.05 + f * 0.25], 0.08, amb_dim)
+            tube([vc + xa * -1.28 + ya * 1.16 + f * 0.25, vc + xa * 1.28 + ya * 1.16 + f * 0.25], 0.09, amb_dim)
             pj('vault', vc)
             jb = real[-1]
             for q_, i in enumerate(real[:-1]):
                 wgt = WEIGHT.get(words[i][0], 0.3)
-                a_ = math.radians(140 + 20 * q_)  # rim points spread down the left side, one per word
+                a_ = math.radians(220 - 20 * q_)  # rim points spread up the left side; reversed so arcs nest, never cross
                 rim_pt = vc - f * 0.20 + xa * (R * math.cos(a_)) + ya * (R * math.sin(a_))
                 b = bases[i][1]
                 mid = (rim_pt + b) / 2 + V2(0, -(0.045 + 0.028 * (jb - i)), 0, dep)
-                tube(bez(rim_pt, mid, b, 48), (0.006 + 0.026 * wgt) * k, emis(hexrgb(AMB), 1.2 + 2.6 * wgt, 0.95))
+                tube(bez(rim_pt, mid, b, 48), (0.006 + 0.026 * wgt) * k, emis(hexrgb(AMB), 0.7 + 1.3 * wgt, 0.95))
                 pj('vault_rim%d' % i, rim_pt)
             for i in real:
                 b0, tip = bases[i]; vec2 = Matrix.Rotation(0.45 if i % 2 else -0.45, 3, f) @ (tip - b0)
