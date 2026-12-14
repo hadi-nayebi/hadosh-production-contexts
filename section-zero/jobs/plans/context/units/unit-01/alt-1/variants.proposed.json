@@ -1,0 +1,132 @@
+{
+ "variants": {
+  "alt-u01-1": {
+   "scope": "unit",
+   "_proposed": "row 8434 UALT-U01-1; unit scope waits on row 8464 (UALT-ABUNIT); audio/nodes owed by ALT-ADD rows 25222/25262; Ravi TTS only, no clone voice",
+   "fork_beat": "B001",
+   "rejoin_beat": "B009",
+   "fork": 0.0,
+   "rejoin": 38.578,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · approved v9 (default)",
+     "inline": true,
+     "beats": [
+      "B001",
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "B006",
+      "B007",
+      "B008"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "B · hook first (payoff, then How?)",
+     "picture": "own",
+     "length": 38.578,
+     "beats": [
+      {
+       "id": "B001",
+       "start": 0.0,
+       "end": 5.267,
+       "written": {
+        "narration": "A language model turns words into numbers — without losing their meaning."
+       },
+       "visual": {
+        "layers": []
+       },
+       "_changed": true
+      },
+      {
+       "id": "B002",
+       "start": 5.267,
+       "end": 9.367,
+       "written": {
+        "narration": "How? Suppose I gave you every word in English, and asked you to do one thing."
+       },
+       "visual": {
+        "layers": []
+       },
+       "_changed": true
+      },
+      {
+       "id": "B003",
+       "start": 9.367,
+       "end": 14.1,
+       "written": {
+        "narration": "Turn each word into numbers in such a way that a computer could understand what they mean."
+       },
+       "visual": {
+        "layers": []
+       }
+      },
+      {
+       "id": "B004",
+       "start": 14.1,
+       "end": 16.267,
+       "written": {
+        "narration": "Where would you begin?"
+       },
+       "visual": {
+        "layers": []
+       }
+      },
+      {
+       "id": "B005",
+       "start": 16.267,
+       "end": 20.3,
+       "written": {
+        "narration": "At a few points, we will stop just where that idea runs into trouble."
+       },
+       "visual": {
+        "layers": []
+       }
+      },
+      {
+       "id": "B006",
+       "start": 20.3,
+       "end": 23.9,
+       "written": {
+        "narration": "Before the answer appears, try to find the next move."
+       },
+       "visual": {
+        "layers": []
+       }
+      },
+      {
+       "id": "B007",
+       "start": 23.9,
+       "end": 33.478,
+       "written": {
+        "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+       },
+       "visual": {
+        "layers": []
+       }
+      },
+      {
+       "id": "B008",
+       "start": 33.478,
+       "end": 38.578,
+       "written": {
+        "narration": "And the picture you develop here will be one of our tools throughout the rest of the series."
+       },
+       "visual": {
+        "layers": []
+       }
+      }
+     ],
+     "nodes": [],
+     "audio": [],
+     "_owed": "nodes (sign/curl payoff layer) + Ravi TTS takes B001/B002 via ALT-ADD rows 25222/25262, staging only (stage_writer.py), validator 0 errors + identity frames before playable"
+    }
+   ]
+  }
+ }
+}

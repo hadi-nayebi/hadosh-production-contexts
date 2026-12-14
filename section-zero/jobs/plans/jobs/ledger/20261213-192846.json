@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "UALT-U01-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UALT-U01-1.md",
+   "context/units/unit-01/alt-1/REASON.md",
+   "context/units/unit-01/alt-1/build_alt1.py",
+   "context/units/unit-01/alt-1/consolidation_alt1.json",
+   "context/units/unit-01/alt-1/desc_alt1.json",
+   "context/units/unit-01/alt-1/variants.proposed.json",
+   "jobs/ctx/25222.md",
+   "jobs/ctx/25262.md"
+  ],
+  "lines_added": 1029,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UALT-U01-1.md": [
+    0,
+    1666
+   ],
+   "REASON.md": [
+    0,
+    6044
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 8434 hook-first ALT opening: REASON + ALT-1 PDF (70%) + variants.proposed fork B001/rejoin B009 + ALT-ADD rows 25222/25262; default v9 plays",
+  "enqueued_at": 1797207962.0020528
+ },
+ {
+  "job_id": "SYNC-MERGE-1928",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11161.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/1558.md",
+   "jobs/ctx/3007.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md",
+   "jobs/ctx/5012.md",
+   "jobs/ctx/5466.md",
+   "jobs/ctx/5831.md",
+   "jobs/ctx/7173.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1928",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/panels_v3/p02.json",
+   "context/units/unit-09/panels_v3/p03.json",
+   "context/units/unit-09/panels_v3/p04.json",
+   "context/units/unit-09/panels_v3/p05.json",
+   "context/units/unit-09/panels_v3/p06.json",
+   "context/units/unit-09/panels_v3/p10.json",
+   "context/units/unit-09/panels_v3/p11.json",
+   "context/units/unit-09/panels_v3/p12.json",
+   "context/units/unit-09/panels_v3/p14.json",
+   "context/units/unit-09/panels_v3/p15.json",
+   "context/units/unit-10/panels_v2.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

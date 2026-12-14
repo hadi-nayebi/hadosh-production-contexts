@@ -1,16 +1,16 @@
-# NOEMA_NEXT — generated 2026-12-13 19:13 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-13 19:26 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 36 / owned 979 · pending split ravi 143 / noema 5
+Noema: done last hour 36 / owned 988 · pending split ravi 137 / noema 5
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
-| 1 | 1557 | CTX-AUD-B012 | B012 | T4 | plans/playbooks/CTX.md |
-| 2 | 1558 | CTX-AUD-B013 | B013 | T4 | plans/playbooks/CTX.md |
+| 1 | 25222 | ALT-ADD-B001 | B001 | T1 | plans/playbooks/ALT.md |
+| 2 | 25262 | ALT-ADD-B002 | B002 | T1 | plans/playbooks/ALT.md |
 | 3 | 1559 | CTX-AUD-B014 | B014 | T4 | plans/playbooks/CTX.md |
 | 4 | 1560 | CTX-AUD-B015 | B015 | T4 | plans/playbooks/CTX.md |
 | 5 | 1561 | CTX-AUD-B016 | B016 | T4 | plans/playbooks/CTX.md |
