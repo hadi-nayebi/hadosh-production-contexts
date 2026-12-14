@@ -23,7 +23,7 @@ def main():
             for b in p.get("balloons",[]):
                 if b not in block: defects.append(f"{bf} P{pn}: balloon not verbatim: {b[:40]}")
             absent=[k for k in ["balloons","moves","note"] if k not in p]
-            unnamed=[k for k in absent if "absent in desc" not in block and f"(no {k} field" not in block]
+            unnamed=[k for k in absent if f"- {k}: (absent in desc" not in block]  # per-field literal (L-766; old "(no k field" form passed checker but failed review, CTXREV-0913)
             if unnamed: defects.append(f"{bf} P{pn}: absent fields {unnamed} not named")
             nm=re.search(rf"^## P{pn}\b.*?(?=^## P\d+|^# |\Z)",vn,re.M|re.S)  # last panel: stop at # WHY IT WORKS tail (TLDR-0842)
             if not nm or nm.group(0).strip() not in block: defects.append(f"{bf} P{pn}: narration paragraph not verbatim")
@@ -38,7 +38,7 @@ def _test():
     d=tempfile.mkdtemp()
     pathlib.Path(d,"desc.json").write_text(json.dumps({"panels":[{"panel":1,"beat":"B001","status":"TARGET","balloons":[]}]}))
     pathlib.Path(d,"narr.md").write_text("## P1 x\nhello\n")
-    bad=pathlib.Path(d,"B001.md"); bad.write_text("## UNIT 5 APPROVED PANEL P1\n- beat: B001\n- status: TARGET\n- absent in desc: balloons, moves, note\n- film today: not yet in film, owner TBD\n## P1 x\nhello\n")
+    bad=pathlib.Path(d,"B001.md"); bad.write_text("## UNIT 5 APPROVED PANEL P1\n- beat: B001\n- status: TARGET\n- balloons: (absent in desc panel 1 — no balloons field)\n- moves: (absent in desc panel 1 — no moves field)\n- note: (absent in desc panel 1 — no note field)\n- film today: not yet in film, owner TBD\n## P1 x\nhello\n")
     sys.argv=["anchor_check","unit-05",d+"/desc.json",d+"/narr.md",str(bad)]
     assert main()==1, "planted no-owning-row must fail"
     bad.write_text(bad.read_text().replace("owner TBD","owning row 30105"))
@@ -47,14 +47,16 @@ def _test():
     assert main()==1, "planted duplicate panel block must fail"
     pathlib.Path(d,"desc.json").write_text(json.dumps({"panels":[{"panel":2,"beat":"B001","status":"TARGET","balloons":[]}]}))
     pathlib.Path(d,"narr.md").write_text("## P2 x\nhello\n")
-    bad.write_text("## UNIT 5 APPROVED PANEL P2\n- beat: B001\n- status: TARGET\n- balloons: []\n- moves: (no moves field in desc_v7 panel 2)\n- note: (no note field in desc_v7 panel 2)\n- film today: TARGET, owning row 30105\n## P2 x\nhello\n")
+    bad.write_text("## UNIT 5 APPROVED PANEL P2\n- beat: B001\n- status: TARGET\n- balloons: []\n- moves: (absent in desc_v7.json panel 2 — no moves field)\n- note: (absent in desc_v7.json panel 2 — no note field)\n- film today: TARGET, owning row 30105\n## P2 x\nhello\n")
     assert main()==0, "empty balloons verbatim + per-field absent naming must pass (CTXREV-0843)"
+    bad.write_text(bad.read_text().replace("- moves: (absent in desc_v7.json panel 2 — no moves field)\n","- moves: (no moves field in desc_v7 panel 2)\n"))
+    assert main()==1, "old (no-field) form must fail per-field literal (L-766 CTXREV-0913)"
     bad.write_text(bad.read_text().replace("- moves: (no moves field in desc_v7 panel 2)\n",""))
     assert main()==1, "unnamed absent moves must fail"
     pathlib.Path(d,"narr.md").write_text("## P2 x\nhello\n\n# WHY IT WORKS\nunit prose not part of panel\n")
-    bad.write_text("## UNIT 5 APPROVED PANEL P2\n- beat: B001\n- status: TARGET\n- balloons: []\n- moves: (no moves field in desc_v7 panel 2)\n- note: (no note field in desc_v7 panel 2)\n- film today: TARGET, owning row 30105\n## P2 x\nhello\n")
+    bad.write_text("## UNIT 5 APPROVED PANEL P2\n- beat: B001\n- status: TARGET\n- balloons: []\n- moves: (absent in desc_v7.json panel 2 — no moves field)\n- note: (absent in desc_v7.json panel 2 — no note field)\n- film today: TARGET, owning row 30105\n## P2 x\nhello\n")
     assert main()==0, "last panel must not swallow # WHY tail (TLDR-0842)"
-    print("anchor_check --test PASS (planted no-owning-row exit1, named exit0, duplicate exit1, empty-list/per-field-absent CTXREV-0843, last-panel WHY-tail TLDR-0842)")
+    print("anchor_check --test PASS (planted no-owning-row exit1, named exit0, duplicate exit1, empty-list/per-field-absent CTXREV-0843, old-form-refused CTXREV-0913, last-panel WHY-tail TLDR-0842)")
 if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--test": _test()
     elif len(sys.argv)<5 or sys.argv[1] in ("-h","--help"):

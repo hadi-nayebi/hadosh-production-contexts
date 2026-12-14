@@ -1057,3 +1057,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B unchanged. L-765 taught stamp L-765, L-762/763/764 applied.
 - Fix check audit112: faults<=1 NOT (5), 46749 claimed EFFECTIVE done eff-yes but spec!=row leak, 0344 acked NOT (304m), 46702 verdict EFFECTIVE done 08:26.
 - Check: 47343/47390 acked + faults<=2 by09:15; ESC past-dl=0 by09:15.
+
+## Audit 114 · 2026-12-14 09:17 EST
+- 🔨 3116 LAYER-B040-2 eff-no ok3/wrong2 QUEUED (spool a5394d27 exact, not landed, validate_scene24, no still); ESC47644/47691 + gate47738 minted claimed_by addressee. queue claimed1(review)/finished1/left0.
+- Lane table 09:14 claimable/done1h: context2/47 learning2/3 reviews2/8 noema187/5 teamwork0/1 dispatcher0/18 main13/5. Flood noema, teamwork starved→reviews.
+- Comms open8 faults6 oldest dash0344-1 332m dispatcher; 47343 acked09:01 proof, 47390 dl09:15 unacked. M-13+M-04 recurrences.
+- Noema Drive2055 n-1408 09:14, t-112 sent, takeover on.
+- BRIEF 46917B unchanged. L-768 taught, L-766 n/a, L-767/L-769 applied, stamp L-769.
+- orch teamwork-orch-20261214-0917 rec teamwork-rec-20261214-0917 keep ELEVATED backlog9 slope-30.

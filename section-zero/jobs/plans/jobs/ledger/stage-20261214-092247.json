@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B040-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B040-3 camera hold declared in B040 compartment",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "659d40a94f0f248049504be03dbd081e25de9d59"
+ }
+]

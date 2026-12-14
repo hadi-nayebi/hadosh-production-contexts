@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B040-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B040-1 declare B040 background/space layers b036-world+b039-map-halo+b039-map in compartment (row 3115)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a644401d5816788c19e69e942870143c6eec2d8f"
+ }
+]

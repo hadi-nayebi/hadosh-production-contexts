@@ -6,3 +6,5 @@ Render attempt 2: warm_png.py --only 14942 (498.0667s, hold keys identical) queu
 gaps_closed=0 json_writes=0 plan_ready=no. Next: re-queue single-frame warm_png when warm server drains; flip 3267 only on inspected still.
 
 Retry 2026-12-13 12:52-13:21 EST: warm frame14942 rc1 decode x2; cold heavy rc124 queued; fast rc124 120s kill; review --section B065 rc1 decode; cold capture2 post-restart load~5 rc1 decode. Mirror work/11236/wt fragment a3341173 498.056584x14; 1911 image refs 0 PIL-bad, 15 missing (assets-intake/* + B075.1.png), asset-dict complete. Still NOT obtained, 3267 NOT flipped, 15753 pending. gaps_closed=0 json_writes=0.
+
+Proof obtained 2026-12-14 09:13 EST (dispatcher takeover): mirror work/41331/root complete assets; b061-065 blob ad1a47bf == stage state rem (current staging); validators compartments 0/0, scene --no-smooth 0 errors; review.py cold no-audio t498.056584 scale0.3046875 -> work/15753/b065-dolly-end.mp4 + b065-390px.png 390x218 inspected house label readable/cluster resolved. 3267 flipped effective yes. No re-stage.

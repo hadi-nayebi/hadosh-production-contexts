@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B040-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B040-2 declare/verify B040 main assets flash-b040+print-b040 in compartment (row 3116)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "529823be94d13988da9e390ec152448684f91a8e"
+ },
+ {
+  "job_id": "LAYER-B056-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B056 background/space verified (b056-void) + compartment layer order void/fan/caption (row 3211)",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "529823be94d13988da9e390ec152448684f91a8e"
+ }
+]

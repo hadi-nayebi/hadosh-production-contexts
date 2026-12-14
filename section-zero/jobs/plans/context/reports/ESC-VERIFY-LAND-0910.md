@@ -1,0 +1,3 @@
+# ESC-VERIFY-LAND-0910 row 47557
+STATS: landing verified 1 batch, anchor defects 0, gaps_closed 0, json_writes 0
+CLAIMS: VERIFY.md B054 row + 44651.md report landed in pusher batch commit 1d35caeda6fa7bac0faa4b4482d704041d615aea (ledger jobs/ledger/20261214-091305.json, entry UPDF-VERIFY-U05-9, VERIFY.md 9339->16119 bytes), parent 4409ecb1cad7d19f80c1dc05e6cd4c86282147ef = head where n-1407 read VERIFY B054=0 (pusher lag, resolved 09:13 EST before dl09:40); VERIFY.md:18 B054 PASS-with-owner (44651, P19/P126/P20, frame44651 evidence), anchor_check rerun exit 0 0 defects, TARGET P126 PASS-with-owner 41651 parked AUDIO-BASE-100, never MATCH; next Noema Reviews re-review 44651 producer-excluded at head >=1d35caed.

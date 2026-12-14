@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B073-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B073 camera M3 beat-local reframe track declared",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fc43931606d07bfbbad159fe54515e6763a04be3"
+ },
+ {
+  "job_id": "LAYER-B040-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B040 pace layer declared, Ravi take 5.068 syl/s in 4.8-5.4 band, no re-take",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fc43931606d07bfbbad159fe54515e6763a04be3"
+ },
+ {
+  "job_id": "LAYER-B056-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B056 camera look-back track declared beat-local 38deg to 9deg settle",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fc43931606d07bfbbad159fe54515e6763a04be3"
+ }
+]
