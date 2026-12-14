@@ -1,7 +1,21 @@
 #!/usr/bin/env python3
-"""Validator for the VISUAL layer compartments (visual-compartments/2; /1 still accepted with a warning).
+"""Validator for Section Zero COMPARTMENTS: schema compartments/3 (one file per unit, audio + visual
+together); legacy visual-compartments/2 and /1 still read with a warning.
 
-Spec + rationale: plans/context/VISUAL_COMPARTMENTS.md.
+Spec + rationale: plans/context/VISUAL_COMPARTMENTS.md (schema) + plans/context/COMPARTMENT_HIERARCHY.md
+(placement table + file rule).
+  v3  Hadi 2026-12-14 13:56 EST: compartments are nested story sections video -> unit -> beat, not
+      many files. ONE FILE PER UNIT = {"schema": "compartments/3", "unit": {id, visual, sfx, beats}};
+      each beat holds its speech audio block with the words INLINE, its SFX and its visual layers.
+      Background lives at unit level (a beat overrides only when it changes). Anchors resolve only
+      inside the unit file. Music is ONE continuous film-wide track at video level (root), anchored
+      to unit/beat openings, ducking derived. Root = {"schema": "compartments/3", "video": {units:
+      [{id, include}], music, master, standards, assets, grade}} (validate_root).
+      v3 refuses on top of v2: anchor into another unit file, music in a unit file (per-beat or
+      unit), a word table outside its beat audio block (incl. words_ref / onset files), a duplicated
+      audio block (audio copied into a visual, a unit-level clip list, one take in two beats), a beat
+      repeating the unit background, a beat without an audio block, and at root: a unit included
+      twice, beats stored at root, music anchored to a word or seconds, stored ducking keys.
   v1  Hadi 2026-12-14 13:13 EST: compartmentalize the visual layer like the audio layer.
   v2  Hadi 2026-12-14 13:34-13:35 EST: TIMING CHAIN. The only stored time source is the audio.
       A beat's audio subcompartment carries its take + transcript + word-by-word timings (+ take
@@ -67,7 +81,10 @@ STD_PATH = os.path.join(HERE, 'standards', 'TIMING_STANDARDS.json')
 TAKE_ROOT = os.environ.get('VC_TAKE_ROOT', os.path.normpath(os.path.join(
     HERE, '..', '..', 'work', 'ag46314-live', 'system', 'scenes')))
 
-SCHEMAS = {'visual-compartments/1', 'visual-compartments/2'}
+SCHEMAS = {'visual-compartments/1', 'visual-compartments/2', 'compartments/3'}
+V3 = 'compartments/3'
+MUSIC_KEYS = {'music', 'music_bed'}
+DUCK_KEYS = {'duck_keys', 'ducking_keys', 'gain_keys', 'duck_gain_keys'}
 ROLE_RANK = {'background': 0, 'environment': 1, 'element': 2, 'motion': 3, 'pulse': 4}
 MATERIALS = {'sticker', 'solid3d', 'glass', 'wire'}            # MATERIAL_PROGRESSION.md
 MOVES = {'push', 'pull', 'orbit', 'hold', 'ride', 'pan', 'tilt', 'rise', 'drop', 'cut'}
@@ -149,6 +166,11 @@ def audio_from_block(bid, blk, ctx, where, take_root=None):
             ctx.E.append(f'{where}: audio subcompartment missing "{k}" (take + its sha are the time source)')
             return None
     tbl = blk.get('words')
+    if tbl is None and blk.get('words_ref') and getattr(ctx, 'v3', False):
+        ctx.E.append(f'{where}: word table outside its beat audio block (words_ref {blk["words_ref"]}); '
+                     f'compartments/3 keeps the words INLINE in beat.audio.words (onset generator writes '
+                     f'them into the unit file)')
+        return None
     if tbl is None and blk.get('words_ref'):
         rp = blk['words_ref'] if os.path.isabs(blk['words_ref']) else os.path.join(HERE, '..', '..', blk['words_ref'])
         if not os.path.exists(rp):
@@ -192,6 +214,15 @@ class Ctx:
     def __init__(self, stds):
         self.E, self.W = [], []
         self.stds = stds
+        self.v3, self.unit_ids, self.unit_bg = False, None, None
+
+
+def foreign_beat(ctx, wid):
+    """v3: the beat id a word anchor names, when that beat is NOT in this unit file (else None)."""
+    if not ctx.v3 or not ctx.unit_ids or not isinstance(wid, str) or '.w' not in wid:
+        return None
+    wb = wid.rsplit('.w', 1)[0]
+    return wb if wb not in ctx.unit_ids else None
 
 
 # ---------------------------------------------------------------- time expressions
@@ -224,6 +255,11 @@ def check_expr(v, A, ctx, where):
             return 'bad'
         return 'ok'
     if isinstance(v, dict) and 'word' in v:
+        fb = foreign_beat(ctx, v['word'])
+        if fb is not None:
+            ctx.E.append(f'{where}: anchor into another unit file ({v["word"]}: {fb} is not a beat of this '
+                         f'unit; anchors resolve only inside the same unit file)')
+            return 'bad'
         if A is None or A.words is None:
             ctx.E.append(f'{where}: word anchor {v["word"]} but the beat has no word table (silent beat)')
             return 'bad'
@@ -246,6 +282,10 @@ def check_expr(v, A, ctx, where):
         return 'ok'
     if isinstance(v, dict) and 'ref' in v:
         r = v['ref']
+        if isinstance(r, str) and ctx.v3 and (':' in r.split('.', 1)[0] or r.startswith('unit-')):
+            ctx.E.append(f'{where}: anchor into another unit file (ref {r!r}); refs resolve only inside '
+                         f'the same unit file')
+            return 'bad'
         if not isinstance(r, str) or '.' not in r or not POINT_RE.match(r.rsplit('.', 1)[1]):
             ctx.E.append(f'{where}: ref {r!r} must be "<node>.<start|end|peak|key:n>"')
             return 'bad'
@@ -427,8 +467,14 @@ def check_beat_visual(u, b, vis, registry, carry_ok, ctx, label, R, resolved):
     bg_layers = [l for l in vis.get('layers', []) or [] if l.get('role') == 'background']
     if isinstance(bg, list):
         ctx.E.append(f'{where}: background must be ONE object, got a list of {len(bg)}')
-    elif bg is None and not bg_layers:
-        ctx.E.append(f'{where}: no background (void first; every beat names its base scene)')
+    elif bg is None and not bg_layers and not (ctx.v3 and ctx.unit_bg is not None):
+        ctx.E.append(f'{where}: no background (void first; v3: unit.visual.background is the default, '
+                     f'a beat overrides only when it changes)' if ctx.v3 else
+                     f'{where}: no background (void first; every beat names its base scene)')
+    if ctx.v3 and isinstance(bg, dict) and isinstance(ctx.unit_bg, dict) \
+            and bg.get('asset') == ctx.unit_bg.get('asset') and '.variants.' not in where:
+        ctx.E.append(f'{where}: beat repeats the unit background {bg.get("asset")!r}; background lives at '
+                     f'unit level, a beat overrides only when it changes')
     if (bg is not None and bg_layers) or len(bg_layers) > 1:
         ctx.E.append(f'{where}: two backgrounds in one beat')
     if isinstance(bg, dict):
@@ -543,26 +589,169 @@ def merge(variants, vn, seen):
     return out
 
 
-def validate(doc, beat_audio=None, global_assets=None, stds=None, take_root=None, want_resolved=False):
-    """doc = {"schema": "visual-compartments/2", "units": [{id, visual, beats:[{id, audio, visual}]}]}"""
+def _walk(o, path):
+    """Yield (path_tuple, key, value) for every dict key in o."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield path, k, v
+            yield from _walk(v, path + (k,))
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from _walk(v, path + (i,))
+
+
+def _pstr(path):
+    return ''.join(f'[{p}]' if isinstance(p, int) else f'.{p}' for p in path)
+
+
+def v3_unit_checks(u, ctx):
+    """compartments/3 placement refusals inside one unit file (Hadi 13:56)."""
+    beats = u.get('beats', []) or []
+    takes = {}
+    for path, k, v in _walk(u, ('unit',)):
+        rel = path[1:]
+        in_beat_audio = len(rel) >= 3 and rel[0] == 'beats' and rel[2] == 'audio'
+        # music: one continuous film-wide track at video level, never in a unit file
+        if k in MUSIC_KEYS or (isinstance(v, str) and k in ('kind', 'role', 'category') and v == 'music'):
+            lvl = 'per-beat music' if rel[:1] == ('beats',) else 'unit-level music'
+            ctx.E.append(f'{_pstr(path)}.{k}: {lvl} in a unit file; background music is ONE continuous '
+                         f'track at video level (root video.music) anchored to unit/beat openings')
+        # word tables live only in beat.audio.words
+        if k in ('words', 'words_ref', 'onsets', 'word_table', 'onset_file') and not (
+                in_beat_audio and len(rel) == 3 and k in ('words', 'words_ref')):
+            ctx.E.append(f'{_pstr(path)}.{k}: word table outside its beat audio block (words live inline '
+                         f'in beat.audio.words, generated from that take)')
+        # audio blocks: exactly one per beat, at beat.audio
+        if k in ('audio_runs', 'voices'):
+            ctx.E.append(f'{_pstr(path)}.{k}: duplicated audio block (speech lives once, in beat.audio)')
+        elif k == 'audio' and not (len(rel) == 2 and rel[0] == 'beats') and isinstance(v, dict) \
+                and ('take' in v or 'words' in v or 'silent_s' in v):
+            ctx.E.append(f'{_pstr(path)}.audio: duplicated audio block (a copy of speech outside beat.audio)')
+    for b in beats:
+        blk = b.get('audio')
+        if blk is None:
+            ctx.E.append(f'unit {u.get("id")} beat {b.get("id")}: no audio block (speech take + words live in '
+                         f'the beat; a silent beat is {{"silent_s": n}})')
+        elif isinstance(blk, dict) and blk.get('take'):
+            takes.setdefault(blk['take'], []).append(b.get('id'))
+        for i, s in enumerate(b.get('sfx', []) or []):
+            if not s.get('src'):
+                ctx.E.append(f'unit {u.get("id")} beat {b.get("id")}.sfx[{i}]: no src')
+    for t, ids in takes.items():
+        if len(ids) > 1:
+            ctx.E.append(f'unit {u.get("id")}: duplicated audio block, take {t} used by beats {ids}')
+    for i, s in enumerate(u.get('sfx', []) or []):
+        sw = f'unit {u.get("id")}.sfx[{i}:{s.get("id")}]'
+        at = s.get('at')
+        ids = [b.get('id') for b in beats]
+        if not s.get('src'):
+            ctx.E.append(f'{sw}: no src')
+        if isinstance(at, list) and len(at) == 2 and isinstance(at[0], str) and at[0].startswith('@'):
+            if at[0][1:] not in ids:
+                ctx.E.append(f'{sw}: anchor into another unit file ({at[0]} is not a beat of this unit)')
+        elif isinstance(at, dict) and 'word' in at:
+            if foreign_beat(ctx, at['word']):
+                ctx.E.append(f'{sw}: anchor into another unit file ({at["word"]})')
+        else:
+            ctx.E.append(f'{sw}: unit-level sfx must anchor to ["@Bxxx", off] or a word of a beat in this unit')
+
+
+def validate_root(doc, units=None):
+    """compartments/3 video level: unit order + includes, one music track, master, standards, assets.
+    units = optional {unit_id: unit_doc} of the included files (cross-checks anchors and beat ids)."""
+    E, W = [], []
+    v = doc.get('video') or {}
+    if 'beats' in doc or 'beats' in v:
+        E.append('root: beats stored at video level (beats live in their unit file)')
+    seen_id, seen_inc = set(), set()
+    for i, u in enumerate(v.get('units', []) or []):
+        if not isinstance(u, dict) or not u.get('id') or not u.get('include'):
+            E.append(f'root.video.units[{i}]: must be {{"id": "unit-NN", "include": "<file>"}} (no inline unit)')
+            continue
+        if u['id'] in seen_id or u['include'] in seen_inc:
+            E.append(f'root.video.units[{i}]: unit {u["id"]} ({u["include"]}) included twice; exactly one '
+                     f'file per unit')
+        seen_id.add(u['id'])
+        seen_inc.add(u['include'])
+    m = v.get('music')
+    if isinstance(m, list):
+        E.append('root.video.music: must be ONE continuous track, got a list')
+    elif isinstance(m, dict):
+        if not m.get('asset') or not m.get('src'):
+            E.append('root.video.music: needs asset + src')
+        for path, k, val in _walk(m, ('root', 'video', 'music')):
+            if k in DUCK_KEYS:
+                E.append(f'{_pstr(path)}.{k}: stored ducking keys; ducking is DERIVED from speech')
+        for j, a in enumerate(m.get('anchors', []) or []):
+            at = a.get('at')
+            if not (isinstance(at, str) and re.match(r'^@(B\d{3}(\.\d+)?|unit-\d+)$', at)):
+                E.append(f'root.video.music.anchors[{j}]: at {at!r} must be a unit/beat OPENING '
+                         f'("@B049" / "@unit-05"); music never anchors to a word or film seconds')
+            elif units is not None:
+                key = at[1:]
+                ok = key in units or any(key in [b.get('id') for b in (ud.get('unit') or {}).get('beats', [])]
+                                         for ud in units.values())
+                if not ok:
+                    E.append(f'root.video.music.anchors[{j}]: {at} is not an included unit or beat')
+    if units:
+        all_ids = []
+        for ud in units.values():
+            all_ids += [b.get('id') for b in (ud.get('unit') or {}).get('beats', [])]
+        dup = sorted({x for x in all_ids if all_ids.count(x) > 1})
+        if dup:
+            E.append(f'root: beat ids defined in two unit files {dup}')
+    return E, W
+
+
+def validate(doc, beat_audio=None, global_assets=None, stds=None, take_root=None, want_resolved=False,
+             prev_carry_out=None):
+    """v3 doc = {"schema": "compartments/3", "unit": {id, visual, sfx, beats:[{id, audio, sfx, visual}]}}
+    legacy = {"schema": "visual-compartments/2", "units": [...]}.  prev_carry_out = previous unit
+    file's unit.visual.carry_out (v3 carry contract across files)."""
     ctx = Ctx(load_standards() if stds is None else stds)
     resolved = {}
     schema = doc.get('schema')
+    if schema == V3 and 'video' in doc:
+        E, W = validate_root(doc)
+        return (E, W, {}) if want_resolved else (E, W)
     if schema not in SCHEMAS:
-        ctx.E.append('root: schema must be "visual-compartments/2" (or legacy /1)')
+        ctx.E.append('root: schema must be "compartments/3" (legacy visual-compartments/2 or /1 read)')
     elif schema.endswith('/1'):
-        ctx.W.append('root: visual-compartments/1; upgrade to /2 (audio subcompartment + std offsets)')
+        ctx.W.append('root: visual-compartments/1; upgrade to compartments/3 (one unit file, audio inline)')
+    elif schema == 'visual-compartments/2':
+        ctx.W.append('root: visual-compartments/2 is superseded; convert to compartments/3 (one unit file, '
+                     'audio block once, background at unit level) with to_compartments3.py')
+    if schema == V3:
+        ctx.v3 = True
+        if 'units' in doc or not isinstance(doc.get('unit'), dict):
+            ctx.E.append('root: compartments/3 is ONE unit per file: {"schema", "unit": {...}} (no "units" list)')
+        doc = dict(doc)
+        doc['units'] = [doc['unit']] if isinstance(doc.get('unit'), dict) else (doc.get('units') or [])
+        doc.pop('unit', None)
     scan_abs({k: v for k, v in doc.items() if k != 'units'}, 'root', ctx)
     prev_out = None
+    if ctx.v3 and prev_carry_out is not None:
+        prev_out = {c['node']: c.get('state') for c in prev_carry_out}
     all_ids = []
     for u in doc.get('units', []):
         uv = u.get('visual') or {}
         uw = f'unit {u.get("id")}'
+        if ctx.v3:
+            ctx.unit_ids = [b['id'] for b in u.get('beats', [])]
+            ctx.unit_bg = uv.get('background')
+            v3_unit_checks(u, ctx)
+            if isinstance(ctx.unit_bg, dict):
+                if not ctx.unit_bg.get('src'):
+                    ctx.E.append(f'{uw}.visual.background: no src')
+            elif ctx.unit_bg is not None:
+                ctx.E.append(f'{uw}.visual.background: must be ONE object')
         audio = {}
         for b in u.get('beats', []):
             bid = b['id']
             if b.get('audio') is not None:
                 audio[bid] = audio_from_block(bid, b['audio'], ctx, f'{uw} beat {bid}.audio', take_root)
+            elif ctx.v3:
+                audio[bid] = None   # refused in v3_unit_checks
             elif beat_audio and bid in beat_audio:
                 t = beat_audio[bid]
                 audio[bid] = t if isinstance(t, Audio) else audio_from_tuple(t)
@@ -578,6 +767,20 @@ def validate(doc, beat_audio=None, global_assets=None, stds=None, take_root=None
         if uv.get('material') not in MATERIALS:
             ctx.E.append(f'{uw}.visual: material {uv.get("material")!r} not in {sorted(MATERIALS)}')
         registry = set((global_assets or {}).keys()) | set((uv.get('assets') or {}).keys())
+        if ctx.v3:
+            for b in u.get('beats', []):
+                for i, s in enumerate(b.get('sfx', []) or []):
+                    sw = f'{uw} beat {b["id"]}.sfx[{i}:{s.get("id")}]'
+                    if s.get('asset') not in registry:
+                        ctx.E.append(f'{sw}: unknown asset id {s.get("asset")!r}')
+                    if 'at' not in s:
+                        ctx.E.append(f'{sw}: no "at" (time expression anchored in this beat)')
+                    else:
+                        check_expr(s['at'], audio.get(b['id']), ctx, f'{sw}.at')
+                    scan_abs(s, sw, ctx)
+            if ctx.unit_bg is not None and isinstance(ctx.unit_bg, dict) \
+                    and ctx.unit_bg.get('asset') not in registry:
+                ctx.E.append(f'{uw}.visual.background: unknown asset id {ctx.unit_bg.get("asset")!r}')
         for aid, a in (uv.get('assets') or {}).items():
             if not a.get('path') or not a.get('sha256'):
                 ctx.E.append(f'{uw}.visual.assets.{aid}: needs path + sha256 (measured, never typed)')
@@ -616,7 +819,8 @@ def validate(doc, beat_audio=None, global_assets=None, stds=None, take_root=None
             else:
                 for x in t:
                     if x[0][1:] not in ids:
-                        ctx.E.append(f'{nw}: anchor {x[0]} not a beat of this unit')
+                        ctx.E.append(f'{nw}: anchor into another unit file ({x[0]} is not a beat of this unit)'
+                                     if ctx.v3 else f'{nw}: anchor {x[0]} not a beat of this unit')
         scan_abs({k: v for k, v in uv.items() if k not in ('assets', 'nodes')}, f'{uw}.visual', ctx)
         R = UnitResolver(u, audio, ctx.stds, uv.get('carry', []) or [])
         for b in u.get('beats', []):
@@ -783,29 +987,46 @@ def b049_audio():
                                  "t1": round(0.3 * (i - 1) + 0.25, 3)} for i in range(1, 20)]}}
 
 
+def b050_audio():
+    return {"take": "assets/audio/voice/test/B050_ravi.wav", "take_sha256": "c" * 64, "take_dur_s": 6.15,
+            "lead_s": 0.25, "tail_s": 0.2, "pause_after_s": 0.35, "transcript": "...",
+            "words": {"take_sha256": "c" * 64, "method": "faster-whisper word timestamps",
+                      "items": [{"id": f"B050.w{i:02d}", "w": f"w{i}", "t0": round(0.3 * (i - 1), 3),
+                                 "t1": round(0.3 * (i - 1) + 0.25, 3)} for i in range(1, 20)]}}
+
+
 def good_doc():
+    """compartments/3: ONE unit file. Unit = grammar/material/rig/background/assets/carry; each beat =
+    its speech audio block (words inline) + its SFX + its visual layers. No music in a unit file."""
     return {
-        "schema": "visual-compartments/2",
-        "units": [{
+        "schema": "compartments/3",
+        "unit": {
             "id": "unit-05",
             "visual": {
                 "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md",
                 "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
                 "material": "wire",
                 "camera_rig": {"lens_mm": 35, "default_move": "push"},
+                "background": {"asset": "computer-void", "src": "LAYER1_BACKGROUND.md unit 5"},
                 "assets": {
                     "computer-void": {"path": "assets/computer/void.png", "sha256": "afc5c7a8"},
-                    "arrow-set-boats": {"path": "assets/computer/arrows-boats.glb", "sha256": "0000aaaa"}},
+                    "arrow-set-boats": {"path": "assets/computer/arrows-boats.glb", "sha256": "0000aaaa"},
+                    "sfx-tick": {"path": "assets/audio/sfx/tick.wav", "sha256": "0000bbbb"}},
                 "carry_in": [{"node": "kept-photos", "state": {"visible": True}}],
                 "carry": [{"node": "arrow-set-boats", "from": "B049", "until": "B050",
                            "src": "unit-05 CHOREOGRAPHY_v7 persist: same arrow set B049-B056"}],
                 "carry_out": [{"node": "marker", "state": {"visible": True}}],
                 "nodes": [{"id": "boatness-tag", "time": [["@B049", 1.0], ["@B050", 2.0]],
                            "src": "unit-05 PDF v7 P134"}]},
+            "sfx": [{"id": "unit-whoosh", "asset": "sfx-tick", "at": ["@B050", 0.0],
+                     "src": "plans/context/standards/TIMING_STANDARDS.json"}],
             "beats": [
-                {"id": "B049", "audio": b049_audio(), "visual": {
+                {"id": "B049", "audio": b049_audio(),
+                 "sfx": [{"id": "tick-w03", "asset": "sfx-tick", "gain_db": -12,
+                          "at": {"word": "B049.w03", "off": "std:cut-on-word"},
+                          "src": "plans/context/standards/TIMING_STANDARDS.json"}],
+                 "visual": {
                     "src": "unit-05 PDF v7 P101 + VISUAL_NARRATION_v7 B049",
-                    "background": {"asset": "computer-void", "src": "LAYER1_BACKGROUND.md unit 5"},
                     "camera": {"move": "push", "src": "unit-05 PDF v7 P101",
                                "keys": [{"at": 0.0, "pose": "top-down"},
                                         {"at": {"word": "B049.w03", "off": "std:camera-settle-before-word"},
@@ -831,27 +1052,40 @@ def good_doc():
                                  "B": {"inherits": "A", "camera": {"move": "orbit", "src": "alt",
                                        "keys": [{"at": 0.5, "pose": "3/4"}, {"at": 1.4, "pose": "low-oblique"}]},
                                        "end_state": {"camera": "low-oblique"}}}}},
-                {"id": "B050", "visual": {
+                {"id": "B050", "audio": b050_audio(), "visual": {
                     "src": "unit-05 PDF v7 P108",
-                    "background": {"asset": "computer-void", "src": "LAYER1_BACKGROUND.md unit 5"},
                     "layers": [{"id": "arrow-set-boats", "role": "element", "asset": "arrow-set-boats",
                                 "time": [0.0, 6.0], "exit": {"kind": "fade"}, "why": "ends here",
-                                "src": "unit-05 PDF v7 P108"}]}}]}]}
+                                "src": "unit-05 PDF v7 P108"}]}}]}}
 
 
-TEST_AUDIO = {"B049": (9.0, {f"B049.w{i:02d}" for i in range(1, 20)}),
-              "B050": (6.6, {f"B050.w{i:02d}" for i in range(1, 20)})}
+def good_root():
+    return {"schema": "compartments/3", "video": {
+        "units": [{"id": "unit-04", "include": "section-zero/unit-04.json"},
+                  {"id": "unit-05", "include": "section-zero/unit-05.json"}],
+        "music": {"asset": "workshop-score", "track": "continuous", "gain": 0.06, "ducking": "derived-from-speech",
+                  "src": "plans/context/standards/TIMING_STANDARDS.json",
+                  "anchors": [{"at": "@B049", "bar": 9}, {"at": "@unit-05", "bar": 1}]},
+        "master": {"lufs": -14, "true_peak_dbtp": -1},
+        "standards": "plans/context/standards/TIMING_STANDARDS.json"}}
 
 
-def plant(name, fn):
+def plant(name, fn, **kw):
     d = good_doc()
     fn(d)
-    return name, d
+    return name, d, kw
 
 
-def u5(d): return d['units'][0]
-def b(d, i): return d['units'][0]['beats'][i]['visual']
-def a(d, i): return d['units'][0]['beats'][i]['audio']
+def rplant(name, fn):
+    d = good_root()
+    fn(d)
+    return name, d, {}
+
+
+def u5(d): return d['unit']
+def bt(d, i): return d['unit']['beats'][i]
+def b(d, i): return d['unit']['beats'][i]['visual']
+def a(d, i): return d['unit']['beats'][i]['audio']
 
 
 def _late_tag(d):
@@ -860,7 +1094,7 @@ def _late_tag(d):
 
 
 PLANTS = [
-    # ---- v1 (23)
+    # ---- v1 (23), carried into compartments/3
     plant('absolute film time in a layer', lambda d: b(d, 1)['layers'][0].update(time=[346.3, 352.0])),
     plant('stored start key in a layer', lambda d: b(d, 1)['layers'][0].update(start=346.3)),
     plant('missing src on a layer', lambda d: b(d, 1)['layers'][0].pop('src')),
@@ -877,14 +1111,15 @@ PLANTS = [
     plant('camera without beat-local keys', lambda d: b(d, 0)['camera'].update(keys=[])),
     plant('camera key in film seconds',
           lambda d: b(d, 0)['camera']['keys'].__setitem__(0, {"at": 335.0, "pose": "x"})),
-    plant('two backgrounds in one beat', lambda d: b(d, 1)['layers'].insert(0, {
-        "id": "bg2", "role": "background", "asset": "computer-void", "time": [0, 6], "src": "x"})),
-    plant('no background', lambda d: b(d, 1).pop('background')),
+    plant('two backgrounds in one beat (override + background layer)', lambda d: (
+        b(d, 1).update(background={"asset": "arrow-set-boats", "src": "LAYER1_BACKGROUND.md unit 5"}),
+        b(d, 1)['layers'].insert(0, {"id": "bg2", "role": "background", "asset": "computer-void",
+                                     "time": [0, 6], "src": "x"}))),
+    plant('no background (no unit default, no beat override)', lambda d: u5(d)['visual'].pop('background')),
     plant('layer order broken (pulse before element)', lambda d: b(d, 0)['layers'].reverse()),
     plant('pulse on bare seconds', lambda d: b(d, 0)['layers'][2].update(at=3.0)),
-    plant('carry_in != previous carry_out', lambda d: d['units'].insert(0, {
-        "id": "unit-04", "visual": {"src": "x", "material": "solid3d", "carry_out": [
-            {"node": "kept-photos", "state": {"visible": False}}]}, "beats": []})),
+    plant('carry_in != previous unit file carry_out', lambda d: None,
+          prev_carry_out=[{"node": "kept-photos", "state": {"visible": False}}]),
     plant('unit span anchored in seconds', lambda d: u5(d)['visual']['nodes'][0].update(time=[340.0, 345.0])),
     plant('wrapper offset in a beat', lambda d: b(d, 1).update(offset=16.0)),
     plant('asset without sha256', lambda d: u5(d)['visual']['assets']['computer-void'].pop('sha256')),
@@ -916,17 +1151,61 @@ PLANTS = [
     plant('src missing #Bxxx anchor', lambda d: b(d, 0).update(
         src='unit-05 PDF v7 P101 + VISUAL_NARRATION_v7.md#B999')),
     plant('src missing bare-stem anchor', lambda d: b(d, 0)['camera'].update(src='CHOREOGRAPHY_v7 B999')),
-    plant('src typo\'d bare filename', lambda d: b(d, 0)['background'].update(
+    plant('src typo\'d bare filename', lambda d: u5(d)['visual']['background'].update(
         src='LAYER1_BACKGROUNDD.md unit 5 (B049-B056 computer void)')),
+    # ---- compartments/3 (Hadi 2026-12-14 13:56): story hierarchy, one file per unit
+    plant('anchor into another unit file (word of B048)', lambda d: b(d, 0)['layers'][1]['time'].__setitem__(
+        1, {"word": "B048.w03", "off": "std:land-on-word"})),
+    plant('anchor into another unit file (unit span @B048)', lambda d: u5(d)['visual']['nodes'][0].update(
+        time=[["@B048", 1.0], ["@B050", 2.0]])),
+    plant('anchor into another unit file (unit sfx @B048)', lambda d: u5(d)['sfx'][0].update(at=["@B048", 0.0])),
+    plant('anchor into another unit file (ref unit-04:node)', lambda d: b(d, 1)['layers'][0].update(
+        time=[{"ref": "unit-04:kept-photos.end", "off": 0.0}, 6.0])),
+    plant('per-beat music', lambda d: bt(d, 1).update(music={"asset": "workshop-score", "src": "x"})),
+    plant('per-beat music as an sfx item', lambda d: bt(d, 0)['sfx'].append(
+        {"id": "bed", "kind": "music", "asset": "sfx-tick", "at": 0.0, "src": "x"})),
+    plant('unit-level music (film has ONE continuous track)', lambda d: u5(d).update(
+        music={"asset": "workshop-score", "src": "x"})),
+    plant('word table outside its beat audio block (beat.words)', lambda d: bt(d, 0).update(
+        words=a(d, 0).pop('words'))),
+    plant('word table outside its beat audio block (words_ref onset file)', lambda d: (
+        a(d, 0).pop('words'), a(d, 0).update(words_ref='plans/context/audio/onsets/B049.json'))),
+    plant('word table outside its beat audio block (unit-level onsets)', lambda d: u5(d).update(
+        onsets={"B049": "plans/context/audio/onsets/B049.json"})),
+    plant('duplicated audio block (copy inside the visual)', lambda d: b(d, 0).update(audio=copy.deepcopy(a(d, 0)))),
+    plant('duplicated audio block (unit-level audio_runs clip list)', lambda d: u5(d).update(
+        audio_runs={"audio-unit-05": [{"id": "voice-b049", "beat": "B049"}]})),
+    plant('duplicated audio block (one take in two beats)', lambda d: a(d, 1).update(take=a(d, 0)['take'])),
+    plant('beat repeats the unit background', lambda d: b(d, 1).update(
+        background={"asset": "computer-void", "src": "LAYER1_BACKGROUND.md unit 5"})),
+    plant('beat without an audio block', lambda d: bt(d, 1).pop('audio')),
+    plant('more than one unit in a unit file', lambda d: d.update(units=[d.pop('unit')])),
+    plant('sfx with unknown asset', lambda d: bt(d, 0)['sfx'][0].update(asset='sfx-boom')),
+    plant('sfx in film seconds', lambda d: bt(d, 0)['sfx'][0].update(at=341.2)),
+    # ---- compartments/3 root = video level
+    rplant('root: unit included twice (U04 inline + unit-04.json)', lambda d: d['video']['units'].insert(
+        0, {"id": "unit-04", "include": "section-zero/b036-040.json"})),
+    rplant('root: beats stored at video level', lambda d: d['video'].update(beats=[{"id": "B001"}])),
+    rplant('root: music anchored to a word', lambda d: d['video']['music']['anchors'].append(
+        {"at": {"word": "B049.w03"}, "bar": 9})),
+    rplant('root: music anchored in film seconds', lambda d: d['video']['music']['anchors'].append(
+        {"at": 334.69, "bar": 9})),
+    rplant('root: stored ducking keys', lambda d: d['video']['music'].update(
+        duck_keys=[{"beat": "B049", "gain": 0.02}])),
+    rplant('root: music split into tracks', lambda d: d['video'].update(
+        music=[{"asset": "a", "src": "x"}, {"asset": "b", "src": "x"}])),
 ]
 
 
 def selftest():
     ok = True
     kw = dict(stds=TEST_STDS, take_root='/nonexistent', want_resolved=True)
-    e, w, res = validate(good_doc(), TEST_AUDIO, **kw)
-    print(f'{"PASSED " if not e else "FAILED "} good unit-05 sample: {len(e)} errors {e[:3]}')
+    e, w, res = validate(good_doc(), **kw)
+    print(f'{"PASSED " if not e else "FAILED "} good compartments/3 unit-05 file: {len(e)} errors {e[:3]}')
     ok &= not e
+    er, _ = validate_root(good_root())
+    print(f'{"PASSED " if not er else "FAILED "} good compartments/3 root: {len(er)} errors {er[:3]}')
+    ok &= not er
     r = res.get('unit unit-05 beat B049', {})
     # camera.key:1 = w03 (0.25 + 0.6) - 0.1 = 0.75; flip-glow.start = 0.75 + 0.3 = 1.05; pulse = 1.45 - 0.02
     chain_ok = abs(r.get('flip-glow.start', -9) - 1.05) < 1e-6 and abs(r.get('pulse-canoe.peak', -9) - 1.43) < 1e-6
@@ -937,26 +1216,26 @@ def selftest():
     for it in a(d2, 0)['words']['items']:
         it['t0'] = round(it['t0'] + 0.5, 3)
         it['t1'] = round(it['t1'] + 0.5, 3)
-    e2, _, res2 = validate(d2, TEST_AUDIO, **kw)
+    e2, _, res2 = validate(d2, **kw)
     r2 = res2.get('unit unit-05 beat B049', {})
     swap_ok = not e2 and abs(r2.get('flip-glow.start', -9) - r.get('flip-glow.start', 0) - 0.5) < 1e-6
     print(f'{"PASSED " if swap_ok else "FAILED "} audio swap re-times chained visuals: flip-glow.start '
           f'{r.get("flip-glow.start")} -> {r2.get("flip-glow.start")} (word table +0.5 s, no visual edit)')
     ok &= swap_ok
     kw3 = dict(kw, stds=dict(TEST_STDS, **{'pulse-peak-lead': -0.05}))
-    _, _, res3 = validate(good_doc(), TEST_AUDIO, **kw3)
+    _, _, res3 = validate(good_doc(), **kw3)
     p3 = res3['unit unit-05 beat B049']['pulse-canoe.peak']
     std_ok = abs(p3 - (r['pulse-canoe.peak'] - 0.03)) < 1e-6
     print(f'{"PASSED " if std_ok else "FAILED "} one standard edit re-times its events: pulse-canoe.peak '
           f'{r.get("pulse-canoe.peak")} -> {p3}')
     ok &= std_ok
     refused = 0
-    for name, d in PLANTS:
-        e, _ = validate(d, TEST_AUDIO, stds=TEST_STDS, take_root='/nonexistent')
+    for name, d, pk in PLANTS:
+        e, _ = validate(d, stds=TEST_STDS, take_root='/nonexistent', **pk)
         print(f'{"REFUSED" if e else "MISSED "} {name}: {e[0] if e else "-"}')
         ok &= bool(e)
         refused += bool(e)
-    print(f'{"OK" if ok else "FAIL"}: good sample passes, chain/swap/std checks pass, '
+    print(f'{"OK" if ok else "FAIL"}: good unit file + root pass, chain/swap/std checks pass, '
           f'{refused}/{len(PLANTS)} planted bad samples refused')
     return 0 if ok else 1
 
@@ -964,6 +1243,27 @@ def selftest():
 def main(argv):
     if not argv or argv[0] == '--selftest':
         return selftest()
+    if argv[0] == '--root':
+        root = json.load(open(argv[1]))
+        base = os.path.dirname(os.path.abspath(argv[1]))
+        units, prev, bad = {}, None, 0
+        for u in (root.get('video') or {}).get('units', []) or []:
+            p = os.path.join(base, u.get('include', ''))
+            if os.path.exists(p):
+                units[u['id']] = json.load(open(p))
+        e, w = validate_root(root, units)
+        print(f'{argv[1]}: root {len(e)} errors')
+        for x in e:
+            print('  ERROR', x)
+        bad |= bool(e)
+        for uid, ud in units.items():
+            e, w = validate(ud, prev_carry_out=prev)
+            prev = ((ud.get('unit') or {}).get('visual') or {}).get('carry_out')
+            print(f'  {uid}: {len(e)} errors, {len(w)} warnings')
+            for x in e:
+                print('    ERROR', x)
+            bad |= bool(e)
+        return 1 if bad else 0
     show = argv[0] == '--resolve'
     if show:
         argv = argv[1:]

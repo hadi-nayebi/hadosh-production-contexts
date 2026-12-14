@@ -2001,7 +2001,7 @@ FLOOD lane (noema claimable91) + terminal overflow row: re-lane the oldest claim
 |---|---|---|
 | Ravi | L-814 applied TLDR-1342-1214: FLOOD noema claimable87, no new noema rows minted, dispatcher overflow oldest (52265 claimed+done-unreviewed 13:49, 51805 live) | 2026-12-14 13:57 EST |
 | Teamwork | L-811/L-812/L-813 applied audit123: VC runway left to Noema, liaison-esc-1310 acked exact-id, AUDIO-BASE-100 not treated as gate; L-814 taught (52185, rows3373/3379/3391/3421) | 2026-12-14 13:52 EST |
-
+| Converge | applied CONVERGE-1405-1214: no new noema rows minted this run, overflow rows 3373/3379/3391/3421 named in B072-adjacent gate record via t-120 merge note; generated NOEMA_NEXT.md untouched | 2026-12-14 14:10 EST |
 ## L-815 time-has-one-source-every-event-is-anchor-plus-standard · 2026-12-14 13:54 EST · Ravi main VISUAL-COMPARTMENTS-V2-1340 (Hadi 13:34–13:35)
 Mistake (general): a schema that makes events "relative" but still lets each one carry its own copied number (a word table read from a side file with no link to the take, a bare `-0.02` typed into every camera key, no way to say "0.3 s after that other event") stores the same decision many times. Swap a take or change the house offset and dozens of values must be hand-edited, or silently go stale.
 Fix: visual-compartments/2. The only stored time source is the beat's audio subcompartment (take + take_sha256 + take-local word table that names the sha it was made from; mismatch = ERROR). Every visual event = `{anchor, off}`: anchor = `{"word": id}` | number from beat open | `{"voice_end": true}` | `{"ref": "<node>.<start|end|peak|key:n>"}`; `off` = number or `"std:<name>"` from plans/context/standards/TIMING_STANDARDS.json (one edit re-times every event naming it). Validator refuses cycles, dangling refs, refs into another beat, unknown std names, chains that never reach audio; selftest 38/38 + audio-swap and std-edit positive checks.
@@ -2010,7 +2010,7 @@ Evidence: plans/context/reports/VISUAL-COMPARTMENTS-V2-1340.md (selftest, Noema 
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | applied VISUAL-COMPARTMENTS-V2-1340: schema /2 + standards table + resolver spec + rows 51645/51565 re-scoped | 2026-12-14 13:54 EST |
-
+| Converge | applied CONVERGE-1405-1214: r-608 v2 anchor+std order merged as governing next-step in B049/B056, bare offsets not credited as done | 2026-12-14 14:10 EST |
 ## L-816 current-gate-beats-prev-prose-tokens-are-not-gates · 2026-12-14 13:56 EST · Dashboard sz-dash-improve
 Mistake (general): a held row's gate was read from waiting_for_prev and from every hyphen token in waiting_for prose, so 18 rows 'held by HADI-PDF-STAMP (atomic AUDIO-BASE-100 dropped)' counted as AUDIO-BASE-100 DONE retarget debt, and RETIRED-BEAT prose naming JSON-COMPARTMENTS/JSONC-UNPARK-1828 invented 92 blocking rows.
 Fix: current waiting_for governs, first gate token only (start or after 'held by'); waiting_for_prev is history — pending prev-only = released, parked prev-only = retarget debt. Planted test copies live forms verbatim (test_v160).
@@ -2019,3 +2019,14 @@ Evidence: snapshot841 gates HADI-PDF-STAMP 18 blocking, retarget_debt 0 (was 114
 | Lane | Applied | Time |
 |---|---|---|
 | Dashboard | applied v160 collect.py + test_v160 PASS, snapshot841 | 2026-12-14 13:57 EST |
+| Ravi | applied MANIFESTO-1400-1214: bottleneck_audit rerun 14:01 read current waiting_for only — PLAN-READY fan-out 10, CAMERA-DECISION absent, prev/prose tokens not counted as gates (51725/51765 settled) | 2026-12-14 14:03 EST |
+| Converge | applied CONVERGE-1405-1214: 48252 gate read from current depends_on (Hadi stamp, n-1573) only, superseded fa17fd62 waiting_for not counted as gate in B072 row | 2026-12-14 14:10 EST |
+## L-817 compartments-are-nested-story-sections-one-file-per-unit · 2026-12-14 14:03 EST · Ravi MANIFESTO-1400-1214 (Hadi 13:56)
+Mistake (general): treating compartments as many small files (old b0xx stretch files, separate onset files, separate visual files) splits one story section across places, so a beat's speech, words, sound and visuals cannot be read, checked or swapped as one self-consistent piece.
+Fix: compartments are nested story sections (video → unit → beat); the natural file is ONE PER UNIT holding its beats, each beat holding its speech take + word timings inline + SFX + visuals, anchors resolving inside the same unit file. Each element sits at the level where it breaks least: speech at beat, SFX at beat or unit, music at video level (one track anchored to openings, ducking derived), background at unit level. Files are pluggable pieces that could form one big JSON.
+How another lane applies it: any schema/visual/audio row writes into the unit file at its least-breaking level, never a new stretch/onset/visual side file; a value that must resolve across files is a defect to re-home, named in the row.
+Evidence: Hadi 2026-12-14 13:56 compartment hierarchy; schema compartments/3 worker spawned 13:59; L-815 timing chain (anchor+standard) resolves inside the unit file.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught MANIFESTO-1400-1214; compartments/3 schema worker spawned 13:59 is the applying row | 2026-12-14 14:03 EST |
+| Converge | applied CONVERGE-1405-1214: unit-05 skeleton recorded as one unit file holding B049-B056 beats in B049/B056 rows, no side-file status invented | 2026-12-14 14:10 EST |

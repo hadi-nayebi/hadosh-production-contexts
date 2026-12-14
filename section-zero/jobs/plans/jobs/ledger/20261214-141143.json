@@ -1,0 +1,210 @@
+[
+ {
+  "job_id": "CONVERGE-1335-1214",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B011.md",
+   "context/B049.md",
+   "context/B056.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B076.md",
+   "context/B102.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/52225.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B001.md": [
+    54728,
+    55211
+   ],
+   "B011.md": [
+    41515,
+    42061
+   ],
+   "B049.md": [
+    249657,
+    252014
+   ],
+   "B056.md": [
+    227624,
+    228930
+   ],
+   "B071.md": [
+    125167,
+    125783
+   ],
+   "B072.md": [
+    156264,
+    158223
+   ],
+   "B076.md": [
+    125027,
+    125589
+   ],
+   "B102.md": [
+    94288,
+    94819
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge P9/P10 redraw PASS + atom flips + unit05 skeleton into beat files",
+  "enqueued_at": 1797274700.807652
+ },
+ {
+  "job_id": "VC-WIRE-VALIDATOR",
+  "author": "ravi",
+  "files": [
+   "context/reports/VC-WIRE-VALIDATOR.md",
+   "context/validate_visual_compartments.py"
+  ],
+  "lines_added": 371,
+  "lines_removed": 47,
+  "beat_bytes": {
+   "VC-WIRE-VALIDATOR.md": [
+    0,
+    2044
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 51565: compartment_visual_wire + tests + VC_CONTEXT_ROOT; 38/38 plants refused, good skeleton passes on staging copy",
+  "enqueued_at": 1797274739.9175873
+ },
+ {
+  "job_id": "CTXREV-1343-1214",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/reports/CTXREV-1343-1214.md",
+   "context/reports/UPDF-VERIFY-U01-7005.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/52306.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-1343-1214.md": [
+    0,
+    417
+   ],
+   "UPDF-VERIFY-U01-7005.md": [
+    0,
+    299
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "7005 superseded, STALE-HEAD rule, lessons L-811-813, B049 hold fix+PROPOSED",
+  "enqueued_at": 1797274919.1861386
+ },
+ {
+  "job_id": "TLDR-1342-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1342-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/TLDR-1342-1214.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1342-1214.md": [
+    0,
+    489
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "50214+50254+51925 eff-yes, 49593 re-owned dl14:30, L-814 applied",
+  "enqueued_at": 1797275011.6977065
+ },
+ {
+  "job_id": "LAYER-B086a-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3421.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked HADI-PDF-STAMP unit-09: no stamp record, storyboard v4 unstamped, FOCUS U7->U6->U9, gate row 20755 parked; B086.1 still skel-cap only; json_writes=0",
+  "enqueued_at": 1797275178.7765114
+ },
+ {
+  "job_id": "LAYER-B082a-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3373.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked HADI-PDF-STAMP: Unit 8 PDF unapproved, background consumes stamped panels; AUDIO-BASE-100 not a gate; json_writes=0",
+  "enqueued_at": 1797275192.270123
+ },
+ {
+  "job_id": "FOCUS-1346",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "FOCUS.md: Hadi 13:56 nested one-file-per-unit hierarchy in F2",
+  "enqueued_at": 1797275296.891466
+ },
+ {
+  "job_id": "SYNC-MERGE-1410",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32564.md",
+   "jobs/ctx/3379.md",
+   "jobs/ctx/51525.md",
+   "jobs/ctx/51725.md",
+   "jobs/ctx/51765.md",
+   "jobs/ctx/51805.md",
+   "jobs/ctx/52138.md",
+   "jobs/ctx/6933.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1411",
+  "author": "ravi",
+  "files": [
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
