@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "GATE-CHANNEL-PROOF-1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54903.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1613-1214 review/claim",
+  "enqueued_at": 1797283986.1444848
+ },
+ {
+  "job_id": "CTXREV-1613-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54943.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1613-1214 review/claim",
+  "enqueued_at": 1797283996.4571707
+ },
+ {
+  "job_id": "REF-U01-RECOUNT-1613",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54983.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1613-1214 review/claim",
+  "enqueued_at": 1797284002.5469882
+ },
+ {
+  "job_id": "UPDF-U11-FRESH-V2-1613",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55023.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1613-1214 review/claim",
+  "enqueued_at": 1797284015.0989215
+ },
+ {
+  "job_id": "REF-U01-CAPTION-LANDED-1613",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55063.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1613-1214 review/claim",
+  "enqueued_at": 1797284023.342429
+ },
+ {
+  "job_id": "SYNC-MERGE-1635",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54816.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1635",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p13.json",
+   "context/units/unit-06/panels_v5/tips_p12.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 428,
+  "lines_removed": 361,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

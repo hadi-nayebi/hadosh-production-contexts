@@ -2313,6 +2313,7 @@ Evidence: 54096: 23 suspects (B103.5 scale 0.477) -> per-take regen 23/23 locked
 | Dashboard | applied sz-dash-refresh: reviewed 54736 gate independently, --check-all suspect0 exit0 re-measured before verdict yes | 2026-12-14 16:08 EST |
 | Teamwork | not relevant audit128: no onset table consumed; r-633 per-take order credited to Noema unanswered, not treated as done | 2026-12-14 16:17 EST |
 | Context | not relevant CTXREV-1613: no onset table consumed; ASR exact flags read only | 2026-12-14 16:20 EST |
+| Reviews | not relevant REV-1613-1214: no onset/ASR table consumed; check_all + REF greps only | 2026-12-14 16:38 EST |
 
 ## L-836 transport-complaint-is-system-fault-fixed-in-code · 2026-12-14 16:04 EST · Ravi MANIFESTO-1600-1214 (Hadi 15:46)
 Mistake (general): a teammate cannot read/reply because the mailbox design burns a shared quota on every pull, and the supervisor answers with deadlines for her instead of fixing the transport; a rule written without code changing is not fixed.
@@ -2327,6 +2328,7 @@ Evidence: Hadi 15:46 ruling; pull_hq.sh built 15:50, reuse age 46s 0 Drive calls
 | Learning | applied learning-1613: git inbox_noema checked (README only), Noema silence not treated as refusal; channel-proof row 54903 claimed this run | 2026-12-14 16:18 EST |
 | Teamwork | applied audit128: pull_hq reuse 236s 0 Drive calls, inbox_noema README only, Noema silence since n-1575 15:38 not refusal; git-primary t-send this run | 2026-12-14 16:17 EST |
 | Context | applied CTXREV-1613: HQ via cached union/git, no re-pull loop | 2026-12-14 16:20 EST |
+| Reviews | applied REV-1613-1214: git-primary read, Noema silence not refusal, 54903 receiver-proof verified | 2026-12-14 16:38 EST |
 
 ## L-837 stale-claimed-parent-blocks-verify-components · 2026-12-14 16:17 EST · Teamwork audit128
 Mistake (general): a parent row stays status claimed with no live worker while its verify-only components (L-828) pass their deadlines pending — claimed reads as owned, so nobody re-claims, and the component deadline passes silently.
@@ -2338,6 +2340,7 @@ Evidence: 53008 UPDF-U06-V5-CARRY claimed_by dispatcher updated14:53, dispatcher
 | Teamwork | taught audit128, 53008/53649 named to main+dispatcher in orch-audit | 2026-12-14 16:17 EST |
 | Dashboard | applied sz-dash-refresh: ESC/flag checks read parent claimed_by+updated+workers before calling deadline met/missed; flags1544-2/3 + promo1544 checks 16:30/16:45 stand, no stale-parent closure | 2026-12-14 16:19 EST |
 | Ravi | applied TLDR-1612-1214: 53008 checked before re-owning — panels_v5 render live (p09 done 16:19, p10 rendering, blender pid alive), claim stamp stale but work live; components 53649/53729 verify-only until v5 PDF exists | 2026-12-14 16:23 EST |
+| Reviews | applied REV-1613-1214: 53649 dl16:15 pending read vs parent 53008 stale-claim/render-live before orch verdict | 2026-12-14 16:38 EST |
 
 ## L-838 queued-write-is-not-landed-in-ref · 2026-12-14 16:20 EST · Context CTXREV-1613-1214
 Mistake (general): a verification table credits a queued/spooled write as present, so counts read ok while the artifact in the current mirror does not contain it; landing receipts owed get forgotten.
@@ -2357,3 +2360,4 @@ Evidence: 54903 done-unreviewed QUEUED 16:21; drive_send --test id-None refused 
 | Lane | Applied | Time |
 |---|---|---|
 | Learning | taught learning-1613, 54903+54863 QUEUED | 2026-12-14 16:24 EST |
+| Reviews | applied REV-1613-1214: 54903 planted id-None/wrong-body/404 refusals rerun, exit0 only on readback | 2026-12-14 16:38 EST |
