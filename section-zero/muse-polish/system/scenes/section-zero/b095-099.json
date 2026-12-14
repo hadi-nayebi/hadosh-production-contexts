@@ -296,7 +296,27 @@
       "layer": "skel-cap-b097",
       "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B097",
+        0
+       ],
+       "move": "widen",
+       "dur_s": 3.6,
+       "settle_hold_s": 2.25,
+       "ease": "smooth",
+       "scale_from": 1.3,
+       "scale_to": 1.0,
+       "anchor": "sentence middle (660,340) at frame centre at start; whole sentence + combined sphere in frame at end",
+       "max_px_per_frame_720p": 3.2,
+       "why": "LAYER-B097-3 row 3573 camera: the beat's one continuous widen - fused pull-back from phrase-row scale (1.3, sentence middle centred, edge words cropped) to identity with the whole sentence row, tip-to-tail chain and combined sentence sphere in frame; single smooth segment on b097-sentence-adds tracks x/y/scale, no interior key, stop or cut, settle hold for the rest of the beat. Beat-local anchor only, no absolute film second. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion from this row.",
+       "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "TX-U11-LOCK",
@@ -2183,7 +2203,17 @@
       "lake (aqua)",
       "dawn (gold)",
       "keeper/home (mint)"
-     ]
+     ],
+     "camera": {
+      "job": "LAYER-B097-3",
+      "row": 3573,
+      "move": "one continuous fused widen, no interior key/stop: scale 1.3->1.0, x -218->0, y -82->0, smooth, beat-local 0->3.6s, then settle hold to beat end",
+      "start": "pushed in at phrase-row scale (1.3) centred on the sentence middle (660,340): first/last words cropped at the edges, as the phrase framing B096.1 held",
+      "end": "identity, whole sentence row + tip-to-tail chain + combined sentence sphere in frame, sentence taking the right side as the phrase row clears",
+      "peak_px_per_frame_720p": 3.2,
+      "why": "widen for the bigger piece: sentences add up the same way, so the frame opens from phrase scale to sentence scale in one smooth move and holds while the sentence is spoken; staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43 (widen: phrase row clears, sentence row takes the right side) + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     }
     },
     "children": [
      {
@@ -2881,7 +2911,42 @@
       "why": "LAYER-B097-2 row 3572: label naming the combined sphere with the spoken word 'Sentences', <=3 words, under the sphere not covering it",
       "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
      }
-    ]
+    ],
+    "tracks": {
+     "x": [
+      [
+       838.606483,
+       -218
+      ],
+      [
+       842.206483,
+       0,
+       "smooth"
+      ]
+     ],
+     "y": [
+      [
+       838.606483,
+       -82
+      ],
+      [
+       842.206483,
+       0,
+       "smooth"
+      ]
+     ],
+     "scale": [
+      [
+       838.606483,
+       1.3
+      ],
+      [
+       842.206483,
+       1.0,
+       "smooth"
+      ]
+     ]
+    }
    },
    {
     "id": "skel-cap-b097",

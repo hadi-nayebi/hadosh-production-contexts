@@ -18,7 +18,8 @@
   "LAYER-B043-1 (row 3133, 2026-12-14): B043 background/space declared - b036-world + b039-map-halo prepended to B043 visual.layers (shared tray/room space + cream halos under the selected-pair flower, approved Unit 4 P11/P12); declaration only, no node/timing/picture change, beat-local timing untouched; AUDIO-BASE-100 pending so staging only, no live promotion.",
   "LAYER-B043-2 (row 3134, 2026-12-14): B043 main-asset layer verified placed and declared in the compartment - ceramic houseboat + patrol cutter toys side by side on the tray front rim (cutter glide x 915->855 + pale wake on 'patrols the coast'), dashed tag leaders on 'On our map', both arrow tips glowing in turn on size/history/speed, over the LAYER-B043-1 space; approved Unit 4 PDF panels P11/P12 govern. Declaration/source rewrite only, no node/timing/picture change, no absolute film second; AUDIO-BASE-100 pending, staging only.",
   "LAYER-B043-3 (row 3135, 2026-12-14): B043 camera layer declared in the compartment - single inherited-pose hold key at ['@B043', 0], no camera move inside B043 (camera still P11, held P12, approved Unit 4 PDF panels P11/P12 govern; motion is the cutter glide, leaders and tip glow only, no coordinate strip); declaration/source rewrite of the stale ATOM-B043-1-X strip wording only, no node/timing/picture change, no absolute film second; AUDIO-BASE-100 pending, staging only.",
-  "LAYER-B043-4 (row 3136, 2026-12-14): B043 pulse layer declared in the compartment - visual.pulses records cutter/coast/map/houseboat -> none (cutter glide+wake, tray-rim wake, leaders on 'On our map', and the held houseboat beside the cutter already carry those mentions; houseboat glow reserved for B044 home) and size/history/speed -> b043-tip-glow lighting both selected arrow tips in turn (approved Unit 4 PDF panels P11/P12, no coordinate strip in B043). Declaration only, no signal/node/timing/picture change, no absolute film second; trio word-onset sync/spacing VERIFY-owed, AUDIO-BASE-100 pending, staging only."
+  "LAYER-B043-4 (row 3136, 2026-12-14): B043 pulse layer declared in the compartment - visual.pulses records cutter/coast/map/houseboat -> none (cutter glide+wake, tray-rim wake, leaders on 'On our map', and the held houseboat beside the cutter already carry those mentions; houseboat glow reserved for B044 home) and size/history/speed -> b043-tip-glow lighting both selected arrow tips in turn (approved Unit 4 PDF panels P11/P12, no coordinate strip in B043). Declaration only, no signal/node/timing/picture change, no absolute film second; trio word-onset sync/spacing VERIFY-owed, AUDIO-BASE-100 pending, staging only.",
+  "LAYER-B045-2 (row 3146, 2026-12-14): B045 main-asset layer declared in the compartment - the 12 layers (b039-map flower, Size/History/Speed tray axes, size/history/tray ghosts, lift ring+dash, cutter, houseboat three acted moves, coords bracket) already built by UPDF-APPLY-U04-B045 row 11171 (landed staging 961fcc6, reviewed yes) now carry sourced LAYER-B045-2 whys vs approved Unit 4 v7 P14/P15; declaration only, no node/timing/picture change, beat-local timing untouched, no absolute film second added. Owed: tag placement row 30025 + VERIFY vs P14/P15. AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), staging only."
  ],
  "beats": [
   {
@@ -515,51 +516,51 @@
     "layers": [
      {
       "layer": "b039-map",
-      "why": "UPDF-APPLY-U04-B045: settled selected-pair 13-arrow flower holds behind the tray"
+      "why": "LAYER-B045-2 (row 3146) main asset: settled selected-pair 13-arrow flower (houseboat+cutter green, others dimmed) holds behind the tray through B045, camera fixed; node b039-map in b036-040.json (never edited here), continuous from B044. approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes; plans/context/b041-045.style.md:6. Owed, not claimed here: houseboat/cutter tag placement row 30025 FILM-U04-TAGS-V7 parked behind AUDIO-BASE-100. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
      },
      {
       "layer": "b045-axis-size",
-      "why": "P14 Size axis arrow lights during the size slide"
+      "why": "LAYER-B045-2 (row 3146) main asset: handwritten teal Size tray axis arrow, dim until the size slide, lights only during it (P14). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-axis-history",
-      "why": "P14 History axis arrow lights during the history slide"
+      "why": "LAYER-B045-2 (row 3146) main asset: handwritten teal History tray axis arrow, dim until the history slide, lights only during it (P14). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-axis-speed",
-      "why": "P15 Speed axis arrow lights during the lift"
+      "why": "LAYER-B045-2 (row 3146) main asset: handwritten SPEED tray axis with up arrow, dim until the lift, lights only during it (P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-ghost-size",
-      "why": "P14 ghost copy at the size-slide end"
+      "why": "LAYER-B045-2 (row 3146) main asset: faint ghost copy of the houseboat at the size-slide end on the tray floor (P14). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-ghost-history",
-      "why": "P14 ghost copy at the history-slide end"
+      "why": "LAYER-B045-2 (row 3146) main asset: faint ghost copy of the houseboat slid along History (P14). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-ghost-tray",
-      "why": "P15 tray ghost under the lifted houseboat"
+      "why": "LAYER-B045-2 (row 3146) main asset: faint ghost copy still on the ring under the lifted houseboat (P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-lift-ring",
-      "why": "P15 ring on the tray"
+      "why": "LAYER-B045-2 (row 3146) main asset: ring mark on the tray floor under the lift (P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-lift-dash",
-      "why": "P15 dashed drop line hull to ring"
+      "why": "LAYER-B045-2 (row 3146) main asset: dashed teal-green vertical drop line from lifted hull down to the tray ring (P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-cutter",
-      "why": "held from B044, fades as focus narrows to the houseboat"
+      "why": "LAYER-B045-2 (row 3146) main asset: cutter held from B044 orbit-end pose, fades as focus narrows to the houseboat being moved (P14/P15 houseboat alone). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
       "layer": "b045-houseboat",
-      "why": "P14/P15 three acted moves: size slide, history slide, speed lift, returning between"
+      "why": "LAYER-B045-2 (row 3146) main asset: ceramic houseboat itself at tray centre acts the three moves - slides along Size, returns, slides along History, returns, lifts on Speed - purpose has nowhere to go, setting up B046 fourth number (P14/P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes; plans/context/B045.md UNIT anchor proposed acting. VERIFY vs P14/P15 by a different worker still owed from row 11171, not claimed here. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
      },
      {
       "layer": "b045-coords",
-      "why": "coordinate bracket [ size, history, speed ] handwritten tray ink (kept)"
+      "why": "LAYER-B045-2 (row 3146) main asset: handwritten bracket [ size, history, speed ] below the green tags, kept through the three moves (P14/P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      }
     ]
    },
