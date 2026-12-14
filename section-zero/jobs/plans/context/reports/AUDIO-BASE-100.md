@@ -472,3 +472,41 @@ pulse_anchor ANCHORED row 34740 for the 20 beats. No live/GitHub.
 Gate re-audit still owed after staging lands + promotion to live; remaining
 gate blockers per re-audit: 34787 B103.4 ear/swap (main), 19720 music
 (main, ear), promotion (main).
+
+## Re-audit 2026-12-14 07:38 EST — AUDIO-GATE-0715 (main, on promoted live tree)
+
+Verdict: **FAIL — AUDIO-BASE-100 still not 100%. Gate stays pending; LAYER-BG rows stay parked.**
+Progress this run: first audio promotion since Unit 4 — live `muse/section-zero-polish`
+a56ea088 → **4beaa6b7d80be2560ebeeeae84f39efcbd0eb35d** (tree 48ce7ee6, non-force Git Data API,
+`live_promote.py check` PASS, manifest work/ag0715-live/promo/manifest.json, structure_decision
+ALLOC-LIVE-PROMO-0151). 6 fragments b001-005 b006-010 b011-015 b016-020 b021-025 b031-035:
+staging audio_runs clips (34693 head trims/tails, B005 full take, B010 Ravi locked-word take 24722,
+24762 loudness gains), beats[].words (B007 B010 B012-B015 B017 B020-B022 B024 B025 B032 B035),
+13 pulses word-anchored (34740), B006/B007 window boundary 23.565, B032 double pulses removed as on
+staging; voice-b032-01 ravi len 2.75→2.70 (cut is in its silent tail; staging len overlapped the
+next clip by 50 ms on live timing). Picture, captions and live cues untouched; no wav changed.
+Readback: tree of 4beaa6b7 blob shas == local for all 6 changed + b036-040 unchanged (7/7).
+Duration unchanged 1211.314963 → music edits still current (no re-anchor needed).
+
+Measured on the promoted live tree (work/ag0715-live, live tools hash-matched to live blobs):
+
+| Check | Before (live a56ea088) | After (live 4beaa6b7) | Verdict |
+|---|---|---|---|
+| 195 beats, locked order, own take each | 195 beats / 195 clips | 195 / 195, duration 1211.315 s | PASS |
+| Pauses as JSON values (compartments) | validate_compartments 0/0 | 0 errors / 0 warnings | PASS |
+| One music bed | 1 asset workshop-score, 12 edits | same, `music_fill --check` current | PASS |
+| Overlap + beat-window validator (staging validate_scene, strictest) | **15 narration errors** (8 early starts B003/B006×2/B007/B009×2/B010/B012; 6 speech cuts incl. B005 0.370 s, B006, B018, B032-01..03) | **0 narration errors** (only 'music.edits stale', a staging-tool artifact of the cue format; live music_fill = current); live validate_scene 0 errors / 33 warnings | PASS on live tree |
+| ASR words == locked | B010 hadi "a four", B036/B038 fixed by U04 | B010 now Ravi exact; still wrong on live: B094.1/B094.3 (staging retakes not promoted), B103.4 "gas" (row 34787, other worker) | **FAIL** (3 beats) |
+| Pace 4.8–5.4 | 9 late beats out of band on live | unchanged — 9 retakes staging-only | **FAIL** (row 46274) |
+| Loudness spread ≤3 LU (ffmpeg loudnorm × JSON gain, 194 main takes) | not measured on live | film **5.32 LU** (−26.42 B040 … −21.10 B045); B001–B035 1.67 LU (43 takes); B036+ 5.32 LU (151) | **FAIL** (row 46274) |
+| Music seams / joins | 4 weak joins, ear owed | 11 joins: fill seams 0.599/0.35/0.637/0.644/0.648, anchors B049 seam 0.319 (err −1.44 s), B103 0.417 (−1.155 s), B106 **0.147** (−0.621 s); cue edits ON voice onset err 0.0 at B078 (seam −0.253), B087.1 (**0.017**), B095.1 (1.0); min fill seam 0.35 | numbers settle the fills; **ear owed** at ?t=B087.1 ?t=B106 ?t=B078 ?t=B049 (row 19720) |
+| Pulses word-anchored | anchored 0 / legacy 19 (staging validator on live) | anchored **13** / legacy **4** (p054c B029-30, B034×2, B038) | **FAIL** (row 46314) |
+| Validator coverage | live tools lacked beat-start/word checks | staging validators (34693/33258 checks) now run against live tree: 0 narration errors, 0 pulse errors | PASS |
+
+Remaining blockers, laned with owner + deadline ≤30 min:
+- 46274 AUDIO-PROMOTE-B026-B107-LIVE — lane main, owner main, dl 08:10 EST (loudness 5.32→≤3 LU, 9 pace retakes, B094.1/B094.3 ASR retakes).
+- 46314 AUDIO-PULSE-LEGACY-4-LIVE — lane dispatcher, dl 08:10 EST (4 legacy pulses, staging-only prep).
+- 46354 AUDIO-EAR-B001-B035-LIVE — lane main, dl 08:10 EST (ear on promoted beats).
+- 19720 AUDIO-MUSIC — unparked, lane main, dl 08:10 EST (ear at B087.1/B106/B078/B049 joins).
+- 34787 AUDIO-B103-4-EAR-SWAP — owned by another worker this hour; not touched (status pending, dl 07:50 EST).
+Flip AUDIO-BASE-100 only when all of these are done and a re-audit on live passes every row above.

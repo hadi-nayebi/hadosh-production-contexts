@@ -327,6 +327,9 @@ def body_claim_future_stamp(text, now=None):
                 continue
             if (stamp - now).total_seconds() > 120:
                 return ln.strip()[:80]
+        # AUDIO-GATE-0715: a dated stamp was already judged above; the bare loop
+        # re-read its HH:MM as TODAY (old '2026-12-13 18:47 EST' refused at 07:40).
+        ln2 = re.sub(r'\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}', '', ln2)
         for dm in re.finditer(r'(?<!\d)(\d{2}):(\d{2})\s*EST\b', ln2):
             stamp = now.replace(hour=int(dm.group(1)), minute=int(dm.group(2)), second=0, microsecond=0)
             if (stamp - now).total_seconds() > 120:

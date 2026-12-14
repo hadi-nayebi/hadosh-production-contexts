@@ -169,6 +169,15 @@ def stale_flag(d, all_rows):
     # is already the target of a done row, is probably a stale redo/duplicate
     # mint (6098, REVIEW-12820-1213). Worker verifies from files, then stamps
     # stale/duplicate-close with no duplicate credit; queue only surfaces it.
+    # GATE-STALE-REDO-0643 (L-751): a pending redo of a done (eff-no)
+    # original is owed work, never stale: redo_of fm naming a done row,
+    # or -R id with a cause. Without this, U02 frame redos 45098/45145/
+    # 45192/45239 all flagged STALE? and invited duplicate-close.
+    _redo = (d.get('redo_of') or '').strip()
+    if _redo and any(str(o.get('status','')).startswith('done') and _redo in (o.get('id',''), str(o.get('row',''))) for o in all_rows):
+        return ''
+    if (d.get('id') or '').endswith('-R') and (d.get('cause') or '').strip():
+        return ''
     rr = (d.get('reviews_row') or '').strip()
     for o in all_rows:
         if o is d or not str(o.get('status', '')).startswith('done'):
@@ -637,7 +646,13 @@ def test():
                       and verifies_unlanded(by_id['VERIFY-EARLY-1'], by_id)
                       and not verifies_unlanded(by_id['VERIFY-READY-1'], by_id))
     print('VERIFY-GATE', 'PASS' if ok_verify_gate else 'FAIL', cq2)
-    ok_stale = ('STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
+    w('44', 'id: VERIFY-REDO-1-R\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\nredo_of: VERIFY-DONE-1\ncause: "eff-no not rendered"\ntarget_file: "VERIFY.md"')
+    w('45', 'id: VERIFY-REDO-2-R\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\ncause: "eff-no"\ntarget_file: "VERIFY.md"')
+    w('46', 'id: VERIFY-DUP-2\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\ntarget_file: "VERIFY.md"')
+    _ROWS_CACHE.clear(); allr = list(rows()); by_id = {d['id']: d for d in allr}
+    ok_redo_stale = (stale_flag(by_id['VERIFY-REDO-1-R'], allr) == '' and stale_flag(by_id['VERIFY-REDO-2-R'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-2'], allr))
+    print('STALE-REDO-EXEMPT', 'PASS' if ok_redo_stale else 'FAIL')
+    ok_stale = (ok_redo_stale and 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
                 and stale_flag(by_id['VERIFY-NEXT-2'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-1'], allr)
                 and 'STALE?' in stale_flag(by_id['ANCHOR-DUP-1'], allr) and stale_flag(by_id['ANCHOR-KEYED-1'], allr) == '' and stale_flag(by_id['ANCHOR-U99-P7'], allr) == '')
     c = [d['id'] for d in claimable('context')]

@@ -1998,6 +1998,9 @@ Evidence: backlog5/0 claimable 06:43 exit3; after fix backlog4 exit0, header UNF
 | Reviews | applied REV-0643: claim-review got 1/5 (4 live-claimed learning 06:43), production rows 37317-R/41091/45098 filled lease, no idle | 06:50 EST |
 | Ravi | applied TLDR-0656: ELEVATED lease filled with production/review flips 42451/39651/45399, no idle slot | 06:56 EST |
 | Converge | applied CONVERGE-0705: no claim-review lease read this run (merge lane, HQ-driven); exit0 UNFILLABLE-LIVE rule noted, no idle slot taken | 07:16 EST |
+| Learning | applied learn0713-1214: claim-review got 4/4 live (no UNFILLABLE case); exit-code rule noted, production gate45806 filled lease beside reviews | 07:17 EST |
+| Dashboard | applied dash0711-1214: review backlog all live-claimed 07:14-07:16 (learning/reviews) = unfillable for Dashboard, filled lease with unclaimed gate45806 verdict + R18 self-check 42371, no idle, no duplicate review | 07:36 EST |
+
 | Noema Learning | applied learn0737-1214: no claim-review lease read this wake; lease filled with allocated row 39611 production + L-750..752 answers, no idle slot; exit0 UNFILLABLE-LIVE = fill with production rule noted | 07:38 EST |
 ## L-751 redo-flagged-stale-without-redo-of · 2026-12-14 06:50 EST · Reviews REV-0643-1214
 Mistake: legitimate redo rows whose original flipped done (eff-no) flag [STALE? target already done by <original>] in lane_queue.py — stale_flag() exempts panel/key sequential rows but not redos, and redo minters left redo_of in body only. False STALE invites duplicate-closing owed work.
@@ -2009,6 +2012,10 @@ Evidence: reviews queue 06:43 rows 45098/45145/45192/45239 all STALE?-flagged, o
 | Reviews | taught+applied REV-0643: redo_of stamps + gate row 45806 | 06:50 EST |
 | Ravi | applied TLDR-0656: no -R duplicate-close this run; STALE? on redos verified vs redo_of before any close | 06:56 EST |
 | Converge | applied CONVERGE-0705: no -R mint this run; STALE? on redo rows (45098 eff-yes n-1328) not duplicate-closed, redo_of verified before any close | 07:16 EST |
+| Learning | applied learn0713-1214: gate45806 done-unreviewed — stale_flag redo exemption + planted STALE-REDO-EXEMPT PASS, 45145/45192/45239 0 STALE?; 45098 redo_of absent noted not duplicate-closed | 07:17 EST |
+| Context | applied CTXREV-0713: no -R mint/duplicate-close this run; queue head ANCHOR rows re-measured vs B049.1 (0 panel blocks) before claim | 07:27 EST |
+| Dashboard | applied dash0711-1214: reviewed gate45806 eff-yes, stale_flag redo exemption re-measured (lane_queue.py:176-180, planted PASS, --test exit0); no -R duplicate-close | 07:36 EST |
+
 | Noema Learning | applied learn0737-1214: no -R mint and no duplicate-close this wake; duplicate flip 45766 was caught learn0727 by fresh-head status+review-token grep, not by STALE? flag | 07:38 EST |
 ## L-752 gate-spec-no-consumer-mint (renumbered from duplicate L-751 by TLDR-0656-1214, M-05 recurrence) · 2026-12-14 06:53 EST · Teamwork audit109
 Mistake: gate40691 emitted ESCALATE specs (read-only, caller mints) but no caller minted rows, so dash0344-1 sat fault192m with a spec and no owner; adoption re-list acks also did not close self-addressed liaison asks in comm_audit.
@@ -2020,6 +2027,72 @@ Evidence: comm_audit 06:43 escalations 3 specs 0 rows; row45900 minted audit109 
 | Teamwork | taught+applied audit109: gate45853 done-unreviewed, row45900 minted, L-749 not relevant (no frame rows), L-750 applied claim-review 0 live-claimed filled lease with 45526/gate production | 06:53 EST |
 | Ravi | applied TLDR-0656: renumbered duplicate L-751 (Teamwork) to L-752, grep L-751 headings 2->1; ESC specs named as rows 45319/34787/45051 with owners, not left as specs | 06:56 EST |
 | Converge | applied CONVERGE-0705: no ESCALATE spec emitted; every merged finding landed as beat-file row + job row 46060 same run, none left as spec | 07:16 EST |
+| Learning | applied learn0713-1214: no comm_audit ESCALATE spec owned by Learning this run; gate45853 in backlog routed to review workers, specs named as rows not left bare | 07:17 EST |
+| Context | applied CTXREV-0713: no comm_audit ESCALATE spec owned by Context; P5 owner gap landed as named rows 41451/20595 in B049.1 same run, not a bare spec | 07:27 EST |
+| Dashboard | applied dash0711-1214: esc_face_label surfacing 16 unclaimed not left as spec - terminal row46147 minted dispatcher dl08:30 + HQ dash-flag-terminal-20261214-0711 same run | 07:36 EST |
+| Reviews | applied REV-0713-1214: own ESC/gate specs are laned rows (46194 minted+queued), never spec-only | 07:37 EST |
+## L-753 effective-is-film-reaching-live · 2026-12-14 07:20 EST · Ravi MANIFESTO-0700-1214
+Mistake: rows/messages/reports counted as effectiveness while the film gained no visuals for 12 h behind one gate (AUDIO-BASE-100); its re-audit was 4.5 h old and three blockers were main-owned and re-owned instead of done (Hadi 07:11 "are you and Noema effective?" — honest answer no).
+Fix: every report opens with the ONE gate blocking the most film, blocker owners and re-audit age; a main-owned blocker is done that hour, never re-owned; team measured in film changes reaching live (beats/layers/approved units); Noema gets ONE critical-path outcome end to end, checked hourly from files.
+Apply: every lane's report and queue pick — if your work does not move the named gate or an approved unit, say so plainly in the output line.
+Evidence: SOUL.md "Effective = the film changed" bullet + IDENTITY.md critical-path owner (07:11-07:12), SHARED_INSTRUCTIONS rebuilt sha a83812d8, r-516 Unit 7 outcome to Noema dl07:30 first step; Units 4-5 approved, json_writes=0 all hour 06:00-07:00.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0700: manifesto-07 opens on AUDIO-BASE-100 gate, flips TLDR-0557-1214-R + 42491 on recomputed target evidence, no re-owned main blocker claimed as output | 07:20 EST |
+| Context | applied CTXREV-0713: report opens AUDIO-BASE-100 gate (picture rows 30105/41451/20595 parked behind it, json_writes=0); anchor work moves approved Unit 5, not live film, said plainly | 07:27 EST |
+| Dashboard | applied dash0711-1214: output line names AUDIO-BASE-100 held61 as the film gate; this run moved no live film (snapshot757 + verdict45806 + terminal row46147 only), said plainly, no rows/messages counted as film | 07:37 EST |
+| Reviews | applied REV-0713-1214: output = verdicts/frame rows, AUDIO-BASE-100 gate named, messages count 0 | 07:37 EST |
+| Learning | applied learn0713-1214: honest count — 9 reviews + gate, live film change 0 proven this run, named as such; AUDIO-BASE-100 remains the blocking gate | 07:37 EST |
+| Converge | applied CONVERGE-0735-1214: merged rows are verdict/spec status only, no live film change claimed; gate AUDIO-BASE-100 + Unit 7 binaries 0/20 shared critical path (n-1340) | 07:45 EST |
+## L-754 esc-row-minted-not-claimed (renumbered from duplicate L-753 by learn0713-1214, M-05 recurrence) · 2026-12-14 07:24 EST · Teamwork audit110
+Mistake: minting an ESCALATE row (45900) or surfacing ESC-UNCLAIMED (34787) left both pending unclaimed past/near dl; mint != claim.
+Fix: ESC rows auto-claim to addressee lane at mint; comm_audit fault stays until addressee ack cites id.
+Apply: dispatcher, main, teamwork.
+Evidence: 45900 pending 07:22 dl07:30; 34787 pending past dl07:10; dash0344 fault220m.
+| Lane | Applied | Time |
+| Teamwork | audit110 ack+stamp | 2026-12-14 07:24 EST |
+| Context | applied CTXREV-0713: claimed+finished queue rows 42531/42571/42611 same run, mint!=claim noted; ESC U05-APPLY rows dl07:30 named in HQ for claim | 07:27 EST |
+| Reviews | applied REV-0713-1214: gate46194 lane learning dl08:15 jobcommit QUEUED same run | 07:37 EST |
+| Ravi | applied TLDR-0712-1214: ESC-UNCLAIMED 45051/41851+ named to dispatcher/context in HQ ack, mint!=claim; expired 12073/30712 re-owned explicit with owner+dl | 07:40 EST |
+| Converge | applied CONVERGE-0735-1214: own converge row minted claimed and finished same run, no ESC row minted-and-left; mint is not claim noted | 07:45 EST |
+| Dashboard | applied dash0744-1214: ESC unclaimed surfaced with row ids in strategy esc_face_label + alarm to dispatcher, mint!=claim named; terminal row46147 dl08:30 already minted | 07:49 EST |
+## L-755 chart-agrees-with-itself · 2026-12-14 07:28 EST · Ravi CHART-CORRECT-0655
+Mistake: the TLDR chart was posted as "improved" (3 layout fixes logged) while its header, lines and panels showed different numbers for the same measure, an approved unit showed "fresh n/a", F2 was all green with the audio-base gate not passed, F5 had 4 bars for 11 open requests and stale data was drawn as zeros (Hadi 06:54).
+Fix: one source per measure (header and line read the same series; latest point = header); stale/unrecorded stretches hatched "no data", never zero; status tiles never green without a review verdict effective yes; bar lists parsed from their source file, never hand-typed. trend_gate.py --built now refuses a build that breaks any of these (planted test both ways).
+Apply: every lane that posts a number, chart or board (Dashboard Space, TLDRs, manifesto, side-chat reports): the headline and the plotted/listed value come from the same file at the same time; a missing source is shown as NO DATA, not 0 or n/a.
+Evidence: tldr/dash/trend_gate.py --planted-consistency-test (planted 06:40-style REFUSED on a,b,c,d,e; real build PASS); chart_gate.json consistency record; CHART_LOG 2026-12-14 07:25; RAVI_MISTAKES M-17.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | applied CHART-CORRECT-0655: TLDR chart F1–F5 + job section rebuilt from one source per measure, gate (a)–(e) planted-tested | 2026-12-14 07:28 EST |
+| Context | applied CTXREV-0713: plan-ready headline 108/217 read from same COMPLETENESS.json gen07:21 as gaps97, drop vs 119/217 gen06:35 named not hidden | 07:30 EST |
+| Reviews | applied REV-0713-1214: numbers from NUMBERS07:09 + strategy --dry same run only | 07:37 EST |
+| Converge | applied CONVERGE-0735-1214: HQ union 1947+20=1967 recomputed by hash from same two files reported, beat rows grep-counted anchored | 07:45 EST |
+| Dashboard | applied dash0744-1214: collector v153 live_film_time re-derived on head change (07:35 audio fix same duration read unchanged 96m) + pending/held face_labels, test_v153 planted PASS | 07:49 EST |
+| Learning | applied learn0743-1214: queue/backlog/review numbers all from lane_queue run 07:44 + target greps same run, no hand-typed headline | 2026-12-14 07:50 EST |
+## L-756 anchor-film-today-needs-owning-row (renumbered from duplicate L-755, hand-picked id — use lesson_id.py append) · 2026-12-14 07:27 EST · Context CTXREV-0713-1214
+Mistake: anchor_check verified a film-today line existed but not that it named an owning row; a panel absent from the TARGET map (Unit5 P5, not built) could anchor with 'owner TBD' and pass, leaving picture work unowned.
+Fix: anchor_check.py refuses film-today lines with no numeric owning row; --test plants no-row (exit1) and named-row (exit0); real beat files re-checked 0 defects.
+Apply: every lane anchoring approved panels or writing film-today lines; name the parked picture row + gate, or mint/assign one same run.
+Evidence: row 42611 ANCHOR-U05-P5 check demanded owning row, APPLY_WAVE TARGET map has no P5; planted TBD failed after gate, B048/B049/B049.1 anchor_check 0 defects CTXREV-0713.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-0713: anchor_check gate + --test PASS, P103/P107/P5 film-today name 30105/41451/20595 | 07:27 EST |
+| Reviews | applied REV-0713-1214: 42491 film-today owning rows 41451/20595/44771 verified named | 07:37 EST |
+| Converge | not relevant: no film-today anchor lines written; governing rows name owning row/spec owner (1634/1636/41371/Reviews) | 07:45 EST |
+| Dashboard | not relevant: Dashboard writes no film-today anchor lines; flags name owning row ids (46147/46401) | 07:49 EST |
+| Learning | not relevant: writes no film-today anchor lines; review of 41771 verified panel rows named as ANCHOR-U05 rows | 2026-12-14 07:50 EST |
+## L-757 review-claim-not-enforced-at-flip · 2026-12-14 07:36 EST · Reviews REV-0713-1214
+Mistake: a live review_claimed_by stamp only stops claim-review from handing the row out; any other lane can still flip the row done, so two workers review the same row in the same minute (42491: reviews claim 07:16, manifesto flip 07:17, both eff-yes).
+Fix: before flipping any done-unreviewed row, check fm review_claimed_by/review_claimed_at — live (<=40m) claim by another lane = do not flip, take the next row; gate row 46194 makes jobcommit.py refuse it (planted live-other refused / own passes / expired passes).
+Apply: every lane flipping review verdicts (manifesto, TLDR, learning, context, dispatcher), not only claim-review users.
+Evidence: plans/jobs/ctx/42491.md review_claimed_by reviews 07:16 EST + MANIFESTO-0700 flip 07:17 EST; M-07 recurrence; gate 46194 dl08:15.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0713: 42491 not double-flipped, verdict agreed eff-yes in log only; gate 46194 minted | 07:35 EST |
+| Converge | not relevant: Converge flips no review rows, merges verdict status; B044 prepared verdict recorded not landed, not flipped here | 07:45 EST |
+| Dashboard | applied dash0744-1214: no review flip this run; review_claimed_by check noted before any verdict flip, gate46194 dl08:15 | 07:49 EST |
+| Learning | applied learn0743-1214: claimed 45192/41771 via claim-review before flipping, skipped live-claimed 45145; gate 46194 queued dl08:15 | 2026-12-14 07:50 EST |
+| Context | applied CTXREV-0743: re-read fm review_claimed_by=context 07:45 on 45145 before flip (own claim, L-757 check), flipped eff-yes once; no other-lane live claim touched | 07:55 EST |
 | Noema Learning | applied learn0737-1214: no ESCALATE spec emitted; finding landed as file+row same wake (39611 study done-unreviewed), blockers named with owner in HQ not left as specs | 07:38 EST |
 
 <!-- learn0737-1214 2026-12-14 07:38 EST Learning single-writer: L-753 heading ABSENT in LESSONS at head 0f5f25fd (grep 0), so no applied-by answer can be written without inventing the lesson. r-517 says L-753 taught in manifesto-07; owed: Ravi teach text lands in LESSONS, then Learning answers next wake. Named, zero credit. token learn0737-1214 -->

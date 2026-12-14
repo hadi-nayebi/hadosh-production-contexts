@@ -1,0 +1,525 @@
+[
+ {
+  "job_id": "CONVERGE-0705-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B015.md",
+   "context/B016.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B021.md",
+   "context/B022.md",
+   "context/B023.md",
+   "context/B025.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/46060.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B015.md": [
+    43342,
+    43840
+   ],
+   "B016.md": [
+    39812,
+    40229
+   ],
+   "B019.md": [
+    47054,
+    47514
+   ],
+   "B020.md": [
+    43610,
+    44136
+   ],
+   "B021.md": [
+    41675,
+    42083
+   ],
+   "B022.md": [
+    37590,
+    38086
+   ],
+   "B023.md": [
+    37310,
+    37699
+   ],
+   "B025.md": [
+    36604,
+    37077
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merged 9 governing beat rows B015/B016/B022/B019/B020/B021/B023/B025/B027 eff-yes flips n-1310..n-1325, HQ union 1947, lessons L-750..L-752, hub regen",
+  "enqueued_at": 1797251008.6393943
+ },
+ {
+  "job_id": "DASH-NOEMA-BAR-0633",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45526-R.md",
+   "jobs/ctx/45526.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "?/done-unreviewed: audit110 measured bar unmet named blockers"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no done60=0 rev60=0 branch_sync ok=false EOFError, blockers prose-only; redo 45526-R pending",
+  "enqueued_at": 1797251120.6377804
+ },
+ {
+  "job_id": "ESC-U04-FRAME-BINARY-0650",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/B045.md",
+   "context/B046.md",
+   "context/B047.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B044.md": [
+    97900,
+    98548
+   ],
+   "B045.md": [
+    85077,
+    85077
+   ],
+   "B046.md": [
+    69600,
+    69600
+   ],
+   "B047.md": [
+    60251,
+    60251
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0713-1214 verdict effective yes ok5 wrong0",
+  "enqueued_at": 1797251145.2702653
+ },
+ {
+  "job_id": "AUDIO-B103-4-EAR-SWAP",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/39611.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison-0720 re-own 34787 ear dl07:50 + 39611 claim dl07:35 + ALLOC-0720 answering n-1321..n-1333"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0720 ALLOC-0720 answering n-1321..n-1333",
+  "enqueued_at": 1797251243.407775
+ },
+ {
+  "job_id": "G4-MOCKUP-STUDY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39611.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison-0720 39611 claim dl07:35 dispatcher overflow deliver dl07:50 + ALLOC-0720"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "verify G4 mockup study row 39611: file absent Ravi-local 07:50 EST, sync-lag evidence, left pending no redo",
+  "enqueued_at": 1797251337.635111
+ },
+ {
+  "job_id": "REVIEW-LEARN-0713-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REVIEW-LEARN-0713-2.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "reviews eff-yes 45853 ok3 45646 ok5 corroboration 45686 ok4/partial1 learn0713-1214 worker2",
+  "enqueued_at": 1797251422.6942332
+ },
+ {
+  "job_id": "CTXREV-0713-1214",
+  "author": "ravi",
+  "files": [
+   "context/B049.1.md",
+   "context/CTX_RUN.md",
+   "context/anchor_check.py",
+   "context/reports/ANCHOR-U05-P103.md",
+   "context/reports/ANCHOR-U05-P107.md",
+   "context/reports/ANCHOR-U05-P5.md",
+   "context/reports/CTXREV-0713-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/42531.md",
+   "jobs/ctx/42571.md",
+   "jobs/ctx/42611.md",
+   "jobs/ctx/46100.md"
+  ],
+  "lines_added": 152,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B049.1.md": [
+    6439,
+    13345
+   ],
+   "CTX_RUN.md": [
+    49576,
+    50939
+   ],
+   "ANCHOR-U05-P103.md": [
+    0,
+    383
+   ],
+   "ANCHOR-U05-P107.md": [
+    0,
+    383
+   ],
+   "ANCHOR-U05-P5.md": [
+    0,
+    381
+   ],
+   "CTXREV-0713-1214.md": [
+    0,
+    384
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: anchor U05 P103/P107/P5 B049.1 + anchor_check owning-row gate"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok29/wrong0 anchor_check 0 defects plan-ready 108/217 verified",
+  "enqueued_at": 1797251732.063977
+ },
+ {
+  "job_id": "GATE-REVIEW-CLAIM-FLIP-0713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46194.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0713 mint gate row M-07 review claim flip",
+  "enqueued_at": 1797251737.5563433
+ },
+ {
+  "job_id": "REVIEW-LEARN-0713-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41091.md",
+   "jobs/ctx/44771.md",
+   "jobs/ctx/45439.md",
+   "jobs/ctx/REVIEW-LEARN-0713-1.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 45439/41091/44771 effective yes 4/1/0 5/0/0 5/1/0",
+  "enqueued_at": 1797251769.7700207
+ },
+ {
+  "job_id": "ANCHOR-U05-P103",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42531.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0712-1214 review flip effective yes anchor_check 0 defects",
+  "enqueued_at": 1797251839.740973
+ },
+ {
+  "job_id": "ANCHOR-U05-P107",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42571.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0712-1214 review flip effective yes anchor_check 0 defects",
+  "enqueued_at": 1797251840.5137136
+ },
+ {
+  "job_id": "ANCHOR-U05-P5",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42611.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0712-1214 review flip effective yes anchor_check 0 defects",
+  "enqueued_at": 1797251841.2717679
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-2",
+  "author": "ravi",
+  "files": [
+   "context/B049.1.md",
+   "context/B049.md",
+   "context/reports/UPDF-APPLY-U05-2.md",
+   "jobs/ctx/41811.md"
+  ],
+  "lines_added": 167,
+  "lines_removed": 129,
+  "beat_bytes": {
+   "B049.md": [
+    223023,
+    249489
+   ],
+   "UPDF-APPLY-U05-2.md": [
+    0,
+    592
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: anchor B049.1 to approved Unit5 v7, stamp 7 contradicting governing lines superseded"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0713-1214 verdict effective yes",
+  "enqueued_at": 1797251984.738408
+ },
+ {
+  "job_id": "ALARM-CLOSE-8-0315",
+  "author": "ravi",
+  "files": [
+   "context/reports/ALARM-CLOSE-8-0315.md",
+   "jobs/ctx/35321.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ALARM-CLOSE-8-0315.md": [
+    0,
+    520
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: done-unreviewed: dashboard flag-terminal 0644 closed 2144-1+2245-2, comm_audit faults none of 8"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0713-1214 verdict effective yes",
+  "enqueued_at": 1797252004.1997874
+ },
+ {
+  "job_id": "AUDIO-GATE-0715",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/AUDIO-BASE-100.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/46274.md",
+   "jobs/ctx/46314.md",
+   "jobs/ctx/46354.md",
+   "jobs/ctx/46448.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    31922,
+    36039
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "live a56ea088->4beaa6b7 B001-B035 audio fixes promoted; gate re-audit FAIL with numbers; blockers 46274/46314/46354 minted, 19720 unparked; jobcommit dated-stamp false positive fixed",
+  "enqueued_at": 1797252041.035056
+ },
+ {
+  "job_id": "PROMOTE-U04-AUDIO-LIVE-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45051.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0712-1214 expired re-own explicit owner+dl",
+  "enqueued_at": 1797252074.4186187
+ },
+ {
+  "job_id": "DATA-U07-COTTAGE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0712-1214 expired re-own explicit owner+dl, dated stale stamp",
+  "enqueued_at": 1797252167.8201518
+ },
+ {
+  "job_id": "ESC-U07-BINARIES-0740",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/39611.md",
+   "jobs/ctx/46488.md",
+   "jobs/ctx/46528.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0740 mint U07 binaries upload + visual std land + ALLOC-0740 answering n-1334..n-1343",
+  "enqueued_at": 1797252384.250894
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-2-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U02-FRAMES-2-R.md",
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/45145.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "UPDF-VERIFY-U02-FRAMES-2-R.md": [
+    0,
+    1076
+   ],
+   "VERIFY.md": [
+    13311,
+    15911
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P8-P14 staging frames rendered, 7 TARGET-not-in-film twice token owner 29772, VERIFY.md updated REV-0713-1214",
+  "enqueued_at": 1797252385.182206
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-3-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U02-FRAMES-3-R.md",
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/45192.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-VERIFY-U02-FRAMES-3-R.md": [
+    0,
+    1070
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P15-P21 staging frames rendered, 7 MATCH, VERIFY.md updated REV-0713-1214",
+  "enqueued_at": 1797252416.6499765
+ },
+ {
+  "job_id": "SYNC-MERGE-0754",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30712.md",
+   "jobs/ctx/41371.md",
+   "jobs/ctx/41771.md",
+   "jobs/ctx/41851.md",
+   "jobs/ctx/41891.md",
+   "jobs/ctx/41931.md",
+   "jobs/ctx/41971.md",
+   "jobs/ctx/42011.md",
+   "jobs/ctx/42651.md",
+   "jobs/ctx/42691.md",
+   "jobs/ctx/46020.md",
+   "jobs/ctx/6183.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0754",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/B014.md",
+   "context/lane_queue.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/REQUESTS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 879,
+  "lines_removed": 579,
+  "beat_bytes": {
+   "B013.md": [
+    41038,
+    41038
+   ],
+   "B014.md": [
+    46281,
+    46281
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

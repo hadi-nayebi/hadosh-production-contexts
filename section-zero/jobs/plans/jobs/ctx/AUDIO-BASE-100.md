@@ -7,12 +7,12 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: pending
-updated: "2026-12-14 02:41 EST"
+updated: "2026-12-14 07:38 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "re-audit 2026-12-14 02:41 EST row 34479: gate NOT 100%, stays pending. Blockers laned: 34693 validator 17 errors (dispatcher), 34740 legacy_pulses=23 (dispatcher), 34787 B103.4 ear+swap (main), 19720 music ear parked (main), staging-to-live promotion main-owned (live unchanged since 00:44). Redos 33211/33258 done eff-yes. Flip done only after re-audit passes every check on promoted live tree; verdict in plans/context/reports/AUDIO-BASE-100.md Re-audit 2026-12-14."
+waiting_for: "re-audit 2026-12-14 07:38 EST AUDIO-GATE-0715 on live 4beaa6b7 (B001-B035 audio fixes promoted): FAIL. Passing: 195 beats/own takes, compartments 0/0, one music bed, overlap/beat-window 0 errors, validator coverage. Failing: loudness 5.32 LU + 9 pace retakes + B094.1/B094.3 ASR -> 46274 (main, dl 08:10); legacy_pulses=4 -> 46314 (dispatcher, dl 08:10); ear on promoted beats -> 46354 (main, dl 08:10); music joins ear B087.1/B106/B078/B049 -> 19720 (main, dl 08:10); B103.4 -> 34787 (other worker). Verdict table in plans/context/reports/AUDIO-BASE-100.md."
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
@@ -35,3 +35,5 @@ Audit 2026-12-13 18:47 EST: FAIL, gate stays claimed. Report plans/context/repor
 - DASH-TERMINAL 2026-12-13 23:17 EST: flag2245-3 check23:15 passed, live unmoved; promo candidate HQ dash-promo-20261213-2318 handed to main; gate proof re-owned dl 2026-12-14 00:15 EST dispatcher. Flip done only after re-audit passes every check.
 
 - 2026-12-14 01:01 EST AUDIO-GATE-REDO-0015 (row 31990) re-audit stamp: FAIL, gate stays pending — exact blockers, no re-escalation of flag2339-1. Defect rows 24562/24642/24602/24682/24722/24762 = done. 24802/24842 reviewed-ineffective -> redos minted+claimed dispatcher: 33211 AUDIO-PULSE-ANCHOR-REDO (24562 done, B038 unblocked), 33258 AUDIO-VALIDATOR-BEATSTART-REDO (audio_anchor_check --selftest PASS 7/7 re-run 2026-12-14 01:01 EST, still no caller in plans/context/*.py or tools/*.py). 19720 AUDIO-MUSIC parked 2026-12-14 01:01 EST dated reason (live listen/push main-owned 31682/31722). 19800 AUDIO-B103-4 done-unreviewed 00:23 EST, ear-check + swap still owed. LAYER-BG rows stay parked behind this gate.
+
+- 2026-12-14 07:38 EST AUDIO-GATE-0715: live promoted a56ea088 -> 4beaa6b7 (B001-B035 audio); re-audit FAIL with numbers; blockers 46274/46314/46354/19720/34787. Gate stays pending, LAYER-BG stay parked.
