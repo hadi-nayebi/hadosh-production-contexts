@@ -195,6 +195,7 @@ const Q = (() => {
       return out;
     }
     node(ctx, n, t, parentAlpha) {
+      this._now = t;
       if (n.time && (t < n.time[0] || t > n.time[1])) return;
       if (n.in && t < n.in.at && n.in.hideBefore !== false) return;
       if (n.out && t > n.out.at + (n.out.dur ?? 0.6) + 0.001 && n.out.hideAfter !== false) return;
@@ -235,10 +236,11 @@ const Q = (() => {
     }
     // QA: every readable text records its effective size and box (in frame pixels)
     logText(ctx, n, text, size, x, y, w) {
-      if (!this.qa || n.texture) return; const m = ctx.getTransform(); const k = Math.hypot(m.a, m.b);
+      if (!this.qa || n.texture) return; const m = ctx.getTransform(); const k = Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));   // the smaller axis, so type on a foreshortened face counts at its narrow side
       const p = (px, py) => [m.a*px + m.c*py + m.e, m.b*px + m.d*py + m.f];
-      const [x0,y0] = p(x, y - size*0.78), [x1,y1] = p(x + w, y + size*0.22);
-      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0,y0,x1-x0,y1-y0], smear: this._smear || 0});   // smear: px of whip-pan motion blur on screen
+      const P = [p(x, y - size*0.78), p(x + w, y - size*0.78), p(x, y + size*0.22), p(x + w, y + size*0.22)];   // all four corners: a skewed word's box is their bounds
+      const X = P.map(q => q[0]), Y = P.map(q => q[1]); const x0 = Math.min(...X), y0 = Math.min(...Y);
+      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0, y0, Math.max(...X)-x0, Math.max(...Y)-y0], smear: this._smear || 0, after: (n.readUntil !== undefined && this._now > (typeof n.readUntil === "number" ? n.readUntil : this.cues.time(n.readUntil))) || undefined});   // after: past its declared read window, riding out with its object   // smear: px of whip-pan motion blur on screen
     }
   }
 
@@ -584,6 +586,10 @@ const Q = (() => {
         if (e.asset) ctx.drawImage(film.images.get(e.asset), 0, 0, w, h); else { ctx.fillStyle = e.fill; ctx.beginPath(); ctx.roundRect(0,0,w,h, e.radius||0); ctx.fill(); }
         ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
         if (e.stroke) { ctx.strokeStyle = e.stroke; ctx.lineWidth = e.strokeWidth || 4; ctx.beginPath(); ctx.roundRect(0,0,w,h, e.radius||0); ctx.stroke(); } }
+      // face: the children are laid out on a flat face of the object (a screen, a page) of size face.w x face.h and mapped
+      // through its top-left, top-right and bottom-left corners in plate px, so they sit on an angled surface (exact for an
+      // orthographic plate: the map is affine)
+      if (e.face) { const F = e.face, a = (F.tr[0]-F.tl[0])/F.w, b = (F.tr[1]-F.tl[1])/F.w, c = (F.bl[0]-F.tl[0])/F.h, d = (F.bl[1]-F.tl[1])/F.h; ctx.transform(a, b, c, d, F.tl[0], F.tl[1]); }
       for (const c of (e.children||[])) film.node(ctx, c, t, ctx.globalAlpha);
       ctx.restore();
     }});

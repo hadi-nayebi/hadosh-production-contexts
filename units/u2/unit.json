@@ -89,23 +89,23 @@
        [
         52.3,
         [
-         126,
-         22.5,
-         60.5
+         125,
+         24.3,
+         57.5
         ],
         "inoutquint"
        ],
        [
-        55.3,
+        55.6,
         [
-         126,
-         22.4,
-         59.5
+         125,
+         24.2,
+         56.8
         ],
         "sine"
        ],
        [
-        57.4,
+        57.6,
         [
          128,
          42,
@@ -114,34 +114,43 @@
         "inoutquint"
        ],
        [
-        57.9,
+        58.6,
         [
-         130,
-         41,
-         146
-        ],
-        "sine"
-       ],
-       [
-        58.7,
-        [
-         190,
-         22.5,
-         53
+         184.5,
+         23.9,
+         45.5
         ],
         "inoutquint"
        ],
        [
-        62.3,
+        59.75,
         [
-         190,
-         22.4,
-         52
+         184.7,
+         23.85,
+         45.0
         ],
         "sine"
        ],
        [
-        63.1,
+        60.4,
+        [
+         200.5,
+         23.6,
+         45.6
+        ],
+        "inoutquint"
+       ],
+       [
+        62.55,
+        [
+         200.5,
+         23.55,
+         44.9
+        ],
+        "sine"
+       ],
+       [
+        63.15,
         [
          240,
          22.5,
@@ -261,22 +270,22 @@
        [
         52.3,
         [
-         126,
-         22,
+         125,
+         24.1,
          34
         ],
         "inoutquint"
        ],
        [
-        55.3,
+        55.6,
         [
-         126,
-         22,
+         125,
+         24.1,
          34
         ]
        ],
        [
-        57.4,
+        57.6,
         [
          150,
          22,
@@ -285,32 +294,41 @@
         "inoutquint"
        ],
        [
-        57.9,
+        58.6,
         [
-         150,
-         22,
-         -20
-        ]
-       ],
-       [
-        58.7,
-        [
-         190,
-         22,
-         26
+         182.6,
+         23.7,
+         27.5
         ],
         "inoutquint"
        ],
        [
-        62.3,
+        59.75,
         [
-         190,
-         22,
-         26
+         182.6,
+         23.7,
+         27.5
         ]
        ],
        [
-        63.1,
+        60.4,
+        [
+         199.2,
+         23.3,
+         22
+        ],
+        "inoutquint"
+       ],
+       [
+        62.55,
+        [
+         199.2,
+         23.3,
+         22
+        ]
+       ],
+       [
+        63.15,
         [
          240,
          22,
@@ -400,7 +418,8 @@
       ],
       "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away. From 73 s it follows the token stream into the month cube that forms over the city (L15), circles it slowly through \"think about it\", cranes up and back on \"industrialization\" to see the city under the two fans of power (L17), turns back to the cube on \"what set this in motion\", then follows the amber thread past the cube and down into the dark city beyond it and through one lit window (L18): a true push-through, the facade passing the lens while the room behind it holds. It ends centred on the lit window 6 units off the facade at 96.7 s, as 'attention' is spoken: the opening (7.92 units) just overfills the frame (7.77 at that distance), so the frame is all room, and the room plate there is drawn at exactly the size the desk chapter opens on; the cut is invisible.",
       "why_75_92": "75-92 s: the camera rises over the city and then makes one slow push straight down its own axis toward T (1.25x closer by 91.6 s): the city plate (tools/blender/u2_city.py) is rendered from the 76.4 s position, so a push along the same axis keeps the plate and the 3D tokens in register; the frame holds the industrial district (left) and the hanging month cube (right) together for both fans (review 2, blocker 5); the target drifts 5.9 units to the right of T by 91.6 s, a pan of 4.7 degrees: a pure turn of the camera moves every depth alike, so the plate stays in register, and it leaves room right of the cube for 'cognitive power' inside title-safe",
-      "why_92_94": "91.6-92.2 s: the camera holds still while the city plate and its light layers fade, because the plate is a picture taken from this exact camera and would slide out of register the moment the camera translated; the fans retract by 91.6 s so no stream hangs in the air when the camera cranes down to the skyline at 92.2-93.6 s (review 3 pre-check: at 93.1-93.6 s the plate ghosted out of register and the amber streams dangled over the skyline)"
+      "why_92_94": "91.6-92.2 s: the camera holds still while the city plate and its light layers fade, because the plate is a picture taken from this exact camera and would slide out of register the moment the camera translated; the fans retract by 91.6 s so no stream hangs in the air when the camera cranes down to the skyline at 92.2-93.6 s (review 3 pre-check: at 93.1-93.6 s the plate ghosted out of register and the amber streams dangled over the skyline)",
+      "why_jobs": "49-66 s (review 3 blocker 1): the camera finds each job where it stands on the river and holds while it is read: the laptop 52.3-55.6 (23.5 units, the answer typed by 54.2), a crane up and back on 'billions' to the wall of searches, a dive to the tablet for 'a voice becomes text' (58.6-59.75), a truck right past it to the lease for 'a long document, a summary' (60.4-62.55, highlights from 60.25, summary landed by 61.48), and on to the board for 'one language ... another' (63.15-65.85). Nothing fades in or out: objects enter and leave the frame by the camera's moves"
      },
      "fog": {
       "near": 90,
@@ -1343,32 +1362,23 @@
        "id": "p-search",
        "asset": "laptop",
        "size": [
-        1600,
-        1320
+        1892,
+        1455
        ],
        "at": [
         126,
         22,
         34
        ],
-       "width": 21.6,
+       "width": 25.542,
        "zBias": 2,
-       "in": {
-        "at": 49.8,
-        "dur": "slow",
-        "preset": "fade"
-       },
-       "out": {
-        "at": 57.4,
-        "dur": "slow"
-       },
        "children": [
         {
          "type": "rect",
          "id": "p-search-bar",
          "box": [
-          160,
-          150,
+          40,
+          57,
           1280,
           130
          ],
@@ -1380,8 +1390,8 @@
          "id": "p-search-icon",
          "tier": "inkL",
          "at": [
-          205,
-          243
+          85,
+          150
          ],
          "text": "⌕",
          "style": {
@@ -1389,15 +1399,15 @@
           "color": "#8a6a3a"
          },
          "texture": true,
-         "why_texture": "the magnifier is a glyph used as an icon in the search bar, not a word to read; it carries no information the query beside it does not (the motion-graphics skill: texture text is marked as texture)"
+         "why_texture": "the magnifier is a glyph used as an icon in the search bar, not a word to read (texture text is marked as texture)"
         },
         {
          "type": "typewriter",
          "id": "p-search-q",
          "tier": "inkL",
          "at": [
-          270,
-          243
+          150,
+          150
          ],
          "start": "@L09.search",
          "cps": 20,
@@ -1407,18 +1417,15 @@
          "style": {
           "size": 84
          },
-         "out": {
-          "at": 55.05,
-          "dur": "quick"
-         }
+         "readUntil": 55.6
         },
         {
          "type": "typewriter",
          "id": "p-search-a",
          "tier": "mustL",
          "at": [
-          170,
-          430
+          50,
+          337
          ],
          "wrap": 1240,
          "start": "@L09.back",
@@ -1435,87 +1442,59 @@
            3
           ]
          },
-         "out": {
-          "at": 55.05,
-          "dur": "quick"
-         },
-         "why_contrast": "pure white with a deeper navy shadow: the cream answer measured 3.6-4.5:1 at 53-54 s against the screen's bright upper-left reflection (r4-contrast.md); WCAG 2.2 SC 1.4.3 needs 4.5:1"
+         "readUntil": 55.6,
+         "why_contrast": "pure white with a deeper navy shadow: the cream answer measured 3.6-4.5:1 at 53-54 s against the screen's bright upper-left reflection (r4-contrast.md); WCAG 2.2 SC 1.4.3 needs 4.5:1",
+         "why_stays": "review 3 blocker 1: the answer stays on the screen; the camera holds on it to 55.6 s (typed by 54.2 s), then cranes up and back on 'billions' and the laptop, answer and all, becomes one of the wall of searches behind it. readUntil marks the end of its read window: after it the words ride out with the laptop and the text check lists them instead of measuring them"
         },
         {
-         "type": "group",
-         "id": "p-search-results",
-         "texture": true,
-         "in": {
-          "at": "@L09.back+0.6",
-          "dur": "slow",
-          "preset": "fade"
-         },
-         "out": {
-          "at": 55.05,
-          "dur": "quick"
-         },
-         "children": [
-          {
-           "type": "rect",
-           "box": [
-            170,
-            700,
-            980,
-            14
-           ],
-           "fill": "rgba(190,205,235,0.28)",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            170,
-            740,
-            1120,
-            14
-           ],
-           "fill": "rgba(190,205,235,0.28)",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            170,
-            780,
-            860,
-            14
-           ],
-           "fill": "rgba(190,205,235,0.28)",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            170,
-            840,
-            1040,
-            14
-           ],
-           "fill": "rgba(190,205,235,0.28)",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            170,
-            880,
-            700,
-            14
-           ],
-           "fill": "rgba(190,205,235,0.28)",
-           "radius": 7
-          }
+         "type": "typewriter",
+         "id": "p-search-range",
+         "tier": "source",
+         "at": [
+          50,
+          600
          ],
-         "why": "more results under the answer: texture, not meant to be read"
+         "start": 54.35,
+         "cps": 60,
+         "caret": false,
+         "text": "It ranges from 363,300 to 405,500 km.",
+         "style": {
+          "size": 64,
+          "color": "#c9d3ea",
+          "align": "left",
+          "shadow": [
+           "rgba(6,12,28,0.95)",
+           24,
+           3
+          ]
+         },
+         "readUntil": 55.6,
+         "why": "the rest of a real answer page fills the screen with a second true fact (NASA: perigee about 363,300 km, apogee about 405,500 km), in secondary type, instead of grey placeholder lines (review 3 blocker 1)"
         }
        ],
-       "why": "a search typed on a laptop standing in the night city, rendered in Blender (tools/blender/u2_objects.py): the screen faces the camera, so the live query and answer are drawn on its screen area (plate px 120,93 to 1480,943). It is in the world before the camera arrives and stays as it leaves, so the camera finds it instead of a card fading up. Effective size: f = 21.6/1600 x 1483.6/d = 0.79 to 0.76 over the hold, so 84 px type reads at 64 px and 88 px at 67 px",
-       "noBlur": true
+       "why": "a search typed on a laptop standing in the night city, rendered in Blender at three-quarters (tools/blender/u2_objects.py: yaw 26 deg, so the lid edge, the deck and its keys read as a real machine). The query and answer are laid out on the 1360 x 850 screen face and mapped onto the angled screen through its corners (face). It is in the world from the start of the unit and the camera finds it on 'goes to work'; nothing fades. Effective size: 25.542/1892 x 1483.6/23.5 = 0.852 per plate px, x 0.909 for the screen's narrow axis: 88 px reads at 68 px, 84 px at 65 px",
+       "noBlur": true,
+       "time": [
+        44.4,
+        59.0
+       ],
+       "face": {
+        "w": 1360,
+        "h": 850,
+        "tl": [
+         93.2,
+         258.4
+        ],
+        "tr": [
+         1315.6,
+         74.1
+        ],
+        "bl": [
+         208.3,
+         1100.1
+        ]
+       },
+       "why_review3": "review 3 blocker 1: no fade in or out, no placeholder lines; the answer is kept; the plate is a three-quarter render with thickness"
       },
       {
        "type": "swarm",
@@ -1574,32 +1553,23 @@
        "id": "p-voice",
        "asset": "tablet",
        "size": [
-        1000,
-        780
+        986,
+        814
        ],
        "at": [
         182.6,
         23.7,
         27.5
        ],
-       "width": 14.78,
+       "width": 14.573,
        "zBias": 2,
-       "in": {
-        "at": 56.6,
-        "dur": "slow",
-        "preset": "fade"
-       },
-       "out": {
-        "at": 63.6,
-        "dur": "slow"
-       },
        "children": [
         {
          "type": "waveform",
          "id": "pv-wave",
          "at": [
-          160,
-          170
+          110,
+          120.5
          ],
          "width": 680,
          "height": 170,
@@ -1624,10 +1594,6 @@
             0.08
            ]
           ]
-         },
-         "out": {
-          "at": 62.1,
-          "dur": "quick"
          }
         },
         {
@@ -1635,8 +1601,8 @@
          "id": "pv-text",
          "tier": "mustL",
          "at": [
-          160,
-          470
+          110,
+          420.5
          ],
          "start": "@L10.text",
          "cps": 26,
@@ -1645,401 +1611,505 @@
          "style": {
           "size": 84
          },
-         "out": {
-          "at": 62.1,
-          "dur": "quick"
-         }
+         "readUntil": 59.75,
+         "why_read": "typed 59.08-59.7 as the narration says 'text'; the camera trucks right to the lease at 59.75 s and the tablet, words and all, slides out of frame on the left (it is nearer the lens than the lease, so it moves faster: parallax)"
         }
        ],
-       "why": "a voice becomes text on a white tablet (tools/blender/u2_objects.py); screen area plate px 50,50 to 950,670. f = 0.86 at 25.5 units: 84 px type reads at 72 px, the 58 px label at 50 px; no caption under it: the narration says these exact words as they happen, and a caption there would sit on the busy river",
-       "noBlur": true
+       "why": "a voice becomes text on a white tablet, turned 24 deg so its aluminium edge shows (tools/blender/u2_objects.py), waveform and words on its screen face (face). It stands on the river in front of the lease (z 27.5 against 22), so the two are found one after the other by a truck right, not set side by side. f = 14.573/986 x 1483.6/18.1 = 1.21 per plate px x 0.915 narrow axis: 84 px reads at 93 px",
+       "noBlur": true,
+       "time": [
+        44.4,
+        61.0
+       ],
+       "face": {
+        "w": 900,
+        "h": 620,
+        "tl": [
+         82.6,
+         126.3
+        ],
+        "tr": [
+         904.8,
+         75.4
+        ],
+        "bl": [
+         100.2,
+         744.3
+        ]
+       }
       },
       {
        "type": "panel",
        "id": "p-doc",
-       "asset": "paper_sheet",
+       "asset": "lease_clipboard",
        "size": [
-        780,
-        1020
+        842,
+        1221
        ],
        "at": [
-        198.45,
-        23.35,
-        24
+        199.2,
+        23.3,
+        22
        ],
-       "width": 13.04,
+       "width": 12.462,
        "zBias": 2,
-       "in": {
-        "at": 56.6,
-        "dur": "slow",
-        "preset": "fade"
-       },
-       "out": {
-        "at": 63.6,
-        "dur": "slow"
-       },
        "children": [
         {
-         "type": "group",
-         "id": "pd-doc",
+         "type": "rect",
+         "id": "pd-hl1",
+         "box": [
+          256,
+          186,
+          0,
+          17
+         ],
+         "fill": "rgba(255,206,40,0.62)",
+         "blend": "multiply",
+         "radius": 3,
+         "tracks": {
+          "box": [
+           [
+            60.25,
+            [
+             256,
+             186,
+             0,
+             17
+            ]
+           ],
+           [
+            60.53,
+            [
+             256,
+             186,
+             150,
+             17
+            ],
+            "outquint"
+           ]
+          ]
+         },
+         "why": "a highlighter stroke across the clause the summary keeps, drawn left to right with the narration's 'a long document' (the print itself is too small to read here: it is texture)"
+        },
+        {
+         "type": "rect",
+         "id": "pd-hl2",
+         "box": [
+          420,
+          241,
+          0,
+          17
+         ],
+         "fill": "rgba(255,206,40,0.62)",
+         "blend": "multiply",
+         "radius": 3,
+         "tracks": {
+          "box": [
+           [
+            60.45,
+            [
+             420,
+             241,
+             0,
+             17
+            ]
+           ],
+           [
+            60.730000000000004,
+            [
+             420,
+             241,
+             159,
+             17
+            ],
+            "outquint"
+           ]
+          ]
+         },
+         "why": "a highlighter stroke across the clause the summary keeps, drawn left to right with the narration's 'a long document' (the print itself is too small to read here: it is texture)"
+        },
+        {
+         "type": "rect",
+         "id": "pd-hl3",
+         "box": [
+          56,
+          429,
+          0,
+          17
+         ],
+         "fill": "rgba(255,206,40,0.62)",
+         "blend": "multiply",
+         "radius": 3,
+         "tracks": {
+          "box": [
+           [
+            60.65,
+            [
+             56,
+             429,
+             0,
+             17
+            ]
+           ],
+           [
+            60.93,
+            [
+             56,
+             429,
+             167,
+             17
+            ],
+            "outquint"
+           ]
+          ]
+         },
+         "why": "a highlighter stroke across the clause the summary keeps, drawn left to right with the narration's 'a long document' (the print itself is too small to read here: it is texture)"
+        },
+        {
+         "type": "text",
+         "id": "pd-fly1",
          "texture": true,
-         "in": {
-          "at": "@L10.document-0.2",
-          "dur": "quick",
-          "preset": "fade"
+         "text": "12-month lease",
+         "style": {
+          "size": 74,
+          "color": "#1c140b",
+          "weight": 600
          },
-         "out": {
-          "at": "@L10.summary-0.1",
-          "dur": "quick"
+         "time": [
+          60.78,
+          61.28
+         ],
+         "tracks": {
+          "at": [
+           [
+            60.78,
+            [
+             260,
+             200
+            ]
+           ],
+           [
+            61.28,
+            [
+             70,
+             640
+            ],
+            "inoutquint"
+           ]
+          ],
+          "size": [
+           [
+            60.78,
+            15
+           ],
+           [
+            61.28,
+            74
+           ],
+           "inoutquint"
+          ]
          },
-         "why": "a long lease, lines of print: texture, not meant to be read",
-         "children": [
-          {
-           "type": "rect",
-           "box": [
-            60,
-            110,
-            640,
-            12
+         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)"
+        },
+        {
+         "type": "rect",
+         "id": "pd-under1",
+         "box": [
+          64,
+          582,
+          0,
+          74
+         ],
+         "fill": "rgba(255,206,40,0.62)",
+         "blend": "multiply",
+         "radius": 6,
+         "time": [
+          61.28,
+          1000000000.0
+         ],
+         "tracks": {
+          "box": [
+           [
+            61.28,
+            [
+             64,
+             582,
+             0,
+             74
+            ]
            ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            144,
-            600,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            178,
-            655,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            212,
-            620,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            246,
-            540,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            280,
-            650,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            314,
-            630,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            348,
-            600,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            382,
-            660,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            416,
-            610,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            450,
-            500,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            484,
-            640,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            518,
-            620,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            552,
-            655,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            586,
-            590,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            620,
-            640,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            654,
-            600,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            688,
-            630,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            722,
-            560,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            756,
-            650,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            790,
-            620,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            824,
-            600,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            858,
-            640,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            892,
-            580,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          },
-          {
-           "type": "rect",
-           "box": [
-            60,
-            926,
-            650,
-            12
-           ],
-           "fill": "rgba(40,32,24,0.42)",
-           "radius": 6
-          }
-         ]
+           [
+            61.58,
+            [
+             64,
+             582,
+             552.6111111111111,
+             74
+            ],
+            "outquint"
+           ]
+          ]
+         },
+         "why": "the same yellow as the stroke on the clause underlines the line it became, so the eye joins the two"
         },
         {
          "type": "text",
          "id": "pd-sum1",
          "tier": "inkL",
+         "text": "12-month lease",
          "at": [
-          60,
-          250
+          70,
+          640
          ],
-         "text": "Lease: 12 months",
-         "in": {
-          "at": "@L10.summary",
-          "dur": "std",
-          "preset": "rise"
-         },
          "style": {
-          "size": 76
+          "size": 74,
+          "color": "#1c140b",
+          "weight": 600
          },
-         "out": {
-          "at": 62.1,
-          "dur": "quick"
-         }
+         "time": [
+          61.28,
+          1000000000.0
+         ],
+         "readUntil": 62.55
+        },
+        {
+         "type": "text",
+         "id": "pd-fly2",
+         "texture": true,
+         "text": "Rent due the 1st",
+         "style": {
+          "size": 74,
+          "color": "#1c140b",
+          "weight": 600
+         },
+         "time": [
+          60.88,
+          61.38
+         ],
+         "tracks": {
+          "at": [
+           [
+            60.88,
+            [
+             424,
+             255
+            ]
+           ],
+           [
+            61.38,
+            [
+             70,
+             725
+            ],
+            "inoutquint"
+           ]
+          ],
+          "size": [
+           [
+            60.88,
+            15
+           ],
+           [
+            61.38,
+            74
+           ],
+           "inoutquint"
+          ]
+         },
+         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)"
+        },
+        {
+         "type": "rect",
+         "id": "pd-under2",
+         "box": [
+          64,
+          667,
+          0,
+          74
+         ],
+         "fill": "rgba(255,206,40,0.62)",
+         "blend": "multiply",
+         "radius": 6,
+         "time": [
+          61.38,
+          1000000000.0
+         ],
+         "tracks": {
+          "box": [
+           [
+            61.38,
+            [
+             64,
+             667,
+             0,
+             74
+            ]
+           ],
+           [
+            61.68,
+            [
+             64,
+             667,
+             575.2222222222222,
+             74
+            ],
+            "outquint"
+           ]
+          ]
+         },
+         "why": "the same yellow as the stroke on the clause underlines the line it became, so the eye joins the two"
         },
         {
          "type": "text",
          "id": "pd-sum2",
          "tier": "inkL",
-         "at": [
-          60,
-          370
-         ],
          "text": "Rent due the 1st",
-         "in": {
-          "at": "@L10.summary+0.15",
-          "dur": "std",
-          "preset": "rise"
-         },
+         "at": [
+          70,
+          725
+         ],
          "style": {
-          "size": 76
+          "size": 74,
+          "color": "#1c140b",
+          "weight": 600
          },
-         "out": {
-          "at": 62.1,
-          "dur": "quick"
-         }
+         "time": [
+          61.38,
+          1000000000.0
+         ],
+         "readUntil": 62.55
+        },
+        {
+         "type": "text",
+         "id": "pd-fly3",
+         "texture": true,
+         "text": "60 days’ notice",
+         "style": {
+          "size": 74,
+          "color": "#1c140b",
+          "weight": 600
+         },
+         "time": [
+          60.98,
+          61.48
+         ],
+         "tracks": {
+          "at": [
+           [
+            60.98,
+            [
+             60,
+             443
+            ]
+           ],
+           [
+            61.48,
+            [
+             70,
+             810
+            ],
+            "inoutquint"
+           ]
+          ],
+          "size": [
+           [
+            60.98,
+            15
+           ],
+           [
+            61.48,
+            74
+           ],
+           "inoutquint"
+          ]
+         },
+         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)"
+        },
+        {
+         "type": "rect",
+         "id": "pd-under3",
+         "box": [
+          64,
+          752,
+          0,
+          74
+         ],
+         "fill": "rgba(255,206,40,0.62)",
+         "blend": "multiply",
+         "radius": 6,
+         "time": [
+          61.48,
+          1000000000.0
+         ],
+         "tracks": {
+          "box": [
+           [
+            61.48,
+            [
+             64,
+             752,
+             0,
+             74
+            ]
+           ],
+           [
+            61.779999999999994,
+            [
+             64,
+             752,
+             528.9722222222222,
+             74
+            ],
+            "outquint"
+           ]
+          ]
+         },
+         "why": "the same yellow as the stroke on the clause underlines the line it became, so the eye joins the two"
         },
         {
          "type": "text",
          "id": "pd-sum3",
          "tier": "inkL",
+         "text": "60 days’ notice",
          "at": [
-          60,
-          490
+          70,
+          810
          ],
-         "text": "60 days' notice",
-         "in": {
-          "at": "@L10.summary+0.3",
-          "dur": "std",
-          "preset": "rise"
-         },
          "style": {
-          "size": 76
+          "size": 74,
+          "color": "#1c140b",
+          "weight": 600
          },
-         "out": {
-          "at": 62.1,
-          "dur": "quick"
-         }
+         "time": [
+          61.48,
+          1000000000.0
+         ],
+         "readUntil": 62.55
         }
        ],
-       "why": "the long document is a real sheet of paper (tools/blender/u2_objects.py), a little further back than the tablet so the pair has depth; its print gives way to a three-line summary set in ink on the same sheet. f = 0.87 at 28.5 units: 76 px ink reads at 66 px, the 58 px label at 50 px; no caption under it: the narration says these exact words as they happen, and a caption there would sit on the busy river",
-       "noBlur": true
+       "why": "the long document is a printed residential lease clipped to a hardboard clipboard (tools/assets/lease_page.py for the page, tools/blender/u2_objects.py for the board, 18 deg three-quarter view). On 'a long document' three clauses are struck with a highlighter; on 'a summary' each lifts off the page and lands, large, in the page's empty lower band as the three-line summary, underlined in the same yellow. f = 12.462/842 x 1483.6/23.0 = 0.955 per plate px x 0.951 narrow axis: 74 px reads at 67 px",
+       "noBlur": true,
+       "time": [
+        44.4,
+        64.0
+       ],
+       "face": {
+        "w": 720,
+        "h": 960,
+        "tl": [
+         82.3,
+         146.0
+        ],
+        "tr": [
+         767.1,
+         122.7
+        ],
+        "bl": [
+         82.3,
+         1100.7
+        ]
+       },
+       "why_review3": "review 3 blocker 1: a rendered page with real clauses replaces the grey placeholder bars; the summary is pulled out of the page, not dissolved in"
       },
       {
        "type": "panel",
@@ -2056,15 +2126,6 @@
        ],
        "width": 30.84,
        "zBias": 2,
-       "in": {
-        "at": 61.4,
-        "dur": "slow",
-        "preset": "fade"
-       },
-       "out": {
-        "at": 67.2,
-        "dur": "slow"
-       },
        "children": [
         {
          "type": "flap",
@@ -2082,11 +2143,11 @@
          "cellFill": "#0a0f1c",
          "steps": [
           [
-           -1000000000,
+           -1000000000.0,
            ""
           ],
           [
-           63.05,
+           63.1,
            "Where is the station?"
           ],
           [
@@ -2096,11 +2157,8 @@
          ],
          "charStagger": 0.018,
          "why": "the same sentence, read in another language (correct Spanish)",
-         "out": {
-          "at": 65.6,
-          "dur": "quick"
-         },
-         "why_steps": "the flaps sit blank while the camera pans to the board (62.3-63.1 s) and turn to English as it settles on 'one language': text that rides in from off the frame edge fails title-safe and is too small mid-pan (r4-text.md)"
+         "why_steps": "blank while the camera travels to the board (62.55-63.15 s), English as it settles on 'one language', Spanish on 'read'; the Spanish stays until the camera leaves the board (65.85 s), so the board never goes blank on screen (review 3 blocker 1)",
+         "readUntil": 65.85
         },
         {
          "type": "text",
@@ -2135,14 +2193,15 @@
           "dur": "std",
           "preset": "rise"
          },
-         "out": {
-          "at": 65.6,
-          "dur": "quick"
-         }
+         "readUntil": 65.85
         }
        ],
-       "why": "translation on a station departures board hanging over the river (tools/blender/u2_objects.py): the split flaps turn from English to Spanish in its recess, the language is named on its header strip. f = 1.0 at 26 units",
-       "noBlur": true
+       "why": "translation on a station departures board hanging over the river (tools/blender/u2_objects.py): the split flaps turn from English to Spanish in its recess, the language is named on its header strip. f = 1.0 at 26 units; hangs over the river from the start of the unit, and the camera finds it and leaves it: no fade",
+       "noBlur": true,
+       "time": [
+        44.4,
+        75.0
+       ]
       },
       {
        "type": "swarm",

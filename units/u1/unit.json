@@ -547,8 +547,14 @@
       "preset": "fade"
      },
      "out": {
-      "at": "@N02:end+0.25",
-      "dur": "quick"
+      "at": "@N02:end+0.55",
+      "dur": 0.5,
+      "to": {
+       "opacity": 0,
+       "y": 140,
+       "blur": 6
+      },
+      "ease": "in"
      },
      "why": "the definition is built from the tiles themselves, floating in front of the flood (which goes soft behind it): no card behind them, so the camera pushes to real objects and away without a cut",
      "children": [
@@ -721,7 +727,8 @@
         "preset": "rise"
        }
       }
-     ]
+     ],
+     "why_out": "the cube starts gathering behind the definition tiles at 12.9 s, while they are still fully on screen; the tiles then drop away into the flood (13.45-13.95 s) with the cube already half formed, so there is never an empty field or a fade in place (review 3 blocker 4)"
     },
     {
      "type": "swarm",
@@ -862,9 +869,9 @@
        }
       },
       {
-       "at": "@N03.and-0.2",
-       "dur": 1.8,
-       "stagger": 0.7,
+       "at": "@N02:end",
+       "dur": 1.7,
+       "stagger": 0.6,
        "order": "distance",
        "origin": [
         0,
@@ -883,7 +890,8 @@
         ],
         "shell": true,
         "inset": 0.62
-       }
+       },
+       "ease": "outquint"
       },
       {
        "at": "@N10:end+0.15",
@@ -937,7 +945,8 @@
      ],
      "why": "one token becomes 3.2 quadrillion: copies appear across the sky as the camera pulls back from the first one, then they condense into Google's month as one cube of the same tiles (2648 tiles stand for 3.2e15 at true side 1474 m), then the cube opens into the river of chapter 2 The river leaves behind the word wheel (it stays deeper than the wheel until it is clear of it), so it never crosses a word.",
      "streakMin": 1.2,
-     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face"
+     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face",
+     "why_gather": "the gather starts as the definition line ends (12.9 s) and eases out, so tokens visibly stream toward the cube at once and it reads as forming from the first frame of N03 (review 3 blocker 4)"
     },
     {
      "type": "swarm",
@@ -998,10 +1007,11 @@
      "why": "May 2024, 9.7 trillion a month, side 213 m; bottoms aligned with the 2026 cube so the eye compares like with like",
      "streakMin": 1.2,
      "out": {
-      "at": 44.6,
+      "at": "@N10.same+0.1",
       "dur": "std"
      },
-     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face"
+     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face",
+     "why_out": "leaves as the loop words arrive: by then the 2024 comparison is done, and the word ring would otherwise pass over it (review 3)"
     },
     {
      "type": "line3d",
@@ -1297,52 +1307,52 @@
          [
           -40.5,
           4,
-          18
+          0
          ],
          [
           -31.5,
           4,
-          18
+          0
          ],
          [
           -22.5,
           4,
-          18
+          0
          ],
          [
           -13.5,
           4,
-          18
+          0
          ],
          [
           -4.5,
           4,
-          18
+          0
          ],
          [
           4.5,
           4,
-          18
+          0
          ],
          [
           13.5,
           4,
-          18
+          0
          ],
          [
           22.5,
           4,
-          18
+          0
          ],
          [
           31.5,
           4,
-          18
+          0
          ],
          [
           40.5,
           4,
-          18
+          0
          ]
         ],
         "inset": 0.78
@@ -1350,8 +1360,8 @@
       },
       {
        "at": "@N10.estimate+0.45",
-       "dur": 0.95,
-       "stagger": 0.45,
+       "dur": 0.7,
+       "stagger": 0.3,
        "order": "index",
        "ease": "inoutquint",
        "arc": 2,
@@ -1550,7 +1560,8 @@
       ]
      },
      "why": "'more than ten times that whole estimate': ten copies of the cream cube in a row, then flattened into ten slabs that fill Google's month; then the same words circulate through it again and again; dims to a soft background stream while the word tiles pass, so no tile covers a word The stream circles the cube at radius 15, behind the word wheel (which stands 20 units in front), so it never passes in front of a word.",
-     "streakMin": 1.2
+     "streakMin": 1.2,
+     "why_scale": "the ten copies stand at z = 0, the month cube's depth, so each reads 0.454 of its side on screen as in the 31-37 s comparison (review 3 blocker 2: at z = 18 they were 3 units nearer the camera per copy and read 0.65); the slab stack lands by about 42.5 s"
     },
     {
      "type": "swarm",
@@ -1571,7 +1582,7 @@
       "is"
      ],
      "in": {
-      "at": "@N10.same",
+      "at": "@N10.same+0.55",
       "dur": "std",
       "preset": "fade"
      },
@@ -1595,7 +1606,8 @@
        }
       }
      ],
-     "why": "'the same words, passing through again and again': the six most common English words ride an upright wheel in front of Google's month, facing the camera, so every tile is the same distance away, in focus and readable; one turn takes 2.3 s, so each word comes round twice before the shot moves on (review 2, blocker 2). Tiles carry no streak and nothing passes in front of them."
+     "why": "'the same words, passing through again and again': the six most common English words ride an upright wheel in front of Google's month, facing the camera, so every tile is the same distance away, in focus and readable; one turn takes 2.3 s, so each word comes round twice before the shot moves on (review 2, blocker 2). Tiles carry no streak and nothing passes in front of them.",
+     "why_in": "the loop words appear only after the last slab has landed (about 42.5 s), so no word is drawn over a moving copy (review 3 blocker 2)"
     },
     {
      "type": "label3d",

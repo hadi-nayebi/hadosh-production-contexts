@@ -485,15 +485,11 @@
   },
   "laptop": {
    "src": "assets/u2/laptop.webp",
-   "why": "a laptop, screen face-on (tools/blender/u2_objects.py); screen area plate px [120, 93.3, 1360, 850]"
+   "why": "a laptop at three-quarters, yaw 26 deg, keys and lid edge visible (tools/blender/u2_objects.py); screen face corners in the panel's face field"
   },
   "tablet": {
    "src": "assets/u2/tablet.webp",
-   "why": "a white-fronted tablet (tools/blender/u2_objects.py); screen area plate px [50, 49.5, 900, 620]"
-  },
-  "paper_sheet": {
-   "src": "assets/u2/paper.webp",
-   "why": "a sheet of paper with a slight curl (tools/blender/u2_objects.py); sheet area plate px [30, 30, 720, 960]"
+   "why": "a white-fronted tablet at three-quarters, yaw 24 deg (tools/blender/u2_objects.py); screen face corners in the panel's face field"
   },
   "board": {
    "src": "assets/u2/board.webp",
@@ -522,6 +518,10 @@
   "city_ind": {
    "src": "assets/u2/city_ind.webp",
    "why": "the industrial district by the river lit cold blue (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
+  },
+  "lease_clipboard": {
+   "src": "assets/u2/paper.webp",
+   "why": "a printed residential lease (tools/assets/lease_page.py, wording written for this film) on a hardboard clipboard with a steel clip, yaw 18 deg (tools/blender/u2_objects.py); page face corners in the panel's face field"
   }
  },
  "beats": [
