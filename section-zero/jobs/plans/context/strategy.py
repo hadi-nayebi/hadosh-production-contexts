@@ -47,6 +47,16 @@ STRATEGY_AGE_RULE = ("AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header 
     "do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already "
     "be claimed or superseded) — re-run `python3 plans/context/strategy.py` (TLDR cadence) or read "
     "the newest header, then act only on that. Age <=15 min: act on it as written.")
+# ESC-GH-PREFETCH-0340 (row 35710, n-1207/n-1208): review wake shape
+# fetch+row+verify-branch+commit+postgrep = 5 GH calls left zero stale
+# reserve (STALE x2 in one hour). Batch the row fetch into GH1: the
+# STRATEGY oldest10 prefetch below carries each row's fm and excludes
+# frozen B041-B048, so no separate row fetch / verify-branch is needed.
+GH_BUDGET_SHAPE = ("GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls — "
+    "(1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/"
+    "target_file, frozen B041-B048 excluded — no separate row fetch, no verify-branch), "
+    "(2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one "
+    "retry; the old 5-call shape left none.")
 def strategy_age_action(header_t, now):
     """header_t/now: 'YYYY-MM-DD HH:MM' strings or datetimes. >15m -> do-not-audit."""
     import datetime as _dt
@@ -99,14 +109,25 @@ def flippable_backlog(allr):
     be flipped by any reviewer, so they inflate the backlog denominator.
     Report flippable separately; review_mode still keys on TOTAL backlog
     (one denominator, 22:47) -- the split is reporting, never a swap-in."""
-    import lane_queue as lq
     du = backlog_rows(allr); frozen = settled = 0
     for d in du:
-        if lq._frozen_beat(d) is not None: frozen += 1
-        elif any(str(d.get(k) or '').strip() for k in ('effective', 'verdict', 'settled')) \
-                or 'HELD' in str(d.get('waiting_for') or '').upper(): settled += 1
+        r = _unflippable(d)
+        if r == 'frozen': frozen += 1
+        elif r == 'settled': settled += 1
     return {'backlog_flippable': len(du) - frozen - settled,
             'backlog_frozen': frozen, 'backlog_settled': settled}
+
+def _unflippable(d):
+    """'frozen' (B041-B048, lane_queue._frozen_beat, ranges count), 'settled'
+    (fm effective/verdict/settled present, or waiting_for HELD), else ''.
+    One rule for flippable counts AND the oldest10 prefetch list
+    (ESC-GH-PREFETCH-0340: oldest10 head was frozen 13168/B045, which
+    Learning prepped eff-yes n-1207 while Reviews correctly skipped n-1208)."""
+    import lane_queue as lq
+    if lq._frozen_beat(d) is not None: return 'frozen'
+    if any(str(d.get(k) or '').strip() for k in ('effective', 'verdict', 'settled')) \
+            or 'HELD' in str(d.get('waiting_for') or '').upper(): return 'settled'
+    return ''
 
 def review_eligible_by_lane(allr, lanes=None):
     """GATE-REVIEW-ALLOC-0113 (2026-12-14): backlog counts per REVIEWER lane,
@@ -139,11 +160,23 @@ def review_alloc(mode, eligible, backlog):
 def oldest_done_unreviewed(allr, now, n=10):
     """ESC-STRATEGY-OLDEST-2250 (n-1127): publish oldest ids+age so lanes take
     top-down; without ids lanes flip recent GAPCLOSEs and oldest age never falls.
-    Sorted oldest first by `updated`; unparseable timestamps rank last (age None)."""
+    Sorted oldest first by `updated`; unparseable timestamps rank last (age None).
+    ESC-GH-PREFETCH-0340 (row 35710): flippable rows ONLY — frozen B041-B048
+    and settled/held rows are excluded (same _unflippable rule as the
+    flippable count), and each entry prefetches the row fm a review wake
+    needs (beat/status/lane/producer/target_file) so GH1=STRATEGY fetch
+    replaces the separate row fetch (see GH_BUDGET_SHAPE)."""
+    import lane_queue as lq
     out = []
     for d in backlog_rows(allr):
+        if _unflippable(d): continue
         t = parse_t(d.get('updated'))
         out.append({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'),
+                    'beat': d.get('beat'), 'status': d.get('status'),
+                    'family': d.get('family'), 'owner': d.get('owner'),
+                    'claimed_by': d.get('claimed_by'),
+                    'producer': sorted(x for x in lq._producer_lane(d) if x),
+                    'target_file': d.get('target_file'),
                     'updated': str(d.get('updated') or ''),
                     'age_h': round((now - t).total_seconds() / 3600, 1) if t else None,
                     '_t': t})
@@ -272,9 +305,10 @@ def recs(hours=1.0):
 
 def write(s):
     s['age_rule']=STRATEGY_AGE_RULE
+    s['gh_budget_shape']=GH_BUDGET_SHAPE
     json.dump(s, open(os.path.join(HQ, 'STRATEGY.json'), 'w'), indent=1)
     a = s['alloc']
-    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '', '> '+STRATEGY_AGE_RULE, '',
+    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '', '> '+STRATEGY_AGE_RULE, '', '> '+GH_BUDGET_SHAPE, '',
           f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']} (ALL done-unreviewed rows, one denominator; {s.get('backlog_with_target', '?')} of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h",
           f"- flippable backlog {s.get('backlog_flippable', '?')} of {s['backlog']} total (frozen B041-B048 {s.get('backlog_frozen', '?')} + settled/held {s.get('backlog_settled', '?')} cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)",
           f"- dispatcher: {a['dispatcher_review_slots']} of 4 slots on oldest reviews",
@@ -285,8 +319,8 @@ def write(s):
           f"- production minting: {a['mint_production']}",
           f"- previous decision effective: {s['prev_effective']}" + (f" · held {s['stuck_runs']} runs without improving" if s['stuck_runs'] else ''),
           '', '## Other problems → actions'] + [f'- {x}' for x in (s['actions'] or ['none'])] + \
-         ['', '## oldest-10 done-unreviewed (lanes take top-down; ESC-STRATEGY-OLDEST-2250)'] + \
-         ([f"- row {x.get('row')} {x.get('id')} age {x.get('age_h')}h updated {x.get('updated')}" for x in (s.get('oldest10') or [])] or ['- none']) + \
+         ['', '## oldest-10 done-unreviewed, flippable only — frozen B041-B048 + settled/held excluded, row fm prefetched (lanes take top-down, no separate row fetch; ESC-STRATEGY-OLDEST-2250 + ESC-GH-PREFETCH-0340)'] + \
+         ([f"- row {x.get('row')} {x.get('id')} beat {x.get('beat')} status {x.get('status')} lane {x.get('lane')} producer {','.join(x.get('producer') or [])} target {x.get('target_file')} age {x.get('age_h')}h updated {x.get('updated')}" for x in (s.get('oldest10') or [])] or ['- none']) + \
          ['', '## Changed this run'] + [f'- {x}' for x in (s['changed'] or [f"mode {s['review_mode']} kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why"])] + \
          ['', '## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason'] + [f'- {x}' for x in (s.get('recs') or ['none received — a lane missing its rec is a fault the TLDR names'])] + \
          ['', 'Bands: NORMAL <40 · ELEVATED >40 or projected >60 or oldest >2 h or backlog>=35 with finished/h>reviewed/h (GATE-STRATEGY-INFLOW-0213) · SURGE >90 or projected >120 or oldest >4 h. Down only below 30 / 70 with slope ≤0 and flow ≤0. Held 3 runs still worsening → one step up.']
@@ -394,6 +428,30 @@ def test():
             and edge15[0]=='act-on-it' and edge16[0].startswith('do-not-audit')
             and '>15 min' in STRATEGY_AGE_RULE and 'do NOT audit' in STRATEGY_AGE_RULE)
     print('STRATEGY-AGE-GATE','PASS' if ok_age else 'FAIL',stale,fresh,edge15,edge16); ok&=ok_age
+    # ESC-GH-PREFETCH-0340 planted: frozen oldest (13168/B045 class, n-1207/08)
+    # + frozen range + settled rows absent; non-frozen oldest present WITH fm.
+    pf = oldest_done_unreviewed([
+        {'row': 13168, 'id': 'ASSET-U04-TRAY-AXES', 'beat': 'B045', 'status': 'done-unreviewed',
+         'lane': 'noema', 'owner': 'ravi', 'claimed_by': 'noema', 'target_file': 'x.md',
+         'updated': '2026-12-14 01:00 EST'},                                    # frozen, oldest -> absent
+        {'row': 2, 'id': 'RANGE', 'beat': 'B037-B048', 'status': 'done-unreviewed',
+         'lane': 'context', 'updated': '2026-12-14 01:30 EST'},                 # frozen range -> absent
+        {'row': 3, 'id': 'SETTLED', 'beat': 'B005', 'status': 'done-unreviewed', 'effective': 'yes',
+         'lane': 'context', 'updated': '2026-12-14 02:00 EST'},                 # settled -> absent
+        {'row': 4, 'id': 'PLAIN-OLDEST', 'beat': 'B007', 'status': 'done-unreviewed',
+         'family': 'GAPCLOSE', 'lane': 'context', 'owner': 'ravi', 'claimed_by': 'context',
+         'target_file': 'plans/context/B007.md', 'updated': '2026-12-14 02:30 EST'},  # head, with fm
+        {'row': 5, 'id': 'NEXT', 'beat': 'B049', 'status': 'done-unreviewed', 'lane': 'noema',
+         'owner': 'noema', 'target_file': 'y.md', 'updated': '2026-12-14 03:00 EST'}],
+        datetime.datetime(2026, 12, 14, 4, 0))
+    head = pf[0] if pf else {}
+    ok_pf = ([x['row'] for x in pf] == [4, 5]
+             and head.get('beat') == 'B007' and head.get('status') == 'done-unreviewed'
+             and head.get('lane') == 'context' and 'context' in (head.get('producer') or [])
+             and head.get('target_file') == 'plans/context/B007.md'
+             and 'fetch+commit+postgrep' in GH_BUDGET_SHAPE and 'stale reserve' in GH_BUDGET_SHAPE
+             and 'no separate row fetch' in GH_BUDGET_SHAPE)
+    print('GH-PREFETCH-OLDEST', 'PASS' if ok_pf else 'FAIL', pf); ok &= ok_pf
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':

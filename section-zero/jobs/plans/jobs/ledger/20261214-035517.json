@@ -1,0 +1,167 @@
+[
+ {
+  "job_id": "CTXREV-0343-1214",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "context/completeness_history.jsonl",
+   "context/reports/CTX-SCORER-ONE-WRITER-0344.md",
+   "context/reports/CTXREV-0343-1214.md",
+   "context/reports/REVIEW-CTX-AUD-B034.md",
+   "context/reports/REVIEW-ESC-STRATEGY-AGE-0330.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/35750.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 260,
+  "beat_bytes": {
+   "B034.md": [
+    42520,
+    43003
+   ],
+   "CTX-SCORER-ONE-WRITER-0344.md": [
+    0,
+    1087
+   ],
+   "CTXREV-0343-1214.md": [
+    0,
+    940
+   ],
+   "REVIEW-CTX-AUD-B034.md": [
+    0,
+    893
+   ],
+   "REVIEW-ESC-STRATEGY-AGE-0330.md": [
+    0,
+    520
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "SURGE reviews 1579/35528 eff-yes + 35670 scorer one-writer rolling fix + L-730",
+  "enqueued_at": 1797238191.8315217
+ },
+ {
+  "job_id": "TX-B046-R",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/14150.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797238399.9204214
+ },
+ {
+  "job_id": "ASSET-U04-TRAY-AXES",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13168.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797238400.6201468
+ },
+ {
+  "job_id": "ESC-GH-PREFETCH-0340",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-GH-PREFETCH-0340.md",
+   "context/strategy.py",
+   "jobs/ctx/35710.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "ESC-GH-PREFETCH-0340.md": [
+    0,
+    1462
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ESC-GH-PREFETCH-0340 row35710: strategy oldest10 flippable-only (frozen B041-B048 excluded) + row-fm prefetch + GH fetch+commit+postgrep shape; planted GH-PREFETCH-OLDEST PASS",
+  "enqueued_at": 1797238409.3722315
+ },
+ {
+  "job_id": "AUDIO-PENDING-PARK-0344",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-PENDING-PARK-0344.md",
+   "jobs/ctx/18812.md",
+   "jobs/ctx/22249.md",
+   "jobs/ctx/28257.md",
+   "jobs/ctx/29772.md",
+   "jobs/ctx/30065.md",
+   "jobs/ctx/30105.md",
+   "jobs/ctx/30145.md",
+   "jobs/ctx/30185.md",
+   "jobs/ctx/30225.md",
+   "jobs/ctx/32117.md",
+   "jobs/ctx/32564.md",
+   "jobs/ctx/32604.md",
+   "jobs/ctx/32684.md",
+   "jobs/ctx/32764.md",
+   "jobs/ctx/32804.md",
+   "jobs/ctx/32844.md",
+   "jobs/ctx/33044.md",
+   "jobs/ctx/33084.md",
+   "jobs/ctx/33164.md",
+   "jobs/ctx/35623.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 41,
+  "beat_bytes": {
+   "AUDIO-PENDING-PARK-0344.md": [
+    0,
+    1055
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "park 19 pending AUDIO-BASE-100 rows, pending_held=0",
+  "enqueued_at": 1797238494.4774837
+ },
+ {
+  "job_id": "SYNC-MERGE-0355",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35837.md",
+   "jobs/ctx/35877.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0355",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

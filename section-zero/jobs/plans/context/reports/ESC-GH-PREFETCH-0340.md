@@ -1,0 +1,7 @@
+# ESC-GH-PREFETCH-0340 — row 35710, dispatcher worker, 2026-12-14 03:53 EST
+STATS new_items=3 sourced_items=3 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. plans/context/strategy.py: one _unflippable() rule (frozen B041-B048 via lane_queue._frozen_beat, ranges count + settled/held) drives both flippable counts and oldest_done_unreviewed(); oldest10 excludes frozen/settled (was live defect: STRATEGY 03:49 oldest10 10/10 frozen, head 13168 B045) and prefetches row fm beat/status/family/lane/owner/claimed_by/producer/target_file. Anchor: strategy.py _unflippable/oldest_done_unreviewed, jobs/ctx/35710.md.
+2. GH_BUDGET_SHAPE in strategy.py, written to STRATEGY.json gh_budget_shape + STRATEGY.md header on next TLDR run: review wake = fetch+commit+postgrep (3 GH calls, stale reserve), no separate row fetch / no verify-branch; STRATEGY.md oldest-10 lines carry prefetched fm.
+3. Planted test `python3 plans/context/strategy.py --test` exit 0: GH-PREFETCH-OLDEST PASS (frozen 13168/B045 + B037-B048 range + settled absent; non-frozen oldest head present with fm), STRATEGY-TEST PASS.
+consumer-check: live measure() 03:53 backlog 22 / flippable 9 (frozen 13 + settled 0); oldest10 n=9 head row 1606 CTX-ASSET-B001 beat B001 status done-unreviewed lane noema producer [dispatcher,noema,ravi] target plans/context/B001.md; every oldest10 entry _frozen_beat None with beat/status/producer present → PASS.
