@@ -1,0 +1,24 @@
+# STRATEGY — 2026-12-13 22:34 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
+
+**Review mode: SURGE** — flow in 134/h vs reviewed 39/h · backlog 159, slope +95.0/h, projected 1 h 254.0, oldest 4.9 h; finished 134/h, reviewed 39/h
+- dispatcher: 3 of 4 slots on oldest reviews
+- every lane: ≥2 oldest reviews per run (rows it did not produce)
+- learning + teamwork: 100% of their lease on reviews
+- production minting: paused except ESC/T0/F5/PDF-approval
+- previous decision effective: True
+
+## Other problems → actions
+- STARVE learning: claimable 0 → main mints ≥4 atomic rows for learning this run, or points learning at reviews
+- STARVE teamwork: claimable 0 → main mints ≥2 atomic rows for teamwork this run, or points teamwork at reviews
+- FLOOD context: claimable 52 > 2 h of work → no new context rows; dispatcher overflow takes oldest
+- FLOOD noema: claimable 266 > 2 h of work → no new noema rows; dispatcher overflow takes oldest
+- FLOOD dispatcher: claimable 83 > 2 h of work → no new dispatcher rows; dispatcher overflow takes oldest
+- LOAD 5.66× CPUs → spawn cap 1, renders serialized, reviews (cheap) before builds
+
+## Changed this run
+- mode SURGE kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why
+
+## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason
+- none received — a lane missing its rec is a fault the TLDR names
+
+Bands: NORMAL <40 · ELEVATED >40 or projected >60 or oldest >2 h · SURGE >90 or projected >120 or oldest >4 h. Down only below 30 / 70 with slope ≤0. Held 3 runs still worsening → one step up.

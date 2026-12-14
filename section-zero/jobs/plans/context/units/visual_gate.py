@@ -149,7 +149,7 @@ def narration_source(pdf):
     import re as _re, glob as _g
     t = pdf_text(pdf)
     if 'VISUAL STORY' in t.upper(): return t, 'pdf-text'
-    m = _re.search(r'unit-(\d\d)-.*?v(\d+)', os.path.basename(pdf))
+    m = _re.search(r'unit-(\d\d)-.*?v(\d+[a-z]?)', os.path.basename(pdf))   # v6b fix round 1: letter-suffixed versions read their own sidecar
     if not m: return t, 'pdf-text'
     here = os.path.dirname(os.path.abspath(__file__))
     for d in (os.path.dirname(os.path.abspath(pdf)), os.path.join(here, f'unit-{m.group(1)}')):
@@ -184,7 +184,7 @@ def panel_gate(text, panel_ids):
     return (not miss), {'panels_described': sum(1 for n in panel_ids if pb.get(n, 0) >= PANEL_MIN_WORDS), 'panels': len(panel_ids), 'missing_or_short': miss}
 def unit_panel_ids(pdf):
     import re as _re, glob as _g, json as _j
-    m = _re.search(r'unit-(\d\d)-.*?v(\d+)', os.path.basename(pdf))
+    m = _re.search(r'unit-(\d\d)-.*?v(\d+[a-z]?)', os.path.basename(pdf))   # v6b fix round 1: letter-suffixed versions read their own sidecar
     if not m: return None
     here = os.path.dirname(os.path.abspath(__file__)); u = os.path.join(here, f'unit-{m.group(1)}')
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(pdf)), f'desc_v{m.group(2)}.json')): u = os.path.dirname(os.path.abspath(pdf))

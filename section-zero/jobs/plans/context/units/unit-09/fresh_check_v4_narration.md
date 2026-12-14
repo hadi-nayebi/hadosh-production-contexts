@@ -36,3 +36,14 @@ Times: all 15 windows match desc_v3 t0/t1 (rounded to 0.01 s). TARGET: header st
 20 pages; narration from p12. Rendered at 88 dpi and checked visually: P1–P15 each sit right of their own thumbnail, WHY IT WORKS on p20, no overflow. Pages are full-page rasters (no selectable text layer).
 
 OFF: 5
+
+## Fix round 1 — 2026-12-13 22:35 EST
+Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified by viewing the panel image myself (full size + zoomed crops). Verdicts above unchanged; a fresh re-check is still needed for 0 OFF.
+| Item | OFF → fix |
+|---|---|
+| P1 | origin "lower left" → bottom of frame, centre-left; cluster "centre frame" → right of centre, upper half. |
+| P6 | "settle into loose families" → star right of centre, teal/blue/lilac/pink/green/orange/yellow directions interleaved all round, no colour grouped. |
+| P8 | "grouped loosely in families by colour" → about thirty directions from one origin left of centre, colours interleaved, no grouping. |
+| P13 | banned word removed entirely; sentence now: only the paper's title and "Google · 2017" are lettered on it (grep count of the word in md = 0). |
+| WHY IT WORKS | "cluster by family" → "arrive all round the origin, many colours mixed together"; "from the very first units" → "first met in Units 4–5". |
+Page 1 header now "Section Zero · Unit 9 · Language space · v4 · status" (was v3). Rebuilt unit-09-storyboard-v4.pdf, 20 pp, sha256 84f5c6cd3620f58b1fe078552b3204601cd2b79a9a081d482448c3f6b1997b99. visual_gate --narration 91 → exit 0, 15/15, VISUAL STORY 1198, WHY 249.

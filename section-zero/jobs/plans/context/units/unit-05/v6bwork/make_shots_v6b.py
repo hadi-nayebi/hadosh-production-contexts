@@ -16,17 +16,18 @@ az0 = math.atan2(rel[1], rel[0]); el0 = math.asin(rel[2] / dist)
 for k, (daz, del_) in enumerate([(0, 0), (35, 8), (70, 16)]):
     az = az0 + math.radians(daz); el = el0 + math.radians(del_)
     eye = o + dist * np.array([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)])
-    sh = dict(panel=1210 + k, kind='custom', res=[960, 540], samples=16, origin=O, arrows=arrows, r=0.022, core=0.04, eye=eye.tolist(), target=O, lens=F['lens_mm'] * 0.62,
+    sh = dict(panel=1210 + k, kind='custom', res=[960, 540], samples=16, origin=O, arrows=arrows, r=0.022, core=0.04, eye=eye.tolist(), target=O, lens=F['lens_mm'] * 0.9,
               why='P121 B051 one continuous orbit, frame %d/3' % (k + 1))
     if k == 2:
         sh['axes'] = [dict(name=a, **{'from': O, 'to': (o + np.array(v) * 2.4).tolist()}, col='#cfd6e2', r=0.008, strength=0.9, head=[0.12, 0.03]) for a, v in
                       (('size', (1, 0, 0)), ('history', (0, 1, 0)), ('speed', (0, 0, 1)))]
     S.append(sh)
 # P114 re-render: one marker, no far-origin glow, camera off-axis
-p = dict(old[114]); p.update(gcore=0, r=0.03, mcore=0.13, mstrength=8, malpha=0.7, eye=[8.6, 3.6, 2.6], target=[-2.2, 0, 0], lens=38, stem_strength=0.5, stem_alpha=0.5,
-         why='P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~22 deg off-axis so cones show their sides')
+p = dict(old[114]); p.update(gcore=0, r=0.03, mcore=0.13, mstrength=8, malpha=0.7, eye=[6.8, 5.4, -4.6], target=[-2.2, 0, 0], lens=38, stem_strength=0.5, stem_alpha=0.5,
+         why='P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~38 deg off-axis (picked from candidates 1143/1144: 1144) so every cone shows its side')
 S.append(p)
-for pid, eye in ((1143, [7.4, -6.2, 3.0]), (1144, [6.8, 5.4, -4.6])):   # candidates further off-axis (cyan head side-on)
+for pid, eye in ((1143, [7.4, -6.2, 3.0]), (1144, [6.8, 5.4, -4.6]), (1142, [8.6, 3.6, 2.6])):   # 1142 = first try (cyan still a ball)
+      # candidates further off-axis (cyan head side-on)
     q = dict(p); q.update(panel=pid, eye=eye); S.append(q)
 # P101 print-only twin (same camera) so the printed tags can sit above the tubes
 p = dict(old[101]); p.update(panel=191, kind='print', why='P101 twin: print only, same camera (tag patches)')
@@ -36,7 +37,7 @@ TAGS = {'houseboat': (697, 463, 857, 502), 'hovercraft': (882, 455, 1036, 492), 
 p['proj_extra'] = {f'{n}_{c}': wp(*xy) for n, b in TAGS.items() for c, xy in (('tl', (b[0], b[1])), ('br', (b[2], b[3])), ('tr', (b[2], b[1])), ('bl', (b[0], b[3])))}
 S.append(p)
 # P107 (B049.1) print gone, camera eased oblique, same arrows
-p = dict(old[103]); p.update(panel=107, eye=[-0.283, -5.0, 2.9], target=[-0.283, 0.25, 0.25], lens=48, core=0.0001, spheres=[dict(c=[0, 0, 0.25], r=0.05, strength=12, name='origin')], why='P107 B049.1 end: camera eased from top-down to oblique; tags ride with tips')
+p = dict(old[103]); p.update(panel=107, eye=[-0.283, -6.6, 3.6], target=[-0.1, 0.4, 0.25], lens=52, core=0.0001, spheres=[dict(c=[0, 0, 0.25], r=0.05, strength=12, name='origin')], why='P107 B049.1 end: camera eased from top-down to oblique; tags ride with tips')
 S.append(p)
 # P123 (B052.1) off-axis, shafts run far back, no glow at any crossing
 S.append(dict(panel=123, kind='straight', axis=[1, 0, 0], T0=[0, 0, 0], D=60, R=1.6, samples=24, res=[960, 540], eye=[9.6, -1.55, 0.95], target=[0, 0.1, 0], lens=40, r=0.029, core=0.001,

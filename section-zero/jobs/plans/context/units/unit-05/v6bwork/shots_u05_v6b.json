@@ -426,7 +426,7 @@
    0.0011149553361313735,
    0.10305043450160944
   ],
-  "lens": 104.62499999999999,
+  "lens": 151.87499999999997,
   "why": "P121 B051 one continuous orbit, frame 1/3"
  },
  {
@@ -638,7 +638,7 @@
    0.0011149553361313735,
    0.10305043450160944
   ],
-  "lens": 104.62499999999999,
+  "lens": 151.87499999999997,
   "why": "P121 B051 one continuous orbit, frame 2/3"
  },
  {
@@ -850,7 +850,7 @@
    0.0011149553361313735,
    0.10305043450160944
   ],
-  "lens": 104.62499999999999,
+  "lens": 151.87499999999997,
   "why": "P121 B051 one continuous orbit, frame 3/3",
   "axes": [
    {
@@ -942,9 +942,9 @@
   "mstrength": 8,
   "malpha": 0.7,
   "eye": [
-   8.6,
-   3.6,
-   2.6
+   6.8,
+   5.4,
+   -4.6
   ],
   "target": [
    -2.2,
@@ -952,7 +952,7 @@
    0
   ],
   "lens": 38,
-  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~22 deg off-axis so cones show their sides",
+  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~38 deg off-axis (picked from candidates 1143/1144: 1144) so every cone shows its side",
   "gcore": 0,
   "stem_strength": 0.5,
   "stem_alpha": 0.5
@@ -994,7 +994,7 @@
    0
   ],
   "lens": 38,
-  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~22 deg off-axis so cones show their sides",
+  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~38 deg off-axis (picked from candidates 1143/1144: 1144) so every cone shows its side",
   "gcore": 0,
   "stem_strength": 0.5,
   "stem_alpha": 0.5
@@ -1036,7 +1036,49 @@
    0
   ],
   "lens": 38,
-  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~22 deg off-axis so cones show their sides",
+  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~38 deg off-axis (picked from candidates 1143/1144: 1144) so every cone shows its side",
+  "gcore": 0,
+  "stem_strength": 0.5,
+  "stem_alpha": 0.5
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "kind": "phantom",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 60,
+  "R": 1.6,
+  "panel": 1142,
+  "m": -2.6,
+  "r": 0.03,
+  "core": 0.2,
+  "mcore": 0.13,
+  "mstrength": 8,
+  "malpha": 0.7,
+  "eye": [
+   8.6,
+   3.6,
+   2.6
+  ],
+  "target": [
+   -2.2,
+   0,
+   0
+  ],
+  "lens": 38,
+  "why": "P114 v6b: exactly one ghosted marker (same material/size ratio as P112), global origin hidden, camera ~38 deg off-axis (picked from candidates 1143/1144: 1144) so every cone shows its side",
   "gcore": 0,
   "stem_strength": 0.5,
   "stem_alpha": 0.5
@@ -1171,15 +1213,15 @@
   "col_v4": true,
   "eye": [
    -0.283,
-   -5.0,
-   2.9
+   -6.6,
+   3.6
   ],
   "target": [
-   -0.283,
-   0.25,
+   -0.1,
+   0.4,
    0.25
   ],
-  "lens": 48,
+  "lens": 52,
   "why": "P107 B049.1 end: camera eased from top-down to oblique; tags ride with tips",
   "core": 0.0001,
   "spheres": [

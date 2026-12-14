@@ -1,0 +1,38 @@
+{
+ "t": "2026-12-13 22:34",
+ "backlog": 159,
+ "oldest_h": 4.9,
+ "finished_1h": 134,
+ "reviewed_1h": 39,
+ "claimable": {
+  "context": 52,
+  "learning": 0,
+  "reviews": 5,
+  "noema": 266,
+  "teamwork": 0,
+  "dispatcher": 83
+ },
+ "esc_overdue": 0,
+ "load_ratio": 5.66,
+ "review_mode": "SURGE",
+ "slope_per_h": 95.0,
+ "projected_1h": 254.0,
+ "stuck_runs": 0,
+ "alloc": {
+  "dispatcher_review_slots": 3,
+  "lane_min_reviews": 2,
+  "learning_teamwork_review_share": 1.0,
+  "mint_production": "paused except ESC/T0/F5/PDF-approval"
+ },
+ "actions": [
+  "STARVE learning: claimable 0 \u2192 main mints \u22654 atomic rows for learning this run, or points learning at reviews",
+  "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
+  "FLOOD context: claimable 52 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
+  "FLOOD noema: claimable 266 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
+  "FLOOD dispatcher: claimable 83 > 2 h of work \u2192 no new dispatcher rows; dispatcher overflow takes oldest",
+  "LOAD 5.66\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds"
+ ],
+ "prev_effective": true,
+ "changed": [],
+ "recs": []
+}

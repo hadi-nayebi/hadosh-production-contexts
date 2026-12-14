@@ -41,3 +41,17 @@ Times: all 20 panel windows match desc_v3 t0/t1. TARGET labelling: every block i
 27 pages; narration pp17–27. Rendered at 88 dpi and checked visually: P1–P20 each sit right of their own thumbnail, beat headers in order, WHY IT WORKS on p27, no text overflow. Pages are full-page rasters (no selectable text layer).
 
 OFF: 7
+
+## Fix round 1 — 2026-12-13 22:35 EST
+Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified by viewing the panel image myself (full size + zoomed crops). Verdicts above unchanged; a fresh re-check is still needed for 0 OFF.
+| Item | OFF → fix |
+|---|---|
+| P2 | key "bottom centre" → "bottom left". |
+| P6 | wood ink "cream" → "amber/gold" (key too: wood amber / brick rose / stone blue-grey); striped bundle: pink and blue-grey strands clear, amber strand hard to see. |
+| P7 | "cream (wood)" → "amber (wood)". |
+| P9 | "each labelled at its tip" → only house, houseboat and boatness carry labels; blue, white, pink boat arrows unlabelled. |
+| P17 | "arrows hold" + "PROPOSED swing (not drawn)" → the wood arrow swings from just left of brick near the top to the left beside stone, stone settles slightly lower, other eleven keep P16 places; swing is drawn; only dashed ghosts stay PROPOSED. |
+| P18 | "arrows hold" → home swings to straight up, brick tilts right of it, house leans further right toward boat, boat rises a little; four fan under "things people make". |
+| P19 note | added: patrol, sport, transport swing downward on the right, closer together. |
+| WHY IT WORKS | "as in B034" → "as each boat sat at the tip of its arrow in B049–B051". |
+narr_pages.py gained optional env NARR_P1_HEADER (repaints page-1 top-left header) — page 1 now reads "Section Zero · Unit 7 · v4 · status" (was v3). Rebuilt unit-07-storyboard-v4.pdf, 27 pp, sha256 0cccabf36050ab7d63bc95f0a3adb672eaa71f25835d79416af763de70105988. visual_gate --narration 79 → exit 0, 20/20, VISUAL STORY 1738, WHY 330.

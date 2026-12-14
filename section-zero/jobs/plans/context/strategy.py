@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""strategy.py — Ravi's DYNAMIC supervision strategy (Hadi 2026-12-13 22:26:
+"your strategy cannot be fixed… adjust before a bottleneck becomes a real bottleneck…
+every TLDR reason whether your supervising strategy is effective and what you change").
+
+Reads the live row files, measures leading indicators, picks a MODE per problem with
+hysteresis (so it does not flap), and writes the allocation every lane and the dispatcher obey:
+  plans/hq/STRATEGY.json  (machine: lane_queue.py + dispatcher read it)
+  plans/hq/STRATEGY.md    (human: modes, why, what changed vs last run)
+  <goal>/hidden_files/strategy/HISTORY.jsonl (one line per run → trend + effectiveness)
+
+Problems watched (each has thresholds UP and DOWN, and a projection one hour ahead):
+  REVIEW   backlog of done-unreviewed rows, its slope/h, oldest age
+  STARVE   a lane with < 2 claimable rows (main must mint for it)
+  FLOOD    a lane with far more claimable than it can eat in 2 h (stop minting there)
+  LOAD     load5 / CPUs (spawn cap; heavy renders serialized)
+  ESC      escalation rows past deadline
+Effectiveness: the previous run's decisions are judged by whether the indicator moved the
+right way since; a mode held 3 runs with the indicator still worsening ESCALATES one step.
+
+Usage: strategy.py            (measure, decide, write, print summary)
+       strategy.py --dry      (print only)
+       strategy.py --test     (planted cases for the mode logic)
+"""
+import os, sys, json, re, time, datetime
+os.environ['TZ'] = 'America/New_York'; __import__('time').tzset()  # 22:35 fix: run without TZ wrote a UTC history line (finished 0/h, oldest 9.9 h) and reset stuck_runs
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+HQ = os.path.join(HERE, '..', 'hq')
+HIST = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/strategy/HISTORY.jsonl')
+CPUS = 1.5
+LEASE = {'context': 3, 'learning': 2, 'reviews': 3, 'noema': 6, 'teamwork': 1, 'dispatcher': 8}
+# allocation per review mode
+REVIEW_ALLOC = {
+    'NORMAL':   {'dispatcher_review_slots': 1, 'lane_min_reviews': 0, 'learning_teamwork_review_share': 0.0,
+                 'mint_production': 'normal'},
+    'ELEVATED': {'dispatcher_review_slots': 2, 'lane_min_reviews': 1, 'learning_teamwork_review_share': 0.5,
+                 'mint_production': 'normal'},
+    'SURGE':    {'dispatcher_review_slots': 3, 'lane_min_reviews': 2, 'learning_teamwork_review_share': 1.0,
+                 'mint_production': 'paused except ESC/T0/F5/PDF-approval'},
+}
+ORDER = ['NORMAL', 'ELEVATED', 'SURGE']
+
+def parse_t(s):
+    s = str(s or '').strip().strip('"')
+    for f in ('%Y-%m-%d %H:%M EST', '%Y-%m-%d %H:%M', '%Y-%m-%dT%H:%M', '%Y-%m-%dT%H:%M:%S'):
+        try: return datetime.datetime.strptime(s[:len(datetime.datetime.now().strftime(f))] if 'EST' not in f else s, f)
+        except Exception: pass
+    m = re.match(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', s)
+    if m:
+        try: return datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y-%m-%d %H:%M')
+        except Exception: return None
+    return None
+
+def review_mode(prev, B, slope, oldest_h, stuck_runs):
+    """hysteresis + projection + escalation when holding fails."""
+    proj = B + max(slope, 0)  # one hour ahead
+    i = ORDER.index(prev) if prev in ORDER else 0
+    # step up early (before it is a bottleneck)
+    if B > 90 or proj > 120 or oldest_h > 4: target = 2
+    elif B > 40 or proj > 60 or oldest_h > 2: target = 1
+    else: target = 0
+    if target < i:  # step down only when clearly below the lower band and not rising
+        if i == 2 and not (B < 70 and slope <= 0): target = 2
+        elif i == 2: target = 1
+        elif i == 1 and not (B < 30 and slope <= 0): target = 1
+    if target == i and stuck_runs >= 3 and i < 2: target = i + 1  # holding failed 3 runs → escalate
+    return ORDER[target], proj
+
+def measure():
+    import lane_queue as lq
+    now = datetime.datetime.now()
+    allr = list(lq.rows())
+    du = [d for d in allr if d.get('status') == 'done-unreviewed']
+    ages = [(now - t).total_seconds() / 3600 for t in (parse_t(d.get('updated')) for d in du) if t]
+    hour = now - datetime.timedelta(hours=1)
+    fin = sum(1 for d in allr if d.get('status') in ('done', 'done-unreviewed') and (parse_t(d.get('updated')) or now - datetime.timedelta(days=9)) > hour)
+    rev = sum(1 for d in allr if d.get('status') == 'done' and (parse_t(d.get('updated')) or now - datetime.timedelta(days=9)) > hour)
+    claim = {l: len(lq.claimable(l)) for l in LEASE}
+    esc_over = 0
+    for d in allr:
+        if str(d.get('id', '')).upper().startswith('ESC-') and d.get('status') in ('pending', 'claimed', 'running'):
+            m = re.search(r'dl (\d{4}-\d\d-\d\d \d\d:\d\d)', str(d.get('waiting_for') or ''))
+            if m and parse_t(m.group(1)) and parse_t(m.group(1)) < now: esc_over += 1
+    try: load5 = float(open('/proc/loadavg').read().split()[1])
+    except Exception: load5 = 0.0
+    return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'oldest_h': round(max(ages) if ages else 0, 1),
+            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over,
+            'load_ratio': round(load5 / CPUS, 2)}
+
+def decide(m, hist):
+    prev = hist[-1] if hist else {}
+    prev_mode = prev.get('review_mode', 'NORMAL')
+    # slope from the snapshot ~1 h back (or the oldest available)
+    past = [h for h in hist if h.get('t') and parse_t(h['t']) and (parse_t(m['t']) - parse_t(h['t'])).total_seconds() >= 1800]
+    slope = 0.0
+    if past:
+        h = past[-1]; dt = (parse_t(m['t']) - parse_t(h['t'])).total_seconds() / 3600
+        slope = round((m['backlog'] - h.get('backlog', m['backlog'])) / max(dt, 0.25), 1)
+    if not past:  # no hour of history yet → use the flow: finishes in minus reviews out
+        slope = float(m['finished_1h'] - m['reviewed_1h'])
+    stuck = prev.get('stuck_runs', 0) + 1 if (prev and m['backlog'] >= prev.get('backlog', 0) and prev_mode != 'NORMAL') else 0
+    mode, proj = review_mode(prev_mode, m['backlog'], slope, m['oldest_h'], stuck)
+    acts = []
+    starve = [l for l, n in m['claimable'].items() if l != 'reviews' and n < 2]
+    flood = [l for l, n in m['claimable'].items() if n > LEASE[l] * 4 * 2]
+    for l in starve: acts.append(f'STARVE {l}: claimable {m["claimable"][l]} → main mints ≥{LEASE[l]*2} atomic rows for {l} this run, or points {l} at reviews')
+    for l in flood: acts.append(f'FLOOD {l}: claimable {m["claimable"][l]} > 2 h of work → no new {l} rows; dispatcher overflow takes oldest')
+    if m['load_ratio'] > 3: acts.append(f'LOAD {m["load_ratio"]}× CPUs → spawn cap 1, renders serialized, reviews (cheap) before builds')
+    elif m['load_ratio'] < 1.5: acts.append(f'LOAD {m["load_ratio"]}× CPUs → headroom: scale.py may add workers')
+    if m['esc_overdue']: acts.append(f'ESC {m["esc_overdue"]} escalation rows past deadline → dispatcher takes them first; main checks why same run')
+    alloc = dict(REVIEW_ALLOC[mode])
+    effective = None
+    if prev:
+        if prev_mode == 'NORMAL': effective = m['backlog'] <= max(40, prev.get('backlog', 0))
+        else: effective = m['backlog'] < prev.get('backlog', 0)
+    changed = [f'initial strategy: review {mode}'] if not prev else [f'review mode {prev_mode} → {mode}'] if mode != prev_mode else []
+    return {**m, 'review_mode': mode, 'slope_per_h': slope, 'projected_1h': proj, 'stuck_runs': stuck if mode == prev_mode else 0,
+            'alloc': alloc, 'actions': acts, 'prev_effective': effective, 'changed': changed}
+
+def recs(hours=1.0):
+    # side-chat strategy recommendations (Hadi 22:30): HQ.json kind 'strategy-rec' from Dashboard/Reviews/Teamwork
+    import datetime as dt
+    try: msgs = json.load(open(os.path.join(HQ, 'HQ.json')))['messages']
+    except Exception: return []
+    # HQ 'at' stamps are America/New_York; the VM clock is UTC (fix 22:34: naive now() hid every rec)
+    from zoneinfo import ZoneInfo
+    now = dt.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None); out = []
+    for x in msgs[-400:]:
+        if x.get('kind') != 'strategy-rec': continue
+        try: t = dt.datetime.strptime(str(x.get('at', ''))[:16], '%Y-%m-%d %H:%M')
+        except Exception: continue
+        if (now - t).total_seconds() <= hours * 3600:
+            b = x.get('body'); b = b.get('summary', b) if isinstance(b, dict) else b
+            out.append(f"{x.get('from','?')} @{str(x.get('at'))[11:16]}: {str(b)[:240]}")
+    return out
+
+def write(s):
+    json.dump(s, open(os.path.join(HQ, 'STRATEGY.json'), 'w'), indent=1)
+    a = s['alloc']
+    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '',
+          f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']}, slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h; finished {s['finished_1h']}/h, reviewed {s['reviewed_1h']}/h",
+          f"- dispatcher: {a['dispatcher_review_slots']} of 4 slots on oldest reviews",
+          f"- every lane: ≥{a['lane_min_reviews']} oldest reviews per run (rows it did not produce)",
+          f"- learning + teamwork: {int(a['learning_teamwork_review_share']*100)}% of their lease on reviews",
+          f"- production minting: {a['mint_production']}",
+          f"- previous decision effective: {s['prev_effective']}" + (f" · held {s['stuck_runs']} runs without improving" if s['stuck_runs'] else ''),
+          '', '## Other problems → actions'] + [f'- {x}' for x in (s['actions'] or ['none'])] + \
+         ['', '## Changed this run'] + [f'- {x}' for x in (s['changed'] or [f"mode {s['review_mode']} kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why"])] + \
+         ['', '## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason'] + [f'- {x}' for x in (s.get('recs') or ['none received — a lane missing its rec is a fault the TLDR names'])] + \
+         ['', 'Bands: NORMAL <40 · ELEVATED >40 or projected >60 or oldest >2 h · SURGE >90 or projected >120 or oldest >4 h. Down only below 30 / 70 with slope ≤0. Held 3 runs still worsening → one step up.']
+    open(os.path.join(HQ, 'STRATEGY.md'), 'w').write('\n'.join(md) + '\n')
+    os.makedirs(os.path.dirname(HIST), exist_ok=True)
+    with open(HIST, 'a') as f: f.write(json.dumps({k: s[k] for k in ('t', 'backlog', 'oldest_h', 'finished_1h', 'reviewed_1h', 'review_mode', 'slope_per_h', 'stuck_runs', 'load_ratio', 'esc_overdue', 'prev_effective')}) + '\n')
+
+def history():
+    try: return [json.loads(l) for l in open(HIST) if l.strip()]
+    except Exception: return []
+
+def test():
+    ok = True
+    ok &= review_mode('NORMAL', 30, 0, 1, 0)[0] == 'NORMAL'
+    ok &= review_mode('NORMAL', 35, 40, 1, 0)[0] == 'ELEVATED'        # projected crossing → early step up
+    ok &= review_mode('ELEVATED', 35, 5, 1, 0)[0] == 'ELEVATED'       # hysteresis: not below 30
+    ok &= review_mode('ELEVATED', 25, -10, 1, 0)[0] == 'NORMAL'
+    ok &= review_mode('ELEVATED', 50, 5, 1, 3)[0] == 'SURGE'          # held 3 runs, worsening → escalate
+    ok &= review_mode('NORMAL', 160, 30, 3, 0)[0] == 'SURGE'
+    ok &= review_mode('SURGE', 80, -20, 1, 0)[0] == 'SURGE'           # not below 70 yet
+    ok &= review_mode('SURGE', 60, -20, 1, 0)[0] == 'ELEVATED'
+    print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+
+if __name__ == '__main__':
+    if '--test' in sys.argv: test()
+    s = decide(measure(), history()); s['recs'] = recs()
+    if '--dry' not in sys.argv: write(s)
+    print(f"🧭 review {s['review_mode']} (backlog {s['backlog']}, {s['slope_per_h']:+}/h, proj {s['projected_1h']}, oldest {s['oldest_h']}h) · dispatcher review slots {s['alloc']['dispatcher_review_slots']}/4 · lanes ≥{s['alloc']['lane_min_reviews']}/run · minting {s['alloc']['mint_production']}")
+    for a in s['actions']: print('  →', a)
+    for r in s['recs']: print('  rec:', r)
+    print('  recs received (60 min):', len(s['recs']))
+    print('  changed:', '; '.join(s['changed']) or 'kept', '· prev effective:', s['prev_effective'])

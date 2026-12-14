@@ -46,3 +46,11 @@ Checks: clock flagged ESTIMATED in header — yes. All P blocks TARGET — yes. 
 25 pages; narration pp15–25. Rendered at 88 dpi and checked visually: P1–P25 each sit right of their own thumbnail (the P9 thumbnail also shows the house rising up-right), WHY IT WORKS on p25, no overflow. Pages are full-page rasters (no selectable text layer).
 
 OFF: 2
+
+## Fix round 1 — 2026-12-13 22:35 EST
+Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified by viewing the panel image myself (full size + zoomed crops). Verdicts above unchanged; a fresh re-check is still needed for 0 OFF.
+| Item | OFF → fix |
+|---|---|
+| P9 | house direction "up-left" → "up and to the right", tagged "house", above the boat line, houseness teal arrow at its tip. |
+| P21 | bend/tangent claim removed: seven straight cream arrows radiating wide from the node, thinner brown/purple/green stems behind and below, "none of them is drawn bending"; unverifiable "seen from above" → "centred in frame". |
+Page 1 header now "Section Zero · Unit 10 · Follow boat home, then the reveal · v3 · status" (was v2). Rebuilt unit-10-storyboard-v3.pdf, 25 pp, sha256 d4d0b462eabe5473a1322388d0bde0200b00ffb782f2ac55df9269e99ac5743a. visual_gate --narration 76 → exit 0, 25/25, VISUAL STORY 1520, WHY 283.

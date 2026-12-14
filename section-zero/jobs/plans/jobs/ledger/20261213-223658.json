@@ -1,0 +1,359 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U02-9",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/UPDF-APPLY-U02-9.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B017.md": [
+    37367,
+    38563
+   ],
+   "UPDF-APPLY-U02-9.md": [
+    0,
+    426
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B017 to approved Unit2 v5 TLDR-2227",
+  "enqueued_at": 1797219271.9227536
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-10",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "context/reports/UPDF-APPLY-U02-10.md",
+   "jobs/ctx/29412.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B018.md": [
+    38308,
+    39988
+   ],
+   "UPDF-APPLY-U02-10.md": [
+    0,
+    431
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B018 to approved Unit2 v5 TLDR-2227",
+  "enqueued_at": 1797219276.6092403
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-11",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "context/reports/UPDF-APPLY-U02-11.md",
+   "jobs/ctx/29452.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B019.md": [
+    41143,
+    43208
+   ],
+   "UPDF-APPLY-U02-11.md": [
+    0,
+    427
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B019 to approved Unit2 v5 TLDR-2227",
+  "enqueued_at": 1797219279.2336848
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-12",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/reports/UPDF-APPLY-U02-12.md",
+   "jobs/ctx/29492.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B020.md": [
+    38229,
+    40008
+   ],
+   "UPDF-APPLY-U02-12.md": [
+    0,
+    800
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B020 to approved Unit 2 v5 PDF panels P24-P25",
+  "enqueued_at": 1797219303.6117938
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-6",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "context/reports/UPDF-APPLY-U03-6.md",
+   "jobs/ctx/27417.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B026.md": [
+    33745,
+    35491
+   ],
+   "UPDF-APPLY-U03-6.md": [
+    0,
+    1414
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B026 to approved Unit 3 v5 PDF (P10a/P10 verbatim, 4 old-clock lines superseded)",
+  "enqueued_at": 1797219305.9482708
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-8",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/reports/UPDF-APPLY-U02-8.md",
+   "jobs/ctx/29332.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B016.md": [
+    32600,
+    34389
+   ],
+   "UPDF-APPLY-U02-8.md": [
+    0,
+    1987
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B016 to approved Unit 2 v5 PDF P15-P16, 7 superseded stamps, citegate 0",
+  "enqueued_at": 1797219310.4577532
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27257.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797219311.4286275
+ },
+ {
+  "job_id": "UNIT02-APPROVED-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29812.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797219312.5533364
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN1737-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN1737-1213.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "review eff-yes TLDR-2227 oldest backlog",
+  "enqueued_at": 1797219326.7410495
+ },
+ {
+  "job_id": "GAPCLOSE-FWD1733-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD1733-1213.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "settle stale eff-no verdict TLDR-2227",
+  "enqueued_at": 1797219328.8293612
+ },
+ {
+  "job_id": "UPDF-NARR-U01",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/fresh_check_v9_narration.md",
+   "jobs/ctx/28765.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v9_narration.md": [
+    3577,
+    5529
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix OFF from fresh check",
+  "enqueued_at": 1797219342.448654
+ },
+ {
+  "job_id": "UPDF-NARR-U07",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/fresh_check_v4_narration.md",
+   "jobs/ctx/28645.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v4_narration.md": [
+    4576,
+    6222
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix OFF from fresh check",
+  "enqueued_at": 1797219344.969557
+ },
+ {
+  "job_id": "UPDF-NARR-U09",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/fresh_check_v4_narration.md",
+   "jobs/ctx/28685.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v4_narration.md": [
+    3951,
+    5249
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix OFF from fresh check",
+  "enqueued_at": 1797219346.7529376
+ },
+ {
+  "job_id": "UPDF-NARR-U10",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/fresh_check_v3_narration.md",
+   "jobs/ctx/28725.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v3_narration.md": [
+    4649,
+    5598
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix OFF from fresh check",
+  "enqueued_at": 1797219348.2603772
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-13",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "context/reports/UPDF-APPLY-U02-13.md",
+   "jobs/ctx/29532.md",
+   "jobs/ctx/29572.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B021.md": [
+    34472,
+    35876
+   ],
+   "UPDF-APPLY-U02-13.md": [
+    0,
+    1750
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B021 to approved Unit 2 v5 PDF (P26), flip 29572 pending as last U02 anchor",
+  "enqueued_at": 1797219375.1300135
+ },
+ {
+  "job_id": "SWEEP-2236",
+  "author": "ravi",
+  "files": [
+   "context/strategy.py",
+   "context/units/unit-05/VISUAL_NARRATION_v6b.md",
+   "context/units/unit-05/build_pdf_u05_v6b.py",
+   "context/units/unit-05/consolidation_v6b.json",
+   "context/units/unit-05/desc_v6b.json",
+   "context/units/unit-05/v6bwork/make_shots_v6b.py",
+   "context/units/unit-05/v6bwork/render/p1210.proj.json",
+   "context/units/unit-05/v6bwork/render/p1211.proj.json",
+   "context/units/unit-05/v6bwork/shots_u05_v6b.json",
+   "context/units/visual_gate.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1910,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v6b.md": [
+    0,
+    25932
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

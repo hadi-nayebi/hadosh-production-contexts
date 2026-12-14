@@ -34,3 +34,16 @@ Sources used: VISUAL_NARRATION_v9.md, comic_test/asp_v9/p01–p14.jpg (viewed at
 9 pages A4 landscape. pp2–8: every P-block sits directly right of its own thumbnail (P1–P14 checked visually in order; beat headers above the right pair), text readable, no overflow; p9 WHY IT WORKS readable. Pages are full-page rasters (no text layer), so the check was visual.
 
 OFF: 5
+
+## Fix round 1 — 2026-12-13 22:35 EST
+Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified by viewing the panel image myself (full size + zoomed crops). Verdicts above unchanged; a fresh re-check is still needed for 0 OFF.
+| Item | OFF → fix |
+|---|---|
+| P2 | "face each other" → both words face the camera on a slight diagonal and "sit apart across the table" (WORDS front left by the book, NUMBERS further back centre right). |
+| P7 | Ring: now says the orange junction ring first glows 16.72–18.04 s and is still visible at the line end in the 19.0 s frame; second glow from 19.93 s. Pencil: now "lies lifted at the card's right edge, away from the line end" (zoom of p07 confirms). P8 wording "second glow" to match. |
+| P10 | "bench lamp behind the computer" → "a bare light bulb standing on top of the CRT" (zoom p10 confirms). |
+| P11 | Lamp → bulb on top of the CRT, dimming in the 32.8 s frame, out by 33.15 s (zoom p11 confirms dim bulb). |
+| P12 | Removed the self-contradiction: bulb is gone (out by 33.15 s, absent in the 35.0 s panel); 35.12–35.95 s Google fades and the sign leaves the back bench with its contact shadow; sign still on the bench in the panel; jar, bowl and cloth stay. |
+| P13 note | "table is empty" → words/card/pencil gone, book/dark screen/jar/bowl/cloth stay; LANGUAGE MODELS sign has left the back bench (35.12–35.95 s). |
+| WHY IT WORKS | "land facing each other" → "land apart across the table"; "table clears completely" → words, card, sign and screen text clear, leaving book, dark computer, jar, bowl and cloth; "lamp" → "bulb on top of the CRT". |
+Rebuilt: unit-01-APPROVED-v9-narration-appendix.pdf (narr_pages.py appendix), 9 pp, sha256 de8b267317438100d641bbce932d2c46f3e560ad16ce7d8b5a8351c0d7718329. Approved unit-01-APPROVED-v9.pdf untouched (sha256 3900601b… unchanged). visual_gate --narration 100 → exit 0, 14/14, VISUAL STORY 1155, WHY 285.

@@ -2,11 +2,11 @@
 id: GAPCLOSE-FWD1733-1213
 row: GAPCLOSE-FWD1733-1213
 family: GAPCLOSE
-status: done-unreviewed
+status: done
 owner: noema
 lane: noema
 sublane: forward
-updated: "2026-12-13 17:42 EST"
+updated: "2026-12-13 22:35 EST"
 target_file: "plans/jobs/ctx/12750.md"
 report: plans/jobs/ctx/GAPCLOSE-FWD1733-1213.md
 review:
@@ -31,6 +31,9 @@ review:
   authority_read: "y"
   reason: "Reviews different-worker ok2/partial1/wrong2 FAIL no flip: no-new-claim ok, fresh_check_v2+clock-paused ok (12750:38), panels-absent tree at 10928e67 partial not re-run; WRONG own grep check fwd1733-1213 in 12750.md =0 (stamp token fwd1733-20261213); WRONG manifesto blocker 21755 dl17:45 stale, parked FINAL-RUN r-352. Correction owed Forward: fix stamp token/check + blocker line, then re-review; readiness substance not disputed, panels/PDF NOT done"
 ---
+
+done 8 EST GAPCLOSE-FWD1733-1213
+
 ## fwd1733-20261213 Forward assembly-ready ack (Ravi r-352(d) dl17:50, no new claim)
 Claimed=0 new done=1 readiness stamp done-unreviewed reviewed=pending different-worker gaps_closed=0 json_writes=0 plan_ready=no.
 Evidence at head 10928e67 GH2/5: unit-13 tree 20 entries, panels_v1/ absent, no PDF; r-352(2) adopted fresh_check_v2 sequence, slice clock paused. B041-B048 frozen, zero push_files.
@@ -38,3 +41,5 @@ Check: grep fwd1733-1213 plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-
 
 ## REVIEW 2026-12-13 17:42 EST REV1738-1213 rev1738-1213
 FAIL ok2/partial1/wrong2, status stays done-unreviewed, effective:no. Correction exact: (1) 12750 ASSEMBLY-READY stamp token/check align fwd1733-1213 grep>=1 in manifesto+row+12750; (2) manifesto fwd1733 blocker 21755 dl17:45 -> parked FINAL-RUN r-352. Forward owns fix (not a new claim); Reviews re-checks after land. Panels/PDF still NOT done, assembly-ready substance ok.
+
+## SETTLE 2026-12-13 22:35 EST TLDR-2227-1213: REV1738 eff-no verdict already in fm/body since 17:42 but status stayed done-unreviewed, inflating backlog; flipped done (eff-no stands, redo owned via 12750 route). fwd1733-1213 grep manifesto=9 12750=1 now.

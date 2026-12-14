@@ -1,6 +1,6 @@
 {
  "unit": "unit-05",
- "version": "v6",
+ "version": "v6b",
  "items": [
   {
    "id": "frames",
@@ -21,14 +21,14 @@
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
    "done": 0.7,
-   "evidence": "15 TARGET panels are not in film yet (by design); v5 panels unchanged"
+   "evidence": "15+4 TARGET panels not in film yet (by design); independent check v6 OFF 13 -> fix round 1 applied, re-check owed"
   },
   {
    "id": "description",
    "label": "Every line: real spoken time + what moves",
    "weight": 15,
    "done": 1.0,
-   "evidence": "VISUAL_NARRATION_v6.md: 42 per-panel blocks + VISUAL STORY + WHY IT WORKS"
+   "evidence": "VISUAL_NARRATION_v6b.md: 46 per-panel blocks + VISUAL STORY + WHY IT WORKS; unshown fixes marked PLANNED"
   },
   {
    "id": "clock",
@@ -74,16 +74,22 @@
   }
  ],
  "eta_final_est": "after Hadi's stamp of the v6 TARGET panels + film catch-up rows (est.)",
- "cover_note": "v5 rejected for the visual stamp by Hadi 21:41; v6 adds TARGET panels for his 5 items + 16 Ravi flags \u2014 capped 79 until Hadi stamps",
+ "cover_note": "v6b = v6 + fix round 1 (13 OFF from the independent check fixed) \u2014 capped 79 until Hadi stamps",
  "left": [
   "Hadi stamps (or corrects) the TARGET panels",
-  "Film rows LAYER U05 (noema, waiting AUDIO-BASE-100) build items 1\u20135 into scene JSON",
-  "Second photo exact camera match (P120 stage 2 is a blend sketch)",
+  "Film rows LAYER U05 (noema, waiting AUDIO-BASE-100) build items 1-5 into scene JSON",
+  "PLANNED flag panels still owed: F5 low side lift, F8 print-frame ghost, F11 same far shot at B054, F13 first-print ghost, F14 average growth, F16 boatness glow/pulse, F7 one colour map",
   "Wire set: carrack + speedboat wires owed (11 of 13 exist; B055.md:418)",
-  "Flags F1\u2013F16 fixes beyond the TARGET panels (F4 axes, F5 lift, F6 orbit, F9 heads, F10 hub, F15 column, F16 keepsake)",
-  "A different fresh worker re-checks v6 TARGET panels + narration"
+  "A different fresh worker re-checks v6b (fix round 1 rows)"
  ],
  "changes": [
+  "v6b: 13 OFF from independent check fixed (fresh_check_v6_independent.md \u00a7 Fix round 1)",
+  "P101: picture above its own caption band (both lines fit); printed tags sit above the tubes, so no head covers houseboat/hovercraft/speedboat/yacht",
+  "P120: REAL camera match to the speed print (fit_p120.json): print origin = 3D origin, 13 lit arrows on the 13 printed arrows; 4 steps print -> on -> fade -> arrows only; title fits",
+  "P114: one ghosted marker only (far-origin glow hidden), same marker look as P111-P113; camera ~38 deg off-axis so every head is a cone",
+  "New TARGET panels: P107 (B049.1 oblique, tags riding, F2/F3), P121 (B051 one continuous orbit + thin lit axes, F6/F4), P123 (B052.1 off-axis, no hub glow, F10), P133 (B055 \u00b7ness column aligned, F15)",
+  "Narration: every unshown F-fix reworded as PLANNED (no panel yet, flag F#): F4 growth, F5, F7, F8, F9 at P12, F11, F13 at B054, F14, F16",
+  "P141 rebuilt on the one-marker render (20%, matches its caption); P111 notes the sharp fan lands in P112",
   "Hadi item 1 \u2192 P100: computer push + dot\u2192first print on ONE ease (no 3 s dot hold as in the cut)",
   "Hadi item 2 \u2192 P101\u2013P103 (first print: arrows lifted from the exact printed lines in Blender, print fades, no flip) + P120 (second, speed print: 3D turned to its camera, print shown, dissolved)",
   "Hadi item 3 \u2192 P131/P132: 13-boat wire stream across the top over the whole shaft; 'boatness' lands as the LAST wire passes top-centre (B055.md:171 plan 363.40 s)",
