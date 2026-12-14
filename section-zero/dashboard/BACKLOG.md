@@ -4,7 +4,8 @@
 - [x] flags delivered11:40 before FLAGS opened11:44 age understated -> age from delivery + opened_label v158
 - [x] lessons missing L-789..798 stamp L-788 -> applied batch, stamp L-798, taught L-799
 - [x] REF stale13/14 no row -> row50094 REF-REFRESH-1244 context dl13:40 flag1244-3
-- [ ] verify 412x915 + expanded TRENDS/BEATS (inspect pending 12:44); ear45051 dl12:40 flag1244-1 check13:25
+- [x] page v143 ESC wrap + operating/adopted verified mobile clipped=[] 12:50; ear45051 flag1244-1 check13:25
+- [ ] desktop QUALITY 'amber: 5 jobs ran over 5 min' clipped12px (pre-existing, v143 probe)
 
 ## 2026-12-14 10:41 batch (hourly improve, collector v156, snapshot799)
 ## 2026-12-14 11:44 batch (hourly improve, collector v157 793963f, snapshot814; page v142 building; GH remaining 4888 at start)

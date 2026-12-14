@@ -139,3 +139,5 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v140 2026-12-14 09:49 EST page edit (collector v155 snapshot787): TRENDS ELEVATED prominent, SURGE stale-label pill, face/operating/projected/oldest/ESC labels EST; JOBS duplicate-fm 16 dangerous rows one tap deep; builder audit 390px overflow0, BEATS 195/14 approved5 locked9 point ids; 412 by construction (fluid, narrower 390 clean).
 - v141 2026-12-14 10:50 EST: U07 desc-v5 face chip slot, plan-ready scorer/credited-no-data, Trends window labels + backlog age, ESC expansion unbroken ids, Quality red reason — inspect 390px overflow0, builder probe mobile verified all 14 chips one tap deep (snapshot799 v156)
 - v142 2026-12-14 11:48 EST page edit (collector v157 snapshot814): JOBS drift face_label amber, ORIGINS Noema HQ-msg note, UNIT PIPELINE REF stage_label, EST on dl/read times; builder audit mobile390 overflow0, U07 PDF v4 · no score · desc v6 in progress verified; 412 by wider wrapping, expanded TRENDS/BEATS not captured
+
+- v143 2026-12-14 12:50 EST ESC line wrap + operating NORMAL (adopted) label; mobile clipped=[] overflow0 (390px probe)

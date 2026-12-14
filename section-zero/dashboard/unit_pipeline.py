@@ -131,6 +131,15 @@ def build(plans_dir, beats_panel=None, live_frags=None):
             try:
                 with open(ref_path, errors="ignore") as f:
                     ref_line1 = f.readline().strip()
+                    # v159: REF-AUDIT header (row50094 12:45) displaced the
+                    # counts line to line 2; line1-only parse lost ok/rows
+                    # and read job-row pct beside SUPERSEDED counts.
+                    if ref_line1.startswith("# REF-AUDIT"):
+                        ref["ref_audit"] = ref_line1[:200]
+                        ref["ref_superseded"] = "SUPERSEDED" in ref_line1
+                        _am = re.search(r"recount row (\d+)", ref_line1)
+                        ref["ref_recount_row"] = int(_am.group(1)) if _am else None
+                        ref_line1 = f.readline().strip() or ref_line1
             except OSError:
                 pass
             ref["ref_md_line1"] = (ref_line1 or "")[:200] or None
@@ -178,7 +187,11 @@ def build(plans_dir, beats_panel=None, live_frags=None):
         _cm = re.search(r"cells ok(\d+)(?:/mismatch\d+)?(?:/missing\d+)? of (\d+)", ref_line1 or "")
         if _cm:
             ref["ref_cells_ok"], ref["ref_cells_total"] = int(_cm.group(1)), int(_cm.group(2))
-        if ref.get("ref_stale"):
+        if ref.get("ref_superseded"):
+            ref["stage_label"] = f"REF audited {ref.get('ref_at')} · counts SUPERSEDED · recount row {ref.get('ref_recount_row')} · last {ref.get('stage')}"
+            if ref.get("pct") is not None:
+                ref["ref_pct_stale"] = ref["pct"]; ref["pct"] = None
+        elif ref.get("ref_stale"):
             ref["stage_label"] = f"REF stale {ref.get('ref_age_min')}m · last {ref.get('stage')}"
         elif _cm and ref.get("ref_ok") == 0:
             ref["stage_label"] = f"{ref.get('stage')} · cells ok{_cm.group(1)}/{_cm.group(2)}"
