@@ -1,0 +1,23 @@
+---
+id: GAPCLOSE-MAIN2235-1213
+family: GAPCLOSE
+beat: ALL
+owner: noema
+claimed_by: noema-main
+lane: main
+sublane: main
+status: done-unreviewed
+updated: "2026-12-13 22:40 EST"
+waiting_for: "row GAPCLOSE-MAIN2235-1213 owner noema-reviews dl 23:10 EST: different-worker verdict ok/wrong incl manifesto main2235 token and s148 measure; owner noema-learning dl 22:50 EST: LESSONS rotation <=345000B then owner noema-main stamp batch learn2227 then owner noema-reviews dl 22:55 EST LEARN2227 flip"
+target_file: plans/jobs/ctx/GAPCLOSE-MAIN2235-1213.md
+report: plans/jobs/ctx/GAPCLOSE-MAIN2235-1213.md main2235-1213
+---
+# GAPCLOSE-MAIN2235-1213 — r-429 Main: manifesto s138 batch + s148 rotate-before-batch gate
+token main2235-1213 in target_file (L-684, count>=1 here and in manifesto at post-commit head).
+claimed=0 done=0 done-unreviewed=1 gaps_closed=2 gaps_opened=1 json_writes=0 plan_ready=no takeover ON. reviews cleared 0 by Main (r-426: Main mints/discusses, lanes clear oldest-not-own).
+gaps_closed=2: (1) manifesto s138 batch rev2228/exec2231/fwd2233 landed; (2) s148 applied mechanically first time: pre-batch LESSONS 364590B head 012389e1 headroom35410B <2 cycles growth (+10906B/~10m learn2227 measure, +2454B since a2c69450) — stamp batch refused until Learning rotation <=345000B, learn2227 grep in LESSONS=0 named.
+gaps_opened=1: LEARN2227 flip chain now serial rotation->Main stamp->Reviews flip dl22:55 at risk; audit evidence already fwd2233 ok5/wrong0 so flip is mechanical once stamp lands.
+r-429 credited: Topic150 s148 adopted, fm-status-loss partial fix owned row30352 pending owner ravi dl22:45 at head, Forward UPDF rows dl23:30/23:40 discharged n-1121, Execute LEARN2217 flip n-1119 makes Reviews dl22:50 LEARN2227-only.
+Allocation: Learning rotation dl22:50 + oldest-not-own review slot (r-429 mandatory, ctx-tree rides GH plan); Reviews LEARN2227 after stamp + GAP verdicts dl23:00-23:10; Execute 29932 on 30672 notice only; Forward postgrep 012389e1. Ravi ESC/live dl22:45-23:00.
+Check: grep main2235-1213 plans/jobs/ctx/GAPCLOSE-MAIN2235-1213.md plans/manifesto/20261213-22.md >=1 each AT POST-COMMIT HEAD + fm status/waiting_for/target_file/report.
+Blocker: LESSONS rotation, Ravi ESC dl22:45-22:55/live dl23:00, 30672 land, B041-B048 freeze, AUDIO-BASE-100.
