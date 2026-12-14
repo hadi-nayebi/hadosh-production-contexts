@@ -19,7 +19,9 @@
   "LAYER-B043-2 (row 3134, 2026-12-14): B043 main-asset layer verified placed and declared in the compartment - ceramic houseboat + patrol cutter toys side by side on the tray front rim (cutter glide x 915->855 + pale wake on 'patrols the coast'), dashed tag leaders on 'On our map', both arrow tips glowing in turn on size/history/speed, over the LAYER-B043-1 space; approved Unit 4 PDF panels P11/P12 govern. Declaration/source rewrite only, no node/timing/picture change, no absolute film second; AUDIO-BASE-100 pending, staging only.",
   "LAYER-B043-3 (row 3135, 2026-12-14): B043 camera layer declared in the compartment - single inherited-pose hold key at ['@B043', 0], no camera move inside B043 (camera still P11, held P12, approved Unit 4 PDF panels P11/P12 govern; motion is the cutter glide, leaders and tip glow only, no coordinate strip); declaration/source rewrite of the stale ATOM-B043-1-X strip wording only, no node/timing/picture change, no absolute film second; AUDIO-BASE-100 pending, staging only.",
   "LAYER-B043-4 (row 3136, 2026-12-14): B043 pulse layer declared in the compartment - visual.pulses records cutter/coast/map/houseboat -> none (cutter glide+wake, tray-rim wake, leaders on 'On our map', and the held houseboat beside the cutter already carry those mentions; houseboat glow reserved for B044 home) and size/history/speed -> b043-tip-glow lighting both selected arrow tips in turn (approved Unit 4 PDF panels P11/P12, no coordinate strip in B043). Declaration only, no signal/node/timing/picture change, no absolute film second; trio word-onset sync/spacing VERIFY-owed, AUDIO-BASE-100 pending, staging only.",
-  "LAYER-B045-2 (row 3146, 2026-12-14): B045 main-asset layer declared in the compartment - the 12 layers (b039-map flower, Size/History/Speed tray axes, size/history/tray ghosts, lift ring+dash, cutter, houseboat three acted moves, coords bracket) already built by UPDF-APPLY-U04-B045 row 11171 (landed staging 961fcc6, reviewed yes) now carry sourced LAYER-B045-2 whys vs approved Unit 4 v7 P14/P15; declaration only, no node/timing/picture change, beat-local timing untouched, no absolute film second added. Owed: tag placement row 30025 + VERIFY vs P14/P15. AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), staging only."
+  "LAYER-B045-2 (row 3146, 2026-12-14): B045 main-asset layer declared in the compartment - the 12 layers (b039-map flower, Size/History/Speed tray axes, size/history/tray ghosts, lift ring+dash, cutter, houseboat three acted moves, coords bracket) already built by UPDF-APPLY-U04-B045 row 11171 (landed staging 961fcc6, reviewed yes) now carry sourced LAYER-B045-2 whys vs approved Unit 4 v7 P14/P15; declaration only, no node/timing/picture change, beat-local timing untouched, no absolute film second added. Owed: tag placement row 30025 + VERIFY vs P14/P15. AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), staging only.",
+  "LAYER-B045-3 (row 3147, 2026-12-14): B045 camera layer declared in the compartment - single inherited-pose hold key at ['@B045', 0], no camera move inside B045 (camera fixed through B045, approved Unit 4 PDF v7 panels P14/P15 govern; only the houseboat acts size/history/speed in the held framing); declaration only, no node/timing/picture change, no absolute film second; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), staging only.",
+  "LAYER-B045-4 (row 3148, 2026-12-14): B045 pulse layer declared in the compartment - visual.pulses records it/houseboat -> none (the houseboat acting the three moves is the cue) and size/history/speed -> their tray axes lighting only during each move (approved Unit 4 PDF v7 panels P14/P15, bracket naming the axes); declaration only, no signal/node/timing/picture change, no absolute film second; trio word-onset sync/spacing VERIFY-owed, AUDIO-BASE-100 pending, staging only."
  ],
  "beats": [
   {
@@ -561,6 +563,50 @@
      {
       "layer": "b045-coords",
       "why": "LAYER-B045-2 (row 3146) main asset: handwritten bracket [ size, history, speed ] below the green tags, kept through the three moves (P14/P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
+     }
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B045",
+        0
+       ],
+       "pose": "inherited",
+       "hold": true,
+       "why": "LAYER-B045-3 (row 3147) camera: camera HELD for all of B045, one static pose key inherited at B045 entry from the B044 orbit-end tray framing, no interpolation and no camera-move key inside B045; only the houseboat acts the three moves (size slide, history slide, speed lift, returning between) while the selected-pair flower, tray axes, ghosts and bracket hold in the same framing (approved Unit 4 PDF v7 panels P14/P15; plans/context/B045.md UNIT anchor + HADI camera fixed, no camera move, only the houseboat moves; plans/context/b041-045.style.md:6 camera fixed through B045). AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion",
+       "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor, HADI (Hadi 2026-12-11 10:21 camera fixed) + plans/context/b041-045.style.md:6"
+      }
+     ]
+    },
+    "pulses": [
+     {
+      "mention": "it (the houseboat)",
+      "object": "b045-houseboat",
+      "pulse": "none",
+      "why": "LAYER-B045-4 (row 3148) pulses: no separate pulse on 'it' - the ceramic houseboat itself is the thing being moved and acts all three moves at tray centre (P14/P15), so its motion is the cue for the pronoun; a glow pulse on top would double-cue it and compete with the axis lighting. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion",
+      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor"
+     },
+     {
+      "mention": "size",
+      "object": "b045-axis-size (+ b045-coords bracket word)",
+      "pulse": "b045-axis-size",
+      "why": "LAYER-B045-4 (row 3148) pulses: 'size' is cued by the Size tray axis lighting from dim to full only during the houseboat's size slide and return (P14), with the [ size, history, speed ] bracket already naming the axis; one cue per mention, never two at once, no separate pulse signal added on top of the axis light. Word-onset sync/spacing of the size/history/speed trio against the current take is VERIFY-owed (cut onsets >=0.5 s apart, plans/context/B045.md CLOCK; AUDIO-BASE-100 ears still owed), staging only",
+      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
+     },
+     {
+      "mention": "history",
+      "object": "b045-axis-history (+ b045-coords bracket word)",
+      "pulse": "b045-axis-history",
+      "why": "LAYER-B045-4 (row 3148) pulses: 'history' is cued by the History tray axis lighting only during the history slide and return (P14), sequential after size and before speed, never simultaneous; no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
+      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
+     },
+     {
+      "mention": "speed",
+      "object": "b045-axis-speed (+ b045-lift-ring/b045-lift-dash)",
+      "pulse": "b045-axis-speed",
+      "why": "LAYER-B045-4 (row 3148) pulses: 'speed' is cued by the SPEED axis lighting only during the lift (P15), with the ring and dashed drop line appearing under the lifted houseboat; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
+      "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
      }
     ]
    },
