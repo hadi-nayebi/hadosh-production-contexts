@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U05-8",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-3.md",
+   "context/reports/UPDF-VERIFY-U05-4.md",
+   "jobs/ctx/46969.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-3.md": [
+    0,
+    364
+   ],
+   "UPDF-VERIFY-U05-4.md": [
+    0,
+    350
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0813 review eff-yes ok5, VERIFY FAIL-with-owner, gate46969 L-762",
+  "enqueued_at": 1797254374.264967
+ },
+ {
+  "job_id": "ANCHOR-U05-P15",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P15.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P15.md": [
+    0,
+    507
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P15 done-unreviewed: Unit 5 approved panel P15 anchored in B053.md",
+  "enqueued_at": 1797254696.3860312
+ },
+ {
+  "job_id": "ANCHOR-U05-P123",
+  "author": "ravi",
+  "files": [
+   "context/B052.1.md",
+   "context/reports/ANCHOR-U05-P123.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B052.1.md": [
+    15947,
+    17651
+   ],
+   "ANCHOR-U05-P123.md": [
+    0,
+    480
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P123 into B052.1.md verbatim from desc_v7 + narration, film-today owning row 41611",
+  "enqueued_at": 1797254829.5841331
+ },
+ {
+  "job_id": "SYNC-MERGE-0830",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42771.md",
+   "jobs/ctx/42851.md",
+   "jobs/ctx/43211.md",
+   "jobs/ctx/43371.md",
+   "jobs/ctx/43651.md",
+   "jobs/ctx/46314.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0830",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

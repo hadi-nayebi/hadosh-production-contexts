@@ -7,12 +7,12 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: pending
-updated: "2026-12-14 08:03 EST"
+updated: "2026-12-14 08:30 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "re-audit 2026-12-14 08:03 EST AUDIO-PROMO-46274 on live d4f951dc (B026-B107 loudness 0.32 LU, 9 pace retakes, B094.1/B094.3 promoted): FAIL on B103.4 words -> 34787 (other owner) and legacy_pulses=4 -> 46314 (dispatcher, dl 08:10); ears owed 46354 (B001-B035 + 46274 beats), 19720 music joins, 45051 Unit 4. All other checks PASS. Verdict table in plans/context/reports/AUDIO-BASE-100.md."
+waiting_for: "re-audit 2026-12-14 08:30 EST AUDIO-PULSE-46314 on live 8a6857ee: pulses PASS (17 anchored / 0 legacy), player word-anchor resolver fixed (live film failed to load since 4beaa6b7), validate_compartments 0 errors, validate_scene 3 pre-existing picture smoothness errors (B021). Left: 34787 (B103.4 swap landed live c9f1fa37, row verdict owed) + NEW B005_ravi.wav live bytes != JSON (old 3.176 s take, row to mint) ; ears owed 46354, 19720, 45051, 34787. Verdict in plans/context/reports/AUDIO-BASE-100.md."
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
