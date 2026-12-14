@@ -100,7 +100,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
                     for xx in range(8, iw - w - 8, 8):
                         if not free(max(0, xx - pad), max(0, yy - pad), min(iw - 1, xx + w + pad), min(ih - 1, yy + h + pad)): continue  # fresh check v4: >=5 px clearance from frame content
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
-                        _m = 14 / iw; _mh = 14 / ih  # fresh v11: drawn scallops reach ~14 px past the layout box, so keep-outs are tested against the drawn outline
+                        _m = COMIC.get('kom', 14) / iw; _mh = COMIC.get('kom', 14) / ih  # fresh v11: drawn scallops reach ~14 px past the layout box, so keep-outs are tested against the drawn outline
                         if any(Lt.overlap((fb[0] - _m, fb[1] - _mh, fb[2] + _m, fb[3] + _mh), k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if bi == 0 and any(Lt.overlap(fb, k) for k in COMIC.get('ban1', [])): continue  # v4: per-panel zone balloon 1 may not use (reading order: first half on the left)
@@ -137,6 +137,7 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     log.append(f'area {area:.0%}, keep-outs + frame content clear')
     return log
 LETTERED, BOXES, COMIC, DRAWN, OUTBOX = {}, {}, {}, {}, {}
+OUTP = {13: 'both', 17: 'b2'}  # balloons that break the frame (drawn below the panel)
 GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.get('occ_frame', p['panel']):02d}.jpg")
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
@@ -144,7 +145,9 @@ def panel_at(pg, d, p, x, yv):
     COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p["panel"] in (12, 13, 14, 16) else [])  # P17: authored split, balloon 1 may sit top-right (order 1 top-right, 2 below passed fresh_check_v9);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
     COMIC['new'] = p.get('visual') == 'new'  # restored v6 fix (fresh_check_v9: was swallowed by the comment)
     OUT = None  # v6b (fresh_check_v9 P17): stamped art has no clear spot for the authored 2nd sentence at the 42 px floor (measured: widest free column 288 px vs 303 px balloon), so it breaks the frame and sits BELOW the panel, never on the art
-    if p['panel'] in (13, 17): OUT = p['balloons'][1]  # P13 too (fresh v11: no room for both balloons clear of the plaques); p = dict(p, balloons=[p['balloons'][0]], words=len(p['balloons'][0].split()))
+    COMIC['kom'] = 0 if p['panel'] == 17 else 14  # P17 b1 measured 7.2-8.8 native without the outline margin (fresh v10/v11)
+    if OUTP.get(p['panel']) == 'b2': OUT = [p['balloons'][1]]; p = dict(p, balloons=[p['balloons'][0]], words=len(p['balloons'][0].split()))
+    elif OUTP.get(p['panel']) == 'both': OUT = list(p['balloons']); p = dict(p, balloons=[], words=0)  # P13 (fresh v11): no spot on the art clears every plaque by 6 native px; both balloons sit below the panel, read left then right
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20 and p['panel'] != 17: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 2 and p['panel'] != 17:  # v6: other split points (P17 keeps its authored sentence split, fresh_check_v9) of the same words, so a left-to-right / top-to-bottom order can be found (P17)
@@ -161,10 +164,14 @@ def panel_at(pg, d, p, x, yv):
     BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))
     LETTERED[p['panel']] = (im.copy(), BOXES.get(p['panel'], [])); DRAWN[p['panel']] = dict(beat=p['beat'], balloons=list(bl), boxes=[list(map(int, b)) for b in BOXES.get(p['panel'], [])])
     if OUT:
-        Lo = Lt.layout(OUT, 0.34 * pw, 44); ox, oy = x + pw - int(Lo['w']), yv + ph + 66
-        Lt.draw(pg, Lo, ox, oy); OUTBOX[p['panel']] = (ox, oy, ox + int(Lo['w']), oy + int(Lo['h']))
-        DRAWN[p['panel']]['balloons'].append(OUT); DRAWN[p['panel']]['outside_panel'] = [OUT, [ox - x, oy - yv, ox - x + int(Lo['w']), oy - yv + int(Lo['h'])]]
-        LOG[-1] += f" | balloon 2 OUTSIDE the panel (below, right-aligned), B 44px, {int(Lo['w'])}x{int(Lo['h'])} page px"
+        DRAWN[p['panel']]['outside_panel'] = []
+        for j, t in enumerate(OUT):
+            Lo = Lt.layout(t, (0.34 if len(OUT) == 1 else 0.44) * pw, 44)
+            ox = x + pw - int(Lo['w']) if (len(OUT) == 1 or j == 1) else x; oy = yv + ph + 66
+            Lt.draw(pg, Lo, ox, oy); bx = (ox, oy, ox + int(Lo['w']), oy + int(Lo['h']))
+            OUTBOX[p['panel']] = bx if p['panel'] not in OUTBOX else (min(OUTBOX[p['panel']][0], bx[0]), oy, max(OUTBOX[p['panel']][2], bx[2]), max(OUTBOX[p['panel']][3], bx[3]))
+            DRAWN[p['panel']]['balloons'].append(t); DRAWN[p['panel']]['outside_panel'].append([t, [ox - x, oy - yv, bx[2] - x, bx[3] - yv]])
+            LOG[-1] += f" | balloon {j + 1 + len(p['balloons'])} OUTSIDE the panel (below), B 44px, {int(Lo['w'])}x{int(Lo['h'])} page px"
     pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=(30, 60, 150) if p.get('visual') == 'new' else INK, width=7 if p.get('visual') != 'new' else 12)
     n = p['note']
     tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge→U5' if n.startswith('hinge-out') else \
@@ -197,7 +204,8 @@ top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
 npg = math.ceil(len(P) / 4); tl_done = False
 for s in range(0, len(P), 4):
     pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{npg}'); chunk = P[s:s + 4]
-    for k, p in enumerate(chunk): panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut))
+    ex = 190 if any(q['panel'] in OUTP for q in chunk[:2]) and len(chunk) > 2 else 0  # room under a top-row panel whose balloons sit below it
+    for k, p in enumerate(chunk): panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut + ex))
     if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 60 + (max(0, max(b[3] for b in OUTBOX.values()) - (top + ph + strip + gut + 40)) if any(q['panel'] in OUTBOX for q in chunk) else 0)); tl_done = True
     pages.append(pg)
 if not tl_done:

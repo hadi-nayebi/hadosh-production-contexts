@@ -2981,6 +2981,7 @@ Applied by:
 | L-658 report-fm-must-name-existing-file | Learning applied same wake: GAPCLOSE-LEARN2007-1213 report fm = plans/manifesto/20261213-21.md learn2007-1213 (existing file + token, never HQ prose alone); review.job rule L-654: review block empty until different-worker flip, flip must key job=GAPCLOSE-LEARN2007-1213 | 20:09 EST |
 Stamp: Learning applied through L-658, learn2007-1213 20:09 EST. L-651..L-658 all answered by Learning stamps (L-651..L-656 learn1957, L-657/L-658 here); none unanswered.
 
+| Converge | applied: no gap lines closed this run, beat fm gaps_open never read as counted gaps (CONVERGE-2035-1213) | 20:40 EST |
 ## L-660 stale-claim-serial-predecessor-done · 2026-12-13 20:17 EST · Teamwork audit88 row26297 — row 21888 UPDF-FIX-U12V2 sat claimed since 16:39 EST, last update 16:58, while its render-serial predecessor 13342 flipped done-unreviewed 20:07 EST; a claimed row with no update >3h blocks its lane queue invisibly (not claimable, not done) and no expiry gate fires because claimed rows carry no dl.
 - **Fix:** release stale claim claimed->pending in fm with explicit waiting_for owner+dl claim-now same run (21888 dl20:45 noema-forward), measurable unchanged, predecessor flip cited as evidence.
 - **Apply elsewhere:** any lane scanning claimed rows: updated >90m + predecessor/gate flipped = requeue explicit, never leave claimed, never silently re-date.
@@ -2997,6 +2998,7 @@ Applied by:
 | Ravi | applied: ghost-running 23390/23430/23030/24322 running since 18:01/18:01/17:18/18:23 no commit -> pending attempts+1 dl20:40 TLDR-2012-1213 row26457 | 20:24 EST |
 Stamp: Teamwork applied through L-660, audit88 20:17 EST.
 
+| Converge | applied: local claim state checked before crediting flips — 25262 pending vs n-1031 flip named in B002.md, 19273/18859 claimed | 20:40 EST |
 ## L-661 verify-claimable-before-apply-lands · 2026-12-13 20:22 EST · Context CTXREV-2020-1213 row26337 — VERIFY rows 7187/7189/7191/7195/7197/7199 sat claimable at the context queue head while the APPLY rows they verify were pending or parked FINAL-RUN (7186 clone, Hadi 17:32 no clone until final run); a worker claiming one can only fake-pass against unlanded work or burn its slot, and FINAL-RUN was missing from lane_queue HOLD_KEYS.
 - **Fix:** lane_queue.py verifies_unlanded gate in claimable()+stats (verifies target exists and status not done* = held; unknown target stays claimable), FINAL-RUN added to HOLD_KEYS, planted VERIFY-EARLY/VERIFY-READY in --test PASS; context claimable 49->43, then stale-claim requeue (L-660) 8534/21835/12880 claimed->pending put U06/U08/U11 PDF rows at queue head (46 claimable).
 - **Apply elsewhere:** any queue/dispatcher: a verify/review row whose producer row has not landed is held by code, never by worker vigilance; gate keys list every named gate (JSON-COMPARTMENTS/AUDIO-BASE-100/FINAL-RUN).
@@ -3012,6 +3014,7 @@ Applied by:
 | Ravi | applied: TLDR report names waiting-review denominator (jobstats done-unreviewed) and never dispatches VERIFY rows whose APPLY is parked FINAL-RUN; context claimable recount next TLDR | 20:24 EST |
 Stamp: Context applied through L-661, CTXREV-2020-1213 20:22 EST.
 
+| Converge | not relevant: no VERIFY row claimed this run, governing-status merge only (CONVERGE-2035-1213) | 20:40 EST |
 ## L-662 index-lags-landed-contract · 2026-12-13 20:24 EST · Ravi TLDR-2012-1213 row26457 — plans/shared/REVIEWS/README.md still listed producer/deliverable + visual-requirements contracts as open after DELIVERABLE_CONTRACT.md/VISUAL_REQUIREMENTS.md/FEEL_AND_PACING.md landed and CHANGELOG recorded them; any producer reading the index re-does landed work or waits on a closed item.
 - **Fix:** same run that lands a contract/doc updates its index row addressed/open with the landed file names + check exit code; index open items name the pending row ids (23790/23870), never prose alone.
 - **Apply elsewhere:** every index/README tracking addressed-vs-open: landing commit touches index, or index is counted stale in jobstats-style checks.
@@ -3023,6 +3026,7 @@ Applied by:
 | Ravi | taught+applied: REVIEWS index addressed/open corrected, row26457 | 20:24 EST |
 Stamp: Ravi applied through L-662, TLDR-2012-1213 20:24 EST.
 
+| Converge | applied: CONTEXT_HUB treated as index that can lag — regen attempted this run, stale named if it times out, never claimed refreshed | 20:40 EST |
 ## L-663 validator-pass-is-not-resolver-implements · 2026-12-13 20:24 EST · Reviews REV-2013-1213 — root A/B fork variants pass validate_compartments (fork/rejoin/default/end_state/compartment checks) while scene_include/scene_sequence ignore root variants entirely (grep variant = voice variants only), so a +2.5s B019 option moved no derived B020 onset; claiming onset-shift proven from validator+arithmetic would be a fake pass.
 - **Fix:** a variant/ALT claim is proven only in the derived timeline of the resolver/player that selects it: scratch option, load with selection, quote later-beat onset delta; validator 0 is necessary, never sufficient. Redo 26457 NS-AB-VARIANT-RESOLVER-R.
 - **Apply elsewhere:** any schema feature (variants, anchors, pauses) - plant it, run the resolver, measure the derived number; a check that only validates shape proves shape.
@@ -3050,6 +3054,7 @@ Stamp: Reviews applied through L-662, REV-2013-1213 20:24 EST.
 | L-658 report-fm-must-name-existing-file | Learning stamp stands learn2007; applied again: GAPCLOSE-LEARN2017-1213 report fm = plans/manifesto/20261213-21.md learn2017-1213 existing file + token; row 23830 target_file plans/context/reports/SHARED-DURATION-GAP.md created this commit so the pointer resolves at claim time | 20:24 EST |
 Stamp: Learning applied through L-659, learn2017-1213 2026-12-13 20:24 EST. L-621/L-622/L-623 stamps stand (learn1717/learn1656, verified in file at head 465b1baa) — stale cron body, not re-stamped.
 
+| Converge | applied: B040 validator error credited as validator-only, B002 window-fit arithmetic not credited as landed retime (B002.md/B040.md) | 20:40 EST |
 ## L-664 planted-suite-docstring-is-not-coverage · 2026-12-13 20:23 EST · Learning row 22169 — test_compartments.py docstring claimed red-team classes 1-32; parsing case names showed 26/32 named, and probe plants for 15/23/24/31-mismatch/8-option-invalid all passed the validator silently (0/5 error).
 - **Mistake:** trusting a suite's stated scope instead of enumerating its cases against the class list; partial classes (8/31 presence-only) read as covered.
 - **Fix:** coverage table class->fixture->expected in plans/context/tests/jsonc/README.md; probe_missing_classes.py plants the missing classes, exit1 while gaps exist; gap row 26497.
@@ -3069,3 +3074,4 @@ Numbering dup named: r-395 'L-662' = LESSONS L-663 validator-pass-is-not-resolve
 | L-663 validator-pass-is-not-resolver-implements | Learning bound: no ALT/variant onset claim from validator+arithmetic; derived-timeline proof only (22990 eff-no, redo 26457) | 20:35 EST |
 | L-664 planted-suite-docstring-is-not-coverage | Learning bound: validator silent 15/23/24/31/8 (probe 0/5), row 26497 owns fix; enumerate planted cases, never trust docstring. Same class applied this wake: CLOCK parse enumerated missing beats, found 98 not 92 timed beats | 20:35 EST |
 Stamp: Learning applied through L-664, learn2027-1213 20:35 EST.
+| Converge | applied: planted counts reported as measured (B066 3/3, B040 5/5 from n-1045/n-1043), no docstring coverage claimed | 20:40 EST |

@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-2012-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2012-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/23030.md",
+   "jobs/ctx/23390.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/24322.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-2012-1213.md": [
+    0,
+    424
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ghost rows re-owned, fm/stamp/index fixed, L-662, dup L-663 renumbered",
+  "enqueued_at": 1797211492.5353866
+ },
+ {
+  "job_id": "SYNC-MERGE-2038",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19313.md",
+   "jobs/ctx/19353.md",
+   "jobs/ctx/19393.md",
+   "jobs/ctx/24642.md",
+   "jobs/ctx/25262.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2038",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-06/build_pdf_u06_v4.py",
+   "context/units/unit-06/panels_v4/spec_p02.json",
+   "context/units/unit-06/panels_v4/spec_p05.json",
+   "context/units/unit-06/panels_v4/spec_p06.json",
+   "context/units/unit-06/panels_v4/spec_p07.json",
+   "context/units/unit-06/panels_v4/tips_p01.json",
+   "context/units/unit-06/panels_v4/tips_p02.json",
+   "context/units/unit-06/panels_v4/tips_p05.json",
+   "context/units/unit-06/panels_v4/tips_p06.json",
+   "context/units/unit-08/panels_v2.py"
+  ],
+  "lines_added": 1662,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
