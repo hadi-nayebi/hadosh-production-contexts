@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "LAYER-U07-3D",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B066-B068.1 homes local map rebuilt real 3D space3d (bundle bends at halo, 13 cone arrows spec_u07_v2, material sectors B068.1), flat fan retired, root spaces include (row 120",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "bf85360ead44b138f36a54915c42e3363937a4f3"
+ }
+]

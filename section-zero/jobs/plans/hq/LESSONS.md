@@ -2833,5 +2833,5 @@ Applied by:
 | Lane | How | When |
 | Ravi | taught+applied TLDR-1242-1214 rows 12182/12192/18428 | 2026-12-14 12:50 EST |
 
-## L-805 · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
+## L-805 header-displaces-counts-parser-follows · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
 REF-AUDIT header (row50094 12:45, all 14 units) displaced REF counts from line1 to line2; unit_pipeline line1-only parse lost ok/rows and read job-row pct beside SUPERSEDED counts (snapshot827). Any lane adding a header/audit line above a machine-parsed counts line must update the parser same run: parse counts from the next line, carry SUPERSEDED + recount row in the label, pct null. Collector v159 + test_v159 PASS, snapshot829 ref_superseded 11 units, ref_stale [].
