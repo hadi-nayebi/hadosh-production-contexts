@@ -1,0 +1,272 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U04-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U04-4.md",
+   "jobs/ctx/36037.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-4.md": [
+    0,
+    1567
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B039 to approved Unit 4 v7 panel P7, 66 governing lines superseded",
+  "enqueued_at": 1797241024.2787142
+ },
+ {
+  "job_id": "CONVERGE-0435-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B021.md",
+   "context/B026.md",
+   "context/B049.md",
+   "context/B107.2.md",
+   "jobs/ctx/40091.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B021.md": [
+    37579,
+    38193
+   ],
+   "B026.md": [
+    40775,
+    41437
+   ],
+   "B049.md": [
+    209916,
+    210535
+   ],
+   "B107.2.md": [
+    7460,
+    8409
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge P11 v8/B021 PASS/B026 proof/B049 caption governing rows n-1222..n-1236",
+  "enqueued_at": 1797241031.529027
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-6",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/reports/UPDF-APPLY-U04-6.md",
+   "jobs/ctx/36117.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 37,
+  "beat_bytes": {
+   "B041.md": [
+    68143,
+    71594
+   ],
+   "UPDF-APPLY-U04-6.md": [
+    0,
+    1593
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B041 to approved Unit4 v7 P9: unit_pdf sha, locked line, 36 superseded stamps",
+  "enqueued_at": 1797241128.2977722
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-7",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/UPDF-APPLY-U04-7.md",
+   "jobs/ctx/36157.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "B042.md": [
+    72381,
+    75326
+   ],
+   "UPDF-APPLY-U04-7.md": [
+    0,
+    1708
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B042 to approved Unit 4 v7 panel P10: unit_pdf line, locked line, 25 superseded stamps",
+  "enqueued_at": 1797241155.8299406
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-8",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/reports/UPDF-APPLY-U04-8.md",
+   "jobs/ctx/36197.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 47,
+  "beat_bytes": {
+   "B043.md": [
+    83370,
+    88257
+   ],
+   "UPDF-APPLY-U04-8.md": [
+    0,
+    2085
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B043 to approved Unit 4 v7 P11/P12, stamp 45 contradicting governing lines",
+  "enqueued_at": 1797241209.8759613
+ },
+ {
+  "job_id": "ESC-B099-VALIDATORS-0400",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/38077.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: review effective yes: manifest verified 5/5, ear/live owed main 33985"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review stamp corrected to real 04:40 EST",
+  "enqueued_at": 1797241236.4499223
+ },
+ {
+  "job_id": "GATE-GAP-AUTOSETTLE-0413",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/38851.md",
+   "jobs/ctx/40171.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW eff-no verified7 wrong2 redo40171",
+  "enqueued_at": 1797241268.6072795
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-9",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/reports/UPDF-APPLY-U04-9.md",
+   "jobs/ctx/36237.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "B044.md": [
+    81614,
+    94039
+   ],
+   "UPDF-APPLY-U04-9.md": [
+    0,
+    1555
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B044 to approved Unit 4 v7 panel P13, stamp 30 contradicting governing lines",
+  "enqueued_at": 1797241280.4260728
+ },
+ {
+  "job_id": "ESC-FM-UNDATED-0440",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/40211.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0440 answering n-1236..n-1238: ALLOC-0440 + 40211 fm-undated dispatcher dl05:10",
+  "enqueued_at": 1797241290.973719
+ },
+ {
+  "job_id": "SYNC-MERGE-0444",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35877.md",
+   "jobs/ctx/35917.md",
+   "jobs/ctx/35957.md",
+   "jobs/ctx/35997.md",
+   "jobs/ctx/36077.md",
+   "jobs/ctx/36277.md",
+   "jobs/ctx/36317.md",
+   "jobs/ctx/36357.md",
+   "jobs/ctx/36757.md",
+   "jobs/ctx/36797.md",
+   "jobs/ctx/36837.md",
+   "jobs/ctx/36877.md",
+   "jobs/ctx/37677.md",
+   "jobs/ctx/38971.md",
+   "jobs/ctx/39731.md",
+   "jobs/ctx/40051.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0444",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/CHANGELOG_v7.md",
+   "context/units/unit-05/NOEMA_XCHECK_U05_v7.md",
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-05/noema_status_v7.json"
+  ],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CHANGELOG_v7.md": [
+    0,
+    2741
+   ],
+   "NOEMA_XCHECK_U05_v7.md": [
+    0,
+    11911
+   ],
+   "PROGRESS.md": [
+    1564,
+    1806
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

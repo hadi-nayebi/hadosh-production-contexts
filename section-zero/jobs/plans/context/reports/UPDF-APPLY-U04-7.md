@@ -1,0 +1,8 @@
+# UPDF-APPLY-U04-7 — row 36157 anchor B042 to approved Unit 4 v7 (2026-12-14 04:38 EST)
+
+STATS: target plans/context/B042.md; grep -c unit_pdf = 1 (sha f9f8d28d); recomputed sha256 plans/context/units/unit-04-APPROVED-v7.pdf = f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044 (match); locked line verbatim grep count 10; superseded stamps 26 (25 governing lines + governing-block sentence); citegate exit 0; gaps_closed=0 json_writes=0 (context only).
+
+CLAIMS:
+- Added single unit_pdf line + P10 governing block from plans/context/units/unit-04/desc_v7.json panel 10: live 299.27-301.33, beat-local 0.0-2.06, frame_t 301.08; keepsake card leaves first, other 11 rays/tags dim, houseboat+cutter dark-green rays with light-green tags, ring pulses at each tip as its name is spoken; tag-placement target row 30025; picture from staging, not in live (audio-only live).
+- Locked line verbatim from plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:15: "Look at the houseboat and the cutter."; approval plans/context/units/unit-04/APPROVED.md (Hadi 2026-12-14 03:44 EST 100%).
+- Stamped 25 contradicting governing lines (plan_ready-no, CLOCK TEMP film times/delta/green-derived, STABLE not-live, PROPOSED status/clock/narration/visual/conflicts[0-1]/open_questions[0]/gaps[0,1,3], EXEC ring-size proposal, GAPCLOSE PLAN film_range/film_t0/dim lines in 3 sets) "superseded by approved Unit 4 PDF panel P10 (unit-04/APPROVED.md)"; stamp wording avoids repeating the unit_pdf token so grep -c unit_pdf = 1 holds exactly. Aligned lines left unstamped; evidence/history sections declared non-governing where they conflict with P10. Existing UNIT 4 APPROVED PANEL P10 block (ANCHOR-U04-P10) left as-is.
