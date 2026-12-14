@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "LEARN-1343-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-1343-1214.md",
+   "hq/HQ.json",
+   "jobs/ctx/LEARN-1343-1214.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "LEARN-1343-1214.md": [
+    0,
+    446
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learning1343 lessons+uptake+HQ; 51565/51605 done-unreviewed",
+  "enqueued_at": 1797274961.6525757
+ },
+ {
+  "job_id": "SYNC-MERGE-1414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3391.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1414",
+  "author": "ravi",
+  "files": [
+   "context/COMPARTMENT_HIERARCHY.md",
+   "context/VISUAL_COMPARTMENTS.md",
+   "context/to_compartments3.py",
+   "context/visual/samples/unit-05.c3-from-v2skeleton.json"
+  ],
+  "lines_added": 2505,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "COMPARTMENT_HIERARCHY.md": [
+    0,
+    7739
+   ],
+   "VISUAL_COMPARTMENTS.md": [
+    23568,
+    28437
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

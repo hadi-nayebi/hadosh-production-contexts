@@ -1,4 +1,53 @@
-# VISUAL COMPARTMENTS — schema for the visual layer (visual-compartments/2)
+# COMPARTMENTS — schema for unit files, audio + visual together (compartments/3)
+
+> **v3 (2026-12-14 14:1x EST, Hadi 13:56): compartments follow the STORY hierarchy, not the layer type.**
+> ONE FILE PER UNIT holds the unit level and its beats; each beat holds its speech audio block with the
+> words INLINE, its SFX and its visual layers together. Background lives at unit level (a beat overrides only
+> when it changes). Music is ONE continuous film-wide track at video level (root), anchored to unit/beat
+> openings, ducking derived. Anchors resolve only inside the unit file. No separate visual file, no onset
+> files, no stretch files. Placement table + file rule: `COMPARTMENT_HIERARCHY.md`. Everything below about
+> the timing chain (v2), layers, camera, variants, provenance and the resolver still holds INSIDE the unit file;
+> where it says `visual/unit-NN.visual.json` or "exactly one background per beat", v3 supersedes it.
+>
+> ```jsonc
+> // section-zero/unit-05.json                                   (one file = one unit)
+> {"schema": "compartments/3",
+>  "unit": {"id": "unit-05",
+>   "visual": {"src", "grammar", "material", "camera_rig", "grade"?,      // unit defaults
+>              "background": {"asset": "computer-void", "src"},           // ONE, unit level
+>              "assets": {id: {path, sha256}},                            // unit-only assets
+>              "carry_in", "carry", "carry_out", "nodes"},                // spans anchored ["@Bxxx", off]
+>   "sfx": [{"id", "asset", "at": ["@B050", 0.0] | {"word": "B050.w03", "off"}, "src"}],   // cross-beat SFX
+>   "beats": [
+>    {"id": "B049",
+>     "audio": {"take", "take_sha256", "take_dur_s", "lead_s", "tail_s", "pause_after_s",
+>               "transcript", "words": {"take_sha256", "method", "items": [{"id", "w", "t0", "t1"}]}},
+>               // or {"silent_s": n}; words INLINE (written here by visual_audio_block.py), never words_ref
+>     "sfx": [{"id", "asset", "at": {"word": "B049.w03", "off": "std:cut-on-word"}, "gain_db", "src"}],
+>     "visual": {"src", "background"?  /* only when it CHANGES */, "camera", "layers", "choreography",
+>                "variants", "active_variant"}}]}}
+>
+> // section-zero root                                             (video level)
+> {"schema": "compartments/3",
+>  "video": {"units": [{"id": "unit-01", "include": "section-zero/unit-01.json"}, ...],   // order + includes
+>            "music": {"asset": "workshop-score", "track": "continuous", "gain", "ducking": "derived-from-speech",
+>                      "anchors": [{"at": "@B049", "bar": 9}, ...], "src"},              // openings only
+>            "master": {"lufs": -14, "true_peak_dbtp": -1, ...},
+>            "standards": "plans/context/standards/TIMING_STANDARDS.json",
+>            "assets": {...}, "grade": {...}}}
+> ```
+>
+> v3 refusals added to every v1/v2 refusal that still applies (selftest 62/62): anchor into another unit file
+> (word / unit span / unit sfx / `unit-NN:` ref), per-beat music, music as an sfx item, unit-level music, word
+> table outside its beat audio block (beat.words / words_ref / unit onsets), duplicated audio block (copy in the
+> visual / unit `audio_runs` clip list / one take in two beats), beat repeating the unit background, beat
+> without an audio block, more than one unit in a unit file, sfx with unknown asset, sfx in film seconds; at
+> root: unit included twice, beats at video level, music anchored to a word, music in film seconds, stored
+> ducking keys, music split into tracks. v1/v2 docs still read with a WARNING; convert with
+> `to_compartments3.py <legacy.json> --out <file> [--gen-audio]`.
+
+## v2 text (timing chain; still valid inside the unit file)
+
 
 > v2 (2026-12-14 13:5x EST, Hadi 13:34–13:35): the TIMING CHAIN. The audio is the only stored time source;
 > every visual event is `{anchor, off}` — anchor = a word in this beat's audio, the beat opening, the voice
@@ -229,7 +278,11 @@ yet: their compartments are the build spec, background = computer void (LAYER1_B
 workshop room + table).
 
 ## Where it lives and how it reaches the film
-- Authored now: `plans/context/visual/unit-NN.visual.json`, one per unit, validated by
+- v3 (supersedes the line below): authored and applied in ONE place, the unit file
+  `section-zero/unit-NN.json` on staging (stage_writer), schema compartments/3, validator exit 0 required.
+  Until a unit's C3-MIGRATE row lands, a draft unit file may be authored at
+  `plans/context/compartments/unit-NN.json` (same schema, same file name), never a `.visual.json`.
+- (v1/v2, retired by v3) Authored now: `plans/context/visual/unit-NN.visual.json`, one per unit, validated by
   `validate_visual_compartments.py` (exit 0 required for any row to count).
 - Applied: the same blocks are written into the scene unit compartment (`unit.visual`, `beat.visual`) on
   staging through `stage_writer.py`; the generic player maps `background`/`layers`/`camera` onto its existing
@@ -320,6 +373,14 @@ belongs to the onset generator (regenerate per take), not to the visual layer.
 Units 6–14 skeletons follow the same recipe from their PDFs (minted as each PDF reaches its 80% stamp; Unit 7 next).
 
 ## CHANGELOG
+- 2026-12-14 14:1x EST — **compartments/3, story hierarchy** (Hadi 13:56: compartments are nested story
+  sections video → unit → beat, "doesn't necessarily means many different files"; one file per unit, its beats
+  self-consistent; borrowers live in the same file; music at unit/video level, never per beat; plus one
+  continuous film-wide music track). Unit file = unit + beats; beat = audio block (words inline) + sfx +
+  visual; background at unit level, beat override only on change; root = video level (order + includes +
+  music + master + standards + assets + grade) with `validate_root`; 24 new planted refusals (62/62);
+  `to_compartments3.py` converter; real Unit 5 v2-skeleton converted → only the 6 known onset-drift errors,
+  27 resolved event points identical to the v2 form (max diff 0 s). Placement table: COMPARTMENT_HIERARCHY.md.
 - 2026-12-14 13:5x EST — **visual-compartments/2, timing chain** (Hadi, main chat 13:34–13:35: "the only
   source of time is the audio"; every visual event = anchor + offset; anchors = word / beat opening / voice
   end / another visual event; offsets = named standards changed in one place; compiler resolves the chain
