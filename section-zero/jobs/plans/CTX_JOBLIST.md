@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 06:47 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 07:17 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1872,39 +1872,39 @@
 | 1872 | B035 | L | parked 07:19 CTX-L-B035 |
 | 1873 | B040 | L | deferred 18:20 CTX-L-B040 |
 | 1874 | B001 | CLK | done 21:52 CTX-CLK-B001 |
-| 1875 | B002 | CLK | pending (12:51 HQ order, missing row) |
-| 1876 | B003 | CLK | pending (12:51 HQ order, missing row) |
-| 1877 | B004 | CLK | pending (12:51 HQ order, missing row) |
-| 1878 | B005 | CLK | pending (12:51 HQ order, missing row) |
-| 1879 | B006 | CLK | pending (12:51 HQ order, missing row) |
-| 1880 | B007 | CLK | pending (12:51 HQ order, missing row) |
-| 1881 | B008 | CLK | pending (12:51 HQ order, missing row) |
-| 1882 | B009 | CLK | pending (12:51 HQ order, missing row) |
-| 1883 | B010 | CLK | pending (12:51 HQ order, missing row) |
-| 1884 | B011 | CLK | pending (12:51 HQ order, missing row) |
-| 1885 | B012 | CLK | pending (12:51 HQ order, missing row) |
-| 1886 | B013 | CLK | pending (12:51 HQ order, missing row) |
-| 1887 | B014 | CLK | pending (12:51 HQ order, missing row) |
-| 1888 | B015 | CLK | pending (12:51 HQ order, missing row) |
-| 1889 | B016 | CLK | pending (12:51 HQ order, missing row) |
+| 1875 | B002 | CLK | done-partial 6 EST CTX-CLK-B002 |
+| 1876 | B003 | CLK | done-partial 6 EST CTX-CLK-B003 |
+| 1877 | B004 | CLK | done-partial 7 EST CTX-CLK-B004 |
+| 1878 | B005 | CLK | done-partial 5 EST CTX-CLK-B005 |
+| 1879 | B006 | CLK | done-partial 6 EST CTX-CLK-B006 |
+| 1880 | B007 | CLK | done-partial 6 EST CTX-CLK-B007 |
+| 1881 | B008 | CLK | done-partial 7 EST CTX-CLK-B008 |
+| 1882 | B009 | CLK | done-partial 6 EST CTX-CLK-B009 |
+| 1883 | B010 | CLK | done-partial 0 EST CTX-CLK-B010 |
+| 1884 | B011 | CLK | done-partial 1 EST CTX-CLK-B011 |
+| 1885 | B012 | CLK | done-partial 2 EST CTX-CLK-B012 |
+| 1886 | B013 | CLK | done-partial 8 EST CTX-CLK-B013 |
+| 1887 | B014 | CLK | done-partial 1 EST CTX-CLK-B014 |
+| 1888 | B015 | CLK | done-partial 1 EST CTX-CLK-B015 |
+| 1889 | B016 | CLK | done-partial 6 EST CTX-CLK-B016 |
 | 1890 | B017 | CLK | done 21:43 CTX-CLK-B017 |
 | 1891 | B018 | CLK | done 21:50 CTX-CLK-B018 |
 | 1892 | B019 | CLK | done 21:47 CTX-CLK-B019 |
 | 1893 | B020 | CLK | done 21:49 CTX-CLK-B020 |
 | 1894 | B021 | CLK | done 21:50 CTX-CLK-B021 |
-| 1895 | B022 | CLK | pending (12:51 HQ order, missing row) |
+| 1895 | B022 | CLK | done-partial 3 EST CTX-CLK-B022 |
 | 1896 | B023 | CLK | done 21:56 CTX-CLK-B023 |
-| 1897 | B024 | CLK | pending (12:51 HQ order, missing row) |
+| 1897 | B024 | CLK | done-partial 0 EST CTX-CLK-B024 |
 | 1898 | B025 | CLK | done 21:56 CTX-CLK-B025 |
-| 1899 | B026 | CLK | pending (12:51 HQ order, missing row) |
+| 1899 | B026 | CLK | done-partial 2 EST CTX-CLK-B026 |
 | 1900 | B027 | CLK | done 21:57 CTX-CLK-B027 |
-| 1901 | B028 | CLK | pending (12:51 HQ order, missing row) |
+| 1901 | B028 | CLK | done-partial 4 EST CTX-CLK-B028 |
 | 1902 | B029 | CLK | done 21:58 CTX-CLK-B029 |
-| 1903 | B030 | CLK | pending (12:51 HQ order, missing row) |
+| 1903 | B030 | CLK | done-partial 6 EST CTX-CLK-B030 |
 | 1904 | B031 | CLK | done 22:00 CTX-CLK-B031 |
-| 1905 | B032 | CLK | pending (12:51 HQ order, missing row) |
-| 1906 | B033 | CLK | pending (12:51 HQ order, missing row) |
-| 1907 | B034 | CLK | pending (12:51 HQ order, missing row) |
+| 1905 | B032 | CLK | done-partial 7 EST CTX-CLK-B032 |
+| 1906 | B033 | CLK | done-partial 6 EST CTX-CLK-B033 |
+| 1907 | B034 | CLK | done-partial 0 EST CTX-CLK-B034 |
 | 1908 | B035 | CLK | done 21:59 CTX-CLK-B035 |
 | 1909 | B051 | CLK | duplicate-done 01:42 CTX-CLK-B051 |
 | 1910 | B052 | CLK | done 02:37 CTX-CLK-B052 |
@@ -3280,7 +3280,7 @@
 | 3629 | B041 | PLAN-ATOM-pulse | duplicate-done 01:46 ATOM-B041-2 |
 | 3630 | B041 | PLAN-ATOM-camera | done 6 EST ATOM-B041-3 |
 | 3631 | B041 | PLAN-ATOM-space | done 6 EST ATOM-B041-4 |
-| 3632 | B042 | PLAN-ATOM-pulse | done-partial 9 EST ATOM-B042-1 |
+| 3632 | B042 | PLAN-ATOM-pulse | done 7 EST ATOM-B042-1 |
 | 3633 | B042 | PLAN-ATOM-camera | done 4 EST ATOM-B042-2 |
 | 3634 | B042 | PLAN-ATOM-space | done 4 EST ATOM-B042-3 |
 | 3635 | B042 | PLAN-ATOM-text | done 4 EST ATOM-B042-4 |
@@ -3294,39 +3294,39 @@
 | 3643 | B045 | PLAN-ATOM-space | done 01:51 ATOM-B045-2 |
 | 3644 | B045 | PLAN-ATOM-text | done 01:51 ATOM-B045-3 |
 | 3645 | B046 | PLAN-ATOM-space | done 7 EST ATOM-B046-1 |
-| 3646 | B047 | PLAN-ATOM-camera | done-partial 0 EST ATOM-B047-1 |
-| 3647 | B048 | PLAN-ATOM-camera | done-partial 7 EST ATOM-B048-1 |
-| 3648 | B048 | PLAN-ATOM-space | done-partial 7 EST ATOM-B048-2 |
-| 3649 | B048 | PLAN-ATOM-text | done-partial 5 EST ATOM-B048-3 |
-| 3650 | B049 | PLAN-ATOM-camera | done-partial 6 EST ATOM-B049-1 |
-| 3651 | B049 | PLAN-ATOM-space | done-partial 9 EST ATOM-B049-2 |
+| 3646 | B047 | PLAN-ATOM-camera | done 0 EST ATOM-B047-1 |
+| 3647 | B048 | PLAN-ATOM-camera | done 7 EST ATOM-B048-1 |
+| 3648 | B048 | PLAN-ATOM-space | done 7 EST ATOM-B048-2 |
+| 3649 | B048 | PLAN-ATOM-text | done 5 EST ATOM-B048-3 |
+| 3650 | B049 | PLAN-ATOM-camera | done 6 EST ATOM-B049-1 |
+| 3651 | B049 | PLAN-ATOM-space | done 7 EST ATOM-B049-2 |
 | 3652 | B050 | PLAN-ATOM-camera | done 01:59 ATOM-B050-1 |
 | 3653 | B050 | PLAN-ATOM-space | done 01:58 ATOM-B050-2 |
-| 3654 | B053 | PLAN-ATOM-space | done-partial 9 EST ATOM-B053-1 |
+| 3654 | B053 | PLAN-ATOM-space | done 7 EST ATOM-B053-1 |
 | 3655 | B056 | PLAN-ATOM-space | done 02:42 ATOM-B056-1 |
 | 3656 | B059 | PLAN-ATOM-space | done 2026-12-12 03:41 ATOM-B059-1 reviewed effective=yes (R18) |
-| 3657 | B071 | PLAN-ATOM-space | done-partial 2 EST ATOM-B071-1 |
+| 3657 | B071 | PLAN-ATOM-space | done 7 EST ATOM-B071-1 |
 | 3658 | B072 | PLAN-ATOM-pulse | done 22:25 ATOM-B072-1 |
-| 3659 | B072 | PLAN-ATOM-space | done-partial 1 EST ATOM-B072-2 |
+| 3659 | B072 | PLAN-ATOM-space | done 7 EST ATOM-B072-2 |
 | 3660 | B073 | PLAN-ATOM-pulse | done 22:50 ATOM-B073-1 |
-| 3661 | B073 | PLAN-ATOM-text | done-partial 2 EST ATOM-B073-2 |
+| 3661 | B073 | PLAN-ATOM-text | done 7 EST ATOM-B073-2 |
 | 3662 | B074 | PLAN-ATOM-pulse | done 23:05 ATOM-B074-1 |
-| 3663 | B075.1 | PLAN-ATOM-space | done-partial 2 EST ATOM-B075a-1 |
+| 3663 | B075.1 | PLAN-ATOM-space | done 2 EST ATOM-B075a-1 |
 | 3664 | B078 | PLAN-ATOM-space | done 6 EST ATOM-B078-1 |
 | 3665 | B079 | PLAN-ATOM-space | done 6 EST ATOM-B079-1 |
 | 3666 | B079.1 | PLAN-ATOM-space | done 6 EST ATOM-B079a-1 |
-| 3667 | B080 | PLAN-ATOM-space | done-partial 5 EST ATOM-B080-1 |
+| 3667 | B080 | PLAN-ATOM-space | done 8 EST ATOM-B080-1 |
 | 3668 | B081 | PLAN-ATOM-pulse | done 23:05 ATOM-B081-1 |
-| 3669 | B081 | PLAN-ATOM-text | done-partial 6 EST ATOM-B081-2 |
-| 3670 | B082.4 | PLAN-ATOM-space | done-partial 00:57 ATOM-B082d-1 |
-| 3671 | B083 | PLAN-ATOM-text | done-partial 7 EST ATOM-B083-1 |
+| 3669 | B081 | PLAN-ATOM-text | done 8 EST ATOM-B081-2 |
+| 3670 | B082.4 | PLAN-ATOM-space | done 7 EST ATOM-B082d-1 |
+| 3671 | B083 | PLAN-ATOM-text | done 2 EST ATOM-B083-1 |
 | 3672 | B084 | PLAN-ATOM-text | done 22:55 ATOM-B084-1 |
 | 3673 | B085 | PLAN-ATOM-pulse | done 22:58 ATOM-B085-1 |
-| 3674 | B085 | PLAN-ATOM-text | done-partial 6 EST ATOM-B085-2 |
+| 3674 | B085 | PLAN-ATOM-text | done 2 EST ATOM-B085-2 |
 | 3675 | B086 | PLAN-ATOM-text | done 23:01 ATOM-B086-1 |
-| 3676 | B088 | PLAN-ATOM-space | done-partial 9 EST ATOM-B088-1 |
-| 3677 | B094.1 | PLAN-ATOM-space | done-partial 9 EST ATOM-B094a-1 |
-| 3678 | B095 | PLAN-ATOM-text | done-partial 9 EST ATOM-B095-1 |
+| 3676 | B088 | PLAN-ATOM-space | done 2 EST ATOM-B088-1 |
+| 3677 | B094.1 | PLAN-ATOM-space | done 2 EST ATOM-B094a-1 |
+| 3678 | B095 | PLAN-ATOM-text | done 3 EST ATOM-B095-1 |
 | 3679 | B105 | PLAN-ATOM-camera | parked 0 EST ATOM-B105-1 |
 | 3680 | B105 | PLAN-ATOM-space | parked 0 EST ATOM-B105-2 |
 | 3681 | B106 | PLAN-ATOM-pulse | done 23:04 ATOM-B106-1 |
@@ -3371,13 +3371,13 @@
 | 4036 | B066 | W | done 04:03 N-210-R |
 | 4037 | ALL | DOC | duplicate-done 04:16 N-213-R |
 | 4038 | B021-B035 | DOC | duplicate-done 04:16 N-234-R |
-| 4039 | B021 | W | claimed 5 EST N-237-R |
+| 4039 | B021 | W | superseded 5 EST N-237-R |
 | 4040 | B024 | W | duplicate-done 21:28 N-240-R |
 | 4041 | B026 | W | duplicate-done 21:28 N-243-R |
 | 4042 | B029 | W | duplicate-done 21:28 N-246-R |
-| 4043 | B032 | W | pending 20:22 N-249-R |
+| 4043 | B032 | W | done-partial 6 EST N-249-R |
 | 4044 | B035 | W | duplicate-done 21:28 N-252-R |
-| 4045 | B038 | W | pending 20:22 N-255-R |
+| 4045 | B038 | W | done-partial 6 EST N-255-R |
 | 4046 | B041 | W | done 01:22 N-258-R |
 | 4047 | B044 | W | done 01:22 N-261-R |
 | 4048 | B047 | W | done 09:05 N-264-R |
@@ -3394,7 +3394,7 @@
 | 4059 | B101 | W | done-skip 02:58 N-298-R |
 | 4060 | B104 | W | done-skip 02:58 N-301-R |
 | 4061 | B107 | W | done 03:33 N-304-R |
-| 4062 | B110 | W | pending 20:22 N-307-R |
+| 4062 | B110 | W | superseded 6 EST N-307-R |
 | 4063 | B050 | CODE | done 09:19 N-310-R |
 | 4064 | ALL-REDO | LAYERED | done 23:26 LANE-D-REDO |
 | 5000 | B040 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B040-2 (camera) waits on an OPEN gap in plans/context/B040.md. Read the OPEN lines about camera for B040, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B040-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B040; rail_scan.py then resumes ATOM-B040-2. |
@@ -5445,7 +5445,7 @@
 | 8665 | B050 | CONVERGE | done 18:37 CONVERGE-1835 |
 | 8675 | B026 | TLDR | done 18:41 TLDR-1845 |
 | 8685 | B026 | REVIEW | done 19:47 REVIEW-TLDR-1845 |
-| 8695 | none | FIX | pending 18:44 DASH-TREND-SPAWNS-AUTO-1844 |
+| 8695 | none | FIX | claimed 7 EST DASH-TREND-SPAWNS-AUTO-1844 |
 | 8705 | ALL | CTXREV | done 22:17 CTXREV-1843 |
 | 8722 | B016-B017 | GAPCLOSE | done 18:50 GAPCLOSE-1843 |
 | 8739 | ALL | REVIEW | done 18:45 REVIEW-1843 |
@@ -5671,7 +5671,7 @@
 | 10311 | B057-B065 | UPDF-CTX | done 00:18 UPDF-CTX-U06-2343 |
 | 10328 | B035.1 | GAPCLOSE | done 00:18 GAPCLOSE-POINT-2343 |
 | 10345 | ALL | REVIEW | done 00:18 REVIEW-2343 |
-| 10360 | B039-B047 | FIX | pending 23:52 REV-FIX-2343 |
+| 10360 | B039-B047 | FIX | superseded 2 EST REV-FIX-2343 |
 | 10362 |  | FIX | done 2026-12-12 23:49 TEAMWORK-AUDIT47-2349 |
 | 10372 | B057 | TX | done 04:15 TX-U06-LOCK |
 | 10373 | B087 | RES | done 00:20 CTX-RES-B087-2207R |
@@ -5807,7 +5807,7 @@
 | 11531 | B025 | TLDR | done 04:48 TLDR-0403 |
 | 11541 | B083-B086.6 | UPDF-MATCH | done 04:05 UPDF-MATCH-U09 |
 | 11551 | B063 | CONVERGE | done 04:48 CONVERGE-0405-1213 |
-| 11552 | B056 | VERIFY-ATOM | done-partial 5 EST ATOM-B056-1-V-R |
+| 11552 | B056 | VERIFY-ATOM | done 2 EST ATOM-B056-1-V-R |
 | 11562 | B059.1 | VERIFY | done 2 EST TX-U06-EAR-CHECK |
 | 11572 | B036 | UPDF-99 | done 16:22 UPDF-99-U04-R |
 | 11582 | B087-B094 | STD | done 04:18 LEARN-UNIT10-STANDARDS-V9 |
@@ -5848,7 +5848,7 @@
 | 12013 | B050 | CTX-REVIEW | done 14:15 ATOM-B050-1-X-R2 |
 | 12023 | B050 | EXEC-ATOM | review-failed 06:16 ATOM-B050-1-X-R |
 | 12033 | B066 | LAYER | pending 04:51 LAYER-U07-3D |
-| 12073 | B067 | DATA | pending 04:55 DATA-U07-COTTAGE |
+| 12073 | B067 | DATA | claimed 2 EST DATA-U07-COTTAGE |
 | 12088 | B063 | LAYER-camera | review-failed 05:26 LAYER-B063-3-R |
 | 12098 | ALL | CONVERGE | done 05:21 CONVERGE-0505-1213 |
 | 12108 | ALL | CTXREV | done 05:49 CTXREV-0513-1213 |
@@ -6152,7 +6152,7 @@
 | 18811 | B073 | ATOM | done 15:05 FIX-B072-VOID-DUP-1424 |
 | 18812 | B052.1 | FIX | pending 14:35 CAPTION-HOLD-B052-1 |
 | 18813 | ALL | FIX | done 0 EST FIX-STAGEWRITER-PUTBACK |
-| 18859 | B036 | SKEL | pending 5 EST SKEL-U03-AUDIO |
+| 18859 | B036 | SKEL | claimed 2 EST SKEL-U03-AUDIO |
 | 18899 | ALL | CTXREV | done 15:00 CTXREV-1443-1213 |
 | 18939 | B103.5 | STD | done 5 EST STD-B103-5-1 |
 | 18979 | B103.6 | STD | done 6 EST STD-B103-6-1 |
@@ -6163,7 +6163,7 @@
 | 19193 | B049 | AUDIO | pending 0 EST AUDIO-U05-PAUSE |
 | 19233 | B057 | AUDIO | done 16:47 AUDIO-U06-PAUSE |
 | 19273 | B066 | AUDIO | pending 14:50 AUDIO-U07-PAUSE |
-| 19313 | B079.1 | AUDIO | pending 14:50 AUDIO-U08-PAUSE |
+| 19313 | B079.1 | AUDIO | done 6 EST AUDIO-U08-PAUSE |
 | 19353 | B083 | AUDIO | done 6 EST AUDIO-U09-PAUSE |
 | 19393 | B087 | AUDIO | done 6 EST AUDIO-U10-PAUSE |
 | 19433 | B095 | AUDIO | done 6 EST AUDIO-U11-PAUSE |
@@ -6188,7 +6188,7 @@
 | 20214 |  | TEAMWORK | done 2026-12-13 15:20 TEAMWORK-AUDIT78 |
 | 20221 | ALL | REVIEW | done 15:22 REV-CTX-1513 |
 | 20261 | B074 | TLDR | done 15:22 TLDR-1512-1213 |
-| 20308 | B037-B048 | SKEL | pending 5 EST SKEL-U04-CAPTION-KEYS |
+| 20308 | B037-B048 | SKEL | pending 8 EST SKEL-U04-CAPTION-KEYS |
 | 20355 | B043-B048 | REF | done 15:52 REF-U04-ARROW-COUNTS |
 | 20395 | B107.2 | LAYER | done 16:15 LAYER-B1072-PIC-1513 |
 | 20435 | B107.3 | LAYER | parked 2 EST LAYER-B1073-PIC-1513 |
@@ -6227,7 +6227,7 @@
 | 21755 | B049-B056 | TX | parked 3 EST TX-U05-CLONE-SWAP |
 | 21795 | ALL | SHARED | done 2 EST SHARED-STORY-PACK-1213 |
 | 21835 | B079.1 | UPDF | done 3 EST UPDF-FIX-U08-3D |
-| 21888 | B099 | UPDF | pending 16:04 UPDF-FIX-U12V2 |
+| 21888 | B099 | UPDF | claimed 0 EST UPDF-FIX-U12V2 |
 | 21889 | B089 | LAYER-space | parked 0 EST LAYER-B089-JSON-1606 |
 | 21929 | ALL | CONVERGE | done 16:13 CONVERGE-1605-1213 |
 | 21969 | ALL | ALLOC | done 2 EST ALLOC-1600 |
@@ -6387,7 +6387,7 @@
 | 28297 | B032 | UALT | done 1 EST UALT-U03-B032-CONTRAST |
 | 28344 | ALL | REVIEW | done 3 EST REV-BACKLOG-2130 |
 | 28391 | ALL | TEAMWORK | done 7 EST XCHK-STALE-2130 |
-| 28438 | ALL | CTX | pending 3 EST FUTURE-UPDATED-U03 |
+| 28438 | ALL | CTX | done 5 EST FUTURE-UPDATED-U03 |
 | 28478 | B021-B036 | UPDF | done 21:34 UNIT03-APPROVED-1213 |
 | 28518 | B099 | CONVERGE | done 21:37 CONVERGE-2135-1213 |
 | 28565 | B036 | UPDF | done 7 EST UPDF-U05-HADI2141 |
@@ -6402,7 +6402,7 @@
 | 28925 | ALL | CTXREV | done 3 EST CTXREV-2143-1213 |
 | 28965 | U00 | GATE | done 21:46 VISUAL-NARR-GATE-1213 |
 | 29005 | B009 | UPDF-APPLY | done 2 EST UPDF-APPLY-U02-1 |
-| 29052 | U04 | UPDF-NARR | pending 2 EST UPDF-NARR-U04 |
+| 29052 | U04 | UPDF-NARR | done 7 EST UPDF-NARR-U04 |
 | 29092 | B010 | UPDF-APPLY | done 5 EST UPDF-APPLY-U02-2 |
 | 29132 | B011 | UPDF-APPLY | done 5 EST UPDF-APPLY-U02-3 |
 | 29172 | B012 | UPDF-APPLY | done 0 EST UPDF-APPLY-U02-4 |
@@ -6420,10 +6420,10 @@
 | 29652 | B013-B015 | UPDF-VERIFY | pending 21:51 UPDF-VERIFY-U02-FRAMES-2 |
 | 29692 | B016-B018 | UPDF-VERIFY | pending 21:51 UPDF-VERIFY-U02-FRAMES-3 |
 | 29732 | B019-B021 | UPDF-VERIFY | pending 21:51 UPDF-VERIFY-U02-FRAMES-4 |
-| 29772 | B013-B015 | LAYER | pending 21:51 LAYER-U02-TWICE-TOKEN |
+| 29772 | B013-B015 | LAYER | pending 01:54 LAYER-U02-TWICE-TOKEN |
 | 29812 | U02 | GATE | done 3 EST UNIT02-APPROVED-1213 |
 | 29852 | B088-3 | UNOTE | done 3 EST UNOTE-U10-B088-3-MARKER |
-| 29892 | B021 | LAYER | pending 0 EST UPDF-VERIFY-U03-FRAMES-1-R |
+| 29892 | B021 | LAYER | claimed 8 EST UPDF-VERIFY-U03-FRAMES-1-R |
 | 29932 | B002 | ALT | pending 2 EST ALT-ADD-B002-R |
 | 29972 | ALL | SHARED | done 3 EST SHARED-APPROVED-UNITS |
 | 30012 | B106 | CONVERGE | done 22:08 CONVERGE-2205-1213 |
@@ -6435,7 +6435,7 @@
 | 30225 | U05 | LAYER | pending 22:08 LAYER-U05-HADI2141-5 |
 | 30265 | ALL | CTXREV | done 22:15 CTXREV-2213-1213 |
 | 30312 | ALL | TEAMWORK | done 6 EST TEAMWORK-AUDIT92 |
-| 30352 | ALL | MAIN | pending 0 EST MAIN-OWED-2213 |
+| 30352 | ALL | MAIN | pending 2 EST MAIN-OWED-2213 |
 | 30392 | B025 | STAGE | done 4 EST ESC-STAGE-B025-2215 |
 | 30432 | B026 | STAGE | done 6 EST ESC-STAGE-B026-2225 |
 | 30472 | B040 | STAGE | done 1 EST ESC-STAGE-B040-CAP-2240 |
@@ -6444,12 +6444,12 @@
 | 30592 | B059.1 | VERIFY | done 5 EST ESC-PROOF-B0591-390-2250 |
 | 30632 | B032 | STAGE | done 7 EST ESC-STAGE-B032-2220 |
 | 30672 | B002 | LAND | done 2 EST ESC-LAND-29932-2220 |
-| 30712 | B026-B030 | LAYER | pending 22:23 UPDF-VERIFY-U03-FRAMES-2-R |
-| 30752 | B035 | LAYER | pending 22:23 UPDF-VERIFY-U03-FRAMES-3-R |
-| 30799 | B001 | FIX | pending 22:23 FUTURE-STAMP-TLDR2212 |
+| 30712 | B026-B030 | LAYER | pending 1 EST UPDF-VERIFY-U03-FRAMES-2-R |
+| 30752 | B035 | LAYER | pending 1 EST UPDF-VERIFY-U03-FRAMES-3-R |
+| 30799 | B001 | FIX | done 9 EST FUTURE-STAMP-TLDR2212 |
 | 30839 | B001 | STAGE | done 0 EST ESC-STAGE-B001-2225 |
 | 30879 | B001 | CONVERGE | done 22:40 CONVERGE-2235-1213 |
-| 30919 | ALL | FIX | done-partial 1 EST SHARED-README-OVERWRITE-CHECK |
+| 30919 | ALL | FIX | done 2 EST SHARED-README-OVERWRITE-CHECK |
 | 30959 | ALL | CTXREV | done 22:44 CTXREV-2243-1213 |
 | 31006 | ALL | TEAMWORK | done 0 EST TEAMWORK-AUDIT93 |
 | 31046 | ALL | ESC | done 8 EST ESC-STRATEGY-OLDEST-2250 |
@@ -6463,31 +6463,31 @@
 | 31380 | ALL | TEAMWORK | done 9 EST TEAMWORK-AUDIT94-1213 |
 | 31427 | ALL | GATE | done 00:47 GATE-ACK-RE-2313 |
 | 31467 | ALL | FIX | done 9 EST LANE-EFFECT-2319 |
-| 31514 | ALL | TEAMWORK | done-partial 6 EST XCHK-CADENCE-2329 |
+| 31514 | ALL | TEAMWORK | done 4 EST XCHK-CADENCE-2329 |
 | 31515 | B040 | CONVERGE | done 23:37 CONVERGE-2335-1213 |
 | 31555 | ALL | CTXREV | done 00:31 CTXREV-2343-1213 |
 | 31602 | ALL | TEAMWORK | done 1 EST TEAMWORK-AUDIT95-1213 |
-| 31642 | B099 | GAPCLOSE | pending 4 EST GAPCLOSE-EXEC2121-1213-R |
+| 31642 | B099 | GAPCLOSE | claimed 5 EST GAPCLOSE-EXEC2121-1213-R |
 | 31682 | B066 | AUDIO | done 7 EST ESC-LIVE-B066-PROMO |
-| 31722 | B066 | FIX | pending 6 EST ESC-LIVE-PROMO-DIVERGE |
+| 31722 | B066 | FIX | done 8 EST ESC-LIVE-PROMO-DIVERGE |
 | 31762 | B032 | CONVERGE | done 00:08 CONVERGE-0005-1214 |
-| 31809 | ALL | GATE | done-partial 6 EST GATE-FETCH-COMPLETE-0013 |
+| 31809 | ALL | GATE | done 0 EST GATE-FETCH-COMPLETE-0013 |
 | 31849 | ALL | CTXREV | done 00:15 CTXREV-0013-1214 |
 | 31896 | ALL | GATE | done 9 EST GATE-COMM-REC-ASK-0014 |
 | 31943 | ALL | TEAMWORK | done 4 EST TEAMWORK-AUDIT96-1214 |
-| 31990 | B001 | AUDIO | done-partial 5 EST AUDIO-GATE-REDO-0015 |
+| 31990 | B001 | AUDIO | done 7 EST AUDIO-GATE-REDO-0015 |
 | 32037 | B036 | FIX | done 2 EST GHOST-2339-2-TERMINAL |
-| 32077 | B042 | EXEC-ATOM | done-partial 9 EST ATOM-B042-2-X |
+| 32077 | B042 | EXEC-ATOM | done 6 EST ATOM-B042-2-X |
 | 32100 | B040 | CONVERGE | done 00:36 CONVERGE-0035-1214 |
 | 32117 | B041 | EXEC-ATOM | pending 00:35 ATOM-B041-3-X |
-| 32157 | B043 | EXEC-ATOM | done-partial 9 EST ATOM-B043-1-X |
-| 32197 | B047 | EXEC-ATOM | done-partial 2 EST ATOM-B047-1-X |
+| 32157 | B043 | EXEC-ATOM | done 6 EST ATOM-B043-1-X |
+| 32197 | B047 | EXEC-ATOM | done 6 EST ATOM-B047-1-X |
 | 32237 | B044 | EXEC-ATOM | parked 0 EST ATOM-B044-5-X |
 | 32277 | ALL | CTXREV | done 0 EST CTXREV-0043 |
-| 32324 | - | GATE | done-partial 7 EST GATE-CLAIMREVIEW-EMPTY-0043 |
-| 32364 | B049 | EXEC-ATOM | done-partial 2 EST ATOM-B049-1-X |
-| 32404 | B048 | EXEC-ATOM | done-partial 2 EST ATOM-B048-1-X |
-| 32444 | B048 | EXEC-ATOM | done-partial 2 EST ATOM-B048-3-X |
+| 32324 | - | GATE | done 7 EST GATE-CLAIMREVIEW-EMPTY-0043 |
+| 32364 | B049 | EXEC-ATOM | done 8 EST ATOM-B049-1-X |
+| 32404 | B048 | EXEC-ATOM | done 6 EST ATOM-B048-1-X |
+| 32444 | B048 | EXEC-ATOM | done 0 EST ATOM-B048-3-X |
 | 32484 | B048 | EXEC-ATOM | parked 4 EST ATOM-B048-2-X |
 | 32524 | B049 | EXEC-ATOM | parked 4 EST ATOM-B049-2-X |
 | 32564 | B053 | EXEC-ATOM | pending 9 EST ATOM-B053-1-X |
@@ -6504,19 +6504,31 @@
 | 33004 | B081 | EXEC-ATOM | parked 4 EST ATOM-B081-2-X |
 | 33044 | B082.4 | EXEC-ATOM | pending 00:57 ATOM-B082D-1-X |
 | 33084 | B088 | EXEC-ATOM | pending 00:59 ATOM-B088-1-X |
-| 33124 | B042 | EXEC-ATOM | done-partial 8 EST ATOM-B042-1-X |
+| 33124 | B042 | EXEC-ATOM | done 0 EST ATOM-B042-1-X |
 | 33164 | B094.1 | EXEC-ATOM | pending 9 EST ATOM-B094a-1-X |
-| 33211 | B038 | AUDIO | done-partial 7 EST AUDIO-PULSE-ANCHOR-REDO |
-| 33258 | B009 | AUDIO | done-partial 8 EST AUDIO-VALIDATOR-BEATSTART-REDO |
+| 33211 | B038 | AUDIO | done 2 EST AUDIO-PULSE-ANCHOR-REDO |
+| 33258 | B009 | AUDIO | done 7 EST AUDIO-VALIDATOR-BEATSTART-REDO |
 | 33298 | B066 | CONVERGE | done 01:05 CONVERGE-0105-1214 |
-| 33338 | B042 | VERIFY-ATOM | done-partial 1 EST ATOM-B042-2-V |
-| 33378 | B043 | VERIFY-ATOM | done-partial 1 EST ATOM-B043-1-V |
-| 33418 | B048 | VERIFY-ATOM | claimed 0 EST ATOM-B048-1-V |
-| 33458 | B049 | VERIFY-ATOM | claimed 6 EST ATOM-B049-1-V |
-| 33498 | B047 | VERIFY-ATOM | pending 2 EST ATOM-B047-1-V |
-| 33538 | B048 | VERIFY-ATOM | pending 2 EST ATOM-B048-3-V |
+| 33338 | B042 | VERIFY-ATOM | done 0 EST ATOM-B042-2-V |
+| 33378 | B043 | VERIFY-ATOM | done 0 EST ATOM-B043-1-V |
+| 33418 | B048 | VERIFY-ATOM | done 4 EST ATOM-B048-1-V |
+| 33458 | B049 | VERIFY-ATOM | done 8 EST ATOM-B049-1-V |
+| 33498 | B047 | VERIFY-ATOM | done 4 EST ATOM-B047-1-V |
+| 33538 | B048 | VERIFY-ATOM | done 6 EST ATOM-B048-3-V |
 | 33578 | ALL | CTXREV | done 2 EST CTXREV-0113-1214 |
-| 33618 | - | FIX | claimed 9 EST GATE-REVIEW-ALLOC-0113 |
-| 33658 | B042 | VERIFY-ATOM | pending 8 EST ATOM-B042-1-V |
+| 33618 | - | FIX | done 2 EST GATE-REVIEW-ALLOC-0113 |
+| 33658 | B042 | VERIFY-ATOM | done-partial 4 EST ATOM-B042-1-V |
 | 33698 | B042 | CONVERGE | done 01:44 CONVERGE-0135-1214 |
-| 33738 | ALL | CTXREV | RUNNING 01:46 CTXREV-0143-1214 |
+| 33738 | ALL | CTXREV | done 01:46 CTXREV-0143-1214 |
+| 33778 | ALL | FIX | done 0 EST TLDR-TIMEOUT-0120 |
+| 33825 | - | GATE | done 9 EST GATE-SRC-CITE-0143 |
+| 33865 | B068.1 | GAPCLOSE | done 01:48 GAPCLOSE-CTXREV0143-1214 |
+| 33905 | ALL | TLDR | done 4 EST TLDR-0148-1214 |
+| 33945 | ALL | TLDR | done-partial 8 EST TLDR-0157-1214 |
+| 33985 | B099 | ESC | pending 02:00 ESC-B099-INTEGRATE-0200 |
+| 34025 | B099 | CONVERGE | done 02:07 CONVERGE-0205-1214 |
+| 34065 | B099 | ESC | done-partial 2 EST ESC-U12-ASSETS-0210 |
+| 34105 | ALL | CTXREV | done 02:14 CTXREV-0213-1214 |
+| 34145 | ALL | GATE | pending 02:14 GATE-STRATEGY-INFLOW-0213 |
+| 34192 | ALL | GATE | pending 02:16 GATE-FETCH-WIRE-0213 |
+| 34232 | ALL | TLDR | done-partial 02:17 TLDR-0212-1214 |

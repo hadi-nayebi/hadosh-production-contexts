@@ -61,3 +61,31 @@ CLAIMS:
 3. Root has no words include; unit-05 words alone would be a captions no-op — src: $include scan of live root + scene_include.load merged keys
 4. Hold 370.769857–373.769878 film, old "Keep" 370.979426 — src: ffmpeg silencedetect on B052.1_ravi.wav + live.js spread replicated
 5. Ready word timings: 25/25 in clip, 0 intersect hold, Keep 373.769878 — src: per-segment spread computed this run
+
+## Re-check 2026-12-14 02:20 EST (dispatcher claim) — still BLOCKED, pending
+
+Progress since 14:35: unit-05.json IS now in stage rem (blob
+246e01922972352acdfdbb47f1fdb0f89363d722) and a pristine local copy matches it
+(work/33458-pristine/.../unit-05.json, same blob); stage queue 0, head
+87e421a (02:03 EST). Onset table plans/context/audio/onsets/B052.1.json
+confirms the defect shape: Keep onset_beat_local_s 3.79 (after the 3.0s hold),
+vs length-spread caption ~2.8s early.
+
+Still blocked, measured:
+1. AUDIO-BASE-100 gate row still status pending, re-audit 2026-12-14 01:01:
+   gate NOT 100% (redo 33211/33258 claimed, 19720 parked, 19800 awaiting ear).
+   This row's waiting_for requires the audio base settled before landing
+   absolute-time spec.words (live.js captions() reads spec.words[beat] t/end
+   absolute; any re-layout invalidates them).
+2. Root base unavailable locally: stage rem root
+   section-zero-b001-035.final.json blob 932c2cdc2d15a2083408573f68a6a20c857fb352
+   matches none of 427 local work/**/ copies checked (nearest pristine
+   33458 root = 8ba17396...), and no GitHub fetch allowed this run. The fix is
+   two-file (unit-05 words + root words $include); enqueuing unit-05 alone is
+   a captions no-op (root has no words include, re-verified in pristine root
+   keys), enqueuing a non-matching root would be refused by the base guard.
+Nothing enqueued. Next claim: after AUDIO-BASE-100 passes AND a pristine root
+copy matching rem is on disk, land the ready timings above (re-derive if
+layout moved) via stage_writer --base-from that tree, spool!=base checked.
+
+STATS new_items=1 sourced_items=4 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no

@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "TLDR-0212-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0212-1214.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/34232.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TLDR-0212-1214.md": [
+    0,
+    456
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "33825+30799 eff-yes, 19273 re-owned main, ELEVATED adoption, L-717",
+  "enqueued_at": 1797232754.5723453
+ },
+ {
+  "job_id": "DASH-TRENDSPAWNS-STALE-1848",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8752.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "duplicate of 8695 DASH-TREND-SPAWNS-AUTO-1844 same target/verify, sibling claimed",
+  "enqueued_at": 1797232781.03658
+ },
+ {
+  "job_id": "ESC-B021-INPUTS-0220",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34272.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison ALLOC-0220 row34272 B021 inputs parent29892 answering n-1166..n-1169",
+  "enqueued_at": 1797232828.3270557
+ },
+ {
+  "job_id": "CAPTION-HOLD-B052-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/CAPTION-HOLD-B052-1.md",
+   "jobs/ctx/18812.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CAPTION-HOLD-B052-1.md": [
+    5267,
+    6987
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "pending blocker re-measured 02:20: unit-05 in rem+pristine match, AUDIO-BASE-100 still pending, root rem 932c2cdc 0/427 local matches; evidence in report",
+  "enqueued_at": 1797232849.6943698
+ },
+ {
+  "job_id": "SYNC-MERGE-0222",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "jobs/ctx/8384.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B067.md": [
+    140121,
+    140922
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0222",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 136,
+  "lines_removed": 92,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
