@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "ATOM-PLAYER-CAPTION-MINHOLD",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: caption min-hold end=min(max(end,start+1,start+chars/17),next start) in live.js captions() + review.py build_captions() (row 7027)",
+  "files": [
+   "system/compiler/v2/live.js",
+   "system/capture/review.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4b63125e560a1b82e5acf46236d96d1490e97705"
+ }
+]

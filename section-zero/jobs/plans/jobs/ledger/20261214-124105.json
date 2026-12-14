@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "ATOM-B032-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B032-CAPTION-TIME.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B032-CAPTION-TIME.md": [
+    0,
+    1484
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: already fixed, 5 cues 1.28-3.58s in 0.83-7 band; 7027 minhold no-op here, CPS residual named",
+  "enqueued_at": 1797269798.8991156
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-123746.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4b63125 ledger (1 jobs)",
+  "enqueued_at": 1797269866.074412
+ },
+ {
+  "job_id": "SYNC-MERGE-1240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49500.md",
+   "jobs/ctx/6995.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
