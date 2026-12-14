@@ -7,7 +7,7 @@ Format: id · asked (time) · what Hadi wants · how % is measured (file/command
 ## OPEN
 - R-VISUAL-NARRATION · 21:41 + 21:48 · every panel of every unit PDF has a written visual description beside it (animation, camera, timing) + a Visual Storytelling section on how the visual complements the transcript; gate refuses ≥80 without it; approved U1–U3 as appendix · % = units (of 14) whose current PDF/appendix passes the narration gate; also gate exists + planted-case test passed (yes/no) · in progress
 - R-U5-REWORK · 21:41 + 21:52 · Unit 5 v6: continuous dot→first-photo entry, arrows extracted (no flip), boatness wire stream top-centre, zoom-out <5% then in, phantom-origin split (transcript unchanged), Ravi's own flags · % = of 5 Hadi items + FLAGS_V5 shown as TARGET panels in v6 with fresh check (unit-05/HADI_FEEDBACK_20261213-2141.md) · in progress
-- R-U4-APPROVE · 21:43 · Hadi wants to approve Unit 4 when ready: v7 = houseboa tag fixed + visual narration, real 99, sent · % = steps done of (tag fixed in panels, narration, fresh check, sent to Hadi, approved) · in progress
+- R-U4-APPROVE · 21:43 · Unit 4 v7 stamped 100% by Hadi 2026-12-14 03:44 (unit-04/APPROVED.md, SHA f9f8d28d) · done 03:44
 - R-U2-RELEASE · 21:48 · Unit 2 approved 100% → APPLY/VERIFY rows + twice-token film row + narration appendix · % = unit-02/APPLY_WAVE.md rows minted + appendix passed · in progress
 - R-TLDR-FOCUS · 22:02+22:06 · TLDR/chart = 5 panels: 4 main areas + F5 side quests (this file) · % = last TLDR has exactly 5 area lines incl. F5 sub-line per OPEN row, and chart 5 panels with F5 bars · in progress
 
@@ -20,6 +20,7 @@ Format: id · asked (time) · what Hadi wants · how % is measured (file/command
 ## DONE
 - R-APPROVED-PDFS-IN-PACK · 21:55 · approved unit PDFs public editions in shared/approved_units/ U1/U2/U3 3/3 SHA match MANIFEST, CHANGELOG+README, sharedpack_check exit0 · done 22:20 (TLDR-2212-1213, row 29972 done-unreviewed)
 - R-LICENSE · 21:54 · dual license (content CC BY-NC-SA 4.0, code MIT) on all 101 branches, read back 101/101, old MIT LICENSE removed on 13 branches (kept as LICENSE-CODE) · done 22:03 (license/APPLIED.md)
+- R-U4-RELEASE · 2026-12-14 03:44 · Unit 4 approved → laned pending release rows (APPLY/VERIFY per beat, anchors, film rows gated AUDIO-BASE-100/FINAL-RUN) consumable by side chats; public edition in shared/approved_units + MANIFEST/CHANGELOG/README; shared-context (STORY/TRANSCRIPT_LOCKED_ALL/CONTEXT_HUB/LANES/FOCUS/Noema) updated · % = items done of (rows minted+laned, public edition SHA in MANIFEST, sharedpack_check exit0, CHANGELOG, internal refs updated, Noema told, jobcommit QUEUED) · in progress
 - R-U3-APPROVE · 21:27 · Unit 3 stamped 100%, 28 release rows · done 21:34
 - R-U2-APPROVE · 21:48 · Unit 2 stamped 100% (unit-02/APPROVED.md) · done 21:48
 

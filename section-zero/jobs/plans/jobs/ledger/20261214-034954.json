@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "GATE-ESC-CLAIM-0347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35797.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint M-04 ESC claim-or-reown gate row35797 dl04:45",
+  "enqueued_at": 1797237967.3880723
+ },
+ {
+  "job_id": "N-249-R3",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review N-249-R3 REV-0343 + 5 verdicts orch L-729",
+  "enqueued_at": 1797238024.5795
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-034822.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 21926eb ledger (1 jobs)",
+  "enqueued_at": 1797238102.2537675
+ },
+ {
+  "job_id": "UPDF-VERIFY-U03-FRAMES-1-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U03-FRAMES-1-R.md",
+   "jobs/ctx/29892.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U03-FRAMES-1-R.md": [
+    0,
+    1150
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B021 tray boats+labels restored through hinge, render proof, stage enqueued 6298f4f0",
+  "enqueued_at": 1797238120.4363606
+ },
+ {
+  "job_id": "SYNC-MERGE-0349",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1579.md",
+   "jobs/ctx/19273.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/33985.md",
+   "jobs/ctx/35528.md",
+   "jobs/ctx/35670.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0349",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/rolling.py",
+   "context/units/unit-04/APPROVED.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/REQUESTS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "APPROVED.md": [
+    0,
+    1015
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

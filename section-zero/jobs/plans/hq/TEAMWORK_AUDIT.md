@@ -966,3 +966,9 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46285B unchanged. L-726 taught (renumbered from L-725 collision), applied L-722..L-724, stamp L-726.
 - Fix check audit101: ESC dl03:00 claimed NOT (re-owned dl03:20 still pending 03:16); backlog<30 EFFECTIVE (14@03:15); gate34867 claimed EFFECTIVE (done-unreviewed 03:16); 31642/15753 stamps EFFECTIVE (upd03:00/03:09).
 - Check: 35321 claimed + 8 alarm ids acked/closed by 04:15 EST; ESC 19273/30352/33985/30752 claimed or re-laned by 03:30; 34867 verdict by 04:00.
+
+## Audit 103 · 2026-12-14 03:47 EST
+- 🔨 0063 CTX-W-B063 review eff-yes ok4/wrong0 flipped done (grep9 B063.md:305-313, gaps :33-35 closed); gate35797 GATE-ESC-CLAIM-0347 minted lane learning dl04:45.
+- Lane table (lane_queue --stats 03:43): context claimable3 done1h35, learning 0/6, reviews 5/2, noema 214/20, teamwork 1/3, dispatcher 4/48, main 13/6. No idle-with-queue fault except reviews low vs SURGE.
+- Comms faults 8->3, oldest 2144-1 360m context; M-04 recurrence + M-15 duplicate rec burst in RAVI_MISTAKES.md.
+- Check: ESC claimed by 04:00; alarm faults=0 by 04:15 (35321); gate35797 claimed dl04:45; backlog<30 by 04:45.

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Rolling job statistics for the 5-min TLDR (Hadi 2026-12-11 20:58: moving windows, not totals).
 
-Reads job front matter (plans/jobs/ctx/*.md) and COMPLETENESS.json, appends a completeness
-snapshot to context/completeness_history.jsonl, prints JSON (--json) or a short text board.
+Reads job front matter (plans/jobs/ctx/*.md) and COMPLETENESS.json, reads (never appends)
+context/completeness_history.jsonl, prints JSON (--json) or a short text board.
+CTX-SCORER-ONE-WRITER-0344 (row 35670): completeness.py is the ONE history writer.
+Rolling used to append its own unlabelled points scored over a different universe
+(old-alias tombstones included: overall 49.3 vs completeness 55.0 at 03:28/03:29),
+so the history alternated universes and oscillated +-5pt. Rolling now scores the
+same universe as completeness.py, labels both universes in its output, computes
+deltas only against labelled all_files points, and writes no history point.
 Finish time = front-matter `updated` of jobs whose status is done / done-unreviewed.
 Windows: last 5 min, last 1 h, last 3 h, today (since 00:00 EST); hourly buckets for the last 6 h.
 No GitHub calls.
@@ -107,7 +113,9 @@ def count_status(st):
 
 def live_completeness():
     import completeness as C
-    files = [f for f in glob.glob(os.path.join(HERE, "B*.md")) if re.match(r"B\d", os.path.basename(f)) and "-ALT-" not in f]
+    # Same universe as completeness.py main(): old-alias tombstones excluded.
+    files = [f for f in glob.glob(os.path.join(HERE, "B*.md")) if re.match(r"B\d", os.path.basename(f))
+             and "-ALT-" not in f and not C.beatids.is_old_alias(os.path.basename(f)[:-3])]
     ds = [C.detail(f) for f in files]
     req = {}
     for k in C.REQS:
@@ -123,8 +131,15 @@ def live_completeness():
     if not last or json.loads(last).get("t") != now:
         with open(BSNAP, "a") as f:
             f.write(json.dumps({"t": now, "met": per}) + "\n")
+    ready = [d["beat"] for d in ds if d["plan_ready"]]
+    canon = C.canonical_beat_ids(); canon_set = set(canon)
     return {"overall": round(sum(d["score"] for d in ds) / len(ds), 1), "req_overall": req,
-            "plan_ready": sum(1 for d in ds if d["plan_ready"]), "all_rows_met": sum(1 for d in ds if not any(v is False for v in d["met"].values()))}
+            "plan_ready": len(ready), "all_rows_met": sum(1 for d in ds if not any(v is False for v in d["met"].values())),
+            "plan_ready_universe": "all_files", "plan_ready_all_files": len(ready),
+            "beats_all_files": len(ds),
+            "plan_ready_canonical": sum(1 for b in ready if b in canon_set),
+            "beats_canonical": len(canon),
+            "plan_ready_noncanonical": len([b for b in ready if b not in canon_set])}
 
 
 def beat_snapshots(now):
@@ -261,18 +276,26 @@ def main():
     try:
         c = live_completeness()   # FIX-2155-1: recompute now; COMPLETENESS.json was up to 30 min stale
         comp = {"t": now.strftime("%Y-%m-%d %H:%M"), "overall": c.get("overall"), "req": c.get("req_overall"),
-                "plan_ready": c.get("plan_ready"), "all_rows_met": c.get("all_rows_met")}
+                "plan_ready": c.get("plan_ready"), "all_rows_met": c.get("all_rows_met"),
+                "plan_ready_universe": c.get("plan_ready_universe"),
+                "plan_ready_all_files": c.get("plan_ready_all_files"),
+                "beats_all_files": c.get("beats_all_files"),
+                "plan_ready_canonical": c.get("plan_ready_canonical"),
+                "beats_canonical": c.get("beats_canonical"),
+                "plan_ready_noncanonical": c.get("plan_ready_noncanonical"),
+                "history_writer": "completeness.py only (row 35670)"}
+        # ONE WRITER: rolling never appends history. Deltas only vs labelled
+        # all_files points; unlabelled legacy points are the old rolling
+        # universe (old aliases in) and must not be subtracted from these.
         hist = []
         if os.path.exists(HIST):
             for line in open(HIST):
                 try:
-                    hist.append(json.loads(line))
+                    h = json.loads(line)
                 except ValueError:
-                    pass
-        if not hist or hist[-1].get("t") != comp["t"]:
-            with open(HIST, "a") as f:
-                f.write(json.dumps(comp) + "\n")
-            hist.append(comp)
+                    continue
+                if h.get("plan_ready_universe") == "all_files":
+                    hist.append(h)
 
         def at(delta):
             target = now - delta

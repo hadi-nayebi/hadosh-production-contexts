@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U03-FRAMES-1-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "layer/done-unreviewed: B021 tray boats+labels held through hinge until tilt vessels (row 29892)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "21926eb92c1bacae79ff21f4f51720cb7b155e1d"
+ }
+]

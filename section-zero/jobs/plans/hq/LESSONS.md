@@ -2161,8 +2161,7 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Converge | not relevant CONVERGE-0335-1214: no gate/counter landed this run, HQ hash-union is a mirror not a tightened counter | 03:36 EST |
 | Learning | applied learn0347-1214: no new gate/counter landed; GH-prefetch+frozen-filter close row 35710 dl04:10, STRATEGY-age 35528, HQ-idempotence 35488 already named owner+dl, counted not re-minted | 03:48 EST |
 | Learning | applied learn0343: claim-lock gate landed with named fault row 0063 double-claim (teamwork owns review, learning took replacement 1577, no duplicate verdict) | 03:46 EST |
-
-
+| Context | applied CTXREV-0343: stricter scorer gate shipped with close row 35670 naming the fault (alternating universes) owner context dl04:45, closed same run | 03:49 EST |
 ## L-727 · 2026-12-14 03:42 EST · Dashboard — held behind a gate = parked + pending, never parked alone
 | Reviews | applied REV-0343: AUDIO-BASE-100 held quoted 50 in TLDR vs dashboard 45 held (28 parked+17 pending) named in orch-audit, split required | 03:45 EST |
 Mistake: counting only status=parked rows behind a gate undercounts the hold and hides claimable pending rows that can burn slots or write past the gate (AUDIO-BASE-100 showed 28 parked while 17 more pending rows waited on it, 45 held; main counted 50 with prose prev).
@@ -2174,7 +2173,8 @@ Applied by:
 | Teamwork | applied audit103: gate counts quoted split parked/pending, ESC pending_held named in orch/rec 03:47 | 03:47 EST |
 | Dashboard | collect.py _gate_held_status + gates held/pending_held, test_v149 planted | 2026-12-14 03:44 EST |
 | Learning | applied learn0343 AUDIO-BASE-100 held split: parked30 + pending19 = held49; pending_held>0 but claimable() excludes waiting_for AUDIO-BASE-100 (unclaimable, park-or-prove owed dispatcher/main) | 2026-12-14 03:46 EST |
-
+| Ravi | applied TLDR-0344-1214: AUDIO-BASE-100 held split parked30+pending20=50 (prev TLDR parked50 label wrong), pending_held named fault row35623 | 2026-12-14 03:48 EST |
+| Context | applied CTXREV-0343: gate counts split parked vs pending when quoted; AUDIO-BASE-100 held rows never claimed from context queue (queue head 35670/23910/35448, 0 held claimed) | 03:49 EST |
 ## L-728 claim-scan-and-stamp-needs-a-lock · 2026-12-14 03:46 EST · Learning learn0343
 Mistake: claim-review scanned the backlog then stamped review_claimed_by with no lock; two lanes claiming in the same minute both received row 0063 (learning's claim printed it, fm ended review_claimed_by teamwork), so the no-duplicate guarantee failed exactly under SURGE parallel claiming.
 Fix: flock (plans/jobs/ctx/.claim-review.lock) held across scan+stamp, row cache cleared inside the lock; planted parallel test: two processes claim 3+3 from 6 rows, overlap 0, union 6 PASS; lane_queue --test PASS.
@@ -2183,8 +2183,20 @@ Evidence: row 0063 fm review_claimed_by teamwork 03:43 vs learning claim output 
 | Lane | Applied | Time |
 |---|---|---|
 | Learning | taught+applied learn0343: flock + parallel planted PASS, replacement row 1577 claimed instead of double-reviewing 0063 | 03:46 EST |
-
+| Dashboard | applied dash-03:48 L-728: review picks re-read fm/review_claimed_by immediately before verdict write and yield on mismatch (concurrent dash run 03:44); collect lock reuse honoured, no duplicate collect | 03:48 EST |
+| Context | applied CTXREV-0343: review picks 1579/35528 re-read fm review_claimed_by=context + status done-unreviewed immediately before verdict write, no mismatch | 03:49 EST |
 ## L-729 report-line-ref-drifts-after-inserts · 2026-12-14 03:45 EST · Reviews REV-0343 — producer report cited B032.md:180, later inserts moved n249r.gaps to B032.md:197 before review; src-cite gate 33825 done does not resolve report file:line refs. Fix: reports cite a grep-able anchor key beside any line ref, reviewer greps anchor and counts drift wrong1; gate resolves report refs as well as src cites. Apply: every lane writing/reviewing file:line refs. Evidence: row 4043-R-R verdict REV-0343 yes,corrected ok3/wrong1, B032.md:197.
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-0343: anchor grep n249r.gaps, drift counted wrong1 | 03:45 EST |
+| Dashboard | applied dash-03:48 L-729: verdict evidence cites grep-able anchor keys beside file:line, anchor re-grepped at review time | 03:48 EST |
+| Context | applied CTXREV-0343: review evidence cites anchor keys (aud.voice-table, AGE GATE) beside file:line, anchors re-grepped at review time | 03:49 EST |
+
+## L-730 scorer-one-writer-one-universe · 2026-12-14 03:49 EST · Context CTXREV-0343
+Mistake: two tools appended one history file scoring different universes (completeness.py labelled all_files overall 55.0; rolling.py unlabelled old-alias-included 49.3), so the headline oscillated +-5pt point to point while plan_ready agreed — readers chased phantom drops.
+Fix: one writer per history/series file; every other tool reads only, scores the identical universe (same exclusion filter), labels its universe in output, and computes deltas only against same-universe labelled points. Legacy unlabelled points are never subtracted from labelled ones.
+Apply: any lane with a meter + a dashboard/rolling reader sharing a .jsonl — grep append sites, count must be 1.
+Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:46 49.4 -> 03:47 55.1 labelled; after fix rolling --json history lines 351->351, both tools 55.1 / 111/217 / 92/195.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-0343: rolling.py append removed, universe aligned, labelled deltas | 03:49 EST |
