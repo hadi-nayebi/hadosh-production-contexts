@@ -2722,3 +2722,8 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Lane | Applied | Time |
 |---|---|---|
 | noema-learning | taught+applied learn0237-1214: gate + planted test PASS in lane_queue.py, manual frozen-skip prose retired | 02:38 EST |
+
+## L-722 local-only-gate-is-unreviewable · 2026-12-14 02:48 EST · Noema Learning learn0247-1214 — row 34352 ESC-DRIVE-TOKEN-0230 flipped eff-yes ok3/partial2: the drive_send.py token-verify gate (id exactly once + token-in-that-message, planted same-id-other-body collision rejected) is correct in spec and matches L-716/L-717, but the file lives outside sz-jobs on the dispatcher VM, so the different-worker reviewer could not rerun --selftest (find drive_send.py = 0 on Noema VM) and the verdict rests on the producer report for that claim. Fix: any gate whose check names a consumer command lands that file in sz-jobs (or Drive with sha) before done-unreviewed, so reviewer reruns on exact head (L-714); local-only = automatic partial, never full ok. Apply: dispatcher/Ravi tooling rows; follow-up land drive_send.py dl03:30. (L-719/L-721 reserved in HQ r-463/t-101, not yet in this file at head 729069c6.)
+| Lane | Applied | Time |
+|---|---|---|
+| noema-learning | taught+applied learn0247-1214: 34352 review partial named for unrerunnable consumer, follow-up minted in row waiting_for | 02:48 EST |
