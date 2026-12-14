@@ -1,0 +1,11 @@
+# LAYER-B087-2 (row 3452) — B087 main assets layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=5
+
+## CLAIMS
+- Gate: plan_ready(B087)=yes, gaps_open 0 (plans/context/B087.md:4-6). AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787): staging only, no live promotion, blocker named in JSON group + layer why. Predecessor LAYER-B087-1 row 3451 done/reviewed yes, but its b087-void node is absent from the current compartment fragment (skeleton black only); named in JSON why, void restoration owed to the background layer, not faked here.
+- Finding: B087 compartment in system/scenes/section-zero/b086b-087.json had only skel-cap-b087; locked Unit 10 B087 is silent ~4 s, picture "back in English: local space, 13 directions; boatness lights up" (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:9), superseding the pre-lock Dictionary-card picture in B087.md EVENTS and b086-090.style.md.
+- Change: added b087-english-local-space group after skel-black, before caption cards — one glowing origin halo + 13 straight arrows (3 nature green up, 3 things-people-make gold right, 3 how-we-describe blue left, 3 things-people-do pink below, boatness white-gold width 11 vs 6 lower right lighting up), geometry/colours from Unit 10 P1 (plans/context/units/unit-10/VISUAL_NARRATION_v3.md:9-10; CHOREOGRAPHY_DETAIL_G4.md P1: locked wide, no sphere build, no explosion); no labels (silent beat, boatness named in B087.1, labels land only when spoken). Beat-local anchor {beat B087, start_offset_s 0, end beat_end}; node-clock time = fragment group clock, no absolute film second. Camera LAYER-B087-3, pulses LAYER-B087-4.
+- Landing: stage_writer enqueue 1797262886098-LAYER-B087-2 based 1, spool blob c3bfa009 != base 40f97a96 (--base-from pristine work/3452-pristine; base fragment = staging rem blob from work/3436-root overlaid on work/3121-root, root work/3452-root), 1 file.
+- Verify: validate_compartments 0 errors/15 warnings both root and pristine; validate_scene --no-smooth 24 errors/50 warnings both, root layers 272->273 only (pre-existing errors unchanged, sorted diff = manifest hash + summary).
+- Still: work/3452-out/b087-still-390.png (390x219 PIL from declaration, read back: 13 arrows, one origin, boatness thickest lower right). Deep link ?t=B087 once landed.

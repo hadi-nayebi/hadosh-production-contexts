@@ -1,0 +1,10 @@
+# LAYER-B095-3 (row 3561) — B095 camera layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=6
+
+## CLAIMS
+- Gate: plan_ready(B095)=yes, gaps_open 0 (plans/context/B095.md:4-6). Predecessor LAYER-B095-2 row 3560 done-unreviewed and landed (staging head 9e21ffe, b095-099 blob 9c0778a0 = rem, queue empty at start), settled-left exploded token space with camera explicitly owed to this row. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787): staging only, no live promotion, blocker named in JSON why.
+- Locked picture: Unit 11 B095 silent ~4 s, zoom out from ness to the whole exploded token space, map slides left, space opens right (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10); one continuous pull back then lateral slide, no cut, hold a breath before speech (plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35; CHOREOGRAPHY_INTENT.md:9).
+- Change: one fused smooth segment (never broken into parts, no interior key/stop) on b095-exploded-token-space tracks x 20->0, y -360->0, scale 2.0->1.0 over beat-local 0-3.4 s plus 0.6 s settle hold; start ness origin (310,360) at frame centre (640,360), end identity with map settled left (map_box x<=620) and void open right for B095.1 words; peak ness-origin speed 4.9 px/frame at 720p/30fps. Added visual.camera track at ["@B095",0] and data.camera derivation with why/src; beat-local anchor only, no absolute film second, insert-only diff in system/scenes/section-zero/b095-099.json.
+- Landing: stage_writer enqueue 1797263433291-LAYER-B095-3 based 1, spool blob fdce79ef != base 9c0778a0 (--base-from work/3561-pristine; root work/3561-root), 1 file.
+- Verify: validate_compartments 0 errors/15 warnings before and after; validate_scene --no-smooth 24 pre-existing errors/50 warnings before and after (diff = manifest hash + warning order only), 195 beats, 280 root layers. Still work/3561-out/b095-still-390.png (390x219 PIL mid-move at beat-local 1.7 s, scale 1.5, read back: ness thick centre, family fans entering edges, right opening). Deep link ?t=B095 once landed.

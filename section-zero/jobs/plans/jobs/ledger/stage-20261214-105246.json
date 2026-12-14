@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "LAYER-B081-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B081-4 B081 pulses declaration, 8 word-anchored peaks onset-20ms >=0.5s apart, AUDIO-BASE-100 pending staging only",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8df5a73a3735fd022216be1fd92ff1ec4ed335c3"
+ },
+ {
+  "job_id": "LAYER-B087-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B087-4 B087 pulses declared none (silent beat, zero spoken mentions)",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8df5a73a3735fd022216be1fd92ff1ec4ed335c3"
+ },
+ {
+  "job_id": "LAYER-B043-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B043-1 B043 background/space declared (b036-world+b039-map-halo) staging only AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8df5a73a3735fd022216be1fd92ff1ec4ed335c3"
+ },
+ {
+  "job_id": "LAYER-B095-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B095-3 B095 camera one continuous pull-back from ness + slide left, beat-local",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8df5a73a3735fd022216be1fd92ff1ec4ed335c3"
+ },
+ {
+  "job_id": "LAYER-B095-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B095 pulses declared zero (locked silent beat, no spoken mentions, camera sole cue); AUDIO-BASE-100 pending staging only",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8df5a73a3735fd022216be1fd92ff1ec4ed335c3"
+ },
+ {
+  "job_id": "LAYER-B043-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B043-2 B043 main assets declared (houseboat+cutter toys, wake, leaders, tip glow, P11/P12)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8df5a73a3735fd022216be1fd92ff1ec4ed335c3"
+ }
+]

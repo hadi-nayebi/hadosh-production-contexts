@@ -1,0 +1,11 @@
+# LAYER-B095-2 (row 3560) — B095 main assets layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=6
+
+## CLAIMS
+- Gate: plan_ready(B095)=yes, gaps_open 0 (plans/context/B095.md:4-6). AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787): staging only, no live promotion, blocker named in JSON group + layer why. Predecessor LAYER-B095-1 row 3559 done/effective yes, but its b095-void node was removed from this fragment by TX-U11-LOCK (skeleton black only); named in JSON why, void restoration owed to the background layer, not faked here.
+- Finding: B095 compartment in system/scenes/section-zero/b095-099.json had only skel-cap-b095; locked Unit 11 B095 is silent ~4 s, picture "zoom out from ness to the whole exploded token space; map slides left, space opens right" (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10), superseding the pre-lock sentence-page picture in B095.md PROPOSED and b091-095.style.md.
+- Change: added b095-exploded-token-space group after skel-black, before caption cards — settled end state only (pull-back/slide is camera LAYER-B095-3, pulses LAYER-B095-4): 4 local origins with halos (nature green, things-people-make gold, how-we-describe blue, things-people-do pink), 3 bending quadratic directions each, plus the ness direction white-gold width 11 vs 5 carried from Unit 10, 13 arrows total, map x<=620, right void open for the B095.1 words (plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126; CHOREOGRAPHY_INTENT.md:9); no labels/balloons in the silent beat. Beat-local anchor {beat B095, start_offset_s 0, end beat_end}; node-clock time = fragment group clock, no absolute film second; insert-only diff.
+- Landing: stage_writer enqueue 1797263229029-LAYER-B095-2 based 1, spool blob 9c0778a0 != base ab4d7e34 (--base-from pristine work/3560-pristine; base fragment = staging rem blob from work/3363-root, root work/3560-root), 1 file.
+- Verify: validate_compartments 0 errors/15 warnings both root and pristine; validate_scene --no-smooth 24 errors/50 warnings both, root layers 279->280 only (pre-existing errors unchanged).
+- Still: work/3560-out/b095-still-390.png (390x219 PIL from declaration, read back: 4 family fans + ness thickest centre, map left, right void open). Deep link ?t=B095 once landed.

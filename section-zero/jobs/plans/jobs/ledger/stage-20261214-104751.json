@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "LAYER-B041-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B041-3 B041 camera hold key inherited at @B041, no move (Unit 4 P9); AUDIO-BASE-100 pending staging only",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9e21ffeb813a7318b1b2eb7cae6400f09e5547e0"
+ },
+ {
+  "job_id": "LAYER-B081-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B081-3 B081 camera declaration, 0 moves inherited hold",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9e21ffeb813a7318b1b2eb7cae6400f09e5547e0"
+ },
+ {
+  "job_id": "LAYER-B087-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B087-3 B087 camera locked-wide hold key",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9e21ffeb813a7318b1b2eb7cae6400f09e5547e0"
+ },
+ {
+  "job_id": "LAYER-B041-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B041 pulse layer declared (arrows group pulse, same none)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9e21ffeb813a7318b1b2eb7cae6400f09e5547e0"
+ },
+ {
+  "job_id": "LAYER-B095-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B095-2 B095 exploded token space main assets, map left void right",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9e21ffeb813a7318b1b2eb7cae6400f09e5547e0"
+ }
+]
