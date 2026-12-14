@@ -4,7 +4,8 @@
   "SKEL-FIX-B077 (row 5329, 2026-12-12): premise reversed on re-measure - old take pace 5.61 syl/s speech-only (28 hand syl / 4.995 s net, -35 dBFS d=0.05), above band 4.8-5.4 (SKEL-REALCHECK 4.73 used 26 heuristic syl, pauses >=0.2 s only). New slower Ravi TTS take (speed 105 generation setting, same final_script words, never time-stretched, no clone), pace 4.97; voice-b077 clip 494.906-501.046 -> 494.767604-501.049229 so gaps B076->B077 0.962->0.650 s and B077->B078 0.862->0.657 s. Beat/caption/alt fork-rejoin unchanged (beat start 494.656, end 501.246).",
   "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
   "TX-U08-LOCK (row 11021, 2026-12-13): Unit 8 LOCKED transcript (Hadi 2026-12-13 02:18, plans/context/units/unit-08/TRANSCRIPT_LOCKED.md) applied: 15 beats B079.1-B079.6 B080 B080.1 B082.1 B082.2 B082.4(silent rise) B082.5 B082.6 B082.7(silent ~3s pullback) B082.8 as audio+caption on black; pre-lock wording removed (old B079.1 tips-cover-a-ball, training-text line, sail-to-sailed, thin-it-out/thirteen); B082.3 already retired by TX-U07-LOCK; Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 8 PDF.",
-  "AUDIO-U08-PAUSE row19313: B079+B079.1 timing.pause_after_s=0.35 each; B079.1 entry silence 0.20+0.35+0.25=0.80s, exit 0.20+0.35+0.25=0.80s (equiv lead0.6/tail0.55 simulation exec2041), src windows/onsets-in-beat unchanged, film +0.70s derived."
+  "AUDIO-U08-PAUSE row19313: B079+B079.1 timing.pause_after_s=0.35 each; B079.1 entry silence 0.20+0.35+0.25=0.80s, exit 0.20+0.35+0.25=0.80s (equiv lead0.6/tail0.55 simulation exec2041), src windows/onsets-in-beat unchanged, film +0.70s derived.",
+  "LAYER-B078-4 (row 3340): B078 visual.pulses declaration - size/age/speed arrival pulses, beat-local peaks 0.23/1.129/1.65 (onset-20ms), >=0.5s apart, 'direction' no pulse; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock."
  ],
  "beats": [
   {
@@ -52,7 +53,57 @@
       "layer": "skel-cap-b078",
       "why": "skeleton caption card on void (placeholder)"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B078",
+        0
+       ],
+       "pose": "inherited",
+       "hold": true,
+       "why": "LAYER-B078-3 (row 3339) camera: 0 camera moves through B078, one static pose key inherited unchanged at B078 entry (camera unmoved across the B077>B078 seam), hold/no interpolation and no camera-move key inside B078; size/age/speed arrows and labels arriving on their words are the only motion, origin stays registered at frame centre so the 13-arrow concept space accumulates without reframing. The cut's slow stop-start drift/cropping is a defect, not copied; the next camera move is the later pull-back, not in B078. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed), so no live promotion from this row.",
+       "src": "plans/context/b076-080.style.md:13 (0 moves B076-B078, inherited pose; cut drift defect) + plans/context/B078.md:116 (camera unmoved at seam) + plans/context/B078.md:576 (PLAN: camera 0 moves through B078, not continuous B078-B084) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B078-4 (row 3340) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once; the size/age/speed arrow+label arrival on its word IS that mention's pulse (brighten/scale amount 0.10 attack 0.15 release 0.20, no second cue stacked on the arrival). Beat-local peaks from the measured anchor_word onsets already in this fragment (size 0.25, age 1.149, speed 1.67): peaks 0.23 / 1.129 / 1.65, gaps 0.899 / 0.521 s, both >=0.5. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed), so no live promotion and no signal node wired from this row; wire each entry as a word-anchored signal {beat B078, word_id, offset_s} at final audio lock, re-measuring onsets on the locked take. No absolute film second stored.",
+     "src": "plans/context/B078.md:49-63 (pulse table, labels at spoken onsets, cut label lag is defect) + plans/context/b076-080.style.md (property directions) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23 (locked B078 wording) + this fragment nodes b078-arrow-*/b078-label-* anchor_word onsets (LAYER-B078-2 row 3338)",
+     "mentions": [
+      {
+       "mention": "size",
+       "target": "b078-arrow-size + b078-label-size",
+       "anchor_word": "size",
+       "word_onset_s": 0.25,
+       "peak_s": 0.23,
+       "why": "first property direction joins on its word; arrival brighten is the pulse"
+      },
+      {
+       "mention": "age",
+       "target": "b078-arrow-age + b078-label-age",
+       "anchor_word": "age",
+       "word_onset_s": 1.149,
+       "peak_s": 1.129,
+       "why": "second property direction joins on its word; 0.899 s after size peak"
+      },
+      {
+       "mention": "speed",
+       "target": "b078-arrow-speed + b078-label-speed",
+       "anchor_word": "speed",
+       "word_onset_s": 1.67,
+       "peak_s": 1.65,
+       "why": "third property direction joins on its word; 0.521 s after age peak, still >=0.5"
+      },
+      {
+       "mention": "direction",
+       "target": "all three property arrows",
+       "pulse": "none",
+       "why": "'each with a direction of its own' names the whole set, no single on-screen object; a group pulse would stack a fourth cue on the arrivals just completed"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "SKEL-B078",

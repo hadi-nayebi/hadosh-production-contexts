@@ -6,7 +6,8 @@
   "SKEL-FIX-B088-B092-SHIFT (row 5949, 2026-12-12): B087 end, skel-cap-b087 end and skel-black-b086b-087 end moved -0.255958 s with B088 (gap B087->B088 0.905958 -> 0.650).",
   "SKEL-FIX-B086c-B087-GAPS (row 6040, 2026-12-12): gaps (-35 dB d=0.05) B086b->B086c 0.644999 / B086c->B086d 0.591958 / B086d->B086e 0.589812 -> 0.650 each; chain shifts B086c+ +0.005001, B086d+ +0.058042, B086e+ +0.060188 (total +0.123231 on B087 and every later fragment, alt, unit, duration); captions = voice start - 2.133333.",
   "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
-  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B087 B087.1 B087.2 B087.3 B087.4 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count."
+  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B087 B087.1 B087.2 B087.3 B087.4 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
+  "LAYER-B086b-2 (row 3428, 2026-12-14): B086.2 visual.main_assets declaration only (sentence-pair stream between directions, one readable <=3-word fragment pair at a time + faint unlabelled pairs, books/laws/websites/subtitles source tags, direction anchors owed background row 3427, shared direction left brighter for B086.3), sourced unit-09 TRANSCRIPT_LOCKED.md:13 + B086.2.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local timing untouched, no absolute film second added."
  ],
  "beats": [
   {
@@ -22,7 +23,50 @@
       "layer": "skel-cap-b086.2",
       "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
      }
-    ]
+    ],
+    "main_assets": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and LAYER-B086b-1 background/space not built (row 3427 review-failed); no node placed, skeleton caption on black stays",
+     "why": "Locked Unit 9 picture: sentence pairs stream between directions while narration names translations from books, laws, websites, subtitles and millions of sentences in multiple languages; quantity of pairs is the evidence directions are learned, not drawn",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels; plans/context/b086-090.style.md labels/emphasis rows",
+     "items": [
+      {
+       "asset": "sentence-pair stream between language directions",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "main object: paired sentence fragments arrive in sequence between direction tips, each pair drawing the same shared step before fading, leaving the shared direction brighter for B086.3 equations",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream + chatgpt-pair-reveal-rhythm (donor rows ~0.6 s apart, mechanics only)"
+      },
+      {
+       "asset": "one readable fragment pair at a time, rest faint unlabelled pair lines",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "millions implied by stream, never a wall of text: readable fragments <=3 words/<=20 chars, >=34 px cap at 720p, persist >=0.83 s; extra pairs unlabelled faint lines/arrows only",
+       "src": "plans/context/B086.2.md proposed-labels + GAPCLOSE-B086b-0840 clutter decision (4 readable labels <=6 cap); plans/context/b086-090.style.md labels row"
+      },
+      {
+       "asset": "translation source tags: books / laws / websites / subtitles",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "spoken source list made visible as small tags feeding the pair stream, one at a time, never competing with the readable pair",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked narration)"
+      },
+      {
+       "asset": "language direction tips/anchors the pairs stream between",
+       "status": "owed-background-layer-3427-and-audio-gate",
+       "why": "pairs need the held language-space directions from B086/B086.1 wide reveal; background/space layer not built yet, so anchors are owed, not invented here",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-13; plans/context/B086.2.md picture (wholly new picture on held radial)"
+      },
+      {
+       "asset": "shared step/direction arrow left brighter at beat end",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-off: B086.3 spends the pairs as equations the directions must satisfy, so the shared direction must read as tightened/held, not reset",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.2.md proposed-pair-stream-mechanics"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "TX-U09-LOCK",
