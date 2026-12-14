@@ -25,6 +25,7 @@ for it in C['items']:  # Ravi-owned items: read at build time so one re-run pick
         st = _status('noema_status.json', {'done': 0.0, 'evidence': 'pending: Noema cross-check (r-331)'}); it['done'] = float(st['done']); it['evidence'] = st['evidence']
     if it['id'] == 'fresh_check':
         st = _status('fresh_status_v7.json', {'done': 0.0, 'evidence': 'pending: fresh check of v7 (changed panels P7-P11, P13-P17, page 1, narration)'}); it['done'] = float(st['done']); it['evidence'] = st['evidence']
+C['eta_final_est'] = C['eta_final_est'] if _status('fresh_status_v7.json', {}).get('done', 0) >= 1 else 'left: fresh check v7 + Hadi 1%'
 C['left'] = [l for l in C['left'] if not (l.startswith('[noema]') and _status('noema_status.json', {}).get('done', 0) >= 1)
              and not (l.startswith('[fresh]') and _status('fresh_status_v7.json', {}).get('done', 0) >= 1)]
 sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG; P = D['panels']
@@ -41,7 +42,7 @@ def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(p
 def header(d, t): d.text((mar, 36), f'Section Zero · Unit 4 · {ver} · {t}', font=fnt(40, True), fill=GREY)
 # page 1: status
 pg, d = newp(); header(d, 'status')
-d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
+d.rounded_rectangle([mar, 110, W - mar, 540], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
 d.text((mar + 60, 140), f"Consolidated: {score:g}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"{C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))

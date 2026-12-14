@@ -150,7 +150,7 @@ dark green with light-green active plates, and a ring pulses at each tip as its 
 corrected; film fix row 30025.
 
 ## P11 — B043 · +0.00–1.56 s · "This cutter patrols the coast." (NEW VISUAL)
-The selected pair stays lit above. A small white-and-blue ceramic toy patrol cutter glides left to right along the
+The selected pair stays lit above. A small white-and-blue ceramic toy patrol cutter glides along the
 tray's front rim with a pale wake, the ceramic houseboat beside it; camera still. TARGET: tag placement corrected;
 film fix row 30025.
 

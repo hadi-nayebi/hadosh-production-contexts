@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Unit 5 v6b TARGET panels (fix round 1 of fresh_check_v6_independent.md). Code-placed from real renders; no balloons;
+every panel keeps the blue 'TARGET — not yet in film' badge. Captions sit in a dark band BELOW the picture (P101 clip fix).
+usage: compose_v6b.py [p101 p120 p114 p107 p121 p123 p133 p141 | all]"""
+import sys, os, json, math, textwrap
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+H = os.path.dirname(os.path.abspath(__file__)); U = os.path.dirname(H); R = os.path.join(H, 'render'); OUT = os.path.join(H, 'panels'); os.makedirs(OUT, exist_ok=True)
+FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+SANS = '/usr/share/fonts/truetype/noto/NotoSans-Medium.ttf'; SANS = SANS if os.path.exists(SANS) else F
+HAND = os.path.join(U, '..', 'unit-01', 'fonts', 'Kalam-Regular.ttf'); HAND = HAND if os.path.exists(HAND) else F
+fnt = lambda s, b=True: ImageFont.truetype(FB if b else F, s)
+VOID = (9, 11, 14); W, HH = 1280, 720
+PHOTO2 = os.path.join(U, 'v6work', 'ref', 'speed_photo_cut321.jpg')
+
+def banner(im, txt='TARGET — not yet in film'):
+    d = ImageDraw.Draw(im); f = fnt(30); w = d.textlength(txt, font=f)
+    d.rounded_rectangle([im.width - w - 46, 14, im.width - 14, 62], 10, fill=(30, 90, 200)); d.text((im.width - w - 30, 20), txt, font=f, fill='white')
+
+def band(pic, txt, title=None):
+    """picture scaled into the area above a 92 px caption band; every caption line fits inside the 1280x720 panel."""
+    im = Image.new('RGB', (W, HH), VOID); top = 72 if title else 0; bh = 92; ah = HH - bh - top
+    s = min(W / pic.width, ah / pic.height); pw, ph = int(pic.width * s), int(pic.height * s)
+    im.paste(pic.resize((pw, ph), Image.LANCZOS), ((W - pw) // 2, top + (ah - ph) // 2)); d = ImageDraw.Draw(im)
+    if title: d.text((20, 74 - 46), title, font=fnt(24), fill=(235, 238, 245))
+    f = fnt(22, False); L = textwrap.wrap(txt, 104)[:2]; y = HH - bh + (bh - 30 * len(L)) // 2
+    for i, l in enumerate(L): d.text((20, y + i * 30), l, font=f, fill=(185, 198, 215))
+    banner(im); return im
+
+def px(p, w=W, h=HH): return (p[0] * w, (1 - p[1]) * h)
+
+def tag(im, xy, text, size=20, alpha=1.0, off=(10, -30)):
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); f = ImageFont.truetype(SANS, size)
+    tw = d.textlength(text, font=f); x, y = xy[0] + off[0], xy[1] + off[1]; x = min(max(x, 6), im.width - tw - 22); y = min(max(y, 6), im.height - size - 14)
+    a = int(255 * alpha); d.rounded_rectangle([x, y, x + tw + 14, y + size * 1.3], 5, fill=(242, 236, 214, a), outline=(120, 110, 80, a))
+    d.text((x + 7, y + 1), text, font=f, fill=(48, 44, 36, a)); base = im.convert('RGBA'); base.alpha_composite(lay); return base.convert('RGB')
+
+def p101():
+    """item 2 stage 1. Fix: caption in its own band (both lines in the PDF); the printed tags that the heads used to cover
+    (houseboat, hovercraft, speedboat, yacht) are taken from the print-only twin render (same camera, p191) and laid
+    ABOVE the tubes, so the tags lift with their arrows and stay readable."""
+    a = Image.open(os.path.join(U, 'v6work', 'render', 'p101.png')).convert('RGB'); b = Image.open(os.path.join(R, 'p191.png')).convert('RGB')
+    pj = json.load(open(os.path.join(R, 'p191.proj.json'))); w, h = a.size
+    for n in ('houseboat', 'hovercraft', 'speedboat', 'yacht'):
+        xs = [pj[f'{n}_{c}'][0] * w for c in ('tl', 'br', 'tr', 'bl')]; ys = [(1 - pj[f'{n}_{c}'][1]) * h for c in ('tl', 'br', 'tr', 'bl')]
+        box = (int(min(xs)) - 2, int(min(ys)) - 2, int(max(xs)) + 3, int(max(ys)) + 3)
+        patch = b.crop(box); sh = Image.new('RGB', patch.size, (0, 0, 0))
+        a.paste(Image.blend(a.crop((box[0] + 3, box[1] + 3, box[2] + 3, box[3] + 3)), sh, 0.35), (box[0] + 3, box[1] + 3)); a.paste(patch, box[:2])
+    im = band(a, 'B049 · the print comes close; its own arrows lift a hair off the paper as lit tubes, exactly on the printed lines. '
+                 'The cream tags lift with them and sit on top, so no arrowhead covers a word.')
+    im.save(os.path.join(OUT, 'p101.jpg'), quality=92)
+
+def p120():
+    """item 2, second photograph: REAL camera match (fit_p120.json): our 13 lit 3D arrows rendered through the print's
+    camera; origin pixel = print origin, every tip on its printed tip. Four steps; title fits the panel."""
+    ph = Image.open(PHOTO2).convert('RGBA'); ar = Image.open(os.path.join(R, 'p120.png')).convert('RGBA')
+    s1 = ph.convert('RGB')
+    s2 = ph.copy(); s2.alpha_composite(ar); s2 = s2.convert('RGB')
+    dark = Image.new('RGBA', ph.size, VOID + (255,)); s3 = Image.blend(dark, ph, 0.28); s3.alpha_composite(ar); s3 = s3.convert('RGB')
+    s4 = dark.copy(); s4.alpha_composite(ar); s4 = s4.convert('RGB')
+    im = Image.new('RGB', (W, HH), VOID); d = ImageDraw.Draw(im)
+    d.text((20, 78), 'B050 · second photograph: 3D turned to the print, shown, dissolved, arrows kept', font=fnt(25), fill=(235, 238, 245))
+    fw, fh = 492, 274; x0 = (W - 2 * fw - 28) // 2; pos = [(x0, 122), (x0 + fw + 28, 122), (x0, 122 + fh + 16), (x0 + fw + 28, 122 + fh + 16)]
+    labs = ['1 · the speed print comes close (cut frame 321.3 s)', '2 · our lit 3D arrows ON its arrows: same origin, same tips',
+            '3 · print fades to ~28%, arrows stay put', '4 · print gone: only its arrows (no flip)']
+    for (x, y), fr, l in zip(pos, (s1, s2, s3, s4), labs):
+        im.paste(fr.resize((fw, fh), Image.LANCZOS), (x, y)); d.rectangle([x, y, x + fw, y + fh], outline=(90, 110, 140), width=2)
+        d.rounded_rectangle([x + 6, y + fh - 30, x + 8 + d.textlength(l, font=fnt(17, False)) + 10, y + fh - 6], 6, fill=(9, 11, 14))
+        d.text((x + 12, y + fh - 28), l, font=fnt(17, False), fill=(220, 228, 238))
+    F = json.load(open(os.path.join(H, 'fit_p120.json')))
+    d.text((20, HH - 28), f"camera fitted to the print (lens {F['lens_mm']:.0f} mm): origin on the printed origin, 13 tips on the printed tips (fit_p120.json)", font=fnt(18, False), fill=(170, 185, 205))
+    banner(im); im.save(os.path.join(OUT, 'p120.jpg'), quality=92)
+
+def wrap(rn, out, txt, src=R):
+    band(Image.open(os.path.join(src, 'p%d.png' % rn)).convert('RGB'), txt).save(os.path.join(OUT, out), quality=92)
+
+def p114():
+    wrap(114, 'p114.jpg', 'B056 "toward the local origin": the SAME ghosted marker as P111-P113 reappears where the fan opens (one marker, no other glow); '
+                         'camera off-axis so every head is a cone, then it settles toward the axis (P141)')
+
+def p107():
+    """F2 + F3: B049.1 end: print gone, camera eased oblique, the print's own cream tags ride with their tips at ~45%."""
+    im = Image.open(os.path.join(R, 'p107.png')).convert('RGB').resize((W, HH), Image.LANCZOS); pj = json.load(open(os.path.join(R, 'p107.proj.json')))
+    for n, v in pj.items():
+        if '@' in n or n.startswith('axis'): continue
+        im = tag(im, px(v), n, size=19, alpha=0.5)
+    band(im, 'B049.1 (silent) · the print is gone; the camera has eased from top-down to a low oblique angle, so the 13 arrows stand as objects. '
+             'The print\'s own tags ride with their tips, dimmed (F2, F3)').save(os.path.join(OUT, 'p107.jpg'), quality=92)
+
+def p121():
+    """F6 + F4: B051 one continuous orbit from the print camera to a 3/4 view; same arrows, same colours, tags ride on their own tips."""
+    im = Image.new('RGB', (W, HH), VOID); d = ImageDraw.Draw(im)
+    d.text((20, 78), 'B051 · one continuous orbit: tags ride on their own tips, nothing reshuffles', font=fnt(25), fill=(235, 238, 245))
+    fw, fh = 404, 227; labs = ['0.0 s: P120 end view', '≈1.1 s: orbit 35°', '≈2.2 s: 3/4 view, 3 thin dim axes']
+    for k in range(3):
+        fr = Image.open(os.path.join(R, 'p%d.png' % (1210 + k))).convert('RGB').resize((W, HH), Image.LANCZOS)
+        pj = json.load(open(os.path.join(R, 'p%d.proj.json' % (1210 + k))))
+        for n in ('runabout', 'speedboat', 'trireme', 'carrack', 'houseboat'):   # five tags followed through the move (all 13 ride in film)
+            fr = tag(fr, px(pj[n]), n, size=30)
+        if k == 2:
+            for a in ('size', 'history', 'speed'):
+                if 'axis-' + a in pj: ImageDraw.Draw(fr).text(px(pj['axis-' + a]), a, font=ImageFont.truetype(HAND, 34), fill=(205, 212, 224))
+        x = 20 + k * (fw + 24); y = 150; im.paste(fr.resize((fw, fh), Image.LANCZOS), (x, y)); d.rectangle([x, y, x + fw, y + fh], outline=(90, 110, 140), width=2)
+        d.text((x + 4, y + fh + 10), labs[k], font=fnt(21, False), fill=(200, 210, 225))
+        if k < 2: d.polygon([(x + fw + 4, y + fh // 2 - 9), (x + fw + 18, y + fh // 2), (x + fw + 4, y + fh // 2 + 9)], fill=(255, 243, 196))
+    d.text((20, 470), 'Same 13 arrows and colours as the speed print (P120). The camera never cuts: P7 → P8 → P9 become one move.', font=fnt(22, False), fill=(255, 210, 120))
+    d.text((20, 506), 'Five tags shown here are tracked across the three frames; in the film all 13 ride on their tips.', font=fnt(20, False), fill=(170, 185, 205))
+    banner(im); im.save(os.path.join(OUT, 'p121.jpg'), quality=92)
+
+def p123():
+    wrap(123, 'p123.jpg', 'B052.1 "Keep the tips where they are, and follow the arrows back": camera ~9° off the axis; the shafts run on behind the tips '
+                         'and fade into the dark. Nothing glows where they converge (F10)')
+
+def p133():
+    """F15: kind·ness / dark·ness / boat·ness stacked as a column, the ·ness parts aligned; boat· is the odd one out."""
+    base = Image.open(os.path.join(U, 'v5work', 'render', 'p24.png')).convert('RGB').resize((W, HH), Image.LANCZOS)
+    pj = json.load(open(os.path.join(U, 'v5work', 'render', 'p24.proj.json'))); ax, ay = px(pj['average'])
+    d = ImageDraw.Draw(base, 'RGBA'); hf = ImageFont.truetype(HAND, 46); sf = ImageFont.truetype(SANS, 40)
+    cx = 960; y0 = 170; rows = [('kind', hf, (236, 232, 218, 235)), ('dark', hf, (236, 232, 218, 235)), ('boat', sf, (48, 44, 36, 255))]
+    for i, (word, f, col) in enumerate(rows):
+        y = y0 + i * 78; tw = d.textlength(word, font=f)
+        if word == 'boat':
+            tot = tw + d.textlength('·ness', font=sf)
+            g = Image.new('RGBA', base.size, (0, 0, 0, 0)); ImageDraw.Draw(g).rounded_rectangle([cx - tw - 22, y - 12, cx + tot - tw + 22, y + 62], 12, fill=(255, 236, 170, 110))
+            base = Image.alpha_composite(base.convert('RGBA'), g.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(base, 'RGBA')
+            d.rounded_rectangle([cx - tw - 12, y - 4, cx + d.textlength('·ness', font=sf) + 12, y + 56], 6, fill=(242, 236, 214, 255), outline=(120, 110, 80, 255))
+            d.text((cx - tw, y), word, font=sf, fill=col); d.text((cx, y), '·ness', font=sf, fill=col)
+        else:
+            d.text((cx - tw, y), word, font=f, fill=col); d.text((cx, y), '·ness', font=f, fill=col)
+    for k in range(0, 30, 2):   # dashed leader from the boat·ness tag to the average arrow tip
+        sx, sy = cx - d.textlength('boat', font=sf) - 12, y0 + 156 + 26; p0 = (sx + (ax - sx) * k / 30, sy + (ay - sy) * k / 30); p1 = (sx + (ax - sx) * (k + 1) / 30, sy + (ay - sy) * (k + 1) / 30); d.line([p0, p1], fill=(255, 246, 220, 200), width=2)
+    band(base.convert('RGB'), 'B055 "Ness usually goes on qualities, like kindness or darkness, not on things like boats": the three stack as a column, '
+                              '·ness aligned; boat· (a thing, not a quality) is the odd one, glowing (F15)').save(os.path.join(OUT, 'p133.jpg'), quality=92)
+
+def p141():
+    """F13 payoff on the v6b marker render (P114 identity, no stray glow): second print ghost at 20%, its origin on the marker."""
+    base = Image.open(os.path.join(R, 'p1141.png')).convert('RGB').resize((W, HH), Image.LANCZOS); pj = json.load(open(os.path.join(R, 'p1141.proj.json')))
+    mx, my = px(pj['marker']); phc = Image.open(PHOTO2).convert('RGB'); sc = 1.15; phc = phc.resize((int(phc.width * sc), int(phc.height * sc)))
+    ph = Image.new('RGB', (W, HH), (0, 0, 0)); ph.paste(phc, (int(mx - 499 * sc), int(my - 239 * sc)))
+    im = Image.blend(base, ph, 0.2); im = Image.fromarray(np.maximum(np.asarray(im), np.asarray(base)))
+    band(im, 'B056 "…the pattern from our second photograph comes back into view": ghost of the second print at 20%, its origin on the marker, '
+             'under the opened fan for ~1 s, then gone (F13)').save(os.path.join(OUT, 'p141.jpg'), quality=92)
+
+if __name__ == '__main__':
+    w = sys.argv[1:] or ['all']
+    for n, fn in [('p101', p101), ('p120', p120), ('p114', p114), ('p107', p107), ('p121', p121), ('p123', p123), ('p133', p133), ('p141', p141)]:
+        if n in w or 'all' in w:
+            try: fn(); print('ok', n)
+            except FileNotFoundError as e: print('MISSING', n, e)

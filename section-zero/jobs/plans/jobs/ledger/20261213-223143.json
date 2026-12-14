@@ -1,0 +1,173 @@
+[
+ {
+  "job_id": "MAIN-BOTTLENECK-2212",
+  "author": "ravi",
+  "files": [
+   "context/reports/MAIN-BOTTLENECK-2212.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30392.md",
+   "jobs/ctx/30432.md",
+   "jobs/ctx/30472.md",
+   "jobs/ctx/30512.md",
+   "jobs/ctx/30552.md",
+   "jobs/ctx/30592.md",
+   "jobs/ctx/MAIN-BOTTLENECK-2212.md"
+  ],
+  "lines_added": 146,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MAIN-BOTTLENECK-2212.md": [
+    0,
+    2150
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Stamp-loss root fix (jobguard.merge_row field-wise/union in branchsync.reconcile + pusher.merge_moved, test 4/4, old 1/4); lane_queue ESC-first + REVIEW-BACKLOG-2212; ESC rows 30392-30592; 3301 done verdict NO redo 16931; 30352 settled 2/3; L-689; land debt 29932 + REQUESTS.md",
+  "enqueued_at": 1797218614.9135103
+ },
+ {
+  "job_id": "PRIORITY-2222",
+  "author": "ravi",
+  "files": [
+   "context/reports/PRIORITY-2222.md",
+   "jobs/ctx/PRIORITY-2222.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PRIORITY-2222.md": [
+    0,
+    489
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: objective pick order + review backlog in every lane + main-chat role"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ESC-first kept on top of objective order",
+  "enqueued_at": 1797218634.9268146
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-6",
+  "author": "ravi",
+  "files": [
+   "context/B014.md",
+   "context/reports/UPDF-APPLY-U02-6.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B014.md": [
+    41251,
+    43041
+   ],
+   "UPDF-APPLY-U02-6.md": [
+    0,
+    1735
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B014 to approved Unit 2 v5 P10-P11, TARGET twice token, 6 superseded stamps",
+  "enqueued_at": 1797218753.1296532
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-7",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/reports/UPDF-APPLY-U02-7.md",
+   "jobs/ctx/29292.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B015.md": [
+    35042,
+    37314
+   ],
+   "UPDF-APPLY-U02-7.md": [
+    0,
+    1839
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B015 to approved Unit 2 v5 PDF P12-P14",
+  "enqueued_at": 1797218961.8296247
+ },
+ {
+  "job_id": "SYNC-MERGE-2231",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27417.md",
+   "jobs/ctx/29332.md",
+   "jobs/ctx/29372.md",
+   "jobs/ctx/29412.md",
+   "jobs/ctx/29452.md",
+   "jobs/ctx/29492.md",
+   "jobs/ctx/29532.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2231",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/AGENTS.md",
+   "context/STATS.csv",
+   "context/units/unit-01/VISUAL_NARRATION_v9.md",
+   "context/units/unit-04/VISUAL_NARRATION_v7.md",
+   "context/units/unit-04/build_pdf_u04_v7.py",
+   "context/units/unit-04/consolidation_v7.json",
+   "context/units/unit-04/fix_tags_v7.py",
+   "context/units/unit-04/fresh_check_v15.md",
+   "context/units/unit-04/fresh_status_v7.json",
+   "context/units/unit-05/v6bwork/compose_v6b.py",
+   "context/units/unit-05/v6bwork/make_shots_v6b.py",
+   "context/units/unit-05/v6bwork/render/p1143.proj.json",
+   "context/units/unit-05/v6bwork/render/p1210.proj.json",
+   "context/units/unit-05/v6bwork/render/p1211.proj.json",
+   "context/units/unit-05/v6bwork/render/p1212.proj.json",
+   "context/units/unit-05/v6bwork/render/p123.proj.json",
+   "context/units/unit-05/v6bwork/render/p191.proj.json",
+   "context/units/unit-05/v6bwork/shots_u05_v6b.json"
+  ],
+  "lines_added": 1654,
+  "lines_removed": 63,
+  "beat_bytes": {
+   "AGENTS.md": [
+    9954,
+    10196
+   ],
+   "VISUAL_NARRATION_v9.md": [
+    7095,
+    8076
+   ],
+   "VISUAL_NARRATION_v7.md": [
+    15329,
+    15315
+   ],
+   "fresh_check_v15.md": [
+    0,
+    6246
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

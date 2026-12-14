@@ -93,7 +93,8 @@ from PIL import ImageFilter
 GT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'groundtruth', 'v1')
 def strokes(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    return (g > r + 25) & (g < 170) & (b < g + 40) & (r < 120)
+    # teal fan strokes only: fresh_check_v15 found the green 'coracle' arrow (30,117,66) caught too → require b/g > 0.65
+    return (g > r + 25) & (g < 170) & (b < g + 40) & (r < 120) & (b > 0.65 * g)
 BOX = (100, 20, 1000, 480)
 for n in (7, 8, 9):
     pth = os.path.join(out, f'p{n:02d}.png') if os.path.exists(os.path.join(out, f'p{n:02d}.png')) else os.path.join(src, f'p{n:02d}.jpg')
