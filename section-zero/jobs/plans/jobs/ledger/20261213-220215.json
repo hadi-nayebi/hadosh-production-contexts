@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "CTXREV-2113-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26977.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "7177/7179 PASS, gaps12 re-anchored, reviews5, lesson gate L-677",
+  "enqueued_at": 1797215157.6365714
+ },
+ {
+  "job_id": "CTXREV-2143-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-2143-1213.md",
+   "jobs/ctx/28925.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-2143-1213.md": [
+    0,
+    84
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CTXREV-2143 queue3/3 stale key gate L-682",
+  "enqueued_at": 1797216607.4306922
+ },
+ {
+  "job_id": "UPDF-NARR-U07",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-NARR-U07.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-NARR-U07.md": [
+    0,
+    1846
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 7 v4: VISUAL_NARRATION_v4.md (13 beats + 20 per-panel blocks + WHY IT WORKS), gate --narration exit 0 (20/20 panels), narr_pages.py tool, producer report, fresh-check brief (independent check owed)",
+  "enqueued_at": 1797216982.2304678
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-215644.json"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2683952 ledger (1 jobs)",
+  "enqueued_at": 1797217004.6261618
+ },
+ {
+  "job_id": "UPDF-NARR-U09",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-NARR-U09.md",
+   "context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+   "context/units/unit-09/VISUAL_NARRATION_v4.md",
+   "context/units/unit-09/selfcheck_v4_narration.md"
+  ],
+  "lines_added": 143,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-NARR-U09.md": [
+    0,
+    1484
+   ],
+   "FRESH_CHECK_BRIEF_narration_v4.md": [
+    0,
+    1434
+   ],
+   "VISUAL_NARRATION_v4.md": [
+    0,
+    8694
+   ],
+   "selfcheck_v4_narration.md": [
+    0,
+    1861
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 9 v4: VISUAL_NARRATION_v4.md (11 beats + 15 per-panel blocks + WHY IT WORKS), gate --narration exit 0 (15/15), producer report, fresh-check brief (independent check owed)",
+  "enqueued_at": 1797217146.4223483
+ },
+ {
+  "job_id": "UPDF-VERIFY-U03-FRAMES-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U03-FRAMES-1.md",
+   "context/units/unit-03/VERIFY.md",
+   "jobs/ctx/27977.md",
+   "jobs/ctx/28017.md",
+   "jobs/ctx/28057.md",
+   "jobs/ctx/29892.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U03-FRAMES-1.md": [
+    0,
+    506
+   ],
+   "VERIFY.md": [
+    684,
+    4013
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REV-2143-1213 P1-P9a 8 PASS 2 FAIL boats missing + redo 29892 + clock defect",
+  "enqueued_at": 1797217202.4192486
+ },
+ {
+  "job_id": "SYNC-MERGE-2202",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12750.md",
+   "jobs/ctx/28565.md",
+   "jobs/ctx/GAPCLOSE-EXEC2151-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2143-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2153-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2145-1213.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 132,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2202",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-04/fix_tags_v7.py",
+   "context/units/unit-05/FLAGS_V5.md",
+   "context/units/unit-05/v6work/compose_v6.py",
+   "context/units/unit-05/v6work/render/p104.proj.json",
+   "context/units/unit-05/v6work/render/p105.proj.json",
+   "context/units/unit-05/v6work/render/p109.proj.json",
+   "context/units/unit-05/v6work/render/p110.proj.json",
+   "context/units/unit-05/v6work/render/p112.proj.json",
+   "context/units/unit-05/v6work/render/p113.proj.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/license/BRANCHES.txt",
+   "hq/license/LICENSE.md",
+   "hq/license/NOTICE.md"
+  ],
+  "lines_added": 516,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "FLAGS_V5.md": [
+    0,
+    11086
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

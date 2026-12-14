@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "AUDIO-ASR-WORDS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "audio/done-unreviewed: B094.1/B094.3 Ravi ness retakes ASR small.en exact; B010/B032-05 hadi variants dropped (wrong word, no clone until FINAL-RUN) MIXED falls back to Ravi",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B094.1_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B094.3_ravi.wav",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b006-010.json",
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "2683952c253d0617a0b77eed567dafa57b5ba763"
+ }
+]
