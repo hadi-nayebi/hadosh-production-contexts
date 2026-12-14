@@ -112,6 +112,566 @@
       "layer": "skel-cap-b053",
       "why": "skeleton caption card on black (placeholder)"
      }
+    ],
+    "nodes": [
+     {
+      "id": "b053-space",
+      "type": "space3d",
+      "space": "b052",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B053",
+        0
+       ],
+       [
+        "@B053.1",
+        0
+       ]
+      ],
+      "why": "ATOM-B053-1-X: inherited shared computer-void stage from B052 (not fresh black, not a space3d image), side view per approved Unit 5 v7 P105 (zoom WAY out, whole ~100-unit shaft, origin glowing left, tip spread <=3.2%, one needle) then P106 (zoom back in to tips); supersedes the pre-approval fan-then-halo device (plans/context/B053.md UPDF-APPLY-U05-7 anchor: no fan/halo device governs). 13 thick unlit arrows on tangent-type curves, dashed origin-to-origin continuation. Cites plans/context/B053.md:33 hadi_direction[1] LOOK + LAYER-B053-1 rows (shared-space-not-fresh-black, settled-entry, space-nodes-as-data, unlit-line-material, dashed-continuation-and-13); plans/context/units/unit-05/VISUAL_NARRATION_v7.md P105/P106; CHOREOGRAPHY_v7.md:8. Camera/orbit keys are a sibling row, not this atom.",
+      "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
+      "children": [
+       {
+        "id": "void-origin",
+        "kind": "origin",
+        "point": "o052",
+        "glow": true,
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
+        "why": "shared far origin inherited from B052 space b052 (o052 receded), glowing left in side view (P105)"
+       },
+       {
+        "id": "void-halo",
+        "kind": "origin-glow",
+        "point": "o052",
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
+        "why": "fuzzy glow around the far origin only (B053.md:33 fuzzy halo optional; approved P105 origin glowing) \u2014 no fan/halo device sequence"
+       },
+       {
+        "id": "axis-shared",
+        "kind": "axis",
+        "from": "void-origin",
+        "to": "tip-centroid",
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
+        "why": "the one shared direction most of each arrow runs along (locked line)"
+       },
+       {
+        "id": "axis-local",
+        "kind": "axis",
+        "from": "local-origin",
+        "to": "tip-centroid",
+        "dashed": true,
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
+        "why": "local-origin axis, dashed continuation to the shared origin"
+       },
+       {
+        "id": "plane-grid",
+        "kind": "grid",
+        "plane": "side",
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54",
+        "why": "void stage reference grid inherited from the shared computer space, under the bundle"
+       },
+       {
+        "id": "ray-canoe",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-canoe",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#62ae8f",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#84ebc1",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#7ddfb7",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-kayak",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-kayak",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#9586cf",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#cab6ff",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#bfacff",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-galleon",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-galleon",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#c49257",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#ffc676",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#fbbb6f",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-yacht",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-yacht",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#5ca9c4",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#7ce5ff",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#76d8fb",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-runabout",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-runabout",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#c67389",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#ff9bb9",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#fe93af",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-coracle",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-coracle",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#a1b26a",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#daf18f",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#cee487",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-longship",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-longship",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#748dc9",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#9dbfff",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#94b5ff",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-carrack",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-carrack",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#bfaf6c",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#ffec93",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#f5e08b",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-trireme",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-trireme",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#a686ae",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#e1b6eb",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#d5acdf",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-speedboat",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-speedboat",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#63b8b4",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#86f9f4",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#7febe7",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-houseboat",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-houseboat",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#c48467",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#ffb38c",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#fba984",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-hovercraft",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-hovercraft",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#a5a6ac",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#dfe0e9",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#d3d4dc",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       },
+       {
+        "id": "ray-cutter",
+        "kind": "arrow",
+        "from": "o052",
+        "to": "tip-cutter",
+        "widthMode": "depth",
+        "refDepth": 1000,
+        "strokes": [
+         {
+          "color": "#99ab69",
+          "width": 10,
+          "cap": "butt"
+         },
+         {
+          "color": "#d0e88e",
+          "width": 4.6,
+          "cap": "butt",
+          "dy": -2.4
+         }
+        ],
+        "head": {
+         "shape": "triangle",
+         "length": 27,
+         "width": 20,
+         "fill": "#c4db86",
+         "size": "depth",
+         "refDepth": 1000
+        },
+        "curve": "tangent",
+        "material": "unlit",
+        "continuation": {
+         "kind": "dashed",
+         "from": "void-origin",
+         "to": "local-origin",
+         "why": "dashed origin-to-origin continuation past the local origin (LAYER-B053-1 dashed-continuation-and-13)"
+        },
+        "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:54"
+       }
+      ]
+     }
     ]
    },
    "skeleton": {
@@ -2457,7 +3017,7 @@
       ]
      }
     },
-    "why": "LAYER-B055-3: camera held static through B055 — held side-view bundle, camera static (plans/context/B055.md:107); CONFIRMED static bundle, no camera move (plans/context/B055.md:109); label held, bundle static (plans/context/B055.md:111); static-camera beat (plans/context/B055.md:115). Explicit spline keys hold f=1000 and center=[640,360] from 359.611242 to 368.063, continuous with B054's settled f=1000 center=[640,360] at 359.611242; eye/target/up unchanged."
+    "why": "LAYER-B055-3: camera held static through B055 \u2014 held side-view bundle, camera static (plans/context/B055.md:107); CONFIRMED static bundle, no camera move (plans/context/B055.md:109); label held, bundle static (plans/context/B055.md:111); static-camera beat (plans/context/B055.md:115). Explicit spline keys hold f=1000 and center=[640,360] from 359.611242 to 368.063, continuous with B054's settled f=1000 center=[640,360] at 359.611242; eye/target/up unchanged."
    },
    "points": {
     "o055": [
