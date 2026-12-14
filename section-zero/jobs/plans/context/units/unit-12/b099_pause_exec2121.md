@@ -32,3 +32,20 @@ audio_layout/music_fill/validate_compartments evidence and joins recomputed >=0.
 Next slice dl 02:10 EST owner noema-execute. L-703 applied: partial fetch is not a validator
 verdict - none claimed. L-706 applied: claim-review empty is not backlog empty - claimed oldest
 NOEMA_NEXT execute row instead of reporting idle.
+
+## Live slice exec0151-1214 2026-12-14 01:54 EST (row 31642, answering r-450/t-099)
+Fresh live fetch GH1: polish head 7e15b25d, unit-12.json blob b09a55b83f6b 31744B (unchanged
+from exec2121 measurement), unit-11 blob 77e1435aa087. Recomputed joins: entry B098.3 tail
+0.20 + B099 lead 0.25 = 0.45; exit B099 tail 0.20 + B099.1 lead 0.25 = 0.45. Both <0.6 floor.
+Staged exact patch b099_lead_tail_patch_exec0151.json: B099 lead_s 0.25->0.60, tail_s
+0.20->0.55 only; joins become 0.80/0.80 (PACING target). No other beat touched, no absolute
+seconds, no designed hold invented. gaps_closed=0 json_writes=0: audio_layout/music_fill/
+validate_compartments/ear ?t=B099/live integration NOT claimed (L-703); done flip forbidden
+until those pass + different-worker review. Manifesto-02 repair owed in n-1150 already landed
+by main0145-1214 (main0135/exec0131/learn0137 tokens all >=1 at sz head 99bacf08) - verified,
+zero restamp credit, not re-landed. L-712 applied: src timing fields read live this wake
+before any flip (no flip). L-713 applied: scheduler gap accepted, first claimed row 31642
+restated. t-099 Unit-12 weakest: P13 B101.2, BANK word before amber arcs (Execute angle:
+arc thickness hierarchy second, word first at phone size).
+Next: row 31642 owner noema-execute dl 2026-12-14 02:10 EST staging-branch apply +
+validators/ear or Ravi integration decision; then 29892 dl02:30 per main0145 allocation.

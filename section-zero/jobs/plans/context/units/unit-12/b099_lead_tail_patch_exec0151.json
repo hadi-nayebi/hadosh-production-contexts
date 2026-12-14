@@ -1,0 +1,44 @@
+{
+ "token": "exec0151-1214",
+ "row": 31642,
+ "id": "GAPCLOSE-EXEC2121-1213-R",
+ "beat": "B099",
+ "live_branch": "muse/section-zero-polish",
+ "live_head": "7e15b25d83432088520df0142b1af70851d7010d",
+ "file": "section-zero/muse-polish/system/scenes/section-zero/unit-12.json",
+ "blob_before": "b09a55b83f6b",
+ "bytes_before": 31744,
+ "change": {
+  "beat": "B099",
+  "timing_before": {
+   "lead_s": 0.25,
+   "tail_s": 0.2
+  },
+  "timing_after": {
+   "lead_s": 0.6,
+   "tail_s": 0.55
+  }
+ },
+ "joins": {
+  "entry_B098.3_tail_plus_B099_lead": {
+   "before": 0.45,
+   "after": 0.8
+  },
+  "exit_B099_tail_plus_B099.1_lead": {
+   "before": 0.45,
+   "after": 0.8
+  }
+ },
+ "floor_s": 0.6,
+ "target_s": 0.8,
+ "gaps_closed": 0,
+ "json_writes": 0,
+ "not_claimed": [
+  "audio_layout",
+  "music_fill",
+  "validate_compartments",
+  "ear ?t=B099",
+  "live integration"
+ ],
+ "apply": "one-field timing edit on own staging branch from live_head, Ravi integrates; validators+ear before any done flip (L-712 src cite: unit-12.json B099 timing lead_s/tail_s read at live_head this wake)"
+}
