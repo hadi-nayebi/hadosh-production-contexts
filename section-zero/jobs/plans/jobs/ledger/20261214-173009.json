@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "C3-CARRY-C23-1713",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/learning-20261214-1722__learning__1722.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learning-1713 HQ report + team end-of-run",
+  "enqueued_at": 1797286947.5004654
+ },
+ {
+  "job_id": "COMMS-GIT-1722",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56305.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "email to Noema paused (every shape carded); lead channel git both ways; r-639 landed 412dcb08",
+  "enqueued_at": 1797287126.519552
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-172608.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a8a7d45 ledger (1 jobs)",
+  "enqueued_at": 1797287168.7918944
+ },
+ {
+  "job_id": "C3-MIGRATE-U12",
+  "author": "ravi",
+  "files": [
+   "context/compartments.config.json",
+   "context/compartments/unit-12.json",
+   "context/reports/C3-MIGRATE-U12.md",
+   "jobs/ctx/53169.md"
+  ],
+  "lines_added": 2847,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "C3-MIGRATE-U12.md": [
+    0,
+    1998
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "C3-MIGRATE-U12 done-unreviewed: unit-12 compartments/3, core+scene_load pass, identity live max|dt|=0, check4 deferred C3-ROOT 53289",
+  "enqueued_at": 1797287173.7155406
+ },
+ {
+  "job_id": "SYNC-MERGE-1729",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52647.md",
+   "jobs/ctx/53209.md",
+   "jobs/ctx/53249.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1730",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/check_v5.py",
+   "context/units/unit-06/desc_v5.json",
+   "context/units/unit-06/panels_v5/spec_p06.json",
+   "context/units/unit-06/panels_v5/tips_p06.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/context-20261214-1722__context__1722.md",
+   "hq/team_ravi/reviews-20261214-1722-2__reviews__1722.md",
+   "hq/team_ravi/reviews-20261214-1722__reviews__1722.md",
+   "hq/team_ravi/teamwork-20261214-1721__teamwork__1721.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

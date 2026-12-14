@@ -50,7 +50,7 @@ for n in range(1, 21):
 # balloons vs locked transcript
 D = json.load(open(os.path.join(H, 'desc_v5.json')))
 locked = open(os.path.join(H, 'TRANSCRIPT_LOCKED.md')).read()
-missing = [b for p in D['panels'] for b in p['balloons'] if b.strip() not in locked]
+missing = [' '.join(p['balloons']) for p in D['panels'] if ' '.join(p['balloons']) not in locked and not all(b.strip() in locked for b in p['balloons'])]
 print('balloon sentences not in locked transcript:', missing)
 if missing: fails.append('balloon diff')
 print('FAIL' if fails else 'ALL CHECKS PASS', fails)
