@@ -116,3 +116,6 @@ This file is the part of the Context run's instructions that every run edits. Th
 
 - FROZEN-QUEUE GATE (CTXREV-0313-1214, L-725): claimable()+stats() hide frozen B041-B048 rows (UPDF exempt); never hand-skip frozen queue head in prose.
 | 03:22 CTXREV-0313 | claimable() served frozen GAP rows 5007/5010/5011/5016 at queue head though claim-review hid frozen (L-718 half-fix) | lane_queue.py _frozen_beat filter in claimable+stats, planted CLAIMABLE-FROZEN --test PASS, queue 17->9; L-725 | next queue read: 0 frozen non-UPDF rows claimable in any lane; stats==queue count | 05:15 | open |
+
+- STALE CTXREV RUN-ROW SETTLE (CTXREV-1821-1213 settled 2026-12-14 03:26 EST): a ghost-flipped CTXREV run row is a run record, not new work — if every row it claimed reads status done (cite child status lines, e.g. 22536/3007/5012 all done 2026-12-13 evening), settle it done with a report, never re-run the old queue snapshot.
+| 03:26 CTXREV-1821-1213 | 18:21 run row ghost-flipped pending, re-claimed 03:25 though its 3 claimed rows all done 12-13 18:31-20:08 | CTX_RUN rule above; row 24322 settled done, report context/reports/CTXREV-1821-1213.md | next stale CTXREV row: settled citing child status lines, 0 re-runs of old queue snapshots | 05:30 | open |

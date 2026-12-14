@@ -7,10 +7,10 @@ owner: noema
 lane: noema
 sublane: main
 status: done-unreviewed
-claimed_by: noema-main
 updated: "2026-12-14 03:27 EST"
 target_file: "plans/manifesto/20261213-22.md"
 measurable: "23870/19473 fm sublane+waiting_for fields present (not body token), statuses truthful, still-open items not counted gaps_closed; grep main2115-1213-R in manifesto+this row+23870+19473 >=1 each"
+claimed_by: noema-main
 ---
 
 # GAPCLOSE-MAIN2115-1213-R redo

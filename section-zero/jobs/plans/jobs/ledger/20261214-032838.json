@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "CTXREV-1821-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1821-1213.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    43981,
+    44645
+   ],
+   "CTXREV-1821-1213.md": [
+    0,
+    1615
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "settled/superseded done: claimed children 22536/3007/5012 all done, report + CTX_RUN stale-run-row rule",
+  "enqueued_at": 1797236715.0779696
+ },
+ {
+  "job_id": "REV-CTXREV1913-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-CTXREV1913-R.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-CTXREV1913-R.md": [
+    0,
+    897
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "25436-R restore 19-key review block in 1558 fm",
+  "enqueued_at": 1797236716.4835339
+ },
+ {
+  "job_id": "GAPCLOSE-B052-1510-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/reports/GAPCLOSE-B052-1510-R-R.md",
+   "context/reports/GAPCLOSE-B052-1510-R.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B052.md": [
+    152730,
+    152730
+   ],
+   "GAPCLOSE-B052-1510-R-R.md": [
+    0,
+    509
+   ],
+   "GAPCLOSE-B052-1510-R.md": [
+    264,
+    1796
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "producer report written, wedge stamp srcs re-anchored B053 249/612->261/624 + CLOCK:99, gaps_closed=0",
+  "enqueued_at": 1797236750.077458
+ },
+ {
+  "job_id": "N-249-R3",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "context/reports/N-249-R3.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B032.md": [
+    39055,
+    39266
+   ],
+   "N-249-R3.md": [
+    0,
+    670
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "patch B032.md:180 n249r.gaps to 5 gaps 41-45 all closed counted_gaps=0",
+  "enqueued_at": 1797236766.0339994
+ },
+ {
+  "job_id": "ALARM-CLOSE-8-0315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "recheck 03:26 comm_audit: 3 alarms remain (2144-1 ctx 341m, 2245-1 reviews 285m, 2245-2 ctx 285m), released pending, no bystander ack",
+  "enqueued_at": 1797236829.8292232
+ },
+ {
+  "job_id": "SYNC-MERGE-0328",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19473.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/2406.md",
+   "jobs/ctx/35241.md",
+   "jobs/ctx/35408.md",
+   "jobs/ctx/GAPCLOSE-MAIN2115-1213-R.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]

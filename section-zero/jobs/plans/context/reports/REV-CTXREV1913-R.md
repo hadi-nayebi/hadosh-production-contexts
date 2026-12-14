@@ -1,0 +1,4 @@
+# REV-CTXREV1913-R (row 25436-R, 2026-12-14 03:24 EST)
+STATS new_items=1 sourced_items=1 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. Added the missing 19-key review: block to plans/jobs/ctx/1558.md front matter (script-verified exactly 19 keys; status stays done; grep REV-CTXREV1913 in 1558.md = 2). Values from plans/context/reports/REV-CTXREV1913.md claim 1: effective yes, verified_ok 5, verified_wrong 0, gaps_closed 1, playbook_defects 1, reviewer REV-CTXREV1913, json_writes 0; start/end 19:28/19:29, minutes 2 matching sibling blocks in 3007/5012/5466/5831. new_items/sourced_items 8/8 derived from the 8 AUDIO rows in plans/context/B013.md (pass grep re-measured = 11), each carrying src; duplicates 0 (report duplicates=5 all credited to 3007 in claim 2); events_added 0; plan_ready yes per B013.md front matter; authority_read y.
