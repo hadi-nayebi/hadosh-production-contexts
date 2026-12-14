@@ -15,7 +15,8 @@
   "LAYER-B085-3 (row 3411, 2026-12-14): B085 visual.camera declaration - hold, no move: B084 settled framing kept through 'That trip is a translation.' while both local spaces glow equally; no zoom/focus-glide (pre-lock cut code beat 72 superseded by locked Unit 9, cut frame itself frozen through B085) and no pull-back (silent B085.1); beat-fraction keys 0/0.25/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no absolute film second added.",
   "LAYER-B085-4 (row 3412, 2026-12-14): B085 visual.pulses declaration - one pulse on 'translation' (B085.w05, peak beat-local 1.09 = onset 1.11 - 20ms) on both local spaces glowing equally / boat-barco tips + dotted translation arc; 'That trip' skipped (no distinct object, trip already seen, would double-cue); pre-lock boat/barco callout pulses not copied (not spoken in locked line, labels persist); declaration only (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
   "LAYER-B086-2 (row 3416, 2026-12-14): B086 visual.main_assets declaration (many-direction fan held from silent B085.1 pull-back; boat/barco already lit; bateau teal @4.87, Boot lilac @5.61, fune pink @6.33, ghayegh green @6.93 light one at a time as named - idea arrow + tiny wireframe boat + tag, prior dimming to texture; no 'language space' label or wide reveal, that is B086.1; pre-lock 12-chart settled map superseded; void reland owed), beat-local at [@B086,0], declaration only - no node/timing/picture change, no absolute film second.",
-  "LAYER-B086-3 (row 3417, 2026-12-14): B086 visual.camera declaration - one gentle smoothstep re-frame from the silent B085.1 pull-back end into a fan rising from the origin at bottom centre (boat/barco already lit middle, bateau right, Boot/ghayegh far left, fune pink, all in frame before the list), then hold still while bateau/Boot/fune/ghayegh light one at a time as named (no per-word chase/pan); no wide reveal/tags drop (B086.1) and pre-lock cut zoom-out to settled 12-chart map superseded by locked Unit 9; beat-fraction keys 0/0.25/0.6/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B086-2, AUDIO-BASE-100 pending), no absolute film second added."
+  "LAYER-B086-3 (row 3417, 2026-12-14): B086 visual.camera declaration - one gentle smoothstep re-frame from the silent B085.1 pull-back end into a fan rising from the origin at bottom centre (boat/barco already lit middle, bateau right, Boot/ghayegh far left, fune pink, all in frame before the list), then hold still while bateau/Boot/fune/ghayegh light one at a time as named (no per-word chase/pan); no wide reveal/tags drop (B086.1) and pre-lock cut zoom-out to settled 12-chart map superseded by locked Unit 9; beat-fraction keys 0/0.25/0.6/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B086-2, AUDIO-BASE-100 pending), no absolute film second added.",
+  "LAYER-B086-4 (row 3418, 2026-12-14): B086 visual.pulses declaration - one pulse per named word as its tip lights: 'bateau' (B086.w18, peak beat-local 4.85) teal/French right, 'Boot' (B086.w19, 5.59) lilac/German far left, 'fune' (B086.w20, 6.31) pink/Japanese, 'ghayegh' (B086.w21, 6.93) green/Persian far left; peak = onset-20ms, gaps 0.74/0.72/0.60s; 'language'/'direction'/'same idea' skipped (held fan, boat/barco already lit, would double-cue); declaration only (geometry owed per LAYER-B086-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second."
  ],
  "beats": [
   {
@@ -586,7 +587,65 @@
       }
      ],
      "status": "owed-geometry-and-audio-gate"
-    }
+    },
+    "pulses": [
+     {
+      "mention": "bateau",
+      "word_id": "B086.w18",
+      "object": "'bateau' tip on the teal French direction (right): short pale-yellow idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       4.85
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 4.87,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'bateau' - first named language; the pulse is the tip lighting as the word lands, boat/barco already lit in the middle. Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w18 onset_beat_local_s 4.87; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "Boot",
+      "word_id": "B086.w19",
+      "object": "'Boot' tip on the lilac German direction (far left): idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       5.59
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 5.61,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'Boot' - second named language; bateau dims to texture as Boot pulses, one word lit at a time. Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w19 onset_beat_local_s 5.61; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "fune",
+      "word_id": "B086.w20",
+      "object": "'fune' tip on the pink Japanese direction: idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       6.31
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 6.33,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'fune' - third named language; Boot dims to texture as fune pulses, readable labels stay within cap. Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w20 onset_beat_local_s 6.33; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "ghayegh",
+      "word_id": "B086.w21",
+      "object": "'ghayegh' tip on the green Persian direction (far left): idea arrow + tiny wireframe boat + tag",
+      "at": [
+       "@B086",
+       6.91
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 6.93,
+      "why": "LAYER-B086-4 (row 3418) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable, never two at once, peaks >=0.5 s apart (this set: 4.85/5.59/6.31/6.91, gaps 0.74/0.72/0.60 s). 'ghayegh' - last named language; fune dims to texture, end state hands B086.1 the lit fan with tags still up (wide reveal/tags drop is B086.1, never pulsed here). Skipped: 'language'/'direction'/'same idea' name no single distinct object (the held fan is already up and boat/barco already lit; a cue there would double-cue the whole fan before the naming list spends its one-at-a-time reveals, camera re-frame carries that clause per LAYER-B086-3). Pre-lock boat/barco callout pulses are not copied: boat/barco are not spoken in locked B086 and the 12-chart callout picture is superseded. Declaration only: geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed and no absolute film second is stored; anchor to the word id when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate, foreign-word ASR inexact).",
+      "src": "plans/context/audio/onsets/B086.json B086.w21 onset_beat_local_s 6.93; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11 boat idea lights at several language tips as named; plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:16 one word lit at a time, prior dimming; plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 tip colours/positions; plans/context/B086.md:11 unit anchor; plans/context/b086-090.style.md glow only at tips, pulse the spoken word's tag; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     }
+    ]
    },
    "skeleton": {
     "job": "TX-U09-LOCK",

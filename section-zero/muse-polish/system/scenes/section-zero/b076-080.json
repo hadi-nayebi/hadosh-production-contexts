@@ -630,6 +630,35 @@
       "read": 2.61
      },
      "src": "plans/context/audio/onsets/B080.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 + plans/context/B080.md:12"
+    },
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B080",
+        0
+       ],
+       "pose": "inherited",
+       "hold": true,
+       "why": "LAYER-B080-3 (row 3357) camera: inherited surface-facing pose from B079.6 ('hold, then camera turns toward the surface') held unchanged across the B079.6>B080 seam and through 'Some' - no reframing at the seam, the neighborhoods resolve under a settled camera before it moves; cut picture here is a static fan (514.5-521.5, no motion) and its stop-start drift/cropping is a defect, not copied - the locked Unit 8 picture replaces it.",
+       "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:39-40 (B079.6 hold/turn toward surface; B080 descend toward the surface) + plans/context/B080.md:45 (cut static fan, no motion) + plans/context/b076-080.style.md:13,20 (inherited pose, cut drift defect)"
+      },
+      {
+       "at": [
+        "@B080",
+        0.81
+       ],
+       "move": "descend_toward_surface",
+       "anchor_word": "neighborhoods",
+       "dist_delta_pct": -9.0,
+       "dur_s": 3.6,
+       "ease": "easeInOutSine",
+       "max_px_per_frame_720p": 6,
+       "max_pct_per_s": 4,
+       "why": "LAYER-B080-3 (row 3357) camera: the beat's one move - a single smooth slow descent toward the hypersphere surface starting on 'neighborhoods' (beat-local onset 0.81 s) so the three familiar local-map neighborhoods (LAYER-B080-2) resolve as we come down to them, easing out through 'read' (2.61 s) and continuing unbroken into B080.1's fly-over, never broken into parts, no interior stop; labels stay screen-size. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion from this row; re-anchor to the locked take's word onset at final audio lock.",
+       "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 (B080 descend toward the surface, familiar local maps resolve; B080.1 fly-over) + plans/context/audio/onsets/B080.json (neighborhoods onset beat-local 0.81 s, read 2.61 s) + plans/context/b076-080.style.md:13 (slow easeInOutSine move, <=6 px/frame, <=4%/s; labels screen-size :14)"
+      }
+     ]
     }
    },
    "skeleton": {
