@@ -15,7 +15,7 @@ import bpy, sys, json, math
 from mathutils import Vector
 argv = sys.argv[sys.argv.index('--') + 1:]
 spec = json.load(open(argv[0])); OUT, TIPS = argv[1], argv[2]
-W, H = 1280, 720
+W, H = spec.get('res', [1280, 720])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = spec.get('engine', 'CYCLES')

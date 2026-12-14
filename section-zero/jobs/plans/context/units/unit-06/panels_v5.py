@@ -37,7 +37,7 @@ def vec(ang, y=0.0, toward=0.0):
     r = math.radians(ang)
     return [math.cos(r), y - toward, math.sin(r)]
 
-def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, scale=0.86):
+def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, scale=0.82):
     A = []
     axdir = {'speed': (90, 0.0), 'size': (-28, 0.25), 'history': (-155, -0.2),
              'age': (-155, -0.2), 'price': (90, 0.0), 'carrying': (-28, 0.25),
@@ -57,7 +57,7 @@ def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, s
 
 def spec(arrows, cam_loc=(2.6, -6.4, 1.7), look=(0, 0, 0.1), **kw):
     s = dict(arrows=arrows, cam=dict(loc=list(cam_loc), look=list(look), lens=42),
-             samples=4, grid=dict(radius=3.4, step=0.5, col=list(GRID),
+             samples=4, res=[1024, 576], grid=dict(radius=3.4, step=0.5, col=list(GRID),
                                    w=PAL['grid']['radius']), marker=True, view='local')
     s.update(kw); return s
 
@@ -326,7 +326,7 @@ if __name__ == '__main__':
         r = subprocess.run(cmd, capture_output=True, text=True)
         print(r.stdout[-300:], r.stderr[-300:])
         assert r.returncode == 0 and os.path.exists(png), f'panel {n} failed rc={r.returncode}'
-        img = Image.open(png).convert('RGB'); tips = json.load(open(tp))
+        img = Image.open(png).convert('RGB').resize((1280, 720), Image.LANCZOS); tips = {k: [v[0] * 1.25, v[1] * 1.25] for k, v in json.load(open(tp)).items()}
         img = composite(n, img, tips)
         img.save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=92)
         print('DONE', n, img.size, flush=True)
