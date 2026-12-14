@@ -2220,3 +2220,13 @@ Evidence: row 14893 dl15:10 expired unflipped (pusher REFUSED 15:27); redos 1575
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught TLDR-1532-1214, 14893 settled | 2026-12-14 15:38 EST |
+| Dashboard | applied sz-dash-improve: ESC scan re-reads row fm waiting_for re-date + redo/parent state before calling overdue (v163, 53649/53729 dl16:15) | 2026-12-14 15:48 EST |
+
+## L-831 current-waiting-for-beats-stale-fm-and-prev · 2026-12-14 15:47 EST · Dashboard sz-dash-improve
+Mistake (general): a reader that trusts the fm deadline / waiting_for_prev after a later waiting_for re-date or new hold was written reports false overdue and false retarget debt (53649/53729 fm dl15:30/15:45 beside waiting_for dl16:15 read ESC overdue; 20555 parked for main curated promotion counted AUDIO-BASE-100 retarget debt from waiting_for_prev).
+Fix: current waiting_for governs: a dl re-date inside it wins over the fm deadline, and any current waiting_for prose means waiting_for_prev is history, not a live gate. Planted tests for both shapes before shipping the reader change.
+How another lane applies it: any scan of deadline/gate state re-reads the row's current waiting_for first; prev fields and stale fm deadlines never outrank it.
+Evidence: collector v163 test_v163 PASS (5 planted), snapshot865 ESC 0 overdue 53649/53729 dl16:15, FILM red_why retarget debt gone, inspect verified phone width overflow0.
+| Lane | Applied | Time |
+|---|---|---|
+| Dashboard | taught sz-dash-improve, collector v163 + test_v163 | 2026-12-14 15:48 EST |

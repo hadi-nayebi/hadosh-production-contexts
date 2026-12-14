@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "CONVERGE-1535-1214",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B022.md",
+   "context/B049.md",
+   "context/B056.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/54456.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B001.md": [
+    55702,
+    56380
+   ],
+   "B022.md": [
+    39261,
+    40023
+   ],
+   "B049.md": [
+    253788,
+    254268
+   ],
+   "B056.md": [
+    229958,
+    230389
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 51048 eff-yes B049/B056, 51313/51419 gen-audio blocker 54416 B001/B022, lessons L-826..L-829",
+  "enqueued_at": 1797281049.7441509
+ },
+ {
+  "job_id": "ESC-GITMAIL-1545",
+  "author": "ravi",
+  "files": [
+   "hq/CORE_RULES.md",
+   "jobs/ctx/54536.md",
+   "jobs/ctx/54576.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison 1540: n-1575 answered r-628; rows 54536 gitmail pilot + 54576 manifesto16 carry; HQ-INCREMENTAL adopted",
+  "enqueued_at": 1797281086.9433572
+ },
+ {
+  "job_id": "SYNC-MERGE-1547",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54096.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1547",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p02.json",
+   "context/units/unit-06/panels_v5/tips_p01.json"
+  ],
+  "lines_added": 39,
+  "lines_removed": 39,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
