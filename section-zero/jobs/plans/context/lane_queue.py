@@ -204,16 +204,37 @@ def verifies_unlanded(d, by_id):
     o = by_id.get(v)
     return o is not None and not str(o.get('status', '')).startswith('done')
 
+def waiting_other_unfinished(d, by_key):
+    # REV-2113: a parent row whose waiting_for names OTHER rows that are not
+    # done is held, however its own dl reads. 14893 STILL-REREVIEW-0924 sat
+    # claimable in reviews while waiting_for 15753 (claimed) + 12701
+    # (pending): claiming it can only fake-pass or burn the slot (same class
+    # as verifies_unlanded). Self-refs (own row/id = own deadline) never hold;
+    # unknown refs stay claimable (cannot prove unlanded).
+    wf = d.get('waiting_for') or ''
+    own = {str(d.get('row') or ''), str(d.get('id') or '')}
+    for ref in re.findall(r'row ([A-Za-z0-9_-]+)', wf):
+        if ref in own:
+            continue
+        o = by_key.get(ref)
+        if o is not None and not str(o.get('status', '')).startswith('done'):
+            return True
+    return False
+
 def claimable(lane):
     sub = None
     if lane.startswith('noema-') and lane[6:] in SUBLANES:
         sub = lane[6:]; lane = 'noema'
     allr = rows(); by_id = {d.get('id'): d for d in allr}
+    by_key = {}
+    for d in allr:
+        by_key[str(d.get('id'))] = d
+        if d.get('row'): by_key[str(d.get('row'))] = d
     out = []
     for d in allr:
         if d.get('status') != 'pending' or lane_of(d) != lane or held(d) or not d.get('target_file'):
             continue
-        if verifies_unlanded(d, by_id):
+        if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
             continue
         if sub and sublane_of(d) != sub:
             continue
@@ -290,11 +311,15 @@ def stats():
     now = datetime.datetime.now()
     S = {l: dict(pending=0, claimable=0, held=0, claimed=0, done_1h=0) for l in LANES}
     allr = rows(); by_id = {d.get('id'): d for d in allr}
+    by_key = {}
+    for d in allr:
+        by_key[str(d.get('id'))] = d
+        if d.get('row'): by_key[str(d.get('row'))] = d
     for d in allr:
         l = lane_of(d); st = d.get('status', '')
         if st == 'pending':
             S[l]['pending'] += 1
-            if held(d) or verifies_unlanded(d, by_id): S[l]['held'] += 1
+            if held(d) or verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key): S[l]['held'] += 1
             elif d.get('target_file'): S[l]['claimable'] += 1
         elif st == 'parked' and any(k in (d.get('waiting_for') or '') for k in HOLD_KEYS):
             S[l]['held'] += 1
@@ -350,7 +375,7 @@ def test():
     w('22', 'id: VERIFY-NEXT-2\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B006\nverifies: APPLY-2\ntarget_file: "VERIFY.md"')
     w('23', 'id: VERIFY-DUP-1\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\nverifies: APPLY-1\ntarget_file: "VERIFY.md"')
     # CTXREV-2020 planted: VERIFY before its APPLY lands is held, after is claimable
-    w('24', 'id: APPLY-PEND-1\nfamily: UPDF-APPLY\nstatus: parked\nwaiting_for: FINAL-RUN\ntarget_file: "a"')
+    w('24', 'id: APPLY-PEND-1\nrow: 24\nfamily: UPDF-APPLY\nstatus: parked\nwaiting_for: FINAL-RUN\ntarget_file: "a"')
     w('25', 'id: VERIFY-EARLY-1\nfamily: UPDF-VERIFY\nlane: context\nstatus: pending\nbeat: B007\nverifies: APPLY-PEND-1\ntarget_file: "VERIFY.md"')
     w('26', 'id: VERIFY-READY-1\nfamily: UPDF-VERIFY\nlane: context\nstatus: pending\nbeat: B008\nverifies: DONE-1\ntarget_file: "VERIFY.md"')
     w('27', 'id: CLAIM-OLD-1\nfamily: UPDF\nlane: context\nstatus: claimed\nupdated: "2020-01-01 00:00 EST"\ntarget_file: "x"')
@@ -372,11 +397,17 @@ def test():
     ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
     ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-B048']  # GAPCLOSE producer, never reviews
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
+    w('29', 'id: PARENT-EARLY-1\nfamily: REVIEW\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "row 24 owner noema dl 2026-12-14 12:00 EST: proof; then row 29 owner reviews dl 2026-12-14 12:00 EST: flip"')
+    w('30', 'id: PARENT-READY-1\nfamily: REVIEW\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "row 14 owner noema dl 2026-12-14 12:00 EST: proof done"')
+    w('31', 'id: SELF-WAIT-1\nrow: 31\nfamily: REVIEW\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "row 31 owner reviews dl 2026-12-14 12:00 EST: own deadline"')
+    _ROWS_CACHE.clear(); rq = [d['id'] for d in claimable('reviews')]
+    ok_parent = ('PARENT-EARLY-1' not in rq and 'PARENT-READY-1' in rq and 'SELF-WAIT-1' in rq)
+    print('PARENT-WAIT-GATE', 'PASS' if ok_parent else 'FAIL', rq)
     _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
     CTX = old; shutil.rmtree(tmp)
     ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
     print('STALE-CLAIM', 'PASS' if ok_claim else 'FAIL', sc)
-    ok &= ok_stale and ok_verify_gate and ok_claim
+    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent
     ok &= layer_of({'family':'UPDF-VERIFY','id':'x'})=='pdf'
     ok &= layer_of({'family':'LAYER-BG','id':'x'})=='json-background'
     ok &= layer_of({'family':'FIX','id':'x'})=='process'

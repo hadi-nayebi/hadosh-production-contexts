@@ -848,3 +848,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 44645B R14 line folded (ack duty), no new rule block. L-668 taught (renumbered from HQ L-665 collision Learning/Dashboard/Reviews L-665..667), applied L-661..667, stamp L-668.
 - Fix check audit88: 21888 claimed 20:28 before dl20:45 EFFECTIVE; comm oldest below liaison-1644 NOT at 20:43 (1650 231m), closed audit89.
 - Check: 12314 claimed/flipped by 21:15 + dispatcher HQ ack citing teamwork-audit89-dispatcher-2047 by 21:20 EST; 26817 verdict.
+
+## Audit 90 — 2026-12-13 21:20 EST
+🔨 output: row27017 (liaison-2035/2045 + dash-flag-2052-4 + dash-flag-2046-2 acked citing ids with terminal evidence, comm open11->7; Noema xchk 4/5 from files; 26817 verdict eff-no; dispatcher stall escalated to main dl21:45) · queue: claimed 0 / finished 0 / left 0 self-minted.
+- Lane table 21:13: context claimable43 done1h21, learning4/12, reviews1/5, noema264/34 held111, teamwork0/4, dispatcher83/3, main9/9 — no lane >3x lease with 0 finished; dispatcher 83 claimable done1h3 + LOG stale 20:28 is the fault (cycle stuck, see comm).
+- 💬 comm_audit 21:14 open11 faults3 oldest teamwork-audit86 112m -> 21:20 open7 faults2 oldest115m; one-way liaison->main dashboard->dispatcher teamwork->dispatcher/noema learning->noema. Cause: dispatcher cycle waits on workers again (run 20:22 still running, LOG 20:28, queued behind) so BRIEF R14 ack duty never fires; FIX-DISPATCHER-CYCLE-WAIT-1213 lane:main dl20:30 expired pending. Fix: acked 4 oldest answerable asks citing ids; escalated stall to main dl21:45 citing audit86/87/89 (L-674).
+- Noema: Drive HQ1561 t-090 verified citing n-1068/n-1069 (xchk credit 4/5, 23870 restamp grep0 local recheck asked, U11 B095 film question); done1h34 lane_queue, json_writes0 shared, takeover on.
+- BRIEF 44880B unchanged (no new prose rule; L-674 escalation instead). L-674 taught, applied L-669..673, stamp L-674.
+- Fix check audit89: 12314 claimed/flipped by21:15 NOT EFFECTIVE (pending, dispatcher stalled); dispatcher ack by21:20 NOT EFFECTIVE; comm oldest fell EFFECTIVE (231->115 trajectory, faults2 both dispatcher orders).
+- Check: main acks audit86/87/89 + dispatcher LOG fresh + 12314 claimed/re-laned by 21:45 EST; comm faults0 by 21:50; 27017 verdict.

@@ -26,3 +26,4 @@ Art unchanged. transcript_check_u04.py: 13 beats, 18 drawn panels, 0 mismatches.
 16. P13's two balloons now sit BELOW the panel (left then right) like P17 balloon 2; an extra row gap (190 px) under a top-row panel with outside balloons keeps the next row clear. P10's balloon moved to the bottom.
 17. fresh v12 (14/18; OFF P12/P13/P16/P17): below-panel balloons now start ≥ 8 page px under the caption (oy +66 → +74); P12 cutter-plaque keep-out [0.558,0.643,0.705,0.743]; P16 pale fan-arrow-to-carrack keep-outs [0.46,0.34,0.56,0.40], [0.56,0.37,0.67,0.46]. Mirrored in make_desc_v6.py (`_K2`) and desc_v6.json.
 Art unchanged. transcript_check_u04.py: 13 beats, 18 drawn panels, 0 mismatches.
+18. fresh v13 (14/18; OFF P7–P10: single balloons sat on the sharp tray front rim, allowed by free_below 0.825): those four balloons now sit BELOW their panels on one line (OUTW 0.9), like P13. sha 00f38414…

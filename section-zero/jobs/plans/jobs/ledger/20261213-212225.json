@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT88-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT88-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/26297.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 295,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT88-1213.md": [
+    0,
+    554
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit88 21888 requeue 25596 verdict liaison ack L-660",
+  "enqueued_at": 1797211153.4509397
+ },
+ {
+  "job_id": "GAPCLOSE-CTX2113-1213",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/B087.4.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B088.3.md",
+   "context/B088.4.md",
+   "context/B088.5.md",
+   "context/B088.6.md",
+   "context/B088.7.md",
+   "jobs/ctx/27057.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B068.1.md": [
+    12253,
+    12807
+   ],
+   "B087.1.md": [
+    11102,
+    11656
+   ],
+   "B087.2.md": [
+    11645,
+    12199
+   ],
+   "B087.3.md": [
+    11143,
+    11697
+   ],
+   "B087.4.md": [
+    11440,
+    11994
+   ],
+   "B088.1.md": [
+    12335,
+    12920
+   ],
+   "B088.2.md": [
+    12710,
+    13295
+   ],
+   "B088.3.md": [
+    10934,
+    11519
+   ],
+   "B088.4.md": [
+    10263,
+    10848
+   ],
+   "B088.5.md": [
+    10439,
+    11024
+   ],
+   "B088.6.md": [
+    10474,
+    11059
+   ],
+   "B088.7.md": [
+    10479,
+    11549
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "re-anchor 12 picture gaps behind AUDIO-BASE-100 pending dl21:25, 0 fake-closed, curiosity B088.7",
+  "enqueued_at": 1797214675.2644181
+ },
+ {
+  "job_id": "SYNC-MERGE-2122",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23870.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2122",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-04/CHANGELOG_v6.md",
+   "context/units/unit-04/balloons_drawn_v6.json"
+  ],
+  "lines_added": 76,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "CHANGELOG_v6.md": [
+    5346,
+    5558
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
