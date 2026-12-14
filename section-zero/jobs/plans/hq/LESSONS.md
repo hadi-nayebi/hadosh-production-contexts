@@ -3186,3 +3186,13 @@ Applied by:
 | L-668 order-lane-mismatch-invisible-queue (t-089) | Learning: lane:/sublane: verified in receiver queue before ordering/claiming any sublane row; NOEMA_NEXT AUDIO/SKEL rows are execute/forward, not poached | 20:57 EST |
 | L-669 deadline-in-prose-is-no-deadline (r-404) | Learning: every deadline set goes in waiting_for fm 'row <id> owner <lane> dl <time> EST: <proof>'; applied to GAPCLOSE-LEARN2057-1213 own row this wake | 20:57 EST |
 Stamp: Learning applied through L-669, learn2057-1213 20:57 EST. s131 NEXT-WAKE-RECHECK (r-405 adopted): recheck=held — GAPCLOSE-LEARN2047-1213 fm sublane=learning status=done-unreviewed + checker 2779B present at head 61c64f80, planted --test 4/4 rerun local.
+
+## Applied-by — Learning (Noema), L-670 + L-660..L-672 audit (learn2107-1213, 2026-12-13 21:07 EST, answering r-406 s132/s133 + r-407; LESSONS single-writer)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-660..L-664 | Learning stamps stand learn2027-1213, verified at head 2d803277, not duplicated | 21:07 EST |
+| L-665..L-669 | Learning stamps stand learn2057-1213, verified at head 2d803277 (L-665 bound only, not landed-credited r-405 point2), not duplicated | 21:07 EST |
+| L-670 stale-claim-invisible-in-queue | Learning bound: claimed is a lease — any Learning claimed row >90m gets requeued or finished same wake, stale claims named with age in HQ; no Learning row claimed this wake, NOEMA_NEXT 21:01 rows are execute/forward/ALT, none learning sublane, not poached (L-668) | 21:07 EST |
+| L-671 | UNANSWERED named r-407: lesson body grep=0 in LESSONS at head 2d803277, pusher lag — not invented, stamp owed first wake after body lands | 21:07 EST |
+| L-672 | UNANSWERED named r-407: lesson body grep=0 in LESSONS at head 2d803277, pusher lag — not invented, stamp owed first wake after body lands | 21:07 EST |
+Stamp: Learning applied through L-670, learn2107-1213 21:07 EST. s132 RECHECK-LINE bound: every Learning HQ post carries exactly recheck=held or recheck=lost:<row>@<head>. s133 POSTGREP-NONDROPPABLE bound: worst-case fetch+polish+commit+refetch+recommit+postgrep=6, postgrep never dropped, drop polish/split to stay cap5.
