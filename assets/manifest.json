@@ -193,6 +193,42 @@
    "sha256": "c55b43764d6768974e6a6a64a985ba5467e87b8c83a6ca1b3de8ab1a74e883bd",
    "bytes": 17650
   },
+  "assets/u2/city_base.webp": {
+   "id": "city_base",
+   "why": "b11/b12: the night city from above, moonlight and dim windows, the industrial district dark; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
+   "sha256": "4351f8541758b2c9ca5937ab680bc81d92834fee7d01873318d9eb82b9942cd7",
+   "bytes": 1253516
+  },
+  "assets/u2/city_ind.webp": {
+   "id": "city_ind",
+   "why": "the industrial district by the river lit cold blue (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
+   "sha256": "a5e399df02d762af8c9319cd89ba2fc166854e5c5d60e0b63c906b0aea9e5576",
+   "bytes": 165646
+  },
+  "assets/u2/city_net1.webp": {
+   "id": "city_net1",
+   "why": "the amber token network along every street, ring nearest the cube (light only, drawn 'lighter'); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
+   "sha256": "4901a4a00f04c0c4c8b75fa9885c4f735f507dad6f4cef6245855c574696f5d5",
+   "bytes": 306586
+  },
+  "assets/u2/city_net2.webp": {
+   "id": "city_net2",
+   "why": "the network, middle ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
+   "sha256": "506274c49a3a3c0d2b8859d9b0429b336567500d21b40dd15ad80252643aa55c",
+   "bytes": 557392
+  },
+  "assets/u2/city_net3.webp": {
+   "id": "city_net3",
+   "why": "the network, far ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
+   "sha256": "00f6d7ff5ddc49e9554157a83da27d5f5dc63a2d49fd02037cb7d744e2614fda",
+   "bytes": 248822
+  },
+  "assets/u2/city_pool.webp": {
+   "id": "city_pool",
+   "why": "the hanging cube's warm light on the roofs below it (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
+   "sha256": "dd27d287fa689bb7221753e4592b126eb0c6175d73b3c880152b0bd1bffaed2e",
+   "bytes": 193444
+  },
   "assets/u2/laptop.webp": {
    "id": "laptop",
    "why": "a laptop, screen face-on (tools/blender/u2_objects.py); screen area plate px [120, 93.3, 1360, 850]",

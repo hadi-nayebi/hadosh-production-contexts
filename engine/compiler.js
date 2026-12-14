@@ -578,7 +578,7 @@ const Q = (() => {
     const [w, h] = e.size; const width = sample(e.tracks && e.tracks.width || e.width, t, 1); const k = width*s/w;
     const blurPx = e.noBlur ? 0 : coc(cam, z); const fa = e.noFog ? 1 : fogK(cam, z); const film = this;
     items.push({z: z - (e.zBias || 0), draw: () => {
-      ctx.save(); ctx.globalAlpha = alpha*fa; ctx.translate(sx, sy); const rot = sample(e.tracks && e.tracks.rotate || e.rotate, t, 0); if (rot) ctx.rotate(rot*Math.PI/180);
+      ctx.save(); ctx.globalAlpha = alpha*fa; if (e.blend) ctx.globalCompositeOperation = e.blend; ctx.translate(sx, sy); const rot = sample(e.tracks && e.tracks.rotate || e.rotate, t, 0); if (rot) ctx.rotate(rot*Math.PI/180);
       ctx.scale(k, k); ctx.translate(-w/2, -h/2); if (blurPx > 1) ctx.filter = `blur(${(blurPx/k).toFixed(2)}px)`;
       if (e.fill || e.asset) { if (e.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26; }
         if (e.asset) ctx.drawImage(film.images.get(e.asset), 0, 0, w, h); else { ctx.fillStyle = e.fill; ctx.beginPath(); ctx.roundRect(0,0,w,h, e.radius||0); ctx.fill(); }

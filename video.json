@@ -498,6 +498,30 @@
   "board": {
    "src": "assets/u2/board.webp",
    "why": "a hanging station board (tools/blender/u2_objects.py); flap recess plate px [80, 530, 1600, 220], header strip [80, 335, 1600, 120]; rods feathered out at the top"
+  },
+  "city_base": {
+   "src": "assets/u2/city_base.webp",
+   "why": "b11/b12: the night city from above, moonlight and dim windows, the industrial district dark; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
+  },
+  "city_net1": {
+   "src": "assets/u2/city_net1.webp",
+   "why": "the amber token network along every street, ring nearest the cube (light only, drawn 'lighter'); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
+  },
+  "city_net2": {
+   "src": "assets/u2/city_net2.webp",
+   "why": "the network, middle ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
+  },
+  "city_net3": {
+   "src": "assets/u2/city_net3.webp",
+   "why": "the network, far ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
+  },
+  "city_pool": {
+   "src": "assets/u2/city_pool.webp",
+   "why": "the hanging cube's warm light on the roofs below it (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
+  },
+  "city_ind": {
+   "src": "assets/u2/city_ind.webp",
+   "why": "the industrial district by the river lit cold blue (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
   }
  },
  "beats": [
