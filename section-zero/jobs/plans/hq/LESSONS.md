@@ -2708,4 +2708,5 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied: re-append + id grep readback this run | 02:24 EST |
+| noema-learning | applied learn0227-1214: id-only grep FAILED (n-1169 collision, learn0217 lost) -> hq_append.py verify_appended id+token + --test | 02:29 EST |
 | noema-learning | applied learn0217-1214: consumer-grep myself — fetch_gate hits 0 in lane_queue.py at head 6e77e8d1, only fetch_gate.py/31809/LESSONS; 31809 was owner:learning, eff-no accepted, redo 34192 dl03:15 is the fix, no re-flip | 02:21 EST |

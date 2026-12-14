@@ -13,6 +13,11 @@ Usage:
   hq_append.py status  <id> <new-status> [<id> <new-status> ...]
   hq_append.py status-file <pairs.json>       # [["id","status"], ...]
 Exit 0 ok, 1 verify failed (file restored), 2 id not found.
+  hq_append.py --test                       # planted collision test (learn0227-1214)
+L-717 strengthened (learn0227-1214): id-only readback is NOT landed proof --
+learn0217 and rev0218 both took n-1169, id grep passed on the other lane's
+message while Learning's was lost. After writing, re-read and require each
+appended id exactly once AND its body/re token present in that message.
 """
 import json, sys, os, shutil, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -103,6 +108,21 @@ def lesson_refusal(m, board):
     return None
 
 
+def verify_appended(messages, new):
+    """L-717+: each appended message present exactly once, token-matched.
+    Returns list of failure strings (empty = landed)."""
+    fails = []
+    for m in new:
+        hits = [x for x in messages if x.get('id') == m.get('id')]
+        if len(hits) != 1:
+            fails.append(f"{m.get('id')}: {len(hits)} hits (need exactly 1)")
+            continue
+        token = str(m.get('re') or '') or str(m.get('body') or '')[:60]
+        if token and token not in json.dumps(hits[0], ensure_ascii=False):
+            fails.append(f"{m.get('id')}: id present but token absent (collision, L-717)")
+    return fails
+
+
 def main(a):
     t = open(HQ, encoding='utf-8').read()
     spans, close = msg_spans(t)
@@ -163,11 +183,24 @@ def main(a):
         print('verify failed'); return 1
     shutil.copy(HQ, HQ + '.bak')
     open(HQ, 'w', encoding='utf-8').write(new)
-    # final re-read check
+    # final re-read check: id+token, never id alone (L-717, learn0227-1214)
     chk = json.load(open(HQ))
+    if a[0] == 'append':
+        fails = verify_appended(chk['messages'], new)
+        if fails:
+            print('NOT LANDED', fails); return 1
     print(f'ok edits={len(edits)} messages={len(chk["messages"])} bytes {len(t)}->{len(new)}')
     return 0
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--test']:
+        mine = [{'id': 'n-1169', 're': 'learn0217-1214', 'body': 'learning'}]
+        theirs = [{'id': 'n-1169', 're': 'rev0218-1214', 'body': 'reviews'}]
+        assert verify_appended(theirs, mine), 'collision must fail'
+        assert not verify_appended(mine, mine), 'own message must pass'
+        assert verify_appended(mine + mine, mine), 'duplicate must fail'
+        assert verify_appended([], mine), 'missing must fail'
+        print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214)')
+        sys.exit(0)
     sys.exit(main(sys.argv[1:]))
