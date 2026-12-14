@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "TLDR-1853-1213",
+  "author": "ravi",
+  "files": [
+   "context/B096.1.md",
+   "context/B097.2.md",
+   "context/B097.3.md",
+   "context/B098.1.md",
+   "context/B098.2.md",
+   "context/B098.3.md",
+   "context/B098.md",
+   "context/reports/TLDR-1853-1213.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/25009.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "B096.1.md": [
+    9417,
+    10149
+   ],
+   "B097.2.md": [
+    9121,
+    9853
+   ],
+   "B097.3.md": [
+    12350,
+    13448
+   ],
+   "B098.1.md": [
+    12123,
+    13221
+   ],
+   "B098.2.md": [
+    12013,
+    13111
+   ],
+   "B098.3.md": [
+    13328,
+    14426
+   ],
+   "B098.md": [
+    14036,
+    15134
+   ],
+   "TLDR-1853-1213.md": [
+    0,
+    321
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B096.1-B098.3 voice+staging gaps closed 19, 16931/16971 fm parked AUDIO-BASE-100, L-643/644/645, NOEMA_NEXT",
+  "enqueued_at": 1797206705.8133054
+ },
+ {
+  "job_id": "CONVERGE-1905-1213",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B010.md",
+   "context/B011.md",
+   "context/B103.4.md",
+   "jobs/ctx/25049.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B009.md": [
+    35468,
+    35894
+   ],
+   "B010.md": [
+    33391,
+    33847
+   ],
+   "B011.md": [
+    35568,
+    36053
+   ],
+   "B103.4.md": [
+    10174,
+    11093
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B009/B010/B011/B103.4 governing rows n-982/n-983/n-989/n-992/n-993, HQ union 1446, lessons L-641..L-645",
+  "enqueued_at": 1797207007.580204
+ },
+ {
+  "job_id": "SYNC-MERGE-1914",
+  "author": "ravi",
+  "files": [
+   "context/B012.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B012.md": [
+    36469,
+    36489
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1914",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-05/v5work/CHECKER_TASK_v11.md",
+   "context/units/unit-10/panels_v2.json"
+  ],
+  "lines_added": 160,
+  "lines_removed": 63,
+  "beat_bytes": {
+   "CHECKER_TASK_v11.md": [
+    0,
+    2251
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
