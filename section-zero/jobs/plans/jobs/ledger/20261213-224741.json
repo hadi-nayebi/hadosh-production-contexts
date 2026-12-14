@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "ESC-LAND-29932-2220",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LAND-29932-2220.md",
+   "hq/HQ.json",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-LAND-29932-2220.md": [
+    0,
+    1066
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "land 29932 ALT-ADD-B002-R + REQUESTS.md F5 rows + HQ land notice (s139 clock starts); row 30672 done-unreviewed",
+  "enqueued_at": 1797219805.1346462
+ },
+ {
+  "job_id": "GAPCLOSE-FWD1803-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD1803-1213.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong0: Check grep>=1 all 4 files, v3 prep verified vs fresh_check/consolidation",
+  "enqueued_at": 1797219873.1403205
+ },
+ {
+  "job_id": "MANIFESTO-1800-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-1800-1213.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes,corrected ok5/wrong1 stamp-token",
+  "enqueued_at": 1797219916.8288295
+ },
+ {
+  "job_id": "GAPCLOSE-REV1758-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1758-1213-R.md",
+   "jobs/ctx/GAPCLOSE-REV1758-1213.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective:no Check fails 1550 token 0, redo -R minted",
+  "enqueued_at": 1797219932.0366628
+ },
+ {
+  "job_id": "SYNC-MERGE-2247",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23870.md",
+   "jobs/ctx/24282.md",
+   "jobs/ctx/24310.md",
+   "jobs/ctx/30392.md",
+   "jobs/ctx/8971.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/GAPCLOSE-FWD1813-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD1843-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1817-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1827-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1805-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1815-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1825-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1818-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1828-1213.md",
+   "jobs/ctx/UPDF-U12-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 195,
+  "lines_removed": 39,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2247",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/jobguard.py",
+   "context/strategy.py",
+   "context/tests/test_stamp_loss.py",
+   "context/units/unit-01/fresh_check_v9_narration.md",
+   "context/units/unit-04/build_pdf_u04_v7.py",
+   "context/units/unit-07/fresh_check_v4_narration.md",
+   "context/units/unit-09/fresh_check_v4_narration.md",
+   "context/units/unit-10/fresh_check_v3_narration.md",
+   "hq/LANES.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 193,
+  "lines_removed": 53,
+  "beat_bytes": {
+   "fresh_check_v9_narration.md": [
+    5529,
+    7637
+   ],
+   "fresh_check_v4_narration.md": [
+    5249,
+    7264
+   ],
+   "fresh_check_v3_narration.md": [
+    5598,
+    6902
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

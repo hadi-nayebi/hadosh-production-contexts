@@ -55,3 +55,21 @@ Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified 
 | P19 note | added: patrol, sport, transport swing downward on the right, closer together. |
 | WHY IT WORKS | "as in B034" → "as each boat sat at the tip of its arrow in B049–B051". |
 narr_pages.py gained optional env NARR_P1_HEADER (repaints page-1 top-left header) — page 1 now reads "Section Zero · Unit 7 · v4 · status" (was v3). Rebuilt unit-07-storyboard-v4.pdf, 27 pp, sha256 0cccabf36050ab7d63bc95f0a3adb672eaa71f25835d79416af763de70105988. visual_gate --narration 79 → exit 0, 20/20, VISUAL STORY 1738, WHY 330.
+
+## Re-check round 2 — 2026-12-13 ~22:45 EST
+Re-checker: Ravi subagent d7a045de (not the checker 139be2ff, not the fixer a0feed2d). Viewed out/lettered p02, p06, p07, p09, p16, p17, p18, p19 at full size (P16→P17→P18→P19 compared arrow by arrow). Rendered unit-07-storyboard-v4.pdf (sha256 0cccabf3…5988, matches fix log; 27 pp): page 1 header reads "Section Zero · Unit 7 · v4 · status" with the tag "v4 (fix 1): narration p17-27 corrected after fresh check · panels unchanged"; narration p9 (P17–P19) carries the fixed wording exactly as in VISUAL_NARRATION_v4.md.
+
+| Item | Verdict | note |
+|---|---|---|
+| P2 | CONFIRMED | Key "floor area: how far it leans / age: which way round" sits bottom left. |
+| P6 | CONFIRMED | Wood ink amber/gold (key word too), brick rose, stone pale blue-grey; incoming bundle shows pink and blue strands, amber hard to see; key top right; props gone; nothing split yet. |
+| P7 | CONFIRMED | Amber group up-left, rose right, blue-grey down; cabin at top, cottage at bottom; multicolour stubs lower left. |
+| P9 | CONFIRMED | Only "house", "houseboat", "boatness" (plus "the shared origin") are lettered; blue, white, pink boat arrows unlabelled. Origin lower left. |
+| P17 | CONFIRMED | Wood has swung from just left of brick near the top to the left beside stone; stone a little lower; the other eleven unchanged vs P16; green "nature" at left above the pair. |
+| P18 | CONFIRMED | Home now straight up, brick tilted right of it, house leaning further right toward boat, boat slightly higher; "things people make" top right; "how we describe" at the bottom; "nature" stays left. |
+| P19 note | CONFIRMED | Patrol, sport, transport sit lower on the right and closer together; blue "things people do" lower right; four family words on. |
+| WHY IT WORKS | CONFIRMED | "as each boat sat at the tip of its arrow in B049–B051" is backed by the locked B051 line "Here, each boat sits at the tip of its arrow." (B051.md:16). |
+
+OFF: 0
+
+Extra observation (outside the re-check scope, not counted above): P16 opens "Thirteen straight 3D arrows…". The Unit 7 brief does not ban the word, but this re-check's banned-word list does ("thirteen"), and every other mention in the file uses the digits "13". To clear it, write "13 straight 3D arrows".

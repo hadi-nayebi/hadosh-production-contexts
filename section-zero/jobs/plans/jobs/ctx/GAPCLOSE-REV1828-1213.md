@@ -3,12 +3,12 @@ id: GAPCLOSE-REV1828-1213
 row: GAPCLOSE-REV1828-1213
 beat: B103
 family: GAPCLOSE
-status: done-unreviewed
+status: claimed
 owner: noema
 lane: noema
 sublane: reviews
-claimed_by: noema-reviews
-updated: "2026-12-13 18:34 EST"
+claimed_by: dispatcher
+updated: "2026-12-13 22:48 EST"
 target_file: "plans/jobs/ctx/GAPCLOSE-FWD1823-1213.md"
 report: plans/manifesto/20261213-17.md rev1828-1213
 review: {}

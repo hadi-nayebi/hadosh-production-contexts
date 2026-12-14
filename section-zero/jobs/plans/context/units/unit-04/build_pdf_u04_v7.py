@@ -39,20 +39,23 @@ NARR_MD = os.path.join(H, 'VISUAL_NARRATION_v7.md'); NARR = open(NARR_MD).read()
 GATE_OK, GATE = VG.gate(P, fr); raw_score = sum(i['weight'] * i['done'] for i in C['items']); score = VG.capped(raw_score, GATE_OK); score, NARR_OK, NARR_R = VG.narration_capped(score, os.path.join(H, 'unit-04-storyboard-v7.pdf')); mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
 pages, LOG = [], []
 def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
-def header(d, t): d.text((mar, 36), f'Section Zero · Unit 4 · {ver} · {t}', font=fnt(40, True), fill=GREY)
+def header(d, t):
+    h = f'Section Zero · Unit 4 · {ver} · {t}'
+    while d.textlength(h, font=fnt(40, True)) > W - 2 * mar: h = h.rstrip('…')[:-1].rstrip() + '…'
+    d.text((mar, 36), h, font=fnt(40, True), fill=GREY)
 # page 1: status
 pg, d = newp(); header(d, 'status')
 d.rounded_rectangle([mar, 110, W - mar, 540], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
 d.text((mar + 60, 140), f"Consolidated: {score:g}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"{C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
-d.text((mar + 60, 458), ('80% GATE (actual visuals, Hadi 00:23): PASS — every panel has a visual; ' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]} · ') + 'LAYOUT: 2x2 storyboard only, each comic image appears once (no collage pages)', font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
-d.text((mar + 60, 492), 'PANELS v7 (fix_tags_v7.py, by code): P8-P11/P13-P17 houseboat tag whole (plate 62 px left, contrast >=7:1); P7-P9 arrows to frame teal', font=fnt(27, True), fill=(30, 60, 150))
+d.text((mar + 60, 468), ('80% GATE PASS — every panel has a visual · 2x2, each image once' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]}'), font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
+d.text((mar + 60, 503), 'PANELS v7 by code: houseboat tag whole; P7 coracle ray green, P7-P9 arrows teal', font=fnt(27, True), fill=(30, 60, 150))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
 d.text((bx0, 315), 'CLOCK: live v97 (12f52f4b), mixed mode · + beat-local offsets', font=fnt(36, True), fill=RED)
 d.text((bx0, 360), 'STAMPED by Hadi 02:46 (v4) · v7 consolidation', font=fnt(36, True), fill=RED)
-d.text((bx0, 405), ('NARRATION GATE PASS' if NARR_OK else 'NARRATION GATE FAIL (capped 79)') + f": VISUAL STORY + WHY IT WORKS + panel descriptions {NARR_R.get('panels_described', '?')}/{NARR_R.get('panels', '?')}", font=fnt(28, True), fill=(30, 110, 50) if NARR_OK else RED)
+d.text((bx0, 405), ('NARRATION GATE PASS' if NARR_OK else 'NARRATION GATE FAIL (capped 79)') + f": panel descriptions {NARR_R.get('panels_described', '?')}/{NARR_R.get('panels', '?')} + VISUAL STORY", font=fnt(28, True), fill=(30, 110, 50) if NARR_OK else RED)
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -219,7 +222,9 @@ for s in range(0, len(P), 4):
 if not tl_done:
     pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 300); pages.append(pg)
 def textpage(title, items, hw=100, bw=112):
-    pg, d = newp(); header(d, title); y = 120; d.text((mar, y), title, font=fnt(54, True), fill=INK); y += 100
+    pg, d = newp(); header(d, title); y = 120
+    for _l in textwrap.wrap(title, 88): d.text((mar, y), _l, font=fnt(54, True), fill=INK); y += 70
+    y += 30
     for head, body in items:
         need = 52 * len(textwrap.wrap(head, hw)) + 48 * len(textwrap.wrap(body, bw)) + 30
         if y + need > HH - 80: pages.append(pg); pg, d = newp(); header(d, title + ' (cont.)'); y = 120

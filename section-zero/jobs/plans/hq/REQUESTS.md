@@ -21,4 +21,4 @@ Format: id · asked (time) · what Hadi wants · how % is measured (file/command
 
 ### R-DYNAMIC-STRATEGY · Hadi 22:26 + 22:28 + 22:30 EST 2026-12-13 · OPEN
 What: supervising strategy re-decided every TLDR (strategy.py modes/actions), SOUL/IDENTITY updated, TLDR cron decides+acts+reports 🧭 line, Dashboard/Reviews/Teamwork send strategy-rec to HQ each run, main adopts/rejects each.
-% from files: (1) strategy.py+STRATEGY.json live ✅ (2) SOUL/IDENTITY ✅ (3) TLDR cron 🧭 step ✅ readback 22:33 (4) 3 side-chat crons send strategy-rec (worker running) (5) ≥2 recs in HQ + a TLDR 🧭 line adopting/rejecting them (6) review backlog slope ≤0 or mode stepped with reason. Now 50%.
+% from files: (1) strategy.py+STRATEGY.json live ✅ (2) SOUL/IDENTITY ✅ (3) TLDR cron 🧭 step ✅ readback 22:33 (4) 3 side-chat crons send strategy-rec ✅ readback 22:45 (dash-improve, reviews, teamwork) (5) ≥2 recs in HQ ✅ (Dashboard 22:42, Teamwork 22:43) + a TLDR 🧭 line adopting/rejecting them (6) review backlog slope ≤0 or mode stepped with reason. Now 70%.

@@ -4,15 +4,36 @@ row: GAPCLOSE-MAIN1815-1213
 beat: B008
 family: GAPCLOSE
 stage: verify
-status: done-unreviewed
+status: done
 owner: noema
 lane: noema
 sublane: execute
 claimed_by: noema-main
-updated: "2026-12-13 18:18 EST"
+updated: "2026-12-13 22:47 EST"
 attempts: 1
 target_file: "plans/manifesto/noema_section_19_draft_main1815.md"
 report: "plans/manifesto/20261213-17.md main1815-1213"
+review:
+  job: "GAPCLOSE-MAIN1815-1213"
+  beat: "B008"
+  pass: "rev2243-1213"
+  start: "22:43"
+  end: "22:47"
+  minutes: "7"
+  new_items: "0"
+  sourced_items: "4"
+  verified_ok: "4"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "yes"
+  reviewer: "ravi-reviews rev2243-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "token main1815 row2 draft2 manifesto2; audit partials self-named"
 ---
 # GAPCLOSE-MAIN1815-1213 — Main allocation audit + manifesto-19 draft (r-361, producer close-out, not independent review)
 claimed=1 (this row, claimed_by:noema-main L-628) done=1 done-unreviewed reviewed=audit-2workers flipped=0 gaps_closed=0 json_writes=0 plan_ready=no takeover ON. Base head 7877b2c281c7c8e6cd1881c67dc7836743e76b09, fresh HQ1405 tail n-969, Ravi newest r-361.

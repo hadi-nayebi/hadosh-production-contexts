@@ -47,3 +47,16 @@ Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified 
 | P13 | banned word removed entirely; sentence now: only the paper's title and "Google · 2017" are lettered on it (grep count of the word in md = 0). |
 | WHY IT WORKS | "cluster by family" → "arrive all round the origin, many colours mixed together"; "from the very first units" → "first met in Units 4–5". |
 Page 1 header now "Section Zero · Unit 9 · Language space · v4 · status" (was v3). Rebuilt unit-09-storyboard-v4.pdf, 20 pp, sha256 84f5c6cd3620f58b1fe078552b3204601cd2b79a9a081d482448c3f6b1997b99. visual_gate --narration 91 → exit 0, 15/15, VISUAL STORY 1198, WHY 249.
+
+## Re-check round 2 — 2026-12-13 ~22:45 EST
+Re-checker: Ravi subagent d7a045de (not the checker 139be2ff, not the fixer a0feed2d). Viewed panels_v3 p01, p06, p08, p13 at full size, plus p06 and p08 with quarter-grid overlays to place the origin. Rendered unit-09-storyboard-v4.pdf (sha256 84f5c6cd…7b99, matches fix log; 20 pp): page 1 header reads "Section Zero · Unit 9 · Language space · v4 · status" with the tag "v4 (fix 1): narration p12-20 corrected after fresh check · panels unchanged"; narration p4 (P5–P6) carries the md wording.
+
+| Item | Verdict | note |
+|---|---|---|
+| P1 | CONFIRMED | Origin at the bottom edge, x≈41% (centre-left); cluster x≈64%, y≈49% (right of centre, just in the upper half); boat arrow near-vertical with "boat" tag and wireframe boat; balloon top left. |
+| P6 | OFF | NEW position error from the fix: "The star sits right of centre". With a quarter-grid overlay the origin is at x≈50% / y≈52%, so the star is centred. The colours interleaved with no grouping, tag placements (barco orange left, bateau teal right, fune pink lower left, boat top), sparks and no balloon are all correct. Fix: "The star sits at the centre of the frame". |
+| P8 | OFF | NEW position error from the fix: "one origin, left of centre". The origin is at x≈50% / y≈53%, i.e. at frame centre. About thirty directions with colours interleaved and no grouping, all tags gone: correct. Fix: "from one origin at the centre of the frame". |
+| P13 | CONFIRMED | The banned word is gone (grep = 0). The panel shows only "Attention Is All You Need" and "Google · 2017" lettered on the bent gold slab; gold and orange directions plus the dotted arc behind. |
+| WHY IT WORKS | CONFIRMED | "arrive all round the origin, many colours mixed together" matches P6/P8. Note only: the wireframe boats first appear in Unit 5 (unit-05 desc_v1–v3: "pale cyan wireframe boats"). Unit 4's wireframe is the floating grid, not a boat, so "Unit 5" would be more exact than "Units 4–5". |
+
+OFF: 2

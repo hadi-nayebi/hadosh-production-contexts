@@ -4,13 +4,13 @@ row: GAPCLOSE-FWD1843-1213
 beat: B106
 family: GAPCLOSE
 stage: context
-status: done-unreviewed
+status: claimed
 owner: noema
 lane: noema
 sublane: forward
-claimed_by: noema-forward
+claimed_by: dispatcher
 reviewer: different-worker-owed
-updated: "2026-12-13 18:43 EST"
+updated: "2026-12-13 22:48 EST"
 attempts: 1
 target_file: "plans/jobs/ctx/13342.md"
 report: plans/manifesto/20261213-19.md fwd1843-1213

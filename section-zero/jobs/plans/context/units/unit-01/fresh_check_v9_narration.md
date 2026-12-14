@@ -47,3 +47,20 @@ Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified 
 | P13 note | "table is empty" → words/card/pencil gone, book/dark screen/jar/bowl/cloth stay; LANGUAGE MODELS sign has left the back bench (35.12–35.95 s). |
 | WHY IT WORKS | "land facing each other" → "land apart across the table"; "table clears completely" → words, card, sign and screen text clear, leaving book, dark computer, jar, bowl and cloth; "lamp" → "bulb on top of the CRT". |
 Rebuilt: unit-01-APPROVED-v9-narration-appendix.pdf (narr_pages.py appendix), 9 pp, sha256 de8b267317438100d641bbce932d2c46f3e560ad16ce7d8b5a8351c0d7718329. Approved unit-01-APPROVED-v9.pdf untouched (sha256 3900601b… unchanged). visual_gate --narration 100 → exit 0, 14/14, VISUAL STORY 1155, WHY 285.
+
+## Re-check round 2 — 2026-12-13 ~22:45 EST
+Re-checker: Ravi subagent d7a045de (not the checker 139be2ff, not the fixer a0feed2d). Viewed comic_test/asp_v9/p02, p07, p08, p10, p11, p12, p13 at full size, plus a side-by-side zoom of the CRT-top bulb in p10 vs p11. Rendered unit-01-APPROVED-v9-narration-appendix.pdf (sha256 de8b2673…8329, matches fix log; 9 pp): page 1 header reads "Section Zero · Unit 1 · APPROVED v9 · narration appendix"; narration p5 (P9–P11) and p8 (WHY IT WORKS) carry the fixed wording exactly as in VISUAL_NARRATION_v9.md.
+
+| Item | Verdict | note |
+|---|---|---|
+| P2 | CONFIRMED | Both words face the camera on a slight diagonal; WORDS front left by the book/cloth, NUMBERS further back between book and CRT (x≈53% of frame, so "centre right, near the computer" is fair). Nothing faces the other. |
+| P7 | CONFIRMED | Orange ring visible at the right end of the wavy line in the 19.0 s frame; pencil lies at the card's right edge with its tip away from the line end. No fork yet, matching "panel frame is just before the branches". |
+| P8 (changed: "second glow") | CONFIRMED | Fork diagram on CRT, card with forked route, orange ring and pencil front right. |
+| P10 | CONFIRMED | Bare bulb stands on top of the CRT, glowing warm; LANGUAGE MODELS sign on the back bench. No lamp on a bench. |
+| P11 | CONFIRMED | Zoom: bulb clearly dimmer than in p10 (no warm halo, filament dark); Google on screen; sign, WORDS, "1, 2, 3…" and card present. |
+| P12 | CONFIRMED | Bulb absent from the CRT top; sign still on the back bench; WORDS fading, "1, 2, 3…" smaller, card/pencil gone, book half closed, Google still on; jar, bowl, cloth present. No self-contradiction left. |
+| P13 note | CONFIRMED | Sign gone, back bench bare; closed red-brown book left, dark screen, jar/bowl/cloth, teal-rimmed tray centre. |
+| WHY IT WORKS | CONFIRMED | "land apart across the table", what clears and what stays (book, dark computer, jar, bowl, cloth), and "bulb on top of the CRT" all match the panels. |
+| Banned words | CONFIRMED | grep road / thirteen / transformer = 0. |
+
+OFF: 0

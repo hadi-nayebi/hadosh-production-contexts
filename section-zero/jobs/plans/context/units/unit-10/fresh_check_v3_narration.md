@@ -54,3 +54,13 @@ Fixer: Ravi subagent a0feed2d (not the checker 139be2ff). Each item re-verified 
 | P9 | house direction "up-left" → "up and to the right", tagged "house", above the boat line, houseness teal arrow at its tip. |
 | P21 | bend/tangent claim removed: seven straight cream arrows radiating wide from the node, thinner brown/purple/green stems behind and below, "none of them is drawn bending"; unverifiable "seen from above" → "centred in frame". |
 Page 1 header now "Section Zero · Unit 10 · Follow boat home, then the reveal · v3 · status" (was v2). Rebuilt unit-10-storyboard-v3.pdf, 25 pp, sha256 d4d0b462eabe5473a1322388d0bde0200b00ffb782f2ac55df9269e99ac5743a. visual_gate --narration 76 → exit 0, 25/25, VISUAL STORY 1520, WHY 283.
+
+## Re-check round 2 — 2026-12-13 ~22:45 EST
+Re-checker: Ravi subagent d7a045de (not the checker 139be2ff, not the fixer a0feed2d). Viewed panels_v2 p09 and p21 at full size with quarter-grid overlays. Rendered unit-10-storyboard-v3.pdf (sha256 d4d0b462…743a, matches fix log; 25 pp): page 1 header reads "Section Zero · Unit 10 · Follow boat home, then the reveal · v3 · status" with the tag "v3 (fix 1): narration corrected after fresh check · panels unchanged"; narration p9 (P20–P22) carries the md wording. Banned words road / thirteen / transformer: grep = 0.
+
+| Item | Verdict | note |
+|---|---|---|
+| P9 | CONFIRMED | White "house" direction rises up and to the right from the glowing origin (origin x≈33%, tip x≈57%), above the boat line; teal "houseness" at its tip; boat line runs right to teal "boatness"; two balloons at the right. |
+| P21 | CONFIRMED | Origin tagged "inventions" at x≈50% / y≈50% (centred); seven straight cream arrows, none drawn bending; brown stems behind, purple and green below/right. Note only: the list "upper left, up, upper right, left, lower left, lower right" names six directions for seven arrows, and none is truly vertical (the nearest "up" is a short arrow ~34° left of vertical). Harmless, but "two upper left" would be exact. |
+
+OFF: 0

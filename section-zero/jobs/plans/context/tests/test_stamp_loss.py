@@ -42,4 +42,8 @@ case('C both-changed, teammate newer', b,
 case('D objective guard', b, b,
      b'---\nid: 99999\nstatus: pending\nupdated: "2026-12-13 21:30 EST"\n---\n- stripped\n',
      ['Objective: test row'], 'claimed')
-print('RESULT', 'FAIL' if fails else 'ALL PASS', f'{4 - fails}/4'); sys.exit(1 if fails else 0)
+case('E rev2218: remote status flip, local only bumped updated', b,
+     row('claimed', '2026-12-13 22:20 EST', '- created', '- ravi lane updated-bump line'),
+     row('done', '2026-12-13 22:18 EST', '- created', '- rev2218-1213 verdict flip'),
+     ['rev2218-1213 verdict flip', 'ravi lane updated-bump line', 'Objective: test row'], 'done')
+print('RESULT', 'FAIL' if fails else 'ALL PASS', f'{5 - fails}/5'); sys.exit(1 if fails else 0)

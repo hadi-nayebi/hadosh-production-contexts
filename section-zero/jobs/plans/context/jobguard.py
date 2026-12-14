@@ -84,13 +84,64 @@ def _split(t):
     return (m.group(1), m.group(2)) if m else ('', t or '')
 
 
+# FM-MERGE-2242 (ESC-FIRST-2240, 2026-12-13 22:42 EST; Noema n-1115..1118): the 22:20 body union kept
+# stamp LINES but front matter still came whole from the newer-`updated` side, so 8 rev2218 status flips
+# (done/reviewed) reverted to pending/done-unreviewed whenever a Ravi lane had only bumped `updated`.
+# Front matter now merges FIELD BY FIELD: vs base, the side that changed a field wins it; both changed
+# differently -> status by rank (done > done-unreviewed > running > claimed > pending, never regresses),
+# `updated` = max, anything else from the newer side. No base: same rank/max rules, other fields newer side.
+_STATUS_RANK = {'done': 6, 'done-unreviewed': 5, 'running': 4, 'claimed': 3, 'blocked': 2, 'pending': 1}
+
+def _fm_fields(fmx):
+    out, order = {}, []
+    for line in (fmx or '').splitlines():
+        m = re.match(r'^([A-Za-z_][\w-]*):\s?(.*)$', line)
+        if m and m.group(1) not in out:
+            out[m.group(1)] = line; order.append(m.group(1))
+    return out, order
+
+def _fm_val(line):
+    return line.split(':', 1)[1].strip().strip('"') if line else None
+
+def merge_fm(local, theirs, base=None):
+    """Field-by-field front-matter merge of two row copies. Returns the --- block (or '')."""
+    lfm, tfm = _split(local)[0], _split(theirs)[0]
+    if not lfm and not tfm: return ''
+    if not lfm: return tfm
+    if not tfm: return lfm
+    lf, lo = _fm_fields(lfm); tf, to = _fm_fields(tfm)
+    bf, bo = _fm_fields(_split(base)[0]) if base else ({}, [])
+    newer_is_theirs = incoming_wins(local, theirs)
+    keys = list(bo) + [k for k in lo if k not in bo] + [k for k in to if k not in bo and k not in lo]
+    lines = []
+    for k in keys:
+        lv, tv, bv = _fm_val(lf.get(k)), _fm_val(tf.get(k)), _fm_val(bf.get(k))
+        if lv == tv:
+            pick = lf.get(k) or tf.get(k)
+        elif base is not None and lv == bv:
+            pick = tf.get(k)                      # only theirs changed it (rev2218 flip)
+        elif base is not None and tv == bv:
+            pick = lf.get(k)                      # only local changed it
+        elif k == 'status':
+            pick = lf[k] if _STATUS_RANK.get(lv, 0) >= _STATUS_RANK.get(tv, 0) else tf[k]
+        elif k == 'updated':
+            pick = lf[k] if (ts(local) or datetime.datetime.min) >= (ts(theirs) or datetime.datetime.min) else tf[k]
+        elif lv is None:
+            pick = tf.get(k)
+        elif tv is None:
+            pick = lf.get(k)
+        else:
+            pick = tf[k] if newer_is_theirs else lf[k]
+        if pick: lines.append(pick)
+    return '---\n' + '\n'.join(lines) + '\n---\n'
+
 def merge_row(local, theirs, base=None):
     """Field-wise merge of two copies of one job row. Returns merged text."""
     if local is None: return theirs
     if theirs is None or local == theirs: return local
     newer_is_theirs = incoming_wins(local, theirs)
     lfm, lb = _split(local); tfm, tb = _split(theirs)
-    fmx = tfm if newer_is_theirs else lfm
+    fmx = merge_fm(local, theirs, base)
     first, second = (tb, lb) if newer_is_theirs else (lb, tb)
     bb = _split(base)[1] if base else None
     if bb is not None:

@@ -67,11 +67,17 @@ def review_mode(prev, B, slope, oldest_h, stuck_runs):
     if target == i and stuck_runs >= 3 and i < 2: target = i + 1  # holding failed 3 runs → escalate
     return ORDER[target], proj
 
+def backlog_rows(allr):
+    # ONE denominator (main 22:47): ALL done-unreviewed rows. A target_file
+    # subset would fake improvement; grep overcounts (body mentions of the
+    # status string). Reviewable subset is reported separately, never swapped in.
+    return [d for d in allr if d.get('status') == 'done-unreviewed']
+
 def measure():
     import lane_queue as lq
     now = datetime.datetime.now()
     allr = list(lq.rows())
-    du = [d for d in allr if d.get('status') == 'done-unreviewed']
+    du = backlog_rows(allr)
     ages = [(now - t).total_seconds() / 3600 for t in (parse_t(d.get('updated')) for d in du) if t]
     hour = now - datetime.timedelta(hours=1)
     fin = sum(1 for d in allr if d.get('status') in ('done', 'done-unreviewed') and (parse_t(d.get('updated')) or now - datetime.timedelta(days=9)) > hour)
@@ -84,7 +90,7 @@ def measure():
             if m and parse_t(m.group(1)) and parse_t(m.group(1)) < now: esc_over += 1
     try: load5 = float(open('/proc/loadavg').read().split()[1])
     except Exception: load5 = 0.0
-    return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'oldest_h': round(max(ages) if ages else 0, 1),
+    return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
             'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over,
             'load_ratio': round(load5 / CPUS, 2)}
 
@@ -139,7 +145,7 @@ def write(s):
     json.dump(s, open(os.path.join(HQ, 'STRATEGY.json'), 'w'), indent=1)
     a = s['alloc']
     md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '',
-          f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']}, slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h; finished {s['finished_1h']}/h, reviewed {s['reviewed_1h']}/h",
+          f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']} (ALL done-unreviewed rows, one denominator; {s.get('backlog_with_target', '?')} of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h",
           f"- dispatcher: {a['dispatcher_review_slots']} of 4 slots on oldest reviews",
           f"- every lane: ≥{a['lane_min_reviews']} oldest reviews per run (rows it did not produce)",
           f"- learning + teamwork: {int(a['learning_teamwork_review_share']*100)}% of their lease on reviews",
@@ -167,6 +173,9 @@ def test():
     ok &= review_mode('NORMAL', 160, 30, 3, 0)[0] == 'SURGE'
     ok &= review_mode('SURGE', 80, -20, 1, 0)[0] == 'SURGE'           # not below 70 yet
     ok &= review_mode('SURGE', 60, -20, 1, 0)[0] == 'ELEVATED'
+    planted = [{'status': 'done-unreviewed', 'target_file': 'x.md'}, {'status': 'done-unreviewed'},
+               {'status': 'done-unreviewed', 'target_file': ''}, {'status': 'done', 'target_file': 'y.md'}]
+    ok &= len(backlog_rows(planted)) == 3   # no-target rows still count (22:47 denominator fix)
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
