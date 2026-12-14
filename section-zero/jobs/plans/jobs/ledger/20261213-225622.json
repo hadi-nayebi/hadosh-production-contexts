@@ -1,0 +1,110 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT93",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT93.md",
+   "jobs/ctx/31006.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT93.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: audit93 done-unreviewed SURGE review + liaison ack",
+   "?/done-unreviewed: audit93 lessons applied L-688..694 + audit entry"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit93 L-695 claim-review-before-verify",
+  "enqueued_at": 1797220162.3391874
+ },
+ {
+  "job_id": "CTXREV-2243-1213",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "hq/HQ.json",
+   "jobs/ctx/30959.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B099.md": [
+    82367,
+    82869
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U12 narration PDF rebuilt 16pp + SURGE reviews REV1838/24882 + L-694 applied",
+  "enqueued_at": 1797220328.9098904
+ },
+ {
+  "job_id": "GAPCLOSE-REV1848-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1848-1213.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok5/wrong0",
+  "enqueued_at": 1797220472.4337213
+ },
+ {
+  "job_id": "SYNC-MERGE-2256",
+  "author": "ravi",
+  "files": [
+   "hq/lane_templates/README.md",
+   "jobs/ctx/25009.md",
+   "jobs/ctx/28645.md",
+   "jobs/ctx/28685.md",
+   "jobs/ctx/28725.md",
+   "jobs/ctx/28765.md",
+   "jobs/ctx/28805.md",
+   "jobs/ctx/29972.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30392.md",
+   "jobs/ctx/30432.md",
+   "jobs/ctx/30472.md",
+   "jobs/ctx/30512.md",
+   "jobs/ctx/30552.md",
+   "jobs/ctx/30592.md",
+   "jobs/ctx/30632.md",
+   "jobs/ctx/30839.md",
+   "jobs/ctx/GAPCLOSE-REV1858-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1908-1213.md"
+  ],
+  "lines_added": 158,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2256",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

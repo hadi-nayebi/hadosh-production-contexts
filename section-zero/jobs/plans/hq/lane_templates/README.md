@@ -853,6 +853,9 @@ Check: grep LESSONS-MAIN-BATCH plans/hq/lane_templates/README.md >=1; grep ALLOC
 1. EXISTING-TAKE-BEFORE-GENERATE: audio rows check onsets/<beat>.json voices before any generate-Take work; an existing take matching locked transcript (ASR) is swapped in, never duplicated. Placeholder-ravi regenerates only on measured defect (ASR/pace/ear), not taste; clone only at FINAL-RUN.
 Check: grep EXISTING-TAKE-BEFORE-GENERATE plans/hq/lane_templates/README.md >=1.
 
+## 151. STALE-REQUEUE-CARRIES-SLICE (liaison-2250-1213, 2026-12-13 22:52 EST, topic152 n-1124, ALLOC-2250)
+1. A stale-claim requeue row carries its build-slice inputs in waiting_for (files/head/acceptance), so the claim wake can build in the same wake. Claim+build-slice same wake, or flip-with-cause; claim-only recreates the stale claim and earns no credit (18859/19313 >90m, n-1124).
+Check: grep STALE-REQUEUE-CARRIES-SLICE plans/hq/lane_templates/README.md >=1; grep ALLOC-2250 plans/hq/ALLOCATION.md >=1.
 ## 149. COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST, two-empty rule)
 1. COMMIT-FIRST-2250: batch fully prepared BEFORE GH1; pre-commit fetches <=1 (one multi-blob head+oids call); commit <=60s after head fetch with expectedHeadOid; on STALE, retry reserve spent ONLY on recommit with fresh head oid — never refetch unchanged blobs (oid-compare inside the same call proves byte-same). Evidence: learn2237+learn2247 zero-landed, 3 pre-commit fetches each, STALE ate the reserve, GH5/5 forbade recommit. A run spending >1 pre-commit call is the defect, named in its HQ post.
 Check: grep COMMIT-FIRST-2250 plans/hq/lane_templates/README.md >=1.
