@@ -61,3 +61,7 @@
 - 2026-12-13 19:47 improved: stale-panel re-age gate test_v137 (planted) · signal: next stale panel min_ago matches at vs generated_at · Check: 20:47 EST · verified: v136 retarget apart kept (385 debt vs 25 blocking)
 
 - 2026-12-13 20:46 improved: alias-sweep-every-count-site gate test_v138 planted (staged/landed/max all universe-filtered) + focus panel from FOCUS.md · signal: staged_not_live count==ids, tokens apart, focus areas=5 next 3 collects · Check: 21:46 EST · verified: v137 stale re-age kept (noema ages fresh-labelled snapshot618), v136 retarget apart kept then cleared 0
+
+- 2026-12-13 21:51 improved: chip-stale guard test_v139 planted (chip vN vs disk storyboard vN) · signal: chip_stale=[] next 3 collects, stale chip shown not served · Check: 22:52 EST · verified: v138 alias-apart kept (staged0, 31 tokens deep, snapshot635)
+
+- 2026-12-13 22:45 improved: chip-stale guard v141 letter-version + sha-rebuild (test_v141 planted) · signal: chip_stale catches v6b/sha-move, [] after chip fix next 3 collects · Check: 23:45 EST · verified: v139 guard kept for version bumps but missed letter/sha (U05 v6b, U04 rebuild read stale=[] 22:39)

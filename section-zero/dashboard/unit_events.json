@@ -2,70 +2,72 @@
  "_note": "Dated Hadi stamps per unit, each with its source. Updated by the MAIN-CHAT SYNC step when the main chat/HQ reports an approval, lock or stamp. Lock state itself is read from TRANSCRIPT_LOCKED.md, not here.",
  "unit-01": {
   "approved": "2026-12-12 18:26",
-  "pdf": "PDF v9 100%",
-  "src": "UNITS.md UNIT-01 APPROVED (sha 3900601b)"
+  "pdf": "PDF v9 100% · narration appendix built 22:33 sha de8b2673 · fresh OFFs fixed, recheck owed",
+  "src": "UNITS.md UNIT-01 APPROVED (sha 3900601b) + unit-01-APPROVED-v9-narration-appendix.pdf sha de8b2673 22:33 + fresh_check_v9_narration.md"
  },
  "unit-02": {
   "locked": "2026-12-12 19:19",
   "visuals_stamped": "2026-12-12 23:02",
-  "pdf": "PDF v4 99 · shown Hadi 18:44 for last 1% · fresh 25/25 · sha ea65e12316d2",
-  "src": "main chat 2026-12-13 18:44 Unit2 real 99 + units/unit-02/unit-02-storyboard-v4.pdf 18:42"
+  "pdf": "PDF v5 100% APPROVED Hadi 21:48 · 'twice' token 4-8 · sha b07e4a91",
+  "src": "main chat Hadi 2026-12-13 21:48 + units/unit-02/APPROVED.md + unit-02-APPROVED-v5.pdf sha b07e4a91",
+  "approved": "2026-12-13 21:48"
  },
  "unit-03": {
   "locked": "2026-12-12 20:28",
   "visuals_stamped": "2026-12-13 00:10",
-  "pdf": "PDF v5 rebuilt 20:09 · fresh 30/31, OFF P19 · visuals stamped 00:10",
-  "src": "units/unit-03/fresh_status.json done0.968 fresh_check_v5.md + unit-03-storyboard-v5.pdf 20:09"
+  "pdf": "PDF v5 100% APPROVED Hadi 21:27 · sha 550d38bd · fresh 31/31",
+  "src": "main chat Hadi 2026-12-13 21:27 Unit3 complete + units/unit-03/APPROVED.md + unit-03-APPROVED-v5.pdf sha550d38bd",
+  "approved": "2026-12-13 21:27"
  },
  "unit-04": {
   "locked": "2026-12-12 21:03",
-  "pdf": "PDF v6 consol 84.41 · fresh 13/18 OFF P12-P17 · visuals APPROVED 02:46 · to 99%",
-  "src": "units/unit-04/fresh_status.json done0.722 fresh_check_v9.md + consolidation_v6.json 84.41"
+  "pdf": "PDF v7 85.0 rebuilt 22:56 · fresh v16 PASS 22:57 (P7 green ray, P8 houseboat) · consolidation fresh item unflipped, Hadi 1% owed · sha 9877f229",
+  "src": "units/unit-04/unit-04-storyboard-v7.pdf sha 9877f229 22:56 + fresh_status_v7.json v16 done1.0 PASS 22:57 + consolidation_v7.json 85.0 (fresh_check done0.0 pre-flip)"
  },
  "unit-05": {
   "locked": "2026-12-12 22:25",
-  "pdf": "PDF v5 built 19:21 · fresh 27/27 · capped 79 until Hadi re-review · sha 4e55155512a0",
-  "src": "main chat 2026-12-13 19:23 Unit5 v5 ready + units/unit-05/unit-05-storyboard-v5.pdf 19:21 + consolidation_v5.json cap79 + fresh_check_v12.md 27/27"
+  "pdf": "PDF v6b 88.55 capped79 built 22:36 · visual narration · fresh check + Hadi stamp owed · sha 41ba1bdd",
+  "src": "units/unit-05/unit-05-storyboard-v6b.pdf sha 41ba1bdd 22:36 + consolidation_v6b.json 88.55 cap79"
  },
  "unit-06": {
   "locked": "2026-12-12 23:53",
-  "pdf": "PDF v2 corrected 87.35 · stamp after Unit 5",
-  "src": "TRANSCRIPT_LOCKED.md"
+  "pdf": "PDF v4 score88.35 built 21:03 · fresh 20/20 · Noema xchk + Hadi stamp owed",
+  "src": "units/unit-06/unit-06-storyboard-v4.pdf 21:03 + consolidation_v4.json 88.35 + fresh_check_v4.md 20/20"
  },
  "unit-07": {
   "locked": "2026-12-13 01:00",
-  "pdf": "PDF v3 79.25 built 17:32 · fresh 20/20 · held, not shown to Hadi · audio owed row10628",
-  "src": "main chat 17:32 unit-07-storyboard-v3.pdf sha4233e804 fresh_check_v3b 20/20"
+  "pdf": "PDF v4 rebuilt 22:53 · visual narration · fresh narration check filed 22:55 (OFFs P2/P6/P7/P9…) · held, not shown to Hadi · sha 3d6576e4",
+  "src": "units/unit-07/unit-07-storyboard-v4.pdf sha3d6576e4 22:53 + fresh_check_v4_narration.md 22:55"
  },
  "unit-08": {
   "locked": "2026-12-13 02:18",
-  "pdf": "PDF v1 78.8 built 03:12 (17/17 visuals gate PASS, no audio yet)",
-  "src": "units/unit-08/TRANSCRIPT_LOCKED.md + main chat 02:18"
+  "pdf": "PDF v2 score82.5 built 20:47 · fresh 17/17 · real 3D · Hadi stamp + Noema xchk owed",
+  "src": "row21835 review eff-yes 2026-12-13 21:03 EST + unit-08-storyboard-v2.pdf sha94ccdef7 + fresh_check_v2.md 17/17"
  },
  "unit-11": {
   "locked": "2026-12-13 04:37",
-  "pdf": "PDF v1 score66 reviewed 05:26 (keepout 0/17, panels 4/17, no PDF/fresh) · fix row 12219",
-  "src": "units/unit-11/TRANSCRIPT_LOCKED.md + HQ reviews-20261213-0513 05:26"
+  "pdf": "PDF v2 score72 built 20:49 · capped79 · fresh/Hadi review owed",
+  "src": "units/unit-11/unit-11-storyboard-v2.pdf 20:49 + consolidation_v2.json raw72 cap79; review row12880 eff-yes"
  },
  "unit-09": {
   "locked": "2026-12-13 03:03",
-  "pdf": "PDF v3 score91 built 19:57 · fresh 15/15 · shown Hadi 20:00 review queue",
-  "src": "main chat 2026-12-13 20:00 Unit9 v3 91 15/15 + units/unit-09/consolidation_v3.json fresh15/15 + pdf 19:57"
+  "pdf": "PDF v4 rebuilt 22:51 · visual narration · fresh narration check filed 22:55 (OFFs P1/P6/P8…) · v3 91 shown Hadi 20:00 · sha d80e2cd5",
+  "src": "units/unit-09/unit-09-storyboard-v4.pdf shad80e2cd5 22:51 + fresh_check_v4_narration.md 22:55"
  },
  "unit-10": {
   "locked": "2026-12-13 04:25",
-  "pdf": "PDF v2 built 19:45 · fresh 25/25 · capped79 until Hadi review · shown Hadi 20:00 review queue",
-  "src": "main chat 2026-12-13 20:00 Unit10 v2 25/25 + units/unit-10/unit-10-storyboard-v2.pdf 19:45 + consolidation_v2.json capped79"
+  "pdf": "PDF v3 rebuilt 22:33 · visual narration · independent fresh owed · capped79 until Hadi review · sha d4d0b462",
+  "src": "units/unit-10/unit-10-storyboard-v3.pdf shab27c7f8d 22:01 + VISUAL_NARRATION_v3.md + selfcheck_v3_narration.md (row28725, fresh owed)"
  },
  "unit-14": {
   "locked": "2026-12-13 06:58",
-  "pdf": "PDF v2 score66 built 15:32 · fresh 13/13 · not shown to Hadi yet",
+  "pdf": "PDF v2 score66 built 14:26 · fresh 13/13 · not shown to Hadi yet",
   "src": "units/unit-14/unit-14-storyboard-v2.pdf + main chat 15:33 (score66, not shown)"
  },
  "unit-12": {
   "locked": "2026-12-13 06:58",
-  "pdf": "PDF v2 score66 built 15:32 · fresh 17/17 · not shown to Hadi yet",
-  "src": "units/unit-12/unit-12-storyboard-v2.pdf 15:32 + main chat 15:33 (30 panels U12+U14 fresh-checked, score66, neither shown)"
+  "pdf": "PDF v2 score66 cap79 rebuilt 22:47 · visual narration 16pp · gate PASS panels17/17 · not shown to Hadi yet · sha 03c543a1",
+  "src": "units/unit-12/unit-12-storyboard-v2.pdf sha03c543a1 22:47 + HQ ctx-review-20261213-2243 (UPDF-U12-NARR gate PASS score66 cap79)"
  },
  "unit-13": {
   "locked": "2026-12-13 06:27",
