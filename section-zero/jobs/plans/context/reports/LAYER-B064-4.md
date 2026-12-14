@@ -1,0 +1,6 @@
+# LAYER-B064-4 producer report (row 3262, 2026-12-14 09:34 EST)
+STATS: new_items=3 sourced_items=3 gaps_closed=0 json_writes=1
+CLAIMS:
+1. Staging enqueue 1797258869034-LAYER-B064-4, 1 file system/scenes/section-zero/b061-065.json, base blob e6dab9be0c99e7f7165cd1ee94f2956325d11014 (staging rem, queue empty at enqueue) -> 24c22a0e48199a46cf7e1279dd72bc4d6eadc11e; spool != base, --base-from work/3262-pristine.
+2. Three scale pulses 1->1.10->1 (attack 0.15s, release 0.20s), peaks beat-local 0.53 dashed copy group on "step", 2.47 house group on "house", 4.65 houseboat label on "houseboat"; src-window keys = timing.src[0] 485.803876 + beat-local; copy/house origin [0.430625,0.551111]; gaps 1.94s/2.18s >= 0.5s. Onsets from placed B064_ravi.wav waveform: /s/ clip 0.30, house /h/ 2.24, houseboat /h/ 4.42, voice at beat-local 0.25. No pulse on "boat" (clip 4.84, 0.42s after houseboat, inside 0.5s floor).
+3. validate_compartments.py 0 errors/0 warnings (195 beats, 1201.483s); validate_scene.py --no-smooth 2 errors/48 warnings identical to pristine (pre-existing missing alt-u01-3-b001-ravi.wav). Render blocked: review.py ModuleNotFoundError playwright, no warm server; no still claimed, deep link ?t=B064.

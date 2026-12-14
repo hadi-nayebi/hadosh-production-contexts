@@ -1,0 +1,11 @@
+# LAYER-B078-2 (row 3338) — B078 main assets layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=6
+
+## CLAIMS
+- Gate: plan_ready(B078)=True computed (completeness.score_beat score 1.0, gaps_open 0, needed_missing []); locked line "Size, age, and speed join them, each with a direction of its own." (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:23, location dropped at lock).
+- Change: b078-concept-space group (origin halo + 10 inherited straight directions from one origin) + b078-arrow-{size,age,speed} brighter joining on spoken words + b078-label-{size,age,speed} tip labels, in system/scenes/section-zero/b076-080.json; 13 arrows total, only named properties labelled; geometry/colours projected from plans/context/units/unit-07/render_v2/spec_p16.json (desc_v5 panel 16), JSON path decisions, no baked plate.
+- Timing: node-clock beat window 550.757564–554.826606 (b078-void start to b081-void start, fragment group clock, not a film second); property arrows/labels start beat-local word onset −0.20 s (size 0.25, age 1.149, speed 1.67, plans/context/audio/onsets/B078.json), beat_local/anchor_word recorded. Anchored ["@B078",offset] node time rejected: validate_scene 'cue @B078 missing' ×14.
+- Assets: 3 new label PNGs system/scenes/assets/computer/labels/void-{size,age,speed}.png (v1.1a #F2EEF6 NotoSans-Bold 50px, 95px tall, no plate), registered with sha256 in fragment; player has no text node type (review render error), hence image labels.
+- Landing: stage_writer enqueue 1797259806831-LAYER-B078-2, 4 files based 1, spool b076-080.json fbfb0292598e5c2c562f485891f2cb3dcdaa22dd != base 2004a91e2047e3d5dca47cc9fc2955a0ed0a8b04 (--base-from work/3338-pristine, root work/3338-root). Zero GitHub calls, live untouched.
+- Verify: validate_compartments 0 errors/15 warnings before and after; validate_scene --no-smooth 24 errors/50 warnings pre-existing, sorted diff vs pristine = manifest + root layers 250→257 only. Review render 'unresolved cue 0' on edited AND pristine (pre-existing local-tree mismatch); layout still by PIL projection work/3338-out/b078-still.png + b078-still-390.png. Deep link ?t=B078 once landed. Caveats: Unit 7 PDF unapproved (desc_v5 gate, staging only); AUDIO-BASE-100 pending gates backgrounds/live; camera/pulses = LAYER-B078-3/4.

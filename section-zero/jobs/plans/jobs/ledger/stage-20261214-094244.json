@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "12073",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "DATA-U07-COTTAGE: stone cottage 65/143 -> 48/75 seeded data + why texts (locked B067 same size/age)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25869eea3d5dc3ce3c87218f26b2b20b60f96b52"
+ },
+ {
+  "job_id": "LAYER-B075a-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B075a-1 B075.1 background/space declaration (shared computer-void)",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25869eea3d5dc3ce3c87218f26b2b20b60f96b52"
+ },
+ {
+  "job_id": "LAYER-B071-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B071-4 pulses declaration (house/arrows/shared direction, peak -20ms, >=0.5s, scale-only; declaration only, word table owed)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25869eea3d5dc3ce3c87218f26b2b20b60f96b52"
+ }
+]

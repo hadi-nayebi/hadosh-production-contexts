@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B075a-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B075a-2 B075.1 main_assets declaration (held uncollapsed fan + five labels, beat-local)",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d8439bc4da4133e517d75549d239af421f3cf878"
+ },
+ {
+  "job_id": "LAYER-B083-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B083-2 B083 main_assets declaration (English local space 12+shaft, beat-local)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d8439bc4da4133e517d75549d239af421f3cf878"
+ },
+ {
+  "job_id": "LAYER-B075a-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B075.1 camera hold declaration (row 3321)",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d8439bc4da4133e517d75549d239af421f3cf878"
+ }
+]

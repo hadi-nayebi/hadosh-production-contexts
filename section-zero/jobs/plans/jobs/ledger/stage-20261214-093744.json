@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B064-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B064 pulses step copy/house group/houseboat label, peaks beat-local 0.53/2.47/4.65",
+  "files": [
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0adb1664c494d015da97b27ff0fbbeb05a827111"
+ },
+ {
+  "job_id": "LAYER-B073-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B073 visual.pulses declaration (locked mentions, declaration only)",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0adb1664c494d015da97b27ff0fbbeb05a827111"
+ }
+]

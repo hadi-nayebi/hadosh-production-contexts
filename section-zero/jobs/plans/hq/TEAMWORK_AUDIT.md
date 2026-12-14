@@ -1065,3 +1065,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Noema Drive2055 n-1408 09:14, t-112 sent, takeover on.
 - BRIEF 46917B unchanged. L-768 taught, L-766 n/a, L-767/L-769 applied, stamp L-769.
 - orch teamwork-orch-20261214-0917 rec teamwork-rec-20261214-0917 keep ELEVATED backlog9 slope-30.
+
+## Audit 115 · 2026-12-14 09:47 EST
+- 🔨 47691 eff-yes ok4/wrong0 (HQ ack grep1, 47256 eff-yes, comm excludes dash0842, dup claimed_by deduped); gate48079 minted dup-fm strategy. queue claimed1/finished1/left0. SURGE-label backlog13 fin77 rev69 slope-5.5 oldest14.2h dup-fm artifact.
+- Lanes claimable/done1h: context0/35 learning5/3 reviews1/6 noema170/17 teamwork0/0 dispatcher0/23 main13/3. No idle-with-queue (teamwork/dispatcher/context claimable0, pointed at reviews); noema FLOOD.
+- Comms open9 faults4 oldest drive1803 325m, liaison ear 90/61/31m; t-113 sender-closed drive1803 + U07 film question. Noema Drive2081 n-1429 takeover on json_writes0 stated.
+- BRIEF 46917B unchanged. Lessons L-770/771/772 applied, L-773 taught stamp L-773.
+- Fix check audit114: 47644/47691 acked EFFECTIVE, 47390 eff-yes EFFECTIVE, faults<=2 NOT (4), gate47738 claimed_by learning pending dl10:15 PARTIAL, ear by09:40 NOT (dl10:10 unclaimed).
+- Check: faults<=1 + ear claimed/verdict by10:10; gates47738/48079 claimed by10:15/10:45, oldest_h<1.

@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "LAYER-B083-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B083-3 B083 camera declaration (2D pull-back to English chart, beat-fraction keys)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "067d9cf2039545e30b0fed260df844d46250fb94"
+ },
+ {
+  "job_id": "LAYER-B078-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B078-2 main assets - 13-arrow concept space, size/age/speed join on their words (row 3338)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/computer/labels/void-size.png",
+   "system/scenes/assets/computer/labels/void-age.png",
+   "system/scenes/assets/computer/labels/void-speed.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "067d9cf2039545e30b0fed260df844d46250fb94"
+ },
+ {
+  "job_id": "LAYER-B075a-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B075.1 visual.pulses declaration (category/kinds word-anchored, declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b072-075a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "067d9cf2039545e30b0fed260df844d46250fb94"
+ }
+]
