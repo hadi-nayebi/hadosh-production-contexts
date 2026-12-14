@@ -16204,9 +16204,12 @@
   "audio-6": [
    {
     "id": "voice-026",
-    "asset": "line-b026",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B026 Ravi placeholder take (tts speed 124, 4.8 syl/s), speech onset 161.120 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-    "gain": 0.8696,
+    "asset": "ravi-b026",
+    "why": "Row 30432 ESC-STAGE-B026-2225 (2026-12-13): clone line-b026 says 'compare in both' vs locked 'compare both' (ASR, plans/context/units/unit-03/b026_audio_exec2201.md), so the clip asset is the Ravi take of the exact locked wording until FINAL-RUN (row 28177); clone held in voices.hadi_held, never plays. Shifted earlier per s143 swap-offset-check: at 1.003 -> 0.195, speech lead 0.25 s (energy onset 0.055 s into take), speech end 6.40 s, tail 0.70 s of the 7.10 s beat (was lead 1.06 / tail -0.11). Gain/fades = voices.ravi.",
+    "gain": 0.7525,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
     "voices": {
      "hadi_held": "line-b026",
      "ravi": {
@@ -16220,7 +16223,7 @@
     },
     "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
     "beat": "B026",
-    "at": 1.003
+    "at": 0.195
    },
    {
     "id": "voice-027",
