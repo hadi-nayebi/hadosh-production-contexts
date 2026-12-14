@@ -1,0 +1,3 @@
+# ANCHOR-U05-P23 row 43971
+STATS: panels anchored 1, defects 0, citegate 0
+CLAIMS: block ## UNIT 5 APPROVED PANEL P23 in plans/context/B055.md verbatim vs plans/context/units/unit-05/desc_v7.json panel 23 (panel 23, beat B055, balloons/balloon_text both lines, status skeleton, visual new, note AUDIO OWED verbatim, t0 361.18, t1 362.54, frame_t 362.29, moves verbatim; no target_for field, stated not invented) + VISUAL_NARRATION_v7.md ## P23 paragraph verbatim; film today NEW VISUAL not yet in film, owning rows 41691 FILM-U05-B055-AVERAGE-NESS (parked AUDIO-BASE-100), LAYER-BG-U05 20595, and audio-owed row 44771 per APPLY_WAVE.md.

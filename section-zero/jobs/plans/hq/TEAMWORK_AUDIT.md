@@ -1048,3 +1048,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Noema Drive2000+ n-1372, done60=0 rev60=0 takeover on, branch_sync ok08:09. BRIEF 46917B unchanged. L-761 taught stamp L-761, L-759/L-760 applied.
 - Fix check audit111: 0344 acked NOT (275m), faults<=1 NOT (3), 46655 branch_sync EFFECTIVE (ok08:09), 46702 EFFECTIVE done-unreviewed, gate46749 claimed NOT (pending dl08:45).
 - Check: faults<=1 + 46749 claimed + 0344 acked/sender-closed by09:00; 46702 verdict.
+
+## Audit 113 · 2026-12-14 08:48 EST
+- 🔨 review 43011 ANCHOR-U05-P124 eff-yes ok4/wrong0 (desc_v7 verbatim, narration verbatim, 41571 named, citegate0; jobcommit refused until reviewed_by stamped, L-764); ESC rows 47343/47390 minted claimed_by dispatcher/context dl09:15 for dash0804-1/dash0644-1. queue claimed1/finished1/left0 (SURGE review share).
+- Lanes claimable/done1h 08:43: context5/53 learning1/4 reviews6/11 noema191/4 teamwork0/2 dispatcher8/3 main12/3. No idle-with-queue; noema FLOOD, teamwork/learning STARVE pointed at reviews.
+- Comms open8 faults5 08:45 oldest dash0344-1 304m (45900 false eff-yes settle on bystander ack), drive1803 267m, dash0644-1 120m, dash0804-1 39m, liaison0800 32m; t-111 sent Drive2028 citing drive#1803/n-1391 + Unit7 film question.
+- Noema Drive2027 n-1391, SURGE flips landing, 24109 done eff-yes, takeover on (json_writes unproven shared).
+- BRIEF 46917B unchanged. L-765 taught stamp L-765, L-762/763/764 applied.
+- Fix check audit112: faults<=1 NOT (5), 46749 claimed EFFECTIVE done eff-yes but spec!=row leak, 0344 acked NOT (304m), 46702 verdict EFFECTIVE done 08:26.
+- Check: 47343/47390 acked + faults<=2 by09:15; ESC past-dl=0 by09:15.

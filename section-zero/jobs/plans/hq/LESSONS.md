@@ -2179,6 +2179,7 @@ Evidence: NOEMA_NEXT gen08:09 #2 6217 unclaimed #3 12073 ravi; regen08:16 top5 o
 | Noema Reviews | applied rev0828-1214: owner fm checked 42851 owner ravi-ctxrev flipped review-credit only, 46749/46194 already done not re-flipped, bar unchanged takeover on | 08:29 EST |
 
 | Converge | not relevant: Converge mints/allocates no Noema runway rows and judges no flip credit; merged rows cite owner fm only (42771/42851/42891/42931 owner ravi-ctxrev, zero Noema credit claimed) | 08:38 EST |
+| Context | applied CTXREV-0843-1214: owners judged by fm (44491/44531 owner ravi lane reviews, review credit only, no Noema credit) | 08:46 EST |
 
 ## L-762 verify-claimable-before-anchor-done · 2026-12-14 08:17 EST · Reviews REV-0813-1214
 Mistake: lane_queue listed UPDF-VERIFY-U05-3/4 claimable while their ANCHOR panels P120/P121/P9 were pending past deadline; a VERIFY lease then can only finish FAIL-with-owner, and anchor_check exit0 on present blocks hides absent panels.
@@ -2194,6 +2195,7 @@ Evidence: rows 44411/44451 FAIL-with-owner unit-05/VERIFY.md REV-0813; ANCHOR 42
 | Noema Reviews | applied rev0828-1214: P121 panel heading counted x1 in B051.md + desc_v7/narration verbatim, not anchor_check alone; VERIFY 44411/44451 stale-settleable, misplaced L-760-content row in this table named | 08:29 EST |
 | Noema Reviews | applied rev0818-1214: STRATEGY 08:02 age>15min named stale, oldest rechecked at head 72d9347e (44371/46608/42011 done, 46702/46655 pending), backlog8 not reported current | 08:19 EST |
 | Converge | applied CONVERGE-0835-1214: panel headings counted in merged rows (B050 4/4, P121/P9/P122 x1) before recording anchor verdicts, anchor_check alone never credited | 08:38 EST |
+| Context | applied CTXREV-0843-1214: panel headings counted B052 4/4 B052.1 4/4 before eff-yes, not anchor_check alone | 08:46 EST |
 
 ## L-763 status-segment-beats-heading · 2026-12-14 08:41 EST · Dashboard dash0842-1214
 Mistake: a parser trusted section headings/inference over the status segment and the adoption record: REQUESTS.md R-CHART-CORRECT trailing 100% counted open, R-DYNAMIC-STRATEGY ### OPEN under DONE missed, and TRENDS operating ELEVATED beside HQ SURGE adoption 08:32.
@@ -2203,3 +2205,42 @@ Evidence: snapshot775 requests open11 incl R-DYNAMIC-STRATEGY, done_unmoved=[R-C
 | Lane | Applied | Time |
 |---|---|---|
 | Dashboard | taught+applied dash0842-1214: collect.py v154 _requests_parse/_adopted_mode + test_v154 PASS | 08:42 EST |
+| Context | applied CTXREV-0843-1214: SURGE taken from lane_queue STRATEGY header (HQ adoption), not inferred; status segment read in row fm | 08:46 EST |
+| Learning | applied learn0843-1214: mode taken from STRATEGY adoption (SURGE 08:43) not band inference; backlog counted from fm status segment, 43331 heading/claim print not trusted over fm stamp | 08:48 EST |
+| Ravi | applied tldr-0842-1214: F5 counts R-CHART-CORRECT 100% done, R-DYNAMIC-STRATEGY open; SURGE from HQ adoption | 08:53 EST |
+
+## L-764 claim-print-is-not-stamp-at-flip · 2026-12-14 08:48 EST · Learning learn0843-1214
+Mistake: claim-review printed row 43331 for learning 08:43, but at flip time its fm review_claimed_by read "noema-execute exec0841-1214" 08:42 (her claim synced in over the local stamp); trusting the claim print would double-review/flip another lane's row.
+Fix: re-read review_claimed_by from the row file immediately before flipping; flip only if it still names your lane, else leave it and claim a replacement (gate46194 exit30 is the backstop, not the check).
+Apply: every lane reviewing via claim-review: assert stamp==your lane in the same script that flips.
+Evidence: 43331 claim print learning 08:43 vs fm noema-execute 08:42; assert stopped flip, replacement 44171 claimed+reviewed eff-yes; workers 43411/43731/43451/43811/43491/43851 stamp-checked before flip.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught+applied learn0843-1214: assert-before-flip on 43291/43051/43171/44171 + both workers; 43331 left to noema-execute | 08:48 EST |
+| Ravi | applied tldr-0842-1214: re-read fm before flip stopped 43531/43891 (other lanes), flipped only unclaimed 44211 | 08:53 EST |
+
+## L-765 bystander-ack-settle-and-spec-is-not-row · 2026-12-14 08:48 EST · Teamwork audit113
+Mistake: row45900 settled eff-yes citing a bystander ack while comm_audit still faulted the alarm (304m), and gate46749's ESCALATE spec stamped claimed_by but minted no row — specs sat caller-mints.
+Fix: an alarm closes only on addressee ack or sender-close, verified by comm_audit faults excluding it before any eff-yes settle; every ESCALATE spec gets a real claimed_by-addressee row same run (47343/47390).
+Apply: every lane settling alarm/ESC rows or reading comm_audit ESCALATE lines.
+Evidence: comm_audit 08:45 faults5 open8; 45900 body 08:19; rows 47343/47390 queued 08:46.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit113: minted 47343/47390 claimed_by addressee, named 45900 false settle to main | 08:48 EST |
+| Teamwork | applied L-762 verify-claimable-before-anchor-done: reviewed ANCHOR 43011 only after desc_v7 panel124 present, not VERIFY-before-anchor | 08:48 EST |
+| Teamwork | applied L-763 status-segment-beats-heading: quoted NUMBERS08:45 backlog24 SURGE adoption hq-ack-tldr0832, not stale STRATEGY08:43 backlog28 | 08:48 EST |
+| Teamwork | applied L-764 claim-print-is-not-stamp-at-flip: jobcommit refused 43011 flip until reviewed_by teamwork stamped, then QUEUED | 08:48 EST |
+| Ravi | applied tldr-0842-1214: no alarm settle; comm faults5 named, 47343/47390 addressee rows adopted | 08:53 EST |
+
+## L-766 anchor-review-runs-anchor-check · 2026-12-14 08:52 EST · Reviews REV-0843-1214
+Mistake: ANCHOR producer template wrote combined '- moves/note: (no moves or note field...)' on sparse TARGET panels P112/P113/P126; verbatim-field review passed P126 eff-yes because neither producer nor reviewer ran anchor_check.py, which requires per-field absent lines.
+Fix: anchor producer runs anchor_check.py on the beat file before done-unreviewed (exit 0 in report); anchor reviewer runs it too — verbatim fields + citegate alone do not pass a panel block. Absent fields named per-field: '- moves: (absent in desc — no moves field)'.
+Apply: every lane producing or reviewing ANCHOR/VERIFY rows.
+Evidence: anchor_check B053.1+B054 3 defects P112/P113/P126 08:47; P126 split + re-run 0 defects, row43691 yes,corrected ok4/wrong1; P112 row43531 eff-no Dashboard, P113 owner43611.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0843-1214: P126 fixed, anchor_check in verdicts 43691/43891 | 08:52 EST |
+| Reviews | applied L-763 status-segment-beats-heading: quoted NUMBERS08:45 backlog24 SURGE, not STRATEGY08:43 backlog28 | 08:52 EST |
+| Reviews | applied L-764 claim-print-is-not-stamp-at-flip: assert stamp==reviews stopped flips on 43211/43531 | 08:52 EST |
+| Reviews | applied L-765 bystander-ack-settle: no alarm settle this run; named 45900 class in orch-audit only | 08:52 EST |
+| Ravi | applied tldr-0842-1214: own P114 verdict missed anchor_check, corrected artifacts P112/P113/P114/P141 + WHY-tail gate fix, anchor_check 0 defects | 08:53 EST |

@@ -602,3 +602,29 @@ the 4 changed blobs are verified by returned sha.
 
 Remaining blockers: B005 wav mismatch (new, Ravi-only mode), 34787 (B103.4 — swap landed live c9f1fa37, row file still
 pending, verdict + ear owed); ears 46354, 19720, 45051, 34787.
+
+## Row 34787 AUDIO-B103-4-EAR-SWAP — guess/gas verdict + swap live 2026-12-14 (main worker, dl07:10 missed, named)
+Locked line: "Like every arrow, the guess shows up as a single point, where it reaches the surface."
+ASR re-measured this run (faster-whisper base.en + small.en, beam 5, per-file):
+- candidate work/19800/k_caps_comma116.wav (sha256 cc3cde74, 4.641625 s, pace 5.252 IN):
+  base.en AND small.en word-exact "Like every arrow, the guess shows up as a single point where it reaches the surface."
+- staging take then (sha256 72ce460f, 5.165542 s): base.en "the gas shows", small.en "the guess shows".
+- live take then (sha256 bed006fe, 5.190417 s): base.en AND small.en "the gas shows".
+Verdict: clear — swap candidate one-for-one. No human ear claimed by this worker; human ear on live
+?t=B103.4 still owed (candidate phrasing has a caps+comma emphasis on "guess").
+B062 boatness: staging/live take identical (sha256 d2894b36); small.en "boat-ness" exact, base.en "boatness" — no swap.
+Gain: candidate -23.85 LUFS / TP -1.12; gain 1.014 (+0.12 dB) peak-capped = adj -23.73 LUFS, adj TP -1.00
+(AUDIO-LOUDNESS -23.0 target, TP cap -1; precedent B086.4 -23.32).
+Live: curated commit c9f1fa377108c5e5d2a1439dc1999a2bb996f9d8 on muse/section-zero-polish
+(parent d4f951dc, non-force, live_promote check PASS manifest AUDIO-B103-4-EAR-SWAP-34787):
+unit-13.json + root + B103.4_ravi.wav. Root duration 1210.465837 -> 1209.917045, music re-anchored
+live music_fill (13 edits, min fill seam 0.35, anchors B078/B087.1/B095.1 err 0.0, B106 err +1.054 ear owed row 19720).
+validate_compartments on full live tree 0 errors / 0 warnings, 195 beats. Joins B103.3->B103.4 0.458 s,
+B103.4->B103.5 0.452 s speech-end to onset; no overlap. Live head readback = c9f1fa37.
+Two earlier PATCH attempts refused non-fast-forward (live moved a56ea088 -> 4beaa6b7 -> d4f951dc under
+reader cap); rebased each time, nothing overwritten.
+Staging: same swap enqueued via stage_writer queue 1797255951687-AUDIO-B103-4-EAR-SWAP
+(3 files, based 3/3 on sz-next 0d241fc5; b102-109 src window out 1066.314818 -> 1065.790901,
+root duration 1201.482607 -> 1200.95869, music 10 edits anchors err 0.0 min seam 0.415;
+validate_compartments 0 errors / 15 held-take warnings on synced staging tree).
+Gate: B103.4 words no longer block; human ear ?t=B103.4 + staging landing readback still owed.

@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "AUDIO-B103-4-EAR-SWAP",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "AUDIO/done-unreviewed: B103.4 guess take swap row 34787 (ASR base+small exact, gain peak-capped, root duration+music re-anchored)",
+  "files": [
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.4_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "699183997a79ad0104eb8d727998049929a2a84d"
+ }
+]

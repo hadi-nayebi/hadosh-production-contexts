@@ -1,0 +1,3 @@
+# ANCHOR-U05-P141 row 44291
+STATS: panels anchored 1, defects 0, citegate 0
+CLAIMS: block ## UNIT 5 APPROVED PANEL P141 in plans/context/B056.md verbatim vs plans/context/units/unit-05/desc_v7.json panel 141 (balloons [], beat B056, status TARGET — not yet in film, visual target, target_for F13, img_v6, src, v6b; moves/note absent, recorded as none) + VISUAL_NARRATION_v7.md ## P141 verbatim; film today TARGET — not yet in film, owning picture row 41731 FILM-U05-B056-SECOND-PRINT (+30225 marker, parked AUDIO-BASE-100) per APPLY_WAVE.md. Programmatic verbatim check PASS; citegate context/B056.md exit 0.

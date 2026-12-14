@@ -1,0 +1,4 @@
+# ESC-VISUAL-STD-LAND-0740 report
+STATS: gaps_closed=0 json_writes=0 rows_finished=1
+CLAIMS: row 46528 done-unreviewed 2026-12-14 08:50 EST; postgrep at muse/sz-jobs head afa63bdd (pusher snapshot_head/remote_map 08:48 EST, no GitHub call by worker): plans/context/units/VISUAL_GRAMMAR_STANDARD.md present at head with blob 5a9f91138b30bf8ad476bbc217a35239b5e9c224 identical to the local 1323B file; plans/hq/LESSONS.md head blob 6cdcc16e4ff466ba6f09dff1a82c2a688448b556 contains heading "## L-753 effective-is-film-reaching-live" at line 2034 (grep L-753 = 5). Both targets already landed before this claim, so no LESSONS snapshot re-enqueued; only row 46528 flip + this report enqueued. Noema standard check + L-753 Applied-by unblocked. token esc46528-0850-1214
+consumer-check: n/a (no consumer: field; ESC row, not FIX/TOOL)

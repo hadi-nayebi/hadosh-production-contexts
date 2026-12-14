@@ -1,0 +1,543 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P113",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P113.md",
+   "jobs/ctx/43611.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B053.1.md": [
+    28830,
+    28884
+   ],
+   "ANCHOR-U05-P113.md": [
+    0,
+    641
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P113 into B053.1",
+  "enqueued_at": 1797255860.7681959
+ },
+ {
+  "job_id": "ANCHOR-U05-P141",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/ANCHOR-U05-P141.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B056.md": [
+    225593,
+    225631
+   ],
+   "ANCHOR-U05-P141.md": [
+    0,
+    613
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P141 into B056.md",
+  "enqueued_at": 1797255907.5507865
+ },
+ {
+  "job_id": "ESC-B005-WAV-LIVE-0834",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B005-WAV-LIVE-0834.md",
+   "context/scene_load.js",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/47136.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B005-WAV-LIVE-0834.md": [
+    0,
+    2651
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B005 wav live 1922d0af + live_promote player load gate (scene_load.js), selftest 12/12, M-20",
+  "enqueued_at": 1797255940.1837635
+ },
+ {
+  "job_id": "ANCHOR-U05-P23",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/ANCHOR-U05-P23.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B055.md": [
+    281520,
+    286640
+   ],
+   "ANCHOR-U05-P23.md": [
+    0,
+    637
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P23 anchor block in B055.md verbatim desc_v7+narration, owners 41691/20595/44771, citegate 0",
+  "enqueued_at": 1797255944.3819144
+ },
+ {
+  "job_id": "ANCHOR-U05-P15",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43291.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning review eff-yes ok5/wrong0 (+43051 43171 same batch; 43331 claim stamp noema-execute, not flipped)",
+  "enqueued_at": 1797255949.9544392
+ },
+ {
+  "job_id": "ANCHOR-U05-P16",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43371.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0843-1214 effective yes ok5/wrong0",
+  "enqueued_at": 1797255961.6861122
+ },
+ {
+  "job_id": "ANCHOR-U05-P19",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43651.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0843-1214 effective yes ok5/wrong0",
+  "enqueued_at": 1797255964.5546246
+ },
+ {
+  "job_id": "AUDIO-B103-4-EAR-SWAP",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-B103-4-EAR-SWAP.md",
+   "context/reports/AUDIO-BASE-100.md",
+   "jobs/ctx/34787.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "AUDIO-B103-4-EAR-SWAP.md": [
+    0,
+    2580
+   ],
+   "AUDIO-BASE-100.md": [
+    44428,
+    46795
+   ]
+  },
+  "steps": [
+   "?/pending: B103.4 guess swap live c9f1fa37 + staging queued 1797255951687; ASR both-models exact; ear ?t=B103.4 owed"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B103.4 guess swap done-unreviewed: live c9f1fa37, staging queued 1797255951687, ASR both-models exact, ear owed",
+  "enqueued_at": 1797255964.9514556
+ },
+ {
+  "job_id": "ANCHOR-U05-P126",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/43691.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B054.md": [
+    219049,
+    219103
+   ]
+  },
+  "steps": [
+   "?/done: review REV-0843-1214 effective yes ok5/wrong0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review corrected REV-0843-1214 yes,corrected absent-field format, anchor_check0",
+  "enqueued_at": 1797255968.0746067
+ },
+ {
+  "job_id": "ANCHOR-U05-P21",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43771.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0843-1214 effective yes ok5/wrong0",
+  "enqueued_at": 1797255971.0631762
+ },
+ {
+  "job_id": "ANCHOR-U05-P110",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43411.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning reviews worker1 43411/43731/43451 eff-yes 6/0/0 each",
+  "enqueued_at": 1797255973.0862582
+ },
+ {
+  "job_id": "ANCHOR-U05-P134",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43491.md",
+   "jobs/ctx/43811.md",
+   "jobs/ctx/43851.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning reviews 43811/43491/43851 eff-yes ok5/wrong0 worker2",
+  "enqueued_at": 1797255980.276876
+ },
+ {
+  "job_id": "ESC-ALARM-DASH-0804-0846",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/47343.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: mint claimed_by dispatcher ack dash0804-1 audit113"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "audit113 records LESSONS L-765 TEAMWORK_AUDIT RAVI_MISTAKES M-13/M-04",
+  "enqueued_at": 1797255999.1851428
+ },
+ {
+  "job_id": "ESC-ALARM-DASH-0644-0846",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/47390.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint claimed_by context ack dash0644-1 audit113",
+  "enqueued_at": 1797256004.4663568
+ },
+ {
+  "job_id": "ANCHOR-U05-P26",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/44171.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning review 44171 eff-yes ok5/wrong0 + L-763 applied L-764 taught",
+  "enqueued_at": 1797256017.9884574
+ },
+ {
+  "job_id": "DASH-ESC-REOWN-0711",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/DASH-ESC-REOWN-0711.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/44091.md",
+   "jobs/ctx/44131.md",
+   "jobs/ctx/46147.md",
+   "jobs/ctx/46354.md",
+   "jobs/ctx/46401.md"
+  ],
+  "lines_added": 239,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "DASH-ESC-REOWN-0711.md": [
+    0,
+    1437
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "overflow wake auto-claims/re-lanes every past-dl deadline row (any id); main ear rows claimed for main, deadline not re-dated; past-dl unclaimed 5->0; planted ESC-REOWN PASS; token dash0711-1214",
+  "enqueued_at": 1797256038.6902754
+ },
+ {
+  "job_id": "ANCHOR-U05-P22",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43891.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: review REV-0843-1214 effective yes ok5/wrong0 anchor_check0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR review effective yes ok4/wrong0",
+  "enqueued_at": 1797256061.0501008
+ },
+ {
+  "job_id": "ANCHOR-U05-P18",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43571.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797256063.9737084
+ },
+ {
+  "job_id": "ANCHOR-U05-P114",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/anchor_check.py",
+   "jobs/ctx/44211.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: TLDR review effective yes ok4/wrong0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "absent-field format fix + anchor_check WHY-tail gate fix",
+  "enqueued_at": 1797256068.9657023
+ },
+ {
+  "job_id": "ESC-42011-FM-0820",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-42011-FM-0820.md",
+   "jobs/ctx/42011.md",
+   "jobs/ctx/47009.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-42011-FM-0820.md": [
+    0,
+    576
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stamp 42011 fm effective+review from body eff-yes verdict, status unchanged",
+  "enqueued_at": 1797256080.8532922
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-084815.json"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6991839 ledger (1 jobs)",
+  "enqueued_at": 1797256095.3542697
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-8",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-8.md",
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/44611.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-8.md": [
+    0,
+    1292
+   ],
+   "VERIFY.md": [
+    6945,
+    9339
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B053.1 VERIFY FAIL-with-owner: anchor 2 defects P112/P113 owners 43531/43611, staging skeleton frames 11285-11657, TARGET owner 30225+20595 parked",
+  "enqueued_at": 1797256139.6012359
+ },
+ {
+  "job_id": "GATE-REVIEW-CLAIM-ENFORCE-0843",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/47437.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint M-07 gate-leak fix row REV-0843-1214",
+  "enqueued_at": 1797256225.5284388
+ },
+ {
+  "job_id": "ESC-VISUAL-STD-LAND-0740",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-VISUAL-STD-LAND-0740.md",
+   "jobs/ctx/46528.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-VISUAL-STD-LAND-0740.md": [
+    0,
+    829
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: VISUAL_GRAMMAR_STANDARD.md blob 5a9f9113 + LESSONS L-753 heading verified at head afa63bdd, Noema unblocked",
+  "enqueued_at": 1797256228.6159186
+ },
+ {
+  "job_id": "ESC-46194-FM-0830",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-46194-FM-0830.md",
+   "jobs/ctx/46194.md",
+   "jobs/ctx/47096.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-46194-FM-0830.md": [
+    0,
+    643
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stamp 46194 fm effective+19-key review from body eff-yes ok5/wrong0, status unchanged",
+  "enqueued_at": 1797256240.4429343
+ },
+ {
+  "job_id": "SYNC-MERGE-0859",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/25182.md",
+   "jobs/ctx/43211.md",
+   "jobs/ctx/43331.md",
+   "jobs/ctx/43531.md",
+   "jobs/ctx/43931.md",
+   "jobs/ctx/44011.md",
+   "jobs/ctx/44051.md",
+   "jobs/ctx/44251.md",
+   "jobs/ctx/44491.md",
+   "jobs/ctx/44531.md",
+   "jobs/ctx/44571.md",
+   "jobs/ctx/46488.md",
+   "jobs/ctx/46655.md",
+   "jobs/ctx/47216.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 68,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 15 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0859",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "hq/ALLOCATION.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    51462,
+    52078
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
