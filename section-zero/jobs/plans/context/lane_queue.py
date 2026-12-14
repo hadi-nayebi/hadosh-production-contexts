@@ -26,6 +26,7 @@ Compound lane (learning+reviews) = primary lane first token, never family fallba
 import glob, os, re, sys, datetime, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 CTX = os.environ.get('LANE_QUEUE_CTX') or os.path.join(HERE, '..', 'jobs', 'ctx')  # env override: planted consumer tests
+BEATS = os.environ.get('LANE_QUEUE_BEATS') or HERE  # beat files plans/context/B###.md; env override for planted tests
 LANES = ['context', 'learning', 'reviews', 'noema', 'teamwork', 'dispatcher', 'main']
 SUBLANES = ['execute', 'forward', 'reviews', 'learning']
 HOLD_KEYS = ('JSON-COMPARTMENTS', 'AUDIO-BASE-100', 'FINAL-RUN')
@@ -239,6 +240,40 @@ def waiting_other_unfinished(d, by_key):
             return True
     return False
 
+def gap_auto_settled(d, beat_text=None):
+    """GATE-GAP-AUTOSETTLE-0413 (row 38851, L-732, learn0427-1214): a GAP row
+    whose beat is already plan_ready with gaps_open 0 and no live OPEN line
+    touching the row keyword is superseded-no-edit work: settled at queue
+    time, never claimed, so it cannot burn a claim + verdict slot (6/6 of
+    REV-0413: 5004/5006/5007/5009/5010/5015). A live OPEN keyword line, a
+    missing/unreadable beat file, or gaps_open>0 keeps it claimable: absence
+    of proof never settles. Queue-time exclusion only -- claimable() must not
+    mutate row files in a read path (races); the row stays pending-but-settled
+    for a writer lane to stamp done/settled-by-gate."""
+    fam=(d.get('family') or '').upper(); rid=(d.get('id') or '').upper()
+    if fam!='GAP' and not rid.startswith(('GAP-','CTX-GAP-')):
+        return False
+    beat=(d.get('beat') or '').strip().upper()
+    if not re.fullmatch(r'B\d{3}(\.\d+)?', beat):
+        return False
+    if beat_text is None:
+        try:
+            beat_text=open(os.path.join(BEATS, beat+'.md'), errors='ignore').read()
+        except OSError:
+            return False
+    fm=beat_text.split('---',2)[1] if beat_text.startswith('---') and beat_text.count('---')>=2 else ''
+    if not re.search(r'(?m)^plan_ready:\s*"?yes"?\s*$', fm):
+        return False
+    if not re.search(r'(?m)^gaps_open:\s*"?0"?\s*$', fm):
+        return False
+    kw=rid.rsplit('-',1)[-1].lower()
+    for line in beat_text.splitlines():
+        low=line.lower()
+        if 'open' in low and 'closed' not in low and kw in low:
+            return False
+    return True
+
+
 def claimable(lane):
     sub = None
     if lane.startswith('noema-') and lane[6:] in SUBLANES:
@@ -254,6 +289,8 @@ def claimable(lane):
             continue
         if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
             continue
+        if gap_auto_settled(d):
+            continue  # GATE-GAP-AUTOSETTLE-0413 L-732: superseded GAP, never claimed
         if _frozen_beat(d) is not None and not str(d.get('family','')).startswith('UPDF'):
             continue  # CLAIMABLE-FROZEN CTXREV-0313-1214: frozen B041-B048 pending rows headed queue, claim-review hid them but claimable did not
         if sub and sublane_of(d) != sub:
@@ -526,11 +563,25 @@ def test():
     _ROWS_CACHE.clear(); cq3 = [d['id'] for d in claimable('context')]
     ok_frozen_q = ((('GAP-B042-FROZEN' in cq3) if _U04_APPROVED else ('GAP-B042-FROZEN' not in cq3)) and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-B048' in [d['id'] for d in claimable('noema')])
     print('CLAIMABLE-FROZEN', 'PASS' if ok_frozen_q else 'FAIL', cq3)
+    # GATE-GAP-AUTOSETTLE-0413 planted: settled GAP auto-settles, live OPEN keyword stays
+    beats_tmp=os.path.join(tmp,'beats'); os.makedirs(beats_tmp)
+    open(os.path.join(beats_tmp,'B060.md'),'w').write('---\nplan_ready: yes\ngaps_open: 0\n---\ngap-space CLOSED\n')
+    open(os.path.join(beats_tmp,'B061.md'),'w').write('---\nplan_ready: yes\ngaps_open: 0\n---\ngap-camera OPEN needs source\n')
+    global BEATS; oldB=BEATS; BEATS=beats_tmp
+    w('39', 'id: CTX-GAP-B060-space\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B060\ntarget_file: "plans/context/B060.md"')
+    w('40', 'id: CTX-GAP-B061-camera\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B061\ntarget_file: "plans/context/B061.md"')
+    _ROWS_CACHE.clear(); cq4=[d['id'] for d in claimable('context')]
+    ok_autosettle=('CTX-GAP-B060-space' not in cq4 and 'CTX-GAP-B061-camera' in cq4
+                   and gap_auto_settled({'family':'GAP','id':'CTX-GAP-B060-space','beat':'B060'})
+                   and not gap_auto_settled({'family':'GAP','id':'CTX-GAP-B061-camera','beat':'B061'})
+                   and not gap_auto_settled({'family':'GAP','id':'CTX-GAP-B099-space','beat':'B099'}))
+    print('GAP-AUTOSETTLE', 'PASS' if ok_autosettle else 'FAIL', cq4)
+    BEATS=oldB
     _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
     CTX = old; shutil.rmtree(tmp)
     ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
     print('STALE-CLAIM', 'PASS' if ok_claim else 'FAIL', sc)
-    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent and ok_frozen_q
+    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent and ok_frozen_q and ok_autosettle
     ok_apply = (pdf_priority_key({'id':'UPDF-APPLY-U03-3','family':'UPDF-APPLY','tier':'T1'},'context')
                 < pdf_priority_key({'id':'UALT-ABUNIT-1','family':'UALT','tier':'T2'},'context')
                 < pdf_priority_key({'id':'GAP-B050-X','family':'GAP','tier':'T0'},'context')
