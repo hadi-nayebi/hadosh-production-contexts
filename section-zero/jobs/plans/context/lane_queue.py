@@ -274,17 +274,7 @@ def gap_auto_settled(d, beat_text=None):
     return True
 
 
-def esc_autoclaimable(d, now=None):
-    """GATE-ESC-AUTOCLAIM-0443: pending ESC*/GATE-ESC* within 15m of
-    deadline (or past) with claimed_by empty is dispatcher-claimable
-    regardless of its lane, so it cannot reach deadline unclaimed while
-    its own lane is busy. Read path only surfaces it; the claim stamp
-    (claimed_by: dispatcher-auto) is applied by the claiming writer."""
-    i=(d.get('id') or '').upper()
-    if not (i.startswith('ESC-') or i.startswith('GATE-ESC')): return False
-    if d.get('status')!='pending' or str(d.get('claimed_by') or '').strip(): return False
-    dl=deadline_of(d)
-    if dl is None: return False
+# GATE-ESC-AUTOCLAIM-0443-R (row 40731, learn0537-1214): truncated esc_autoclaimable stub deleted; exactly one autoclaim predicate (esc_autoclaim_due) remains.
 def esc_autoclaim_due(d, now=None):
     """GATE-ESC-AUTOCLAIM-0443 (row 40291, learn0507-1214): an ESC*/GATE-ESC*
     pending row within 15m of deadline (or past) with claimed_by empty is
@@ -317,8 +307,6 @@ def claimable(lane):
     for d in allr:
         if d.get('status') != 'pending' or held(d) or not d.get('target_file'):
             continue
-        if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaimable(d)):
-            continue  # GATE-ESC-AUTOCLAIM-0443: near/past-dl unclaimed ESC surfaces to dispatcher overflow
         if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaim_due(d)):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
         if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
