@@ -1,0 +1,1341 @@
+{
+ "type": "world",
+ "id": "world",
+ "time": [
+  0,
+  1000000000.0
+ ],
+ "msaa": 4,
+ "why": "The whole film happens in one city at night, seen by one camera. West (left) is the past, east (right) is the present; the token stream flows west to east.",
+ "camera": {
+  "fov": 40.0,
+  "pos": [
+   [
+    0,
+    [
+     927.5,
+     334.0,
+     -215.5
+    ]
+   ],
+   [
+    "@L01.three",
+    [
+     924.5,
+     333.2,
+     -210.9
+    ],
+    "sine"
+   ],
+   [
+    "@L01.month:end",
+    [
+     800,
+     300,
+     -20
+    ],
+    "inoutquint"
+   ],
+   [
+    "@N02.text:end",
+    [
+     800,
+     300,
+     -20
+    ],
+    "sine"
+   ],
+   [
+    "@N02.short+0.2",
+    [
+     880,
+     330,
+     -150
+    ],
+    "inoutquint"
+   ],
+   [
+    "@N02.one:end+0.6",
+    [
+     878.5,
+     330,
+     -148.5
+    ],
+    "sine"
+   ],
+   [
+    "@N03.alone",
+    [
+     750,
+     310,
+     80
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L03.years:end+0.3",
+    [
+     746,
+     310,
+     86
+    ],
+    "sine"
+   ],
+   [
+    "@L04.people:end",
+    [
+     700,
+     200,
+     30
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L04.tokens:end+0.6",
+    [
+     703,
+     200,
+     26
+    ],
+    "sine"
+   ],
+   [
+    "@L05.tenth",
+    [
+     858,
+     337,
+     -116
+    ],
+    "inoutquint"
+   ],
+   [
+    "@N10.again#2:end",
+    [
+     863,
+     337,
+     -122
+    ],
+    "sine"
+   ]
+  ],
+  "target": [
+   [
+    0,
+    [
+     950,
+     340,
+     -250
+    ]
+   ],
+   [
+    "@L01.three",
+    [
+     950,
+     340,
+     -250
+    ]
+   ],
+   [
+    "@L01.month:end",
+    [
+     950,
+     365,
+     -250
+    ],
+    "inoutquint"
+   ],
+   [
+    "@N02.text:end",
+    [
+     950,
+     365,
+     -250
+    ]
+   ],
+   [
+    "@N02.short+0.2",
+    [
+     945,
+     336,
+     -250
+    ],
+    "inoutquint"
+   ],
+   [
+    "@N02.one:end+0.6",
+    [
+     945,
+     336,
+     -250
+    ]
+   ],
+   [
+    "@N03.alone",
+    [
+     890,
+     355,
+     -250
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L03.years:end+0.3",
+    [
+     890,
+     355,
+     -250
+    ]
+   ],
+   [
+    "@L04.people:end",
+    [
+     820,
+     90,
+     -200
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L04.tokens:end+0.6",
+    [
+     820,
+     90,
+     -200
+    ]
+   ],
+   [
+    "@L05.tenth",
+    [
+     925,
+     322,
+     -250
+    ],
+    "inoutquint"
+   ],
+   [
+    "@N10.again#2:end",
+    [
+     925,
+     322,
+     -250
+    ]
+   ]
+  ],
+  "why": "One camera for the whole film, no cuts. Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one axis of intent with in-out quint easing; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject."
+ },
+ "sky": {
+  "top": "#02040a",
+  "horizon": "#18213c",
+  "glow": "#25304f",
+  "glowDir": [
+   1,
+   0.05,
+   -0.6
+  ],
+  "why": "night sky; the faint glow sits low in the east (where the present is)"
+ },
+ "fog": {
+  "color": "#18213c",
+  "density": 0.00062,
+  "why": "distance haze: far blocks lose contrast so the near subject reads first"
+ },
+ "bloom": {
+  "strength": 0.42,
+  "radius": 0.3,
+  "threshold": 0.3,
+  "why": "light only glows where it is bright (tokens, lit windows); the dark city stays crisp"
+ },
+ "city": {
+  "seed": 7,
+  "x": [
+   -2400,
+   2600
+  ],
+  "z": [
+   -2200,
+   1000
+  ],
+  "block": [
+   90,
+   70
+  ],
+  "street": 18,
+  "lotGap": 3,
+  "avenue": {
+   "z": 0,
+   "width": 40
+  },
+  "height": {
+   "byX": [
+    [
+     -2400,
+     8
+    ],
+    [
+     -1600,
+     9
+    ],
+    [
+     -400,
+     16
+    ],
+    [
+     300,
+     34
+    ],
+    [
+     1600,
+     70
+    ],
+    [
+     2600,
+     80
+    ]
+   ],
+   "spread": 0.45,
+   "towerShare": 0.12,
+   "towerScale": 2.4,
+   "extent_why": "the city runs past the fog line in every direction the camera looks, so no frame shows an empty plain",
+   "why": "the era rule: low old houses in the west, towers in the east; the seed (7) only varies each lot by up to 45% around the rule so the skyline is not a staircase"
+  },
+  "districts": [
+   {
+    "x": [
+     -1600,
+     -700
+    ],
+    "z": [
+     -900,
+     -150
+    ],
+    "cold": true,
+    "lots": [
+     1,
+     1
+    ],
+    "height": 16,
+    "why": "the old industrial district, north-west: the physical-power era (L17)"
+   }
+  ],
+  "windows": {
+   "color": "#ffd9a0",
+   "cold": "#8fb3ff",
+   "lit": 0.16,
+   "gain": [
+    [
+     0,
+     0.55
+    ]
+   ],
+   "why": "a city at night: about one window in six is lit; the seed decides which"
+  },
+  "wall": "#0b1224",
+  "roof": "#080d1a",
+  "lights": {
+   "spacing": 14,
+   "y": 6,
+   "color": "#6f93e8",
+   "hot": "#cfe0ff",
+   "size": 0.9,
+   "gain": [
+    [
+     0,
+     0.5
+    ]
+   ],
+   "why": "the electric grid: cold blue street lights, present from the first frame, brightened only on 'electron stream'"
+  }
+ },
+ "populations": [
+  {
+   "id": "amber",
+   "count": 6000,
+   "color": "#f2a64a",
+   "hot": "#ffcf7a",
+   "size": 0.8,
+   "streak": 0.12,
+   "maxStreak": 5,
+   "gain": 0.65,
+   "tint": "#d9bd8c",
+   "tintHot": "#e8d3aa",
+   "gain_why": "0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost",
+   "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
+   "start": {
+    "kind": "ball",
+    "center": [
+     950,
+     340,
+     -250
+    ],
+    "radius": 0.6,
+    "alpha": 0,
+    "why": "every token of the month starts inside the one token the film opens on"
+   },
+   "t0": -1.0,
+   "flock": {
+    "k": 7,
+    "cell": 9,
+    "speed": [
+     10,
+     15
+    ],
+    "turn": 2.2,
+    "separate": 10,
+    "align": 2.6,
+    "cohere": 0.45,
+    "centroid": 0.05,
+    "flat": 1.0,
+    "bound": 0.6,
+    "sep": 4.5,
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "phases": [
+    {
+     "id": "one",
+     "at": -1.0,
+     "mode": "form",
+     "agents": [
+      0,
+      1
+     ],
+     "shape": {
+      "kind": "points",
+      "points": [
+       [
+        950,
+        340,
+        -250
+       ]
+      ]
+     },
+     "alpha": 1,
+     "fade": 0.8,
+     "arrive": 1.0,
+     "sway": 0.25,
+     "size": 6,
+     "size_why": "the first token is seen close: drawn 6 times a mote (about 40 px) so it is the subject of the frame",
+     "why": "S1: one token, alone, centre of frame, while 'did you know' is spoken"
+    },
+    {
+     "id": "divide",
+     "at": "@L01.three",
+     "mode": "flock",
+     "agents": [
+      0,
+      6000
+     ],
+     "order": {
+      "by": "index"
+     },
+     "stagger": 1.6,
+     "alpha": 1,
+     "fade": 1.2,
+     "center": [
+      950,
+      340,
+      -250
+     ],
+     "radius": [
+      90,
+      45,
+      80
+     ],
+     "launch": [
+      9.8,
+      3.0,
+      6.9
+     ],
+     "launchSpread": 0.5,
+     "size": 1,
+     "sizeFade": 1.0,
+     "flock": {
+      "align": 4.0,
+      "turn": 2.6
+     },
+     "launch_why": "the copies leave the token with one heading, screen right and a little up (right is later in this film), in a narrow cone; the cone is a sunflower disc by leaving order, so no direction is random",
+     "fade_why": "each copy brightens over 1.2 s as it leaves, so 6,000 copies at one point never pile up into a white blot",
+     "flock_why": "while it is being born the swarm aligns harder (4.0) so it reads as one ribbon that folds into a murmuration, not a burst",
+     "why": "S2: on 'three point two quadrillion' the one token divides into the month's swarm; the motes leave it one after another (index order, 1.1 s), so the swarm grows out of the token rather than appearing"
+    },
+    {
+     "id": "num",
+     "at": "@L01.quadrillion",
+     "mode": "form",
+     "agents": {
+      "nearest": [
+       941.6,
+       407.4,
+       -237.1
+      ],
+      "n": 2300
+     },
+     "order": {
+      "by": "distance",
+      "from": [
+       941.6,
+       407.4,
+       -237.1
+      ]
+     },
+     "stagger": 0.7,
+     "shape": {
+      "kind": "text",
+      "string": "3.2 quadrillion",
+      "center": [
+       941.6,
+       407.4,
+       -237.1
+      ],
+      "height": 27.0,
+      "right": [
+       0.8376,
+       -0.0,
+       0.5463
+      ],
+      "up": [
+       -0.1258,
+       0.9731,
+       0.1929
+      ],
+      "family": "Plex Sans",
+      "weight": 600
+     },
+     "arrive": 0.6,
+     "sway": 0.12,
+     "swayRate": 0.6,
+     "alpha": 1,
+     "release": 7,
+     "why": "S2: the number is made of the swarm's own tokens: the 2,300 motes nearest the number's place leave first (nearest first), arrive on damped springs in 0.6 s and sway; it is complete as 'tokens' is spoken"
+    },
+    {
+     "id": "num_back",
+     "at": "@N02.token",
+     "mode": "flock",
+     "agents": {
+      "phase": "num"
+     },
+     "center": [
+      950,
+      340,
+      -250
+     ],
+     "radius": [
+      90,
+      45,
+      80
+     ],
+     "alpha": 1,
+     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) when the next idea starts"
+    },
+    {
+     "id": "tiles",
+     "at": "@N02.text",
+     "mode": "form",
+     "agents": {
+      "nearest": [
+       896.3,
+       331.5,
+       -175.1
+      ],
+      "n": 5
+     },
+     "shape": {
+      "kind": "points",
+      "points": [
+       [
+        889.8,
+        331.5,
+        -179.4
+       ],
+       [
+        892.9,
+        331.5,
+        -177.4
+       ],
+       [
+        896.8,
+        331.5,
+        -174.8
+       ],
+       [
+        900.5,
+        331.5,
+        -172.4
+       ],
+       [
+        902.8,
+        331.5,
+        -170.9
+       ]
+      ],
+      "right": [
+       0.8384,
+       -0.0,
+       0.545
+      ],
+      "up": [
+       -0.0274,
+       0.9987,
+       0.0421
+      ]
+     },
+     "order": {
+      "by": "distance",
+      "from": [
+       896.3,
+       331.5,
+       -175.1
+      ]
+     },
+     "stagger": 0.3,
+     "arrive": 0.9,
+     "sway": 0.06,
+     "swayRate": 0.4,
+     "alpha": 1,
+     "why": "S3: five tokens nearest the camera come forward into a row and become the tiles 'a', 'short', 'word' and 'longer'"
+    },
+    {
+     "id": "split",
+     "at": "@N02.longer:end+0.15",
+     "mode": "form",
+     "agents": {
+      "phase": "tiles"
+     },
+     "shape": {
+      "kind": "points",
+      "points": [
+       [
+        889.8,
+        331.5,
+        -179.4
+       ],
+       [
+        892.9,
+        331.5,
+        -177.4
+       ],
+       [
+        896.8,
+        331.5,
+        -174.8
+       ],
+       [
+        900.5,
+        331.5,
+        -172.4
+       ],
+       [
+        903.3,
+        331.5,
+        -170.6
+       ]
+      ],
+      "right": [
+       0.8384,
+       -0.0,
+       0.545
+      ],
+      "up": [
+       -0.0274,
+       0.9987,
+       0.0421
+      ]
+     },
+     "arrive": 0.45,
+     "sway": 0.06,
+     "swayRate": 0.4,
+     "alpha": 1,
+     "why": "S3: 'longer' splits into 'long' and 'er': two tokens, part of a longer word"
+    },
+    {
+     "id": "tiles_back",
+     "at": "@N03.And",
+     "mode": "flock",
+     "agents": {
+      "phase": "tiles"
+     },
+     "center": [
+      950,
+      340,
+      -250
+     ],
+     "radius": [
+      90,
+      45,
+      80
+     ],
+     "alpha": 1,
+     "why": "the five tokens go back into the swarm as the camera pulls back"
+    },
+    {
+     "id": "cube",
+     "at": "@L05.that's",
+     "mode": "form",
+     "agents": [
+      0,
+      6000
+     ],
+     "shape": {
+      "kind": "box",
+      "center": [
+       950,
+       330,
+       -250
+      ],
+      "size": [
+       54.5,
+       54.5,
+       54.5
+      ],
+      "fill": "solid",
+      "right": [
+       1,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ]
+     },
+     "order": {
+      "by": "distance",
+      "from": [
+       950,
+       330,
+       -250
+      ]
+     },
+     "stagger": 0.9,
+     "arrive": 0.8,
+     "sway": 0.15,
+     "swayRate": 0.25,
+     "alpha": 1,
+     "release": 5,
+     "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"
+    },
+    {
+     "id": "fill",
+     "at": "@N10.Every",
+     "mode": "form",
+     "keep": true,
+     "agents": {
+      "phase": "cube"
+     },
+     "shape": {
+      "kind": "box",
+      "center": [
+       950,
+       330,
+       -250
+      ],
+      "size": [
+       54.5,
+       54.5,
+       54.5
+      ],
+      "fill": "solid",
+      "right": [
+       1,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ]
+     },
+     "order": {
+      "by": "axis",
+      "axis": [
+       0,
+       -1,
+       0
+      ],
+      "steps": 10.7
+     },
+     "stagger": 6.9,
+     "tint": 1,
+     "tintFade": 0.25,
+     "arrive": 0.8,
+     "sway": 0.15,
+     "swayRate": 0.25,
+     "alpha": 1,
+     "why": "S9: 'more than ten times that estimate, every month': the month's cube fills with people's text from the bottom up, one cream-cube volume at a time (10.7 equal steps over 'Every month ... again and again', 0.65 s each); nothing moves, only the colour counts"
+    },
+    {
+     "id": "cube_back",
+     "at": "@L08.and",
+     "mode": "flock",
+     "agents": [
+      0,
+      6000
+     ],
+     "center": [
+      950,
+      340,
+      -250
+     ],
+     "radius": [
+      90,
+      45,
+      80
+     ],
+     "alpha": 1,
+     "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"
+    },
+    {
+     "id": "work",
+     "at": "@L08.every",
+     "mode": "stream",
+     "agents": [
+      0,
+      6000
+     ],
+     "order": {
+      "by": "axis",
+      "axis": [
+       0,
+       -1,
+       0
+      ]
+     },
+     "paths": [
+      {
+       "points": [
+        [
+         890.0,
+         295,
+         -280.0
+        ],
+        [
+         831.5,
+         185.5,
+         -150.2
+        ],
+        [
+         760,
+         22,
+         -6.5
+        ],
+        [
+         760,
+         16,
+         -20.5
+        ]
+       ],
+       "why": "hero window 1 of act 2"
+      },
+      {
+       "points": [
+        [
+         914.0,
+         295,
+         -280.0
+        ],
+        [
+         862.7,
+         188.5,
+         -150.2
+        ],
+        [
+         800,
+         28,
+         -6.5
+        ],
+        [
+         800,
+         22,
+         -20.5
+        ]
+       ],
+       "why": "hero window 2 of act 2"
+      },
+      {
+       "points": [
+        [
+         938.0,
+         295,
+         -280.0
+        ],
+        [
+         893.9,
+         184.0,
+         -150.2
+        ],
+        [
+         840,
+         19,
+         -6.5
+        ],
+        [
+         840,
+         13,
+         -20.5
+        ]
+       ],
+       "why": "hero window 3 of act 2"
+      },
+      {
+       "points": [
+        [
+         962.0,
+         295,
+         -280.0
+        ],
+        [
+         925.1,
+         187.0,
+         -150.2
+        ],
+        [
+         880,
+         25,
+         -6.5
+        ],
+        [
+         880,
+         19,
+         -20.5
+        ]
+       ],
+       "why": "hero window 4 of act 2"
+      },
+      {
+       "points": [
+        [
+         986.0,
+         295,
+         -280.0
+        ],
+        [
+         1019.3,
+         192.5,
+         -210.0
+        ],
+        [
+         1060,
+         36,
+         -130
+        ],
+        [
+         1060,
+         30,
+         -140
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         1010.0,
+         295,
+         -280.0
+        ],
+        [
+         1086.5,
+         199.5,
+         -185.0
+        ],
+        [
+         1180,
+         50,
+         -80
+        ],
+        [
+         1180,
+         44,
+         -90
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         890.0,
+         295,
+         -250.0
+        ],
+        [
+         768.5,
+         187.5,
+         -210.0
+        ],
+        [
+         620,
+         26,
+         -160
+        ],
+        [
+         620,
+         20,
+         -170
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         914.0,
+         295,
+         -250.0
+        ],
+        [
+         1087.7,
+         190.5,
+         -255.0
+        ],
+        [
+         1300,
+         32,
+         -250
+        ],
+        [
+         1300,
+         26,
+         -260
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         938.0,
+         295,
+         -250.0
+        ],
+        [
+         961.4,
+         186.5,
+         -80.0
+        ],
+        [
+         990,
+         24,
+         100
+        ],
+        [
+         990,
+         18,
+         90
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         962.0,
+         295,
+         -250.0
+        ],
+        [
+         1033.1,
+         195.5,
+         -45.0
+        ],
+        [
+         1120,
+         42,
+         170
+        ],
+        [
+         1120,
+         36,
+         160
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         986.0,
+         295,
+         -250.0
+        ],
+        [
+         857.3,
+         189.5,
+         -60.0
+        ],
+        [
+         700,
+         30,
+         140
+        ],
+        [
+         700,
+         24,
+         130
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      },
+      {
+       "points": [
+        [
+         1010.0,
+         295,
+         -250.0
+        ],
+        [
+         1185.5,
+         202.5,
+         -145.0
+        ],
+        [
+         1400,
+         56,
+         -30
+        ],
+        [
+         1400,
+         50,
+         -40
+        ]
+       ],
+       "why": "another window in the east district: the work happens all over the city"
+      }
+     ],
+     "lanes": 19,
+     "radius": 2.2,
+     "speed": 42,
+     "join": "fly",
+     "arrive": 0.7,
+     "alpha": 1,
+     "why": "S10: 'every token of it goes to work': the swarm drains from its lower edge (lowest motes first) into twelve streams that run down into the city's windows. Streams are laminar: each mote keeps its lane, 42 m/s for every stream."
+    }
+   ]
+  },
+  {
+   "id": "cream",
+   "count": 562,
+   "color": "#e3c48e",
+   "hot": "#efd9ae",
+   "size": 0.8,
+   "streak": 0.12,
+   "maxStreak": 5,
+   "gain": 0.5,
+   "color_why": "cream, not white: it must read as paper-coloured text next to the amber tokens without blooming to white",
+   "why": "Text written by people: the same mote, in cream. It rises from the city's windows (people write it), never from the sky.",
+   "start": {
+    "kind": "facades",
+    "box": [
+     700,
+     900,
+     -220,
+     -60
+    ],
+    "face": 1,
+    "alpha": 0,
+    "why": "the windows of houses, libraries and offices in view"
+   },
+   "t0": -1.0,
+   "flock": {
+    "k": 7,
+    "cell": 9,
+    "speed": [
+     10,
+     15
+    ],
+    "turn": 2.2,
+    "separate": 10,
+    "align": 2.6,
+    "cohere": 0.45,
+    "centroid": 0.05,
+    "flat": 1.0,
+    "bound": 0.6,
+    "sep": 4.5,
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "phases": [
+    {
+     "id": "rise",
+     "at": "@L04.usable",
+     "mode": "flock",
+     "agents": [
+      0,
+      562
+     ],
+     "order": {
+      "by": "index"
+     },
+     "stagger": 2.6,
+     "alpha": 1,
+     "fade": 0.6,
+     "center": [
+      820,
+      130,
+      -230
+     ],
+     "radius": [
+      40,
+      25,
+      40
+     ],
+     "flock": {
+      "speed": [
+       22,
+       30
+      ]
+     },
+     "speed_why": "the rise is 100 m in about 4 s: faster than the swarm cruises, because it is a climb",
+     "why": "S6: people's public text rises out of the windows (one after another over 2.6 s) and gathers as a swarm west of (left of) the month: it was written earlier"
+    },
+    {
+     "id": "ccube",
+     "at": "@L05.that's",
+     "mode": "form",
+     "agents": [
+      0,
+      562
+     ],
+     "shape": {
+      "kind": "box",
+      "center": [
+       895.4,
+       315.1,
+       -250
+      ],
+      "size": [
+       24.8,
+       24.8,
+       24.8
+      ],
+      "fill": "solid",
+      "right": [
+       1,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ]
+     },
+     "order": {
+      "by": "distance",
+      "from": [
+       895.4,
+       315.1,
+       -250
+      ]
+     },
+     "stagger": 0.5,
+     "arrive": 0.8,
+     "sway": 0.15,
+     "swayRate": 0.25,
+     "alpha": 1,
+     "release": 3,
+     "why": "S7: people's text gathers into a cube with the same 3 m spacing: 562 motes, about a tenth of the month's 6,000"
+    },
+    {
+     "id": "cback",
+     "at": "@L08.and",
+     "mode": "flock",
+     "agents": [
+      0,
+      562
+     ],
+     "center": [
+      820,
+      130,
+      -230
+     ],
+     "radius": [
+      40,
+      25,
+      40
+     ],
+     "alpha": 1,
+     "why": "the loop ends; people's text stays where it was written"
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "count": 18,
+   "color": "#f2a64a",
+   "hot": "#ffcf7a",
+   "size": 0.8,
+   "streak": 0.12,
+   "maxStreak": 5,
+   "gain": 0.8,
+   "why": "May 2024: the same count two years earlier, 18 motes for the month's 6,000 (9.7 trillion : 3.2 quadrillion, about 1 : 330)",
+   "start": {
+    "kind": "ball",
+    "center": [
+     800,
+     350,
+     -260
+    ],
+    "radius": 6,
+    "alpha": 0
+   },
+   "t0": -1.0,
+   "flock": {
+    "k": 7,
+    "cell": 9,
+    "speed": [
+     10,
+     15
+    ],
+    "turn": 2.2,
+    "separate": 10,
+    "align": 2.6,
+    "cohere": 0.45,
+    "centroid": 0.05,
+    "flat": 1.0,
+    "bound": 0.6,
+    "sep": 4.5,
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "phases": [
+    {
+     "id": "p_in",
+     "at": "@L03.its",
+     "mode": "flock",
+     "center": [
+      800,
+      350,
+      -260
+     ],
+     "radius": [
+      10,
+      6,
+      10
+     ],
+     "alpha": 1,
+     "fade": 0.5,
+     "why": "S5: a small swarm, left of the month (earlier is left)"
+    },
+    {
+     "id": "p_grow",
+     "at": "@L03.years",
+     "mode": "flock",
+     "center": [
+      950,
+      340,
+      -250
+     ],
+     "radius": [
+      90,
+      45,
+      80
+     ],
+     "alpha": 0,
+     "fade": 1.6,
+     "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"
+    }
+   ]
+  }
+ ]
+}

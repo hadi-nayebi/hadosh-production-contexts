@@ -1,0 +1,214 @@
+# Authoring aid (not part of the film): computes geometry for the round-3 JSON and writes units/world.json and units/a1.json.
+# The JSON it writes is the decision layer; this script only does the arithmetic (camera framings, label anchors).
+import json, math, sys
+sys.path.insert(0, '/home/claude/q4/wt/scratch')
+W, H, FOV = 1920, 1080, 40.0
+Fpx = (H/2)/math.tan(math.radians(FOV/2))
+def add(a, b): return [a[i]+b[i] for i in range(3)]
+def sub(a, b): return [a[i]-b[i] for i in range(3)]
+def mul(a, k): return [x*k for x in a]
+def norm(a): l = math.sqrt(sum(x*x for x in a)); return [x/l for x in a]
+def cross(a, b): return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+def r1(v): return [round(x, 1) for x in v]
+def basis(cam, tgt):
+    f = norm(sub(tgt, cam)); r = norm(cross(f, [0, 1, 0])); u = cross(r, f); return f, r, u
+def project(cam, tgt, p):
+    f, r, u = basis(cam, tgt); d = sub(p, cam); z = sum(d[i]*f[i] for i in range(3))
+    return [W/2 + sum(d[i]*r[i] for i in range(3))*Fpx/z, H/2 - sum(d[i]*u[i] for i in range(3))*Fpx/z, z]
+def unproject(cam, tgt, sx, sy, z):
+    f, r, u = basis(cam, tgt); x = (sx - W/2)*z/Fpx; y = -(sy - H/2)*z/Fpx
+    return [cam[i] + f[i]*z + r[i]*x + u[i]*y for i in range(3)]
+
+T = json.load(open('/home/claude/q4/scratch/linetimes.json'))
+
+# ---------------- places ----------------
+R = [950, 340, -250]          # the month's roost: the sky over the east district
+CREAM = [820, 130, -230]      # people's text: west of (left of) and below the month: written earlier, and it rises from the city
+PAST = [800, 350, -260]       # May 2024: left of the month (earlier is left)
+
+# ---------------- camera keys (pos, target), each with its reason ----------------
+C2 = add(R, [-150, -40, 230]); T2 = add(R, [0, 25, 0])
+C1 = add(R, mul(sub(C2, R), 0.42)); T1 = R
+f2, r2, u2 = basis(C2, T2)
+C3 = add(R, [-70, -10, 100]); T3 = add(R, [-5, -4, 0])
+C4 = add(R, [-200, -30, 330]); T4 = add(R, [-60, 15, 0])    # wide, trucked right and back: room on the left for 2024
+T6 = [820, 90, -200]; C6 = [700, 200, 30]    # 282 m from the windows the cream rises from, looking down 23 deg: the rise fills the frame height
+T7 = [925, 322, -250]; C7 = [858, 337, -116]   # 150 m from the two cubes: the pair spans about half the frame width
+cam_pos = [
+  [0, r1(add(R, mul(sub(C2, R), 0.15)))],
+  ["@L01.three", r1(add(R, mul(sub(C2, R), 0.17))), "sine"],
+  ["@L01.month:end", r1(C2), "inoutquint"],
+  ["@N02.text:end", r1(C2), "sine"],
+  ["@N02.short+0.2", r1(C3), "inoutquint"],
+  ["@N02.one:end+0.6", r1(add(C3, [-1.5, 0, 1.5])), "sine"],
+  ["@N03.alone", r1(C4), "inoutquint"],
+  ["@L03.years:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
+  ["@L04.people:end", r1(C6), "inoutquint"],
+  ["@L04.tokens:end+0.6", r1(add(C6, [3, 0, -4])), "sine"],
+  ["@L05.tenth", r1(C7), "inoutquint"],
+  ["@N10.again#2:end", r1(add(C7, [5, 0, -6])), "sine"],
+]
+cam_tgt = [
+  [0, r1(T1)], ["@L01.three", r1(T1)], ["@L01.month:end", r1(T2), "inoutquint"], ["@N02.text:end", r1(T2)],
+  ["@N02.short+0.2", r1(T3), "inoutquint"], ["@N02.one:end+0.6", r1(T3)],
+  ["@N03.alone", r1(T4), "inoutquint"], ["@L03.years:end+0.3", r1(T4)],
+  ["@L04.people:end", r1(T6), "inoutquint"], ["@L04.tokens:end+0.6", r1(T6)],
+  ["@L05.tenth", r1(T7), "inoutquint"], ["@N10.again#2:end", r1(T7)],
+]
+cam_why = ("One camera for the whole film, no cuts. Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides "
+  "into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), "
+  "pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), "
+  "and frames the two volumes side by side for the comparison (L05-N10). Every move is one axis of intent with in-out quint easing; "
+  "between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject.")
+
+# ---------------- the number form: '3.2 quadrillion' made of tokens, upper third ----------------
+num_h = 27.0
+num_c = unproject(C2, T2, W/2, 300, 277.0)
+num_shape = {"kind": "text", "string": "3.2 quadrillion", "center": r1(num_c), "height": num_h, "right": [round(x, 4) for x in r2], "up": [round(x, 4) for x in u2],
+  "family": "Plex Sans", "weight": 600}
+# ---------------- N02 tiles: five tokens in a row in front of the camera ----------------
+f3, r3, u3 = basis(C3, T3); P0 = add(C3, mul(f3, 30))
+def at_r(x, y=0): return r1(add(add(P0, mul(r3, x)), mul(u3, y)))
+# 1 m at 30 m is 49.4 px. 'longer' is two motes from the start: 'long' (170 px) and 'er' (100 px) packed edge to edge,
+# so at the split nothing jumps: the shared tile hands over to two tiles in place, then the two motes part.
+# one gap (0.6 m = 30 px) between every tile, so the row reads as a sentence; the split opens one more gap of the same size
+tiles_pts = [at_r(-7.78), at_r(-4.14), at_r(0.60), at_r(4.94), at_r(7.67)]
+split_pts = [at_r(-7.78), at_r(-4.14), at_r(0.60), at_r(4.94), at_r(8.27)]
+
+# ---------------- cubes (L05): equal lattice spacing, so volume is true to the count ----------------
+AMB_N, CRM_N, PAST_N = 6000, 562, 18     # 3.2e15 : 3.0e14 : 9.7e12  ->  6000 : 562 : 18
+sp = 3.0
+side_a = round(sp*AMB_N**(1/3), 1); side_c = round(sp*CRM_N**(1/3), 1)
+f7, r7, u7 = basis(C7, T7)
+cube_a = {"kind": "box", "center": [R[0], 330, R[2]], "size": [side_a]*3, "fill": "solid"}
+# the cream cube stands on the same floor and at the same depth as the amber one, 15 m to its left: equal depth means equal scale, so the eye can compare
+cube_c = {"kind": "box", "center": [round(950 - side_a/2 - 15 - side_c/2, 1), round(330 - (side_a - side_c)/2, 1), -250], "size": [side_c]*3, "fill": "solid"}
+
+# ---------------- the loop (N10): people's text passes through the month again and again ----------------
+ac = cube_a['center']; cc = cube_c['center']
+loop = [r1(cc), r1(add(ac, [-side_a*0.75, 0, 0])), r1(ac), r1(add(ac, [side_a*0.8, 0, 0])), r1(add(ac, [side_a*1.05, 4, -side_a*0.7])),
+        r1(add(ac, [0, 6, -side_a*1.15])), r1(add(cc, [0, 4, -side_a*0.9])), r1(add(cc, [-side_c*1.3, 2, -side_a*0.4]))]
+
+# ---------------- work streams (L08): from the swarm's lower edge down into the city ----------------
+HERO = [ [760, 16, -20.5], [800, 22, -20.5], [840, 13, -20.5], [880, 19, -20.5] ]   # the four windows of act 2 (north side of the avenue)
+others = [[1060, 30, -140], [1180, 44, -90], [620, 20, -170], [1300, 26, -260], [990, 18, 90], [1120, 36, 160], [700, 24, 130], [1400, 50, -40]]
+paths = []
+for k, end in enumerate(HERO + others):
+    src = add(R, [(-60 + 120*(k % 6)/5), -45, (-30 + 60*(k//6)/2)])
+    mid = [ (src[0]*0.55 + end[0]*0.45), (src[1]*0.5 + end[1]*0.5) + 30, (src[2]*0.5 + end[2]*0.5)]
+    near = [end[0], end[1] + 6, end[2] + (14 if k < 4 else 10)]
+    paths.append({"points": [r1(src), r1(mid), r1(near), r1(end)], "why": ("hero window %d of act 2" % (k + 1)) if k < 4 else "another window in the east district: the work happens all over the city"})
+
+amber = {
+  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": 0.65, "tint": "#d9bd8c", "tintHot": "#e8d3aa", "gain_why": "0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost",
+  "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
+  "start": {"kind": "ball", "center": R, "radius": 0.6, "alpha": 0, "why": "every token of the month starts inside the one token the film opens on"},
+  "t0": -1.0,
+  "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 10, "align": 2.6, "cohere": 0.45, "centroid": 0.05, "flat": 1.0, "bound": 0.6, "sep": 4.5,
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."},
+  "phases": [
+    {"id": "one", "at": -1.0, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.8, "arrive": 1.0, "sway": 0.25, "size": 6, "size_why": "the first token is seen close: drawn 6 times a mote (about 40 px) so it is the subject of the frame",
+     "why": "S1: one token, alone, centre of frame, while 'did you know' is spoken"},
+    {"id": "divide", "at": "@L01.three", "mode": "flock", "agents": [0, AMB_N], "order": {"by": "index"}, "stagger": 1.6, "alpha": 1, "fade": 1.2,
+     "center": R, "radius": [90, 45, 80], "launch": r1([x*12 + y*3 for x, y in zip(basis(C1, T1)[1], basis(C1, T1)[2])]), "launchSpread": 0.5, "size": 1, "sizeFade": 1.0,
+     "flock": {"align": 4.0, "turn": 2.6},
+     "launch_why": "the copies leave the token with one heading, screen right and a little up (right is later in this film), in a narrow cone; the cone is a sunflower disc by leaving order, so no direction is random",
+     "fade_why": "each copy brightens over 1.2 s as it leaves, so 6,000 copies at one point never pile up into a white blot",
+     "flock_why": "while it is being born the swarm aligns harder (4.0) so it reads as one ribbon that folds into a murmuration, not a burst",
+     "why": "S2: on 'three point two quadrillion' the one token divides into the month's swarm; the motes leave it one after another (index order, 1.1 s), so the swarm grows out of the token rather than appearing"},
+    {"id": "num", "at": "@L01.quadrillion", "mode": "form", "agents": {"nearest": r1(num_c), "n": 2300}, "order": {"by": "distance", "from": r1(num_c)}, "stagger": 0.7,
+     "shape": num_shape, "arrive": 0.6, "sway": 0.12, "swayRate": 0.6, "alpha": 1, "release": 7,
+     "why": "S2: the number is made of the swarm's own tokens: the 2,300 motes nearest the number's place leave first (nearest first), arrive on damped springs in 0.6 s and sway; it is complete as 'tokens' is spoken"},
+    {"id": "num_back", "at": "@N02.token", "mode": "flock", "agents": {"phase": "num"}, "center": R, "radius": [90, 45, 80], "alpha": 1,
+     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) when the next idea starts"},
+    {"id": "tiles", "at": "@N02.text", "mode": "form", "agents": {"nearest": at_r(0), "n": 5}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
+     "order": {"by": "distance", "from": at_r(0)}, "stagger": 0.3, "arrive": 0.9, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
+     "why": "S3: five tokens nearest the camera come forward into a row and become the tiles 'a', 'short', 'word' and 'longer'"},
+    {"id": "split", "at": "@N02.longer:end+0.15", "mode": "form", "agents": {"phase": "tiles"}, "shape": {"kind": "points", "points": split_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
+     "arrive": 0.45, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
+     "why": "S3: 'longer' splits into 'long' and 'er': two tokens, part of a longer word"},
+    {"id": "tiles_back", "at": "@N03.And", "mode": "flock", "agents": {"phase": "tiles"}, "center": R, "radius": [90, 45, 80], "alpha": 1,
+     "why": "the five tokens go back into the swarm as the camera pulls back"},
+    {"id": "cube", "at": "@L05.that's", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 0.9,
+     "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 5,
+     "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"},
+    {"id": "fill", "at": "@N10.Every", "mode": "form", "keep": True, "agents": {"phase": "cube"}, "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]),
+     "order": {"by": "axis", "axis": [0, -1, 0], "steps": 10.7}, "stagger": 6.9, "tint": 1, "tintFade": 0.25, "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1,
+     "why": "S9: 'more than ten times that estimate, every month': the month's cube fills with people's text from the bottom up, one cream-cube volume at a time (10.7 equal steps over 'Every month ... again and again', 0.65 s each); nothing moves, only the colour counts"},
+    {"id": "cube_back", "at": "@L08.and", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [90, 45, 80], "alpha": 1,
+     "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"},
+    {"id": "work", "at": "@L08.every", "mode": "stream", "agents": [0, AMB_N], "order": {"by": "axis", "axis": [0, -1, 0]}, "paths": paths, "lanes": 19, "radius": 2.2, "speed": 42, "join": "fly", "arrive": 0.7, "alpha": 1,
+     "why": "S10: 'every token of it goes to work': the swarm drains from its lower edge (lowest motes first) into twelve streams that run down into the city's windows. Streams are laminar: each mote keeps its lane, 42 m/s for every stream."},
+  ]}
+cream = {
+  "id": "cream", "count": CRM_N, "color": "#e3c48e", "hot": "#efd9ae", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": 0.5,
+  "color_why": "cream, not white: it must read as paper-coloured text next to the amber tokens without blooming to white",
+  "why": "Text written by people: the same mote, in cream. It rises from the city's windows (people write it), never from the sky.",
+  "start": {"kind": "facades", "box": [700, 900, -220, -60], "face": 1, "alpha": 0, "why": "the windows of houses, libraries and offices in view"},
+  "t0": -1.0,
+  "flock": amber["flock"],
+  "phases": [
+    {"id": "rise", "at": "@L04.usable", "mode": "flock", "agents": [0, CRM_N], "order": {"by": "index"}, "stagger": 2.6, "alpha": 1, "fade": 0.6, "center": CREAM, "radius": [40, 25, 40], "flock": {"speed": [22, 30]}, "speed_why": "the rise is 100 m in about 4 s: faster than the swarm cruises, because it is a climb",
+     "why": "S6: people's public text rises out of the windows (one after another over 2.6 s) and gathers as a swarm west of (left of) the month: it was written earlier"},
+    {"id": "ccube", "at": "@L05.that's", "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_c['center']}, "stagger": 0.5,
+     "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 3,
+     "why": "S7: people's text gathers into a cube with the same 3 m spacing: 562 motes, about a tenth of the month's 6,000"},
+    {"id": "cback", "at": "@L08.and", "mode": "flock", "agents": [0, CRM_N], "center": CREAM, "radius": [40, 25, 40], "alpha": 1,
+     "why": "the loop ends; people's text stays where it was written"},
+  ]}
+past = {
+  "id": "past", "count": PAST_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": 0.8,
+  "why": "May 2024: the same count two years earlier, 18 motes for the month's 6,000 (9.7 trillion : 3.2 quadrillion, about 1 : 330)",
+  "start": {"kind": "ball", "center": PAST, "radius": 6, "alpha": 0}, "t0": -1.0, "flock": amber["flock"],
+  "phases": [
+    {"id": "p_in", "at": "@L03.its", "mode": "flock", "center": PAST, "radius": [10, 6, 10], "alpha": 1, "fade": 0.5, "why": "S5: a small swarm, left of the month (earlier is left)"},
+    {"id": "p_grow", "at": "@L03.years", "mode": "flock", "center": R, "radius": [90, 45, 80], "alpha": 0, "fade": 1.6, "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"},
+  ]}
+world = {
+  "type": "world", "id": "world", "time": [0, 1e9], "msaa": 4,
+  "why": "The whole film happens in one city at night, seen by one camera. West (left) is the past, east (right) is the present; the token stream flows west to east.",
+  "camera": {"fov": FOV, "pos": cam_pos, "target": cam_tgt, "why": cam_why},
+  "sky": {"top": "#02040a", "horizon": "#18213c", "glow": "#25304f", "glowDir": [1, 0.05, -0.6], "why": "night sky; the faint glow sits low in the east (where the present is)"},
+  "fog": {"color": "#18213c", "density": 0.00062, "why": "distance haze: far blocks lose contrast so the near subject reads first"},
+  "bloom": {"strength": 0.42, "radius": 0.3, "threshold": 0.3, "why": "light only glows where it is bright (tokens, lit windows); the dark city stays crisp"},
+  "city": {"seed": 7, "x": [-2400, 2600], "z": [-2200, 1000], "block": [90, 70], "street": 18, "lotGap": 3, "avenue": {"z": 0, "width": 40},
+    "height": {"byX": [[-2400, 8], [-1600, 9], [-400, 16], [300, 34], [1600, 70], [2600, 80]], "spread": 0.45, "towerShare": 0.12, "towerScale": 2.4,
+      "extent_why": "the city runs past the fog line in every direction the camera looks, so no frame shows an empty plain", "why": "the era rule: low old houses in the west, towers in the east; the seed (7) only varies each lot by up to 45% around the rule so the skyline is not a staircase"},
+    "districts": [{"x": [-1600, -700], "z": [-900, -150], "cold": True, "lots": [1, 1], "height": 16, "why": "the old industrial district, north-west: the physical-power era (L17)"}],
+    "windows": {"color": "#ffd9a0", "cold": "#8fb3ff", "lit": 0.16, "gain": [[0, 0.55]], "why": "a city at night: about one window in six is lit; the seed decides which"},
+    "wall": "#0b1224", "roof": "#080d1a",
+    "lights": {"spacing": 14, "y": 6, "color": "#6f93e8", "hot": "#cfe0ff", "size": 0.9, "gain": [[0, 0.5]], "why": "the electric grid: cold blue street lights, present from the first frame, brightened only on 'electron stream'"}},
+  "populations": [amber, cream, past],
+}
+json.dump(world, open('/home/claude/q4/wt/units/world.json', 'w'), indent=1)
+
+# ---------------- act 1 words (2D) ----------------
+def text(id, tier, at, txt, t_in, t_out, why, **kw):
+    n = {"type": "text", "id": id, "tier": tier, "at": at, "text": txt, "in": {"at": t_in, "dur": "std", "preset": "fade"}, "out": {"at": t_out, "dur": "quick"}, "why": why}; n.update(kw); return n
+def label(id, tier, p3, txt, t_in, t_out, why, extra=()):
+    return {"type": "pin", "id": id, "at3d": r1(p3), "in": {"at": t_in, "dur": "std", "preset": "fade"}, "out": {"at": t_out, "dur": "quick"},
+      "pinned": [{"type": "text", "tier": tier, "at": [0, 0], "text": txt}] + list(extra), "why": why + " (pinned to a point in the world, so it moves with the camera like the thing it names)"}
+def tile(id, k, phase, word, t_in, t_out, w):
+    return {"type": "pin", "id": id, "at3d": {"pop": "amber", "phase": phase, "k": k}, "in": {"at": t_in, "dur": 0.35, "preset": "fade"}, "out": {"at": t_out, "dur": 0.3},
+      "pinned": [{"type": "rect", "box": [-w/2, -46, w, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": word}],
+      "why": "a token, seen close, is a piece of text: the tile sits on its mote"}
+a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@L08:end"],
+  "why": "Act 1 words: only the numbers and names the narration says, in the upper third, while they are spoken.",
+  "children": [
+    label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@N03.Google", "@L03.grew", "S4: names the swarm when the narration does, just above it"),
+    label("a1-2024", "sourceL", add(PAST, [0, 24, 0]), "May 2024", "@L03.monthly", "@L03.years:end+0.4", "S5: dates the small swarm, just above it"),
+    label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@L03.three", "@L03.years:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
+    label("a1-people", "must", unproject(C6, T6, W/2, 190, project(C6, T6, CREAM)[2]), "public text written by people", "@L04.usable", "@L05.that's", "S6: names the cream swarm as it rises, just above it",
+          extra=[{"type": "text", "tier": "source", "at": [0, 80], "text": "≈ 300 trillion tokens · estimate", "in": {"at": "@L04.three", "dur": "std", "preset": "fade"}}]),
+    label("a1-tenth", "must", [cube_c["center"][0], round(cube_c["center"][1] + side_c/2 + 9, 1), -250], "≈ 1/10", "@L05.tenth", "@N10.Every", "S7: the ratio, over the small cube it describes"),
+    label("a1-10x", "amber", [925, round(330 + side_a/2 + 10, 1), -250], "more than 10× that estimate, every month", "@N10.ten", "@N10.again#2:end+0.3", "S9: the multiple, over the cube that is filling"),
+    tile("t-a", 0, "tiles", "a", "@N02.a#3", "@N03.And", 90), tile("t-short", 1, "tiles", "short", "@N02.short", "@N03.And", 210), tile("t-word", 2, "tiles", "word", "@N02.word", "@N03.And", 200),
+    {**tile("t-longer", 3, "tiles", "longer", "@N02.longer", "@N02.longer:end+0.15", 250), "id": "t-longer",
+      "out": {"at": "@N02.longer:end+0.15", "dur": 0.08},
+      "pinned": [{"type": "rect", "box": [-85, -46, 270, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [50, 23], "text": "longer"}],
+      "why": "one tile spanning both motes: the word before it is seen as two pieces"},
+    {**tile("t-long", 3, "split", "long", "@N02.longer:end+0.15", "@N03.And", 170), "in": {"at": "@N02.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
+    {**tile("t-er", 4, "split", "er", "@N02.longer:end+0.15", "@N03.And", 100), "in": {"at": "@N02.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
+  ]}
+json.dump(a1, open('/home/claude/q4/wt/units/a1.json', 'w'), indent=1, ensure_ascii=False)
+print('cube sides', side_a, side_c, 'C2', r1(C2), 'num', r1(num_c))

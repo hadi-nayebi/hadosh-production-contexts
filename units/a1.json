@@ -1,0 +1,452 @@
+{
+ "type": "group",
+ "id": "a1",
+ "chapter": "Scale",
+ "time": [
+  0,
+  "@L08:end"
+ ],
+ "why": "Act 1 words: only the numbers and names the narration says, in the upper third, while they are spoken.",
+ "children": [
+  {
+   "type": "pin",
+   "id": "a1-google",
+   "at3d": [
+    950,
+    418,
+    -250
+   ],
+   "in": {
+    "at": "@N03.Google",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@L03.grew",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Google · one month"
+    }
+   ],
+   "why": "S4: names the swarm when the narration does, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-2024",
+   "at3d": [
+    800,
+    374,
+    -260
+   ],
+   "in": {
+    "at": "@L03.monthly",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@L03.years:end+0.4",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "May 2024"
+    }
+   ],
+   "why": "S5: dates the small swarm, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-2026",
+   "at3d": [
+    950,
+    418,
+    -250
+   ],
+   "in": {
+    "at": "@L03.three",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@L03.years:end+0.6",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      0
+     ],
+     "text": "more than 300×"
+    }
+   ],
+   "why": "S5: the growth the narration states, in the place the swarm's name stood (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-people",
+   "at3d": [
+    836.2,
+    149.7,
+    -231.0
+   ],
+   "in": {
+    "at": "@L04.usable",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@L05.that's",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      0
+     ],
+     "text": "public text written by people"
+    },
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      80
+     ],
+     "text": "≈ 300 trillion tokens · estimate",
+     "in": {
+      "at": "@L04.three",
+      "dur": "std",
+      "preset": "fade"
+     }
+    }
+   ],
+   "why": "S6: names the cream swarm as it rises, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-tenth",
+   "at3d": [
+    895.4,
+    336.5,
+    -250
+   ],
+   "in": {
+    "at": "@L05.tenth",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N10.Every",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      0
+     ],
+     "text": "≈ 1/10"
+    }
+   ],
+   "why": "S7: the ratio, over the small cube it describes (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "a1-10x",
+   "at3d": [
+    925,
+    367.2,
+    -250
+   ],
+   "in": {
+    "at": "@N10.ten",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N10.again#2:end+0.3",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      0
+     ],
+     "text": "more than 10× that estimate, every month"
+    }
+   ],
+   "why": "S9: the multiple, over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)"
+  },
+  {
+   "type": "pin",
+   "id": "t-a",
+   "at3d": {
+    "pop": "amber",
+    "phase": "tiles",
+    "k": 0
+   },
+   "in": {
+    "at": "@N02.a#3",
+    "dur": 0.35,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N03.And",
+    "dur": 0.3
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -45.0,
+      -46,
+      90,
+      92
+     ],
+     "radius": 14,
+     "fill": "#f2a64a"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "a"
+    }
+   ],
+   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
+  },
+  {
+   "type": "pin",
+   "id": "t-short",
+   "at3d": {
+    "pop": "amber",
+    "phase": "tiles",
+    "k": 1
+   },
+   "in": {
+    "at": "@N02.short",
+    "dur": 0.35,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N03.And",
+    "dur": 0.3
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -105.0,
+      -46,
+      210,
+      92
+     ],
+     "radius": 14,
+     "fill": "#f2a64a"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "short"
+    }
+   ],
+   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
+  },
+  {
+   "type": "pin",
+   "id": "t-word",
+   "at3d": {
+    "pop": "amber",
+    "phase": "tiles",
+    "k": 2
+   },
+   "in": {
+    "at": "@N02.word",
+    "dur": 0.35,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N03.And",
+    "dur": 0.3
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -100.0,
+      -46,
+      200,
+      92
+     ],
+     "radius": 14,
+     "fill": "#f2a64a"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "word"
+    }
+   ],
+   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
+  },
+  {
+   "type": "pin",
+   "id": "t-longer",
+   "at3d": {
+    "pop": "amber",
+    "phase": "tiles",
+    "k": 3
+   },
+   "in": {
+    "at": "@N02.longer",
+    "dur": 0.35,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N02.longer:end+0.15",
+    "dur": 0.08
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -85,
+      -46,
+      270,
+      92
+     ],
+     "radius": 14,
+     "fill": "#f2a64a"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      50,
+      23
+     ],
+     "text": "longer"
+    }
+   ],
+   "why": "one tile spanning both motes: the word before it is seen as two pieces"
+  },
+  {
+   "type": "pin",
+   "id": "t-long",
+   "at3d": {
+    "pop": "amber",
+    "phase": "split",
+    "k": 3
+   },
+   "in": {
+    "at": "@N02.longer:end+0.15",
+    "dur": 0.08,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N03.And",
+    "dur": 0.3
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -85.0,
+      -46,
+      170,
+      92
+     ],
+     "radius": 14,
+     "fill": "#f2a64a"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "long"
+    }
+   ],
+   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
+  },
+  {
+   "type": "pin",
+   "id": "t-er",
+   "at3d": {
+    "pop": "amber",
+    "phase": "split",
+    "k": 4
+   },
+   "in": {
+    "at": "@N02.longer:end+0.15",
+    "dur": 0.08,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@N03.And",
+    "dur": 0.3
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -50.0,
+      -46,
+      100,
+      92
+     ],
+     "radius": 14,
+     "fill": "#f2a64a"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "er"
+    }
+   ],
+   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
+  }
+ ]
+}

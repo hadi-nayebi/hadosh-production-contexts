@@ -1,0 +1,419 @@
+/* World layer (v1): a WebGL 3D world drawn inside the video-agnostic compiler.
+   Needs engine/vendor/three.min.js (three.js r170, MIT) and compiler.js. Nothing here knows any film:
+   the camera, the city, the lights, the plates and every population of motes come from a "world" node in the JSON.
+
+   Node {type: "world", camera, sky, fog, bloom, city, lights, plates, populations}
+   - camera: {pos, target, fov, roll} tracks ([[t, value, ease], ...]).
+   - city: generated from rules (block grid, era height rule along x, one documented seed for lot sizes and
+     height texture, lit windows by a documented hash). Same city on every render.
+   - populations: motes that obey one of three states, each with one meaning (see video.json grammar):
+       flock  = an amount: boids, each mote steers by its k nearest neighbours (topological), min/max speed,
+                turn limit, soft bound around a centre. No net direction.
+       stream = work: laminar flow along a 3D path at constant speed; each mote keeps its own lane, lanes filled by
+                a sunflower spiral (golden angle), so a stream reads as one ribbon.
+       form   = a stated fact: motes take targets on a shape, arrive on critically damped springs staggered by
+                distance, keep a small sway, and leave with an impulse along the shape's edge.
+     A population changes state only at a phase ({at, mode, agents, order, stagger, why}).
+   The simulation is deterministic: fixed 1/60 s steps from a fixed start, no random numbers, snapshots every
+   second so any frame can be reached by seeking.
+   2D nodes can be pinned to a 3D point (node type "pin"), placed by the same camera. */
+'use strict';
+(() => {
+  const T = window.THREE; if (!T) throw new Error('world.js needs three.js');
+  const { sample, ease, nodes } = Q;
+  const DT = 1/60, SNAP = 1.0;
+  const GOLD = 2.399963229728653;   // golden angle (radians)
+  const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+  // hash: a documented, fixed function of integers (not a random draw); used only where the JSON names a seed
+  const hash = (a, b = 0, c = 0) => { let h = (a*374761393 + b*668265263 + c*2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0)/4294967296; };
+  const col = c => new T.Color(c);
+
+  // ---------------- shapes: target points for the form state ----------------
+  const shapeCache = new Map();
+  function fibBall(n, c, r) { const out = []; for (let i = 0; i < n; i++) { const y = 1 - 2*(i + 0.5)/n, rr = Math.sqrt(1 - y*y), th = i*GOLD, k = r*Math.cbrt((i + 0.5)/n);
+    out.push([c[0] + k*rr*Math.cos(th), c[1] + k*y, c[2] + k*rr*Math.sin(th)]); } return out; }
+  function shapePoints(s, n) {
+    const key = JSON.stringify(s) + '|' + n; if (shapeCache.has(key)) return shapeCache.get(key);
+    let P = [];
+    const R = s.right || [1, 0, 0], U = s.up || [0, 1, 0], C = s.center || [0, 0, 0];
+    if (s.kind === 'ball') P = fibBall(n, C, s.radius);
+    else if (s.kind === 'box') {   // an even lattice filling w x h x d (solid) with about n points
+      const [w, h, d] = s.size; const k = Math.cbrt(n/(w*h*d)); const nx = Math.max(1, Math.round(w*k)), ny = Math.max(1, Math.round(h*k)), nz = Math.max(1, Math.round(d*k));
+      for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) {
+        if (s.fill === 'shell' && !(x === 0 || y === 0 || z === 0 || x === nx-1 || y === ny-1 || z === nz-1)) continue;
+        const a = -w/2 + w*(x + 0.5)/nx, b = -h/2 + h*(y + 0.5)/ny, c = -d/2 + d*(z + 0.5)/nz;
+        P.push([C[0] + R[0]*a + U[0]*b + (s.depth || [0, 0, 1])[0]*c, C[1] + R[1]*a + U[1]*b + (s.depth || [0, 0, 1])[1]*c, C[2] + R[2]*a + U[2]*b + (s.depth || [0, 0, 1])[2]*c]); } }
+    else if (s.kind === 'text') {   // glyph raster: points on a plane spanned by right and up
+      const fs = 200; const cv = document.createElement('canvas'); const x = cv.getContext('2d'); x.font = `${s.weight || 700} ${fs}px ${s.family || 'sans-serif'}`;
+      const tw = Math.ceil(x.measureText(s.string).width) + 20; cv.width = tw; cv.height = fs*1.4; x.font = `${s.weight || 700} ${fs}px ${s.family || 'sans-serif'}`; x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(s.string, 10, cv.height/2);
+      const data = x.getImageData(0, 0, cv.width, cv.height).data; let inside = 0; for (let i = 3; i < data.length; i += 4) if (data[i] > 128) inside++;
+      const step = Math.max(1, Math.sqrt(inside/n)); const sc = s.height/fs;
+      for (let py = step/2; py < cv.height; py += step) for (let px = step/2; px < cv.width; px += step) {
+        // rows are offset by half a step (a hexagonal packing reads as an even surface, a square one as a grid)
+        const qx = px + ((Math.round(py/step) % 2) ? step/2 : 0); if (qx >= cv.width) continue;
+        if (data[(Math.floor(py)*cv.width + Math.floor(qx))*4 + 3] > 128) { const a = (qx - tw/2)*sc, b = -(py - cv.height/2)*sc; P.push([C[0] + R[0]*a + U[0]*b, C[1] + R[1]*a + U[1]*b, C[2] + R[2]*a + U[2]*b]); } } }
+    else if (s.kind === 'line') { for (let i = 0; i < n; i++) { const u = n > 1 ? i/(n-1) : 0.5; P.push(s.from.map((v, j) => v + (s.to[j] - v)*u)); } }
+    else if (s.kind === 'points') P = s.points.slice();
+    shapeCache.set(key, P); return P;
+  }
+
+  // ---------------- paths (streams) ----------------
+  const pathCache = new Map();
+  function getPath(pts) { const key = JSON.stringify(pts); let p = pathCache.get(key); if (p) return p;
+    const curve = new T.CatmullRomCurve3(pts.map(q => new T.Vector3(...q)), false, 'centripetal'); const L = curve.getLength();
+    // a frame that does not twist: right = tangent x world up, up = right x tangent
+    p = {curve, L, at(u) { const q = curve.getPointAt(clamp(u)), tg = curve.getTangentAt(clamp(u)); let r = new T.Vector3().crossVectors(tg, new T.Vector3(0, 1, 0)); if (r.lengthSq() < 1e-6) r.set(1, 0, 0); r.normalize(); const up = new T.Vector3().crossVectors(r, tg).normalize(); return {q, tg, r, up}; }};
+    pathCache.set(key, p); return p; }
+
+  // ---------------- population: deterministic simulation ----------------
+  class Population {
+    constructor(spec, film, world) {
+      this.s = spec; this.film = film; this.world = world; const N = this.N = spec.count;
+      this.pos = new Float32Array(N*3); this.vel = new Float32Array(N*3); this.alpha = new Float32Array(N); this.size = new Float32Array(N); this.tint = new Float32Array(N);
+      this.cur = new Int16Array(N).fill(-1); this.next = new Int16Array(N).fill(-1); this.act = new Float32Array(N).fill(1e9);
+      this.slot = new Float32Array(N*4);   // per-agent data for its phase: form target xyz / stream path, lane, offset
+      this.phases = (spec.phases || []).slice().sort((a, b) => a.at - b.at);
+      this.t0 = spec.t0 ?? -6; this.snaps = new Map(); this.reset();
+    }
+    reset() {
+      const s = this.s, N = this.N, st = s.start || {kind: 'ball', center: [0, 0, 0], radius: 10};
+      const P = st.kind === 'points' ? null : st.kind === 'facades' ? this.world.facadePoints(st, N) : shapePoints(Object.assign({}, st), N);
+      for (let i = 0; i < N; i++) { const p = P ? P[i % P.length] : st.points[i % st.points.length]; this.pos.set(p, i*3);
+        // start velocity: a slow swirl about the vertical axis through the centre (the flock starts turning, not still)
+        const c = st.center || [0, 0, 0]; const dx = p[0] - c[0], dz = p[2] - c[2]; const v = st.swirl || 0; this.vel.set([-dz*v, 0, dx*v], i*3);
+        this.alpha[i] = st.alpha ?? 0; this.size[i] = 1; this.tint[i] = 0; this.cur[i] = -1; this.next[i] = -1; this.act[i] = 1e9; }
+      this.t = this.t0; this.pi = 0; this.snaps.clear();
+    }
+    snapshot() { return {t: this.t, pi: this.pi, pos: this.pos.slice(), vel: this.vel.slice(), alpha: this.alpha.slice(), size: this.size.slice(), tint: this.tint.slice(), rank: this.rank ? this.rank.slice() : null, cur: this.cur.slice(), next: this.next.slice(), act: this.act.slice(), slot: this.slot.slice()}; }
+    restore(S) { this.t = S.t; this.pi = S.pi; this.pos.set(S.pos); this.vel.set(S.vel); this.alpha.set(S.alpha); this.size.set(S.size); this.tint.set(S.tint); if (S.rank) { if (!this.rank) this.rank = new Float32Array(this.N); this.rank.set(S.rank); } this.cur.set(S.cur); this.next.set(S.next); this.act.set(S.act); this.slot.set(S.slot); }
+    seek(t) {
+      if (t < this.t - 1e-6 || t - this.t > 4) {   // jump: the nearest snapshot at or before t, else the start
+        let best = null; for (const [k, S] of this.snaps) if (k <= t + 1e-6 && (!best || k > best.t)) best = S;
+        if (best && best.t > this.t0 && (t < this.t || best.t > this.t)) this.restore(best); else if (t < this.t) this.reset(); }
+      while (this.t < t - 1e-6) { this.step(); const k = Math.round(this.t/SNAP)*SNAP; if (Math.abs(this.t - k) < DT/2 && !this.snaps.has(k)) this.snaps.set(k, this.snapshot()); }
+    }
+    // a phase starts: assign its agents, their activation order and per-agent slot
+    begin(ph, idx) {
+      const N = this.N, P = this.pos; let ids = [];
+      // agents: [from, to) by index; {phase: id} the same motes as an earlier phase; {nearest: point, n} the n motes nearest a point now
+      const A = ph.agents;
+      if (!A) for (let i = 0; i < N; i++) ids.push(i);
+      else if (Array.isArray(A)) for (let i = Math.round(A[0]); i < Math.min(Math.round(A[1]), N); i++) ids.push(i);
+      else if (A.phase) { const q = this.phases.find(x => x.id === A.phase); ids = q && q._ids ? q._ids.slice() : []; }
+      else if (A.nearest) { const c = A.nearest; const d = []; for (let i = 0; i < N; i++) { if (this.next[i] >= 0) continue; d.push([(P[i*3] - c[0])**2 + (P[i*3+1] - c[1])**2 + (P[i*3+2] - c[2])**2, i]); }
+        d.sort((a, b) => a[0] - b[0]); ids = d.slice(0, A.n).map(x => x[1]); }
+      ph._ids = ids; if (!ids.length) return;
+      // order: who goes first. distance: nearest to a point first; axis: furthest along a direction first (an edge drains first)
+      const o = ph.order || {by: 'index'}; const key = i => o.by === 'distance' ? Math.hypot(P[i*3] - o.from[0], P[i*3+1] - o.from[1], P[i*3+2] - o.from[2])
+        : o.by === 'axis' ? -(P[i*3]*o.axis[0] + P[i*3+1]*o.axis[1] + P[i*3+2]*o.axis[2]) : o.by === 'reverse' ? -i : i;
+      const ranked = ids.slice().sort((p, q) => key(p) - key(q)); const M = ranked.length;
+      if (!this.rank) this.rank = new Float32Array(N); ph._n = M; if (ph.flock) ph._fl = Object.assign({}, this.s.flock || {}, ph.flock);
+      const stp = ph.order && ph.order.steps;   // steps: leave in equal groups (a count you can see), not one by one
+      ranked.forEach((i, r) => { this.next[i] = idx; this.rank[i] = r; const fr = M > 1 ? r/(M-1) : 0; this.act[i] = ph.at + (ph.stagger || 0)*(stp ? Math.min(Math.floor(fr*stp), Math.ceil(stp) - 1)/Math.max(1, Math.ceil(stp) - 1) : fr); });
+      if (ph.mode === 'form' && ph.keep) { /* keep: each mote keeps the place it already holds (a change of colour, not of shape) */ }
+      else if (ph.mode === 'form') {
+        const pts = shapePoints(ph.shape, M); const R = ph.shape.right || [1, 0, 0], U = ph.shape.up || [0, 1, 0];
+        // agents and targets are both ordered left to right (then bottom to top) along the shape's own axes, so no two paths cross sideways
+        const k2 = p => (p[0]*R[0] + p[1]*R[1] + p[2]*R[2]) + 1e-3*(p[0]*U[0] + p[1]*U[1] + p[2]*U[2]);
+        const ag = ids.slice().sort((p, q) => k2([P[p*3], P[p*3+1], P[p*3+2]]) - k2([P[q*3], P[q*3+1], P[q*3+2]]));
+        const tg = pts.map((p, j) => [k2(p), j]).sort((p, q) => p[0] - q[0]).map(x => pts[x[1]]);
+        ph._agentAt = []; ag.forEach((i, j) => { const ti = Math.min(tg.length - 1, Math.floor(j*tg.length/M)); const p = tg[ti]; this.slot.set([p[0], p[1], p[2], j], i*4); if (ph._agentAt[ti] === undefined) ph._agentAt[ti] = i; });
+      } else if (ph.mode === 'stream') {
+        // each agent joins the path whose source is nearest to it, then takes the next lane and an even place in time
+        const paths = ph.paths.map(pp => getPath(pp.points)); const count = paths.map(() => 0); const lanes = ph.lanes || 24;
+        const which = ids.map(i => { let b = 0, bd = 1e18; paths.forEach((p, k) => { if (ph.paths[k].from !== undefined) return; const q = p.curve.getPointAt(0); const d = (q.x - P[i*3])**2 + (q.y - P[i*3+1])**2 + (q.z - P[i*3+2])**2; if (d < bd) { bd = d; b = k; } }); return ph.assign === 'index' ? ids.indexOf(i) % paths.length : b; });
+        ids.forEach((i, j) => { const k = which[j]; const c = count[k]++; this.slot.set([k, c % lanes, Math.floor(c/lanes), 0], i*4); });
+        ph._count = count; ph._paths = paths;
+        // activation: agents of one path enter its source evenly spaced in time over one transit (a steady flow, no gaps)
+        const byPath = paths.map(() => []); ids.forEach((i, j) => byPath[which[j]].push(i));
+        byPath.forEach((list, k) => { const rk = list.slice().sort((p, q) => key(p) - key(q)); const span = ph.fill ?? (paths[k].L/ph.speed);
+          rk.forEach((i, r) => { this.act[i] = ph.at + span*r/Math.max(1, rk.length); this.slot[i*4+3] = r/Math.max(1, rk.length); }); });
+      }
+    }
+    step() {
+      const N = this.N, P = this.pos, V = this.vel, A = this.alpha, t = this.t + DT, s = this.s;
+      while (this.pi < this.phases.length && this.phases[this.pi].at <= t) { this.begin(this.phases[this.pi], this.pi); this.pi++; }
+      // switch agents whose activation time has come; leaving a form gives an impulse along the shape's edge
+      for (let i = 0; i < N; i++) if (this.next[i] >= 0 && t >= this.act[i]) {
+        const prev = this.cur[i] >= 0 ? this.phases[this.cur[i]] : null;
+        if (prev && prev.mode === 'form' && prev.release) { const sh = prev.shape; const c = sh.center; const nrm = cross(sh.right || [1, 0, 0], sh.up || [0, 1, 0]);
+          const d = [P[i*3] - c[0], P[i*3+1] - c[1], P[i*3+2] - c[2]]; const tg = cross(nrm, d); const l = Math.hypot(...tg) || 1;
+          for (let j = 0; j < 3; j++) V[i*3+j] += tg[j]/l*prev.release; }
+        this.cur[i] = this.next[i]; this.next[i] = -1;
+        // launch: a mote that joins a flock leaves with one shared heading; the spread is a sunflower disc (golden angle by rank), never noise
+        const nph = this.phases[this.cur[i]]; if (nph.launch) { const Lv = nph.launch, sp = nph.launchSpread || 0, r = Math.sqrt(((this.rank ? this.rank[i] : i) + 0.5)/Math.max(1, nph._n || N)), a = (this.rank ? this.rank[i] : i)*2.399963;
+          const l = Math.hypot(...Lv) || 1, f = [Lv[0]/l, Lv[1]/l, Lv[2]/l]; const p1 = Math.abs(f[1]) < 0.9 ? cross(f, [0, 1, 0]) : cross(f, [1, 0, 0]); const l1 = Math.hypot(...p1); const q1 = [p1[0]/l1, p1[1]/l1, p1[2]/l1]; const q2 = cross(f, q1);
+          for (let j = 0; j < 3; j++) V[i*3+j] = Lv[j] + sp*l*r*(Math.cos(a)*q1[j] + Math.sin(a)*q2[j]); } }
+      // flocking agents: neighbour grid
+      let grid = null; const fl = s.flock || {}; const cell = fl.cell || 6;
+      const anyFlock = this.phases.some(p => p.mode === 'flock');
+      if (anyFlock) { grid = new Map(); for (let i = 0; i < N; i++) { const ph = this.cur[i] >= 0 ? this.phases[this.cur[i]] : null; if (!ph || ph.mode !== 'flock') continue;
+        const k = ((Math.floor(P[i*3]/cell) & 1023) << 20) | ((Math.floor(P[i*3+1]/cell) & 1023) << 10) | (Math.floor(P[i*3+2]/cell) & 1023); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(i); } }
+      const nb = new Int32Array(fl.k || 7), nd = new Float32Array(fl.k || 7);
+      // the flock's own centre (every flocking mote): a weak pull toward it keeps one body instead of many small groups
+      const gc = [0, 0, 0]; let gn = 0; if (anyFlock && fl.centroid) for (let i = 0; i < N; i++) { const ph = this.cur[i] >= 0 ? this.phases[this.cur[i]] : null; if (ph && ph.mode === 'flock') { gc[0] += P[i*3]; gc[1] += P[i*3+1]; gc[2] += P[i*3+2]; gn++; } }
+      if (gn) { gc[0] /= gn; gc[1] /= gn; gc[2] /= gn; }
+      for (let i = 0; i < N; i++) {
+        const ph = this.cur[i] >= 0 ? this.phases[this.cur[i]] : null; const x = P[i*3], y = P[i*3+1], z = P[i*3+2]; let vx = V[i*3], vy = V[i*3+1], vz = V[i*3+2];
+        const aT = ph ? (ph.alpha ?? 1) : (s.start && s.start.alpha) ?? 0; const fade = ph && ph.fade !== undefined ? ph.fade : 0.4; A[i] += clamp(DT/Math.max(1e-3, fade), 0, 1)*(aT - A[i]); this.tint[i] += clamp(DT/Math.max(1e-3, (ph && ph.tintFade) ?? 0.3), 0, 1)*(((ph && ph.tint) ?? 0) - this.tint[i]); this.size[i] += clamp(DT/Math.max(1e-3, (ph && ph.sizeFade) ?? fade), 0, 1)*(((ph && ph.size) ?? 1) - this.size[i]);
+        if (!ph) { P[i*3] += vx*DT; P[i*3+1] += vy*DT; P[i*3+2] += vz*DT; continue; }
+        if (ph.mode === 'flock') { const F = ph._fl || fl;
+          const K = nb.length; let found = 0;
+          const cx = Math.floor(x/cell), cy = Math.floor(y/cell), cz = Math.floor(z/cell);
+          for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) {
+            const L = grid.get((((cx + a) & 1023) << 20) | (((cy + b) & 1023) << 10) | ((cz + c) & 1023)); if (!L) continue;
+            for (const j of L) { if (j === i) continue; const d = (P[j*3] - x)**2 + (P[j*3+1] - y)**2 + (P[j*3+2] - z)**2;
+              if (found < K) { let q = found++; while (q > 0 && nd[q-1] > d) { nd[q] = nd[q-1]; nb[q] = nb[q-1]; q--; } nd[q] = d; nb[q] = j; }
+              else if (d < nd[K-1]) { let q = K-1; while (q > 0 && nd[q-1] > d) { nd[q] = nd[q-1]; nb[q] = nb[q-1]; q--; } nd[q] = d; nb[q] = j; } } }
+          let ax = 0, ay = 0, az = 0;
+          if (found) { let sx = 0, sy = 0, sz = 0, mx = 0, my = 0, mz = 0, px = 0, py = 0, pz = 0; const sep = (F.sep || 2.2)**2;
+            for (let q = 0; q < found; q++) { const j = nb[q]; mx += V[j*3]; my += V[j*3+1]; mz += V[j*3+2]; px += P[j*3]; py += P[j*3+1]; pz += P[j*3+2];
+              if (nd[q] < sep) { const w = 1/Math.max(0.05, nd[q]); sx += (x - P[j*3])*w; sy += (y - P[j*3+1])*w; sz += (z - P[j*3+2])*w; } }
+            const wa = F.align ?? 1.6, wc = F.cohere ?? 0.9, ws = F.separate ?? 14;
+            ax += (mx/found - vx)*wa + (px/found - x)*wc + sx*ws; ay += (my/found - vy)*wa + (py/found - y)*wc + sy*ws; az += (mz/found - vz)*wa + (pz/found - z)*wc + sz*ws; }
+          if (gn) { const wg = F.centroid; ax += (gc[0] - x)*wg; ay += (gc[1] - y)*wg*(F.flat ?? 1); az += (gc[2] - z)*wg; }
+          // soft bound: an ellipsoid around the phase's centre; outside it, a pull back that grows with the distance
+          const C = sample(ph.center, t, [0, 0, 0]), Rr = sample(ph.radius, t, [40, 20, 40]); const ex = (x - C[0])/Rr[0], ey = (y - C[1])/Rr[1], ez = (z - C[2])/Rr[2]; const e = Math.hypot(ex, ey, ez);
+          if (e > 1) { const k = (F.bound ?? 3)*(e - 1); ax -= ex/e*k*Rr[0]*0.25; ay -= ey/e*k*Rr[1]*0.25; az -= ez/e*k*Rr[2]*0.25; }
+          vx += ax*DT; vy += ay*DT; vz += az*DT;
+          // speed between min and max; the heading may turn at most turn rad/s
+          const sp = Math.hypot(vx, vy, vz) || 1e-6; const [vmin, vmax] = F.speed || [6, 12]; const ns = clamp(sp, vmin, vmax);
+          const ox = V[i*3], oy = V[i*3+1], oz = V[i*3+2]; const os = Math.hypot(ox, oy, oz);
+          if (os > 1e-6) { const cosA = (vx*ox + vy*oy + vz*oz)/(sp*os); const maxT = (F.turn ?? 3.2)*DT; const ang = Math.acos(clamp(cosA, -1, 1));
+            if (ang > maxT) { const f = maxT/ang; vx = ox/os*(1 - f) + vx/sp*f; vy = oy/os*(1 - f) + vy/sp*f; vz = oz/os*(1 - f) + vz/sp*f; const l = Math.hypot(vx, vy, vz) || 1; vx /= l; vy /= l; vz /= l; } else { vx /= sp; vy /= sp; vz /= sp; } }
+          else { vx /= sp; vy /= sp; vz /= sp; }
+          V[i*3] = vx*ns; V[i*3+1] = vy*ns; V[i*3+2] = vz*ns;
+        } else if (ph.mode === 'form' || ph.mode === 'stream') {
+          let tx, ty, tz, tvx = 0, tvy = 0, tvz = 0;
+          if (ph.mode === 'form') { const j = this.slot[i*4+3]; const sw = ph.sway || 0; const w = ph.swayRate || 0.9;
+            // living sway: a slow circle per agent, phase set by its place in the shape (golden angle), so neighbours move together
+            const th = t*w*6.2832 + j*GOLD*0.05; tx = this.slot[i*4] + sw*Math.cos(th); ty = this.slot[i*4+1] + sw*Math.sin(th*0.7); tz = this.slot[i*4+2];
+            const C = ph.move ? sample(ph.move, t, [0, 0, 0]) : null; if (C) { tx += C[0]; ty += C[1]; tz += C[2]; } }
+          else { const k = this.slot[i*4], lane = this.slot[i*4+1], ord = this.slot[i*4+3]; const path = ph._paths[k]; const L = path.L;
+            const lanes = ph.lanes || 24; const u = ((t - this.act[i])*ph.speed/L); const uu = ph.loop ? ((u % 1) + 1) % 1 : u;
+            if (!ph.loop && u > 1) { tx = NaN; }
+            const um = ph.loop ? uu : clamp(u); const f = path.at(um);
+            const rAlong = ph.widthAlong ? sample(ph.widthAlong, um, 1) : 1; const r = sample(ph.radius, t, 2)*rAlong; const rr = Math.sqrt((lane + 0.5)/lanes), th = lane*GOLD;
+            const ox = rr*Math.cos(th)*r, oy = rr*Math.sin(th)*r*(ph.flat ?? 1);
+            tx = f.q.x + f.r.x*ox + f.up.x*oy; ty = f.q.y + f.r.y*ox + f.up.y*oy; tz = f.q.z + f.r.z*ox + f.up.z*oy;
+            tvx = f.tg.x*ph.speed; tvy = f.tg.y*ph.speed; tvz = f.tg.z*ph.speed;
+            // a stream mote is seen only inside the stream: it fades in at the source and out at the mouth (absorbed by its destination)
+            const edge = ph.edge ?? 0.03; const cyc = Math.floor(u); const first = ph.join === 'fly' && cyc === 0;
+            let vis = (first ? 1 : clamp(um/edge))*clamp((1 - um)/edge); if (!ph.loop && (u > 1 || u < 0)) vis = 0;
+            // capacity: when the stream is narrower than its widest, the outer lanes are empty (same density, fewer motes)
+            if (rr*sample(ph.radius, t, 2)*rAlong > r + 1e-6) vis = 0;
+            A[i] = Math.min(A[i], (ph.alpha ?? 1)*vis + 0); if (vis === 0 && ph.snap !== false && ((!ph.loop && u > 1) || (cyc >= 1 && um < edge) || (!first && um < edge))) { P[i*3] = tx; P[i*3+1] = ty; P[i*3+2] = tz; V[i*3] = tvx; V[i*3+1] = tvy; V[i*3+2] = tvz; continue; } }
+          if (Number.isNaN(tx)) { A[i] = 0; continue; }
+          // critically damped spring toward the moving target (velocity feed-forward), settling in about 'arrive' seconds
+          const w = 5.8/(ph.arrive || 0.6); const k = w*w, c = 2*w;
+          vx += ((tx - x)*k + (tvx - vx)*c)*DT; vy += ((ty - y)*k + (tvy - vy)*c)*DT; vz += ((tz - z)*k + (tvz - vz)*c)*DT;
+          V[i*3] = vx; V[i*3+1] = vy; V[i*3+2] = vz;
+        } else if (ph.mode === 'free') { const d = Math.exp(-(ph.drag || 0.5)*DT); V[i*3] *= d; V[i*3+1] *= d; V[i*3+2] *= d; }
+        P[i*3] += V[i*3]*DT; P[i*3+1] += V[i*3+1]*DT; P[i*3+2] += V[i*3+2]*DT;
+      }
+      this.t = t;
+    }
+  }
+  const cross = (a, b) => [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+
+  // ---------------- shaders ----------------
+  // motes: one instanced quad per mote, stretched along its screen velocity (a short streak), soft hot core
+  const MOTE_V = `
+    attribute vec2 corner; attribute vec3 iPos; attribute vec3 iVel; attribute float iA; attribute float iS; attribute float iT; varying float vT;
+    uniform vec2 uRes; uniform float uSize; uniform float uStreak; uniform float uMaxStreak; uniform float uMinPx; uniform float uFog; uniform float uMaxPx; uniform vec2 uNear;
+    varying vec2 vL; varying float vLen; varying float vR; varying float vA;
+    void main(){
+      vec4 ch = projectionMatrix*viewMatrix*vec4(iPos,1.0);
+      if (iA < 0.003 || ch.w < 0.1) { gl_Position = vec4(2.0,2.0,2.0,1.0); vA = 0.0; return; }
+      vec4 ct = projectionMatrix*viewMatrix*vec4(iPos - iVel*uStreak,1.0);
+      vec2 sh = ch.xy/ch.w*uRes*0.5; vec2 st = ct.w > 0.1 ? ct.xy/ct.w*uRes*0.5 : sh;
+      float r = iS*uSize*uRes.y*0.5*projectionMatrix[1][1]/ch.w; float dim = 1.0; if (r < uMinPx) { dim = (r*r)/(uMinPx*uMinPx); r = uMinPx; } if (r > uMaxPx*iS) r = uMaxPx*iS; dim *= smoothstep(uNear.x, uNear.y, ch.w);
+      vec2 d = sh - st; float L = length(d); vec2 dir = L > 1e-3 ? d/L : vec2(1.0,0.0); L = min(L, r*uMaxStreak); vec2 n = vec2(-dir.y, dir.x);
+      vec2 p = (corner.x > 0.0 ? sh + dir*r : sh - dir*(L + r)) + n*corner.y*r;
+      vL = vec2(corner.x > 0.0 ? r : -(L + r), corner.y*r); vLen = L; vR = r;
+      float fogK = exp(-uFog*uFog*ch.w*ch.w); vA = iA*dim*fogK; vT = iT;
+      gl_Position = vec4(p/(uRes*0.5)*ch.w, ch.z, ch.w);
+    }`;
+  const MOTE_F = `
+    uniform vec3 uCol; uniform vec3 uHot; uniform vec3 uTint; uniform vec3 uTintHot; uniform float uGain;
+    varying vec2 vL; varying float vT; varying float vLen; varying float vR; varying float vA;
+    void main(){
+      float a = clamp(vL.x, -vLen, 0.0); float dd = length(vec2(vL.x - a, vL.y))/vR;
+      float tail = vLen > 0.0 ? 1.0 + 0.75*a/vLen : 1.0;   // the tail is dimmer than the head
+      float g = exp(-dd*dd*3.2)*tail; if (g < 0.004) discard;
+      float core = exp(-dd*dd*14.0);
+      gl_FragColor = vec4(mix(mix(uCol, uTint, vT), mix(uHot, uTintHot, vT), core)*g*vA*uGain, 1.0);
+    }`;
+  // buildings: one instanced box per building; windows from a documented hash of (building, floor, column)
+  const CITY_V = `
+    attribute vec4 iBox; attribute vec4 iInfo;   // iBox: x, z, w, d   iInfo: height, id, district, era
+    varying vec3 vW; varying vec3 vN; varying vec4 vI; varying vec2 vSz; varying float vDepth;
+    void main(){
+      vec3 p = vec3(iBox.x + position.x*iBox.z, position.y*iInfo.x, iBox.y + position.z*iBox.w);
+      vW = p; vN = normal; vI = iInfo; vSz = iBox.zw;
+      vec4 mv = viewMatrix*vec4(p,1.0); vDepth = -mv.z; gl_Position = projectionMatrix*mv;
+    }`;
+  const CITY_F = `
+    uniform vec3 uWall; uniform vec3 uRoof; uniform vec3 uWin; uniform vec3 uWinB; uniform vec3 uFogC; uniform float uFog;
+    uniform float uLit; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain;
+    varying vec3 vW; varying vec3 vN; varying vec4 vI; varying vec2 vSz; varying float vDepth;
+    float h(vec3 q){ q = fract(q*0.1031 + uSeed*0.017); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+    void main(){
+      vec3 c = uWall;
+      float face = abs(vN.y) > 0.5 ? 0.0 : 1.0;
+      if (face < 0.5) c = uRoof;
+      else {
+        float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
+        float fl = floor(vW.y/3.4); float cl = floor(u/3.0);
+        vec2 f = vec2(fract(u/3.0), fract(vW.y/3.4));
+        float inWin = step(0.22, f.x)*step(f.x, 0.78)*step(0.28, f.y)*step(f.y, 0.78)*step(1.0, fl)*step(vW.y, vI.x - 2.0);
+        float lit = step(h(vec3(vI.y, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), uLit);
+        float warm = h(vec3(vI.y + 7.0, fl, cl));
+        vec3 wc = vI.z > 0.5 ? uWinB : mix(uWin, uWin*vec3(1.0, 0.86, 0.7), warm);
+        float g = uWinGain*(vI.z > 0.5 ? uDistGain.y : uDistGain.x);
+        c += wc*inWin*lit*g*(0.55 + 0.45*warm);
+        // a facade is lit slightly from below by the street (light falls off with height)
+        c += uWall*0.35*exp(-vW.y/12.0);
+      }
+      // a zone tint (a district lighting up): windows inside a box in x/z take on a colour
+      float inZ = step(uTintZone.x, vW.x)*step(vW.x, uTintZone.y)*step(uTintZone.z, vW.z)*step(vW.z, uTintZone.w);
+      c = mix(c, c + uTint*uTintGain*(0.35 + face*0.65), inZ);
+      float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth);
+      gl_FragColor = vec4(mix(c, uFogC, fk), 1.0);
+    }`;
+  const SKY_V = `varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.0); gl_Position = p.xyww; }`;
+  const SKY_F = `uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGlow; uniform vec3 uGlowDir; varying vec3 vD;
+    void main(){ float y = clamp(vD.y, -0.2, 1.0); vec3 c = mix(uHorizon, uTop, pow(clamp(y, 0.0, 1.0), 0.55));
+      float g = max(dot(normalize(vD), normalize(uGlowDir)), 0.0); c += uGlow*pow(g, 6.0)*smoothstep(0.35, -0.02, y); gl_FragColor = vec4(c,1.0); }`;
+  const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; varying float vDepth; void main(){ float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(mix(uCol, uFogC, fk),1.0); }`;
+  const GROUND_V = `varying float vDepth; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
+
+  // ---------------- the world ----------------
+  class World {
+    constructor(film, n) {
+      this.film = film; this.n = n; const W = film.W, H = film.H;
+      this.canvas = document.createElement('canvas'); this.canvas.width = W; this.canvas.height = H;
+      const r = this.renderer = new T.WebGLRenderer({canvas: this.canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
+      r.setPixelRatio(1); r.setSize(W, H, false); r.toneMapping = T.NoToneMapping;
+      this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(40, W/H, 0.5, 20000);
+      const rt = new T.WebGLRenderTarget(W, H, {type: T.HalfFloatType, samples: n.msaa ?? 4});
+      this.composer = new T.EffectComposer(r, rt); this.composer.addPass(new T.RenderPass(this.scene, this.cam));
+      const b = n.bloom || {}; this.bloom = new T.UnrealBloomPass(new T.Vector2(W, H), b.strength ?? 0.55, b.radius ?? 0.35, b.threshold ?? 0.2); this.composer.addPass(this.bloom);
+      this.composer.addPass(new T.OutputPass());
+      const fog = n.fog || {}; this.fogC = col(fog.color || '#0d1426');
+      this.buildSky(); this.buildGround(); if (n.city) this.buildCity(n.city);
+      this.pops = (n.populations || []).map(p => this.buildPop(p)); this.plates = (n.plates || []).map(p => this.buildPlate(p));
+    }
+    buildSky() { const s = this.n.sky || {}; this.skyU = {uTop: {value: col(s.top || '#02040a')}, uHorizon: {value: col(s.horizon || '#1a2440')}, uGlow: {value: col(s.glow || '#000000')}, uGlowDir: {value: new T.Vector3(...(s.glowDir || [1, 0, 0]))}};
+      const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: SKY_F, uniforms: this.skyU, side: T.BackSide, depthWrite: false}));
+      m.renderOrder = -10; m.frustumCulled = false; this.scene.add(m); this.sky = m; }
+    buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}};
+      const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: GROUND_F, uniforms: this.groundU}));
+      m.rotation.x = -Math.PI/2; m.position.y = g.y || 0; this.scene.add(m); }
+    // the city: a block grid; lots and heights follow the JSON rules; a seeded hash only varies lot splits and height around the rule
+    buildCity(c) {
+      const seed = c.seed || 1; const [x0, x1] = c.x, [z0, z1] = c.z; const [bw, bd] = c.block; const st = c.street; const av = c.avenue || {z: 0, width: st};
+      const boxes = [], info = []; let id = 0; this.cityRule = c;
+      const hRule = x => sample(c.height.byX, x, 20);
+      const inDist = (x, z) => { for (const [k, d] of (c.districts || []).entries()) if (x >= d.x[0] && x <= d.x[1] && z >= d.z[0] && z <= d.z[1]) return {k: k + 1, d}; return null; };
+      for (let bx = x0; bx < x1; bx += bw + st) for (let bz = z0; bz < z1; bz += bd + st) {
+        // the avenue: blocks that would cover it are kept clear
+        if (bz < av.z + av.width/2 && bz + bd > av.z - av.width/2) continue;
+        const ds = inDist(bx + bw/2, bz + bd/2);
+        const nx = ds && ds.d.lots ? ds.d.lots[0] : (hash(bx, bz, seed) < 0.5 ? 2 : 3), nz = ds && ds.d.lots ? ds.d.lots[1] : 2;
+        for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+          const gap = c.lotGap ?? 2; const w = bw/nx - gap, d = bd/nz - gap; const x = bx + (i + 0.5)*bw/nx, z = bz + (j + 0.5)*bd/nz;
+          const base = ds && ds.d.height !== undefined ? ds.d.height : hRule(x); const sp = c.height.spread ?? 0.4;
+          // height texture: the rule times a factor in [1 - spread, 1 + spread], a fixed hash of the lot (documented seed)
+          const hf = 1 + sp*(2*hash(Math.round(x), Math.round(z), seed + 1) - 1); const h = Math.max(4, base*hf*(ds && ds.d.heightScale || 1));
+          const tall = hash(Math.round(x), Math.round(z), seed + 2) < (c.height.towerShare || 0); const hh = tall ? h*(c.height.towerScale || 2) : h;
+          boxes.push(x, z, w, d); info.push(hh, ++id, ds ? (ds.d.cold ? 1 : 0) : 0, 0);
+        } }
+      const base = new T.BoxGeometry(1, 1, 1); base.translate(0, 0.5, 0);
+      const g = new T.InstancedBufferGeometry(); g.index = base.index; g.setAttribute('position', base.getAttribute('position')); g.setAttribute('normal', base.getAttribute('normal'));
+      g.setAttribute('iBox', new T.InstancedBufferAttribute(new Float32Array(boxes), 4)); g.setAttribute('iInfo', new T.InstancedBufferAttribute(new Float32Array(info), 4)); g.instanceCount = info.length/4;
+      const w = c.windows || {};
+      this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
+        uLit: {value: w.lit ?? 0.3}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}};
+      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; this.scene.add(m);
+      this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
+      // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
+      if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
+        for (let bx = x0 - st/2; bx <= x1; bx += bw + st) for (let z = z0; z <= z1; z += sp) pts.push([bx, y, z]);
+        for (let bz = z0 - st/2; bz <= z1; bz += bd + st) for (let x = x0; x <= x1; x += sp) pts.push([x, y, bz]);
+        for (let x = x0; x <= x1; x += sp*0.5) { pts.push([x, y, av.z - av.width/2]); pts.push([x, y, av.z + av.width/2]); }
+        this.lights = this.buildPop({id: '_lights', count: pts.length, color: L.color || '#8fb3ff', hot: L.hot || '#dfe8ff', size: L.size || 0.5, streak: 0, gain: L.gain, start: {kind: 'points', points: pts, alpha: 1}, static: true}); }
+    }
+    // points on building faces inside a box (x0, x1, z0, z1), on the face toward 'face' (+z by default): where people's writing comes from
+    facadePoints(st, N) {
+      const [x0, x1, z0, z1] = st.box; const B = this.buildings.filter(b => b.x >= x0 && b.x <= x1 && b.z >= z0 && b.z <= z1).sort((a, b) => a.x - b.x || a.z - b.z);
+      const out = []; const per = Math.ceil(N/Math.max(1, B.length));
+      for (let k = 0; k < per; k++) for (const b of B) { const f = (k + 1)/(per + 1); const u = ((k*0.618) % 1) - 0.5;
+        out.push([b.x + u*b.w*0.8, Math.max(3, b.h*f), b.z + (st.face || 1)*(b.d/2 + 0.5)]); }
+      return out.slice(0, N);
+    }
+    buildPop(p) {
+      const pop = p.static ? null : new Population(p, this.film, this); const N = p.count;
+      const q = new T.InstancedBufferGeometry(); q.setAttribute('corner', new T.BufferAttribute(new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), 2)); q.setIndex([0, 1, 2, 0, 2, 3]);
+      const iPos = new T.InstancedBufferAttribute(new Float32Array(N*3), 3), iVel = new T.InstancedBufferAttribute(new Float32Array(N*3), 3), iA = new T.InstancedBufferAttribute(new Float32Array(N), 1), iS = new T.InstancedBufferAttribute(new Float32Array(N).fill(1), 1), iT = new T.InstancedBufferAttribute(new Float32Array(N), 1);
+      iPos.setUsage(T.DynamicDrawUsage); iVel.setUsage(T.DynamicDrawUsage); iA.setUsage(T.DynamicDrawUsage); iS.setUsage(T.DynamicDrawUsage); iT.setUsage(T.DynamicDrawUsage);
+      q.setAttribute('iPos', iPos); q.setAttribute('iVel', iVel); q.setAttribute('iA', iA); q.setAttribute('iS', iS); q.setAttribute('iT', iT); q.instanceCount = N;
+      if (p.static) { p.start.points.forEach((pt, i) => iPos.setXYZ(i, ...pt)); iA.array.fill(1); }
+      const U = {uRes: {value: new T.Vector2(this.film.W, this.film.H)}, uSize: {value: p.size || 0.6}, uStreak: {value: p.streak ?? 0.08}, uMaxStreak: {value: p.maxStreak ?? 6}, uMinPx: {value: p.minPx ?? 1.3}, uMaxPx: {value: p.maxPx ?? 7}, uNear: {value: new T.Vector2(...(p.near || [6, 16]))}, uFog: {value: 0},
+        uCol: {value: col(p.color || '#f2a64a')}, uHot: {value: col(p.hot || '#ffcf7a')}, uTint: {value: col(p.tint || p.color || '#f2a64a')}, uTintHot: {value: col(p.tintHot || p.tint || p.hot || '#ffcf7a')}, uGain: {value: 1}};
+      const m = new T.Mesh(q, new T.ShaderMaterial({vertexShader: MOTE_V, fragmentShader: MOTE_F, uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending}));
+      m.frustumCulled = false; m.renderOrder = 5; this.scene.add(m);
+      return {spec: p, pop, mesh: m, U, iPos, iVel, iA, iS, iT};
+    }
+    buildPlate(p) {
+      const img = this.film.images.get(p.asset); const tex = new T.Texture(img); tex.colorSpace = T.SRGBColorSpace; tex.needsUpdate = true; tex.anisotropy = 4;
+      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false}));
+      m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at); if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
+    }
+    update(t) {
+      const n = this.n, c = n.camera;
+      const p = sample(c.pos, t), tg = sample(c.target, t); this.cam.position.set(...p); this.cam.up.set(0, 1, 0); this.cam.lookAt(...tg);
+      const roll = sample(c.roll, t, 0); if (roll) this.cam.rotateZ(roll*Math.PI/180);
+      this.cam.fov = sample(c.fov, t, 40); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
+      const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
+      this.groundU.uFog.value = fd;
+      if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1);
+        this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), 0, 0);
+        const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
+      if (n.bloom) { this.bloom.strength = sample(n.bloom.strength, t, 0.55); this.bloom.radius = n.bloom.radius ?? 0.35; this.bloom.threshold = n.bloom.threshold ?? 0.2; }
+      const all = this.lights ? this.pops.concat([this.lights]) : this.pops;
+      for (const P of all) {
+        const s = P.spec; P.U.uFog.value = fd*(s.fogScale ?? 1); P.U.uGain.value = sample(s.gain, t, 1); P.U.uSize.value = sample(s.size, t, 0.6);
+        P.mesh.visible = P.U.uGain.value > 0.001 && (!s.time || (t >= s.time[0] && t <= s.time[1]));
+        if (!P.pop || !P.mesh.visible) continue;
+        P.pop.seek(t); P.iPos.array.set(P.pop.pos); P.iVel.array.set(P.pop.vel); P.iA.array.set(P.pop.alpha); P.iS.array.set(P.pop.size); P.iT.array.set(P.pop.tint);
+        P.iPos.needsUpdate = P.iVel.needsUpdate = P.iA.needsUpdate = P.iS.needsUpdate = P.iT.needsUpdate = true; }
+      for (const L of this.plates) { const s = L.spec; const o = sample(s.opacity, t, 1); L.mesh.visible = o > 0.003; L.mesh.material.opacity = o; if (s.tracks && s.tracks.at) L.mesh.position.set(...sample(s.tracks.at, t)); }
+    }
+    render(t) { this.update(t); this.composer.render(); }
+    project(q) { const v = new T.Vector3(...q).project(this.cam); const z = new T.Vector3(...q).applyMatrix4(this.cam.matrixWorldInverse).z;
+      if (z > -0.1) return null; return [(v.x + 1)/2*this.film.W, (1 - v.y)/2*this.film.H, -z]; }
+    agent(popId, i) { const P = this.pops.find(p => p.spec.id === popId); if (!P) return null; return [P.pop.pos[i*3], P.pop.pos[i*3+1], P.pop.pos[i*3+2], P.pop.alpha[i]]; }
+  }
+
+  // node "world": draws the 3D world (full frame) into the 2D canvas, and leaves its camera for "pin" nodes
+  nodes.world = function(ctx, n) {
+    const t = this._now; if (!n._w) n._w = new World(this, n);
+    n._w.render(t); this.world = n._w;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(n._w.canvas, 0, 0); ctx.restore();
+  };
+  // node "pin": its children are drawn with their origin at a 3D point seen by the world camera (labels that stay on things)
+  // at3d: a point, a track of points, or {pop, agent} (a mote). scaleWithDepth: [reference distance] scales the children like the world.
+  nodes.pin = function(ctx, n, t, g, alpha) {
+    const w = this.world; if (!w) return; let q;
+    if (n.at3d && !Array.isArray(n.at3d) && n.at3d.pop) {   // (an array has a .pop method, so test for an object first) const P = w.pops.find(p => p.spec.id === n.at3d.pop); if (!P) return; let i = n.at3d.agent;
+      if (n.at3d.phase) { const ph = P.pop.phases.find(x => x.id === n.at3d.phase); if (!ph || !ph._agentAt) return; i = ph._agentAt[n.at3d.k]; if (i === undefined) return; }
+      const a = w.agent(n.at3d.pop, i); if (!a) return; q = a.slice(0, 3); if (n.at3d.offset) q = q.map((v, j) => v + n.at3d.offset[j]); }
+    else q = (Array.isArray(n.at3d) && typeof n.at3d[0] === "number") ? n.at3d : sample(n.at3d, t);
+    const pr = w.project(q); if (!pr) return;
+    ctx.save(); ctx.translate(pr[0], pr[1]); if (n.scaleWithDepth) { const k = n.scaleWithDepth/pr[2]; ctx.scale(k, k); }
+    for (const c of (n.pinned || [])) this.node(ctx, c, t, alpha);
+    ctx.restore();
+  };
+  Q.World = World; Q.Population = Population; Q.shapePoints = shapePoints;
+})();

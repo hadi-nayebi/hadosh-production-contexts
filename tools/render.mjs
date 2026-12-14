@@ -14,7 +14,7 @@ const MIME = {'.html':'text/html','.js':'text/javascript','.json':'application/j
 const srv = http.createServer((req, res) => { const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, {'Content-Type': MIME[path.extname(p)] || 'application/octet-stream'}); res.end(d); }); });
 await new Promise(r => srv.listen(0, r)); const port = srv.address().port;
-const browser = await puppeteer.launch({executablePath: await chromium.executablePath(), args: [...chromium.args, '--autoplay-policy=no-user-gesture-required'],
+const browser = await puppeteer.launch({executablePath: await chromium.executablePath(), args: [...chromium.args.filter(a => !/^--use-gl|^--use-angle|^--enable-unsafe-swiftshader/.test(a)), '--autoplay-policy=no-user-gesture-required', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   headless: 'shell', defaultViewport: {width: 1920, height: 1080}, protocolTimeout: 3600000});
 const page = await browser.newPage();
 page.on('console', m => { if (!A.quiet) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[pageerror]', e.message));

@@ -1,5 +1,5 @@
 {
- "about": "The cue sheet: every voice line, where it is placed (a chain of gaps, each with a reason), and its word timings (seconds from the start of its clip). The compiler places the clips and resolves every @time in the film from this file.",
+ "about": "The cue sheet: every voice line, where it is placed (a chain of gaps, each with a reason), and its word timings (seconds from the start of its clip). The compiler places the clips and resolves every @time in the film from this file. Round 3: lines follow the v3 script order (L13 before L11, L11 restored). These takes are provisional: the one continuous take requested in HQ s-claude-q4-004 replaces them; every time in the film is anchored to words, so it drops in by replacing this file.",
  "transcript": {
   "published_words": 343,
   "changes": [
@@ -860,68 +860,14 @@
    "source": "master"
   },
   {
-   "id": "L12",
-   "text": "billions of searches are answered in written words",
-   "clip": "assets/voice/L12.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L09",
-    "gap": 0.6,
-    "why": "zoom out: the same job, at scale, straight after the single search"
-   },
-   "words": [
-    {
-     "w": "billions",
-     "s": 0.12,
-     "e": 0.63
-    },
-    {
-     "w": "of",
-     "s": 0.63,
-     "e": 0.72
-    },
-    {
-     "w": "searches",
-     "s": 0.72,
-     "e": 1.32
-    },
-    {
-     "w": "are",
-     "s": 1.32,
-     "e": 1.48
-    },
-    {
-     "w": "answered",
-     "s": 1.48,
-     "e": 1.87
-    },
-    {
-     "w": "in",
-     "s": 1.87,
-     "e": 1.98
-    },
-    {
-     "w": "written",
-     "s": 1.98,
-     "e": 2.25
-    },
-    {
-     "w": "words",
-     "s": 2.25,
-     "e": 2.56
-    }
-   ],
-   "source": "master"
-  },
-  {
    "id": "L10",
    "text": "a voice becomes text a long document a summary",
    "clip": "assets/voice/L10.wav",
    "voice": "Hadi, published master recording",
    "place": {
-    "after": "L12",
+    "after": "L09",
     "gap": 0.6,
-    "why": "list item: the next kind of job"
+    "why": "list item: the next kinds of job"
    },
    "words": [
     {
@@ -980,7 +926,7 @@
    "place": {
     "after": "L10",
     "gap": 0.6,
-    "why": "list item: the last kind of job"
+    "why": "list item: the last kind of job, a translation, before the pull back to scale"
    },
    "words": [
     {
@@ -1032,14 +978,117 @@
    "source": "cloned"
   },
   {
+   "id": "L11",
+   "text": "millions of hours of speech become text",
+   "clip": "assets/voice/L11.wav",
+   "voice": "Hadi, published master recording",
+   "source": "master",
+   "place": {
+    "after": "L13",
+    "gap": 0.6,
+    "why": "zoom out: the jobs at the scale of a city, speech first"
+   },
+   "words": [
+    {
+     "w": "millions",
+     "s": 0.12,
+     "e": 0.52
+    },
+    {
+     "w": "of",
+     "s": 0.52,
+     "e": 0.68
+    },
+    {
+     "w": "hours",
+     "s": 0.68,
+     "e": 1.02
+    },
+    {
+     "w": "of",
+     "s": 1.02,
+     "e": 1.12
+    },
+    {
+     "w": "speech",
+     "s": 1.12,
+     "e": 1.58
+    },
+    {
+     "w": "become",
+     "s": 1.58,
+     "e": 1.94
+    },
+    {
+     "w": "text",
+     "s": 1.94,
+     "e": 2.54
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "text": "billions of searches are answered in written words",
+   "clip": "assets/voice/L12.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L11",
+    "gap": 0.6,
+    "why": "zoom out continues: searches, the biggest count"
+   },
+   "words": [
+    {
+     "w": "billions",
+     "s": 0.12,
+     "e": 0.63
+    },
+    {
+     "w": "of",
+     "s": 0.63,
+     "e": 0.72
+    },
+    {
+     "w": "searches",
+     "s": 0.72,
+     "e": 1.32
+    },
+    {
+     "w": "are",
+     "s": 1.32,
+     "e": 1.48
+    },
+    {
+     "w": "answered",
+     "s": 1.48,
+     "e": 1.87
+    },
+    {
+     "w": "in",
+     "s": 1.87,
+     "e": 1.98
+    },
+    {
+     "w": "written",
+     "s": 1.98,
+     "e": 2.25
+    },
+    {
+     "w": "words",
+     "s": 2.25,
+     "e": 2.56
+    }
+   ],
+   "source": "master"
+  },
+  {
    "id": "L14",
    "text": "if the electron stream was a general form of energy the token stream is a general form of intelligence",
    "clip": "assets/voice/L14.wav",
    "voice": "Hadi, published master recording",
    "place": {
-    "after": "L13",
-    "gap": 1.7,
-    "why": "paragraph: the analogy; +0.5 s so the electron stream is on screen before it is named"
+    "after": "L12",
+    "gap": 1.2,
+    "why": "paragraph: the thesis after the examples"
    },
    "words": [
     {
