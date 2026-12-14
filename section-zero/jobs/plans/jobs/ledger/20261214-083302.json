@@ -1,0 +1,261 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P106",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P106.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P106.md": [
+    0,
+    426
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P106 into B053",
+  "enqueued_at": 1797254833.5641582
+ },
+ {
+  "job_id": "ANCHOR-U05-P11",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P11.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P11.md": [
+    0,
+    304
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P11 into B052.md verbatim from desc_v7 + VISUAL_NARRATION_v7, film-today owning rows 41571/20595/44771; citegate 0",
+  "enqueued_at": 1797254835.7736974
+ },
+ {
+  "job_id": "ANCHOR-U05-P14",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P14.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P14.md": [
+    0,
+    504
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P14 done-unreviewed: Unit5 approved panel P14 anchored into B052.1.md verbatim desc_v7+narration, film-today owning rows 41611/20595, citegate 0",
+  "enqueued_at": 1797254956.570404
+ },
+ {
+  "job_id": "ANCHOR-U05-P19",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/ANCHOR-U05-P19.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B054.md": [
+    213668,
+    217235
+   ],
+   "ANCHOR-U05-P19.md": [
+    0,
+    487
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit5 approved panel P19 into B054.md verbatim desc_v7+narration, film-today owning rows 20595/8751/41651, citegate 0",
+  "enqueued_at": 1797254970.7896163
+ },
+ {
+  "job_id": "ANCHOR-U05-P16",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P16.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B053.1.md": [
+    16242,
+    19907
+   ],
+   "ANCHOR-U05-P16.md": [
+    0,
+    511
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P16 anchor block into B053.1.md verbatim desc_v7+narration, film today owning rows 30225/20595, citegate 0",
+  "enqueued_at": 1797254981.578845
+ },
+ {
+  "job_id": "AUDIO-PULSE-LEGACY-4-LIVE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-PULSE-LEGACY-4-LIVE.md",
+   "jobs/ctx/46314.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    39935,
+    44428
+   ],
+   "AUDIO-PULSE-LEGACY-4-LIVE.md": [
+    0,
+    1073
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: AUDIO-PULSE-46314: 4 legacy pulses word-anchored + player word-anchor resolver fixed, live 8a6857ee; re-audit verdict appended, gate waiting line updated"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "tldr-0832 review/settle/reown",
+  "enqueued_at": 1797254989.3122182
+ },
+ {
+  "job_id": "ESC-46194-FM-0830",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/46655.md",
+   "jobs/ctx/47096.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0830 mint 47096 + re-own 46655 dl09:00 + ALLOC-0830 answering n-1380..n-1384",
+  "enqueued_at": 1797255064.429584
+ },
+ {
+  "job_id": "ESC-VISUAL-STD-LAND-0740",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46528.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "tldr-0832 review/settle/reown",
+  "enqueued_at": 1797255074.1663437
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-10",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "jobs/ctx/42131.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B055.md": [
+    269424,
+    270926
+   ]
+  },
+  "steps": [
+   "?/done: tldr-0832 review eff-yes"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797255081.3539338
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-11",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42171.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: tldr-0832 review eff-yes"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797255082.9763334
+ },
+ {
+  "job_id": "CTXREV-0813-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46922.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 46922 effective yes ok5/wrong0 dispatcher",
+  "enqueued_at": 1797255121.168141
+ },
+ {
+  "job_id": "SYNC-MERGE-0833",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43411.md",
+   "jobs/ctx/43691.md",
+   "jobs/ctx/43771.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0833",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 439,
+  "lines_removed": 582,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

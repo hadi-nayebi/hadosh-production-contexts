@@ -553,3 +553,52 @@ Remaining blockers:
 - 46354 AUDIO-EAR-B001-B035-LIVE — ear on AG0715 beats; ear also owed on the 46274 beats (listed in row 46274).
 - 19720 AUDIO-MUSIC — ear at ?t=B087.1 ?t=B106 ?t=B078 ?t=B049 (+ ?t=B103 anchor moved).
 - 45051 Unit 4 ear (B036/B038/B044).
+
+## Re-audit 2026-12-14 08:30 EST — AUDIO-PULSE-46314 (live 8a6857ee)
+
+Row 46314 (AUDIO-PULSE-LEGACY-4-LIVE). Live head before push c9f1fa37 (row 34787's B103.4 swap had landed on top of
+d4f951dc, untouched here). Curated non-force commit **8a6857ee466df89f5d0d0ac1e93036c011fccf8d** (tree 585c440e),
+live_promote PASS (manifest work/ag46314-live/promo/manifest.json, ALLOC-LIVE-PROMO-0151), 4 files, returned blob shas
+== local git hash-object for all 4 (player.js 1f0fd515, b026-030 4f55aa52, b031-035 8f6f489f, b036-040 9870b42e).
+
+**Live-breaking fault found and fixed:** the live player (compiler/v2/player.js, blob 0f3aff83 on d4f951dc and c9f1fa37)
+had NO resolver for word anchors `{beat, word_id, offset_s}`; Scene.time() threw `unresolved cue [object Object]`.
+So since 4beaa6b7 (07:40, 13 word-anchored pulses) the live film failed to load (node load test of the real
+resolveIncludes + resolveSequence + Scene on the d4f951dc and c9f1fa37 trees: LOAD ERROR; with the fix: OK, 17 pulses,
+duration 1209.917045). Fix = staging's generic, video-agnostic resolver block (resolveSequence, after beat timing) ported
+verbatim + its doc line. Validators never load the player, which is why no check caught it.
+Follow-up owed: a gate that load-tests the live player on the full tree before every live push (test/scene_load.js in
+work/ag46314-live is a ready starting point).
+
+Pulses (peak = measured stressed-syllable onset − 20 ms; onsets from 2 ms RMS envelope + HF/LF spectral ratio on the
+default-mode take; word tables = faster-whisper small.en word starts, file zero = clip at − speech_s[0]):
+
+| Pulse | Was | Now (anchor) | Peak scene s (was → now) | On screen |
+|---|---|---|---|---|
+| p054c-pulse-pair (B030 "canoe and KAY-ak", one pulse on the pair) | ["w30-kayak", −0.17] | B030.w21 kayak, −0.02 | 209.845 → 209.838 | canoe + kayak scale |
+| pulse-houseboat-b034 "HOUSE-boat" | cue say-houseboat-b034 239.344 | B034.w03, −0.02 | 239.424 → 239.314 | chip-houseboat (+teal) |
+| pulse-speedboat-b034 "SPEED-boat" | cue say-speedboat-b034 240.154 | B034.w05, −0.02 | 240.234 → 240.119 | chip-speedboat (+amber) |
+| pulse-speed-b038 "Speed changes" | cue say-speed-b038 281.576 | B038.w12, −0.02 | 281.656 → 281.551 | speedboat values chip c623 |
+
+B034's old cues sat ~0.11 s late on the default (Hadi, MIXED) take; Ravi-only take: houseboat same within 10 ms,
+speedboat /s/ 65 ms earlier (one word table per beat). Spacing: houseboat→speedboat 0.805 s, B030 pair→B032 canoe 8.3 s.
+say-* cues removed (unused); w30-kayak kept (L-w30-kayak cue uses it). No audio, picture, caption or timing change.
+
+| Check | Before (live c9f1fa37) | After (live 8a6857ee) | Verdict |
+|---|---|---|---|
+| Pulses word-anchored (staging validate_compartments INFO) | 13 / legacy 4 | **anchored_pulses 17, legacy_pulses 0**, 0 errors | **PASS** |
+| validate_compartments (live tool) | 0 errors | 0 errors / 0 warnings, 195 beats, 195 clips | PASS |
+| validate_scene (live tool) | 3 errors | 3 errors, identical: pre-existing smoothness STOP-START frame 4092 (136.4 s, B021 tilt-set) — picture, not audio | PASS for audio (picture defect pre-existing, not this row) |
+| Player loads full live tree | **FAIL** (unresolved cue) | OK, 17 pulses resolved | **PASS** (fixed) |
+| Full live-tree readback d4f951dc (2113 system blobs vs local) | — | 2112 identical; 1 differs: B005_ravi.wav live = old 3.176 s take (sha256 0fb49165) vs JSON asset ravi-b005 note/sha256 52830ced = 3.603 s row 6176 retake | **FAIL → new defect** (see below) |
+
+**New defect from the d4f951dc readback:** live B005_ravi.wav (blob ed2c5d04, 3.176 s) is NOT the take the JSON describes
+(sha256 52830ced, 3.603 s, the AG0715 "B005 full take"). Live JSON claims the fix, live audio still plays the old take in
+Ravi-only mode (MIXED plays Hadi voice-05, unaffected). The 07:40 promotion apparently pushed JSON but not this wav.
+Correct bytes exist locally: work/ag46274-live/system/scenes/assets/audio/voice/placeholder-ravi/B005_ravi.wav
+(git blob 4e3a47d2). Needs a one-file curated live push (not done here: audio is outside row 46314's JSON-only scope).
+New-tree (8a6857ee) recursive readback: blocked by local reader budget (GHBUDGET worker 4/4, slot 13:53 UTC);
+the 4 changed blobs are verified by returned sha.
+
+Remaining blockers: B005 wav mismatch (new, Ravi-only mode), 34787 (B103.4 — swap landed live c9f1fa37, row file still
+pending, verdict + ear owed); ears 46354, 19720, 45051, 34787.
