@@ -1,0 +1,12 @@
+# LAYER-B102-5 (row 3593) — B102 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Dependency: layer 5/5 (pace) for B102, staging file system/scenes/section-zero/b102-109.json. Built on base blob fba1586ccccf562aaac1191c5966c6877f65797c (= stage state.json rem at head ee9ee73e), pristine work/3593-pristine before editing, root work/3593-root.
+- Gate: SKEL-B102 landed — B102 compartment present in b102-109.json. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); staging declaration only, no live promotion, nothing faked.
+- Finding: pace PASS, no re-take. Locked Unit 12 line "Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations." (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md B102 row, Hadi lock 2026-12-13 06:58); pre-lock wooden-boat narration in B102.md superseded. Measured own: hand/dictionary 33 syllables (translations=3 x2, only=2, many=2, equations=3, rest 1; pace_counter.py MULTI lacks those four so raw counter prints 25 syl / 4.062 OUT — hand count governs per its docstring and matches TX-U12-LOCK asset record 33 syl / 5.362) / speech-only 6.155 s (pace_counter speech_s, silences >=0.05 s below -35 dBFS removed, B102_ravi.wav sha256 ed5c7f760a9e1f395fb00e4f07232b6a2a7ff92e59125e64e5460599534eb407 matching asset record, dur 7.036167 s) = 5.362 syl/s, inside 4.8-5.4 band; cross-check pauses>=0.15 s removed at -35 dB = 5.000 syl/s, also in band. Clip voice-b102 at 0.29 beat-local, tts speed 112. Never time-stretched, never clone until FINAL-RUN.
+- Change (declaration only): B102 audio.pace {at ["@B102",0], status pass-no-retake, take ravi-b102, syllables 33, speech_only_s 6.155, pace_syl_s 5.362, band [4.8,5.4], verdict/method/gate/why/src} plus a _readme entry. No take, timing, pause or picture byte changed; no absolute film second added; diff = pace declaration + readme only.
+- Landing: stage_writer enqueue 1797267258489-LAYER-B102-5, system/scenes/section-zero/b102-109.json spool blob ac823dfc84dfcb23597c037253961f6c00245425 != base fba1586ccccf562aaac1191c5966c6877f65797c (--base-from work/3593-pristine), based 1.
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, duration 1200.95869 both); validate_scene --no-smooth 24 errors/50 warnings pre-existing before and after (only manifest hash differs). Outputs work/3593-out/.
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B102 once landed.

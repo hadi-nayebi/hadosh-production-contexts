@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "FIX-B016-B020-CUE-DRIFT-V99",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "exec1121-1214 B019 recap per-cue correction rev1108 exact values: recap-one 110.397133->110.053133 (-0.344), recap-and 112.697133->112.233133 (-0.464), recap-order 115.097133->115.513133 (+0.416), rec",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "noema",
+  "branch": "muse/sz-next",
+  "commit": "ec12118e7313d5259fcde632c56a5571a1e6cec8"
+ },
+ {
+  "job_id": "LAYER-B088-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B088 pace PASS 18 syl/3.507s=5.133 syl/s in band, declaration only, no retake (row 3461)",
+  "files": [
+   "system/scenes/section-zero/b093-094d.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ec12118e7313d5259fcde632c56a5571a1e6cec8"
+ },
+ {
+  "job_id": "LAYER-B086e-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B086e-5 B086.5 pace in band 5.267 syl/s declaration",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ec12118e7313d5259fcde632c56a5571a1e6cec8"
+ },
+ {
+  "job_id": "LAYER-B094-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B094-5 B094 pace PASS declaration 19 syl/3.805s=4.994 in band, no retake",
+  "files": [
+   "system/scenes/section-zero/b093-094d.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ec12118e7313d5259fcde632c56a5571a1e6cec8"
+ }
+]

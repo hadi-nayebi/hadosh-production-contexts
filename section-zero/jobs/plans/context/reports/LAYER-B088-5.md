@@ -1,0 +1,12 @@
+# LAYER-B088-5 (row 3461) — B088 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Dependency: layer 5/5 (pace) for B088, staging file system/scenes/section-zero/b093-094d.json (per measurable; target_file b088-092b.json holds B090+ only). Built on the work/3455-root copy (blob 1edc3df424db9eccfd3e6b36070c48ea3d40108d, identical in work/3579-root and work/3580-root), pristine work/3461-pristine before editing, root work/3461-root.
+- Gate: SKEL-B088 landed — B088 compartment present in b093-094d.json with clip voice-b088 at 0.25 beat-local. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); staging declaration only, no live promotion, nothing faked.
+- Finding: pace PASS, no re-take. Locked Unit 10 line "As we step back from the center, the path we just traveled comes into view." (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:25, Hadi lock 2026-12-13 04:25; plans/context/B088.md UNIT anchor; pre-lock dictionary-definition narration superseded): 18 hand syllables (center=2, traveled=2, into=2 — pace_counter.py MULTI lacks those three and reads 15 syl / 4.278 OUT, a counter gap not a take defect) over speech-only 3.507 s (pace_counter.speech_s, -35 dBFS, silences >=0.05 s removed, on B088_ravi.wav sha256 ba4c865580b75079eba6dfec15b63e926c7061301b41f400ef2ac1c2ba63d59c matching the asset record, dur 3.933167 s) = 5.133 syl/s, inside the 4.8-5.4 band, matching the clip why already declared (tts speed 118, TX-U10-LOCK row 11762). Never time-stretched, never clone until FINAL-RUN.
+- Change (declaration only): B088 audio.pace {at ["@B088",0], status pass-no-retake, take ravi-b088, syllables 18, speech_only_s 3.507, pace_syl_s 5.133, band [4.8,5.4], verdict/method/gate/why/src} plus a _readme entry. No take, timing, pause or picture byte changed; no absolute film second added; diff = pace declaration + readme only.
+- Landing: stage_writer enqueue 1797266043733-LAYER-B088-5, system/scenes/section-zero/b093-094d.json spool blob 3f8600c0a597d3f50b1d61c9bdfbabb235af696e != base 1edc3df424db9eccfd3e6b36070c48ea3d40108d (--base-from work/3461-pristine), based 1.
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, duration 1200.95869 both); validate_scene --no-smooth SUMMARY 24 errors/50 warnings pre-existing before and after (273 root layers both).
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B088 once landed.

@@ -1,0 +1,12 @@
+# LAYER-B094a-5 (row 3503) — B094.1 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Dependency: layer 5/5 (pace) for B094.1, staging file system/scenes/section-zero/b094e-094j.json (the fragment holding the B094.1 compartment per the row measurable; target_file b093-094d.json holds B094/B094.3/B094.2, not B094.1). Built on the newest root copy (blob 5636e919bc15f36fe7960222fb3a466f41ab685c, identical in all recent roots), pristine work/3503-pristine before editing, root work/3503-root.
+- Gate: SKEL-B094a landed — B094.1 compartment present in b094e-094j.json with clip voice-b094.1 at 0.25 beat-local. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); staging declaration only, no live promotion, nothing faked.
+- Finding: pace PASS, no re-take. Locked Unit 10 line "And if small pieces like ness can add up, so can whole words." (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:33, Hadi lock 2026-12-13 04:25): pace_counter.py 14 syl (pieces=2, rest 1) over speech-only 2.910 s (pace_counter.speech_s, -35 dBFS, silences >=0.05 s removed, on B094.1_ravi.wav sha256 6e802b7dad72fec89feb8ad5ad71c84d4e2868cdf14795842d27050cdcd6be83 matching the asset record, dur 3.447 s) = 4.810 syl/s, inside the 4.8-5.4 band near floor. Clip why/asset note declared 4.93 syl/s at the AUDIO-ASR-WORDS row 24722 retake (tts speed 140); settled-counter re-measure differs but stays in band — noted in the declaration. Never time-stretched, never clone until FINAL-RUN.
+- Change (declaration only): B094.1 audio.pace {at ["@B094.1",0], status pass-no-retake, take ravi-b094.1, syllables 14, speech_only_s 2.910, pace_syl_s 4.810, band [4.8,5.4], verdict/method/gate/why/src} plus a _readme entry. No take, timing, pause or picture byte changed; no absolute film second added; diff = pace declaration + readme only.
+- Landing: stage_writer enqueue 1797266319761-LAYER-B094a-5, system/scenes/section-zero/b094e-094j.json spool blob 124de2040f8dfb1289222da8b4c825d13404fe78 != base 5636e919bc15f36fe7960222fb3a466f41ab685c (--base-from work/3503-pristine), based 1.
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, duration 1200.95869 both); validate_scene --no-smooth SUMMARY 24 errors/50 warnings pre-existing before and after (0 B094.1, 273 root layers both).
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B094.1 once landed.

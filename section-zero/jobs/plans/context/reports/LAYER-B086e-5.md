@@ -1,0 +1,11 @@
+# LAYER-B086e-5 (row 3449) — B086.5 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Gate: SKEL-B086e landed — B086.5 compartment + voice-b086.5 clip {beat B086.5, at 0.25} present in system/scenes/section-zero/b086b-087.json. Built on current staging copy (3455-root, blob dfe14de005804d0bfd851ae331036dfb402fa9c0 = state rem at start, no queued b086b-087 entry). AUDIO-BASE-100 still pending (ear rows 46354/19720/45051/34787 owed); pace is the audio layer itself and in band, so declaration only, nothing faked, no live promotion.
+- Finding: pace already in band, no re-take. Locked Unit 9 line (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:16; old token-space line superseded). Ravi take ravi-b086.5 (B086.5_ravi.wav sha256 df94972a88fea3c473aa72a9d908629d051c1bb675308a235888362b388bdb09, tts speed 112, never time-stretched, never clone until FINAL-RUN) re-measured own ffmpeg silencedetect -35dB:d=0.05: dur 6.144417 s, 6 silences sum 0.827812 s, speech-only 5.316605 s, hand count 28 syl / 5.316605 = 5.267 syl/s inside 4.8-5.4. Count disclosed: twenty seventeen year reading (5 syl; same-voice TTS check spelled twenty-seventeen line 6.157 s vs take 6.144 s, spelled two-thousand-seventeen 6.443 s); asset note counted 27 syl / 5.078 syl/s — in band under either count, disclosed in the JSON, not hidden.
+- Change (declaration only): B086.5 audio.pace {at ["@B086.5",0], status in-band-no-retake, take/syllables/speech_only_s/pace_syl_s/band/verdict/method/gate/why/src} sourced unit-09 TRANSCRIPT_LOCKED.md:16 + plans/knowledge/NARRATION.md:9 + asset note, plus a _readme entry; final-run clone swap must re-check pace 1-for-1. No take, timing, pause or picture byte changed; no absolute film second added; diff = pace declaration + readme only.
+- Landing: stage_writer enqueue 1797266062333-LAYER-B086e-5, system/scenes/section-zero/b086b-087.json spool blob bd12d5567a24363e0d55d8a765c0a2ccfea78046 != base dfe14de005804d0bfd851ae331036dfb402fa9c0 (--base-from work/3449-pristine).
+- Verify: validate_compartments 0 errors/15 warnings before and after; validate_scene --no-smooth SUMMARY 24 errors/50 warnings pre-existing, 0 mentioning B086.5.
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B086.5.

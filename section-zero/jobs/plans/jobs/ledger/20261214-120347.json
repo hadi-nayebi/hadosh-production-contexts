@@ -1,0 +1,266 @@
+[
+ {
+  "job_id": "TLDR-1142-1214",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/B021.md",
+   "context/reports/TLDR-1142-1214.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/49340.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B020.md": [
+    45473,
+    45823
+   ],
+   "B021.md": [
+    42327,
+    42818
+   ],
+   "TLDR-1142-1214.md": [
+    0,
+    158
+   ]
+  },
+  "steps": [
+   "end/done: review: effective yes",
+   "end/done: 3148 done + B020/B021 gaps closed"
+  ],
+  "stage": "end",
+  "status": "done",
+  "what": "lessons L-786..L-791 applied + HQ ack",
+  "enqueued_at": 1797266883.9075482
+ },
+ {
+  "job_id": "LAYER-B102-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B102-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B102-5.md": [
+    0,
+    2555
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B102-5 pace pass-no-retake 5.362 syl/s, declaration enqueued staging",
+  "enqueued_at": 1797267280.7881553
+ },
+ {
+  "job_id": "LAYER-B087-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B087-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B087-5.md": [
+    0,
+    2010
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B087-5 done-unreviewed: B087 silent pace N/A declaration, stage queue 1797265892035"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-1143-1214 verdict/claim",
+  "enqueued_at": 1797265911.1138947
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1010-1045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48766.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1127 M-05 duplicate L-784 recurrence logged, renumbered L-787",
+  "enqueued_at": 1797265965.0618715
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-113245.json",
+   "jobs/ledger/stage-20261214-113750.json",
+   "jobs/ledger/stage-20261214-114250.json",
+   "jobs/ledger/stage-20261214-114746.json",
+   "jobs/ledger/stage-20261214-115741.json"
+  ],
+  "lines_added": 200,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch a52f360 ledger (2 jobs)",
+   "sync/done: staging batch ec12118 ledger (4 jobs)",
+   "sync/done: staging batch 47a2976 ledger (2 jobs)",
+   "sync/done: staging batch ee9ee73 ledger (3 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch abd8033 ledger (4 jobs)",
+  "enqueued_at": 1797265965.4360423
+ },
+ {
+  "job_id": "LAYER-B088-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B088-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B088-5.md": [
+    0,
+    2474
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B088-5 pace PASS 5.133 syl/s declaration enqueued, done-unreviewed (row 3461)"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-1143-1214 verdict/claim",
+  "enqueued_at": 1797266072.397849
+ },
+ {
+  "job_id": "LAYER-B086e-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086e-5.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086e-5.md": [
+    0,
+    2305
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B086e-5 pace in band 5.267 syl/s declaration done-unreviewed"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-1143-1214 verdict/claim",
+  "enqueued_at": 1797266080.590448
+ },
+ {
+  "job_id": "LAYER-B094a-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B094a-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B094a-5.md": [
+    0,
+    2454
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: execute/done-unreviewed: B094.1 pace PASS 4.810 syl/s declaration enqueued staging (row 3503)"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "learn1143-1214 review/gate flip 3503",
+  "enqueued_at": 1797266341.7117007
+ },
+ {
+  "job_id": "ESC-CUE-LAND-1130",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-CUE-LAND-1130.md",
+   "jobs/ctx/49220.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-CUE-LAND-1130.md": [
+    0,
+    1753
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: done-unreviewed: stage_inbox FIX-B016-B020-CUE-DRIFT-V99 landed sz-next ec12118 root 862fbfcd recap cues exact B018 untouched, no live"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "learn1143-1214 review/gate flip 49220",
+  "enqueued_at": 1797266361.6981206
+ },
+ {
+  "job_id": "LAYER-B094b-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B094b-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B094b-5.md": [
+    0,
+    2241
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B094.2 pace PASS silent declaration, stage queue 1797266491668"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "learn1143-1214 review/gate flip 3509",
+  "enqueued_at": 1797266517.5129356
+ },
+ {
+  "job_id": "SYNC-MERGE-1203",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3569.md",
+   "jobs/ctx/3581.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1203",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B096.md",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B096.md": [
+    59788,
+    59788
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B086c-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B086c-5 B086.3 pace in band 4.926 syl/s declaration",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a52f360c1bedb7d558f75699a40e53aa8f3d1e6f"
+ },
+ {
+  "job_id": "LAYER-B087-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B087-5 B087 silent pace N/A declaration",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a52f360c1bedb7d558f75699a40e53aa8f3d1e6f"
+ }
+]
