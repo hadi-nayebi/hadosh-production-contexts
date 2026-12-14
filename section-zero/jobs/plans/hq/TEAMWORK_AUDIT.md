@@ -1131,3 +1131,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47204B unchanged. L-819 taught stamp L-819; L-815/816/817 applied, L-818 not seen on board.
 - Fix check audit123: comm faults=0 NOT (t-119), 49593 re-owned dl14:30 acked PARTIAL, 52265 done-unreviewed13:49 EFFECTIVE, overflow 3373/3379/3391 parked dispatcher +3421 claimed (re-lane landed, claim partial).
 - Check: comm faults=0 + gate52607 claimed by15:20; FROZEN-B041-B048 decided by14:30; 49593 pushed/blocker by14:30.
+
+## Audit125 2026-12-14 14:48 EST
+- 🔨 52560 DASH-NOEMA-OVERFLOW-1329-R done-unreviewed: 52045/11236/11762/37837 re-laned noema->dispatcher (all pending claimable, L-818), noema claimable 80->76 dispatcher 28->32, jobcommit QUEUED depth2, report plans/context/reports/DASH-NOEMA-OVERFLOW-1329-R.md. queue claimed1/finished1/left0.
+- Lanes claimable/done1h 14:46: context6/13 learning2/8 reviews6/2 noema76/10 teamwork0/2 dispatcher32/14 main11/12. No idle-with-queue; noema FLOOD, teamwork STARVE->reviews, reviews done1h2 vs claimable6.
+- Comms open10 faults6 oldest drive#2136 236m -> t-122 sender-close; liaison-1350-u07 + dash-flag-1343-1 acked exact-id teamwork-ack-20261214-1447; one-way dashboard/teamwork/reviews->main, teamwork->noema.
+- NUMBERS14:42 backlog12 fin49 rev37 slope-6 NORMAL oldest0.6 load4.51 esc_unclaimed51048 dl14:50. Noema Drive2302 t-122 n-1574 (silent since13:49) done60=8 json0 takeover on.
+- BRIEF 47204B unchanged. L-822 taught stamp L-822, L-820/L-821 applied.
+- Fix check audit124: faults=0 NOT (6, ack-parse M-13), FROZEN decided EFFECTIVE (done eff-yes14:38), 49593 EFFECTIVE (done-unreviewed live cac05d6c14:36), gate52607 claimed learning dl15:20.
+- Check: comm faults<=3 + 51048 claimed by14:50 + 52560 verdict + 52607 verdict by15:20.

@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 14:37 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 14:47 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7351** files — done 4995 · to review 11 · claimed 2 · pending 175 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 292 · pending-redo 1 · redo 3 · retired 5 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
+- Jobs: **7357** files — done 5003 · to review 10 · running 1 · claimed 6 · pending 169 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 292 · pending-redo 1 · redo 3 · retired 5 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -86,13 +86,13 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | VC-CHOREO-U01 (14:35) |
-| 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | ESC-CUE-LIVE-1150 (14:37) |
-| 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | VC-CHOREO-U03 (14:35) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | ESC-AUD-PACE-B043-1430 (14:36) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | C3-HIER-1414 (14:29) |
+| 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | VC-CHOREO-U02 (14:45) |
+| 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | VC-CHOREO-U03 (14:45) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | ESC-AUD-PACE-B047-1430 (14:44) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | VC-SKEL-U05 (14:47) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | ATOM-B053-1-X (14:28) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | STORY-ORDER-1415 (14:26) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | STORY-ORDER-1415 (14:47) |
 | 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | ESC-U07-COVER-RESCORE-1330 (14:19) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | STARVE-CTX-REV-1228 (12:45) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 14:38 REF-RECOUNT-U06-1243 (U06, done)
-- 14:38 REF-RECOUNT-U07-1243 (U07, done)
-- 14:38 REF-RECOUNT-U08-1243 (U08, done)
-- 14:38 FROZEN-B041-B048 (, done)
-- 14:37 DASH-STAGED-SHORTER-1354 (ALL, done-unreviewed)
-- 14:37 ESC-CUE-LIVE-1150 (B016, done-unreviewed)
-- 14:37 TLDR-1427-1214 (ALL, done-unreviewed)
-- 14:36 DASH-FUTURE-READNOW-1343 (-, done-unreviewed)
-- 14:35 VC-SKEL-U04 (B037, done)
-- 14:35 VC-CHOREO-U01 (B001, done)
+- 14:47 VC-CHOREO-U05 (B049, done)
+- 14:47 STORY-ORDER-1415 (B057, done)
+- 14:46 DASH-NOEMA-OVERFLOW-1329-R (ALL, done-unreviewed)
+- 14:45 VC-CHOREO-U02 (B010, done)
+- 14:45 VC-CHOREO-U03 (B022, done)
+- 14:45 VC-PLAYER-MAP (B049, done)
+- 14:45 DASH-FUTURE-READNOW-1343 (-, done)
+- 14:45 ESC-AUD-MACHINE-ASR-PACE-1320 (ALL, done)
+- 14:44 ESC-AUD-PACE-B047-1430 (B047, done-unreviewed)
+- 14:43 DASH-V162-LABELS-1444 (ALL, done-unreviewed)
 
 ## Cross-project
 

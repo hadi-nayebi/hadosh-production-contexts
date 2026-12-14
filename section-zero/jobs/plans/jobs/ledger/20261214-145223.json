@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-144843.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1056feb ledger (1 jobs)",
+  "enqueued_at": 1797277723.358742
+ },
+ {
+  "job_id": "C3-ONSET-DRIFT",
+  "author": "ravi",
+  "files": [
+   "context/compartments.config.json",
+   "context/reports/C3-ONSET-DRIFT.md",
+   "context/visual/samples/unit-05.c3-from-v2skeleton.json",
+   "context/visual_audio_block.py",
+   "jobs/ctx/52727.md",
+   "jobs/ctx/54096.md"
+  ],
+  "lines_added": 688,
+  "lines_removed": 498,
+  "beat_bytes": {
+   "C3-ONSET-DRIFT.md": [
+    0,
+    1155
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "52727 offset+scale word fit, check-all 187/0, U5 sample C02/C03=0, suspect row 54096",
+  "enqueued_at": 1797277776.655323
+ },
+ {
+  "job_id": "CTXREV-1443-1214",
+  "author": "ravi",
+  "files": [
+   "context/B086.1.md",
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1443-1214.md",
+   "context/reports/REF-RECOUNT-U09-1243.md",
+   "context/reports/REF-RECOUNT-U10-1243.md",
+   "context/reports/REF-RECOUNT-U12-1243.md",
+   "context/units/unit-09/REF.md",
+   "context/units/unit-10/REF.md",
+   "context/units/unit-12/REF.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/50454.md",
+   "jobs/ctx/50494.md",
+   "jobs/ctx/50534.md",
+   "jobs/ctx/53689.md",
+   "jobs/ctx/53969.md"
+  ],
+  "lines_added": 154,
+  "lines_removed": 102,
+  "beat_bytes": {
+   "B086.1.md": [
+    73356,
+    73920
+   ],
+   "CTX_RUN.md": [
+    58763,
+    59685
+   ],
+   "CTXREV-1443-1214.md": [
+    0,
+    722
+   ],
+   "REF-RECOUNT-U09-1243.md": [
+    0,
+    629
+   ],
+   "REF-RECOUNT-U10-1243.md": [
+    0,
+    564
+   ],
+   "REF-RECOUNT-U12-1243.md": [
+    0,
+    555
+   ],
+   "REF.md": [
+    18540,
+    9279
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF recounts U09/U10/U12 + U6 palette_check seed PASS, 53689 claimed panel clause owed",
+  "enqueued_at": 1797277827.8659966
+ },
+ {
+  "job_id": "SYNC-MERGE-1452",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49593.md",
+   "jobs/ctx/51048.md",
+   "jobs/ctx/51472.md",
+   "jobs/ctx/52433.md",
+   "jobs/ctx/52607.md",
+   "jobs/ctx/53809.md",
+   "jobs/ctx/53849.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1452",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -66,7 +66,7 @@
  "samples": [
   {
    "file": "plans/context/visual/samples/unit-05.c3-from-v2skeleton.json",
-   "expect_checks": {"C02": 6, "C03": 8}
+   "expect_checks": {}
   }
  ]
 }

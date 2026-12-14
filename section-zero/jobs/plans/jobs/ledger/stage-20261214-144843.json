@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "ESC-AUD-PACE-B047-1430",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ESC-AUD-PACE-B047-1430/done-unreviewed: B047 faster Ravi retake pace 5.219 IN, ASR base/small word-exact",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B047_ravi.wav",
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1056feb05036ed18c585ee6e1251c58e220c376d"
+ }
+]

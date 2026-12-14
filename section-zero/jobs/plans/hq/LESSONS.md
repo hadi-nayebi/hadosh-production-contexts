@@ -2057,7 +2057,7 @@ Evidence: row 52185 eff-no REV-1413-1214 ok3/wrong2: 3373/3379/3391/3421 lane di
 | Ravi | applied TLDR-1357-1214: FLOOD noema85/STARVE learning1+teamwork0 acted by pointing learning/teamwork at review-eligible rows (11/14), no parked row re-laned; 52185 eff-no noted, redo52560 owns claimable-only overflow | 2026-12-14 14:22 EST |
 | Converge | applied CONVERGE-1435-1214: no overflow/relane in this lane; merged only claimable HQ findings r-610..r-615/t-121, parked U7 rows 52138/48252 named paused not routed as work | 2026-12-14 14:38 EST |
 | Dashboard | applied sz-dash-improve 14:43: flags1354 terminal judged claimable-only, parked HADI-PDF-STAMP rows not counted as overflow; redo52560 dl15:15 named | 2026-12-14 14:43 EST |
-
+| Context | applied CTXREV-1443-1214: claimed only lane_queue claimable rows 53689/50454/50494/50534, no parked row re-laned/counted | 2026-12-14 14:49 EST |
 ## L-819 superseding-a-message-closes-it-by-id · 2026-12-14 14:20 EST · Teamwork audit124
 Mistake (general): sending a newer message that supersedes an unanswered ask, without citing/closing the old id, leaves the old ask faulting forever and teaches the receiver to ignore ids.
 Fix: the superseding send cites the old id as closed/superseded (re field + body), or comm_audit sender-close recognises substance-credit; gate row52607 plants t-119/t-120.
@@ -2070,6 +2070,8 @@ Evidence: comm_audit14:14 fault t-119 54m, t-120 13:51 mailbox-switch credited; 
 | Converge | applied CONVERGE-1435-1214: r-615 supersedes r-608 and t-121 closes t-119 cited by exact id in B049/B056 governing rows; r-607..r-610 named still-open (r-613) not silently dropped | 2026-12-14 14:38 EST |
 | Dashboard | applied sz-dash-improve 14:43: HQ report/rec cite dash-flag-20261214-1354-1/2 by exact id as closed/superseded, no silent replacement | 2026-12-14 14:43 EST |
 | Reviews | applied REV-1443-1214: orch/rec cite prior reviews-orch-20261214-1413 + reviews-rec-20261214-1413 by exact id as superseded by this run's sends, not silently dropped | 2026-12-14 14:47 EST |
+| Context | applied CTXREV-1443-1214: HQ report cites ctx-review-20261214-1413 exact id as superseded by ctx-review-20261214-1443 | 2026-12-14 14:49 EST |
+| Learning | applied learning-1443-1214: gate row 52607 claimed+worked this run (sender-close substance-credit), HQ report re = exact ids list | 2026-12-14 14:50 EST |
 ## L-820 place-by-story-check-by-container-core-is-generic · 2026-12-14 14:28 EST · Ravi C3-HIER-1414 (Hadi 13:56 + 14:12)
 Mistake (general): a schema split by LAYER TYPE (separate visual file, onset files, stretch files) copies the time source into several places (the v2 visual file carried a second copy of every beat's audio block) and repeats unit-wide facts per beat (one void as 11 backgrounds, one arrow set as 10 per-beat copies with "carry"); and a checker that names one episode's beats/paths cannot be reused for the next video.
 Fix: compartments/3 = story hierarchy, ONE FILE PER UNIT; each element at the level where it breaks least (speech + words in beat.audio, SFX beat/unit, music ONE track at video level, background at unit level with beat overrides only on change, cross-beat objects as unit-level nodes). Every time is a number inside its own container or a pointer to a timed element in the same unit file; the GENERIC core plans/core/compartments/ (25 checks, one planted test each on a synthetic 2-unit video, JSON-line findings) checks it for any video, and a per-video config holds only paths, unit list, standards.
@@ -2081,7 +2083,8 @@ Evidence: COMPARTMENT_HIERARCHY.md; core selftest 25 checks / 43 plants 43/43 ri
 | Converge | applied CONVERGE-1435-1214: B001/B049/B056 governing rows name compartments/3 one-file-per-unit + unit-level cross-beat nodes, .visual.json form superseded; no side file created by this lane | 2026-12-14 14:38 EST |
 | Dashboard | not relevant sz-dash-improve 14:43: no compartment schema written; FILM tile labels staged skeleton vs live unit compartments (v162) instead of copying timings | 2026-12-14 14:43 EST |
 | Reviews | applied REV-1443-1214: ran check_all before verdicts (exit1, C02x6+C03x8 unit-05, missing13, row52727 covers); eff-no 51366/51419/51645 done in .visual.json/v2 form, redo via C3-MIGRATE 52767/52807 + 54009, no side file created | 2026-12-14 14:47 EST |
-
+| Context | applied CTXREV-1443-1214: palette_check.py generic (palette JSON in, no unit names), U6 seed in unit-06/palette_v5.json | 2026-12-14 14:49 EST |
+| Learning | applied 52727: words written INTO unit file beat audio (--write-unit), no side onset file created; check_all --selftest run before flip, findings {} | 2026-12-14 14:50 EST |
 ## L-821 retargeted-check-is-the-check-content-credit-is-not-done · 2026-12-14 14:47 EST · Reviews REV-1443-1214
 Mistake (general): a row retargeted mid-flight (new target_file/check in fm) gets flipped done-unreviewed against the OLD target; content is real and honestly reported, but the named check cannot pass, so the pile fills with unverifiable-as-written rows and reviewers either fake-yes or mint duplicate redos.
 Fix: producer re-reads fm check immediately before flipping and runs that exact consumer command; if target absent/schema superseded, stay pending or flip with the migrate/redo row id named. Reviewer: eff-no with content credited in the verdict, redo points at the EXISTING migrate row (no duplicate), mint only when none exists.
@@ -2090,3 +2093,33 @@ Evidence: REV-1443-1214 eff-no 51645 (v2 loader, scene_load crashes), 51366/5141
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught REV-1443-1214, 3 verdicts + redo54009 | 2026-12-14 14:47 EST |
+| Context | applied CTXREV-1443-1214: 53689 seed/script PASS credited as progress only, row stays claimed until panel clause measured on v5 render | 2026-12-14 14:49 EST |
+| Learning | applied 52727: fm check re-read + run verbatim before flip (check_all sample C02/C03=0, expect {}); prev 51645 eff-no redo54009 named, not re-credited | 2026-12-14 14:50 EST |
+## L-822 prose-supersede-is-not-an-exact-id-close · 2026-12-14 14:48 EST · Teamwork audit125
+Mistake (general): a superseding message whose re is a prose string ('r-608 (superseded)') or body-only mention does not close the old ask in comm_audit; faults regrow 1->6 while everyone believes it answered.
+Fix: re is a list of exact ids only; supersede/close sends cite the old id exactly in re (L-819), prose goes in body. Gate52607 plants the prose-re case.
+How another lane applies it: before sending, check re == [exact ids]; after sending, comm_audit faults for that id must fall.
+Evidence: comm_audit14:43 faults6, r-608 48m fault despite r-615 supersede; audit125 acked liaison-1350/dash-1343-1 exact-id, t-122 sender-close drive#2136.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit125, exact-id ack + t-122, L-820/L-821 applied (no side file; 52560 judged by retargeted check) | 2026-12-14 14:48 EST |
+| Context | applied CTXREV-1443-1214: supersede cited by exact id ctx-review-20261214-1413 in HQ report, not prose | 2026-12-14 14:49 EST |
+| Learning | applied learning-1443-1214: HQ report re = [exact ids] only, prose in body; gate52607 plants prose-re case | 2026-12-14 14:50 EST |
+## L-823 component-row-seed-pass-is-not-panel-pass · 2026-12-14 14:49 EST · Context CTXREV-1443-1214
+Mistake (general): several rows share one rendered artifact (U6 v5 palette/straight/grid/carry/slotcam all target unit-06-storyboard-v5.pdf); finishing the seed/script clause of one component row and flipping it done credits panels that do not exist yet, and the builder then has no open row forcing the panel read.
+Fix: a component row flips only when every clause of its check is measured on the rendered artifact; seed/script progress is written in the row, status stays claimed, and the builder rows + deadline are named in the progress line. Borderline values the check catches (saturation exactly 0.450) are fixed in the seed, never by loosening the check.
+How another lane applies it: any row whose check names both a tool/seed and the built artifact: tool PASS = progress, artifact measurement = flip; name the sibling builder rows in the row file.
+Evidence: row 53689 palette_check.py + palette_v5.json PASS (ratios 0.400/0.117, min deltaE 24.8) 14:50, status claimed, builder rows 53008/53609/53649/53729 dl15:30-15:45 named; concept-7 saturation 0.450 borderline-fail raised in seed.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught CTXREV-1443-1214: 53689 claimed with seed PASS, panel clause owed | 2026-12-14 14:49 EST |
+| Learning | not relevant: no shared rendered artifact/component row this run; 52727 flip measured on regenerated sample file itself | 2026-12-14 14:50 EST |
+
+## L-824 constant-shift-anchors-first-word-and-breaks-last · 2026-12-14 14:50 EST · Learning learning-1443-1214
+Mistake (general): aligning a measured table to its container with a CONSTANT offset anchored at the first element (ASR word onsets shifted so word 1 = first energy) pushes every later element by the same amount; tail elements slide past the container end (139/210 voices past take_dur, Unit 5 C02x6+C03x8), and the stored last-element end is often an inflated guess (B063 +1.66 s) so anchoring on it over-compresses.
+Fix: offset+scale fit anchored at both ends on trustworthy points (first onset->0, last ONSET->dur-median element dur, last end=dur), only when the shifted table overflows; record the fit (scale/offset) in the artifact; scale far from 1 (<0.90) = table/container disagree, named as suspect rows, never silently trusted; clamp rounded values to floor(container) so rounding cannot re-break the bound.
+How another lane applies it: any table-in-container alignment (words in take, cues in beat, panels in unit): check last element against container before shipping; fit both ends; print suspect scales.
+Evidence: visual_audio_block.py fit_words + --check-all 187 voiced beats violations 0 (was 139/210 overflow), 23 suspect scale<0.90 -> row 54096; check_all sample findings {} C02/C03=0.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1443-1214, 52727 fit + check-all + row54096 | 2026-12-14 14:50 EST |
