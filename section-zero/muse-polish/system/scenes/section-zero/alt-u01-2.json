@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "A/B variants for Unit 1 (alt-u01-2, row 8444 UALT-U01-2 question-first cold open; Hadi 2026-12-11 21:29/22:23 A/B forks, 2026-12-12 18:26 ALT openings, default keeps playing). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default, approved Unit 1 B001-B008); B is a complete unit container on its own local clock (0 = fork B001, rejoin B009): cold-open question B001 (hold 4.46), tightened task line B002 (hold 3.50, Ravi take owed row 25937 - never parallel, caption card only until it lands), then approved B003-B008 lines/takes 1.407 s sooner, caption cards on black (workshop-reveal design row 25897 not yet drawn). Staged row 40891 from variants.proposed.json, beat compartments (no stored fork/rejoin/length seconds)."
+  "A/B variants for Unit 1 (alt-u01-2, row 8444 UALT-U01-2 question-first cold open; Hadi 2026-12-11 21:29/22:23 A/B forks, 2026-12-12 18:26 ALT openings, default keeps playing). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default, approved Unit 1 B001-B008); B is a complete unit container on its own local clock (0 = fork B001, rejoin B009): cold-open question B001 (hold 4.46), tightened task line B002 (hold 3.50, Ravi take staged row 41331), then approved B003-B008 lines/takes 1.407 s sooner, caption cards on black (workshop-reveal design row 25897 not yet drawn). Staged rows 40891/41331 from variants.proposed.json, beat compartments (no stored fork/rejoin/length seconds)."
  ],
  "variants": {
   "alt-u01-2": {
@@ -33,7 +33,7 @@
      "id": "b",
      "label": "B · question first (cold open, task card sooner)",
      "picture": "own",
-     "why": "B001 new line + Ravi take pace 5.10 in band 4.8-5.4, window-fit 0.10+3.99<4.46, ASR WER 0; B002 new line, take owed row 25937 (caption only until then); B003-B008 unchanged, 1.407 s sooner.",
+     "why": "B001 new line + Ravi take pace 5.10 in band 4.8-5.4, window-fit 0.10+3.99<4.46, ASR WER 0; B002 new line + Ravi take pace 5.06 in band, window-fit 0.05+3.24<3.50, ASR WER 0 (rows 25937/41331); B003-B008 unchanged, 1.407 s sooner.",
      "src": "rows 25897/40891; plans/context/units/unit-01/alt-2/REASON.md",
      "beats": [
       {
@@ -399,6 +399,19 @@
        "at": 0.1
       },
       {
+       "id": "voice-alt-u01-2-b002-b",
+       "asset": "alt-u01-2-b002-ravi",
+       "gain": 0.891,
+       "why": "tightened task line; beat-local onset 0.05 (option-clock at 4.51 = B001 hold 4.46 + 0.05), speech ends beat-local 3.29 inside B002 hold 3.50; pace 5.06 in band; ASR WER 0; rows 25937/41331",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-u01-2-b002-ravi",
+        "previous": null
+       },
+       "beat": "B002",
+       "at": 4.51
+      },
+      {
        "id": "voice-alt-u01-2-b003",
        "asset": "voice-03",
        "gain": 0.756,
@@ -530,6 +543,16 @@
    "speech_s": [
     0.07,
     3.991
+   ]
+  },
+  "alt-u01-2-b002-ravi": {
+   "src": "assets/audio/voice/alt/alt-u01-2-b002-ravi.wav",
+   "sha256": "55354cf270b5747a39691c869fec718eb37f03228ac89a6e147a68349c933d4e",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 145, words exactly as option B002 narration, never clone, not time-stretched; 16 syll / 3.162 s speech at -35 dBFS = 5.06 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, peak -2 dBFS; ASR faster-whisper-small.en WER 0.0 exact row 41331). Regenerated row 41331: parent 25937 take 154472B sha256 4bbbb089 (speed145 pace5.33) absent on Ravi VM. Clone swap only at final run.",
+   "dur_s": 3.383,
+   "speech_s": [
+    0.075,
+    3.237
    ]
   }
  }
