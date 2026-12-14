@@ -5825,7 +5825,25 @@
          253,
          95
         ],
-        "why": "boatness label, existing void label asset (b072-075a label-void-boatness, STANDARDS v1.1a #F2EEF6 NotoSans-Bold 50 px, cap 36 px >= 34 px target; cut bbox 16 px = legibility defect not copied, B062.md CTX-ASSET). Bottom-right of the fan as code places [(830,572),(992,610)] (purpose_return.py:168). One of only two labels (B062.md GAPCLOSE-B062-0815; B063.md:56). In fully legible 1.9 s before \"boatness\", never a grey ghost through the naming line."
+        "why": "boatness label, existing void label asset (b072-075a label-void-boatness, STANDARDS v1.1a #F2EEF6 NotoSans-Bold 50 px, cap 36 px >= 34 px target; cut bbox 16 px = legibility defect not copied, B062.md CTX-ASSET). Bottom-right of the fan as code places [(830,572),(992,610)] (purpose_return.py:168). One of only two labels (B062.md GAPCLOSE-B062-0815; B063.md:56). In fully legible 1.9 s before \"boatness\", never a grey ghost through the naming line. Pulse row 3250 LAYER-B062-4 on 'boatness' (SYNC rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys in src-window time = timing.src[0] 470.999855 + beat-local, cf. B061 pulses row 3244): peak src 473.929855, 20ms before stressed BOAT /b/ burst clip 2.70 after 2.60-2.68 closure, peak beat-local 2.93; peaks >=0.5s apart (gaps 2.48s, 2.80s; 1.45s after B061 'stay' peak). No pulse on 'step' itself: the dashed step drawing on (beat-local 1.50-2.76) is that mention's attention event, and scaling the full-frame step group mid-draw would detach its endpoints; 'direction' pulses the completed step about its midpoint origin [0.642,0.398]. No pulse on look/little/tip/apart/where/come (no on-screen object named; tip is the step endpoint already drawn to).",
+        "tracks": {
+         "scale": [
+          [
+           473.779855,
+           1
+          ],
+          [
+           473.929855,
+           1.1,
+           "smooth"
+          ],
+          [
+           474.129855,
+           1,
+           "smooth"
+          ]
+         ]
+        }
        }
       ],
       "why": "boatness mean arrow + tip dot + label, entering together 402.85-403.10 node (film 404.98-405.23): after \"houseboat\" ends (film 404.939), >=0.2 s before \"step\" (film 405.70) and \"boatness\" (film 407.18)."
@@ -6388,7 +6406,29 @@
         }
        }
       ],
-      "why": "dashed step boatness tip -> houseboat tip (B062.md PICTURE picture/picture_delta; concept_map.py:20-30 difference(): dash 3 px, pitch <=14, gap 5.5, head <=12, ink (235,245,244) BGR; x1.3, dash width 4 = leader floor). Drawn 403.30-404.55 node (film 405.43-406.68) = 1.25 s like the cut 408.55-409.7 (1.15 s): starts 0.27 s before \"step\" (film 405.70), reaches the houseboat on \"tip\" (film 406.62), before \"sets it apart\"; then both endpoints held through \"Where does that direction come from?\" to beat end (notes.py:29-30; GAPCLOSE-B062-1010 hold across B063 seam)."
+      "why": "dashed step boatness tip -> houseboat tip (B062.md PICTURE picture/picture_delta; concept_map.py:20-30 difference(): dash 3 px, pitch <=14, gap 5.5, head <=12, ink (235,245,244) BGR; x1.3, dash width 4 = leader floor). Drawn 403.30-404.55 node (film 405.43-406.68) = 1.25 s like the cut 408.55-409.7 (1.15 s): starts 0.27 s before \"step\" (film 405.70), reaches the houseboat on \"tip\" (film 406.62), before \"sets it apart\"; then both endpoints held through \"Where does that direction come from?\" to beat end (notes.py:29-30; GAPCLOSE-B062-1010 hold across B063 seam). Pulse row 3250 LAYER-B062-4 on 'direction' (SYNC rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys in src-window time = timing.src[0] 470.999855 + beat-local, cf. B061 pulses row 3244): peak src 476.729855, 20ms before stressed di-REC-tion REC onset clip 5.50, peak beat-local 5.73; step fully drawn by beat-local 2.76; peaks >=0.5s apart (gaps 2.48s, 2.80s; 1.45s after B061 'stay' peak). No pulse on 'step' itself: the dashed step drawing on (beat-local 1.50-2.76) is that mention's attention event, and scaling the full-frame step group mid-draw would detach its endpoints; 'direction' pulses the completed step about its midpoint origin [0.642,0.398]. No pulse on look/little/tip/apart/where/come (no on-screen object named; tip is the step endpoint already drawn to).",
+      "tracks": {
+       "scale": [
+        [
+         476.579855,
+         1
+        ],
+        [
+         476.729855,
+         1.1,
+         "smooth"
+        ],
+        [
+         476.929855,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.642,
+       0.398
+      ]
      },
      {
       "id": "b062-leader-houseboat",
@@ -6421,7 +6461,25 @@
        292,
        95
       ],
-      "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made with the exact void-label recipe (NotoSans-Bold 50 #F2EEF6, reproduces void-boatness/void-house to 0 alpha diff); 0.26 s before \"houseboat\". No boat pictures on screen in B062 (B062.md ASSETS not-on-screen row)."
+      "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made with the exact void-label recipe (NotoSans-Bold 50 #F2EEF6, reproduces void-boatness/void-house to 0 alpha diff); 0.26 s before \"houseboat\". No boat pictures on screen in B062 (B062.md ASSETS not-on-screen row). Pulse row 3250 LAYER-B062-4 on 'houseboat' (SYNC rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys in src-window time = timing.src[0] 470.999855 + beat-local, cf. B061 pulses row 3244): peak src 471.449855, 20ms before /h/ onset clip 0.22 in placed B062_ravi.wav (voice beat-local at 0.25), peak beat-local 0.45; peaks >=0.5s apart (gaps 2.48s, 2.80s; 1.45s after B061 'stay' peak). No pulse on 'step' itself: the dashed step drawing on (beat-local 1.50-2.76) is that mention's attention event, and scaling the full-frame step group mid-draw would detach its endpoints; 'direction' pulses the completed step about its midpoint origin [0.642,0.398]. No pulse on look/little/tip/apart/where/come (no on-screen object named; tip is the step endpoint already drawn to).",
+      "tracks": {
+       "scale": [
+        [
+         471.299855,
+         1
+        ],
+        [
+         471.449855,
+         1.1,
+         "smooth"
+        ],
+        [
+         471.649855,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      }
     ]
    },

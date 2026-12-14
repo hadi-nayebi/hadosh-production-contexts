@@ -9,7 +9,8 @@
   "UPDF-APPLY-U04-B045 (row 11171, 2026-12-13): B045 held frame replaced by stamped P14/P15 picture - home houseboat acts the three moves (size slide right + ghost, history slide back + ghost, speed lift with dashed drop line, ring and tray ghost), each tray axis arrow lighting only during its move, cutter fades as focus narrows; local window 298.189-304.163 = screen 305.922-311.896. Built on queued 11161 spool copy 1797190341145 (base 015b26f354b7).",
   "LAYER-B040-1 (row 3115, 2026-12-14): B040 compartment now declares its background/space layers (b036-world, b039-map-halo, b039-map, all continuous from B039, nodes in b036-040.json) ahead of flash-b040/print-b040, matching B041-B045; declaration only, no node/timing/picture change, no skeleton black under B040.",
   "LAYER-B040-2 (row 3116, 2026-12-14): B040 main-asset layer verified placed and declared in the compartment - flash-b040 + print-b040 (nodes in b036-040.json, never edited here) over the LAYER-B040-1 space, shutter the sole SFX; approved Unit 4 PDF panel P8 governs (cream-bordered snapshot of the 13-ray map fills frame on 'picture', shrinks lower-right, settles as keepsake card; cutter plate arrives beside houseboat plate, tag fix row 30025). Declaration/source record only, no node/timing/picture change; owed picture fixes stay with their own rows (r2-D6 two cards, r2-A1 snapshot remake, 30025 tag).",
-  "LAYER-B040-3 (row 3117, 2026-12-14): B040 camera layer declared in the compartment - visual.camera one held pose key at [@B040, 0], pose inherited from the settled B036-B039 low oblique tray view, hold/no interpolation, no camera-move key inside B040 (cut framing identical 264.6/266.5, flower(824) still; plans/context/B040.md style.camera_unit checked, camera fixed from B032, approved Unit 4 PDF panel P8), matching the B043/B047/B049 camera-hold form. Declaration only, no node/timing/picture change; B041 inherits the same pose."
+  "LAYER-B040-3 (row 3117, 2026-12-14): B040 camera layer declared in the compartment - visual.camera one held pose key at [@B040, 0], pose inherited from the settled B036-B039 low oblique tray view, hold/no interpolation, no camera-move key inside B040 (cut framing identical 264.6/266.5, flower(824) still; plans/context/B040.md style.camera_unit checked, camera fixed from B032, approved Unit 4 PDF panel P8), matching the B043/B047/B049 camera-hold form. Declaration only, no node/timing/picture change; B041 inherits the same pose.",
+  "LAYER-B040-4 (row 3118, 2026-12-14): B040 pulse layer declared in the compartment - visual.pulses records both spoken mentions with pulse none: 'picture' cue is the flash+shutter itself (r2-D2, pulse-picture-b040 must not be re-added), 'pattern' is carried by the full-frame print shrink over the map (a map pulse would be hidden/competing). No signal, node, timing or picture change; never b036-040.json."
  ],
  "beats": [
   {
@@ -54,7 +55,23 @@
        "src": "plans/context/B040.md style.camera_unit (checked) + hadi_direction[2] camera fixed from B032 + approved Unit 4 PDF panel P8 (plans/context/units/unit-04/APPROVED.md)"
       }
      ]
-    }
+    },
+    "pulses": [
+     {
+      "mention": "picture",
+      "object": "flash-b040/print-b040",
+      "pulse": "none",
+      "why": "LAYER-B040-4 (row 3118) pulses: no separate 'picture' pulse - the camera flash + shutter on 'picture'-0.12 IS the cue (one cue per mention, never two at once; a pulse peak at onset-20ms would sit ~0.11s from the flash peak, under the >=0.5s rule)",
+      "src": "plans/context/B040.md aud.pulses + clock.staging_film (PLN-B040-043-v2 r2-D2; ATOM-B040-1 pulse-picture-b040 must not be re-added) + approved Unit 4 PDF panel P8"
+     },
+     {
+      "mention": "pattern",
+      "object": "b039-map/print-b040",
+      "pulse": "none",
+      "why": "LAYER-B040-4 (row 3118) pulses: no 'pattern' map pulse - at that mention the snapshot print still fills the frame and is mid-shrink over the 13-ray map, so a map pulse would be hidden under the print and compete with the keepsake move that already carries the mention; the settled map's own pulse was B039 'map' (pulse-map-b039)",
+      "src": "plans/context/B040.md aud.pulses (pattern candidate measured) + visual.timeline_from_chatgpt_code photo_slide (full-frame print shrinking) + approved Unit 4 PDF panel P8"
+     }
+    ]
    },
    "built": {
     "job": "EXEC-B040-REPLACE-SKEL",
