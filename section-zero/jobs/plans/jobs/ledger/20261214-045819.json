@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0450",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0450 HQ escalation liaison-20261214-0450 live push 33985 dl05:15",
+  "enqueued_at": 1797242048.394844
+ },
+ {
+  "job_id": "ESC-B026-SHIFT-0430",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/VERIFY.md",
+   "jobs/ctx/39931.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VERIFY.md": [
+    8866,
+    10712
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "blocker: 38764 landed b53bd4f verified; other-fragment +2.133 shift cold-render pixel-identical FAIL, held-plane clock+vessels track blocker, VERIFY updated",
+  "enqueued_at": 1797242197.536242
+ },
+ {
+  "job_id": "ANCHOR-U04-P16",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/reports/ANCHOR-U04-P16.md",
+   "jobs/ctx/37037.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B046.md": [
+    67240,
+    68964
+   ],
+   "ANCHOR-U04-P16.md": [
+    0,
+    854
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 4 approved P16 into B046",
+  "enqueued_at": 1797242222.3359807
+ },
+ {
+  "job_id": "ANCHOR-U04-P15",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/ANCHOR-U04-P15.md",
+   "jobs/ctx/36997.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B045.md": [
+    82812,
+    84441
+   ],
+   "ANCHOR-U04-P15.md": [
+    0,
+    904
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P15 anchor block in B045.md verbatim desc_v7 + narration, owning rows 37837/30025",
+  "enqueued_at": 1797242225.754856
+ },
+ {
+  "job_id": "SWEEP-0458",
+  "author": "ravi",
+  "files": [
+   "context/tests/test_branchsync_incompleteread.py"
+  ],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
