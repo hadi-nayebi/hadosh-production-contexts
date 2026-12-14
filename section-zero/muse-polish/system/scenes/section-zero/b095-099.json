@@ -8,7 +8,8 @@
   "TX-U11-LOCK (row 11822, 2026-12-13): Unit 11 LOCKED transcript (Hadi 2026-12-13 04:37, plans/context/units/unit-11/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B095 B095.1 B095.2 B095.3 B095.4 B095.5 B096 B096.1 B097 B097.1 B097.2 B097.3 B098 B098.1 B098.2 B098.3 as audio+caption on black (B095 silent ~4 s); pre-lock B095-B097.1 wording and the b095/b096/b097/b097a void nodes removed from the runtime (picture is later LAYER jobs per Unit 11 PDF row 11832); B099 stays as the Unit 12 anchor, shifted +52.780918 s (BEAT_IDS.md: B099/B102 not retired); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made.",
   "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 LOCKED transcript (Hadi 2026-12-13 06:58, plans/context/units/unit-12/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B099 B099.1 B099.2 B099.3 B100 B100.1 B100.2 B100.3 B100.4 B101 B101.1 B101.2 as audio+caption on black; pre-lock B099 wording and b099-void removed from the runtime (picture is later LAYER jobs); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made.",
   "LAYER-B095-4 (row 3562, 2026-12-14): B095 pulses declared zero - locked silent beat, no spoken mentions, no pulse signal; camera pull-back (LAYER-B095-3) is the sole cue. AUDIO-BASE-100 pending, staging only.",
-  "LAYER-B097-4 (row 3574, 2026-12-14): B097 pulses declared word-tied (Sentences/add/boat/lake/keeper; dawn/home suppressed by >=0.5 s spacing). AUDIO-BASE-100 pending, staging only."
+  "LAYER-B097-4 (row 3574, 2026-12-14): B097 pulses declared word-tied (Sentences/add/boat/lake/keeper; dawn/home suppressed by >=0.5 s spacing). AUDIO-BASE-100 pending, staging only.",
+  "LAYER-B097a-4 (row 3580, 2026-12-14): B097.1 pulses declared word-tied (lantern/shore; waited/far suppressed). AUDIO-BASE-100 pending, staging only."
  ],
  "beats": [
   {
@@ -432,6 +433,42 @@
        "max_px_per_frame_720p": 0,
        "why": "LAYER-B097a-3 row 3579 camera: hold at identity for the whole beat - B097's widen settled at scale 1.0 with the sentence in frame, and the second sentence joins in that same frame so the combined total's turn is the only motion cue; no push, pull, pan or cut, x/y/scale constant, peak 0 px/frame. Beat-local anchor only, no absolute film second. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion from this row.",
        "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:19 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:44,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B097a-4 (row 3580) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once (brighten/scale amount 0.10 attack 0.15 release 0.20, no colour change). Beat-local peaks from plans/context/audio/onsets/B097.1.json (lantern 0.33, shore 1.77): peaks 0.31 / 1.75, gap 1.44 s. 'waited' (onset 0.63) and 'far' (onset 1.53) name no separate on-screen object beyond the lantern/shore spheres already pulsed, and 'waited' would sit 0.32 s after the lantern peak, inside the spacing; function words (A/on/the) likewise none. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row; wire each entry as a word-anchored signal {beat B097.1, word_id, offset_s -0.02} at final audio lock, re-measuring onsets on the locked take (onset file: corrected ASR estimates, verify by ear/energy). No absolute film second stored.",
+     "src": "plans/context/audio/onsets/B097.1.json (beat-local word onsets lantern 0.33, waited 0.63, far 1.53, shore 1.77) + plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:19 (locked B097.1 wording) + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:44,80-94 (lantern gold / shore aqua families light as words spoken) + this fragment b097.1-sentence-joins children/data.families_lit (LAYER-B097a-2 row 3578)",
+     "mentions": [
+      {
+       "mention": "lantern",
+       "target": "b097.1-sphere-lantern-320",
+       "anchor_word": "lantern",
+       "word_id": "B097.1.w02",
+       "word_onset_s": 0.33,
+       "peak_s": 0.31,
+       "why": "lantern gold family lights as its word is spoken (families_lit, choreography); first content word of the second sentence"
+      },
+      {
+       "mention": "waited",
+       "target": "b097.1-sphere-waited-490",
+       "pulse": "none",
+       "why": "verb naming no separate object beyond the lantern already pulsed; onset 0.63 is 0.32 s after the lantern peak, inside the >=0.5 s spacing"
+      },
+      {
+       "mention": "far",
+       "target": "b097.1-sphere-far-1000",
+       "pulse": "none",
+       "why": "adjective modifying shore, no separate object; its cue is carried by the shore pulse 0.24 s later"
+      },
+      {
+       "mention": "shore",
+       "target": "b097.1-sphere-shore-1150",
+       "anchor_word": "shore.",
+       "word_id": "B097.1.w07",
+       "word_onset_s": 1.77,
+       "peak_s": 1.75,
+       "why": "shore aqua family lights as its word is spoken (families_lit, choreography); 1.44 s after lantern peak"
       }
      ]
     }
@@ -3283,6 +3320,24 @@
       "peak_px_per_frame_720p": 0,
       "why": "sentences add up the same way and nothing about the adding picture changes as pieces grow, so the frame holds and the total's turn carries the beat; staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion",
       "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:19 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:44,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     "pulses": {
+      "job": "LAYER-B097a-4",
+      "row": 3580,
+      "peaks_s": [
+       0.31,
+       1.75
+      ],
+      "targets": [
+       "b097.1-sphere-lantern-320",
+       "b097.1-sphere-shore-1150"
+      ],
+      "suppressed": [
+       "waited (0.32 s after lantern peak, no separate object)",
+       "far (adjective, carried by shore pulse)"
+      ],
+      "why": "word-tied pulses, peak 20 ms before stressed onset, >=0.5 s apart; declaration in beat B097.1 visual.pulses; staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion",
+      "src": "plans/context/audio/onsets/B097.1.json + plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:19 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:44,80-94"
      }
     },
     "children": [
