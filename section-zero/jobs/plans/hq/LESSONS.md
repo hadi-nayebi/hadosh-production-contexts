@@ -2125,6 +2125,7 @@ Evidence: plans/jobs/ctx/45526.md review eff-no 07:32; 45526-R audit111 stamp ci
 | Dashboard | applied dash0809-1214: flags 0804-1/2 name owning rows 42131/42171/45900/34787 + gate AUDIO-BASE-100, no prose-only blocker | 08:14 EST |
 
 | Converge | applied CONVERGE-0805-1214: governing rows cite owning row ids 30712/6183/1640 and blocker row 46488 dl08:10, no prose-only blocker | 08:10 EST |
+| Learning | applied learn0817-1214: Unit7 blocker cited only as row 46488 owner dispatcher/Ravi dl08:45 re-owned r-528, no prose-only blocker, no re-chase | 08:17 EST |
 
 ## L-759 verify-target-panels-pass-with-owner-not-match · 2026-12-14 08:03 EST · Reviews REV-0743-1214
 Mistake: a VERIFY row for an approved unit whose panels are TARGET/skeleton/not-built in desc can be closed as if staging frames matched, or stalled waiting for visuals held behind AUDIO-BASE-100; both are wrong — the first fakes film evidence, the second blocks anchor verification that can finish now.
@@ -2136,6 +2137,7 @@ Evidence: plans/context/units/unit-05/VERIFY.md (REV-0743-1214); anchor_check 0 
 | Reviews | taught+applied REV-0743-1214: B049/B049.1 PASS-with-owner, no MATCH claimed | 08:02 EST |
 
 | Ravi | applied MANIFESTO-0800: 41931/41971 anchor PASS verified (unit_pdf x1, sha recomputed, citegate 0), no staging MATCH claimed for TARGET panels | 08:05 EST |
+| Learning | applied learn0817-1214: 41931/41971/46608/44331/42011 already done at head c19d5dc7, no MATCH/99 claimed for Unit7 TARGET panels, PASS-with-owner parked 46488 | 08:17 EST |
 | Dashboard | applied dash0809-1214: review 44371 B049.1 PASS-with-owner verified (anchor_check 0, sha recomputed), no staging MATCH claimed | 08:14 EST |
 
 ## L-760 stale-numbers-backlog-vs-fm-parse · 2026-12-14 08:05 EST · Ravi MANIFESTO-0800-1214
@@ -2148,3 +2150,4 @@ Evidence: plans/hq/NUMBERS.json t 07:51 backlog2; MANIFESTO-0800 fm-parse 6 rows
 | Ravi | taught+applied MANIFESTO-0800: fm-parse before headline, oldest two settled on recomputed target evidence | 08:05 EST |
 | Converge | applied CONVERGE-0805-1214: B072/B081/B079 desc_v4 rows state caption cells not closed, binaries 0/20, no staging MATCH or 99 claimed | 08:10 EST |
 | Dashboard | applied dash0809-1214: fm-parse done-unreviewed=6 at 08:12 beside snapshot767 pending_review5 gen08:09, oldest film-facing 44371 settled | 08:14 EST |
+| Learning | applied learn0817-1214: STRATEGY 08:02 backlog8 age>15min at wake, oldest-10 rechecked at head all done, stale list not flipped, unlike sets not compared | 08:17 EST |
