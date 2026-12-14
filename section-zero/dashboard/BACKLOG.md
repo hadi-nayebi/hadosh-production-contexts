@@ -1,3 +1,4 @@
+- [x] 2026-12-14 06:44 collector v152 five problems: (1) plan-ready history119 beside film96 unlabelled face -> face_label universe delta+23; (2) shared pack4 beside approved5 (06:31) -> pack_gap/face_label, fresh collect pack5/5 unit-05.pdf; (3) ESC unclaimed7 due<=30m invisible in strategy band -> esc_face_label+claimable; (4) tree film units15 all 0 beats beside context14 -> units_face_label; (5) lessons missing L-744..749 stamp L-743 -> Applied rows + stamp L-749, missing[]. test_v152 PASS snapshot751 pushed. OPEN: page shows new face_labels + owed TRENDS/BEATS wording, flags0644 checks07:15/07:30.
 - [ ] 2026-12-14 05:42 inspect v151 390px overflow0 FILM verified; page owed: TRENDS strategy fin/rev + pending definition labels (67 vs 85/h, 27 vs 11), EST on staged-read/backlog/next-check/since, BEATS '10 locked-not-approved (14/14 transcripts locked)', VISUAL UNITS live definition, expanded TRENDS 412 capture.
 - [x] 2026-12-14 05:40 collector v151 five problems: (1) stretch live_known from capped60 ids -> U6-U14 0/false beside known195 -> ids_all full set; (2) stretch() ignored unit-NN.json frags + point beats excluded -> live=false U3-U14 beside frags19/19 -> unit_frags + point counts; (3) beats_not_build_done capped40/103 no count -> count/shown/note; (4) red_why omitted staged14.8s shorter than live -> named, flag0540-1; (5) lessons stamp L-736 lag7 missing[] -> stamp L-743. test_v151 PASS snapshot738 pushed. OPEN: inspect verify, flags0540 checks06:25/06:30, flag0530-1 check06:30 root40811 done-unreviewed05:35.
 - [x] 2026-12-14 03:44 collector v149 five problems: (1) AUDIO gate 28 parked shown vs 45 held (28+17 pending, main50) -> held/pending_held split, row35623; (2) SURGE face vs main ELEVATED operating (backlog30/proj60/oldest0.5 below bands) -> operating ELEVATED face both; (3) completeness 55.0->49.3 oscillation labelled denominator break -> scorer universes alternating, row35670; (4) reviewers0.0 beside reviewed77/h unlabelled -> face_label; (5) U05 chip fresh owed vs fresh_status_v6f PASS01:53 held79 + lessons stamp L-722 lag4 -> chip fixed, stamp L-726, lesson L-727 taught. Snapshot711 pushed, ship2c3708b (mirror non-FF), inspect390px FILM/TRENDS verified 0 overflow no UTC; page edit dispatched: blocking '45 parked' wording, U05 face chip, BEATS units state. OPEN: flags0344 checks04:45, page edit verify.
@@ -342,3 +343,24 @@
 - [ ] ship mirror non-FF muse/sz-dashboard (9eb5ea9 local only) — branch decision owed
 - [ ] Mirror owed: 510caf0 mirror FAILED 422 non-fast-forward; next ship mirrors HEAD, never force
 - [x] 2026-12-14 04:43 collector v150 five problems: (1) review face 34=19+16 false -> series vs now33=17+16; (2) staging_ahead0 beside staging04:23/live00:44 -> labelled no landed batch; (3) ghost3 unnamed -> ghost_detail 21675/30712/30752; (4) SKEL-U pct100 done0 U5 caption claimed -> caption/TX open + pct_label; (5) U04 chip public edition owed/U05 v6f vs v7 disk04:40 -> chips fixed chip_stale=[] snapshot725. Page inspect 390px overflow0: top 334 words/16 tiles, FLAGS green0 beside gate, REF0/14 above approved, BEATS 4+10 locked wording, bare EST times -> page edit owed next run (inspect report-only this run).
+
+## 2026-12-14 08:04 batch
+- [x] live unchanged false (06:02/110m beside 07:35 audio fix) -> v153 snapshot766
+- [x] staged_stale true at current head -> v153 read-age label
+- [x] pending337/held1160 unlabelled vs jobs110/1135 -> face_labels v153
+- [x] ESC due<=30m past-dl, 4/56 no +more -> overdue/+50more v153
+- [x] lessons L-754..757 missing -> applied, stamp L-757
+- [ ] TRENDS 6/h vs fin37/h face window labels (page)
+- [ ] stale context 34m badge source refresh
+
+## 2026-12-14 08:42 batch
+- [x] FOCUS R-CHART-CORRECT 100% open + R-DYNAMIC-STRATEGY missed -> v154 _requests_parse snapshot775
+- [x] TRENDS ELEVATED op beside SURGE adoption08:32 -> v154 _adopted_mode
+- [x] live head c9f1fa3 08:12 current at 08:38 (ref 1922d0a) -> branch TTL60 + head_read_stale label
+- [x] lessons stamp L-757 lag5 missing[] -> L-763
+- [ ] TRENDS window labels on face (page, carried)
+- [ ] REQUESTS.md move R-CHART-CORRECT to DONE (done_unmoved, main)
+- [ ] page: FILM/TRENDS faces wordy, live head below fold, stale ages unlabelled, 76/h vs 61/h windows (inspection 08:41 snapshot775, overflow0)
+
+- [x] 2026-12-14 09:41 v155: adoption REJECT-first, dup fm keys L-771 (16 dangerous), ESC overdue recomputed, projected/oldest labels — snapshot787 pushed, test_v155 PASS
+- [ ] 2026-12-14 09:41 verify page edit rendering v155 labels 412/390 overflow0; flag0944-1 dup fm check10:45; flag0931-1 ear rows check10:15

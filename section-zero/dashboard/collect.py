@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 151  # v151 (05:40): stretch live_known computed from beats_live_known_ids capped60 -> Units6-14 read 0/false beside beats_live_known195; full ids_all apart + shown/note; stretch() ignored unit-NN.json frags + point beats excluded from nlive but counted in denominator -> live=false U3-U14 beside 19/19 frags; beats_not_build_done capped40/103 no count; red_why omitted staged 14.8s SHORTER than live. v150 (04:44): review face equation 34=19+16 false (series vs now apart); staging_ahead 0 beside staging head newer than live labelled; ghost_detail reasons; SKEL-U pct100 done0 labelled. v149 (03:44): gates count pending+parked held (AUDIO 28 parked shown vs 50 held=30 parked+20 pending main TLDR03:33; pending behind gate can be claimed/waste slots); strategy SURGE step-up below SURGE bands (backlog30/proj60/oldest0.5, prev ELEVATED) operating=ELEVATED face both; completeness oscillation two scorer universes alternating (55.0@03:28->49.3@03:29) labelled not denominator break; reviewers 0.0 face_label vs reviewed77/h; U05 chip fresh PASS held79. v148 (02:40): strategy operating_mode ELEVATED when NORMAL label but finished>reviewed+slope>0 (L-715; face NORMAL backlog34 beside HQ ELEVATED operating adoption 02:31, finished101>reviewed70); dir.finished_h/reviews_h face_labels (trend 72/30 beside STRATEGY 101/70 unlabelled universes); workers face_label running/slots vs job rows. v147 (01:52): noema ago() clamp >=0 (n-1151 01:56 future_stamp=true beside min_ago=-5 snapshot688; future flag kept, negative age never shown). v146 (01:47): blocking gate named at any live-unchanged age (AUDIO28 beside red=False/empty at 60m); shared approved_units PDFs only (5 incl MANIFEST/README beside 3 approved); REF stale>120m pct=null apart (14/14 stale 217-692m bars read current); dir.review face_label universe (61 vs pending45). v145 (00:39): intentional parked gates RETIRED92+FINAL-RUN4 apart from blocking (117/red25 beside AUDIO21); UPDF pct=PDF score not row done (U04 0 beside85, U12 100 beside66); strategy band carries current pending beside stale backlog101; claimed rows stale>90m = ghost (18859/21888 beside ghost0, L-701); lessons L-699..704 applied. v144 (00:32): reviews origin future_stamp only >2m ahead (LOG heading 00:28 beside gen00:27 read future; v68 workers rule, test_v144). v143 (23:59): strategy band stale >15m not >30 (23:38 SURGE backlog101 beside pending_review73 at 23:58 read current); learning last_activity = newest learning-lane row, knowledge time apart (22:45/age73 beside active 9/h). v142 (23:37): learning origin read quiet from stale LEARNING_LOG while lane finished 8 rows/h (lane: in jobrec, by_lane meta); context origin 127 was all-lane finishes labelled context; trajectories strategy band (mode/backlog/age, STRATEGY.json+HISTORY); film red_why names blocking gate (AUDIO-BASE-100, 117 parked, live unchanged 423m read green/empty). v141 v140 (22:05): F0 requests (Hadi 22:02 REQUESTS.md tracked to 100%) — focus.requests open/done ids; FOCUS tile face was F1-F5 only. v139 (21:44): unit chips stale vs disk (U02 v5 built21:37 chip v4 building; U11 v2 20:49 chip v1) — beats.chip_stale compares chip vN to newest storyboard-vN.pdf on disk + warning chip. v138 (20:36): staged_not_live 31 were ALL alias/noncanonical tokens (B075a/B094a-j/B069 folded) beside live 195/195 — universe count + tokens apart (v104 class, staged site); red_why dangling separator when only retarget debt + retarget row ids named in gates (all gates, not top-4 sum); FOCUS panel (FOCUS.md areas + shared-pack reviews) — dashboard had no focus/shared-pack number after Hadi 19:59/20:30 shift. v137 (19:44): stale-served noema panel froze min_ago at verify time (last_from 17:35 read 0m ago at 19:38, last_ask 1m) — stale_panel re-ages at/min_ago + stale_age_min on serve (test_v137). v136 (18:44): JSON-COMPARTMENTS gate done 18:22 live v99 but 387 rows still parked waiting_for it read as a blocking gate on FILM tile — gates now carry retarget_debt (parked behind a DONE gate) apart from blocking parked, red_why names it; U02 fresh25/25 U03 fresh26/31 U04 fresh13/18 chips (unit_events). v135 (17:44): live head moves on HQ commits -> frag cache wiped, reader-cap 304 on b021-025 left beats_live_known 190/195 frags18/19 beside unchanged 20:14.9; prev frag beats kept and reused when film_seconds unchanged (labelled live_frag_fallback); gates: waiting_for_prev prose 'LAYER-B076 picture nodes' counted as gate no-row — prev counts exact id only, waiting_for id+(:|(|quote) (test_v135). v134 (17:36): flag 1655-4 false-closed — last-segment 'closed copy kept' (B002 dedupe note) matched v87 bare 'closed' substring, open flag vanished open3->2 dropped=[]; last-segment close now needs closed+(time|by|(|: ) state form, adjective 'closed copy' excluded + 'supersedes 485fa1b' substring retired every -4 flag, supersede now full-id/HHMM word-bounded (test_v134). v133 (17:07): live panel ok=false GitHub 304 on commits?sha=muse/section-zero-polish&since=<10-min bucket> serving last good 16:44 — bucketed since key misses previous bucket cache, reader-cap 304 returned raw though stale body cached; _gh_cached now serves expired/previous-bucket cached body on any >=300. v132 (16:44): live_film_time reset to None on EVERY live head change (HQ commits move head) then root-path lookup re-derived 12-11 10:58, unchanged 3213m beside live 20:14.9 changed 15:12 — head change clears frag beats only, film time re-derived once from FRAG_DIR commits (src=fragpath), never root path; gates counted (JSON-COMPARTMENTS 379 parked + AUDIO-BASE-100 11 via waiting_for_prev invisible on FILM tile); REF.md age/stale labelled (U07-U14 REF 10:24-13:19 pre-audio-live read ok0 current). v131 (16:05): live last_push 120m beside head 15:12 (47m) gen15:59 — /commits?sha=muse/ list not in v129 pointer-TTL set (1800s cache, pushes_24h=1) and last_push ignored head commit t; commits-by-branch TTL240 + last_push=max(pushes+[head]). v130 (15:45): live frag b021-025.json 1.16MB > Contents API 1MB -> content empty, loop break hid all 15 later frags (beats_live_known 20/195, landed_not_live 77 invented beside live 20:14.9 whole film); blob-API fallback by sha + continue not break + recursive beat ids; runtime_gap -15.1s read '-1:44.9' sign fix; SKEL-U audio-live U01-U03 b-frags. v129 (15:15): mutable pointers (branches/refs/root+frag contents by branch name) cached 1800s -> live v97 20:14.9 12f52f4b at ~15:10 invisible, snapshot15:14 still 4:52.8 9228852 from 14:46 cache (v127 warm-key recurrence); those keys TTL 240s + ghbudget pointer cap-exempt, sha-pinned/other keep 1800; SKEL-U audio-live from live unit frags. v127 (14:21): live() contents ref={sha} is a cold cache key -> reader-cap 304 -> stale 4:38 d93aa84 served 20m after live moved 13:59 to 92288528 4:52.8, while ref=branch-name key was warm in cache; live root+frag reads now ref={VIDEO} (shared warm key with film_pipeline). v126 (13:44): cron busy is PRE-refill (13:34 busy0 refilled4 STATUS busy4 correct, v123 cron-wins read mismatch + zero dropped by `if _run73` -> workers running None ?/4 beside job_rows_running4) -> cron effective=busy+refilled, zero x/y accepted; parked promo auto-supersede older copy (0445+0608 both parked, open_total2 for one promotion, v122 word-only); promo_stale vs staging_head not staged_head (61a449d candidate read fresh while staging cf841c0). v125 (12:44): SKEL-U counted TX-U-LOCK rows (U4-U9 skeleton done, no SKEL-U row exists) -> SKEL-U rows only + TX apart in label; UPDF stage_label short chip (full pdf_chip deep, 70-char cell); REF ok X/Y rows; completeness dir=break not down -5.7 (denominator -17.4); workers dir face_label 15m avg. v124 (12:07): negative-age sweep — last_jobs_age_min=-5 (spawns read ~5m after NOW=collect-start, completions 11:58 beside gen11:53; v118/v119 class, 3rd+ sites) + headline/log/spawns/stale ages clamped >=0, test_v124 planted. v123 (11:44): workers STATUS vs same-minute cron busy mismatch (11:35 cron busy2 named rows, STATUS busy=4 boilerplate read 4/4 green) — cron busy wins, status_mismatch named; flags promo candidate staleness vs staging head (parked e2827bf 13:31 vs staged 73b32e0 14:24); test_v123 planted. v122 (10:44): flags superseded parked promo dedupe (3 parked copies of one promotion, open_total 5 vs true 2 open+1 parked), flags rows shipped open/parked only (91 rows/114KB closed history bloated first paint), ghost unknown <10m claimed (rows claimed 10:28 read ghost at 10:33); test_v122 planted. v121 (09:44): REF ok= parse + redo-row ids + REF done/total=ok/rows (U02/U03 ok0 read done-unreviewed pct null, U04-12 pct0 beside done1/1; test_v121). v120 (08:40): unit_pipeline dead rows (duplicate/superseded) excluded from stage denominator — Unit12 UPDF read 'part done 50%' from 1 done + 1 duplicate beside stale 'PDF not yet' chip (row12820 PDF v1 score66); traj lag_vs_film was all-files lag (0) beside history113 vs film94, now lag_vs_all_files + universe_delta; workers running row ids named. v119 (08:22): workers.status_age_min clamped >=0 — dispatcher STATUS 08:20 read beside generated_at 08:19 as status_age_min=-1 (v118 future-stamp class, second site). v118 (07:59): spawns age_min clamped >=0 — concurrent spawns.json rewrite during collect read age_min=-1 beside generated_at (same class as stats_age v40). v117 (07:44): flags parked = state parked only (open flag 0655-1 mentioning 'promo parked' double-counted parked 4 vs parked_ids 3, open_total 4 != 1+4); REF.md key=value line1 parsed in unit_pipeline (REF-U02 rows=13 mismatches=8 read pending 0%); Unit11 title lock suffix dropped. v116 (PIPELINE v2, HQ pipeline-v2-dashboard 07:22): unit_pipeline tile data — 14 units x REF/SKEL-U/UPDF/ASSET/APPLY from job rows + REF.md line1, parked PIPELINE_V2 apart, no-row != 0% (unit_pipeline.py, test_v116 planted+real). v115 (06:58 all 14 transcripts locked): unitmap extra-slot reads TRANSCRIPT_LOCKED (Unit14 proposed->locked) + hinge_parts reconcile 195 beats + B021s1/B036s1 parts = 197 transcript lines (main-chat table) — s1/s2 are parts not beats (BEAT_IDS). v114 unitmap B101.0a. v113 (DASH-FIX-0634, Hadi 06:34 screenshot): (1) panel budget/deadline env-tunable SZ_DASH_BUDGET (default 90/80 for the 150s refresh caller; the 8-min snapshot job runs 240 under timeout 420) — 9 panels served stale from 06:06 because 80s deadline fired under load 27; (2) build gap counts only beats in units whose visuals Hadi stamped (unit_events approved/visuals_stamped) — Units 7-9 locked transcripts, PDFs unstamped, B075.1/B079.1/B082.x/B086.1 shown as build-ready was false, now build_held_ids; (3) red_why names live film unchanged since its last root change (12-11 10:58, ~43h) beside the first-staged-batch wait, never 'waiting 31h' alone. v112: v112: Noema effective=false while takeover on (counts 16/16/14 beside takeover on + xchk stale101 read 'effective' on Hadi 06:34 screenshot; flip+fresh xchk owed) + film_pipeline essential & before tree (beats_total 186 stale vs beats 190) + denominator gate. v111: workers STATUS parse accepts dispatcher actual form '- HH:MM STATUS slots=N busy=M' (no at=) — log_at stuck 05:49 age40 snapshot437 while LOG fresh 06:32 busy4/4, flag 0148-1/0608-1 recurrence was parser, not writer. v110: panel budget 125->90s + deadline 110->80s + os._exit after snapshot (06:29 ok printed runtime145 but atexit flush + daemon tree thread held exit to 200s, caller kill 150) — post-panel cross-checks took ~52s (runtime174.6 vs panel sum122 at 06:06), so 125 cap still blew caller 150s kill twice 06:20/06:23; budget must leave post room. v109: panelcache load-prune newest key per path (jobrec 137k keys/83MB, collect killed 150s+300s) + Unit14 extra slot beats186. v108: panelcache prune unseen keys + periodic flush 120s (83MB jobrec re-dumped q10s, collect timeout150 x2 05:28/05:32 load24). v107: origins (0.2s) before lanes (39.8s at 04:20, deadline-served origins/flow/swarms from 04:07); Unit10 v12/Unit11 v3 locked chips. v105: v105: lanes+origins before flow (43.0s at 02:43 deadline-served lanes/origins/swarms stale); flow+swarms slowest last. v104: Unit9 v2 beats (B085.1/B086.1/B086.6) universe 139; film build_done_not_landed ids filtered to universe (count0 beside 5 alias tokens B023b/B082a..); plan_ready note names noncanonical ids not 'incl point'; pct_note computed not stale 1311/1315 example; trajectories before swarms (69s) so TRENDS not stale-served. v103: tree + film_pipeline moved before noema/swarms — served stale under the 110s deadline (tree 01:45 pre-unitmap letter ids, film beats_total 124 vs universe 136); stretch live_known reads unit beat_ids. v102: panelcache atexit flush (64MB jobrec) outlived timeout150 after ok printed 01:58, SIGTERM re-entered _flush re-dumping all — flush guard + dirty cleared up front + term handler exits during flush (test_v102 planted). v101: ONE beat universe = unitmap.py (UNITS.md + TRANSCRIPT_LOCKED + BEAT_IDS aliases), BEATS grouped by unit with state chips, stretch rows = units, tree groups = unitmap units, stats canonical = unit universe; was final_script.json letter ids 124 flat (Hadi 01:40 screenshot: 75a/94a-j shown, B035.1/B068.1 missing); self-test refuses alias/version ids (test_v100.py planted). v100: workers running=None (writer stall, log 01:18) notes claimed 'matches running job rows' + 'vs dispatcher claim None: 4 more' — None is unknown, notes name last log claim + scope split, never match/delta; staged_stale with staged_note=null now names heads; lessons heading_gap_ids get a note (definitions absent, applied rows exist — not owed); flags due_ids get due_note naming terminal row. v99: v97 deadline stale panel sets trajectories.stale=true (bool); v87 cross-panel (_tj.get('stale') or {}).get crashed ok=false 01:38 — guard isinstance dict, age None when bool. v98: xchk parser missed '- HH:MM teamwork auditNN | noema xchk: 6, agree 4/6' lines (leading dash) and 'xchk: 6 agree' no-comma form — showed 22:46 age161 stale at 01:27 though fresh 01:17 agree4/6 in dispatcher LOG; optional dash + optional comma. v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
+VERSION = 155  # v155 (09:44): adoption REJECT-first clause discarded ADOPT keep-ELEVATED 09:32 (face SURGE op) + duplicate fm keys L-771 (updated=freshest, dup rows counted; row3118 stale duplicate manufactured oldest14h/SURGE) + ESC overdue recomputed at collect (dl09:40 label froze 0 overdue from STRATEGY09:28) + oldest row named + projected13 label (backlog7+flow6, not slope-18.9). v154 (08:44): FOCUS requests parse trailing-status (R-CHART-CORRECT 100% counted open11; R-DYNAMIC-STRATEGY ### OPEN under DONE heading missed) + operating_mode reads HQ strategy-adoption (SURGE adopted 08:32 beside face ELEVATED op) + live head served from cache on reader-cap 304 labelled head_read_stale (c9f1fa3 08:12 shown current at 08:38, ref already 1922d0a). v153 (07:44): live_film_time re-derived from FRAG_DIR commits on every live head change (B001-B035 audio fix live 07:35 same duration 1211.3 read unchanged 96m since 06:02; seconds-change-only stamp missed it); staged_stale = head mismatch only (read 06:31 at current staging head 0d241fc labelled stale 67m); dir.pending/held face_labels (337/1160 trend universes beside jobs pending114/deferred1135). v152 (06:44): plan_ready dir face_label (history119 all-files beside film100 canonical unlabelled on face); shared_pack pack_gap vs approved units (pack4 beside approved5 at 06:31, unit-05.pdf landed 06:33); strategy esc_unclaimed+claimable carried (9 due<=30m invisible in band); tree units_with_beats/empty face_label (15 film units all 0 beats beside context14). v151 (05:40): stretch live_known computed from beats_live_known_ids capped60 -> Units6-14 read 0/false beside beats_live_known195; full ids_all apart + shown/note; stretch() ignored unit-NN.json frags + point beats excluded from nlive but counted in denominator -> live=false U3-U14 beside 19/19 frags; beats_not_build_done capped40/103 no count; red_why omitted staged 14.8s SHORTER than live. v150 (04:44): review face equation 34=19+16 false (series vs now apart); staging_ahead 0 beside staging head newer than live labelled; ghost_detail reasons; SKEL-U pct100 done0 labelled. v149 (03:44): gates count pending+parked held (AUDIO 28 parked shown vs 50 held=30 parked+20 pending main TLDR03:33; pending behind gate can be claimed/waste slots); strategy SURGE step-up below SURGE bands (backlog30/proj60/oldest0.5, prev ELEVATED) operating=ELEVATED face both; completeness oscillation two scorer universes alternating (55.0@03:28->49.3@03:29) labelled not denominator break; reviewers 0.0 face_label vs reviewed77/h; U05 chip fresh PASS held79. v148 (02:40): strategy operating_mode ELEVATED when NORMAL label but finished>reviewed+slope>0 (L-715; face NORMAL backlog34 beside HQ ELEVATED operating adoption 02:31, finished101>reviewed70); dir.finished_h/reviews_h face_labels (trend 72/30 beside STRATEGY 101/70 unlabelled universes); workers face_label running/slots vs job rows. v147 (01:52): noema ago() clamp >=0 (n-1151 01:56 future_stamp=true beside min_ago=-5 snapshot688; future flag kept, negative age never shown). v146 (01:47): blocking gate named at any live-unchanged age (AUDIO28 beside red=False/empty at 60m); shared approved_units PDFs only (5 incl MANIFEST/README beside 3 approved); REF stale>120m pct=null apart (14/14 stale 217-692m bars read current); dir.review face_label universe (61 vs pending45). v145 (00:39): intentional parked gates RETIRED92+FINAL-RUN4 apart from blocking (117/red25 beside AUDIO21); UPDF pct=PDF score not row done (U04 0 beside85, U12 100 beside66); strategy band carries current pending beside stale backlog101; claimed rows stale>90m = ghost (18859/21888 beside ghost0, L-701); lessons L-699..704 applied. v144 (00:32): reviews origin future_stamp only >2m ahead (LOG heading 00:28 beside gen00:27 read future; v68 workers rule, test_v144). v143 (23:59): strategy band stale >15m not >30 (23:38 SURGE backlog101 beside pending_review73 at 23:58 read current); learning last_activity = newest learning-lane row, knowledge time apart (22:45/age73 beside active 9/h). v142 (23:37): learning origin read quiet from stale LEARNING_LOG while lane finished 8 rows/h (lane: in jobrec, by_lane meta); context origin 127 was all-lane finishes labelled context; trajectories strategy band (mode/backlog/age, STRATEGY.json+HISTORY); film red_why names blocking gate (AUDIO-BASE-100, 117 parked, live unchanged 423m read green/empty). v141 v140 (22:05): F0 requests (Hadi 22:02 REQUESTS.md tracked to 100%) — focus.requests open/done ids; FOCUS tile face was F1-F5 only. v139 (21:44): unit chips stale vs disk (U02 v5 built21:37 chip v4 building; U11 v2 20:49 chip v1) — beats.chip_stale compares chip vN to newest storyboard-vN.pdf on disk + warning chip. v138 (20:36): staged_not_live 31 were ALL alias/noncanonical tokens (B075a/B094a-j/B069 folded) beside live 195/195 — universe count + tokens apart (v104 class, staged site); red_why dangling separator when only retarget debt + retarget row ids named in gates (all gates, not top-4 sum); FOCUS panel (FOCUS.md areas + shared-pack reviews) — dashboard had no focus/shared-pack number after Hadi 19:59/20:30 shift. v137 (19:44): stale-served noema panel froze min_ago at verify time (last_from 17:35 read 0m ago at 19:38, last_ask 1m) — stale_panel re-ages at/min_ago + stale_age_min on serve (test_v137). v136 (18:44): JSON-COMPARTMENTS gate done 18:22 live v99 but 387 rows still parked waiting_for it read as a blocking gate on FILM tile — gates now carry retarget_debt (parked behind a DONE gate) apart from blocking parked, red_why names it; U02 fresh25/25 U03 fresh26/31 U04 fresh13/18 chips (unit_events). v135 (17:44): live head moves on HQ commits -> frag cache wiped, reader-cap 304 on b021-025 left beats_live_known 190/195 frags18/19 beside unchanged 20:14.9; prev frag beats kept and reused when film_seconds unchanged (labelled live_frag_fallback); gates: waiting_for_prev prose 'LAYER-B076 picture nodes' counted as gate no-row — prev counts exact id only, waiting_for id+(:|(|quote) (test_v135). v134 (17:36): flag 1655-4 false-closed — last-segment 'closed copy kept' (B002 dedupe note) matched v87 bare 'closed' substring, open flag vanished open3->2 dropped=[]; last-segment close now needs closed+(time|by|(|: ) state form, adjective 'closed copy' excluded + 'supersedes 485fa1b' substring retired every -4 flag, supersede now full-id/HHMM word-bounded (test_v134). v133 (17:07): live panel ok=false GitHub 304 on commits?sha=muse/section-zero-polish&since=<10-min bucket> serving last good 16:44 — bucketed since key misses previous bucket cache, reader-cap 304 returned raw though stale body cached; _gh_cached now serves expired/previous-bucket cached body on any >=300. v132 (16:44): live_film_time reset to None on EVERY live head change (HQ commits move head) then root-path lookup re-derived 12-11 10:58, unchanged 3213m beside live 20:14.9 changed 15:12 — head change clears frag beats only, film time re-derived once from FRAG_DIR commits (src=fragpath), never root path; gates counted (JSON-COMPARTMENTS 379 parked + AUDIO-BASE-100 11 via waiting_for_prev invisible on FILM tile); REF.md age/stale labelled (U07-U14 REF 10:24-13:19 pre-audio-live read ok0 current). v131 (16:05): live last_push 120m beside head 15:12 (47m) gen15:59 — /commits?sha=muse/ list not in v129 pointer-TTL set (1800s cache, pushes_24h=1) and last_push ignored head commit t; commits-by-branch TTL240 + last_push=max(pushes+[head]). v130 (15:45): live frag b021-025.json 1.16MB > Contents API 1MB -> content empty, loop break hid all 15 later frags (beats_live_known 20/195, landed_not_live 77 invented beside live 20:14.9 whole film); blob-API fallback by sha + continue not break + recursive beat ids; runtime_gap -15.1s read '-1:44.9' sign fix; SKEL-U audio-live U01-U03 b-frags. v129 (15:15): mutable pointers (branches/refs/root+frag contents by branch name) cached 1800s -> live v97 20:14.9 12f52f4b at ~15:10 invisible, snapshot15:14 still 4:52.8 9228852 from 14:46 cache (v127 warm-key recurrence); those keys TTL 240s + ghbudget pointer cap-exempt, sha-pinned/other keep 1800; SKEL-U audio-live from live unit frags. v127 (14:21): live() contents ref={sha} is a cold cache key -> reader-cap 304 -> stale 4:38 d93aa84 served 20m after live moved 13:59 to 92288528 4:52.8, while ref=branch-name key was warm in cache; live root+frag reads now ref={VIDEO} (shared warm key with film_pipeline). v126 (13:44): cron busy is PRE-refill (13:34 busy0 refilled4 STATUS busy4 correct, v123 cron-wins read mismatch + zero dropped by `if _run73` -> workers running None ?/4 beside job_rows_running4) -> cron effective=busy+refilled, zero x/y accepted; parked promo auto-supersede older copy (0445+0608 both parked, open_total2 for one promotion, v122 word-only); promo_stale vs staging_head not staged_head (61a449d candidate read fresh while staging cf841c0). v125 (12:44): SKEL-U counted TX-U-LOCK rows (U4-U9 skeleton done, no SKEL-U row exists) -> SKEL-U rows only + TX apart in label; UPDF stage_label short chip (full pdf_chip deep, 70-char cell); REF ok X/Y rows; completeness dir=break not down -5.7 (denominator -17.4); workers dir face_label 15m avg. v124 (12:07): negative-age sweep — last_jobs_age_min=-5 (spawns read ~5m after NOW=collect-start, completions 11:58 beside gen11:53; v118/v119 class, 3rd+ sites) + headline/log/spawns/stale ages clamped >=0, test_v124 planted. v123 (11:44): workers STATUS vs same-minute cron busy mismatch (11:35 cron busy2 named rows, STATUS busy=4 boilerplate read 4/4 green) — cron busy wins, status_mismatch named; flags promo candidate staleness vs staging head (parked e2827bf 13:31 vs staged 73b32e0 14:24); test_v123 planted. v122 (10:44): flags superseded parked promo dedupe (3 parked copies of one promotion, open_total 5 vs true 2 open+1 parked), flags rows shipped open/parked only (91 rows/114KB closed history bloated first paint), ghost unknown <10m claimed (rows claimed 10:28 read ghost at 10:33); test_v122 planted. v121 (09:44): REF ok= parse + redo-row ids + REF done/total=ok/rows (U02/U03 ok0 read done-unreviewed pct null, U04-12 pct0 beside done1/1; test_v121). v120 (08:40): unit_pipeline dead rows (duplicate/superseded) excluded from stage denominator — Unit12 UPDF read 'part done 50%' from 1 done + 1 duplicate beside stale 'PDF not yet' chip (row12820 PDF v1 score66); traj lag_vs_film was all-files lag (0) beside history113 vs film94, now lag_vs_all_files + universe_delta; workers running row ids named. v119 (08:22): workers.status_age_min clamped >=0 — dispatcher STATUS 08:20 read beside generated_at 08:19 as status_age_min=-1 (v118 future-stamp class, second site). v118 (07:59): spawns age_min clamped >=0 — concurrent spawns.json rewrite during collect read age_min=-1 beside generated_at (same class as stats_age v40). v117 (07:44): flags parked = state parked only (open flag 0655-1 mentioning 'promo parked' double-counted parked 4 vs parked_ids 3, open_total 4 != 1+4); REF.md key=value line1 parsed in unit_pipeline (REF-U02 rows=13 mismatches=8 read pending 0%); Unit11 title lock suffix dropped. v116 (PIPELINE v2, HQ pipeline-v2-dashboard 07:22): unit_pipeline tile data — 14 units x REF/SKEL-U/UPDF/ASSET/APPLY from job rows + REF.md line1, parked PIPELINE_V2 apart, no-row != 0% (unit_pipeline.py, test_v116 planted+real). v115 (06:58 all 14 transcripts locked): unitmap extra-slot reads TRANSCRIPT_LOCKED (Unit14 proposed->locked) + hinge_parts reconcile 195 beats + B021s1/B036s1 parts = 197 transcript lines (main-chat table) — s1/s2 are parts not beats (BEAT_IDS). v114 unitmap B101.0a. v113 (DASH-FIX-0634, Hadi 06:34 screenshot): (1) panel budget/deadline env-tunable SZ_DASH_BUDGET (default 90/80 for the 150s refresh caller; the 8-min snapshot job runs 240 under timeout 420) — 9 panels served stale from 06:06 because 80s deadline fired under load 27; (2) build gap counts only beats in units whose visuals Hadi stamped (unit_events approved/visuals_stamped) — Units 7-9 locked transcripts, PDFs unstamped, B075.1/B079.1/B082.x/B086.1 shown as build-ready was false, now build_held_ids; (3) red_why names live film unchanged since its last root change (12-11 10:58, ~43h) beside the first-staged-batch wait, never 'waiting 31h' alone. v112: v112: Noema effective=false while takeover on (counts 16/16/14 beside takeover on + xchk stale101 read 'effective' on Hadi 06:34 screenshot; flip+fresh xchk owed) + film_pipeline essential & before tree (beats_total 186 stale vs beats 190) + denominator gate. v111: workers STATUS parse accepts dispatcher actual form '- HH:MM STATUS slots=N busy=M' (no at=) — log_at stuck 05:49 age40 snapshot437 while LOG fresh 06:32 busy4/4, flag 0148-1/0608-1 recurrence was parser, not writer. v110: panel budget 125->90s + deadline 110->80s + os._exit after snapshot (06:29 ok printed runtime145 but atexit flush + daemon tree thread held exit to 200s, caller kill 150) — post-panel cross-checks took ~52s (runtime174.6 vs panel sum122 at 06:06), so 125 cap still blew caller 150s kill twice 06:20/06:23; budget must leave post room. v109: panelcache load-prune newest key per path (jobrec 137k keys/83MB, collect killed 150s+300s) + Unit14 extra slot beats186. v108: panelcache prune unseen keys + periodic flush 120s (83MB jobrec re-dumped q10s, collect timeout150 x2 05:28/05:32 load24). v107: origins (0.2s) before lanes (39.8s at 04:20, deadline-served origins/flow/swarms from 04:07); Unit10 v12/Unit11 v3 locked chips. v105: v105: lanes+origins before flow (43.0s at 02:43 deadline-served lanes/origins/swarms stale); flow+swarms slowest last. v104: Unit9 v2 beats (B085.1/B086.1/B086.6) universe 139; film build_done_not_landed ids filtered to universe (count0 beside 5 alias tokens B023b/B082a..); plan_ready note names noncanonical ids not 'incl point'; pct_note computed not stale 1311/1315 example; trajectories before swarms (69s) so TRENDS not stale-served. v103: tree + film_pipeline moved before noema/swarms — served stale under the 110s deadline (tree 01:45 pre-unitmap letter ids, film beats_total 124 vs universe 136); stretch live_known reads unit beat_ids. v102: panelcache atexit flush (64MB jobrec) outlived timeout150 after ok printed 01:58, SIGTERM re-entered _flush re-dumping all — flush guard + dirty cleared up front + term handler exits during flush (test_v102 planted). v101: ONE beat universe = unitmap.py (UNITS.md + TRANSCRIPT_LOCKED + BEAT_IDS aliases), BEATS grouped by unit with state chips, stretch rows = units, tree groups = unitmap units, stats canonical = unit universe; was final_script.json letter ids 124 flat (Hadi 01:40 screenshot: 75a/94a-j shown, B035.1/B068.1 missing); self-test refuses alias/version ids (test_v100.py planted). v100: workers running=None (writer stall, log 01:18) notes claimed 'matches running job rows' + 'vs dispatcher claim None: 4 more' — None is unknown, notes name last log claim + scope split, never match/delta; staged_stale with staged_note=null now names heads; lessons heading_gap_ids get a note (definitions absent, applied rows exist — not owed); flags due_ids get due_note naming terminal row. v99: v97 deadline stale panel sets trajectories.stale=true (bool); v87 cross-panel (_tj.get('stale') or {}).get crashed ok=false 01:38 — guard isinstance dict, age None when bool. v98: xchk parser missed '- HH:MM teamwork auditNN | noema xchk: 6, agree 4/6' lines (leading dash) and 'xchk: 6 agree' no-comma form — showed 22:46 age161 stale at 01:27 though fresh 01:17 agree4/6 in dispatcher LOG; optional dash + optional comma. v97: panel deadline — collect timed out 150s x2 at 00:59/01:02 under load 17 + VM reboot, snapshot stayed 00:44; past 110s non-essential panels serve previous snapshot panel labelled stale instead of blowing caller timeout (row 8384 recurrence). v96: trajectories plan_ready history (all-files universe, 120) vs film canonical 99 note still claimed real churn after v95 universe proof — lag now vs quality.plan_ready_all_files, universes named, never churn from cross-universe subtraction; completeness denominator-break note; lessons heading-gap/future-heading ids named apart from owed. v95: quality plan_ready counted every B*.md incl point beats (123) beside canonical 124-beat tree/film 99, scan_delta note falsely claimed mid-collect churn (only 3 beat files changed in window) — stats now intersects final_script ids, all-files count kept apart; v94: xchk HH:MM stamp from yesterday read as future today (age -1357 stale=false at 00:09, xchk 22:46 prev day) — negative age beyond 5m rolls back a day; v93: workers_vs_rows split by swarm — side-lane claims (STD/CTXREV/REVIEW) are not dispatcher slots, delta -6 at 23:45 was scope mismatch not ghost workers (flag 2248-2); v92: FLAGS 'not closed ... stays open' is not closed (2248-2 false-closed snapshot398, v87 last-segment 'closed' substring ignored negation); v91: context_units=len(groups) not unit dirs incl retired tombstones (21 vs 17); ghost since = latest body claimed line when fm updated stale (6057 claimed 23:12 read since 08:50 ghost); sign-aware agents/credited notes; staged runtime age/head staleness; STATS changed-live beside age-future. v90: film_pipeline notes use beats_total, not hardcoded 124 (point beats B035.1 etc. made universe 129, UNIT-ANCHOR-2303); v89: exact runtime_gap_s (page recomputed 13:17-4:38=8:39 vs exact 518.4s=8:38), origins not-active named, workers-vs-running-rows mismatch, quality pct 1dp (1311/1315=99.7 not 100), beats credited gap; v88: mtime stamps via hmd() not hm() — yesterday 23:43 TIMINGS read as future stale_since today (v39 class, 8 sites); v87: FLAGS status may contain ' | ' (refresh appends) — split first 5 pipes only, parked promotion row was dropped, FLAGS tile false 0/0; cross-panel lag/scope notes
 # v85: any-panel last-good fallback (trend_dash SyntaxError blanked TRENDS 20:38); stamp_behind=owed not id-lag; workers corroborated; noema verdict takeover/xchk; film no-build-row note
 # v84: STATUS by file position (max() over history let 23:xx yesterday beat 20:12 today); trend_spawns from spawns.json trend rows
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
@@ -141,6 +141,7 @@ except Exception: pass
 _GH_RAW = _GH.call
 _GH_CACHE_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.gh_get_cache.json')
 _GH_TTL = 1800   # FIX-2235: was 600; keys also drop since= so a moving window still hits
+_GH_STALE_SERVED = {}
 try: _GH_CACHE = json.load(open(_GH_CACHE_F))
 except Exception: _GH_CACHE = {}
 def _gh_cached(method, path, *a, **k):
@@ -167,7 +168,7 @@ def _gh_cached(method, path, *a, **k):
     path = _re.sub(r'([?&])since=([^&]*)', _bucket, path)
     path_k = path
     hit = _GH_CACHE.get(path_k)
-    _ttl = 240 if ('/branches/' in path_k or '/git/ref/' in path_k or ('/contents/' in path_k and 'ref=muse/' in path_k) or '/commits?sha=muse/' in path_k) else _GH_TTL  # v129/v131 mutable pointer, see VERSION
+    _ttl = 60 if ('/branches/' in path_k or '/git/ref/' in path_k) else (240 if (('/contents/' in path_k and 'ref=muse/' in path_k) or '/commits?sha=muse/' in path_k) else _GH_TTL)  # v154 branch pointer 60s: 240+refresh cadence hid live 8a6857ee/1922d0a behind c9f1fa3  # v129/v131 mutable pointer, see VERSION
     if hit and _time.time() - hit['ts'] < _ttl: return hit['st'], hit['body']
     try:
         if json.load(open(HOME + '/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/state.json')).get('paused_until', 0) > _time.time():
@@ -185,7 +186,9 @@ def _gh_cached(method, path, *a, **k):
         # v133: reader-cap synthetic 304 / quota 403 must serve the cached
         # body (expired hit, or previous since-bucket key) — raw 304 made
         # live panel ok=false though last-good values were on disk.
-        if hit: return hit['st'], hit['body']
+        if hit:
+            _GH_STALE_SERVED[path_k] = round(_time.time() - hit['ts'])
+            return hit['st'], hit['body']
         _base = _re.sub(r'([?&])since=[^&]*&?', r'\1', path_k).rstrip('?&')
         _cands = [(v.get('ts', 0), v) for kk, v in _GH_CACHE.items()
                   if _re.sub(r'([?&])since=[^&]*&?', r'\1', kk).rstrip('?&') == _base]
@@ -670,7 +673,8 @@ def live():
                 staging['mismatch_note'] = f"stage log batch {_bh} at {_bt[11:16]} not on GitHub head {staging['head']} ({staging.get('head_time')})"
     except Exception:
         pass
-    return {'staging': staging, 'head': sha[:7], 'head_time': hm(t), 'head_date': t.strftime('%m-%d'), 'head_msg': cm['message'].split('\n')[0][:90],
+    _hs = _GH_STALE_SERVED.get(f'/repos/{REPO}/branches/{VIDEO}')
+    return {'staging': staging, 'head_read_stale_s': _hs, 'head_note': (f'head {sha[:7]} served from cache {_hs}s old on reader-cap 304 — live may have moved, not current' if _hs else None), 'head': sha[:7], 'head_time': hm(t), 'head_date': t.strftime('%m-%d'), 'head_msg': cm['message'].split('\n')[0][:90],
             'film_seconds': round(dur, 1), 'film_len': (('%d:%04.1f' % (int(dur)//60, dur % 60)) if abs(dur-round(dur))>0.05 else '%d:%02d' % (int(dur)//60, int(dur)%60)),
             'fragments': frags, 'pushes_24h': len(pushes),
             'pushes_3h': sum(p > NOW - datetime.timedelta(hours=3) for p in pushes),
@@ -1210,6 +1214,17 @@ def fam(ps):
 # jobfile_status and main()'s by_pass loop each re-read all ~5,000 job files;
 # now one cached record per file feeds all three, aggregations stay live.
 _JF_RECORDS = None
+def _dup_fm_keys(fm):
+    """v155 L-771: duplicate top-level fm keys manufacture age/status
+    (row3118 duplicate stale updated -> oldest 14.0h/SURGE)."""
+    seen={}
+    for _l in (fm or '').splitlines():
+        _m=re.match(r'^([A-Za-z_][\w-]*):',_l)
+        if _m: seen[_m.group(1)]=seen.get(_m.group(1),0)+1
+    return sorted(k for k,v in seen.items() if v>1)
+def _freshest_updated(fm):
+    _ups=re.findall(r'^updated:\s*"?([\d-]{10}[ T]\d{2}:\d{2})', fm or '', re.M)
+    return max(_ups) if _ups else None
 def _parse_job_file(fp):
     rec = {'file': os.path.basename(fp), 'fm_ok': False}
     try:
@@ -1245,7 +1260,7 @@ def _parse_job_file(fp):
     fm = parts[1]
     rec['fm_ok'] = True
     st = re.search(r'^status:\s*(\S+)', fm, re.M)
-    up = re.search(r'^updated:\s*"?([\d-]{10}[ T]\d{2}:\d{2})', fm, re.M)
+    _fresh_up = _freshest_updated(fm)  # v155 L-771 freshest wins, never first/stale duplicate
     fa = re.search(r'^family:\s*(\S+)', fm, re.M)
     idm = re.search(r'^id:\s*(\S+)', fm, re.M)
     famv = (fa.group(1) if fa else '').strip() or (idm.group(1).split('-')[0] if idm else '?')
@@ -1261,7 +1276,7 @@ def _parse_job_file(fp):
     _claims = re.findall(r'^claimed (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b', t, re.M)
     rec['claimed_at'] = max(_claims) if _claims else None  # v91: dispatcher refill appends claimed line, fm updated stays old -> ghost false
     rec.update({'status': (st.group(1) if st else '').strip(),
-                'updated': up.group(1) if up else None,
+                'updated': _fresh_up, 'dup_fm_keys': _dup_fm_keys(fm),
                 'famv': famv, 'f': f, 'id': idm.group(1) if idm else None,
                 'bodyv': _bv[0].lower() if _bv else None,
                 'owner_key': 'ravi' if _own.startswith('ravi') else 'noema' if _own == 'noema' else 'unassigned',
@@ -1604,6 +1619,21 @@ def _lane_origin(lane_done_h, knowledge_min):
     if knowledge_min is not None and knowledge_min < 70: return 'quiet'
     return 'silent'
 
+def _staged_is_stale(age_min, staged_head, staging_head):
+    # v153: read age alone is not staleness when the read head IS staging head
+    if not staged_head or not staging_head: return bool(age_min is not None and age_min>30)
+    return not (str(staging_head).startswith(str(staged_head)) or str(staged_head).startswith(str(staging_head)))
+def _live_film_time_newer(old_iso, cand_iso):
+    # v153: fragpath latest commit wins only when newer than cached film time
+    try:
+        return datetime.datetime.fromisoformat(cand_iso) > datetime.datetime.fromisoformat(old_iso) if old_iso else True
+    except Exception: return bool(cand_iso)
+def _head_msg_is_film(msg):
+    # v153: live-branch head naming a film change (audio fix/promotion/beat)
+    # is a film change even at identical duration; HQ/bookkeeping heads are not
+    m=str(msg or '')
+    if re.match(r'\s*(hq\b|lesson\b|report\b|docs?:|chore\b)', m, re.I): return False
+    return bool(re.search(r'audio|promot|live:|\blive\b|film|validator|pulse|B\d{3}', m, re.I))
 def _operating_mode(strat, hist_modes=None):
     """v148/v149: flow/bands beat the label; main's operating mode is the face."""
     mode=strat.get('review_mode'); fin,rev,slope=strat.get('finished_1h'),strat.get('reviewed_1h'),strat.get('slope_per_h')
@@ -1617,6 +1647,42 @@ def _operating_mode(strat, hist_modes=None):
             prev=[m.get('mode') for m in (hist_modes or []) if m.get('mode') and m.get('mode')!=mode]
             if prev: return prev[-1]
     return mode
+def _requests_parse(open_text, done_text):
+    """v154: status segment beats section heading. A trailing '· 100%' in OPEN
+    is done-unmoved (R-CHART-CORRECT); '### R-X · OPEN' under DONE is open
+    (R-DYNAMIC-STRATEGY). Mid-line 'approved 100%' is not a status."""
+    open_ids, done_ids, unmoved = [], [], []
+    for line in (open_text or '').splitlines():
+        m = re.match(r'- (R-[A-Z0-9-]+)', line)
+        if not m: continue
+        if re.search(r'·\s*100%\s*(\(|$|—|DONE)', line):
+            done_ids.append(m.group(1)); unmoved.append(m.group(1))
+        else:
+            open_ids.append(m.group(1))
+    for line in (done_text or '').splitlines():
+        m = re.match(r'- (R-[A-Z0-9-]+)', line)
+        if m: done_ids.append(m.group(1)); continue
+        m = re.match(r'### (R-[A-Z0-9-]+).*·\s*OPEN\b', line)
+        if m and m.group(1) not in open_ids: open_ids.append(m.group(1))
+    return {'open': open_ids, 'done': done_ids, 'done_unmoved': unmoved,
+            'note': 'trailing ·100% in OPEN counts done (done_unmoved: move in REQUESTS.md); ### OPEN under DONE counts open'}
+def _adopted_mode(msgs, strat_t):
+    """v154: main's HQ strategy-adoption at/after STRATEGY t beats inference."""
+    best = None
+    for m in (msgs or []):
+        if not isinstance(m, dict) or m.get('kind') != 'strategy-adoption': continue
+        at = str(m.get('at') or '')[:16]
+        if strat_t and at < str(strat_t)[:16]: continue
+        body = str(m.get('body') or '')
+        # v155: REJECT-first adoption (09:32 'REJECT stale keep-SURGE; ADOPT
+        # keep-ELEVATED') — split('REJECT')[0] discarded the ADOPT clause.
+        mm = None
+        for _clause in re.split(r'[;\n]', body):
+            if re.search(r'\bREJECT\b', _clause) and not re.search(r'\bADOPT\b', _clause): continue
+            mm = re.search(r'ADOPT[^;]*?\b(SURGE|ELEVATED|NORMAL)\b', _clause)
+            if mm: break
+        if mm: best = (at, mm.group(1), m.get('id'))
+    return best
 def _gate_held_status(status):
     """v149: a row held behind a gate counts parked OR pending (quoted too)."""
     return str(status or '').strip().strip('"').strip("'") in ('parked','pending')
@@ -1630,8 +1696,19 @@ def _strategy_band(strat, hist, now):
     except Exception: pass
     modes=[{'t':h.get('t'),'mode':h.get('review_mode'),'backlog':h.get('backlog')} for h in (hist or []) if isinstance(h,dict)][-24:]
     _op=_operating_mode(strat, modes)
+    _adopted=None
+    try:
+        _hq=json.load(open(P+'/hq/HQ.json')); _msgs=_hq if isinstance(_hq,list) else _hq.get('messages',[])
+        _adopted=_adopted_mode(_msgs, strat.get('t'))
+        if _adopted: _op=_adopted[1]
+    except Exception: pass
+    _oldest=(strat.get('oldest10') or [{}])[0] if isinstance(strat.get('oldest10'),list) else {}
+    _flow=(strat.get('finished_1h') or 0)-(strat.get('reviewed_1h') or 0)
     return {'mode':strat.get('review_mode'),'operating_mode':_op,'projected_1h':strat.get('projected_1h'),
-            'operating_note':(f"{strat.get('review_mode')} label is a held-3-runs step-up below SURGE bands (backlog {strat.get('backlog')}/90, projected {strat.get('projected_1h')}/120, oldest {strat.get('oldest_h')}h/4) — main operates {_op}" if _op!=strat.get('review_mode') else None),'backlog':strat.get('backlog'),'oldest_h':strat.get('oldest_h'),
+            'projected_face_label':f"projected {strat.get('projected_1h')} = backlog {strat.get('backlog')} + max(slope {strat.get('slope_per_h')}, flow fin-rev {_flow:+}, 0) — flow-aware, not backlog+slope",
+            'oldest_row':_oldest.get('row'),'oldest_id':_oldest.get('id'),
+            'oldest_face_label':(f"oldest {strat.get('oldest_h')}h row {_oldest.get('row')} {_oldest.get('id')} (check duplicate fm keys, L-771)" if _oldest.get('row') else f"oldest {strat.get('oldest_h')}h"),
+            'operating_note':(f"main adopted {_op} in HQ {_adopted[2]} {_adopted[0]}" if _adopted else (f"{strat.get('review_mode')} label is a held-3-runs step-up below SURGE bands (backlog {strat.get('backlog')}/90, projected {strat.get('projected_1h')}/120, oldest {strat.get('oldest_h')}h/4) — main operates {_op}" if _op!=strat.get('review_mode') else None)),'adopted':(_adopted[2] if _adopted else None),'backlog':strat.get('backlog'),'oldest_h':strat.get('oldest_h'),
             'finished_1h':strat.get('finished_1h'),'reviewed_1h':strat.get('reviewed_1h'),'slope_per_h':strat.get('slope_per_h'),
             'at':strat.get('t'),'age_min':age,'stale':bool(age is None or age>15),'history':modes,
             'source':'plans/hq/STRATEGY.json + hidden_files/strategy/HISTORY.jsonl',
@@ -1912,13 +1989,22 @@ def film_pipeline(bt, lv):
                     for v in o: out += _ids(v)
                 return out
             fb[fn_] = sorted(set(_ids(json.loads(base64.b64decode(cur['content'])))))
-        if fc.get('live_film_time_src') != 'fragpath':
-            # v132: film changes land in fragments, not the root path
-            # (root last touched 12-11 10:58; v97 audio frags 15:12).
-            st_, cs_ = G.call('GET', f'/repos/{REPO}/commits?sha={VIDEO}&path={FRAG_DIR}&per_page=1')
+        if fc.get('live_film_time_src') != 'fragpath' or fc.get('live_film_head_checked') != live_head:
+            # v132/v153: film changes land in fragments, not the root path;
+            # re-derive on EVERY live head change — a same-duration audio fix
+            # (07:35, 1211.3s) is a film change the seconds stamp cannot see.
+            st_, cs_ = G.call('GET', f'/repos/{REPO}/commits?sha={VIDEO}&path=section-zero/muse-polish&per_page=1')  # v153 whole video tree: audio assets live outside FRAG_DIR
             if st_ == 200 and isinstance(cs_, list) and cs_:
-                fc['live_film_time'] = datetime.datetime.fromisoformat(cs_[0]['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ).isoformat()
-                fc['live_film_time_src'] = 'fragpath'
+                _cand = datetime.datetime.fromisoformat(cs_[0]['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ).isoformat()
+                if _live_film_time_newer(fc.get('live_film_time'), _cand):
+                    fc['live_film_time'] = _cand
+                fc['live_film_time_src'] = 'fragpath'; fc['live_film_head_checked'] = live_head
+    if _head_msg_is_film((lv or {}).get('head_msg')):
+        try:
+            _hdt2 = datetime.datetime.strptime(f"{NOW.year}-{(lv or {}).get('head_date')} {(lv or {}).get('head_time')}", '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+            if _live_film_time_newer(fc.get('live_film_time'), _hdt2.isoformat()):
+                fc['live_film_time'] = _hdt2.isoformat(); fc['live_film_time_src'] = 'headmsg'
+        except Exception: pass
     live_beats = sorted({i for f in frags_ for i in fb.get(f, [])}) if frags_ and all(f in fb for f in frags_) else None
     live_frags_read = sum(f in fb for f in frags_)
     # staged runtime: root JSON duration at muse/sz-next, refreshed at most every 15 min
@@ -2051,8 +2137,8 @@ def film_pipeline(bt, lv):
             'staged_read_at': (staged_at or '')[11:16] or None,
             'staged_age_min': (round(age) if staged_at else None),
             'staged_head': fc.get('staged_head'), 'staging_head': stg.get('head'),
-            'staged_stale': bool(staged_at and (age > 30 or (fc.get('staged_head') and stg.get('head') and not str(stg.get('head')).startswith(str(fc.get('staged_head'))) and not str(fc.get('staged_head')).startswith(str(stg.get('head')))))),
-            'staged_note': (f"staged runtime read {(staged_at or '')[11:16]} ({round(age)}m ago) at head {fc.get('staged_head')}; staging head {stg.get('head')} — label stale, do not present as current" if staged_at and age > 30 else None),
+            'staged_stale': bool(staged_at and _staged_is_stale(age, fc.get('staged_head'), stg.get('head'))),
+            'staged_note': (f"staged runtime read {(staged_at or '')[11:16]} ({round(age)}m ago) at head {fc.get('staged_head')}; staging head {stg.get('head')} — label stale, do not present as current" if staged_at and _staged_is_stale(age, fc.get('staged_head'), stg.get('head')) else (f"staged runtime read {(staged_at or '')[11:16]} ({round(age)}m ago) at current staging head {stg.get('head')} — current; age is read age only" if staged_at and age > 30 else None)),
             'staging_ahead_min': ahead_min, 'staging_ahead_label': (f"first landed batch after live change waiting {ahead_min}m" if ahead_min else f"no landed stage batch after live film change {lh.strftime('%H:%M') if lh else '?'}; staging head {stg.get('head')} {stg.get('head_time')} moved without a landed batch in ledger"), 'last_stage_batch': hm(last_batch) if last_batch else None,
             'red': bool(red or sum(g['retarget_debt'] for g in _gate_rows) or _gate_red_why(_gate_rows, _lf_min)), 'live_film_changed': (datetime.datetime.fromisoformat(fc['live_film_time']).strftime('%m-%d %H:%M') if fc.get('live_film_time') else None), 'live_frags_read': f'{live_frags_read}/{len(frags_)}',
             'runtime_gap': mmss(staged - live_s) if (staged and live_s) else None,  # v83: 1236 min wait read as runtime gap beside 13:17->4:38 (8:39)
@@ -2063,7 +2149,7 @@ def film_pipeline(bt, lv):
                 _gate_red_why(_gate_rows, _lf_min),
                 (f"{sum(g['retarget_debt'] for g in _gate_rows)} row(s) parked behind a DONE gate (retarget debt: {','.join(r for g in _gate_rows if g['retarget_debt'] for r in g.get('rows', [])[:4])})" if sum(g['retarget_debt'] for g in _gate_rows) else ''),
                 (('live film unchanged %dh%02dm (since %s) · first staged batch waiting %dh%02dm for promotion · live %s behind staged' % (_lf_min // 60, _lf_min % 60, lh.strftime('%m-%d %H:%M'), _ah // 60, _ah % 60, mmss(staged - live_s))) if (staged and live_s and staged - live_s > 1 and _ah > 60 and _lf_min is not None) else ''),
-                (f'staged {mmss(staged)} is {abs(staged - live_s):.1f}s SHORTER than live {mmss(live_s)} - promotion would shrink the film' if (staged and live_s and live_s - staged > 1) else ''),
+                (f"staged {mmss(staged)} (read {(staged_at or '')[11:16]} at head {fc.get('staged_head')}) is {abs(staged - live_s):.1f}s SHORTER than live {mmss(live_s)} - promotion would shrink the film" if (staged and live_s and live_s - staged > 1) else ''),
                 ('build gap: ' + ','.join(_real_gap[:6]) + ' plan-ready, no build done, not live' if _real_gap else '')] if x]),
             'note': 'plan-ready = Context scorer (beat files); build row = SKEL/ATOM/EXEC/LAYER/ALT job file, done = status done*; landed = jobs/ledger/stage-*.json (written after ref PATCH 200); live = beat ids in live fragments at live head; staged = root JSON duration on muse/sz-next',
             'source': {'file': 'beat scorer + plans/jobs/ctx/*.md + plans/jobs/ledger/stage-*.json + GitHub live fragments / sz-next root JSON (cached by head)', 'read_at': hm(NOW)}}
@@ -2118,6 +2204,8 @@ def video_tree():
     try: r['unit_dirs_total'] = len([d for d in os.listdir(C + '/units') if d.startswith('unit-')])
     except Exception: r['unit_dirs_total'] = None
     r['film_units'] = len(r.get('units', []))
+    r['units_with_beats']=sum(1 for u in r.get('units',[]) if u.get('beats')); r['units_empty_count']=len(_empty)
+    r['units_face_label']=f"film units {len(r.get('units',[]))} ({r['units_with_beats']} with beats, {len(_empty)} empty placeholders) · context units {r['context_units']} — two layers, never one count"
     r['units_note'] = f"film units {len(r.get('units', []))} (live root JSON; {', '.join(_empty) or 'none'} = empty placeholders, 0 beats) · context units {r['context_units']} (plans/context/UNITS.md via completeness groups; {r['unit_dirs_total']} unit dirs incl. retired tombstones) — two layers, never one count (CTXREV-1143)"
     if root_stale: r['root_cached_since'] = root_stale
     return r
@@ -2315,6 +2403,23 @@ def trajectories():
     except Exception:
         _strat=None; _hist=[]
     out['strategy']=_strategy_band(_strat,_hist,NOW)
+    if isinstance(_strat,dict) and isinstance(out['strategy'],dict):  # v152 ESC due-soon invisible in band
+        _esc=_strat.get('esc_unclaimed') or []
+        out['strategy']['esc_unclaimed']=_esc; out['strategy']['esc_unclaimed_count']=len(_esc)
+        out['strategy']['claimable']=_strat.get('claimable'); out['strategy']['actions']=_strat.get('actions')
+        # v155: STRATEGY mins froze at its t (09:28: dl09:40 = +12m, label
+        # '0 overdue' still shown after 09:40); recompute vs collect NOW.
+        def _esc_mins_now(e):
+            try:
+                _dl=datetime.datetime.strptime(str(e.get('dl'))[:5],'%H:%M').replace(year=NOW.year,month=NOW.month,day=NOW.day,tzinfo=TZ)
+                return round((_dl-NOW).total_seconds()/60)
+            except Exception:
+                return e.get('mins')
+        for e in _esc:
+            if isinstance(e,dict): e['mins_now']=_esc_mins_now(e)
+        _over=sum(1 for e in _esc if isinstance(e.get('mins_now'),(int,float)) and e['mins_now']<0)
+        out['strategy']['esc_overdue_now']=_over
+        out['strategy']['esc_face_label']=(f"{len(_esc)} ESC deadline rows unclaimed ({_over} overdue, rest due <=30m; deadline rows, not review backlog): "+", ".join(f"{e.get('row')}({e.get('lane')} dl{e.get('dl')})" for e in _esc[:4])+(f" +{len(_esc)-4} more" if len(_esc)>4 else "") if _esc else "0 ESC deadline rows unclaimed due <=30m")
     out['stale'] = {'workers': (sa is None or sa > 30), 'workers_age_min': sa,
                     'context': (not c['t']) or (S['now'] - c['t'][-1]) > 1800,
                     'context_age_min': None if not c['t'] else round((S['now'] - c['t'][-1]) / 60, 1)}
@@ -2432,7 +2537,7 @@ def main():
         # exactly like counts above, so by_pass sums to total.
         _bp = {}; _bowners = {'ravi': 0, 'noema': 0, 'unassigned': 0}; _braw = {}; _brev = [0, 0, 0]  # reviewed/effective/wrong, v52
         _bod = {k: {'total': 0, 'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'reviewed': 0, 'effective': 0} for k in _bowners}  # v55 owner detail, latest scan
-        _brun_ids = []; _bfuture = []  # v76: future-stamped updated (row 3367 15:50 read 15:43) was invisible in snapshot
+        _brun_ids = []; _bfuture = []; _bdupfm = []  # v76 / v155 L-771 dup fm future-stamped updated (row 3367 15:50 read 15:43) was invisible in snapshot
         for _rec in _job_records():  # v65 same cached records as the counts scan — one scan, no delta
             if not _rec.get('head_status'): continue
             _okey = _rec['head_owner_key']
@@ -2465,6 +2570,8 @@ def main():
             if _k in _bod[_okey]: _bod[_okey][_k] += 1  # v55
             if _s in ('running', 'claimed'):
                 _brun_ids.append(_rec.get('head_id') or _rec['file'][:-3])
+            if _rec.get('dup_fm_keys'):
+                _bdupfm.append({'row': _rec['file'][:-3], 'id': _rec.get('head_id'), 'keys': _rec['dup_fm_keys']})
             _up = _rec.get('updated')
             if _up:
                 try:
@@ -2476,6 +2583,12 @@ def main():
         if _bp:
             jl['by_pass'] = [{'pass': k, **v} for k, v in sorted(_bp.items(), key=lambda kv: -sum(kv[1].values()))]
             jl['future_updated'] = _bfuture  # v76
+            jl['duplicate_fm_count'] = len(_bdupfm); jl['duplicate_fm_rows'] = _bdupfm[:20]
+            jl['duplicate_fm_rows_shown'] = min(20, len(_bdupfm))
+            jl['duplicate_fm_note'] = 'rows with duplicate top-level front-matter keys (L-771: stale duplicate updated manufactures age/SURGE); collector reads freshest updated; count is full, rows capped 20'
+            _danger=[r for r in _bdupfm if set(r['keys']) & {'updated','status','id','owner','lane','effective'}]
+            jl['duplicate_fm_dangerous_count']=len(_danger); jl['duplicate_fm_dangerous_rows']=_danger[:20]
+            jl['duplicate_fm_face_label'] = (f"{len(_danger)} rows duplicate updated/status/owner fm keys ({len(_bdupfm)} any key, mostly batch)" if _bdupfm else "0 duplicate fm keys")
             jl['by_pass_source'] = 'job files front matter (family+status, rescan seconds after counts)'
             _bps = sum(sum(v.values()) for v in _bp.values())
             jl['by_pass_sum'] = _bps; jl['by_pass_delta'] = _bps - (jl['total'] or 0)  # v39: rows landing between the two scans, named not silent (+3 at 02:39)
@@ -2793,10 +2906,14 @@ def main():
                                 'changelog_last_heading': (re.findall(r'^## (.+)$', _cl, re.M) or [None])[-1],
                                 'source': 'plans/shared/REVIEWS/ + plans/shared/CHANGELOG.md',
                                 'approved_units': sorted(os.path.basename(x) for x in glob.glob(P + '/shared/approved_units/*.pdf')), 'approved_units_count': len(glob.glob(P + '/shared/approved_units/*.pdf')), 'approved_units_note': 'PDFs only; MANIFEST.md/README.md in the folder are not approved units'}
+        _appr=sum(1 for u in (bt.get('units') or []) if u.get('state')=='approved') if isinstance(bt,dict) else None
+        focus['shared_pack']['approved_expected']=_appr
+        focus['shared_pack']['pack_gap']=(_appr-focus['shared_pack']['approved_units_count']) if _appr is not None else None
+        focus['shared_pack']['face_label']=f"shared pack {focus['shared_pack']['approved_units_count']}/{_appr} approved unit PDFs"+(f" — {focus['shared_pack']['pack_gap']} approved unit(s) missing from pack" if focus['shared_pack']['pack_gap'] else " — pack complete")
         _rq = open(P + '/hq/REQUESTS.md', errors='ignore').read() if os.path.exists(P + '/hq/REQUESTS.md') else ''
         _open = _rq.split('## OPEN')[-1].split('## DONE')[0] if '## OPEN' in _rq else ''
         _done = _rq.split('## DONE')[-1] if '## DONE' in _rq else ''
-        focus['requests'] = {'open': re.findall(r'^- (R-[A-Z0-9-]+)', _open, re.M), 'done': re.findall(r'^- (R-[A-Z0-9-]+)', _done, re.M), 'source': 'plans/hq/REQUESTS.md'}
+        focus['requests'] = dict(_requests_parse(_open, _done), source='plans/hq/REQUESTS.md')
     except Exception as e:
         focus = {'error': f'{type(e).__name__}: {e}'}
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
@@ -2832,6 +2949,7 @@ def main():
             _pr['universe_delta'] = _pr['now'] - _fp['plan_ready']
             _pr['lag_vs_film'] = _pr['universe_delta']
             _lag = _pr['lag_vs_all_files']
+            _pr['face_label']=f"plan-ready history {_pr['now']} = all beat files incl point beats — not film canonical {_fp['plan_ready']}/{_fp.get('beats_total')} (universe delta {_pr['universe_delta']:+})"
             _tj.setdefault('notes', {})['plan_ready_lag'] = (f"history plan_ready {_pr['now']} = all beat files incl point beats (completeness_history, context_age_min={(_tj.get('stale') if isinstance(_tj.get('stale'), dict) else {}).get('context_age_min')}); live all-files = {_allf}, canonical film plan_ready = {_fp['plan_ready']} of {_fp.get('beats_total')} — different universes, never subtract canonical from history" + (f"; history lags live all-files by {_lag}" if (_lag or 0) > 0 else f"; live all-files is {-_lag} below history (same-universe drop — check scorer inputs)" if (_lag or 0) < 0 else "; history and live all-files agree"))
         _cd = (_tj.get('dir') or {}).get('completeness') if isinstance(_tj, dict) else None
         _cser = ((_tj.get('context') or {}).get('completeness') or []) if isinstance(_tj, dict) else []
@@ -3462,6 +3580,14 @@ def main():
             _nowtot=(_pend+_mc) if isinstance(_mc,int) else None
             _dr['review']['face_label']=f"waiting-review series {_dr['review'].get('now')} (trend last point) · now {_nowtot} = done-unreviewed {_pend} + machine-checked {_mc} (current counts, not pending_review alone)"
             _dr['review']['pending_review_now']=_pend; _dr['review']['machine_checked_now']=_mc; _dr['review']['now_total']=_nowtot
+        if isinstance(_dr.get('pending'),dict):
+            _jp=(snap.get('jobs') or {}).get('counts',{}).get('pending')
+            _dr['pending']['face_label']=f"pending series {_dr['pending'].get('now')} = pending+needs-target (trend universe) — not jobs.counts.pending {_jp}"
+            _dr['pending']['jobs_pending_now']=_jp
+        if isinstance(_dr.get('held'),dict):
+            _jd=(snap.get('jobs') or {}).get('counts',{}).get('deferred')
+            _dr['held']['face_label']=f"held series {_dr['held'].get('now')} = waiting-*/blocked/deferred (trend universe) — not jobs.counts.deferred {_jd} alone"
+            _dr['held']['jobs_deferred_now']=_jd
         if isinstance(_dr.get('reviewers'),dict):
             _dr['reviewers']['face_label']=f"reviewers {_dr['reviewers'].get('now')} = 15-min avg busy reviewer agents now — not STRATEGY reviewed_1h {_st.get('reviewed_1h')}/h (verdicts written, trailing hour)"
         if isinstance(_dr.get('workers'),dict):

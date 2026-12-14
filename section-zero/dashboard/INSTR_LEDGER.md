@@ -79,3 +79,11 @@
 - 2026-12-14 04:43 improved: face-equation gate test_v150 planted (series vs now arithmetic, staging_ahead label, ghost_detail, SKEL pct_label) · signal: review face now_total==pending+machine and chip_stale=[] next 3 collects · Check: 05:43 EST · verified: v149 gate-held kept (AUDIO held52=52+0 snapshot725), operating ELEVATED kept backlog17
 
 - 2026-12-14 05:40 improved: capped-list-as-set gate test_v151 planted (ids_all full set; unit_frags; count/shown on capped lists) · signal: stretch live_known_count==beats all units + live=true 14/14 next 3 collects · Check: 06:40 EST · verified: v150 face-equation kept (review face now_total, chip_stale[] snapshot738); HQ dict-body rec token-absent false alarm again but landed dash-rec-20261214-0540 — verify by HQ readback, never resend (dedupe gate refused duplicate)
+
+- 2026-12-14 06:44 improved: face-label-as-set gate test_v152 planted (plan_ready/pack/ESC/tree face_labels present) · signal: snapshot751 pack_gap=0 lessons_missing=[] esc_unclaimed_count=7 · Check: 07:44 EST · verified: v151 capped-list kept (stretch live_known all units, snapshot751 beats195 self_test PASS)
+
+- 2026-12-14 08:04 improved: live-film-time gate test_v153 planted (same-duration fix moves time, HQ head excluded, staged read-age!=stale) · signal: live_film_changed==07:35 and staged_stale=false at current head next 3 collects · Check: 09:04 EST · verified: v152 face-labels kept (snapshot766 esc/pending labels), HQ verify-fail readback landed dash-flag-0804-1/2 not resent
+
+- 2026-12-14 08:44 EST improved: status-segment/adoption gate test_v154 planted (trailing100% vs mid-line, ### OPEN, ADOPT vs REJECT) · signal: requests done_unmoved=[] after REQUESTS move + operating==adopted next 3 collects · Check: 09:44 EST · verified: v153 live-film-time kept (film_changed 08:37 B005 head, snapshot775)
+
+- 2026-12-14 09:41 EST improved: adoption-clause + dup-fm gate test_v155 planted (REJECT-first, stale-duplicate-last) · signal: operating=ELEVATED adopted=hq-ack + duplicate_fm_dangerous_count falls next 3 collects · Check: 10:44 EST · verified: v154 status-segment kept (requests done_unmoved=[R-CHART-CORRECT] snapshot787), operating adoption now ELEVATED (v154 parser missed REJECT-first form)

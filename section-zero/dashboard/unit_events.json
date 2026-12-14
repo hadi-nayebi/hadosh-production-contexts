@@ -2,26 +2,26 @@
  "_note": "Dated Hadi stamps per unit, each with its source. Updated by the MAIN-CHAT SYNC step when the main chat/HQ reports an approval, lock or stamp. Lock state itself is read from TRANSCRIPT_LOCKED.md, not here.",
  "unit-01": {
   "approved": "2026-12-12 18:26",
-  "pdf": "PDF v9 100% \u00b7 narration appendix built 22:33 sha de8b2673 \u00b7 fresh OFFs fixed, recheck owed",
+  "pdf": "PDF v9 100% · narration appendix built 22:33 sha de8b2673 · fresh OFFs fixed, recheck owed",
   "src": "UNITS.md UNIT-01 APPROVED (sha 3900601b) + unit-01-APPROVED-v9-narration-appendix.pdf sha de8b2673 22:33 + fresh_check_v9_narration.md"
  },
  "unit-02": {
   "locked": "2026-12-12 19:19",
   "visuals_stamped": "2026-12-12 23:02",
-  "pdf": "PDF v5 100% APPROVED Hadi 21:48 \u00b7 'twice' token 4-8 \u00b7 sha b07e4a91",
+  "pdf": "PDF v5 100% APPROVED Hadi 21:48 · 'twice' token 4-8 · sha b07e4a91",
   "src": "main chat Hadi 2026-12-13 21:48 + units/unit-02/APPROVED.md + unit-02-APPROVED-v5.pdf sha b07e4a91",
   "approved": "2026-12-13 21:48"
  },
  "unit-03": {
   "locked": "2026-12-12 20:28",
   "visuals_stamped": "2026-12-13 00:10",
-  "pdf": "PDF v5 100% APPROVED Hadi 21:27 \u00b7 sha 550d38bd \u00b7 narration appendix built 23:15 sha d9c850a6",
+  "pdf": "PDF v5 100% APPROVED Hadi 21:27 · sha 550d38bd · narration appendix built 23:15 sha d9c850a6",
   "src": "main chat Hadi 2026-12-13 21:27 + units/unit-03/APPROVED.md + unit-03-APPROVED-v5.pdf sha550d38bd + unit-03-APPROVED-v5-narration-appendix.pdf sha d9c850a6 23:15",
   "approved": "2026-12-13 21:27"
  },
  "unit-04": {
   "locked": "2026-12-12 21:03",
-  "pdf": "PDF v7 100% APPROVED Hadi 03:44 \u00b7 sha f9f8d28d \u00b7 release rows laned, public edition in shared pack 04:03",
+  "pdf": "PDF v7 100% APPROVED Hadi 03:44 · sha f9f8d28d · release rows laned, public edition in shared pack 04:03",
   "src": "main chat Hadi 2026-12-14 03:44 + units/unit-04/APPROVED.md (03:46) + unit-04-APPROVED-v7.pdf sha f9f8d28d",
   "approved": "2026-12-14 03:44"
  },
@@ -29,52 +29,52 @@
   "locked": "2026-12-12 22:25",
   "visuals_stamped": "2026-12-14 04:05",
   "approved": "2026-12-14 06:05",
-  "pdf": "PDF v7 100% APPROVED Hadi 06:05 \u00b7 sha cb3f9141 \u00b7 release wave UNIT05-APPROVED-1214 \u00b7 next unit 7",
-  "src": "main chat Hadi 2026-12-14 06:05 '100% lock it and distribute' + units/unit-05/APPROVED.md 06:07 sha cb3f9141 37pp 53 panels B049-B056"
+  "pdf": "PDF v7 100% APPROVED Hadi 06:05 · sha cb3f9141 · release done 06:40: 84 laned rows 41451-44771, public edition in shared pack · next unit 7",
+  "src": "main chat Hadi 2026-12-14 06:05 + unit-05/APPROVED.md 06:07 sha cb3f9141 + HQ release-u05-0640-1214 + main chat 06:44 release done 84 rows"
  },
  "unit-06": {
   "locked": "2026-12-12 23:53",
-  "pdf": "PDF v4 score88.35 built 21:03 \u00b7 fresh 20/20 \u00b7 Noema xchk + Hadi stamp owed \u00b7 sha bfd980f5",
+  "pdf": "PDF v4 score88.35 built 21:03 · fresh 20/20 · Noema xchk + Hadi stamp owed · sha bfd980f5",
   "src": "units/unit-06/unit-06-storyboard-v4.pdf 21:03 + consolidation_v4.json 88.35 + fresh_check_v4.md 20/20"
  },
  "unit-07": {
   "locked": "2026-12-13 01:00",
-  "pdf": "PDF v4 rebuilt 22:53 \u00b7 visual narration \u00b7 fresh narration check filed 22:55 (OFFs P2/P6/P7/P9\u2026) \u00b7 held, not shown to Hadi \u00b7 sha 3d6576e4",
+  "pdf": "PDF v4 rebuilt 22:53 · visual narration · fresh narration check filed 22:55 (OFFs P2/P6/P7/P9…) · held, not shown to Hadi · sha 3d6576e4",
   "src": "units/unit-07/unit-07-storyboard-v4.pdf sha3d6576e4 22:53 + fresh_check_v4_narration.md 22:55"
  },
  "unit-08": {
   "locked": "2026-12-13 02:18",
-  "pdf": "PDF v2 score82.5 built 20:47 \u00b7 fresh 17/17 \u00b7 real 3D \u00b7 Hadi stamp + Noema xchk owed",
+  "pdf": "PDF v2 score82.5 built 20:47 · fresh 17/17 · real 3D · Hadi stamp + Noema xchk owed",
   "src": "row21835 review eff-yes 2026-12-13 21:03 EST + unit-08-storyboard-v2.pdf sha94ccdef7 + fresh_check_v2.md 17/17"
  },
  "unit-11": {
   "locked": "2026-12-13 04:37",
-  "pdf": "PDF v2 score72 built 20:49 \u00b7 capped79 \u00b7 fresh/Hadi review owed \u00b7 sha 06eb97c4",
+  "pdf": "PDF v2 score72 built 20:49 · capped79 · fresh/Hadi review owed · sha 06eb97c4",
   "src": "units/unit-11/unit-11-storyboard-v2.pdf 20:49 + consolidation_v2.json raw72 cap79; review row12880 eff-yes"
  },
  "unit-09": {
   "locked": "2026-12-13 03:03",
-  "pdf": "PDF v4 rebuilt \u00b7 visual narration \u00b7 fresh narration check filed 22:55 (OFFs P1/P6/P8\u2026) \u00b7 v3 91 shown Hadi 20:00 \u00b7 sha a46f5d65",
+  "pdf": "PDF v4 rebuilt · visual narration · fresh narration check filed 22:55 (OFFs P1/P6/P8…) · v3 91 shown Hadi 20:00 · sha a46f5d65",
   "src": "units/unit-09/unit-09-storyboard-v4.pdf sha a46f5d65 + fresh_check_v4_narration.md 22:55"
  },
  "unit-10": {
   "locked": "2026-12-13 04:25",
-  "pdf": "PDF v3 rebuilt 22:33 \u00b7 visual narration \u00b7 independent fresh owed \u00b7 capped79 until Hadi review \u00b7 sha d4d0b462",
+  "pdf": "PDF v3 rebuilt 22:33 · visual narration · independent fresh owed · capped79 until Hadi review · sha d4d0b462",
   "src": "units/unit-10/unit-10-storyboard-v3.pdf shab27c7f8d 22:01 + VISUAL_NARRATION_v3.md + selfcheck_v3_narration.md (row28725, fresh owed)"
  },
  "unit-14": {
   "locked": "2026-12-13 06:58",
-  "pdf": "PDF v9 built 04:43 \u00b7 P11 fix3 \u00b7 fresh/Hadi review owed \u00b7 sha cf9d005a",
+  "pdf": "PDF v9 built 04:43 · P11 fix3 · fresh/Hadi review owed · sha cf9d005a",
   "src": "units/unit-14/unit-14-storyboard-v9.pdf shacf9d005a 04:43 + p11_fix3_maker.md 04:44"
  },
  "unit-12": {
   "locked": "2026-12-13 06:58",
-  "pdf": "PDF v2 score66 cap79 sha03c543a1 \u00b7 v3 panels 17/17 fresh-checked (producer), assembly owed (fwd 21888)",
+  "pdf": "PDF v2 score66 cap79 sha03c543a1 · v3 panels 17/17 fresh-checked (producer), assembly owed (fwd 21888)",
   "src": "units/unit-12/fresh_check_v3.md 17/17 sha match panels_v3_DRIVE.md + consolidation_v3.json cap79; HQ esc-u12-assets-0210 02:12"
  },
  "unit-13": {
   "locked": "2026-12-13 06:27",
-  "pdf": "PDF v1 score66 built 09:11 \u00b7 fresh 18/18 \u00b7 Hadi visual review owed",
+  "pdf": "PDF v1 score66 built 09:11 · fresh 18/18 · Hadi visual review owed",
   "src": "units/unit-13/TRANSCRIPT_LOCKED.md + row 12570 UPDF-MATCH-U13V1 done 09:27 review yes sha00a3fae9"
  }
 }
