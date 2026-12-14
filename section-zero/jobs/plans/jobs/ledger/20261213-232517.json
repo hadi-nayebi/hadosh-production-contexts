@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT94-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT94-1213.md",
+   "jobs/ctx/31380.md",
+   "jobs/ctx/31427.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT94-1213.md": [
+    0,
+    473
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit94 comm faults4->0 id-ack M-06/M-07 gate31427 L-698",
+  "enqueued_at": 1797221850.5794528
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2320 liaison no-new-n re-own ESC dl23:50",
+  "enqueued_at": 1797222025.8609185
+ },
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/VISUAL_NARRATION_v6e.md",
+   "context/units/unit-05/build_pdf_u05_v6e.py",
+   "context/units/unit-05/consolidation_v6e.json",
+   "context/units/unit-05/desc_v6e.json",
+   "context/units/unit-05/fresh_check_v6_independent.md",
+   "context/units/unit-05/v6ework/gate_v6e.txt"
+  ],
+  "lines_added": 1732,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v6e.md": [
+    0,
+    26921
+   ],
+   "fresh_check_v6_independent.md": [
+    37554,
+    44857
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U5 v6e: remove 13 from captions + caption guard",
+  "enqueued_at": 1797222093.6266603
+ },
+ {
+  "job_id": "UPDF-99-U04-V7",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-99-U04-V7.md",
+   "context/units/unit-04/CHANGELOG_v7.md",
+   "jobs/ctx/30025.md",
+   "jobs/ctx/UPDF-99-U04-V7.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "UPDF-99-U04-V7.md": [
+    459,
+    2565
+   ],
+   "CHANGELOG_v7.md": [
+    3137,
+    3266
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 4 storyboard v7 real 99: houseboat tag fix by code, arrows to frame colours, visual narration, fresh v18 PASS, film row 30025",
+  "enqueued_at": 1797222182.9120398
+ },
+ {
+  "job_id": "SWEEP-2325",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v6ework/narr_sections_only.md",
+   "context/units/unit-05/v6ework/transcript_page.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "narr_sections_only.md": [
+    0,
+    11043
+   ],
+   "transcript_page.md": [
+    0,
+    1997
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -29,3 +29,4 @@ Base: v6 (sha 3343fb42…, 97.5, fresh v14 18/18). Builder: build_pdf_u04_v7.py 
    recolour (mask now teal-only); P8/P9 coracle ray teal in the stamped art vs green frame (recoloured to frame green,
    median (37,111,61) vs (38,114,64)); page-1 header collisions and box padding; page titles cut at the right edge
    (headers truncate with '…', titles wrap); subtitle/consolidation contradicting the open fresh item; P11 'left to right'.
+8. Fresh check v18 (different worker) PASS at sha 202c9c79; final rebuild f9f8d28d changes only score/status text (pages 1, 29).
