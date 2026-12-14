@@ -1,0 +1,141 @@
+[
+ {
+  "job_id": "ESC-DRIVE-TOKEN-0230",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-DRIVE-TOKEN-0230.md",
+   "jobs/ctx/34352.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-DRIVE-TOKEN-0230.md": [
+    0,
+    1405
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "drive_send readback token verify ported from hq_append verify_appended; planted collision rejected, selftest OK",
+  "enqueued_at": 1797233758.5236943
+ },
+ {
+  "job_id": "MAIN-BOTTLENECK-2212-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/MAIN-BOTTLENECK-2212-R.md",
+   "jobs/ctx/34392.md",
+   "jobs/ctx/MAIN-BOTTLENECK-2212-R.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "MAIN-BOTTLENECK-2212-R.md": [
+    0,
+    1939
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "clause1 PASS test_stamp_loss 5/5 postgrep lost=0 23:02; clause2 FAIL 8/10 esc claims before dl 00:03-02:34, follow-up 34392 ESC-CLAIM-BEFORE-DL-0235 minted dl03:10; done-unreviewed",
+  "enqueued_at": 1797233770.1123822
+ },
+ {
+  "job_id": "ESC-B067-INPUTS-0230",
+  "author": "ravi",
+  "files": [
+   "context/B067_INPUTS_DRIVE.md",
+   "context/reports/ESC-B067-INPUTS-0230.md",
+   "hq/HQ.json",
+   "jobs/ctx/34312.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B067_INPUTS_DRIVE.md": [
+    0,
+    2130
+   ],
+   "ESC-B067-INPUTS-0230.md": [
+    0,
+    1477
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: staging b066-071.json Drive 1_y76elSSRd2CkyydXBV5iigozitl0fIv sha d447bd24 + manifest + HQ for Execute 12073",
+  "enqueued_at": 1797233802.7095592
+ },
+ {
+  "job_id": "CONVERGE-0235-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B021.md",
+   "context/B038.md",
+   "context/B049.md",
+   "context/B102.2.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/34432.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B021.md": [
+    35876,
+    36488
+   ],
+   "B038.md": [
+    84916,
+    85311
+   ],
+   "B049.md": [
+    209505,
+    209916
+   ],
+   "B102.2.md": [
+    11453,
+    12009
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B049/B102.2/B021/B038 governing rows n-1164..n-1176, lessons L-715..L-717, hub regen",
+  "enqueued_at": 1797233814.32971
+ },
+ {
+  "job_id": "SYNC-MERGE-0237",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3277-R.md",
+   "jobs/ctx/MANIFESTO-0200-1214.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0238",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 264,
+  "lines_removed": 206,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1,127 +1,155 @@
 {
- "t": "2026-12-14 02:13",
+ "t": "2026-12-14 02:32",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 40,
+ "backlog": 31,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 1.1,
- "finished_1h": 88,
- "reviewed_1h": 53,
- "slope_per_h": -2.2,
+ "oldest_h": 0.5,
+ "finished_1h": 101,
+ "reviewed_1h": 70,
+ "slope_per_h": 7.5,
  "review_mode": "NORMAL",
  "claimable": {
-  "context": 31,
-  "learning": 0,
+  "context": 28,
+  "learning": 2,
   "reviews": 6,
   "noema": 265,
-  "teamwork": 2,
-  "dispatcher": 19
+  "teamwork": 1,
+  "dispatcher": 7
  },
  "review_eligible": {
-  "context": 39,
-  "learning": 39,
-  "reviews": 40,
-  "noema": 40,
-  "teamwork": 40,
-  "dispatcher": 7
+  "context": 28,
+  "learning": 31,
+  "reviews": 31,
+  "noema": 30,
+  "teamwork": 30,
+  "dispatcher": 6
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
   {
+   "row": "19273",
+   "id": "AUDIO-U07-PAUSE",
+   "lane": "main",
+   "dl": "02:45",
+   "mins": 12
+  },
+  {
+   "row": "30712",
+   "id": "UPDF-VERIFY-U03-FRAMES-2-R",
+   "lane": "noema",
+   "dl": "02:50",
+   "mins": 17
+  },
+  {
+   "row": "30752",
+   "id": "UPDF-VERIFY-U03-FRAMES-3-R",
+   "lane": "noema",
+   "dl": "03:00",
+   "mins": 27
+  },
+  {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
-   "dl": "02:30",
-   "mins": 17
+   "dl": "03:00",
+   "mins": 27
   },
   {
    "row": "33985",
    "id": "ESC-B099-INTEGRATE-0200",
    "lane": "main",
-   "dl": "02:30",
-   "mins": 17
+   "dl": "03:00",
+   "mins": 27
   },
   {
-   "row": "20308",
-   "id": "SKEL-U04-CAPTION-KEYS",
-   "lane": "noema",
-   "dl": "02:40",
+   "row": "34312",
+   "id": "ESC-B067-INPUTS-0230",
+   "lane": "dispatcher",
+   "dl": "03:00",
+   "mins": 27
+  },
+  {
+   "row": "34352",
+   "id": "ESC-DRIVE-TOKEN-0230",
+   "lane": "dispatcher",
+   "dl": "03:00",
    "mins": 27
   }
  ],
  "oldest10": [
   {
-   "row": "32077",
-   "id": "ATOM-B042-2-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:09 EST",
-   "age_h": 1.1
-  },
-  {
-   "row": "32157",
-   "id": "ATOM-B043-1-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:09 EST",
-   "age_h": 1.1
-  },
-  {
-   "row": "32197",
-   "id": "ATOM-B047-1-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:12 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "32404",
-   "id": "ATOM-B048-1-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:12 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "32444",
-   "id": "ATOM-B048-3-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:12 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "31809",
-   "id": "GATE-FETCH-COMPLETE-0013",
-   "lane": "learning",
-   "updated": "2026-12-14 01:16 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "33124",
-   "id": "ATOM-B042-1-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:18 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "33338",
-   "id": "ATOM-B042-2-V",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:41 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": "33378",
-   "id": "ATOM-B043-1-V",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:41 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": "33778",
-   "id": "TLDR-TIMEOUT-0120",
+   "row": "MANIFESTO-0200-1214",
+   "id": "MANIFESTO-0200-1214",
    "lane": "main",
-   "updated": "2026-12-14 01:48 EST",
+   "updated": "2026-12-14 02:00 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": null,
+   "id": "ORCH-AUDIT-2257-R",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:01 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "1880",
+   "id": "CTX-CLK-B007",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:06 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1882",
+   "id": "CTX-CLK-B009",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:06 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1879",
+   "id": "CTX-CLK-B006",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:06 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1877",
+   "id": "CTX-CLK-B004",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:07 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1881",
+   "id": "CTX-CLK-B008",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:07 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1886",
+   "id": "CTX-CLK-B013",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:08 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1885",
+   "id": "CTX-CLK-B012",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:09 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "1883",
+   "id": "CTX-CLK-B010",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:10 EST",
    "age_h": 0.4
   }
  ],
- "load_ratio": 1.63,
+ "load_ratio": 3.37,
  "pdf": {
   "U01": {
    "ver": "v9",
