@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 19:18 EST",
+ "generated": "2026-12-13 19:32 EST",
  "beats": 216,
  "overall": 55.2,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 108,
+ "plan_ready": 107,
  "all_rows_met": 90,
  "req_overall": {
   "clock": 51.6,
@@ -93,7 +93,7 @@
   "clock",
   "assets"
  ],
- "gaps_open": 136,
+ "gaps_open": 105,
  "checked_rows": 4088,
  "units": [
   {
@@ -134,7 +134,7 @@
    "score": 88.6,
    "live_beats": 12,
    "status": "live",
-   "gaps_open": 4,
+   "gaps_open": 5,
    "checked": 341,
    "collections": [
     "b006-010",
@@ -459,7 +459,7 @@
    "score": 0.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 49,
+   "gaps_open": 18,
    "checked": 0,
    "collections": [
     "b101-105"
@@ -545,7 +545,7 @@
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 3,
+   "gaps_open": 2,
    "checked": 46,
    "collections": [
     "b101-105",
@@ -1457,10 +1457,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 0,
-   "plan_ready": true,
+   "gaps_open": 1,
+   "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 0,
+   "needed_gaps": 1,
    "ceremony_missing": [
     "handoff"
    ],
@@ -7152,7 +7152,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7165,7 +7165,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7191,7 +7191,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7204,7 +7204,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7230,7 +7230,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7243,7 +7243,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7269,7 +7269,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7282,7 +7282,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7308,7 +7308,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 2,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7321,7 +7321,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 2,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7347,7 +7347,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7360,7 +7360,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7386,7 +7386,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7399,7 +7399,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7425,7 +7425,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7438,7 +7438,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7464,7 +7464,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7477,7 +7477,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7503,7 +7503,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7516,7 +7516,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7542,7 +7542,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7555,7 +7555,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7581,7 +7581,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7594,7 +7594,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7620,7 +7620,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7633,7 +7633,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7659,7 +7659,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7672,7 +7672,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7698,7 +7698,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7711,7 +7711,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7776,7 +7776,7 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [
     "clock",
@@ -7789,7 +7789,7 @@
     "assets",
     "handoff"
    ],
-   "needed_gaps": 3,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
@@ -7844,10 +7844,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 2,
+   "gaps_open": 1,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 2,
+   "needed_gaps": 1,
    "ceremony_missing": [],
    "checked": 14,
    "clock_note": "CLOCK.md measured row",
