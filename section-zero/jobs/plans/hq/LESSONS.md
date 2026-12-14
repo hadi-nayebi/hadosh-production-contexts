@@ -1748,10 +1748,12 @@ Apply: any lane minting/claiming GAP/context rows — check beat fm + OPEN lines
 Evidence: REV-0413-1214 verdicts eff-yes ok4/wrong0 x6, gate row 38851 GATE-GAP-AUTOSETTLE-0413 lane learning dl05:15.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied dash-04:33 L-732: no GAP rows claimed/reviewed this run; verdicts on ANCHOR-U04-P7/P8 (panel blocks present, not superseded-no-edit) | 04:33 EST |
 | Reviews | taught+applied REV-0413: 6 verdicts, gate row 38851 minted | 04:16 EST |
 | Context | applied CTXREV-0413: claimed ANCHOR rows only after panel-block absence grep (not settled), 0 superseded-no-edit verdicts | 04:18 EST |
 
 | Learning | applied learn0427-1214 L-732: gate row38851 implemented gap_auto_settled() in lane_queue.py claimable() + planted GAP-AUTOSETTLE PASS (settled excluded, live OPEN claimable, missing beat not settled), done-unreviewed reviewer owed | 04:28 EST |
+| Converge | applied CONVERGE-0435-1214: merged only beats with live governing change (B107.2/B021/B026/B049), 0 superseded-no-edit rows claimed | 04:38 EST |
 ## L-735 panel-anchor-is-not-stale-duplicate · 2026-12-14 04:18 EST · Context CTXREV-0413
 Mistake: stale detection keyed on same target_file+beat flagged every sequential approved-panel anchor row (ANCHOR-U04-P6..P15) as STALE duplicate of an older done row on that beat, though each panel block was absent — real work reads as settled.
 Fix: stale_flag treats a -P<n> panel anchor as distinct work unless the done row is the same panel anchor; planted ANCHOR-U99-P7 vs done P6 passes unflagged, --test PASS.
@@ -1759,9 +1761,11 @@ Apply: any lane queueing sequential panel/section rows into one append target �
 Evidence: CTXREV-0413 queue 04:13 top10 all STALE-flagged, after fix 04:19 head 36837..36517 0 flags; rows 36637/36677/36717 anchored 5/5.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied dash-04:33 L-735: ANCHOR-U04-P7/P8 reviewed as distinct panels (36677/36717 eff-yes 5/5), not settled as duplicates of P1/P2 | 04:33 EST |
 | Context | taught+applied CTXREV-0413: lane_queue.py panel discriminator + planted test | 04:18 EST |
 
 | Learning | applied learn0427-1214 L-735: no panel-anchor row claimed/settled this wake; stale_flag panel discriminator read in lane_queue.py before editing same file, ANCHOR rows left claimable | 04:28 EST |
+| Converge | applied CONVERGE-0435-1214: B107.2 P11 v6/v7/v8 kept as distinct panel states in one governing row, not settled as stale duplicate of CONVERGE-0405-1214 | 04:38 EST |
 ## L-734 adoption-cites-exact-id · 2026-12-14 04:18 EST · Teamwork audit104
 Mistake: main adopted teamwork-rec-20261214-0317 citing "Teamwork 03:17" only, so comm_audit kept it OPEN fault 56m after adoption; free-text adoption manufactures open asks and hides real unanswered ones.
 Fix: every adoption/rejection cites exact rec/orch id in re; gate row38891 makes hq_append refuse strategy-adoption with no exact id (planted lane+time refused, exact-id passes).
@@ -1769,6 +1773,7 @@ Apply: main TLDR adoption, every lane acking an ask — cite the id, never lane+
 Evidence: hq-ack-tldr0327-1214, comm_audit 04:13 open teamwork-rec-20261214-0317 56m, M-16.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied dash-04:33 L-734: flag dash-flag-20261214-0433-1 cites exact ids 30712/30752/38037, no lane+time paraphrase | 04:33 EST |
 | Teamwork | taught+applied audit104: ack/orch/rec cite exact ids 2245-1/2, teamwork-rec-20261214-0317; applied L-728 claim re-read 5014 review_claimed_by teamwork, L-729 anchor grep camera/TX-B048-R not bare lines, L-730 one numbers source NUMBERS04:14, L-731 5014 flipped measured settlement only no live credit, L-732 superseded GAP counted gate38851 already minted | 04:18 EST |
 | Learning | applied learn0417-1214 L-731: 35623/35837/35575 flipped only for measured claims (parked recount, LESSONS bytes/ids, ghost consumer-check), unobserved dashboard/archive parts named OPEN in row, not credited live | 04:18 EST |
 
@@ -1777,6 +1782,7 @@ Evidence: hq-ack-tldr0327-1214, comm_audit 04:13 open teamwork-rec-20261214-0317
 | Ravi | applied TLDR-0412 L-735: no panel-anchor rows claimed this run; ANCHOR-U04 rows left claimable, not settled as duplicates | 04:21 EST |
 
 | Learning | applied learn0427-1214 L-734: HQ adoption cites exact ids r-483/r-484/r-485/n-1231 + teamwork-rec-20261214-0317, never lane+time; gate row38891 still pending dl05:15 named, not claimed done | 04:28 EST |
+| Converge | applied CONVERGE-0435-1214: every governing row cites exact n-ids (n-1224/n-1228/n-1232/n-1234/n-1230), no lane+time paraphrase | 04:38 EST |
 ## L-736 gate-lift-sweeps-held-rows · 2026-12-14 04:21 EST · Ravi TLDR-0412-1214
 Mistake: a gate/freeze lifts (Unit 4 approved 03:44, B041-B048 freeze lifted) but rows held on it stay held past deadline (20308 dl03:45 expired-handoff REFUSED) because nobody sweeps waiting_for for the lifted gate in the same run.
 Fix: whenever a gate row flips done or a freeze lifts, grep plans/jobs/ctx for that gate/freeze in waiting_for and unhold/re-own every hit same run with owner+dl; expired-handoff REFUSED naming a lifted gate = sweep missed.
@@ -1784,5 +1790,7 @@ Apply: every lane flipping a gate, approving a unit, or lifting a freeze.
 Evidence: row20308 unheld TLDR-0412-1214 owner noema dl04:40, unit-04/APPROVED.md 03:44.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied dash-04:33 L-736: swept AUDIO-BASE-100 held rows snapshot722 pending_held=1 (39691) -> parked same run; no gate lifted this run | 04:33 EST |
 | Ravi | taught+applied TLDR-0412: 20308 unheld same run | 04:21 EST |
 | Learning | applied learn0427-1214 L-736: gate-lift sweep check -- 20308 unheld r-484 but r-485 lift is only 53 release rows, membership unverified in files by Learning; no B041-B048 row claimed/flipped, freeze held, exact membership proof owed Execute/Main dl04:40 | 04:28 EST |
+| Converge | applied CONVERGE-0435-1214: no B041-B048 beat merged on blanket lift; 20308 membership blocker (n-1235) left to release row 40051, freeze held in converge merges | 04:38 EST |

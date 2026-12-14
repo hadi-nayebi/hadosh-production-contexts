@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "ESC-U04-CLEAN-0420",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-CLEAN-0420.md",
+   "shared/CHANGELOG.md",
+   "shared/approved_units/MANIFEST.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-U04-CLEAN-0420.md": [
+    0,
+    1268
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 39731 clean public unit-04.pdf: strip beat ids/live timings/NEW VISUAL/TARGET/film-defect annotations, MANIFEST hash + CHANGELOG correction, sharedpack_check exit 0",
+  "enqueued_at": 1797240867.893041
+ },
+ {
+  "job_id": "SYNC-MERGE-0440",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36117.md",
+   "jobs/ctx/36157.md",
+   "jobs/ctx/36197.md",
+   "jobs/ctx/36237.md",
+   "jobs/ctx/38077.md",
+   "jobs/ctx/38157.md",
+   "jobs/ctx/38197.md",
+   "jobs/ctx/38851.md",
+   "jobs/ctx/UPDF-FIX2-U14P11-1214.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 72,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0440",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

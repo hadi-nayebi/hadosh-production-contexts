@@ -2,6 +2,9 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-14 (04:33 EST): Unit 4 public edition corrected — production annotations stripped
+- Correction to the 03:44 entry below: the first public `approved_units/unit-04.pdf` still carried baked production annotations in its captions and text pages (beat ids, live timings and a timeline, NEW VISUAL / TARGET / film-defect notes). Those are internal tracking, so the file was rebuilt clean the same morning: storyboard panels and story identical to the approved Unit 4, written description and visual narration kept with the annotations removed, 16 pages. SHA-256 updated in `approved_units/MANIFEST.md`. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
+
 ## 2026-12-14 (04:20 EST): Gemini review V4 applied (joint review by Hadi Nayebi and Gemini)
 - Item-by-item decisions in `REVIEWS/GEMINI_V4_ITEMS.md` (17 items, none rejected); indexed in `REVIEWS/README.md`.
 - README: the 80/20 attractor-point rule at the top (about 80% stable core, about 20% room for variation); `approved_units/README.md` uses the same split.
