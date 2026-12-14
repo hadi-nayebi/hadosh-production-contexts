@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "NEEDS-B017-ONSETS-1914",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/NEEDS-B017-ONSETS-1914.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B017.md": [
+    35667,
+    37367
+   ],
+   "NEEDS-B017-ONSETS-1914.md": [
+    0,
+    774
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B017 word onsets measured ASR galleon0.340 era2.300 size3.940 line4.200",
+  "enqueued_at": 1797214827.1673565
+ },
+ {
+  "job_id": "NEEDS-B009-FRAMES-1914",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/reports/NEEDS-B009-FRAMES-1914.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B009.md": [
+    36128,
+    38263
+   ],
+   "NEEDS-B009-FRAMES-1914.md": [
+    0,
+    807
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B009 tray/keyboard structural proof z-order+node lifetime",
+  "enqueued_at": 1797214828.7693868
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "shared/CHANGELOG.md",
+   "shared/FEEL_AND_PACING.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2120 liaison n-1068..n-1075: topic140 s135 combined-branch-fetch, B066 music regen rejected anchor worsens, shared voice/caption gaps closed",
+  "enqueued_at": 1797214946.5686336
+ },
+ {
+  "job_id": "FIX-DISPATCHER-CYCLE-WAIT-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-DISPATCHER-CYCLE-WAIT-1213.md",
+   "hq/LANES.md",
+   "jobs/ctx/FIX-DISPATCHER-CYCLE-WAIT-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "FIX-DISPATCHER-CYCLE-WAIT-1213.md": [
+    0,
+    1180
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: dispatcher refill loop in cron body + watchdog hook LANES model; check LOG iteration <=10min gaps",
+  "enqueued_at": 1797215443.5421345
+ },
+ {
+  "job_id": "SYNC-MERGE-2131",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19473.md",
+   "jobs/ctx/23870.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2131",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-02/consolidation_v5.json",
+   "context/units/unit-02/desc_v5.json",
+   "context/units/unit-03/APPROVED.md",
+   "context/units/unit-03/consolidation_v5.json",
+   "context/units/unit-04/consolidation_v6.json"
+  ],
+  "lines_added": 1565,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "APPROVED.md": [
+    0,
+    1457
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

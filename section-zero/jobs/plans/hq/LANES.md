@@ -13,7 +13,7 @@
 | reviews | sz-reviews-git-memory | REVIEW, VERIFY, UPDF-VERIFY re-checks, migration identity proofs, AUDIO-BASE-100 random-20 % recheck | independent re-checks from artifacts by a different worker; done-unreviewed queue | every 30 min · up to 3 rows/run |
 | noema | Noema main + her side chats (runway = NOEMA_NEXT.md, generated from lane: noema) | ASSET (stamped panels Units 1–4), AUD/AUDIO takes/ASR/levels, TX, SKEL audio; later LAYER/APPLY/JSON once JSON-COMPARTMENTS lands | execution/build with existing context | her cycles · ≤5 GitHub calls/cycle; takeover rule in ALLOCATION.md still applies |
 | teamwork | sz-teamwork-audit | HQ, ALLOC, TEAMWORK | cross-lane handoffs; measures each lane's consumption (claimed/finished per run vs queue) and flags starving or idle lanes to main chat | every 30 min · 1 row/run + the consumption table |
-| dispatcher | sz-dispatch-5min | FIX, CLK and any unrouted family; overflow from a lane whose claimable queue > 3× its per-run lease | capacity filler only | every 5 min · SLOTS workers |
+| dispatcher | sz-dispatch-5min | FIX, CLK and any unrouted family; overflow from a lane whose claimable queue > 3× its per-run lease | capacity filler only | every 5 min · SLOTS workers, refill loop inside the run (runtime holds a run until its children settle, so the run refills freed slots every ~4 min; FIX-DISPATCHER-CYCLE-WAIT-1213) |
 | main | Ravi main chat (manifesto/TLDR/converge crons) | MANIFESTO, TLDR, CONVERGE, DASH | mint, allocate, monitor; own investigations only | — |
 
 **Report line (every lane cron):** `queue: claimed N / finished M / left K`. Self-minted work only when the lane's queue is empty, and then minted as a row with `lane:` before work starts.

@@ -2,7 +2,7 @@
  "unit": "unit-03",
  "version": "v5",
  "eta_final_est": "now - only Hadi's 1% left",
- "cover_note": "Visual STAMPED 00:10 · transcript LOCKED 20:28 · clock = live v97 (12f52f4b) mixed mode, Unit 3 133.6-265.4 s · each image once",
+ "cover_note": "Visual STAMPED 00:10 \u00b7 transcript LOCKED 20:28 \u00b7 clock = live v97 (12f52f4b) mixed mode, Unit 3 133.6-265.4 s \u00b7 each image once",
  "items": [
   {
    "id": "frames",
@@ -22,7 +22,7 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues (fresh worker on v5)",
    "weight": 14,
-   "done": 0.0,
+   "done": 1.0,
    "evidence": "read from fresh_status.json at build"
   },
   {
@@ -57,7 +57,7 @@
    "id": "noema",
    "label": "Noema cross-check of merged PDF",
    "weight": 5,
-   "done": 0.0,
+   "done": 1.0,
    "evidence": "read from noema_status.json at build"
   },
   {
@@ -71,15 +71,15 @@
    "id": "approval",
    "label": "Hadi's approval",
    "weight": 1,
-   "done": 0.0,
-   "evidence": "Hadi gives the last 1%"
+   "done": 1.0,
+   "evidence": "Hadi approved at 100% 2026-12-13 21:27 EST (APPROVED.md)"
   }
  ],
  "left": [
   "Hadi's last 1%: (a) B035.1 motion taste call (shimmer / glint / still, PROPOSED in appendix 1; film today = frozen frame, then the tag slides home); (b) P31 = stamped staging B036 frame as the target (default) or swap to live's pre-lock drop.",
   "FILM (not PDF items; detail in appendix): live clone words differ from the lock at B025 / B026 / B032-05 (ear check); B032 file tails overlap 0.17-0.64 s, no speech overlap; B035 slide split by the B035.1 hold; clone takes wait for FINAL-RUN (Ravi voice live)."
  ],
- "changes_title": "v4 → v5",
+ "changes_title": "v4 \u2192 v5",
  "changes": [
   "Clock: every time is now live v97 (12f52f4b) mixed mode (was staging), each line also as a beat-local offset (BRIEF 16:12); ASR word times of the live clips.",
   "Show-once: P23 merged into P22 and P28 into P27 (identical stamped held frames; 2 balloons each, reading order) - Noema's NOEMA_XCHECK_U03.md flag; v4's p23/p28 emphasis (row 11956) reverted = stamped pictures unchanged.",

@@ -1,0 +1,93 @@
+{
+ "unit": "unit-02",
+ "version": "v5",
+ "clock": "live v97 (12f52f4b), mixed mode",
+ "cover_note": "v5: NEW VISUAL “twice” token P8–P14 (labelled) · rest = Hadi-stamped v4 art · transcript LOCKED · live v97 clock",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1 + v2 frames (unchanged art); each frame re-expressed on the live clock by its beat-local offset; 25/25 panel frames inside their beat's live voice window (desc_v4.json asr_log); P6+P7 pixel-identical pair now one panel; v5: P8–P14 = same frames + composited “twice” token (NEW VISUAL, labelled)"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons lettered by code from TRANSCRIPT_v1.md (LOCKED 19:19 + B019 'by one property' 23:02); v4 transcript check: panel text concatenated per beat == locked text, 13/13 beats, 0 defects (transcript_check_v4.md); Noema NOEMA_XCHECK_U02.md 26/26 balloons == locked on v3"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": "fresh_status_v5.json",
+   "evidence": "fresh_status_v5.json"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v5.json: 25 panels / 26 spoken lines, every line timed from ASR word times of the take live v97 plays (groundtruth/ASR_WORDS_LIVE.json, B015 + B019 freshly transcribed), each with beat-local offset; moves 25/25 from our frames, old-player seconds converted by beat-local offset; audio-vs-locked differences listed per beat (film items, not PDF); P8–P14 moves rewritten for the token"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "one clock = live v97 mixed-mode voice windows (work/u234-99/liveclock.json) + beat-local offsets vs live beats[].start; real file durations: 0 narration overlaps in Unit 2; P14 and P23 now timed from their own live takes (ravi-b015, ravi-b019)"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "26 comic images from their own frames (PROMPTS.md, felt_v3.py), unchanged since Hadi's stamp; 25 used once each (P7 image dropped as pixel duplicate of P6); v5 token composited onto the comic frames (tools/twice_v5.py)"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "5 collage pages, 5 panels each, every comic image once; visual_gate.py PASS (25/25 actual visuals, 0 duplicates)"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.72,
+   "evidence": "Noema cross-check NOEMA_XCHECK_U02.md covers the 18 unchanged panels (18/25); the 7 NEW VISUAL panels P8–P14 are not cross-checked by Noema yet"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 19:19 EST locked TRANSCRIPT_v1.md; 23:02 EST default fix B019 'by one property' applied"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "film_items": [
+  "NEW (v5): quoted “twice” token layer not in the film yet; LAYER row after Hadi approves v5 (asset plans/jobs/P051-T/twice_token@2x.png, ink (20,54,40), box [731.5,493,181,47]).",
+  "B015 and B019 play Ravi's voice live (ravi-b015, ravi-b019; both say the locked words, ASR word-for-word). Hadi clone takes owed, one-for-one swap (B015 clone row 8988).",
+  "B010 (Hadi take voice-10-revised): ASR hears 'a four IN this list' where locked says 'AND this list'. Ear check, then clone re-take if confirmed.",
+  "B020 (Hadi take closing-voice-20): ASR hears 'the galleon size' where locked says 'the galleon's size'. Ear check, then clone re-take if confirmed.",
+  "Live visuals drift from the voice around 1:24 on: in the live root cues, size-maybe…size-vessels (80.17–83.51), era-galleon 88.63, era-earlier 90.25, era-move 93.19, recap-one…recap-aspect (104.39–110.35) and closing-build/map/size/era/cut (112.85–120.47) were NOT moved when B016–B020 voices moved +6.00 s / +8.28 s, and closing-start…closing-words moved +6.00 s while the B020 voice moved +8.28 s. Visuals keyed to them run 2.3–8.3 s ahead of the words (Hadi's 1:24 drift). The beat-local re-compartment fixes it; this PDF already gives beat-local offsets.",
+  "No narration overlap in Unit 2 with real file durations (B010 ends 50.937 vs B011 at 50.987, closest gap 0.05 s)."
+ ],
+ "changes_title": "v4 → v5",
+ "changes": [
+  "NEW VISUAL P8–P14 (Hadi 21:23: 'the word twice doesn't have any visual support'): a quoted “twice” token in the numerals' ink sits on the number line between 4 and 8 from B013 'Eight is twice four'. It stays put when the word labels trade (B014) and when 'anything' is placed over 8 (B015); it pulses on each 'twice' it answers (P8, P11, P13) and at 'belongs to the numbers' an ink link 4→8 draws under it while the word cards dim. It leaves with the brass rule after P14.",
+  "Built from the same v4 comic frames with the token composited at the P051-T plan position (asset from Hadi's 2026-12-11 02:29 order, never reached the film). Nothing else changed: transcript, balloons, timing, other 18 panels identical to v4.",
+  "Token contrast on the felt 5.8:1 average, 5.1:1 darkest spot (ink darkened from the numerals' 4.46:1).",
+  "Film: the token is not in the live video yet; it becomes one JSON layer + existing asset after Hadi approves v5 (backgrounds/visual layers still behind the audio-base gate)."
+ ]
+}

@@ -20,6 +20,7 @@ Two teams can follow the same transcript and still make films that feel like dif
 
 ## Sound
 
+- **Voice identity (floor):** the narration voice is Hadi's. Use the supplied voice takes as the identity of the film; do not clone, imitate or improvise his voice, and do not substitute a different narrator. While wording is still being iterated, a clearly labelled placeholder voice may stand in for timing only, swapped one-for-one for the real take once the wording is final — placeholders never ship as the final voice.
 - **Speech never overlaps speech (floor).** One voice at a time, in every voice mode.
 - **No generic sound effects (floor):** no whooshes, pops, risers, swooshes or stock UI sounds. Only diegetic sounds where the story calls for them. In our film that is exactly two: a camera shutter when each picture is kept (B033 and B040).
 - **Music (recommended):** one continuous score under the film, edited on bar lines and ducked under the voice. Your score is your choice.
@@ -48,4 +49,5 @@ The return to the workshop in Unit 14 is required by the story (STORY.md). The m
 - Text and labels at **at least 4.5:1 contrast** against what is behind them.
 - **Readable on a phone 412 px wide**, held upright, without zooming.
 - Labels stay on screen long enough to read.
+- **Captions (floor):** caption text is the narration verbatim, at most 17 characters per second target and 20 CPS hard cap, measured over the caption's on-screen span; one card at most 7 s and 84 characters. Splitting a line into cards does not lower CPS — holding the card into the following pause does, so extend the span before shortening the words.
 - **No unmotivated dimming:** labels and arrows do not fade or darken over time unless the story moves attention elsewhere.

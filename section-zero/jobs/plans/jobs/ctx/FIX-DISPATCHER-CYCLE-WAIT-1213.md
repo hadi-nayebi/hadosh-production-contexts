@@ -1,15 +1,15 @@
 ---
 id: FIX-DISPATCHER-CYCLE-WAIT-1213
-status: pending
+status: done-unreviewed
 owner: ravi
 lane: main
 target_file: "plans/hq/LANES.md"
 claim_path: "main chat: edit sz-dispatch-5min cron prompt/timeout, dl 2026-12-13 20:30 EST"
 tier: T0
-updated: "2026-12-13 19:20 EST"
+updated: "2026-12-13 21:29 EST"
 ---
 
-pending 0 EST FIX-DISPATCHER-CYCLE-WAIT-1213
+done-partial 9 EST FIX-DISPATCHER-CYCLE-WAIT-1213
 
 
 # FIX-DISPATCHER-CYCLE-WAIT-1213 — dispatcher cycle waited on its worker for 63 min, lane starved
@@ -31,3 +31,6 @@ gaps_closed=0 json_writes=0
 - 2026-12-13 19:22 EST MAIN (Ravi) diagnosis: the cycle does not "wait" by choice. The runtime keeps a scheduled run open until every child it spawned settles, so one cycle lasts as long as its longest worker and later 5-min occurrences are coalesced behind it. Instruction edits cannot change that, and shortening the timeout would kill the workers mid-job (same failure as row 7178 on 12-12 21:02). Rejected: (2) short timeout. Current effect: 4 slots stay busy, but early-finished slots wait for the longest worker before refill. Real fix to design: dispatcher spawns only short-bounded rows, or a long-lived worker pool fed from the lane queue. Lane side chats remain the main consumers. Hook prompt update (3) still owed.
 
 - 2026-12-13 21:26 EST WATCHDOG recurrence: same mechanism again — run 9db96b5d started 20:25:08, claimed 8534/21835/11642/11161, all done by 21:16, cycle held to 3600 s timeout 21:25:17, occurrences 20:32–21:17 coalesced, queued cycle c6e87fa5 started 21:25:17. finished_15m=53→55 (film healthy), dispatcher lane 83 claimable. This row still pending past dl 20:30; hook-prompt update (item 3) still owed — watchdog prompt still says 6-worker subagent. Design fix (short-bounded rows / long-lived pool) still main chat's call.
+
+- 2026-12-13 21:29 EST FIX APPLIED (main-chat worker): sz-dispatch-5min body rewritten as a REFILL LOOP (cron_view → cron_update → cron_view verified; schedule every 5 min and timeout 3600 s unchanged — never shorten, row 7178). The held run now iterates claim→spawn→log every ~4 min / on each child completion, refilling freed slots to SLOTS (fixed 4-rows/run lease removed; lease = SLOTS busy, load-guard refill_cap per iteration, claimed_by: dispatcher lock checked each iteration). Spawn window vs the 3600 s timeout: long rows (>30 min expected) only in the first 20 min of a run, bounded rows (reviews/FIX/CLK/audio defects) after that, no new spawns after run age 40 min, collect+log until children settle or ~55 min. Every iteration logs even refilled=0 with reason. Item 3 done: sz-throughput-watchdog hook prompt rewritten to the LANES/cron model (no 6-worker subagent, never spawn a parallel dispatcher, never shorten timeout, diagnose lane vs film throughput separately). BRIEF.md MECHANISM and plans/hq/LANES.md dispatcher row updated to match. Note: the run already in flight since 21:25 uses the old body; the loop applies from the next run that starts.
+  Check: over the first 2 h of refill-loop runs, dispatcher LOG.md shows an iteration line at least every 10 min while claimable rows exist and own busy < SLOTS (no 50-min LOG gaps like 18:18→19:17, 20:28→21:26), refills happen inside a run (claimed total per run > SLOTS when rows finish early), and lane_queue dispatcher done1h > 1. If LOG gaps >10 min with free slots recur, this fix is NOT effective — reopen with the run id.
