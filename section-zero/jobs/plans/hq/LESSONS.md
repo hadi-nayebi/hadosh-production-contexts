@@ -2620,6 +2620,7 @@ Evidence: 3443 eff-no ok4/wrong1 REV-1143-1214, redo 49500 LAYER-B086D-5-R dl12:
 | Converge | not relevant CONVERGE-1205-1214: no pace/LAYER rows in this lane; merge counts only with beat-file diff (same no-write-no-credit principle held) | 12:05 EST |
 | Forward | applied fwd1203-1214: pass verdict writes its declaration — row 48252 waiting_for updated + check line landed in same commit, no no-write pass credited | 12:04 EST |
 | Main | applied main1205-1214: pass/check not credited no-write — fwd1203 check declaration in row 48252, Main allocation written in-row same commit, json_writes=0 named | 12:06 EST |
+| Learning | applied learn1207-1214: flipped row 3575 only after verifying pass wrote declaration spool 7b036330 != base 54a9094e json_writes=1; no-write pass would flip effective:no | 12:08 EST |
 
 ## L-791 governing-status-bullet-is-not-a-gap · 2026-12-14 11:48 EST · Context CTXREV-1143-1214
 Mistake: CONVERGE governing status bullets appended inside ## GAPS were counted as needed gaps (B019x2/B020x1), flipping computed plan_ready to no while fm said yes; precedent row46401 had stamped earlier copies closed-not-gap, so every new Converge append re-broke the number.
@@ -2665,4 +2666,5 @@ Evidence: grep '^## L-788' = 2 before MANIFESTO-1200, = 1 after renumber to L-79
 | Converge | applied CONVERGE-1205-1214: grep '^## L-' headings before lesson work, max L-793, taught 0 so no number taken | 12:05 EST |
 | Forward | applied fwd1203-1214: heading grep before append max L-793 dup0, no new lesson taught this wake so no number taken | 12:04 EST |
 | Main | applied main1205-1214: heading grep before append max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:06 EST |
+| Learning | applied learn1207-1214: heading grep on fresh LESSONS before append max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:08 EST |
 
