@@ -62,7 +62,7 @@
    "timing": {
     "src": [
      20.3,
-     23.9
+     23.565
     ]
    },
    "src": "plans/context/units/unit-01/transcript-beats.md#B006"
@@ -133,11 +133,143 @@
    "status": "built in system (batch 2, section-zero-b001-010.json; awaiting Hadi review)",
    "timing": {
     "src": [
-     23.9,
+     23.565,
      33.478
     ]
    },
-   "src": "plans/context/units/unit-01/transcript-beats.md#B007"
+   "src": "plans/context/units/unit-01/transcript-beats.md#B007",
+   "words": [
+    {
+     "id": "B007.w01",
+     "word": "Starting",
+     "onset_s": 0.11
+    },
+    {
+     "id": "B007.w02",
+     "word": "with",
+     "onset_s": 0.32
+    },
+    {
+     "id": "B007.w03",
+     "word": "what",
+     "onset_s": 0.6
+    },
+    {
+     "id": "B007.w04",
+     "word": "you",
+     "onset_s": 0.86
+    },
+    {
+     "id": "B007.w05",
+     "word": "already",
+     "onset_s": 1.0
+    },
+    {
+     "id": "B007.w06",
+     "word": "know",
+     "onset_s": 1.28
+    },
+    {
+     "id": "B007.w07",
+     "word": "about",
+     "onset_s": 1.66
+    },
+    {
+     "id": "B007.w08",
+     "word": "words",
+     "onset_s": 1.94
+    },
+    {
+     "id": "B007.w09",
+     "word": "and",
+     "onset_s": 2.34
+    },
+    {
+     "id": "B007.w10",
+     "word": "numbers,",
+     "onset_s": 2.6
+    },
+    {
+     "id": "B007.w11",
+     "word": "you",
+     "onset_s": 2.94
+    },
+    {
+     "id": "B007.w12",
+     "word": "can",
+     "onset_s": 3.44
+    },
+    {
+     "id": "B007.w13",
+     "word": "discover",
+     "onset_s": 3.56
+    },
+    {
+     "id": "B007.w14",
+     "word": "some",
+     "onset_s": 3.86
+    },
+    {
+     "id": "B007.w15",
+     "word": "of",
+     "onset_s": 4.18
+    },
+    {
+     "id": "B007.w16",
+     "word": "the",
+     "onset_s": 4.26
+    },
+    {
+     "id": "B007.w17",
+     "word": "reasoning",
+     "onset_s": 4.36
+    },
+    {
+     "id": "B007.w18",
+     "word": "behind",
+     "onset_s": 4.84
+    },
+    {
+     "id": "B007.w19",
+     "word": "the",
+     "onset_s": 5.26
+    },
+    {
+     "id": "B007.w20",
+     "word": "language",
+     "onset_s": 5.54
+    },
+    {
+     "id": "B007.w21",
+     "word": "model",
+     "onset_s": 5.92
+    },
+    {
+     "id": "B007.w22",
+     "word": "that",
+     "onset_s": 6.34
+    },
+    {
+     "id": "B007.w23",
+     "word": "researchers",
+     "onset_s": 6.56
+    },
+    {
+     "id": "B007.w24",
+     "word": "at",
+     "onset_s": 6.94
+    },
+    {
+     "id": "B007.w25",
+     "word": "Google",
+     "onset_s": 7.36
+    },
+    {
+     "id": "B007.w26",
+     "word": "built.",
+     "onset_s": 7.5
+    }
+   ]
   },
   {
    "id": "B008",
@@ -307,7 +439,89 @@
      50.812
     ]
    },
-   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B010"
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B010",
+   "words": [
+    {
+     "id": "B010.w01",
+     "word": "Give",
+     "onset_s": 0.165
+    },
+    {
+     "id": "B010.w02",
+     "word": "the",
+     "onset_s": 0.365
+    },
+    {
+     "id": "B010.w03",
+     "word": "computer",
+     "onset_s": 0.485
+    },
+    {
+     "id": "B010.w04",
+     "word": "a",
+     "onset_s": 0.725
+    },
+    {
+     "id": "B010.w05",
+     "word": "four",
+     "onset_s": 0.985
+    },
+    {
+     "id": "B010.w06",
+     "word": "and",
+     "onset_s": 1.345
+    },
+    {
+     "id": "B010.w07",
+     "word": "this",
+     "onset_s": 1.765
+    },
+    {
+     "id": "B010.w08",
+     "word": "list,",
+     "onset_s": 2.125
+    },
+    {
+     "id": "B010.w09",
+     "word": "and",
+     "onset_s": 2.425
+    },
+    {
+     "id": "B010.w10",
+     "word": "it",
+     "onset_s": 2.965
+    },
+    {
+     "id": "B010.w11",
+     "word": "can",
+     "onset_s": 3.205
+    },
+    {
+     "id": "B010.w12",
+     "word": "look",
+     "onset_s": 3.305
+    },
+    {
+     "id": "B010.w13",
+     "word": "up",
+     "onset_s": 3.485
+    },
+    {
+     "id": "B010.w14",
+     "word": "the",
+     "onset_s": 3.625
+    },
+    {
+     "id": "B010.w15",
+     "word": "word",
+     "onset_s": 3.785
+    },
+    {
+     "id": "B010.w16",
+     "word": "yacht.",
+     "onset_s": 3.945
+    }
+   ]
   }
  ],
  "nodes": {
@@ -5329,19 +5543,27 @@
  "signals": {
   "pulse-numbers-b007": {
    "type": "pulse",
-   "at": "say-numbers-b007",
+   "at": {
+    "beat": "B007",
+    "word_id": "B007.w10",
+    "offset_s": 0.02
+   },
    "amount": 0.14,
    "attack": 0.08,
    "release": 0.35,
-   "mention": "B007: \"numbers\" (word onset, word_times.json)"
+   "mention": "B007: \"numbers\" — peak = at+attack 0.08 = 26.185 = NUM onset 26.205 − 20 ms (Ravi take B007_ravi.wav @23.565, file 2.640 = midpoint of \"and numbers\" nasal murmur 2.575–2.705; faster-whisper numbers 2.660; ATOM-B007-SYNC-107MS)"
   },
   "pulse-four-b010": {
    "type": "pulse",
-   "at": "say-four-b010",
+   "at": {
+    "beat": "B010",
+    "word_id": "B010.w05",
+    "offset_s": 0.023
+   },
    "amount": 0.16,
    "attack": 0.08,
    "release": 0.35,
-   "mention": "B010: \"four\" (word onset, word_times.json)"
+   "mention": "B010: \"four\" — peak = at+attack 0.08 = 47.120 = /f/ frication onset 47.140 − 20 ms (MIXED take hadi voice-10-revised.wav @46.0567, file 1.083 ±10 ms, 5 ms spectral scan; faster-whisper four 1.10 locate only; ATOM-B010-PULSE-SYNC row 6140)"
   }
  },
  "cues": {
@@ -5396,30 +5618,30 @@
    {
     "id": "voice-07",
     "asset": "ravi-b007",
-    "gain": 0.8509,
-    "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.7551,
+    "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: speech onset was -0.225 beat-local (head trim would cut speech), so B006/B007 boundary moved 0.335s earlier (src 23.9->23.565 both sides, picture continuous, total duration and all absolute onsets unchanged); at -0.225->0.11, file now starts exactly at B007 start.",
     "voices": {
      "hadi": null,
-     "ravi": {
-      "asset": "ravi-b007",
-      "sourceStart": 0.04
-     },
+     "ravi": "ravi-b007",
      "previous": "voice-07-take"
     },
     "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012).",
     "beat": "B007",
-    "at": -0.185
+    "at": 0.11
    },
    {
     "id": "voice-08",
     "asset": "voice-08",
-    "gain": 0.8705,
+    "gain": 0.749,
     "why": "B008 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "voices": {
-     "hadi": "voice-08",
+     "hadi": {
+      "asset": "voice-08",
+      "gain": 0.877
+     },
      "ravi": "ravi-b008",
      "previous": null
     },
@@ -5429,37 +5651,46 @@
    {
     "id": "voice-09",
     "asset": "voice-09",
-    "gain": 0.8821,
-    "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.7422,
+    "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: head silence trimmed per voice (hadi sourceStart=0.3663, ravi 0.3763; onset 0.2037 unchanged), clips no longer start 0.366/0.376s before B009.",
     "voices": {
-     "hadi": "voice-09",
-     "ravi": "ravi-b009",
+     "hadi": {
+      "asset": "voice-09",
+      "gain": 0.826,
+      "sourceStart": 0.3663
+     },
+     "ravi": {
+      "asset": "ravi-b009",
+      "sourceStart": 0.3763
+     },
      "previous": null
     },
     "beat": "B009",
-    "at": 0.2037
+    "at": 0.2037,
+    "sourceStart": 0.3663,
+    "fadeIn": 0.01
    },
    {
     "id": "voice-10",
-    "asset": "voice-10-revised",
-    "gain": 0.695,
-    "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "asset": "ravi-b010",
+    "gain": 0.7807,
+    "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row34693 AUDIO-VALIDATOR-17ERR-FIX: ravi head silence trimmed sourceStart=0.0753 (onset 0.1647 unchanged), clip no longer starts 0.075s before B010.",
     "fadeIn": 0.01,
     "fadeCurve": "linear",
     "voices": {
-     "hadi": {
-      "asset": "voice-10-revised",
-      "len": 4.755
-     },
+     "hadi": null,
      "ravi": {
       "asset": "ravi-b010",
-      "len": 4.775
+      "len": 4.775,
+      "sourceStart": 0.0753
      },
      "previous": null
     },
+    "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'a four IN this list' (locked AND), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'and'; four onset +0.057 s vs hadi, pulse-four-b010 within 0.2 s). Restore hadi at FINAL-RUN clone.",
     "beat": "B010",
     "at": 0.1647,
-    "len": 4.755
+    "len": 4.775,
+    "sourceStart": 0.0753
    }
   ]
  }
