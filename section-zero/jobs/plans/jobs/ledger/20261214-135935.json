@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "VISUAL-COMPARTMENTS-V2-1340",
+  "author": "ravi",
+  "files": [
+   "context/VISUAL_COMPARTMENTS.md",
+   "context/reports/VISUAL-COMPARTMENTS-V2-1340.md",
+   "context/standards/TIMING_STANDARDS.json",
+   "context/visual/samples/unit-05.v2-skeleton.json",
+   "hq/REQUESTS.md",
+   "jobs/ctx/52346.md"
+  ],
+  "lines_added": 2597,
+  "lines_removed": 74,
+  "beat_bytes": {
+   "VISUAL_COMPARTMENTS.md": [
+    13755,
+    23568
+   ],
+   "VISUAL-COMPARTMENTS-V2-1340.md": [
+    0,
+    4112
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "visual-compartments/2 timing chain (Hadi 13:34): audio subcompartment+take sha, {anchor,off} word/open/voice_end/ref, std offsets table, resolver spec, selftest 38/38, rows 51645/51565 v2, L-815, Noema r-608",
+  "enqueued_at": 1797274577.27208
+ },
+ {
+  "job_id": "REF-RECOUNT-U05-1243",
+  "author": "ravi",
+  "files": [
+   "context/reports/REF-RECOUNT-U05-1243.md",
+   "context/units/unit-05/REF.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "REF-RECOUNT-U05-1243.md": [
+    0,
+    795
+   ],
+   "REF.md": [
+    13401,
+    11566
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF U05 recount vs desc_v7 + storyboard v7: cells ok57/missing9/mismatch0",
+  "enqueued_at": 1797274581.1960757
+ },
+ {
+  "job_id": "SYNC-MERGE-1359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7005.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

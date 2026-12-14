@@ -1,47 +1,51 @@
 {
-  "schema": "timing-standards/1",
-  "_readme": [
-    "Named offsets for the timing chain (visual-compartments/2, Hadi 2026-12-14 13:34-13:35 EST).",
-    "A visual event's offset is written \"off\": \"std:<name>\" and resolves to off_s here. Change a value here once and every event that names it re-times on the next resolve.",
-    "Sign: negative = the visual event happens BEFORE its anchor (picture leads sound). Values are seconds.",
-    "Every value carries its source. 'house default' values are revertible decisions inside the cited tolerance, not facts."
-  ],
-  "standards": {
-    "pulse-peak-lead": {
-      "off_s": -0.02,
-      "applies_to": "a pulse/glint peak anchored to the onset of the word that names the object",
-      "source": "Section Zero pulse rule (Hadi 2026-12-10/11: peak at stressed-syllable onset, one per mention). Inside the AV-sync tolerances of ITU-R BT.1359-1 (1998: detectability threshold sound +45 ms early / -125 ms late) and EBU R37 (2007: sound +40 ms early / -60 ms late at programme output); picture 20 ms ahead = sound 20 ms late, the direction viewers tolerate best.",
-      "kind": "house default inside cited tolerance"
-    },
-    "land-on-word": {
-      "off_s": -0.02,
-      "applies_to": "the END of a transition (page flip settles, object lands, reveal completes) anchored to the onset of the word it lands on",
-      "source": "Same AV-sync basis as pulse-peak-lead (ITU-R BT.1359-1; EBU R37): a hit that lands on a word is perceived in sync when picture leads sound by 0-40 ms.",
-      "kind": "house default inside cited tolerance"
-    },
-    "cut-on-word": {
-      "off_s": 0.0,
-      "applies_to": "a hard cut or instant swap anchored to a word onset",
-      "source": "Editing practice of cutting on the sound (Walter Murch, In the Blink of an Eye, 2nd ed. 2001: cut on rhythm/emotion); zero offset sits inside ITU-R BT.1359-1 / EBU R37 sync tolerance.",
-      "kind": "house default inside cited tolerance"
-    },
-    "anticipate-lead": {
-      "off_s": -0.25,
-      "applies_to": "the START of a motion that must land on a word (start = land anchor minus this); the motion's own length lives in the layer",
-      "source": "Animation principle of anticipation (Thomas & Johnston, The Illusion of Life, 1981): the action is prepared before its accent so the accent lands on the beat. 0.25 s = 6 frames at 24 fps / 7.5 at 30 fps, the common short anticipation length.",
-      "kind": "house default (revertible)"
-    },
-    "follow-through-gap": {
-      "off_s": 0.3,
-      "applies_to": "a visual event chained after another visual event (ref anchor), e.g. an effect starting after the page-flip ends",
-      "source": "Hadi's own example 2026-12-14 13:34 ('starts 0.3 s after the page-flip ends'); animation principle of follow-through / overlapping action (Thomas & Johnston 1981).",
-      "kind": "house default (revertible)"
-    },
-    "camera-settle-before-word": {
-      "off_s": -0.1,
-      "applies_to": "a camera key that must be at rest when a word is spoken (camera arrives, then the word)",
-      "source": "Motion-graphics practice: a camera move eases out and settles before the information beat so the eye can read it (ease-out settle 3 frames at 30 fps); inside ITU-R BT.1359-1 tolerance.",
-      "kind": "house default (revertible)"
-    }
+ "schema": "timing-standards/1",
+ "_readme": [
+  "Named offsets for the timing chain (visual-compartments/2, Hadi 2026-12-14 13:34-13:35 EST).",
+  "A visual event's offset is written \"off\": \"std:<name>\" and resolves to off_s here. Change a value here once and every event that names it re-times on the next resolve.",
+  "Sign: negative = the visual event happens BEFORE its anchor (picture leads sound). Values are seconds.",
+  "Every value carries its source. 'house default' values are revertible decisions inside the cited tolerance, not facts."
+ ],
+ "standards": {
+  "pulse-peak-lead": {
+   "off_s": -0.02,
+   "applies_to": "a pulse/glint peak anchored to the onset of the word that names the object",
+   "source": "Section Zero pulse rule (Hadi 2026-12-10/11: peak at stressed-syllable onset, one per mention). Inside the AV-sync tolerances of ITU-R BT.1359-1 (1998: detectability threshold sound +45 ms early / -125 ms late) and EBU R37 (2007: sound +40 ms early / -60 ms late at programme output); picture 20 ms ahead = sound 20 ms late, the direction viewers tolerate best.",
+   "kind": "house default inside cited tolerance"
+  },
+  "land-on-word": {
+   "off_s": -0.02,
+   "applies_to": "the END of a transition (page flip settles, object lands, reveal completes) anchored to the onset of the word it lands on",
+   "source": "Same AV-sync basis as pulse-peak-lead (ITU-R BT.1359-1; EBU R37): a hit that lands on a word is perceived in sync when picture leads sound by 0-40 ms.",
+   "kind": "house default inside cited tolerance"
+  },
+  "cut-on-word": {
+   "off_s": 0.0,
+   "applies_to": "a hard cut or instant swap anchored to a word onset",
+   "source": "Editing practice of cutting on the sound (Walter Murch, In the Blink of an Eye, 2nd ed. 2001: cut on rhythm/emotion); zero offset sits inside ITU-R BT.1359-1 / EBU R37 sync tolerance.",
+   "kind": "house default inside cited tolerance"
+  },
+  "anticipate-lead": {
+   "off_s": -0.25,
+   "applies_to": "the START of a motion that must land on a word (start = land anchor minus this); the motion's own length lives in the layer",
+   "source": "Animation principle of anticipation (Thomas & Johnston, The Illusion of Life, 1981): the action is prepared before its accent so the accent lands on the beat. 0.25 s = 6 frames at 24 fps / 7.5 at 30 fps, the common short anticipation length.",
+   "kind": "house default (revertible)"
+  },
+  "follow-through-gap": {
+   "off_s": 0.3,
+   "applies_to": "a visual event chained after another visual event (ref anchor), e.g. an effect starting after the page-flip ends",
+   "source": "Hadi's own example 2026-12-14 13:34 ('starts 0.3 s after the page-flip ends'); animation principle of follow-through / overlapping action (Thomas & Johnston 1981).",
+   "kind": "house default (revertible)"
+  },
+  "camera-settle-before-word": {
+   "off_s": -0.1,
+   "applies_to": "a camera key that must be at rest when a word is spoken (camera arrives, then the word)",
+   "source": "Motion-graphics practice: a camera move eases out and settles before the information beat so the eye can read it (ease-out settle 3 frames at 30 fps); inside ITU-R BT.1359-1 tolerance.",
+   "kind": "house default (revertible)"
   }
+ },
+ "_sources_checked": {
+  "ITU-R BT.1359-1 / EBU R37 figures": "checked 2026-12-14 13:55 EST via https://github.com/chemag/metiq (README: EBU R37-2007 [40 ms, -60 ms]; BT.1359-1 detectability [+45, -125], acceptability [+90, -185]) and https://www.forasoft.com/learn/audio-for-video/articles-audio/lip-sync-itu-r-bt-1359-tolerance-windows",
+  "Thomas & Johnston 1981; Murch 2001": "book principles (anticipation, follow-through; cutting on sound); the numeric values taken from them are house defaults, marked kind: house default"
+ }
 }
