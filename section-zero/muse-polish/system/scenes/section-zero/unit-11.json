@@ -1,0 +1,2329 @@
+{
+ "schema": "compartments/3",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "unit": {
+  "id": "unit-11",
+  "name": "Unit 11: sentences, paragraphs, books; a prompt is a direction; context window",
+  "purpose": "locked transcript unit-11, audio layer",
+  "visual": {
+   "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md unit 11 (B095-B098.3 computer void)",
+   "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "material": "wire",
+   "background": {
+    "asset": "computer-void",
+    "src": "plans/context/LAYER1_BACKGROUND.md:41 unit 11 computer void; asset def carried from unit-09"
+   },
+   "assets": {
+    "computer-void": {
+     "path": "assets/computer/void.png",
+     "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
+    },
+    "ravi-b095.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B095.1_ravi.wav",
+     "sha256": "aab67f44983dc97bf1270184d93bf65a5678ca561386d18cb5a942159437a355",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B095.1: \"Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.\" 9.11925 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 37 syl pace 5.276 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 9.11925,
+     "speech_s": [
+      0.04,
+      9.1
+     ]
+    },
+    "ravi-b095.2": {
+     "src": "assets/audio/voice/placeholder-ravi/B095.2_ravi.wav",
+     "sha256": "af0585416c9439523fcfbe0b513d7d7ebf36144b28ca20358e385ab3a56c95a7",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B095.2: \"Each word has its own direction. Added together, they point toward boat.\" 4.514667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 112, not time-stretched, 17 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 4.514667,
+     "speech_s": [
+      0.0,
+      4.51
+     ]
+    },
+    "ravi-b095.3": {
+     "src": "assets/audio/voice/placeholder-ravi/B095.3_ravi.wav",
+     "sha256": "d24a9bd6fef3cc7e0c904a390cebcdb2febcb8231bfe0105c8ae0ac3270e26cd",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B095.3: \"That's how a dictionary works. Every word is explained with other words.\" 3.930333 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 18 syl pace 5.09 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 3.930333,
+     "speech_s": [
+      0.0,
+      3.93
+     ]
+    },
+    "ravi-b095.4": {
+     "src": "assets/audio/voice/placeholder-ravi/B095.4_ravi.wav",
+     "sha256": "e0df71ac2d49e22636185096e23f289bf2e72d01cf8952e70577c0d09667d031",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B095.4: \"And every definition is one more equation: these directions, added up, should land on that word.\" 5.562292 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 25 syl pace 5.332 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 5.562292,
+     "speech_s": [
+      0.0,
+      5.56
+     ]
+    },
+    "ravi-b095.5": {
+     "src": "assets/audio/voice/placeholder-ravi/B095.5_ravi.wav",
+     "sha256": "ffbcc1155909e4837a992d4139f7b92d21374f8a1088fccb42dc20774bc9695a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B095.5: \"Millions of them, from every dictionary and every page ever written. Training solves them all at once.\" 6.216042 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 103, not time-stretched, 26 syl pace 5.362 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 6.216042,
+     "speech_s": [
+      0.0,
+      6.21
+     ]
+    },
+    "ravi-b096": {
+     "src": "assets/audio/voice/placeholder-ravi/B096_ravi.wav",
+     "sha256": "9490f13914fdd54b8f9621ec6b7204a96c5878cdff59b1de08f03ba2643415cd",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B096: \"Now change one word. A vessel made to store water.\" 2.4875 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 12 syl pace 5.171 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 2.4875,
+     "speech_s": [
+      0.0,
+      2.48
+     ]
+    },
+    "ravi-b096.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B096.1_ravi.wav",
+     "sha256": "e63ebe097831ce82e6a0ee174d11ca844da842c2e15a688d906fd33da30f1aa5",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B096.1: \"Same vessel, same water. Now we're describing a container.\" 3.301792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 124, not time-stretched, 15 syl pace 5.024 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 3.301792,
+     "speech_s": [
+      0.0,
+      3.3
+     ]
+    },
+    "ravi-b097": {
+     "src": "assets/audio/voice/placeholder-ravi/B097_ravi.wav",
+     "sha256": "3402d4379798d9aabba055595d96e3405af0cb0c1ffdf87e31564da6c7279fac",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B097: \"Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.\" 5.395667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 22 syl pace 5.262 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 5.395667,
+     "speech_s": [
+      0.0,
+      5.39
+     ]
+    },
+    "ravi-b097.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B097.1_ravi.wav",
+     "sha256": "f048632cfb025c1421762ced636dc34a47ee5b0cd0acce21079bc759fb54a684",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B097.1: \"A lantern waited on the far shore.\" 1.876792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 9 syl pace 5.146 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 1.876792,
+     "speech_s": [
+      0.0,
+      1.87
+     ]
+    },
+    "ravi-b097.2": {
+     "src": "assets/audio/voice/placeholder-ravi/B097.2_ravi.wav",
+     "sha256": "7056d03cfffd64b8ecedaac436377a74c9625e4c00d02e7ecc34f81e8f1b6231",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B097.2: \"Sentence by sentence, the direction carries more of the story.\" 3.187167 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 16 syl pace 5.02 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 3.187167,
+     "speech_s": [
+      0.0,
+      3.18
+     ]
+    },
+    "ravi-b097.3": {
+     "src": "assets/audio/voice/placeholder-ravi/B097.3_ravi.wav",
+     "sha256": "23dcdac2a8e90f01a53c7702943e6f7a83ae9500d5315ed18b489491ab8dd9e6",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B097.3: \"Paragraphs, chapters, a whole book: each one a direction, built from its pieces.\" 4.775208 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 19 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 4.775208,
+     "speech_s": [
+      0.0,
+      4.77
+     ]
+    },
+    "ravi-b098": {
+     "src": "assets/audio/voice/placeholder-ravi/B098_ravi.wav",
+     "sha256": "9a3d5b17712b41981fc41ea4b60fe2f18c05963fd813d665a149232895f328c9",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B098: \"A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.\" 9.404375 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 100, not time-stretched, 40 syl pace 4.894 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 9.404375,
+     "speech_s": [
+      0.0,
+      9.4
+     ]
+    },
+    "ravi-b098.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B098.1_ravi.wav",
+     "sha256": "a4e168cd2201125803ec7a20926e683df01278e3bf29da640f98d70d493454ff",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B098.1: \"Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.\" 5.648625 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 24 syl pace 5.066 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 5.648625,
+     "speech_s": [
+      0.0,
+      5.64
+     ]
+    },
+    "ravi-b098.2": {
+     "src": "assets/audio/voice/placeholder-ravi/B098.2_ravi.wav",
+     "sha256": "6e54b290d2664003e71a7f9910626da4ec7b7d6188057ccab385c2167c210c91",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B098.2: \"Later in this series, we'll see how far that steering can go.\" 3.053708 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 15 syl pace 4.912 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 3.053708,
+     "speech_s": [
+      0.0,
+      3.05
+     ]
+    },
+    "ravi-b098.3": {
+     "src": "assets/audio/voice/placeholder-ravi/B098.3_ravi.wav",
+     "sha256": "007d3b1acf983a6bd94a28279ea4859ddd75ab7c1a66da78d4aeae759601de2a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B098.3: \"But adding has a catch. The same word doesn't always point the same way.\" 4.263792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 17 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+     "dur_s": 4.263792,
+     "speech_s": [
+      0.0,
+      4.26
+     ]
+    }
+   },
+   "why": "Background ONCE at unit level (computer void). Beats carry no visual layers yet (audio layer, Hadi 2026-12-13 14:04); layers arrive one element at a time from the approved unit-11 PDF."
+  },
+  "sfx": [],
+  "beats": [
+   {
+    "id": "B095",
+    "audio": {
+     "silent_s": 4.0,
+     "src": "plans/context/audio/onsets/B095.json (no voice)"
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "pull",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B095",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "silent continuous pull back from ness to whole exploded token space, map slides aside"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "(no narration: silent ~4 s, zoom out to the exploded token space; map slides left)"
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B095"
+   },
+   {
+    "id": "B095.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B095.1_ravi.wav",
+     "take_sha256": "aab67f44983dc97bf1270184d93bf65a5678ca561386d18cb5a942159437a355",
+     "take_dur_s": 9.11925,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.",
+     "words": {
+      "take_sha256": "aab67f44983dc97bf1270184d93bf65a5678ca561386d18cb5a942159437a355",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B095.1.w01",
+        "w": "Boat",
+        "t0": 0.049,
+        "t1": 0.349
+       },
+       {
+        "id": "B095.1.w02",
+        "w": "and",
+        "t0": 0.349,
+        "t1": 0.629
+       },
+       {
+        "id": "B095.1.w03",
+        "w": "ness",
+        "t0": 0.629,
+        "t1": 0.889
+       },
+       {
+        "id": "B095.1.w04",
+        "w": "added",
+        "t0": 0.889,
+        "t1": 1.269
+       },
+       {
+        "id": "B095.1.w05",
+        "w": "up",
+        "t0": 1.269,
+        "t1": 1.469
+       },
+       {
+        "id": "B095.1.w06",
+        "w": "to",
+        "t0": 1.469,
+        "t1": 1.609
+       },
+       {
+        "id": "B095.1.w07",
+        "w": "boatness,",
+        "t0": 1.609,
+        "t1": 2.109
+       },
+       {
+        "id": "B095.1.w08",
+        "w": "two",
+        "t0": 2.429,
+        "t1": 2.569
+       },
+       {
+        "id": "B095.1.w09",
+        "w": "pieces,",
+        "t0": 2.569,
+        "t1": 2.829
+       },
+       {
+        "id": "B095.1.w10",
+        "w": "one",
+        "t0": 3.329,
+        "t1": 3.409
+       },
+       {
+        "id": "B095.1.w11",
+        "w": "new",
+        "t0": 3.409,
+        "t1": 3.589
+       },
+       {
+        "id": "B095.1.w12",
+        "w": "direction.",
+        "t0": 3.589,
+        "t1": 3.869
+       },
+       {
+        "id": "B095.1.w13",
+        "w": "Whole",
+        "t0": 4.549,
+        "t1": 4.669
+       },
+       {
+        "id": "B095.1.w14",
+        "w": "words",
+        "t0": 4.669,
+        "t1": 4.929
+       },
+       {
+        "id": "B095.1.w15",
+        "w": "add",
+        "t0": 4.929,
+        "t1": 5.209
+       },
+       {
+        "id": "B095.1.w16",
+        "w": "up",
+        "t0": 5.209,
+        "t1": 5.309
+       },
+       {
+        "id": "B095.1.w17",
+        "w": "the",
+        "t0": 5.309,
+        "t1": 5.409
+       },
+       {
+        "id": "B095.1.w18",
+        "w": "same",
+        "t0": 5.409,
+        "t1": 5.569
+       },
+       {
+        "id": "B095.1.w19",
+        "w": "way.",
+        "t0": 5.569,
+        "t1": 5.769
+       },
+       {
+        "id": "B095.1.w20",
+        "w": "Take",
+        "t0": 6.209,
+        "t1": 6.249
+       },
+       {
+        "id": "B095.1.w21",
+        "w": "a",
+        "t0": 6.249,
+        "t1": 6.389
+       },
+       {
+        "id": "B095.1.w22",
+        "w": "phrase,",
+        "t0": 6.389,
+        "t1": 6.669
+       },
+       {
+        "id": "B095.1.w23",
+        "w": "a",
+        "t0": 7.209,
+        "t1": 7.329
+       },
+       {
+        "id": "B095.1.w24",
+        "w": "vessel",
+        "t0": 7.329,
+        "t1": 7.569
+       },
+       {
+        "id": "B095.1.w25",
+        "w": "made",
+        "t0": 7.569,
+        "t1": 7.969
+       },
+       {
+        "id": "B095.1.w26",
+        "w": "to",
+        "t0": 7.969,
+        "t1": 8.169
+       },
+       {
+        "id": "B095.1.w27",
+        "w": "travel",
+        "t0": 8.169,
+        "t1": 8.509
+       },
+       {
+        "id": "B095.1.w28",
+        "w": "on",
+        "t0": 8.509,
+        "t1": 8.749
+       },
+       {
+        "id": "B095.1.w29",
+        "w": "water.",
+        "t0": 8.749,
+        "t1": 9.109
+       }
+      ],
+      "repair": "relabelled ASR 'nests' -> locked token 'ness' (timings kept); C27"
+     },
+     "src": "plans/context/audio/onsets/B095.1.json + assets/audio/voice/placeholder-ravi/B095.1_ravi.wav",
+     "gain": 1.0151
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B095.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: boat+ness combine to boatness, phrase words appear on open side"
+       },
+       {
+        "at": {
+         "word": "B095.1.w01",
+         "off": 0
+        },
+        "pose": "held: boat+ness combine to boatness, phrase words appear on open side"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B095.1"
+   },
+   {
+    "id": "B095.2",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B095.2_ravi.wav",
+     "take_sha256": "af0585416c9439523fcfbe0b513d7d7ebf36144b28ca20358e385ab3a56c95a7",
+     "take_dur_s": 4.514667,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Each word has its own direction. Added together, they point toward boat.",
+     "words": {
+      "take_sha256": "af0585416c9439523fcfbe0b513d7d7ebf36144b28ca20358e385ab3a56c95a7",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9987,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2253
+      },
+      "items": [
+       {
+        "id": "B095.2.w01",
+        "w": "Each",
+        "t0": 0.0,
+        "t1": 0.5992
+       },
+       {
+        "id": "B095.2.w02",
+        "w": "word",
+        "t0": 0.5992,
+        "t1": 0.8789
+       },
+       {
+        "id": "B095.2.w03",
+        "w": "has",
+        "t0": 0.8789,
+        "t1": 1.1585
+       },
+       {
+        "id": "B095.2.w04",
+        "w": "its",
+        "t0": 1.1585,
+        "t1": 1.2984
+       },
+       {
+        "id": "B095.2.w05",
+        "w": "own",
+        "t0": 1.2984,
+        "t1": 1.558
+       },
+       {
+        "id": "B095.2.w06",
+        "w": "direction.",
+        "t0": 1.558,
+        "t1": 1.9176
+       },
+       {
+        "id": "B095.2.w07",
+        "w": "Added",
+        "t0": 2.6567,
+        "t1": 2.7366
+       },
+       {
+        "id": "B095.2.w08",
+        "w": "together,",
+        "t0": 2.7366,
+        "t1": 3.0562
+       },
+       {
+        "id": "B095.2.w09",
+        "w": "they",
+        "t0": 3.5355,
+        "t1": 3.6354
+       },
+       {
+        "id": "B095.2.w10",
+        "w": "point",
+        "t0": 3.6354,
+        "t1": 3.8551
+       },
+       {
+        "id": "B095.2.w11",
+        "w": "toward",
+        "t0": 3.8551,
+        "t1": 4.2347
+       },
+       {
+        "id": "B095.2.w12",
+        "w": "boat.",
+        "t0": 4.2347,
+        "t1": 4.5146
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B095.2.json + assets/audio/voice/placeholder-ravi/B095.2_ravi.wav",
+     "gain": 0.8337
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B095.2",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: word arrows add tip to tail, total lands on boat, family lights"
+       },
+       {
+        "at": {
+         "word": "B095.2.w01",
+         "off": 0
+        },
+        "pose": "held: word arrows add tip to tail, total lands on boat, family lights"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Each word has its own direction. Added together, they point toward boat."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B095.2"
+   },
+   {
+    "id": "B095.3",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B095.3_ravi.wav",
+     "take_sha256": "d24a9bd6fef3cc7e0c904a390cebcdb2febcb8231bfe0105c8ae0ac3270e26cd",
+     "take_dur_s": 3.930333,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "That's how a dictionary works. Every word is explained with other words.",
+     "words": {
+      "take_sha256": "d24a9bd6fef3cc7e0c904a390cebcdb2febcb8231bfe0105c8ae0ac3270e26cd",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9498,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.340 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1497
+      },
+      "items": [
+       {
+        "id": "B095.3.w01",
+        "w": "That's",
+        "t0": 0.0,
+        "t1": 0.5319
+       },
+       {
+        "id": "B095.3.w02",
+        "w": "how",
+        "t0": 0.5319,
+        "t1": 0.6649
+       },
+       {
+        "id": "B095.3.w03",
+        "w": "a",
+        "t0": 0.6649,
+        "t1": 0.7789
+       },
+       {
+        "id": "B095.3.w04",
+        "w": "dictionary",
+        "t0": 0.7789,
+        "t1": 1.0068
+       },
+       {
+        "id": "B095.3.w05",
+        "w": "works.",
+        "t0": 1.0068,
+        "t1": 1.5767
+       },
+       {
+        "id": "B095.3.w06",
+        "w": "Every",
+        "t0": 1.5767,
+        "t1": 1.9186
+       },
+       {
+        "id": "B095.3.w07",
+        "w": "word",
+        "t0": 1.9186,
+        "t1": 2.2416
+       },
+       {
+        "id": "B095.3.w08",
+        "w": "is",
+        "t0": 2.2416,
+        "t1": 2.4695
+       },
+       {
+        "id": "B095.3.w09",
+        "w": "explained",
+        "t0": 2.4695,
+        "t1": 2.8875
+       },
+       {
+        "id": "B095.3.w10",
+        "w": "with",
+        "t0": 2.8875,
+        "t1": 3.2674
+       },
+       {
+        "id": "B095.3.w11",
+        "w": "other",
+        "t0": 3.2674,
+        "t1": 3.5903
+       },
+       {
+        "id": "B095.3.w12",
+        "w": "words.",
+        "t0": 3.5903,
+        "t1": 3.9303
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B095.3.json + assets/audio/voice/placeholder-ravi/B095.3_ravi.wav",
+     "gain": 0.9462
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B095.3",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: definitions stack beside phrase"
+       },
+       {
+        "at": {
+         "word": "B095.3.w01",
+         "off": 0
+        },
+        "pose": "held: definitions stack beside phrase"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "That's how a dictionary works. Every word is explained with other words."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B095.3"
+   },
+   {
+    "id": "B095.4",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B095.4_ravi.wav",
+     "take_sha256": "e0df71ac2d49e22636185096e23f289bf2e72d01cf8952e70577c0d09667d031",
+     "take_dur_s": 5.562292,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "And every definition is one more equation: these directions, added up, should land on that word.",
+     "words": {
+      "take_sha256": "e0df71ac2d49e22636185096e23f289bf2e72d01cf8952e70577c0d09667d031",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9707,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.340 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1377
+      },
+      "items": [
+       {
+        "id": "B095.4.w01",
+        "w": "And",
+        "t0": 0.0,
+        "t1": 0.33
+       },
+       {
+        "id": "B095.4.w02",
+        "w": "every",
+        "t0": 0.33,
+        "t1": 0.6601
+       },
+       {
+        "id": "B095.4.w03",
+        "w": "definition",
+        "t0": 0.6601,
+        "t1": 0.9513
+       },
+       {
+        "id": "B095.4.w04",
+        "w": "is",
+        "t0": 0.9513,
+        "t1": 1.3007
+       },
+       {
+        "id": "B095.4.w05",
+        "w": "one",
+        "t0": 1.3007,
+        "t1": 1.6308
+       },
+       {
+        "id": "B095.4.w06",
+        "w": "more",
+        "t0": 1.6308,
+        "t1": 1.8443
+       },
+       {
+        "id": "B095.4.w07",
+        "w": "equation.",
+        "t0": 1.8443,
+        "t1": 2.0967
+       },
+       {
+        "id": "B095.4.w08",
+        "w": "These",
+        "t0": 2.0967,
+        "t1": 2.7762
+       },
+       {
+        "id": "B095.4.w09",
+        "w": "directions",
+        "t0": 2.7762,
+        "t1": 3.2033
+       },
+       {
+        "id": "B095.4.w10",
+        "w": "added",
+        "t0": 3.2033,
+        "t1": 3.8245
+       },
+       {
+        "id": "B095.4.w11",
+        "w": "up",
+        "t0": 3.8245,
+        "t1": 4.0769
+       },
+       {
+        "id": "B095.4.w12",
+        "w": "should",
+        "t0": 4.0769,
+        "t1": 4.4069
+       },
+       {
+        "id": "B095.4.w13",
+        "w": "land",
+        "t0": 4.4069,
+        "t1": 4.7952
+       },
+       {
+        "id": "B095.4.w14",
+        "w": "on",
+        "t0": 4.7952,
+        "t1": 4.9893
+       },
+       {
+        "id": "B095.4.w15",
+        "w": "that",
+        "t0": 4.9893,
+        "t1": 5.2223
+       },
+       {
+        "id": "B095.4.w16",
+        "w": "word.",
+        "t0": 5.2223,
+        "t1": 5.5622
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B095.4.json + assets/audio/voice/placeholder-ravi/B095.4_ravi.wav",
+     "gain": 0.9943
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B095.4",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: each definition reads as adding equation"
+       },
+       {
+        "at": {
+         "word": "B095.4.w01",
+         "off": 0
+        },
+        "pose": "held: each definition reads as adding equation"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "And every definition is one more equation: these directions, added up, should land on that word."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B095.4"
+   },
+   {
+    "id": "B095.5",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B095.5_ravi.wav",
+     "take_sha256": "ffbcc1155909e4837a992d4139f7b92d21374f8a1088fccb42dc20774bc9695a",
+     "take_dur_s": 6.216042,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Millions of them, from every dictionary and every page ever written. Training solves them all at once.",
+     "words": {
+      "take_sha256": "ffbcc1155909e4837a992d4139f7b92d21374f8a1088fccb42dc20774bc9695a",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9411,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.400 (median word dur), last t1=take_dur",
+       "overflow_s": 0.144
+      },
+      "items": [
+       {
+        "id": "B095.5.w01",
+        "w": "Millions",
+        "t0": 0.0,
+        "t1": 0.527
+       },
+       {
+        "id": "B095.5.w02",
+        "w": "of",
+        "t0": 0.527,
+        "t1": 0.9035
+       },
+       {
+        "id": "B095.5.w03",
+        "w": "them",
+        "t0": 0.9035,
+        "t1": 1.0352
+       },
+       {
+        "id": "B095.5.w04",
+        "w": "from",
+        "t0": 1.0352,
+        "t1": 1.2611
+       },
+       {
+        "id": "B095.5.w05",
+        "w": "every",
+        "t0": 1.2611,
+        "t1": 1.6752
+       },
+       {
+        "id": "B095.5.w06",
+        "w": "dictionary",
+        "t0": 1.6752,
+        "t1": 2.0893
+       },
+       {
+        "id": "B095.5.w07",
+        "w": "and",
+        "t0": 2.0893,
+        "t1": 2.5975
+       },
+       {
+        "id": "B095.5.w08",
+        "w": "every",
+        "t0": 2.5975,
+        "t1": 2.9927
+       },
+       {
+        "id": "B095.5.w09",
+        "w": "page",
+        "t0": 2.9927,
+        "t1": 3.3127
+       },
+       {
+        "id": "B095.5.w10",
+        "w": "ever",
+        "t0": 3.3127,
+        "t1": 3.8021
+       },
+       {
+        "id": "B095.5.w11",
+        "w": "written.",
+        "t0": 3.8021,
+        "t1": 4.0468
+       },
+       {
+        "id": "B095.5.w12",
+        "w": "Training",
+        "t0": 4.5361,
+        "t1": 4.8185
+       },
+       {
+        "id": "B095.5.w13",
+        "w": "solves",
+        "t0": 4.8185,
+        "t1": 5.1196
+       },
+       {
+        "id": "B095.5.w14",
+        "w": "them",
+        "t0": 5.1196,
+        "t1": 5.3831
+       },
+       {
+        "id": "B095.5.w15",
+        "w": "all",
+        "t0": 5.3831,
+        "t1": 5.6655
+       },
+       {
+        "id": "B095.5.w16",
+        "w": "at",
+        "t0": 5.6655,
+        "t1": 5.816
+       },
+       {
+        "id": "B095.5.w17",
+        "w": "once.",
+        "t0": 5.816,
+        "t1": 6.216
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B095.5.json + assets/audio/voice/placeholder-ravi/B095.5_ravi.wav",
+     "gain": 0.875
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B095.5",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held wide: millions of equations, map settles as solving lands"
+       },
+       {
+        "at": {
+         "word": "B095.5.w01",
+         "off": 0
+        },
+        "pose": "held wide: millions of equations, map settles as solving lands"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Millions of them, from every dictionary and every page ever written. Training solves them all at once."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B095.5"
+   },
+   {
+    "id": "B096",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B096_ravi.wav",
+     "take_sha256": "9490f13914fdd54b8f9621ec6b7204a96c5878cdff59b1de08f03ba2643415cd",
+     "take_dur_s": 2.4875,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Now change one word. A vessel made to store water.",
+     "words": {
+      "take_sha256": "9490f13914fdd54b8f9621ec6b7204a96c5878cdff59b1de08f03ba2643415cd",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift. Prompt=locked text, beam5 (tiny split houseboat / inserted 'the' unprompted).",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B096.w01",
+        "w": "Now",
+        "t0": 0.0,
+        "t1": 0.24
+       },
+       {
+        "id": "B096.w02",
+        "w": "change",
+        "t0": 0.24,
+        "t1": 0.48
+       },
+       {
+        "id": "B096.w03",
+        "w": "one",
+        "t0": 0.48,
+        "t1": 0.66
+       },
+       {
+        "id": "B096.w04",
+        "w": "word.",
+        "t0": 0.66,
+        "t1": 0.92
+       },
+       {
+        "id": "B096.w05",
+        "w": "A",
+        "t0": 1.4,
+        "t1": 1.48
+       },
+       {
+        "id": "B096.w06",
+        "w": "vessel",
+        "t0": 1.48,
+        "t1": 1.56
+       },
+       {
+        "id": "B096.w07",
+        "w": "made",
+        "t0": 1.56,
+        "t1": 1.9
+       },
+       {
+        "id": "B096.w08",
+        "w": "to",
+        "t0": 1.9,
+        "t1": 2.16
+       },
+       {
+        "id": "B096.w09",
+        "w": "store",
+        "t0": 2.16,
+        "t1": 2.36
+       },
+       {
+        "id": "B096.w10",
+        "w": "water.",
+        "t0": 2.36,
+        "t1": 2.46
+       }
+      ],
+      "repair": "'A' zero-span 1.4-1.4 -> t1=t0+0.08, next word 'vessel' t0 shifted 1.4->1.48; C26/C05"
+     },
+     "src": "plans/context/audio/onsets/B096.json + assets/audio/voice/placeholder-ravi/B096_ravi.wav",
+     "gain": 0.8443
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B096",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: one word swaps travel-on to store in same row"
+       },
+       {
+        "at": {
+         "word": "B096.w01",
+         "off": 0
+        },
+        "pose": "held: one word swaps travel-on to store in same row"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Now change one word. A vessel made to store water."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B096"
+   },
+   {
+    "id": "B096.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B096.1_ravi.wav",
+     "take_sha256": "e63ebe097831ce82e6a0ee174d11ca844da842c2e15a688d906fd33da30f1aa5",
+     "take_dur_s": 3.301792,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Same vessel, same water. Now we're describing a container.",
+     "words": {
+      "take_sha256": "e63ebe097831ce82e6a0ee174d11ca844da842c2e15a688d906fd33da30f1aa5",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9062,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.420 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1982
+      },
+      "items": [
+       {
+        "id": "B096.1.w01",
+        "w": "Same",
+        "t0": 0.0,
+        "t1": 0.5437
+       },
+       {
+        "id": "B096.1.w02",
+        "w": "vessel,",
+        "t0": 0.5437,
+        "t1": 0.7794
+       },
+       {
+        "id": "B096.1.w03",
+        "w": "same",
+        "t0": 1.1418,
+        "t1": 1.2687
+       },
+       {
+        "id": "B096.1.w04",
+        "w": "water,",
+        "t0": 1.2687,
+        "t1": 1.5768
+       },
+       {
+        "id": "B096.1.w05",
+        "w": "now",
+        "t0": 1.8487,
+        "t1": 2.1206
+       },
+       {
+        "id": "B096.1.w06",
+        "w": "we're",
+        "t0": 2.1206,
+        "t1": 2.3381
+       },
+       {
+        "id": "B096.1.w07",
+        "w": "describing",
+        "t0": 2.3381,
+        "t1": 2.7187
+       },
+       {
+        "id": "B096.1.w08",
+        "w": "a",
+        "t0": 2.7187,
+        "t1": 2.8818
+       },
+       {
+        "id": "B096.1.w09",
+        "w": "container.",
+        "t0": 2.8818,
+        "t1": 3.3017
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B096.1.json + assets/audio/voice/placeholder-ravi/B096.1_ravi.wav",
+     "gain": 0.955
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B096.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: total swings to container, family lights"
+       },
+       {
+        "at": {
+         "word": "B096.1.w01",
+         "off": 0
+        },
+        "pose": "held: total swings to container, family lights"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Same vessel, same water. Now we're describing a container."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B096.1"
+   },
+   {
+    "id": "B097",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B097_ravi.wav",
+     "take_sha256": "3402d4379798d9aabba055595d96e3405af0cb0c1ffdf87e31564da6c7279fac",
+     "take_dur_s": 5.395667,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.",
+     "words": {
+      "take_sha256": "3402d4379798d9aabba055595d96e3405af0cb0c1ffdf87e31564da6c7279fac",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9728,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.240 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1843
+      },
+      "items": [
+       {
+        "id": "B097.w01",
+        "w": "Sentences",
+        "t0": 0.0,
+        "t1": 0.6031
+       },
+       {
+        "id": "B097.w02",
+        "w": "add",
+        "t0": 0.6031,
+        "t1": 0.9728
+       },
+       {
+        "id": "B097.w03",
+        "w": "up",
+        "t0": 0.9728,
+        "t1": 1.1284
+       },
+       {
+        "id": "B097.w04",
+        "w": "the",
+        "t0": 1.1284,
+        "t1": 1.2451
+       },
+       {
+        "id": "B097.w05",
+        "w": "same",
+        "t0": 1.2451,
+        "t1": 1.4202
+       },
+       {
+        "id": "B097.w06",
+        "w": "way.",
+        "t0": 1.4202,
+        "t1": 1.6732
+       },
+       {
+        "id": "B097.w07",
+        "w": "The",
+        "t0": 2.1401,
+        "t1": 2.2957
+       },
+       {
+        "id": "B097.w08",
+        "w": "boat",
+        "t0": 2.2957,
+        "t1": 2.5292
+       },
+       {
+        "id": "B097.w09",
+        "w": "crossed",
+        "t0": 2.5292,
+        "t1": 2.8599
+       },
+       {
+        "id": "B097.w10",
+        "w": "the",
+        "t0": 2.8599,
+        "t1": 3.1907
+       },
+       {
+        "id": "B097.w11",
+        "w": "lake",
+        "t0": 3.1907,
+        "t1": 3.3463
+       },
+       {
+        "id": "B097.w12",
+        "w": "before",
+        "t0": 3.3463,
+        "t1": 3.6381
+       },
+       {
+        "id": "B097.w13",
+        "w": "dawn",
+        "t0": 3.6381,
+        "t1": 3.8716
+       },
+       {
+        "id": "B097.w14",
+        "w": "to",
+        "t0": 3.8716,
+        "t1": 4.3775
+       },
+       {
+        "id": "B097.w15",
+        "w": "bring",
+        "t0": 4.3775,
+        "t1": 4.7276
+       },
+       {
+        "id": "B097.w16",
+        "w": "the",
+        "t0": 4.7276,
+        "t1": 4.9222
+       },
+       {
+        "id": "B097.w17",
+        "w": "keeper",
+        "t0": 4.9222,
+        "t1": 5.1557
+       },
+       {
+        "id": "B097.w18",
+        "w": "home.",
+        "t0": 5.1557,
+        "t1": 5.3956
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B097.json + assets/audio/voice/placeholder-ravi/B097_ravi.wav",
+     "gain": 0.984
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B097",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: sentence word-spheres stack tip to tail"
+       },
+       {
+        "at": {
+         "word": "B097.w01",
+         "off": 0
+        },
+        "pose": "held: sentence word-spheres stack tip to tail"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B097"
+   },
+   {
+    "id": "B097.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B097.1_ravi.wav",
+     "take_sha256": "f048632cfb025c1421762ced636dc34a47ee5b0cd0acce21079bc759fb54a684",
+     "take_dur_s": 1.876792,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "A lantern waited on the far shore.",
+     "words": {
+      "take_sha256": "f048632cfb025c1421762ced636dc34a47ee5b0cd0acce21079bc759fb54a684",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B097.1.w01",
+        "w": "A",
+        "t0": 0.0,
+        "t1": 0.08
+       },
+       {
+        "id": "B097.1.w02",
+        "w": "lantern",
+        "t0": 0.08,
+        "t1": 0.38
+       },
+       {
+        "id": "B097.1.w03",
+        "w": "waited",
+        "t0": 0.38,
+        "t1": 0.8
+       },
+       {
+        "id": "B097.1.w04",
+        "w": "on",
+        "t0": 0.8,
+        "t1": 1.14
+       },
+       {
+        "id": "B097.1.w05",
+        "w": "the",
+        "t0": 1.14,
+        "t1": 1.28
+       },
+       {
+        "id": "B097.1.w06",
+        "w": "far",
+        "t0": 1.28,
+        "t1": 1.52
+       },
+       {
+        "id": "B097.1.w07",
+        "w": "shore.",
+        "t0": 1.52,
+        "t1": 1.84
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B097.1.json + assets/audio/voice/placeholder-ravi/B097.1_ravi.wav",
+     "gain": 1.1079
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B097.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: second sentence joins, total turns"
+       },
+       {
+        "at": {
+         "word": "B097.1.w01",
+         "off": 0
+        },
+        "pose": "held: second sentence joins, total turns"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "A lantern waited on the far shore."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B097.1"
+   },
+   {
+    "id": "B097.2",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B097.2_ravi.wav",
+     "take_sha256": "7056d03cfffd64b8ecedaac436377a74c9625e4c00d02e7ecc34f81e8f1b6231",
+     "take_dur_s": 3.187167,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Sentence by sentence, the direction carries more of the story.",
+     "words": {
+      "take_sha256": "7056d03cfffd64b8ecedaac436377a74c9625e4c00d02e7ecc34f81e8f1b6231",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9378,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1528
+      },
+      "items": [
+       {
+        "id": "B097.2.w01",
+        "w": "Sentence",
+        "t0": 0.0,
+        "t1": 0.5627
+       },
+       {
+        "id": "B097.2.w02",
+        "w": "by",
+        "t0": 0.5627,
+        "t1": 0.694
+       },
+       {
+        "id": "B097.2.w03",
+        "w": "sentence,",
+        "t0": 0.694,
+        "t1": 0.9003
+       },
+       {
+        "id": "B097.2.w04",
+        "w": "the",
+        "t0": 1.2566,
+        "t1": 1.3879
+       },
+       {
+        "id": "B097.2.w05",
+        "w": "direction",
+        "t0": 1.3879,
+        "t1": 1.7443
+       },
+       {
+        "id": "B097.2.w06",
+        "w": "carries",
+        "t0": 1.7443,
+        "t1": 2.307
+       },
+       {
+        "id": "B097.2.w07",
+        "w": "more",
+        "t0": 2.307,
+        "t1": 2.5508
+       },
+       {
+        "id": "B097.2.w08",
+        "w": "of",
+        "t0": 2.5508,
+        "t1": 2.8134
+       },
+       {
+        "id": "B097.2.w09",
+        "w": "the",
+        "t0": 2.8134,
+        "t1": 2.9072
+       },
+       {
+        "id": "B097.2.w10",
+        "w": "story.",
+        "t0": 2.9072,
+        "t1": 3.1871
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B097.2.json + assets/audio/voice/placeholder-ravi/B097.2_ravi.wav",
+     "gain": 1.0411
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B097.2",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: combined sphere holds growing story direction"
+       },
+       {
+        "at": {
+         "word": "B097.2.w01",
+         "off": 0
+        },
+        "pose": "held: combined sphere holds growing story direction"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Sentence by sentence, the direction carries more of the story."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B097.2"
+   },
+   {
+    "id": "B097.3",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B097.3_ravi.wav",
+     "take_sha256": "23dcdac2a8e90f01a53c7702943e6f7a83ae9500d5315ed18b489491ab8dd9e6",
+     "take_dur_s": 4.775208,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces.",
+     "words": {
+      "take_sha256": "23dcdac2a8e90f01a53c7702943e6f7a83ae9500d5315ed18b489491ab8dd9e6",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B097.3.w01",
+        "w": "Paragraphs,",
+        "t0": 0.0,
+        "t1": 0.6
+       },
+       {
+        "id": "B097.3.w02",
+        "w": "chapters,",
+        "t0": 0.64,
+        "t1": 0.82
+       },
+       {
+        "id": "B097.3.w03",
+        "w": "a",
+        "t0": 1.24,
+        "t1": 1.32
+       },
+       {
+        "id": "B097.3.w04",
+        "w": "whole",
+        "t0": 1.32,
+        "t1": 1.38
+       },
+       {
+        "id": "B097.3.w05",
+        "w": "book,",
+        "t0": 1.38,
+        "t1": 1.64
+       },
+       {
+        "id": "B097.3.w06",
+        "w": "each",
+        "t0": 2.18,
+        "t1": 2.38
+       },
+       {
+        "id": "B097.3.w07",
+        "w": "one",
+        "t0": 2.38,
+        "t1": 2.64
+       },
+       {
+        "id": "B097.3.w08",
+        "w": "a",
+        "t0": 2.64,
+        "t1": 2.86
+       },
+       {
+        "id": "B097.3.w09",
+        "w": "direction,",
+        "t0": 2.86,
+        "t1": 3.2
+       },
+       {
+        "id": "B097.3.w10",
+        "w": "built",
+        "t0": 3.5,
+        "t1": 3.78
+       },
+       {
+        "id": "B097.3.w11",
+        "w": "from",
+        "t0": 3.78,
+        "t1": 4.06
+       },
+       {
+        "id": "B097.3.w12",
+        "w": "its",
+        "t0": 4.06,
+        "t1": 4.2
+       },
+       {
+        "id": "B097.3.w13",
+        "w": "pieces.",
+        "t0": 4.2,
+        "t1": 4.4
+       }
+      ],
+      "repair": "inserted locked token 'a' missing from ASR at 1.24-1.32 (gap chapters t1=0.82 to whole t0=1.32, abutting whole); C27"
+     },
+     "src": "plans/context/audio/onsets/B097.3.json + assets/audio/voice/placeholder-ravi/B097.3_ravi.wav",
+     "gain": 1.0046
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "pull",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B097.3",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "pull further out: paragraph/chapter/book spheres nest, map zooms out"
+       },
+       {
+        "at": {
+         "word": "B097.3.w01",
+         "off": 0
+        },
+        "pose": "pull further out: paragraph/chapter/book spheres nest, map zooms out"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B097.3"
+   },
+   {
+    "id": "B098",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B098_ravi.wav",
+     "take_sha256": "9a3d5b17712b41981fc41ea4b60fe2f18c05963fd813d665a149232895f328c9",
+     "take_dur_s": 9.404375,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.",
+     "words": {
+      "take_sha256": "9a3d5b17712b41981fc41ea4b60fe2f18c05963fd813d665a149232895f328c9",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9939,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0356
+      },
+      "items": [
+       {
+        "id": "B098.w01",
+        "w": "A",
+        "t0": 0.0,
+        "t1": 0.1988
+       },
+       {
+        "id": "B098.w02",
+        "w": "prompt",
+        "t0": 0.1988,
+        "t1": 0.5168
+       },
+       {
+        "id": "B098.w03",
+        "w": "is",
+        "t0": 0.5168,
+        "t1": 0.815
+       },
+       {
+        "id": "B098.w04",
+        "w": "a",
+        "t0": 0.815,
+        "t1": 0.974
+       },
+       {
+        "id": "B098.w05",
+        "w": "direction",
+        "t0": 0.974,
+        "t1": 1.2921
+       },
+       {
+        "id": "B098.w06",
+        "w": "too.",
+        "t0": 1.2921,
+        "t1": 1.6897
+       },
+       {
+        "id": "B098.w07",
+        "w": "When",
+        "t0": 2.1469,
+        "t1": 2.3059
+       },
+       {
+        "id": "B098.w08",
+        "w": "you",
+        "t0": 2.3059,
+        "t1": 2.6041
+       },
+       {
+        "id": "B098.w09",
+        "w": "give",
+        "t0": 2.6041,
+        "t1": 2.783
+       },
+       {
+        "id": "B098.w10",
+        "w": "one",
+        "t0": 2.783,
+        "t1": 2.9818
+       },
+       {
+        "id": "B098.w11",
+        "w": "to",
+        "t0": 2.9818,
+        "t1": 3.1806
+       },
+       {
+        "id": "B098.w12",
+        "w": "an",
+        "t0": 3.1806,
+        "t1": 3.3396
+       },
+       {
+        "id": "B098.w13",
+        "w": "AI",
+        "t0": 3.3396,
+        "t1": 3.5583
+       },
+       {
+        "id": "B098.w14",
+        "w": "assistant,",
+        "t0": 3.5583,
+        "t1": 4.0155
+       },
+       {
+        "id": "B098.w15",
+        "w": "it",
+        "t0": 4.5124,
+        "t1": 4.5721
+       },
+       {
+        "id": "B098.w16",
+        "w": "lands",
+        "t0": 4.5721,
+        "t1": 4.8305
+       },
+       {
+        "id": "B098.w17",
+        "w": "in",
+        "t0": 4.8305,
+        "t1": 5.2082
+       },
+       {
+        "id": "B098.w18",
+        "w": "the",
+        "t0": 5.2082,
+        "t1": 5.3672
+       },
+       {
+        "id": "B098.w19",
+        "w": "model's",
+        "t0": 5.3672,
+        "t1": 5.8841
+       },
+       {
+        "id": "B098.w20",
+        "w": "context",
+        "t0": 5.8841,
+        "t1": 6.3214
+       },
+       {
+        "id": "B098.w21",
+        "w": "window.",
+        "t0": 6.3214,
+        "t1": 6.6394
+       },
+       {
+        "id": "B098.w22",
+        "w": "Everything",
+        "t0": 7.1364,
+        "t1": 7.4545
+       },
+       {
+        "id": "B098.w23",
+        "w": "the",
+        "t0": 7.4545,
+        "t1": 7.7924
+       },
+       {
+        "id": "B098.w24",
+        "w": "model",
+        "t0": 7.7924,
+        "t1": 8.0309
+       },
+       {
+        "id": "B098.w25",
+        "w": "is",
+        "t0": 8.0309,
+        "t1": 8.2894
+       },
+       {
+        "id": "B098.w26",
+        "w": "reading",
+        "t0": 8.2894,
+        "t1": 8.6074
+       },
+       {
+        "id": "B098.w27",
+        "w": "right",
+        "t0": 8.6074,
+        "t1": 9.1044
+       },
+       {
+        "id": "B098.w28",
+        "w": "now.",
+        "t0": 9.1044,
+        "t1": 9.4043
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B098.json + assets/audio/voice/placeholder-ravi/B098_ravi.wav",
+     "gain": 0.9739
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B098",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: context-window frame holds prompt word-spheres in void"
+       },
+       {
+        "at": {
+         "word": "B098.w01",
+         "off": 0
+        },
+        "pose": "held: context-window frame holds prompt word-spheres in void"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B098"
+   },
+   {
+    "id": "B098.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B098.1_ravi.wav",
+     "take_sha256": "a4e168cd2201125803ec7a20926e683df01278e3bf29da640f98d70d493454ff",
+     "take_dur_s": 5.648625,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.",
+     "words": {
+      "take_sha256": "a4e168cd2201125803ec7a20926e683df01278e3bf29da640f98d70d493454ff",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9834,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.240 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2314
+      },
+      "items": [
+       {
+        "id": "B098.1.w01",
+        "w": "Add",
+        "t0": 0.0,
+        "t1": 0.472
+       },
+       {
+        "id": "B098.1.w02",
+        "w": "one",
+        "t0": 0.472,
+        "t1": 0.708
+       },
+       {
+        "id": "B098.1.w03",
+        "w": "more",
+        "t0": 0.708,
+        "t1": 0.9441
+       },
+       {
+        "id": "B098.1.w04",
+        "w": "piece",
+        "t0": 0.9441,
+        "t1": 1.1604
+       },
+       {
+        "id": "B098.1.w05",
+        "w": "and",
+        "t0": 1.1604,
+        "t1": 1.5538
+       },
+       {
+        "id": "B098.1.w06",
+        "w": "the",
+        "t0": 1.5538,
+        "t1": 1.7504
+       },
+       {
+        "id": "B098.1.w07",
+        "w": "whole",
+        "t0": 1.7504,
+        "t1": 1.9864
+       },
+       {
+        "id": "B098.1.w08",
+        "w": "window",
+        "t0": 1.9864,
+        "t1": 2.3798
+       },
+       {
+        "id": "B098.1.w09",
+        "w": "points",
+        "t0": 2.3798,
+        "t1": 2.6355
+       },
+       {
+        "id": "B098.1.w10",
+        "w": "somewhere",
+        "t0": 2.6355,
+        "t1": 2.9108
+       },
+       {
+        "id": "B098.1.w11",
+        "w": "new.",
+        "t0": 2.9108,
+        "t1": 3.2255
+       },
+       {
+        "id": "B098.1.w12",
+        "w": "That's",
+        "t0": 3.7172,
+        "t1": 4.0122
+       },
+       {
+        "id": "B098.1.w13",
+        "w": "how",
+        "t0": 4.0122,
+        "t1": 4.1106
+       },
+       {
+        "id": "B098.1.w14",
+        "w": "a",
+        "t0": 4.1106,
+        "t1": 4.1696
+       },
+       {
+        "id": "B098.1.w15",
+        "w": "prompt",
+        "t0": 4.1696,
+        "t1": 4.4056
+       },
+       {
+        "id": "B098.1.w16",
+        "w": "changes",
+        "t0": 4.4056,
+        "t1": 4.7793
+       },
+       {
+        "id": "B098.1.w17",
+        "w": "what",
+        "t0": 4.7793,
+        "t1": 5.1726
+       },
+       {
+        "id": "B098.1.w18",
+        "w": "the",
+        "t0": 5.1726,
+        "t1": 5.2513
+       },
+       {
+        "id": "B098.1.w19",
+        "w": "model",
+        "t0": 5.2513,
+        "t1": 5.4086
+       },
+       {
+        "id": "B098.1.w20",
+        "w": "does.",
+        "t0": 5.4086,
+        "t1": 5.6486
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B098.1.json + assets/audio/voice/placeholder-ravi/B098.1_ravi.wav",
+     "gain": 0.9616
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B098.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: one more piece joins frame, window direction tilts"
+       },
+       {
+        "at": {
+         "word": "B098.1.w01",
+         "off": 0
+        },
+        "pose": "held: one more piece joins frame, window direction tilts"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B098.1"
+   },
+   {
+    "id": "B098.2",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B098.2_ravi.wav",
+     "take_sha256": "6e54b290d2664003e71a7f9910626da4ec7b7d6188057ccab385c2167c210c91",
+     "take_dur_s": 3.053708,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Later in this series, we'll see how far that steering can go.",
+     "words": {
+      "take_sha256": "6e54b290d2664003e71a7f9910626da4ec7b7d6188057ccab385c2167c210c91",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B098.2.w01",
+        "w": "Later",
+        "t0": 0.0,
+        "t1": 0.32
+       },
+       {
+        "id": "B098.2.w02",
+        "w": "in",
+        "t0": 0.32,
+        "t1": 0.54
+       },
+       {
+        "id": "B098.2.w03",
+        "w": "this",
+        "t0": 0.54,
+        "t1": 0.72
+       },
+       {
+        "id": "B098.2.w04",
+        "w": "series,",
+        "t0": 0.72,
+        "t1": 0.94
+       },
+       {
+        "id": "B098.2.w05",
+        "w": "we'll",
+        "t0": 1.16,
+        "t1": 1.32
+       },
+       {
+        "id": "B098.2.w06",
+        "w": "see",
+        "t0": 1.32,
+        "t1": 1.62
+       },
+       {
+        "id": "B098.2.w07",
+        "w": "how",
+        "t0": 1.62,
+        "t1": 1.9
+       },
+       {
+        "id": "B098.2.w08",
+        "w": "far",
+        "t0": 1.9,
+        "t1": 2.06
+       },
+       {
+        "id": "B098.2.w09",
+        "w": "that",
+        "t0": 2.06,
+        "t1": 2.34
+       },
+       {
+        "id": "B098.2.w10",
+        "w": "steering",
+        "t0": 2.34,
+        "t1": 2.54
+       },
+       {
+        "id": "B098.2.w11",
+        "w": "can",
+        "t0": 2.54,
+        "t1": 2.86
+       },
+       {
+        "id": "B098.2.w12",
+        "w": "go.",
+        "t0": 2.86,
+        "t1": 3.02
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B098.2.json + assets/audio/voice/placeholder-ravi/B098.2_ravi.wav",
+     "gain": 0.9141
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B098.2",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held on window and its total"
+       },
+       {
+        "at": {
+         "word": "B098.2.w01",
+         "off": 0
+        },
+        "pose": "held on window and its total"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "Later in this series, we'll see how far that steering can go."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B098.2"
+   },
+   {
+    "id": "B098.3",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B098.3_ravi.wav",
+     "take_sha256": "007d3b1acf983a6bd94a28279ea4859ddd75ab7c1a66da78d4aeae759601de2a",
+     "take_dur_s": 4.263792,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "But adding has a catch. The same word doesn't always point the same way.",
+     "words": {
+      "take_sha256": "007d3b1acf983a6bd94a28279ea4859ddd75ab7c1a66da78d4aeae759601de2a",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9959,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0162
+      },
+      "items": [
+       {
+        "id": "B098.3.w01",
+        "w": "But",
+        "t0": 0.0,
+        "t1": 0.2789
+       },
+       {
+        "id": "B098.3.w02",
+        "w": "adding",
+        "t0": 0.2789,
+        "t1": 0.7171
+       },
+       {
+        "id": "B098.3.w03",
+        "w": "has",
+        "t0": 0.7171,
+        "t1": 0.976
+       },
+       {
+        "id": "B098.3.w04",
+        "w": "a",
+        "t0": 0.976,
+        "t1": 1.0756
+       },
+       {
+        "id": "B098.3.w05",
+        "w": "catch.",
+        "t0": 1.0756,
+        "t1": 1.3346
+       },
+       {
+        "id": "B098.3.w06",
+        "w": "The",
+        "t0": 1.8325,
+        "t1": 1.9321
+       },
+       {
+        "id": "B098.3.w07",
+        "w": "same",
+        "t0": 1.9321,
+        "t1": 2.3305
+       },
+       {
+        "id": "B098.3.w08",
+        "w": "word",
+        "t0": 2.3305,
+        "t1": 2.6293
+       },
+       {
+        "id": "B098.3.w09",
+        "w": "doesn't",
+        "t0": 2.6293,
+        "t1": 2.9878
+       },
+       {
+        "id": "B098.3.w10",
+        "w": "always",
+        "t0": 2.9878,
+        "t1": 3.3265
+       },
+       {
+        "id": "B098.3.w11",
+        "w": "point",
+        "t0": 3.3265,
+        "t1": 3.5655
+       },
+       {
+        "id": "B098.3.w12",
+        "w": "the",
+        "t0": 3.5655,
+        "t1": 3.7846
+       },
+       {
+        "id": "B098.3.w13",
+        "w": "same",
+        "t0": 3.7846,
+        "t1": 3.9838
+       },
+       {
+        "id": "B098.3.w14",
+        "w": "way.",
+        "t0": 3.9838,
+        "t1": 4.2637
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B098.3.json + assets/audio/voice/placeholder-ravi/B098.3_ravi.wav",
+     "gain": 0.9784
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md B098.3",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held on window: catch named over adding picture"
+       },
+       {
+        "at": {
+         "word": "B098.3.w01",
+         "off": 0
+        },
+        "pose": "held on window: catch named over adding picture"
+       }
+      ]
+     }
+    },
+    "arc": "ARC-15",
+    "written": {
+     "narration": "But adding has a catch. The same word doesn't always point the same way."
+    },
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md#B098.3"
+   }
+  ]
+ }
+}
