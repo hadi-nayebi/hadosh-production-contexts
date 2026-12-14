@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-4-R",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 45239 eff-yes learn0813 + lessons L-758..760 + HQ",
+  "enqueued_at": 1797254328.6664212
+ },
+ {
+  "job_id": "ANCHOR-U05-P8",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42811.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0812-1214 review/settle eff-yes",
+  "enqueued_at": 1797254501.4925516
+ },
+ {
+  "job_id": "GATE-REVIEW-CLAIM-FLIP-0713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46194.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0812-1214 review/settle eff-yes",
+  "enqueued_at": 1797254502.6964512
+ },
+ {
+  "job_id": "ESC-ALARM-DASH-0344-0652",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45900.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0812-1214 review/settle eff-yes",
+  "enqueued_at": 1797254503.8853617
+ },
+ {
+  "job_id": "ESC-42011-FM-0820",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/47009.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0820 mint 47009 ESC-42011-FM-0820 dispatcher dl08:50 parent42011",
+  "enqueued_at": 1797254538.4565332
+ },
+ {
+  "job_id": "ANCHOR-U05-P12",
+  "author": "ravi",
+  "files": [
+   "context/B052.1.md",
+   "context/reports/ANCHOR-U05-P12.md",
+   "jobs/ctx/43091.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B052.1.md": [
+    10630,
+    12624
+   ],
+   "ANCHOR-U05-P12.md": [
+    0,
+    450
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P12 into B052.1.md verbatim from desc_v7 + VISUAL_NARRATION_v7, film-today owning rows 41611/20595, citegate 0",
+  "enqueued_at": 1797254558.5781512
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44411.md",
+   "jobs/ctx/47056.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective no stale P120 landed, redo 47056",
+  "enqueued_at": 1797254574.7932067
+ },
+ {
+  "job_id": "SYNC-MERGE-0823",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42971.md",
+   "jobs/ctx/43251.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
