@@ -21,6 +21,34 @@
       "why": "shared computer-void space under B078, same graded void as b077-void so the B077>B078 seam does not step, frozen pose, 0 camera moves (LAYER-B078-1; plans/context/b076-080.style.md:6,18; plans/context/B078.md:98,412,564)"
      },
      {
+      "layer": "b078-concept-space",
+      "why": "main assets: 13-arrow concept space from one origin, size/age/speed join brighter on their words (LAYER-B078-2 row 3338; desc_v5 panel 16)"
+     },
+     {
+      "layer": "b078-arrow-size",
+      "why": "'size' property direction arrives on its spoken word (LAYER-B078-2 row 3338)"
+     },
+     {
+      "layer": "b078-arrow-age",
+      "why": "'age' property direction arrives on its spoken word (LAYER-B078-2 row 3338)"
+     },
+     {
+      "layer": "b078-arrow-speed",
+      "why": "'speed' property direction arrives on its spoken word (LAYER-B078-2 row 3338)"
+     },
+     {
+      "layer": "b078-label-size",
+      "why": "'size' tip label, void style, up on the word (LAYER-B078-2 row 3338)"
+     },
+     {
+      "layer": "b078-label-age",
+      "why": "'age' tip label, void style, up on the word (LAYER-B078-2 row 3338)"
+     },
+     {
+      "layer": "b078-label-speed",
+      "why": "'speed' tip label, void style, up on the word (LAYER-B078-2 row 3338)"
+     },
+     {
       "layer": "skel-cap-b078",
       "why": "skeleton caption card on void (placeholder)"
      }
@@ -443,6 +471,792 @@
      557.277564
     ],
     "why": "LAYER-B078-1: shared computer void under B078, replacing skeleton black (plans/context/b076-080.style.md:6 void background near-black teal-black, inherited void family, grade to one level; :18 rule 1 void + coloured line work throughout; plans/context/B078.md:98 PLAN decides clean thick-arrow void/fan held, :412 incoming neighbour holds the same void/fan grammar, :564 camera 0 moves B076-B078 inherited pose). Follows b077-void/b079a-void/b080-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, identical grade matrix so the B077>B078 seam has no brightness step (B078.md:577 decided an identity-grade void at cut pre-step level; not applied here because it would step against the three graded neighbour voids - a collection-wide grade change is a separate job), after skel-black and before caption cards. time = from b077-void end 496.484386 (B078 beat start film 498.617719 - 2.133333) to the end of caption card skel-cap-b078 503.004386 (beat end film 504.887719 + 0.25 - 2.133333), so the whole B078 card sits on void; B079 (film 505.137719-512.217719 under its card) is still black until LAYER-B079-1, so the void->black seam sits at the B078>B079 caption swap (film 505.137719). No new motion, no camera move; property stems size/age/location/speed, labels and the 13-arrow fan are later LAYER jobs."
+   },
+   {
+    "id": "b078-concept-space",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     550.757564,
+     554.826606
+    ],
+    "why": "LAYER-B078-2 row 3338 main assets: the concept space appears - 10 inherited straight directions (boat, house, brick, wood, stone, patrol, sport, transport, home, floor area) from one central origin on the b078-void, each with its own depth so the set reads as a sphere sector, not a flat fan; size/age/speed join as separate anchored arrow nodes on their spoken words. 13 arrows total (13-arrow rule), only the three named properties labelled (labels vary, arrows never; <=6 readable). Geometry/colours projected from the Unit 7 panel-16 spec (spec_p16.json, the same 13 directions B081 regroups), not a baked plate: every arrow is a JSON path decision, camera/pulses are LAYER-B078-3/4. Node-clock time [550.757564,554.826606] = B078 beat start (b078-void start) to beat end (b081-void start), the fragment group clock, not a film second; beat-local offsets in beat_local/anchor fields. Unit 7 PDF not yet approved (desc_v5 is the gate): staging only, rework if Hadi's approval changes panel 16.",
+    "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/VISUAL_NARRATION_v4.md:75-79 + plans/context/B078.md:98 + plans/context/b076-080.style.md:7",
+    "data": {
+     "arrows": [
+      {
+       "name": "boat",
+       "dir": [
+        0.964099,
+        -0.168876,
+        0.204926
+       ],
+       "len": 1.652326,
+       "col": [
+        244,
+        214,
+        236
+       ]
+      },
+      {
+       "name": "house",
+       "dir": [
+        0.35135,
+        -0.59801,
+        0.720373
+       ],
+       "len": 1.45,
+       "col": [
+        246,
+        207,
+        117
+       ]
+      },
+      {
+       "name": "brick",
+       "dir": [
+        0.034886,
+        0.027959,
+        0.999
+       ],
+       "len": 1.180233,
+       "col": [
+        227,
+        146,
+        170
+       ]
+      },
+      {
+       "name": "wood",
+       "dir": [
+        -0.376924,
+        -0.375792,
+        0.846586
+       ],
+       "len": 1.281395,
+       "col": [
+        237,
+        197,
+        136
+       ]
+      },
+      {
+       "name": "stone",
+       "dir": [
+        -0.909859,
+        0.19241,
+        0.367607
+       ],
+       "len": 1.348837,
+       "col": [
+        148,
+        199,
+        204
+       ]
+      },
+      {
+       "name": "patrol",
+       "dir": [
+        0.990081,
+        -0.136178,
+        -0.034574
+       ],
+       "len": 1.348837,
+       "col": [
+        96,
+        176,
+        230
+       ]
+      },
+      {
+       "name": "sport",
+       "dir": [
+        0.865732,
+        -0.358,
+        -0.349778
+       ],
+       "len": 1.247674,
+       "col": [
+        232,
+        124,
+        170
+       ]
+      },
+      {
+       "name": "transport",
+       "dir": [
+        0.642756,
+        -0.277991,
+        -0.713853
+       ],
+       "len": 1.416279,
+       "col": [
+        104,
+        210,
+        150
+       ]
+      },
+      {
+       "name": "home",
+       "dir": [
+        0.516665,
+        -0.635448,
+        0.573814
+       ],
+       "len": 1.112791,
+       "col": [
+        244,
+        160,
+        112
+       ]
+      },
+      {
+       "name": "floor area",
+       "dir": [
+        -0.74169,
+        0.636133,
+        -0.212676
+       ],
+       "len": 1.213953,
+       "col": [
+        190,
+        204,
+        170
+       ]
+      },
+      {
+       "name": "size",
+       "dir": [
+        -0.650279,
+        -0.484057,
+        -0.585514
+       ],
+       "len": 1.348837,
+       "col": [
+        200,
+        188,
+        242
+       ]
+      },
+      {
+       "name": "age",
+       "dir": [
+        -0.313721,
+        -0.698457,
+        -0.643224
+       ],
+       "len": 1.247674,
+       "col": [
+        140,
+        214,
+        204
+       ]
+      },
+      {
+       "name": "speed",
+       "dir": [
+        -0.02792,
+        -0.6,
+        -0.799513
+       ],
+       "len": 1.534302,
+       "col": [
+        222,
+        224,
+        230
+       ]
+      }
+     ],
+     "cam": {
+      "loc": [
+       -1.006,
+       -5.708,
+       1.553
+      ],
+      "look": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lens": 34
+     },
+     "origin_screen": [
+      640.0,
+      360.0
+     ]
+    },
+    "children": [
+     {
+      "id": "b078-origin-halo",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 626.0 360.0 A 14 14 0 1 0 654.0 360.0 A 14 14 0 1 0 626.0 360.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 12.0,
+         "opacity": 0.35,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: soft halo at the one shared origin (spec_p16 halo_r 0.08; desc_v5 panel 16 'soft origin halo'); screen centre (640,360) is the projected origin",
+      "src": "plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/units/unit-07/desc_v5.json panel 16"
+     },
+     {
+      "id": "b078-arrow-boat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 940.2 299.2 M 941.9 308.0 L 970.6 293.1 L 938.4 290.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F4D6EC",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F4D6EC"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'boat' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.9641, -0.1689, 0.2049], len 1.6523, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (970.6,293.1); colour #F4D6EC from spec col [244, 214, 236]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-house",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 778.7 187.5 M 785.8 193.2 L 798.0 163.6 L 771.7 181.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'house' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.3513, -0.598, 0.7204], len 1.4500, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (798.0,163.6); colour #F6CF75 from spec col [246, 207, 117]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-brick",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 646.4 149.7 M 655.4 150.0 L 647.3 117.7 L 637.4 149.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E392AA",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E392AA"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'brick' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.0349, 0.028, 0.999], len 1.1802, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (647.3,117.7); colour #E392AA from spec col [227, 146, 170]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-wood",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 560.7 177.3 M 568.9 173.7 L 548.5 149.2 L 552.4 180.8 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#EDC588",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#EDC588"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'wood' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.3769, -0.3758, 0.8466], len 1.2814, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (548.5,149.2); colour #EDC588 from spec col [237, 197, 136]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-stone",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 412.6 271.1 M 415.9 262.7 L 383.7 259.8 L 409.3 279.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#94C7CC",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#94C7CC"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'stone' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.9099, 0.1924, 0.3676], len 1.3488, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (383.7,259.8); colour #94C7CC from spec col [148, 199, 204]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-patrol",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 879.0 365.7 M 878.8 374.7 L 908.6 366.4 L 879.3 356.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#60B0E6",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#60B0E6"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'patrol' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.9901, -0.1362, -0.0346], len 1.3488, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (908.6,366.4); colour #60B0E6 from spec col [96, 176, 230]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-sport",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 846.2 448.0 M 842.7 456.3 L 875.1 460.3 L 849.8 439.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E87CAA",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E87CAA"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'sport' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.8657, -0.358, -0.3498], len 1.2477, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (875.1,460.3); colour #E87CAA from spec col [232, 124, 170]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-transport",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 812.8 545.5 M 806.2 551.7 L 833.1 567.4 L 819.4 539.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#68D296",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#68D296"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'transport' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.6428, -0.278, -0.7139], len 1.4163, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (833.1,567.4); colour #68D296 from spec col [104, 210, 150]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-home",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 774.5 269.8 M 779.5 277.2 L 798.4 253.7 L 769.5 262.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F4A070",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F4A070"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'home' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [0.5167, -0.6354, 0.5738], len 1.1128, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (798.4,253.7); colour #F4A070 from spec col [244, 160, 112]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     },
+     {
+      "id": "b078-arrow-floor-area",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 475.4 375.0 M 474.6 366.0 L 454.5 376.9 L 476.2 384.0 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#BECCAA",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#BECCAA"
+       }
+      },
+      "why": "LAYER-B078-2 row 3338: 'floor area' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.7417, 0.6361, -0.2127], len 1.2140, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (454.5,376.9); colour #BECCAA from spec col [190, 204, 170]; inherited direction, held dimmer than the three arriving property arrows",
+      "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98"
+     }
+    ],
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    }
+   },
+   {
+    "id": "b078-arrow-size",
+    "type": "path",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "path": {
+     "d": "M 640.0 360.0 L 493.4 549.3 M 484.7 542.5 L 473.1 575.4 L 502.1 556.0 Z",
+     "strokes": [
+      {
+       "color": "#000000",
+       "width": 10.0,
+       "opacity": 0.35,
+       "blur": 1.5,
+       "cap": "butt"
+      },
+      {
+       "color": "#C8BCF2",
+       "width": 7.0,
+       "cap": "butt"
+      }
+     ],
+     "fill": {
+      "color": "#C8BCF2"
+     }
+    },
+    "why": "LAYER-B078-2 row 3338: 'size' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.6503, -0.4841, -0.5855], len 1.3488, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (473.1,575.4); colour #C8BCF2 from spec col [200, 188, 242]; brighter/wider: arrives on its spoken word (desc_v5 panel 16 'size, age, speed arrive brighter')",
+    "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98",
+    "time": [
+     550.807564,
+     554.826606
+    ],
+    "anchor_word": "size",
+    "word_onset_beat_local_s": 0.25,
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 0.05,
+     "end": "beat_end",
+     "anchor_word": "size",
+     "word_onset_s": 0.25
+    }
+   },
+   {
+    "id": "b078-label-size",
+    "type": "image",
+    "asset": "label-void-size",
+    "box": [
+     340,
+     600,
+     120,
+     95
+    ],
+    "time": [
+     550.807564,
+     554.826606
+    ],
+    "anchor_word": "size",
+    "word_onset_beat_local_s": 0.25,
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 0.05,
+     "end": "beat_end",
+     "anchor_word": "size",
+     "word_onset_s": 0.25
+    },
+    "why": "LAYER-B078-2 row 3338: 'size' label at its arrow tip (473.1,575.4), void style #F2EEF6 cap 36 px at 720p (>=34 target, b076-080.style.md labels row), entering 0.20 s before the spoken word (beat-local onset 0.25 s, plans/context/audio/onsets/B078.json) so it is up on the word; only the three named properties are labelled in B078 (13 arrows, labels vary). Image label asset label-void-size (player has no text node type: review render 'unknown node type text').",
+    "src": "plans/context/b076-080.style.md:11 + plans/context/audio/onsets/B078.json + plans/context/B078.md:136"
+   },
+   {
+    "id": "b078-arrow-age",
+    "type": "path",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "path": {
+     "d": "M 640.0 360.0 L 593.8 560.0 M 583.1 557.6 L 586.7 590.9 L 604.6 562.5 Z",
+     "strokes": [
+      {
+       "color": "#000000",
+       "width": 10.0,
+       "opacity": 0.35,
+       "blur": 1.5,
+       "cap": "butt"
+      },
+      {
+       "color": "#8CD6CC",
+       "width": 7.0,
+       "cap": "butt"
+      }
+     ],
+     "fill": {
+      "color": "#8CD6CC"
+     }
+    },
+    "why": "LAYER-B078-2 row 3338: 'age' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.3137, -0.6985, -0.6432], len 1.2477, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (586.7,590.9); colour #8CD6CC from spec col [140, 214, 204]; brighter/wider: arrives on its spoken word (desc_v5 panel 16 'size, age, speed arrive brighter')",
+    "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98",
+    "time": [
+     551.706564,
+     554.826606
+    ],
+    "anchor_word": "age",
+    "word_onset_beat_local_s": 1.149,
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 0.949,
+     "end": "beat_end",
+     "anchor_word": "age",
+     "word_onset_s": 1.149
+    }
+   },
+   {
+    "id": "b078-label-age",
+    "type": "image",
+    "asset": "label-void-age",
+    "box": [
+     475,
+     625,
+     117,
+     95
+    ],
+    "time": [
+     551.706564,
+     554.826606
+    ],
+    "anchor_word": "age",
+    "word_onset_beat_local_s": 1.149,
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 0.949,
+     "end": "beat_end",
+     "anchor_word": "age",
+     "word_onset_s": 1.149
+    },
+    "why": "LAYER-B078-2 row 3338: 'age' label at its arrow tip (586.7,590.9), void style #F2EEF6 cap 36 px at 720p (>=34 target, b076-080.style.md labels row), entering 0.20 s before the spoken word (beat-local onset 1.149 s, plans/context/audio/onsets/B078.json) so it is up on the word; only the three named properties are labelled in B078 (13 arrows, labels vary). Image label asset label-void-age (player has no text node type: review render 'unknown node type text').",
+    "src": "plans/context/b076-080.style.md:11 + plans/context/audio/onsets/B078.json + plans/context/B078.md:136"
+   },
+   {
+    "id": "b078-arrow-speed",
+    "type": "path",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "path": {
+     "d": "M 640.0 360.0 L 663.4 642.4 M 652.4 643.3 L 666.2 676.2 L 674.3 641.5 Z",
+     "strokes": [
+      {
+       "color": "#000000",
+       "width": 10.0,
+       "opacity": 0.35,
+       "blur": 1.5,
+       "cap": "butt"
+      },
+      {
+       "color": "#DEE0E6",
+       "width": 7.0,
+       "cap": "butt"
+      }
+     ],
+     "fill": {
+      "color": "#DEE0E6"
+     }
+    },
+    "why": "LAYER-B078-2 row 3338: 'speed' direction of the 13-arrow concept space, straight from the one origin (concept directions do not bend), geometry projected from plans/context/units/unit-07/render_v2/spec_p16.json (dir [-0.0279, -0.6, -0.7995], len 1.5343, cam loc [-1.006, -5.708, 1.553] lens 34) via geom_u07_v3.proj; tip screen (666.2,676.2); colour #DEE0E6 from spec col [222, 224, 230]; brighter/wider: arrives on its spoken word (desc_v5 panel 16 'size, age, speed arrive brighter')",
+    "src": "plans/context/units/unit-07/desc_v5.json panel 16 + plans/context/units/unit-07/render_v2/spec_p16.json + plans/context/B078.md:98",
+    "time": [
+     552.227564,
+     554.826606
+    ],
+    "anchor_word": "speed",
+    "word_onset_beat_local_s": 1.67,
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 1.47,
+     "end": "beat_end",
+     "anchor_word": "speed",
+     "word_onset_s": 1.67
+    }
+   },
+   {
+    "id": "b078-label-speed",
+    "type": "image",
+    "asset": "label-void-speed",
+    "box": [
+     700,
+     605,
+     173,
+     95
+    ],
+    "time": [
+     552.227564,
+     554.826606
+    ],
+    "anchor_word": "speed",
+    "word_onset_beat_local_s": 1.67,
+    "beat_local": {
+     "beat": "B078",
+     "start_offset_s": 1.47,
+     "end": "beat_end",
+     "anchor_word": "speed",
+     "word_onset_s": 1.67
+    },
+    "why": "LAYER-B078-2 row 3338: 'speed' label at its arrow tip (666.2,676.2), void style #F2EEF6 cap 36 px at 720p (>=34 target, b076-080.style.md labels row), entering 0.20 s before the spoken word (beat-local onset 1.67 s, plans/context/audio/onsets/B078.json) so it is up on the word; only the three named properties are labelled in B078 (13 arrows, labels vary). Image label asset label-void-speed (player has no text node type: review render 'unknown node type text').",
+    "src": "plans/context/b076-080.style.md:11 + plans/context/audio/onsets/B078.json + plans/context/B078.md:136"
    },
    {
     "id": "skel-cap-b078",
@@ -932,6 +1746,21 @@
    "src": "assets/skeleton/captions/B080.1.png",
    "sha256": "6e5664f20dcfd59e6a4385a77f681493f461b998901e58cd10933ef62bca9b21",
    "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U08-LOCK row 11021 locked words"
+  },
+  "label-void-size": {
+   "src": "assets/computer/labels/void-size.png",
+   "sha256": "b8d0c33d639039120c534efeea231f004950a80896f1e3e36c6a8398d8bb9ab3",
+   "note": "LAYER-B078-2 row 3338: 'size' void label, STANDARDS v1.1a recipe as label-void-house (#F2EEF6 NotoSans-Bold 50 px, cap ~36 px, 13 px pad, 95 px tall, no plate: clear void)."
+  },
+  "label-void-age": {
+   "src": "assets/computer/labels/void-age.png",
+   "sha256": "818a3a70d8be6039b68423051864a0f47d1c74da4147ecc254db7d8e794a281a",
+   "note": "LAYER-B078-2 row 3338: 'age' void label, STANDARDS v1.1a recipe as label-void-house (#F2EEF6 NotoSans-Bold 50 px, cap ~36 px, 13 px pad, 95 px tall, no plate: clear void)."
+  },
+  "label-void-speed": {
+   "src": "assets/computer/labels/void-speed.png",
+   "sha256": "25b8742eaca34fb873f4c489ea0e4cad10ef3784cbf9582a77b26f34cbb5050c",
+   "note": "LAYER-B078-2 row 3338: 'speed' void label, STANDARDS v1.1a recipe as label-void-house (#F2EEF6 NotoSans-Bold 50 px, cap ~36 px, 13 px pad, 95 px tall, no plate: clear void)."
   }
  },
  "audio_runs": {

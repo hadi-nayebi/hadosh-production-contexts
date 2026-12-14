@@ -5,7 +5,8 @@
   "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi takes B083 (6.279688 s) and B084 (5.083958 s), same words, no stretch; B083 565.227135-572.068906, B084 572.068906-577.313739; speech gaps B082d->B083, B083->B084, B084->B085 = 0.650 s; B085..film end shifted -2.37198 s (all later fragments, alt fork/rejoin pins, units, duration).",
   "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): gap B086->B086a 0.627083 -> 0.650 s (-35 dB d=0.05): B086a and every later timed node shifted +0.022917 s (later fragments, alts, units, duration); voice-b086a [588.223177, 592.766719]; skel-cap-b086a end 591.254406 -> 591.218261 = voice-b086b start - 2.133333.",
   "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
-  "LAYER-B083-2 (row 3398, 2026-12-14): B083 visual.main_assets declaration (English local space: 12 concept arrows + English shaft as 13th, faceted surface, origin glow, family/English labels, void reland owed), beat-local at [@B083,0], declaration only - no node/timing/picture change, no absolute film second."
+  "LAYER-B083-2 (row 3398, 2026-12-14): B083 visual.main_assets declaration (English local space: 12 concept arrows + English shaft as 13th, faceted surface, origin glow, family/English labels, void reland owed), beat-local at [@B083,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B083-3 (row 3399, 2026-12-14): B083 visual.camera declaration - smooth 2D pull-back to English chart (origin centre->(332,404), tip centre->(942,326), map scale 1->0.13, beat-fraction keys 0/0.16/0.38/0.72/1.0 from B083.md:37-38); declaration only, no node/key placed (geometry owed per LAYER-B083-2, AUDIO-BASE-100 pending), no absolute film second added."
  ],
  "beats": [
   {
@@ -57,6 +58,57 @@
        "why": "LAYER-B083-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, not beige"
       }
      ]
+    },
+    "camera": {
+     "at": [
+      "@B083",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B083-3 (row 3399) camera: no 3D camera in the cut - a smooth 2D-projection pull-back that turns the whole 12-concept local map into one 'English' local chart: common origin slides from frame centre (640,360) to (332,404), English tip from centre to (942,326), local map shrinks to 13% (scale 1-0.87*turn), arrows re-root common-to-English late in the beat; one continuous move, never broken into parts. Declaration only: picture is still skeleton black + caption and the arrows/surface/glow/shaft geometry is owed-procedural (LAYER-B083-2 main_assets), and AUDIO-BASE-100 gate is still pending (ear rows owed), so no camera node/key is placed and no absolute film second is stored; keys below are beat fractions of the cut slot, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/B083.md:37 camera (2D projection, origin/tip slide, shrink to 13%), :38 events (label fade 0-0.16, glow shrink 0.035-0.52, turn/pull-back 0.38-1.0, re-root 0.72-1.0, English label 0.72-0.95); plans/context/b081-085.style.md camera/light rules; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "2d-pullback-english-chart",
+     "keys": [
+      {
+       "frac": 0.0,
+       "origin": [
+        640,
+        360
+       ],
+       "english_tip": [
+        640,
+        360
+       ],
+       "map_scale": 1.0,
+       "why": "full local map centred; family labels present"
+      },
+      {
+       "frac": 0.16,
+       "why": "family title labels faded out"
+      },
+      {
+       "frac": 0.38,
+       "why": "turn/pull-back begins; origin glow already shrinking (0.035-0.52)"
+      },
+      {
+       "frac": 0.72,
+       "why": "arrows begin re-rooting common-to-English; English label fades in (to 0.95)"
+      },
+      {
+       "frac": 1.0,
+       "origin": [
+        332,
+        404
+       ],
+       "english_tip": [
+        942,
+        326
+       ],
+       "map_scale": 0.13,
+       "why": "map settled as one English local chart, shaft = 13th arrow; hands B084 the settled chart, fan-out wholly B084"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
     }
    },
    "skeleton": {
