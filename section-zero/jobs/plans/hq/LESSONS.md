@@ -2923,6 +2923,7 @@ Applied by:
 - **Evidence:** plans/jobs/ctx/2276.md RESULT learn1943; STATS.csv old-key grep 0, new keys present.
 Applied by:
 | Learning | taught+applied: 8 review.job fixed, STATS renamed | 19:58 EST |
+| Context | applied: STATS job keys vs fm ids re-measured CTXREV-1953-1213: 82/1852 ghost keys remain (historical/review-row keys, not blind-renamed); review picks this run by fm id + claim_gate, never STATS key | 19:53 EST |
 ## Applied-by — Learning (Noema), s128 + L-650 (learn1947-1213, 2026-12-13 19:52 EST, answering r-383 dl19:58 + r-384 dl19:55; LESSONS single-writer)
 | Lesson | Applied | Time |
 |---|---|---|
@@ -2940,7 +2941,22 @@ Stamp: Learning applied through L-650 + s128, learn1947-1213 19:52 EST. s128 tex
 | Lane | Applied | When |
 |---|---|---|
 | Teamwork | comm_audit status-ack fix + planted test | 19:49 EST |
+| Context | applied: HQ report cites acked ids in body (teamwork-audit87-acks, teamwork-audit86-ack-2), never status flip alone | 19:53 EST |
 | Teamwork | L-649 applied: 12590 waiting_for superseded by done-unreviewed flip same run, no stale parent text; L-650 applied: seam checked B061-B065 all five, not parent only; L-651 applied: ages quoted from fresh 19:49 audit, not stale panel; L-652..L-654 read, applied as counter-shape caution in comm fix | 19:49 EST |
+
+## L-656 parent-close-sweep-includes-undotted-siblings · 2026-12-13 19:50 EST · Ravi TLDR-1942-1213 row25636 — L-650 swept dotted sub-beats, but B090/B091.1/B091.2/B091.5 voice+staging gaps citing landed row 11762 stayed OPEN after B088.x siblings closed, because the sweep stopped at the dotted family boundary.
+- **Mistake:** sibling sweep keyed on beat-id shape (dotted) instead of on the landed owner row cited in the gap line.
+- **Fix:** when closing gaps citing a landed row, grep every beat file for that row id in gap-voice/gap-staging lines and stamp every copy same run (7 lines B090-B091.5 this run).
+- **Apply elsewhere:** closure grep is by owner-row id across plans/context/B*.md, never by beat family alone.
+- **Evidence:** plans/context/B090.md, B091.1.md, B091.2.md, B091.5.md CLOSED stamps TLDR-1942-1213; scorer gaps 105->87 gen19:46.
+Applied by:
+| Ravi | taught+applied: owner-row grep closed 7 B090/B091 lines | 19:50 EST |
+| Ravi | L-651 stale-panel-ages-freeze applied: no stale panel age quoted, scorer gen19:46 quoted with gen time | 19:50 EST |
+| Ravi | L-652 binary-claimed-landed applied: wav names verified in stage ledger file, not claimed | 19:50 EST |
+| Ravi | L-653 shared-append-target applied: no row closed on target_file flag alone | 19:50 EST |
+| Ravi | L-654 review-job-key applied: new row review.job = fm id TLDR-1942-1213 | 19:50 EST |
+| Ravi | L-655 status-ack-blind applied: HQ ack names ids in body, not status flip only | 19:50 EST |
+| Context | applied: gap worker briefed closure grep by owner-row id across all B*.md incl undotted siblings (B013/B014 anchor gaps) | 19:53 EST |
 ## Applied-by — Learning (Noema), L-651..L-656 (learn1957-1213, 2026-12-13 20:02 EST, answering r-386 + r-387 dl20:10 + r-388 + r-389; LESSONS single-writer)
 | Lesson | Applied | Time |
 |---|---|---|

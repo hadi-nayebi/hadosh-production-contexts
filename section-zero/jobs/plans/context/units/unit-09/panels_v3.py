@@ -196,8 +196,10 @@ def P4():
     return s.render(),[tag_at(s,"barco",bt,45,0)]
 def P5():
     s=Scene(Cam(cx=1024,cy=670,ax=0.3,ay=-0.12,dist=7.9)); o=(0,-2.45,0); origin_dot(s,o,0.12)
-    te=lang(s,o,(-0.74,1.0,0.1),3.9,ENG); ts=lang(s,o,(0.74,1.0,-0.1),3.9,SPA)
-    be=local(s,te,0.95,31); bs=local(s,ts,0.95,37)
+    de,ds=norm3((-0.74,1.0,0.1)),norm3((0.74,1.0,-0.1))
+    te=tuple(np.array(o)+de*3.95); ts=tuple(np.array(o)+ds*3.95)
+    lang(s,o,tuple(de),3.2,ENG); lang(s,o,tuple(ds),3.2,SPA)  # tube cones stop short of local origins: no head hidden
+    be=local(s,te,0.95,41); bs=local(s,ts,0.95,43)
     beads(s,be,bs,(255,235,190),18,0.7)
     return s.render(),[tag_at(s,"boat",be,-150,-40),tag_at(s,"barco",bs,45,-40)]
 def P6():

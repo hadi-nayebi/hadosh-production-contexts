@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "GAPCLOSE-REV1943-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/GAPCLOSE-EXEC1941-1213-R.md",
+   "jobs/ctx/GAPCLOSE-REV1943-1213.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: 6 reviews EXEC1941 eff-no redo dl20:30, 5 yes, L-652"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "6 review blocks fm19 + redo row + L-652",
+  "enqueued_at": 1797209307.4026828
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "playbooks/ALT.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1960 liaison n-1012..n-1018: EXEC1941 eff-no reversed on readback, topic131 pace loop in ALT playbook",
+  "enqueued_at": 1797209525.0178308
+ },
+ {
+  "job_id": "UPDF-U14-PANELS-DELIVERY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23963.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797209585.5409856
+ },
+ {
+  "job_id": "UPDF-MATCH-U10V2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15108.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797209588.9933941
+ },
+ {
+  "job_id": "REVIEW-CTXREV1953",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTXREV1953.md",
+   "jobs/ctx/12590.md",
+   "jobs/ctx/2276.md",
+   "jobs/ctx/25763.md",
+   "jobs/ctx/25857.md",
+   "jobs/ctx/5467.md",
+   "jobs/ctx/6077.md",
+   "jobs/ctx/8434.md"
+  ],
+  "lines_added": 159,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "REVIEW-CTXREV1953.md": [
+    0,
+    2339
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5 done-unreviewed: 2276/5467/6077/12590 yes, 8434 no redo 25857",
+  "enqueued_at": 1797209799.2696424
+ },
+ {
+  "job_id": "SYNC-MERGE-1958",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7181.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1958",
+  "author": "ravi",
+  "files": [
+   "context/JSON_COMPARTMENTS.md",
+   "context/units/unit-04/desc_v6.json",
+   "context/units/unit-04/make_desc_v6.py",
+   "context/units/unit-09/desc_v3.json",
+   "context/units/unit-09/panels_v3.py"
+  ],
+  "lines_added": 69,
+  "lines_removed": 48,
+  "beat_bytes": {
+   "JSON_COMPARTMENTS.md": [
+    16057,
+    17513
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

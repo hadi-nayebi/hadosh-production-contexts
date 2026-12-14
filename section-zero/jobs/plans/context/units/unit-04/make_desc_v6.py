@@ -92,6 +92,7 @@ _K = {10: [[0.70, 0.33, 0.785, 0.445]], 12: [[0.70, 0.33, 0.785, 0.445], [0.65, 
       13: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.672, 1.0, 0.80]], 14: [[0.76, 0.66, 0.93, 0.80]]}
 for _p in D['panels']:
     for _k in _K.get(_p['panel'], []):
+        _k = [round(_k[0] - 9 / 1606, 4), round(_k[1] - 9 / 903, 4), round(_k[2] + 9 / 1606, 4), round(_k[3] + 9 / 903, 4)]  # +9 panel px = 7.2 native >= 6 (keep-outs get no mask dilation)
         if _k not in _p['keepout']: _p['keepout'].append(_k)
 json.dump(D, open(H + '/desc_v6.json', 'w'), indent=1)
 for b, v in beats.items(): print(b, v['t0'], v['t1'], 'local', v['local'], 'gap', v['gap_to_next'], 'MISMATCH' if v['heard_mismatch'] else 'ok', v['heard_diff'])

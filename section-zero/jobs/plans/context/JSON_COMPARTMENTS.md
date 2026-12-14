@@ -223,3 +223,27 @@ the validator's planted cases. Two classes must be implemented in their
 superseding form only (15→26, 18→32), and two external fields must NOT be
 copied (OTIO stored duration → class 25; Remotion per-child `from`/
 `playbackRate`/Infinity duration → classes 2/20/21/22).
+
+## Staging migration extensions (JSONC-STAGING, 2026-12-13, head eafe871c)
+
+Staging (`muse/sz-next`) carries A/B variants and standalone audio fragments
+beside the skeleton, so the schema grew these generic forms (validator +
+Python/JS resolvers + converter + music_fill all implement them):
+
+- `timing.dur_s` with `timing.src`: beat duration shorter than the src range
+  (next beat starts before the old window ended; picture tail unseen).
+  Only with src, > 0. Staging B060 is the one instance.
+- Dormant variant groups: `dormant: "<why>"` when fork/rejoin beat is
+  retired/renamed or its window no longer matches the old stored seconds.
+  Stored fork/rejoin/length seconds are still errors; player/resolver skip
+  dormant groups until re-anchored editorially. 12 on staging.
+- `integration.playUntil` may be `["Bxxx", offset]` (verified prefix inside
+  a beat), derived to `_playUntil_s`.
+- Music cue `out_from`, `gainKeys` keys and `fadeOut.at` are beat anchors
+  `["Bxxx", offset]`, never film seconds; music_fill generates anchor form.
+- A layout block governs only its own fragment's beats/clips (staging
+  unit-04/05 beside skeleton fragments with the same beat ids). When the
+  layout's planned take length differs from the file on disk, the difference
+  rides in `tail_s` so the old beat window is preserved.
+- Option beats are compartments (`timing.hold_s`), option clips `{beat, at}`
+  option-local; option `length` is derived, never stored.
