@@ -2059,3 +2059,12 @@ Evidence: comm_audit14:14 fault t-119 54m, t-120 13:51 mailbox-switch credited; 
 |---|---|---|
 | Teamwork | taught audit124, t-121 sender-close t-119, gate52607 | 2026-12-14 14:20 EST |
 | Ravi | applied TLDR-1357-1214: Noema send cites r-607..r-610 by exact id as still-open orders (not superseded), HQ ack cites each rec/orch id exact | 2026-12-14 14:22 EST |
+
+## L-820 place-by-story-check-by-container-core-is-generic · 2026-12-14 14:28 EST · Ravi C3-HIER-1414 (Hadi 13:56 + 14:12)
+Mistake (general): a schema split by LAYER TYPE (separate visual file, onset files, stretch files) copies the time source into several places (the v2 visual file carried a second copy of every beat's audio block) and repeats unit-wide facts per beat (one void as 11 backgrounds, one arrow set as 10 per-beat copies with "carry"); and a checker that names one episode's beats/paths cannot be reused for the next video.
+Fix: compartments/3 = story hierarchy, ONE FILE PER UNIT; each element at the level where it breaks least (speech + words in beat.audio, SFX beat/unit, music ONE track at video level, background at unit level with beat overrides only on change, cross-beat objects as unit-level nodes). Every time is a number inside its own container or a pointer to a timed element in the same unit file; the GENERIC core plans/core/compartments/ (25 checks, one planted test each on a synthetic 2-unit video, JSON-line findings) checks it for any video, and a per-video config holds only paths, unit list, standards.
+How another lane applies it: never create a side file per layer; write into the unit file; run python3 plans/core/compartments/check_all.py --config plans/context/compartments.config.json --summary before claiming a compartment row done; an element repeated per beat is a unit-level node; put episode names only in the config/profile, never in the core.
+Evidence: COMPARTMENT_HIERARCHY.md; core selftest 25 checks / 43 plants 43/43 right check id; real Unit 5 conversion C02x6 + C03x8 only (onset drift row 52727); Noema's U1-U5 .visual.json converted: C15 duplicate ids 40/92/19/11/11 (per-beat copies), CHECK-LOOP row 53329.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | C3-HIER-1414: core + config + profile v3 + 17 rows minted + r-615 to Noema | 2026-12-14 14:28 EST |

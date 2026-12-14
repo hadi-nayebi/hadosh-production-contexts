@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "VC-CARRY-INVENTORY",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit124 review eff-yes-partial ok3/wrong1 CARRY 24 rows validator exit0",
+  "enqueued_at": 1797276174.5412674
+ },
+ {
+  "job_id": "TLDR-1342-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1342-1214.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "dispatcher review eff-yes ok6/wrong1",
+  "enqueued_at": 1797276555.5753376
+ },
+ {
+  "job_id": "FOCUS-1346",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "FOCUS.md Last set 14:30: story order U6 before U7, U6 scored 75",
+  "enqueued_at": 1797276574.8574731
+ },
+ {
+  "job_id": "SYNC-MERGE-1431",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32564.md",
+   "jobs/ctx/51207.md",
+   "jobs/ctx/51805.md",
+   "jobs/ctx/LEARN-1343-1214.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1432",
+  "author": "ravi",
+  "files": [
+   "context/to_compartments3.py",
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1426.md",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "HADI_FEEDBACK_20261214-1426.md": [
+    0,
+    1594
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -51,7 +51,10 @@ def convert_unit(u, gen_audio=False):
         if blk is None and gen_audio:
             sys.path.insert(0, HERE)
             import visual_audio_block as vab  # noqa: E402
-            d = vab.unit_beats(u['id'])
+            try:
+                d = vab.unit_beats(u['id'])
+            except OSError:
+                d = {}            # units still in stretch files: generator defaults (lead from the clip)
             timing = next((x.get('timing') or {} for x in d.get('beats', []) if x.get('id') == b['id']), {})
             b['audio'] = vab.block(b['id'], timing)
         # key order: id, audio, sfx, visual (speech is the time source, read first)
