@@ -1,0 +1,8 @@
+# C3-MIGRATE-U09 producer report (row 53047, 2026-12-14 17:15 EST)
+STATS: new_items=1 sourced_items=12 gaps_closed=0 json_writes=1
+CLAIMS:
+1. ONE compartments/3 unit file for unit-09 (B083-B086.6, 12 beats incl. silent B085.1, words inline) at work/c3-staging/system/scenes/section-zero/unit-09.json and plans/context/compartments/unit-09.json, sha256 a71ec9e7f42ee5d333cc3e3d5efbe516e7decab505ee41617f47377c10c49189; staged via stage_writer enqueue queued 1797286492519-C3-MIGRATE-U09 (1 file, based 0, new, no base blob; spool hash differs from absent base). Never live.
+2. consumer-check: compartments_core.py check work/c3-staging/system/scenes/section-zero/unit-09.json --standards plans/context/standards/TIMING_STANDARDS.json exit 0, no findings (after recorded word-table repairs: B083 dropped ASR "Vote.", B086 bateau/Boot/ghayegh relabels, zero-span fixes; each in audio.words.repair); scene_load.js compartment_player.js on the unit file exit 0, MAPPED duration 78.9974, background segments 1, SWAP B083 moved camera.key:1/stayed camera.key:0, IDENTITY ok.
+3. Identity check (2) PASS EXACT both references: vs old tree work/ag46314-live unit-09 derived (lead+take+tail) max |dt| = 0.0000 s; vs staging stretch timing.src windows (b083-086a/b086b-087, offset B083) max |dt| = 0.0000 s. Full table in row 53047 report + work/53047/identity.txt.
+4. Check (4) BLOCKED: no compartments/3 root yet at work/c3-staging/section-zero-b001-035.final.json (C3-ROOT row 53289) and stretch b086b-087 shared with B087-B087.4 unit-10; old pieces stay in root include list until root migration.
+5. Check (5) PASS as written: compartments.config.json unit-09 file = work/c3-staging/system/scenes/section-zero/unit-09.json.

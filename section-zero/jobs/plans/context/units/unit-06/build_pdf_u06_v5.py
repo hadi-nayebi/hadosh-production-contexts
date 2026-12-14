@@ -51,7 +51,7 @@ for b, v in D['beats'].items():
     yy += 3
 pages.append(pg)
 # storyboard
-def occupancy(frame_path, iw, ih, thr=34, grow=9, free_below=None):
+def occupancy(frame_path, iw, ih, thr=64, grow=9, free_below=None):  # thr64: faded grid = still background
     """content mask from OUR frame: sharp edges (tags, arrows, boats, tray rim, text) dilated; blurred still background = free."""
     import numpy as np
     from PIL import ImageFilter

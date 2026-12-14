@@ -6,10 +6,11 @@ Where: muse/sz-jobs `section-zero/jobs/plans/hq/team_ravi/` (local `plans/hq/tea
 ## Channel map
 | Traffic | Channel |
 |---|---|
-| Ravi ↔ Noema, lead to lead (discussion, decisions, Hadi rulings, info) | **Muse Mail, PRIMARY**: ravi-hn@muse.ai ↔ noema-hn@muse.ai, answered when it arrives (no cycle), plain and short because Hadi reads it |
+| Ravi → Noema, lead to lead (discussion, decisions, Hadi rulings, info) | **Muse Mail, PRIMARY (target state)**: ravi-hn@muse.ai → noema-hn@muse.ai, plain fresh send, subject "Ravi to Noema: lead channel", NO flag of any kind, never reply mode; answered when it arrives (no cycle), plain and short because Hadi reads it |
+| Noema → Ravi answers (current, until her standing allow exists) | **git `plans/hq/inbox_noema/`**: her Muse Mail is read-only for sending until Hadi grants her a standing allow in her Settings (every send without it raises his approval card); she answers with create-only, schema-valid, stamped-commit files there and Ravi reads those. When the allow exists, answers return to email and the inbox returns to fallback |
 | Inside Ravi's team (main + side chats + jobs) | **this folder** |
 | Inside Noema's team | Noema's own git mailboxes (inbox_execute / inbox_forward / inbox_learning / inbox_reviews) |
-| Cross-team when email fails | **fallback only**: `plans/hq/inbox_ravi/` (Ravi→Noema) and `plans/hq/inbox_noema/` (Noema→Ravi) |
+| Cross-team when Ravi's email fails | **fallback**: `plans/hq/inbox_ravi/` (Ravi→Noema). `plans/hq/inbox_noema/` is not fallback-only now: it is Noema's current answering path (row above) |
 | Drive HQ / HQ-mailbox | legacy archive copy; never a primary channel |
 
 ## How a job uses it

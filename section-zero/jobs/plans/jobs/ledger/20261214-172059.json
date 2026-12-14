@@ -1,0 +1,110 @@
+[
+ {
+  "job_id": "TLDR-1700-1214",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/TLDR-1700-1214.md"
+  ],
+  "lines_added": 971,
+  "lines_removed": 678,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR 17:00 flips+gate+chart",
+  "enqueued_at": 1797286269.0959928
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-171607.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a01e93d ledger (2 jobs)",
+  "enqueued_at": 1797286567.6979053
+ },
+ {
+  "job_id": "C3-MIGRATE-U09",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-09.json",
+   "context/reports/C3-MIGRATE-U09.md",
+   "jobs/ctx/53047.md"
+  ],
+  "lines_added": 1917,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "C3-MIGRATE-U09.md": [
+    0,
+    1716
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-09 compartments/3 file: checks 1/2/3/5 pass, identity max|dt|=0 both refs, check4 blocked C3-ROOT 53289",
+  "enqueued_at": 1797286599.3304749
+ },
+ {
+  "job_id": "SYNC-MERGE-1720",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/1879.md",
+   "jobs/ctx/1882.md",
+   "jobs/ctx/19473.md",
+   "jobs/ctx/41451.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/53087.md",
+   "jobs/ctx/53128.md",
+   "jobs/ctx/53169.md",
+   "jobs/ctx/53609.md",
+   "jobs/ctx/53689.md",
+   "jobs/ctx/55190.md",
+   "jobs/ctx/55858.md"
+  ],
+  "lines_added": 352,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1720",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/build_pdf_u06_v5.py",
+   "hq/LANES.md",
+   "hq/REQUESTS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/build_shared_instructions.py",
+   "hq/team_ravi/README.md",
+   "hq/team_ravi/liaison-20261214-1716__liaison__1716.md",
+   "hq/team_ravi/liaison-20261214-1718__liaison__1718.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
