@@ -234,6 +234,35 @@ def verifies_unlanded(d, by_id):
     o = by_id.get(v)
     return o is not None and not str(o.get('status', '')).startswith('done')
 
+def verify_anchor_unlanded(d, allr):
+    # GATE-VERIFY-ANCHOR-DEP-0813 (row 46969, L-762, learn0847-1214): a
+    # VERIFY row naming panels / a beat is held while any ANCHOR-<unit>-P<n>
+    # for that beat (or named in its check) is pending/claimed. REV-0813:
+    # UPDF-VERIFY-U05-3/4 sat claimable while ANCHOR P120/P121/P9 were
+    # pending past dl, so Reviews burned lease on FAIL-with-owner. No
+    # matching ANCHOR rows = claimable (absence is not proof of unlanded).
+    rid=(d.get('id') or '').upper(); fam=(d.get('family') or '').upper()
+    if 'VERIFY' not in rid and 'VERIFY' not in fam:
+        return False
+    mu=re.search(r'-U(\d{1,2})(?:-|$)', rid)
+    if not mu:
+        return False
+    unit=mu.group(1).zfill(2); beat=(d.get('beat') or '').strip().upper()
+    named=set(re.findall(r'\bP(\d+)\b', d.get('check') or ''))
+    for o in allr:
+        mo=re.fullmatch(r'ANCHOR-U(\d{1,2})-P(\d+)', (o.get('id') or '').upper())
+        if not mo or mo.group(1).zfill(2)!=unit:
+            continue
+        if named and mo.group(2) not in named:
+            continue
+        if not named and beat and (o.get('beat') or '').strip().upper()!=beat:
+            continue
+        if not named and not beat:
+            continue
+        if not str(o.get('status','')).startswith('done'):
+            return True
+    return False
+
 def waiting_other_unfinished(d, by_key):
     # REV-2113: a parent row whose waiting_for names OTHER rows that are not
     # done is held, however its own dl reads. 14893 STILL-REREVIEW-0924 sat
@@ -389,7 +418,7 @@ def claimable(lane):
             continue
         if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaim_due(d)):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
-        if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
+        if verifies_unlanded(d, by_id) or verify_anchor_unlanded(d, allr) or waiting_other_unfinished(d, by_key):
             continue
         if gap_auto_settled(d):
             continue  # GATE-GAP-AUTOSETTLE-0413 L-732: superseded GAP, never claimed
@@ -670,6 +699,17 @@ def test():
     _ROWS_CACHE.clear(); rq = [d['id'] for d in claimable('reviews')]
     ok_parent = ('PARENT-EARLY-1' not in rq and 'PARENT-READY-1' in rq and 'SELF-WAIT-1' in rq)
     print('PARENT-WAIT-GATE', 'PASS' if ok_parent else 'FAIL', rq)
+    # GATE-VERIFY-ANCHOR-DEP-0813 planted: VERIFY+pending ANCHOR held, VERIFY+all ANCHOR done listed
+    w('47', 'id: ANCHOR-U98-P1\nfamily: UPDF-ANCHOR\nlane: context\nstatus: pending\nbeat: B060\ntarget_file: "VERIFY.md"')
+    w('48', 'id: ANCHOR-U98-P2\nfamily: UPDF-ANCHOR\nlane: context\nstatus: done\nbeat: B061\ntarget_file: "VERIFY.md"')
+    w('49', 'id: UPDF-VERIFY-U98-1\nfamily: UPDF-VERIFY\nlane: reviews\nstatus: pending\nbeat: B060\ncheck: "P1 block verbatim"\ntarget_file: "VERIFY.md"')
+    w('50', 'id: UPDF-VERIFY-U98-2\nfamily: UPDF-VERIFY\nlane: reviews\nstatus: pending\nbeat: B061\ncheck: "P2 block verbatim"\ntarget_file: "VERIFY.md"')
+    _ROWS_CACHE.clear(); rq2=[d['id'] for d in claimable('reviews')]
+    ok_anchor_dep=('UPDF-VERIFY-U98-1' not in rq2 and 'UPDF-VERIFY-U98-2' in rq2)
+    print('VERIFY-ANCHOR-DEP-GATE', 'PASS' if ok_anchor_dep else 'FAIL', rq2)
+    ok &= ok_anchor_dep
+    for _n in ('47','48','49','50'): os.remove(os.path.join(tmp,_n+'.md'))
+    _ROWS_CACHE.clear()
     w('35', 'id: GAP-B042-FROZEN\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
     w('36', 'id: GAP-B049-OK\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B049\ntarget_file: "plans/context/B049.md"')
     # ESC-FROZEN-QUEUE-0430 planted: non-release B042 (FIX + UPDF family --
