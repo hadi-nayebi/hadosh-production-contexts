@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-122741.json"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 091ef26 ledger (3 jobs)",
+  "enqueued_at": 1797269261.645053
+ },
+ {
+  "job_id": "ATOM-B067-CAPTION-CPS",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B067-CAPTION-CPS.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B067-CAPTION-CPS.md": [
+    0,
+    1147
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B067 caption already in band, rendered cues 16.89/16.39/14.38 CPS, old Speed wording superseded, no staging change (row 6868)",
+  "enqueued_at": 1797269266.9862242
+ },
+ {
+  "job_id": "ATOM-B030-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B030-CAPTION-TIME.md",
+   "jobs/ctx/6973.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B030-CAPTION-TIME.md": [
+    0,
+    1291
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: already-fixed, B030 rendered caption chunks 3.458/5.187/2.107s all in 0.83-7s band (8.79s was whole-beat-as-one-cue); CPS residual gated on 7027",
+  "enqueued_at": 1797269391.2729099
+ },
+ {
+  "job_id": "ATOM-B029-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B029-CAPTION-TIME.md",
+   "jobs/ctx/6972.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "ATOM-B029-CAPTION-TIME.md": [
+    0,
+    1185
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B029 caption already split into 4 sentence cues 1.36-3.10s in band, measured; cue4 17.46 CPS residual gated row 7027",
+  "enqueued_at": 1797269416.3863628
+ },
+ {
+  "job_id": "ATOM-B005-CAPTION-CPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6900.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "parked",
+  "what": "parked: B005 cue 20.29 CPS over cap, no JSON lever, gated on minhold row 7027",
+  "enqueued_at": 1797269418.0898635
+ },
+ {
+  "job_id": "SYNC-MERGE-1231",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12033.md",
+   "jobs/ctx/13175.md",
+   "jobs/ctx/13192.md",
+   "jobs/ctx/6450.md",
+   "jobs/ctx/6471.md",
+   "jobs/ctx/6495.md",
+   "jobs/ctx/6971.md",
+   "jobs/ctx/7027.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1232",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 444,
+  "lines_removed": 105,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
