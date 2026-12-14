@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U03-16",
+  "author": "ravi",
+  "files": [
+   "context/B035.1.md",
+   "context/reports/UPDF-APPLY-U03-16.md",
+   "jobs/ctx/27817.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B035.1.md": [
+    4883,
+    10646
+   ],
+   "UPDF-APPLY-U03-16.md": [
+    0,
+    463
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B035.1 to approved Unit 3 v5 P30",
+  "enqueued_at": 1797224618.3914833
+ },
+ {
+  "job_id": "LAYER-B067-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3277-R.md",
+   "jobs/ctx/3277.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW row3277 effective:no ok4/wrong1 proof absent, redo 3277-R",
+  "enqueued_at": 1797224628.920051
+ },
+ {
+  "job_id": "SYNC-MERGE-0004",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10398.md",
+   "jobs/ctx/10512.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0004",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
