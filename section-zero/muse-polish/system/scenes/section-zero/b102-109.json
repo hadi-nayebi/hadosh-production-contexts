@@ -10,7 +10,8 @@
   "TX-U11-LOCK row 11822: 8 node local times +52.780918 s with the Unit 11 retime (film clock hold removed; local = global - 60.829333).",
   "TX-U12-LOCK (row 12810, 2026-12-13): locked Unit 12 beats B102 B102.1 B102.2 B102.3 as audio+caption on black replace pre-lock B102 (b102-void removed); B105-B109 preserved shifted +84.56748 s with node local times shifted (clock hold removed; local = global - 60.829333); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made.",
   "TX-U13-LOCK (row 12560, 2026-12-13): Unit 13 LOCKED transcript (Hadi 2026-12-13 06:27, plans/context/units/unit-13/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B103 B103.1 B103.2 B103.3 B103.4 B103.5 B103.6 B103.7 B103.8 B103.9 B104 B104.1 B104.2 B104.3 B104.4 B104.5 B104.6 as audio+caption on black, pause_after JSON values (B103 2.0 s silent blank hold); retired pre-lock B105 and b105-void removed from the runtime; B106-B109 preserved shifted +99.083228 s with node local times shifted (clock hold removed; local = global - 60.829333); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards made.",
-  "TX-U14-LOCK (row 12840, 2026-12-13): Unit 14 LOCKED transcript (Hadi 2026-12-13 06:58, plans/context/units/unit-14/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B106 B106.1 B106.2 B106.3 B106.4 B106.5 B107 B107.1 B107.2 B107.3 B107.4 as audio+caption on black, pause_after JSON values; pre-lock B106/B107 wording replaced, retired B108/B109 removed from the runtime (files kept in history); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards made."
+  "TX-U14-LOCK (row 12840, 2026-12-13): Unit 14 LOCKED transcript (Hadi 2026-12-13 06:58, plans/context/units/unit-14/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B106 B106.1 B106.2 B106.3 B106.4 B106.5 B107 B107.1 B107.2 B107.3 B107.4 as audio+caption on black, pause_after JSON values; pre-lock B106/B107 wording replaced, retired B108/B109 removed from the runtime (files kept in history); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards made.",
+  "LAYER-B102-5 (row 3593, 2026-12-14): B102 pace declared pass-no-retake - 33 syl / 6.155 s speech-only = 5.362 syl/s in 4.8-5.4 band, Ravi take unchanged. AUDIO-BASE-100 pending, staging only."
  ],
  "beats": [
   {
@@ -41,7 +42,29 @@
      1023.468254
     ]
    },
-   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B102"
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B102",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B102",
+      0
+     ],
+     "status": "pass-no-retake",
+     "take": "ravi-b102 (assets/audio/voice/placeholder-ravi/B102_ravi.wav, sha256 ed5c7f760a9e1f395fb00e4f07232b6a2a7ff92e59125e64e5460599534eb407 matching asset record, dur 7.036167 s, clip voice-b102 at 0.29 beat-local, tts speed 112)",
+     "syllables": 33,
+     "speech_only_s": 6.155,
+     "pace_syl_s": 5.362,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS: 33 syllables / 6.155 s speech-only = 5.362 syl/s, inside the 4.8-5.4 band - no re-take, never time-stretch, never clone until FINAL-RUN, no timing/pause/picture change",
+     "method": "hand/dictionary syllables translations=3 (x2) only=2 many=2 equations=3, rest 1 = 33 (pace_counter.py MULTI lacks translations/only/many/equations, raw counter prints 25; hand count governs per its docstring, and matches the TX-U12-LOCK asset record 33 syl / 5.362) over speech-only seconds from pace_counter.py speech_s on B102_ravi.wav from the pristine staging copy (silences >=0.05 s below -35 dBFS removed, ffmpeg silencedetect); cross-check pauses>=0.15 s removed at -35 dB gives 5.000 syl/s, also in band; locked line 'Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations.' unit-12 TRANSCRIPT_LOCKED.md B102 row",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the shortage has to feel counted, not rushed - translations run out, knobs are many, so the same speaking rate as its neighbours lets 'far more equations' land as the problem the next beat solves",
+     "src": "plans/context/units/unit-12/TRANSCRIPT_LOCKED.md (B102 locked line, Hadi lock 2026-12-13 06:58); plans/context/B102.md (pre-lock wooden-boat narration superseded by Unit 12 lock); plans/context/audio/pace_counter.py (settled counter, band 4.8-5.4)"
+    }
+   }
   },
   {
    "id": "B102.1",
