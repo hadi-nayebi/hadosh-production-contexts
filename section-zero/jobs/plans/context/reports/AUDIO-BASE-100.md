@@ -393,3 +393,41 @@ Remaining blockers, all laned: 34693 AUDIO-VALIDATOR-17ERR-FIX (dispatcher),
 19720 AUDIO-MUSIC (main, parked ear), plus staging→live promotion (main-owned)
 before any staging PASS counts at the gate. Flip AUDIO-BASE-100 done only
 after a re-audit on the promoted live tree passes every check above.
+
+## Row 34693 AUDIO-VALIDATOR-17ERR-FIX — validator 0 errors on staging tree 2026-12-14 02:50 EST
+
+Fresh count first: the 17 errors were measured on stale tree work/33258-root.
+On current staging (head 8e7b71c, fragments hash-matched to stage rem; tree
+work/34693-root) validate_scene --no-smooth = exit 1, **12 errors / 50
+warnings** — row 30632's B032 trims had already landed, leaving only
+B032-01 ravi past-window of the five B032 errors. All 12 fixed in beat-local
+JSON, enqueued stage_writer queue 1797234605384-AUDIO-VALIDATOR-17ERR-FIX,
+6 fragment files, spool sha != base sha 6/6, spool == root 6/6, bases =
+staging rem; live untouched, no GitHub calls by worker.
+
+Fixes (speech onsets unchanged except B032 re-spacing; total duration
+1200.782607 s before == after; resolved speech spans identical except
+B032-02/03/04):
+- Early starts, head silence trimmed via per-voice sourceStart = speech
+  onset - at (file starts exactly at beat start): B003 ravi ss 0.0404;
+  B006 hadi 0.13 / ravi 0.15; B009 hadi 0.3663 / ravi 0.3763; B010 ravi
+  0.0753; B012 ravi 0.119667 (+ held hadi 0.099667, same clip).
+- B007 ravi -0.335: speech onset itself was -0.225 beat-local, so a head
+  trim would cut speech. B006/B007 boundary moved 0.335 s earlier
+  (timing.src 23.9 -> 23.565 on both beats, legacy picture continuous,
+  every absolute onset unchanged); voice-07 at -0.225 -> 0.11.
+- Speech past window, tails measured per 0.1 s (peak dBFS past old cut):
+  B006 hadi 0.195 real speech (peak -15.6) window len 3.125 -> 3.24
+  (speech_end+0.05 after trim; ravi len 3.145 -> 2.97 likewise);
+  B018 ravi 0.080 decay (peak -30.2) len 7.065 -> 7.182 full file
+  (+ held hadi 7.235 -> 7.345); B060 ravi 0.116 decay (peak -28.3)
+  len 8.153665 -> 8.273208 full file, speech end still 0.054 s before
+  B061 onset; B032-01 ravi 0.140 real speech (peak -4.1 at file
+  2.26-2.36) len 2.56 -> 2.75, and sentence onsets re-spaced to absorb
+  the 0.09 s overlap row 30632 had capped: at 02 3.06->3.20, 03
+  5.625->5.715, 04 8.135->8.18, 05 unchanged. Ravi speech gaps after:
+  0.05 / 0.115 / 0.315 / 0.175 s; mixed gaps 0.66 / 0.585 / 0.365 / 0.215.
+Proof: validate_scene.py --no-smooth on work/34693-root exit 0,
+**SUMMARY 0 errors, 50 warnings; 195 beats** (held B012/B018 warnings
+gone; silent-tail WARNs remain on padded files, informational).
+Gate re-audit still owed after staging lands + promotion to live.

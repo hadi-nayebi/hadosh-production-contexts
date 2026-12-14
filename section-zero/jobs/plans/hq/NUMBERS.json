@@ -1,144 +1,108 @@
 {
- "t": "2026-12-14 02:43",
+ "t": "2026-12-14 02:49",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 36,
- "backlog_flippable": 34,
+ "backlog": 24,
+ "backlog_flippable": 22,
  "backlog_frozen": 1,
  "backlog_settled": 1,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
  "oldest_h": 0.6,
- "finished_1h": 112,
- "reviewed_1h": 76,
- "slope_per_h": -8.0,
- "review_mode": "NORMAL",
+ "finished_1h": 101,
+ "reviewed_1h": 77,
+ "slope_per_h": -26.7,
+ "review_mode": "ELEVATED",
  "claimable": {
-  "context": 29,
-  "learning": 2,
+  "context": 26,
+  "learning": 0,
   "reviews": 6,
-  "noema": 265,
+  "noema": 264,
   "teamwork": 2,
-  "dispatcher": 3
+  "dispatcher": 2
  },
  "review_eligible": {
-  "context": 33,
-  "learning": 35,
-  "reviews": 35,
-  "noema": 35,
-  "teamwork": 34,
-  "dispatcher": 3
+  "context": 21,
+  "learning": 21,
+  "reviews": 23,
+  "noema": 23,
+  "teamwork": 21,
+  "dispatcher": 7
  },
  "esc_overdue": 0,
- "esc_unclaimed": [
-  {
-   "row": "19273",
-   "id": "AUDIO-U07-PAUSE",
-   "lane": "main",
-   "dl": "02:45",
-   "mins": 1
-  },
-  {
-   "row": "30712",
-   "id": "UPDF-VERIFY-U03-FRAMES-2-R",
-   "lane": "noema",
-   "dl": "02:50",
-   "mins": 6
-  },
-  {
-   "row": "30752",
-   "id": "UPDF-VERIFY-U03-FRAMES-3-R",
-   "lane": "noema",
-   "dl": "03:00",
-   "mins": 16
-  },
-  {
-   "row": "30352",
-   "id": "MAIN-OWED-2213",
-   "lane": "main",
-   "dl": "03:00",
-   "mins": 16
-  },
-  {
-   "row": "33985",
-   "id": "ESC-B099-INTEGRATE-0200",
-   "lane": "main",
-   "dl": "03:00",
-   "mins": 16
-  }
- ],
+ "esc_unclaimed": [],
  "oldest10": [
   {
-   "row": "1882",
-   "id": "CTX-CLK-B009",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:06 EST",
+   "row": "4045",
+   "id": "N-255-R",
+   "lane": "context",
+   "updated": "2026-12-14 02:16 EST",
    "age_h": 0.6
   },
   {
-   "row": "1879",
-   "id": "CTX-CLK-B006",
+   "row": "1906",
+   "id": "CTX-CLK-B033",
    "lane": "dispatcher",
-   "updated": "2026-12-14 02:06 EST",
+   "updated": "2026-12-14 02:16 EST",
    "age_h": 0.6
   },
   {
-   "row": "1877",
-   "id": "CTX-CLK-B004",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:07 EST",
+   "row": "25129-R",
+   "id": "TEAMWORK-AUDIT86-1213-R",
+   "lane": "teamwork",
+   "updated": "2026-12-14 02:16 EST",
    "age_h": 0.6
   },
   {
-   "row": "1881",
-   "id": "CTX-CLK-B008",
+   "row": "1907",
+   "id": "CTX-CLK-B034",
    "lane": "dispatcher",
-   "updated": "2026-12-14 02:07 EST",
+   "updated": "2026-12-14 02:16 EST",
    "age_h": 0.6
   },
   {
-   "row": "1886",
-   "id": "CTX-CLK-B013",
+   "row": "1903",
+   "id": "CTX-CLK-B030",
    "lane": "dispatcher",
-   "updated": "2026-12-14 02:08 EST",
+   "updated": "2026-12-14 02:16 EST",
    "age_h": 0.6
   },
   {
-   "row": "1885",
-   "id": "CTX-CLK-B012",
+   "row": "1905",
+   "id": "CTX-CLK-B032",
    "lane": "dispatcher",
-   "updated": "2026-12-14 02:09 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "1883",
-   "id": "CTX-CLK-B010",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:10 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "1884",
-   "id": "CTX-CLK-B011",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:11 EST",
+   "updated": "2026-12-14 02:17 EST",
    "age_h": 0.5
   },
   {
-   "row": "1888",
-   "id": "CTX-CLK-B015",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:11 EST",
+   "row": "34232",
+   "id": "TLDR-0212-1214",
+   "lane": "main",
+   "updated": "2026-12-14 02:17",
    "age_h": 0.5
   },
   {
-   "row": "1887",
-   "id": "CTX-CLK-B014",
+   "row": "8384",
+   "id": "DASH-COLLECT-TIMEOUT-1822",
    "lane": "dispatcher",
-   "updated": "2026-12-14 02:11 EST",
+   "updated": "2026-12-14 02:22 EST",
    "age_h": 0.5
+  },
+  {
+   "row": "8695",
+   "id": "DASH-TREND-SPAWNS-AUTO-1844",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:23 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "24202",
+   "id": "STORAGE-ARCHIVE-LIST",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:29 EST",
+   "age_h": 0.3
   }
  ],
- "load_ratio": 1.73,
+ "load_ratio": 5.07,
  "pdf": {
   "U01": {
    "ver": "v9",

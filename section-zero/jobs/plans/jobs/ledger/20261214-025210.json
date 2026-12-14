@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "NOEMA-DONE1-0236",
+  "author": "ravi",
+  "files": [
+   "context/reports/NOEMA-DONE1-0236.md",
+   "jobs/ctx/34526.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "NOEMA-DONE1-0236.md": [
+    0,
+    438
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit101 done-unreviewed: Noema runway named, M-13 gate34867, L-721",
+  "enqueued_at": 1797234450.1765358
+ },
+ {
+  "job_id": "LAYER-B067-CAP-OVERLAP-0249",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34914.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint caption overlap fix from 14443-R review",
+  "enqueued_at": 1797234565.0429301
+ },
+ {
+  "job_id": "AUDIO-U03-B026-EAR-0249",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34961.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint ear/ASR redo from AUDIO-U03-B026-RAVI-R review",
+  "enqueued_at": 1797234565.8065522
+ },
+ {
+  "job_id": "UPDF-FIX-U12V3-P16",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U12V3-P16.md",
+   "context/units/unit-12/panels_v4.json",
+   "context/units/unit-12/panels_v4_DRIVE.md",
+   "context/units/unit-12/v4work/panels_u12_v4.py",
+   "context/units/unit-12/v4work/render/p16.proj.json",
+   "context/units/unit-12/v4work/run_render_v4.sh",
+   "context/units/unit-12/v4work/scene_u12_v4.py",
+   "context/units/unit-12/v4work/shots_u12_v4.json",
+   "jobs/ctx/34606.md"
+  ],
+  "lines_added": 1802,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX-U12V3-P16.md": [
+    0,
+    712
+   ],
+   "panels_v4_DRIVE.md": [
+    0,
+    3049
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Route A landed: P16 enlarged chain gold town. + bare P2/P4/P11/P12/P13/P17 balloons/tags baked, panels_v4 Drive 1n4kyBGms8e8TQgC2OVg1-Ga6wO_c8Gwc sha manifest",
+  "enqueued_at": 1797234568.2779932
+ },
+ {
+  "job_id": "AUDIO-VALIDATOR-17ERR-FIX",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-VALIDATOR-17ERR-FIX.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    26900,
+    29303
+   ],
+   "AUDIO-VALIDATOR-17ERR-FIX.md": [
+    0,
+    2044
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row34693 validator errors fixed beat-local, validate_scene 0 errors, staging enqueue 1797234605384",
+  "enqueued_at": 1797234639.631735
+ },
+ {
+  "job_id": "SWEEP-0252",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/B021_RENDER_INPUTS_DRIVE.md",
+   "hq/NUMBERS.json"
+  ],
+  "lines_added": 113,
+  "lines_removed": 124,
+  "beat_bytes": {
+   "B021_RENDER_INPUTS_DRIVE.md": [
+    0,
+    2429
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

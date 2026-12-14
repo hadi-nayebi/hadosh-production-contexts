@@ -1,0 +1,331 @@
+{
+ "version": "v4",
+ "row": 34606,
+ "panels": [
+  {
+   "panel": 2,
+   "beat": "B099.1",
+   "img": "p02.jpg",
+   "balloons": [
+    "The river rose over its bank.",
+    "She paid the cash into the bank."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.357,
+     0.152
+    ],
+    [
+     0.395,
+     0.043,
+     0.765,
+     0.152
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.02,
+     0.043,
+     0.357,
+     0.153
+    ],
+    [
+     0.395,
+     0.043,
+     0.765,
+     0.153
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "bytes": 175092,
+   "sha256": "ee8e98f1cb701a150468f5b14dbe8aa3ee9a61e503961edc92e2f162bfb173cd"
+  },
+  {
+   "panel": 4,
+   "beat": "B099.3",
+   "img": "p04.jpg",
+   "balloons": [
+    "We never mix these up, because we read every word in its context."
+   ],
+   "balloon_boxes": [
+    [
+     0.535,
+     0.043,
+     0.932,
+     0.216
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.535,
+     0.043,
+     0.933,
+     0.216
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank.",
+    "She",
+    "paid",
+    "the",
+    "cash",
+    "into",
+    "the",
+    "bank."
+   ],
+   "bytes": 173635,
+   "sha256": "d3e9b551c83213678ec80562871d2f246281582b0a2ee7a08e4c9a369293da02"
+  },
+  {
+   "panel": 11,
+   "beat": "B101.1",
+   "img": "p11.jpg",
+   "balloons": [
+    "Remember the context window, everything the model is reading right now?",
+    "That's how far a word can look back."
+   ],
+   "balloon_boxes": [
+    [
+     0.402,
+     0.224,
+     0.738,
+     0.459
+    ],
+    [
+     0.395,
+     0.516,
+     0.749,
+     0.689
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.402,
+     0.224,
+     0.739,
+     0.459
+    ],
+    [
+     0.395,
+     0.516,
+     0.749,
+     0.688
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "bytes": 237851,
+   "sha256": "ca1eabd19982c822d0b6d53fa9e5b7c2f059f3abc079252d6b9d63b270d51f2c"
+  },
+  {
+   "panel": 12,
+   "beat": "B101.1",
+   "img": "p12.jpg",
+   "balloons": [
+    "Every word in your prompt borrows from every word before it."
+   ],
+   "balloon_boxes": [
+    [
+     0.527,
+     0.224,
+     0.754,
+     0.431
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.527,
+     0.224,
+     0.754,
+     0.431
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "bytes": 302293,
+   "sha256": "f9c922f656ffbb7b2a42591a21ffb61bd2fe77f9ddd7459cb58a702a308c14f6"
+  },
+  {
+   "panel": 13,
+   "beat": "B101.2",
+   "img": "p13.jpg",
+   "balloons": [
+    "But how much should each word lend, and to which?",
+    "That's a whole new set of knobs to set."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.435,
+     0.216
+    ],
+    [
+     0.473,
+     0.043,
+     0.915,
+     0.152
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.02,
+     0.043,
+     0.434,
+     0.216
+    ],
+    [
+     0.473,
+     0.043,
+     0.915,
+     0.153
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank."
+   ],
+   "bytes": 227412,
+   "sha256": "27f2ee748b2810f4c35d1d657bdc3adb041024e2155126aa59c12372aa79278a",
+   "bank_stamp_box": [
+    0.02,
+    0.224,
+    0.229,
+    0.347
+   ]
+  },
+  {
+   "panel": 16,
+   "beat": "B102.2",
+   "img": "p16.jpg",
+   "balloons": [
+    "Every page ever written already holds the answers.",
+    "Each word is the answer for the words before it."
+   ],
+   "balloon_boxes": [
+    [
+     0.324,
+     0.043,
+     0.751,
+     0.216
+    ],
+    [
+     0.395,
+     0.28,
+     0.826,
+     0.453
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.324,
+     0.043,
+     0.751,
+     0.216
+    ],
+    [
+     0.395,
+     0.28,
+     0.826,
+     0.452
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the",
+    "town."
+   ],
+   "bytes": 173519,
+   "sha256": "062363549c1b02b2ca07dfe0f8e5b483a3a7fd2907eaec6b536b053b2a77695c",
+   "gold_word": "town.",
+   "gold_word_box": [
+    0.653,
+    0.674,
+    0.959,
+    0.967
+   ],
+   "gold_word_font_px_at_2048": 260
+  },
+  {
+   "panel": 17,
+   "beat": "B102.3",
+   "img": "p17.jpg",
+   "balloons": [
+    "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.043,
+     0.416,
+     0.278
+    ]
+   ],
+   "desc_v2_boxes": [
+    [
+     0.02,
+     0.043,
+     0.415,
+     0.279
+    ]
+   ],
+   "tags": [
+    "The",
+    "river",
+    "rose",
+    "over",
+    "its",
+    "bank,",
+    "and",
+    "flooded",
+    "the"
+   ],
+   "bytes": 204464,
+   "sha256": "8d7182b26a4642b6d94f511c028e213a29c15c97436719f18231b7cbf18659ab"
+  }
+ ]
+}
