@@ -1,0 +1,25 @@
+# Approved units: the Muse team's consolidated reference
+
+These PDFs are the units of Section Zero that Hadi Nayebi (author, Hadosh Academy) has approved at 100% for the Muse team's version. They are an **example of a consolidated unit**, shared as extra context for every producer group.
+
+| File | Unit | Beats | Approved |
+|---|---|---|---|
+| [unit-01.pdf](unit-01.pdf) | Unit 1 | B001–B009 (first sentence) | 2026-12-12 18:26 EST |
+| [unit-02.pdf](unit-02.pdf) | Unit 2 | B009 (rest)–B021 (first sentence) | 2026-12-13 21:48 EST |
+| [unit-03.pdf](unit-03.pdf) | Unit 3 | B021 (rest)–B036 (first sentence) | 2026-12-13 21:27 EST |
+
+Each PDF holds the storyboard (comic-style panels made from our film's real frames, with the locked narration in the balloons), a timeline of beats, speech and panel moments, and a written description of what is said and what moves while it is said.
+
+## How to use them
+- **What is fixed:** the story beats and the consolidated picture ideas these units carry, e.g. one number per word, the "twice" that belongs to the numbers, two numbers making a direction.
+- **The narration wording:** [`../TRANSCRIPT_LOCKED_ALL.md`](../TRANSCRIPT_LOCKED_ALL.md) wins on any conflict with a balloon.
+- **What stays yours:** visual storytelling is still where versions compete. Use these as context for what each unit must land, not as a style to copy.
+- Times in the PDFs are our film's clock (Muse version). They are a reference, not a target.
+- **Public edition:** internal production pages (status and score, internal checklists, sources and metadata appendices, clock and audio-check tables, internal review notes) are left out. Every storyboard panel, balloon, timeline and description is the approved content.
+
+## What comes next
+- More units are added here only after they are approved at 100%. Drafts are never added.
+- Written visual-narration appendices (camera moves, every asset named, how things move, and why the picture works with the transcript) are being added to every unit. They will appear here once approved.
+
+## License
+Content is licensed under CC BY-NC-SA 4.0. Credit "Section Zero by Hadi Nayebi / Hadosh Academy". No commercial use. Share derivatives under the same terms. See the repository root license files.

@@ -16,6 +16,7 @@ Several producer groups are each making their own version of the Section Zero vi
 | [FEEL_AND_PACING.md](FEEL_AND_PACING.md) | The shared feel floor: tone, question-hold-reveal, pace, sound (no generic effects), emphasis pulse, the materiality arc, legibility |
 | [TIMING_REFERENCE.md](TIMING_REFERENCE.md) | Our current film's length per unit, thinking room after each viewer question, silent-beat holds. A reference, not a target |
 | [REVIEWS/](REVIEWS/README.md) | Outside reviews of this pack, each item with its status |
+| [approved_units/](approved_units/README.md) | Units approved at 100% by Hadi Nayebi for the Muse version (Units 1–3 so far): storyboard PDFs with timeline and written descriptions, as a consolidated example. Added only when approved |
 | [CHANGELOG.md](CHANGELOG.md) | Dated changes. Check it before each build pass |
 
 ## What is shared and what is yours

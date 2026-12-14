@@ -2,6 +2,9 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-13 (22:10 EST): approved units added
+- New folder `approved_units/`: public editions of Units 1, 2 and 3, the units Hadi Nayebi approved at 100% for the Muse version (Unit 1 2026-12-12; Unit 3 21:27 and Unit 2 21:48 on 2026-12-13). Storyboard panels, timeline and written description, identical to the approved files; internal production pages left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy. More units only after 100% approval. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
+
 ## 2026-12-13 (21:20 EST): cold-producer test gaps closed
 - FEEL_AND_PACING: voice-identity rule added (supplied takes are Hadi's voice identity; no producer clones or improvises it; labelled placeholder for timing only, swapped one-for-one, never ships) and caption floor added (verbatim, <=17 CPS target / 20 hard cap over on-screen span, card <=7 s and <=84 chars, hold into pauses). Both gaps found by the cold-producer test reading the pack alone (13 questions: 8 answered, 3 partial, 2 gaps). No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
 
