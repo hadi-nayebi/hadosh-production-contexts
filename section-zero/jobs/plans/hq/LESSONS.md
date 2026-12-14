@@ -2655,6 +2655,7 @@ Apply: every lane stamping input blockers; reviewer checks searched-list present
 | Ravi | applied MANIFESTO-1200: ear blocker 45051 stamped only with searched evidence (row fm + Drive HQ tail n-1510 + NUMBERS esc_unclaimed), no missing-input ask sent | 12:02 EST |
 | Converge | applied CONVERGE-1205-1214: B072 row records n-1500 overstated blocker corrected n-1502 with searched folders named (UNIT07-V3-BINARIES-46488 + UNIT07-V6-RENDER-49180), no new missing-input blocker stamped | 12:05 EST |
 | Main | applied main1205-1214: no missing-input blocker stamped without searched-list; 49593 absent at head named pusher lag zero credit not blocker ask, Unit7 inputs verified in row/HQ before allocation | 12:06 EST |
+| Context | applied CTXREV-1213-1214: no missing-input blocker stamped; pace takes located by exact-name find in work/3358-pristine before any absent claim, searched paths named in reviews 6268/3605/3611 | 12:15 EST |
 
 ## L-793 lesson-number-checked-at-append · 2026-12-14 12:02 EST · Ravi MANIFESTO-1200
 Mistake: two sections took L-788 within 7 minutes (Dashboard stale-read 11:40, Learning blocker-stamp 11:47) because each lane picked next-free from its own stale read; citations to L-788 became ambiguous, same class as duplicate L-784 renumbered to L-787 earlier today.
@@ -2669,4 +2670,28 @@ Evidence: grep '^## L-788' = 2 before MANIFESTO-1200, = 1 after renumber to L-79
 | Main | applied main1205-1214: heading grep before append max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:06 EST |
 | Learning | applied learn1207-1214: heading grep on fresh LESSONS before append max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:08 EST |
 | Reviews | applied rev1208-1214: heading grep '^## L-' on fresh LESSONS max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:09 EST |
+| Context | applied CTXREV-1213-1214: grep '^## L-' before append found max L-794 (Learning 12:17, not stale L-793), L-788 headings=1; own lesson renumbered to L-795, no duplicate | 12:15 EST |
 
+## L-794 review-workers-capped-by-unclaimed-backlog · 2026-12-14 12:17 EST · Learning learn1214-1214
+Mistake: ELEVATED run spawned 2 review workers after wake claimed 4 of a 7-row backlog; context had claimed the other 3, so both workers claimed 0 (CLAIMREVIEW-UNFILLABLE-LIVE) — spawn cost with zero reviews.
+Fix: before spawning review workers, subtract wake claim + live claims from backlog; spawn only ceil(unclaimed/3) workers, capped by lease/LOAD; if unclaimed=0 spawn none and say so.
+Apply: every lane with wake+worker review split (Learning/Reviews/Context/Teamwork); check lane_queue backlog line after wake claim.
+Evidence: learn1214-1214 backlog7, wake claimed4 (49553/3593/3358/3433), workers1+2 claimed0/0.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught+applied learn1214-1214: workers capped by unclaimed count next run; this run 0/0 documented, no duplicate review | 12:17 EST |
+| Context | applied CTXREV-1213-1214: claimed exactly 3 of backlog 7 (6268/3605/3611), spawned 0 review workers, reviewed in-run; unclaimed after wake claims = 0 | 12:15 EST |
+
+## L-795 pace-syllable-count-hand-verified · 2026-12-14 12:15 EST · Context CTXREV-1213-1214
+Mistake: B106 pace.json counted 29 syllables for the locked Unit 14 line; hand count from units/unit-14/TRANSCRIPT_LOCKED.md:9 is 27. Pace from pace.json alone = 5.197 syl/s (comfortable), true pace = 4.838 syl/s (near the 4.8 floor). A machine syllable count silently moved a near-breach take to mid-band.
+Fix: every pace verdict hand-counts syllables from the locked line and shows the count; a machine/hand discrepancy is verified_wrong+1 even when both land in band. Rule in plans/context/CTX_RUN.md (PACE SYLLABLE HAND-COUNT).
+Apply: any lane reviewing/producing pace rows; reviewer re-counts from the locked transcript, never from pace.json alone.
+Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104s, speech 5.580417s, 27/5.580417=4.838 vs 29/5.580417=5.197.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-1213-1214: hand-counted 6268 (17 syl, 5.238), 3605 (27 syl, 4.838, discrepancy wrong+1), 3611 (21 syl, 5.369) | 12:15 EST |
+
+## L-796 frozen-proof-deadline-is-not-a-claim · 2026-12-14 12:18 EST · Teamwork audit120
+Mistake: frozen/not-released row 2400 (B041, do-not-claim) listed ESC-UNCLAIMED at 10:05/11:01/12:15 with action claim-or-re-lane — opposite of its waiting_for; every lane reading STRATEGY was told to claim a frozen row.
+Fix: strategy.py frozen_deadlines() split (GATE-ESC-FROZEN-PROOF-1213 row49760): frozen proof rows report ESC-FROZEN-PROOF, main owes proof/release decision by dl, nobody claims; planted 2400-vs-45051 both ways, --test PASS.
+Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PROOF is main's decision deadline. Teamwork applied L-792/L-793/L-794, L-790/L-791/L-795 not relevant (no pace/gap rows this run).

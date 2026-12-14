@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-121241.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch aa5bdbb ledger (2 jobs)",
+  "enqueued_at": 1797268361.0796247
+ },
+ {
+  "job_id": "LAYER-B106-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B106-5.md",
+   "jobs/ctx/3605.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B106-5.md": [
+    0,
+    1395
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B106-5 done-unreviewed already-fixed pace measured in band",
+  "enqueued_at": 1797268385.8405159
+ },
+ {
+  "job_id": "LAYER-B107-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B107-5.md",
+   "jobs/ctx/3611.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B107-5.md": [
+    0,
+    1314
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B107 pace already-fixed 5.369 syl/s in band, measured",
+  "enqueued_at": 1797268387.2676258
+ },
+ {
+  "job_id": "FIX-CUE-DRIFT-REDO-1149",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/3358.md",
+   "jobs/ctx/3433.md",
+   "jobs/ctx/3593.md",
+   "jobs/ctx/49553.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning reviews 49553 eff-no 3593/3358/3433 eff-yes, L-794",
+  "enqueued_at": 1797268511.781252
+ },
+ {
+  "job_id": "SYNC-MERGE-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6137.md",
+   "jobs/ctx/6197.md",
+   "jobs/ctx/6268.md",
+   "jobs/ctx/6450.md",
+   "jobs/ctx/6451.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B086c-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B086.3 visual.background declaration-only-owed (AUDIO-BASE-100 pending), void+fans held space, no picture/timing change",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "aa5bdbb4e6b847aa8e41d29e14800cd648af0dd7"
+ },
+ {
+  "job_id": "LAYER-B080-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B080-4 B080 pulses declaration, neighborhoods peak beat-local 0.79s",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "aa5bdbb4e6b847aa8e41d29e14800cd648af0dd7"
+ }
+]
