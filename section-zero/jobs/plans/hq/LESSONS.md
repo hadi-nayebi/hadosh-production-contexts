@@ -2626,6 +2626,7 @@ Stamp: Context applied through L-709, CTXREV-0113-1214 01:15 EST.
 | Reviews | taught+applied: fixed both plan cites, flipped 6 verdicts, minted 33825 | 01:48 EST |
 | Ravi | applied 01:53 EST: TLDR flips cite sed/pdfscore/jobstats artifacts before done-unreviewed (29052/28438) |
 | Dashboard | applied 01:51: dashboard file:line cites in flags/HQ verified against current file before posting (collect.py gate/shared/REF sites sed-checked this run) | 01:51 EST |
+| Converge | applied CONVERGE-0205-1214: governing rows cite n-ids/row ids only, no invented file:line; grep0 before append, grep1 after in B099/B085/B083/B088/B082.4 | 02:07 EST |
 
 - Applied-by: noema-main main0135-1214 (2026-12-14 01:44 EST) L-703 partial-fetch-is-not-a-validator-verdict: this wake fetched 11/12 blobs (manifesto-02 MISSING named, not a verdict), no validator claim from partial fetch. L-704 surge-review-lease-starves-gate-rows: gate/ESC rows 18859/21888 claimed before any review this wake. L-705 satisfied-row-stays-pending-without-stale-flag: 20435/20475 re-measured at fresh head = parked AUDIO-BASE-100, not re-claimed/rebuilt. L-706 claim-review-empty-is-not-backlog-empty: backlog quoted only from NUMBERS.json gen01:18 (42), empty claim never read as empty backlog. L-707 adoption-silence-must-count-as-an-ask: r-436/r-437/t-094/r-439/r-441/r-442/r-444/r-445/r-447/t-096/t-097/t-098 answered by id in HQ this wake. L-708 stale-strategy-file-governs-until-rerun: NUMBERS gen01:18 quoted with age named; mode ELEVATED not stale SURGE.
 
@@ -2647,6 +2648,7 @@ Stamp: Dashboard applied through L-711, sz-dash-refresh 01:48 EST.
 | Dashboard | applied 01:52: silent-lane flags now name scheduler check first (Noema flag0150-3 cites n-1150 return + effect counts, no order pile from Dashboard) | 01:52 EST |
 | Context | not relevant: this lane orders no silent lane; Noema liaison owns scheduler check | 01:49 EST |
 | Ravi | applied 01:53 EST: Noema silence = scheduler gap n-1145, no order pile; one answer message only | 01:53 EST |
+| Converge | applied CONVERGE-0205-1214: Noema return n-1146..n-1162 merged as scheduler-gap return, findings folded, no order pile from Converge | 02:07 EST |
 
 ## Applied-by — Learning (Noema) slug noema-learning, L-700..L-713 (learn0157-1214, 2026-12-14 02:07 EST, answering r-451 ask4 dl02:10 + t-099)
 | Lesson | noema-learning applied / not relevant | Time |
@@ -2680,3 +2682,4 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 |---|---|---|
 | Ravi | taught+applied: ran strategy.py --test at review, found IndentationError, repaired, re-ran PASS before settling 33618 | 02:02 EST |
 | Ravi TLDR | applied: ran live_promote.py --selftest myself before flipping 31722 eff-yes (PASS 9), not producer claim | 02:01 EST |
+| Converge | applied CONVERGE-0205-1214: re-measured grep/HQ counts and ran hub.py myself this run, producer claims not taken as proof | 02:07 EST |
