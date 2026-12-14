@@ -378,13 +378,22 @@ def esc_autoclaim_due(d, now=None):
 
 def _dl_stamps(d):
     """All distinct deadline timestamps named in fm deadline: + waiting_for
-    dl mentions, sorted. GATE-EAR-REDATE-CLAIM-1213 (row 49807)."""
+    dl mentions, sorted. GATE-EAR-REDATE-CLAIM-1213 (row 49807) +
+    GATE-EAR-REDATE-CLAIM-1213-R (row 50661, REV-1243 eff-no): live
+    waiting_for carries SHORT stamps ('dl12:10 passed, re-owned dl13:10'),
+    so parse dlHH:MM / dl HH:MM too, dated by the fm deadline date (else
+    today EST) -- full-stamp-only parsing never fired on the live ear row."""
     out=set()
     for s in [d.get('deadline') or ''] + re.findall(r'dl (\d{4}-\d\d-\d\d \d\d:\d\d)', d.get('waiting_for') or ''):
         m=re.search(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', str(s))
         if m:
             try: out.add(datetime.datetime.strptime(m.group(1)+' '+m.group(2), '%Y-%m-%d %H:%M'))
             except ValueError: pass
+    m=re.search(r'(\d{4}-\d\d-\d\d)', str(d.get('deadline') or ''))
+    base=m.group(1) if m else _now_est().strftime('%Y-%m-%d')
+    for hhmm in re.findall(r'\bdl\s?(\d\d:\d\d)\b', d.get('waiting_for') or ''):
+        try: out.add(datetime.datetime.strptime(base+' '+hhmm, '%Y-%m-%d %H:%M'))
+        except ValueError: pass
     return sorted(out)
 
 def _redated_main_unclaimed(d, now):
@@ -940,23 +949,26 @@ def test_esc_reown():
     w('967', f'id: FIX-NOTARGET-PAST\nrow: 967\nfamily: FIX\nlane: dispatcher\nstatus: pending\ndeadline: "{ts(-10)} EST"')
     w('968', f'id: ESC-HELD-PAST\nrow: 968\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "AUDIO-BASE-100"\ndeadline: "{ts(-10)} EST"')
     w('969', f'id: ESC-MAIN-PAST\nrow: 969\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
-    w('971', f'id: AUDIO-EAR-REDATED\nrow: 971\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "ear verdict dl {ts(-60)} EST re-dated dl {ts(-30)} EST re-dated dl {ts(30)} EST owner main"')
+    hm=lambda mins: (now + datetime.timedelta(minutes=mins)).strftime('%H:%M')
+    w('971', f'id: AUDIO-EAR-REDATED\nrow: 971\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl{hm(-60)} passed, re-owned dl{hm(30)}"')  # row 50661: live 45051 short-stamp format verbatim shape
+    w('974', f'id: AUDIO-EAR-REDATED-FULL\nrow: 974\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "ear verdict dl {ts(-60)} EST re-dated dl {ts(30)} EST owner main"')
     w('972', f'id: AUDIO-EAR-FIRSTDL\nrow: 972\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"')
     w('973', f'id: FIX-REDATED-NONMAIN\nrow: 973\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl {ts(-60)} EST re-dated dl {ts(30)} EST"')
     _ROWS_CACHE.clear()
     dry = reown_esc_rows(dry_run=True, now=now)
-    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md']
+    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md', '974.md']
               and parse(os.path.join(tmp, '961.md')).get('lane') == 'reviews'
               and 'claimed_by' not in parse(os.path.join(tmp, '965.md')))
     _ROWS_CACHE.clear()
     got = reown_esc_rows(now=now)
     r = {n: parse(os.path.join(tmp, n + '.md')) for n in
-         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973')}
+         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973', '974')}
     _ROWS_CACHE.clear()
     disp = [d['id'] for d in claimable('dispatcher')]
-    ok = (ok_dry and len(got) == 6
+    ok = (ok_dry and len(got) == 7
           and r['971'].get('lane') == 'main' and r['971'].get('claimed_by') == 'main'
           and r['971'].get('reowned_by') == 'gate-esc-reown' and r['971'].get('status') == 'pending'
+          and r['974'].get('claimed_by') == 'main' and r['974'].get('status') == 'pending'
           and 'claimed_by' not in r['972'] and 'reowned_by' not in r['972']
           and 'claimed_by' not in r['973'] and 'reowned_by' not in r['973']
           and r['961'].get('lane') == 'dispatcher' and r['961'].get('claimed_by') == 'dispatcher-auto'
