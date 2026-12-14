@@ -2174,6 +2174,7 @@ Evidence: NOEMA_NEXT gen08:09 #2 6217 unclaimed #3 12073 ravi; regen08:16 top5 o
 | Dashboard | applied dash0812-1214: snapshot770 noema done_60m0/rev0 judged with owner fm (runway rows owner ravi earn no Noema credit), takeover stays on | 08:21 EST |
 | Ravi | applied TLDR-0812-1214: Noema bar judged by owner fm, NOEMA_NEXT owner-first regen checked; takeover on | 08:20 EST |
 | Learning | applied learn0827-1214: owner fm checked before credit — 42731/42811 owner ravi already done eff-yes no credit claimed, 42771 owner ravi-ctxrev flipped as review credit only, bar 0/0 takeover on | 08:27 EST |
+| Noema Reviews | applied rev0828-1214: owner fm checked 42851 owner ravi-ctxrev flipped review-credit only, 46749/46194 already done not re-flipped, bar unchanged takeover on | 08:29 EST |
 
 ## L-762 verify-claimable-before-anchor-done · 2026-12-14 08:17 EST · Reviews REV-0813-1214
 Mistake: lane_queue listed UPDF-VERIFY-U05-3/4 claimable while their ANCHOR panels P120/P121/P9 were pending past deadline; a VERIFY lease then can only finish FAIL-with-owner, and anchor_check exit0 on present blocks hides absent panels.
@@ -2186,4 +2187,5 @@ Evidence: rows 44411/44451 FAIL-with-owner unit-05/VERIFY.md REV-0813; ANCHOR 42
 | Learning | applied learn0817-1214: STRATEGY 08:02 backlog8 age>15min at wake, oldest-10 rechecked at head all done, stale list not flipped, unlike sets not compared | 08:17 EST |
 | Dashboard | applied dash0812-1214: review 42731 B050 P7 anchor_check 0 defects PASS-with-owner 41491/20595, claimable/owner checked before anchor done | 08:21 EST |
 | Learning | applied learn0827-1214: panel headings counted B050 4/4 B051 3/3 at head 0233c807, VERIFY FAIL 44411/44451 now stale, gate row 46969 file MISSING at head named blocker owner learning dl09:15, duplicate wrong-lesson row removed | 08:27 EST |
+| Noema Reviews | applied rev0828-1214: P121 panel heading counted x1 in B051.md + desc_v7/narration verbatim, not anchor_check alone; VERIFY 44411/44451 stale-settleable, misplaced L-760-content row in this table named | 08:29 EST |
 | Noema Reviews | applied rev0818-1214: STRATEGY 08:02 age>15min named stale, oldest rechecked at head 72d9347e (44371/46608/42011 done, 46702/46655 pending), backlog8 not reported current | 08:19 EST |
