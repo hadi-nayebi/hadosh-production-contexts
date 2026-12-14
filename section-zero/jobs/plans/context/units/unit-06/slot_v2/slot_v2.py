@@ -13,7 +13,7 @@ RH = int(argv[3]) if len(argv) > 3 else 1080
 SPP = int(argv[4]) if len(argv) > 4 else 96
 HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else OUT
 PAL = json.load(open(os.path.join(os.path.dirname(HERE), 'palette_v5.json')))
-FONT = '/usr/share/fonts/truetype/noto/NotoSans-SemiCondensedSemiBold.ttf'
+FONT = '/usr/share/fonts/truetype/noto/NotoSans-ExtraCondensedBold.ttf'   # iter7: condensed so 'time aboard' fits one line at the common size
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -78,21 +78,50 @@ def fluted(name, col, ecol, strength, rough=0.08, bands=55.0):
     nt.links.new(mul.outputs[0], b.inputs['Emission Strength'])
     return m
 
+def smoked(name, tint=(0.010, 0.011, 0.014), ecol=(0.55, 0.65, 0.85), edge=0.9, band=0.06):
+    """iter7 (Ravi decision, no-extra-labels rule): dark recessed smoked glass. Mirror-glossy dark base reflects the studio;
+    a faint edge light runs round the inside of the frame and a soft vertical falloff gives depth. No text, no artwork."""
+    m = principled(name, tint, rough=0.05, coat=0.35, spec=0.35)
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    b.inputs['Emission Color'].default_value = (*ecol, 1)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['Generated'], sp.inputs[0])
+    def edge_dist(out):   # min(v, 1-v)
+        inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        nt.links.new(out, inv.inputs[1])
+        mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MINIMUM'
+        nt.links.new(out, mn.inputs[0]); nt.links.new(inv.outputs[0], mn.inputs[1]); return mn.outputs[0]
+    ex = edge_dist(sp.outputs['X']); ez = edge_dist(sp.outputs['Z'])
+    sx = nt.nodes.new('ShaderNodeMath'); sx.operation = 'MULTIPLY'; sx.inputs[1].default_value = 3.0   # panels are ~3x wider than tall
+    nt.links.new(ex, sx.inputs[0])
+    mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MINIMUM'
+    nt.links.new(sx.outputs[0], mn.inputs[0]); nt.links.new(ez, mn.inputs[1])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'
+    mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = band
+    mr.inputs['To Min'].default_value = edge; mr.inputs['To Max'].default_value = 0.0
+    nt.links.new(mn.outputs[0], mr.inputs['Value'])
+    gz = nt.nodes.new('ShaderNodeMapRange'); gz.inputs['To Min'].default_value = 0.0; gz.inputs['To Max'].default_value = 0.05
+    nt.links.new(sp.outputs['Z'], gz.inputs['Value'])
+    ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'
+    nt.links.new(mr.outputs['Result'], ad.inputs[0]); nt.links.new(gz.outputs['Result'], ad.inputs[1])
+    nt.links.new(ad.outputs[0], b.inputs['Emission Strength'])
+    return m
+
 CHROME = principled('chrome', (0.92, 0.93, 0.95), rough=0.06, metal=1.0)
 SATIN = brushed('satin', (0.78, 0.79, 0.82), rough=0.22)
 BODY = principled('body', (0.40, 0.41, 0.44), rough=0.30, metal=1.0, coat=0.6)   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
 BODY_LT = principled('body_lt', (0.22, 0.225, 0.24), rough=0.36, metal=1.0, coat=0.5)
 GRAPH = principled('graphite', (0.035, 0.037, 0.042), rough=0.45, metal=0.3)
 CAV = principled('cavity', (0.012, 0.012, 0.014), rough=0.7)
-REEL = principled('reel', (0.11, 0.113, 0.125), rough=0.55, metal=0.0, coat=0.15)
+REEL = principled('reel', (0.045, 0.047, 0.055), rough=0.55, metal=0.0, coat=0.15)
 REELRIM = principled('reelrim', (0.07, 0.072, 0.08), rough=0.35, metal=0.6)
 WORD = principled('word', (0.95, 0.95, 0.95), rough=0.3, emit=0.9, ecol=(1, 1, 1))
 KNOB = principled('knob', (0.015, 0.015, 0.018), rough=0.12, coat=1.0, spec=0.7)
 GLASS = glass_mat()
 # iter6 (reviewer e71dd89e): one non-chrome accent like refs 1/4: lit award glass on top, deep red belly glass, red payline pointers
-AWARD = fluted('awardglass', (0.05, 0.04, 0.03), (1.0, 0.60, 0.28), 1.5, bands=70.0)
-BELLY = fluted('bellyglass', (0.035, 0.004, 0.006), (0.75, 0.04, 0.035), 0.55, bands=45.0)
-REDPTR = principled('redptr', (0.6, 0.02, 0.02), rough=0.2, emit=4.0, ecol=(1.0, 0.05, 0.03))
+AWARD = smoked('awardglass', ecol=(1.0, 0.72, 0.42), edge=1.4)     # iter7: smoked glass, warm edge light
+BELLY = smoked('bellyglass', tint=(0.016, 0.004, 0.005), ecol=(0.9, 0.12, 0.08), edge=0.9)   # iter7: deep red-smoke glass, red edge light (red accent kept)
+REDPTR = principled('redptr', (0.6, 0.02, 0.02), rough=0.2, emit=9.0, ecol=(1.0, 0.08, 0.04))   # iter7: brighter payline
 
 def link(o, m):
     o.data.materials.clear(); o.data.materials.append(m)
@@ -222,8 +251,9 @@ sphere('origin', O, 0.055, principled('o', (1, 0.96, 0.88), emit=5))
 
 # ---------------- the slot machine (built in its own frame, front = -Y) ----------------
 M = empty('machine')
-W, D, H = 1.42, 0.90, 1.92           # cabinet
-WIN_W, WIN_H, WIN_Z = 1.16, 0.62, 1.30
+W, D, H = 1.66, 0.98, 2.16           # cabinet (iter7: wider reels so all words share one size, taller to keep ~1:1.4)
+WIN_W, WIN_H, WIN_Z = 1.42, 0.66, 1.38
+HDR_Z, HDR_H = 0.12 + H - 0.21, 0.27
 FY = -D / 2                           # front face y
 
 plinth = box('plinth', (0, 0, 0.06), (W + 0.10, D + 0.08, 0.12), GRAPH, bev=0.02, parent=M)
@@ -248,14 +278,14 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(0, FY + 0.01, WIN_Z), rotatio
 gl = bpy.context.object; gl.scale = (WIN_W, WIN_H, 1); link(gl, GLASS); gl.parent = M
 # payline pointers
 for s in (-1, 1):
-    bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.035, depth=0.02, location=(s * (WIN_W / 2 - 0.035), FY + 0.03, WIN_Z),
+    bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.05, depth=0.02, location=(s * (WIN_W / 2 + 0.045), FY - 0.075, WIN_Z),
                                     rotation=(math.pi / 2, 0, math.radians(90 if s < 0 else -90)))
     p = bpy.context.object; link(p, REDPTR); p.parent = M; p.rotation_euler = (math.pi / 2, math.radians(-90 * s), 0)
 
 # header: recessed dark-glass panel with chrome frame + ribs
-box('hdrPanel', (0, FY - 0.005, 1.84), (W - 0.22, 0.02, 0.22), AWARD, bev=0.01, parent=M)
-hb = box('hdrFrame', (0, FY - 0.02, 1.84), (W - 0.16, 0.04, 0.28), CHROME, bev=0.015, parent=M)
-hc = box('hdrCut', (0, FY - 0.02, 1.84), (W - 0.24, 0.3, 0.20), CAV); boolean_diff(hb, hc)
+box('hdrPanel', (0, FY - 0.012, HDR_Z), (W - 0.24, 0.02, HDR_H), AWARD, bev=0.006, parent=M)   # iter7: smoked glass sits 0.033 behind the chrome frame front = recessed
+hb = box('hdrFrame', (0, FY - 0.025, HDR_Z), (W - 0.14, 0.06, HDR_H + 0.08), CHROME, bev=0.02, seg=5, parent=M)
+hc = box('hdrCut', (0, FY - 0.025, HDR_Z), (W - 0.24, 0.3, HDR_H), CAV); boolean_diff(hb, hc)
 for i in range(0):
     seg_cyl('hrib', (-(W - 0.32) / 2, FY - 0.012, 1.785 + i * 0.036), ((W - 0.32) / 2, FY - 0.012, 1.785 + i * 0.036), 0.007, SATIN, 16, parent=M)
 # ribbed chrome band under the window
@@ -263,8 +293,8 @@ for i in range(6):
     z = 0.84 + i * 0.026
     seg_cyl('rib', (-W / 2 + 0.04, FY - 0.012, z), (W / 2 - 0.04, FY - 0.012, z), 0.011, CHROME, 20, parent=M)
 # lower door: lighter grey inset with chrome frame
-box('door', (0, FY - 0.012, 0.50), (W - 0.26, 0.03, 0.50), BELLY, bev=0.02, parent=M)
-df = box('doorFrame', (0, FY - 0.02, 0.50), (W - 0.18, 0.04, 0.58), CHROME, bev=0.015, parent=M)
+box('door', (0, FY - 0.012, 0.50), (W - 0.26, 0.02, 0.50), BELLY, bev=0.006, parent=M)   # iter7: recessed smoked belly glass
+df = box('doorFrame', (0, FY - 0.025, 0.50), (W - 0.16, 0.06, 0.58), CHROME, bev=0.02, seg=5, parent=M)
 dc = box('doorCut', (0, FY - 0.02, 0.50), (W - 0.26, 0.3, 0.50), CAV); boolean_diff(df, dc)
 # vent grille in the door (recessed dark slots, like ref1)
 for i in range(0):
@@ -277,7 +307,7 @@ for s in (-1, 1):
     box('edge', (s * (W / 2 + 0.005), FY + 0.02, 0.12 + H / 2), (0.025, 0.05, H - 0.04), CHROME, bev=0.01, parent=M)
 
 # ---------------- reels ----------------
-R, RWID, GAP = 0.37, 0.345, 0.035
+R, RWID, GAP = 0.37, 0.43, 0.035
 REEL_Y = FY + 0.07 + R
 STEP = 2 * math.pi / 10
 WORDS = [
@@ -286,6 +316,12 @@ WORDS = [
     ['comfort', 'speed', 'range', 'depth', 'noise', 'time aboard', 'ports', 'route', 'safety', 'storage'],
 ]
 REST_IDX, LAND_IDX = 1, 5      # rest row: size · age · speed ; landed: price · carrying · time aboard
+# iter7: one common word size = the largest size at which the longest word fits 0.88 of the reel width
+def _w(txt):
+    bpy.ops.object.text_add(); t = bpy.context.object; t.data.body = txt; t.data.font = font; t.data.size = 1.0
+    bpy.context.view_layer.update(); d = t.dimensions.x; bpy.data.objects.remove(t); return d
+WORD_SIZE = min(0.125, min(RWID * 0.84 / _w(w_) for col in WORDS for w_ in col))
+print('WORD_SIZE', round(WORD_SIZE, 4))
 reels = []
 for i in range(3):
     x = (i - 1) * (RWID + GAP)
@@ -296,14 +332,9 @@ for i in range(3):
     for k, wtxt in enumerate(WORDS[i]):
         phi = k * STEP
         bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d' % (i, k)
-        t.data.body = wtxt.replace(' ', '\n'); t.data.space_line = 0.78; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
-        t.data.size = 0.112 if ' ' not in wtxt else 0.098; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
+        t.data.body = wtxt; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'   # iter7: one line, common size
+        t.data.size = WORD_SIZE; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
         t.data.resolution_u = 6
-        bpy.context.view_layer.update()
-        wdt = t.dimensions.x
-        cap = RWID * (0.86 if i < 2 else 0.76)
-        if wdt > cap:
-            t.data.size *= cap / wdt
         link(t, WORD); t.parent = piv
         n = Vector((0, -math.cos(phi), math.sin(phi))); tv = Vector((0, math.sin(phi), math.cos(phi)))
         mtx = Matrix((Vector((1, 0, 0)), tv, n)).transposed().to_4x4()
@@ -315,13 +346,18 @@ for i in range(3):
 bpy.ops.object.light_add(type='AREA', location=(0, FY + 0.06, WIN_Z + WIN_H / 2 - 0.03), rotation=(math.radians(-35), 0, 0))
 lamp = bpy.context.object; lamp.data.shape = 'RECTANGLE'; lamp.data.size = WIN_W * 0.95; lamp.data.size_y = 0.04
 lamp.data.energy = 3; lamp.data.color = (1, 0.96, 0.9); lamp.visible_camera = False; lamp.visible_glossy = False; lamp.parent = M
+# iter7: payline lamp - narrow hidden strip in front of the glass lighting the middle row so the payline reads first
+bpy.ops.object.light_add(type='AREA', location=(0, FY - 0.30, WIN_Z), rotation=(math.radians(90), 0, 0))
+pl = bpy.context.object; pl.data.shape = 'RECTANGLE'; pl.data.size = WIN_W; pl.data.size_y = 0.05
+pl.data.energy = 2.5; pl.data.color = (1, 0.97, 0.92); pl.visible_camera = False; pl.visible_glossy = False; pl.parent = M
+pl.data.spread = math.radians(40)
 # reel dividers (thin chrome plates between reels, visible through window)
 for s in (-1, 1):
     x = s * (RWID + GAP) / 2
     box('div', (x, FY + 0.12, WIN_Z), (0.006, 0.12, WIN_H), SATIN, parent=M)
 
 # ---------------- lever (right side face) ----------------
-HUBZ = 1.26
+HUBZ = 1.36
 box('leverPlate', (W / 2 + 0.012, 0.0, HUBZ), (0.025, 0.30, 0.34), CHROME, bev=0.012, parent=M)
 box('leverBoss', (W / 2 + 0.08, -0.04, HUBZ), (0.14, 0.40, 0.30), CHROME, bev=0.04, seg=5, parent=M)  # chunky side housing, visible in silhouette
 cylx('hub', (W / 2 + 0.18, 0.0, HUBZ), 0.12, 0.08, CHROME, 64, parent=M)
@@ -333,10 +369,24 @@ seg_cyl('collar', (0.07, 0, 0.80), (0.07, 0, 0.86), 0.034, CHROME, 32, parent=LP
 sphere('knob', (0.07, 0.0, 0.94), 0.085, KNOB, parent=LP)
 LP.rotation_euler = (math.radians(-6), 0, 0)  # rest: slightly back
 
+# iter7: soft floor under the machine - real shadow from the key light, fading into the void at its edges
+fm = bpy.data.materials.new('floor'); fm.use_nodes = True; fn = fm.node_tree
+for n in list(fn.nodes): fn.nodes.remove(n)
+fo = fn.nodes.new('ShaderNodeOutputMaterial'); fmx = fn.nodes.new('ShaderNodeMixShader')
+ftr = fn.nodes.new('ShaderNodeBsdfTransparent'); fdf = fn.nodes.new('ShaderNodeBsdfDiffuse'); fdf.inputs['Color'].default_value = (0.02, 0.021, 0.025, 1)
+ftc = fn.nodes.new('ShaderNodeTexCoord'); fvl = fn.nodes.new('ShaderNodeVectorMath'); fvl.operation = 'LENGTH'
+fsc = fn.nodes.new('ShaderNodeMapping'); fsc.inputs['Scale'].default_value = (1.0, 1.35, 1.0)
+fmr = fn.nodes.new('ShaderNodeMapRange'); fmr.interpolation_type = 'SMOOTHSTEP'
+fmr.inputs['From Min'].default_value = 0.5; fmr.inputs['From Max'].default_value = 1.45; fmr.inputs['To Min'].default_value = 1.0; fmr.inputs['To Max'].default_value = 0.0
+fn.links.new(ftc.outputs['Object'], fsc.inputs['Vector']); fn.links.new(fsc.outputs['Vector'], fvl.inputs[0]); fn.links.new(fvl.outputs['Value'], fmr.inputs['Value'])
+fn.links.new(fmr.outputs['Result'], fmx.inputs['Fac']); fn.links.new(ftr.outputs[0], fmx.inputs[1]); fn.links.new(fdf.outputs[0], fmx.inputs[2])
+fn.links.new(fmx.outputs[0], fo.inputs['Surface'])
+bpy.ops.mesh.primitive_plane_add(size=4.4, location=(0, 0.1, 0.0005)); fl = bpy.context.object; fl.name = 'floor'; link(fl, fm); fl.parent = M
+
 # place machine: right third, front turned toward camera
-M.location = (2.18, 0.65, -0.52)
-M.rotation_euler = (0, 0, math.radians(-10))
-M.scale = (1.27, 1.27, 1.27); print("MSCALE", M.scale[:], "KEY")
+M.location = (float(os.environ.get('SLOT_MX', 2.46)), 0.65, -0.52)
+M.rotation_euler = (0, 0, math.radians(float(os.environ.get('SLOT_YAW', -14))))
+_ms = float(os.environ.get('SLOT_MS', 0.98)); M.scale = (_ms, _ms, _ms); print("MSCALE", M.scale[:], "KEY")
 
 # ---------------- lights ----------------
 def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None):
@@ -361,7 +411,7 @@ cam.data.dof.use_dof = False
 sc.render.fps = 24; sc.frame_start = 1; sc.frame_end = 72
 def key_lever(f, deg):
     LP.rotation_euler = (math.radians(deg), 0, 0); LP.keyframe_insert('rotation_euler', index=0, frame=f)
-key_lever(1, -6); key_lever(6, -6); key_lever(12, 60); key_lever(22, 60); key_lever(32, -6)
+key_lever(1, -6); key_lever(6, -6); PULL = float(os.environ.get('SLOT_PULL', 50)); key_lever(12, PULL); key_lever(22, PULL); key_lever(32, -6)
 a_rest = REST_IDX * STEP
 for i, piv in enumerate(reels):
     stop = 44 + i * 8
@@ -402,6 +452,32 @@ sc.render.image_settings.file_format = 'PNG'
 def still(f, name):
     sc.frame_set(f); sc.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
 
+def probe():
+    from bpy_extras.object_utils import world_to_camera_view
+    dg = bpy.context.evaluated_depsgraph_get()
+    def under(o):
+        while o:
+            if o == M: return True
+            o = o.parent
+        return False
+    for f in (1, 19, 72):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        xs, ys = [], []; kx = []
+        for o in sc.objects:
+            if o.type not in ('MESH', 'FONT') or o.hide_render or o.name.startswith('floor') or not under(o): continue
+            for c in o.bound_box:
+                v = world_to_camera_view(sc, cam, o.matrix_world @ Vector(c)); xs.append(v.x * RW); ys.append((1 - v.y) * RH)
+                if o.name.startswith('knob'): kx.append(v.x * RW)
+        print('PROBE f%d x %.0f..%.0f  y %.0f..%.0f  centre %.3f  knob_x_max %.0f' % (f, min(xs), max(xs), min(ys), max(ys), (min(xs)+max(xs))/2/RW, max(kx)))
+    # arrows/grid extent (objects not under M, not floor)
+    xs = []
+    for o in sc.objects:
+        if o.type in ('MESH',) and not under(o) and o.name not in ('grid',):
+            for c in o.bound_box:
+                v = world_to_camera_view(sc, cam, o.matrix_world @ Vector(c)); xs.append(v.x * RW)
+    print('PROBE arrows x max %.0f' % max(xs))
+
+if MODE == 'probe': probe()
 if MODE == 'still1': still(1, 'frame_1_rest.png')
 elif MODE == 'still2': still(19, 'frame_2_spin.png')
 elif MODE == 'still3': still(72, 'frame_3_landed.png')

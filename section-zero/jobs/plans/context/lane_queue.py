@@ -770,7 +770,14 @@ def priority_key(d, lane):
     pk = pdf_priority_key(d, lane)
     cls = 0 if pk[0] == 0 else (1 if tier == 0 else 2)  # PDF approval order stays ahead (PDF-PRIORITY-1803), then T0
     esc = 0 if (d.get('id') or '').upper().startswith('ESC-') else 1  # ESC-FIRST (<=30 min deadlines) stays on top
-    return (esc, -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
+    # GATE-DL-QUEUE-HEAD-1744 (row 56526, teamwork audit131): overflow() led with
+    # due deadline rows but claimable(<lane>) sorted only ESC-* first, so
+    # 55444/55564 (dl17:45) and 41451..41571 (dl18:00) never led the dispatcher
+    # queue head (T0 locks did) and rotted to auto-claim. Any pending row due
+    # <=30m/past (deadline_of, any id) now leads its own lane queue, earliest dl first.
+    dl = deadline_of(d)
+    due = (0, dl.strftime('%Y-%m-%d %H:%M')) if dl and dl <= _now_est() + datetime.timedelta(minutes=30) else (1, '')
+    return (due[0], due[1], esc, -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
 
 def deadline_of(d):
     """ESC-CLAIM-BEFORE-DL-0235 (row 34392): a re-own written only in
@@ -1290,6 +1297,10 @@ def test_overflow_deadline():
     w('904', 'id: UPDF-FIX-U11-PLAIN\nrow: 904\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-11/x.pdf"')
     w('905', 'id: FIX-PLAIN-1\nrow: 905\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "w"')
     _ROWS_CACHE.clear()
+    # GATE-DL-QUEUE-HEAD-1744 planted: due non-ESC row leads its OWN lane queue too
+    dq = [d['id'] for d in claimable('dispatcher')]
+    ok_dl_head = dq[:1] == ['DASH-DUE-1'] and 'TX-REOWNED-FAR' not in dq[:1]
+    print('DL-QUEUE-HEAD', 'PASS' if ok_dl_head else 'FAIL', dq)
     q = overflow(now=now); ids = [d['id'] for d in q]
     by_id = {d['id']: d for d in q}
     ok = (ids[:2] == ['DASH-DUE-1', 'ESC-MAIN-DUE-1']
@@ -1298,7 +1309,7 @@ def test_overflow_deadline():
           and 'claimable-by-dispatcher' in by_id['ESC-MAIN-DUE-1']['_overflow_note']  # GATE-ESC-AUTOCLAIM-0443
           and 'claimable-by-dispatcher' in by_id['DASH-DUE-1']['_overflow_note']
           and by_id['DASH-DUE-1']['_dl'].strftime('%H:%M') == ts(10)[11:]
-          and 'TX-REOWNED-FAR' not in ids[:2])
+          and 'TX-REOWNED-FAR' not in ids[:2] and ok_dl_head)
     # consumer command itself, pointed at the planted rows
     env = dict(os.environ, LANE_QUEUE_CTX=tmp, LANE_QUEUE_ALLOC=ALLOC)
     r = subprocess.run([sys.executable, os.path.abspath(__file__), 'overflow'],

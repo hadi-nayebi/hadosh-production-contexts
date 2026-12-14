@@ -52,7 +52,7 @@ def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, s
                       alpha=1.25 if name in lit else dim))
     # carried average + boatness (C3): warm-white, toward camera-right, never fades out
     A.append(dict(name='boatness', dir=vec(52, 0, toward=0.62), len=1.62 * scale,
-                  col=list(WARM), w=0.036, head=0.18, alpha=1.1))
+                  col=list(WARM), w=0.036, head=0.13, alpha=1.1))
     return A
 
 def spec(arrows, cam_loc=(2.6, -6.4, 1.7), look=(0, 0, 0.1), **kw):
@@ -127,15 +127,15 @@ PANELS[4] = spec(fan(lit=('cutter',), dim=0.45, axes=('speed', 'size', 'age')),
                  wire=[wire_boat(1.50, -0.4, -0.68, 0.70, 'cutter')])
 PANELS[5] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5, axes=('speed', 'size', 'age')))
 PANELS[6] = spec(fan(dim=0.55, axes=('speed', 'size', 'age')),
-                 boxes=[dict(name=f'q{i}', loc=[x, 0, 1.02], size=[0.38, 0.16, 0.38],
+                 boxes=[dict(name=f'q{i}', loc=[x, 0, 1.18], size=[0.38, 0.16, 0.38],
                              col=[30, 38, 46], bevel=0.07, glow=0.05)
-                        for i, x in enumerate((-2.05, -1.35, 1.65, 2.25))])
+                        for i, x in enumerate((-1.05, -0.35, 0.35, 1.05))])
 PANELS[7] = spec(fan(dim=0.4, axes=('speed', 'size', 'age'), pulse_axes=True))
 for n, axes in ((8, ('speed', 'size', 'age')),
                 (9, ('price', 'carrying', 'time on board'))):
     b, c, e, sp = slot_device()
-    PANELS[n] = spec(fan(lit=('houseboat', 'cutter'), dim=0.55, axes=axes, scale=0.88),
-                     cam_loc=(0.7, -7.8, 1.5), look=(0.75, 0, 0.25),
+    PANELS[n] = spec(fan(lit=('houseboat', 'cutter'), dim=0.55, axes=axes, scale=0.64),
+                     cam_loc=(0.1, -8.4, 1.5), look=(0.45, 0, 0.15),
                      boxes=b, cylinders=c, extra=e, spheres=sp)
 PANELS[10] = spec(bundles(), cam_loc=(2.2, -9.6, 1.7), look=(0,0,-0.1))
 PANELS[11] = spec(bundles(pulse=('Transport',)), cam_loc=(2.2, -9.6, 1.7), look=(0,0,-0.1))
@@ -190,7 +190,7 @@ PANELS[16] = spec(far_arrows(house_len=1.9), **far_cam, **far_grid,
 PANELS[17] = spec(far_arrows(house_len=3.1), **far_cam, **far_grid)
 PANELS[18] = spec(far_arrows(house_len=3.1, dim=0.45), **far_cam, **far_grid)
 # P19/P20 cluster around the house average, far origin lower-left, push-in
-for n, spread, camd in ((19, 0.14, -8.8), (20, 0.30, -7.0)):
+for n, spread, camd in ((19, 0.14, -9.6), (20, 0.26, -8.8)):
     import random; rng = random.Random(13); A = []
     org = [-2.3, 0, -1.5]
     for i in range(13):
@@ -200,7 +200,7 @@ for n, spread, camd in ((19, 0.14, -8.8), (20, 0.30, -7.0)):
                       alpha=0.95, **{'from': org}))
     A.append(dict(name='house', dir=[0.55, 0, 1.0], len=4.5, col=list(WARM), w=0.055,
                   head=0.28, alpha=1.25, **{'from': org}))
-    PANELS[n] = spec(A, cam_loc=(0.2, camd, 0.9), look=(0.1, 0, 0.3),
+    PANELS[n] = spec(A, cam_loc=(0.55, camd, 0.9), look=(0.35, 0, 0.25),
                      grid=dict(radius=3.4, step=0.5, col=list(GRID),
                                w=PAL['grid']['radius'], centre=org), marker_at=org)
 
@@ -234,8 +234,8 @@ def axis_labels(d, tips, names, relabel=False):
             label(d, (x + 2, y + 6), '>', size=30, col=(255, 220, 130))
             tag(d, x + 52, y + 6, 'age', lit=True, size=24)
         else:
-            tag(d, x + (46 if n in ('size', 'carrying') else -58),
-                y + (0 if n not in ('speed', 'price') else 4), n, lit=True, size=22)
+            tag(d, x + (30 if n in ('size', 'carrying') else -58),
+                y + (38 if n in ('size', 'carrying') else 30 if n in ('speed', 'price') else 0), n, lit=True, size=22)
 
 def composite(n, img, tips):
     d = ImageDraw.Draw(img)
@@ -264,11 +264,11 @@ def composite(n, img, tips):
         # premium slot_v2 machine (classic grey reel, facing camera) composited right third
         src = 'slot_v2/frame_2_spin.png' if n == 8 else 'slot_v2/frame_3_landed.png'
         _im = Image.open(os.path.join(H, src)).convert('RGB'); _k = _im.size[0] / 1920
-        mac = _im.crop((int(1110*_k), int(60*_k), int(1900*_k), int(1010*_k)))
-        mac = mac.resize((372, 447), Image.LANCZOS)
-        d.rectangle([845, 70, 1280, 640], fill=(16, 22, 30))  # erase placeholder device/lever + clipped tags
-        img.paste(mac, (892, 104)); d = ImageDraw.Draw(img)
-        tag(d, 788, 552, 'size' if n == 8 else 'carrying', size=22)
+        mac = _im.crop((int(1040*_k), int(30*_k), int(1920*_k), int(1040*_k)))
+        mac = mac.resize((364, 418), Image.LANCZOS)
+        d.rectangle([795, 70, 1280, 640], fill=(16, 22, 30))  # erase placeholder device/lever + clipped tags
+        img.paste(mac, (898, 112)); d = ImageDraw.Draw(img)
+        tag(d, 712, 548, 'size' if n == 8 else 'carrying', size=22)
     elif n in (10, 11, 12, 13):
         for gname, (ang, col, members) in GROUPS.items():
             pts = [tips[m] for m in members if m in tips] or [tips['houseboat']]
@@ -296,9 +296,9 @@ def composite(n, img, tips):
               'little step', size=24, col=(245, 245, 245))
     elif n in (15, 16, 17, 18):
         tag(d, tips['boatness'][0] + 20, tips['boatness'][1] + 56, 'boatness', size=23)
-        tag(d, tips['houseboat_y'][0] + 30, tips['houseboat_y'][1] - 36, 'houseboat', size=23)
+        tag(d, tips['houseboat_y'][0] + 74, tips['houseboat_y'][1] - 8, 'houseboat', size=23)
         if n in (17, 18):
-            tag(d, tips['house'][0] + 44, tips['house'][1] - 22, 'house', size=25)
+            tag(d, tips['house'][0] + 6, tips['house'][1] - 48, 'house', size=25)
         if n == 15:
             label(d, (tips['copy1'][0] - 60, tips['copy1'][1] - 72), 'copy slides back',
                   size=24, col=(245, 245, 245))

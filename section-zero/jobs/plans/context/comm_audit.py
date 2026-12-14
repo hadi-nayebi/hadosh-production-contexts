@@ -9,7 +9,7 @@ and reports, from files only:
      A lane silent > 90 min, or a pair where asks flow one way with no answers, is flagged.
   3. NOISE: share of broadcast ('all') lesson/report traffic vs addressed asks in last 3 h.
 Exit 0 = no open ask older than --max-age; exit 3 = faults listed (the caller must close them).
-Usage: comm_audit.py [--max-age 30] [--json] [--test]
+Usage: comm_audit.py [--max-age 30] [--json] [--test] [--mint-acks] [--check-card-claim TEXT]
 """
 import json, re, sys, os, datetime as dt
 from collections import defaultdict
@@ -343,6 +343,84 @@ def esc_claimed_past_dl(rows, msgs, now):
     return faults
 
 
+def mint_ack_rows(specs, ctx_dir=None, now=None):
+    """GATE-COMM-ACK-1653 (55651, M-13): actually mint/assign the exact-id ack
+    row for every fault spec (alarm_escalations / esc_claimed_past_dl), not
+    just print ESCALATE. Addressee lane owns it, claimed_by=lane at mint,
+    deadline now+30m. Dedupe by exact id: an existing row is assigned as-is
+    (minted=False), never duplicated. Answered asks produce no spec, so they
+    mint nothing. Caller opts in with --mint-acks; plain audit stays read-only."""
+    ctx_dir = ctx_dir or os.path.join(P, 'plans/jobs/ctx')
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).replace(tzinfo=None)
+    dl = (now + dt.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M EST')
+    existing = {}
+    for n in os.listdir(ctx_dir):
+        if n.endswith('.md'):
+            try:
+                head = open(os.path.join(ctx_dir, n), errors='ignore').read(600)
+            except OSError:
+                continue
+            m = re.search(r'^id:\s*(\S+)\s*$', head, re.M)
+            if m:
+                existing[m.group(1)] = n[:-3]
+    out = []
+    for spec in specs:
+        if validate_alarm_esc_row(spec):
+            continue
+        if spec['id'] in existing:
+            out.append(dict(id=spec['id'], row=existing[spec['id']], lane=spec['lane'],
+                            deadline=dl, minted=False))
+            continue
+        import rowmint
+        n = rowmint.mint(spec['id'], 'ESC', 'ALL', spec['lane'], 'claimed',
+                         d=ctx_dir, target='plans/hq/HQ.json')
+        path = os.path.join(ctx_dir, f'{n}.md')
+        s = open(path).read()
+        extra = (f"lane: {spec['lane']}\nclaimed_by: {spec['lane']}\n"
+                 f"deadline: \"{dl}\"\nsrc_id: \"{spec.get('src_id', '')}\"\n"
+                 f"check: \"{spec['check']}\"\n"
+                 f"waiting_for: \"row {n} owner {spec['lane']} dl {dl}: ack {spec.get('src_id', '')} citing its exact id\"\n")
+        s = s.replace('---\n# ', extra + '---\n# ', 1)
+        s += (f"\nMinted by comm_audit --mint-acks (GATE-COMM-ACK-1653): fault "
+              f"{spec.get('src_id', '')} unanswered >30m; {spec['lane']} acks citing "
+              f"that exact id, or closes terminal with cause, by {dl}.\n")
+        open(path, 'w').write(s)
+        existing[spec['id']] = str(n)
+        out.append(dict(id=spec['id'], row=str(n), lane=spec['lane'],
+                        deadline=dl, minted=True))
+    return out
+
+
+CARD_CLAIM = re.compile(r'card[- ]free|no (approval )?card|without (a|an|any) (approval )?card', re.I)
+CARD_CONTEXT = re.compile(r'noema|e-?mail|send|sent|lead', re.I)
+
+
+def card_proof_refusal(text):
+    """GATE-CARD-PROOF-1719 (56225, M-24): a lead-email card-free/no-card claim
+    is refused unless it cites a permissions_history check AFTER the send
+    (sender-side proof lied 17:06/17:08; history 17:13 showed cards).
+    Returns '' when the text makes no such claim or cites post-send history
+    showing no card; otherwise the refusal reason."""
+    t = str(text or '')
+    if not CARD_CLAIM.search(t) or not CARD_CONTEXT.search(t):
+        return ''
+    _send_times = [int(h) * 60 + int(mi) for h, mi in
+                   re.findall(r'\b(?:send|sent|sending)\b[^\n]{0,40}?\b(\d{1,2}):(\d{2})\b', t, re.I)] + \
+                  [int(h) * 60 + int(mi) for h, mi in
+                   re.findall(r'\b(\d{1,2}):(\d{2})\b[^\n]{0,40}?\b(?:send|sent|sending)\b', t, re.I)]
+    hist = re.search(r'permissions_history[^\n]{0,80}?\b(\d{1,2}):(\d{2})\b', t, re.I)
+    if not hist:
+        return 'REFUSED card-free claim: no permissions_history cite (check history after the send, cite its time + no-card result)'
+    if _send_times:
+        st = min(_send_times)
+        ht = int(hist.group(1)) * 60 + int(hist.group(2))
+        if ht <= st:
+            return f'REFUSED card-free claim: permissions_history cite {hist.group(1)}:{hist.group(2)} is not after the send'
+    if re.search(r'permissions_history[^\n]{0,120}?\b(card(ed)? (raised|shown|appeared)|approval card (raised|shown))\b', t, re.I):
+        return 'REFUSED card-free claim: cited permissions_history shows a card'
+    return ''
+
+
 def load_esc_rows():
     d = os.path.join(P, 'plans/jobs/ctx')
     rows = []
@@ -479,6 +557,41 @@ def selftest():
         _bnd.append('r-587' not in [f['id'] for f in audit(_pair, _now, 30)['faults']])
     _bnd_ok = _bnd == [True, True, False, False]
     ok = ok and _bnd_ok
+    # GATE-COMM-ACK-1653 (55651) planted: dash-promo fault gets a real ack row
+    # (lane=addressee, claimed_by=lane, dl=now+30m); re-mint assigns the same
+    # row (no duplicate); answered ask mints nothing.
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _td:
+        _spec = alarm_escalations([dict(id='dash-promo-20261214-1544', frm='dashboard',
+                                        to='main', age=118, kind='alarm')])
+        _m1 = mint_ack_rows(_spec, ctx_dir=_td, now=t0)
+        _rowfile = open(os.path.join(_td, _m1[0]['row'] + '.md')).read() if _m1 else ''
+        _m2 = mint_ack_rows(_spec, ctx_dir=_td, now=t0)
+        _answered = audit([dict(src='x', i=0, id='ask-1', frm='dashboard', to='main',
+                                kind='alarm', re='', body='idle?', at=t0, status='open'),
+                           dict(src='x', i=1, id='ack-x', frm='main', to='dashboard',
+                                kind='ack', re='ask-1', body='on ask-1', at=t0)],
+                          t0 + dt.timedelta(minutes=45), 30)['escalations']
+        _ack_ok = (len(_m1) == 1 and _m1[0]['minted'] and _m1[0]['lane'] == 'main'
+                   and _m1[0]['deadline'] == '2026-12-13 12:30 EST'
+                   and 'claimed_by: main' in _rowfile and 'dash-promo-20261214-1544' in _rowfile
+                   and len(_m2) == 1 and not _m2[0]['minted'] and _m2[0]['row'] == _m1[0]['row']
+                   and len(os.listdir(_td)) == 1 and _answered == []
+                   and mint_ack_rows(_answered, ctx_dir=_td, now=t0) == [])
+    ok = ok and _ack_ok
+    print('GATE-COMM-ACK-1653', 'PASS' if _ack_ok else 'FAIL', _m1, _m2)
+    # GATE-CARD-PROOF-1719 (56225) planted: 17:06/17:08 card-free claims with no
+    # history cite refused; history cite before send refused; history showing a
+    # card refused; plain send + post-send history no-card cite passes; no claim passes.
+    _card = [bool(card_proof_refusal('17:06 fresh send to Noema was card-free')),
+             bool(card_proof_refusal('email to Noema sent 17:08, no approval card')),
+             bool(card_proof_refusal('send 17:08 to Noema card-free, permissions_history checked 17:05 no card')),
+             bool(card_proof_refusal('send 17:06 to Noema card-free, permissions_history 17:13 approval card raised')),
+             card_proof_refusal('plain send 17:08 to Noema card-free, permissions_history checked 17:13, no card for that send') == '',
+             card_proof_refusal('Unit 6 PDF assembling, no blockers') == '']
+    _card_ok = _card == [True, True, True, True, True, True]
+    ok = ok and _card_ok
+    print('GATE-CARD-PROOF-1719', 'PASS' if _card_ok else 'FAIL', _card)
     print('CITED-ID-BOUNDARY-1610', 'PASS' if _bnd_ok else 'FAIL', _bnd)
     # GATE-CHANNEL-PROOF-1610 runtime budget: planted 5000-msg corpus, all
     # inside the 6 h window (dense worst case, ~900-char bodies, 1000 asks),
@@ -514,12 +627,19 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if '--test' in a:
         sys.exit(selftest())
+    if '--check-card-claim' in a:
+        _ref = card_proof_refusal(a[a.index('--check-card-claim') + 1])
+        print(_ref or 'PASS card claim cites post-send permissions_history (or makes no card-free claim)')
+        sys.exit(4 if _ref else 0)
     max_age = int(a[a.index('--max-age') + 1]) if '--max-age' in a else 30
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).replace(tzinfo=None)
     drive = DRIVE if os.path.exists(DRIVE) else os.path.join(P, 'hq/noema/HQ.json')
     msgs = load(OURS, 'hq') + load(drive, 'drive')
     r = audit(msgs, now, max_age)
     r['esc_claimed_past_dl'] = esc_claimed_past_dl(load_esc_rows(), msgs, now)
+    if '--mint-acks' in a:
+        r['ack_rows'] = mint_ack_rows(
+            r['escalations'] + [f['escalation'] for f in r['esc_claimed_past_dl']], now=now)
     if '--json' in a:
         print(json.dumps(r, indent=1, default=str))
     else:
@@ -528,6 +648,8 @@ if __name__ == '__main__':
             print(f"  OPEN {o['age']:>4}m {o['src']}:{o['id']} {o['frm']}->{o['to']} [{o['kind']}] {o['gist']}")
         for e in r['escalations']:
             print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} claimed_by:{e['claimed_by']} for {e['src_id']} ({e['frm']}->{e['lane']})")
+        for m in r.get('ack_rows', []):
+            print(f"  ACK-ROW {'MINTED' if m['minted'] else 'EXISTS'} row{m['row']} {m['id']} lane:{m['lane']} dl {m['deadline']}")
         for f in r['esc_claimed_past_dl']:
             print(f"  ESC-CLAIMED-PASTDL {f['mins_past']:>4}m {f['id']} lane:{f['lane']} mint {f['escalation']['id']} claimed_by:{f['escalation']['claimed_by']}")
         print('  silent >90m:', r['silent'] or 'none')

@@ -2439,6 +2439,7 @@ Evidence: compartments.config.json unit-02 -> work/c3-staging/... (absent) while
 | Context | applied CTXREV-1713-1214: verified compartments.config.json unit-09 -> plans/context/compartments/unit-09.json before 53047 verdict | 2026-12-14 17:21 EST |
 | Teamwork | not relevant audit130: no migration landing by teamwork; 52847/52887 eff-yes credited from TLDR core-check re-run | 2026-12-14 17:19 EST |
 | Reviews | applied REV-1713-1214: verified config points landed unit-06/07/08 and checked_units includes them before verdict | 2026-12-14 17:21 EST |
+| Dashboard | applied sz-dash-refresh: verified config unit-05..10 landed paths + carry chains before 56018 eff-yes; unit-10 config landed before 53087 verdict | 2026-12-14 17:33 EST |
 
 ## L-845 carry-in-is-prev-carry-out-not-opening-scene · 2026-12-14 17:17 EST · Learning learning-1713
 Mistake (general): a unit's carry_in gets authored as its opening scene (unit-05 'kept-photos recalled in void', unit-06 absent) instead of the previous unit's carry_out verbatim, so the carry contract (C23) fails at every seam a migrator authors from story rather than from the seam; and the findings sat unowned while checked_units grew 3->9 because no lane re-ran check_all as a breach feed.
@@ -2453,6 +2454,7 @@ Evidence: check_all 17:15 findings3 (C26 B009, C23 unit-05, C23 unit-06) -> 17:1
 | Teamwork | not relevant audit130: no unit carry authored; overflow re-lane only | 2026-12-14 17:19 EST |
 | Context | applied CTXREV-1713-1214: no unit carry authored; 53047 verdict read config pointer + landed sha before eff-no, carry seam not credited clean | 2026-12-14 17:21 EST |
 | Reviews | applied REV-1713-1214: C23 carry findings re-measured 2->0 after 56018, no duplicate row minted | 2026-12-14 17:21 EST |
+| Converge | applied CONVERGE-1735-1214: no unit carry authored; merged rows cite prev governing status verbatim before superseding (B049/B071/B099/B041), C23 seam not credited clean | 2026-12-14 17:37 EST |
 
 ## L-846 esc-row-invisible-in-own-lane-queue · 2026-12-14 17:19 EST · Teamwork audit130
 Mistake (general): an ESC-family row in your lane counts claimable in --stats/STRATEGY but never appears in `lane_queue.py <lane>` (ESC surfaces to dispatcher overflow only), so the owning lane reads queue 0 and the row rots to its deadline (55190 dl17:38, teamwork queue 0 twice, stats claimable1).
@@ -2463,6 +2465,11 @@ Evidence: lane_queue teamwork 0 claimable 17:13+17:14, --stats teamwork pending1
 |---|---|---|
 | Teamwork | taught audit130, 55190 done-unreviewed | 2026-12-14 17:19 EST |
 | Context | applied CTXREV-1713-1214: queue head 55698 claimed despite TARGET-CLAIMED flag, parent 55237 reclaimed and both finished same run | 2026-12-14 17:21 EST |
+| Ravi | applied TLDR-1727-1214: NUMBERS claimable context/learning/teamwork 0 vs review-eligible 8/11/12 cross-read; ESC 55444/55564/55651 named by row id for dispatcher/learning, not queue-empty=no work | 2026-12-14 17:34 EST |
+| Dashboard | applied sz-dash-refresh: pending_review13 cross-read vs done-unreviewed files, oldest film rows 56018/53087 picked by file scan not queue head | 2026-12-14 17:33 EST |
+| Converge | applied CONVERGE-1735-1214: claim-nudge rows 3291/3585/2400 verified by row-file status (pending, not queue view), stale claimed_by on 3585 not credited; 2400 freeze contradiction flagged not queue-empty | 2026-12-14 17:37 EST |
+| Reviews | applied REV-1743-1214: ESC-UNCLAIMED 20 cross-read by row fm, 55444/55564 dl17:45 pending unclaimed named, redo 56479 minted; queue 0 not reported as no work | 2026-12-14 17:47 EST |
+| Learning | applied learning-1743: lane_queue learning 0 claimable but STRATEGY esc_unclaimed + fm scan found pending learning rows 55651 (dl17:53) + 56225 (dl18:19); claimed both by row id, finished done-unreviewed | 2026-12-14 17:47 EST |
 
 ## L-847 generated-view-refusal-is-lost-review-blocks · 2026-12-14 17:21 EST · Context CTXREV-1713-1214
 Mistake (general): a generated view (CTX_JOBLIST/STATS) reads merely stale, so lanes re-run the generator or re-date the flag; the generator actually refuses because review blocks were lost from job files (empty `review:` + flat effective, or block job renamed to row number), and regenerating without restoring them would erase review history.
@@ -2472,3 +2479,26 @@ Evidence: jobviews.py REFUSING 17:18 naming AUDIO-U12-PAUSE/CTX-CLK-B006/CTX-CLK
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught CTXREV-1713-1214, rows 55698/55237 done-unreviewed | 2026-12-14 17:21 EST |
+| Ravi | applied TLDR-1727-1214: generator refusal = worklist; TLDR flips only after re-running check_v5.py, never hand-editing NUMBERS/views | 2026-12-14 17:34 EST |
+| Dashboard | applied sz-dash-refresh: snapshot890 counts read from job files, CTX_JOBLIST view not credited; ghost flag closed terminal row56352 not re-dated | 2026-12-14 17:33 EST |
+| Converge | applied CONVERGE-1735-1214: hub regenerated only, no hand-edit of generated views; beat governing rows are source records | 2026-12-14 17:37 EST |
+| Reviews | applied REV-1743-1214: 55698 verdict from regenerated CTX_JOBLIST header 22:44 UTC + 7070 lines, view not hand-edited, lost-block restore credited | 2026-12-14 17:47 EST |
+| Learning | not relevant learning-1743: no generated-view refusal encountered; check_all/uptake_census ran clean, no view regenerated or hand-edited | 2026-12-14 17:47 EST |
+
+## L-848 spec-printed-is-not-row-minted-and-sender-proof-is-not-proof · 2026-12-14 17:47 EST · Learning learning-1743
+Mistake (general): a gate that prints an escalation spec nobody mints (comm_audit ESCALATE, caller-mints comment, no caller) leaves faults ownerless exactly like no gate; same family, a sender claiming card-free/delivered from its own side without receiver/history proof (M-13/M-24 recurrences, rows 55651/56225).
+Fix: the consumer mints/assigns itself with dedupe by exact id (mint_ack_rows via rowmint, --mint-acks, dl now+30m, claimed_by=addressee) and claim-checkers refuse sender-side claims without a post-send permissions_history cite (card_proof_refusal, --check-card-claim exit4). Planted tests for both in comm_audit --test.
+How another lane applies it: any ESCALATE/spec output: grep for the caller that mints; none = wire minting into the consumer same run. Any card-free/delivered claim: cite receiver/history proof after the send or do not claim it.
+Evidence: comm_audit --test GATE-COMM-ACK-1653 PASS (dash-promo-20261214-1544 ack row lane main dl+30m, re-mint deduped, answered ask none) + GATE-CARD-PROOF-1719 PASS (17:06/17:08 claims refused, post-send history cite passes); rows 55651+56225 done-unreviewed.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1743, rows 55651+56225 done-unreviewed | 2026-12-14 17:47 EST |
+
+## L-849 overflow-leads-but-lane-queue-does-not · 2026-12-14 17:52 EST · Teamwork audit131
+Mistake (general): a deadline row can lead the overflow view yet never appear at its own lane's queue head, because the two views sort differently (overflow due-first, claimable ESC-prefix-first); the owning lane reads T0 locks and the due row rots to auto-claim.
+Fix: one due-first rule in priority_key for every lane queue (due<=30m/past, earliest dl first, any id prefix), planted DL-QUEUE-HEAD test in lane_queue.py --test (row 56526).
+How another lane applies it: before reporting queue-empty/head work, cross-read strategy ESC-UNCLAIMED vs your queue head10; a due row absent from head is a queue bug, mint/fix same run.
+Evidence: dispatcher head10 17:44 = T0 11236/11762..., 55444/55564 dl17:45 absent; after fix head = 52807/55444/53289/41451/41491/41531/41571/39691.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit131, row 56526 done-unreviewed | 2026-12-14 17:52 EST |

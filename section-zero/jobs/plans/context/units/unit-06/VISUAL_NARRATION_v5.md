@@ -26,7 +26,7 @@ v5: four dark '?' cards along the top pulse once on 'properties' — more proper
 v5: '?' cards gone; the three thin grey-blue axes brighten together on 'dimensions' while concept arrows dim: only three can be drawn at once.
 
 ## P8 — B059.1 proposed slot 389.4–391.4 s
-v5 NEW VISUAL (53729 + Hadi 14:56): on 'So let's choose a different three' the camera shifts slightly, opening the right third; a classic grey reel slot machine facing the camera sits there (never over the arrows, never a strip on top), lever at its side, three reels spinning with blurred property words. Premium final asset rendering in slot_v2; this panel is the framing placeholder.
+v5 NEW VISUAL (53729 + Hadi 14:56): on 'So let's choose a different three' the camera shifts slightly, opening the right third; a classic grey reel slot machine facing the camera sits there (never over the arrows, never a strip on top), lever at its side, three reels spinning with blurred property words. Slot = slot_v2 spin frame; asset critique 6/10, polish owed in its own row.
 
 ## P9 — B060 389.6–392.6 s
 v5 NEW VISUAL: lever pulled, reels land in narration order price -> carrying -> time aboard (white raised words, other reel words dim above/below); the same three words replace speed/size/age on the axes. Never 'purpose'.

@@ -76,15 +76,15 @@
  "raw": 81.35,
  "gate": "capped 79 until Hadi stamps (CARRY_CHECK_U5 score rule); hadi_score 75 applies to v4 sha only",
  "cap79": true,
- "eta_final_est": "awaiting Hadi stamp (v4 scored 75 at 14:26; v5 capped 79 until he stamps)",
- "cover_note": "B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 v5 fixes C1-C10+C12 (CARRY_CHECK_U5) + straight arrows/grid/palette/slot camera \u00b7 NOT STAMPED",
+ "eta_final_est": "awaiting Hadi stamp (v4 = 75 at 14:26; v5 capped 79)",
+ "cover_note": "B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 NOT STAMPED",
  "left": [
   "Fresh producer-excluded check on exact v5 sha incl. C1-C12 (row 53129)",
   "Noema cross-check (5 pts)",
   "Audio B059.1+B060 takes (row 10372)",
   "Hadi stamp + last 1%"
  ],
- "changed": "v4->v5: carry from approved U5 end state, ghosted marker + boatness carried, cream tags, history->age relabel, one framing P2-P5, wire boats, far side shot P15-P20, honest capped score",
+ "changed": "v4->v5: U5 carry, marker+boatness, cream tags, history->age, wire boats, far shot, capped score",
  "score": 79.0,
  "hadi_score": 75,
  "hadi_score_sha": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",

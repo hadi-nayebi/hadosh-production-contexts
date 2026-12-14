@@ -42,3 +42,19 @@ v4 predates two things: the Unit 5 approval (06:05 2026-12-14) and the grammar s
 - The transcript is unchanged (TRANSCRIPT_LOCKED.md).
 
 Score rule for v5: capped at 79 until Hadi stamps. A fresh, producer-excluded check runs on the exact v5 sha, and the check now includes C1–C12.
+
+## v5 fixes (row 53008, 2026-12-14; unit-06-storyboard-v5.pdf, 17 pp., score 79 capped)
+
+- C1 FIXED — P1 (collage 1/4, PDF p.2): second-photograph pattern, 13 cream boat tags at tips, average + boatness carried.
+- C2 FIXED — P1–P13 (PDF pp.2–4): ghosted local-origin marker at the origin in every local panel.
+- C3 FIXED — P1–P14 (PDF pp.2–4): warm-white average arrow + boatness tag carried from P1, no fade, labelled at B062 P14.
+- C4 FIXED — P2–P5 (PDF p.2): houseboat/cutter cream tags lit at their own tips; no salmon/lime chips.
+- C5 FIXED — P1–P9 (PDF pp.2–3): one U5 colour map per boat word (palette_v5.json, palette_check PASS) until the B060 regroup P10.
+- C6 FIXED — P2 (PDF p.2): carried "history" axis card visibly relabels to "age" on the spoken word; locked transcript unchanged (balloon diff 0, check_v5.py).
+- C7 FIXED — P2–P5 (PDF p.2): one held framing, no camera jump; wire boats swing in lower-left/lower-right.
+- C8 FIXED — P13 (collage 3/4, PDF p.4) and P3/P4: wire-diagram cruise ship + houseboat, no solid objects inside the computer.
+- C9 FIXED — P1 (PDF p.2): slight off-axis camera, heads read as cones, faded XY grid with soft falloff; straight arrows from origin (53609/53649).
+- C10 FIXED — P15–P20 (collage 4/4, PDF p.5): U5 far side shot reused, origin left, shafts run long; house cluster push-in P19–P20.
+- C12 FIXED — PDF p.1: honest capped score 79% printed; v4's 88% claim gone.
+- C11 (not in this row's check): visual narration + why-it-works now in the PDF (VISUAL_NARRATION_v5.md pages).
+- Folded rows: 53609 straight local arrows, 53649 faded XY grid, 53689 palette (check_v5.py ALL CHECKS PASS), 53729 slot camera/device right third P8/P9 with slot_v2 reel machine (asset critique 6/10 in slot_v2/CRITIQUE.md, polish owed in its own row). Two yellow Staying-aboard arrows kept P10–P13 + P18 (check_v5.py counts).

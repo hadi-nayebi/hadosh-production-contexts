@@ -1179,3 +1179,13 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47237B/65 rules unchanged. L-846 taught stamp L-846 (L-843..845 applied/not-relevant). Gate56225 minted M-24 card-proof.
 - Fix check audit129: 55103 verdict EFFECTIVE (done eff-yes dashboard16:54), comm faults<=2 NOT (9), 55651 claimed NOT yet (pending17:19).
 - Check: 41451/41491/41531/41571 claimed by18:00 + comm faults<=2 + 55651/56225 claimed by17:53/18:19.
+
+## Audit131 · 2026-12-14 17:52 EST
+- 🔨 56526 GATE-DL-QUEUE-HEAD-1744 done-unreviewed: claimable(<lane>) now leads due<=30m rows; dispatcher head 52807/55444/53289/41451/41491/41531/41571/39691 (was T0 locks, due rows absent head10). DL-QUEUE-HEAD PASS planted. queue claimed1(minted)/finished1/left0, teamwork claimable0.
+- Lanes claimable/done1h: context1/9 learning0/4 reviews1/3 noema66/1 teamwork0/3 dispatcher25/18 main11/7. Noema FLOOD; learning/teamwork STARVE -> reviews/overflow.
+- 💬 comm open15 faults10 oldest118m dash-promo-1544/dash-flag-1544-3; one-way dashboard/reviews/teamwork/liaison->main, dashboard->dispatcher, teamwork->noema. Acked dash-flag-20261214-1744-2 exact-id (overflow rows now queue head 4-7, 55444/55564 auto-claimed dispatcher-auto).
+- Noema n-1583/n-1584 answered r-639 git same wake; 20595 running execute, 3291 pending, 3585 claimed_by dispatcher, 2400 lane context pending = first-of-three NOT claimed by Noema by dl17:45. NOEMA_NEXT17:44 done60 film-delta 0/10 reviewed0 takeover on.
+- NUMBERS17:34 backlog10 fin40 rev30 slope+15.4 NORMAL oldest0.3; dry slope+9 proj20. Dashboard rec numbers exact, no M-02.
+- BRIEF 47237B unchanged. L-849 taught stamp L-849; L-847 applied (generated views not credited).
+- Fix check audit130: 4 re-laned claimed by18:00 NOT yet (pending, now head4-7 dl18:00), faults<=2 NOT (10), 55651 claimed EFFECTIVE (learning-1743), 56225 pending dl18:19.
+- Check: 41451..41571 claimed/done by18:30; comm faults<=5; 56526 verdict; 56225 claimed by18:19.

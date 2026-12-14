@@ -1,0 +1,248 @@
+[
+ {
+  "job_id": "MANIFESTO-1700-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1713 verdict/claim",
+  "enqueued_at": 1797286974.394476
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-173104.json",
+   "jobs/ledger/stage-20261214-173603.json"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 03bbb41 ledger (2 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 215e6a7 ledger (1 jobs)",
+  "enqueued_at": 1797287464.7994661
+ },
+ {
+  "job_id": "C3-CARRY-C23-1713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56018.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797287585.399687
+ },
+ {
+  "job_id": "DASH-GHOST-1731",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56352.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-1644-1 ghost6",
+  "enqueued_at": 1797287686.4053118
+ },
+ {
+  "job_id": "UPDF-U06-V5-STRAIGHT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53609.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1727 eff-yes check_v5 PASS",
+  "enqueued_at": 1797287714.62995
+ },
+ {
+  "job_id": "UPDF-U06-V5-GRID",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53649.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1727 eff-yes check_v5 PASS",
+  "enqueued_at": 1797287715.3530083
+ },
+ {
+  "job_id": "DASH-REF-JOBLIST-1632",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261214-1750__tldr__1750.md",
+   "hq/team_ravi/tldr-20261214-1752__tldr__1752.md",
+   "jobs/ctx/55237.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: TLDR-1742 review flip row 55237"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1742 end-of-run + Noema brief + NOEMA_NEXT",
+  "enqueued_at": 1797288446.0194829
+ },
+ {
+  "job_id": "SYNC-MERGE-1758",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41611.md",
+   "jobs/ctx/52647.md",
+   "jobs/ctx/52887.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53087.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/53128.md",
+   "jobs/ctx/53129.md",
+   "jobs/ctx/53169.md",
+   "jobs/ctx/53209.md",
+   "jobs/ctx/53249.md",
+   "jobs/ctx/53329.md",
+   "jobs/ctx/53689.md",
+   "jobs/ctx/55190.md",
+   "jobs/ctx/55444.md",
+   "jobs/ctx/55564.md",
+   "jobs/ctx/55651.md",
+   "jobs/ctx/55698.md",
+   "jobs/ctx/55778.md",
+   "jobs/ctx/55818.md",
+   "jobs/ctx/55858.md",
+   "jobs/ctx/LIVE-PROMOTION.md"
+  ],
+  "lines_added": 458,
+  "lines_removed": 74,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 22 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1758",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/B103.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/comm_audit.py",
+   "context/compartments/unit-01.json",
+   "context/compartments/unit-13.json",
+   "context/compartments/unit-14.json",
+   "context/lane_queue.py",
+   "context/units/unit-06/CARRY_CHECK_U5.md",
+   "context/units/unit-06/VISUAL_NARRATION_v5.md",
+   "context/units/unit-06/build_pdf_u06_v5.py",
+   "context/units/unit-06/consolidation_v5.json",
+   "context/units/unit-06/desc_v5.json",
+   "context/units/unit-06/panels_v5.py",
+   "context/units/unit-06/panels_v5/CRITIQUE.md",
+   "context/units/unit-06/panels_v5/refs/SOURCES.md",
+   "context/units/unit-06/panels_v5/spec_p01.json",
+   "context/units/unit-06/panels_v5/spec_p02.json",
+   "context/units/unit-06/panels_v5/spec_p08.json",
+   "context/units/unit-06/panels_v5/spec_p09.json",
+   "context/units/unit-06/panels_v5/spec_p19.json",
+   "context/units/unit-06/panels_v5/spec_p20.json",
+   "context/units/unit-06/panels_v5/tips_p08.json",
+   "context/units/unit-06/panels_v5/tips_p09.json",
+   "context/units/unit-06/panels_v5/tips_p19.json",
+   "context/units/unit-06/slot_v2/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "context/units/unit-12/fresh_check_v5.md",
+   "hq/HADI_RULINGS_LOG.md",
+   "hq/NUMBERS.json",
+   "hq/PLAN.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/context-20261214-1748__context__1748.md",
+   "hq/team_ravi/converge-20261214-1737__converge__1737.md",
+   "hq/team_ravi/dashboard-20261214-1742__dashboard__1742.md",
+   "hq/team_ravi/dispatcher-20261214-1747__dispatcher__1747.md",
+   "hq/team_ravi/learning-20261214-1748-2__learning__1748.md",
+   "hq/team_ravi/learning-20261214-1748__learning__1748.md",
+   "hq/team_ravi/liaison-20261214-1748__liaison__1748.md",
+   "hq/team_ravi/liaison-20261214-1749__liaison__1749.md",
+   "hq/team_ravi/reviews-20261214-1747__reviews__1747.md",
+   "hq/team_ravi/teamwork-20261214-1749-2__teamwork__1749.md",
+   "hq/team_ravi/teamwork-20261214-1749__teamwork__1749.md",
+   "hq/team_ravi/tldr-20261214-1722__tldr__1722.md",
+   "hq/team_ravi/tldr-20261214-1723__tldr__1723.md",
+   "hq/team_ravi/tldr-20261214-1735-2__tldr__1735.md",
+   "hq/team_ravi/tldr-20261214-1735__tldr__1735.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 6743,
+  "lines_removed": 1358,
+  "beat_bytes": {
+   "B103.md": [
+    6896,
+    6896
+   ],
+   "CTX_RUN.md": [
+    62821,
+    63694
+   ],
+   "CARRY_CHECK_U5.md": [
+    6959,
+    8861
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    8889,
+    8884
+   ],
+   "CRITIQUE.md": [
+    3285,
+    4444
+   ],
+   "SOURCES.md": [
+    0,
+    592
+   ],
+   "fresh_check_v5.md": [
+    0,
+    2402
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 54 drifted text files"
+ }
+]

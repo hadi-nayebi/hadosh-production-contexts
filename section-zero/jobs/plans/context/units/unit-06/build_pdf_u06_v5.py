@@ -24,7 +24,7 @@ def header(d, t): d.text((mar, 36), f'Section Zero · Unit 6 · {ver} · {t}', f
 # page 1: status
 pg, d = newp(); header(d, 'status')
 d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
-d.text((mar + 60, 140), f"Consolidated: {score:.0f}% (capped 79)", font=fnt(120, True), fill=INK)
+d.text((mar + 60, 140), f"Consolidated: {score:.0f}% capped", font=fnt(120, True), fill=INK)
 d.text((mar + 60, 340), C['eta_final_est'], font=fnt(42, True), fill=(120, 80, 10))
 d.text((mar + 60, 410), C['cover_note'], font=fnt(34, True), fill=(30, 110, 50))
 d.text((mar + 60, 462), C['changed'], font=fnt(32, True), fill=(185, 40, 40))

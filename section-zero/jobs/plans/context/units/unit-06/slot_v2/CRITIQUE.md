@@ -28,3 +28,15 @@ Bar: every frame ≥ 8/10, scored by someone other than the maker against the re
 
 ## Iteration 6 changes (producer)
 Lit fluted award glass (warm) in the header, deep-red fluted belly glass in the door (one non-chrome accent like refs 1/4), red emissive payline pointers, chunky chrome lever boss on the side so the pivot shows in silhouette, lever pull 48° → 60°, motion blur shutter 1.0 with 7 motion steps (draft shows continuous streaks instead of copies), "time aboard" stacked on two lines inside the reel face, per-reel width caps (0.86 / 0.86 / 0.76), machine x 2.18, scale 1.27.
+
+## Iteration 6 producer critique (current files, not yet independently re-scored)
+## frame_1_rest.png
+Front faces camera, three curved reels, size · age · speed clear on the payline, red pointers guide the eye. Lever now has a side boss. But the award glass reads as a flat beige card and the belly glass as a flat red slab: blank panels with no artwork, so the cabinet still looks like a 3D mock-up next to refs 1/4. Top/bottom reel rows soft at 390 px. Machine still reaches into the middle third (x≈1180).
+score: 6/10
+## frame_2_spin.png
+Blur is now continuous streaks (copies gone), lever pulled down/forward with knob in frame. Same blank-panel cabinet. Knob close to the right edge.
+score: 6/10
+## frame_3_landed.png
+price · carrying · time aboard all inside the reel faces, fresh pick reads correctly, lever back up. "time aboard" on two lines is smaller than price/carrying. Same blank-panel cabinet.
+score: 6/10
+Verdict: NOT DONE (all < 8). Next fixes: real artwork in award + belly glass (needs a decision on what text/graphics are allowed — no extra labels rule), a floor contact shadow, move machine ~100 px right, brighter payline band.

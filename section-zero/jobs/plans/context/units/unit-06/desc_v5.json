@@ -187,13 +187,13 @@
    "frame": 11724,
    "audio_owed": true,
    "words": 6,
-   "moves": "v5 NEW VISUAL (53729 + Hadi 14:56): on 'So let's choose a different three' the camera shifts slightly, opening the right third; a classic grey reel slot machine facing the camera sits there (never over the arrows, never a strip on top), lever at its side, three reels spinning with blurred property words. Premium final asset rendering in slot_v2; this panel is the framing placeholder.",
+   "moves": "v5 NEW VISUAL (53729 + Hadi 14:56): on 'So let's choose a different three' the camera shifts slightly, opening the right third; a classic grey reel slot machine facing the camera sits there (never over the arrows, never a strip on top), lever at its side, three reels spinning with blurred property words. Slot = slot_v2 spin frame (classic grey reel machine, lever pulled, reels blurred); asset critique 6/10, polish owed in its own row.",
    "keepout": [
     [
-     0.68,
-     0.05,
-     1.0,
-     0.85
+     0.69,
+     0.12,
+     0.99,
+     0.76
     ]
    ],
    "img": "p08.jpg",
@@ -222,10 +222,10 @@
    "moves": "v5 NEW VISUAL: lever pulled, reels land in narration order price -> carrying -> time aboard (white raised words, other reel words dim above/below); the same three words replace speed/size/age on the axes. Never 'purpose'.",
    "keepout": [
     [
-     0.68,
-     0.05,
-     1.0,
-     0.85
+     0.69,
+     0.12,
+     0.99,
+     0.76
     ]
    ],
    "img": "p09.jpg",
@@ -374,7 +374,7 @@
    "words": 13,
    "moves": "v5 NEW VISUAL (C10): step back to the U5 far side shot (B053/B054 motif): origin left with ghosted marker, shafts run long to the right; a dashed copy of the little step slides back toward the common origin (two faint in-between copies). Faded XY grid centred on the origin.",
    "keepout": [],
-   "img": "p16.jpg",
+   "img": "p15.jpg",
    "visual": "new",
    "occ_path": "panels_v5/p15.jpg",
    "view": "local"
@@ -398,7 +398,7 @@
    "words": 10,
    "moves": "v5 NEW VISUAL (C10): same far side shot; the copy at the origin grows into a long yellow arrow parallel to the dashed step at the boatness tip \u2014 same direction, longer.",
    "keepout": [],
-   "img": "p17.jpg",
+   "img": "p16.jpg",
    "visual": "new",
    "occ_path": "panels_v5/p16.jpg",
    "view": "local"
@@ -422,7 +422,7 @@
    "words": 9,
    "moves": "v5 (C10): same far side shot, origin left; the grown copy is the solid yellow house arrow, cream 'house' tag; boatness and houseboat labels persist; two yellow Staying-aboard arrows still countable.",
    "keepout": [],
-   "img": "p18.jpg",
+   "img": "p17.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p17.jpg",
    "view": "local"
@@ -446,7 +446,7 @@
    "words": 14,
    "moves": "v5 (C10): held far side shot to the end of B064; bundle dimmed, house arrow and the two yellow arrows separated and countable, boatness tag carried.",
    "keepout": [],
-   "img": "p19.jpg",
+   "img": "p18.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p18.jpg",
    "view": "local"
@@ -477,7 +477,7 @@
      1.0
     ]
    ],
-   "img": "p20.jpg",
+   "img": "p19.jpg",
    "visual": "new",
    "occ_path": "panels_v5/p19.jpg",
    "view": "local"
@@ -508,7 +508,7 @@
      1.0
     ]
    ],
-   "img": "p21.jpg",
+   "img": "p20.jpg",
    "visual": "new",
    "occ_path": "panels_v5/p20.jpg",
    "view": "local"
