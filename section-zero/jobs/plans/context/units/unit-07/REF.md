@@ -70,3 +70,5 @@
 # REF arrow recompute: counted-ok 8/13 (fwd0653) + B071 desc-ok = 9/13 desc-or-counted; B076/B073/B075.1/B072 bundle-exempt-by-desc 4/13; image head-count owed P9-P15 before any 99 claim; caption B081 20.5/B079 20.0 CPS over cap unchanged. Never missing13/13 artefact.
 # Next toward 99: image head-count P9-P15 on v3 renders + caption timing fix + VISUAL_GRAMMAR_STANDARD check per panel; flip owner Learning ONLY (n-1326).
 # gaps_closed=0 json_writes=0 plan_ready=no status prep-note token fwd0713-1214
+
+# REVIEW learn0717-1214 2026-12-14 07:18 EST Learning flip owner ONLY (Main main0715 dl07:35, r-516): PREP3 FLIPPED effective:yes ok4/partial1/wrong0 different-worker producer Forward excluded. Verified myself in landed REF blob c0d8813b: panel list recount 20 panels P1-P20 / 13 beats exact; P9 B071 desc-ok 13 shafts stated; P10-P15 bundle-exempt-by-desc reasons present per beat; recompute 9/13 desc-or-counted + 4/13 exempt = 13, no missing13/13 artefact. Partial: image head-count P9-P15 OPEN (Execute allocated, flip Learning), caption B081 20.5/B079 20.0 CPS over cap unchanged — no 99 claim until both close. gaps_closed=0 json_writes=0 token learn0717-1214
