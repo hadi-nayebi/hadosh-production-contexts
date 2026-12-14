@@ -178,14 +178,21 @@
     const flush = () => {
       if (!cur.length) return; const lines = []; let line = '';
       for (const [w] of cur) { if (line.length + w.length + 1 > 42 && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); }
-      lines.push(line); cues.push({ start: cur[0][1], end: cur[cur.length - 1][2] + 0.25, lines: lines.slice(0, 2) }); cur = [];
+      lines.push(line); cues.push({ start: cur[0][1], end: cur[cur.length - 1][2] + 0.25, chars: cur.map(x => x[0]).join(' ').length, lines: lines.slice(0, 2) }); cur = [];
     };
     for (const wd of words) {
       if (cur.length && (wd[1] - cur[cur.length - 1][2] > 0.6 || [...cur, wd].map(x => x[0]).join(' ').length > 80)) flush();
       cur.push(wd); if (/[.?!]$/.test(wd[0])) flush();
     }
     flush();
-    for (let i = 0; i + 1 < cues.length; i++) cues[i].end = Math.min(Math.max(cues[i].end, cues[i].start + 1), cues[i + 1].start);
+    // min-hold (std.legibility.caption_cps, <=17 CPS target): a cue stays up at least chars/17 s
+    // (and at least 1 s), never into the next cue. Same rule as capture/review.py build_captions().
+    for (let i = 0; i < cues.length; i++) {
+      const c = cues[i], next = cues[i + 1];
+      c.end = Math.max(c.end, c.start + 1, c.start + c.chars / 17);
+      if (next) c.end = Math.min(c.end, next.start);
+      delete c.chars;
+    }
     return cues;
   }
 

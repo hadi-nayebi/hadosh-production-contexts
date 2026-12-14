@@ -272,14 +272,19 @@ def build_captions(spec, beats, a, b, words_file):
             if len(line) + len(w) + 1 > 42 and line: lines.append(line); line = w
             else: line = (line + ' ' + w).strip()
         lines.append(line)
-        cues.append({'start': cur[0][1], 'end': cur[-1][2] + 0.25, 'lines': lines[:2]})
+        cues.append({'start': cur[0][1], 'end': cur[-1][2] + 0.25,
+                     'chars': len(' '.join(x[0] for x in cur)), 'lines': lines[:2]})
         cur.clear()
     for i, wd in enumerate(words):   # subtitle conventions: <=2 lines of <=42 chars, break at sentence ends / pauses
         if cur and (wd[1] - cur[-1][2] > 0.6 or len(' '.join(x[0] for x in cur + [wd])) > 80): flush()
         cur.append(wd)
         if wd[0][-1:] in '.?!': flush()
     flush()
-    for c, n in zip(cues, cues[1:]): c['end'] = min(max(c['end'], c['start'] + 1.0), n['start'])
+    # min-hold (std.legibility.caption_cps, <=17 CPS target): a cue stays up at least
+    # chars/17 s (and at least 1 s), never into the next cue. Same rule as live.js captions().
+    for i, c in enumerate(cues):
+        c['end'] = max(c['end'], c['start'] + 1.0, c['start'] + c.pop('chars') / 17)
+        if i + 1 < len(cues): c['end'] = min(c['end'], cues[i + 1]['start'])
     return [c for c in cues if c['end'] > a and c['start'] < b]
 
 def overlay_data(scene, spec, label, a, b, beats, words, tag, ab):
