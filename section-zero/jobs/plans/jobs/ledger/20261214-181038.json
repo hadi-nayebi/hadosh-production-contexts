@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "C3-ROOT-CLAUSE4-1713",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/56265.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1713 verdict/claim",
+  "enqueued_at": 1797287009.8211086
+ },
+ {
+  "job_id": "FILM-U05-B054-TRAY-RECALL",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U05-B054-TRAY-RECALL.md",
+   "jobs/ctx/41651.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FILM-U05-B054-TRAY-RECALL.md": [
+    0,
+    718
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: P126 tray ghost + P105 pull enqueued staging spool 890128d2 != base ac048e52 (row 41651)",
+  "enqueued_at": 1797289699.923686
+ },
+ {
+  "job_id": "ATOM-B049-2-V-R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B049-2-V-R2.md",
+   "jobs/ctx/55444.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B049-2-V-R2.md": [
+    0,
+    987
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ATOM-B049-2-V-R2 done-unreviewed: b049-void already landed blob 4f540de8 febc978d, rebuild enqueue refused stale base, validators 0 new",
+  "enqueued_at": 1797289708.894606
+ },
+ {
+  "job_id": "FILM-U04-PICTURE-B036-B039",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-PICTURE-B036-B039.md",
+   "jobs/ctx/37757.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FILM-U04-PICTURE-B036-B039.md": [
+    0,
+    1122
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: staging unit-04 P1-P7 compartment picture, spool 5adc25cb != base 7711830f, core validate 0",
+  "enqueued_at": 1797289720.0629113
+ },
+ {
+  "job_id": "SYNC-MERGE-1810",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37797.md",
+   "jobs/ctx/41691.md",
+   "jobs/ctx/53289.md",
+   "jobs/ctx/53329.md",
+   "jobs/ctx/56352.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1810",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/TIME_LEDGER.json",
+   "hq/TIME_LEDGER.md",
+   "hq/time_audit.py"
+  ],
+  "lines_added": 3487,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

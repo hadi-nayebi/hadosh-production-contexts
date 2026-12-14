@@ -1,0 +1,2761 @@
+{
+ "today": {
+  "window": "2026-12-14 08:00 \u2013 18:00 EST",
+  "span_min": 600.7,
+  "active_min": 220.5,
+  "pct_of_wallclock": {
+   "FILM": 5.2,
+   "SUPERVISE": 2.9,
+   "COMMS-PLUMBING": 7.5,
+   "REPORTING": 11.5,
+   "SIDE-QUEST": 1.9,
+   "SPIRAL": 7.7,
+   "IDLE": 63.3
+  },
+  "pct_of_active": {
+   "FILM": 14.2,
+   "SUPERVISE": 7.8,
+   "COMMS-PLUMBING": 20.5,
+   "REPORTING": 31.4,
+   "SIDE-QUEST": 5.2,
+   "SPIRAL": 20.9
+  },
+  "minutes": {
+   "FILM": 31.3,
+   "SUPERVISE": 17.1,
+   "COMMS-PLUMBING": 45.3,
+   "REPORTING": 69.2,
+   "SIDE-QUEST": 11.5,
+   "SPIRAL": 46.1,
+   "IDLE": 380.2
+  },
+  "spiral_min": 46.1,
+  "spiral_by_thread_min": {
+   "Noema channel (Drive/git/email/approval cards)": 19.2,
+   "Bottlenecks / holds / job limits": 10.0,
+   "Audio gate / ear checks / live audio": 9.4,
+   "Slot machine look / renders": 4.9,
+   "Planning / time allocation": 1.3,
+   "Noema queue / rows / lanes": 0.9,
+   "Unit PDFs (Unit 6/7 panels, arrows)": 0.4
+  },
+  "thread_total_min_incl_spiral": {
+   "Noema channel (Drive/git/email/approval cards)": 64.2,
+   "Audio gate / ear checks / live audio": 19.8,
+   "Compartments / timing chain": 14.9,
+   "Bottlenecks / holds / job limits": 12.6,
+   "Rule layers (soul/identity/stale instructions)": 8.1,
+   "Slot machine look / renders": 7.4,
+   "Noema queue / rows / lanes": 5.9,
+   "Planning / time allocation": 4.8,
+   "Unit PDFs (Unit 6/7 panels, arrows)": 3.9,
+   "TLDR / manifesto / charts": 0.9
+  },
+  "top3_sinks": [
+   {
+    "sink": "COMMS-PLUMBING \u00b7 Noema channel (Drive/git/email/approval cards)",
+    "min": 45.0,
+    "turns": 35,
+    "from": "12:53",
+    "to": "17:51"
+   },
+   {
+    "sink": "REPORTING \u00b7 delivery: sz-tldr-5min",
+    "min": 44.9,
+    "turns": 36,
+    "from": "08:15",
+    "to": "17:55"
+   },
+   {
+    "sink": "REPORTING \u00b7 delivery: sz-noema-liaison",
+    "min": 19.6,
+    "turns": 39,
+    "from": "08:05",
+    "to": "17:52"
+   }
+  ],
+  "worker_min_by_category": {
+   "FILM": 309.1,
+   "SUPERVISE": 80.9,
+   "COMMS-PLUMBING": 54.1,
+   "SIDE-QUEST": 47.2
+  },
+  "turns": 204
+ },
+ "hours": [
+  {
+   "hour": "2026-12-14 18:00",
+   "span_min": 0.7,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.0,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 0.0,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 0.7,
+    "IDLE": 0.0
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.0,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 0.0,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 100.0,
+    "IDLE": 0.0
+   },
+   "active_min": 0.7,
+   "spiral_top3": [
+    {
+     "thread": "Planning / time allocation",
+     "min": 0.7
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 0.5,
+     "actual_min": 0.0,
+     "delta_min": -0.5
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 0.1,
+     "actual_min": 0.0,
+     "delta_min": -0.1
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 0.1,
+     "actual_min": 0.0,
+     "delta_min": -0.1
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 0.7,
+     "delta_min": 0.7
+    }
+   },
+   "deviation_min": 1.4,
+   "needs_named_cause": false,
+   "worker_min": {
+    "FILM": 0.7,
+    "SIDE-QUEST": 2.1
+   }
+  },
+  {
+   "hour": "2026-12-14 17:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.5,
+    "SUPERVISE": 0.5,
+    "COMMS-PLUMBING": 11.6,
+    "REPORTING": 11.8,
+    "SIDE-QUEST": 3.5,
+    "SPIRAL": 7.9,
+    "IDLE": 24.3
+   },
+   "pct": {
+    "FILM": 0.8,
+    "SUPERVISE": 0.9,
+    "COMMS-PLUMBING": 19.3,
+    "REPORTING": 19.7,
+    "SIDE-QUEST": 5.8,
+    "SPIRAL": 13.1,
+    "IDLE": 40.5
+   },
+   "active_min": 35.7,
+   "spiral_top3": [
+    {
+     "thread": "Noema channel (Drive/git/email/approval cards)",
+     "min": 6.4
+    },
+    {
+     "thread": "Noema queue / rows / lanes",
+     "min": 0.9
+    },
+    {
+     "thread": "Planning / time allocation",
+     "min": 0.6
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.5,
+     "delta_min": -44.5
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 12.3,
+     "delta_min": 2.3
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 15.0,
+     "delta_min": 10.0
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 7.9,
+     "delta_min": 7.9
+    }
+   },
+   "deviation_min": 64.8,
+   "needs_named_cause": true,
+   "worker_min": {
+    "COMMS-PLUMBING": 34.0,
+    "FILM": 59.8,
+    "SIDE-QUEST": 12.7,
+    "SUPERVISE": 6.8
+   }
+  },
+  {
+   "hour": "2026-12-14 16:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 2.8,
+    "COMMS-PLUMBING": 20.8,
+    "REPORTING": 7.3,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 9.7,
+    "IDLE": 19.4
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 4.6,
+    "COMMS-PLUMBING": 34.7,
+    "REPORTING": 12.2,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 16.2,
+    "IDLE": 32.3
+   },
+   "active_min": 40.6,
+   "spiral_top3": [
+    {
+     "thread": "Noema channel (Drive/git/email/approval cards)",
+     "min": 9.7
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.0,
+     "delta_min": -45.0
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 10.1,
+     "delta_min": 0.1
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 20.8,
+     "delta_min": 15.8
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 9.7,
+     "delta_min": 9.7
+    }
+   },
+   "deviation_min": 70.6,
+   "needs_named_cause": true,
+   "worker_min": {
+    "COMMS-PLUMBING": 11.6,
+    "FILM": 60.0,
+    "SIDE-QUEST": 10.3
+   }
+  },
+  {
+   "hour": "2026-12-14 15:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.3,
+    "COMMS-PLUMBING": 9.6,
+    "REPORTING": 3.5,
+    "SIDE-QUEST": 8.1,
+    "SPIRAL": 3.6,
+    "IDLE": 35.0
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.5,
+    "COMMS-PLUMBING": 16.0,
+    "REPORTING": 5.8,
+    "SIDE-QUEST": 13.4,
+    "SPIRAL": 5.9,
+    "IDLE": 58.3
+   },
+   "active_min": 25.0,
+   "spiral_top3": [
+    {
+     "thread": "Slot machine look / renders",
+     "min": 3.1
+    },
+    {
+     "thread": "Noema channel (Drive/git/email/approval cards)",
+     "min": 0.5
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.0,
+     "delta_min": -45.0
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 3.8,
+     "delta_min": -6.2
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 17.6,
+     "delta_min": 12.6
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 3.6,
+     "delta_min": 3.6
+    }
+   },
+   "deviation_min": 67.4,
+   "needs_named_cause": true,
+   "worker_min": {
+    "FILM": 60.0
+   }
+  },
+  {
+   "hour": "2026-12-14 14:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 14.4,
+    "SUPERVISE": 4.6,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 5.0,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 2.2,
+    "IDLE": 33.8
+   },
+   "pct": {
+    "FILM": 24.1,
+    "SUPERVISE": 7.6,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 8.3,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 3.6,
+    "IDLE": 56.4
+   },
+   "active_min": 26.2,
+   "spiral_top3": [
+    {
+     "thread": "Slot machine look / renders",
+     "min": 1.8
+    },
+    {
+     "thread": "Unit PDFs (Unit 6/7 panels, arrows)",
+     "min": 0.4
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 14.4,
+     "delta_min": -30.6
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 9.6,
+     "delta_min": -0.4
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 0.0,
+     "delta_min": -5.0
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 2.2,
+     "delta_min": 2.2
+    }
+   },
+   "deviation_min": 38.2,
+   "needs_named_cause": true,
+   "worker_min": {
+    "FILM": 71.7,
+    "SUPERVISE": 1.2
+   }
+  },
+  {
+   "hour": "2026-12-14 13:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 7.5,
+    "SUPERVISE": 8.4,
+    "COMMS-PLUMBING": 3.2,
+    "REPORTING": 3.3,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 6.5,
+    "IDLE": 31.2
+   },
+   "pct": {
+    "FILM": 12.4,
+    "SUPERVISE": 14.1,
+    "COMMS-PLUMBING": 5.3,
+    "REPORTING": 5.5,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 10.8,
+    "IDLE": 51.9
+   },
+   "active_min": 28.8,
+   "spiral_top3": [
+    {
+     "thread": "Bottlenecks / holds / job limits",
+     "min": 6.5
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 7.5,
+     "delta_min": -37.5
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 11.7,
+     "delta_min": 1.7
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 3.2,
+     "delta_min": -1.8
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 6.5,
+     "delta_min": 6.5
+    }
+   },
+   "deviation_min": 47.6,
+   "needs_named_cause": true,
+   "worker_min": {
+    "COMMS-PLUMBING": 1.4,
+    "FILM": 34.4,
+    "SIDE-QUEST": 6.6,
+    "SUPERVISE": 73.0
+   }
+  },
+  {
+   "hour": "2026-12-14 12:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.1,
+    "COMMS-PLUMBING": 0.2,
+    "REPORTING": 4.0,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 6.2,
+    "IDLE": 49.5
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.1,
+    "COMMS-PLUMBING": 0.3,
+    "REPORTING": 6.8,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 10.3,
+    "IDLE": 82.6
+   },
+   "active_min": 10.4,
+   "spiral_top3": [
+    {
+     "thread": "Bottlenecks / holds / job limits",
+     "min": 3.5
+    },
+    {
+     "thread": "Noema channel (Drive/git/email/approval cards)",
+     "min": 2.7
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.0,
+     "delta_min": -45.0
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 4.1,
+     "delta_min": -5.9
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 0.2,
+     "delta_min": -4.8
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 6.2,
+     "delta_min": 6.2
+    }
+   },
+   "deviation_min": 61.9,
+   "needs_named_cause": true,
+   "worker_min": {
+    "COMMS-PLUMBING": 7.0
+   }
+  },
+  {
+   "hour": "2026-12-14 11:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.2,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 7.0,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 0.0,
+    "IDLE": 52.8
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.4,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 11.7,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 0.0,
+    "IDLE": 87.9
+   },
+   "active_min": 7.2,
+   "spiral_top3": [],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.0,
+     "delta_min": -45.0
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 7.2,
+     "delta_min": -2.8
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 0.0,
+     "delta_min": -5.0
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 0.0,
+     "delta_min": 0.0
+    }
+   },
+   "deviation_min": 52.8,
+   "needs_named_cause": true,
+   "worker_min": {}
+  },
+  {
+   "hour": "2026-12-14 10:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.0,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 14.1,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 0.0,
+    "IDLE": 45.9
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.0,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 23.4,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 0.0,
+    "IDLE": 76.5
+   },
+   "active_min": 14.1,
+   "spiral_top3": [],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.0,
+     "delta_min": -45.0
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 14.1,
+     "delta_min": 4.1
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 0.0,
+     "delta_min": -5.0
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 0.0,
+     "delta_min": 0.0
+    }
+   },
+   "deviation_min": 54.1,
+   "needs_named_cause": true,
+   "worker_min": {}
+  },
+  {
+   "hour": "2026-12-14 09:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.0,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 9.5,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 4.8,
+    "IDLE": 45.7
+   },
+   "pct": {
+    "FILM": 0.0,
+    "SUPERVISE": 0.0,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 15.8,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 8.1,
+    "IDLE": 76.1
+   },
+   "active_min": 14.3,
+   "spiral_top3": [
+    {
+     "thread": "Audio gate / ear checks / live audio",
+     "min": 4.8
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 0.0,
+     "delta_min": -45.0
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 9.5,
+     "delta_min": -0.5
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 0.0,
+     "delta_min": -5.0
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 4.8,
+     "delta_min": 4.8
+    }
+   },
+   "deviation_min": 55.4,
+   "needs_named_cause": true,
+   "worker_min": {}
+  },
+  {
+   "hour": "2026-12-14 08:00",
+   "span_min": 60.0,
+   "minutes": {
+    "FILM": 8.9,
+    "SUPERVISE": 0.2,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 3.7,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 4.6,
+    "IDLE": 42.6
+   },
+   "pct": {
+    "FILM": 14.9,
+    "SUPERVISE": 0.4,
+    "COMMS-PLUMBING": 0.0,
+    "REPORTING": 6.1,
+    "SIDE-QUEST": 0.0,
+    "SPIRAL": 7.6,
+    "IDLE": 71.0
+   },
+   "active_min": 17.4,
+   "spiral_top3": [
+    {
+     "thread": "Audio gate / ear checks / live audio",
+     "min": 4.6
+    }
+   ],
+   "plan_vs_actual": {
+    "FILM": {
+     "plan_min": 45.0,
+     "actual_min": 8.9,
+     "delta_min": -36.1
+    },
+    "SUPERVISE+REPORTING": {
+     "plan_min": 10.0,
+     "actual_min": 3.9,
+     "delta_min": -6.1
+    },
+    "SIDE-QUEST+COMMS-PLUMBING": {
+     "plan_min": 5.0,
+     "actual_min": 0.0,
+     "delta_min": -5.0
+    },
+    "SPIRAL": {
+     "plan_min": 0.0,
+     "actual_min": 4.6,
+     "delta_min": 4.6
+    }
+   },
+   "deviation_min": 51.8,
+   "needs_named_cause": true,
+   "worker_min": {
+    "FILM": 22.5,
+    "SIDE-QUEST": 15.6
+   }
+  }
+ ],
+ "rules": "## Classification rules (verbatim from time_audit.py)\n\nCategories: FILM, SUPERVISE, COMMS-PLUMBING, REPORTING, SIDE-QUEST, SPIRAL, IDLE\n\nBudget per hour (PLAN.md 45/10/5): FILM=45 min; SUPERVISE+REPORTING=10 min; SIDE-QUEST+COMMS-PLUMBING=5 min; SPIRAL=0 min. An hour more than 15 min off (sum of |actual\u2212plan| over groups) needs a named cause.\n\n1. Scheduled-job deliveries take the job's category unless rule 3 fires: sz-tldr-5min\u2192REPORTING, sz-manifesto-hourly\u2192REPORTING, sz-context-converge\u2192REPORTING, sz-noema-liaison\u2192REPORTING, sz-dispatch-5min\u2192SUPERVISE, sz-noema-mailbox-switch-check\u2192COMMS-PLUMBING.\n2. Thread = most keyword hits in Hadi's message + trigger body + reply + spawned-worker heads (ties \u2192 earlier thread). Thread decides category:\n   - **Noema channel (Drive/git/email/approval cards)** \u2192 COMMS-PLUMBING: `mailbox`, `drive limit`, `email`, `e-mail`, `muse mail`, `muse_mail`, `approval card`, `card`, `approve every reply`, `reply approval`, `always allow`, `trusted`, `inbox_ravi`, `inbox_noema`, `git wording`, `channel`, `proactive`, `bug report`, `noema-hn`, `ravi-hn`, `append-only`, `talk to noema in git`, `switch to git`, `mail `, `communicat`, `noima`, `cannot pull`, `in git`, `talk to noema`, `liaison`\n   - **Slot machine look / renders** \u2192 FILM: `slot`, `blender`, `mock-up`, `mockup`, `collage`, `render`, `aesthetic`, `8/10`, `6 out of 10`\n   - **Unit PDFs (Unit 6/7 panels, arrows)** \u2192 FILM: `unit 6`, `unit six`, `unit 7`, `pdf`, `panel`, `arrows`, `local origin`, `approve uni`\n   - **Compartments / timing chain** \u2192 FILM: `compartment`, `schema`, `timing chain`, `hierarchy`, `internal consistency`, `self-consistency`, `word table`\n   - **Audio gate / ear checks / live audio** \u2192 FILM: `ear`, `audio gate`, `audio-base`, `audio base`, `pulse`, `b005`, `b103.4`, `loudness`, `voice mode`, `pace`, `take`, `live video`, `live film`, `player`, `cue`, `staging audio`\n   - **Bottlenecks / holds / job limits** \u2192 SUPERVISE: `bottleneck`, `parked`, `hold`, `time limit`, `job limit`, `timed out`, `diagnos`, `background jobs are parked`, `my jobs`\n   - **Noema queue / rows / lanes** \u2192 SUPERVISE: `queue`, `lane`, `row 2400`, `2400`, `claim`, `takeover`, `noema's lane`, `rows to noema`, `nudge`\n   - **Rule layers (soul/identity/stale instructions)** \u2192 SIDE-QUEST: `soul`, `identity`, `stale instruction`, `agents rule`, `mistakes`, `learned`, `mature`, `80`\n   - **Planning / time allocation** \u2192 SIDE-QUEST: `time allocation`, `plan ahead`, `multi day`, `multi-day`, `spiral`, `allocate time`, `consent`, `plan for the week`, `days ahead`, `weird plan`\n   - **Pusher / storage / shared pack / misc** \u2192 SIDE-QUEST: `pusher`, `storage`, `shared pack`, `license`, `github`\n   - **TLDR / manifesto / charts** \u2192 REPORTING: `tldr`, `manifesto`, `chart`, `legible`, `image more`, `report`\n2b. Continuation: a completion (runtime.background_exec, runtime.muse_mail_result, runtime.muse_mail, runtime.subagent_progress) with < 2 keyword hits continues the previous non-scheduled turn's thread. 1b: non-SPIRAL scheduled deliveries are grouped as thread `delivery: <job_id>`.\n3. SPIRAL = correction marker in the reply (`you're right`, `you are right`, `my mistake`, `my fault`, `my miss`, `a correction`, `one correction`, `that was wrong`, `did it again`, `i told you`, `was my mistake`, `that was my`, `not ready to show`) or redo marker in Hadi's message (`again`, `still approving`, `bs question`, `stop doing that`, `i don't like any`, `this happens a lot`, `cannot pull`, `weird plan`, `fuck up`), AND the same thread already appeared in an earlier turn today.\n4. No keyword hit: completions \u2192 REPORTING, Hadi messages \u2192 SIDE-QUEST.\n5. IDLE = wall-clock gap between turns. Turn time = trigger timestamp \u2192 last item of that turn. Worker (subagent) minutes run in parallel and are shown separately; they are NOT main time.\n",
+ "turns": [
+  {
+   "turn_no": 0,
+   "start_epoch": 1797253218,
+   "end_epoch": 1797253218,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "assistant"
+  },
+  {
+   "turn_no": 1,
+   "start_epoch": 1797253535,
+   "end_epoch": 1797253638,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 2,
+   "start_epoch": 1797253638,
+   "end_epoch": 1797253989,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 3,
+   "start_epoch": 1797253989,
+   "end_epoch": 1797254002,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 4,
+   "start_epoch": 1797254019,
+   "end_epoch": 1797254030,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 5,
+   "start_epoch": 1797254071,
+   "end_epoch": 1797254111,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 6,
+   "start_epoch": 1797254153,
+   "end_epoch": 1797254183,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 7,
+   "start_epoch": 1797254251,
+   "end_epoch": 1797254257,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 8,
+   "start_epoch": 1797254587,
+   "end_epoch": 1797254589,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 9,
+   "start_epoch": 1797254630,
+   "end_epoch": 1797254632,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 10,
+   "start_epoch": 1797255015,
+   "end_epoch": 1797255151,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 11,
+   "start_epoch": 1797255151,
+   "end_epoch": 1797255169,
+   "category": "SPIRAL",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 12,
+   "start_epoch": 1797255252,
+   "end_epoch": 1797255260,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 13,
+   "start_epoch": 1797255467,
+   "end_epoch": 1797255470,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 14,
+   "start_epoch": 1797255758,
+   "end_epoch": 1797255762,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 15,
+   "start_epoch": 1797255968,
+   "end_epoch": 1797256011,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 16,
+   "start_epoch": 1797256022,
+   "end_epoch": 1797256027,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 17,
+   "start_epoch": 1797256509,
+   "end_epoch": 1797256520,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 18,
+   "start_epoch": 1797256543,
+   "end_epoch": 1797257091,
+   "category": "SPIRAL",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 19,
+   "start_epoch": 1797257091,
+   "end_epoch": 1797257107,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 20,
+   "start_epoch": 1797257159,
+   "end_epoch": 1797257164,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 21,
+   "start_epoch": 1797257220,
+   "end_epoch": 1797257222,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 22,
+   "start_epoch": 1797257322,
+   "end_epoch": 1797257324,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 23,
+   "start_epoch": 1797257585,
+   "end_epoch": 1797257591,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 24,
+   "start_epoch": 1797258138,
+   "end_epoch": 1797258149,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 25,
+   "start_epoch": 1797258210,
+   "end_epoch": 1797258213,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 26,
+   "start_epoch": 1797258754,
+   "end_epoch": 1797258756,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 27,
+   "start_epoch": 1797258920,
+   "end_epoch": 1797258922,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 28,
+   "start_epoch": 1797259161,
+   "end_epoch": 1797259185,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 29,
+   "start_epoch": 1797259410,
+   "end_epoch": 1797259412,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 30,
+   "start_epoch": 1797259862,
+   "end_epoch": 1797259866,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 31,
+   "start_epoch": 1797259910,
+   "end_epoch": 1797260550,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 32,
+   "start_epoch": 1797260550,
+   "end_epoch": 1797260560,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 33,
+   "start_epoch": 1797260682,
+   "end_epoch": 1797260685,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 34,
+   "start_epoch": 1797260691,
+   "end_epoch": 1797260700,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 35,
+   "start_epoch": 1797260835,
+   "end_epoch": 1797260838,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 36,
+   "start_epoch": 1797261112,
+   "end_epoch": 1797261114,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 37,
+   "start_epoch": 1797261594,
+   "end_epoch": 1797261597,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 38,
+   "start_epoch": 1797262344,
+   "end_epoch": 1797262346,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 39,
+   "start_epoch": 1797262346,
+   "end_epoch": 1797262347,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 40,
+   "start_epoch": 1797262360,
+   "end_epoch": 1797262361,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 41,
+   "start_epoch": 1797262688,
+   "end_epoch": 1797262690,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 42,
+   "start_epoch": 1797262948,
+   "end_epoch": 1797262963,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 43,
+   "start_epoch": 1797263356,
+   "end_epoch": 1797264091,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 44,
+   "start_epoch": 1797264091,
+   "end_epoch": 1797264098,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 45,
+   "start_epoch": 1797264210,
+   "end_epoch": 1797264215,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 46,
+   "start_epoch": 1797264412,
+   "end_epoch": 1797264413,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 47,
+   "start_epoch": 1797264690,
+   "end_epoch": 1797264694,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 48,
+   "start_epoch": 1797264855,
+   "end_epoch": 1797264870,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 49,
+   "start_epoch": 1797265191,
+   "end_epoch": 1797265193,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 50,
+   "start_epoch": 1797266001,
+   "end_epoch": 1797266003,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 51,
+   "start_epoch": 1797266017,
+   "end_epoch": 1797266019,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 52,
+   "start_epoch": 1797266225,
+   "end_epoch": 1797266231,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 53,
+   "start_epoch": 1797266513,
+   "end_epoch": 1797266518,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 54,
+   "start_epoch": 1797267191,
+   "end_epoch": 1797267193,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 55,
+   "start_epoch": 1797267307,
+   "end_epoch": 1797267817,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 56,
+   "start_epoch": 1797267817,
+   "end_epoch": 1797267819,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 57,
+   "start_epoch": 1797267941,
+   "end_epoch": 1797267942,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 58,
+   "start_epoch": 1797267971,
+   "end_epoch": 1797267974,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 59,
+   "start_epoch": 1797268318,
+   "end_epoch": 1797268319,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 60,
+   "start_epoch": 1797268987,
+   "end_epoch": 1797268989,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 61,
+   "start_epoch": 1797269488,
+   "end_epoch": 1797269492,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 62,
+   "start_epoch": 1797269664,
+   "end_epoch": 1797269666,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 63,
+   "start_epoch": 1797270066,
+   "end_epoch": 1797270068,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 64,
+   "start_epoch": 1797270185,
+   "end_epoch": 1797270188,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 65,
+   "start_epoch": 1797270644,
+   "end_epoch": 1797270804,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 66,
+   "start_epoch": 1797270804,
+   "end_epoch": 1797270814,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 67,
+   "start_epoch": 1797270836,
+   "end_epoch": 1797270839,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 68,
+   "start_epoch": 1797270846,
+   "end_epoch": 1797270852,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 69,
+   "start_epoch": 1797270961,
+   "end_epoch": 1797271172,
+   "category": "SPIRAL",
+   "thread": "Bottlenecks / holds / job limits",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 70,
+   "start_epoch": 1797271202,
+   "end_epoch": 1797271284,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 71,
+   "start_epoch": 1797271284,
+   "end_epoch": 1797271457,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 72,
+   "start_epoch": 1797271467,
+   "end_epoch": 1797271472,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 73,
+   "start_epoch": 1797271472,
+   "end_epoch": 1797271563,
+   "category": "SPIRAL",
+   "thread": "Bottlenecks / holds / job limits",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 74,
+   "start_epoch": 1797271569,
+   "end_epoch": 1797271573,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 75,
+   "start_epoch": 1797271754,
+   "end_epoch": 1797271833,
+   "category": "SUPERVISE",
+   "thread": "Bottlenecks / holds / job limits",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 76,
+   "start_epoch": 1797271921,
+   "end_epoch": 1797271927,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 77,
+   "start_epoch": 1797272013,
+   "end_epoch": 1797272100,
+   "category": "SPIRAL",
+   "thread": "Bottlenecks / holds / job limits",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 78,
+   "start_epoch": 1797272194,
+   "end_epoch": 1797272270,
+   "category": "SUPERVISE",
+   "thread": "Bottlenecks / holds / job limits",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 79,
+   "start_epoch": 1797272431,
+   "end_epoch": 1797272641,
+   "category": "SPIRAL",
+   "thread": "Bottlenecks / holds / job limits",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 80,
+   "start_epoch": 1797272674,
+   "end_epoch": 1797272692,
+   "category": "COMMS-PLUMBING",
+   "thread": "delivery: sz-noema-mailbox-switch-check",
+   "why": "rule1: job sz-noema-mailbox-switch-check",
+   "job": "sz-noema-mailbox-switch-check",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 81,
+   "start_epoch": 1797272735,
+   "end_epoch": 1797272783,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 82,
+   "start_epoch": 1797272784,
+   "end_epoch": 1797272849,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 83,
+   "start_epoch": 1797272863,
+   "end_epoch": 1797273132,
+   "category": "SUPERVISE",
+   "thread": "Noema queue / rows / lanes",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 84,
+   "start_epoch": 1797273265,
+   "end_epoch": 1797273317,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 85,
+   "start_epoch": 1797273317,
+   "end_epoch": 1797273417,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 86,
+   "start_epoch": 1797273471,
+   "end_epoch": 1797273486,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 87,
+   "start_epoch": 1797273486,
+   "end_epoch": 1797273510,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 88,
+   "start_epoch": 1797273871,
+   "end_epoch": 1797273892,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 89,
+   "start_epoch": 1797273961,
+   "end_epoch": 1797274056,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 90,
+   "start_epoch": 1797274056,
+   "end_epoch": 1797274061,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 91,
+   "start_epoch": 1797274582,
+   "end_epoch": 1797274617,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 92,
+   "start_epoch": 1797274617,
+   "end_epoch": 1797274785,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 93,
+   "start_epoch": 1797274798,
+   "end_epoch": 1797274912,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 94,
+   "start_epoch": 1797274912,
+   "end_epoch": 1797274919,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 95,
+   "start_epoch": 1797274919,
+   "end_epoch": 1797274922,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 96,
+   "start_epoch": 1797274942,
+   "end_epoch": 1797274953,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 97,
+   "start_epoch": 1797275006,
+   "end_epoch": 1797275272,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 98,
+   "start_epoch": 1797275273,
+   "end_epoch": 1797275315,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 99,
+   "start_epoch": 1797275438,
+   "end_epoch": 1797275452,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 100,
+   "start_epoch": 1797275548,
+   "end_epoch": 1797275749,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 101,
+   "start_epoch": 1797275750,
+   "end_epoch": 1797275803,
+   "category": "FILM",
+   "thread": "Unit PDFs (Unit 6/7 panels, arrows)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 102,
+   "start_epoch": 1797275807,
+   "end_epoch": 1797275867,
+   "category": "FILM",
+   "thread": "Unit PDFs (Unit 6/7 panels, arrows)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 103,
+   "start_epoch": 1797275867,
+   "end_epoch": 1797275889,
+   "category": "SPIRAL",
+   "thread": "Unit PDFs (Unit 6/7 panels, arrows)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 104,
+   "start_epoch": 1797275921,
+   "end_epoch": 1797275934,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 105,
+   "start_epoch": 1797276375,
+   "end_epoch": 1797276472,
+   "category": "FILM",
+   "thread": "Unit PDFs (Unit 6/7 panels, arrows)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 106,
+   "start_epoch": 1797276547,
+   "end_epoch": 1797276606,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 107,
+   "start_epoch": 1797276773,
+   "end_epoch": 1797277039,
+   "category": "FILM",
+   "thread": "Compartments / timing chain",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 108,
+   "start_epoch": 1797277108,
+   "end_epoch": 1797277163,
+   "category": "FILM",
+   "thread": "Audio gate / ear checks / live audio",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 109,
+   "start_epoch": 1797277207,
+   "end_epoch": 1797277213,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 110,
+   "start_epoch": 1797277453,
+   "end_epoch": 1797277473,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 111,
+   "start_epoch": 1797277498,
+   "end_epoch": 1797277622,
+   "category": "FILM",
+   "thread": "Slot machine look / renders",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 112,
+   "start_epoch": 1797277648,
+   "end_epoch": 1797277656,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 113,
+   "start_epoch": 1797277944,
+   "end_epoch": 1797277949,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 114,
+   "start_epoch": 1797278213,
+   "end_epoch": 1797278285,
+   "category": "SPIRAL",
+   "thread": "Slot machine look / renders",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 115,
+   "start_epoch": 1797278341,
+   "end_epoch": 1797278359,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 116,
+   "start_epoch": 1797278364,
+   "end_epoch": 1797278586,
+   "category": "SPIRAL",
+   "thread": "Slot machine look / renders",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 117,
+   "start_epoch": 1797278586,
+   "end_epoch": 1797278966,
+   "category": "SIDE-QUEST",
+   "thread": "Rule layers (soul/identity/stale instructions)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 118,
+   "start_epoch": 1797278967,
+   "end_epoch": 1797279070,
+   "category": "SIDE-QUEST",
+   "thread": "Rule layers (soul/identity/stale instructions)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 119,
+   "start_epoch": 1797279080,
+   "end_epoch": 1797279101,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 120,
+   "start_epoch": 1797279144,
+   "end_epoch": 1797279149,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 121,
+   "start_epoch": 1797279310,
+   "end_epoch": 1797279320,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 122,
+   "start_epoch": 1797279700,
+   "end_epoch": 1797279708,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 123,
+   "start_epoch": 1797280027,
+   "end_epoch": 1797280048,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 124,
+   "start_epoch": 1797280552,
+   "end_epoch": 1797280557,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 125,
+   "start_epoch": 1797281115,
+   "end_epoch": 1797281121,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 126,
+   "start_epoch": 1797281158,
+   "end_epoch": 1797281166,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 127,
+   "start_epoch": 1797281182,
+   "end_epoch": 1797281385,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 128,
+   "start_epoch": 1797281386,
+   "end_epoch": 1797281625,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 129,
+   "start_epoch": 1797281626,
+   "end_epoch": 1797281654,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 130,
+   "start_epoch": 1797281665,
+   "end_epoch": 1797281678,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 131,
+   "start_epoch": 1797281688,
+   "end_epoch": 1797281707,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 132,
+   "start_epoch": 1797281735,
+   "end_epoch": 1797281809,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 133,
+   "start_epoch": 1797281811,
+   "end_epoch": 1797281859,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 134,
+   "start_epoch": 1797281860,
+   "end_epoch": 1797281872,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 135,
+   "start_epoch": 1797281888,
+   "end_epoch": 1797282007,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 136,
+   "start_epoch": 1797282007,
+   "end_epoch": 1797282369,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 137,
+   "start_epoch": 1797282369,
+   "end_epoch": 1797282392,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 138,
+   "start_epoch": 1797282405,
+   "end_epoch": 1797282413,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 139,
+   "start_epoch": 1797282415,
+   "end_epoch": 1797282425,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 140,
+   "start_epoch": 1797282428,
+   "end_epoch": 1797282442,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 141,
+   "start_epoch": 1797282704,
+   "end_epoch": 1797282709,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 142,
+   "start_epoch": 1797282867,
+   "end_epoch": 1797283115,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 143,
+   "start_epoch": 1797283119,
+   "end_epoch": 1797283132,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 144,
+   "start_epoch": 1797283132,
+   "end_epoch": 1797283274,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 145,
+   "start_epoch": 1797283274,
+   "end_epoch": 1797283308,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 146,
+   "start_epoch": 1797283329,
+   "end_epoch": 1797283519,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 147,
+   "start_epoch": 1797283519,
+   "end_epoch": 1797283551,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 148,
+   "start_epoch": 1797283612,
+   "end_epoch": 1797283765,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 149,
+   "start_epoch": 1797283766,
+   "end_epoch": 1797283874,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 150,
+   "start_epoch": 1797283890,
+   "end_epoch": 1797283918,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 151,
+   "start_epoch": 1797284039,
+   "end_epoch": 1797284091,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 152,
+   "start_epoch": 1797284102,
+   "end_epoch": 1797284135,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 153,
+   "start_epoch": 1797284136,
+   "end_epoch": 1797284187,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 154,
+   "start_epoch": 1797284508,
+   "end_epoch": 1797284550,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 155,
+   "start_epoch": 1797284583,
+   "end_epoch": 1797284605,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 156,
+   "start_epoch": 1797284606,
+   "end_epoch": 1797284791,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 157,
+   "start_epoch": 1797284813,
+   "end_epoch": 1797284822,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 158,
+   "start_epoch": 1797284848,
+   "end_epoch": 1797284881,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 159,
+   "start_epoch": 1797284916,
+   "end_epoch": 1797285056,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 160,
+   "start_epoch": 1797285056,
+   "end_epoch": 1797285095,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 161,
+   "start_epoch": 1797285096,
+   "end_epoch": 1797285107,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 162,
+   "start_epoch": 1797285155,
+   "end_epoch": 1797285320,
+   "category": "SUPERVISE",
+   "thread": "delivery: sz-dispatch-5min",
+   "why": "rule1: job sz-dispatch-5min",
+   "job": "sz-dispatch-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 163,
+   "start_epoch": 1797285320,
+   "end_epoch": 1797285389,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 164,
+   "start_epoch": 1797285391,
+   "end_epoch": 1797285642,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 165,
+   "start_epoch": 1797285643,
+   "end_epoch": 1797285649,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 166,
+   "start_epoch": 1797285654,
+   "end_epoch": 1797285853,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 167,
+   "start_epoch": 1797285854,
+   "end_epoch": 1797285879,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 168,
+   "start_epoch": 1797285883,
+   "end_epoch": 1797285895,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 169,
+   "start_epoch": 1797285900,
+   "end_epoch": 1797285985,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 170,
+   "start_epoch": 1797285986,
+   "end_epoch": 1797285990,
+   "category": "SUPERVISE",
+   "thread": "Noema queue / rows / lanes",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 171,
+   "start_epoch": 1797285990,
+   "end_epoch": 1797286021,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 172,
+   "start_epoch": 1797286021,
+   "end_epoch": 1797286030,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 173,
+   "start_epoch": 1797286037,
+   "end_epoch": 1797286056,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 174,
+   "start_epoch": 1797286059,
+   "end_epoch": 1797286068,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 175,
+   "start_epoch": 1797286097,
+   "end_epoch": 1797286118,
+   "category": "SUPERVISE",
+   "thread": "Noema queue / rows / lanes",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 176,
+   "start_epoch": 1797286165,
+   "end_epoch": 1797286179,
+   "category": "REPORTING",
+   "thread": "delivery: sz-manifesto-hourly",
+   "why": "rule1: job sz-manifesto-hourly",
+   "job": "sz-manifesto-hourly",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 177,
+   "start_epoch": 1797286195,
+   "end_epoch": 1797286202,
+   "category": "SUPERVISE",
+   "thread": "Noema queue / rows / lanes",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 178,
+   "start_epoch": 1797286298,
+   "end_epoch": 1797286393,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 179,
+   "start_epoch": 1797286394,
+   "end_epoch": 1797286400,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 180,
+   "start_epoch": 1797286401,
+   "end_epoch": 1797286622,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 181,
+   "start_epoch": 1797286623,
+   "end_epoch": 1797286644,
+   "category": "REPORTING",
+   "thread": "TLDR / manifesto / charts",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 182,
+   "start_epoch": 1797286644,
+   "end_epoch": 1797286677,
+   "category": "REPORTING",
+   "thread": "TLDR / manifesto / charts",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 183,
+   "start_epoch": 1797286679,
+   "end_epoch": 1797286679,
+   "category": "REPORTING",
+   "thread": "TLDR / manifesto / charts",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 184,
+   "start_epoch": 1797286681,
+   "end_epoch": 1797286840,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 185,
+   "start_epoch": 1797286840,
+   "end_epoch": 1797286864,
+   "category": "SPIRAL",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 186,
+   "start_epoch": 1797286867,
+   "end_epoch": 1797286921,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 187,
+   "start_epoch": 1797286922,
+   "end_epoch": 1797286935,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 188,
+   "start_epoch": 1797286935,
+   "end_epoch": 1797286978,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 189,
+   "start_epoch": 1797287014,
+   "end_epoch": 1797287026,
+   "category": "REPORTING",
+   "thread": "delivery: sz-context-converge",
+   "why": "rule1: job sz-context-converge",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 190,
+   "start_epoch": 1797287040,
+   "end_epoch": 1797287073,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 191,
+   "start_epoch": 1797287080,
+   "end_epoch": 1797287088,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 192,
+   "start_epoch": 1797287151,
+   "end_epoch": 1797287615,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 193,
+   "start_epoch": 1797287615,
+   "end_epoch": 1797287653,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 194,
+   "start_epoch": 1797287675,
+   "end_epoch": 1797287703,
+   "category": "FILM",
+   "thread": "Slot machine look / renders",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 195,
+   "start_epoch": 1797287810,
+   "end_epoch": 1797287828,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 196,
+   "start_epoch": 1797287912,
+   "end_epoch": 1797287965,
+   "category": "SPIRAL",
+   "thread": "Noema queue / rows / lanes",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": "sz-context-converge",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 197,
+   "start_epoch": 1797288592,
+   "end_epoch": 1797288665,
+   "category": "COMMS-PLUMBING",
+   "thread": "Noema channel (Drive/git/email/approval cards)",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 198,
+   "start_epoch": 1797288725,
+   "end_epoch": 1797288732,
+   "category": "REPORTING",
+   "thread": "delivery: sz-noema-liaison",
+   "why": "rule1: job sz-noema-liaison",
+   "job": "sz-noema-liaison",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 199,
+   "start_epoch": 1797288896,
+   "end_epoch": 1797288907,
+   "category": "REPORTING",
+   "thread": "delivery: sz-tldr-5min",
+   "why": "rule1: job sz-tldr-5min",
+   "job": "sz-tldr-5min",
+   "trigger_role": "developer"
+  },
+  {
+   "turn_no": 200,
+   "start_epoch": 1797288944,
+   "end_epoch": 1797289034,
+   "category": "SIDE-QUEST",
+   "thread": "Planning / time allocation",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 201,
+   "start_epoch": 1797289034,
+   "end_epoch": 1797289084,
+   "category": "SIDE-QUEST",
+   "thread": "Planning / time allocation",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 202,
+   "start_epoch": 1797289093,
+   "end_epoch": 1797289160,
+   "category": "SIDE-QUEST",
+   "thread": "Planning / time allocation",
+   "why": "rule2: thread keywords",
+   "job": null,
+   "trigger_role": "user"
+  },
+  {
+   "turn_no": 203,
+   "start_epoch": 1797289163,
+   "end_epoch": 1797289243,
+   "category": "SPIRAL",
+   "thread": "Planning / time allocation",
+   "why": "rule3: correction marker + thread seen earlier",
+   "job": null,
+   "trigger_role": "user"
+  }
+ ]
+}
