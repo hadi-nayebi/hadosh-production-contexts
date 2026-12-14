@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "CHART-CORRECT-0655",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46234.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: TLDR chart self-consistency: 7 fixes + trend_gate (a)-(e) planted-tested; R-CHART-CORRECT, M-17, L-755",
+   "?/done: hq files: REQUESTS R-CHART-CORRECT 100%, RAVI_MISTAKES M-17, LESSONS L-755"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "HQ lesson-L-755 message",
+  "enqueued_at": 1797251723.7623339
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-4",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "context/reports/UPDF-APPLY-U05-4.md",
+   "jobs/ctx/41891.md"
+  ],
+  "lines_added": 149,
+  "lines_removed": 132,
+  "beat_bytes": {
+   "B051.md": [
+    162301,
+    197465
+   ],
+   "UPDF-APPLY-U05-4.md": [
+    0,
+    982
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B051 to approved Unit 5 v7 panels P8/P121/P9, 124 superseded stamps",
+  "enqueued_at": 1797252970.0487616
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-6",
+  "author": "ravi",
+  "files": [
+   "context/B052.1.md",
+   "context/reports/UPDF-APPLY-U05-6.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B052.1.md": [
+    8356,
+    10630
+   ],
+   "UPDF-APPLY-U05-6.md": [
+    0,
+    2199
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B052.1 to approved Unit5 v7 panels P12 P13 P123 P14",
+  "enqueued_at": 1797253000.0839267
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-3",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/VERIFY.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VERIFY.md": [
+    0,
+    1508
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0743-1214 review/verify UPDF-APPLY-U05-3",
+  "enqueued_at": 1797253089.2366989
+ },
+ {
+  "job_id": "ANCHOR-U05-P6",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/42651.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0743-1214 review/verify ANCHOR-U05-P6",
+  "enqueued_at": 1797253089.9539866
+ },
+ {
+  "job_id": "ANCHOR-U05-P108",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/42691.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0743-1214 review/verify ANCHOR-U05-P108",
+  "enqueued_at": 1797253090.6909206
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-1.md",
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/44331.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-1.md": [
+    0,
+    543
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REV-0743-1214 verify UPDF-VERIFY-U05-1",
+  "enqueued_at": 1797253123.9220212
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-2.md",
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/44371.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-2.md": [
+    0,
+    539
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REV-0743-1214 verify UPDF-VERIFY-U05-2",
+  "enqueued_at": 1797253124.6117415
+ },
+ {
+  "job_id": "SYNC-MERGE-0800",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6183.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
