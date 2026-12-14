@@ -1,0 +1,362 @@
+[
+ {
+  "job_id": "GATE-DUP-FM-STRATEGY-0947",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-DUP-FM-STRATEGY-0947.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-DUP-FM-STRATEGY-0947.md": [
+    0,
+    496
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: freshest dup updated + dup fm gate exit31, tests PASS"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1027 review flip effective (re-measured from artifacts)",
+  "enqueued_at": 1797261395.039979
+ },
+ {
+  "job_id": "CTXREV-1013-1214",
+  "author": "ravi",
+  "files": [
+   "context/B079.1.md",
+   "context/CTX_RUN.md",
+   "context/reports/REVIEW-ESC-NEXT-FILTER-1000.md",
+   "context/reports/REVIEW-LAYER-B079a-2.md",
+   "context/reports/REVIEW-LAYER-B085-3.md",
+   "jobs/ctx/48199.md",
+   "jobs/ctx/48372.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B079.1.md": [
+    94816,
+    95341
+   ],
+   "CTX_RUN.md": [
+    53148,
+    54042
+   ],
+   "REVIEW-ESC-NEXT-FILTER-1000.md": [
+    0,
+    768
+   ],
+   "REVIEW-LAYER-B079a-2.md": [
+    0,
+    905
+   ],
+   "REVIEW-LAYER-B085-3.md": [
+    0,
+    796
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews 48199/3350/3411 eff-yes, rowmint --target, curiosity B079.1, lessons L-773..L-775",
+  "enqueued_at": 1797261410.7968183
+ },
+ {
+  "job_id": "LAYER-B079-3",
+  "author": "ravi",
+  "files": [
+   "context/B079.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.md": [
+    128098,
+    128583
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1013-1214",
+  "enqueued_at": 1797261471.27365
+ },
+ {
+  "job_id": "LAYER-B079-4",
+  "author": "ravi",
+  "files": [
+   "context/B079.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1013-1214",
+  "enqueued_at": 1797261479.79744
+ },
+ {
+  "job_id": "LAYER-B086b-4",
+  "author": "ravi",
+  "files": [
+   "context/B086.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B086.md": [
+    116456,
+    117000
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1013-1214",
+  "enqueued_at": 1797261482.5410895
+ },
+ {
+  "job_id": "LAYER-B080-3",
+  "author": "ravi",
+  "files": [
+   "context/B080.md",
+   "context/reports/LAYER-B080-3.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B080.md": [
+    143986,
+    144303
+   ],
+   "LAYER-B080-3.md": [
+    0,
+    1766
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B080-3 done-unreviewed: B080 camera descent declaration staged"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797261496.55982
+ },
+ {
+  "job_id": "LAYER-B086-4",
+  "author": "ravi",
+  "files": [
+   "context/B086.md",
+   "context/reports/LAYER-B086-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086-4.md": [
+    0,
+    2200
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B086 pulses declaration bateau/Boot/fune/ghayegh, declaration only AUDIO-BASE-100 pending, stage queued 1797261490331"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797261510.8586962
+ },
+ {
+  "job_id": "GATE-FUTURE-STAMP-0913",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-FUTURE-STAMP-0913.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-FUTURE-STAMP-0913.md": [
+    0,
+    2194
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "claim/flip future-stamp gate before held-locally return (row 47785)",
+  "enqueued_at": 1797261628.177752
+ },
+ {
+  "job_id": "ESC-HEAD-LAND-1020",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-HEAD-LAND-1020.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/48586.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-HEAD-LAND-1020.md": [
+    0,
+    1086
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-1020 head-land 48252/48506/48199",
+   "?/pending: liaison-1030 widen landing scope n-1452..n-1458",
+   "?/pending: liaison-1030 stamp correction 10:33->10:31 clock",
+   "?/done-unreviewed: done-unreviewed: fresh-pull postgrep 10:44 jobcommit dup_fm_keys at head count8 blob match; 7 rows absent at head, pusher blocker non-FF422 10:39 inflight74+queue16"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "teamwork audit117 review/mint",
+  "enqueued_at": 1797261659.4933157
+ },
+ {
+  "job_id": "LAYER-B075a-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B075a-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B075a-3.md": [
+    0,
+    1741
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B075.1 camera hold declaration enqueued staging, done-unreviewed"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797259675.3041315
+ },
+ {
+  "job_id": "LAYER-B084-2",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "context/reports/LAYER-B084-2.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B084.md": [
+    117090,
+    117506
+   ],
+   "LAYER-B084-2.md": [
+    0,
+    1931
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: row 3404 LAYER-B084-2 done-unreviewed: B084 main_assets declaration enqueued staging, validators 0 new errors",
+   "execute/done: TLDR-0957 review effective yes ok5/wrong0"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797260126.003985
+ },
+ {
+  "job_id": "GATE-PLANREADY-FM-1013",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-PLANREADY-FM-1013.md",
+   "jobs/ctx/48506.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-PLANREADY-FM-1013.md": [
+    0,
+    837
+   ]
+  },
+  "steps": [
+   "?/pending: review REV-1013-1214"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "completeness fm plan_ready gate planted PASS",
+  "enqueued_at": 1797261485.0151417
+ },
+ {
+  "job_id": "LAYER-B041-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B041-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B041-2.md": [
+    0,
+    2106
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: done-unreviewed: B041 main assets declared, stage queue 1797262794522"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1042 review flip effective-yes",
+  "enqueued_at": 1797262812.4289432
+ },
+ {
+  "job_id": "GATE-PUSHER-EOF-1045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48813.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "teamwork audit117 review/mint",
+  "enqueued_at": 1797263142.3167405
+ },
+ {
+  "job_id": "SYNC-MERGE-1051",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3133.md",
+   "jobs/ctx/3134.md",
+   "jobs/ctx/3364.md",
+   "jobs/ctx/3454.md",
+   "jobs/ctx/3561.md",
+   "jobs/ctx/3562.md",
+   "jobs/ctx/3607.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1051",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
