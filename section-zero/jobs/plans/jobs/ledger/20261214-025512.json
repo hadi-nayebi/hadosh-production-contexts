@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "TLDR-0246-1214",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/reports/TLDR-0246-1214.md",
+   "jobs/ctx/TLDR-0246-1214.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B005.md": [
+    40937,
+    41170
+   ],
+   "B007.md": [
+    46418,
+    46606
+   ],
+   "B008.md": [
+    43475,
+    43733
+   ],
+   "TLDR-0246-1214.md": [
+    0,
+    506
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close B005/B007/B008 clock gaps, ESC re-owns dl03:20, L-718..L-721 applied",
+  "enqueued_at": 1797234516.404639
+ },
+ {
+  "job_id": "ESC-B021-RENDER-0240",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B021-RENDER-0240.md",
+   "hq/HQ.json",
+   "jobs/ctx/34566.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-B021-RENDER-0240.md": [
+    0,
+    1012
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0240 ALLOC-0240 rows 34566/34606/34646 answering n-1175..n-1180"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B021 render inputs Drive 1v3Tl2Qt + Ravi-VM meanabs proof 5.746/5.423 + hole diagnosis",
+  "enqueued_at": 1797234063.0557857
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-025325.json"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e1468f3 ledger (1 jobs)",
+  "enqueued_at": 1797234805.6627924
+ }
+]
