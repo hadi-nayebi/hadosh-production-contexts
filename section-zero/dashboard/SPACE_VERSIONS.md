@@ -141,3 +141,4 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v142 2026-12-14 11:48 EST page edit (collector v157 snapshot814): JOBS drift face_label amber, ORIGINS Noema HQ-msg note, UNIT PIPELINE REF stage_label, EST on dl/read times; builder audit mobile390 overflow0, U07 PDF v4 · no score · desc v6 in progress verified; 412 by wider wrapping, expanded TRENDS/BEATS not captured
 
 - v143 2026-12-14 12:50 EST ESC line wrap + operating NORMAL (adopted) label; mobile clipped=[] overflow0 (390px probe)
+- v144 2026-12-14 18:53 EST page: Workers face ghost segment amber (ghost4, full face_label one tap deep, ghost>0 blocks green) + ESC line wraps; builder probe 390px overflow0 clipped[] BEATS 195/14 point ids, 412 not directly probed (390 narrower clean)

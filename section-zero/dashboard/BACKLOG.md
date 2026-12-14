@@ -1,3 +1,10 @@
+## 2026-12-14 18:44 batch (hourly improve, collector v166, snapshot906; GH remaining4911)
+- [x] ghost count5 beside detail4/fresh4 (fresh B009 in union) -> v166 count==detail, dropped named, test_v166
+- [x] FLAGS status cells 'open' beside closed history x4 -> cells closed (tile 0 was right)
+- [x] lessons L-854 missing + stamp L-847 lag7 -> applied row, stamp L-854, missing=[]
+- [x] REF stale13/14 + Noema done60=0 + live unchanged247m -> flags1844-1/2 + promo1844 check19:25
+- [x] page v144 workers ghost face + ESC wrap; probe390 overflow0 BEATS195/14 (412 not directly probed)
+
 - [ ] page: render workers ghost5 face_label (inspect16:46 ghost absent, Pipeline 6 no-worker vs ghost5 reconcile) + desktop ESC span wrap
 ## 2026-12-14 17:44 batch (hourly improve, collector v165, snapshot892)
 - [x] operating_note NORMAL+ELEVATED described as held SURGE step-up -> flow note fin40>rev30 slope15.4, test_v165 planted

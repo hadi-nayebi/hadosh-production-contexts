@@ -103,3 +103,5 @@
 - 2026-12-14 16:44 EST improved: count==list gate test_v164 planted (ghost count, tree zero-counts, swarm labels) · signal: snapshot879 ghost5=list, tree unavailable, lessons_missing=[] · Check: 17:44 EST · verified: v163 waiting_for-governs kept (ESC overdue0, 53649 dl17:15 pending), stamp L-839
 
 - 2026-12-14 17:44 EST improved: operating-note/branch-clean gate test_v165 planted (NORMAL+ELEVATED flow vs SURGE held, ok+conflicts not clean) · signal: snapshot892 operating_note flow wording + branch_sync.clean=false + lessons stamp lag0 next 3 collects · Check: 18:44 EST · verified: v164 count==list kept (ghost8=list snapshot892), stamp L-839->L-847
+
+- 2026-12-14 18:44 EST improved: ghost count==detail gate test_v166 planted (fresh union name dropped+named) · signal: ghost_running==len(ghost_detail) next 3 collects · Check: 19:44 EST · verified: v165 operating-note kept (NORMAL face snapshot906), flags cells closed
