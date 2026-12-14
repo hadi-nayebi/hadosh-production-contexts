@@ -4,7 +4,8 @@
   "SKEL-FIX-B086 (row 5751, 2026-12-12): B085 end/B086 start 584.675->584.481521, B086 end/B086a start 589.015->588.821521, voice-b086 and voice-b086a clips and caption nodes skel-cap-b085 end/b086/b086a start shifted -0.193479 s; B086a end 594.009 unchanged (B086b anchor). Gap-in B086 0.843->0.650 s, gap-out 0.627 s kept, B086a->B086b 0.590->0.784 s (<=0.8).",
   "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): new Ravi takes B083 (6.279688 s) and B084 (5.083958 s), same words, no stretch; B083 565.227135-572.068906, B084 572.068906-577.313739; speech gaps B082d->B083, B083->B084, B084->B085 = 0.650 s; B085..film end shifted -2.37198 s (all later fragments, alt fork/rejoin pins, units, duration).",
   "SKEL-FIX-B086a-B086b-SMALL (row 6020, 2026-12-12): gap B086->B086a 0.627083 -> 0.650 s (-35 dB d=0.05): B086a and every later timed node shifted +0.022917 s (later fragments, alts, units, duration); voice-b086a [588.223177, 592.766719]; skel-cap-b086a end 591.254406 -> 591.218261 = voice-b086b start - 2.133333.",
-  "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF."
+  "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
+  "LAYER-B083-2 (row 3398, 2026-12-14): B083 visual.main_assets declaration (English local space: 12 concept arrows + English shaft as 13th, faceted surface, origin glow, family/English labels, void reland owed), beat-local at [@B083,0], declaration only - no node/timing/picture change, no absolute film second."
  ],
  "beats": [
   {
@@ -20,7 +21,43 @@
       "layer": "skel-cap-b083",
       "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
      }
-    ]
+    ],
+    "main_assets": {
+     "at": [
+      "@B083",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B083-2 (row 3398) main assets: locked Unit 9 picture is the English local space with the boat arrow lifting - the 12-concept local map (boatness, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location) as faceted arrows from a glowing common origin, faceted surface envelope, and the common-to-English shaft as the full 13th arrow (no invented 13th concept); family title labels fade out, single 'English' label on the shaft, labels 5-8; no other-language charts in B083 (fan-out wholly B084, cut early fan-out is a defect). Declaration only: fragment picture is still skeleton black + caption card (TX-U09-LOCK reset; LAYER-B083-1 void superseded), arrows/surface/glow/shaft are procedural with the faceted-arrow primitive owed, so no node is placed and no absolute film second is stored; place each item beat-locally when its geometry lands (camera LAYER-B083-3, pulses LAYER-B083-4).",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:6 (English local space; boat arrow lifts); plans/context/B083.md:18 unit anchor, :42-45 objects/camera/events/colours, :445-450 ASSETS concept-arrows-12/faceted-surface/origin-glow/english-shaft/labels MISSING, 13-arrow + 70/71 split decisions; plans/context/b081-085.style.md void plate, faceted-arrow ratios, family palette BGR-corrected, surface envelope, label rules",
+     "items": [
+      {
+       "item": "12 concept arrows (boatness, house, brick, wood, stone, patrol, sport, transport, size, age, speed, location) from common origin, family colours, boat arrow focal/lifting",
+       "status": "owed-procedural-primitive",
+       "why": "no arrow node/asset in fragment; faceted 4-face arrow primitive owed (style sheet), width 4.7 settling as map shrinks"
+      },
+      {
+       "item": "common-to-English shaft, full 13th arrow, 'English' label",
+       "status": "owed",
+       "why": "13-arrow count decided 12+shaft; shaft fades in as English label arrives, beat-local timing with camera layer"
+      },
+      {
+       "item": "faceted surface envelope (local chart material) + origin glow",
+       "status": "owed-procedural",
+       "why": "surface colour BGR(159,182,179) reversed before use; glow only at common origin, radius 49 shrinking"
+      },
+      {
+       "item": "labels: family titles fading out, 5-8 familiar concept labels max, 'English' on shaft",
+       "status": "owed",
+       "why": "no label plaques in fragment; film label standard (Noto Sans, cap>=34px, leader touching), never edge-dropped"
+      },
+      {
+       "item": "void background plate (computer-void)",
+       "status": "owed-reland",
+       "why": "LAYER-B083-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, not beige"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "TX-U09-LOCK",

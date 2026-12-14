@@ -10,7 +10,9 @@
   "LAYER-B073-2 (row 3302, main1025): B073 main-assets labels boatness+house placed reusing LAYER-B072-2 void plaques cap36, node=film-7.483333; cutter label plaque binary asset owed Ravi (no text schema).",
   "LAYER-B073-3 (row 3303, 2026-12-14): B073 visual.camera declared - inherited near-hold open, one beat-local M3 eased reframe [\"@B073\",2.2]->[\"@B073\",3.95] easeInOutSine peak<=6px/frame, settled hold; declaration only, no node/timing/picture change (space/assets layers still skeleton), no absolute film second added.",
   "LAYER-B073-4 (row 3304, 2026-12-14): B073 visual.pulses declaration added (locked-wording mentions steps/houseboat step/house/cutter/patrol/sport/transport, peak -20 ms, >=0.5 s apart, scale-only 0.10/0.15/0.20); declaration only, no signal wired, no timing/picture change - tips and B073 word table still owed.",
-  "LAYER-B075a-1 (row 3319, 2026-12-14): B075.1 visual background/space declared - shared inside-computer void node skel-black-b072-075a (computer-void) named as first layer + visual.space hold anchored [\"@B075.1\",0]; declaration only, no node/timing/picture change (void already spans fragment behind caption card), no absolute film second added."
+  "LAYER-B075a-1 (row 3319, 2026-12-14): B075.1 visual background/space declared - shared inside-computer void node skel-black-b072-075a (computer-void) named as first layer + visual.space hold anchored [\"@B075.1\",0]; declaration only, no node/timing/picture change (void already spans fragment behind caption card), no absolute film second added.",
+  "LAYER-B075a-2 (row 3320, 2026-12-14): B075.1 visual.main_assets declared - held uncollapsed fan (origin+halo, house/boatness, 14 group-colour boat rays) + exactly five labels house/boatness/patrol/sport/transport anchored [\"@B075.1\",0] hold, no new sub-arrows/tags, no collapse/recolour; declaration only, no node/timing/picture change (geometry owed owner fragments, house/boatness plaques in fragment, patrol/sport/transport plaques + all leaders owed), no absolute film second added.",
+  "LAYER-B075a-3 (row 3321, 2026-12-14): B075.1 visual.camera declared - one static inherited-settled pose key at [\"@B075.1\",0] hold:true, no camera move in the beat (settled B073 M3 pose held, pulses on static held diagram, no new camera grammar, fold stays B076); declaration only, no node/timing/picture change, no absolute film second added."
  ],
  "beats": [
   {
@@ -184,6 +186,53 @@
      "hold": true,
      "why": "LAYER-B075a-1 (row 3319): general-rule line plays over the held inside-computer void/shared space inherited from B073/B075 picture; no collapse/recolour at this edge, no new sub-arrows/tags (sport/transport labels are the kinds, later asset layer), nothing moving in background; beat-local anchor only, no absolute film second",
      "src": "plans/context/B075.1.md DECIDED (space) CTX-GAP-B075a-space + HANDOFF; plans/context/b071-075.style.md:6,18-19"
+    },
+    "main_assets": {
+     "at": [
+      "@B075.1",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B075a-2 (row 3320) main assets: the general-rule line plays over the held uncollapsed picture inherited from B073/B075 - one common origin + halo, house (cream) and boatness directions, 14 boat rays in group colours (patrol/sport/transport/home), and exactly five labels house/boatness/patrol/sport/transport; NO new sub-arrows off boatness and no new tags, the smaller directions already named are the kinds; no collapse/recolour, fold stays B076 opening. Declaration only: fragment picture is still void + caption card, fan/rays/origin geometry is owed by its owner fragments and label leaders must touch tips that do not exist in staging yet, so no node is placed and no absolute film second is stored; place each item beat-locally when its geometry lands.",
+     "src": "plans/context/B075.1.md DECIDED (space) CTX-GAP-B075a-space + HANDOFF handoff_out_B076_uncollapsed_fold_CLOSED + ASSETS CTX-ASSET-B075a (fan/house/boatness/labels/halo MISSING in staging); plans/context/b071-075.style.md label budget <=5, labels v1.1a cap>=34px leader touching tip, purpose palette, rule 4 hold picture",
+     "items": [
+      {
+       "item": "purpose fan: common origin + halo, house + boatness directions, 14 boat rays in group colours, held uncollapsed",
+       "status": "owed-owner-fragment",
+       "why": "drawn geometry, no node in this fragment; same nodes re-enter, never a second ray set (style sheet arrows/count)"
+      },
+      {
+       "item": "label house",
+       "asset": "label-void-house",
+       "status": "plaque-in-fragment-node-owed",
+       "why": "v1.1a void plaque already declared in fragment assets (LAYER-B072-2) and placed for B072/B073; B075.1 node + leader owed with house tip geometry"
+      },
+      {
+       "item": "label boatness",
+       "asset": "label-void-boatness",
+       "status": "plaque-in-fragment-node-owed",
+       "why": "v1.1a void plaque already declared in fragment assets (LAYER-B072-2) and placed for B072/B073; B075.1 node + leader owed with boatness tip geometry"
+      },
+      {
+       "item": "labels patrol / sport / transport",
+       "status": "owed",
+       "why": "the kinds themselves; no v1.1a void plaques declared in this fragment yet (b060 plaques are a different collection), nodes + leaders owed with their ray tips; total label budget stays <=5"
+      }
+     ]
+    },
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B075.1",
+        0
+       ],
+       "pose": "inherited-settled",
+       "hold": true,
+       "why": "LAYER-B075a-3 (row 3321) camera: NO camera move in B075.1 - one static pose key inherited at beat entry from the settled B073 M3 reframe pose (blue steps up, house arrow inside title-safe), held unchanged for the whole beat; the general-rule line plays over the held uncollapsed diagram, pulses land on a static picture, no entry under a moving camera, no collapse/recolour, fold stays B076 opening. B075.1 is new material with no cut picture, so no cut camera keys exist to copy and no new camera grammar is introduced. Declaration only: fragment picture is still void + caption card, no node/timing/picture change, no absolute film second stored.",
+       "src": "plans/context/B075.1.md HANDOFF handoff_in_B075_settled_hold_CLOSED (settled diagram, pulses on static picture) + handoff_out_B076_uncollapsed_fold_CLOSED (nothing moving, fold is B076 first event) + DECIDED (space); plans/context/b071-075.style.md:13 (M1/M2/M3 settled eased moves, settled >=1s, no entries under moving camera),:22-23 rules 3-4 (B075a inherits sheet whole, hold picture, no new camera grammar); B073 visual.camera m3-reframe-settled hold in this fragment (row 3303)"
+      }
+     ]
     }
    },
    "skeleton": {
