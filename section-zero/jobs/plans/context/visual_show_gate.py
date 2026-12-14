@@ -5,6 +5,7 @@ Refuses showing a visual to Hadi unless a CRITIQUE.md sits beside it (or in its 
  - gives it a score line 'score: N/10' with N >= 8,
  - is written by a reviewer other than the producer ('reviewer:' != 'producer:'),
  - cites >=1 reference image in a refs/ folder that exists.
+PASS = the 8/10 CHECKPOINT where Hadi's feedback is required. REFUSED does NOT forbid showing: per Hadi 2026-12-14 18:18 every report on a visual attaches the image at any score as work-in-progress (score + critique, feedback optional, nothing waits).
 Origin: Hadi 2026-12-14 14:56/14:59 - eight ugly mock-ups passed to him without aesthetic judgment (M-23)."""
 import sys, os, re, tempfile
 def check(img):

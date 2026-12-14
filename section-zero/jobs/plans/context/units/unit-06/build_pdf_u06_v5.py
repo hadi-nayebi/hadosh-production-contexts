@@ -215,6 +215,9 @@ _secs=_vn.split('# WHY IT WORKS'); _story=_secs[0].replace('# VISUAL STORY','').
 _why,_panels=_rest.split('## P1 ',1)
 textpage('Visual story + why it works (VISUAL_NARRATION_v5.md)', [('VISUAL STORY',_story),('WHY IT WORKS',_why.strip())])
 textpage('Per-panel visual narration (VISUAL_NARRATION_v5.md)', [(('P1 '+b.split(chr(10),1)[0]) if i==0 else b.split(chr(10),1)[0], b.split(chr(10),1)[1].strip()) for i,b in enumerate(_panels.split('## '))])
+_ch=open(os.path.join(H,'CHOREOGRAPHY_INTENT.md')).read()
+_ch_items=[(l.split(':')[0].replace('**','').strip('- '), l.split(':',1)[1].strip()) if ':' in l else ('core',l.strip('- ')) for l in _ch.splitlines() if l.startswith('- **') or l.startswith('- Carry')]
+textpage('Visual choreography & intent (CHOREOGRAPHY_INTENT.md, v5 carry)', _ch_items)
 textpage('PROPOSED motion — one idea per beat (NOT in the video; for Hadi, sourced)',
          [(f"{b} · " + (f"old take {v['t0']:.1f}–{v['t1']:.1f} s" if v.get('t0') is not None else f"proposed slot {v['proposed_slot'][0]:.1f}–{v['proposed_slot'][1]:.1f} s") + f" · “{v['text']}”", 'PROPOSED: ' + v['proposed'] + '  [src: ' + v['proposed_src'] + ']') for b, v in D['beats'].items()])
 sw = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n')

@@ -63,3 +63,6 @@ v5 NEW VISUAL (C10): push in along the house arrow from the far origin (lower le
 
 ## P20 — B065 430.6–432.6 s
 v5 NEW VISUAL (C10): closer still; the 13 house arrows spread around the thick warm-white average in their middle: the direction we followed was its average. Hinge to Unit 7 house local map.
+
+## CARRY IN / CARRY OUT — B056 to B066
+Carry in (P1): approved Unit 5 v7 end state exactly — second-photograph pattern, 13 cream boat tags, ghosted local-origin marker, warm-white average and boatness tag, history card relabelling to age on the spoken word; nothing fades in. Carry out (P20 to Unit 7 B066): 13 thin gold house arrows around their thick warm-white average, camera pushed in along the house arrow, marker/tag look unchanged; Unit 7 opens inside the cluster and inherits arrow set, colours, marker look and camera.

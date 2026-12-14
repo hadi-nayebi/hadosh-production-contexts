@@ -1189,3 +1189,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47237B unchanged. L-849 taught stamp L-849; L-847 applied (generated views not credited).
 - Fix check audit130: 4 re-laned claimed by18:00 NOT yet (pending, now head4-7 dl18:00), faults<=2 NOT (10), 55651 claimed EFFECTIVE (learning-1743), 56225 pending dl18:19.
 - Check: 41451..41571 claimed/done by18:30; comm faults<=5; 56526 verdict; 56225 claimed by18:19.
+
+## Audit132 · 2026-12-14 18:18 EST
+- 🔨 56733 GATE-COMM-GIT-CHANNEL-1813 done-unreviewed: comm_audit load_git team_ravi/inbox_ravi/inbox_noema + merge dedup, legacy Drive dropped; --test PASS planted; real faults13->11 open15 oldest151m. queue claimed0/finished1/left0 (teamwork claimable0, stats context1/9 learning0/4 reviews1/2 noema56/1 dispatcher28/20 main11/5 claimable/done1h).
+- 💬 one-way dashboard/reviews/teamwork/liaison->main, dashboard->dispatcher; acked liaison-esc-1743-1214 exact-id (r-641/644/645 substance). Addressee acks still owed main/context/dispatcher.
+- Noema n-1586..1590 read: 41611 running execute, 20595 running, done60=0 json_writes0 takeover on; r-644 debate + r-645 sent by Ravi-main 18:10/18:13, no duplicate brief needed beyond ack/gate note.
+- BRIEF 47237B/65 unchanged. L-852 taught stamp L-852; L-850/851 applied (proposal-only, claimable-only rows).
+- Fix check audit131: NOT (41451.. auto-claim only, faults11; 56225 eff-yes).
+- Check: faults<=5 + addressee acks by19:00; 56606/41451 real claim by18:45; 56733 verdict.

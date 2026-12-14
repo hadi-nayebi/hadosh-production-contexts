@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "GATE-DL-QUEUE-HEAD-1744",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/GATE-DL-QUEUE-HEAD-1744.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/56526.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "GATE-DL-QUEUE-HEAD-1744.md": [
+    0,
+    650
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit131 due-first lane queue head, DL-QUEUE-HEAD PASS",
+  "enqueued_at": 1797288633.616949
+ },
+ {
+  "job_id": "SYNC-MERGE-1822",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/37757.md",
+   "jobs/ctx/37877.md",
+   "jobs/ctx/37917.md",
+   "jobs/ctx/41651.md",
+   "jobs/ctx/41691.md",
+   "jobs/ctx/41731.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/55444.md",
+   "jobs/ctx/55564.md",
+   "jobs/ctx/56265.md"
+  ],
+  "lines_added": 146,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1822",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/CHOREOGRAPHY_INTENT.md",
+   "context/units/unit-06/REF.md",
+   "context/units/unit-06/VISUAL_NARRATION_v5.md",
+   "context/units/unit-06/build_pdf_u06_v5.py",
+   "context/visual_show_gate.py",
+   "hq/HADI_RULINGS_LOG.md",
+   "hq/team_ravi/learning-20261214-1819__learning__1819.md",
+   "hq/team_ravi/reviews-20261214-1818-2__reviews__1818.md",
+   "hq/team_ravi/reviews-20261214-1818__reviews__1818.md",
+   "hq/team_ravi/teamwork-20261214-1819-2__teamwork__1819.md",
+   "hq/team_ravi/teamwork-20261214-1819__teamwork__1819.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "CHOREOGRAPHY_INTENT.md": [
+    10880,
+    12080
+   ],
+   "REF.md": [
+    9421,
+    9462
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    8884,
+    9418
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

@@ -714,7 +714,7 @@ def pdf_priority_key(d, lane):
         # CTXREV-2213-1213: UPDF-APPLY (anchoring an approved PDF) is PDF-line work,
         # after build/verify inside its unit but ahead of non-PDF rows; excluding it
         # put unit-less UALT-ABUNIT-1 (T2) ahead of T1 UPDF-APPLY-U03 rows at queue head.
-        subtype = 2 if i.startswith('UPDF-APPLY') else 1 if 'VERIFY' in i else 0
+        subtype = 3 if i.startswith('UALT') or (d.get('family') or '').upper()=='UALT' else 2 if i.startswith('UPDF-APPLY') else 1 if 'VERIFY' in i else 0  # GATE-APPLY-PRIORITY-1816: unit-less UALT A/B after APPLY anchoring
         return (0, unit_rank(d), subtype, tier, upd)
     return (2, 0, 0, tier, upd)
 
@@ -900,10 +900,10 @@ def test():
     w('13', 'id: GAPCLOSE-MAIN9999-1213\nfamily: GAPCLOSE\nlane: noema\nstatus: pending\ntarget_file: "j"')
     w('14', 'id: DONE-1\nrow: 14\nfamily: UPDF\nstatus: done\ntarget_file: "k"')
     w('15', 'id: REVIEW-14\nfamily: REVIEW\nlane: noema\nstatus: pending\nreviews_row: 14\ntarget_file: "plans/jobs/ctx/14.md"')
-    # PDF-PRIORITY-1803 planted rows: U02 UPDF outranks U11 UPDF and a GAP row; held U02 stays unclaimable
+    # PDF-PRIORITY-1803 planted rows: U06 (approval-nearest, U1-5 approved) UPDF outranks U11 UPDF and a GAP row; held U02 stays unclaimable
     w('16', 'id: UPDF-FIX-U11-FRESH\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-11/x.pdf"\ntier: T0\nupdated: "2026-01-01"')
     w('17', 'id: GAP-B050-X\nfamily: GAP\nlane: context\nstatus: pending\ntarget_file: "plans/context/B050.md"\ntier: T0\nupdated: "2026-01-01"')
-    w('18', 'id: UPDF-MATCH-PRIO\nfamily: UPDF-MATCH\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-02/consolidation.json"\ntier: T3\nupdated: "2026-12-31"')
+    w('18', 'id: UPDF-MATCH-PRIO\nfamily: UPDF-MATCH\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-06/consolidation.json"\ntier: T3\nupdated: "2026-12-31"')
     w('19', 'id: UPDF-FIX-U02-HELD\nfamily: UPDF\nlane: context\nstatus: pending\nwaiting_for: JSON-COMPARTMENTS\ntarget_file: "q"')
     global ALLOC
     oldA = ALLOC; ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
@@ -920,7 +920,7 @@ def test():
               and 'UPDF-DESC-U03-OLD' not in [d['id'] for d in overflow()] and 'UPDF-MATCH-PRIO' in cq)
     print('MAIN99-SKIP', 'PASS' if ok_m99 else 'FAIL', sorted(main99_units()))
     ok_prio = (cq.index('UPDF-MATCH-PRIO') < cq.index('UPDF-FIX-U11-FRESH') < cq.index('GAP-B050-X')
-               and 'UPDF-FIX-U02-HELD' not in cq and unit_of(by_id['UPDF-MATCH-PRIO']) == '02'
+               and 'UPDF-FIX-U02-HELD' not in cq and unit_of(by_id['UPDF-MATCH-PRIO']) == '06'
                and unit_of(by_id['UPDF-FIX-U11-FRESH']) == '11'
                and [d['id'] for d in overflow()][0] == 'UPDF-MATCH-PRIO')
     print('PDF-PRIORITY', 'PASS' if ok_prio else 'FAIL', cq)
@@ -1472,6 +1472,32 @@ def _frozen_beat(d):
             if n in FROZEN_BEATS:
                 return n
     return None
+STAGE_QUEUE_FILE = os.environ.get('LANE_QUEUE_STAGE_QUEUE') or os.path.expanduser(
+    '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/STAGE_QUEUE.jsonl')
+_STAGEQ_CACHE = {}
+def _stage_queued_job_ids():
+    """job_ids whose stage_writer spool is still queued (not landed).
+    GATE-REVIEW-STAGEQUEUED-1813 (row 56954, learning-1813): row 41691 was
+    handed to review while its spool sat in STAGE_QUEUE (rem still base
+    blob), so a verdict could flip done before landing was proven."""
+    try:
+        mt = os.path.getmtime(STAGE_QUEUE_FILE)
+    except OSError:
+        return set()
+    if _STAGEQ_CACHE.get('mt') != mt:
+        ids = set()
+        try:
+            for line in open(STAGE_QUEUE_FILE):
+                try:
+                    jid = json.loads(line).get('job_id')
+                except Exception:
+                    continue
+                if jid:
+                    ids.add(jid)
+        except OSError:
+            pass
+        _STAGEQ_CACHE.clear(); _STAGEQ_CACHE.update(mt=mt, ids=ids)
+    return _STAGEQ_CACHE['ids']
 def _review_skip_reason(d, who, now):
     """Why claim-review cannot hand row d to who, or '' if it can.
     GATE-CLAIMREVIEW-EMPTY-0043 (2026-12-14): dispatcher LOG 00:35-00:39
@@ -1489,6 +1515,8 @@ def _review_skip_reason(d, who, now):
                 f"claimed_by={d.get('claimed_by', '-')})")
     if who.lower() in ('learning', 'noema-learning') and 'learn' in (d.get('id') or '').lower():
         return 'learning own-id row'
+    if (d.get('id') or '') in _stage_queued_job_ids():
+        return 'stage spool still queued, not landed (review after landing readback)'
     frozen = _frozen_beat(d)
     if frozen is not None:
         return f'frozen beat B{frozen:03d} (Hadi B041-B048 freeze, never flip/review)'
@@ -1607,6 +1635,24 @@ def test_review_claim():
                              and 'learning own-id' in reasons3)
                 print('CLAIMREVIEW-FROZEN', 'PASS' if ok_frozen else 'FAIL', got3, skipped3)
                 ok = ok and ok_frozen
+                # GATE-REVIEW-STAGEQUEUED-1813 planted (row 56954): OK-ROW's
+                # spool still queued -> skipped with named reason, got empty;
+                # queue drained -> handed out again.
+                global STAGE_QUEUE_FILE
+                _old_sq = STAGE_QUEUE_FILE
+                try:
+                    _sq = os.path.join(tmp3, 'STAGE_QUEUE.jsonl')
+                    open(_sq, 'w').write(json.dumps({'job_id': 'OK-ROW'}) + '\n')
+                    STAGE_QUEUE_FILE = _sq; _STAGEQ_CACHE.clear(); _ROWS_CACHE.clear()
+                    got4, skipped4, _ = claim_review_detailed('noema-learning', 4, dry_run=True)
+                    ok_sq = (got4 == [] and any('stage spool still queued' in r for _, r in skipped4))
+                    open(_sq, 'w').write(''); _STAGEQ_CACHE.clear(); _ROWS_CACHE.clear()
+                    got5, _, _ = claim_review_detailed('noema-learning', 4, dry_run=True)
+                    ok_sq = ok_sq and len(got5) == 1 and got5[0].endswith('932.md')
+                    print('CLAIMREVIEW-STAGEQUEUED', 'PASS' if ok_sq else 'FAIL', got4, skipped4, got5)
+                    ok = ok and ok_sq
+                finally:
+                    STAGE_QUEUE_FILE = _old_sq; _STAGEQ_CACHE.clear()
             finally:
                 shutil.rmtree(tmp3)
         finally:
