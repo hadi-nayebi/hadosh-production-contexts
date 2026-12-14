@@ -5,12 +5,16 @@ family: AUDIO
 beat: "B026"
 owner: ravi
 lane: dispatcher
-status: pending
-updated: "2026-12-13 23:59 EST"
+status: done-unreviewed
+claimed_by: dispatcher
+updated: "2026-12-14 02:33 EST"
 target_file: plans/context/units/unit-03/b026_audio_exec2201.md
 measurable: "loudness of staged ravi-b026 vs B025/B027 neighbours measured in dB and within +/-1 dB (or gain fix enqueued via stage_writer with spool!=base); pace verdict stamped syl/s vs 4.8-5.4 band (retake Ravi or ear-gate waiver with source); grep b026-ravi-r-1213 in target+this row >=1 each"
 src: "review of row 28137 AUDIO-U03-B026-RAVI eff-no ok4/wrong3 2026-12-13 23:59 EST"
 ---
+
+done-partial 3 EST AUDIO-U03-B026-RAVI-R
+
 
 # AUDIO-U03-B026-RAVI-R redo (narrow)
 
@@ -25,3 +29,10 @@ Do only the unmeasured checks from 28137: (1) loudness of staged ravi-b026 vs
 neighbours within +/-1 dB, measured, gain fix via stage_writer.py enqueue if out;
 (2) pace verdict in syl/s vs band — Ravi retake (never clone, FINAL-RUN gate) or
 ear-gate waiver stamped with source. Token: b026-ravi-r-1213.
+
+## Report b026-ravi-r-1213 (2026-12-14 02:33 EST)
+Loudness measured: B025 -20.19 / old B026 -20.53 / B027 -20.36 LUFS (within +/-1 dB).
+Pace old 4.21 syl/s below band -> Ravi retake speed135: 27 syl/5.620 s = 4.80 syl/s,
+-20.40 LUFS TP -2.00, sha256 d081296d. Enqueued 1797233575899-AUDIO-U03-B026-RAVI-R
+spool d081296d != base 0bb18a0b. Evidence in target b026_audio_exec2201.md.
+NOT claimed: ASR/onset-regen/ear/live/landed (enqueued only).

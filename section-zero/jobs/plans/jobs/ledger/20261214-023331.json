@@ -1,0 +1,183 @@
+[
+ {
+  "job_id": "GAPCLOSE-REV1728-1213-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/GAPCLOSE-REV1728-1213-R.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GAPCLOSE-REV1728-1213-R.md": [
+    0,
+    919
+   ]
+  },
+  "steps": [],
+  "stage": "context",
+  "status": "done-unreviewed",
+  "what": "re-verified 1548/FWD1723/MAIN1725 settled, grep rev1728-1213 2/5/1, zero new flips, done-unreviewed",
+  "enqueued_at": 1797233320.005174
+ },
+ {
+  "job_id": "CTX-CLK-B002",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1875.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "TLDR-0227-1214 review/re-own",
+  "enqueued_at": 1797233391.592986
+ },
+ {
+  "job_id": "CTX-CLK-B005",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1878.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "TLDR-0227-1214 review/re-own",
+  "enqueued_at": 1797233393.6912196
+ },
+ {
+  "job_id": "ATOM-B042-1-V",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33658.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "TLDR-0227-1214 review/re-own",
+  "enqueued_at": 1797233395.4039698
+ },
+ {
+  "job_id": "MAIN-OWED-2213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0227-1214 review/re-own",
+  "enqueued_at": 1797233398.1047618
+ },
+ {
+  "job_id": "ESC-B099-INTEGRATE-0200",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33985.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0227-1214 review/re-own",
+  "enqueued_at": 1797233399.394405
+ },
+ {
+  "job_id": "STORAGE-ARCHIVE-LIST",
+  "author": "ravi",
+  "files": [
+   "context/reports/STORAGE-ARCHIVE-LIST.md",
+   "jobs/ctx/24202.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "STORAGE-ARCHIVE-LIST.md": [
+    0,
+    5257
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 24202 archive list: 9 candidates, all NO-DELETE pending approval, df 48G/150G 33%, zero deletions",
+  "enqueued_at": 1797233416.5034423
+ },
+ {
+  "job_id": "ESC-B021-INPUTS-0220",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34272.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797233426.4465702
+ },
+ {
+  "job_id": "CTX-CLK-B003",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1876.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797233427.7588813
+ },
+ {
+  "job_id": "SYNC-MERGE-0233",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/14443-R.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/21888.md",
+   "jobs/ctx/26497.md",
+   "jobs/ctx/AUDIO-U03-B026-RAVI-R.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0233",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

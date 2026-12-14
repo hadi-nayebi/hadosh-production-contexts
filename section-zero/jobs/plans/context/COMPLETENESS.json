@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 02:16 EST",
+ "generated": "2026-12-14 02:28 EST",
  "beats": 216,
  "overall": 55.2,
  "schema": "v2-11rows",
@@ -16,11 +16,11 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 111,
+ "plan_ready": 110,
  "all_rows_met": 90,
- "plan_ready_all_files": 111,
+ "plan_ready_all_files": 110,
  "beats_all_files": 216,
- "plan_ready_canonical": 92,
+ "plan_ready_canonical": 91,
  "beats_canonical": 195,
  "plan_ready_noncanonical": 19,
  "plan_ready_noncanonical_ids": [
@@ -121,8 +121,8 @@
   "clock",
   "assets"
  ],
- "gaps_open": 84,
- "checked_rows": 4103,
+ "gaps_open": 85,
+ "checked_rows": 4099,
  "units": [
   {
    "name": "Opening and the task",
@@ -192,8 +192,8 @@
    "score": 82.9,
    "live_beats": 16,
    "status": "live",
-   "gaps_open": 2,
-   "checked": 369,
+   "gaps_open": 3,
+   "checked": 365,
    "collections": [
     "b021-025",
     "b026-030",
@@ -2019,10 +2019,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 0,
-   "plan_ready": true,
+   "gaps_open": 1,
+   "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 0,
+   "needed_gaps": 1,
    "ceremony_missing": [
     "handoff"
    ],
@@ -2149,7 +2149,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 29,
+   "checked": 25,
    "clock_note": "CLOCK.md measured row",
    "live": true,
    "built": true
