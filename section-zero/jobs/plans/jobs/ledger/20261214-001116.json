@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U03-17",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/UPDF-APPLY-U03-17.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B036.md": [
+    97572,
+    98886
+   ],
+   "UPDF-APPLY-U03-17.md": [
+    0,
+    558
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B036 s1 to approved Unit 3 PDF v5 P31",
+  "enqueued_at": 1797224836.435879
+ },
+ {
+  "job_id": "CONVERGE-0005-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B032.md",
+   "context/B101.md",
+   "context/B106.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/31762.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B001.md": [
+    46137,
+    46840
+   ],
+   "B032.md": [
+    34323,
+    35068
+   ],
+   "B101.md": [
+    14010,
+    14741
+   ],
+   "B106.md": [
+    100949,
+    101540
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "converge: B032/B001 staging enqueued, B106 exec2141 settled, B101 U12 render chunk A governing rows; HQ union 1673; lessons L-699..702",
+  "enqueued_at": 1797224859.043008
+ },
+ {
+  "job_id": "DASH-FUTURE-BYPASS-0051",
+  "author": "ravi",
+  "files": [
+   "context/gitq.py",
+   "context/jobcommit.py",
+   "context/pusher.py",
+   "context/reports/DASH-FUTURE-BYPASS-0051.md",
+   "jobs/ctx/10618.md"
+  ],
+  "lines_added": 133,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "DASH-FUTURE-BYPASS-0051.md": [
+    0,
+    1966
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "future-stamp gate at enqueue/pusher funnel: gitq.future_updated_offenders, enqueue raises, jobcommit set-scan exit16, plan_batch push-time skip; planted refused, real passes",
+  "enqueued_at": 1797224876.1182926
+ },
+ {
+  "job_id": "GAPCLOSE-REV2118-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV2118-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review effective yes ok4/wrong1 dispatcher fresh",
+  "enqueued_at": 1797224949.0101442
+ },
+ {
+  "job_id": "GAPCLOSE-FWD2123-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD2123-1213.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok5/wrong0",
+  "enqueued_at": 1797224997.0277376
+ },
+ {
+  "job_id": "SYNC-MERGE-0011",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12314.md",
+   "jobs/ctx/8464.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

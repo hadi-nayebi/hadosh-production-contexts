@@ -522,10 +522,18 @@ def main(argv):
             if _ol:
                 print(f'jobcommit: REFUSED {job_id} - old letter ids on own pass lines in {os.path.basename(_f)}: ' + ', '.join(f'{a}->{b}' for a,b in _ol) + '; rewrite to point ids (BEAT_IDS.md), then commit again')
                 return 15
-    # FUTURE-STAMP GATE (row 10510): see future_updated_gate.
+    # FUTURE-STAMP GATE (row 10510; row 10618: scan the whole commit set, not
+    # only the committing job - a future-stamped row riding another job's
+    # commit bypassed this gate; gitq.enqueue + pusher.plan_batch re-check).
     _fut = future_updated_gate(jt)
     if _fut:
         print(f'jobcommit: REFUSED {job_id} - updated "{_fut}" is in the future (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M}); stamp from the clock at write, never an estimated end, then commit again'); return 16
+    _fut_set = gitq.future_updated_offenders(
+        [os.path.relpath(os.path.realpath(_f), os.path.realpath(L)) for _f in files])
+    if _fut_set:
+        print(f'jobcommit: REFUSED {job_id} - job file(s) in this commit set stamped in the future: '
+              + ', '.join(f'{_r} updated "{_s}"' for _r, _s in _fut_set)
+              + f' (America/New_York now {datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M}); fix that row\'s stamp from the clock, then commit again'); return 16
     # VERSION-FIELD GATE (REV-0343): see stale_version_field.
     for _f in files:
         _sv = stale_version_field(_f, open(_f, errors='ignore').read())

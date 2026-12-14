@@ -7,7 +7,8 @@ Queue file: plans/context/gitq/QUEUE.jsonl, one JSON object per line:
   {"ts": epoch, "job_id": "CTX-W-B036", "msg": "...", "author": "ravi", "files": ["context/B036.md", ...]}
 files are paths relative to plans/. The pusher reads file CONTENT at push time (latest state wins).
 """
-import os, json, time, fcntl, contextlib, hashlib
+import os, json, time, fcntl, contextlib, hashlib, re, datetime
+from zoneinfo import ZoneInfo
 
 L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
 QD = L + 'context/gitq/'
@@ -46,6 +47,35 @@ def _key(job_id, msg, files):
         h.update(b'\0')
     return hashlib.sha1(f'{job_id}\0{msg}\0{h.hexdigest()}'.encode()).hexdigest()
 
+def future_updated_offenders(rels, now=None):
+    """FUTURE-STAMP GATE at the enqueue layer (row 10618 DASH-FUTURE-BYPASS-0051):
+    jobcommit.py's gate (row 10510) only ran for the committing job, so a row
+    written directly (10513 stamped 7 min ahead, no gitq entry under its id)
+    landed via another commit/sweep unchecked. Every path that lands a job
+    file funnels through enqueue() or pusher.plan_batch(), so both call this:
+    returns [(rel, stamp)] for jobs/ctx/*.md whose updated: is >2 min ahead
+    of America/New_York now (minute-precision rounding stays legal)."""
+    now = now or datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    out = []
+    for r in rels:
+        if not re.match(r'jobs/ctx/[^/]+\.md$', r):
+            continue
+        try:
+            t = open(L + r, errors='ignore').read(3000)
+        except OSError:
+            continue
+        m = re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', t, re.M)
+        if not m:
+            continue
+        try:
+            stamp = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+        except ValueError:
+            continue
+        if (stamp - now).total_seconds() > 120:
+            out.append((r, m.group(1)))
+    return out
+
+
 def enqueue(job_id, msg, author, files):
     # FIX-0158 (Context): a directory path in a queued entry crashed the pusher
     # (IsADirectoryError 01:55, all commits stalled). Expand directories to their files.
@@ -60,6 +90,13 @@ def enqueue(job_id, msg, author, files):
     files = _ex
     e = {'ts': time.time(), 'job_id': job_id, 'msg': msg, 'author': author,
          'files': sorted({rel(f) for f in files})}
+    _fut = future_updated_offenders(e['files'])
+    if _fut:
+        raise ValueError('future-stamp gate (row 10618): refusing to enqueue job file(s) '
+                         + ', '.join(f'{r} updated "{s}"' for r, s in _fut)
+                         + ' >2 min ahead of America/New_York now '
+                         + datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
+                         + '; stamp from the clock at write, never an estimated end')
     e['key'] = _key(job_id, msg, e['files'])
     recent = QD + 'RECENT.keys'
     with locked():
@@ -140,3 +177,37 @@ def recover_inflight():
         try: es.append(json.loads(l))
         except Exception: pass
     put_back(es); os.remove(p); return len(es)
+
+
+def selftest_future_gate():
+    """Planted bad case + real row (row 10618): a scratch job file stamped
+    30 min ahead must be refused by enqueue() itself (the direct path that
+    bypassed jobcommit), and the real row 10618 must pass the same check.
+    The scratch file is removed; nothing is queued."""
+    now = datetime.datetime.now(ZoneInfo('America/New_York'))
+    fut = (now + datetime.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M')
+    scratch = L + 'jobs/ctx/ZZ-FUTURE-GATE-TEST.md'
+    ok = True
+    try:
+        open(scratch, 'w').write(f'---\nid: ZZ-FUTURE-GATE-TEST\nstatus: pending\nupdated: "{fut}"\n---\nplanted\n')
+        try:
+            enqueue('ZZ-FUTURE-GATE-TEST', 'pending: planted future stamp', 'ravi', [scratch])
+            print(f'FAIL planted future-stamped job file (updated {fut}) was enqueued')
+            ok = False
+        except ValueError as ex:
+            print(f'planted refused: {ex}')
+        real = future_updated_offenders(['jobs/ctx/10618.md'])
+        print(f'real row 10618 offenders: {real}')
+        ok = ok and real == []
+    finally:
+        if os.path.exists(scratch):
+            os.remove(scratch)
+    print('future-gate selftest:', 'PASS' if ok else 'FAIL')
+    return ok
+
+
+if __name__ == '__main__':
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == '--selftest-future-gate':
+        sys.exit(0 if selftest_future_gate() else 1)
+    print(f'gitq depth {depth()}')

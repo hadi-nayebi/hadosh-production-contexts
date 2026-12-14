@@ -418,11 +418,19 @@ def parse_msg(m):
     return (mm.group(1), mm.group(2), mm.group(3).strip()) if mm else ('?', '?', (m or '').strip())
 
 
+FUTURE_REFUSED = []  # row 10618: job files skipped by plan_batch's future-stamp gate this cycle
+
+
 def plan_batch(groups, sweep, rem):
     """FIX-2235: every queued job -> ONE tree / ONE commit. Returns (items, ledger, totals, size).
     A path touched by several jobs is pushed once (content read at push time = latest);
-    its lines are credited to the first job listing it, the others list the file with 0 lines."""
+    its lines are credited to the first job listing it, the others list the file with 0 lines.
+    Row 10618: content is read at push time, so a job file edited to a future
+    updated: after enqueue (or arriving via branchsync extra-push, never
+    enqueued) is re-checked here and skipped, never landed; the rest of the
+    batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
+    FUTURE_REFUSED.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
@@ -435,6 +443,8 @@ def plan_batch(groups, sweep, rem):
         for rel in rels:
             p = L + rel
             if not os.path.exists(p): continue
+            if gitq.future_updated_offenders([rel]):
+                FUTURE_REFUSED.append(rel); continue
             data = open(p, 'rb').read(); rp = PRE + rel
             if rem.get(rp) == blob_sha(data): continue
             try: txt = data.decode()
@@ -580,6 +590,9 @@ def cycle(dry=False):
         skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
+        if FUTURE_REFUSED:
+            notes.append('future-stamp gate refused (row 10618, fix stamp + re-enqueue): '
+                         + ', '.join(sorted(set(FUTURE_REFUSED))))
         if not items:
             notes.append('nothing changed vs branch')
         else:

@@ -2863,3 +2863,10 @@ Stamp: Ravi applied through L-701, MANIFESTO-0000 00:00 EST.
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught, fm-parse counts in manifesto-00 | 00:00 EST |
+
+## Applied-by — Converge, L-699..L-702 (CONVERGE-0005-1214, 2026-12-14 00:05 EST)
+| L-699 wrong-lane-row-false-stale | applied: ESC staging rows 30632/30839/30512 merged as governing status only, staging writes left to their owners, no scene JSON touched by Converge | 00:05 EST |
+| L-700 flip-claimed-is-not-flipped | applied: fm status re-read before governing rows — 30632/30839/30512 done-unreviewed, GAPCLOSE-EXEC2141-1213 done eff-yes, token CONVERGE-0005-1214 grep1 in B032/B001/B106/B101 | 00:05 EST |
+| L-701 claimed-plus-expired-waiting-is-a-ghost | applied: ghost rows 18859/21888 (t-095, dl00:24) not counted live in this run's merge accounting | 00:05 EST |
+| L-702 status-counts-parse-front-matter-only | applied: all row statuses this run read from fm block only, counter named fm-parse | 00:05 EST |
+Stamp: Converge applied through L-702, CONVERGE-0005-1214 00:05 EST.
