@@ -255,3 +255,22 @@ Review 3 (reviews/r4-gate-review-3.md, DO NOT DELIVER) listed five blockers. Eac
 | 4 · 13.5–15.5 s: definition tiles ghost out into an empty field | the tiles drop into the flood and the gather starts at the end of N02, so the field always has a forming subject | `units/u1` `n02-card`, flood gather |
 | 5 · 94.5 s facade faded in; 152.15 s window showed the paper | the facade has no fade: it stands behind the city plates from 91.4 s and is uncovered as the city lifts away. The window on the way out shows the finished layer stack the chapter ends on | `units/u2` `win-*` (`time`, `zBias`), `units/u4` `win-room4` asset `tower6` |
 | evidence · frozen stretches missed; blur exemption too wide; contrast header | freeze detector on frame differences (runs under 0.05 for 0.5 s; 39.3, 139.7, 147.4, 149.7 s removed with continuous camera moves); blur exemption only inside declared whip windows, each listed; contrast report names its MP4 and text log | `tools/qa/gate_frames.py`, `tools/qa/text_check.py`, `tools/qa/contrast.py`, `units/u1` camera 39.6, `units/u3` `tw6-cam` |
+
+## Review 4 blockers, and what changed
+
+The fourth independent gate (reviews/r4-gate-review-4.md) said do not deliver: 6 blockers, 7 of 23 shots failed the smell audit. Every fix is a JSON field or an asset; the two engine additions are generic options driven from JSON.
+
+| # | Review 4 found | What changed | Where |
+|---|---|---|---|
+| 1 | 61.03-61.30 s: the three summary lines crossed in flight (hidden from the text QA by `texture`) | The lines fly one at a time, lowest first, each landing before the next leaves (60.75, 61.05, 61.35 s); texture text is now logged and overlap-checked by the QA, and texture at 48 px or more is listed | units/u2 pd-fly1..3, pd-sum/under; engine logText; tools/qa/text_check.py |
+| 2 | 13.67-13.93 s: the tiles faded in place (a 3D panel ignores `out.to.y`) | The tiles lift 0.08 s and fall out of the bottom of the frame under gravity at full opacity (`tracks.at`), then fade out of view | units/u1 n02-card |
+| 3a | 75.67-75.93 and 91.6-92.0 s: two plate crossfades | The plate arrives inside a whip pan (75.45-75.95 s) and leaves inside a whip pan (91.6-92.1 s), at the peak of 320 px motion blur; a pure camera turn keeps the plate in register | units/u2 camera, u2-world `tracks.mblur`, city-* opacity |
+| 3b | The city reads as a grid plate | Night grade: the grey roofs are sunk with a gamma curve, lit windows kept; the network at half strength before "cognitive" | tools/assets/city_grade.py, city_base_night |
+| 3c | "cognitive" only +13% | The whole network, 3x brighter with a soft knee, lights on the word: the city region is 65% brighter after it than before (measured on the composited layers) | city_net_hot, city-cog |
+| 3d | The blue fan reads as a dome | Each fan is six long, low ribbons from its source to six districts across the city | phys-1..6, cog-1..6 |
+| 3e | Labels over busy lines | Both labels sit on a feathered dark quiet zone (`backing`, a new text option), placed clear of the ribbons | c-phys, c-cog; engine nodes.text |
+| 4a | River of flat card icons with 12 px text | The river carries the Blender-rendered laptop, tablet, lease and departure board at river size | obj_* sprites, jobs-* swarms |
+| 4b | Billions wall of one repeated card | 36 different searches, each a real everyday query with its own results layout, spread at random (`assets`, a new swarm option) | tools/assets/search_thumbs.py, search-field |
+| 4c | Grey bars on the 2017 paper | The opening three sentences of the paper's real abstract, set as print | units/u3 l18-print |
+| 5 | 53.25 s: the answer typed before the query finished | Query at 28 characters a second, done by 53.06 s; the answer starts at 53.29 s | p-search-q, p-search-a |
+| 6 | Leader line orphaned at 23.4-23.9 s; freeze tool too lax; no sound effects at 46-92 s or in U4 | The arc leaves with its label; frozen.txt at 0.25/255 with holds listed in video.json; typing, board flaps, two whips, an electric surge, a token cascade on "cognitive", the ability clusters assembling | grew-arc; tools/qa/gate_frames.py; tools/audio/foley.py; video.json audio.effects |
