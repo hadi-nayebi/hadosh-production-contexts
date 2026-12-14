@@ -66,6 +66,9 @@ def _frag_with(bid):
             return os.path.relpath(f, TREE)
     raise SystemExit(f'no root-reachable fragment contains {bid}')
 
+BASE_ERRS, BASE_WARNS, _ = VC.check(os.path.join(TREE, ROOT_REL))
+print(f'baseline tree: {len(BASE_ERRS)} validator errors (known list, e.g. row 33258 early-start/speech-cut), '
+      f'{len(BASE_WARNS)} warnings; positive cases assert no NEW errors')
 U5 = _frag_with('B049')
 B16 = 'system/scenes/section-zero/b016-020.json'
 ROOT = ROOT_REL
@@ -105,6 +108,17 @@ case('26 word_id missing', U5, lambda d: beat(d, 'B049').update(
     words=[{'id': 'w1', 'word': 'Remember'}], events=[{'word_id': 'w-deleted', 'do': 'pulse'}]), 'word_id')
 case('29 speech-coupled bare seconds', U5, lambda d: beat(d, 'B049').update(
     events=[{'at': 1.2, 'speech_coupled': True, 'do': 'reveal'}]), 'bare local seconds')
+# word-anchored pulses (row 33211): planted typo + say-* revert on a beat with a word table
+try:
+    _B38 = _frag_with('B038')
+    _d38 = json.load(open(os.path.join(TREE, _B38)))
+    if isinstance((_d38.get('signals') or {}).get('pulse-speed-b038', {}).get('at'), dict):
+        case('pulse word_id typo', _B38, lambda d: d['signals']['pulse-speed-b038']['at'].update(
+            word_id='B038.w99'), 'word_id B038.w99 not in beat B038 word table')
+        case('pulse say-cue on word-table beat', _B38, lambda d: d['signals']['pulse-speed-b038'].update(
+            at=['say-speed-b038', -0.15]), 'anchor to word_id')
+except SystemExit:
+    pass
 case('16 playUntil missing beat', ROOT, lambda d: d['integration'].update(playUntil='B999'), 'playUntil')
 # 27 needs two files: pause_bounds lives on the root unit, pauses in the beat fragment
 def _case27():
@@ -178,7 +192,7 @@ try:
     pic = sq.content_time(after['sequence']['_beats'], b17a['start'] + 1.0)
     errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
     ok = (abs(b17a['start'] - b17['start'] - 2.0) < 1e-6 and abs(v17a['time'][0] - v17['time'][0] - 2.0) < 1e-6
-          and abs(pic - (b17['start'] + 1.0)) < 1e-6 and not errs)
+          and abs(pic - (b17['start'] + 1.0)) < 1e-6 and not [e for e in errs if e not in BASE_ERRS])
     results.append((ok, 'POS insert +2.0 pause: voice+picture move together, validator passes',
                     f'beat +{b17a["start"]-b17["start"]:.3f} voice +{v17a["time"][0]-v17["time"][0]:.3f} '
                     f'picture src {pic:.3f} errs {errs[:2]}'))
@@ -240,7 +254,7 @@ try:
     root = json.load(open(os.path.join(t, ROOT_REL)))
     anch = [a for a in root['music']['plan']['anchors'] if a.get('beat') == 'B049']
     errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
-    results.append((bool(anch) and not errs, 'POS music anchor stays on its beat after a pause change',
+    results.append((bool(anch) and not [e for e in errs if e not in BASE_ERRS], 'POS music anchor stays on its beat after a pause change',
                     f'errs {errs[:2]}'))
 finally:
     shutil.rmtree(t, ignore_errors=True)
@@ -304,7 +318,7 @@ def case_ok(name, fn):
     try:
         edit(t, ROOT, fn)
         errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
-        results.append((not errs, name, f'errs {errs[:3]}'))
+        results.append((not [e for e in errs if e not in BASE_ERRS], name, f'new errs {[e for e in errs if e not in BASE_ERRS][:3]}'))
     finally:
         shutil.rmtree(t, ignore_errors=True)
 
@@ -326,6 +340,27 @@ case('scope unit option beat without src refused', ROOT,
          dict(_unit_group()['options'][1],
               beats=[{k: v for k, v in _unit_group()['options'][1]['beats'][0].items() if k != 'src'}])])]),
      'no src')
+
+# ---- row 33258: clip before its named beat / speech past window / silent tail -------------------
+case('33258 clip starts before its named beat', U5,
+     lambda d: clip(d, 'voice-b049').update(at=-0.3), 'before its named beat B049')
+def _speech_cut(d):
+    c = clip(d, 'voice-b049'); c['len'] = 8.0
+    c['voices']['ravi'] = {'asset': 'ravi-b049', 'len': 8.0}   # speech ends 8.44: 0.44s cut
+case('33258 speech past window (cut)', U5, _speech_cut, 'of speech past window (cut) in beat B049')
+def _silent_tail():
+    t = fresh()
+    try:
+        # voice-b032-01 hadi: speech ends 2.52, file 2.96; len 2.60 cuts only silence
+        edit(t, _frag_with('B032'), lambda d: clip(d, 'voice-b032-01').update(len=2.60))
+        errs, warns, _ = VC.check(os.path.join(t, ROOT_REL))
+        ok = (any('voice-b032-01' in w and 'silent tail past window' in w for w in warns)
+              and not any('voice-b032-01 [hadi]' in e and 'speech past window' in e for e in errs))
+        results.append((ok, '33258 silent tail past window WARN only',
+                        '' if ok else f'warns {[w for w in warns if "b032-01" in w]} errs {[e for e in errs if "b032-01" in e]}'))
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+_silent_tail()
 
 for ok, name, note in results:
     print(('PASS' if ok else 'FAIL'), name, note if not ok else '')

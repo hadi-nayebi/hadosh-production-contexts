@@ -7,9 +7,16 @@ unwritable by schema; this module ERRORs on every one that can still be typed:
   stored film time     beat/unit/clip/variant/music start|end|time|at_s|duration_s below root (2,3,5,25,30)
   one onset            variants carry no time; resolved speech onset identical in every mode (3)
   overlap              narration speech spans, per voice mode, never overlap; speech inside its beat (1)
+  beat start / end cut a narration clip never starts before its NAMED beat (the clip names its beat;
+                       assigning it to the beat containing its start hid 8 early clips, AUDIO-BASE-100
+                       row 24842/33258); speech past the clip window is an ERROR, a silent tail past
+                       the window is a WARN (speech_s = audible span, tools/audio_meta.py)
   anchors              every ["Bxxx", off] / "@Bxxx" / music anchor names an existing beat (5,7,9,20)
   layers               beat/unit visual.nodes: windows inside the compartment, explicit end,
                        no offset/time_shift wrapper (7,20,21); word_id events exist in the word table (26,29)
+  pulses               at = {beat, word_id, offset_s} resolves in the beat word table (planted typo
+                       ERRORs); a pulse for a beat WITH a word table storing absolute seconds or a
+                       say-* cue ERRORs; legacy pulses on beats without a word table are INFO-counted
   identity             duplicate beat ids, fragment included twice, unit order/ranges tile the film (9,10,11)
   assets               referenced ids + files exist; dur_s/speech_s/sha256 match the file (4,12,30)
   silent / sfx         hold_s > 0 and no voice; voice beat has a take; sfx only from the approved list (13,14)
@@ -278,15 +285,18 @@ def check(root_path):
     if abs((root.get('duration') or 0) - s['duration']) > 0.001:
         E.append(f'root duration cache {root.get("duration")} != derived {s["duration"]} '
                  f'(run tools/sequence_cache.py --write)')
-    # narration per mode: speech spans, one onset, inside beat (1,3)
+    # narration per mode: speech spans, one onset, inside beat (1,3); clip start vs its named
+    # beat + speech past window (row 33258: src beats got lo=start-1.0, so a clip starting before
+    # its own beat passed; the end-cut was WARN only even when speech was cut)
     vm = s.get('voice_modes') or {}
     modes = vm.get('modes') or {'single': {'order': []}}
+    _seen_anchor = set()
     for mk, M in modes.items():
         spans = []
         for c in s.get('audio', []):
             if c.get('voices') is None:
                 continue
-            o = c
+            o = c; key = 'clip'
             if c.get('voices'):
                 key = next((k for k in (M.get('order') or []) if c['voices'].get(k)), None)
                 if key is None:
@@ -303,11 +313,38 @@ def check(root_path):
             if on < lo or off > hi or on >= b['end']:
                 E.append(f'narration {c["id"]} [{mk}]: speech {on:.3f}-{off:.3f} outside beat {c["beat"]} '
                          f'{b["start"]:.3f}-{b["end"]:.3f}')
+            if (c['id'], key) not in _seen_anchor:      # same take picked by two modes: report once
+                _seen_anchor.add((c['id'], key))
+                rel = o['time'][0] - b['start']
+                if rel < -0.001:
+                    E.append(f'narration {c["id"]} [{key}]: clip starts {-rel:.3f}s before its named beat {c["beat"]}')
+                past = (a['speech_s'][1] - ss) - (o['time'][1] - o['time'][0])
+                if past > 0.05:
+                    E.append(f'narration {c["id"]} [{key}]: {past:.3f}s of speech past window (cut) in beat {c["beat"]}')
+                elif (a['dur_s'] - ss) - (o['time'][1] - o['time'][0]) > 0.15:
+                    W.append(f'narration {c["id"]} [{key}]: {(a["dur_s"] - ss) - (o["time"][1] - o["time"][0]):.3f}s silent tail past window in beat {c["beat"]}')
         spans.sort()
         for (a0, a1, ai, _), (b0, b1, bi, _) in zip(spans, spans[1:]):
             if b0 < a1 - 0.0005:
                 E.append(f'narration overlap [{mk}]: {ai} speech ends {a1:.3f} but {bi} starts {b0:.3f} '
                          f'({(a1 - b0) * 1000:.0f} ms)')
+    # held takes (voice key in no mode, e.g. hadi_held/previous): never play, so early-start /
+    # speech-cut is a WARN naming the defect a restore would ship (B022/B023/B031 in row 33258)
+    playable = {k for M in modes.values() for k in (M.get('order') or [])}
+    for c in s.get('audio', []):
+        for k, o in (c.get('voices') or {}).items():
+            if not o or k in playable or 'time' not in o:
+                continue
+            a = assets.get(o['asset']) or {}
+            if not a.get('speech_s'):
+                continue
+            b = rb[c['beat']]; ss = float(o.get('sourceStart', c.get('sourceStart', 0)))
+            rel = o['time'][0] - b['start']
+            if rel < -0.001:
+                W.append(f'narration {c["id"]} [{k}]: held take starts {-rel:.3f}s before its named beat {c["beat"]} (not in any voice mode)')
+            past = (a['speech_s'][1] - ss) - (o['time'][1] - o['time'][0])
+            if past > 0.05:
+                W.append(f'narration {c["id"]} [{k}]: held take {past:.3f}s of speech past window (cut) in beat {c["beat"]} (not in any voice mode)')
     # sfx inside beat (14); clip windows inside beat
     for c in s.get('audio', []):
         b = rb[c['beat']]
@@ -517,6 +554,38 @@ def check(root_path):
                 for k2, v2 in (c.get('voices') or {}).items():
                     if isinstance(v2, dict) and 'time' in v2:
                         E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")} voices.{k2}: stores time')
+    # word-anchored pulses (row 33211): {beat, word_id, offset_s}, peak = word onset + offset_s
+    import re as _re
+    legacy_pulses = anchored_pulses = 0
+    for d in frags.values():
+        for name, sg in (d.get('signals') or {}).items():
+            if not isinstance(sg, dict) or sg.get('type') != 'pulse':
+                continue
+            at = sg.get('at')
+            entries = at if isinstance(at, list) and at and all(isinstance(a, dict) for a in at) else [at]
+            if all(isinstance(a, dict) for a in entries):
+                anchored_pulses += 1
+                for a in entries:
+                    if set(a) != {'beat', 'word_id', 'offset_s'}:
+                        E.append(f'pulse {name}: anchor keys {sorted(a)} != beat/word_id/offset_s')
+                        continue
+                    b = bid.get(a['beat'])
+                    if b is None:
+                        E.append(f'pulse {name}: beat {a["beat"]} does not exist'); continue
+                    w = next((x for x in (b.get('words') or []) if x.get('id') == a['word_id']), None)
+                    if w is None:
+                        E.append(f'pulse {name}: word_id {a["word_id"]} not in beat {a["beat"]} word table')
+                    elif not isinstance(w.get('onset_s'), (int, float)):
+                        E.append(f'pulse {name}: word {a["word_id"]} has no onset_s')
+                    if not isinstance(a['offset_s'], (int, float)) or abs(a['offset_s']) > 2:
+                        E.append(f'pulse {name}: offset_s {a["offset_s"]!r} not a small peak offset')
+            else:
+                legacy_pulses += 1
+                m = _re.search(r'-b(\d+(?:\.\d+)?)$', name)
+                tb = 'B' + m.group(1).zfill(3) if m else None
+                if tb and (bid.get(tb) or {}).get('words'):
+                    E.append(f'pulse {name}: stores absolute seconds / say-* cue for beat {tb} '
+                             f'with a word table (anchor to word_id {{beat, word_id, offset_s}})')
     # legacy picture INFO: source-timecode composition, counted not errored
     clocks = [0]
     def count_clocks(n):
@@ -530,7 +599,8 @@ def check(root_path):
                 count_clocks(x)
     count_clocks(root.get('root'))
     info = {'beats': len(ids), 'clips': len(clips), 'duration': s['duration'],
-            'legacy_clock_wrappers': clocks[0], 'manifest': manifest_hash(root_path)}
+            'legacy_clock_wrappers': clocks[0], 'anchored_pulses': anchored_pulses,
+            'legacy_pulses': legacy_pulses, 'manifest': manifest_hash(root_path)}
     return E, W, info
 
 

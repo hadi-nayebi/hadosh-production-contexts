@@ -36,6 +36,98 @@
       "written": {
         "narration": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history."
       },
+      "words": [
+        {
+          "id": "B038.w01",
+          "word": "Watch",
+          "onset_s": 0.25
+        },
+        {
+          "id": "B038.w02",
+          "word": "the",
+          "onset_s": 0.43
+        },
+        {
+          "id": "B038.w03",
+          "word": "speedboat",
+          "onset_s": 0.59
+        },
+        {
+          "id": "B038.w04",
+          "word": "rise.",
+          "onset_s": 1.07
+        },
+        {
+          "id": "B038.w05",
+          "word": "Its",
+          "onset_s": 1.73
+        },
+        {
+          "id": "B038.w06",
+          "word": "mark",
+          "onset_s": 1.77
+        },
+        {
+          "id": "B038.w07",
+          "word": "on",
+          "onset_s": 2.03
+        },
+        {
+          "id": "B038.w08",
+          "word": "the",
+          "onset_s": 2.21
+        },
+        {
+          "id": "B038.w09",
+          "word": "tray",
+          "onset_s": 2.29
+        },
+        {
+          "id": "B038.w10",
+          "word": "stays",
+          "onset_s": 2.43
+        },
+        {
+          "id": "B038.w11",
+          "word": "put.",
+          "onset_s": 2.79
+        },
+        {
+          "id": "B038.w12",
+          "word": "Speed",
+          "onset_s": 3.49
+        },
+        {
+          "id": "B038.w13",
+          "word": "changes",
+          "onset_s": 3.65
+        },
+        {
+          "id": "B038.w14",
+          "word": "without",
+          "onset_s": 4.13
+        },
+        {
+          "id": "B038.w15",
+          "word": "touching",
+          "onset_s": 4.53
+        },
+        {
+          "id": "B038.w16",
+          "word": "size",
+          "onset_s": 4.93
+        },
+        {
+          "id": "B038.w17",
+          "word": "or",
+          "onset_s": 5.27
+        },
+        {
+          "id": "B038.w18",
+          "word": "history.",
+          "onset_s": 5.57
+        }
+      ],
       "timing": {
         "src": [
           275.87115,
@@ -7460,39 +7552,42 @@
   "signals": {
     "pulse-speed-b038": {
       "type": "pulse",
-      "at": [
-        "say-speed-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w12",
+        "offset_s": -0.022325
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"Speed\" stressed onset film 265.4777 (clip 3.2375s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); SPEED /s/, HF scan 3.245 - 0.0075 calibration)",
-      "sync": "peak = at+attack = 265.4577 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 265.4577 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 279.338825"
     },
     "pulse-axis-b038": {
       "type": "pulse",
-      "at": [
-        "say-axis-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w12",
+        "offset_s": -0.022325
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"Speed\" stressed onset film 265.4777 (clip 3.2375s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); \"axis\" is no longer spoken: the SPEED axis pulses with its label on \"Speed\")",
-      "sync": "peak = at+attack = 265.4577 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 265.4577 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 279.338825"
     },
     "pulse-directions-b038": {
       "type": "pulse",
-      "at": [
-        "say-directions-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w16",
+        "offset_s": -0.187325
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"size\" stressed onset film 266.7527 (clip 4.5125s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); \"directions\" is no longer spoken: the Size axis arrow pulses on \"size\" (SIZE /s/, HF scan 4.520 - 0.0075))",
-      "sync": "peak = at+attack = 266.7327 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 266.7327 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 280.613825"
     },
     "pulse-speedboat-b037": {
       "type": "pulse",
@@ -7520,39 +7615,42 @@
     },
     "pulse-speedboat-b038": {
       "type": "pulse",
-      "at": [
-        "say-speedboat-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w03",
+        "offset_s": -0.024825
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"speedboat\" stressed onset film 262.5752 (clip 0.335s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); SPEED-boat /s/, HF scan 0.280 + old scan/HF offset 0.055)",
-      "sync": "peak = at+attack = 262.5552 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 262.5552 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 276.436325"
     },
     "pulse-mark-b038": {
       "type": "pulse",
-      "at": [
-        "say-mark-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w06",
+        "offset_s": 0.102675
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"mark\" stressed onset film 263.8827 (clip 1.6425s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); MARK /m/, old scan 1.7625 + whisper delta -0.120)",
-      "sync": "peak = at+attack = 263.8627 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 263.8627 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 277.743825"
     },
     "pulse-perpendicular-b038": {
       "type": "pulse",
-      "at": [
-        "say-perpendicular-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w15",
+        "offset_s": 0.150175
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"touching\" stressed onset film 266.6902 (clip 4.45s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); \"perpendicular\" is no longer spoken: the right-angle marks pulse on \"touching\" (TUTCH /t/ burst, estimate +-0.08 s))",
-      "sync": "peak = at+attack = 266.6702 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 266.6702 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 280.551325"
     },
     "pulse-map-b039": {
       "type": "pulse",
@@ -7604,31 +7702,25 @@
     },
     "pulse-history-b038": {
       "type": "pulse",
-      "at": [
-        "say-history-b038",
-        -0.15
-      ],
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w18",
+        "offset_s": 0.105175
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
       "mention": "B038 \"history\" stressed onset film 267.6852 (clip 5.445s of placed B038_ravi.wav, TX-U04-LOCK (row 9551, 2026-12-13); new: the History axis arrow pulses on \"history\" (HIS /h/, broadband scan))",
-      "sync": "peak = at+attack = 267.6652 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object"
+      "sync": "peak = at+attack = 267.6652 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 281.546325"
     }
   },
   "cues": {
-    "say-speed-b038": 279.338825,
-    "say-axis-b038": 279.338825,
-    "say-directions-b038": 280.613825,
     "say-speedboat-b037": 272.38605,
     "say-houseboat-b037": 274.38615,
-    "say-speedboat-b038": 276.436325,
-    "say-mark-b038": 277.743825,
-    "say-perpendicular-b038": 280.551325,
     "say-map-b039": 283.033484,
     "say-arrows-b041": 290.488984,
     "say-houseboat-b042": 293.338184,
-    "say-cutter-b042": 294.538184,
-    "say-history-b038": 281.546325
+    "say-cutter-b042": 294.538184
   },
   "tracks": {},
   "assets": {

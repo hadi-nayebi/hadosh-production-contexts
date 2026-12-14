@@ -73,7 +73,9 @@
  *       impact  squash pulse 0..1 at each contact (1 at the landing, then scaled by the
  *               contact speed), lasting `squashTime` s (default 0.09)
  *   signals {name: {type: "pulse", at, amount?, attack?, release?}}
- *     an emphasis swell, e.g. on a spoken mention. at: scene time, cue, or a LIST of them
+ *     an emphasis swell, e.g. on a spoken mention. at: scene time, cue, a LIST of them, or a
+ *     word anchor {beat, word_id, offset_s} (peak = word onset + offset_s; resolveSequence
+ *     resolves it against beat.words, so no absolute seconds / say-* cue is stored)
  *     (one swell per entry; overlapping swells take the larger value, never add up).
  *     Each swell rises smoothly for `attack` s (default 0.08) to its peak and settles back for
  *     `release` s (default 0.35); zero slope at start, peak and end (no pop). Outputs:
@@ -1463,6 +1465,23 @@
       b.start = R6(t); b.end = R6(t + d); index[b.id] = b;
       seq.push({ id: b.id, S: b.start, dur: R6(d), src: tm.src || null });
       t += d;
+    }
+    // word-anchored pulses: {beat, word_id, offset_s} -> scene time (peak = onset + offset_s)
+    for (const [name, sg] of Object.entries(spec.signals || {})) {
+      if (!sg || sg.type !== 'pulse') continue;
+      const entries = Array.isArray(sg.at) && sg.at.length && sg.at.every(a => a && typeof a === 'object' && !Array.isArray(a)) ? sg.at : [sg.at];
+      if (!entries.every(a => a && typeof a === 'object' && !Array.isArray(a))) continue;
+      const resolved = entries.map(a => {
+        const b = index[a.beat];
+        if (!b) throw Error('pulse ' + name + ': beat ' + a.beat + ' does not exist');
+        const w = (b.words || []).find(x => x.id === a.word_id);
+        if (!w || typeof w.onset_s !== 'number')
+          throw Error('pulse ' + name + ': word_id ' + a.word_id + ' not in beat ' + b.id + ' word table');
+        const base = b.timing && b.timing.src ? b.timing.src[0] : b.start;
+        return R6(base + w.onset_s + (a.offset_s || 0) - (sg.attack === undefined ? 0.08 : sg.attack));
+      });
+      sg._at_anchor = sg.at;
+      sg.at = resolved.length === 1 && !Array.isArray(sg.at) ? resolved[0] : resolved;
     }
     spec._cached_duration = spec.duration;
     spec.duration = R6(t);

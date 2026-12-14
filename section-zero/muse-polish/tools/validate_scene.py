@@ -28,8 +28,10 @@ Checks and reports violations (exit code 1 if any ERROR):
   master      target / gain_db / limiter ceiling present; ceiling below the true-peak target
   voices      (compiler/v2/VOICE_MODES.md) voice_modes: default names a mode; every mode has an order of known keys;
               every clip variant asset exists (ERROR); a clip whose variants are all empty WARNs; per mode, clips that
-              fall back to another key than the mode's `expect` are counted in ONE warning; a variant whose take is
-              longer than its clip window by >0.15 s (would be cut) or more than 3 % shorter than it (timeline mismatch) WARNs
+              fall back to another key than the mode's `expect` are counted in ONE warning; speech past the clip
+              window by >0.05 s ERRORs and a silent tail past it by >0.15 s WARNs (beat-compartment films: this
+              check lives in validate_compartments.py, which also errors on a clip starting before its named
+              beat, row 33258); a take more than 3 % shorter than its window (timeline mismatch) WARNs
   variants    (compiler/v2/VARIANTS.md) every group: fork_beat / rejoin_beat exist, rejoin_beat is the beat after the
               stretch, fork/rejoin = those beats' start times; options have unique ids; default names an option;
               decided is null or an option; exactly one inline option whose beats are the timeline beats from fork_beat
@@ -222,8 +224,15 @@ def main():
                 if o.get('asset') not in assets: E(f'audio {c.get("id")}: voices.{k} asset {o.get("asset")} missing'); continue
                 t = o.get('time') or c.get('time'); L = wav_len(o['asset'])
                 if L and t:
-                    win = t[1] - t[0]; take = L - o.get('sourceStart', c.get('sourceStart', 0) if o['asset'] == c.get('asset') else 0)
-                    if take > win + 0.15: Wn(f'audio {c.get("id")}: voices.{k} take {take:.2f}s longer than its window {win:.2f}s (end cut)')
+                    win = t[1] - t[0]
+                    ss = o.get('sourceStart', c.get('sourceStart', 0) if o['asset'] == c.get('asset') else 0)
+                    take = L - ss
+                    sp = (assets[o['asset']] or {}).get('speech_s')
+                    if s.get('sequence'):
+                        pass    # beat-local form: validate_compartments.py owns early-start + end-cut
+                    elif sp and (sp[1] - ss) - win > 0.05:
+                        E(f'audio {c.get("id")}: voices.{k} {(sp[1] - ss) - win:.3f}s of speech past window (cut)')
+                    elif take > win + 0.15: Wn(f'audio {c.get("id")}: voices.{k} take {take:.2f}s longer than its window {win:.2f}s (silent tail past window)')
                     elif take < win * 0.97: Wn(f'audio {c.get("id")}: voices.{k} take {take:.2f}s >3% shorter than window {win:.2f}s')
         for mk, M in modes.items():
             exp = M.get('expect')

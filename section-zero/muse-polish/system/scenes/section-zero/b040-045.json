@@ -96,6 +96,24 @@
       "layer": "print-b040",
       "why": "EXEC-B042 J1/D5: keepsake card departs film 283.41->283.94, gone before the pair is named"
      }
+    ],
+    "nodes": [
+     {
+      "id": "b042-picture",
+      "type": "group",
+      "src": "plans/context/B042.md:18",
+      "why": "ATOM-B042-2-X: B042 compartment picture node; settled-flower picture holds on one fixed camera for the whole beat, no move",
+      "camera_track": [
+       {
+        "at": ["@B042", 0],
+        "pose": {"yaw": 0.86, "dist": 29.44975, "pitch_deg": 5, "focal": 4047.93, "look": [-2.92, 2.82, 1.71]},
+        "hold": true,
+        "why": "fixed settled-flower camera, constant t=1 — src plans/context/B042.md:18 (flower/pair.py L2; flower/flower.py L10; flower/scene/scene.py L14-19)",
+        "src": "plans/context/B042.md:18"
+       }
+      ],
+      "children": []
+     }
     ]
    },
    "built": {
@@ -146,7 +164,18 @@
       "layer": "b043-tip-glow",
       "why": "P12 both tips light in turn on size/history/speed"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": ["@B043", 0],
+       "pose": "inherited",
+       "hold": true,
+       "why": "ATOM-B043-1-X: camera fixed for all of B043, one static pose key, pose inherited at B043 entry, no interpolation and no camera-move key inside B043; strip/word highlights are the motion, only assets animate (Hadi 2026-12-11 10:14 CAMERA FIXED)",
+       "src": "plans/context/B043.md:139 (camera-fixed line :138, hadi-direction camera fixed :146) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:16"
+      }
+     ]
+    }
    },
    "built": {
     "job": "UPDF-APPLY-U04-B043 row 11151",

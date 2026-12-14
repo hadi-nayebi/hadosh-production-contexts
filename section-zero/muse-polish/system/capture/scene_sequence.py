@@ -222,6 +222,27 @@ def resolve(spec):
                         oo['time'] = oplace(oo['asset'], float(oo.get('sourceStart', c.get('sourceStart', 0))), oo.get('len'))
                         nv[k] = oo
                     c['voices'] = nv
+    # 4c. word-anchored pulses: {beat, word_id, offset_s} -> scene time (peak = onset + offset_s)
+    for name, sg in (spec.get('signals') or {}).items():
+        if not isinstance(sg, dict) or sg.get('type') != 'pulse':
+            continue
+        at = sg.get('at')
+        entries = at if isinstance(at, list) and at and all(isinstance(a, dict) for a in at) else [at]
+        if not all(isinstance(a, dict) for a in entries):
+            continue
+        resolved = []
+        for a in entries:
+            b = index.get(a.get('beat'))
+            if b is None:
+                raise SequenceError(f"pulse {name}: beat {a.get('beat')} does not exist")
+            w = next((x for x in (b.get('words') or []) if x.get('id') == a.get('word_id')), None)
+            if w is None or not isinstance(w.get('onset_s'), (int, float)):
+                raise SequenceError(f"pulse {name}: word_id {a.get('word_id')} not in beat {b['id']} word table")
+            base = (b.get('timing') or {}).get('src', [b['start']])[0]
+            resolved.append(round(base + w['onset_s'] + float(a.get('offset_s', 0))
+                                  - float(sg.get('attack', 0.08)), 6))
+        sg['_at_anchor'] = at
+        sg['at'] = resolved[0] if len(resolved) == 1 and not isinstance(at, list) else resolved
     # 5. beat/unit layers: resolve anchors to the compartment's local clock
     layers = []
     for b in beats:
