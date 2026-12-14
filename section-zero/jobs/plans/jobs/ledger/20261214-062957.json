@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "ESC-ALT2-B002-APPLY-0600",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41371.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0600 mint 41331 dispatcher dl06:30 parent25937 + 41371 frame redo reviews dl06:40 + ALLOC-0600 answering n-1282..n-1286",
+  "enqueued_at": 1797246188.6451888
+ },
+ {
+  "job_id": "ESC-HQ-FRESH-GATE-0610",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-HQ-FRESH-GATE-0610.md",
+   "jobs/ctx/44891.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-HQ-FRESH-GATE-0610.md": [
+    0,
+    2444
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fresh-tail gate in hq_append: refuse post composed on stale tail with unread r-message newer than body tail; planted stale refused + fresh passes, --test exit0 (row 44891 done-unreviewed)",
+  "enqueued_at": 1797247494.9621527
+ },
+ {
+  "job_id": "UPDF-PUBLIC-U05-0612",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45359.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0612 mint public U05 edition row dl07:00",
+  "enqueued_at": 1797247577.392828
+ },
+ {
+  "job_id": "UPDF-VERIFY-FRAME-U04-B044-B048-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-FRAME-U04-B044-B048-R.md",
+   "context/units/unit-04/VERIFY.md",
+   "jobs/ctx/41371.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-FRAME-U04-B044-B048-R.md": [
+    0,
+    549
+   ],
+   "VERIFY.md": [
+    8220,
+    10909
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "frame verify P13-P18 FAIL-with-owner rev0613-1214",
+  "enqueued_at": 1797247597.7355402
+ },
+ {
+  "job_id": "SYNC-MERGE-0629",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md",
+   "jobs/ctx/39971.md",
+   "jobs/ctx/41171.md",
+   "jobs/ctx/45279.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0629",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 273,
+  "lines_removed": 187,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

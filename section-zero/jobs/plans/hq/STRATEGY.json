@@ -1,150 +1,191 @@
 {
- "t": "2026-12-14 06:18",
- "backlog": 2,
- "backlog_with_target": 2,
- "oldest_h": 0.1,
- "finished_1h": 65,
- "reviewed_1h": 63,
+ "t": "2026-12-14 06:27",
+ "backlog": 7,
+ "backlog_with_target": 7,
+ "oldest_h": 0.2,
+ "finished_1h": 74,
+ "reviewed_1h": 67,
  "claimable": {
   "context": 62,
-  "learning": 4,
-  "reviews": 7,
+  "learning": 2,
+  "reviews": 6,
   "noema": 207,
   "teamwork": 0,
-  "dispatcher": 4
+  "dispatcher": 2
  },
- "esc_overdue": 1,
+ "esc_overdue": 0,
  "esc_unclaimed": [
-  {
-   "row": "39971",
-   "id": "ESC-B021-VERIFY-0430",
-   "lane": "dispatcher",
-   "dl": "06:00",
-   "mins": -18
-  },
-  {
-   "row": "35321",
-   "id": "ALARM-CLOSE-8-0315",
-   "lane": "dispatcher",
-   "dl": "06:15",
-   "mins": -3
-  },
-  {
-   "row": "44971",
-   "id": "ESC-STORAGE-ARCHIVE-0610",
-   "lane": "dispatcher",
-   "dl": "06:40",
-   "mins": 22
-  },
   {
    "row": "34787",
    "id": "AUDIO-B103-4-EAR-SWAP",
    "lane": "main",
    "dl": "06:41",
-   "mins": 23
+   "mins": 14
   },
   {
    "row": "37317-R",
    "id": "UPDF-VERIFY-U04-5-R",
    "lane": "reviews",
    "dl": "06:43",
-   "mins": 25
+   "mins": 16
   },
   {
-   "row": "41131",
-   "id": "GATE-ESC-REOWN-0543",
-   "lane": "learning",
-   "dl": "06:45",
-   "mins": 27
-  },
-  {
-   "row": "41171",
-   "id": "GATE-BODY-FUTURE-STAMP-0543",
-   "lane": "learning",
-   "dl": "06:45",
-   "mins": 27
+   "row": "45319",
+   "id": "ESC-HOURLY-MISTAKE-TLDR-0620",
+   "lane": "main",
+   "dl": "06:50",
+   "mins": 23
   }
  ],
  "oldest10": [
   {
-   "row": "29932",
-   "id": "ALT-ADD-B002-R",
-   "lane": "noema",
-   "beat": "B002",
-   "status": "done-unreviewed",
-   "family": "ALT",
-   "owner": "noema",
-   "claimed_by": "noema-execute",
-   "producer": [
-    "noema",
-    "noema-execute"
-   ],
-   "target_file": "plans/context/units/unit-01/alt-1/alt-u01-1.json",
-   "updated": "2026-12-14 06:14 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "40691",
-   "id": "GATE-ALARM-AGE-0520",
+   "row": "41171",
+   "id": "GATE-BODY-FUTURE-STAMP-0543",
    "lane": "learning",
    "beat": "ALL",
    "status": "done-unreviewed",
-   "family": "GATE",
+   "family": "PROCESS",
    "owner": "ravi",
-   "claimed_by": "learning",
+   "claimed_by": "noema-learning",
    "producer": [
     "learning",
+    "noema-learning",
     "ravi"
    ],
-   "target_file": "plans/context/comm_audit.py",
+   "target_file": "plans/context/jobcommit.py",
+   "updated": "2026-12-14 06:18 EST",
+   "age_h": 0.2
+  },
+  {
+   "row": "44811",
+   "id": "ESC-ALT2-B002-APPLY-0610",
+   "lane": "dispatcher",
+   "beat": "B002",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "staging muse/sz-next system/scenes/section-zero/alt-u01-2.json + asset alt-u01-2-b002-ravi (parent 25937)",
    "updated": "2026-12-14 06:19 EST",
-   "age_h": -0.0
+   "age_h": 0.1
+  },
+  {
+   "row": "44851",
+   "id": "ESC-GATE-DEDUPE-REDO-0610",
+   "lane": "dispatcher",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/hq_append.py",
+   "updated": "2026-12-14 06:20 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "45011",
+   "id": "CTXREV-0613-1214",
+   "lane": null,
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "CTXREV",
+   "owner": "ravi",
+   "claimed_by": null,
+   "producer": [
+    "context",
+    "ravi"
+   ],
+   "target_file": "plans/context/B048.md",
+   "updated": "2026-12-14 06:20 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "44931",
+   "id": "ESC-ROWMINT-GATE-0610",
+   "lane": "dispatcher",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/rowmint.py",
+   "updated": "2026-12-14 06:21",
+   "age_h": 0.1
+  },
+  {
+   "row": "44891",
+   "id": "ESC-HQ-FRESH-GATE-0610",
+   "lane": "dispatcher",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/hq_append.py (HQ gate)",
+   "updated": "2026-12-14 06:23",
+   "age_h": 0.1
   }
  ],
  "review_eligible": {
-  "context": 1,
-  "learning": 0,
-  "reviews": 1,
-  "noema": 1,
-  "teamwork": 1,
-  "dispatcher": 1
+  "context": 5,
+  "learning": 5,
+  "reviews": 6,
+  "noema": 6,
+  "teamwork": 6,
+  "dispatcher": 2
  },
- "backlog_flippable": 2,
- "backlog_frozen": 0,
+ "backlog_flippable": 6,
+ "backlog_frozen": 1,
  "backlog_settled": 0,
- "load_ratio": 2.04,
+ "load_ratio": 2.16,
  "review_mode": "ELEVATED",
- "slope_per_h": -15.9,
- "projected_1h": 4,
- "stuck_runs": 0,
+ "slope_per_h": 1.6,
+ "projected_1h": 14,
+ "stuck_runs": 1,
  "alloc": {
-  "dispatcher_review_slots": 1,
+  "dispatcher_review_slots": 2,
   "lane_min_reviews": 1,
   "learning_teamwork_review_share": 0.5,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 1,
-   "learning": 0,
-   "reviews": 1,
-   "noema": 1,
-   "teamwork": 1,
-   "dispatcher": 1
+   "context": 5,
+   "learning": 5,
+   "reviews": 6,
+   "noema": 6,
+   "teamwork": 6,
+   "dispatcher": 2
   }
  },
  "actions": [
   "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
   "FLOOD context: claimable 62 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
   "FLOOD noema: claimable 207 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "ESC-UNCLAIMED 7 deadline rows due \u226430 min with no claim: 39971(dispatcher dl06:00), 35321(dispatcher dl06:15), 44971(dispatcher dl06:40), 34787(main dl06:41), 37317-R(reviews dl06:43), 41131(learning dl06:45), 41171(learning dl06:45) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
-  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run",
-  "REVIEW-ALLOC dispatcher eligible 1 < slots 2 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 1; reviews/context/teamwork/noema must take producer-lane backlog (eligible context:1, learning:0, reviews:1, noema:1, teamwork:1, dispatcher:1); dispatcher slots fill production, named not silent"
+  "ESC-UNCLAIMED 3 deadline rows due \u226430 min with no claim: 34787(main dl06:41), 37317-R(reviews dl06:43), 45319(main dl06:50) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)"
  ],
- "prev_effective": true,
+ "prev_effective": false,
  "changed": [],
  "recs": [
   "Dashboard (b524f088) @05:40: keep ELEVATED because backlog8 slope-1.9/h finished85/h>reviewed77/h but pending_review rose 10->11 and ESC rows due",
   "Teamwork (18f176a8) @05:45: shift ELEVATED\u2192SURGE because dry backlog11 oldest0.9h fin73/h>rev64/h slope0 (STRATEGY05:41 backlog9)",
-  "Section Zero \u00b7 Reviews (41c38fbc) @05:47: shift ELEVATED->SURGE operating because backlog12 dry oldest0.9h finished77/h>reviewed66/h and ESC past dl"
+  "Section Zero \u00b7 Reviews (41c38fbc) @05:47: shift ELEVATED->SURGE operating because backlog12 dry oldest0.9h finished77/h>reviewed66/h and ESC past dl",
+  "Teamwork (18f176a8) @06:19: keep ELEVATED because backlog7 oldest0.2h slope-8/h (NUMBERS06:14); SURGE rejected 06:09 was right, backlog fell 11->4->7 oldest0.9->0.2",
+  "Section Zero \u00b7 Reviews (41c38fbc) @06:21: shift ELEVATED->SURGE operating because backlog7 dry oldest0.2h ESC-unclaimed11"
  ],
  "age_rule": "AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) \u2014 re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.",
  "gh_budget_shape": "GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls \u2014 (1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/target_file, frozen B041-B048 excluded \u2014 no separate row fetch, no verify-branch), (2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one retry; the old 5-call shape left none."
