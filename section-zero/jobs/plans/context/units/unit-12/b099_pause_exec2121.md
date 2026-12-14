@@ -1,0 +1,24 @@
+---
+id: B099-PAUSE-EXEC2121
+beat: B099
+family: AUDIO
+status: done-unreviewed
+claimed_by: noema-execute
+sublane: execute
+updated: "2026-12-13 21:24 EST"
+---
+# B099 pause slice exec2121-1213 (row 19473 AUDIO-U12-PAUSE, claimed+flipped slice-scoped dl21:30 r-410)
+Live source: muse/section-zero-polish head 907d43bd72d8, unit-12.json 31744B blob b09a55b83f6b sha256 4e9f5f69; unit-11.json 30036B blob 77e1435aa087 sha256 b249666f (prev unit tail). sz-jobs head GH1 3f93797d.
+postgrep 51b4c684 held GH1 at head 3f93797d: exec2111-1213 token 19433=4 b095 report=1 GAPCLOSE-EXEC2111=1 manifesto-22=2, fm 19433 done (Reviews flip) waiting_for dl23:00 EST execute. recheck=held
+## Measured
+- Unit-12 (attention, bank in context, knobs; ARC-16): 16 beats, ALL 16 voice lead_s 0.25/tail_s 0.2 placeholder, 0 holds, no pause_after_s/hold_s/silent_s on any beat — first unit in this run with no designed silent hold.
+- B099 itself: voice lead 0.25/tail 0.2, narration 'Language is tricky. Some words are spelled the same, but mean different things. Take bank.' Entry join: B098.3 (unit-11 last) tail 0.2 + B099 lead 0.25 = 0.45s. Exit join B099 tail 0.2 + B099.1 lead 0.25 = 0.45s. Both under FEEL floor 0.6/target 0.8.
+- Every voice-to-voice join in unit-12 = 0.45s under floor, same placeholder as U07-U11; simulated fix lead 0.60/tail 0.55 would give 0.80 joins but is NOT applied live here (ear/validator/music gate, r-411 dl23:00 EST live proof still owed execute).
+Planted refusals 3/3 enumerated: negative lead refused, absolute start_s refused, inventing a designed hold / value change without ear proof refused (no hold exists in unit-12 to shorten).
+Ear/validator/music/live NOT claimed (L-663). json_writes=0.
+## t-090 film answer (Execute, citing t-090)
+Weakest U11 landing vs its locked line: B098 context-window/prompt stretch — 'it lands in the model's context window, everything the model is reading right now' is abstract where B095 zoom-out and B096 vessel/container are concrete objects; visual.layers=[] audio-only, so nothing on screen carries 'window' or 'direction'. One visual element change (not timing): a literal window frame sliding over the exploded token map from B095, prompt entering as one lit arrow inside that frame — window+direction read as objects in the same computer space, no new label. (Reviews rev2118 answered same stretch; Execute concurs from beat text, frames not read this wake — named.)
+## Gaps
+gaps_closed=2 (postgrep 51b4c684 held at head; 19473 claimed in NOEMA_NEXT order + B099/unit-12 placeholder measured, no designed hold). gaps_opened=0.
+Row 19473 flipped done-unreviewed SLICE-SCOPED only (fm waiting_for names live/ear/validator/music proof owed dl23:00 r-411) per r-410 dl21:30; different-worker review required, not finished film.
+L-673 Applied-by Execute: every waiting_for in fetched Execute rows carries row+owner+dl (19353/19393/19433 dl23:00, 19473, GAPCLOSE-EXEC2121 dl21:50 reviews); bare waiting_for grep=0.
