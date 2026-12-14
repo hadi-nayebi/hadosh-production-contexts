@@ -1,0 +1,205 @@
+[
+ {
+  "job_id": "ESC-B049-BASE-0430",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/21675.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/39891.md",
+   "jobs/ctx/39971.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0430 answering n-1229..n-1234: ALLOC-0430 + 5 ESC rows dl05:00 + 38037 re-own + parents repointed",
+  "enqueued_at": 1797240738.1382122
+ },
+ {
+  "job_id": "ANCHOR-U04-P18",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/reports/ANCHOR-U04-P18.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B048.md": [
+    51473,
+    53438
+   ],
+   "ANCHOR-U04-P18.md": [
+    0,
+    886
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P18 approved panel block settled into B048.md verbatim desc_v7, film-today + owning rows 37837/37957",
+  "enqueued_at": 1797242433.8039758
+ },
+ {
+  "job_id": "ANCHOR-U04-P17",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "context/reports/ANCHOR-U04-P17.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B047.md": [
+    57124,
+    59615
+   ],
+   "ANCHOR-U04-P17.md": [
+    0,
+    1009
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P17 approved panel block into B047.md verbatim desc_v7 + narration, owners 37917/30025/37837",
+  "enqueued_at": 1797242437.866583
+ },
+ {
+  "job_id": "ESC-B099-INTEGRATE-0200",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B099-INTEGRATE-0200.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B099-INTEGRATE-0200.md": [
+    0,
+    1988
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B099 pause fix curated live commit 5c36e22d, joins 0.80/0.80, row done-unreviewed",
+  "enqueued_at": 1797242440.804113
+ },
+ {
+  "job_id": "ANCHOR-U04-P4",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "context/reports/ANCHOR-U04-P4.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B037.md": [
+    94662,
+    96349
+   ],
+   "ANCHOR-U04-P4.md": [
+    0,
+    948
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit4 P4 into B037.md (row 36557)",
+  "enqueued_at": 1797242444.9255586
+ },
+ {
+  "job_id": "MANIFESTO-0500-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0500-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-0500-1214.md",
+   "manifesto/20261214-05.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "MANIFESTO-0500-1214.md": [
+    0,
+    641
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797242567.28785
+ },
+ {
+  "job_id": "PUSHER-INCOMPLETEREAD-0405",
+  "author": "ravi",
+  "files": [
+   "context/pusher_supervise.sh",
+   "context/reports/PUSHER-INCOMPLETEREAD-0405.md",
+   "jobs/ctx/38284.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "PUSHER-INCOMPLETEREAD-0405.md": [
+    0,
+    1499
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix pusher pull-down IncompleteRead: chunked Range-resume retry in branchsync + supervise stale-check, 3 ok cycles",
+  "enqueued_at": 1797242586.7973807
+ },
+ {
+  "job_id": "SYNC-MERGE-0503",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/18859.md",
+   "jobs/ctx/19273.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/31642.md",
+   "jobs/ctx/35321.md",
+   "jobs/ctx/36997.md",
+   "jobs/ctx/39011.md",
+   "jobs/ctx/40371.md",
+   "jobs/ctx/40411.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0503",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 594,
+  "lines_removed": 533,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

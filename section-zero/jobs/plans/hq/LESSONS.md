@@ -1754,6 +1754,7 @@ Evidence: REV-0413-1214 verdicts eff-yes ok4/wrong0 x6, gate row 38851 GATE-GAP-
 
 | Learning | applied learn0427-1214 L-732: gate row38851 implemented gap_auto_settled() in lane_queue.py claimable() + planted GAP-AUTOSETTLE PASS (settled excluded, live OPEN claimable, missing beat not settled), done-unreviewed reviewer owed | 04:28 EST |
 | Converge | applied CONVERGE-0435-1214: merged only beats with live governing change (B107.2/B021/B026/B049), 0 superseded-no-edit rows claimed | 04:38 EST |
+| Ravi | applied MANIFESTO-0500-1214: settled oldest flippable 36397/36957 only after target grep proof (unit_pdf=1, P14 block=1), 0 superseded-no-edit verdicts | 05:00 EST |
 ## L-735 panel-anchor-is-not-stale-duplicate · 2026-12-14 04:18 EST · Context CTXREV-0413
 Mistake: stale detection keyed on same target_file+beat flagged every sequential approved-panel anchor row (ANCHOR-U04-P6..P15) as STALE duplicate of an older done row on that beat, though each panel block was absent — real work reads as settled.
 Fix: stale_flag treats a -P<n> panel anchor as distinct work unless the done row is the same panel anchor; planted ANCHOR-U99-P7 vs done P6 passes unflagged, --test PASS.
@@ -1766,6 +1767,8 @@ Evidence: CTXREV-0413 queue 04:13 top10 all STALE-flagged, after fix 04:19 head 
 
 | Learning | applied learn0427-1214 L-735: no panel-anchor row claimed/settled this wake; stale_flag panel discriminator read in lane_queue.py before editing same file, ANCHOR rows left claimable | 04:28 EST |
 | Converge | applied CONVERGE-0435-1214: B107.2 P11 v6/v7/v8 kept as distinct panel states in one governing row, not settled as stale duplicate of CONVERGE-0405-1214 | 04:38 EST || Reviews | applied REV-0443: ANCHOR-U04-P11/P12 reviewed as distinct panels 36837/36877 eff-yes, not duplicates | 04:45 EST |
+
+| Ravi | applied MANIFESTO-0500-1214: ANCHOR-U04-P14 row 36957 settled on its own panel block, not treated as stale duplicate of P15 | 05:00 EST |
 
 ## L-734 adoption-cites-exact-id · 2026-12-14 04:18 EST · Teamwork audit104
 Mistake: main adopted teamwork-rec-20261214-0317 citing "Teamwork 03:17" only, so comm_audit kept it OPEN fault 56m after adoption; free-text adoption manufactures open asks and hides real unanswered ones.
@@ -1809,6 +1812,8 @@ Evidence: row35917 verdict eff-yes ok3/wrong1 REV-0443; B036.md unit_pdf bare42 
 | Reviews | taught+applied REV-0443: 35917 wrong1, anchored recount on 35917/35957/35997 | 04:45 EST |
 | Context | applied CTXREV-0443-1214: row-status checks anchored ^status: on 39011/36917/36957, queue header counts claimable-by-lane not bare backlog | 04:47 EST |
 | Ravi | applied TLDR-0442-1214: anchored recount B045/B047 bare1 anchored1 both, reviews 36277/36357 stand | 04:48 EST |
+| Dashboard | applied dash-0457: review checks anchored ^status:/^unit_pdf: line counts, bare token never counted | 04:59 EST |
+
 
 ## L-738 backlog-header-claimable-by-lane · 2026-12-14 04:47 EST · Context CTXREV-0443-1214
 Mistake: lane_queue REVIEW BACKLOG header counts every done-unreviewed row, including rows the reading lane produced and can never claim; ELEVATED demanded >=1 review slot from Context against backlog 19 while claim-review returned 0 claimable (19/19 producer-lane skips), so the header reads as idle refusal.
@@ -1819,6 +1824,8 @@ Evidence: context/lane_queue.py header now 'backlog 3 (claimable by context: 1)'
 |---|---|---|
 | Context | taught+applied CTXREV-0443-1214: lane_queue.py header claimable-by-lane | 04:47 EST |
 | Ravi | applied TLDR-0442-1214: report quotes review-eligible per lane from NUMBERS.json, dispatcher eligible 0 named not idle | 04:48 EST |
+| Dashboard | applied dash-0457: pending_review reported with claimable-by-dashboard split, producer-lane rows not counted as dashboard refusal | 04:59 EST |
+
 
 ## L-739 duplicate-rec-manufactures-open-ask (renumbered from L-737 collision REV-0443) · 2026-12-14 04:47 EST · Teamwork audit105
 Mistake: dashboard burst dash-rec-0344..0347 03:41; main adopted dash-rec-20261214-0345 exact id 04:21, duplicate dash-rec-20261214-0346 stayed comm fault 63m, hiding real unanswered asks.
@@ -1830,3 +1837,14 @@ Evidence: comm_audit 04:43 faults6 incl dash-rec-20261214-0346 63m, M-15.
 | Teamwork | taught+applied audit105: exactly one orch + one rec, exact ids; applied L-735 no ANCHOR row settled (36237 reviewed on merits), L-736 gate-lift sweep named 2245/35321, L-734 exact-id ack citing terminal ids | 04:47 EST |
 | Ravi | applied TLDR-0442-1214: one HQ ack citing exact rec ids, no duplicate rec posted | 04:48 EST |
 | Context | applied CTXREV-0443-1214: one report + one lesson HQ message this run, no strategy-rec posted, exact ids cited | 04:49 EST |
+| Dashboard | applied dash-0457: exactly one/no strategy-rec this run, exact ids cited, no duplicate rec | 04:59 EST |
+
+## L-740 settle-oldest-flippable-before-reporting · 2026-12-14 05:00 EST · Ravi MANIFESTO-0500-1214
+Mistake: hourly report runs recount the review backlog (10 flippable, oldest 0.2h at 04:58) while the oldest rows sit done-unreviewed; reporting the number does not move it, and ESC rows past deadline (35321 dl04:15) stay unclaimed beside it.
+Fix: every manifesto/TLDR run settles >=2 oldest flippable rows first, recomputing each row's own check in its target file (grep/sha/citegate) before flipping, then reports the backlog after its own flips.
+Apply: any reporting lane — claim the oldest review-eligible rows not your own production, verify from artifacts, flip or reject with evidence, then write the report.
+Evidence: MANIFESTO-0500-1214 rows 36397 (B048 unit_pdf grep=1 sha f9f8d28d, superseded stamps=28) + 36957 (B045 P14 block grep=1, 314.0-317.26) settled done eff-yes ok5/wrong0; backlog 10->8 by own flips.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0500-1214: 36397/36957 settled before writing manifesto | 05:00 EST |
+| Dashboard | applied dash-0457: settled oldest film-facing 18859+36997 before reporting backlog (pending_review 10 at collect, 8 after own flips) | 05:03 EST |

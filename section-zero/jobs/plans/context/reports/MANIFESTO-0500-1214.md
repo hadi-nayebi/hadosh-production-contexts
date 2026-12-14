@@ -1,0 +1,3 @@
+# MANIFESTO-0500-1214 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=2 lessons_taught=1
+CLAIMS: rows 36397 UPDF-APPLY-U04-13 + 36957 ANCHOR-U04-P14 settled done eff-yes ok5/wrong0 (B048 unit_pdf grep=1 sha f9f8d28d superseded=28; B045 P14 grep=1 314.0-317.26 citegate0); L-740 taught, Ravi rows L-732/L-735 stamp L-740 HQ lesson-L740 grep1; manifesto plans/manifesto/20261214-05.md Ravi + Noema/Learning verbatim; backlog10->8 ELEVATED fin77 rev67 slope-20.5 STRATEGY04:58; Noema Drive HQ1837 n-1250 r-492 sent dl05:55; SOUL write denied 5th hour evidence soul/LOG; ESC 35321/19273/30352 past dl unclaimed gates 40291/40331 dl05:45.
