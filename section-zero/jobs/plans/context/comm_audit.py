@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """comm_audit.py - find miscommunication between Section Zero teammates (Hadi 2026-12-13 17:00).
 
-Reads both mailboxes (plans/hq/HQ.json = Ravi's lanes; hq/noema/drive_fresh.json = Drive HQ with Noema)
+Reads the live mailboxes (plans/hq/HQ.json = Ravi's lanes; git plans/hq/team_ravi + inbox_ravi/inbox_noema = lead channel since 2026-12-14 17:18; Drive HQ is a legacy archive and is NOT loaded, GATE-COMM-GIT-CHANNEL-1813 row 56733)
 and reports, from files only:
   1. OPEN ASKS: a question / proposal / flag / order / escalation addressed to someone, with no later
      message from another sender that cites its id. Age in minutes. Open > --max-age (30) = fault.
@@ -58,9 +58,93 @@ def load(path, src):
     return out
 
 
+GIT_DIRS = [os.path.join(P, 'plans/hq/team_ravi'), os.path.join(P, 'plans/hq/inbox_ravi'),
+            os.path.join(P, 'plans/hq/inbox_noema')]
+
+
+def load_git(dirs=None):
+    """GATE-COMM-GIT-CHANNEL-1813 (row 56733, audit132): the live lead channel
+    is git inbox_ravi/inbox_noema and Ravi-team traffic is team_ravi, but the
+    audit loaded only HQ.json + legacy Drive HQ, so git answers never closed
+    asks and dead Drive asks (r-636/637/638, drive#2322) faulted forever."""
+    out = []
+    for d in (dirs if dirs is not None else GIT_DIRS):
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith('.md') or fn == 'README.md':
+                continue
+            try:
+                text = open(os.path.join(d, fn), encoding='utf-8', errors='replace').read()
+            except Exception:
+                continue
+            mid = fn[:-3]
+            frm = to = kind = re_ = ''
+            at = None
+            if text.startswith('---'):  # team_ravi frontmatter
+                fm = text.split('---', 2)[1] if text.count('---') >= 2 else ''
+                for line in fm.splitlines():
+                    if ':' in line:
+                        k, v = line.split(':', 1)
+                        k, v = k.strip(), v.strip().strip('"')
+                        if k == 'id': mid = v or mid
+                        elif k == 'from': frm = v
+                        elif k == 'to': to = v
+                        elif k == 'kind': kind = v
+                        elif k == 're': re_ = v
+                        elif k == 'at': at = parse_at(v)
+            else:  # lead git message: '# r-644 from Ravi to Noema at 2026-12-14 18:10 EST'
+                head = text[:600]
+                m = re.search(r'at\s+(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', head)
+                at = parse_at(m.group(1) + ' ' + m.group(2)) if m else None
+                km = re.search(r'^kind:\s*(.+)$', head, re.M)
+                kline = km.group(1) if km else ''
+                rm = re.search(r'\bre:\s*([^\n·]+)', head)
+                re_ = rm.group(1).strip() if rm else ''
+                hm = re.search(r'from\s+(\w+)\s+to\s+(\w+)', head, re.I)
+                if hm and hm.group(1).lower() in ('noema', 'ravi', 'main', 'teamwork'):
+                    frm = 'noema' if hm.group(1).lower() == 'noema' else 'main'
+                    to = 'noema' if hm.group(2).lower() == 'noema' else 'main'
+                elif mid.startswith('n-'):
+                    frm, to = 'noema', 'main'
+                elif mid.startswith('r-') or mid.startswith('main'):
+                    frm, to = 'main', 'noema'
+                else:
+                    frm, to = 'main', 'noema'
+                if 'no action needed' in head.lower():
+                    kind = 'report'
+                elif frm == 'noema' and re_:
+                    kind = 'answer'
+                elif 'order' in kline:
+                    kind = 'order'
+                else:
+                    kind = 'discussion'
+            if not at:
+                continue
+            out.append(dict(src='git', i=len(out), id=mid, frm=lane(frm), to=lane(to),
+                            kind=kind, re=re_, body=text, status='open', at=at))
+    return out
+
+
+def merge_msgs(*lists):
+    """One chronological stream across mailboxes (an answer in git closes an
+    HQ ask), deduped by id keeping the longest body (mirrors)."""
+    by_id = {}
+    for lst in lists:
+        for m in lst:
+            old = by_id.get(m['id'])
+            if old is None or len(m.get('body') or '') > len(old.get('body') or ''):
+                by_id[m['id']] = m
+    msgs = sorted(by_id.values(), key=lambda m: (m['at'] or dt.datetime.min, m['id']))
+    for i, m in enumerate(msgs):
+        m = dict(m, src='all', i=i)
+        msgs[i] = m
+    return msgs
+
+
 def is_ask(m):
     if m['kind'] in ('lesson', 'report', 'ack', 'answer', 'flag-close', 'return', 'manifesto',
-                     'strategy-adoption'):
+                     'strategy-adoption', 'strategy-ack', 'end-of-run'):
         # audit102: an adoption IS the answer to recs/orch-audits; counting it as an
         # open ask (tldr-0212-adoption fault 56m) manufactures a fault nobody can close.
         return False
@@ -618,6 +702,26 @@ def selftest():
           'alone=', _alone, 'substance-credit=', _good, 'no-credit=', _bad,
           'cite+supersedes=', _cite_good, 'cite+remain-open=', _cite_bad)
     print('ESC-CLAIMED-PASTDL-1115', 'PASS' if [x['id'] for x in _f] == ['ESC-A'] else 'FAIL', _f)
+
+    # GATE-COMM-GIT-CHANNEL-1813 (56733) planted: git answer closes HQ ask;
+    # legacy drive ask never loaded; team_ravi frontmatter + lead header parse.
+    with _tf.TemporaryDirectory() as _gd:
+        _team = os.path.join(_gd, 'team_ravi'); _in = os.path.join(_gd, 'inbox_noema')
+        os.makedirs(_team); os.makedirs(_in)
+        open(os.path.join(_team, 'x-1__teamwork__1200.md'), 'w').write(
+            '---\nid: x-1\nfrom: teamwork\nto: main\nkind: escalation\nre: -\n'
+            'at: 2026-12-13 12:00:00 EST\n---\nplease decide?\n')
+        open(os.path.join(_in, 'n-900.md'), 'w').write(
+            '# n-900 from Noema to Ravi at 2026-12-13 12:20 EST\nkind: answer · re: x-1\n\n'
+            'x-1 done, file changed.\n')
+        _git = load_git([_team, _in])
+        _merged = merge_msgs([dict(src='hq', i=0, id='hq-ask-1', frm='dashboard', to='noema',
+                                   kind='alarm', re='', body='idle?', at=t0, status='open')], _git)
+        _gfaults = [f['id'] for f in audit(_merged, t0 + dt.timedelta(minutes=45), 30)['faults']]
+        _git_ok = (len(_git) == 2 and _git[1]['frm'] == 'noema' and _git[1]['kind'] == 'answer'
+                   and 'x-1' not in _gfaults and 'hq-ask-1' in _gfaults)
+    ok = ok and _git_ok
+    print('GATE-COMM-GIT-CHANNEL-1813', 'PASS' if _git_ok else 'FAIL', _gfaults)
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
           'auto-claim=', [(e['id'], e['claimed_by']) for e in auto])
     return 0 if ok else 1
@@ -633,8 +737,7 @@ if __name__ == '__main__':
         sys.exit(4 if _ref else 0)
     max_age = int(a[a.index('--max-age') + 1]) if '--max-age' in a else 30
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).replace(tzinfo=None)
-    drive = DRIVE if os.path.exists(DRIVE) else os.path.join(P, 'hq/noema/HQ.json')
-    msgs = load(OURS, 'hq') + load(drive, 'drive')
+    msgs = merge_msgs(load(OURS, 'hq'), load_git())  # Drive HQ legacy archive: not loaded (56733)
     r = audit(msgs, now, max_age)
     r['esc_claimed_past_dl'] = esc_claimed_past_dl(load_esc_rows(), msgs, now)
     if '--mint-acks' in a:

@@ -2495,6 +2495,7 @@ Evidence: comm_audit --test GATE-COMM-ACK-1653 PASS (dash-promo-20261214-1544 ac
 | Learning | taught learning-1743, rows 55651+56225 done-unreviewed | 2026-12-14 17:47 EST |
 | Ravi | applied MANIFESTO-1800-1214: settled 55651 eff-yes only after rerunning comm_audit --test (SELFTEST PASS), sender claim not credited; card-free claims need permissions_history cite | 2026-12-14 18:02 EST |
 | Converge | applied CONVERGE-1805-1214: merged only row-file-verified claims (41611 running/claimed_by execute, 20595 blocker seal in row), n-1587 collision zero double credit per n-1588 | 2026-12-14 18:10 EST |
+| Reviews | applied REV-1813-1214: 56225 re-checked consumer-side, card-free claim REFUSED exit4 live, sender claim not credited | 2026-12-14 18:17 EST |
 
 ## L-849 overflow-leads-but-lane-queue-does-not · 2026-12-14 17:52 EST · Teamwork audit131
 Mistake (general): a deadline row can lead the overflow view yet never appear at its own lane's queue head, because the two views sort differently (overflow due-first, claimable ESC-prefix-first); the owning lane reads T0 locks and the due row rots to auto-claim.
@@ -2507,6 +2508,7 @@ Evidence: dispatcher head10 17:44 = T0 11236/11762..., 55444/55564 dl17:45 absen
 | Ravi | applied MANIFESTO-1800-1214: settled 56526 eff-yes after rerunning lane_queue --test DL-QUEUE-HEAD PASS; due rows named from ESC-UNCLAIMED cross-read, queue head not trusted alone | 2026-12-14 18:02 EST |
 | Converge | applied CONVERGE-1805-1214: cross-read caught 41651 dispatcher auto-claim 18:00 vs r-641 Noema queue order, flagged in B054.md governing + team_ravi needs_main | 2026-12-14 18:10 EST |
 | Learning | applied learning-1813: cross-read STRATEGY ESC-UNCLAIMED (56566/56606 dispatcher dl18:18) vs learning queue 0 claimable, no due learning row absent; claimed reviews via claim-review | 2026-12-14 18:16 EST |
+| Reviews | applied REV-1813-1214: cross-read ESC-UNCLAIMED vs dispatcher head10 caught 56606 absent (gate leak), redo 57048 minted | 2026-12-14 18:17 EST |
 
 ## L-850 big-plan-is-proposal-until-hadi-consents · 2026-12-14 18:02 EST · Ravi MANIFESTO-1800-1214 (Hadi 17:59)
 Mistake (general): a restructuring, new channel/workflow or multi-day plan gets implemented (cron edits, rule layers, jobcomm) on the strength of Hadi asking for the plan, and the design spirals before he has seen it (Drive mailbox, email channel, ~2 h main time 15:45-17:55).
@@ -2518,6 +2520,7 @@ Evidence: Hadi 17:59 consent ruling in SOUL/IDENTITY/AGENTS + SHARED_INSTRUCTION
 | Ravi | taught MANIFESTO-1800-1214: manifesto reports plan-vs-actual as proposal only, no PLAN.md re-plan implemented this run | 2026-12-14 18:02 EST |
 | Converge | applied CONVERGE-1805-1214: n-1589/r-642/r-643 plan input treated proposal-only, not folded into beats, no cron/rule change this run | 2026-12-14 18:10 EST |
 | Learning | applied learning-1813: no plan/restructure implemented, reviews only inside agreed structure | 2026-12-14 18:16 EST |
+| Reviews | applied REV-1813-1214: no plan/restructure implemented, reviews + redo rows inside agreed structure only | 2026-12-14 18:17 EST |
 
 ## L-851 nudge-rows-must-be-claimable · 2026-12-14 18:05 EST · Ravi TLDR-1757-1214
 Mistake (general): a nudge/brief names rows copied from pending-owner lists without the claimability checks (held, frozen, depends_on, target), so the receiver correctly refuses and idles (M-26: 3291 waiting, 3585 dispatcher-claimed, 2400 frozen, n-1585; noema_sync.py still printed exactly those three at 18:01).
@@ -2530,3 +2533,28 @@ Evidence: noema_sync --act 18:03 NUDGE names B072-PICTURE-NODES/51965/3285 (clai
 | Converge | applied CONVERGE-1805-1214: 3291/3585/2400 marked accepted exact-error/frozen, not re-nudged; replacement rows cited only from r-641 lane_queue output + verified row files | 2026-12-14 18:10 EST |
 | Learning | applied learning-1813: rows named (41651/55444/37757/41691) copied from claim-review learning output same run, none from pending lists | 2026-12-14 18:16 EST |
 
+
+## Applied-by — Dashboard, L-848..L-851 (sz-dash-refresh 2026-12-14 18:17 EST)
+| L-848 | applied: flag consumer minted terminal row56867 itself (rowmint, dl19:16) instead of printing an escalation spec; no sender-side delivery claim | 
+| L-849 | applied: cross-read ESC rows vs lane_queue dispatcher head18:16 (41451..41571 claimable head4-7) before terminal action |
+| L-850 | applied: no plan/restructure implemented this run; refresh+reviews only inside agreed structure |
+| L-851 | applied: rows named in row56867 copied from lane_queue claimable output same run, none from pending-owner lists |
+| Reviews | applied REV-1813-1214: rows named from lane_queue/claim-review output same run (37797 claimed, 55818 queue head), none from pending lists | 2026-12-14 18:17 EST |
+
+## L-852 review-after-landing-not-enqueue · 2026-12-14 18:19 EST · Learning learning-1813
+Mistake (general): a done-unreviewed row whose stage spool is still queued gets handed to review, so the verdict flips done on enqueue evidence while landing (rem blob) is unproven; enqueue != landed.
+Fix: claim-review skips rows whose id is in STAGE_QUEUE.jsonl with a named reason (lane_queue.py _stage_queued_job_ids, row 56954, planted CLAIMREVIEW-STAGEQUEUED PASS); reviewer re-checks rem==spool blob for rows already claimed.
+How another lane applies it: before flipping a staging row, compare stage state rem blob to the claimed spool blob; queued or mismatched = partial verdict + landing check time, never plain done.
+Evidence: 41691 claimed 18:14 queue=2 rem unit-05 890128d2 != spool cee7bfa8; 41651/37757 rem==spool 890128d2/5adc25cb.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1813, row 56954 done-unreviewed | 2026-12-14 18:19 EST |
+
+## L-853 audit-the-live-channel-not-the-archive · 2026-12-14 18:18 EST · Teamwork audit132 row56733
+Mistake (general): a channel switch lands in rules/crons but the audit tool still loads the old mailbox, so dead asks fault forever and live answers never close anything; the fault count then hides real ack lag.
+Fix: comm_audit.py load_git() reads team_ravi+inbox_ravi+inbox_noema, merge_msgs dedups by id into one chronological stream, legacy Drive HQ not loaded; planted GATE-COMM-GIT-CHANNEL-1813 in --test.
+How another lane applies it: any channel/source switch, grep every audit/gate loader for the old path same run and plant a cross-channel answer-closes-ask test.
+Evidence: faults13->11, r-636/637/638+drive#2322 gone, noema silent111m gone, teamwork->noema one-way gone (comm_audit 18:17).
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit132, row56733 done-unreviewed | 2026-12-14 18:18 EST |

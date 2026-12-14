@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "UPDF-U06-V5-PALETTE",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/53129.md"
+  ],
+  "lines_added": 498,
+  "lines_removed": 826,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1727 eff-yes + holds released + gate id fix + lessons",
+  "enqueued_at": 1797287726.9993927
+ },
+ {
+  "job_id": "SYNC-MERGE-1819",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37797.md",
+   "jobs/ctx/55484.md",
+   "jobs/ctx/55818.md",
+   "jobs/ctx/56225.md",
+   "jobs/ctx/56265.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1819",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "hq/team_ravi/liaison-20261214-1816-2__liaison__1816.md",
+   "hq/team_ravi/liaison-20261214-1816__liaison__1816.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
