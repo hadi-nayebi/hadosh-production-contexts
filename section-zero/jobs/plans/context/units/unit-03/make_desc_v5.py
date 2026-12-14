@@ -54,6 +54,7 @@ for _p in P:
         _r = [round(v, 3) for v in _k]
         if _r[:3] == [0.22, 0.34, 0.45] and _r[3] in (0.42, 0.43): _p['keepout'][_i] = [0.22, 0.315, 0.45, 0.43]
         elif _r == [0.21, 0.35, 0.88, 0.47]: _p['keepout'][_i] = [0.21, 0.315, 0.88, 0.47]
+by[7]['keepout'][1] = [0.22, 0.315, 0.45, 0.445]  # re-check 4: P7 passed by 0.26 px; same margin as P6
 by[19]['band'] = 0.34  # re-check 3 (fresh_check_v5): band 0.6 let balloon 2 drop into the plot over the loop/projections; keep both in the top band like P14/P17
 for p in P: p['visual'] = 'frame'; p.pop('audio_owed', None); p['badge'] = None
 # align locked panel tokens to the live word stream

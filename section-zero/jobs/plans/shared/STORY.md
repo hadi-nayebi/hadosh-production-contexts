@@ -66,3 +66,26 @@ The story moves from a workshop table into the computer, then back to the worksh
 - Writing is about five thousand years old. B104.5: "Five thousand years of writing. Twelve thousand dimensions leave room for all of it."
 - Language models existed before 2017. Transformers are one kind of language model, the kind behind today's chatbots.
 - The 2017 paper led to ChatGPT in less than ten years.
+- **Idea part plus language part.** Boat and barco share the idea part of their direction and differ in the language part. That is how "what they share is English" (B082.8), "same idea, same direction, in Spanish" (B084) and "every language has a direction of its own" (B086) are all true at once. B084 stays as locked; the picture carries the split (VISUAL_REQUIREMENTS.md § Language).
+- **Knobs are borrowing amounts.** A knob is how much one word borrows from an earlier word (Hadi Nayebi). Knobs live on the borrowing links, never on a separate control panel (VISUAL_REQUIREMENTS.md § Knobs).
+- **Phantom origins are a picture device.** To show more than three dimensions, a direction is stretched outward and its effective origins are placed further along it, so local variations spread out instead of piling onto the one true origin. The direction itself stays straight (B088.6). See VISUAL_REQUIREMENTS.md § Phantom origins.
+
+## Series context
+
+Section Zero sits inside a series by Hadosh Academy. Three lines point outside this film:
+
+- **B087.4** "The same tokens our last video counted in the quadrillions" refers to the previous video, *3.2 Quadrillion Tokens*.
+- **B086.5** and **B101** refer to Google's 2017 paper, *Attention Is All You Need*.
+- **B107.3** "That journey starts in Chapter One" names the next episode.
+
+The narration for all three is locked. Any on-screen treatment (a card or link to the earlier video, a paper title card, how long the end-screen space holds after B107.4) is **open: Hadi decides**. Until he does, add nothing that contradicts B107.1 to B107.4.
+
+## Localization notes (informational)
+
+The story leans on English in a few places. These flags are for teams planning translated editions; the localization policy itself is **open: Hadi decides**.
+
+| Beats | What is English-specific | Rule for a translated edition |
+|---|---|---|
+| B055, B087.1, B087.3, B090, B091.2, B094, B094.3, B094.1, B095.1 | "boat + ness = boatness", and "ness" as the quality of being; B055 also leans on "kindness or darkness" | Substitute an equivalent native suffix that turns a thing into its quality, and carry it through every recall |
+| B099, B099.1, B099.2, B100, B100.1, B103, B103.8 | "bank" as a river bank and a money bank | Substitute a native homonym with two clearly different meanings, one that fits the river-and-flood sentence of Unit 13 |
+| B082.8, B083 to B086 | English as the language the concepts share; the words in other languages at B084 and B086 | Keep the logic (concepts share their language part); the shared language becomes the edition's language |

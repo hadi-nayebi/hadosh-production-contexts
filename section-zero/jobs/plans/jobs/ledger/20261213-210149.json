@@ -1,0 +1,358 @@
+[
+ {
+  "job_id": "TLDR-2027-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2027-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/26577.md"
+  ],
+  "lines_added": 165,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "TLDR-2027-1213.md": [
+    0,
+    470
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "expired 11742/12510 re-owned, 24802/24842 owner-dl, target fm x2, learn2017 stamp, L-663/L-664 applied",
+  "enqueued_at": 1797211998.6540465
+ },
+ {
+  "job_id": "AUDIO-DEFECT-CLAIM-2030",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "jobs/ctx/26617.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B036.md": [
+    97148,
+    97148
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 20:35",
+  "enqueued_at": 1797212271.8506346
+ },
+ {
+  "job_id": "GHOST-SETTLE-2030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26657.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: review/terminal: sz-dash-refresh 20:35"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "ghost scope 3->5 snapshot619, dl21:30 stands",
+  "enqueued_at": 1797212274.462784
+ },
+ {
+  "job_id": "ALT-ADD-B002",
+  "author": "ravi",
+  "files": [
+   "context/reports/ALT-ADD-B002.md",
+   "jobs/ctx/25262.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ALT-ADD-B002.md": [
+    0,
+    641
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797212338.4544203
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-2040 + s129 FLIP-AT-HEAD/GH-PREFLIGHT-RUN/ROW-ID-COLLISION (liaison n-1044..n-1049)",
+   "?/done: ALLOC-2040 addendum n-1050 + s130 FIELD-AT-HEAD topic136"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2050 liaison n-1051..n-1056 stamp-loss s131 L-665-at-head",
+  "enqueued_at": 1797212556.863703
+ },
+ {
+  "job_id": "SHARED-GEMINI-ACTUAL-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/SHARED-GEMINI-ACTUAL-1213.md",
+   "jobs/ctx/26777.md",
+   "shared/CHANGELOG.md",
+   "shared/DELIVERABLE_CONTRACT.md",
+   "shared/FEEL_AND_PACING.md",
+   "shared/README.md",
+   "shared/REVIEWS/GEMINI_20261213.md",
+   "shared/REVIEWS/README.md",
+   "shared/STORY.md",
+   "shared/TIMING_REFERENCE.md",
+   "shared/VISUAL_REQUIREMENTS.md"
+  ],
+  "lines_added": 330,
+  "lines_removed": 60,
+  "beat_bytes": {
+   "SHARED-GEMINI-ACTUAL-1213.md": [
+    0,
+    1245
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "shared pack answers the actual Gemini review + Hadi inputs",
+  "enqueued_at": 1797212723.9736009
+ },
+ {
+  "job_id": "CTX-TOOLS-JOBVIEWS-UTC",
+  "author": "ravi",
+  "files": [
+   "context/jobviews.py",
+   "context/reports/CTX-TOOLS-JOBVIEWS-UTC.md",
+   "jobs/ctx/2333.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "CTX-TOOLS-JOBVIEWS-UTC.md": [
+    0,
+    436
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "learning-2043 UTC header exact naive now 1->0",
+  "enqueued_at": 1797212891.271918
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-13",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U01-13-25.md",
+   "context/reports/UPDF-VERIFY-U01-13.md",
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7193.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "UPDF-VERIFY-U01-13-25.md": [
+    0,
+    4133
+   ],
+   "UPDF-VERIFY-U01-13.md": [
+    0,
+    2148
+   ],
+   "VERIFY.md": [
+    10296,
+    14302
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "PASS sign ids renamed, p10 LANGUAGE MODELS",
+  "enqueued_at": 1797212908.1365016
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-25",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U01-13-25.md",
+   "context/reports/UPDF-VERIFY-U01-25.md",
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7208.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "UPDF-VERIFY-U01-25.md": [
+    0,
+    6118
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "PASS 8/8 beat anchors vs approved unit-01 PDF",
+  "enqueued_at": 1797212939.9493768
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-9",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7185.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797213219.856167
+ },
+ {
+  "job_id": "SYNC-MERGE-2101",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12880.md",
+   "jobs/ctx/21835.md",
+   "jobs/ctx/22169.md",
+   "jobs/ctx/2324.md",
+   "jobs/ctx/23390.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/24562.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/GAPCLOSE-EXEC2041-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2043-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2027-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2037-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2047-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2035-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2048-1213.md"
+  ],
+  "lines_added": 190,
+  "lines_removed": 39,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2101",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/B008.md",
+   "context/B010.md",
+   "context/B011.md",
+   "context/B012.md",
+   "context/B014.md",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/jobcommit.py",
+   "context/lane_queue.py",
+   "context/units/unit-03/build_pdf_u03_v5.py",
+   "context/units/unit-03/consolidation_v5.json",
+   "context/units/unit-03/desc_v5.json",
+   "context/units/unit-03/fresh_check_v5.md",
+   "context/units/unit-03/fresh_status.json",
+   "context/units/unit-03/make_cons_v5.py",
+   "context/units/unit-03/make_desc_v5.py",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/desc_v6.json",
+   "context/units/unit-04/fresh_check_v9.md",
+   "context/units/unit-04/fresh_status.json",
+   "context/units/unit-04/make_desc_v6.py",
+   "context/units/unit-06/consolidation_v4.json",
+   "context/units/unit-06/panels_v4.py",
+   "context/units/unit-06/panels_v4/spec_p01.json",
+   "context/units/unit-06/panels_v4/spec_p02.json",
+   "context/units/unit-06/panels_v4/spec_p05.json",
+   "context/units/unit-06/panels_v4/spec_p06.json",
+   "context/units/unit-06/panels_v4/spec_p07.json",
+   "context/units/unit-06/panels_v4/spec_p08.json",
+   "context/units/unit-06/panels_v4/spec_p09.json",
+   "context/units/unit-06/panels_v4/tips_p01.json",
+   "context/units/unit-06/panels_v4/tips_p02.json",
+   "context/units/unit-06/panels_v4/tips_p05.json",
+   "context/units/unit-06/panels_v4/tips_p06.json",
+   "context/units/unit-06/panels_v4/tips_p20.json",
+   "context/units/unit-08/appendix_v2.json",
+   "context/units/unit-08/build_pdf_u08_v2.py",
+   "context/units/unit-08/consolidation_v2.json",
+   "context/units/unit-08/fresh_check_v2.md",
+   "context/units/unit-11/REF.md",
+   "context/units/unit-11/fresh_check_v4.md",
+   "context/units/unit-11/panels_v2.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1181,
+  "lines_removed": 276,
+  "beat_bytes": {
+   "B008.md": [
+    40502,
+    40502
+   ],
+   "B010.md": [
+    34144,
+    34144
+   ],
+   "B011.md": [
+    36720,
+    36720
+   ],
+   "B012.md": [
+    37262,
+    37262
+   ],
+   "B014.md": [
+    40817,
+    40818
+   ],
+   "CTX_RUN.md": [
+    35831,
+    36202
+   ],
+   "fresh_check_v5.md": [
+    30127,
+    34613
+   ],
+   "fresh_check_v9.md": [
+    23366,
+    35646
+   ],
+   "fresh_check_v2.md": [
+    0,
+    3759
+   ],
+   "REF.md": [
+    18250,
+    18810
+   ],
+   "fresh_check_v4.md": [
+    0,
+    4225
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 45 drifted text files"
+ }
+]

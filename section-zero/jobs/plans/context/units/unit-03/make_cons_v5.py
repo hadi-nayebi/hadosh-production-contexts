@@ -13,7 +13,7 @@ U0, U1 = [p for p in P if p['panel'] == 2][0]['t0'], [p for p in P if p['panel']
 diff_txt = '; '.join(f"{b}: {', '.join(v)}" for b, v in diffs.items()) or 'none'
 C = {
  "unit": "unit-03", "version": "v5",
- "eta_final_est": "fresh check of v5, then Hadi's 1%",
+ "eta_final_est": "now - only Hadi's 1% left",
  "cover_note": f"Visual STAMPED 00:10 · transcript LOCKED 20:28 · clock = live v97 (12f52f4b) mixed mode, Unit 3 {U0:.1f}-{U1:.1f} s · each image once",
  "items": [
   {"id": "frames", "label": "Frames from our own player", "weight": 15, "done": 1.0,
@@ -54,6 +54,9 @@ C = {
   "Noema + fresh-check items read from noema_status.json / fresh_status.json (rebuild in one command)."
  ]
 }
+C['left_full'] = C['left']  # full film-defect text kept for the appendix / main chat
+C['left'] = ["Hadi's last 1%: (a) B035.1 motion taste call (shimmer / glint / still, PROPOSED in appendix 1; film today = frozen frame, then the tag slides home); (b) P31 = stamped staging B036 frame as the target (default) or swap to live's pre-lock drop.",
+             "FILM (not PDF items; detail in appendix): live clone words differ from the lock at B025 / B026 / B032-05 (ear check); B032 file tails overlap 0.17-0.64 s, no speech overlap; B035 slide split by the B035.1 hold; clone takes wait for FINAL-RUN (Ravi voice live)."]
 json.dump(C, open(os.path.join(H, 'consolidation_v5.json'), 'w'), indent=1, ensure_ascii=False)
 A = json.load(open(os.path.join(H, 'appendix_v4.json')))
 A = [a for a in A if not a[0].startswith(('0.', '5.', '6.', '7.'))]

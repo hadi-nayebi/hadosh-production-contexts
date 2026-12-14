@@ -1,7 +1,7 @@
 {
  "unit": "unit-03",
  "version": "v5",
- "eta_final_est": "fresh check of v5, then Hadi's 1%",
+ "eta_final_est": "now - only Hadi's 1% left",
  "cover_note": "Visual STAMPED 00:10 · transcript LOCKED 20:28 · clock = live v97 (12f52f4b) mixed mode, Unit 3 133.6-265.4 s · each image once",
  "items": [
   {
@@ -76,8 +76,8 @@
   }
  ],
  "left": [
-  "Hadi's last 1%: (a) B035.1 motion taste call (shimmer/glint/still PROPOSED, appendix 1; film today = frozen frame, then B035's slide returning the tag to its home spot); (b) P31 = stamped staging B036 frame; live's pre-lock B036 drop keeps the tag fan (frame 265.20 s) - keep stamped as the target (default) or swap",
-  "FILM DEFECTS recorded for the main chat (not PDF items): live audio != locked wording by ASR (two ASR runs agree: B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). File overlaps (t0+dur > next t0): 4, all in B032 (file tails 0.17-0.64 s); no speech overlap. B032 speech gaps between its clips are only 0.03-0.26 s (B032-01->02 0.03 s); B032-05 'Yet both are boats' speech runs 0.33 s past B032's window end into B033 (228.98 vs 228.65 s). B035 slide split by the B035.1 hold: the picture freezes 255.97-261.57 s mid-slide (speedboat tag right of home), then the rest of B035's move - the size slide returning - plays under 'perpendicular to both. Can you find it?': at 263.90 s the tag is back at its home spot left of the houseboat tag (frames 260.50/263.90 s; x 685 -> 636.8 px = P26/P27, fresh_check_v5). Hadi clone takes owed for B035 and B035.1 (Ravi voice live)."
+  "Hadi's last 1%: (a) B035.1 motion taste call (shimmer / glint / still, PROPOSED in appendix 1; film today = frozen frame, then the tag slides home); (b) P31 = stamped staging B036 frame as the target (default) or swap to live's pre-lock drop.",
+  "FILM (not PDF items; detail in appendix): live clone words differ from the lock at B025 / B026 / B032-05 (ear check); B032 file tails overlap 0.17-0.64 s, no speech overlap; B035 slide split by the B035.1 hold; clone takes wait for FINAL-RUN (Ravi voice live)."
  ],
  "changes_title": "v4 → v5",
  "changes": [
@@ -88,5 +88,9 @@
   "Music: live join recorded = 208.2846 s (bar 59 -> 35, seam 0.60, 1-beat crossfade, under B030), replacing the old 225.93 s staging note.",
   "New page: live audio check per beat (clips, voice, speech span, beat-local onset, ASR vs locked, overlaps); B036 s1 hinge checked on the live take.",
   "Noema + fresh-check items read from noema_status.json / fresh_status.json (rebuild in one command)."
+ ],
+ "left_full": [
+  "Hadi's last 1%: (a) B035.1 motion taste call (shimmer/glint/still PROPOSED, appendix 1; film today = frozen frame, then B035's slide returning the tag to its home spot); (b) P31 = stamped staging B036 frame; live's pre-lock B036 drop keeps the tag fan (frame 265.20 s) - keep stamped as the target (default) or swap",
+  "FILM DEFECTS recorded for the main chat (not PDF items): live audio != locked wording by ASR (two ASR runs agree: B025 Hadi clone drops 'And'; B026 clone says 'compare in both'; B032-05 heard 'Yeah' for 'Yet' - ear confirm; live B036 s1 exact). File overlaps (t0+dur > next t0): 4, all in B032 (file tails 0.17-0.64 s); no speech overlap. B032 speech gaps between its clips are only 0.03-0.26 s (B032-01->02 0.03 s); B032-05 'Yet both are boats' speech runs 0.33 s past B032's window end into B033 (228.98 vs 228.65 s). B035 slide split by the B035.1 hold: the picture freezes 255.97-261.57 s mid-slide (speedboat tag right of home), then the rest of B035's move - the size slide returning - plays under 'perpendicular to both. Can you find it?': at 263.90 s the tag is back at its home spot left of the houseboat tag (frames 260.50/263.90 s; x 685 -> 636.8 px = P26/P27, fresh_check_v5). Hadi clone takes owed for B035 and B035.1 (Ravi voice live)."
  ]
 }

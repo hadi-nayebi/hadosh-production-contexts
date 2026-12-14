@@ -23,7 +23,7 @@ d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=
 d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(46, True), fill=(120, 80, 10))
 d.text((mar + 60, 420), C['cover_note'], font=fnt(34, True), fill=(30, 110, 50))
-d.text((mar + 60, 468), ('80% GATE (actual visuals, Hadi 00:23): PASS — all 17 panels NEW VISUAL real-3D, builder fresh-check CONFIRMED, each image once' if GATE_OK else
+d.text((mar + 60, 468), ('80% GATE (actual visuals, Hadi 00:23): PASS — all 17 panels NEW VISUAL real-3D, independent fresh-check 17/17 CONFIRMED, each image once' if GATE_OK else
         f"80% GATE FAIL (capped 79): " + '; '.join(f"P{n}: {', '.join(w)}" for n, w in GATE['fails'])[:150]), font=fnt(30, True), fill=BLUE if GATE_OK else RED)
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))

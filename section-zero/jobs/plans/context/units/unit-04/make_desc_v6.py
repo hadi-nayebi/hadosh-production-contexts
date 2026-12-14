@@ -90,6 +90,10 @@ for _p in D['panels']:  # fresh_check_v9 (18:20): with the comic's own content p
 # fresh_check_v9 v10 (2026-12-13): faint tag plaques / ghost boat / tray back rim as keep-outs (measured 0-5.6 px native before)
 _K = {10: [[0.70, 0.33, 0.79, 0.445]], 12: [[0.70, 0.33, 0.79, 0.445], [0.65, 0.44, 0.815, 0.535], [0.075, 0.04, 0.245, 0.175]],
       13: [[0.70, 0.33, 0.79, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.672, 1.0, 0.80], [0.075, 0.04, 0.245, 0.175], [0.21, 0.37, 0.34, 0.47]], 16: [[0.375, 0.20, 0.398, 0.70]], 14: [[0.76, 0.66, 0.93, 0.80]]}
+_K2 = {12: [[0.558, 0.643, 0.680, 0.743]], 16: [[0.46, 0.34, 0.56, 0.40], [0.56, 0.37, 0.67, 0.46]]}  # fresh v12: cutter plaque, pale carrack arrow (already padded)
+for _p in D['panels']:
+    for _k in _K2.get(_p['panel'], []):
+        if _k not in _p['keepout']: _p['keepout'].append(_k)
 for _p in D['panels']:
     for _k in _K.get(_p['panel'], []):
         _k = [round(_k[0] - 9 / 1606, 4), round(_k[1] - 9 / 903, 4), round(_k[2] + 9 / 1606, 4), round(_k[3] + 9 / 903, 4)]  # +9 panel px = 7.2 native >= 6 (keep-outs get no mask dilation)

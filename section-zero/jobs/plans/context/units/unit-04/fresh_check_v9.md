@@ -173,3 +173,91 @@
   - Shows "Consolidated: 94%" and the line "80% GATE (actual visuals, Hadi 00:23): PASS …", still crowded right under the green STAMPED line. The fresh checklist item shows 11/14. With this check it would be 0.778 × 14 = 10.9.
   - "What changed" fits its box, but its claim "clearance pad raised to ≥6 px native" is not true of the result (4 panels under 6).
   - "What's left to 99%" STILL overflows: the box border ends at page y 2386, and the 5th bullet "FILM: clone takes wait for FINAL-RUN (Ravi TTS until then)" is drawn at y 2401–2427, below the border. CHANGELOG item 14 says it fits.
+
+## Fresh check v12 (rebuild 92289fed)
+
+- Checked: 2026-12-13 ~20:55 EST by an independent fresh worker who did not build v6. I edited only this section and fresh_status.json.
+- Under test: unit-04-storyboard-v6.pdf, sha256 92289fed88e7ddacbaebef8b78df837a33cb57b4a64fd4afb068ae6df8867d35 (verified). Pixels: the embedded 300-dpi page JPEGs (pdfimages -j, 3508×2480). Panels were cut at the build geometry: x 118/1783, y 213 and 1269 (page 4 row 2 at 1459, because the row is pushed down under P13). Each panel is 1606×903. Native = page px × 1280/1606 = 0.797, so 6 native = 7.5 page px. **Strict: 7 clean page px = 5.6 = OFF.** This is the same rule v11 applied to the plaques. I also apply it to page captions, because a caption is a drawn label.
+- Method: gap = the clean pixels between the last pixel of the drawn object and the first dark balloon-outline pixel. I found candidates with a Euclidean distance transform (art Sobel / dark / green masks vs the outline mask, where lettered < 100–110 and |lettered − art| > 30–40). Each candidate was then read in the raw row and column values and checked in ≤600 px zoom crops. The setting convention is unchanged: on frame panels, table wood, the tray body and the blurred room do not count. Plaques, pale ghost arrows, poles, drop lines, and the tray rim on NEW VISUAL panels do count.
+- Art unchanged: I compared each lettered panel with panels_v5/pNN.jpg resized to 1606×903. Outside the balloon masks (dilated 4 px, 14 px frame excluded), pixels that differ by >45 number 0–1 per panel (≤0.0001%) on all 18 panels.
+- Words: I read every balloon on the page, including the 3 balloons outside the panels. They match TRANSCRIPT_LOCKED.md exactly, punctuation included: "On our map," / "in size,…" / "…history, and speed.", "Move it this way, and its size changes. This…" / "…way changes its history.", "of its own,…" / "…we'd need a fourth number.". transcript_check_u04.py: 13 beats, 18 panels, 0 mismatches. Every panel has ≤2 balloons.
+
+### Re-placed panels: measurements (native px, strict pass ≥ 6)
+
+| Panel | Balloon | vs | Pixel evidence (panel px) | Clean | Result |
+|---|---|---|---|---|---|
+| P10 | 1 (bottom, x 3–904, y 730–899) | cutter drop line (bottom end) | line end (629,727), outline top (634,747) | 19.6 pg = 15.6 | ok |
+| P10 | 1 | cutter / houseboat plaques | plaque bottoms y 689 / 679 | 57 / 67 pg = 45.5 / 53.6 | ok |
+| P10 | 1 | tray front rim + table | the balloon lies over the tray front rim (frame panel, setting, as P7–P9) | – | ok (convention) |
+| P10 | – | galleon plaque | the balloon moved to the bottom | > 300 | fixed |
+| P12 | 1 "On our map,…" (top-right, x 1274–1602, y 3–387) | galleon plaque | plaque edge x 1251 (y 333), outline at x 1290+ | 37 pg = 29.5 | ok |
+| P12 | 1 | carrack plaque top-right corner (1297,408) | Euclidean | ≈ 38 pg = 30 | ok |
+| P12 | 1 | trireme plaque | border x 1210, outline x 1291 (y 188) | 80 pg = 63.8 | ok |
+| P12 | 2 "…history, and speed." (x 1089–1602, y 490–670) | **cutter plaque, right border** | rows 595–655: plaque border dark at x 1083–1084 (art 13–37), first outline px x 1091 (y 600: x 1092). Clean x 1085–1090 | 6 pg = **4.8** | **OFF (NEW)**. The cutter plaque has no P12 keep-out |
+| P12 | 2 | carrack plaque bottom | border y 482, outline y 507 (x 1128) | 24 pg = 19.1 | ok |
+| P12 | 2 | carrack→cutter dashed line | Euclidean | 37 pg = 29.7 | ok |
+| P12 | 2 | tray back rim (NEW VISUAL) | rim edge (1121,674), outline (1125,654) | 19.4 pg = 15.5 | ok |
+| P13 | – (both balloons outside) | panel art | nothing is lettered on the art (0–1 px differ) | – | fixed (plaques) |
+| P13 | left "But the houseboat was designed to be a home." (page x 105–1013, y 1169–1370) | **caption "P13 · B044 · live 308.7–313.3 s (beat…"** | page col 692: the caption "(" descender ends at y 1166, the balloon crest starts at y 1169 | 2 pg = **1.6** | **OFF (NEW)**. The crest practically touches the caption |
+| P13 | right "Where does that purpose show up?" (page x 1015–1737, y 1169–1306) | caption | page col 1049: caption bottom y 1161, crest y 1169 | 7 pg = **5.6** | OFF (strict) |
+| P13 | both | next row (P15 top y 1459) / page / gutter | bottoms y 1370 / 1306. Left scallops reach x 105 (13 px into the page margin, on the page). Right reaches x 1737 (13 px into the gutter, P14 starts x 1783) | 89 / 46 pg | ok |
+| P13 | both | reading | both sit directly under P13's caption and read left then right (same top). No tails. They read as P13's balloons | – | ok |
+| P14 | 1 "Move it this way…" (left wall, x 3–324, y 146–494) | runabout plaque bottom | border (228,147), outline (228,163) | 15 pg = 12.0 | ok |
+| P14 | 1 | kayak plaque left | plaque (348,369), outline (322,369) | 25 pg = 19.9 | ok |
+| P14 | 1 | canoe / coracle plaques | Euclidean | 66 pg = 53 | ok |
+| P14 | 2 "…way changes its history." (right, x 1321–1602, y 130–533) | carrack plaque right | plaque x 1297, outline x 1323 (y 409) | 25 pg = 19.9 | ok |
+| P14 | 2 | trireme plaque | border x 1211, outline x 1323 | 111 pg = 88.5 | ok |
+| P14 | 2 | "Size" ghost/label, "History" label | b2 bottom y 533, labels y ≥ 669 | > 100 | ok |
+| P16 | 1 "To give purpose a direction of its own,…" (x 1258–1602, y 3–353) | galleon plaque top-right corner | (1251,329) → (1278,312) | 30.9 pg = 24.6 | ok |
+| P16 | 1 | carrack plaque | Euclidean | 71 pg = 56.7 | ok |
+| P16 | 2 "…we'd need a fourth number." (x 650–1011, y 353–548) | central pole (right highlight) | y 380: pole ends x 636, outline x 654. y 460: x 634 / 651. y 510: x 633 / 651 | 15–17 pg = 12.0–13.5 | ok (fixed from 4.8) |
+| P16 | 2 | teal up-arrow | outline (1010,496), shaft (1024,496) | 13 pg = 10.4 | ok |
+| P16 | 2 | dark galleon arrow + pale galleon band above | (985,335) → (980,356). Pale band lower edge ≈ y 340 at x 1000, top 357 | 20.6 pg = 16.4 / ≈ 17 pg = 13.5 | ok |
+| P16 | 2 | **pale carrack ghost arrow (13-arrow fan shaft, hub → carrack plaque)** | in panels_v5 the translucent shaft (≈ 13–15 px wide) runs from (760,320–333) to (1040–1060,395–405). In the lettered panel it disappears under the balloon between x ≈ 846 and the balloon's right edge x 1011, then reappears at x 1015–1060, y 385–405 (side-by-side crop of art vs lettered, x 760–1060, y 310–420) | **COVERED (negative, ≈ 165 px of shaft, up to full band width)** | **OFF (NEW)** |
+| P17 | 1 "Where could its arrow go?" | trireme plaque | rows 168–188: plaque border x 1208/1209, outline x 1219 | 9 pg = 7.2 | ok |
+| P17 | 2 (outside, page x 1137–1737, y 1169–1434) | **caption "P17 · B047 · live 324.2–330.0 s…"** | page (1177,1169) vs caption pixel bottom y 1161 (Euclidean 7.0) | 7 pg = **5.6** | **OFF (strict; unchanged since v10/v11, which accepted 7 pg for captions but OFFed 7 pg against plaques)** |
+| P17 | 2 | timeline heading / P18 / page | heading top y 1450 (16 rows below the bottom at 1434); right scallops x 1737, P18 x 1783 | 15 / 46 pg | ok |
+
+### Per-panel verdicts
+
+| Panel | Verdict | Art / desc | Balloons (words · order · ≤2) | Tightest clearance (native) |
+|---|---|---|---|---|
+| P1 B036 | CONFIRMED | = p01; desc ok | exact · 1 | tray 25+. Scallop on the table back edge (setting, as v10/v11) |
+| P2 B036 | CONFIRMED | = p02; desc ok | exact · 1 | > 200 |
+| P3 B037 | CONFIRMED | = p03; desc ok | exact · 1 | 42 |
+| P4 B037 | CONFIRMED | = p04; desc ok (desc lists 2 sentences, drawn as 1 balloon, words identical) | exact · 1 | speedboat / drop line 25.5 |
+| P5 B038 | CONFIRMED | = p05; desc ok | exact · 1 | 59 |
+| P6 B038 | CONFIRMED | = p06; desc ok (2 sentences / 1 balloon) | exact · 1 | 39 |
+| P7 B039 | CONFIRMED | = p07; desc ok | exact · 1 | over the tray front (setting) |
+| P8 B040 | CONFIRMED | = p08; desc ok | exact · 1 | over the tray front (setting) |
+| P9 B041 | CONFIRMED | = p09; desc ok | exact · 1 | over the tray front (setting) |
+| P10 B042 | CONFIRMED | = p10; desc ok | exact · 1 (bottom) | cutter drop line 15.6 (galleon fixed) |
+| P11 B043 | CONFIRMED | = p11; desc ok | exact · 1 | trireme plaque 19.1 (border x 1210, outline x 1235) |
+| P12 B043 | **OFF** | = p12; desc ok (desc lists 1 sentence, drawn split, words identical) | exact · 2 · top-right then lower-right (top→bottom) | **b2 cutter plaque 4.8**. Everything else ≥ 15.5 |
+| P13 B044 | **OFF** | = p13 (no lettering on the art); desc ok | exact · 2 · both below the panel, L→R | **left balloon vs caption 1.6 (practically touching); right vs caption 5.6** |
+| P14 B045 | CONFIRMED | = p14; desc ok | exact · 2 · b1 left wall, b2 right (b2 top 16 px higher, L→R reads fine) | runabout 12.0 · kayak 19.9 · carrack 19.9 |
+| P15 B045 | CONFIRMED | = p15; desc ok | exact · 1 | trireme plaque 19.1 |
+| P16 B046 | **OFF** | = p16; bracket "[ size, history, speed, ? ]" with the orange ? uncovered; desc ok | exact · 2 · b1 top-right, b2 lower-middle (top→bottom) | **b2 covers the pale carrack ghost arrow (negative)**. Pole now 12.0, up-arrow 10.4, b1 galleon 24.6 |
+| P17 B047 | **OFF** (strict) | = p17; desc ok | exact · 2 · b1 top-right, b2 below the panel | b1 trireme 7.2. **b2 vs caption 5.6 (7 page px)** |
+| P18 B048 | CONFIRMED | = p18; desc ok | exact · 1 | galleon tag 20.7 |
+
+### Result: 14/18 CONFIRMED. OFF: P12, P13, P16, P17
+
+- Fixed since v11: P10 (galleon, now 15.6), P16 pole (12.0), P12 galleon (29.5), P13 plaques (no balloons on the art).
+- New OFFs:
+  - P12: b2 is 4.8 from the cutter plaque.
+  - P13: the outside balloons sit on the caption (left 1.6).
+  - P16: b2 covers the pale carrack arrow shaft.
+- P17: strict re-reading of the unchanged 7 page px caption gap. The 7 px plaque gaps were OFF in v11, and this is the same gap.
+- Exact keep-outs (panel-normalised [x0, y0, x1, y1], 1606×903; already padded by +8 page px beyond the drawn object; test against the drawn outline, as now):
+  - **P12**: cutter plaque. Drawn box 904–1084 × 589–663 px → keep-out **[0.558, 0.643, 0.680, 0.743]**. b2 can stay right of x 1093 only if it shifts ≥ 2 px right, but there is no room left (its right edge is already at 1602), so move b2 above y 580 or re-size it.
+  - **P16**: pale carrack ghost arrow, a band from the hub to the carrack plaque. Its lower edge runs from about (760,333) to (1040,405), and its upper edge from (760,320) to (1060,395). Keep-outs: **[0.46, 0.34, 0.56, 0.40]**, **[0.56, 0.37, 0.67, 0.46]** (the band plus pad). b2 then has to sit wholly below y ≈ 0.46 at x > 0.56, or move left/down. Better: add a generic rule that the pale fan shafts count as content (the placer's thr 34 misses them).
+  - **P13 / P17 outside balloons**: the caption text occupies page y 1132–1166 (P13) / 1139–1161 (P17). Keep the scallop crest ≥ 8 page px below the caption's lowest pixel: crest ≥ y 1175 on page 4 and page 5, i.e. `oy = yv + ph + 66` → `yv + ph + 74` (+8 page px). P13 left would then clear by 10, P13 right and P17 by 15. Check that P15 (y 1459) still clears P13's left balloon (bottom 1378, ok), and that the timeline moves with P17's balloon (draw_timeline already follows OUTBOX).
+- Notes, not counted:
+  - (a) On P11, P12, P14, P15, P16 and P17, balloons placed against the panel edge have their outer scallops hidden under the 12 px NEW VISUAL frame. On P14 b1, the left scallop dips peek out as small marks at x ≈ 5. This is cosmetic: the frame is not art.
+  - (b) desc_v6 still lists P12/P16 as one sentence and P4/P6 as two sentences, while the drawing differs. The words are identical.
+- Page 1:
+  - Shows "Consolidated: 94%" with the bar, and the line "80% GATE (actual visuals, Hadi 00:23): PASS …". The gate line is still crowded right under the green STAMPED line, but it is legible.
+  - "What changed" and "What's left to 99%" now fit: their box spans y 1087–2389 and x 118–1714, and the text runs y ≤ 2307, x 159–1523.
+  - The "What changed" claim that keep-outs are "tested against the drawn balloon outline" is true of the code, but the cutter plaque, the pale carrack shaft and the captions were not keep-outs, so 4 panels are still under 6.
+  - The fresh checklist item shows 11/14. With this check it would be 14/18 = 0.778 × 14 = 10.9.

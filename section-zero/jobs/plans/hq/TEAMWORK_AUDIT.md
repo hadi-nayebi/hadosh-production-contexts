@@ -839,3 +839,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 44232->44645 B (other lanes' lines, no teamwork prose repeat).
 - Fix check audit87: 12314 by20:10 NOT (pending dl20:30), comm oldest below liaison-1622 NOT (231m), 13342 flip EFFECTIVE (done-unreviewed 20:07); 25596 verdict effective-no.
 - Check: 21888 claimed/flipped by 20:45 + comm oldest below liaison-1644 by 20:50 EST; 26297 verdict.
+
+## Audit 89 — 2026-12-13 20:49 EST
+🔨 output: row26817 (12314 lane:noema->dispatcher dl21:15 verified in dispatcher queue; liaison pile 1650..2020 + teamwork86/87 acked citing 19 ids, comm open 20->9 faults->2 oldest 231->86m; 26297 verdict effective-yes ok3 wrong1) · queue: claimed 0 / finished 0 / left 0 self-minted.
+- Lane table 20:43: context claimable47 done1h23, learning6/10, reviews1/6, noema269/46, teamwork0/3, dispatcher81/10, main9/12 — no lane >3x lease with 0 finished; dispatcher high claimable but finishing.
+- 💬 comm_audit 20:43 open20 oldest liaison-1650 231m -> 20:47 open9 faults2 oldest teamwork-audit86-dispatcher 86m; one-way liaison->main, dashboard->dispatcher, teamwork->dispatcher/noema. Cause: (a) liaison escalations never acked citing id (repeat, closed by full-pile ack with dispositions); (b) dispatcher never HQ-acks (silent 2297m) — BRIEF R14 folded to ack-every-cycle citing ids; (c) 12314 lane mismatch L-668.
+- Noema: Drive HQ1530 r-401 last, n-1044..n-1050 answered r-401; done1h46 lane_queue, json_writes0 shared, takeover on. t- sent citing n-1044..n-1050 (21888 claim credited, U12 P13 film question, L-668).
+- BRIEF 44645B R14 line folded (ack duty), no new rule block. L-668 taught (renumbered from HQ L-665 collision Learning/Dashboard/Reviews L-665..667), applied L-661..667, stamp L-668.
+- Fix check audit88: 21888 claimed 20:28 before dl20:45 EFFECTIVE; comm oldest below liaison-1644 NOT at 20:43 (1650 231m), closed audit89.
+- Check: 12314 claimed/flipped by 21:15 + dispatcher HQ ack citing teamwork-audit89-dispatcher-2047 by 21:20 EST; 26817 verdict.

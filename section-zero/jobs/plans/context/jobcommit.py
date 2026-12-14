@@ -8,7 +8,10 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 
-  jobcommit.py <JOB-ID> "<what changed>" [--files plans/context/B036.md ...] [--author ravi|noema]
+  jobcommit.py <JOB-ID> "<what changed>" [--files plans/context/B036.md ...] [--author ravi|noema] [--job-only] [--dry-run]
+  --job-only (row 2324): commit ONLY the job file; no beat sweep, no beat normalize.
+  Default ON for a create commit (status pending, attempts 0, no --files); --with-beats opts out.
+  --dry-run: print the exact file set and enqueue nothing.
 
 Commits, in ONE commit, straight to the shared branch (GitHub git-data API, non-force):
   * the job file  plans/jobs/ctx/<row>.md  whose front matter `id:` == JOB-ID
@@ -337,7 +340,7 @@ def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
-    extra, author = [], 'ravi'
+    extra, author, job_only, dry_run = [], 'ravi', None, False
     i = 2
     while i < len(argv):
         if argv[i] == '--files':
@@ -347,6 +350,9 @@ def main(argv):
                 extra.append(os.path.realpath(f)); i += 1
             continue
         if argv[i] == '--author': author = argv[i + 1]; i += 2; continue
+        if argv[i] == '--job-only': job_only = True; i += 1; continue
+        if argv[i] == '--with-beats': job_only = False; i += 1; continue
+        if argv[i] == '--dry-run': dry_run = True; i += 1; continue
         i += 1
     hits = find_jobs(job_id)
     if not hits: print(f'jobcommit: no job file with id {job_id}'); return 1
@@ -357,7 +363,12 @@ def main(argv):
     owner = fmval(open(jp).read(), 'owner') or author
     if not claim_ok(jp, owner):
         print(f'jobcommit: LOST {os.path.relpath(jp, L)} - claimed first by {open(jp + ".claim").read().strip()}'); return 3
-    beats = beat_files(fmval(open(jp).read(), 'beat'), job_id)
+    _jt0 = open(jp).read()
+    if job_only is None:  # create commit defaults job-only (row 2324)
+        job_only = (fmval(_jt0, 'status') == 'pending' and fmval(_jt0, 'attempts') in ('0', '')
+                    and not extra)
+    beats = [] if job_only else beat_files(fmval(_jt0, 'beat'), job_id)
+    if job_only: extra = []
     if extra:
         # L-130 / dispatcher LOG 03:15: explicit --files is the exact changed set.
         # Sweeping the whole beat range (79 files for B046-B109) pushed stale local
@@ -369,6 +380,10 @@ def main(argv):
         os.remove(jp + '.claim')
     stage, status = fmval(jt, 'stage') or '?', fmval(jt, 'status') or '?'
     files = [jp] + beats + [p for p in extra if os.path.exists(p)]
+    if dry_run:
+        print(f'jobcommit: DRY-RUN {job_id} job_only={job_only} files={len(files)} beat_files={len(beats)}')
+        for _f in files: print('  ' + os.path.relpath(_f, L))
+        return 0
     if status in ('claimed', 'running', 'RUNNING', 'paused', 'PAUSED'):
         # Hadi 18:47: ONE commit per job, at its end. Claim/progress steps stay local (the claim lock
         # above still protects first-claim-wins); the end call enqueues every file the job touched.

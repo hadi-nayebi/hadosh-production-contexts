@@ -37,20 +37,20 @@ def spec(arrows, cam_loc=(0,-7.4,1.0), look=(0,0,0.1), **kw):
     s.update(kw); return s
 
 def slot_machine():
-    boxes = [dict(name='slotframe', loc=[0,0.30,1.92], size=[5.3,0.35,0.95], col=[38,48,58], bevel=0.09, glow=0.15)]
-    cyls = [dict(name=f'dial{i}', loc=[x,-0.02,1.92], r=0.34, len=1.45, col=[24,32,40], glow=0.12)
+    boxes = [dict(name='slotframe', loc=[0,0.30,1.92], size=[5.3,0.35,0.95], col=[62,78,94], bevel=0.09, glow=0.15)]
+    cyls = [dict(name=f'dial{i}', loc=[x,-0.02,1.92], r=0.34, len=1.45, col=[78,98,114], glow=0.12)
             for i,x in enumerate((-1.62,0,1.62))]
     extra = [dict(name='lever', **{'from':[2.78,0,1.62],'to':[3.02,0,2.22]}, col=[170,180,185], w=0.035, head=0.01)]
     sph = [dict(name='knob', loc=[3.05,0,2.28], r=0.13, col=[235,190,95], glow=0.7)]
     return boxes, cyls, extra, sph
 
 PANELS = {}
-PANELS[1] = spec(fan(scale=0.80))
-PANELS[2] = spec(fan(scale=0.80))
-PANELS[5] = spec(fan(scale=0.80))
-PANELS[6] = spec(fan(scale=0.80), boxes=[dict(name=f'q{i}', loc=[x,0,2.35], size=[0.42,0.16,0.42],
-                                    col=[30,38,46], bevel=0.07, glow=0.2) for i,x in enumerate((-2.1,-1.45,1.45,2.1))])
-PANELS[7] = spec(fan(scale=0.80,pulse_axes=True))
+PANELS[1] = spec(fan(scale=0.72))
+PANELS[2] = spec(fan(scale=0.72))
+PANELS[5] = spec(fan(scale=0.72), cam_loc=(0.45,-7.4,1.15))  # held picture, slight camera drift: not pixel-identical to P2
+PANELS[6] = spec(fan(scale=0.72), boxes=[dict(name=f'q{i}', loc=[x,0,1.52], size=[0.42,0.16,0.42],
+                                    col=[30,38,46], bevel=0.07, glow=0.2) for i,x in enumerate((-1.95,-1.30,1.30,1.95))])
+PANELS[7] = spec(fan(scale=0.72,pulse_axes=True))
 for n in (8,9):
     b,c,e,sp = slot_machine()
     PANELS[n] = spec(fan(scale=0.66), cam_loc=(0,-8.2,0.9), look=(0,0,0.45), boxes=b, cylinders=c, extra=e, spheres=sp)
@@ -98,7 +98,7 @@ def label(d, xy, text, size=36, col=(225,232,225), anchor='mm'):
 def composite(n, img, tips):
     d = ImageDraw.Draw(img)
     if n in (2,5,6,7):
-        label(d, (tips['speed'][0], tips['speed'][1]-34), 'speed')
+        label(d, (tips['speed'][0]+58, tips['speed'][1]+16), 'speed')
         label(d, (tips['size'][0]+52, tips['size'][1]), 'size')
         label(d, (tips['age'][0]-46, tips['age'][1]), 'age')
         chip(d, 470, 648, 'houseboat', (244,150,120)); chip(d, 700, 648, 'cutter', (170,220,120))
@@ -116,19 +116,19 @@ def composite(n, img, tips):
                 label(d, (x,y), words[i], size=36)
                 label(d, (x,y+52), rolls[i][2], size=24, col=(120,132,135))
             else:  # spinning: vertically smeared property words on the dial face
-                lay = Image.new('RGB',(300,110),(16,22,28)); ld = ImageDraw.Draw(lay)
+                lay = Image.new('RGB',(240,110),(16,22,28)); ld = ImageDraw.Draw(lay)
                 for k,wd in enumerate(rolls[i]+rolls[i][:1]):
-                    ld.text((150,14+k*30), wd, font=ImageFont.truetype(F,30), fill=(205,218,208), anchor='mm')
-                lay = lay.resize((300,5), Image.BOX).resize((300,110), Image.BICUBIC).filter(ImageFilter.GaussianBlur(2))
-                img.paste(lay, (int(x-150), int(y-55))); d = ImageDraw.Draw(img)
+                    ld.text((120,14+k*30), wd, font=ImageFont.truetype(F,30), fill=(205,218,208), anchor='mm')
+                lay = lay.resize((240,5), Image.BOX).resize((240,110), Image.BICUBIC).filter(ImageFilter.GaussianBlur(2))
+                img.paste(lay, (int(x-120), int(y-55))); d = ImageDraw.Draw(img)
         if n == 9:
-            label(d, (tips['speed'][0], tips['speed'][1]-30), 'price', size=32)
+            label(d, (tips['speed'][0]+62, tips['speed'][1]+18), 'price', size=32)
             label(d, (tips['size'][0]+86, tips['size'][1]+6), 'carrying', size=32)
             label(d, (tips['age'][0]-92, tips['age'][1]+6), 'time on board', size=32)
     if n == 18:
-        label(d, (tips['house'][0]-10, tips['house'][1]-36), 'house')
+        label(d, (tips['house'][0]-72, tips['house'][1]+26), 'house')
         label(d, (tips['houseboat'][0]+6, tips['houseboat'][1]-44), 'houseboat')
-        label(d, (tips['boatness'][0]-30, tips['boatness'][1]+52), 'boatness')
+        label(d, (850, 568), 'boatness')
     if n in (19,20):
         label(d, (tips['average'][0]+86, tips['average'][1]+6), 'house')
     return img

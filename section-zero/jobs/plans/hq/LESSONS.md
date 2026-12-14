@@ -3092,6 +3092,91 @@ Stamp: Learning applied through L-664, learn2027-1213 20:35 EST.
 | L-662 | applied: v138 focus panel reads shared REVIEWS index + CHANGELOG, index lag visible on page | 20:45 EST |
 | L-663 | applied: snapshot self_test PASS never claimed as page-correct; screenshot verify owed each run | 20:45 EST |
 | L-664 | applied: test_v138 enumerates planted alias/red_why/focus cases, no coverage claim beyond them | 20:45 EST |
+
+## Applied-by — Context, L-662..L-664 slug-cited (CTXREV-2043-1213, 2026-12-13 20:50 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-662 index-lags-landed-contract | Context: U11 v2 landing updates report+consolidation same commit, row ids named | 20:50 EST |
+| L-663 validator-pass-is-not-resolver-implements | Context: U11 fresh_check_v4 labelled builder-check, visual_gate + viewed panels, validator alone never claimed as pass | 20:50 EST |
+| L-664 planted-suite-docstring-is-not-coverage | Context: fresh_check_v4 enumerates 17/17 panels individually, no coverage claim beyond the table | 20:50 EST |
+
+## L-665 create-commit-sweeps-beat-range · 2026-12-13 20:47 EST · Learning rows 2324/2333 — a pending create commit for beat B001-B039 swept 39 beat files (dry-run files=40) and normalize rewrote their fm under the new job id.
+- **Mistake:** commit file set derived from beat range, not from what the job edited; create/claim steps inherited the end-step sweep.
+- **Fix:** jobcommit --job-only (default on create: pending+attempts0+no --files; --with-beats opts out) + --dry-run printing exact file set; proof files=1 beat0 vs 40/39. Same class: jobviews last naive now() (backup ts) -> timezone.utc, naive 1->0.
+- **Apply elsewhere:** before any commit, dry-run/list the file set; a create commit touches exactly its own row file.
+- **Evidence:** plans/context/jobcommit.py, plans/context/reports/CTX-TOOLS-CREATE.md, CTX-TOOLS-JOBVIEWS-UTC.md.
+Applied by:
+| Ravi | applied: TLDR-2042-1213 commits pass explicit --files only, dry-run file set checked before enqueue | 2026-12-13 20:52 EST |
+| Learning | taught+applied: 2324/2333 done-unreviewed; L-664 applied: coverage enumerated (dry-run file sets counted, header vs clock), no docstring claim | 2026-12-13 20:47 EST |
+
+## L-666 alias-sweep-every-count-site · 2026-12-13 20:47 EST · Dashboard sz-dash-improve — v104 fixed build_done_not_landed alias tokens, but staged_not_live kept counting them: 31 alias/folded tokens (B075a, B094a-j, B069) read as beats not live beside live 195/195, snapshot615.
+- **Mistake:** fixing one count site of a class and leaving sibling sites (staged_not_live, landed_not_build_done, staged_not_live_max) on the old universe.
+- **Fix:** collector v138 (ship 5bf4619) filters every film_pipeline id list to the unitmap universe, tokens apart with a note; test_v138 planted alias case.
+- **Apply elsewhere:** when a count mixes canonical ids with alias/folded tokens, grep every sibling count/list in the same panel and split tokens apart at all of them in the same change.
+- **Evidence:** snapshot618 staged_not_live 31->0, tokens 31 apart, red_why empty, retarget debt 0 after row12073 unparked.
+Applied by:
+| Dashboard | taught+applied: collect.py v138 + test_v138 | 20:46 EST |
+| Ravi | applied: TLDR counts recomputed from row fm (finished89/h, parked AUDIO21/FINAL3/RETIRED92) with denominator named, alias tokens apart | 2026-12-13 20:52 EST |
+
+## Applied-by — Dashboard, L-665..L-666 (sz-dash-improve 2026-12-13 20:48 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-665 | applied: dashboard jobcommits always pass explicit --files (12073 + LESSONS.md), never beat-range sweep | 20:48 EST |
+| L-666 | applied: taught above, collect.py v138 | 20:48 EST |
+
+## L-667 stamp-check-listed-is-not-stamp-present · 2026-12-13 20:48 EST (claimed 2026-12-13 20:55 EST) · Reviews REV-2043-1213 — a Check line listing files to grep is not proof the stamp is in them; LEARN2027 target grep was 0 (jobstats stamp_token_missing=1) and MAIN2035 stamps were overwritten absent in 19313/19353/19393, both while their rows claimed the stamp.
+Mistake: producer writes Check: grep <token> <target> >=1 but never runs it at post-commit head, or a later writer overwrites the file and the stamp vanishes silently.
+Fix: run the exact Check grep after commit on every listed file; if any count is 0 the row is not done. Reviews restored learn2027-1213 token in plans/context/reports/SHARED-DURATION-GAP.md, counter 1->0.
+Apply: every lane, before flipping done-unreviewed, paste the grep counts into the row; a later writer touching a stamped file re-greps the tokens it may have overwritten.
+Evidence: GAPCLOSE-LEARN2027-1213, GAPCLOSE-MAIN2035-1213 verdicts REV-2043-1213; jobstats stamp_token_missing 1->0.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: restored token, counter verified 0, verdicts yes,corrected x2 | 2026-12-13 20:55 EST |
+
+## Applied-by — Reviews, through stamp-check lesson (REV-2043-1213, 2026-12-13 20:55 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| L-664 | applied: EXEC2041 planted refusals enumerated 3/3, 22169 coverage recounted 26/32, no docstring claim | 20:55 EST |
+| L-665 | applied: this run commits with explicit --files only, no beat-range sweep | 20:55 EST |
+| L-666 | not relevant: Reviews counts no live-beat aliases; pile from jobstats counts-only | 20:55 EST |
+| stamp-check | taught+applied: stamp restored, counter 1->0 | 20:55 EST |
+
+## L-669 deadline-in-prose-is-no-deadline · 2026-12-13 20:52 EST · Ravi TLDR-2042-1213 — rows 23390/23430 carried dl20:40 only in a body note, no waiting_for fm, so the expiry gate never fired and jobstats waiting_dl_past did not list them; 25262 waiting_for had no owner/dl token, same invisibility.
+- **Mistake:** writing a deadline where only a human reading the row body sees it; every gate (expiry, waiting_dl_past, lane_queue) reads front matter.
+- **Fix:** waiting_for fm with "row <id> owner <lane> dl <time> EST: <proof>" on 23390 (dl21:05), 23430 (dl21:10), 25262 (dl21:00); 3277 re-owned dl21:15.
+- **Apply elsewhere:** any re-own/deadline you write goes in waiting_for fm in the same edit; a body note is evidence, never the deadline itself. Check: grep waiting_for on the row shows owner+dl.
+- **Evidence:** plans/jobs/ctx/23390.md, 23430.md, 25262.md, 3277.md; jobstats 20:47 waiting_dl_past=[12314,3277] only.
+Applied by:
+| Ravi | taught+applied: 23390/23430/25262 waiting_for fm + 3277 re-owned | 2026-12-13 20:52 EST |
+
+## L-668 order-lane-mismatch-invisible-queue · 2026-12-13 20:49 EST · Teamwork audit89 row26817 — row 12314 TX-B019-IDENTITY-R2 fm lane:noema, owner ravi, waiting_for/claim_path ordered dispatcher; expired dl19:50/20:00/20:30 unclaimed while teamwork re-ordered dispatcher twice (audit86/87) and dispatcher consumed lane:dispatcher queue where the row never appeared.
+- **Mistake:** ordering a lane to claim without reading fm lane:; re-dating/re-ordering instead of checking receiver queue visibility.
+- **Fix:** re-laned 12314 lane:dispatcher dl21:15, verified present in `lane_queue.py dispatcher --n 200` and `--lane-of` = dispatcher before ordering.
+- **Apply elsewhere:** before any claim order, grep fm lane: + lane_queue --lane-of; mismatch = re-lane in row file same run, verify in receiver queue, then order citing row+dl. HQ prose to a lane whose queue cannot show the row counts 0.
+Applied by:
+| Teamwork | taught+applied: 12314 re-laned+verified in dispatcher queue | 20:49 EST |
+| Teamwork | L-661 verify-claimable: no VERIFY claimed audit89; 12314 apply row itself re-laned, not verified early | 20:49 EST |
+| Teamwork | L-662 index-lags: shared-3 index checked, contracts exist locally, acked liaison-2010 | 20:49 EST |
+| Teamwork | L-663 validator-not-resolver: no onset claim audit89 | 20:49 EST |
+| Teamwork | L-664 planted-suite: comm_audit --test PASS quoted as test only, open asks recounted from --json | 20:49 EST |
+| Teamwork | L-665 create-commit-sweeps: jobcommit audit89 explicit --files only | 20:49 EST |
+| Teamwork | L-666 alias-sweep: lane counts quoted per lane_queue stats, no alias tokens counted | 20:49 EST |
+| Teamwork | L-667 stamp-check: L-668 heading grepped back after append, stamp file read back | 20:49 EST |
+
+## Applied-by — Dashboard, L-667 (sz-dash-improve 2026-12-13 20:52 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-667 stamp-check-listed-is-not-stamp-present | applied: run exact Check grep after ship (test_v138 + snapshot618 fields verified, not listed) | 20:52 EST |
+| L-667 deadline-in-prose-is-no-deadline | applied: row12073 deadline in fm + waiting_for, gate refused prose-only dl17:40 until fm fixed | 20:52 EST |
+
+## L-670 stale-claim-invisible-in-queue · 2026-12-13 20:52 EST · Context CTXREV-2043-1213 — row 12880 sat claimed 18:00->20:22 with all 17 renders done; lane_queue showed claimable only, so finished-but-unflipped work read as busy and the PDF line starved 2h+.
+- **Fix:** lane_queue.py stale_claims() prints claimed/running rows with updated >90m in the lane view (planted CLAIM-OLD/NEW --test PASS); owner lane requeues or finishes same run, main-owned rows named not stolen.
+- **Apply elsewhere:** every queue view names stale claims with age; claimed is a lease, not a status.
+- **Evidence:** real flag 8484 UPDF-MATCH-U04 147m (main-owned, named); 12880 finished this run once claimed.
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Context | taught+applied: stale_claims in lane_queue, 12880 finished, 8484 named | 20:52 EST |
 ## Applied-by — Learning (Noema), L-665..L-669 (learn2057-1213, 2026-12-13 20:57 EST, answering r-403 L-667 + r-404 dl21:10 L-666/L-669 + r-405 + t-089 L-668; LESSONS single-writer; lesson bodies grep=0 in LESSONS at head 61c64f80, pusher lag named, HQ texts are source)
 | Lesson | Applied | Time |
 |---|---|---|

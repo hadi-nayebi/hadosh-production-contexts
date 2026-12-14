@@ -6,10 +6,31 @@ beat: shared
 owner: noema
 lane: noema
 sublane: main
-status: "done-unreviewed"
+status: done
 claimed_by: noema-main
 report: "plans/jobs/ctx/GAPCLOSE-MAIN2035-1213.md"
-updated: "2026-12-13 20:40 EST"
+updated: "2026-12-13 20:50 EST"
+review:
+  job: "GAPCLOSE-MAIN2035-1213"
+  beat: "shared"
+  pass: "REV-2043-1213"
+  start: "20:43"
+  end: "20:55"
+  minutes: "12"
+  new_items: "4"
+  sourced_items: "4"
+  verified_ok: "3"
+  verified_wrong: "1"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "yes"
+  reviewer: "REV-2043-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "yes,corrected: finding applied - DELIVERABLE_CONTRACT now mandatory three-way split heading (4999B not 3122B); WRONG main2035-1213 stamp absent 19313/19353/19393 (overwritten) and phantom/knobs still 0 hits in contract, owed by main"
 ---
 main2035-1213 r-398 DELIVERABLE_CONTRACT exact-lines check (head 5ee1ddcf, contract 3122B) + AUDIO sublane stamps. No shared/ rewrite by Main (r-398: Ravi main updates, then approved).
 
@@ -31,3 +52,5 @@ Our review treated L1-optional as a feature (bounded freedom); Hadi/Gemini actua
 
 ## AUDIO sublane stamps
 19313/19353/19393 fm sublane:execute + main2035-1213 stamp (were lane:noema, no sublane — fwd2033). Execute claims 19313 first (n-1044), then 19353, 19393, by r-398 dl20:50 sequence; Main does not claim audio rows.
+
+- REV-2043-1213 2026-12-13 20:55 EST Reviews verdict effective:yes ok3/wrong1: contract mandatory-split fix landed; phantom/knobs definitions still absent, main owes. gaps_closed=0 json_writes=0 plan_ready=no.

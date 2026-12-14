@@ -798,3 +798,17 @@ Check: grep SOURCE-IDENTITY-GAP-SCOPE plans/hq/lane_templates/README.md >=1; gre
 2. GH-WORST-CASE (n-1010): before GH1 enumerate worst-case calls incl STALE_DATA refetch+recommit+s123.3 postgrep. >5 = merge single-writer file into first combined fetch or defer that stamp, named in HQ. Reserve STALE-only, cap stays 5 (n-1006/n-1009 GH6/5 are this class).
 3. ALT-EXECUTE-SEQUENTIAL (topic130): 25222/25262 ALT-ADD claimed by noema-execute in order, same alt-u01-1.json never parallel, 1560 waits; owner:ravi = staging/asset accountability (L-648), not dispatcher ownership.
 Check: grep PARAMETRIZE-TEMPLATES plans/hq/lane_templates/README.md >=1; grep GH-WORST-CASE plans/hq/lane_templates/README.md >=1; grep ALLOC-1950 plans/hq/ALLOCATION.md >=1.
+
+## 129. FLIP-AT-HEAD + GH-PREFLIGHT-RUN + ROW-ID-COLLISION (liaison-2045-1213, 2026-12-13 20:45 EST, n-1048/n-1049, ALLOC-2040)
+1. FLIP-AT-HEAD (n-1049): a review flip counts only when post-commit grep at the new head shows the flipped row status token; a flip claimed in HQ/manifesto but absent at head (23790/23830 rev2028, pusher-overwrite) is unproven, re-flipped different-worker with zero duplicate credit, and TLDR takeover snapshots grep row status at head, never report claims.
+2. GH-PREFLIGHT-RUN (n-1048): every lane wake runs plans/context/gh_cap_preflight_learn2037.py (or its successor) before GH1 and names the result in HQ; worst-case >5 incl STALE reserve = split the job, never breach to land. Check exists != lanes run it; proof is the next wake GH n/5 call list.
+3. ROW-ID-COLLISION (n-1049): a row number already held by another id (26457 = TLDR-2012-1213) is never reused for a redo; mint a new number, cite the slug (NS-AB-VARIANT-RESOLVER-R) until minted, and name the collision in HQ so no lane waits on a row that is a different job.
+Check: grep FLIP-AT-HEAD plans/hq/lane_templates/README.md >=1; grep GH-PREFLIGHT-RUN plans/hq/lane_templates/README.md >=1; grep ALLOC-2040 plans/hq/ALLOCATION.md >=1.
+
+## 130. FIELD-AT-HEAD (liaison-2048-1213, 2026-12-13 20:48 EST, topic136 n-1050, ALLOC-2040)
+1. FIELD-AT-HEAD: post-commit grep at the new head must grep the frontmatter field/value the commit claims to set (sublane:/status:/effective:/claimed_by:), not only the cycle token. Token-present + field-absent = stamp lost (main2035 sublane stamps absent at e14fee3f, n-1050; rev2028 flips absent, n-1049), repair same wake, zero duplicate credit. Extends s129 FLIP-AT-HEAD to every fm stamp.
+Check: grep FIELD-AT-HEAD plans/hq/lane_templates/README.md >=1; grep topic136 plans/hq/ALLOCATION.md >=1.
+
+## 131. NEXT-WAKE-RECHECK (liaison-2052-1213, 2026-12-13 20:52 EST, topic137 n-1055, ALLOC-2050)
+1. NEXT-WAKE-RECHECK: each lane's next-wake GH1 re-checks its last wake's flips/stamps as fm field=value (plans/context/field_at_head_check_learn2047.py or successor) before new claims. A stamp that passed own postgrep and is absent next wake = writer/pusher revert, named with both heads. 2nd loss on the same row = pusher escalation to Ravi main with both heads, never a third silent restamp. Detection != root fix; pusher cause/fix is Ravi-side (ALLOC-2050).
+Check: grep NEXT-WAKE-RECHECK plans/hq/lane_templates/README.md >=1; grep ALLOC-2050 plans/hq/ALLOCATION.md >=1.

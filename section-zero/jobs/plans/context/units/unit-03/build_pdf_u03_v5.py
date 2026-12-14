@@ -22,7 +22,12 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/tr
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
 mar, gut, strip = int(10 * MM), int(5 * MM), int(8 * MM); pw = (W - 2 * mar - gut) // 2; ph = int(pw * 9 / 16)
 GREY, INK, RED = (105, 105, 105), (25, 25, 25), (185, 40, 40)
-score = sum(i['weight'] * i['done'] for i in C['items']); mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
+sys.path.insert(0, os.path.join(H, '..')) if 'H' in dir() else None
+from visual_gate import gate as _vg
+_GP = [dict(p, panel=int(str(p['panel']).rstrip('a')) * 10 + (1 if str(p['panel']).endswith('a') else 0)) for p in D['panels']]
+GATE_OK, GATE = _vg(_GP, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panels_v5'), fresh=None)
+raw_score = sum(i['weight'] * i['done'] for i in C['items']); score = raw_score if GATE_OK else min(raw_score, 79)  # 80% gate: every panel has an actual visual (Hadi 00:23)
+mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
 pages, LOG = [], []
 UA = [p for p in P if p['panel'] == 2][0]['t0']; UB = [p for p in P if p['panel'] == 31][0]['t1']
 def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
@@ -35,8 +40,10 @@ d.text((mar + 60, 340), f"99% est. {C['eta_final_est']}", font=fnt(50, True), fi
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
-d.text((bx0, 315), 'B035 + B035.1: Ravi takes of the LOCKED words, live v97', font=fnt(36, True), fill=(30, 110, 50))
-d.text((bx0, 360), 'B035.1 picture: frozen, then the tag slides back home · motion PROPOSED', font=fnt(36, True), fill=(190, 110, 20))
+gx = bx0 + int((bx1 - bx0) * 0.80); d.line([gx, 172, gx, 308], fill=INK, width=8); d.text((gx - 150, 140), '80% visual gate', font=fnt(30, True), fill=INK)
+d.text((bx0, 318), ('80%% gate PASS: %d/%d panels have a visual' % (len(_GP), len(_GP))) if GATE_OK else ('80%% gate FAIL (capped 79): %s' % GATE['fails']), font=fnt(30, True), fill=(30, 110, 50) if GATE_OK else RED)
+d.text((bx0, 358), 'B035/B035.1: Ravi takes, locked words', font=fnt(30, True), fill=(30, 110, 50))
+d.text((bx0, 398), 'B035.1: frozen, then tag slides home', font=fnt(30, True), fill=(190, 110, 20))
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -52,6 +59,7 @@ yy += 12; d.text((mar + 40, yy), "What's left to 99% / 100%", font=fnt(44, True)
 for c in C['left']:
     for i, l in enumerate(textwrap.wrap(c, 84)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(27), fill=(50, 50, 50)); yy += 33
     yy += 5
+assert yy < HH - 100, "page 1 'What's left' overflows its box"
 tx = W // 2 + 20; d.text((tx, y + 30), 'Transcript LOCKED · live v97 mixed · s, +beat-local', font=fnt(42, True), fill=INK); yy = y + 95
 for b, v in D['beats'].items():
     owed = False

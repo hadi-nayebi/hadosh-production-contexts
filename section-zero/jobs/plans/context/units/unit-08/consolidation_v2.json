@@ -1,8 +1,8 @@
 {
  "unit": "unit-08",
  "version": "v2",
- "eta_final_est": "v3 after Hadi visual stamp + independent fresh check (est., not a commitment)",
- "cover_note": "Transcript LOCKED 02:18 · v2 panels code-rendered real 3D (03:47 rules) · times from TX 11021 takes · builder-labelled fresh check (independent owed)",
+ "eta_final_est": "v3 after Hadi visual stamp + Noema cross-check (est., not a commitment)",
+ "cover_note": "Transcript LOCKED 02:18 · v2 panels code-rendered real 3D (03:47 rules) · times from TX 11021 takes · independent fresh check 17/17",
  "items": [
   {
    "id": "frames",
@@ -16,14 +16,14 @@
    "label": "Balloon words exact (locked transcript)",
    "weight": 10,
    "done": 1.0,
-   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md, 15 spoken beats / 15 lettered panels, silent B082.4/B082.7 none; builder read-back on contact sheets matches panels_v2.json."
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md, 15 spoken beats / 15 lettered panels, silent B082.4/B082.7 none; fresh checkers read balloon text exact on all panels."
   },
   {
    "id": "fresh_check",
    "label": "Fresh check: every panel CONFIRMED",
    "weight": 14,
-   "done": 0.7,
-   "evidence": "fresh_check_v2.md builder-labelled 17/17 CONFIRMED against 03:47 3D rules + STANDARDS label caps; NOT independent (CORE R18 reviewer owed), so 0.7 not 1.0."
+   "done": 1.0,
+   "evidence": "fresh_check_v2.md: 3 independent fresh workers; round1 6/17, fixes re-rendered, round2 13/17, round3 redone 4/4 -> final 17/17 CONFIRMED, 0 OFF."
   },
   {
    "id": "description",
@@ -79,10 +79,10 @@
   "v2 (row 21835): all 17 panels re-rendered as real 3D geometry to Hadi 03:47 rules (lit shaded tubes + cone heads, no 2D fans/flat planes/shaded areas, local arrows bend near origin by seeded equation, 13 arrowheads/local space).",
   "Concept sphere <=6 labels: max 2 labels/panel; fly-over one concept lit+labelled at a time (P9 man/woman, P10 brother/sister, king map dim unlabelled).",
   "Times re-based from syllable estimates (~76 s) to TX 11021 real takes (86.0 s unit clock).",
-  "Builder-labelled fresh check 17/17 (independent check + Noema cross-check owed, scored as such)."
+  "Independent fresh check 17/17 (3 rounds; 11 OFF then 4 OFF fixed and re-rendered, fresh_check_v2.md)."
  ],
  "left": [
-  "Independent fresh check (different worker, CORE R18) + Noema cross-check",
+  "Noema cross-check",
   "Hadi visual stamp/feedback",
   "Film build rows for 17 NEW VISUAL panels (JSON compartments gate first)",
   "Live absolute time offset once visuals land"

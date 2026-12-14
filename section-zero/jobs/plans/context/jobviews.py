@@ -166,7 +166,7 @@ def main():
     if _phjobs - {n[0] for n in sn}: print('dropping placeholder STATS rows:', sorted(_phjobs - {n[0] for n in sn})[:10])
     if lost or len(rows) < len(old_rows):
         print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first', lost[:5]); sys.exit(1)
-    os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now().strftime('%H%M%S')
+    os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now(datetime.timezone.utc).strftime('%H%M%S')  # UTC, row 2333: no naive now() stamps
     shutil.copy(P + 'CTX_JOBLIST.md', f'{BACK}CTX_JOBLIST-{ts}.md'); shutil.copy(P + 'context/STATS.csv', f'{BACK}STATS-{ts}.csv')
     open(P + 'CTX_JOBLIST.md', 'w').write(jl); open(P + 'context/STATS.csv', 'w').write(sc)
     # FIXR-STATS-2237: no body-note rewrite loop. The views are generated FROM the job

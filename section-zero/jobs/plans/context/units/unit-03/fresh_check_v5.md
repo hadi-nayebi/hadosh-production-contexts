@@ -246,3 +246,55 @@ Object: unit-03-storyboard-v5.pdf, sha256 237b5e55b51c6c0fa53ca8a85e8d70084b5b03
 **Result: 31/31 CONFIRMED.** No panel is OFF.
 - Page 1 fails the "80% gate line" requirement: the score is shown, but there is no gate line. There are also two page-1 text overflows.
 - P7 passes at 6.26 px native, which is right at the strict 6 px bar.
+
+## Re-check 5 (rebuild 550d38bd)
+Checker: a fifth fresh, independent worker. I did not build v5 or write any check above. Run Sun 2026-12-13 ~20:50–21:10 EST.
+Object: unit-03-storyboard-v5.pdf, sha256 550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721. It has 19 pages, each one embedded 3508×2480 JPEG at 300 dpi, extracted with `pdfimages -j` (no re-raster).
+Inputs changed since re-check 4: make_desc_v5.py line 57 sets P7 keepout[1] to [0.22, 0.315, 0.45, 0.445], and build_pdf_u03_v5.py changes page 1 (lines 43–44 and 62). collage_u03_v5.py is still dated 2026-12-13 21:13Z.
+
+### Method
+- Panel rects come from `collage_u03_v5.layout()`. Native factor = 1280 / panel width.
+- Balloon masks are cream pixels where the page differs from the LANCZOS-resized panels_v5 art. Each mask is closed, hole-filled and grown to the outline. The panel-number tag component is excluded.
+- Clearance is measured to label ink: art pixels with gray < 75 and sat < 40, inside each keepout ±15 rows. I report the Euclidean minimum, plus a per-column clear-row gap where noted.
+- I viewed 6 images, all ≤900 px or ≤600 px crops.
+
+### (1) P7 (page 3, rect 118,150 1067×600, factor 1.200)
+- **Balloon 1:** "What about a yacht?". Interior x 0.129–0.427, y 0.025–0.172.
+- **Balloon 2:** "Picture one with a modern design, about as big as the galleon.". Interior x 0.129–0.592, y **0.445**–0.665. In re-check 4 it was y 0.425–0.665, so it moved down about 0.02 of the panel, consistent with the keepout change.
+- **Gap to the "Longer history" label:**
+  - Euclidean **16.8 px native** (re-check 4: 6.26).
+  - Per-column scan over cols 0.22–0.45: the minimum is **13 clear page rows = 15.6 native**, at col 307 (label bottom row 250, outline row 264). This includes the "y" descender. Crop-checked.
+- **Gap to the other keepouts:**
+  - Tag plaque keepout[0] (x ≥ 0.66): ≥ 68 page px = 82 native, with balloon 2's right outline at about 0.596.
+  - keepouts [2], [3], [4]: ≥ 33.6 native (the code minimum over all keepouts for balloon 2 is the label, 16.8).
+  - Book keepout[5]: balloon 1's left outline sits ≥ ~25 page px (≈30 native) right of the book edge (crop-checked).
+- **Overlap with label ink:** 0 px for both balloons. Balloon 2 covers only empty tray grid, which is scenery, not drawn content.
+- **Words and order:** both balloons are exact verbatim substrings of TRANSCRIPT_LOCKED.md. There are 2 balloons, reading order top → bottom. → **P7 CONFIRMED**, now with about a 10 px margin.
+
+### (2) Other panels unchanged (vs re-check 4, native px)
+| Panel | Re-check 4 | Now | ±1? |
+|---|---|---|---|
+| P9 | 22.3 eu | **22.32** eu (balloon y 0.024–0.321) | yes |
+| P19 | label 76.0 | **76.51** (balloon 1) / **75.7** (balloon 2). Boxes: 0.024–0.601 × 0.024–0.246 and 0.609–0.934 × 0.024–0.173. Both are in the top band, overlap 0 | yes |
+| P22 | 63.6 eu | **63.58** eu | yes |
+| P25 | 22.9 to carrack plaque (outline row 297 / plaque row 326) | **22.9**: outline bottom row 297, plaque top row 327, 29 clear rows × 0.789 | yes |
+| P30 | 63.7 eu | **63.69** eu | yes |
+
+The balloon interior boxes sit consistently about 0.003–0.005 inside re-check 4's outline boxes on every panel. That is the outline-vs-interior method difference, not movement.
+
+Code checks across all 31 panels:
+- `balloons == balloon_text`
+- every string is in TRANSCRIPT_LOCKED.md
+- no panel has more than 2 balloons
+
+No input other than P7's keepout changed, so the other 25 panels carry over from re-check 4.
+
+### (3) Page 1
+- **Score:** "Consolidated: 99%" is shown, with the gold fill at 99%.
+- **80% gate:** a black tick sits at x = bx0 + 0.8·(bx1 − bx0) = page col ~3067 (dark cols 3064–3071 measured) across the bar, labelled "80% visual gate". Below it, in green: "80% gate PASS: 31/31 panels have a visual". **Present.**
+- **Side lines:** the text right of the bar ends at col **3071**, inside the gold box border at col 3389. The orange "B035.1: frozen, then tag slides home" line is now short and fully inside the box.
+- **Page edges:** the outer 10 px on all four edges hold no ink (min gray 255).
+- **"What's left":** the last text row is **2077** and the box's bottom border is at rows 2387–2390, so it is inside with about 310 px to spare. The build also asserts `yy < HH - 100`.
+- → **Page 1 PASS.**
+
+**Result: 31/31 CONFIRMED. Page 1 PASS.** No panel is OFF. P7 now clears at 16.8 px native (Euclidean) / 15.6 (column), up from 6.26.

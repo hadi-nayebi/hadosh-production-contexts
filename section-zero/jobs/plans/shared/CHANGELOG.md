@@ -2,6 +2,15 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-13 (late evening): answer to the full Gemini review
+The full Gemini review text arrived at 20:30 EST; the earlier pass worked from a summary of it. This pass answers it item by item (REVIEWS/GEMINI_20261213.md). `TRANSCRIPT_LOCKED_ALL.md` unchanged; no narration changed.
+- DELIVERABLE_CONTRACT: the three-way split (video-agnostic compiler, JSON holding every decision, `assets/`) is now **mandatory L0** for every version, set by Hadi Nayebi, with the edit rule (JSON edit or asset re-render only; no compiler hacks, pixel patches or hand-edited MP4), headless capture, and a public branch that builds and plays end to end with all assets. Schema freedom per team stated.
+- VISUAL_REQUIREMENTS: phantom origins described as Hadi's 3D mechanism with a designer mandate and a reference diagram (`ref/phantom_origins.png`); knobs sit on the borrowing links, plus a marked B101.2 proposal; props section (choose your own 13, our boats as reference, the two kept photographs return at B049 and B056); pointing table of what must be on screen.
+- FEEL_AND_PACING: tone (calm, curious, second person; question, hold, reveal), no generic sound effects (shutter at B033 and B040 only), emphasis pulse rule, materiality arc, legibility (4.5:1 contrast, 412 px phone, no unmotivated dimming), thinking room after viewer questions, Unit 7 brisker. The earlier "peaks on that word" line replaced by the pulse rule.
+- New TIMING_REFERENCE.md: our current per-unit lengths (20:14.9 total), quiet after each viewer question, silent-beat holds. Reference, not a target.
+- STORY: idea part plus language part, knobs as borrowing amounts, phantom origins as a picture device; new sections Series context and Localization notes (both policies open for Hadi).
+- README: file table, shared vs yours, open decisions.
+
 ## 2026-12-13 (evening)
 - FEEL_AND_PACING pause floor (2026-12-13 20:33 EST): total silence between beats floor 0.6 s, target 0.8-1.0 s, longer at unit entries and question holds; lengthening under-floor pauses is accepted, no compensating trim. No narration changed.
 - REVIEWS/README corrected (2026-12-13 20:20 EST): review index links the in-pack GEMINI_20261213.md, carries no share/private ids, and records L0 conformance as checked; cold-producer test is next. No narration changed.

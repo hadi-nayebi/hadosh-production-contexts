@@ -1,6 +1,6 @@
 {
  "done": 0.778,
- "evidence": "fresh_check_v9.md v11 on rebuild 62b0cfab: 14/18 CONFIRMED; OFF P10 (galleon plaque 4.8 native px, unchanged), P12 (balloon 2 galleon plaque 5.6), P13 (balloon 1 on runabout plaque 0.0 + kayak plaque 2.4, balloon 2 galleon plaque 5.6), P16 (balloon 2 central pole 4.8); P14 fixed (min 6.4); independent fresh worker 2026-12-13",
+ "evidence": "fresh_check_v9.md v12 on rebuild 92289fed: 14/18 CONFIRMED; OFF P12 (balloon 2 cutter plaque 4.8 native px), P13 (outside balloons under the caption: left 1.6, right 5.6), P16 (balloon 2 covers the pale carrack ghost arrow shaft), P17 (balloon 2 vs caption 5.6, strict); P10 fixed (15.6), P16 pole fixed (12.0), P14 holds (12.0); independent fresh worker 2026-12-13",
  "file": "fresh_check_v9.md",
- "off": ["P10", "P12", "P13", "P16"]
+ "off": ["P12", "P13", "P16", "P17"]
 }

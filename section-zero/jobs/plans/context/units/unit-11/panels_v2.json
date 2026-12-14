@@ -1,0 +1,447 @@
+{
+ "version": "v2",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B095",
+   "img": "p01.jpg",
+   "visual": "new",
+   "balloons": [],
+   "tags": [],
+   "balloon_boxes": [],
+   "area": 0
+  },
+  {
+   "panel": 2,
+   "beat": "B095.1",
+   "img": "p02.jpg",
+   "visual": "new",
+   "balloons": [
+    "Boat and ness added up to boatness: two pieces, one new direction.",
+    "Whole words add up the same way."
+   ],
+   "tags": [
+    "boat",
+    "ness",
+    "boatness"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.804,
+     0.202
+    ],
+    [
+     0.496,
+     0.516,
+     0.883,
+     0.625
+    ]
+   ],
+   "area": 0.113
+  },
+  {
+   "panel": 3,
+   "beat": "B095.1",
+   "img": "p03.jpg",
+   "visual": "new",
+   "balloons": [
+    "Take a phrase. A vessel made to travel on water."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "travel",
+    "on",
+    "water"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.834,
+     0.202
+    ]
+   ],
+   "area": 0.076
+  },
+  {
+   "panel": 4,
+   "beat": "B095.2",
+   "img": "p04.jpg",
+   "visual": "new",
+   "balloons": [
+    "Each word has its own direction. Added together, they point toward boat."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "travel",
+    "on",
+    "water",
+    "boat"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.827,
+     0.202
+    ]
+   ],
+   "area": 0.075
+  },
+  {
+   "panel": 5,
+   "beat": "B095.3",
+   "img": "p05.jpg",
+   "visual": "new",
+   "balloons": [
+    "That's how a dictionary works. Every word is explained with other words."
+   ],
+   "tags": [
+    "boat =",
+    "house =",
+    "lantern ="
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.805,
+     0.202
+    ]
+   ],
+   "area": 0.071
+  },
+  {
+   "panel": 6,
+   "beat": "B095.4",
+   "img": "p06.jpg",
+   "visual": "new",
+   "balloons": [
+    "And every definition is one more equation: these directions, added up, should land on that word."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "travel",
+    "on",
+    "water",
+    "boat",
+    "lantern",
+    "shore"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.932,
+     0.202
+    ]
+   ],
+   "area": 0.093
+  },
+  {
+   "panel": 7,
+   "beat": "B095.5",
+   "img": "p07.jpg",
+   "visual": "new",
+   "balloons": [
+    "Millions of them, from every dictionary and every page ever written.",
+    "Training solves them all at once."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.289,
+     0.207
+    ],
+    [
+     0.332,
+     0.71,
+     0.711,
+     0.819
+    ]
+   ],
+   "area": 0.089
+  },
+  {
+   "panel": 8,
+   "beat": "B096",
+   "img": "p08.jpg",
+   "visual": "new",
+   "balloons": [
+    "Now change one word. A vessel made to store water."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "store",
+    "water"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.837,
+     0.202
+    ]
+   ],
+   "area": 0.076
+  },
+  {
+   "panel": 9,
+   "beat": "B096.1",
+   "img": "p09.jpg",
+   "visual": "new",
+   "balloons": [
+    "Same vessel, same water. Now we're describing a container."
+   ],
+   "tags": [
+    "A",
+    "vessel",
+    "made",
+    "to",
+    "store",
+    "water",
+    "container"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.799,
+     0.202
+    ]
+   ],
+   "area": 0.07
+  },
+  {
+   "panel": 10,
+   "beat": "B097",
+   "img": "p10.jpg",
+   "visual": "new",
+   "balloons": [
+    "Sentences add up the same way.",
+    "The boat crossed the lake before dawn, to bring the keeper home."
+   ],
+   "tags": [
+    "The",
+    "boat",
+    "crossed",
+    "the",
+    "lake",
+    "before",
+    "dawn",
+    "to",
+    "bring",
+    "the",
+    "keeper",
+    "home",
+    "lake",
+    "keeper",
+    "dawn"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.682,
+     0.139
+    ],
+    [
+     0.496,
+     0.516,
+     0.934,
+     0.688
+    ]
+   ],
+   "area": 0.116
+  },
+  {
+   "panel": 11,
+   "beat": "B097.1",
+   "img": "p11.jpg",
+   "visual": "new",
+   "balloons": [
+    "A lantern waited on the far shore."
+   ],
+   "tags": [
+    "A",
+    "lantern",
+    "waited",
+    "on",
+    "the",
+    "far",
+    "shore",
+    "lantern",
+    "shore"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.708,
+     0.139
+    ]
+   ],
+   "area": 0.043
+  },
+  {
+   "panel": 12,
+   "beat": "B097.2",
+   "img": "p12.jpg",
+   "visual": "new",
+   "balloons": [
+    "Sentence by sentence, the direction carries more of the story."
+   ],
+   "tags": [
+    "story"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.798,
+     0.202
+    ]
+   ],
+   "area": 0.07
+  },
+  {
+   "panel": 13,
+   "beat": "B097.3",
+   "img": "p13.jpg",
+   "visual": "new",
+   "balloons": [
+    "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+   ],
+   "tags": [
+    "paragraph",
+    "chapter",
+    "chapter",
+    "chapter",
+    "book"
+   ],
+   "balloon_boxes": [
+    [
+     0.441,
+     0.53,
+     0.844,
+     0.765
+    ]
+   ],
+   "area": 0.095
+  },
+  {
+   "panel": 14,
+   "beat": "B098",
+   "img": "p14.jpg",
+   "visual": "new",
+   "balloons": [
+    "A prompt is a direction too.",
+    "When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+   ],
+   "tags": [
+    "context window",
+    "prompt"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.645,
+     0.139
+    ],
+    [
+     0.332,
+     0.738,
+     0.844,
+     0.973
+    ]
+   ],
+   "area": 0.156
+  },
+  {
+   "panel": 15,
+   "beat": "B098.1",
+   "img": "p15.jpg",
+   "visual": "new",
+   "balloons": [
+    "Add one more piece, and the whole window points somewhere new.",
+    "That's how a prompt changes what the model does."
+   ],
+   "tags": [
+    "context window",
+    "prompt"
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.99,
+     0.135
+    ],
+    [
+     0.332,
+     0.738,
+     0.761,
+     0.911
+    ]
+   ],
+   "area": 0.145
+  },
+  {
+   "panel": 16,
+   "beat": "B098.2",
+   "img": "p16.jpg",
+   "visual": "new",
+   "balloons": [
+    "Later in this series, we'll see how far that steering can go."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.818,
+     0.202
+    ]
+   ],
+   "area": 0.073
+  },
+  {
+   "panel": 17,
+   "beat": "B098.3",
+   "img": "p17.jpg",
+   "visual": "new",
+   "balloons": [
+    "But adding has a catch. The same word doesn't always point the same way."
+   ],
+   "tags": [
+    "same word"
+   ],
+   "balloon_boxes": [
+    [
+     0.395,
+     0.03,
+     0.831,
+     0.202
+    ]
+   ],
+   "area": 0.075
+  }
+ ]
+}

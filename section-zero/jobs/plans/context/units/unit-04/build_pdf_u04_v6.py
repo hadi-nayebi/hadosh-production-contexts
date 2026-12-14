@@ -167,7 +167,7 @@ def panel_at(pg, d, p, x, yv):
         DRAWN[p['panel']]['outside_panel'] = []
         for j, t in enumerate(OUT):
             Lo = Lt.layout(t, (0.34 if len(OUT) == 1 else 0.44) * pw, 44)
-            ox = x + pw - int(Lo['w']) if (len(OUT) == 1 or j == 1) else x; oy = yv + ph + 66
+            ox = x + pw - int(Lo['w']) if (len(OUT) == 1 or j == 1) else x; oy = yv + ph + 74  # fresh v12: >= 8 page px below the caption
             Lt.draw(pg, Lo, ox, oy); bx = (ox, oy, ox + int(Lo['w']), oy + int(Lo['h']))
             OUTBOX[p['panel']] = bx if p['panel'] not in OUTBOX else (min(OUTBOX[p['panel']][0], bx[0]), oy, max(OUTBOX[p['panel']][2], bx[2]), max(OUTBOX[p['panel']][3], bx[3]))
             DRAWN[p['panel']]['balloons'].append(t); DRAWN[p['panel']]['outside_panel'].append([t, [ox - x, oy - yv, bx[2] - x, bx[3] - yv]])

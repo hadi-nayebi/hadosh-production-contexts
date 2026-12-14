@@ -274,6 +274,18 @@ def overflow():
     pdf = [d for d in claimable('context') if is_pdf_row(d)]
     return pdf + claimable('dispatcher')
 
+def stale_claims(mins=90):
+    """Claimed/running rows whose updated stamp is >mins old (CTXREV-2043: 12880 sat claimed 18:00->20:22 with renders done)."""
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).replace(tzinfo=None)
+    out = []
+    for d in rows():
+        if d.get('status') not in ('claimed', 'running'): continue
+        m = re.search(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', d.get('updated') or '')
+        if not m: continue
+        age = (now - datetime.datetime.fromisoformat(m.group(1) + ' ' + m.group(2))).total_seconds() / 60
+        if age > mins: out.append((d, int(age)))
+    return sorted(out, key=lambda x: -x[1])
+
 def stats():
     now = datetime.datetime.now()
     S = {l: dict(pending=0, claimable=0, held=0, claimed=0, done_1h=0) for l in LANES}
@@ -341,6 +353,8 @@ def test():
     w('24', 'id: APPLY-PEND-1\nfamily: UPDF-APPLY\nstatus: parked\nwaiting_for: FINAL-RUN\ntarget_file: "a"')
     w('25', 'id: VERIFY-EARLY-1\nfamily: UPDF-VERIFY\nlane: context\nstatus: pending\nbeat: B007\nverifies: APPLY-PEND-1\ntarget_file: "VERIFY.md"')
     w('26', 'id: VERIFY-READY-1\nfamily: UPDF-VERIFY\nlane: context\nstatus: pending\nbeat: B008\nverifies: DONE-1\ntarget_file: "VERIFY.md"')
+    w('27', 'id: CLAIM-OLD-1\nfamily: UPDF\nlane: context\nstatus: claimed\nupdated: "2020-01-01 00:00 EST"\ntarget_file: "x"')
+    w('28', 'id: CLAIM-NEW-1\nfamily: UPDF\nlane: context\nstatus: claimed\nupdated: "2999-01-01 00:00 EST"\ntarget_file: "x"')
     _ROWS_CACHE.clear(); allr = list(rows()); by_id = {d['id']: d for d in allr}
     cq2 = [d['id'] for d in claimable('context')]
     ok_verify_gate = ('VERIFY-EARLY-1' not in cq2 and 'VERIFY-READY-1' in cq2
@@ -358,8 +372,11 @@ def test():
     ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
     ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-B048']  # GAPCLOSE producer, never reviews
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
+    _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
     CTX = old; shutil.rmtree(tmp)
-    ok &= ok_stale and ok_verify_gate
+    ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
+    print('STALE-CLAIM', 'PASS' if ok_claim else 'FAIL', sc)
+    ok &= ok_stale and ok_verify_gate and ok_claim
     ok &= layer_of({'family':'UPDF-VERIFY','id':'x'})=='pdf'
     ok &= layer_of({'family':'LAYER-BG','id':'x'})=='json-background'
     ok &= layer_of({'family':'FIX','id':'x'})=='process'
@@ -395,6 +412,8 @@ if __name__ == '__main__':
     if lane not in LANES and not (lane.startswith('noema-') and lane[6:] in SUBLANES): print('unknown lane', lane, LANES, SUBLANES); sys.exit(2)
     q = claimable(lane); allr = list(rows())
     print(f"# lane {lane}: {len(q)} claimable (showing {min(n, len(q))})")
+    for d, age in stale_claims():
+        if lane_of(d) == lane: print(f"# STALE-CLAIM {os.path.basename(d['_path'])[:-3]} {d.get('id','?')} claimed {age}m no update — requeue or finish")
     for d in q[:n]:
         sf = stale_flag(d, allr)
         print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}" + (f"  [{sf}]" if sf else ""))

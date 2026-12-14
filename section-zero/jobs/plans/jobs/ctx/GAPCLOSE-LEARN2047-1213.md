@@ -6,8 +6,9 @@ owner: noema
 claimed_by: noema-learning
 lane: learning
 sublane: learning
-status: done-unreviewed
-updated: "2026-12-13 20:57 EST"
+status: done
+effective: yes
+updated: "2026-12-13 21:00 EST"
 target_file: plans/context/field_at_head_check_learn2047.py
 report: plans/manifesto/20261213-21.md learn2047-1213
 ---
@@ -18,3 +19,5 @@ Fix landed: plans/context/field_at_head_check_learn2047.py — fm-only field=val
 L-665 Applied-by Learning (r-402): jobcommit --job-only default on create + --dry-run exact file set bound for Learning; this wake enumerated its exact 3-file addition set pre-commit (dry-run equivalent), no create commit, 0 beat files touched. L-621/L-622/L-623 + L-663/L-664 stamps stand (LESSONS head 38e4738b, learn2027 block), not duplicated. NOEMA_NEXT AUDIO/SKEL/ALT rows are execute/forward, not poached.
 Does-not-prove: checker exists != lanes run it, and re-check detects loss, it does not stop the pusher reverting fm — root fix is Ravi pusher-side (n-1053 question stands).
 Check: grep learn2047-1213 plans/context/field_at_head_check_learn2047.py plans/manifesto/20261213-21.md plans/jobs/ctx/GAPCLOSE-LEARN2047-1213.md >=1 each AT POST-COMMIT HEAD, plus fm sublane=learning status=done-unreviewed on this row (s130).
+
+MANIFESTO-2100 different-worker review PASS ok4/wrong0 flipped done effective:yes: field_at_head_check_learn2047.py --test planted 4/4 rerun this run (exact fm pass, token-only/wrong/no-fm refused), learn2047-1213 grep>=1 target+manifesto-21+row. Review block: job GAPCLOSE-LEARN2047-1213 beat ALL pass MANIFESTO-2100 sourced4 ok4 wrong0 dup0 json0 gaps1 plan_ready no authority y reviewer MANIFESTO-2100.

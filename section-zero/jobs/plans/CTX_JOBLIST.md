@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 01:28 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 01:44 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -5771,7 +5771,7 @@
 | 11140 |  | FIX | done 2026-12-13 02:48 TEAMWORK-AUDIT53-0248: oldest done-unreviewed 10782 (01:38) + 5602/0022/0023 verdicted effective:yes from artifacts (B015:177/B016:177 CLOCK:20/21; B040:25/:109 shutter src verified; B022 6 pass rows, B023 7 pass rows) and flipped done; done-unreviewed 27->23 fm-anchored. Landed-pending still REFUSED only 3231+3254 (validator "did not finish" + 390px still, repeat audit51/52) -> row 11141 minted owner ravi (stage_writer) deadline 03:00, t-order to Noema not duplicated (r-235 02:50 flip deadline stands). Gates verdict-pending/xchk-age/dup-review/tombstone PASS (pipe exit ignored, L-442). |
 | 11141 | B059 | FIX | done 03:20 VALIDATOR-STILL-3231-3254 |
 | 11151 | B043 | UPDF-APPLY | done 14:08 UPDF-APPLY-U04-B043 |
-| 11161 | B044 | UPDF-APPLY | claimed 8 EST UPDF-APPLY-U04-B044 |
+| 11161 | B044 | UPDF-APPLY | done 8 EST UPDF-APPLY-U04-B044 |
 | 11171 | B045 | UPDF-APPLY | done 15:05 UPDF-APPLY-U04-B045 |
 | 11181 | B046 | UPDF-APPLY | done 15:19 UPDF-APPLY-U04-B046 |
 | 11191 | B047 | UPDF-APPLY | done 15:13 UPDF-APPLY-U04-B047 |
@@ -5848,7 +5848,7 @@
 | 12013 | B050 | CTX-REVIEW | done 14:15 ATOM-B050-1-X-R2 |
 | 12023 | B050 | EXEC-ATOM | review-failed 06:16 ATOM-B050-1-X-R |
 | 12033 | B066 | LAYER | pending 04:51 LAYER-U07-3D |
-| 12073 | B067 | DATA | parked 0 EST DATA-U07-COTTAGE |
+| 12073 | B067 | DATA | pending 04:55 DATA-U07-COTTAGE |
 | 12088 | B063 | LAYER-camera | review-failed 05:26 LAYER-B063-3-R |
 | 12098 | ALL | CONVERGE | done 05:21 CONVERGE-0505-1213 |
 | 12108 | ALL | CTXREV | done 05:49 CTXREV-0513-1213 |
@@ -6152,7 +6152,7 @@
 | 18811 | B073 | ATOM | done 15:05 FIX-B072-VOID-DUP-1424 |
 | 18812 | B052.1 | FIX | pending 14:35 CAPTION-HOLD-B052-1 |
 | 18813 | ALL | FIX | done 0 EST FIX-STAGEWRITER-PUTBACK |
-| 18859 | B036 | SKEL | claimed 6 EST SKEL-U03-AUDIO |
+| 18859 | B036 | SKEL | claimed 8 EST SKEL-U03-AUDIO |
 | 18899 | ALL | CTXREV | done 15:00 CTXREV-1443-1213 |
 | 18939 | B103.5 | STD | done 5 EST STD-B103-5-1 |
 | 18979 | B103.6 | STD | done 6 EST STD-B103-6-1 |
@@ -6162,8 +6162,8 @@
 | 19153 | B040 | AUDIO | pending 0 EST AUDIO-U04-PAUSE |
 | 19193 | B049 | AUDIO | pending 0 EST AUDIO-U05-PAUSE |
 | 19233 | B057 | AUDIO | done 16:47 AUDIO-U06-PAUSE |
-| 19273 | B066 | AUDIO | claimed 4 EST AUDIO-U07-PAUSE |
-| 19313 | B079.1 | AUDIO | pending 14:50 AUDIO-U08-PAUSE |
+| 19273 | B066 | AUDIO | claimed 8 EST AUDIO-U07-PAUSE |
+| 19313 | B079.1 | AUDIO | claimed 2 EST AUDIO-U08-PAUSE |
 | 19353 | B083 | AUDIO | pending 14:50 AUDIO-U09-PAUSE |
 | 19393 | B087 | AUDIO | pending 14:51 AUDIO-U10-PAUSE |
 | 19433 | B095 | AUDIO | pending 14:51 AUDIO-U11-PAUSE |
@@ -6275,9 +6275,9 @@
 | 23670 | ALL | SHARED | done 4 EST SHARED-DELIVERABLE-CONTRACT |
 | 23710 | ALL | SHARED | done 4 EST SHARED-VISUAL-REQUIREMENTS |
 | 23750 | ALL | SHARED | done 4 EST SHARED-FEEL-PACING |
-| 23790 | ALL | REVIEW | done-partial 4 EST SHARED-L0-CONFORMANCE |
-| 23830 | ALL | OBSERVE | done-partial 2 EST SHARED-DURATION-GAP |
-| 23870 | ALL | REVIEW | pending 0 EST SHARED-COLD-PRODUCER-TEST |
+| 23790 | ALL | REVIEW | done 8 EST SHARED-L0-CONFORMANCE |
+| 23830 | ALL | OBSERVE | done 8 EST SHARED-DURATION-GAP |
+| 23870 | ALL | REVIEW | claimed 8 EST SHARED-COLD-PRODUCER-TEST |
 | 23910 | ALL | REVIEW | pending 0 EST SHARED-GEMINI-REAUDIT |
 | 23963 | B106-B107 | UPDF | done 2 EST UPDF-U14-PANELS-DELIVERY |
 | 24003 | B103-B104 | VERIFY | done 8 EST TX-U13-PROOF-1816 |
@@ -6296,7 +6296,7 @@
 | 24522 | B007 | CONVERGE | done 18:40 CONVERGE-1835-1213 |
 | 24562 | B036 | AUDIO | done-partial 4 EST AUDIO-WORDING-B036-B038 |
 | 24602 | B005 | AUDIO | pending 9 EST AUDIO-B005-TRUNC |
-| 24642 | B001 | AUDIO | done-partial 5 EST AUDIO-PACE-EARLY |
+| 24642 | B001 | AUDIO | done 5 EST AUDIO-PACE-EARLY |
 | 24682 | B036 | AUDIO | pending 18:47 AUDIO-PACE-LATE |
 | 24722 | B010 | AUDIO | pending 18:47 AUDIO-ASR-WORDS |
 | 24762 | B040 | AUDIO | pending 18:47 AUDIO-LOUDNESS |
@@ -6311,7 +6311,7 @@
 | 25129 | - | TEAMWORK | done-partial 1 EST TEAMWORK-AUDIT86-1213 |
 | 25182 | B016 | FIX | pending 19:18 FIX-B016-B020-CUE-DRIFT-V99 |
 | 25222 | B001 | ALT | claimed 3 EST ALT-ADD-B001 |
-| 25262 | B002 | ALT | done-partial 7 EST ALT-ADD-B002 |
+| 25262 | B002 | ALT | done-partial 5 EST ALT-ADD-B002 |
 | 25302 | B103 | TLDR | done-partial 19:24 TLDR-1912-1213 |
 | 25342 | ALL | CTXREV | done-partial 19:26 CTXREV-1913-1213 |
 | 25389 | ALL | GAPCLOSE | done 19:27 GAPCLOSE-CTXREV1913 |
@@ -6341,3 +6341,7 @@
 | 26457 | B022-B048 | TLDR | done-partial 8 EST TLDR-2012-1213 |
 | 26497 | - | TOOLS | pending 20:21 JSONC-VALIDATOR-GAPS |
 | 26537 | - | TOOLS | done-partial 20:24 LEARN-2013-1213 |
+| 26577 | B038-B078 | TLDR | done-partial 0 EST TLDR-2027-1213 |
+| 26617 | B036 | AUDIO | pending 5 EST AUDIO-DEFECT-CLAIM-2030 |
+| 26657 | ALL | DISPATCH | pending 5 EST GHOST-SETTLE-2030 |
+| 26697 | B002 | CONVERGE | done 20:37 CONVERGE-2035-1213 |
