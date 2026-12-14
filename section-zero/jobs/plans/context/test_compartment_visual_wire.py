@@ -26,15 +26,15 @@ def check(name, ok, note=''):
 
 
 # ---- doc level: good + all planted cases through the validator the wire calls
-e, _ = VVC.validate(VVC.good_doc(), VVC.TEST_AUDIO, stds=VVC.TEST_STDS, take_root='/nonexistent')
+e, _ = VVC.validate(VVC.good_doc(), stds=VVC.TEST_STDS, take_root='/nonexistent')
 check('good unit-05 sample passes', not e, str(e[:2]))
 refused = 0
-for name, doc in VVC.PLANTS:
-    e, _ = VVC.validate(doc, VVC.TEST_AUDIO, stds=VVC.TEST_STDS, take_root='/nonexistent')
+for name, doc, kw in VVC.PLANTS:
+    e, _ = VVC.validate(doc, stds=VVC.TEST_STDS, take_root='/nonexistent', **kw)
     refused += bool(e)
     if not e:
         check('plant REFUSED: ' + name, False, 'accepted')
-check(f'all {len(VVC.PLANTS)} planted visual cases REFUSED (23 v1 + v2 timing-chain)', refused == len(VVC.PLANTS),
+check(f'all {len(VVC.PLANTS)} planted visual cases REFUSED (compartments/3)', refused == len(VVC.PLANTS),
       f'{refused}/{len(VVC.PLANTS)}')
 
 # ---- wire opt-in semantics on live-format blocks (L-802)

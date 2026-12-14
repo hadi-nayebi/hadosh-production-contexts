@@ -128,14 +128,14 @@ INFO_ANCHOR = "'legacy_clock_wrappers': clocks[0],"
 INFO_PATCH = "'legacy_clock_wrappers': clocks[0], 'visual_units_checked': _vinfo['visual_units_checked'],"
 
 TEST_BLOCK = '''
-# VC-WIRE-VALIDATOR (row 51565): planted visual cases (23 v1 + v2 timing-chain) + tree wiring.
+# VC-WIRE-VALIDATOR (rows 51565/53369): planted visual cases (compartments/3) + tree wiring.
 # src resolution corpus: plans/context checkout on the machine running staging validation.
 os.environ.setdefault('VC_CONTEXT_ROOT', '__VC_CONTEXT_ROOT__')
 import validate_visual_compartments as VVC
-_e, _w = VVC.validate(VVC.good_doc(), VVC.TEST_AUDIO, stds=VVC.TEST_STDS, take_root='/nonexistent')
+_e, _w = VVC.validate(VVC.good_doc(), stds=VVC.TEST_STDS, take_root='/nonexistent')
 results.append((not _e, 'visual good sample passes', str(_e[:2])))
-for _name, _doc in VVC.PLANTS:
-    _e, _w = VVC.validate(_doc, VVC.TEST_AUDIO, stds=VVC.TEST_STDS, take_root='/nonexistent')
+for _name, _doc, _kw in VVC.PLANTS:
+    _e, _w = VVC.validate(_doc, stds=VVC.TEST_STDS, take_root='/nonexistent', **_kw)
     results.append((bool(_e), 'visual plant REFUSED: ' + _name, 'validator accepted it'))
 
 

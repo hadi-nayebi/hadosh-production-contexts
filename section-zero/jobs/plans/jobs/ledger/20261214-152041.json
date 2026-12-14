@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1520",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52045.md",
+   "jobs/ctx/53329.md",
+   "jobs/ctx/53609.md",
+   "jobs/ctx/53649.md",
+   "jobs/ctx/53929.md",
+   "jobs/ctx/53969.md",
+   "jobs/ctx/54056.md",
+   "jobs/ctx/54176.md",
+   "jobs/ctx/54216.md",
+   "jobs/ctx/54256.md",
+   "jobs/ctx/54336.md",
+   "jobs/ctx/MANIFESTO-1500-1214.md",
+   "manifesto/20261214-15.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1520",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/compartment_visual_wire.py",
+   "context/test_compartment_visual_wire.py"
+  ],
+  "lines_added": 9,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

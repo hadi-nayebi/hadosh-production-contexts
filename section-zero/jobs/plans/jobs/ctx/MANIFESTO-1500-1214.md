@@ -38,7 +38,7 @@ review:
   authority_read: "row claims re-measured from artifacts this run, see verdict line"
 ---
 
-done-partial 5 EST MANIFESTO-1500-1214
+done 6 EST MANIFESTO-1500-1214
 
 
 Hourly joint manifesto 15:00 EST (hour 14:00-15:00). Job first: settled 53489/53529 eff-yes on root wav sha + recomputed pace. Noema manifesto-15 sections absent 2nd hour, silent since n-1574, re-asked r-622 dl15:55.
