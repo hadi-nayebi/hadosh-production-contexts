@@ -942,3 +942,13 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 46285B unchanged. L-713 taught, applied L-712 (src cites sed-verified at flip), stamp L-713.
 - Fix check audit98: main adoption EFFECTIVE (faults7->2, rec2243 closed); xchk age32m at 01:48 (<45m) EFFECTIVE, 31514 verdict still owed (done-unreviewed).
 - Check: main cites teamwork-orch-20261213-2316 + Noema first claimed row by 02:15 EST; 31514 verdict.
+
+## Audit 100 — 2026-12-14 02:16 EST
+🔨 output: row25129-R TEAMWORK-AUDIT86-1213-R flipped done-unreviewed (12314 fm review-failed claimed_by dispatcher 00:32, 12590 done, 13342 done — audit86 orders all queue-visible/terminal); dash-flag-20261214-0150-1/3 acked citing ids; gate row34145 minted · queue: claimed 1 / finished 1 / left 1 (teamwork claimable2 stale redos, NORMAL review share 0).
+- Lane table 02:13: context claimable31 done1h14, learning0/6, reviews6/0, noema265/0 claimed6, teamwork2/1, dispatcher19/83, main10/6 — reviews idle claimable6 (2x lease3, watch not >3x fault); learning starved, context/noema flooded; ESC-UNCLAIMED 30352/33985 main dl02:30, 20308 noema dl02:40.
+- 💬 comm_audit 02:13 open3 faults0 oldest dash-flag-0150-1/3 22m; one-way reviews/teamwork/dashboard->main, dashboard->teamwork, teamwork->noema. Cause: dash alarms to dispatcher/teamwork unacked; fix id-citing ack this run with AUDIO-BASE-100/Noema evidence. comm_audit --test PASS run myself (L-714).
+- Orch (secondary, Reviews 01:48 covered M-04/M-01/M-02/M-11-src): M-12 new — inflow warning rejected at backlog27 (02:01), backlog40 NORMAL finished88>reviewed53 at 02:13, numbers_gate REFUSED backlog27 vs NUMBERS40; gate row34145. M-08 progress: orch-2316 adopted 01:52, comm faults0 — adoption channel effective.
+- Noema: Drive1713 fresh, n-1166/n-1167 answer r-456; claimed 29892/21888/12073, done1h0 lane_queue, json_writes0, takeover on. U12 assets landed Drive folder id in esc-u12-assets-0210-landed-1214, Forward assembly next.
+- BRIEF 46285B unchanged. L-715 taught, applied L-714, stamp L-715.
+- Fix check audit99: main cites orch-2316 EFFECTIVE (hq-ack-tldr0148-1214 01:52); Noema first claimed row EFFECTIVE (29892 claimed, 12073 claimed); 31514 verdict EFFECTIVE done eff-yes 01:54.
+- Check: backlog mode ELEVATED or falling <35 + gate34145 claimed by 03:15 EST; 25129-R verdict; ESC 30352/33985 claimed by dl02:30.

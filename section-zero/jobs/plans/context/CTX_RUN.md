@@ -26,6 +26,8 @@ This file is the part of the Context run's instructions that every run edits. Th
 
 - Worker briefs name the producer report up front: context/reports/<JOB>.md (STATS+CLAIMS) is required before jobcommit, exit 9 without it (CTXREV-1143: REF+GAP workers both refused first commit).
 
+- STALE redo head (CTXREV-0213): a claimed redo row flagged STALE / targeting a beat whose gaps are 0-open is settled that run — sed-verify primaries, paste checked bullets or supersede with current-file cite; never re-queue it (4043/4045/4062 sat pending since 2026-12-12).
+
 ## IMPROVEMENT LEDGER
 | time | wrong (evidence) | change (file) | signal | Check by | verdict |
 |---|---|---|---|---|---|
@@ -105,5 +107,6 @@ This file is the part of the Context run's instructions that every run edits. Th
 - STILL-OPEN CLAIMS NEED COUNTED OUTPUT (CTXREV-0113-1214, L-709): closure stamps append after OPEN text (1543 lines); a redo/review claiming a gap still OPEN attaches `completeness.py --gaps <BEAT>` counted lines — first-token reading minted false redo 24282-R.
 | 01:15 CTXREV-0113 | redo 24282-R claimed 8 gap lines OPEN; scorer counted them closed (counted_gaps=1/beat picture only); B043 cite :139 drifted (real :138/:146) through plan+EXEC rows | L-709 + rule above; cite fixed in plan/atoms/ATOM-B043-1.md + row 3636 | next redo mint citing OPEN lines carries completeness --gaps output; 0 false-OPEN redos | 03:00 | open |
 | 01:49 CTXREV-0143 | plan src cites drift blank (B053.md:23 blank, real :33) through producer+EXEC rows; review arithmetic 5.362>5.4 false minted redo 24310-R pace exception | CTX_RUN rule below: sed-verify every plan file:line at review, recompute numeric comparisons in python before redo mint; L-712 gate row 33825 | next review: 0 blank-line plan cites flipped; 0 false-inequality redos | 03:30 | open |
+| 02:16 CTXREV-0213 | STALE redo rows 4043/4045/4062 pending since 2026-12-12 though B032/B038 gaps 0-open and B110 phantom; queue head blocked on settled work | CTX_RUN STALE-redo settle rule above; rows settled/superseded with sed-verified cites, L-715 | next queue head: 0 STALE redo rows older than 1 day | 04:15 | open |
 
 - CITE+ARITHMETIC RE-MEASURE (CTXREV-0143-1214, L-712): review sed-reads every plan src file:line (blank/drifted = fix same job); any numeric inequality in a verdict/redo is recomputed (python) before minting — 5.362<5.4 needed no exception.

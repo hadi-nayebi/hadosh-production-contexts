@@ -1,29 +1,29 @@
 {
- "t": "2026-12-14 02:00",
+ "t": "2026-12-14 02:13",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 27,
+ "backlog": 40,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 1.0,
- "finished_1h": 72,
- "reviewed_1h": 46,
- "slope_per_h": -21.4,
+ "oldest_h": 1.1,
+ "finished_1h": 88,
+ "reviewed_1h": 53,
+ "slope_per_h": -2.2,
  "review_mode": "NORMAL",
  "claimable": {
   "context": 31,
   "learning": 0,
   "reviews": 6,
-  "noema": 266,
+  "noema": 265,
   "teamwork": 2,
-  "dispatcher": 41
+  "dispatcher": 19
  },
  "review_eligible": {
-  "context": 26,
-  "learning": 25,
-  "reviews": 27,
-  "noema": 27,
-  "teamwork": 27,
-  "dispatcher": 8
+  "context": 39,
+  "learning": 39,
+  "reviews": 40,
+  "noema": 40,
+  "teamwork": 40,
+  "dispatcher": 7
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
@@ -31,104 +31,97 @@
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
-   "dl": "00:00",
-   "mins": -120
+   "dl": "02:30",
+   "mins": 17
   },
   {
-   "row": "12073",
-   "id": "DATA-U07-COTTAGE",
-   "lane": "noema",
-   "dl": "00:47",
-   "mins": -73
+   "row": "33985",
+   "id": "ESC-B099-INTEGRATE-0200",
+   "lane": "main",
+   "dl": "02:30",
+   "mins": 17
   },
   {
-   "row": "30712",
-   "id": "UPDF-VERIFY-U03-FRAMES-2-R",
+   "row": "20308",
+   "id": "SKEL-U04-CAPTION-KEYS",
    "lane": "noema",
-   "dl": "01:00",
-   "mins": -60
-  },
-  {
-   "row": "30752",
-   "id": "UPDF-VERIFY-U03-FRAMES-3-R",
-   "lane": "noema",
-   "dl": "01:00",
-   "mins": -60
+   "dl": "02:40",
+   "mins": 27
   }
  ],
  "oldest10": [
-  {
-   "row": "3678",
-   "id": "ATOM-B095-1",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:59 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "30919",
-   "id": "SHARED-README-OVERWRITE-CHECK",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:01 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "11552",
-   "id": "ATOM-B056-1-V-R",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:05 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "33211",
-   "id": "AUDIO-PULSE-ANCHOR-REDO",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:07 EST",
-   "age_h": 0.9
-  },
   {
    "row": "32077",
    "id": "ATOM-B042-2-X",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:09 EST",
-   "age_h": 0.9
+   "age_h": 1.1
   },
   {
    "row": "32157",
    "id": "ATOM-B043-1-X",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:09 EST",
-   "age_h": 0.9
+   "age_h": 1.1
   },
   {
    "row": "32197",
    "id": "ATOM-B047-1-X",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:12 EST",
-   "age_h": 0.8
-  },
-  {
-   "row": "32364",
-   "id": "ATOM-B049-1-X",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:12 EST",
-   "age_h": 0.8
+   "age_h": 1.0
   },
   {
    "row": "32404",
    "id": "ATOM-B048-1-X",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:12 EST",
-   "age_h": 0.8
+   "age_h": 1.0
   },
   {
    "row": "32444",
    "id": "ATOM-B048-3-X",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:12 EST",
-   "age_h": 0.8
+   "age_h": 1.0
+  },
+  {
+   "row": "31809",
+   "id": "GATE-FETCH-COMPLETE-0013",
+   "lane": "learning",
+   "updated": "2026-12-14 01:16 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "33124",
+   "id": "ATOM-B042-1-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:18 EST",
+   "age_h": 0.9
+  },
+  {
+   "row": "33338",
+   "id": "ATOM-B042-2-V",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:41 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "33378",
+   "id": "ATOM-B043-1-V",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:41 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "33778",
+   "id": "TLDR-TIMEOUT-0120",
+   "lane": "main",
+   "updated": "2026-12-14 01:48 EST",
+   "age_h": 0.4
   }
  ],
- "load_ratio": 4.86,
+ "load_ratio": 1.63,
  "pdf": {
   "U01": {
    "ver": "v9",

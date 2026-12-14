@@ -1,0 +1,265 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0140 liaison: no new n after n-1144, 30352/18859/21888 re-owned dl02:10, 20435/20475 parked AUDIO-BASE-100 dl02:30",
+  "enqueued_at": 1797230611.3115559
+ },
+ {
+  "job_id": "CTX-CLK-B022",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/reports/CTX-CLK-B022.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B022.md": [
+    31726,
+    34264
+   ],
+   "CTX-CLK-B022.md": [
+    0,
+    906
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CLK B022 cut voice 129.67-135.96 live v97 offset +10.426",
+  "enqueued_at": 1797232441.7776477
+ },
+ {
+  "job_id": "CTX-CLK-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "context/reports/CTX-CLK-B028.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B028.md": [
+    32453,
+    34538
+   ],
+   "CTX-CLK-B028.md": [
+    0,
+    915
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B028 clock: cut voice 170.18-175.83 -35dB (-40 cross-check), film 179.545-186.612, offsets +9.365/+10.782 speech +9.845 window, gap opened",
+  "enqueued_at": 1797232445.2806895
+ },
+ {
+  "job_id": "CTX-CLK-B026",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "context/reports/CTX-CLK-B026.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B026.md": [
+    35491,
+    36778
+   ],
+   "CTX-CLK-B026.md": [
+    0,
+    968
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B026 clock measured -35/-40dB film offsets neighbours",
+  "enqueued_at": 1797232450.810315
+ },
+ {
+  "job_id": "CTX-CLK-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "context/reports/CTX-CLK-B024.md",
+   "jobs/ctx/1897.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B024.md": [
+    30845,
+    31854
+   ],
+   "CTX-CLK-B024.md": [
+    0,
+    932
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B024 CLOCK 4 rows: cut speech 144.99-149.80 -35dB/-40 cross-check, film offset +2.145 both ends, 1 gap closed",
+  "enqueued_at": 1797232464.8144822
+ },
+ {
+  "job_id": "GATE-STRATEGY-INFLOW-0213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34145.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint gate row M-12 inflow-over-reviewed strategy mode",
+  "enqueued_at": 1797232523.2023811
+ },
+ {
+  "job_id": "REVIEW-LEARN-0213-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33418.md",
+   "jobs/ctx/33498.md",
+   "jobs/ctx/33905.md",
+   "jobs/ctx/REVIEW-LEARN-0213-1.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 33905 eff-yes ok3/p1/w1, 33418 eff-yes ok3/p2/w0, 33498 eff-yes ok4/p1/w0; validators rerun both trees 0 errors",
+  "enqueued_at": 1797232534.9994764
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT86-1213-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT86-1213-R.md",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/25129-R.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT86-1213-R.md": [
+    0,
+    734
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit100: 12314 review-failed claimed dispatcher, 12590/13342 done, audit86 orders terminal",
+  "enqueued_at": 1797232535.5835583
+ },
+ {
+  "job_id": "CTXREV-0213-1214",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "context/B038.md",
+   "context/B110.md",
+   "context/CTX_RUN.md",
+   "context/reports/N-249-R.md",
+   "context/reports/N-255-R.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/34105.md",
+   "jobs/ctx/4043.md",
+   "jobs/ctx/4045.md",
+   "jobs/ctx/4062.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B032.md": [
+    35068,
+    38731
+   ],
+   "B038.md": [
+    83691,
+    84916
+   ],
+   "B110.md": [
+    7215,
+    7806
+   ],
+   "CTX_RUN.md": [
+    42210,
+    42814
+   ],
+   "N-249-R.md": [
+    0,
+    332
+   ],
+   "N-255-R.md": [
+    0,
+    342
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "settle STALE redo head 4043/4045/4062 checked bullets B032/B038/B110, L-715, CTX_RUN rule",
+  "enqueued_at": 1797232550.9018323
+ },
+ {
+  "job_id": "SYNC-MERGE-0216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1903.md",
+   "jobs/ctx/1905.md",
+   "jobs/ctx/1906.md",
+   "jobs/ctx/1907.md",
+   "jobs/ctx/19313.md",
+   "jobs/ctx/29052.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/31990.md",
+   "jobs/ctx/33258.md",
+   "jobs/ctx/33538.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0216",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 183,
+  "lines_removed": 199,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
