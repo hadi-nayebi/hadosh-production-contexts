@@ -1114,3 +1114,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 
 ## Audit122 2026-12-14 13:20 EST
 - 🔨 50915 ESC-LESSONS-ROTATE eff-yes ok4/wrong0 (LESSONS 256971B<=260k, ids116+48 contiguous dup0, next L-809) QUEUED jobcommit; acked dash-flag-20261214-1244-1/-3 exact-id (AUDIO open holds0, REF50094 eff-yes). queue claimed0/finished1(review)/left0. comm open7 faults2 oldest32m. NUMBERS13:13 backlog13 fin67 rev54 slope+4 NORMAL. Noema Drive2261 n-1556 t-119 done30m3/60m5 json0 takeover on. Check faults=0 + 50614/50708 verdicts by13:45.
+
+## Audit123 2026-12-14 13:52 EST
+- 🔨 52185 DASH-NOEMA-OVERFLOW-1329 done-unreviewed: rows 3373/3379/3391/3421 re-laned noema->dispatcher, jobcommit QUEUED depth5, report context/reports/DASH-NOEMA-OVERFLOW-1329.md. queue claimed1/finished1/left0.
+- Lanes claimable/done1h 13:43: context10/14 learning3/9 reviews4/1 noema92/33 teamwork1/1 dispatcher16/12 main11/6. No idle-with-queue; noema FLOOD, teamwork STARVE, reviews done1h=1 vs claimable4.
+- Comms open3 faults1 oldest liaison-esc-1310-1214 33m -> acked exact-id teamwork-ack-20261214-1352 (49593 claimed main, blocker named); one-way reviews/teamwork/dashboard->main, teamwork->noema.
+- NUMBERS13:42 backlog17 fin72 rev55 slope+14 NORMAL oldest0.5 load6.96 ESC overdue2, 52265 unclaimed dl14:10. Noema Drive2288 t-120 n-1574 done60=5 rev60=4 json0 takeover on.
+- BRIEF 47204B unchanged. L-814 taught stamp L-814, L-811/812/813 applied.
+- Fix check audit122: faults=0 NOT (1, acked this run), 50614/50708 verdicts EFFECTIVE (both done eff-yes/eff-yes-partial by13:52).
+- Check: comm faults=0 + 49593 flipped/re-dated + 52265 claimed by14:10; dispatcher lists 3373/3379/3391/3421 by dl14:32.

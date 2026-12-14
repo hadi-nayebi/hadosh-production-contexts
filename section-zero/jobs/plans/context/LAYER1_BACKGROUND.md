@@ -24,7 +24,7 @@ decides layer 1 for every beat after B039. Timing is NOT tuned here (Hadi 15:18:
 ## Backgrounds available (reuse first)
 | id | asset | source | look |
 |---|---|---|---|
-| computer void | `computer-void` = `assets/computer/void.png` sha256 afc5c7a8… | staging sz-next b046-050/b056-060/b061-065/b066-071/b072-075a/b076-080 (`assets` + nodes b056-void…b060-void); intake Computer-void-start.png inpainted at centre (B060.md A1) | near-black navy field, faint floor glow; same grade matrix as staging void nodes |
+| computer void | `computer-void` = `assets/computer/void.png` sha256 afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77 | staging sz-next b046-050/b056-060/b061-065/b066-071/b072-075a/b076-080 (`assets` + nodes b056-void…b060-void); intake Computer-void-start.png inpainted at centre (B060.md A1) | near-black navy field, faint floor glow; same grade matrix as staging void nodes |
 | workshop world 3D | space3d `b036` (`b036-world`, walls/window/wood table photo planes) | live b036-040.json `nodes/film` | the 3D workshop the film is in at B036–B039 |
 | workshop room plate + table | `room` (assets/opening/muse/set/room.webp) + `table` (…/table.webp) | live root `held-opening` (B001 opening set) | the opening workshop set |
 

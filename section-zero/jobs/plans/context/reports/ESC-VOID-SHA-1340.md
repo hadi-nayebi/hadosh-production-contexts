@@ -1,0 +1,3 @@
+# ESC-VOID-SHA-1340 row52265 2026-12-14 13:49 EST
+STATS: computer-void sha256 prefix-only afc5c7a8 -> full 64-char measured afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77 in 2 files (unit-05.visual.json:18, LAYER1_BACKGROUND.md:27); validator 0 errors exit 0
+CLAIMS: sha256sum measured on 3 staging copies of assets/computer/void.png (work/void-register-once, work/atom-b056-1-x, work/6486; each 43800 B), unanimous, prefix matches; consumer-check: validate_visual_compartments.py unit-05.visual.json -> 0 errors, 11 pre-existing warnings, exit 0; closes 51048 partial (n-1566/n-1569).

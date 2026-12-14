@@ -31,6 +31,8 @@ This file is the part of the Context run's instructions that every run edits. Th
 
 - Governing status bullets are not gaps (CTXREV-1143-1214 row49380): completeness.py NOT_A_GAP_RX excludes '<ID>-HHMM-HHMM governing' bullets inside ## GAPS (owed items carry own rows); --test-governing-gap planted must PASS before quoting plan-ready after a Converge append.
 
+- STALE-HEAD SETTLE-FIRST (CTXREV-1343-1214): a queue row flagged `STALE?` is settled/superseded from files first and does NOT count toward the 3 production rows — claim the next production row in the same run (7005 umbrella ate 1 of 3 slots though VERIFY.md already held 22 PASS + redo 50995).
+
 ## IMPROVEMENT LEDGER
 | time | wrong (evidence) | change (file) | signal | Check by | verdict |
 |---|---|---|---|---|---|
@@ -152,3 +154,4 @@ This file is the part of the Context run's instructions that every run edits. Th
 
 - REF AUDIO = WORDS ONLY (CTXREV-1313-1214, L-809/Hadi 13:04+13:13): REF audio cell mismatch = wrong words vs locked only; Ravi/TTS voice with exact words = ok (clone swap atomic FINAL-RUN, ear never a gate). Parallel REF workers classified differently (U04 words-only, U02/U03 Ravi=mismatch: 8 cells) — brief every REF worker with this rule verbatim.
 | 13:23 CTXREV-1313-1214 | U02/U03 recounts counted 8 Ravi-exact cells mismatch while U04 counted ok, same run, inflating mismatch rows U02 4 vs true 2, U03 9 vs true 4 | context/CTX_RUN.md REF AUDIO rule above; U02/U03 REF corrected ok76/ok97; L-809 applied | next REF recounts (U05-U14 rows 50294-50574): 0 Ravi-exact mismatch cells, grep 'mismatch (Ravi' = 0 in refreshed REFs | 15:15 | open |
+| 13:48 CTXREV-1343-1214 | queue head 7005 STALE? umbrella (VERIFY.md 22 PASS, FAIL redo 50995 done-unreviewed) counted as 1 of 3 lease rows, cutting production to 2 | context/CTX_RUN.md STALE-HEAD SETTLE-FIRST rule above | next STALE? head: settled + 3 production rows still finished, lease not consumed | 15:45 | open |

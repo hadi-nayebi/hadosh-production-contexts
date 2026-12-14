@@ -1,0 +1,165 @@
+[
+ {
+  "job_id": "VC-SRC-RESOLVE",
+  "author": "ravi",
+  "files": [
+   "context/reports/VC-SRC-RESOLVE.md",
+   "context/validate_visual_compartments.py"
+  ],
+  "lines_added": 669,
+  "lines_removed": 101,
+  "beat_bytes": {
+   "VC-SRC-RESOLVE.md": [
+    0,
+    677
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "VC-SRC-RESOLVE row 51605: src values resolve (file/anchor/PDF panel in desc_vN), 7 planted typos refused, 38/38 selftest, live unit-05 0 errors",
+  "enqueued_at": 1797274151.7969353
+ },
+ {
+  "job_id": "GATE-ELIGIBLE-DENOM-1243",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1343 orch M-04 52265 + lessons applied + HQ orch/rec",
+  "enqueued_at": 1797274164.4863963
+ },
+ {
+  "job_id": "DASH-NOEMA-OVERFLOW-1329",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-NOEMA-OVERFLOW-1329.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-NOEMA-OVERFLOW-1329.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "overflow rows 3373/3379/3391/3421 re-laned noema->dispatcher, audit123",
+  "enqueued_at": 1797274201.3145306
+ },
+ {
+  "job_id": "ESC-VOID-SHA-1340",
+  "author": "ravi",
+  "files": [
+   "context/LAYER1_BACKGROUND.md",
+   "context/reports/ESC-VOID-SHA-1340.md",
+   "jobs/ctx/52265.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER1_BACKGROUND.md": [
+    6826,
+    6879
+   ],
+   "ESC-VOID-SHA-1340.md": [
+    0,
+    604
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "full measured computer-void sha256 in unit-05.visual.json + LAYER1_BACKGROUND.md:27, validator exit 0",
+  "enqueued_at": 1797274256.0797765
+ },
+ {
+  "job_id": "VC-CARRY-INVENTORY",
+  "author": "ravi",
+  "files": [
+   "context/reports/VC-CARRY-INVENTORY.md",
+   "context/visual/CARRY.md",
+   "jobs/ctx/51685.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "VC-CARRY-INVENTORY.md": [
+    0,
+    826
+   ],
+   "CARRY.md": [
+    0,
+    9288
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CARRY.md cross-unit carry contract U1-U14, validator unit-05 0 errors, U1-U4 visual files absent",
+  "enqueued_at": 1797274492.2752445
+ },
+ {
+  "job_id": "SYNC-MERGE-1357",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32524.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/49593.md",
+   "jobs/ctx/50214.md",
+   "jobs/ctx/50254.md",
+   "jobs/ctx/50294.md",
+   "jobs/ctx/50995.md",
+   "jobs/ctx/51525.md",
+   "jobs/ctx/51565.md",
+   "jobs/ctx/51645.md",
+   "jobs/ctx/51925.md",
+   "jobs/ctx/52138.md"
+  ],
+  "lines_added": 141,
+  "lines_removed": 46,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1357",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/CTX_RUN.md",
+   "context/compartment_visual_wire.py",
+   "context/test_compartment_visual_wire.py",
+   "context/visual/unit-05.visual.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 1398,
+  "lines_removed": 1247,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    57331,
+    57951
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

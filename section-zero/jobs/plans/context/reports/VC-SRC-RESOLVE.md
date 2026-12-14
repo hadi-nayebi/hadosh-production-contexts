@@ -1,0 +1,3 @@
+# VC-SRC-RESOLVE row51605 2026-12-14 13:48 EST
+STATS: selftest 38/38 planted refused (31 prior + 7 src), good sample 0 errors; live unit-05.visual.json 0 errors / 11 pre-existing warnings / 0 src findings
+CLAIMS: validate_visual_compartments.py resolve_srcs() resolves every src: PDF vN panels (incl ranges/lists) exist in units/<unit>/desc_vN.json; file refs (path or bare basename) exist; #Bxxx and bare-stem beat anchors exist in the cited file; prose-only src = warning. Planted typo'd path, missing panel, missing panel in range, desc-less PDF version, missing #anchor, missing stem anchor, typo'd bare filename all REFUSED (formats copied from live unit-05 srcs, L-802).
