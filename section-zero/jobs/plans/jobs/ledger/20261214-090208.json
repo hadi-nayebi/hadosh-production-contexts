@@ -1,0 +1,282 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P133",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P133.md",
+   "jobs/ctx/44051.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ANCHOR-U05-P133.md": [
+    0,
+    603
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor U05 P133 into B055 done-unreviewed",
+  "enqueued_at": 1797256267.6996412
+ },
+ {
+  "job_id": "ESC-U07-BINARIES-0740",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46488.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0850 re-own 46488+12073 dl09:20 ALLOC-0850 answering n-1390..n-1394",
+  "enqueued_at": 1797256269.515234
+ },
+ {
+  "job_id": "ANCHOR-U05-P25",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P25.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P25.md": [
+    0,
+    324
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor approved Unit 5 panel P25 into B055.md verbatim from desc_v7 + narration, film-today owning rows 41691/20595",
+  "enqueued_at": 1797256303.413543
+ },
+ {
+  "job_id": "DASH-PLANREADY-0711",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B015.md",
+   "context/B016.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B021.md",
+   "context/B022.md",
+   "context/B023.md",
+   "context/B025.md",
+   "context/B027.md",
+   "context/B029.md",
+   "context/B031.md",
+   "context/B035.md",
+   "context/reports/DASH-PLANREADY-0711.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 26,
+  "beat_bytes": {
+   "B002.md": [
+    53937,
+    54171
+   ],
+   "B015.md": [
+    43840,
+    44084
+   ],
+   "B016.md": [
+    40229,
+    40473
+   ],
+   "B019.md": [
+    47514,
+    47758
+   ],
+   "B020.md": [
+    44136,
+    44380
+   ],
+   "B021.md": [
+    42083,
+    42327
+   ],
+   "B022.md": [
+    38086,
+    38330
+   ],
+   "B023.md": [
+    37699,
+    37943
+   ],
+   "B025.md": [
+    37077,
+    37321
+   ],
+   "B027.md": [
+    35639,
+    35883
+   ],
+   "B029.md": [
+    35952,
+    36196
+   ],
+   "B031.md": [
+    32938,
+    33182
+   ],
+   "B035.md": [
+    52141,
+    52629
+   ],
+   "DASH-PLANREADY-0711.md": [
+    0,
+    778
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "plan-ready fall named: 13 beats, governing copies stamped L-747, B002 restored, canonical 88->89",
+  "enqueued_at": 1797256402.349493
+ },
+ {
+  "job_id": "ANCHOR-U05-P135",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P135.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P135.md": [
+    0,
+    603
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 44131 panel P135 block into B055.md",
+  "enqueued_at": 1797256772.313315
+ },
+ {
+  "job_id": "ESC-25182-LAND-0840",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-25182-LAND-0840.md",
+   "jobs/ctx/47216.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-25182-LAND-0840.md": [
+    0,
+    700
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "25182.md at sz-jobs head ce5fda42 ledger 084204 blob 5e6361b3==local, waiting_for cleared, done-unreviewed",
+  "enqueued_at": 1797256794.8438709
+ },
+ {
+  "job_id": "ANCHOR-U05-P23",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43971.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0857 review effective yes anchor_check 0 defects",
+  "enqueued_at": 1797256836.4787858
+ },
+ {
+  "job_id": "ANCHOR-U05-P141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44291.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0857 review effective yes anchor_check 0 defects",
+  "enqueued_at": 1797256837.1653974
+ },
+ {
+  "job_id": "ANCHOR-U05-P24",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44011.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0857 review effective yes anchor_check 0 defects",
+  "enqueued_at": 1797256837.854025
+ },
+ {
+  "job_id": "ESC-B005-WAV-LIVE-0834",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/47136.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row47136 effective yes: blob 4e3a47d2/sha256/duration exact, live_promote selftest 12/12, scene_load OK 1209.917045/17 pulses",
+  "enqueued_at": 1797256897.553764
+ },
+ {
+  "job_id": "SYNC-MERGE-0902",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44451.md",
+   "jobs/ctx/44611.md",
+   "jobs/ctx/46147.md",
+   "jobs/ctx/46655.md",
+   "jobs/ctx/47343.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0902",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/branchsync.py",
+   "context/tests/test_branchsync_incompleteread.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 601,
+  "lines_removed": 888,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

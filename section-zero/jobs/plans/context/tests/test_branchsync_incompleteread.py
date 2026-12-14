@@ -23,17 +23,22 @@ def tarball():
 
 
 class Resp:
-    def __init__(self, data, status=200, fail_after=None):
+    def __init__(self, data, status=200, fail_after=None, headers=None, eof_after=None):
         self.data, self.status, self.pos, self.fail_after = data, status, 0, fail_after
+        self.headers, self.eof_after = headers or {}, eof_after
     def __enter__(self): return self
     def __exit__(self, *a): return False
     def read(self, n=-1):
+        if self.eof_after is not None and self.pos >= self.eof_after:
+            self.eof_after = None
+            raise EOFError('Compressed file ended before the end-of-stream marker')
         if self.fail_after is not None and self.pos >= self.fail_after:
             partial, self.fail_after = self.data[self.pos:self.pos + 10], None
             self.pos += len(partial)
             raise http.client.IncompleteRead(partial)
         end = len(self.data) if n < 0 else min(len(self.data), self.pos + n)
         if self.fail_after is not None: end = min(end, self.fail_after)
+        if self.eof_after is not None: end = min(end, self.eof_after)
         chunk, self.pos = self.data[self.pos:end], end
         return chunk
 
@@ -98,4 +103,51 @@ def opener_flaky(req, timeout=None):
     return Resp(DATA, 200, fail_after=5) if state4['n'] <= 4 else Resp(DATA, 200)
 run_case('download-retry', opener_flaky)
 assert state4['n'] == 5, state4
+
+# 5: ESC-BRANCHSYNC-EOF-0744 (row 46655): silently truncated body -- read()
+# returns b'' early with Content-Length promising more, no IncompleteRead.
+# Old code returned it as success; tar parse EOFError restarted from zero.
+# Now _download must Range-resume from the kept bytes.
+calls5 = []
+def opener_silent(req, timeout=None):
+    rng = req.headers.get('Range')
+    calls5.append(rng)
+    if rng is None:
+        return Resp(DATA[:CUT], 200, headers={'Content-Length': str(len(DATA))})
+    start = int(rng.split('=')[1].rstrip('-'))
+    assert start == CUT, (start, CUT)
+    return Resp(DATA[start:], 206, headers={
+        'Content-Length': str(len(DATA) - start),
+        'Content-Range': 'bytes %d-%d/%d' % (start, len(DATA) - 1, len(DATA))})
+run_case('silent-truncation-resume', opener_silent)
+assert calls5[1] == 'bytes=%d-' % CUT, calls5
+
+# 6: EOFError raised by read() itself mid-body -> caught, Range-resume.
+calls6 = []
+def opener_eof(req, timeout=None):
+    rng = req.headers.get('Range')
+    calls6.append(rng)
+    if rng is None: return Resp(DATA, 200, eof_after=CUT)
+    start = int(rng.split('=')[1].rstrip('-'))
+    assert start == CUT, (start, CUT)
+    return Resp(DATA[start:], 206)
+run_case('eof-error-resume', opener_eof)
+assert calls6[1] == 'bytes=%d-' % CUT, calls6
+
+# 7: persistent silent truncation -> raises EOFError, SNAP not written
+# (never a silent ok, never a truncated tarball cached as complete).
+with tempfile.TemporaryDirectory() as d:
+    branchsync.CACHE = d + '/cache/'; branchsync.SNAP = d + '/snapshot_head'
+    orig_open, orig_sleep = urllib.request.urlopen, branchsync.time.sleep
+    urllib.request.urlopen = lambda req, timeout=None: Resp(
+        DATA[:5], 200, headers={'Content-Length': str(len(DATA))})
+    branchsync.time.sleep = lambda s: None
+    try:
+        branchsync.snapshot('deadbeef', {REL: SHA}); raised = False
+    except EOFError:
+        raised = True
+    finally:
+        urllib.request.urlopen, branchsync.time.sleep = orig_open, orig_sleep
+    assert raised and not os.path.exists(branchsync.SNAP)
+print('persistent-silent-truncation raises ok')
 print('ALL PASS')

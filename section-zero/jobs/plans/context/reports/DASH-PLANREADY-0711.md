@@ -1,0 +1,3 @@
+# DASH-PLANREADY-0711 report
+STATS: row 46401 done-unreviewed, canonical plan_ready 88->89/195 all-files 107->108/217 gaps_open 102->89, 13 beats named, 14 governing copies stamped, B002 restored plan-ready, json_writes=0 gaps_closed=13
+CLAIMS: lost beats B002 (render-blocked marker copy in CONVERGE-0635 line, frames refused), B015/B016/B022 (CTX-AUD 06:32 GAPS OPEN + CONVERGE-0705 governing bullet counted), B019/B020/B021/B023/B025/B027 (CTX-ASSET GAPS OPEN + CONVERGE-0705), B029/B031 (CTX-ASSET + CONVERGE-0735), B035 (CTX-ASSET + CONVERGE-0805/0835); scorer unchanged since 01:45, universe constant 195/19; 12 genuine OPEN bullets remain counted_gaps=1 each, needed_missing=[]; consumer-check completeness.py --json --no-png --no-hub quoted in jobs/ctx/46401.md RESULT.

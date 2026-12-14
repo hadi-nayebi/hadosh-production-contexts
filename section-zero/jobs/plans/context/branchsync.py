@@ -73,7 +73,7 @@ def bootstrap(rem):
     save_base(b); return b
 
 
-def _download(url, attempts=4):
+def _download(url, attempts=4, seed=b''):
     """Chunked download with resume+backoff (PUSHER-INCOMPLETEREAD-0405, row 38284).
 
     The old single urlopen().read() of the whole codeload tarball raised
@@ -81,8 +81,19 @@ def _download(url, attempts=4):
     so pull-down fell back to <=20 blob GETs and local stayed stale. Now:
     read in chunks; on IncompleteRead keep the partial bytes and retry with
     a Range header (206 = append the rest; a 200 means Range was ignored,
-    restart from zero); transport errors retry with 2/4/8s backoff."""
-    data = bytearray(); last = None
+    restart from zero); transport errors retry with 2/4/8s backoff.
+
+    ESC-BRANCHSYNC-EOF-0744 (row 46655): EOFError recurred 07:01-07:27 despite
+    rows 38284/41251. Two holes: (1) a silently truncated body (read returns
+    b'' early, no IncompleteRead) was returned as success, so snapshot()'s
+    tar parse raised EOFError and restarted the WHOLE download from zero,
+    discarding the partial bytes every attempt; (2) EOFError raised by
+    r.read() itself was not caught here, same whole-restart. Now: a body
+    shorter than its Content-Length/Content-Range total is treated as
+    truncated and Range-resumed from the bytes kept; EOFError is caught and
+    resumed the same way; snapshot() seeds the next attempt with the
+    truncated bytes instead of discarding them."""
+    data = bytearray(seed); last = None
     for attempt in range(attempts):
         headers = {'Range': 'bytes=%d-' % len(data)} if data else {}
         req = urllib.request.Request(url, headers=headers)
@@ -90,16 +101,31 @@ def _download(url, attempts=4):
             with urllib.request.urlopen(req, timeout=120) as r:
                 if data and getattr(r, 'status', 200) != 206:
                     data = bytearray()          # Range ignored: full body follows
+                hdrs = getattr(r, 'headers', None)
+                expected = None
+                cr = hdrs.get('Content-Range') if hdrs else None
+                cl = hdrs.get('Content-Length') if hdrs else None
+                if cr and cr.rsplit('/', 1)[-1].isdigit():
+                    expected = int(cr.rsplit('/', 1)[-1])
+                elif cl and str(cl).isdigit():
+                    expected = len(data) + int(cl)
                 while True:
                     chunk = r.read(262144)
                     if not chunk: break
                     data += chunk
-            return bytes(data)
+            if expected is not None and len(data) < expected:
+                last = EOFError('truncated download: %d of %d bytes' % (len(data), expected))
+            else:
+                return bytes(data)
         except http.client.IncompleteRead as ex:
             if ex.partial: data += ex.partial  # bytes from THIS response, in order
             last = ex
-        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as ex:
+        except urllib.error.HTTPError as ex:
+            if ex.code == 416 and data:
+                data = bytearray()              # seed at/past EOF: restart fresh
             last = ex
+        except (EOFError, urllib.error.URLError, ConnectionError, TimeoutError, OSError) as ex:
+            last = ex                           # keep bytes read so far; Range-resume
         if attempt + 1 < attempts: time.sleep(min(2 * 2 ** attempt, 15))
     raise last
 
@@ -111,10 +137,10 @@ def snapshot(head, rem):
     except Exception: pass
     want = {rs for rs in rem.values() if not cache_has(rs)}
     if not want: open(SNAP, 'w').write(head); return 0
-    n = 0; last = None
-    for attempt in range(3):                    # truncated gzip can slip past transport: re-download
+    n = 0; last = None; seed = b''
+    for attempt in range(3):                    # truncated gzip can slip past transport: resume, not restart
         try:
-            data = _download(TAR_URL.format(head))
+            data = _download(TAR_URL.format(head), seed=seed)
         except Exception as ex:                 # ESC-BRANCHSYNC-0550: _download raising
             last = ex                           # IncompleteRead escaped this loop, so one
             if attempt + 1 < 3: time.sleep(2 * 2 ** attempt)  # bad download = snap fail that cycle
@@ -130,6 +156,7 @@ def snapshot(head, rem):
             break
         except (tarfile.TarError, EOFError, OSError) as ex:
             last = ex
+            seed = data if isinstance(ex, EOFError) else b''   # truncated: Range-resume from kept bytes
             if attempt + 1 < 3: time.sleep(2 * 2 ** attempt)
     else:
         raise last

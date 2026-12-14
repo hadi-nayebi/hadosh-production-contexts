@@ -1,0 +1,3 @@
+# ANCHOR-U05-P135 row 44131
+STATS: panels anchored 1, defects 0, citegate 0
+CLAIMS: block ## UNIT 5 APPROVED PANEL P135 in plans/context/B055.md verbatim vs plans/context/units/unit-05/desc_v7.json panel 135 (all 10 fields: beat B055, balloons [], balloon_text [], status TARGET — not yet in film, visual target, target_for F16; moves/note have no field in desc_v7 panel 135, stated not invented) + VISUAL_NARRATION_v7.md ## P135 paragraph verbatim; film today TARGET not yet in film, owning picture row 41691 FILM-U05-B055-AVERAGE-NESS (parked AUDIO-BASE-100) per APPLY_WAVE.md P133/P134/P135 41691.
