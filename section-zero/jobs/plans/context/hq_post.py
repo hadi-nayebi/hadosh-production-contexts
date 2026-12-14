@@ -41,6 +41,15 @@ Gate, in code, before any upload:
      automatic repair inside the gate, not a next-wake discovery.
      audit_poster_source() mechanically flags lane poster code that
      whole-file uploads HQ without guarded_append (adoption audit).
+  6. BODY-ARG IDENTITY (learn0757-1214, watchdog n-1358/Main n-1360):
+     learn0747 passed the TOKEN STRING as guarded_append's body arg while
+     build_msg built the real body, so gate hashed the token and survival
+     _hash(landed)!=_hash(token) never matched — restate fired every round,
+     triple post n-1349/n-1351/n-1352 + correction double n-1355/n-1356.
+     guarded_append now probes build_msg first and REFUSES (zero writes)
+     unless normalized hash(body)==hash(built body); survival/restate
+     scans the fresh tail for token+body-hash under ANY id and restates
+     only when BOTH are absent, never on verdict alone.
   4. Stop after the FIRST delta+1 readback that carries own id + previous
      tail id (readback_verdict == 'stop'), regardless of any later token
      check. Retry is allowed only on delta 0 with own id absent.
@@ -155,6 +164,9 @@ def audit_poster_source(src):
     s = str(src)
     uploads = ('--upload' in s or 'files", "update' in s
                or "'update'" in s and 'upload' in s)
+    if re.search(r"guarded_append\(\s*['\"]", s):
+        return ("REFUSED token-as-body poster: guarded_append first arg is "
+                "a string literal, not the built body (learn0757-1214)")
     if uploads and 'guarded_append' not in s:
         return ("REFUSED non-guarded HQ poster: whole-file upload without "
                 "guarded_append (learn0644-1214); import shared hq_post")
@@ -170,6 +182,11 @@ def guarded_append(body, token, wake_token, dl, upload, build_msg,
     readback anomaly (never blind-retry). A tail that moves between the
     gate fetch and the pre-upload recheck rebases: fresh gate, NEW id,
     both messages preserved — the stale candidate is never uploaded."""
+    built = str(build_msg('n-0').get('body', ''))
+    if _hash(built) != _hash(body):
+        return ('refused', 'REFUSED body arg != build_msg body '
+                '(learn0757-1214 token-as-body class); pass the real body, '
+                'zero HQ writes')
     rebases = 0
     restates = 0
     for _ in range(max_rounds):
@@ -200,11 +217,14 @@ def guarded_append(body, token, wake_token, dl, upload, build_msg,
             if verify_delay:
                 sleep(verify_delay)
             surv = dl()
-            mine = [m for m in surv if m.get('id') == nid]
-            if mine and _hash(mine[0].get('body', '')) == _hash(body):
-                return ('stop', (nid, len(surv), rebases, restates))
+            landed = [m for m in surv
+                      if token in str(m.get('body', ''))
+                      and _hash(m.get('body', '')) == _hash(body)]
+            if landed:  # survived under any id: adopt, zero second append
+                return ('stop', (landed[0].get('id'), len(surv),
+                                 rebases, restates))
             restates += 1
-            continue  # clobbered: rebase+restate, new id, zero credit
+            continue  # token+hash both absent: restate, new id, zero credit
         return ('stop-named', f"readback verdict {verdict} nid {nid}")
     return ('refused', 'REFUSED tail kept moving across '
             f'{max_rounds} rounds (learn0630-1214); post next wake')
@@ -303,6 +323,43 @@ if __name__ == '__main__':
         assert v3 == 'stop' and d3[3] == 1, (v3, d3)
         assert d3[0] == 'n-1311' and 'n-1310' in ids3, (d3, ids3)
         assert any(m.get('body') == my_body for m in store3), store3
+        # planted token-as-body (learn0747 triple-post class, learn0757):
+        # token passed as body, build_msg builds real body -> refused, 0 writes
+        store4 = [{'id': 'n-1320', 'body': 'tail token other0611-1214'}]
+        up4 = {'n': 0}
+        v4, d4 = guarded_append(
+            'learn0757-1214', 'learn0757-1214', 'learn0757-1214',
+            lambda: [dict(m) for m in store4],
+            lambda msgs: up4.__setitem__('n', up4['n'] + 1),
+            lambda nid: {'id': nid, 'body': my_body.replace(
+                'learn0630-1214', 'learn0757-1214')}, verify_delay=0)
+        assert v4 == 'refused' and up4['n'] == 0 and len(store4) == 1, (v4, d4, up4)
+        assert audit_poster_source(
+            'hp.guarded_append("learn0757-1214",t,t,dl,upload,build)')
+        # planted tail-moving survival under a DIFFERENT id (watchdog
+        # n-1358): our upload lands, nid taken by another body, own
+        # token+hash present as n-1322 -> adopt, zero second append
+        store5 = [{'id': 'n-1320', 'body': 'tail token other0611-1214'}]
+        st5 = {'dl': 0, 'up': 0}
+        def dl5():
+            st5['dl'] += 1
+            snap = [dict(m) for m in store5]
+            if st5['dl'] == 4:  # survival read: tail moved, we survived
+                store5[:] = [{'id': 'n-1320', 'body': 'tail token other0611-1214'},
+                             {'id': 'n-1321', 'body': 'other lane token rev0758-1214'},
+                             {'id': 'n-1322', 'body': my_body}]
+                return [dict(m) for m in store5]
+            return snap
+        def up5(msgs):
+            st5['up'] += 1; store5[:] = [dict(m) for m in msgs]
+        v5, d5 = guarded_append(my_body, 'learn0630-1214', 'learn0630-1214',
+                                dl5, up5,
+                                lambda nid: {'id': nid, 'body': my_body},
+                                verify_delay=0)
+        assert v5 == 'stop' and d5[0] == 'n-1322' and st5['up'] == 1, (v5, d5, st5)
+        assert sum(1 for m in store5 if m.get('body') == my_body) == 1, store5
+        print('planted token-as-body refused zero writes; tail-moving '
+              'survival adopted any-id zero second append (learn0757-1214)')
         # adoption audit: hand-rolled uploader flagged, guarded passes
         assert audit_poster_source('subprocess.run(["hatch_gws_cli","drive","files","update","--upload","HQ-up.json"])')
         assert audit_poster_source('hp.guarded_append(body,t,t,dl,upload,build)') is None
