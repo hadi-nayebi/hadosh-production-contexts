@@ -7,7 +7,7 @@ These are **meanings the picture must carry**, mostly where the narration alone 
 ## Rules for the whole film
 
 - **Thirteen arrows per local space.** Every local space is one object with exactly 13 arrows. The step from a local view up to the next dimension also uses 13. Labels can show all 13 early on and 5 to 8 later. The particular 13 can change from view to view. The narration never says "thirteen".
-- **Bending happens near the local origin.** Arrows that come from a far origin arrive nearly parallel and fan out only close to their local origin.
+- **Use straight arrows for the main view.** At B052.1, follow the tips back to one distant origin. At B053.1 briefly overlay the curved paths. The bundle runs nearly parallel, bends sharply near the local origin and fans out. Each final segment follows the ray from the local origin to its own tip. Keep the same irregularly spaced tips throughout. Let the overlay clear so the straight arrows remain.
 - **What the narration points at is on screen**, and it comes back when it is recalled (see the pointing table below).
 - **One idea per arrow.** An arrow is a direction with a meaning. Do not draw decorative arrows that a viewer could read as meanings.
 - **Enter the computer once.** From Unit 5 to Unit 13 the film stays inside the computer. It returns to the workshop only in Unit 14.
@@ -32,6 +32,7 @@ Lines where the narration points at the picture. Column 3 is what must persist i
 |---|---|---|
 | B013 to B014 | The number labels four and eight; two labels visibly trade places | |
 | B016 | Three vessels put in order by size, "farther right means larger" readable | The line becomes the plane's first axis |
+| B018 | On the number line, the galleon's size arrow shrinks as it moves left and grows as it moves right. Keep the start fixed and let the arrow settle when the move ends. | Keep it on one axis until the plane appears |
 | B026, B029 | Boats on the plane; canoe and kayak arrows almost parallel; the yacht's arrow clearly different | |
 | B032 | Canoe and hovercraft arrows almost opposite | |
 | B033 | A picture is visibly kept (for example a photograph taken) | Returns at B049 |
@@ -55,10 +56,11 @@ Lines where the narration points at the picture. Column 3 is what must persist i
 
 ## Silent beats: what the picture does
 
+These eight beats have no spoken words. Timed holds within narrated beats are listed separately below.
+
 | Beat | Length | Required picture action |
 |---|---|---|
 | B049.1 | ~2 to 4 s | The arrows lift out of the kept photograph |
-| B059.1 | ~2 s after its line | The property dials roll through other choices |
 | B082.4 | ~2 to 4 s | Rise off the sphere's surface; the crowd of arrows thins so a few familiar ones stay readable. Keep one familiar arrow (boat) lit so B082.5 reads as the same map, not a new picture |
 | B082.7 | ~3 s | Slow pullback to a higher view: the scattered arrows reveal one shared direction |
 | B085.1 | ~3 to 5 s | Pull back: local clusters fade into their averages, more languages appear, words pop out, family clusters form |
@@ -68,6 +70,15 @@ Lines where the narration points at the picture. Column 3 is what must persist i
 | B095 | ~4 s | Zoom out from ness to the whole spread-out token space; the map moves aside to make room for what comes next |
 
 Each length is a range: the exact length inside it is your choice. Our current lengths are in [TIMING_REFERENCE.md](TIMING_REFERENCE.md).
+
+## Holds inside narrated beats
+
+| Beat | Before the hold | During the hold | Resume |
+|---|---|---|---|
+| B052.1 | “Look closer.” | About 3 s. Begin the slow pullback along the arrows. Keep the tips attached to the same boats. | “Keep the tips where they are” in B052.1 |
+| B059.1 | “So let's choose a different three.” | About 2 s without narration. The dials roll through other properties. | “Try price” in B060 |
+
+Check the take for existing silence first. A hold already in the take counts once. Keep the cue in JSON so replacing the take preserves the action. See the [locked lines](TRANSCRIPT_LOCKED_ALL.md).
 
 ## Phantom origins (B088.2 to B088.6)
 
@@ -111,5 +122,5 @@ Show the idea part and the language part as visibly different components, so the
 
 ## Dense stretches to give room
 
-- **B088 to B088.7**: five new ideas in five beats, then the token-space name. Give the picture holds between ideas; do not stack them.
+- **B088 to B088.7** spans eight lines. B088.2 to B088.6 introduce five ideas before B088.7 names token space. Give the picture holds between ideas; do not stack them.
 - **Unit 7** (13 beats with no hold, lists and regrouping): stage each regrouping so one group settles before the next starts, and keep the unit brisk overall (see FEEL_AND_PACING.md).

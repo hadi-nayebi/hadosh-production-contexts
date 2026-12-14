@@ -14,7 +14,7 @@ Every version is **video as code**, made of exactly three parts:
 2. **A declarative JSON layer.** Every creative and timing decision lives here: what appears, where, when, how it moves, camera moves, labels, styling, voice and music placement, mix. The JSON points at files in `assets/`. **If it is not in the JSON, it does not exist.**
 3. **An `assets/` directory.** Every binary the film uses (stills, transparent PNG or video sequences, exported 3D models such as GLB, voice takes, music, sound) sits at the exact path the JSON references.
 
-**Edit rule.** Every change to the video is made in exactly one of two ways: edit the JSON, or replace or re-render an asset. Never film-specific code in the compiler, never Python/OpenCV or other pixel patches on rendered frames, never a hand-edited MP4.
+**Edit rule.** Every change to the video is made in exactly one of two ways: edit the JSON, or replace or re-render an asset. Never film-specific code in the compiler, never Python/OpenCV or other pixel patches on rendered frames, never a hand-edited MP4. Source clips may supply elements. Never use a previous cut as an asset or bake an animated scene into a plate. Its camera, timing, animation, captions and variant choices must remain editable in the scene JSON.
 
 **Capture rule.** The final MP4 is a headless capture of the player playing the JSON with its assets. Nothing is added after capture.
 
@@ -33,7 +33,7 @@ Every version is **video as code**, made of exactly three parts:
 7. **Variants rejoin cleanly.** If you keep alternative versions of a stretch (A/B), each says which beat it leaves from and which beat it rejoins at, and the default plays when nobody chooses.
 8. **Provenance.** Each beat points back to the locked line it comes from. A visual added to serve a story point says which point.
 
-A version passes L0 when a checker can confirm A and B1 to B8 from the project files alone. Simple checks: open the compiler and find no film-specific names; change one JSON value and see only that change; remove one asset and see the manifest check fail.
+A version passes L0 when a checker can confirm A and B1 to B8 from the project files alone. Simple checks: open the compiler and find no film-specific names; change one JSON value and see only that change; remove one asset and see the manifest check fail. Also try the [tests on a disposable copy](REVIEWS/CODEX_20261213.md#tests-on-a-disposable-copy) to catch valid-looking projects with incorrect timing or words.
 
 ## L1: our reference format (optional)
 
