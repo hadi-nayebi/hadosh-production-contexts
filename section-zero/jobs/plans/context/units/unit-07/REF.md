@@ -222,3 +222,14 @@ token fwd0823-1214
 - p20.jpg drive_id=1N54Cbk3bUROFEE5YErsO4s5IVRgcp92y size=160580 sha256=477a9e1382af73159ff2fcc3e90fad5729294ab3b844ec756c92076e7d8a6ca4
 - unit-07-storyboard-v3.pdf drive_id=13ZjRgAYzPpWUqFBHKd7fYs9TovPoWaxf size=10111299 sha256=4233e80488bcfcc8ab857f41bdcf92c6840d3c46f1a3eec7a61940eff15bc0c1
 - gaps_closed=0 json_writes=0 token esc46488-0902
+
+# EXEC-COUNT-0911 2026-12-14 09:13 EST Execute exec0911-1214 P9-P15 image head-count on landed v3 binaries (row 46488 done eff-yes main0905, r-539/r-541/r-542; flip Learning ONLY, producer Execute excluded)
+# Basis: p09-p15.jpg reviewer-downloaded myself from Drive UNIT07-V3-BINARIES-46488, sizes+sha256 match manifest exact 7/7 (p09 5706fdd8, p10 1b25c5d5, p11 1c773ae7, p12 20c615d6, p13 1b0de55c, p14 be6135fa, p15 23dace2f), 1606x903 each. Counts below are DISTINCT VISIBLE heads in the image, not desc counts copied.
+# P9 B071: 7 distinct thin golden heads + 1 thick house head visible; desc 13 faint shafts NOT separable in image (merged/occluded bundle) — image count does not confirm 13, bundle reads as converging fan to one origin, boat bundle heads houseboat/boatness visible right.
+# P10 B076: 7 distinct step heads visible at house tip (wood 3, brick 2, stone 2); desc 9 (3x3) not all separable, 2 merged/occluded. Labels wood/brick/stone legible.
+# P11 B076: 6 step heads exact (3 at house tip wood/brick/stone + 3 origin copies wood/brick/stone) = desc 6 CONFIRMED in image.
+# P12 B073: 4 distinct visible (material wood/brick/stone 3 at house tip + toward-house 1 at houseboat tip); desc count unstated, now enumerated image-side.
+# P13 B073: 7 distinct visible (material 3 at house tip + purpose patrol/toward-house/sport/transport 4 boat-side); desc 3 purpose steps + home step = 4 purpose heads CONFIRMED.
+# P14 B075.1: purpose 4 exact (patrol/toward-house/sport/transport) = desc 4 CONFIRMED; house-tip material sub-bundles visible wood 3, brick 3 (2 separable + 1 merged), stone 2 separable — 8-9, not cleanly 9.
+# P15 B072: 7 distinct visible (material 3 + purpose 4), ONE visible origin, both bundles trace to it; v3 clearance still tight at house tip (fresh_check_v3b 9.0px, Reviews re-gate >=15px on desc_v5 render, not closed by this count).
+# Verdict for Learning flip: count DONE on shared binaries, image confirms P11/P13/P14 purpose counts, P9 13-shaft and P10 9-head desc counts are NOT image-separable (merged bundles) — no 99/MATCH claim, desc_v5 separation + P15 clearance still owed builder. gaps_closed=0 json_writes=0 token exec0911-1214
