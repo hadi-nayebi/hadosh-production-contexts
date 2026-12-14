@@ -122,14 +122,14 @@ PANELS = {}
 PANELS[1] = spec(fan(dim=0.95))                                   # U5 end state (C1)
 PANELS[2] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5))       # tags lit (C4), relabel (C6)
 PANELS[3] = spec(fan(lit=('houseboat',), dim=0.45, axes=('speed', 'size', 'age')),
-                 wire=[wire_boat(-1.75, -0.4, -1.00, 0.85, 'houseboat')])
+                 wire=[wire_boat(-1.50, -0.4, -0.68, 0.70, 'houseboat')])
 PANELS[4] = spec(fan(lit=('cutter',), dim=0.45, axes=('speed', 'size', 'age')),
-                 wire=[wire_boat(1.85, -0.4, -1.00, 0.85, 'cutter')])
+                 wire=[wire_boat(1.50, -0.4, -0.68, 0.70, 'cutter')])
 PANELS[5] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5, axes=('speed', 'size', 'age')))
 PANELS[6] = spec(fan(dim=0.55, axes=('speed', 'size', 'age')),
-                 boxes=[dict(name=f'q{i}', loc=[x, 0, 1.32], size=[0.42, 0.16, 0.42],
+                 boxes=[dict(name=f'q{i}', loc=[x, 0, 1.02], size=[0.38, 0.16, 0.38],
                              col=[30, 38, 46], bevel=0.07, glow=0.05)
-                        for i, x in enumerate((-2.1, -1.35, 1.35, 2.1))])
+                        for i, x in enumerate((-2.05, -1.35, 1.65, 2.25))])
 PANELS[7] = spec(fan(dim=0.4, axes=('speed', 'size', 'age'), pulse_axes=True))
 for n, axes in ((8, ('speed', 'size', 'age')),
                 (9, ('price', 'carrying', 'time on board'))):
@@ -262,20 +262,23 @@ def composite(n, img, tips):
                     ['price', 'carrying', 'time on board'])
         tag(d, tips['boatness'][0] + 58, tips['boatness'][1] - 24, 'boatness', size=22)
         # premium slot_v2 machine (classic grey reel, facing camera) composited right third
-        src = 'slot_v2/frame_1_rest.png' if n == 8 else 'slot_v2/frame_3_landed.png'
+        src = 'slot_v2/frame_2_spin.png' if n == 8 else 'slot_v2/frame_3_landed.png'
         _im = Image.open(os.path.join(H, src)).convert('RGB'); _k = _im.size[0] / 1920
         mac = _im.crop((int(1110*_k), int(60*_k), int(1900*_k), int(1010*_k)))
-        mac = mac.resize((400, 481), Image.LANCZOS)
-        img.paste(mac, (868, 96)); d = ImageDraw.Draw(img)
+        mac = mac.resize((372, 447), Image.LANCZOS)
+        d.rectangle([845, 70, 1280, 640], fill=(16, 22, 30))  # erase placeholder device/lever + clipped tags
+        img.paste(mac, (892, 104)); d = ImageDraw.Draw(img)
+        tag(d, 788, 552, 'size' if n == 8 else 'carrying', size=22)
     elif n in (10, 11, 12, 13):
         for gname, (ang, col, members) in GROUPS.items():
             pts = [tips[m] for m in members if m in tips] or [tips['houseboat']]
             gx = sum(p[0] for p in pts) / len(pts); gy = sum(p[1] for p in pts) / len(pts)
             ox, oy = tips['_origin']; dx, dy = gx - ox, gy - oy; L = max(1, math.hypot(dx, dy))
-            label(d, (min(max(gx + dx / L * 92, 90), 1190), min(max(gy + dy / L * 54, 34), 686)), gname, size=29, col=tuple(col))
+            _off = {'Patrol': (-95, -6), 'Staying aboard': (-70, 145 if n == 13 else 0)}.get(gname, (0, 0))
+            label(d, (min(max(gx + dx / L * 92 + _off[0], 90), 1190), min(max(gy + dy / L * 54 + _off[1], 34), 686)), gname, size=29, col=tuple(col))
         if n in (10, 11):
             tag(d, tips['houseboat'][0] + 40, tips['houseboat'][1] - 34, 'houseboat', size=23)
-            tag(d, tips['cutter'][0] - 30, tips['cutter'][1] - 40, 'cutter', size=23)
+            tag(d, tips['cutter'][0] + 62, tips['cutter'][1] - 12, 'cutter', size=23)
         tag(d, tips['boatness'][0] + 60, tips['boatness'][1] + 30, 'boatness', size=23)
         if n == 13:
             tag(d, tips['wire_cruise'][0], tips['wire_cruise'][1] + 30, 'cruise ship', size=21)
@@ -297,17 +300,24 @@ def composite(n, img, tips):
         if n in (17, 18):
             tag(d, tips['house'][0] + 44, tips['house'][1] - 22, 'house', size=25)
         if n == 15:
-            label(d, (tips['copy1'][0], tips['copy1'][1] - 44), 'copy slides back',
+            label(d, (tips['copy1'][0] - 60, tips['copy1'][1] - 72), 'copy slides back',
                   size=24, col=(245, 245, 245))
     elif n in (19, 20):
         tag(d, tips['house'][0] + 52, tips['house'][1] - 18, 'house', size=25)
-        label(d, (tips['_origin'][0] + 150, tips['_origin'][1] - 30),
+        label(d, (tips['_origin'][0] + 400, min(tips['_origin'][1] - 30, 668)),
               '13 house arrows · average in the middle', size=23, col=(246, 220, 160))
     return img
 
 if __name__ == '__main__':
-    only = [int(x) for x in sys.argv[1:]] or sorted(PANELS)
+    only = [int(x[1:]) if x.startswith('c') else int(x) for x in sys.argv[1:]] or sorted(PANELS)
+    comp_only = {int(x[1:]) for x in sys.argv[1:] if x.startswith('c')}
     for n in only:
+        if n in comp_only:
+            png = os.path.join(OUT, f'raw_p{n:02d}.png'); tp = os.path.join(OUT, f'tips_p{n:02d}.json')
+            img = Image.open(png).convert('RGB').resize((1280, 720), Image.LANCZOS)
+            tips = {k: [v[0] * 1280/768, v[1] * 720/432] for k, v in json.load(open(tp)).items()}
+            composite(n, img, tips).save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=92)
+            print('RECOMPOSITE', n, flush=True); continue
         sp = os.path.join(OUT, f'spec_p{n:02d}.json'); png = os.path.join(OUT, f'raw_p{n:02d}.png')
         tp = os.path.join(OUT, f'tips_p{n:02d}.json')
         json.dump(PANELS[n], open(sp, 'w'), indent=1)

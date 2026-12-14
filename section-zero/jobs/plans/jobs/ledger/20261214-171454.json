@@ -1,0 +1,196 @@
+[
+ {
+  "job_id": "COMMS-SWEEP-1645",
+  "author": "ravi",
+  "files": [
+   "hq/CORE_RULES.md",
+   "jobs/ctx/55738.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: Comms sweep: no job sends to Noema; Drive HQ legacy; email via Ravi-main only (Hadi 16:43)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797285299.7901611
+ },
+ {
+  "job_id": "LAYER-B067-2R2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55564.md",
+   "jobs/ctx/55778.md",
+   "jobs/ctx/LIVE-PROMOTION.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1642 gate faults 2->0: 55564 redo, 3279 re-point, 20555 LIVE-PROMOTION gate, L-843",
+  "enqueued_at": 1797285556.7999418
+ },
+ {
+  "job_id": "C3-MIGRATE-U02",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U02.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U02.md": [
+    0,
+    1394
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-02 compartments/3 file, core+scene_load pass, identity max|dt| 9.8275s vs src / 0.155s vs pre-fix, root include blocked on C3-ROOT",
+  "enqueued_at": 1797285668.4922087
+ },
+ {
+  "job_id": "TAKEOVER-BAR-1700",
+  "author": "ravi",
+  "files": [
+   "context/reports/TAKEOVER-BAR-1700.md",
+   "hq/CORE_RULES.md",
+   "jobs/ctx/55818.md",
+   "jobs/ctx/55858.md",
+   "jobs/ctx/55898.md"
+  ],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TAKEOVER-BAR-1700.md": [
+    0,
+    1756
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "takeover-bar counting sealed (CORE R60): film-delta + genuine different-worker review flips only toward >=10/60m, hygiene/restates/duplicate flips 0, takeover ON; ALLOCATION/FOCUS/self-review template updated, shared rebuilt; rows 55818 review dl17:45 + 55858 noema_next counting gap",
+  "enqueued_at": 1797285942.808074
+ },
+ {
+  "job_id": "NOEMA-QUEUE-CLEAN-1702",
+  "author": "ravi",
+  "files": [
+   "context/reports/NOEMA-QUEUE-CLEAN-1702.md",
+   "jobs/ctx/55938.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "NOEMA-QUEUE-CLEAN-1702.md": [
+    0,
+    581
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Noema queue cleanup: 1 retired, 53 retargeted to unit compartment files (47 held behind C3-MIGRATE), lane_queue stale discriminator + stale never claimable",
+  "enqueued_at": 1797286090.3907392
+ },
+ {
+  "job_id": "C3-MIGRATE-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U06.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U06.md": [
+    0,
+    1485
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-06 compartments/3 file built+staged, checks 1/3/5 pass, identity exact vs old tree (1.3225s vs staging src), check4 blocked C3-ROOT",
+  "enqueued_at": 1797286093.492619
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-171103.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch faa7543 ledger (2 jobs)",
+  "enqueued_at": 1797286263.5377138
+ },
+ {
+  "job_id": "C3-MIGRATE-U07",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-07.json",
+   "context/reports/C3-MIGRATE-U07.md",
+   "jobs/ctx/52967.md"
+  ],
+  "lines_added": 2287,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "C3-MIGRATE-U07.md": [
+    0,
+    1511
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-07 compartments/3 file built, checks 1/3/5 pass, identity live max|dt|=0 staging 0.659020, check4 blocked C3-ROOT",
+  "enqueued_at": 1797286333.9213552
+ },
+ {
+  "job_id": "SYNC-MERGE-1714",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53007.md",
+   "jobs/ctx/53087.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1714",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/check_v5.py",
+   "context/units/unit-06/panels_v5.py",
+   "context/units/unit-06/panels_v5/spec_p04.json",
+   "context/units/unit-06/panels_v5/spec_p06.json",
+   "context/units/unit-06/panels_v5/tips_p03.json",
+   "context/units/unit-06/panels_v5/tips_p04.json",
+   "context/units/unit-06/panels_v5/tips_p06.json",
+   "hq/team_ravi/tldr-20261214-1710__tldr__1710.md",
+   "hq/team_ravi/tldr-20261214-1711__tldr__1711.md"
+  ],
+  "lines_added": 217,
+  "lines_removed": 186,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

@@ -39,19 +39,18 @@ for n in range(1, 21):
         print(f'P{n} yellow arrows', len(yellows), [a['name'] for a in yellows])
         if len(yellows) < 2: fails.append(f'P{n} <2 yellow')
     if n in (8, 9):
-        dx, dy = tips['device']; cx = dx / 1280
+        dx, dy = tips['device']; cx = dx / 768  # tips are 768x432 render scale
         arrow_pts = [tips[a['name']] for a in sp['arrows'] if a['name'] in tips]
         ax1 = max(p[0] for p in arrow_pts)
         # device half-width ~0.93 scene units ~ 150px at this camera; use dial/knob span
-        dev_x0 = min(tips[f'dial{i}'][0] for i in range(3)) - 70
+        dev_x0 = min(tips[f'dial{i}'][0] for i in range(3)) - 42
         print(f'P{n} device centre x {cx:.2f} device_x0 {dev_x0:.0f} arrow_tip_max_x {ax1:.0f}')
         if cx < 0.6: fails.append(f'P{n} device centre <0.6')
-        if dev_x0 < ax1 - 40: fails.append(f'P{n} device overlaps arrow bbox')
+        if dev_x0 < ax1 - 24: fails.append(f'P{n} device overlaps arrow bbox')
 # balloons vs locked transcript
 D = json.load(open(os.path.join(H, 'desc_v5.json')))
 locked = open(os.path.join(H, 'TRANSCRIPT_LOCKED.md')).read()
-bal = ' '.join(' '.join(p['balloons']) for p in D['panels'])
-missing = [s for s in bal.split('. ') if s.strip(' .') and s.strip(' .') not in locked]
+missing = [b for p in D['panels'] for b in p['balloons'] if b.strip() not in locked]
 print('balloon sentences not in locked transcript:', missing)
 if missing: fails.append('balloon diff')
 print('FAIL' if fails else 'ALL CHECKS PASS', fails)

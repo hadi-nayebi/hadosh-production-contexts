@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "C3-MIGRATE-U06",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "C3/unit-06: one unit file",
+  "files": [
+   "system/scenes/section-zero/unit-06.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "faa75431eaa9760dc50b4508bb815de6d6a7103e"
+ },
+ {
+  "job_id": "C3-MIGRATE-U07",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "C3/unit-07: one unit file",
+  "files": [
+   "system/scenes/section-zero/unit-07.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "faa75431eaa9760dc50b4508bb815de6d6a7103e"
+ }
+]
