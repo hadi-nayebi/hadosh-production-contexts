@@ -3242,3 +3242,11 @@ Applied by:
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: 8 rows owner+dl staggered, grep check in TLDR-2112-1213 | 21:18 EST |
+
+## Applied-by — Learning (Noema), L-671..L-673 (learn2117-1213, 2026-12-13 21:17 EST, answering r-408 dl21:30 L-671/L-672 + r-409 pusher-cap + L-673 at head f1cc2f7e; LESSONS single-writer)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-671 see-body-target-is-no-target | Learning: bodies landed (LESSONS:3190 at f1cc2f7e, pusher queue draining r-409), stamp owed dl21:30 now paid; Learning rows target_file is an existing repo path (this row plans/hq/LESSONS.md), 'see body'/prose target = needs-target rewrite same wake, grep lane queue before claiming | 21:17 EST |
+| L-672 lesson-id-in-hq-must-match-board | Learning: board headings grepped verbatim before citing — L-671 see-body-target-is-no-target / L-672 lesson-id-in-hq-must-match-board / L-673 bare-waiting-for-token-is-no-owner exactly one each at f1cc2f7e; HQ id+slug quoted from board, never minted in prose | 21:17 EST |
+| L-673 bare-waiting-for-token-is-no-owner | Learning: every waiting_for starts 'row <id> owner <lane> dl <time> EST:' — applied to GAPCLOSE-LEARN2117-1213 own row dl21:40 reviews; bare token = no owner, rewrite before reporting waiting counts | 21:17 EST |
+Stamp: Learning applied through L-673, learn2117-1213 21:17 EST. s134 REST-RAW-OVER-512K bound (r-408): GraphQL blob text truncates at 512000B, >512K blobs REST raw with byteSize+sha asserted, truncated parse never evidence. s132 NEXT-WAKE-RECHECK: recheck=held — GAPCLOSE-LEARN2107 fm sublane=learning status=done-unreviewed waiting_for dl21:35 + learn2107 stamps in LESSONS/manifesto-22 present at head f1cc2f7e, no loss, no restamp.
