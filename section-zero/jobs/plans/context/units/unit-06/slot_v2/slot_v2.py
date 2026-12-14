@@ -198,8 +198,8 @@ sphere('origin', O, 0.055, principled('o', (1, 0.96, 0.88), emit=5))
 
 # ---------------- the slot machine (built in its own frame, front = -Y) ----------------
 M = empty('machine')
-W, D, H = 1.42, 0.90, 1.62           # cabinet
-WIN_W, WIN_H, WIN_Z = 1.16, 0.62, 1.06
+W, D, H = 1.42, 0.90, 1.92           # cabinet
+WIN_W, WIN_H, WIN_Z = 1.16, 0.62, 1.30
 FY = -D / 2                           # front face y
 
 plinth = box('plinth', (0, 0, 0.06), (W + 0.10, D + 0.08, 0.12), GRAPH, bev=0.02, parent=M)
@@ -229,22 +229,22 @@ for s in (-1, 1):
     p = bpy.context.object; link(p, CHROME); p.parent = M; p.rotation_euler = (math.pi / 2, math.radians(-90 * s), 0)
 
 # header: recessed dark-glass panel with chrome frame + ribs
-box('hdrPanel', (0, FY - 0.005, 1.56), (W - 0.22, 0.02, 0.22), GRAPH, bev=0.01, parent=M)
-hb = box('hdrFrame', (0, FY - 0.02, 1.56), (W - 0.16, 0.04, 0.28), CHROME, bev=0.015, parent=M)
-hc = box('hdrCut', (0, FY - 0.02, 1.56), (W - 0.24, 0.3, 0.20), CAV); boolean_diff(hb, hc)
+box('hdrPanel', (0, FY - 0.005, 1.84), (W - 0.22, 0.02, 0.22), GRAPH, bev=0.01, parent=M)
+hb = box('hdrFrame', (0, FY - 0.02, 1.84), (W - 0.16, 0.04, 0.28), CHROME, bev=0.015, parent=M)
+hc = box('hdrCut', (0, FY - 0.02, 1.84), (W - 0.24, 0.3, 0.20), CAV); boolean_diff(hb, hc)
 for i in range(4):
-    seg_cyl('hrib', (-(W - 0.32) / 2, FY - 0.012, 1.505 + i * 0.036), ((W - 0.32) / 2, FY - 0.012, 1.505 + i * 0.036), 0.007, SATIN, 16, parent=M)
+    seg_cyl('hrib', (-(W - 0.32) / 2, FY - 0.012, 1.785 + i * 0.036), ((W - 0.32) / 2, FY - 0.012, 1.785 + i * 0.036), 0.007, SATIN, 16, parent=M)
 # ribbed chrome band under the window
 for i in range(6):
-    z = 0.62 + i * 0.026
+    z = 0.84 + i * 0.026
     seg_cyl('rib', (-W / 2 + 0.04, FY - 0.012, z), (W / 2 - 0.04, FY - 0.012, z), 0.011, CHROME, 20, parent=M)
 # lower door: lighter grey inset with chrome frame
-box('door', (0, FY - 0.012, 0.38), (W - 0.26, 0.03, 0.34), BODY_LT, bev=0.02, parent=M)
-df = box('doorFrame', (0, FY - 0.02, 0.38), (W - 0.18, 0.04, 0.42), CHROME, bev=0.015, parent=M)
-dc = box('doorCut', (0, FY - 0.02, 0.38), (W - 0.26, 0.3, 0.34), CAV); boolean_diff(df, dc)
+box('door', (0, FY - 0.012, 0.50), (W - 0.26, 0.03, 0.50), BODY_LT, bev=0.02, parent=M)
+df = box('doorFrame', (0, FY - 0.02, 0.50), (W - 0.18, 0.04, 0.58), CHROME, bev=0.015, parent=M)
+dc = box('doorCut', (0, FY - 0.02, 0.50), (W - 0.26, 0.3, 0.50), CAV); boolean_diff(df, dc)
 # vent grille in the door (recessed dark slots, like ref1)
-for i in range(7):
-    box('slot', (0, FY - 0.03, 0.27 + i * 0.033), (W - 0.42, 0.012, 0.012), CAV, bev=0.004, parent=M)
+for i in range(9):
+    box('slot', (0, FY - 0.03, 0.37 + i * 0.033), (W - 0.42, 0.012, 0.012), CAV, bev=0.004, parent=M)
 # coin tray
 tray = box('tray', (0, FY - 0.07, 0.19), (0.62, 0.16, 0.08), CHROME, bev=0.03, seg=5, parent=M)
 tc_ = box('trayCut', (0, FY - 0.09, 0.215), (0.54, 0.16, 0.06), CAV); boolean_diff(tray, tc_)
@@ -296,7 +296,7 @@ for s in (-1, 1):
     box('div', (x, FY + 0.12, WIN_Z), (0.006, 0.12, WIN_H), SATIN, parent=M)
 
 # ---------------- lever (right side face) ----------------
-HUBZ = 1.02
+HUBZ = 1.26
 box('leverPlate', (W / 2 + 0.012, 0.0, HUBZ), (0.025, 0.30, 0.34), CHROME, bev=0.012, parent=M)
 cylx('hub', (W / 2 + 0.06, 0.0, HUBZ), 0.11, 0.08, CHROME, 64, parent=M)
 cylx('hubCap', (W / 2 + 0.105, 0.0, HUBZ), 0.07, 0.03, SATIN, 64, parent=M)
@@ -310,7 +310,7 @@ LP.rotation_euler = (math.radians(-6), 0, 0)  # rest: slightly back
 # place machine: right third, front turned toward camera
 M.location = (2.05, 0.65, -0.25)
 M.rotation_euler = (0, 0, math.radians(-10))
-M.scale = (1.28, 1.28, 1.28); print("MSCALE", M.scale[:], "KEY")
+M.scale = (1.17, 1.17, 1.17); print("MSCALE", M.scale[:], "KEY")
 
 # ---------------- lights ----------------
 def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None):
@@ -326,7 +326,7 @@ area('top', (2.0, 0.4, 4.2), (0, 0, 0), 1.6, 120)
 # ---------------- camera ----------------
 bpy.ops.object.camera_add(location=(0.2, -6.6, 2.45)); cam = bpy.context.object; sc.camera = cam
 cam.data.lens = 35; cam.data.sensor_width = 36
-tgt = empty('camTarget', (0.2, 0.3, 0.78))
+tgt = empty('camTarget', (0.2, 0.3, 0.92))
 tr = cam.constraints.new('TRACK_TO'); tr.target = tgt; tr.track_axis = 'TRACK_NEGATIVE_Z'; tr.up_axis = 'UP_Y'
 cam.data.dof.use_dof = False
 
@@ -377,7 +377,7 @@ if MODE == 'still1': still(1, 'frame_1_rest.png')
 elif MODE == 'still2': still(19, 'frame_2_spin.png')
 elif MODE == 'still3': still(72, 'frame_3_landed.png')
 elif MODE == 'close3':
-    cam.location = (1.6, -4.6, 1.9); tgt.location = (2.05, 0.6, 0.95); cam.data.lens = 35
+    cam.location = (1.6, -4.6, 2.05); tgt.location = (2.05, 0.6, 1.12); cam.data.lens = 35
     still(72, 'frame_3b_landed_close.png')
 elif MODE == 'anim':
     sc.render.image_settings.file_format = 'FFMPEG'; sc.render.ffmpeg.format = 'MPEG4'; sc.render.ffmpeg.codec = 'H264'

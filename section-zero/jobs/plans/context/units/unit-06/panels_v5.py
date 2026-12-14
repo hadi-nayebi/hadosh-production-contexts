@@ -57,7 +57,7 @@ def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, s
 
 def spec(arrows, cam_loc=(2.6, -6.4, 1.7), look=(0, 0, 0.1), **kw):
     s = dict(arrows=arrows, cam=dict(loc=list(cam_loc), look=list(look), lens=42),
-             samples=4, res=[1024, 576], grid=dict(radius=3.4, step=0.5, col=list(GRID),
+             samples=2, res=[768, 432], grid=dict(radius=3.4, step=0.5, col=list(GRID),
                                    w=PAL['grid']['radius']), marker=True, view='local')
     s.update(kw); return s
 
@@ -122,9 +122,9 @@ PANELS = {}
 PANELS[1] = spec(fan(dim=0.95))                                   # U5 end state (C1)
 PANELS[2] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5))       # tags lit (C4), relabel (C6)
 PANELS[3] = spec(fan(lit=('houseboat',), dim=0.45, axes=('speed', 'size', 'age')),
-                 wire=[wire_boat(-2.15, -0.4, -1.55, 0.85, 'houseboat')])
+                 wire=[wire_boat(-1.95, -0.4, -1.80, 0.85, 'houseboat')])
 PANELS[4] = spec(fan(lit=('cutter',), dim=0.45, axes=('speed', 'size', 'age')),
-                 wire=[wire_boat(2.15, -0.4, -1.55, 0.85, 'cutter')])
+                 wire=[wire_boat(2.05, -0.4, -1.80, 0.85, 'cutter')])
 PANELS[5] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5, axes=('speed', 'size', 'age')))
 PANELS[6] = spec(fan(dim=0.55, axes=('speed', 'size', 'age')),
                  boxes=[dict(name=f'q{i}', loc=[x, 0, 1.78], size=[0.42, 0.16, 0.42],
@@ -326,7 +326,7 @@ if __name__ == '__main__':
         r = subprocess.run(cmd, capture_output=True, text=True)
         print(r.stdout[-300:], r.stderr[-300:])
         assert r.returncode == 0 and os.path.exists(png), f'panel {n} failed rc={r.returncode}'
-        img = Image.open(png).convert('RGB').resize((1280, 720), Image.LANCZOS); tips = {k: [v[0] * 1.25, v[1] * 1.25] for k, v in json.load(open(tp)).items()}
+        img = Image.open(png).convert('RGB').resize((1280, 720), Image.LANCZOS); tips = {k: [v[0] * 1280/768, v[1] * 720/432] for k, v in json.load(open(tp)).items()}
         img = composite(n, img, tips)
         img.save(os.path.join(OUT, f'p{n:02d}.jpg'), quality=92)
         print('DONE', n, img.size, flush=True)

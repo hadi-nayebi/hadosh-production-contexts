@@ -39,8 +39,7 @@ def mat(col, strength, name, lit=True, alpha=1.0, rough=0.32):
         e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = lc
         e.inputs[1].default_value = strength; nt.links.new(e.outputs[0], o.inputs[0]); return m
     b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = lc
-    b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = 0.15
-    b.inputs['Coat Weight'].default_value = 0.35
+    b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = 0.0
     b.inputs['Emission Color'].default_value = lc
     b.inputs['Emission Strength'].default_value = strength
     b.inputs['Alpha'].default_value = alpha
