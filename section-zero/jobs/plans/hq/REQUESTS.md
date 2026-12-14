@@ -12,6 +12,8 @@ Format: id · asked (time) · what Hadi wants · how % is measured (file/command
 - R-U2-RELEASE · 21:48 · Unit 2 approved 100% → APPLY/VERIFY rows + twice-token film row + narration appendix · % = unit-02/APPLY_WAVE.md rows minted + appendix passed · in progress
 - R-TLDR-FOCUS · 22:02+22:06 · TLDR/chart = 5 panels: 4 main areas + F5 side quests (this file) · % = last TLDR has exactly 5 area lines incl. F5 sub-line per OPEN row, and chart 5 panels with F5 bars · in progress
 
+- R-SUPERVISION-BOTTLENECKS · 22:10 · fix supervision bottlenecks: (1) review backlog visible to reviews+learning queues, (2) pusher stamp-loss root fix with planted test, (3) liaison escalations minted as laned rows + cron updated, (4) SOUL/IDENTITY updated, (5) Noema told + 5 own-row reviews · % = items of 5 verified in files (lane_queue output, pusher test, rows, cron readback, Drive HQ r-msg) · 40% (1 and 4 done 22:13)
+
 ## DONE
 - R-LICENSE · 21:54 · dual license (content CC BY-NC-SA 4.0, code MIT) on all 101 branches, read back 101/101, old MIT LICENSE removed on 13 branches (kept as LICENSE-CODE) · done 22:03 (license/APPLIED.md)
 - R-U3-APPROVE · 21:27 · Unit 3 stamped 100%, 28 release rows · done 21:34

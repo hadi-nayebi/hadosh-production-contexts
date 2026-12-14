@@ -423,6 +423,16 @@ def test():
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
+# REVIEW-BACKLOG-2212 (Ravi main 2026-12-13 22:12): 156 done-unreviewed rows (80 Noema-owned)
+# were invisible to the reviews and learning queues, which only listed pending rows; only 1-2
+# dispatcher slots reviewed them, so the pile grew 83 -> 156 in 2 h. reviews (and learning when
+# its own queue is empty) now get the backlog oldest-first: claim = write an independent verdict
+# (effective yes/no + evidence) into the row's review block; producer never reviews own row.
+def review_backlog():
+    out = [d for d in rows() if d.get('status') == 'done-unreviewed' and d.get('target_file')]
+    out.sort(key=lambda d: d.get('updated', ''))
+    return out
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit(2)
@@ -457,3 +467,8 @@ if __name__ == '__main__':
     for d in q[:n]:
         sf = stale_flag(d, allr)
         print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}" + (f"  [{sf}]" if sf else ""))
+    if lane == 'reviews' or (lane == 'learning' and not q):
+        rb = review_backlog()
+        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first): {len(rb)} — after own rows, review {min(n, len(rb))} (verdict in row; never your own row)")
+        for d in rb[:n]:
+            print(f"{os.path.basename(d['_path'])[:-3]:>8}  RV  {d.get('id','?'):40} owner {d.get('owner','?'):8} → {d.get('target_file','')[:50]}")

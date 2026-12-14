@@ -1,0 +1,2 @@
+# CTX-C-B078-R report
+TLDR-2157-1213 2026-12-13 22:04 EST: B078 duplicate gap_open_exact_b079_start copy (2nd, both CLOSED citing CLOCK 507.81 vs AUD 507.66) struck in plans/context/B078.md, governing copy retained; fm gaps_open=0; caption/voice same-clock: CLOCK bounds 501.15-506.36 (CLOCK.md:124), no mixed-clock gap_live_caption_offset line remains open (grep OPEN blocking=0 in GAPS copies closed). Row 12510 flip done-unreviewed, different-worker review owed.

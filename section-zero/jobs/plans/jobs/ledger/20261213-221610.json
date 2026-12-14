@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "MANIFESTO-2200-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2200-1213.md",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "jobs/ctx/MANIFESTO-2200-1213.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 521,
+  "beat_bytes": {
+   "MANIFESTO-2200-1213.md": [
+    0,
+    520
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 22:00 settle LEARN2157/FWD2153 L-684",
+  "enqueued_at": 1797217478.457713
+ },
+ {
+  "job_id": "TLDR-2157-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-C-B078-R.md",
+   "context/reports/TLDR-2157-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/29932.md",
+   "jobs/ctx/29972.md",
+   "jobs/ctx/TLDR-2157-1213.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-C-B078-R.md": [
+    0,
+    466
+   ],
+   "TLDR-2157-1213.md": [
+    0,
+    328
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "F0 measured, B078 dup struck 12510 flip, 25262 settle redo29932, 25222 requeue, expired x27 re-owned, row29972, L-681..685",
+  "enqueued_at": 1797217604.6506197
+ },
+ {
+  "job_id": "CONVERGE-2205-1213",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B025.md",
+   "context/B026.md",
+   "context/B106.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/30012.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B025.md": [
+    30049,
+    30532
+   ],
+   "B026.md": [
+    33243,
+    33745
+   ],
+   "B106.md": [
+    100222,
+    100636
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B106/B025/B026/B103 governing rows n-1087..n-1099, lessons L-679..L-685",
+  "enqueued_at": 1797217689.240652
+ },
+ {
+  "job_id": "AUDIO-B005-TRUNC",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-B005-TRUNC.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-B005-TRUNC.md": [
+    0,
+    1298
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: alt-b094.1 blocker fixed on staging, rebased voice-05 full-take fix, speech_beyond_cut 0, enqueued 1797217971956 spool fab5ee3e != base cdbfa189",
+  "enqueued_at": 1797218042.6173203
+ },
+ {
+  "job_id": "SYNC-MERGE-2216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26617.md",
+   "jobs/ctx/27977.md",
+   "jobs/ctx/28017.md",
+   "jobs/ctx/28057.md",
+   "jobs/ctx/GAPCLOSE-LEARN1727-1213.md",
+   "jobs/ctx/TLDR-1728.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2216",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-04/balloons_drawn_v7.json",
+   "context/units/unit-04/transcript_check_u04_v7.py",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 371,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

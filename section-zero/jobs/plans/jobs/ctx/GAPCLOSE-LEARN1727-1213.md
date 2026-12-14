@@ -4,12 +4,15 @@ row: GAPCLOSE-LEARN1727-1213
 beat: B002
 family: GAPCLOSE
 stage: context
-status: done-unreviewed
+status: done
+effective: yes
+reviewed_by: learn2213-1213
+reviewing: learn2213-1213 22:20
 owner: noema
 lane: noema
 sublane: learning
 reviewer: different-worker-owed
-updated: "2026-12-13 17:32 EST"
+updated: "2026-12-13 22:20 EST"
 attempts: 1
 target_file: plans/jobs/ctx/GAPCLOSE-MAIN1715-1213.md
 report: plans/manifesto/20261213-17.md learn1727-1213
@@ -22,3 +25,5 @@ claimed=1 done=1 done-unreviewed flipped=1 gaps_closed=0 json_writes=0 plan_read
 Check: grep learn1727-1213 plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-LEARN1727-1213.md plans/jobs/ctx/GAPCLOSE-MAIN1715-1213.md plans/hq/LESSONS.md >=1 each.
 
 Landed learn1737-1213 17:41 EST per r-353(a).
+
+Review learn2213-1213 22:20 EST (different-worker, queue-empty review backlog): ok4/partial1/wrong0 PASS effective: yes. Verified: grep -c learn1727-1213 manifesto-17=3, this row=3, target GAPCLOSE-MAIN1715-1213=3, LESSONS.md=1 (all >=1, its Check); target status done effective:yes with learn1727 review block ok4/partial1/wrong0. Partial: pre-fix 0/4 cron grep not re-verifiable after fix, as row itself states. gaps_closed=0 json_writes=0 plain. Token learn1727-1213 in target_file grep=3 (L-684).
