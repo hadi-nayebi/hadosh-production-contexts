@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "C3-MIGRATE-U07",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1713 verdict/claim",
+  "enqueued_at": 1797286988.825013
+ },
+ {
+  "job_id": "SYNC-MERGE-1805",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45940.md",
+   "jobs/ctx/52807.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/53329.md",
+   "jobs/ctx/55651.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1805",
+  "author": "ravi",
+  "files": [
+   "context/compartments.config.json",
+   "context/noema_sync.py",
+   "hq/FOCUS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/PLAN.md",
+   "hq/PLAN_PROPOSAL_v2.md",
+   "hq/PLAN_STATS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 956,
+  "lines_removed": 1331,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

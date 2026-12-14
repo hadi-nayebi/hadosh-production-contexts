@@ -129,7 +129,15 @@ def main():
         elif t == 'T4': p = 5
         else: p = 4
         return (p, int(r['_row']) if r['_row'].isdigit() else 9e9)
-    nxt = sorted(pending, key=prio)[:3]
+    # M-26 (2026-12-14 17:38, n-1585): never name a row Noema cannot claim.
+    # pending owner:noema rows include waiting/frozen/depends_on rows (3291/3585/2400);
+    # the nudge must come from lane_queue claimable('noema') in the same run.
+    try:
+        sys.path.insert(0, HERE)
+        import lane_queue as _lq
+        nxt = [dict(r, _row=str(r.get('row') or '')) for r in _lq.claimable('noema')[:3]]
+    except Exception:
+        nxt = []  # no claimable proof -> name no rows rather than unclaimable ones
 
     cs = commits()
     last_c = cs[-1] if cs else None

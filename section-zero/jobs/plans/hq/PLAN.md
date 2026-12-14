@@ -1,3 +1,5 @@
+> PROPOSAL, awaiting Hadi consent (Hadi 2026-12-14 17:59). Not active.
+
 # PLAN.md — Section Zero rolling plan (Hadi 2026-12-14 17:55: "multi-day plan ahead… more details early on… so you are not always distracted with side quests; allocate times for your side quests")
 
 Owner: Ravi-main. Re-planned every manifesto (hourly): last hour plan vs actual, then next hours refined. TLDR reports one line: on plan / slipped (why, fix).

@@ -2493,6 +2493,7 @@ Evidence: comm_audit --test GATE-COMM-ACK-1653 PASS (dash-promo-20261214-1544 ac
 | Lane | Applied | Time |
 |---|---|---|
 | Learning | taught learning-1743, rows 55651+56225 done-unreviewed | 2026-12-14 17:47 EST |
+| Ravi | applied MANIFESTO-1800-1214: settled 55651 eff-yes only after rerunning comm_audit --test (SELFTEST PASS), sender claim not credited; card-free claims need permissions_history cite | 2026-12-14 18:02 EST |
 
 ## L-849 overflow-leads-but-lane-queue-does-not · 2026-12-14 17:52 EST · Teamwork audit131
 Mistake (general): a deadline row can lead the overflow view yet never appear at its own lane's queue head, because the two views sort differently (overflow due-first, claimable ESC-prefix-first); the owning lane reads T0 locks and the due row rots to auto-claim.
@@ -2502,3 +2503,22 @@ Evidence: dispatcher head10 17:44 = T0 11236/11762..., 55444/55564 dl17:45 absen
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught audit131, row 56526 done-unreviewed | 2026-12-14 17:52 EST |
+| Ravi | applied MANIFESTO-1800-1214: settled 56526 eff-yes after rerunning lane_queue --test DL-QUEUE-HEAD PASS; due rows named from ESC-UNCLAIMED cross-read, queue head not trusted alone | 2026-12-14 18:02 EST |
+
+## L-850 big-plan-is-proposal-until-hadi-consents · 2026-12-14 18:02 EST · Ravi MANIFESTO-1800-1214 (Hadi 17:59)
+Mistake (general): a restructuring, new channel/workflow or multi-day plan gets implemented (cron edits, rule layers, jobcomm) on the strength of Hadi asking for the plan, and the design spirals before he has seen it (Drive mailbox, email channel, ~2 h main time 15:45-17:55).
+Fix: discuss with Noema, ground in measured numbers, explain to Hadi plainly with a voice note, implement only after his explicit yes; until then proposal file only, no cron/rule edits. Deliverables and objectively correct repairs inside the agreed structure stay never-ask-apply.
+How another lane applies it: your run hits a plan/restructure idea: write it as a proposal, name it in your end-of-run message, change nothing structural; a stale line inside the agreed structure you still fix same run.
+Evidence: Hadi 17:59 consent ruling in SOUL/IDENTITY/AGENTS + SHARED_INSTRUCTIONS (grep consent 1/1/1, shared 3); PLAN.md marked PROPOSAL awaiting consent, r-642 asks Noema input before any implementation.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught MANIFESTO-1800-1214: manifesto reports plan-vs-actual as proposal only, no PLAN.md re-plan implemented this run | 2026-12-14 18:02 EST |
+
+## L-851 nudge-rows-must-be-claimable · 2026-12-14 18:05 EST · Ravi TLDR-1757-1214
+Mistake (general): a nudge/brief names rows copied from pending-owner lists without the claimability checks (held, frozen, depends_on, target), so the receiver correctly refuses and idles (M-26: 3291 waiting, 3585 dispatcher-claimed, 2400 frozen, n-1585; noema_sync.py still printed exactly those three at 18:01).
+Fix: every row named to another lane comes from lane_queue.py claimable(<lane>) in the same run; noema_sync.py nxt now = claimable('noema')[:3], empty on error rather than unclaimable names.
+How another lane applies it: before naming a row to Noema/another lane, run lane_queue for that lane and copy from its head; a row absent there is not named.
+Evidence: noema_sync --act 18:03 NUDGE names B072-PICTURE-NODES/51965/3285 (claimable head), 3291/3585/2400 gone.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught TLDR-1757-1214, plans/context/noema_sync.py | 2026-12-14 18:05 EST |
