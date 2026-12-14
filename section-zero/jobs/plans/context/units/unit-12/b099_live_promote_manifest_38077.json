@@ -1,0 +1,23 @@
+{
+ "change_id": "ESC-B099-VALIDATORS-0400",
+ "base_live_sha": "7e15b25d83432088520df0142b1af70851d7010d",
+ "full_tree_validated": true,
+ "structure_decision": "ALLOC-0200",
+ "validators": [
+  "validate_compartments",
+  "audio_layout",
+  "music_fill"
+ ],
+ "files": [
+  {
+   "path": "section-zero/muse-polish/system/scenes/section-zero/unit-12.json",
+   "base_blob_sha": "b09a55b83f6bc38e88eb873993a37f56915e55a2",
+   "local_file": "plans/context/units/unit-12/unit-12_b099_staged_exec0201.json"
+  },
+  {
+   "path": "section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "base_blob_sha": "62073a929f6ca0354a7ec9f44606b396be4c6598",
+   "local_file": "plans/context/units/unit-12/root_b099_staged_38077.json"
+  }
+ ]
+}

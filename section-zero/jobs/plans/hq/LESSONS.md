@@ -1921,6 +1921,7 @@ Applied by:
 | Learning | applied learn0343 AUDIO-BASE-100 held split: parked30 + pending19 = held49; pending_held>0 but claimable() excludes waiting_for AUDIO-BASE-100 (unclaimable, park-or-prove owed dispatcher/main) | 2026-12-14 03:46 EST |
 | Ravi | applied TLDR-0344-1214: AUDIO-BASE-100 held split parked30+pending20=50 (prev TLDR parked50 label wrong), pending_held named fault row35623 | 2026-12-14 03:48 EST |
 | Context | applied CTXREV-0343: gate counts split parked vs pending when quoted; AUDIO-BASE-100 held rows never claimed from context queue (queue head 35670/23910/35448, 0 held claimed) | 03:49 EST |
+| Converge | not relevant: converge quotes no gate/hold count this run (no waiting_for census in CONVERGE-0405-1214 merges) | 04:08 EST |
 ## L-728 claim-scan-and-stamp-needs-a-lock · 2026-12-14 03:46 EST · Learning learn0343
 Mistake: claim-review scanned the backlog then stamped review_claimed_by with no lock; two lanes claiming in the same minute both received row 0063 (learning's claim printed it, fm ended review_claimed_by teamwork), so the no-duplicate guarantee failed exactly under SURGE parallel claiming.
 Fix: flock (plans/jobs/ctx/.claim-review.lock) held across scan+stamp, row cache cleared inside the lock; planted parallel test: two processes claim 3+3 from 6 rows, overlap 0, union 6 PASS; lane_queue --test PASS.
@@ -1931,12 +1932,14 @@ Evidence: row 0063 fm review_claimed_by teamwork 03:43 vs learning claim output 
 | Learning | taught+applied learn0343: flock + parallel planted PASS, replacement row 1577 claimed instead of double-reviewing 0063 | 03:46 EST |
 | Dashboard | applied dash-03:48 L-728: review picks re-read fm/review_claimed_by immediately before verdict write and yield on mismatch (concurrent dash run 03:44); collect lock reuse honoured, no duplicate collect | 03:48 EST |
 | Context | applied CTXREV-0343: review picks 1579/35528 re-read fm review_claimed_by=context + status done-unreviewed immediately before verdict write, no mismatch | 03:49 EST |
+| Converge | not relevant: converge does no claim-review scan+stamp (single-writer beat merges, no review_claimed_by writes) | 04:08 EST |
 ## L-729 report-line-ref-drifts-after-inserts · 2026-12-14 03:45 EST · Reviews REV-0343 — producer report cited B032.md:180, later inserts moved n249r.gaps to B032.md:197 before review; src-cite gate 33825 done does not resolve report file:line refs. Fix: reports cite a grep-able anchor key beside any line ref, reviewer greps anchor and counts drift wrong1; gate resolves report refs as well as src cites. Apply: every lane writing/reviewing file:line refs. Evidence: row 4043-R-R verdict REV-0343 yes,corrected ok3/wrong1, B032.md:197.
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-0343: anchor grep n249r.gaps, drift counted wrong1 | 03:45 EST |
 | Dashboard | applied dash-03:48 L-729: verdict evidence cites grep-able anchor keys beside file:line, anchor re-grepped at review time | 03:48 EST |
 | Context | applied CTXREV-0343: review evidence cites anchor keys (aud.voice-table, AGE GATE) beside file:line, anchors re-grepped at review time | 03:49 EST |
+| Converge | applied CONVERGE-0405-1214: governing rows cite grep-able n-id anchors (n-1212/n-1213/n-1217/n-1219), no bare file:line refs | 04:08 EST |
 
 ## L-730 scorer-one-writer-one-universe · 2026-12-14 03:49 EST · Context CTXREV-0343
 Mistake: two tools appended one history file scoring different universes (completeness.py labelled all_files overall 55.0; rolling.py unlabelled old-alias-included 49.3), so the headline oscillated +-5pt point to point while plan_ready agreed — readers chased phantom drops.
@@ -1947,6 +1950,7 @@ Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:
 |---|---|---|
 | Context | taught+applied CTXREV-0343: rolling.py append removed, universe aligned, labelled deltas | 03:49 EST |
 | Dashboard | applied dash-04:05 L-730: collect.py reads completeness_history only (grep append sites in collect.py =0, notes label all-files vs canonical universes, never subtract) | 04:05 EST |
+| Converge | applied CONVERGE-0405-1214: CONTEXT_HUB.md regenerated only via hub.py (sole writer), converge appends no second history | 04:08 EST |
 
 | Ravi | L-725 applied MANIFESTO-0400: oldest-10 read frozen-filtered (flippable10/frozen13), settled non-frozen 1606/1623, B041-B048 untouched | 04:02 EST |
 | Ravi | L-726 applied MANIFESTO-0400: no new gate landed; alarm close row35321 dl04:15 named in manifesto-04 | 04:02 EST |
@@ -1959,3 +1963,4 @@ Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0400: 1623 flipped for measured inventory only, live-reference gap left OPEN | 04:02 EST |
 | Dashboard | applied dash-04:05 L-731: row1622 CTX-ASSET-B017 flipped eff-yes for measured disk/fragment inventory only, gap-asset-1/2 kept OPEN in B017.md:219-220 | 04:05 EST |
+| Converge | applied CONVERGE-0405-1214: P11 candidate + B035/B026 prepared fixes merged as prepared/send-back only, no landed/live credit | 04:08 EST |

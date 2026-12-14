@@ -1,0 +1,184 @@
+[
+ {
+  "job_id": "U04-RELEASE-0344",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B037.md",
+   "context/B038.md",
+   "context/B039.md",
+   "context/B040.md",
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B045.md",
+   "context/B046.md",
+   "context/B047.md",
+   "context/B048.md",
+   "context/reports/U04-RELEASE-0344.md",
+   "hq/ALLOCATION.md",
+   "hq/HQ.json",
+   "hq/REQUESTS.md",
+   "jobs/ctx/35917.md",
+   "jobs/ctx/35957.md",
+   "jobs/ctx/35997.md",
+   "jobs/ctx/36037.md",
+   "jobs/ctx/36077.md",
+   "jobs/ctx/36117.md",
+   "jobs/ctx/36157.md",
+   "jobs/ctx/36197.md",
+   "jobs/ctx/36237.md",
+   "jobs/ctx/36277.md",
+   "jobs/ctx/36317.md",
+   "jobs/ctx/36357.md",
+   "jobs/ctx/36397.md",
+   "jobs/ctx/36517.md",
+   "jobs/ctx/36557.md",
+   "jobs/ctx/36597.md",
+   "jobs/ctx/36637.md",
+   "jobs/ctx/36677.md",
+   "jobs/ctx/36717.md",
+   "jobs/ctx/36757.md",
+   "jobs/ctx/36797.md",
+   "jobs/ctx/36837.md",
+   "jobs/ctx/36877.md",
+   "jobs/ctx/36917.md",
+   "jobs/ctx/36957.md",
+   "jobs/ctx/36997.md",
+   "jobs/ctx/37037.md",
+   "jobs/ctx/37077.md",
+   "jobs/ctx/37117.md",
+   "jobs/ctx/37157.md",
+   "jobs/ctx/37197.md",
+   "jobs/ctx/37237.md",
+   "jobs/ctx/37277.md",
+   "jobs/ctx/37317.md",
+   "jobs/ctx/37357.md",
+   "jobs/ctx/37397.md",
+   "jobs/ctx/37437.md",
+   "jobs/ctx/37477.md",
+   "jobs/ctx/37517.md",
+   "jobs/ctx/37557.md",
+   "jobs/ctx/37597.md",
+   "jobs/ctx/37637.md",
+   "jobs/ctx/37677.md",
+   "jobs/ctx/37717.md",
+   "jobs/ctx/37757.md",
+   "jobs/ctx/37797.md",
+   "jobs/ctx/37837.md",
+   "jobs/ctx/37877.md",
+   "jobs/ctx/37917.md",
+   "jobs/ctx/37957.md",
+   "jobs/ctx/37997.md",
+   "jobs/ctx/38237.md"
+  ],
+  "lines_added": 1569,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B037.md": [
+    89959,
+    90250
+   ],
+   "B038.md": [
+    85311,
+    85602
+   ],
+   "B039.md": [
+    86802,
+    87093
+   ],
+   "B040.md": [
+    72213,
+    72504
+   ],
+   "B041.md": [
+    65980,
+    66271
+   ],
+   "B042.md": [
+    70430,
+    70721
+   ],
+   "B043.md": [
+    79700,
+    79991
+   ],
+   "B044.md": [
+    81323,
+    81614
+   ],
+   "B045.md": [
+    70841,
+    71132
+   ],
+   "B046.md": [
+    60477,
+    60768
+   ],
+   "B047.md": [
+    52850,
+    53141
+   ],
+   "B048.md": [
+    48122,
+    48413
+   ],
+   "U04-RELEASE-0344.md": [
+    0,
+    824
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 4 approved release: 53 laned rows 35917-37997, APPLY_WAVE, beat-file reference lines, shared pack Unit 4 (PDF via gh.py 34b97b3b), FOCUS/LANES/ALLOCATION, lane_queue main99 drops approved units, public builder, hub, REQUESTS",
+  "enqueued_at": 1797238990.5285742
+ },
+ {
+  "job_id": "SYNC-MERGE-0411",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md",
+   "jobs/ctx/38077.md",
+   "jobs/ctx/38117.md",
+   "jobs/ctx/38157.md",
+   "jobs/ctx/38197.md",
+   "jobs/ctx/UPDF-FIX2-U14P11-1214.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0411",
+  "author": "ravi",
+  "files": [
+   "context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-12/b099_live_promote_manifest_38077.json",
+   "context/units/unit-12/root_b099_staged_38077.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 14605,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "VISUAL_GRAMMAR_STANDARD.md": [
+    0,
+    1323
+   ],
+   "PROGRESS.md": [
+    0,
+    234
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
