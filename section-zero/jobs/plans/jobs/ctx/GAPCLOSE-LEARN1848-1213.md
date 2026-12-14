@@ -14,3 +14,27 @@ report: plans/context/reports/N-310-R-R.md
 ---
 
 done-partial 18:48 GAPCLOSE-LEARN1848-1213
+
+review:
+  job: "GAPCLOSE-LEARN1848-1213"
+  beat: "B050"
+  pass: "REV2248-1213"
+  start: "22:48"
+  end: "22:58"
+  minutes: "10"
+  new_items: "0"
+  sourced_items: "5"
+  verified_ok: "0"
+  verified_wrong: "5"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "no"
+  reviewer: "REV2248-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "Reviews eff-no at cc6176ee: ravi-owned 320B stub done-partial only, no claims/evidence/token check in file, report pointer N-310-R-R unverified in this wake, cannot flip done; correction owner ravi complete-or-skip with evidence, zero duplicate credit"
+
+AUDITED-HELD rev2248-1213 effective no, status stays done-unreviewed. Check: grep rev2248-1213 plans/jobs/ctx/GAPCLOSE-LEARN1848-1213.md >=1 AT POST-COMMIT HEAD.
