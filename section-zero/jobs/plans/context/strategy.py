@@ -401,6 +401,28 @@ def test():
              'owner': 'ravi', 'target_file': 'y.md'}])
     a1, _ = review_alloc('ELEVATED', elig2, 6)
     ok &= elig2['dispatcher'] == 1 and a1['dispatcher_review_slots'] == 2  # eligible -> alloc > 0
+    # GATE-REVIEW-ELIGIBLE-0913 (row 47832): eligible == claim-review denominator,
+    # planted both ways -- producer=reviews row excluded for reviews, counted for
+    # learning; producer-excluded row gives reviews>=1; mixed set (live claim,
+    # frozen, no target) eligible per lane equals sum of lane_queue skip rule,
+    # and never all-zero while claim-review can hand a row.
+    import lane_queue as _lq2
+    _now2 = _lq2._now_est()
+    _mix = [
+        {'status': 'done-unreviewed', 'lane': 'reviews', 'owner': 'noema', 'claimed_by': 'reviews', 'target_file': 'a.md', 'beat': 'B060'},
+        {'status': 'done-unreviewed', 'lane': 'dispatcher', 'owner': 'ravi', 'claimed_by': 'dispatcher', 'target_file': 'b.md', 'beat': 'B061'},
+        {'status': 'done-unreviewed', 'lane': 'context', 'owner': 'ravi', 'claimed_by': 'context', 'target_file': 'c.md', 'beat': 'B062',
+         'review_claimed_by': 'learning', 'review_claimed_at': _now2.strftime('%Y-%m-%d %H:%M') + ' EST'},
+        {'status': 'done-unreviewed', 'lane': 'context', 'owner': 'ravi', 'claimed_by': 'context', 'target_file': 'd.md', 'beat': 'B042'},
+        {'status': 'done-unreviewed', 'lane': 'context', 'owner': 'ravi', 'claimed_by': 'context', 'beat': 'B063'},
+    ]
+    _elig = review_eligible_by_lane(_mix)
+    _denom = {l: sum(1 for d in _mix if not _lq2._review_skip_reason(d, l, _now2)) for l in LEASE}
+    ok_elig = (_elig == _denom and _elig['reviews'] == 1 and _elig['learning'] == 2
+               and review_eligible_by_lane(_mix[:1])['reviews'] == 0
+               and review_eligible_by_lane(_mix[1:2])['reviews'] == 1
+               and any(_elig.values()))
+    print('REVIEW-ELIGIBLE-0913', 'PASS' if ok_elig else 'FAIL', _elig, _denom); ok &= ok_elig
     # row33618 planted: all backlog producer=dispatcher -> dispatcher alloc 0 + action names takers
     prod = [{'status': 'done-unreviewed', 'lane': 'dispatcher', 'owner': 'ravi', 'claimed_by': 'dispatcher', 'target_file': 'x.md'} for _ in range(5)]
     e = review_eligible(prod); ok &= e['dispatcher'] == 0 and e['reviews'] == 5 and e['context'] == 5
