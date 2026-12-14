@@ -207,7 +207,7 @@ for s in range(0, len(P), 4):
     pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{npg}'); chunk = P[s:s + 4]
     ex = 190 if any(q['panel'] in OUTP for q in chunk[:2]) and len(chunk) > 2 else 0  # room under a top-row panel whose balloons sit below it
     for k, p in enumerate(chunk): panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut + ex))
-    if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 60 + (max(0, max(b[3] for b in OUTBOX.values()) - (top + ph + strip + gut + 40)) if any(q['panel'] in OUTBOX for q in chunk) else 0)); tl_done = True
+    if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 60 + (max(0, max(OUTBOX[q['panel']][3] for q in chunk if q['panel'] in OUTBOX) - (top + ph + strip + gut + 40)) if any(q['panel'] in OUTBOX for q in chunk) else 0)); tl_done = True
     pages.append(pg)
 if not tl_done:
     pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 300); pages.append(pg)

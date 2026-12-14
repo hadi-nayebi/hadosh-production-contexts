@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "UPDF-FIX-U11-FRESH",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U11-FRESH.md",
+   "context/units/unit-11/v2work/run_render_v2.sh"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX-U11-FRESH.md": [
+    0,
+    4787
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 11 v2 PDF: gold totals, P5 house shaft, P13 colours; builder-check 17/17 cap79 score72 gate PASS",
+  "enqueued_at": 1797213038.8661299
+ },
+ {
+  "job_id": "SYNC-MERGE-2125",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7177.md",
+   "jobs/ctx/7179.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2125",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/fresh_check_v9.md",
+   "context/units/unit-04/fresh_status.json",
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "fresh_check_v9.md": [
+    41731,
+    47738
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

@@ -313,3 +313,59 @@ Independent fresh worker, 2026-12-13 21:13 EST. PDF sha256 20cad9ee69d0923dd00fb
   - "Consolidated: 94%" with its bar is readable. The "80% GATE (actual visuals, Hadi 00:23): PASS …" line is readable but crowded between STAMPED and PANELS. The PANELS line's descender ("panels_v5") touches the box's bottom border at y 513 (cosmetic).
   - The "What changed" and "What's left to 99%" text sits inside its box: box x 118–1714, y 1085–2390; text x 159–1523, y 1123–2307; 0 ink outside.
   - "What changed" says the tray rim is a keep-out. P7–P10 contradict that.
+
+## Fresh check v14 (rebuild 00f38414)
+
+- Checked: 2026-12-13 21:22 EST by an independent fresh worker who did not build v6. I edited only this section and fresh_status.json.
+- PDF: sha256 00f38414c44d275be576e513fc97e28ddf016d6a0a5018595ba2765bd0d4397a (verified), 18 pages.
+- Pixels: the `pdfimages -j` page JPEGs (3508×2480). Panels were cut at the build geometry: pw 1606, ph 903, x 118 / 1783, y 213 / 1269. The row-2 y is 1459 on page 4 (P11/P12) and page 5 (P15/P16), because `ex` = 190.
+- Native = page × 0.797, so 6 native = 7.5 page px. I count only clean px between the ink of the object and the ink of the outline.
+- Setting convention, as in v10–v13: the blurred room counts as background (window, vase/brushes, stool, wall, table back edge). The sharp tray, its rim, plaques, arrows incl. pale fan shafts, boats and captions count as content.
+- Image budget: only crops ≤ 600×600 were viewed.
+
+- **Art unchanged: 18/18.** I compared each lettered panel with panels_v5/pNN.jpg (resized 1606×903). Outside the balloon areas (|diff| > 45, components > 500 px, 14 px frame excluded), 0–1 stray px differ per panel. P7, P8, P9, P10 and P13 carry no lettering on the art at all (0 balloon px).
+- **Words:** `python3 transcript_check_u04.py` reports "13 beats, drawn panels 18, mismatches 0". I read all 7 outside balloons on crops (P7, P8, P9, P10, P13 L/R, P17 b2). Each is an exact substring of TRANSCRIPT_LOCKED.md, punctuation included (grep -cF = 1 each).
+- **≤ 2 balloons per panel; reading order** unchanged from v13 and correct: P12/P16 top → lower, P14 L → R, P13 L → R below the panel, P17 b1 in the panel then b2 below it.
+
+### Re-placed panels P7–P10: measurements (page px → native)
+
+| Panel | Balloon ink (page px) | vs caption (caption ink bottom) | Below / neighbours | Result |
+|---|---|---|---|---|
+| P7 (page 3, bottom row) | x 268–1737, y 2233–2370, one line | caption bottom y 2222, crest y 2233: 10 clean pg = **8.0** (Euclid 8.8) | page bottom margin 109 pg (ink ends 2370 / page 2480). Right scallops 13 pg into the gutter, P8 starts x 1783 (46 pg). It sits directly under P7's caption and spans P7's width, so it reads as P7's | ok |
+| P8 (page 3, bottom row) | x 2555–3402, y 2233–2370 | caption bottom 2222 under the balloon x-range, crest 2233: 15 clean = **12.0** | bottom margin 109 pg. Right edge 3402, 106 pg from the page edge, so on the page. Right-aligned under P8's caption | ok |
+| P9 (page 4, top row) | x 709–1737, y 1177–1314 | caption bottom 1166, crest 1177: 10 clean = **8.0** | next row (P11 frame) y 1459: 144 pg. P10 at x 1783 | ok |
+| P10 (page 4, top row) | x 2614–3402, y 1177–1314 | 15 clean = **12.0** | P12 frame y 1459: 144 pg. Page edge 106 pg | ok |
+
+- The tray front rim is no longer covered on any of P7–P10: there are 0 lettered px on the art.
+
+### Per-panel verdicts
+
+| Panel | Verdict | Min clearance (native) | Notes |
+|---|---|---|---|
+| P1 B036 | CONFIRMED | tray rim ≥ 45 | the balloon bottom scallop sits on the table back edge (setting, as v10–v13). Sharp-edge EDT (T 320) gives 5.8 pg only to that edge line |
+| P2 B036 | CONFIRMED | > 200 | over the window |
+| P3 B037 | CONFIRMED | 43 | speedboat below |
+| P4 B037 | CONFIRMED | 26.7 | speedboat drop line |
+| P5 B038 | CONFIRMED | 60 | orange drop line |
+| P6 B038 | CONFIRMED | 40.2 | right end over the blurred vase (setting) |
+| P7 B039 | CONFIRMED | 8.0 (caption) | below the panel. Rim clear (fixed from v13) |
+| P8 B040 | CONFIRMED | 12.0 (caption) | below the panel. Rim clear (fixed) |
+| P9 B041 | CONFIRMED | 8.0 (caption) | below the panel. Rim clear (fixed) |
+| P10 B042 | CONFIRMED | 12.0 (caption) | below the panel. Rim clear (fixed) |
+| P11 B043 | CONFIRMED | trireme plaque ≈ 19 | a 4.5 pg EDT hit is the blurred vase (crop-confirmed setting) |
+| P12 B043 | CONFIRMED | b2 carrack plaque 20.1 | b1 sits over the blurred vase (crop-confirmed). Cutter plaque clear |
+| P13 B044 | CONFIRMED | 8.0 (L vs caption), R 12.0 | L ink ends at 1378, P15 at 1459 (80 pg). Both read as P13's, L → R |
+| P14 B045 | CONFIRMED | b1 runabout 12.8 | b1 kayak > 16. b2 carrack plaque 20.7. b2 is over the blurred vase (crop-confirmed) |
+| P15 B045 | CONFIRMED | trireme plaque 19.1 | |
+| P16 B046 | CONFIRMED | galleon plaque 19.1 | b2 over the blurred vase (crop-confirmed). Pale carrack shaft not covered |
+| P17 B047 | CONFIRMED | b1 trireme plaque 7.2 (9 pg) | b2 below the panel vs caption: 15 clean = 12.0. b2 ink ends at 1442 |
+| P18 B048 | CONFIRMED | galleon tag ≈ 24 | the balloon overlaps only the blurred stool/chair back (crop-confirmed setting) |
+
+### Result: 18/18 CONFIRMED. OFF: none (panels)
+
+- **Page-level defect (new, not a panel balloon): the page-6 timeline is pushed off the page.** On storyboard page 5/5 (PDF page 6), only the heading "Unit 4 timeline — live v97 …" appears, at y 2386–2431. The beats, speech and panel rows and the note fall below y 2480 and are missing. No other page carries the timeline (`tl_done` is True; PDF page 7 is the Written description).
+  - Cause, in build_pdf_u04_v6.py: the `draw_timeline` offset uses `max(b[3] for b in OUTBOX.values())` across **all** pages. P7/P8's new below-panel balloons (bottom 2357 on page 3) now dominate it, so ty = 1329 + (2357 − 1309) = 2377. In v13 the max was P17 (1442), so ty was about 1462.
+  - **Code fix:** `max(OUTBOX[q['panel']][3] for q in chunk if q['panel'] in OUTBOX)`, i.e. only this page's panels. That gives ty = 1329 + (1442 − 1309) = 1462, so the heading sits ≈ 16 pg under P17 b2 (ink 1442), as in v13.
+- **Page 1:**
+  - "Consolidated: 94%" with its bar is readable. The "80% GATE (actual visuals, Hadi 00:23): PASS …" line is readable (crop-checked) but still crowded between the STAMPED and PANELS lines. The PANELS line descender sits on the box bottom border (cosmetic, unchanged).
+  - "What changed" / "What's left to 99%" text sits inside its box (x 118–1714, y 1085–2390), with 0 ink outside the box.

@@ -1,13 +1,1 @@
-{
- "version": "v13",
- "sha256": "20cad9ee69d0923dd00fbb1ce169758d9048231982b094778d3274bdab5d0828",
- "done": 0.778,
- "off": [
-  "P7",
-  "P8",
-  "P9",
-  "P10"
- ],
- "checked_at": "2026-12-13 21:13 EST",
- "evidence": "fresh_check_v9.md \u00a7 Fresh check v13 (rebuild 20cad9ee): 14/18, OFF P7-P10 balloons over the sharp tray front rim (fixed in rebuild 6: below-panel)"
-}
+{"version": "v14", "sha256": "00f38414c44d275be576e513fc97e28ddf016d6a0a5018595ba2765bd0d4397a", "done": 1.0, "off": [], "evidence": "fresh_check_v9.md § Fresh check v14 (rebuild 00f38414): 18/18 panels CONFIRMED (P7-P10 moved below panel: caption clearance 8.0/12.0/8.0/12.0 native, tray rim clear; art 0-1 px diff; words 0 mismatches). Page-level defect NOT a panel: PDF page 6 timeline pushed off page (only heading at y 2386) by global OUTBOX max in draw_timeline; fix = use this chunk's OUTBOX only.", "checked_at": "2026-12-13 21:22 EST"}

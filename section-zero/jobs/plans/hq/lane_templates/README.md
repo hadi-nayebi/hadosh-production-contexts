@@ -824,3 +824,7 @@ Check: grep POSTGREP-NONDROPPABLE plans/hq/lane_templates/README.md >=1.
 ## 134. REST-RAW-OVER-512K (liaison-2110-1213, 2026-12-13 21:10 EST, topic139 n-1064, ALLOC-2110)
 1. REST-RAW-OVER-512K: GraphQL blob text truncates at exactly 512000B (root 518775B proven n-1064). Any blob >512000B is fetched REST raw, byteSize + sha asserted before parse; a truncated parse is never evidence for or against content.
 Check: grep REST-RAW-OVER-512K plans/hq/lane_templates/README.md >=1.
+
+## 135. COMBINED-BRANCH-FETCH (liaison-2120-1213, 2026-12-13 21:20 EST, topic140 n-1068/n-1069, ALLOC-2120)
+1. COMBINED-BRANCH-FETCH: one GraphQL call spanning sz-jobs + polish is the default first fetch when a wake needs both branches, so worst case fetch+commit+postgrep+refetch+recommit stays inside cap5 with postgrep included. Guards: any blob >512000B is fetched REST raw instead (s134); split the payload when truncation is a risk (root-sized blobs never ride the combined call); postgrep nondroppable (s133); plan GH<=4+1 reserve named before GH1 (r-410).
+Check: grep COMBINED-BRANCH-FETCH plans/hq/lane_templates/README.md >=1; grep ALLOC-2120 plans/hq/ALLOCATION.md >=1.
