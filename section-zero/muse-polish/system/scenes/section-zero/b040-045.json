@@ -6,7 +6,8 @@
   "TX-U04-LOCK (row 9551, 2026-12-13): B044 locked wording \"But the houseboat was designed to be a home. Where does that purpose show up?\", new Ravi take 4.3085 s (speed 120, pace 4.962, ASR exact), caption card re-made; B045+ moved -3.699333 s (B044 +0.913333 s, gap to B045 kept 0.650 s). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST)",
   "UPDF-APPLY-U04-B043 (row 11151, 2026-12-13): B043 black skeleton card replaced by stamped P11/P12 picture - houseboat+cutter toys on tray over held selected-pair flower, cutter glide+wake on 'patrols the coast', dashed tag leaders on 'On our map', both arrow tips light in turn on size/history/speed; local window 287.754-293.230 = screen 295.487-300.963.",
   "UPDF-APPLY-U04-B044 (row 11161, 2026-12-13): B044 skeleton caption replaced by stamped P13 picture - home-dressed houseboat (warm portholes/plant/smoke/washing) beside plain cutter over held selected-pair flower, warm cabin glow on 'designed to be a home', slow orbit (differential parallax+scale JSON tracks) on 'Where does that purpose show up?'; local window 293.230-298.189 = screen 300.963-305.922.",
-  "UPDF-APPLY-U04-B045 (row 11171, 2026-12-13): B045 held frame replaced by stamped P14/P15 picture - home houseboat acts the three moves (size slide right + ghost, history slide back + ghost, speed lift with dashed drop line, ring and tray ghost), each tray axis arrow lighting only during its move, cutter fades as focus narrows; local window 298.189-304.163 = screen 305.922-311.896. Built on queued 11161 spool copy 1797190341145 (base 015b26f354b7)."
+  "UPDF-APPLY-U04-B045 (row 11171, 2026-12-13): B045 held frame replaced by stamped P14/P15 picture - home houseboat acts the three moves (size slide right + ghost, history slide back + ghost, speed lift with dashed drop line, ring and tray ghost), each tray axis arrow lighting only during its move, cutter fades as focus narrows; local window 298.189-304.163 = screen 305.922-311.896. Built on queued 11161 spool copy 1797190341145 (base 015b26f354b7).",
+  "LAYER-B040-1 (row 3115, 2026-12-14): B040 compartment now declares its background/space layers (b036-world, b039-map-halo, b039-map, all continuous from B039, nodes in b036-040.json) ahead of flash-b040/print-b040, matching B041-B045; declaration only, no node/timing/picture change, no skeleton black under B040."
  ],
  "beats": [
   {
@@ -20,6 +21,18 @@
    },
    "visual": {
     "layers": [
+     {
+      "layer": "b036-world",
+      "why": "LAYER-B040-1 (row 3115) background/space: the shared tray/room 3D space holds through B040 under the settled map, camera held, no skeleton black (approved Unit 4 PDF panel P8; plans/context/B040.md style.camera_unit/style.material_stage)"
+     },
+     {
+      "layer": "b039-map-halo",
+      "why": "LAYER-B040-1 (row 3115): cream halos under the 13-ray ink hold through B040, as declared for B039 (plans/context/B040.md style.arrows)"
+     },
+     {
+      "layer": "b039-map",
+      "why": "LAYER-B040-1 (row 3115): settled 13-ray size/history/speed map holds through B040 and is the pattern photographed on 'picture', same space layer B041-B045 declare (approved Unit 4 PDF panel P8; plans/context/B040.md UNIT anchor)"
+     },
      {
       "layer": "flash-b040",
       "why": "camera flash on \"picture\"-0.12 (held BA-B040, retimed; PLN-B040-043-v2 r2-J2)"
