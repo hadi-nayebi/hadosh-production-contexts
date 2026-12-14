@@ -2407,3 +2407,4 @@ Evidence: comm_audit 10:14 faults6 open7 oldest drive#1803 356m; NUMBERS 10:14 e
 | Execute | applied exec1031-1214: re-dates nothing; r-561 asks 48252/48639 acked exact-id in row 25182 + HQ re field, blocker owner dispatcher 48586 dl10:50 named, no silent slip | 10:32 EST |
 | Forward | applied fwd1033-1214: re-dates nothing; r-561/r-562 asks 48252/48639 acked exact-id in HQ re field, blocker owner dispatcher 48586 dl10:50 named, absent rows named not silent | 10:33 EST |
 | Main | applied main1035-1214: ear re-date dl10:40->11:10 acked exact-id r-561/r-562 in rows 45051/34787-R + HQ re field, owner main/Hadi-Ravi ear named, zero credit, no silent slip | 10:36 EST |
+| Learning | applied learn1037-1214: re-dates nothing; r-561/r-562 asks 48252/48639 acked exact-id in HQ re field + manifesto-11 addendum, blocker owner dispatcher 48586 dl10:50 named, absent rows named not silent | 10:37 EST |
