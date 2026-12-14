@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14 02:28 EST",
- "beats": 216,
- "overall": 55.2,
+ "generated": "2026-12-14 02:44 EST",
+ "beats": 217,
+ "overall": 55.0,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -19,7 +19,7 @@
  "plan_ready": 110,
  "all_rows_met": 90,
  "plan_ready_all_files": 110,
- "beats_all_files": 216,
+ "beats_all_files": 217,
  "plan_ready_canonical": 91,
  "beats_canonical": 195,
  "plan_ready_noncanonical": 19,
@@ -47,72 +47,72 @@
  "canonical_missing_files": [],
  "plan_ready_universe_note": "plan_ready/plan_ready_all_files = every scored beat file (old-alias tombstones excluded); plan_ready_canonical = live-unit beats only (UNITS.md unstruck rows -> unit-NN.json, dashboard unitmap universe); difference = noncanonical ready files, not churn",
  "req_overall": {
-  "clock": 51.6,
-  "cut": 57.4,
+  "clock": 51.3,
+  "cut": 57.1,
   "frames": 80.5,
   "live": 97.5,
-  "chatgpt": 57.4,
-  "hadi": 57.4,
-  "style": 57.4,
-  "concepts": 57.4,
-  "audio": 57.4,
-  "assets": 52.3,
-  "handoff": 41.7
+  "chatgpt": 57.1,
+  "hadi": 57.1,
+  "style": 57.1,
+  "concepts": 57.1,
+  "audio": 57.1,
+  "assets": 52.1,
+  "handoff": 41.5
  },
  "req_counts": {
   "clock": {
    "met": 98,
-   "not_met": 92,
+   "not_met": 93,
    "na": 26
   },
   "cut": {
    "met": 124,
-   "not_met": 92,
+   "not_met": 93,
    "na": 0
   },
   "frames": {
    "met": 33,
    "not_met": 8,
-   "na": 175
+   "na": 176
   },
   "live": {
    "met": 39,
    "not_met": 1,
-   "na": 176
+   "na": 177
   },
   "chatgpt": {
    "met": 124,
-   "not_met": 92,
+   "not_met": 93,
    "na": 0
   },
   "hadi": {
    "met": 124,
-   "not_met": 92,
+   "not_met": 93,
    "na": 0
   },
   "style": {
    "met": 124,
-   "not_met": 92,
+   "not_met": 93,
    "na": 0
   },
   "concepts": {
    "met": 124,
-   "not_met": 92,
+   "not_met": 93,
    "na": 0
   },
   "audio": {
    "met": 124,
-   "not_met": 92,
+   "not_met": 93,
    "na": 0
   },
   "assets": {
    "met": 113,
-   "not_met": 103,
+   "not_met": 104,
    "na": 0
   },
   "handoff": {
    "met": 90,
-   "not_met": 126,
+   "not_met": 127,
    "na": 0
   }
  },
@@ -307,8 +307,8 @@
    "json_units": "unit-07",
    "first": "B066",
    "last": "B079",
-   "beats": 17,
-   "score": 94.1,
+   "beats": 18,
+   "score": 88.9,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 1,
@@ -320,17 +320,17 @@
     "b081-085"
    ],
    "req": {
-    "clock": 93,
-    "cut": 94,
+    "clock": 88,
+    "cut": 89,
     "frames": null,
     "live": null,
-    "chatgpt": 94,
-    "hadi": 94,
-    "style": 94,
-    "concepts": 94,
-    "audio": 94,
-    "assets": 94,
-    "handoff": 94
+    "chatgpt": 89,
+    "hadi": 89,
+    "style": 89,
+    "concepts": 89,
+    "audio": 89,
+    "assets": 89,
+    "handoff": 89
    }
   },
   {
@@ -802,10 +802,11 @@
     "B079",
     "B081",
     "B082",
-    "B082.3"
+    "B082.3",
+    "B067_INPUTS_DRIVE"
    ],
-   "score": 0.941,
-   "score_pct": 94.1,
+   "score": 0.889,
+   "score_pct": 88.9,
    "status": "not built"
   },
   {
@@ -8355,6 +8356,45 @@
    "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 3,
+   "clock_note": "no measured row in CLOCK.md",
+   "live": false,
+   "built": false
+  },
+  {
+   "beat": "B067_INPUTS_DRIVE",
+   "n": 67,
+   "collection": "",
+   "score": 0.0,
+   "score01": 0.0,
+   "met": {
+    "clock": false,
+    "cut": false,
+    "frames": null,
+    "live": null,
+    "chatgpt": false,
+    "hadi": false,
+    "style": false,
+    "concepts": false,
+    "audio": false,
+    "assets": false,
+    "handoff": false
+   },
+   "gaps_open": 0,
+   "plan_ready": false,
+   "needed_missing": [
+    "clock",
+    "cut",
+    "chatgpt",
+    "hadi",
+    "style",
+    "concepts",
+    "audio",
+    "assets",
+    "handoff"
+   ],
+   "needed_gaps": 0,
+   "ceremony_missing": [],
+   "checked": 0,
    "clock_note": "no measured row in CLOCK.md",
    "live": false,
    "built": false

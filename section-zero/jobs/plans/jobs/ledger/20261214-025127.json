@@ -1,0 +1,186 @@
+[
+ {
+  "job_id": "GATE-STRATEGY-INFLOW-0213",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-STRATEGY-INFLOW-0213.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/34145.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 141,
+  "beat_bytes": {
+   "GATE-STRATEGY-INFLOW-0213.md": [
+    0,
+    678
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "flow-aware review mode planted PASS live ELEVATED",
+  "enqueued_at": 1797234308.506265
+ },
+ {
+  "job_id": "GATE-FETCH-WIRE-0213",
+  "author": "ravi",
+  "files": [
+   "context/fetch_gate.py",
+   "context/inbox_val_mirror.py",
+   "context/reports/GATE-FETCH-WIRE-0213.md",
+   "jobs/ctx/34192.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GATE-FETCH-WIRE-0213.md": [
+    0,
+    779
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fetch_gate wired inbox_val_mirror truncated refused consumer test PASS",
+  "enqueued_at": 1797234318.7001565
+ },
+ {
+  "job_id": "CTXREV-0243-1214",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/CTX_RUN.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/34827.md",
+   "jobs/ctx/5000.md",
+   "jobs/ctx/5001.md",
+   "jobs/ctx/5002.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B040.md": [
+    71853,
+    72213
+   ],
+   "CTX_RUN.md": [
+    42814,
+    43331
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "settle 5000-5002 B040 gaps0, curiosity, L-720",
+  "enqueued_at": 1797234371.179907
+ },
+ {
+  "job_id": "CTX-CLK-B010",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/1883.md",
+   "jobs/ctx/1884.md",
+   "jobs/ctx/1887.md",
+   "jobs/ctx/1888.md"
+  ],
+  "lines_added": 118,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done: review learn0247 eff-yes + 1884/1887/1888 eff-yes CLK arithmetic re-checked",
+   "observe/done: learn0247 lessons L-715..L-718 applied + HQ report"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "learn0247 HQ report landed id+token verified + lessons",
+  "enqueued_at": 1797234372.3059447
+ },
+ {
+  "job_id": "REVIEW-LEARN-0247-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1889.md",
+   "jobs/ctx/1895.md",
+   "jobs/ctx/1899.md",
+   "jobs/ctx/REVIEW-LEARN-0247-2.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 1889 CTX-CLK-B016, 1899 CTX-CLK-B026, 1895 CTX-CLK-B022: all effective yes (ok 6/4/5, wrong 0)",
+  "enqueued_at": 1797234409.1132002
+ },
+ {
+  "job_id": "GATE-ALARM-ADDRESSEE-0250",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34867.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint M-13 alarm addressee gate dl03:45",
+  "enqueued_at": 1797234441.299198
+ },
+ {
+  "job_id": "SYNC-MERGE-0251",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14443-R.md",
+   "jobs/ctx/1877.md",
+   "jobs/ctx/1879.md",
+   "jobs/ctx/1881.md",
+   "jobs/ctx/1882.md",
+   "jobs/ctx/1885.md",
+   "jobs/ctx/18859.md",
+   "jobs/ctx/1886.md",
+   "jobs/ctx/1897.md",
+   "jobs/ctx/1901.md",
+   "jobs/ctx/19273.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/33985.md",
+   "jobs/ctx/34312.md",
+   "jobs/ctx/34352.md",
+   "jobs/ctx/34693.md",
+   "jobs/ctx/AUDIO-U03-B026-RAVI-R.md"
+  ],
+  "lines_added": 211,
+  "lines_removed": 82,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0251",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "hq/NOEMA_NEXT.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 177,
+  "lines_removed": 103,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

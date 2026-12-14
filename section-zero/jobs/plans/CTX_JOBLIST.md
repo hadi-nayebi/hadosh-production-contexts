@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 07:17 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 07:46 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1872,20 +1872,20 @@
 | 1872 | B035 | L | parked 07:19 CTX-L-B035 |
 | 1873 | B040 | L | deferred 18:20 CTX-L-B040 |
 | 1874 | B001 | CLK | done 21:52 CTX-CLK-B001 |
-| 1875 | B002 | CLK | done-partial 6 EST CTX-CLK-B002 |
-| 1876 | B003 | CLK | done-partial 6 EST CTX-CLK-B003 |
-| 1877 | B004 | CLK | done-partial 7 EST CTX-CLK-B004 |
-| 1878 | B005 | CLK | done-partial 5 EST CTX-CLK-B005 |
-| 1879 | B006 | CLK | done-partial 6 EST CTX-CLK-B006 |
-| 1880 | B007 | CLK | done-partial 6 EST CTX-CLK-B007 |
-| 1881 | B008 | CLK | done-partial 7 EST CTX-CLK-B008 |
-| 1882 | B009 | CLK | done-partial 6 EST CTX-CLK-B009 |
-| 1883 | B010 | CLK | done-partial 0 EST CTX-CLK-B010 |
-| 1884 | B011 | CLK | done-partial 1 EST CTX-CLK-B011 |
-| 1885 | B012 | CLK | done-partial 2 EST CTX-CLK-B012 |
-| 1886 | B013 | CLK | done-partial 8 EST CTX-CLK-B013 |
-| 1887 | B014 | CLK | done-partial 1 EST CTX-CLK-B014 |
-| 1888 | B015 | CLK | done-partial 1 EST CTX-CLK-B015 |
+| 1875 | B002 | CLK | done 9 EST CTX-CLK-B002 |
+| 1876 | B003 | CLK | done 0 EST CTX-CLK-B003 |
+| 1877 | B004 | CLK | done 7 EST CTX-CLK-B004 |
+| 1878 | B005 | CLK | done 9 EST CTX-CLK-B005 |
+| 1879 | B006 | CLK | done 6 EST CTX-CLK-B006 |
+| 1880 | B007 | CLK | done 8 EST CTX-CLK-B007 |
+| 1881 | B008 | CLK | done 7 EST CTX-CLK-B008 |
+| 1882 | B009 | CLK | done 6 EST CTX-CLK-B009 |
+| 1883 | B010 | CLK | done 5 EST CTX-CLK-B010 |
+| 1884 | B011 | CLK | done 5 EST CTX-CLK-B011 |
+| 1885 | B012 | CLK | done 9 EST CTX-CLK-B012 |
+| 1886 | B013 | CLK | done 8 EST CTX-CLK-B013 |
+| 1887 | B014 | CLK | done 5 EST CTX-CLK-B014 |
+| 1888 | B015 | CLK | done 5 EST CTX-CLK-B015 |
 | 1889 | B016 | CLK | done-partial 6 EST CTX-CLK-B016 |
 | 1890 | B017 | CLK | done 21:43 CTX-CLK-B017 |
 | 1891 | B018 | CLK | done 21:50 CTX-CLK-B018 |
@@ -3375,7 +3375,7 @@
 | 4040 | B024 | W | duplicate-done 21:28 N-240-R |
 | 4041 | B026 | W | duplicate-done 21:28 N-243-R |
 | 4042 | B029 | W | duplicate-done 21:28 N-246-R |
-| 4043 | B032 | W | done-partial 6 EST N-249-R |
+| 4043 | B032 | W | done 0 EST N-249-R |
 | 4044 | B035 | W | duplicate-done 21:28 N-252-R |
 | 4045 | B038 | W | done-partial 6 EST N-255-R |
 | 4046 | B041 | W | done 01:22 N-258-R |
@@ -3397,9 +3397,9 @@
 | 4062 | B110 | W | superseded 6 EST N-307-R |
 | 4063 | B050 | CODE | done 09:19 N-310-R |
 | 4064 | ALL-REDO | LAYERED | done 23:26 LANE-D-REDO |
-| 5000 | B040 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B040-2 (camera) waits on an OPEN gap in plans/context/B040.md. Read the OPEN lines about camera for B040, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B040-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B040; rail_scan.py then resumes ATOM-B040-2. |
-| 5001 | B040 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B040-3 (space) waits on an OPEN gap in plans/context/B040.md. Read the OPEN lines about space for B040, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B040-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B040; rail_scan.py then resumes ATOM-B040-3. |
-| 5002 | B040 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B040-4 (text) waits on an OPEN gap in plans/context/B040.md. Read the OPEN lines about text for B040, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B040-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B040; rail_scan.py then resumes ATOM-B040-4. |
+| 5000 | B040 | GAP | done 7 EST CTX-GAP-B040-camera |
+| 5001 | B040 | GAP | done 7 EST CTX-GAP-B040-space |
+| 5002 | B040 | GAP | done 7 EST CTX-GAP-B040-text |
 | 5003 | B041 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B041-3 (camera) waits on an OPEN gap in plans/context/B041.md. Read the OPEN lines about camera for B041, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B041-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B041; rail_scan.py then resumes ATOM-B041-3. |
 | 5004 | B041 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B041-4 (space) waits on an OPEN gap in plans/context/B041.md. Read the OPEN lines about space for B041, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B041-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B041; rail_scan.py then resumes ATOM-B041-4. |
 | 5005 | B042 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B042-2 (camera) waits on an OPEN gap in plans/context/B042.md. Read the OPEN lines about camera for B042, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B042-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B042; rail_scan.py then resumes ATOM-B042-2. |
@@ -5409,7 +5409,7 @@
 | 8381 | ALL | REVIEW | done 18:18 REVIEW-1813 |
 | 8382 | B026 | STD | done 18:21 LEARN-VERIFY-6009 |
 | 8383 | B028 | STD | done 18:21 LEARN-UNBLOCK-6029 |
-| 8384 | none | FIX | pending 18:22 DASH-COLLECT-TIMEOUT-1822 |
+| 8384 | none | FIX | done-partial 2 EST DASH-COLLECT-TIMEOUT-1822 |
 | 8394 | B019 | GAPCLOSE | done 18:47 TLDR-1812 |
 | 8404 | B019 | REVIEW | done 22:49 REVIEW-TLDR-1812 |
 | 8405 | B092 | GAPCLOSE | done 18:47 GAPCLOSE-B092-1830 |
@@ -5445,7 +5445,7 @@
 | 8665 | B050 | CONVERGE | done 18:37 CONVERGE-1835 |
 | 8675 | B026 | TLDR | done 18:41 TLDR-1845 |
 | 8685 | B026 | REVIEW | done 19:47 REVIEW-TLDR-1845 |
-| 8695 | none | FIX | claimed 7 EST DASH-TREND-SPAWNS-AUTO-1844 |
+| 8695 | none | FIX | done-partial 3 EST DASH-TREND-SPAWNS-AUTO-1844 |
 | 8705 | ALL | CTXREV | done 22:17 CTXREV-1843 |
 | 8722 | B016-B017 | GAPCLOSE | done 18:50 GAPCLOSE-1843 |
 | 8739 | ALL | REVIEW | done 18:45 REVIEW-1843 |
@@ -5453,7 +5453,7 @@
 | 8741 | B025 | STD | done 18:49 LEARN-UNBLOCK-6010 |
 | 8742 | none | FIX | done 19:16 TEAMWORK-STATUS-CYCLES-1847 |
 | 8751 | B054 | LAYER-pulses | pending 18:48 LAYER-B054-4-R |
-| 8752 | none | FIX | pending 18:51 DASH-TRENDSPAWNS-STALE-1848 |
+| 8752 | none | FIX | duplicate-done 0 EST DASH-TRENDSPAWNS-STALE-1848 |
 | 8753 | B023-B025 | STD | done 18:55 LEARN-1855 |
 | 8763 | B003 | TLDR | done 18:55 TLDR-1855 |
 | 8773 | B003 | REVIEW | done 19:47 REVIEW-TLDR-1855 |
@@ -5848,7 +5848,7 @@
 | 12013 | B050 | CTX-REVIEW | done 14:15 ATOM-B050-1-X-R2 |
 | 12023 | B050 | EXEC-ATOM | review-failed 06:16 ATOM-B050-1-X-R |
 | 12033 | B066 | LAYER | pending 04:51 LAYER-U07-3D |
-| 12073 | B067 | DATA | claimed 2 EST DATA-U07-COTTAGE |
+| 12073 | B067 | DATA | claimed 4 EST DATA-U07-COTTAGE |
 | 12088 | B063 | LAYER-camera | review-failed 05:26 LAYER-B063-3-R |
 | 12098 | ALL | CONVERGE | done 05:21 CONVERGE-0505-1213 |
 | 12108 | ALL | CTXREV | done 05:49 CTXREV-0513-1213 |
@@ -6152,7 +6152,7 @@
 | 18811 | B073 | ATOM | done 15:05 FIX-B072-VOID-DUP-1424 |
 | 18812 | B052.1 | FIX | pending 14:35 CAPTION-HOLD-B052-1 |
 | 18813 | ALL | FIX | done 0 EST FIX-STAGEWRITER-PUTBACK |
-| 18859 | B036 | SKEL | claimed 2 EST SKEL-U03-AUDIO |
+| 18859 | B036 | SKEL | claimed 5 EST SKEL-U03-AUDIO |
 | 18899 | ALL | CTXREV | done 15:00 CTXREV-1443-1213 |
 | 18939 | B103.5 | STD | done 5 EST STD-B103-5-1 |
 | 18979 | B103.6 | STD | done 6 EST STD-B103-6-1 |
@@ -6188,7 +6188,7 @@
 | 20214 |  | TEAMWORK | done 2026-12-13 15:20 TEAMWORK-AUDIT78 |
 | 20221 | ALL | REVIEW | done 15:22 REV-CTX-1513 |
 | 20261 | B074 | TLDR | done 15:22 TLDR-1512-1213 |
-| 20308 | B037-B048 | SKEL | pending 8 EST SKEL-U04-CAPTION-KEYS |
+| 20308 | B037-B048 | SKEL | pending 9 EST SKEL-U04-CAPTION-KEYS |
 | 20355 | B043-B048 | REF | done 15:52 REF-U04-ARROW-COUNTS |
 | 20395 | B107.2 | LAYER | done 16:15 LAYER-B1072-PIC-1513 |
 | 20435 | B107.3 | LAYER | parked 2 EST LAYER-B1073-PIC-1513 |
@@ -6227,7 +6227,7 @@
 | 21755 | B049-B056 | TX | parked 3 EST TX-U05-CLONE-SWAP |
 | 21795 | ALL | SHARED | done 2 EST SHARED-STORY-PACK-1213 |
 | 21835 | B079.1 | UPDF | done 3 EST UPDF-FIX-U08-3D |
-| 21888 | B099 | UPDF | claimed 0 EST UPDF-FIX-U12V2 |
+| 21888 | B099 | UPDF | done 6 EST UPDF-FIX-U12V2 |
 | 21889 | B089 | LAYER-space | parked 0 EST LAYER-B089-JSON-1606 |
 | 21929 | ALL | CONVERGE | done 16:13 CONVERGE-1605-1213 |
 | 21969 | ALL | ALLOC | done 2 EST ALLOC-1600 |
@@ -6284,7 +6284,7 @@
 | 24056 | B007 | AUD | pending 18:21 AUD-B007-PEAK50 |
 | 24109 | ALL | TOOLS | pending 18:21 LAND-TOKEN-IN-TREE |
 | 24162 | B103 | UPDF | done 5 EST P16-PROOF-LAND |
-| 24202 | ALL | FIX | pending 18:21 STORAGE-ARCHIVE-LIST |
+| 24202 | ALL | FIX | done-partial 9 EST STORAGE-ARCHIVE-LIST |
 | 24242 | ALL | REVIEW | done 18:21 LIAISON-1816 |
 | 24282 | B090.1 | TLDR | done 7 EST TLDR-1820-1213 |
 | 24310 | B095.1 | TLDR | done 0 EST TLDR-1847-1213 |
@@ -6339,7 +6339,7 @@
 | 26377 | ALL | REVIEW | done 20:22 REVIEW-CTX2020-1213 |
 | 26417 | ALL | GAPCLOSE | done 1 EST GAP-CTX2020-1213 |
 | 26457 | B022-B048 | TLDR | done 4 EST TLDR-2012-1213 |
-| 26497 | - | TOOLS | pending 20:21 JSONC-VALIDATOR-GAPS |
+| 26497 | - | TOOLS | done-partial 2 EST JSONC-VALIDATOR-GAPS |
 | 26537 | - | TOOLS | done 2 EST LEARN-2013-1213 |
 | 26577 | B038-B078 | TLDR | done 0 EST TLDR-2027-1213 |
 | 26617 | B036 | AUDIO | done 4 EST AUDIO-DEFECT-CLAIM-2030 |
@@ -6423,7 +6423,7 @@
 | 29772 | B013-B015 | LAYER | pending 01:54 LAYER-U02-TWICE-TOKEN |
 | 29812 | U02 | GATE | done 3 EST UNIT02-APPROVED-1213 |
 | 29852 | B088-3 | UNOTE | done 3 EST UNOTE-U10-B088-3-MARKER |
-| 29892 | B021 | LAYER | claimed 8 EST UPDF-VERIFY-U03-FRAMES-1-R |
+| 29892 | B021 | LAYER | claimed 4 EST UPDF-VERIFY-U03-FRAMES-1-R |
 | 29932 | B002 | ALT | pending 2 EST ALT-ADD-B002-R |
 | 29972 | ALL | SHARED | done 3 EST SHARED-APPROVED-UNITS |
 | 30012 | B106 | CONVERGE | done 22:08 CONVERGE-2205-1213 |
@@ -6435,7 +6435,7 @@
 | 30225 | U05 | LAYER | pending 22:08 LAYER-U05-HADI2141-5 |
 | 30265 | ALL | CTXREV | done 22:15 CTXREV-2213-1213 |
 | 30312 | ALL | TEAMWORK | done 6 EST TEAMWORK-AUDIT92 |
-| 30352 | ALL | MAIN | pending 2 EST MAIN-OWED-2213 |
+| 30352 | ALL | MAIN | pending 9 EST MAIN-OWED-2213 |
 | 30392 | B025 | STAGE | done 4 EST ESC-STAGE-B025-2215 |
 | 30432 | B026 | STAGE | done 6 EST ESC-STAGE-B026-2225 |
 | 30472 | B040 | STAGE | done 1 EST ESC-STAGE-B040-CAP-2240 |
@@ -6444,7 +6444,7 @@
 | 30592 | B059.1 | VERIFY | done 5 EST ESC-PROOF-B0591-390-2250 |
 | 30632 | B032 | STAGE | done 7 EST ESC-STAGE-B032-2220 |
 | 30672 | B002 | LAND | done 2 EST ESC-LAND-29932-2220 |
-| 30712 | B026-B030 | LAYER | pending 1 EST UPDF-VERIFY-U03-FRAMES-2-R |
+| 30712 | B026-B030 | LAYER | claimed 5 EST UPDF-VERIFY-U03-FRAMES-2-R |
 | 30752 | B035 | LAYER | pending 1 EST UPDF-VERIFY-U03-FRAMES-3-R |
 | 30799 | B001 | FIX | done 9 EST FUTURE-STAMP-TLDR2212 |
 | 30839 | B001 | STAGE | done 0 EST ESC-STAGE-B001-2225 |
@@ -6487,7 +6487,7 @@
 | 32324 | - | GATE | done 7 EST GATE-CLAIMREVIEW-EMPTY-0043 |
 | 32364 | B049 | EXEC-ATOM | done 8 EST ATOM-B049-1-X |
 | 32404 | B048 | EXEC-ATOM | done 6 EST ATOM-B048-1-X |
-| 32444 | B048 | EXEC-ATOM | done 0 EST ATOM-B048-3-X |
+| 32444 | B048 | EXEC-ATOM | done 7 EST ATOM-B048-3-X |
 | 32484 | B048 | EXEC-ATOM | parked 4 EST ATOM-B048-2-X |
 | 32524 | B049 | EXEC-ATOM | parked 4 EST ATOM-B049-2-X |
 | 32564 | B053 | EXEC-ATOM | pending 9 EST ATOM-B053-1-X |
@@ -6504,31 +6504,46 @@
 | 33004 | B081 | EXEC-ATOM | parked 4 EST ATOM-B081-2-X |
 | 33044 | B082.4 | EXEC-ATOM | pending 00:57 ATOM-B082D-1-X |
 | 33084 | B088 | EXEC-ATOM | pending 00:59 ATOM-B088-1-X |
-| 33124 | B042 | EXEC-ATOM | done 0 EST ATOM-B042-1-X |
+| 33124 | B042 | EXEC-ATOM | done 7 EST ATOM-B042-1-X |
 | 33164 | B094.1 | EXEC-ATOM | pending 9 EST ATOM-B094a-1-X |
 | 33211 | B038 | AUDIO | done 2 EST AUDIO-PULSE-ANCHOR-REDO |
 | 33258 | B009 | AUDIO | done 7 EST AUDIO-VALIDATOR-BEATSTART-REDO |
 | 33298 | B066 | CONVERGE | done 01:05 CONVERGE-0105-1214 |
-| 33338 | B042 | VERIFY-ATOM | done 0 EST ATOM-B042-2-V |
-| 33378 | B043 | VERIFY-ATOM | done 0 EST ATOM-B043-1-V |
+| 33338 | B042 | VERIFY-ATOM | done 7 EST ATOM-B042-2-V |
+| 33378 | B043 | VERIFY-ATOM | done 7 EST ATOM-B043-1-V |
 | 33418 | B048 | VERIFY-ATOM | done 4 EST ATOM-B048-1-V |
 | 33458 | B049 | VERIFY-ATOM | done 8 EST ATOM-B049-1-V |
 | 33498 | B047 | VERIFY-ATOM | done 4 EST ATOM-B047-1-V |
 | 33538 | B048 | VERIFY-ATOM | done 6 EST ATOM-B048-3-V |
 | 33578 | ALL | CTXREV | done 2 EST CTXREV-0113-1214 |
 | 33618 | - | FIX | done 2 EST GATE-REVIEW-ALLOC-0113 |
-| 33658 | B042 | VERIFY-ATOM | done-partial 4 EST ATOM-B042-1-V |
+| 33658 | B042 | VERIFY-ATOM | done 9 EST ATOM-B042-1-V |
 | 33698 | B042 | CONVERGE | done 01:44 CONVERGE-0135-1214 |
 | 33738 | ALL | CTXREV | done 01:46 CTXREV-0143-1214 |
-| 33778 | ALL | FIX | done 0 EST TLDR-TIMEOUT-0120 |
+| 33778 | ALL | FIX | done 7 EST TLDR-TIMEOUT-0120 |
 | 33825 | - | GATE | done 9 EST GATE-SRC-CITE-0143 |
 | 33865 | B068.1 | GAPCLOSE | done 01:48 GAPCLOSE-CTXREV0143-1214 |
 | 33905 | ALL | TLDR | done 4 EST TLDR-0148-1214 |
-| 33945 | ALL | TLDR | done-partial 8 EST TLDR-0157-1214 |
-| 33985 | B099 | ESC | pending 02:00 ESC-B099-INTEGRATE-0200 |
+| 33945 | ALL | TLDR | done 6 EST TLDR-0157-1214 |
+| 33985 | B099 | ESC | pending 9 EST ESC-B099-INTEGRATE-0200 |
 | 34025 | B099 | CONVERGE | done 02:07 CONVERGE-0205-1214 |
-| 34065 | B099 | ESC | done-partial 2 EST ESC-U12-ASSETS-0210 |
+| 34065 | B099 | ESC | done 2 EST ESC-U12-ASSETS-0210 |
 | 34105 | ALL | CTXREV | done 02:14 CTXREV-0213-1214 |
-| 34145 | ALL | GATE | pending 02:14 GATE-STRATEGY-INFLOW-0213 |
-| 34192 | ALL | GATE | pending 02:16 GATE-FETCH-WIRE-0213 |
+| 34145 | ALL | GATE | done-partial 4 EST GATE-STRATEGY-INFLOW-0213 |
+| 34192 | ALL | GATE | done-partial 4 EST GATE-FETCH-WIRE-0213 |
 | 34232 | ALL | TLDR | done-partial 02:17 TLDR-0212-1214 |
+| 34272 | B021 | ESC | done 0 EST ESC-B021-INPUTS-0220 |
+| 34312 | B067 | ESC | done-partial 6 EST ESC-B067-INPUTS-0230 |
+| 34352 | B001 | ESC | done-partial 5 EST ESC-DRIVE-TOKEN-0230 |
+| 34392 | ALL | FIX | done-partial 9 EST ESC-CLAIM-BEFORE-DL-0235 |
+| 34432 | B049 | CONVERGE | done 02:36 CONVERGE-0235-1214 |
+| 34479 | B001 | AUDIO | done-partial 1 EST AUDIO-GATE-REAUDIT-0236 |
+| 34526 | B001 | PROCESS | done-partial 5 EST NOEMA-DONE1-0236 |
+| 34566 | B021 | ESC | claimed 1 EST ESC-B021-RENDER-0240 |
+| 34606 | B102 | UPDF | claimed 1 EST UPDF-FIX-U12V3-P16 |
+| 34646 | ALL | ESC | done-partial 2 EST ESC-QUEUE-REGEN-0240 |
+| 34693 | B006 | AUDIO | claimed 1 EST AUDIO-VALIDATOR-17ERR-FIX |
+| 34740 | B001 | AUDIO | claimed 3 EST AUDIO-PULSE-LEGACY-23 |
+| 34787 | B103.4 | AUDIO | pending 1 EST AUDIO-B103-4-EAR-SWAP |
+| 34827 | ALL | CTXREV | done 7 EST CTXREV-0243-1214 |
+| 34867 | B001 | PROCESS | pending 02:45 GATE-ALARM-ADDRESSEE-0250 |

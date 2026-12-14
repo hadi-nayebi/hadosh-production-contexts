@@ -50,6 +50,21 @@ def check(root, manifest):
         reasons.append(f'unexpected extra {rel}')
     return reasons
 
+def check_bytes(data, size=None, sha256=None, git_blob_sha=None):
+    """GATE-FETCH-WIRE-0213: refusal reasons for one fetched blob ([] = complete).
+    A truncated fetch (len != declared size) or a hash mismatch is refused
+    BEFORE the consumer writes it into the validator mirror."""
+    reasons = []
+    if size is not None and len(data) != size:
+        reasons.append(f'truncated/size {len(data)} != {size}')
+    if size and len(data) == 0:
+        reasons.append('empty blob')
+    if sha256 is not None and hashlib.sha256(data).hexdigest() != sha256:
+        reasons.append('sha256 mismatch')
+    if git_blob_sha is not None and hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest() != git_blob_sha:
+        reasons.append('git blob sha mismatch')
+    return reasons
+
 def test():
     with tempfile.TemporaryDirectory() as d:
         open(os.path.join(d, 'a.txt'), 'w').write('hello\n')

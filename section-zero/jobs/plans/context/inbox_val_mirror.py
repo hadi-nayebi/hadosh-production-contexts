@@ -16,6 +16,8 @@ Seeding: hardlink-copies any local tree that already holds the right blob (no AP
   inbox_val_mirror.py [--max 60] [--check]      -> prints {"stale": n, "fetched": n, "ok": bool}
 """
 import os, sys, json, hashlib, base64, glob, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetch_gate  # GATE-FETCH-WIRE-0213: fetched blobs are completeness-checked before they enter the mirror
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POLISH = os.path.dirname(os.path.dirname(HERE))
@@ -51,6 +53,15 @@ def place(rel, src):
     except OSError: shutil.copyfile(src, dst)
 
 
+def accept_fetch(sha, res):
+    """GATE-FETCH-WIRE-0213 consumer gate: decode one fetched blob and refuse
+    a truncated/mismatched fetch (fetch_gate.check_bytes vs declared size +
+    expected git blob sha) instead of writing it into the validator mirror."""
+    try: raw = base64.b64decode(res.get('content') or '', validate=False)
+    except Exception as ex: return None, f'base64 decode {ex}'
+    reasons = fetch_gate.check_bytes(raw, size=res.get('size'), git_blob_sha=sha)
+    return (None, '; '.join(reasons)) if reasons else (raw, None)
+
 def sync(maxcalls=60, check=False):
     r = rem()
     st = stale_list(r)
@@ -73,7 +84,9 @@ def sync(maxcalls=60, check=False):
             fetched += 1
             if code != 200 or not isinstance(res, dict) or 'content' in res and res.get('encoding') != 'base64':
                 errs.append(f'{rel}: GET blob {code}'); continue
-            raw = base64.b64decode(res['content'])
+            raw, ferr = accept_fetch(sha, res)
+            if ferr:
+                errs.append(f'{rel}: fetch refused {ferr}'); continue
             dst = os.path.join(MIRROR, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             if os.path.lexists(dst): os.remove(dst)
@@ -83,7 +96,20 @@ def sync(maxcalls=60, check=False):
             'stale_after': len(left), 'stale_sample': left[:8], 'errors': errs[:8], 'ok': not left}
 
 
+def test():
+    full = b'x' * 600_000
+    sha = hashlib.sha1(b'blob %d\0' % len(full) + full).hexdigest()
+    good = {'content': base64.b64encode(full).decode(), 'size': len(full), 'encoding': 'base64'}
+    trunc = {'content': base64.b64encode(full[:524_288]).decode(), 'size': len(full), 'encoding': 'base64'}
+    raw, err = accept_fetch(sha, good); ok_good = raw == full and err is None
+    raw2, err2 = accept_fetch(sha, trunc); ok_trunc = raw2 is None and 'truncated' in (err2 or '')
+    print('GATE-FETCH-WIRE-0213 consumer complete', 'PASS' if ok_good else 'FAIL',
+          '| truncated refused', 'PASS' if ok_trunc else 'FAIL', err2)
+    return ok_good and ok_trunc
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a == ['--test']:
+        sys.exit(0 if test() else 1)
     mx = int(a[a.index('--max') + 1]) if '--max' in a else 60
     print(json.dumps(sync(mx, '--check' in a)))
