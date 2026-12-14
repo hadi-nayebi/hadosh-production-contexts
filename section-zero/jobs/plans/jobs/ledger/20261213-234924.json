@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "CTXREV-2343-1213",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "context/reports/CTXREV-2343-1213.md",
+   "context/reports/UPDF-APPLY-U03-8.md",
+   "hq/HQ.json",
+   "jobs/ctx/31555.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B028.md": [
+    30945,
+    32453
+   ],
+   "CTXREV-2343-1213.md": [
+    0,
+    506
+   ],
+   "UPDF-APPLY-U03-8.md": [
+    0,
+    410
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B028 anchored U3v5 P14/P15; reviews REV2008/REV2018 eff-yes; 12073 relaned noema+key L-699",
+  "enqueued_at": 1797223514.41013
+ },
+ {
+  "job_id": "27537",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/reports/27537.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B029.md": [
+    30383,
+    31502
+   ],
+   "27537.md": [
+    0,
+    707
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UPDF-APPLY-U03-9 anchor B029 to approved Unit 3 PDF P16-P17",
+  "enqueued_at": 1797223551.887034
+ },
+ {
+  "job_id": "GAPCLOSE-MAIN2055-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-MAIN2055-1213.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok5/wrong0 effective yes flip done",
+  "enqueued_at": 1797223670.1574075
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN2057-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN2057-1213.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok5 wrong0 eff-yes L665-669 stamps verified",
+  "enqueued_at": 1797223674.1416783
+ },
+ {
+  "job_id": "GAPCLOSE-EXEC2101-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-EXEC2101-1213.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW eff-yes ok5/wrong3 flip done",
+  "enqueued_at": 1797223686.9240255
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-10",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/reports/UPDF-APPLY-U03-10.md",
+   "jobs/ctx/27577.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B030.md": [
+    26363,
+    27902
+   ],
+   "UPDF-APPLY-U03-10.md": [
+    0,
+    589
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B030 to approved Unit 3 PDF P18-P19",
+  "enqueued_at": 1797223688.7326746
+ },
+ {
+  "job_id": "SWEEP-2349",
+  "author": "ravi",
+  "files": [
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

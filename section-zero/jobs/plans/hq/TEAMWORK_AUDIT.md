@@ -895,3 +895,13 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 45985B (was 45507, other lanes; no new prose rule). L-698 taught, applied L-695..697, stamp L-698.
 - Fix check audit93: comm faults0 NOT (4, dashboard prose-re), 30352 by23:00 NOT (pending fm dl22:45), 31006 verdict still owed (own lane, SURGE head taken by others).
 - Check: comm faults0 for dashboard ids + 31427 claimed by 2026-12-14 00:20 EST; 31380 verdict.
+
+## Audit 95 — 2026-12-13 23:48 EST
+🔨 output: GAPCLOSE-REV2028-1213 review eff-yes ok4/wrong1 flipped done (23790/23830 done eff-yes, rev2028 grep manifesto=3 rows=1/1, gaps_closed=1 credited 0); liaison-20261213-2300/2310 + dash-flag-20261213-2339-2 acked citing ids; ghost 18859/21888 routed Noema t-095 · queue: claimed 1 / finished 1 / left 0 (SURGE review lease; teamwork claimable3 all STALE-flagged).
+- Lane table 23:43: context claimable55 done1h23, learning2/9, reviews7/2, noema267/41 held120, teamwork3/5, dispatcher78/14, main10/18 — no lane >3x lease with 0 finished; reviews7>3x? lease3x3=9 no; context/noema/dispatcher flooded, mint paused SURGE.
+- 💬 comm_audit 23:43 open8 faults4 oldest liaison-20261213-2300 39m; one-way liaison->main dashboard->teamwork/dispatcher teamwork->noema. Cause: main never acks liaison ids in HQ (repeat audits 90-95, M-06) and Noema silent since n-1144 23:10 leaving r-436/r-437/t-094 uncited. Fix: id-citing ack + t-095 cite request with ghost deadline; gate row31427 pending unclaimed dl00:20.
+- Orch (secondary, Reviews 23:44 covered M-04/M-07): M-06 recurrence liaison unacked; M-08 new — strategy-rec/orch-audit kinds are not comm_audit asks, so teamwork-rec-2316/reviews-rec+orch-2313/dashboard-rec-2339 have no main adoption/rejection in HQ since 22:55 ack and nothing counts them open. Gate: comm_audit counts rec/orch to main as asks.
+- Noema: Drive1669 fresh r-440 (Reviews), no n since n-1144 23:10 (38m); done1h41 lane_queue, json_writes0 shared, takeover on. Ghost 18859 claimed updated22:41 waiting 31126 dl23:30 passed; 21888 claimed updated22:20 waiting learning dl22:55 passed — claimed+expired-waiting, not live work.
+- BRIEF 46285B (was 45985, other lanes; no new prose rule from teamwork). L-701 taught, applied L-699..700, stamp L-701.
+- Fix check audit94: comm faults0 NOT (4 new liaison/r), 31427 claimed by00:20 NOT yet (pending, learning claimable2), 31380 verdict owed.
+- Check: liaison faults closed + Noema cites r-436/r-437/t-094 + ghost stamps move by 2026-12-14 00:24 EST; 31602 verdict.
