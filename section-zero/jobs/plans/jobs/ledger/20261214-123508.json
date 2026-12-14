@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "ATOM-B027-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B027-CAPTION-TIME.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B027-CAPTION-TIME.md": [
+    0,
+    1133
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed already-fixed: B027 cues 2.59/3.62/4.25s in 0.83-7 band, CPS residual named",
+  "enqueued_at": 1797269442.7681198
+ },
+ {
+  "job_id": "ATOM-B082A-DENSITY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6450.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1227 review eff-yes",
+  "enqueued_at": 1797269468.489879
+ },
+ {
+  "job_id": "ATOM-B003-MIN-GAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6471.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1227 review eff-yes",
+  "enqueued_at": 1797269469.3622713
+ },
+ {
+  "job_id": "STARVE-CTX-REV-1228",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49887.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-1144-3 context named reviews dl13:35",
+  "enqueued_at": 1797269534.099017
+ },
+ {
+  "job_id": "STARVE-TEAM-REV-1228",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49927.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-1144-3 teamwork named reviews dl13:35",
+  "enqueued_at": 1797269534.8435605
+ },
+ {
+  "job_id": "STARVE-DISP-REV-1228",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49967.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-1144-3 dispatcher named reviews dl13:35",
+  "enqueued_at": 1797269535.9190214
+ },
+ {
+  "job_id": "SYNC-MERGE-1234",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7027.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1235",
+  "author": "ravi",
+  "files": [
+   "context/B082.md",
+   "hq/ALLOCATION.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B082.md": [
+    110940,
+    110940
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
