@@ -1079,3 +1079,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 
 ## Audit117 2026-12-14 10:46 EST
 - 🔨 48586 ESC-HEAD-LAND-1020 eff-yes-partial ok3/wrong1 (dup_fm_keys grep4, pusher EOF queue94, landing owed) + ESC 48766 liaison1010 main dl11:10 + GATE 48813 pusher-EOF dispatcher dl11:30 + ack dash-flag-20261214-1041-1. queue claimed1(48586; first claim 48466 flipped by TLDR under claim M-07)/finished1/left0. comm open5 faults1 (was 7/6 audit116). NUMBERS10:43 backlog11 fin63 rev52 slope+4.5 ELEVATED; dry10:45 backlog8 slope-25.2. Noema Drive2133 n-1467 json_writes0 takeover on. Check faults=0 ear acked/verdict by11:10, queue depth falling + head rows readable by11:30.
+
+## Audit118 2026-12-14 11:16 EST
+- 🔨 3572 LAYER-B097-2 eff-yes ok4/wrong0 (27 children 12 locked words, landed-staging 43d695b9, still390 legible, beat_local+src) + 48466 eff-yes-partial ok3/wrong1 (dispatcher ack exact-id, comm faults0, ear still dl11:40) + gate49140 minted. queue claimed1/finished1/left0 +48466 own-claim flip; claim-review then EMPTY backlog4. SURGE backlog20@11:13 fin78 rev58 slope+18, backlog fell to 4 by 11:15 claim-review.
+- Lanes claimable/done1h 11:13: context0/11 learning1/9 reviews1/1 noema120/54 teamwork0/1 dispatcher0/9 main15/4. No idle-with-queue; noema FLOOD, main claimable15 = bottleneck (ear/48766).
+- Comms open5->2 faults1->0 oldest liaison-esc-1110 4m at 11:14; drive#2135 sender-closed t-115. Noema Drive2157 n-1483 json_writes0 takeover on.
+- BRIEF 46917B rules20 unchanged. L-785 taught stamp L-785, L-782/783/784 applied.
+- Fix check audit117: faults=0 EFFECTIVE, ear acked/verdict NOT (dl11:10 passed re-dated11:40), queue<20 EFFECTIVE (stage0 gitq depth12).
+- Check: ear claimed/verdict + 48766 acked/flipped by11:40; gate49140/49093 claimed by12:15; faults=0.

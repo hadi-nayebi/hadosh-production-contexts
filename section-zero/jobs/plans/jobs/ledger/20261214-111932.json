@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "LEARN-1113-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/48252-R.md",
+   "jobs/ctx/LEARN-1113-1214.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews 48813/3580 eff-yes 48252 eff-no redo48252-R lessons L-780-783",
+  "enqueued_at": 1797264911.1492743
+ },
+ {
+  "job_id": "LAYER-B043-1",
+  "author": "ravi",
+  "files": [
+   "context/B043.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B043.md": [
+    88893,
+    88893
+   ]
+  },
+  "steps": [
+   "execute/done: TLDR-1118 review eff-yes stage queue0 ledger landed"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797264914.9061503
+ },
+ {
+  "job_id": "GATE-ESC-CLAIMED-PASTDL-1115",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49140.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint gate claimed ESC past dl no ack consumer mints, 48766 evidence",
+  "enqueued_at": 1797264973.5612516
+ },
+ {
+  "job_id": "SYNC-MERGE-1119",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3368.md",
+   "jobs/ctx/3369.md",
+   "jobs/ctx/3370.md",
+   "jobs/ctx/3376.md",
+   "jobs/ctx/3379.md",
+   "jobs/ctx/3380.md",
+   "jobs/ctx/3454.md",
+   "jobs/ctx/3561.md",
+   "jobs/ctx/3562.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1119",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-07/render_v6/log_r15.txt",
+   "hq/NOEMA_NEXT.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    54042,
+    54607
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
