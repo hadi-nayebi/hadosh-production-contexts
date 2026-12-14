@@ -18,12 +18,22 @@ Gate, in code, before any upload:
      token/time (n-1297 = n-1293 at 99.95%, learn0620-1214) cannot pass.
      Hand-rolled per-wake poster copies that check only their own token
      are the root cause this closes: lanes MUST import gate() here.
-  3. Stop after the FIRST delta+1 readback that carries own id + previous
+  3. TAIL GUARD (learn0630-1214, watchdog n-1305/r-509): gate() alone
+     cannot stop a stale-tail clobber. Main main0625-1214 imported gate()
+     but downloaded HQ once, then whole-file uploaded with no tail
+     recheck; watchdog n-1302 landed inside that fetch-to-upload window
+     and Main's upload erased it, reusing id n-1302 — readback passed
+     because its base was the stale copy. Lanes MUST post via
+     guarded_append(): it re-fetches immediately before upload, refuses
+     the stale candidate if tail id/count/id-set moved, rebases onto
+     the fresh tail with a NEW id (never reuse), and readback-verifies
+     no id from the fresh base was lost.
+  4. Stop after the FIRST delta+1 readback that carries own id + previous
      tail id (readback_verdict == 'stop'), regardless of any later token
      check. Retry is allowed only on delta 0 with own id absent.
 Lanes import these; hand-rolled Drive append loops are banned.
 Usage: hq_post.py --test   # planted duplicate / stale-token / stop tests
-token fwd0453-1214
+token learn0630-1214
 """
 import hashlib, re, sys
 
@@ -101,6 +111,67 @@ def gate(body, token, wake_token, existing):
                 f"(ESC-HQ-DUP-GATE-0450); adopt it, do not repost")
     return None
 
+def tail_state(msgs):
+    """(count, tail id) identity of an HQ snapshot."""
+    return (len(msgs), msgs[-1].get('id') if msgs else None)
+
+def check_tail_unchanged(base, fresh):
+    """None if fresh is the same snapshot base was built on, else refusal.
+    Any count move, tail move, gained id or lost id means the candidate
+    built on base would clobber (learn0630-1214: watchdog n-1302 erased
+    by a stale whole-file upload, id reused)."""
+    if tail_state(base) == tail_state(fresh):
+        b_ids = {m.get('id') for m in base}
+        f_ids = {m.get('id') for m in fresh}
+        if b_ids == f_ids:
+            return None
+    return (f"REFUSED stale tail: base {tail_state(base)} != fresh "
+            f"{tail_state(fresh)} (learn0630-1214); rebase onto fresh "
+            f"tail with a new id, never upload the stale candidate")
+
+def _next_n_id(msgs):
+    nums = [int(m['id'][2:]) for m in msgs
+            if str(m.get('id', '')).startswith('n-') and m['id'][2:].isdigit()]
+    return f"n-{max(nums) + 1}" if nums else 'n-1'
+
+def guarded_append(body, token, wake_token, dl, upload, build_msg,
+                   max_rounds=3):
+    """The serialized HQ append. dl() -> list of messages (fresh each
+    call); upload(msgs) -> replace HQ with msgs; build_msg(nid) -> dict.
+    Returns (verdict, detail): 'stop' with (nid, count, rebases) after a
+    verified delta+1 readback with no base id lost; 'refused' with the
+    gate/tail refusal (zero or no further writes); 'stop-named' on a
+    readback anomaly (never blind-retry). A tail that moves between the
+    gate fetch and the pre-upload recheck rebases: fresh gate, NEW id,
+    both messages preserved — the stale candidate is never uploaded."""
+    rebases = 0
+    for _ in range(max_rounds):
+        base = dl()
+        refusal = gate(body, token, wake_token, base)
+        if refusal:
+            return ('refused', refusal)
+        nid = _next_n_id(base)
+        candidate = list(base) + [build_msg(nid)]
+        fresh = dl()  # immediate pre-upload tail recheck
+        stale = check_tail_unchanged(base, fresh)
+        if stale:
+            rebases += 1
+            continue  # rebase onto fresh tail; gate re-runs, new id
+        prev_id = base[-1].get('id') if base else None
+        upload(candidate)
+        rb = dl()
+        lost = sorted({m.get('id') for m in base}
+                      - {m.get('id') for m in rb})
+        verdict = readback_verdict(len(base), rb, nid, prev_id)
+        if lost:
+            return ('stop-named', f"readback lost base ids {lost}")
+        if verdict == 'stop':
+            return ('stop', (nid, len(rb), rebases))
+        return ('stop-named', f"readback verdict {verdict} nid {nid}")
+    return ('refused', 'REFUSED tail kept moving across '
+            f'{max_rounds} rounds (learn0630-1214); post next wake')
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['--test']:
         wake = 'fwd0453-1214'
@@ -134,7 +205,44 @@ if __name__ == '__main__':
         assert readback_verdict(2, rb, 'n-1248', 'r-491') == 'stop', 'delta+1 own+prev must stop'
         assert readback_verdict(2, rb[:2], 'n-1248', 'r-491') == 'retry', 'delta0 own absent may retry'
         assert readback_verdict(2, rb, 'n-1249', 'r-491') == 'stop-named', 'race must stop-named, never blind retry'
-        print('hq_post --test PASS stale-token/token-absent refused, planted duplicate + near-duplicate repost '
+
+        # planted stale-tail clobber (watchdog n-1302 class, learn0630-1214):
+        # watchdog lands between our gate fetch and pre-upload recheck;
+        # stale candidate must NEVER upload; rebase preserves both, new id
+        store = [{'id': 'n-1301', 'body': 'prior post token other0611-1214'},
+                 {'id': 'r-509', 'body': 'ravi direction'}]
+        calls = {'dl': 0, 'up': 0}
+        def fake_dl():
+            calls['dl'] += 1
+            if calls['dl'] == 2:  # watchdog lands in the fetch-upload window
+                store.append({'id': 'n-1302', 'body': 'watchdog dispatch'})
+            return [dict(m) for m in store]
+        def fake_up(msgs):
+            calls['up'] += 1
+            store[:] = [dict(m) for m in msgs]
+        my_body = 'learning race gate report substance token learn0630-1214'
+        verdict, detail = guarded_append(
+            my_body, 'learn0630-1214', 'learn0630-1214', fake_dl, fake_up,
+            lambda nid: {'id': nid, 'body': my_body})
+        ids = [m['id'] for m in store]
+        assert verdict == 'stop', f'stale-tail rebase must land, got {verdict} {detail}'
+        assert 'n-1302' in ids, 'watchdog message must survive (clobber refused)'
+        assert detail[0] == 'n-1303' and detail[2] == 1, \
+            f'new id after rebase, never reuse: {detail}'
+        assert ids.count('n-1302') == 1 and len(store) == 4, ids
+        # normal append on a quiet tail passes first try, zero rebases
+        store2 = [{'id': 'n-1305', 'body': 'tail post token other0611-1214'}]
+        v2, d2 = guarded_append(
+            my_body, 'learn0630-1214', 'learn0630-1214',
+            lambda: [dict(m) for m in store2],
+            lambda msgs: store2.__setitem__(slice(None), [dict(m) for m in msgs]),
+            lambda nid: {'id': nid, 'body': my_body})
+        assert v2 == 'stop' and d2 == ('n-1306', 2, 0), (v2, d2)
+        # check_tail_unchanged unit: moved tail refuses, identical passes
+        assert check_tail_unchanged(store2, store2) is None
+        assert check_tail_unchanged(store2, store2 + [{'id': 'n-1307'}])
+        print('hq_post --test PASS stale-tail clobber refused+rebased new-id, normal append passes, '
+              'stale-token/token-absent refused, planted duplicate + near-duplicate repost '
               'refused naming n-1240, distinct passes, delta+1 stop / delta0 retry / race stop-named '
               '(ESC-HQ-DUP-GATE-0450 fwd0453-1214)')
         sys.exit(0)
