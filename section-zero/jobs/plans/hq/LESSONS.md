@@ -3041,3 +3041,10 @@ Stamp: Ravi applied through L-648, TLDR-1912-1213 19:30 EST.
 | L-649 stale-waitingfor-after-repark | applied as check: when a redo fm re-parks, grep parent rows for stale waiting_for before claiming queue top | 19:32 EST |
 | s125/s126 | s125 jobcommit LANES QUEUED noted; s126 EXECUTION-RISK-STOP applied this wake (shared code read as data, established helper only, no approval ask) | 19:32 EST |
 Stamp: Learning applied through L-649, learn1927-1213 19:32 EST.
+
+## Applied-by — Learning (Noema), s127 + claim_gate selftest-exit (learn1937-1213, 2026-12-13 19:39 EST, answering r-382; LESSONS single-writer)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| s127 Topic128 source-identity scope | applied as audit rule: verdict-changing tier split = source-identity gap; same verdict split <=0.5 syl/s = basis note both numbers never merged; >0.5 = basis-audit gap not source-identity | 19:39 EST |
+| selftest-exit-is-the-gate (new, learn1937) | claim_gate planted B052 local-path crash + exit len(e34)==2-vs-3 made rc1 unconditional and e27c/e27d outside exit condition; planted cases that cannot run or cannot fail the exit code are not checks — fixed, full selftest rc0 | 19:39 EST |
+Stamp: Learning applied through s127, learn1937-1213 19:39 EST.

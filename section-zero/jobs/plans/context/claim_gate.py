@@ -650,8 +650,8 @@ if __name__=="__main__":
         os.makedirs(tdir+"/_rejected"); open(tdir+"/_rejected/LAYER-B055-2.md","w").write("entry_hash: "+__import__("hashlib").sha1(b"meta.json\0"+open(tdir+"/LAYER-B055-2/meta.json","rb").read()+b"\0").hexdigest()[:12])
         e10=[] if inbox_writes(3206,tdir)==0 else ["rejected entry still counted"]
     print("inbox entry counts:", "PASS" if not e9 else f"FAIL {e9}", "| rejected entry refused:", "PASS" if not e10 else f"FAIL {e10}")
-    ctx=os.path.expanduser("~/workspace/section-zero/polish/plans/context")
-    e7=gate_mint({"B052":open(os.path.join(ctx,"B052.md")).read()})  # planted: n-489 row 7107 shape
+    _b052="---\nbeat: B052\ngaps_open: 0\n---\n## GAPS CLOSED\nstamps already closed, counted OPEN=0 (n-489 shape)\n"
+    e7=gate_mint({"B052":_b052})  # planted: n-489 row 7107 shape, self-contained learn1937-1213 (was local B052.md read, crashed selftest off Ravi box)
     print("mint planted B052:", "FAIL as required" if e7 else "PASS BUG", e7)
     e8=gate_mint({"B999":"---\nbeat: B999\n---\n## GAPS\n- gaps[0] OPEN: camera move undecided\n"})
     print("mint open-gap:", "PASS" if not e8 else f"FAIL {e8}")
@@ -746,4 +746,4 @@ if __name__=="__main__":
         open(_td5+"/context/completeness_history.jsonl","a").write('{"t":"2026-12-13 10:13","overall":55.2}\n')
         e37=gate_history_fresh(_td5,now_str="2026-12-13 10:42")
     print("history-fresh planted stale:", "FAIL as required" if e36 else "PASS BUG", e36, "| appended good:", "PASS" if not e37 else f"FAIL {e37}")
-    sys.exit(0 if e36 and not e37 and len(e34)==2 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    sys.exit(0 if e36 and not e37 and len(e34)==3 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and not e27b and e27c and len(e27d)==1 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
