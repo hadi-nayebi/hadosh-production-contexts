@@ -1,0 +1,269 @@
+[
+ {
+  "job_id": "UNFREEZE-U04-0405",
+  "author": "ravi",
+  "files": [
+   "context/reports/UNFREEZE-U04-0405.md",
+   "jobs/ctx/38324.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UNFREEZE-U04-0405.md": [
+    0,
+    885
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Lift B041-B048 freeze on Unit 4 approval, settle 8484",
+  "enqueued_at": 1797239122.3264709
+ },
+ {
+  "job_id": "PUSHER-INCOMPLETEREAD-0405",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/38284.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "fix: pusher IncompleteRead root-cause row dl05:05",
+  "enqueued_at": 1797239134.3494773
+ },
+ {
+  "job_id": "UPDF-VERIFY-U03-FRAMES-1-R",
+  "author": "ravi",
+  "files": [
+   "context/B021.md",
+   "jobs/ctx/29892.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B021.md": [
+    36852,
+    37579
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797239186.3252878
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-040822.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch e85f4e4 ledger (1 jobs)",
+  "enqueued_at": 1797239302.8788931
+ },
+ {
+  "job_id": "CONVERGE-0405-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B021.md",
+   "context/B026.md",
+   "context/B035.md",
+   "context/B107.2.md",
+   "jobs/ctx/38724.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B026.md": [
+    40033,
+    40775
+   ],
+   "B035.md": [
+    46976,
+    47660
+   ],
+   "B107.2.md": [
+    6548,
+    7460
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B107.2 P11 send-back/fix2, B035 30752 diagnosis, B021 29892 send-back, B026 30712 frames; lessons L727-731; hub regen",
+  "enqueued_at": 1797239308.8049366
+ },
+ {
+  "job_id": "ESC-B099-VALIDATORS-0400",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B099-VALIDATORS-0400.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B099-VALIDATORS-0400.md": [
+    0,
+    1287
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B099 validators PASS + live_promote manifest, no live commit",
+  "enqueued_at": 1797239339.6683335
+ },
+ {
+  "job_id": "UPDF-FIX2-U14P11-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX2-U14P11-1214.md",
+   "context/units/unit-14/VISUAL_NARRATION_v5.md",
+   "context/units/unit-14/build_p11_v5.py",
+   "context/units/unit-14/build_pdf_u14_v5.py",
+   "context/units/unit-14/desc_v4.json",
+   "context/units/unit-14/p11_fix2_maker.md"
+  ],
+  "lines_added": 797,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX2-U14P11-1214.md": [
+    0,
+    1438
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    0,
+    8853
+   ],
+   "p11_fix2_maker.md": [
+    0,
+    2446
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P11 v5 rebuilt (candidate fwd0353 rejected with reason), PDF v5 Drive readback identical, visual_gate PASS, score 74 cap79, done-unreviewed for Reviews fresh check",
+  "enqueued_at": 1797239404.30114
+ },
+ {
+  "job_id": "ESC-B035-RENDER-0400",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/38037.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "blocked",
+  "what": "blocked: applied+landed staging e85f4e4, render proof failed P29 meanabs 1.997 unchanged",
+  "enqueued_at": 1797239469.2143152
+ },
+ {
+  "job_id": "ESC-FM-MERGE-0400",
+  "author": "ravi",
+  "files": [
+   "context/jobguard.py",
+   "context/reports/ESC-FM-MERGE-0400.md",
+   "context/tests/test_stamp_loss.py",
+   "jobs/ctx/38117.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "ESC-FM-MERGE-0400.md": [
+    0,
+    1507
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fm-status merge-reject: done at same-or-newer updated beats done-unreviewed/pending in merge_fm; planted F/G/I refuse + H pass, test_stamp_loss 9/9",
+  "enqueued_at": 1797239550.5512831
+ },
+ {
+  "job_id": "ESC-MUSIC-REANCHOR-0400",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-MUSIC-REANCHOR-0400.md",
+   "jobs/ctx/38157.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ESC-MUSIC-REANCHOR-0400.md": [
+    0,
+    1269
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B066 music re-anchor proof: already landed staging via 30552, B078 err 0.0 music_fill PASS validator 0",
+  "enqueued_at": 1797239574.931873
+ },
+ {
+  "job_id": "SYNC-MERGE-0414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30712.md",
+   "jobs/ctx/35575.md",
+   "jobs/ctx/35623.md",
+   "jobs/ctx/35837.md",
+   "jobs/ctx/36517.md",
+   "jobs/ctx/36597.md",
+   "jobs/ctx/37677.md",
+   "jobs/ctx/38197.md",
+   "jobs/ctx/5003.md",
+   "jobs/ctx/5004.md",
+   "jobs/ctx/5005.md",
+   "jobs/ctx/5006.md",
+   "jobs/ctx/5007.md",
+   "jobs/ctx/5008.md",
+   "jobs/ctx/5009.md",
+   "jobs/ctx/5010.md",
+   "jobs/ctx/5011.md",
+   "jobs/ctx/5013.md",
+   "jobs/ctx/5014.md",
+   "jobs/ctx/5015.md",
+   "jobs/ctx/5016.md",
+   "jobs/ctx/UPDF-FIX-U14P11-1214.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 22 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0414",
+  "author": "ravi",
+  "files": [
+   "context/tools/draw_phantom_origins.py",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

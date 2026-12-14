@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 04:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 04:13 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **6938** files — done 4402 · to review 23 · claimed 6 · pending 341 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 143 · ineffective 1 · machine-checked 16 · no-change 1 · parked 281 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **6940** files — done 4402 · to review 28 · claimed 5 · pending 338 · deferred 1135 · blocked 4 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 143 · ineffective 1 · machine-checked 16 · no-change 1 · parked 281 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **112 / 217** beats · average completeness 55.1%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -87,19 +87,19 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 83 | 1 | 0 | MANIFESTO-0400-1214 (04:04) |
 | 2 | 1D | B009–B020 | 12/12 | 90 | 11 | 1 | CTX-ASSET-B017 (04:05) |
-| 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | ESC-B035-RENDER-0400 (04:06) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | UPDF-MATCH-U04 (04:06) |
+| 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | ESC-B021-LAND-0410 (04:15) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | AUDIO-U04-LOCKED-WORDS (04:14) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CTX-C-B051 (03:23) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B052-1510-R-R (03:44) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | CTX-W-B063 (03:47) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | CONVERGE-0305-1214 (03:07) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | ESC-MUSIC-REANCHOR-0400 (04:12) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | AUDIO-U08-PAUSE (02:16) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082d-1 (01:58) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | ATOM-B088-1 (02:02) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | ATOM-B094a-1 (02:02) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | ESC-B099-VALIDATORS-0400 (04:06) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | ESC-B099-VALIDATORS-0400 (04:10) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | DESC-U14-V2-FWD2243-1213 (00:27) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | UPDF-U14-NARR-FWD2233-1213 (00:20) |
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 04:12 ESC-FM-MERGE-0400 (ALL, done-unreviewed)
+- 04:12 ESC-MUSIC-REANCHOR-0400 (B066, done-unreviewed)
+- 04:12 ESC-U04-VALIDATOR-0400 (B036, done-unreviewed)
+- 04:10 ESC-B099-VALIDATORS-0400 (B099, done-unreviewed)
+- 04:09 UPDF-FIX2-U14P11-1214 (B107.2, done-unreviewed)
 - 04:07 CONVERGE-0405-1214 (B107.2, done)
 - 04:06 UPDF-MATCH-U04 (B036s2-B048, done)
 - 04:05 CTX-ASSET-B017 (B017, done)
 - 04:05 UPDF-VERIFY-U03-FRAMES-1-R (B021, done)
 - 04:04 ANCHOR-U04-P2 (B036, done-unreviewed)
-- 04:04 MANIFESTO-0400-1214 (B001, done-unreviewed)
-- 04:04 UNFREEZE-U04-0405 (B041-B048, done-unreviewed)
-- 04:03 ESC-U04-SHARED-0350 (ALL, done-unreviewed)
-- 04:02 CTX-ASSET-B001 (B001, done)
-- 04:02 CTX-ASSET-B018 (B018, done)
 
 ## Cross-project
 

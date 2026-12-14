@@ -112,11 +112,30 @@ def merge_fm(local, theirs, base=None):
     lf, lo = _fm_fields(lfm); tf, to = _fm_fields(tfm)
     bf, bo = _fm_fields(_split(base)[0]) if base else ({}, [])
     newer_is_theirs = incoming_wins(local, theirs)
+    # ESC-FM-MERGE-0400 (2026-12-14): merge-reject for fm status. The base rules below let a
+    # single-side change win a field, so a stale copy flipping status done->pending (or
+    # done->done-unreviewed) beat an unchanged `done` side whenever its `updated` was the
+    # same as or older than the done side's (planted cases F/G/I in test_stamp_loss.py).
+    # A `done` side whose `updated` is same-or-newer than a done-unreviewed/pending side
+    # (or dated while the other side is undated) now wins status outright. A strictly
+    # newer pending/done-unreviewed still wins: that is a deliberate reopen/redo flip
+    # after the done stamp, not a stale copy (planted case H).
+    _ls, _tsv = _fm_val(lf.get('status')), _fm_val(tf.get('status'))
+    _lt, _tt = ts(local), ts(theirs)
+    def _same_or_newer(a, b):
+        return a is not None and (b is None or a >= b)
+    _done_pick = None
+    if _ls == 'done' and _tsv in ('done-unreviewed', 'pending') and _same_or_newer(_lt, _tt):
+        _done_pick = lf.get('status')
+    elif _tsv == 'done' and _ls in ('done-unreviewed', 'pending') and _same_or_newer(_tt, _lt):
+        _done_pick = tf.get('status')
     keys = list(bo) + [k for k in lo if k not in bo] + [k for k in to if k not in bo and k not in lo]
     lines = []
     for k in keys:
         lv, tv, bv = _fm_val(lf.get(k)), _fm_val(tf.get(k)), _fm_val(bf.get(k))
-        if lv == tv:
+        if k == 'status' and _done_pick:
+            pick = _done_pick                     # ESC-FM-MERGE-0400: done beats stale regression
+        elif lv == tv:
             pick = lf.get(k) or tf.get(k)
         elif base is not None and lv == bv:
             pick = tf.get(k)                      # only theirs changed it (rev2218 flip)

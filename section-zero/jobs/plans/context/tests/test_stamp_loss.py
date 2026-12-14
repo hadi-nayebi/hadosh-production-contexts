@@ -13,9 +13,9 @@ import branchsync, jobguard
 def sha(d): return hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
 def row(status, upd, *lines):
     return (f'---\nid: 99999\nstatus: {status}\nowner: ravi\nupdated: "{upd}"\n---\nObjective: test row\n' + ''.join(l + '\n' for l in lines)).encode()
-fails = 0
+fails = 0; total = 0
 def case(name, base, local, remote, must, fm_status):
-    global fails
+    global fails, total; total += 1
     with tempfile.TemporaryDirectory() as d:
         branchsync.L = d + '/'; branchsync.CACHE = d + '/cache/'; branchsync.BASE = d + '/base.json'
         rel = 'jobs/ctx/99999.md'; rp = branchsync.PRE + rel
@@ -46,4 +46,25 @@ case('E rev2218: remote status flip, local only bumped updated', b,
      row('claimed', '2026-12-13 22:20 EST', '- created', '- ravi lane updated-bump line'),
      row('done', '2026-12-13 22:18 EST', '- created', '- rev2218-1213 verdict flip'),
      ['rev2218-1213 verdict flip', 'ravi lane updated-bump line', 'Objective: test row'], 'done')
-print('RESULT', 'FAIL' if fails else 'ALL PASS', f'{5 - fails}/5'); sys.exit(1 if fails else 0)
+# ESC-FM-MERGE-0400: fm-status merge-reject. done at same-or-newer `updated` beats a
+# done-unreviewed/pending regression even when the regression is the only side that
+# changed status vs base (F/G/I refuse); a strictly newer pending is a deliberate
+# reopen and still wins (H pass).
+bd = row('done', '2026-12-13 22:00 EST', '- created')
+case('F refuse: done same updated beats pending regression', bd,
+     row('done', '2026-12-13 22:20 EST', '- created', '- ravi done line'),
+     row('pending', '2026-12-13 22:20 EST', '- created', '- stale pending stamp'),
+     ['ravi done line', 'stale pending stamp', 'Objective: test row'], 'done')
+case('G refuse: done newer beats done-unreviewed regression', bd,
+     row('done', '2026-12-13 22:20 EST', '- created', '- ravi done line'),
+     row('done-unreviewed', '2026-12-13 22:10 EST', '- created', '- stale unreviewed stamp'),
+     ['ravi done line', 'stale unreviewed stamp'], 'done')
+case('H pass: strictly newer pending reopens done', bd,
+     row('done', '2026-12-13 22:20 EST', '- created', '- ravi done line'),
+     row('pending', '2026-12-13 22:30 EST', '- created', '- reviewer redo flip'),
+     ['ravi done line', 'reviewer redo flip'], 'pending')
+case('I refuse symmetric: remote done same updated beats local pending', bd,
+     row('pending', '2026-12-13 22:20 EST', '- created', '- local stale pending'),
+     row('done', '2026-12-13 22:20 EST', '- created', '- remote done stamp'),
+     ['local stale pending', 'remote done stamp'], 'done')
+print('RESULT', 'FAIL' if fails else 'ALL PASS', f'{total - fails}/{total}'); sys.exit(1 if fails else 0)
