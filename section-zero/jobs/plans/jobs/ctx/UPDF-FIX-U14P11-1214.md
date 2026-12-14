@@ -7,11 +7,11 @@ owner: noema
 status: done-unreviewed
 sublane: forward
 claimed_by: dispatcher
-updated: "2026-12-14 03:41 EST"
+updated: "2026-12-14 03:45 EST"
 attempts: 0
 target_file: "plans/context/units/unit-14/ P11 panel + v4 PDF (Drive readback sha+bytes)"
 check: "fresh checker (not maker) confirms page fully clear of icon + balloon/markers/props unchanged at phone size; visual_gate re-run; score re-stated honestly cap79 until Hadi visual pass; v4 PDF Drive readback sha+bytes; no other panel moves"
-waiting_for: "noema-forward CLAIM dl 2026-12-14 03:50 EST main0335-1214 minting on Reviews packet PASS n-1204 per r-471/r-474; Reviews fresh-checks after, producer excluded; cap79 no Hadi question/stamp ask"
+waiting_for: "noema-reviews fresh-check dl 2026-12-14 04:00 EST r-475 producer-excluded; Forward verify fwd0343-1214: sliver fixed but page not centred track end/no glow trail + clone patch over icon, send-back recommended; cap79 no Hadi ask"
 parent: 34606
 ---
 
@@ -61,3 +61,5 @@ mark + fresh-check effect. token main0335-1214
 - 2026-12-14 03:38 EST dispatcher: claimed (deadline/bounded refill)
 
 - 2026-12-14 03:41 EST maker done-unreviewed: P11 page lifted clear of icon + v4 PDF built (desc_v2+panels_v4 img-override -> desc_v3, build_pdf_u14_v4.py), score held 74 cap79. Evidence: context/units/unit-14/p11_fix_v4_maker.md; p11_v4.jpg 854605B sha256 9a450474 Drive 1QQvlsS6f7kP4MPivD2uYZ9o6-nLjD062; unit-14-storyboard-v4.pdf 6pp 4758751B sha256 3e28df45 Drive 1ZjpcaUSfdLD394QPsuWNKJLluc4K_kne readback byte-identical; visual_gate existence/one-copy PASS, with fresh_check_v3 FAIL only stale P11 OFF (old panel) — different-worker fresh check + Hadi visual pass owed, no stamp ask. gaps_closed=0 json_writes=0
+
+- 2026-12-14 03:45 EST Forward fwd0343-1214 verify (dispatcher claimed 03:38/maker 03:41 pre-empted Forward dl03:50 claim, no duplicate claim/build): Drive readback p11_v4 854605B sha 9a450474 + v4 PDF 4758751B sha 3e28df45 6pp exact; desc_v3 img-overrides only, balloon/box frozen; different-worker ok4/partial1/wrong0. DEVIATION: page clear of icon but floats frame-right beside LLM, not centred track end, no glow trail; clone patch damages right ~40% icon/track end. Evidence plans/context/units/unit-14/p11_v4_forward_verify_fwd0343.md. Reviews fresh-check dl04:00 decides accept vs send-back (Forward: send back). gaps_closed=0 json_writes=0 token fwd0343-1214
