@@ -1,0 +1,161 @@
+[
+ {
+  "job_id": "ESC-B0491-STRIP-0530",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/40931.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0530 ALLOC-0530 + rows 40851/40891/40931 + re-own 39971/40611 answering n-1263..n-1268",
+  "enqueued_at": 1797244337.2671194
+ },
+ {
+  "job_id": "GATE-ESC-REOWN-0543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41131.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted teamwork audit107 M-04 gate leak lane learning dl06:45",
+  "enqueued_at": 1797245117.4108276
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-6",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/reports/UPDF-VERIFY-U04-6.md",
+   "context/units/unit-04/VERIFY.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B041.md": [
+    72857,
+    73493
+   ],
+   "UPDF-VERIFY-U04-6.md": [
+    0,
+    495
+   ],
+   "VERIFY.md": [
+    2980,
+    4482
+   ]
+  },
+  "steps": [
+   "?/done: TLDR-0542 verify anchor PASS 6/6 PASS-with-owner VERIFY.md row"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797245193.2199738
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-7",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/UPDF-VERIFY-U04-7.md",
+   "context/units/unit-04/VERIFY.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B042.md": [
+    75326,
+    75962
+   ],
+   "UPDF-VERIFY-U04-7.md": [
+    0,
+    495
+   ]
+  },
+  "steps": [
+   "?/done: TLDR-0542 verify anchor PASS 6/6 PASS-with-owner VERIFY.md row"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797245195.1050794
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-8",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U04-8.md",
+   "context/units/unit-04/VERIFY.md",
+   "jobs/ctx/37437.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U04-8.md": [
+    0,
+    495
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TLDR-0542 verify anchor PASS 6/6 PASS-with-owner VERIFY.md row",
+  "enqueued_at": 1797245196.8149557
+ },
+ {
+  "job_id": "GATE-BODY-FUTURE-STAMP-0543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41171.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint gate body future stamp REV-0543",
+  "enqueued_at": 1797245198.4773314
+ },
+ {
+  "job_id": "SYNC-MERGE-0547",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40331-R.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0547",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 221,
+  "lines_removed": 172,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
