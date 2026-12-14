@@ -1,0 +1,1208 @@
+{
+  "schema": "visual-compartments/1",
+  "units": [
+    {
+      "id": "unit-01",
+      "visual": {
+        "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md",
+        "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+        "material": "solid3d",
+        "legacy_picture": true,
+        "palette": {
+          "words": "teal",
+          "screen": "green",
+          "crt": "beige",
+          "junction": "orange",
+          "book": "red"
+        },
+        "camera_rig": {
+          "default_move": "hold",
+          "ease": "smooth"
+        },
+        "assets": {
+          "workshop-opening-set": {
+            "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+            "sha256": "unmeasured-legacy-picture"
+          }
+        },
+        "carry_in": [],
+        "carry": [
+          {
+            "node": "dictionary-open",
+            "from": "B001",
+            "until": "B008",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P12 open then closes"
+          },
+          {
+            "node": "crt-computer",
+            "from": "B001",
+            "until": "B009",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P14"
+          },
+          {
+            "node": "llm-screen",
+            "from": "B001",
+            "until": "B005",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P7, traded for fork B006"
+          },
+          {
+            "node": "words-object",
+            "from": "B001",
+            "until": "B008",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2-P12"
+          },
+          {
+            "node": "numbers-object",
+            "from": "B001",
+            "until": "B002",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2-P3 fades"
+          },
+          {
+            "node": "numbers-123",
+            "from": "B003",
+            "until": "B008",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P12"
+          },
+          {
+            "node": "card-fork",
+            "from": "B004",
+            "until": "B008",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6-P12"
+          },
+          {
+            "node": "tray",
+            "from": "B008",
+            "until": "B009",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P13-P14 stage into Unit 2"
+          },
+          {
+            "node": "dictionary-closed",
+            "from": "B008",
+            "until": "B009",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P14"
+          }
+        ],
+        "carry_out": [
+          {
+            "node": "tray",
+            "state": {
+              "visible": true,
+              "pose": "centre overhead, push continues Unit 2"
+            }
+          },
+          {
+            "node": "dictionary-closed",
+            "state": {
+              "visible": true,
+              "pose": "upper left overhead"
+            }
+          },
+          {
+            "node": "crt-computer",
+            "state": {
+              "visible": true,
+              "pose": "cut off right edge overhead"
+            }
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "B001",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2 #B001",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "the workshop wakes; words and numbers land apart",
+              "move": "hold",
+              "why": "book side vs computer side geography seen before naming",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "words belong to book side, left of table",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "numbers belong to computer side, right of table",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1"
+              },
+              {
+                "id": "llm-screen",
+                "role": "element",
+                "time": [
+                  1.2,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "draw"
+                },
+                "why": "LLM wipes on as machine wakes",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  1.72,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "grow"
+                },
+                "why": "WORDS grows out of book, lands front left on spoken cue",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2"
+              },
+              {
+                "id": "numbers-object",
+                "role": "element",
+                "time": [
+                  2.47,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "extract"
+                },
+                "why": "NUMBERS flies out of computer, lands centre",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2"
+              },
+              {
+                "id": "crt-flash",
+                "role": "motion",
+                "time": [
+                  1.07,
+                  1.9
+                ],
+                "entry": {
+                  "kind": "fade"
+                },
+                "why": "CRT glare/glow as it wakes",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+                "exit": {
+                  "kind": "fade"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "B002",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3 #B002",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "every word in English",
+              "move": "hold",
+              "why": "vocabulary handed over as object beside WORDS",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "pages turn in open dictionary",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "LLM stays on screen",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+              },
+              {
+                "id": "numbers-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  4.09
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "NUMBERS shrinks and fades from centre",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS holds front left",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+              },
+              {
+                "id": "english-object",
+                "role": "element",
+                "time": [
+                  1.0,
+                  4.09
+                ],
+                "entry": {
+                  "kind": "grow"
+                },
+                "why": "ENGLISH rises from book, lands beside WORDS on spoken cue",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "llm-screen",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "screen still reads LLM",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B003",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P5 #B003",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P5"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P5",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "words into numbers",
+              "move": "hold",
+              "why": "curl arrow draws task from book side to computer side",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "book side holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "computer as reader of numbers",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS holds front left",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5"
+              },
+              {
+                "id": "numbers-123",
+                "role": "element",
+                "time": [
+                  0.23,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "extract"
+                },
+                "why": "1, 2, 3 flies from computer to centre on spoken cue",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4"
+              },
+              {
+                "id": "llm-screen",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "LLM stays, reader reminded",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5"
+              },
+              {
+                "id": "curl-arrow",
+                "role": "motion",
+                "time": [
+                  0.23,
+                  2.13
+                ],
+                "entry": {
+                  "kind": "draw"
+                },
+                "why": "green curl loops WORDS toward numbers then fades",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "crt-flash",
+                "role": "motion",
+                "time": [
+                  2.78,
+                  3.26
+                ],
+                "entry": {
+                  "kind": "fade"
+                },
+                "why": "second CRT flash peaks on computer",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+                "exit": {
+                  "kind": "fade"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "B004",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6 #B004",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "where would you begin",
+              "move": "hold",
+              "why": "question handed to viewer as card and pencil",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "book holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "CRT holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+              },
+              {
+                "id": "numbers-123",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "numbers hold centre",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+              },
+              {
+                "id": "card-fork",
+                "role": "element",
+                "time": [
+                  0.61,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "slide"
+                },
+                "why": "white card drops front right, pencil draws wavy route",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+              },
+              {
+                "id": "llm-screen",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "LLM on screen",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B005",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7 #B005",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "stopping where idea runs into trouble",
+              "move": "hold",
+              "why": "route forks exactly at trouble, junction ring glows",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "book side holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "computer side holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+              },
+              {
+                "id": "numbers-123",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "numbers hold",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+              },
+              {
+                "id": "card-fork",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "pencil route forks, upper then lower dashed branch",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+              },
+              {
+                "id": "llm-screen",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "LLM on screen",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+              },
+              {
+                "id": "junction-ring",
+                "role": "motion",
+                "time": [
+                  0.42,
+                  4.03
+                ],
+                "entry": {
+                  "kind": "fade"
+                },
+                "why": "orange junction ring glows at line end and again at fork",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "fade"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "B006",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8 #B006",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "find the next move",
+              "move": "hold",
+              "why": "card and screen show one fork shape",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "book holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "screen trades LLM for fork diagram",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+              },
+              {
+                "id": "numbers-123",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "numbers hold",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+              },
+              {
+                "id": "card-fork",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "forked card and pencil stay front right",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+              },
+              {
+                "id": "fork-screen",
+                "role": "element",
+                "time": [
+                  2.06,
+                  3.6
+                ],
+                "entry": {
+                  "kind": "morph"
+                },
+                "why": "fork diagram plus next-step dot on CRT",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "junction-ring",
+                "role": "motion",
+                "time": [
+                  0.0,
+                  1.59
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "junction ring second glow peaks early beat",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "fade"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "B007",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9-P11 #B007",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9-P11"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9-P11",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "reasoning behind the model Google built",
+              "move": "hold",
+              "why": "known things pulsed in turn, lighting carries credit",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "book holds",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "Google wipes onto screen after spoken word",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS pointed at on spoken cue",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9"
+              },
+              {
+                "id": "numbers-123",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "numbers brighten on spoken cue",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9"
+              },
+              {
+                "id": "card-fork",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "card stays on table",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10"
+              },
+              {
+                "id": "bulb-crt",
+                "role": "element",
+                "time": [
+                  4.0,
+                  9.57
+                ],
+                "entry": {
+                  "kind": "fade"
+                },
+                "why": "bare bulb atop CRT fades up lit, dims out by beat end",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10-P11",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "language-models-sign",
+                "role": "element",
+                "time": [
+                  4.87,
+                  9.57
+                ],
+                "entry": {
+                  "kind": "slide"
+                },
+                "why": "sign settles on back bench just before language",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "google-screen",
+                "role": "element",
+                "time": [
+                  7.83,
+                  9.57
+                ],
+                "entry": {
+                  "kind": "draw"
+                },
+                "why": "Google on green screen, credit on machine",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "pulse-words",
+                "role": "pulse",
+                "time": [
+                  {
+                    "word": "B007.w08",
+                    "off": -0.02
+                  },
+                  2.5
+                ],
+                "entry": {
+                  "kind": "pop"
+                },
+                "why": "WORDS pulses once on words",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+                "at": {
+                  "word": "B007.w08",
+                  "off": -0.02
+                }
+              },
+              {
+                "id": "pulse-numbers",
+                "role": "pulse",
+                "time": [
+                  {
+                    "word": "B007.w10",
+                    "off": -0.02
+                  },
+                  3.5
+                ],
+                "entry": {
+                  "kind": "pop"
+                },
+                "why": "numbers brighten with reflection sweep on numbers",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+                "at": {
+                  "word": "B007.w10",
+                  "off": -0.02
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "B008",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13 #B008",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop, looking down at table"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "the picture you develop here",
+              "move": "hold",
+              "why": "table clears, tray drops as stage",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-open",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  5.09
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "dictionary closes during clear",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+                "exit": {
+                  "kind": "morph"
+                }
+              },
+              {
+                "id": "dictionary-closed",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "morph"
+                },
+                "why": "closed red-covered book stays left",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "screen goes dark, dark CRT stays",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13"
+              },
+              {
+                "id": "words-object",
+                "role": "element",
+                "time": [
+                  0.0,
+                  5.09
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "WORDS shrinks and fades as table clears",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "numbers-123",
+                "role": "element",
+                "time": [
+                  0.0,
+                  5.09
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "numbers shrink and fade",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+                "exit": {
+                  "kind": "fade"
+                }
+              },
+              {
+                "id": "card-fork",
+                "role": "element",
+                "time": [
+                  0.0,
+                  5.09
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "card and pencil gone in clear",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+                "exit": {
+                  "kind": "cut"
+                }
+              },
+              {
+                "id": "tray",
+                "role": "element",
+                "time": [
+                  4.05,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "slide"
+                },
+                "why": "pale ceramic tray drops centre, only new thing, stage for next",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B009",
+          "visual": {
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14 #B009",
+            "legacy_picture": true,
+            "background": {
+              "asset": "workshop-opening-set",
+              "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+            },
+            "camera": {
+              "move": "push",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "wide workshop"
+                },
+                {
+                  "at": 0.16,
+                  "pose": "push down toward tray"
+                },
+                {
+                  "at": 1.51,
+                  "pose": "overhead tray, book upper left, CRT right edge"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "lets try the simplest thing",
+              "move": "push",
+              "why": "single push down onto tray hands off to Unit 2; U1 owns split B009 sentence 1",
+              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+            },
+            "layers": [
+              {
+                "id": "dictionary-closed",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "closed book upper left in overhead view",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+              },
+              {
+                "id": "crt-computer",
+                "role": "environment",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "CRT and keyboard cut off at right edge overhead",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+              },
+              {
+                "id": "tray",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "tray centre, push target, continues Unit 2",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
