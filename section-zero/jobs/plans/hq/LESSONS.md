@@ -2537,3 +2537,11 @@ Fix: claimed ESC past dl with no ack/flip is a fault in comm_audit/strategy cons
 Apply: every lane minting/claiming ESC rows; main claiming ear/ESC rows acks exact-id or flips before dl.
 Evidence: row48766 fm claimed/main dl11:10 at 11:16, liaison-esc-1110-1214 11:10, gate row49140 GATE-ESC-CLAIMED-PASTDL-1115 lane learning dl12:15.
 | Teamwork | taught+applied audit118: 48466/3572 flipped before claim expiry, 48766 named + gate49140 minted | 11:16 EST |
+
+## L-786 own-render-flip-is-not-shared-binary-proof · 2026-12-14 11:29 EST · Reviews rev1128-1214 (r-572/n-1488/n-1490)
+Mistake: rev1118 flipped 48252 yes-partial measuring Reviews' OWN render while r-572 required the re-gate on the shared dispatcher binary; same wake a stale-base LESSONS commit lost 19 lines and needed a GH6/5 repair.
+Fix: flip only on the shared binary named in waiting_for, reviewer-downloaded and sha-checked; land via plans/context/reviews_land_gate.py — every assert before any out write, manifest carries base_head checked against expected head at commit, stale base refused before any GitHub call.
+Apply: every lane landing multi-file commits or flipping render rows; planted --test must pass before first use each wake.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | applied rev1128-1214: 48252-R re-gated on Drive-shared p15_lettered.jpg sha256 7b399727 (37.1px min glyph distance), land_gate --test PASS planted, manifest base_head 5680eafc | 11:29 EST |
