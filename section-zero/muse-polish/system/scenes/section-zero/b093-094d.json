@@ -4,7 +4,9 @@
   "SKEL-FIX-B092-B094D-SUBGAPS (row 6105, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B092->B092a 0.595895 / B092a->B092b 0.606708 / B094->B094a 0.606479 / B094a->B094b 0.616167 / B094b->B094c 0.592313 / B094c->B094d 0.606104 / B094d->B094e 0.619604 -> 0.650 each; chain shifts B092a+ +0.054105, B092b+ +0.043292, B094a+ +0.043521, B094b+ +0.033833, B094c+ +0.057687, B094d+ +0.043896, B094e+ +0.030396 (total +0.306730 on B094e and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "ATOM-GAP-B093-B094 (row 6165, 2026-12-12): over-ceiling gap (-35 dB d=0.05) B093->B094 0.901062 -> 0.650; chain shifts (earlier) B094+ -0.251062 (total -0.251062 on B094 and every later beat, fragments b094e-094j/b095-099/b102-109, alt forks/rejoins at or after B094, U07 end/U08, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "TX-U09-LOCK row 11236: 13 node local times +28.773621 s with the Unit 9 insert (film clock hold removed; local = global - 60.829333).",
-  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B094 B094.3 B094.2 B088 B088.1 B088.2 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count."
+  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B094 B094.3 B094.2 B088 B088.1 B088.2 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
+  "LAYER-B088-5 (row 3461, 2026-12-14): B088 audio.pace PASS - locked Unit 10 line, 18 hand syl / 3.507 s speech-only = 5.133 syl/s in 4.8-5.4 band, Ravi take ravi-b088 unchanged, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B088, 0] only, no absolute film second added.",
+  "LAYER-B094-5 (row 3497, 2026-12-14): B094 audio.pace PASS - locked Unit 10 line, 19 hand syl / 3.805 s speech-only = 4.994 syl/s in 4.8-5.4 band, Ravi take ravi-b094 unchanged, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B094, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -35,7 +37,29 @@
      804.517814
     ]
    },
-   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094"
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B094",
+      0
+     ],
+     "status": "pass-no-retake",
+     "take": "ravi-b094 (assets/audio/voice/placeholder-ravi/B094_ravi.wav, sha256 90a66266c086f1be0963266ee5e8ca13ed4ab4cdd29cde2969ad6fb40d40c27f, dur 4.593167 s, clip voice-b094 at 0.25 beat-local, tts speed 110 TX-U10-LOCK row 11762, never clone until FINAL-RUN, never time-stretched)",
+     "syllables": 19,
+     "speech_only_s": 3.805,
+     "pace_syl_s": 4.994,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS: 19 hand syllables / 3.805 s speech-only = 4.994 syl/s, inside 4.8-5.4 band - no re-take, no timing/pause/picture change; pre-lock calculator narration superseded by Unit 10 lock",
+     "method": "hand count away=2 itself=2 quality=3 being=2 (pace_counter.py MULTI lacks those four and reads 14 syl / 3.680 OUT - counter gap, not a take defect); speech-only via pace_counter.speech_s (-35 dBFS, silences >=0.05 s removed, 7 silences) on the staging wav, sha256 matches asset record; matches clip why pace 4.994 already declared",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the ness-itself line must land at speaking pace so the quality-of-being reveal registers before B094.3 lines the ness steps up into one direction",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:22 (B094 locked line, Hadi lock 2026-12-13 04:25); plans/context/audio/pace_counter.py speech_s definition"
+    }
+   }
   },
   {
    "id": "B094.3",
@@ -125,7 +149,29 @@
      816.083148
     ]
    },
-   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B088"
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B088",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B088",
+      0
+     ],
+     "status": "pass-no-retake",
+     "take": "ravi-b088 (assets/audio/voice/placeholder-ravi/B088_ravi.wav, sha256 ba4c865580b75079eba6dfec15b63e926c7061301b41f400ef2ac1c2ba63d59c, dur 3.933167 s, clip voice-b088 at 0.25 beat-local, tts speed 118 TX-U10-LOCK row 11762, never clone until FINAL-RUN, never time-stretched)",
+     "syllables": 18,
+     "speech_only_s": 3.507,
+     "pace_syl_s": 5.133,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS: 18 hand syllables / 3.507 s speech-only = 5.133 syl/s, inside 4.8-5.4 band - no re-take, no timing/pause/picture change; pre-lock dictionary-definition narration superseded by Unit 10 lock",
+     "method": "hand count center=2 traveled=2 into=2 (pace_counter.py MULTI lacks those three and reads 15 syl / 4.278 OUT - counter gap, not a take defect); speech-only via pace_counter.speech_s (-35 dBFS, silences >=0.05 s removed) on the staging wav, sha256 matches asset record; matches clip why pace 5.133 already declared",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the step-back line must land at speaking pace so the whole traveled path can come into view in one breath before B088.1 names boat direction end to end",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:25 (B088 locked line, Hadi lock 2026-12-13 04:25); plans/context/B088.md UNIT anchor; plans/context/audio/pace_counter.py speech_s definition"
+    }
+   }
   },
   {
    "id": "B088.1",

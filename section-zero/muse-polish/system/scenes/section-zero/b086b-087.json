@@ -17,7 +17,8 @@
   "LAYER-B087-3 (row 3453, 2026-12-14): B087 visual.camera one locked-wide static pose key at [@B087, 0], hold whole silent beat, no zoom/pan/cut, push-in deferred to B087.1 (CHOREOGRAPHY_DETAIL_G4.md:64); staging only, AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), b087-void absent (3451 artifact lost, sibling 3452 caveat) - void restoration owed, not faked; beat-local anchor only, no absolute film second added.",
   "LAYER-B087-4 (row 3454, 2026-12-14): B087 visual.pulses declared none - locked silent ~4 s beat has zero spoken mentions, so zero pulses (boatness brightening row 3452 is asset reveal, not a narration pulse; first boatness pulse at B087.1 naming). AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging only; b087-void absent (3451 lost in migration) owed. Beat-local anchor [@B087, 0] only, no absolute film second added.",
   "LAYER-B086c-5 (row 3437, 2026-12-14): B086.3 audio.pace in-band-no-retake - Ravi take re-measured 62 syl hand count / speech-only = 4.926 syl/s inside 4.8-5.4 (asset note 65 syl/5.164 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.3, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
-  "LAYER-B087-5 (row 3455, 2026-12-14): B087 audio.pace silent-no-take - locked Unit 10 B087 is silent ~4 s, 0 syllables, no Ravi take/voice-b087 clip, pace band 4.8-5.4 syl/s N/A, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B087, 0] only, no absolute film second added."
+  "LAYER-B087-5 (row 3455, 2026-12-14): B087 audio.pace silent-no-take - locked Unit 10 B087 is silent ~4 s, 0 syllables, no Ravi take/voice-b087 clip, pace band 4.8-5.4 syl/s N/A, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B087, 0] only, no absolute film second added.",
+  "LAYER-B086e-5 (row 3449, 2026-12-14): B086.5 audio.pace in-band-no-retake - Ravi take re-measured 28 syl hand count (twenty seventeen year reading, same-voice TTS duration check) / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4 (asset note 27 syl/5.078 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.5, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1."
  ],
  "beats": [
   {
@@ -510,7 +511,32 @@
      731.616856
     ]
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.5"
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.5",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.5",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.5 (assets/audio/voice/placeholder-ravi/B086.5_ravi.wav, sha256 df94972a88fea3c473aa72a9d908629d051c1bb675308a235888362b388bdb09, tts speed 112, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 28,
+     "syllable_count": "hand/dictionary count: In fact the (3) + twenty seventeen (5, year reading; same-voice TTS check 2026-12-14: spelled twenty seventeen line 6.157 s vs take 6.144 s, spelled two thousand seventeen 6.443 s) + Google paper behind today's language models (12) + was first tested on translation (8) = 28; asset note counted 27 (5.078 syl/s) - in band under either count, disclosed not hidden; pace_counter.py syl undercounts digits/unlisted words here so only its speech_s method is used",
+     "take_dur_s": 6.144417,
+     "internal_silence_s": 0.827812,
+     "speech_only_s": 5.316605,
+     "pace_syl_s": 5.267,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 28 syl / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4, no re-take, no timing/pause change",
+     "method": "ffmpeg silencedetect noise=-35dB:d=0.05 on the take in this mirror: 6 silences sum 0.827812 s, speech-only = 6.144417 - 0.827812 = 5.316605 s (plans/context/audio/pace_counter.py speech_s definition)",
+     "gate": "AUDIO-BASE-100 still pending (ear rows 46354/19720/45051/34787 owed); pace is the audio layer itself and is in band, so declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line dates the translation-first paper before the language-model claim; in-band pace lets the year and paper land as one fact, and the final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:16 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.5 note in this fragment (TX-U09-LOCK row 11236)"
+    }
+   }
   },
   {
    "id": "B086.6",
