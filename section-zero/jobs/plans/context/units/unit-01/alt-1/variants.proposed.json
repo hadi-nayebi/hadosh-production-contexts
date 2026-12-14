@@ -2,11 +2,10 @@
  "variants": {
   "alt-u01-1": {
    "scope": "unit",
-   "_proposed": "row 8434 UALT-U01-1; unit scope waits on row 8464 (UALT-ABUNIT); audio/nodes owed by ALT-ADD rows 25222/25262; Ravi TTS only, no clone voice",
+   "unit": "U01",
+   "_proposed": "row 25857 UALT-U01-1-R compartment conversion of row 8434 proposal; rejoin_beat B008 = unit last beat, rejoin at its end = B009 hinge (VARIANTS.md scope unit; validator refuses B009 outside unit); audio/nodes land via ALT-ADD rows 25222/25262; Ravi TTS only, no clone voice",
    "fork_beat": "B001",
-   "rejoin_beat": "B009",
-   "fork": 0.0,
-   "rejoin": 38.578,
+   "rejoin_beat": "B008",
    "default": "a",
    "decided": null,
    "options": [
@@ -29,104 +28,160 @@
      "id": "b",
      "label": "B · hook first (payoff, then How?)",
      "picture": "own",
-     "length": 38.578,
+     "src": "plans/context/units/unit-01/alt-1/REASON.md (hook-first, row 8434)",
      "beats": [
       {
        "id": "B001",
-       "start": 0.0,
-       "end": 5.267,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/alt-1/REASON.md#B001 (changed line, row 8434)",
+       "timing": {
+        "hold_s": 5.267
+       },
        "written": {
         "narration": "A language model turns words into numbers — without losing their meaning."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        },
        "_changed": true
       },
       {
        "id": "B002",
-       "start": 5.267,
-       "end": 9.367,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/alt-1/REASON.md#B002 (changed line, row 8434)",
+       "timing": {
+        "hold_s": 4.1
+       },
        "written": {
         "narration": "How? Suppose I gave you every word in English, and asked you to do one thing."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        },
        "_changed": true
       },
       {
        "id": "B003",
-       "start": 9.367,
-       "end": 14.1,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/transcript-beats.md#B003",
+       "timing": {
+        "hold_s": 4.733
+       },
        "written": {
         "narration": "Turn each word into numbers in such a way that a computer could understand what they mean."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        }
       },
       {
        "id": "B004",
-       "start": 14.1,
-       "end": 16.267,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/transcript-beats.md#B004",
+       "timing": {
+        "hold_s": 2.167
+       },
        "written": {
         "narration": "Where would you begin?"
        },
        "visual": {
-        "layers": []
+        "nodes": []
        }
       },
       {
        "id": "B005",
-       "start": 16.267,
-       "end": 20.3,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/transcript-beats.md#B005",
+       "timing": {
+        "hold_s": 4.033
+       },
        "written": {
         "narration": "At a few points, we will stop just where that idea runs into trouble."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        }
       },
       {
        "id": "B006",
-       "start": 20.3,
-       "end": 23.9,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/transcript-beats.md#B006",
+       "timing": {
+        "hold_s": 3.6
+       },
        "written": {
         "narration": "Before the answer appears, try to find the next move."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        }
       },
       {
        "id": "B007",
-       "start": 23.9,
-       "end": 33.478,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/transcript-beats.md#B007",
+       "timing": {
+        "hold_s": 9.578
+       },
        "written": {
         "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        }
       },
       {
        "id": "B008",
-       "start": 33.478,
-       "end": 38.578,
+       "unit": "U01",
+       "src": "plans/context/units/unit-01/transcript-beats.md#B008",
+       "timing": {
+        "hold_s": 5.1
+       },
        "written": {
         "narration": "And the picture you develop here will be one of our tools throughout the rest of the series."
        },
        "visual": {
-        "layers": []
+        "nodes": []
        }
       }
      ],
+     "visual": {
+      "nodes": []
+     },
      "nodes": [],
-     "audio": [],
-     "_owed": "nodes (sign/curl payoff layer) + Ravi TTS takes B001/B002 via ALT-ADD rows 25222/25262, staging only (stage_writer.py), validator 0 errors + identity frames before playable"
+     "audio": [
+      {
+       "id": "voice-alt-u01-1-b001",
+       "beat": "B001",
+       "at": 1.1,
+       "asset": "alt-u01-1-b001-ravi",
+       "voices": {
+        "ravi": "alt-u01-1-b001-ravi"
+       }
+      },
+      {
+       "id": "voice-alt-u01-1-b002",
+       "beat": "B002",
+       "at": 0.09,
+       "asset": "alt-u01-1-b002-ravi",
+       "voices": {
+        "ravi": "alt-u01-1-b002-ravi"
+       }
+      }
+     ],
+     "_owed": "nodes (sign/curl payoff layer) + asset files/meta via ALT-ADD rows 25222/25262 staging only (stage_writer.py); B002 take file 4.85s exceeds hold_s 4.1 (speech ends beat-local 3.87) - ALT-ADD retimes/trims, never stretch; B003-B008 unchanged lines reuse inline takes at landing; validator 0 errors + identity frames before playable"
     }
    ]
+  }
+ },
+ "assets": {
+  "alt-u01-1-b001-ravi": {
+   "src": "assets/audio/voice/alt/B001-b_ravi.wav",
+   "_owed": "file + dur_s/speech_s/sha256 via ALT-ADD-B001 row 25222 (centre take sha256 fcdf920e9ce98e21f3adece5ead6c0ca74cfd12af97faacc9a1cc18851070066, Ravi TTS only)"
+  },
+  "alt-u01-1-b002-ravi": {
+   "src": "assets/audio/voice/alt/B002-b_ravi.wav",
+   "_owed": "file + dur_s/speech_s/sha256 via ALT-ADD-B002 row 25262 (take sha256 7223c6373b0b4b73d1837f641afe93efb7c3a3de0fd3ed9dc59487e350679664, Ravi TTS only)"
   }
  }
 }

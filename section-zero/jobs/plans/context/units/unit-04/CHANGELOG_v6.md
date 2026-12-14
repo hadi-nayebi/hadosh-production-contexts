@@ -15,3 +15,8 @@ Art unchanged (stamped by Hadi on v4, 02:46). Consolidation only.
 10. **P17 keeps its authored sentence split.** Measured: with drawn content protected, no spot on the stamped art fits sentence 2 at the 42 px lettering floor (widest free column 288 px, narrowest balloon 303 px; all 12 alternative splits also fail). Balloon 1 "Where could its arrow go?" stays top-right inside the panel; balloon 2 breaks the frame and sits BELOW the panel, right-aligned under the caption (comic convention; covers no art). The timeline on that page moves down to make room. Recorded in balloons_drawn_v6.json (`outside_panel`).
 11. The default balloon-1 ban zone no longer applies to P17 (it used pixel boxes against fractional coordinates, so it never matched anything; noted for P12–P16, where reading order is enforced by the order rule instead).
 Art unchanged. transcript_check_u04.py: 13 beats, 18 drawn panels, 0 mismatches.
+
+## v6 rebuild 3 (row 23430, 2026-12-13 ~20:05 EST) — sha 62b0cfab…
+12. fresh_check_v9 v10 (14/18; OFF P10/P12/P13/P14 on faint plaques/ghost/rim): keep-outs added (+9 panel px = 7.2 native margin) for galleon plaque (P10/P12/P13), carrack (P12/P13), runabout (P12), tray back rim (P13), Size ghost (P14); in make_desc_v6.py and desc_v6.json. Lettering may drop to the 42 px LETTERING_STANDARD floor as a last resort (P12 b1, P13 b1, P14 b2).
+13. Linked splits now prefer a phrase (comma) break and KEEP the comma (transcript_check caught "map," / "own," dropped: 2 → 0 mismatches). P16 now splits "…of its own,…" / "…we'd need a fourth number."
+14. Page 1: "What changed" item and "What's left" list rewritten to match this build (5 items, fits its box).

@@ -1,0 +1,10 @@
+# UALT-U01-1-R report (row 25857, 2026-12-13 20:02-20:08 EST)
+Redo of UALT-U01-1 (8434) per REVIEW-CTXREV1953 effective=no: alt-1 variants.proposed.json converted to compartment form. PDF/REASON untouched (PDF sha256 b72633c565f3e17ff663bfe5382ebe890c7dad33733f733213386c0ca96936e1, 6pp, as verified).
+STATS new_items=5 sourced_items=5 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=1 json_writes=0 plan_ready=no
+CLAIMS:
+1. No stored seconds: fork/rejoin/length and beat start/end removed (grep count 0); scope unit, unit U01, fork_beat B001, rejoin_beat B008, default a inline B001-B008, decided null — src: plans/context/units/unit-01/alt-1/variants.proposed.json sha256 b28a2cba9a15a5ac511aacd5e97c2823989d59f74302db2f3335ca9e6e13eac7.
+2. Correction to the row measurable: rejoin_beat B009 is refused by the landed validator ("rejoin_beat B009 is outside unit U01 (scope unit rejoins at its last beat B008 end, the next hinge)", planted check this run); B008 end is the B009 hinge, so B008 is the compartment form — src: system/compiler/v2/VARIANTS.md scope unit (8464 tree), validator output in row 25857.
+3. Option b is a full unit container: 8 beat compartments, timing.hold_s 5.267/4.1/4.733/2.167/4.033/3.6/9.578/5.1 (derived length 38.578), src on option and every beat, visual.nodes [] owed to ALT-ADD — src: variants.proposed.json.
+4. Clips {beat, at} Ravi TTS only: B001 at 1.1, B002 at 0.09, voices {ravi} only, no clone/hadi mode; asset ids alt-u01-1-b001-ravi/b002-ravi with take sha256 from rows 25222/25262, files/meta owed at staging landing; B002 file 4.85s > hold_s 4.1 named in _owed (retime/trim, never stretch) — src: variants.proposed.json, plans/jobs/ctx/25222.md, 25262.md.
+5. validate_compartments accepts it planted in a scratch tree: hardlink copy of work/8464-root, variants+assets merged into b001-005 fragment, "COMPARTMENTS 0 errors, 0 warnings" (195 beats, duration 1199.819254 unchanged); scratch deleted after — src: validator run 2026-12-13 20:07 EST, row 25857.
+Check: ALT-ADD rows 25222/25262 land option b on staging via stage_writer.py (asset files/meta, nodes, identity frames); fresh review of this row.

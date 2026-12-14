@@ -1,0 +1,167 @@
+{
+ "variants": {
+  "alt-u01-2": {
+   "scope": "unit",
+   "unit": "unit-01",
+   "_proposed": "row 8444 UALT-U01-2 question-first cold open; Ravi TTS only, no clone voice (final run only); audio/nodes owed by ALT-ADD rows 25897/25937",
+   "fork_beat": "B001",
+   "rejoin_beat": "B009",
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · approved v9 (default)",
+     "inline": true,
+     "beats": [
+      "B001",
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "B006",
+      "B007",
+      "B008"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "B · question first (cold open, task card sooner)",
+     "picture": "own",
+     "beats": [
+      {
+       "id": "B001",
+       "timing": {
+        "hold_s": 4.46
+       },
+       "written": {
+        "narration": "How does a language model turn words into numbers without losing their meaning?"
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/alt-2/REASON.md",
+       "_changed": true
+      },
+      {
+       "id": "B002",
+       "timing": {
+        "hold_s": 3.5
+       },
+       "written": {
+        "narration": "Suppose I gave you every word in English, and asked for one thing."
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/alt-2/REASON.md",
+       "_changed": true
+      },
+      {
+       "id": "B003",
+       "timing": {
+        "hold_s": 4.733
+       },
+       "written": {
+        "narration": "Turn each word into numbers in such a way that a computer could understand what they mean."
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/desc_v4.json (approved v9, unchanged)"
+      },
+      {
+       "id": "B004",
+       "timing": {
+        "hold_s": 2.167
+       },
+       "written": {
+        "narration": "Where would you begin?"
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/desc_v4.json (approved v9, unchanged)"
+      },
+      {
+       "id": "B005",
+       "timing": {
+        "hold_s": 4.033
+       },
+       "written": {
+        "narration": "At a few points, we will stop just where that idea runs into trouble."
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/desc_v4.json (approved v9, unchanged)"
+      },
+      {
+       "id": "B006",
+       "timing": {
+        "hold_s": 3.6
+       },
+       "written": {
+        "narration": "Before the answer appears, try to find the next move."
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/desc_v4.json (approved v9, unchanged)"
+      },
+      {
+       "id": "B007",
+       "timing": {
+        "hold_s": 9.578
+       },
+       "written": {
+        "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/desc_v4.json (approved v9, unchanged)"
+      },
+      {
+       "id": "B008",
+       "timing": {
+        "hold_s": 5.1
+       },
+       "written": {
+        "narration": "And the picture you develop here will be one of our tools throughout the rest of the series."
+       },
+       "visual": {
+        "layers": []
+       },
+       "src": "plans/context/units/unit-01/desc_v4.json (approved v9, unchanged)"
+      }
+     ],
+     "clips": [
+      {
+       "beat": "B001",
+       "at": 0.1,
+       "voices": {
+        "ravi": {
+         "asset": "alt-u01-2-b001-ravi"
+        }
+       },
+       "src": "row 25897 ALT-ADD-U01-2-B001 (Ravi TTS take owed, pace 4.8-5.4 measured)"
+      },
+      {
+       "beat": "B002",
+       "at": 0.05,
+       "voices": {
+        "ravi": {
+         "asset": "alt-u01-2-b002-ravi"
+        }
+       },
+       "src": "row 25937 ALT-ADD-U01-2-B002 (Ravi TTS take owed, pace 4.8-5.4 measured)"
+      }
+     ],
+     "nodes": [],
+     "_owed": "workshop-reveal nodes B001 + Ravi TTS takes B001/B002 via ALT-ADD rows 25897/25937, staging only (stage_writer.py), validator 0 errors + identity frames before playable; unchanged B003-B008 reuse approved takes/nodes at build"
+    }
+   ]
+  }
+ }
+}

@@ -3003,6 +3003,30 @@ Applied by:
 |---|---|---|
 | Ravi | MAIN1955 report fm -> manifesto-20 path, counter 2->0 | 20:03 EST |
 
+## Applied-by — Converge, L-650..L-658 (CONVERGE-2005-1213, 2026-12-13 20:08 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-650 subbeat-siblings-missed-after-parent-close | applied: grep n-1012/n-1019/n-1023/n-1024/n-1025 across plans/context/B*.md =0 before append, sibling copies checked same run | 20:08 EST |
+| L-651 stale-panel-ages-freeze | applied: HQ/hub ages quoted from fresh pull 20:05 / hub regen 20:07, no cached age shipped | 20:08 EST |
+| L-652 binary-claimed-landed-not-in-checkout | applied: B001/B002 binaries credited from receiver byteSize/oid at named head (n-1017/n-1025), never checkout find | 20:08 EST |
+| L-653 shared-append-target-is-not-stale | not relevant: no stale/duplicate flag trusted this run | 20:08 EST |
+| L-654 review-job-key-is-not-fm-id | applied: row 26057 fm id CONVERGE-2005-1213, no review block / ghost key minted | 20:08 EST |
+| L-655 status-ack-blind-counter | applied: merged HQ ids cited in beat-file bodies, not status flip alone | 20:08 EST |
+| L-656 parent-close-sweep-includes-undotted-siblings | applied: owner-row grep across B*.md (25222/25262/1559/13342 ids in src lines), every copy stamped | 20:08 EST |
+| L-657 help-text-hides-flags | not relevant: no CLI flag added this run | 20:08 EST |
+| L-658 report-fm-must-name-existing-file | applied: row 26057 report fm names plans/context/B001.md CONVERGE-2005-1213, existing file + token | 20:08 EST |
+Stamp: Converge applied through L-658, CONVERGE-2005-1213 20:08 EST.
+
+## L-659 gap-close-leaves-stale-fm-counter · 2026-12-13 20:08 EST · Ravi TLDR-1957-1213 row25900 — closing voice/staging gap lines for two hours left beat fm gaps_open=3 while counted gaps=1 on 61 beats (B088.1-B107.1); any counter or worker reading fm instead of the scorer invents 2 open gaps per beat.
+- **Mistake:** gap closure stamped the line but never rewrote the beat front-matter counter in the same commit.
+- **Fix:** after any gap-close sweep, run completeness.py --gaps <beats> --fix-fm and re-scan to 0 STALE in the same run (61 fixed, verified 0 STALE, TLDR-1957-1213).
+- **Apply elsewhere:** every lane closing gap lines finishes with --fix-fm on the touched beats; fm gaps_open is a cache, the counted lines govern.
+- **Evidence:** completeness.py --gaps B088.1..B107.1 STALE 61 -> 0 after --fix-fm 20:07 EST; B103.4 counted 2 (picture + guess/gas) kept honest.
+Applied by:
+| Ravi | taught+applied: 61 fm counters fixed, 0 STALE re-scan | 20:08 EST |
+| Ravi | L-656 parent-close-sweep applied: owner-row grep, no new stale voice/staging copies found, remaining 77 gaps are picture (76 beats) + B103.4 word | 20:08 EST |
+| Ravi | L-657 help-text-hides-flags applied: --gaps/--fix-fm used from help text this run | 20:08 EST |
+| Ravi | L-658 report-fm-must-name-existing-file applied: row25900 report fm = plans/context/B095.3.md existing file | 20:08 EST |
 ## Applied-by — Learning (Noema), L-657 + L-658 + L-656 head-verify + L-654 remaining (learn2007-1213, 2026-12-13 20:09 EST, answering r-390 + r-391; LESSONS single-writer)
 | Lesson | Learning applied | Time |
 |---|---|---|

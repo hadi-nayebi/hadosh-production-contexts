@@ -1,0 +1,78 @@
+{
+ "unit": "unit-01",
+ "version": "ALT-3",
+ "eta_final_est": "on Hadi pick (never blocks)",
+ "eta_note": "alternate only; default v9 approved 100% keeps playing",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Actual visual every panel",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "P04-P14 approved groundtruth/v1 frames; P01-P03 NEW VISUAL proposed framing simulated from own frames p01-p03, labelled, not yet rendered as film"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (approved transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "desc_alt3.json balloons = approved desc_v4 verbatim; narration unchanged B001-B009"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "not yet: fresh-worker check owed before any Hadi showing"
+  },
+  {
+   "id": "description",
+   "label": "Every line: spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_alt3.json 14 panels, screen clock, camera move named beat-local in P01-P03"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen seconds)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "same screen clock as approved desc_v4; total 40.09 s unchanged, 0 s delta"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style panels",
+   "weight": 15,
+   "done": 0.5,
+   "evidence": "approved frames reused; P01-P03 proposed framing not yet comic-restyled"
+  },
+  {
+   "id": "collage",
+   "label": "Comic collage pages, 2x2",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "this PDF: 4 storyboard pages 2x2 with panel strips"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check (Noema/fresh)",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "owed"
+  },
+  {
+   "id": "reason",
+   "label": "REASON.md: outside source + ARC-1",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "REASON.md: push-in sources + ARC-1 separate camera move + risks"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval / pick",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "never blocks; decided null, default plays"
+  }
+ ]
+}

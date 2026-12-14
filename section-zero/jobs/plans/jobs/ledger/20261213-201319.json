@@ -1,0 +1,566 @@
+[
+ {
+  "job_id": "JSONC-UNPARK-1828",
+  "author": "ravi",
+  "files": [
+   "context/reports/JSONC-UNPARK-1828.md",
+   "jobs/ctx/25516.md",
+   "jobs/ctx/8444.md",
+   "jobs/ctx/8454.md",
+   "jobs/ctx/RETIRED-BEAT.md"
+  ],
+  "lines_added": 160,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "JSONC-UNPARK-1828.md": [
+    0,
+    5157
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "staging compartments landed eafe871c; 276 rows unparked beat-local, 110 stay parked, Unit 1 rows settled",
+  "enqueued_at": 1797209534.918168
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "playbooks/ALT.md",
+   "shared/README.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-2000 liaison n-1021..n-1023"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2010 liaison n-1026..n-1028: B002 retime decision, ALT window-fit, shared weakest B082.4+proposal expiry",
+  "enqueued_at": 1797210103.7630296
+ },
+ {
+  "job_id": "GAPCLOSE-REV1718-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1718-1213.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797210419.0151114
+ },
+ {
+  "job_id": "GAPCLOSE-REV1728-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1728-1213.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797210420.7001839
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-8",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U01-8.md",
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7183.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-VERIFY-U01-8.md": [
+    0,
+    2059
+   ],
+   "VERIFY.md": [
+    6276,
+    7796
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "UPDF-VERIFY-U01-8 PASS one NUMBERS swell peak 26.185 VERIFY row",
+  "enqueued_at": 1797210421.3287556
+ },
+ {
+  "job_id": "CONVERGE-2005-1213",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B002.md",
+   "context/B014.md",
+   "context/B107.4.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/26057.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B001.md": [
+    44944,
+    45586
+   ],
+   "B002.md": [
+    48142,
+    48760
+   ],
+   "B014.md": [
+    40400,
+    40817
+   ],
+   "B107.4.md": [
+    3065,
+    3762
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B001 B002 B014 B107.4 governing rows n-1009..n-1025 HQ union 1499 lessons L-650..L-658 hub regen",
+  "enqueued_at": 1797210550.6385481
+ },
+ {
+  "job_id": "UALT-U01-1-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UALT-U01-1-R.md",
+   "context/units/unit-01/alt-1/variants.proposed.json",
+   "jobs/ctx/25857.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "UALT-U01-1-R.md": [
+    0,
+    2169
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UALT-U01-1-R done-unreviewed: alt-1 variants.proposed.json compartment form (hold_s beats, {beat,at} Ravi clips, rejoin B008 hinge), validator 0 errors planted",
+  "enqueued_at": 1797210559.73522
+ },
+ {
+  "job_id": "SHARED-GEMINI-APPLY-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW_NOEMA_GEMINI_20261213.md",
+   "context/reports/SHARED-DELIVERABLE-CONTRACT.md",
+   "context/reports/SHARED-FEEL-PACING.md",
+   "context/reports/SHARED-GEMINI-APPLY-1213.md",
+   "context/reports/SHARED-VISUAL-REQUIREMENTS.md",
+   "jobs/ctx/23670.md",
+   "jobs/ctx/23710.md",
+   "jobs/ctx/23750.md",
+   "jobs/ctx/23790.md",
+   "jobs/ctx/23830.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/23910.md",
+   "jobs/ctx/26257.md",
+   "jobs/ctx/HADI-SHARED-CORE.md",
+   "shared/CHANGELOG.md",
+   "shared/DELIVERABLE_CONTRACT.md",
+   "shared/FEEL_AND_PACING.md",
+   "shared/README.md",
+   "shared/REVIEWS/GEMINI_20261213.md",
+   "shared/REVIEWS/README.md",
+   "shared/STORY.md",
+   "shared/VISUAL_REQUIREMENTS.md"
+  ],
+  "lines_added": 406,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "REVIEW_NOEMA_GEMINI_20261213.md": [
+    0,
+    13534
+   ],
+   "SHARED-DELIVERABLE-CONTRACT.md": [
+    0,
+    392
+   ],
+   "SHARED-FEEL-PACING.md": [
+    0,
+    378
+   ],
+   "SHARED-GEMINI-APPLY-1213.md": [
+    0,
+    1781
+   ],
+   "SHARED-VISUAL-REQUIREMENTS.md": [
+    0,
+    390
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: Hadi 19:59: apply Gemini review to shared pack for all producer groups; 3 spec files + REVIEWS, README weakest parts, STORY reconcile, CHANGELOG; gate done; rows unparked"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Hadi 19:59: apply Gemini review to shared pack for all producer groups; 3 spec files + REVIEWS, README weakest parts, STORY reconcile, CHANGELOG; gate done; rows unparked",
+  "enqueued_at": 1797210565.3376565
+ },
+ {
+  "job_id": "SYNC-MERGE-2013",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11161.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12493.md",
+   "jobs/ctx/22536.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2013",
+  "author": "ravi",
+  "files": [
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B088.3.md",
+   "context/B088.4.md",
+   "context/B088.5.md",
+   "context/B088.6.md",
+   "context/B088.7.md",
+   "context/B090.1.md",
+   "context/B091.3.md",
+   "context/B091.4.md",
+   "context/B091.md",
+   "context/B095.1.md",
+   "context/B095.2.md",
+   "context/B095.4.md",
+   "context/B095.5.md",
+   "context/B096.1.md",
+   "context/B097.2.md",
+   "context/B097.3.md",
+   "context/B098.1.md",
+   "context/B098.2.md",
+   "context/B098.3.md",
+   "context/B098.md",
+   "context/B099.1.md",
+   "context/B099.2.md",
+   "context/B099.3.md",
+   "context/B100.1.md",
+   "context/B100.2.md",
+   "context/B100.3.md",
+   "context/B100.4.md",
+   "context/B100.md",
+   "context/B101.1.md",
+   "context/B101.2.md",
+   "context/B101.md",
+   "context/B102.1.md",
+   "context/B102.2.md",
+   "context/B102.3.md",
+   "context/B103.1.md",
+   "context/B103.2.md",
+   "context/B103.3.md",
+   "context/B103.4.md",
+   "context/B103.5.md",
+   "context/B103.6.md",
+   "context/B103.7.md",
+   "context/B103.8.md",
+   "context/B103.9.md",
+   "context/B104.1.md",
+   "context/B104.2.md",
+   "context/B104.3.md",
+   "context/B104.4.md",
+   "context/B104.6.md",
+   "context/B104.md",
+   "context/B106.1.md",
+   "context/B106.2.md",
+   "context/B106.3.md",
+   "context/B106.4.md",
+   "context/B106.5.md",
+   "context/B107.1.md",
+   "context/units/unit-01/alt-2/REASON.md",
+   "context/units/unit-01/alt-2/build_alt2.py",
+   "context/units/unit-01/alt-2/consolidation_alt2.json",
+   "context/units/unit-01/alt-2/desc_alt2.json",
+   "context/units/unit-01/alt-2/variants.proposed.json",
+   "context/units/unit-01/alt-3/REASON.md",
+   "context/units/unit-01/alt-3/build_alt3.py",
+   "context/units/unit-01/alt-3/consolidation_alt3.json",
+   "context/units/unit-01/alt-3/desc_alt3.json",
+   "context/units/unit-01/alt-3/variants.proposed.json",
+   "context/units/unit-03/desc_v5.json",
+   "context/units/unit-03/fresh_check_v5.md",
+   "context/units/unit-03/fresh_status.json",
+   "context/units/unit-03/make_desc_v5.py",
+   "context/units/unit-04/CHANGELOG_v6.md",
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 2409,
+  "lines_removed": 106,
+  "beat_bytes": {
+   "B088.1.md": [
+    11712,
+    11712
+   ],
+   "B088.2.md": [
+    12087,
+    12087
+   ],
+   "B088.3.md": [
+    10337,
+    10337
+   ],
+   "B088.4.md": [
+    9666,
+    9666
+   ],
+   "B088.5.md": [
+    9816,
+    9816
+   ],
+   "B088.6.md": [
+    9851,
+    9851
+   ],
+   "B088.7.md": [
+    9856,
+    9856
+   ],
+   "B090.1.md": [
+    13781,
+    13781
+   ],
+   "B091.3.md": [
+    13790,
+    13790
+   ],
+   "B091.4.md": [
+    13252,
+    13252
+   ],
+   "B091.md": [
+    14001,
+    14001
+   ],
+   "B095.1.md": [
+    11489,
+    11489
+   ],
+   "B095.2.md": [
+    10851,
+    10851
+   ],
+   "B095.4.md": [
+    10867,
+    10867
+   ],
+   "B095.5.md": [
+    13152,
+    13152
+   ],
+   "B096.1.md": [
+    10149,
+    10149
+   ],
+   "B097.2.md": [
+    9853,
+    9853
+   ],
+   "B097.3.md": [
+    13448,
+    13448
+   ],
+   "B098.1.md": [
+    13221,
+    13221
+   ],
+   "B098.2.md": [
+    13111,
+    13111
+   ],
+   "B098.3.md": [
+    14426,
+    14426
+   ],
+   "B098.md": [
+    15134,
+    15134
+   ],
+   "B099.1.md": [
+    13939,
+    13939
+   ],
+   "B099.2.md": [
+    14796,
+    14796
+   ],
+   "B099.3.md": [
+    13719,
+    13719
+   ],
+   "B100.1.md": [
+    14968,
+    14968
+   ],
+   "B100.2.md": [
+    14521,
+    14521
+   ],
+   "B100.3.md": [
+    13768,
+    13768
+   ],
+   "B100.4.md": [
+    10897,
+    10897
+   ],
+   "B100.md": [
+    15553,
+    15553
+   ],
+   "B101.1.md": [
+    17892,
+    17892
+   ],
+   "B101.2.md": [
+    10990,
+    10990
+   ],
+   "B101.md": [
+    14010,
+    14010
+   ],
+   "B102.1.md": [
+    9684,
+    9684
+   ],
+   "B102.2.md": [
+    11453,
+    11453
+   ],
+   "B102.3.md": [
+    11307,
+    11307
+   ],
+   "B103.1.md": [
+    10981,
+    10981
+   ],
+   "B103.2.md": [
+    10798,
+    10798
+   ],
+   "B103.3.md": [
+    11087,
+    11087
+   ],
+   "B103.4.md": [
+    11467,
+    11467
+   ],
+   "B103.5.md": [
+    10634,
+    10634
+   ],
+   "B103.6.md": [
+    9886,
+    9886
+   ],
+   "B103.7.md": [
+    10796,
+    10796
+   ],
+   "B103.8.md": [
+    11051,
+    11051
+   ],
+   "B103.9.md": [
+    10074,
+    10074
+   ],
+   "B104.1.md": [
+    13643,
+    13643
+   ],
+   "B104.2.md": [
+    12821,
+    12821
+   ],
+   "B104.3.md": [
+    10298,
+    10298
+   ],
+   "B104.4.md": [
+    8921,
+    8921
+   ],
+   "B104.6.md": [
+    10672,
+    10672
+   ],
+   "B104.md": [
+    13488,
+    13488
+   ],
+   "B106.1.md": [
+    10770,
+    10770
+   ],
+   "B106.2.md": [
+    9801,
+    9801
+   ],
+   "B106.3.md": [
+    2164,
+    2164
+   ],
+   "B106.4.md": [
+    2172,
+    2172
+   ],
+   "B106.5.md": [
+    2053,
+    2053
+   ],
+   "B107.1.md": [
+    3703,
+    3703
+   ],
+   "REASON.md": [
+    0,
+    6902
+   ],
+   "fresh_check_v5.md": [
+    15967,
+    22871
+   ],
+   "CHANGELOG_v6.md": [
+    3623,
+    4391
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 75 drifted text files"
+ }
+]

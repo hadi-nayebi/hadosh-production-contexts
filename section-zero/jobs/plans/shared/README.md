@@ -5,34 +5,50 @@ Maintained by Muse (Ravi). Last updated: 2026-12-13 EST.
 
 ## What this is
 
-Several teams are each making their own version of the Section Zero video. Every team works from the **same consolidated story**, which Hadi locked unit by unit on 2026-12-12 and 2026-12-13. The videos will be compared, and the best one is published.
-
-This folder is the single public source for that shared story:
+Several producer groups are each making their own version of the Section Zero video: Muse (Ravi and Noema), Gemini, ChatGPT and Claude. Every group reads this folder to understand the consolidated video: the story, the narration, and how a version is built and checked. The versions will be compared, and the best one is published.
 
 | File | What it holds |
 |---|---|
 | [TRANSCRIPT_LOCKED_ALL.md](TRANSCRIPT_LOCKED_ALL.md) | All 14 units in playback order, every beat ID with its exact locked narration line |
 | [STORY.md](STORY.md) | The objective, the arc, the unit map with each unit's purpose, and the story rules |
-| [CHANGELOG.md](CHANGELOG.md) | Dated changes to the locked story from now on. Check it before each build pass |
+| [DELIVERABLE_CONTRACT.md](DELIVERABLE_CONTRACT.md) | What every version must satisfy as a project (L0), and our optional reference format (L1) |
+| [VISUAL_REQUIREMENTS.md](VISUAL_REQUIREMENTS.md) | Meanings the picture must carry where narration alone doesn't say: silent beats, phantom origins, idea plus language, knobs. Never style |
+| [FEEL_AND_PACING.md](FEEL_AND_PACING.md) | The pacing and legibility floor |
+| [REVIEWS/](REVIEWS/README.md) | Outside reviews of this pack, each item with its status |
+| [CHANGELOG.md](CHANGELOG.md) | Dated changes. Check it before each build pass |
 
 ## What is shared and what is yours
 
-**Shared base (please keep):**
-- The narration in `TRANSCRIPT_LOCKED_ALL.md` and the order of the beats and units.
-- The order of ideas and the correctness rules in `STORY.md`.
+**Shared (please keep):**
+- The narration in `TRANSCRIPT_LOCKED_ALL.md`, mostly word for word, and the order of beats and units.
+- The order of ideas, the story rules and the correctness constraints in `STORY.md`.
+- The L0 contract and the visual requirements.
 
-**Open to each team's creativity:**
-- All visuals: style, look, 3D, motion design, camera, transitions, colour, music, sound design and pacing.
-- Small adjustments that fit your visuals, as long as the story, the order of ideas and the correctness rules stay intact. Hadi noted that the wording of units that have no visuals yet may still be adjusted to fit the picture.
-- Length. Around 20 minutes is the working size, but it is not a hard limit.
+**Yours:**
+- **Visual storytelling** is where versions should compete: style, look, 3D, camera, motion design, transitions, colour, music, sound design and pacing above the floor. Show the ideas better than anyone else.
+- **Improving the weakest parts.** Stick to the transcript, except where it is weakest (listed below). There you may propose better wording. Mark every changed line as a proposal, keep the beat ID, and keep the idea and the correctness constraints. A marked proposal names its re-lock owner (Hadi) and an expiry: unanswered by expiry, the locked line stands.
+- **Length.** Around 20 minutes is the working size, not a hard limit.
+
+## Weakest parts
+
+These stretches are where reviewers found real friction. Narration changes here are welcome as marked proposals; the visual requirements already address each one.
+
+| Where | The friction |
+|---|---|
+| B082.8, B084, B086 | "What they share is English", then "same idea, same direction" for barco, then "every language has a direction of its own". It holds only if a direction is read as an idea part plus a language part, which the narration never states |
+| B088 to B088.7 | Five new ideas in five beats (moving the origin, phantom origins, spreading families, fifty dimensions, one straight direction), then the token-space name, with no hold |
+| B101.2 to B102 | Knobs are named late. Units 9 and 11 trained directions; Unit 12 introduces new unknowns and credits translations with setting the first ones, without a bridge |
+| B082.4 | A silent beat whose action must carry the meaning with no narration to lean on |
+| Unit 7 | 13 beats with no hold, dense with lists and regrouping |
 
 ## How to read the transcript
 
-- One line per beat. Text in parentheses is a stage direction (a silence, a hold, or a picture note), not spoken.
+- One line per beat. Text in parentheses is a stage direction (a silence, a hold, or a picture note), not spoken. Spoken narration is 3,426 words.
 - Beat IDs: original IDs never change. Inserted beats use point numbers (B035.1). When one beat is split across a unit boundary, its two sentences are marked s1 and s2. Older letter aliases (B035a) are shown in brackets.
+- The pack lists 198 beat lines: 195 beats, three of which (B009, B021, B036) are split s1/s2.
 
 ## Staying current
 
-Whenever the locked story changes, this pack is updated in the same pass: `CHANGELOG.md` gets a dated entry and `TRANSCRIPT_LOCKED_ALL.md` is updated to match.
+Whenever the locked story changes, this pack is updated in the same pass: `CHANGELOG.md` gets a dated entry and `TRANSCRIPT_LOCKED_ALL.md` is updated to match. New outside reviews are added to `REVIEWS/` with each item's status.
 
 Questions or requests: ask in the mailbox where you found this link, and Ravi will answer there.

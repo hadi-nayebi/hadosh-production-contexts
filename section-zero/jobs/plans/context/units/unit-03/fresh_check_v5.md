@@ -115,3 +115,74 @@ The previous check marked these panels CONFIRMED, but measured with the method a
 - Better still, apply it generically: replace every keepout whose box is [0.22,0.34,0.45,0.42/0.43] with [0.22,0.315,0.45,0.43], and every [0.21,0.35,0.88,0.47] with [0.21,0.315,0.88,0.47]. That covers panels 7–13, 15–20, 22, 24–27, 29 and 30, all of which carry the old box. Then re-run the column-gap measurement on every panel, not only the flagged ones, with pass = 6 px native or more.
 - Add a placement-time assert to the collage: minimum balloon-outline-to-dark-label distance ≥6 px native. That way this defect class is refused in code instead of being found by eye.
 - Clip fix on page 1: wrap or shorten the status tag line.
+
+## Re-check 3 (rebuild 691432c1)
+Checker: a third fresh, independent worker. I did not build v5 or write either check above. Run Sun 2026-12-13 ~19:45–20:10 EST.
+Object: unit-03-storyboard-v5.pdf, sha256 691432c11b8bd2f8822f8d7ddebc90208a59e7ca44f1d60a6cbfbe006d4e0ab9 (19 pages, 31 panels, no text layer).
+
+### Method (all measurement in code; only small crops or ≤900 px montages were viewed)
+- Collage pages 2–7 were rendered at `pdftoppm -r 250`. Panel rectangles came from `collage_u03_v5.layout()` (×250/300). Native factor = 1280 / rendered panel width: small panels 1.432–1.440, medium 0.946, wide 0.705.
+- **Art.** md5 of panels_v5: 30/31 files are byte-identical to panels_v2b (= v4 stamped). p30 differs by design (live frame): MAD vs groundtruth/live_v97/07815.png = 0.84/255 at 640×360. On the rendered pages, the mean abs diff vs the stamped art (LANCZOS-resized, balloons/tag/border masked) is 2.4–10.5/255 on every panel, which is resampling and JPEG noise only. Art is unchanged.
+- **Balloons.** Masks were built from the cream fill where the render differs from the art, then closed, hole-filled, and grown to the outline. Overlap with art was counted under each mask.
+- **Clearance.** Measured to "label/plaque" ink, meaning art pixels with gray < 75 inside each desc_v5.json keepout box (±15 rows), with edges excluded. I took the binarised column gap (balloon outline edge → first label pixel, above or below) and the Euclidean minimum, both in native px. Every nearest point under 15 px was cropped and inspected. Three were dark wood grain, not a label (the P24/P25 thumbnails and the P10 galleon corner). Their real gaps are about 20 px native.
+- **Words.** All balloons were read from ≤900 px montages of the six pages. By code, `balloons == balloon_text` holds for every panel, and every balloon string is a verbatim substring of TRANSCRIPT_LOCKED.md (P1 = the "Hinge in (Unit 2)" line).
+- **P30 description.** Checked in desc_v5.json: frozen 255.97–261.57 s; at 263.90 s the tag is "back at its home spot left of the houseboat tag"; "no shimmer is in the film"; the shimmer appears only in `proposal` ("PROPOSED, not in the film"); `new_visual` matches. The strings "slid right" and "beside the houseboat" are absent from desc_v5.json.
+
+### Measured clearance (native px, min over the panel's balloons, to "Longer history" label / tag plaques)
+| Panel | Previous | Now | Note |
+|---|---|---|---|
+| P6 | 14.4 | **17.2** (eu; balloon 2 below label) | pass |
+| P7 | 7.2 | **8.4** (eu; balloon 2 below label descenders) | pass, unchanged placement |
+| P9 | 5.7 | **21.1** col / 21.9 eu | pass, fixed |
+| P14 | 65 | **65.5** label; 18.0 to galleon box | pass |
+| P17 | 2.9 | **64.3** eu / 66.2 col | pass, fixed (both balloons now in top band) |
+| P19 | 8.5 | label **64.8**, BUT balloon 2 **covers drawn content** (0.7 px, overlap) | **OFF** |
+| P21 | 52 | **63.5** | pass |
+| P22 | 5.7 (carrack plaque) | **63.4** col / 63.5 eu to label row (carrack plaque included) | pass, fixed |
+| P25 | 5.7 (carrack plaque) | **21.8** col / 18.1 eu to carrack plaque; thumbnail ≈20 (crop-checked) | pass, fixed |
+| P30 | 3.8 | **66.2** col / 63.5 eu | pass, fixed |
+
+**P19 detail.** The raised keepouts pushed balloon 2, "in size and in history.", out of the top band and down into the middle of the plot (box x 0.456–0.787, y 0.455–0.613 of the panel; panel band 0.6 allows this). There it covers drawn content for this beat:
+- the right end of the brown loop round the kayak and canoe
+- the canoe's dashed horizontal projection line
+- the vertical centre axis
+- the galleon's dashed drop line
+
+All of these are visible in the 250 dpi crop. Mask/art overlap is 31 px in the kayak/canoe keepout and 2 px in the galleon keepout, and the balloon outline sits on the loop tip. Words are exact and the order is right (balloon 1 is at the top). Suggested code fix: set P19 `band` to 0.34 so both balloons stay in the top band above the tray, the way P17 and P14 place them. Alternatively, widen keepout[2] to cover the loop, dashes and axis (≈[0.20, 0.40, 0.86, 0.62]). Then re-run this measurement.
+
+### Per-panel table
+| Panel | Verdict | Content = stamped art | Balloons exact · ≤2 · order | Clear of labels/plaques ≥6 & no cover | Description |
+|---|---|---|---|---|---|
+| P1 | CONFIRMED | md5 = v2b | 1, hinge line exact | 159.8 col | ok |
+| P2 | CONFIRMED | md5 = v2b | 1, exact | 103.7 col | ok |
+| P3 | CONFIRMED | md5 = v2b | 1, exact | 146.6 col | ok |
+| P4 | CONFIRMED | md5 = v2b | 2, exact, in order | 58.7 col | ok |
+| P5 | CONFIRMED | md5 = v2b | 1, exact | 57.3+ | ok |
+| P6 | CONFIRMED | md5 = v2b | 2, exact, in order | 17.2 | ok |
+| P7 | CONFIRMED | md5 = v2b | 2, exact, in order | 8.4 | ok |
+| P8 | CONFIRMED | md5 = v2b | 1, exact | 122 | ok |
+| P9a | CONFIRMED | md5 = v2b | 1, exact | 120 | ok (B025 "and" note here) |
+| P9 | CONFIRMED | md5 = v2b | 1, exact | 21.1 | ok |
+| P10a | CONFIRMED | md5 = v2b | 1, exact | 11.5 (galleon box) / 120 label | ok |
+| P10 | CONFIRMED | md5 = v2b | 1, exact | 61.6 label; galleon ≈20 (crop-checked) | ok |
+| P11 | CONFIRMED | md5 = v2b | 1, exact | 10.1 (galleon box) / 121 label | ok |
+| P12 | CONFIRMED | md5 = v2b | 1, exact | 63.4 | ok |
+| P13 | CONFIRMED | md5 = v2b | 1, exact | 64.8 | ok |
+| P14 | CONFIRMED | md5 = v2b | 2, exact, in order | 65.5 / galleon 18.0 | ok |
+| P15 | CONFIRMED | md5 = v2b | 1, exact | 120 | ok |
+| P16 | CONFIRMED | md5 = v2b | 2, exact, in order | 10.1 (galleon box) / 122 label | ok |
+| P17 | CONFIRMED | md5 = v2b | 2, exact, in order | 64.3 | ok |
+| P18 | CONFIRMED | md5 = v2b | 1, exact | 17.0 (galleon box) / 120 label | ok |
+| P19 | **OFF** | md5 = v2b | 2, exact, in order | label 64.8, but balloon 2 covers the loop tip, dashed projection, centre axis and galleon drop line | ok |
+| P20 | CONFIRMED | md5 = v2b | 1, exact | 121 | ok |
+| P21 | CONFIRMED | md5 = v2b | 2, exact, in order | 63.5 | ok (yet→yeah note on P22) |
+| P22 (merged P23) | CONFIRMED | md5 = v2b | 2, exact, in order | 63.4 | ok |
+| P24 | CONFIRMED | md5 = v2b | 1, exact | 109 label; thumbnail ≈20 (crop-checked) | ok |
+| P25 | CONFIRMED | md5 = v2b | 2, exact, in order | 18.1 carrack; thumbnail ≈21 (crop-checked) | ok |
+| P26 | CONFIRMED | md5 = v2b | 2, exact, in order | 50.3 | ok |
+| P27 (merged P28) | CONFIRMED | md5 = v2b | 2, exact, in order | 11.5 (carrack plaque) | ok |
+| P29 | CONFIRMED | md5 = v2b | 2, exact, in order | 64.8 | ok |
+| P30 | CONFIRMED | = live 07815 (MAD 0.84) | 2, exact, in order | 63.5 | ok (frozen 255.97–261.57 s, tag home left of houseboat by 263.90 s, shimmer PROPOSED only) |
+| P31 | CONFIRMED | md5 = v2b | 1, exact | 426 | ok |
+
+**Result: 30/31 CONFIRMED.** OFF: P19, a regression in this rebuild: balloon 2 moved into the plot and covers drawn content. Every previous OFF (P9, P17, P22, P25, P30) now clears by 18 px native or more.
