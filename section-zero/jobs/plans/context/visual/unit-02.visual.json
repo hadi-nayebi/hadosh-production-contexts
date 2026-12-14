@@ -223,9 +223,9 @@
       },
       "choreography": {
        "idea": "the lookup",
-       "move": "hold",
-       "why": "computer handed a number follows it to a word",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "move": "camera locked overhead; counter-4 pops in below printed 4, lookup-stroke draws up from numeral to yacht label, nothing else moves",
+       "why": "computer handed a number follows it to a word, shown not explained",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md lookup"
       },
       "layers": [
        {
@@ -239,7 +239,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -252,7 +255,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "number-line",
@@ -265,7 +271,10 @@
          "kind": "carry"
         },
         "why": "thin dark-green ticked line across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "numerals-248",
@@ -278,7 +287,10 @@
          "kind": "carry"
         },
         "why": "green numerals 2, 4, 8 printed under line; never move in trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -291,7 +303,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -304,7 +319,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label cream",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -317,7 +335,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "counter-4",
@@ -330,7 +351,10 @@
          "kind": "pop"
         },
         "why": "round dark-green counter with cream 4 arrives below printed 4",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "lookup-stroke",
@@ -372,9 +396,9 @@
       },
       "choreography": {
        "idea": "the name tag",
-       "move": "hold",
+       "move": "yacht label morphs cream to dark green on 'name tag'; counter-4 rises onto line right of 4, free-standing with eyelet; canoe/galleon still",
        "why": "green label plus free counter together name the yacht",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md name tag"
       },
       "layers": [
        {
@@ -388,7 +412,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -401,7 +428,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "number-line",
@@ -414,7 +444,10 @@
          "kind": "carry"
         },
         "why": "thin dark-green ticked line across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "numerals-248",
@@ -427,7 +460,10 @@
          "kind": "carry"
         },
         "why": "green numerals 2, 4, 8 printed under line; never move in trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -440,7 +476,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -453,7 +492,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label dark green, name-tag state",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -466,7 +508,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "counter-4",
@@ -479,7 +524,10 @@
          "kind": "carry"
         },
         "why": "counter rises onto line right of 4, brass eyelet, not yet tied",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-label-green",
@@ -492,7 +540,10 @@
          "kind": "morph"
         },
         "why": "yacht label turns dark green with cream letters on name tag",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -518,9 +569,9 @@
       },
       "choreography": {
        "idea": "only the numbers",
-       "move": "hold",
-       "why": "bare 2, 4, 8 held still; empty felt is the question",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "move": "canoe/yacht/galleon + counter lift/slide away; bare line 2,4,8 holds completely still, empty felt above",
+       "why": "numbers alone say nothing about meaning; empty surface is the answer",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md only the numbers"
       },
       "layers": [
        {
@@ -534,7 +585,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -547,7 +601,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "number-line",
@@ -560,7 +617,10 @@
          "kind": "carry"
         },
         "why": "thin dark-green ticked line across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "numerals-248",
@@ -573,7 +633,10 @@
          "kind": "carry"
         },
         "why": "green numerals 2, 4, 8 printed under line; never move in trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -662,10 +725,10 @@
        ]
       },
       "choreography": {
-       "idea": "twice is arithmetic",
-       "move": "hold",
-       "why": "brass rule measures 4 then 8; twice token anchored to numerals (TARGET)",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "idea": "twice is arithmetic first",
+       "move": "brass rule pops in hinged at 4, second leg swings toward 8 (rule-swing draw); twice-token pops between 4 and 8, pulses just before spoken 'twice'; yacht+galleon slide back over 4/8, token stays unpulsed",
+       "why": "relation seen as a length before any word is placed over it; token stays with numbers",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md twice arithmetic/token stays"
       },
       "layers": [
        {
@@ -679,7 +742,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -692,7 +758,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "number-line",
@@ -705,7 +774,10 @@
          "kind": "carry"
         },
         "why": "thin dark-green ticked line across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "numerals-248",
@@ -718,7 +790,10 @@
          "kind": "carry"
         },
         "why": "green numerals 2, 4, 8 printed under line; never move in trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "brass-rule",
@@ -731,7 +806,10 @@
          "kind": "pop"
         },
         "why": "folding rule hinged at 4 swings second leg to 8, then lies straight 0-8",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "twice-token",
@@ -745,7 +823,10 @@
         },
         "why": "TARGET quoted twice token in numeral ink between 4 and 8, stays put",
         "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
-        "asset": "twice-token"
+        "asset": "twice-token",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -758,7 +839,10 @@
          "kind": "slide"
         },
         "why": "yacht returns above 4 after rule straightens",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -771,7 +855,10 @@
          "kind": "slide"
         },
         "why": "galleon returns above 8; canoe absent",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "rule-swing",
@@ -807,6 +894,9 @@
         "at": {
          "word": "B013.w08",
          "off": -0.02
+        },
+        "exit": {
+         "kind": "carry"
         }
        }
       ]
@@ -833,9 +923,9 @@
       },
       "choreography": {
        "idea": "trading labels",
-       "move": "hold",
-       "why": "boats trade places, rule numerals and token do not move",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "move": "canoe returns; boats trade above line (galleon to 2, yacht stays 4, canoe to 8, label-trade slide) while rule/numerals/token do not move; token pulses in place on 'canoe is twice a yacht'",
+       "why": "what moves is the words, what stays is the arithmetic",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md trading labels"
       },
       "layers": [
        {
@@ -849,7 +939,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -862,7 +955,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "number-line",
@@ -875,7 +971,10 @@
          "kind": "carry"
         },
         "why": "thin dark-green ticked line across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "numerals-248",
@@ -888,7 +987,10 @@
          "kind": "carry"
         },
         "why": "green numerals 2, 4, 8 printed under line; never move in trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "brass-rule",
@@ -901,7 +1003,10 @@
          "kind": "carry"
         },
         "why": "rule straight 0-8, unmoved by trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "twice-token",
@@ -915,7 +1020,10 @@
         },
         "why": "TARGET token stays between 4 and 8 while labels trade",
         "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
-        "asset": "twice-token"
+        "asset": "twice-token",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -928,7 +1036,10 @@
          "kind": "carry"
         },
         "why": "canoe returns, crosses near 4, settles over 8",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -941,7 +1052,10 @@
          "kind": "carry"
         },
         "why": "yacht crosses near 4, settles over 4",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -954,7 +1068,10 @@
          "kind": "carry"
         },
         "why": "galleon lifts high to centre, settles over 2",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "label-trade",
@@ -990,6 +1107,9 @@
         "at": {
          "word": "B014.w13",
          "off": -0.02
+        },
+        "exit": {
+         "kind": "carry"
         }
        }
       ]
@@ -1016,9 +1136,9 @@
       },
       "choreography": {
        "idea": "twice belongs to the numbers",
-       "move": "hold",
-       "why": "anything over 8; token pulses, ink link 4-8, cards dim then clear",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "move": "setting-tool slides down lowering 'anything' label over 8 replacing canoe; token pulses, ink-link-4-8 draws under numerals 4 to 8, word cards dim (cards-dim fade); cards clear, only rule/line/numerals/link/token remain, then rule+token leave together",
+       "why": "any word can get that number; relation anchored to numerals while words fade; arithmetic before words",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md anything/twice belongs/arithmetic before words"
       },
       "layers": [
        {
@@ -1032,7 +1152,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -1045,7 +1168,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "number-line",
@@ -1058,7 +1184,10 @@
          "kind": "carry"
         },
         "why": "thin dark-green ticked line across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "numerals-248",
@@ -1071,7 +1200,10 @@
          "kind": "carry"
         },
         "why": "green numerals 2, 4, 8 printed under line; never move in trade",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "brass-rule",
@@ -1084,7 +1216,10 @@
          "kind": "carry"
         },
         "why": "rule stays, leaves at beat end taking token with it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P14"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P14",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "twice-token",
@@ -1098,7 +1233,10 @@
         },
         "why": "TARGET token stays between 4 and 8, leaves with rule",
         "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
-        "asset": "twice-token"
+        "asset": "twice-token",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -1175,7 +1313,10 @@
          "kind": "draw"
         },
         "why": "TARGET curved ink link draws under numerals 4 to 8",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "setting-tool",
@@ -1227,6 +1368,9 @@
         "at": {
          "word": "B015.w15",
          "off": -0.02
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -1252,10 +1396,10 @@
        ]
       },
       "choreography": {
-       "idea": "a size guide",
-       "move": "hold",
-       "why": "empty tray, guide slides in, farther right means larger",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "idea": "the reset and the size guide",
+       "move": "tray clears to empty felt; size-guide slides in on 'choose the numbers more carefully', canoe/yacht/galleon pop above stops small-to-large by 'in order by size'; index-arrow travels right on 'farther right means larger'",
+       "why": "same left-to-right line returns, now chosen so order means something; seed of first axis",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md reset/size guide/line becomes axis"
       },
       "layers": [
        {
@@ -1269,7 +1413,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -1282,7 +1429,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-guide",
@@ -1295,7 +1445,10 @@
          "kind": "slide"
         },
         "why": "TARGET timing guide slides in on choose numbers more carefully, in by order by size",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -1308,7 +1461,10 @@
          "kind": "pop"
         },
         "why": "small canoe above left stop, cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -1321,7 +1477,10 @@
          "kind": "pop"
         },
         "why": "medium yacht above middle stop, cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -1334,7 +1493,10 @@
          "kind": "pop"
         },
         "why": "large galleon above right stop, cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "index-arrow",
@@ -1347,7 +1509,10 @@
          "kind": "pop"
         },
         "why": "brass index arrow on track",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "arrow-travel",
@@ -1388,10 +1553,10 @@
        ]
       },
       "choreography": {
-       "idea": "the era",
-       "move": "hold",
-       "why": "c. 1600 tag is a second idea the size line cannot hold",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "idea": "a second property arrives",
+       "move": "era-tag 'c. 1600' slides/drops in up-left of galleon on 'earlier era'; index-arrow morphs to two-headed carriage under galleon on 'where could you move it'",
+       "why": "era enters as separate thing the one line has no place for",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md second property"
       },
       "layers": [
        {
@@ -1405,7 +1570,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -1418,7 +1586,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-guide",
@@ -1431,7 +1602,10 @@
          "kind": "carry"
         },
         "why": "wooden plank, green track, three stops across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -1444,7 +1618,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -1457,7 +1634,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label cream",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -1470,7 +1650,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "index-arrow",
@@ -1483,7 +1666,10 @@
          "kind": "carry"
         },
         "why": "arrow at right end, becomes carriage marker under galleon",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "era-tag",
@@ -1496,7 +1682,10 @@
          "kind": "slide"
         },
         "why": "cream c. 1600 tag on brass clip drops top centre, up-left of galleon",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "arrow-to-carriage",
@@ -1509,7 +1698,10 @@
          "kind": "morph"
         },
         "why": "arrow becomes left-right carriage marker on where could you move it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -1535,9 +1727,9 @@
       },
       "choreography": {
        "idea": "every move is a size move",
-       "move": "hold",
-       "why": "label slides left and right; both moves change size",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "move": "galleon label slides left on carriage ('size number gets smaller') then back right with teal arrow ('gets larger'); galleon sticker and era-tag never move; settles right end and holds",
+       "why": "trap of one number felt before stated: both moves change size",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md every move is a size move"
       },
       "layers": [
        {
@@ -1551,7 +1743,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -1564,7 +1759,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-guide",
@@ -1577,7 +1775,10 @@
          "kind": "carry"
         },
         "why": "wooden plank, green track, three stops across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -1590,7 +1791,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -1603,7 +1807,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label cream",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -1616,7 +1823,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "index-arrow",
@@ -1629,7 +1839,10 @@
          "kind": "carry"
         },
         "why": "carriage marker between stops, then runs right, settles right",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P20"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P20",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "era-tag",
@@ -1642,7 +1855,10 @@
          "kind": "carry"
         },
         "why": "c. 1600 tag never moves",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-label-slide",
@@ -1699,10 +1915,10 @@
        ]
       },
       "choreography": {
-       "idea": "the recap",
-       "move": "hold",
-       "why": "green label and clasped 4 recall B011; register keys for one aspect",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "idea": "identity recalled, one aspect as hardware",
+       "move": "yacht label morphs dark green again, counter-4 pops clasped beside it (recall B011), then counter moves up beside era-tag; order-register pops into size guide, three keys hold through 'one aspect of meaning'",
+       "why": "name-tag pairing recalled not new art; one ordered line = one aspect, as mechanism",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md identity recalled/order register"
       },
       "layers": [
        {
@@ -1716,7 +1932,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -1729,7 +1948,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-guide",
@@ -1742,7 +1964,10 @@
          "kind": "carry"
         },
         "why": "wooden plank, green track, three stops across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -1755,7 +1980,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -1768,7 +1996,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label dark green, name-tag state",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -1781,7 +2012,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "era-tag",
@@ -1794,7 +2028,10 @@
          "kind": "carry"
         },
         "why": "c. 1600 tag holds top centre",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "counter-4",
@@ -1807,7 +2044,10 @@
          "kind": "pop"
         },
         "why": "4 counter tied to green yacht label by brass clasp, then moves beside era tag",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "order-register",
@@ -1820,7 +2060,10 @@
          "kind": "pop"
         },
         "why": "three teal keys in brass wells under stops; galleon key cream knob only",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P23"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P23",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-label-green",
@@ -1833,7 +2076,10 @@
          "kind": "morph"
         },
         "why": "yacht label turns dark green again on identify a word",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -1859,9 +2105,9 @@
       },
       "choreography": {
        "idea": "the open question",
-       "move": "hold",
-       "why": "map cards, keeper box and red ribbon set up second number",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "move": "leaf-card + key-card grow/fold open at tray left edge on 'map of meaning'; keeper-box pops around galleon key, red-ribbon slides down from era-tag beside galleon; tray holds still to question end",
+       "why": "size and era shown as two things on one object, awaiting a second number",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md open question"
       },
       "layers": [
        {
@@ -1875,7 +2121,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -1888,7 +2137,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-guide",
@@ -1901,7 +2153,10 @@
          "kind": "carry"
         },
         "why": "wooden plank, green track, three stops across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -1914,7 +2169,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -1927,7 +2185,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label cream",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -1940,7 +2201,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "era-tag",
@@ -1953,7 +2217,10 @@
          "kind": "carry"
         },
         "why": "c. 1600 tag holds beside galleon",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "counter-4",
@@ -1966,7 +2233,10 @@
          "kind": "carry"
         },
         "why": "counter beside era tag holds",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "order-register",
@@ -1979,7 +2249,10 @@
          "kind": "carry"
         },
         "why": "register keys hold in guide",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "leaf-card",
@@ -1992,7 +2265,10 @@
          "kind": "grow"
         },
         "why": "leaf card folds open on bare wood left edge outside tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "key-card",
@@ -2005,7 +2281,10 @@
          "kind": "grow"
         },
         "why": "key card folds open beside leaf card",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "keeper-box",
@@ -2018,7 +2297,10 @@
          "kind": "pop"
         },
         "why": "small brass keeper box closes around galleon key",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "red-ribbon",
@@ -2031,7 +2313,10 @@
          "kind": "slide"
         },
         "why": "small red ribbon drops from c. 1600 tag beside galleon",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25",
+        "exit": {
+         "kind": "carry"
+        }
        }
       ]
      }
@@ -2056,10 +2341,10 @@
        ]
       },
       "choreography": {
-       "idea": "hinge-out",
-       "move": "hold",
-       "why": "readout chip writes galleon size number; Unit 3 lift excluded",
-       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+       "idea": "the hinge out",
+       "move": "readout-chip-8 pops under register lower right on 'You guessed it right', then fades; camera still locked overhead, lift saved for Unit 3 second number (excluded)",
+       "why": "galleon size number written out; hinge to second number",
+       "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md hinge out"
       },
       "layers": [
        {
@@ -2073,7 +2358,10 @@
          "kind": "carry"
         },
         "why": "closed red book cropped corner top-left, parked whole unit",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "tray",
@@ -2086,7 +2374,10 @@
          "kind": "carry"
         },
         "why": "pale-green rimmed felt tray fills frame; every change happens on it",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-guide",
@@ -2099,7 +2390,10 @@
          "kind": "carry"
         },
         "why": "wooden plank, green track, three stops across lower tray",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "canoe-sticker",
@@ -2112,7 +2406,10 @@
          "kind": "carry"
         },
         "why": "wooden canoe die-cut sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht-sticker",
@@ -2125,7 +2422,10 @@
          "kind": "carry"
         },
         "why": "white motor-yacht sticker; label cream",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon-sticker",
@@ -2138,7 +2438,10 @@
          "kind": "carry"
         },
         "why": "tall-masted galleon sticker with cream label",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "era-tag",
@@ -2151,7 +2454,10 @@
          "kind": "carry"
         },
         "why": "c. 1600 tag holds",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "order-register",
@@ -2164,7 +2470,10 @@
          "kind": "carry"
         },
         "why": "register holds; keeper on galleon key",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "keeper-box",
@@ -2177,7 +2486,10 @@
          "kind": "carry"
         },
         "why": "keeper box around galleon key holds",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "red-ribbon",
@@ -2190,7 +2502,10 @@
          "kind": "carry"
         },
         "why": "red ribbon beside galleon holds",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "leaf-card",
@@ -2203,7 +2518,10 @@
          "kind": "carry"
         },
         "why": "leaf card open at left edge holds",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "key-card",
@@ -2216,7 +2534,10 @@
          "kind": "carry"
         },
         "why": "key card open at left edge holds",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "readout-chip-8",
@@ -2229,7 +2550,10 @@
          "kind": "pop"
         },
         "why": "[8] readout chip lower right under register on you guessed it right",
-        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
