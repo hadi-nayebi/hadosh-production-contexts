@@ -297,6 +297,57 @@ def future_body_stamp(text):
             if (t-now).total_seconds()>300: return ln.strip()[:60]
     return None
 
+def body_claim_future_stamp(text, now=None):
+    """GATE-BODY-FUTURE-STAMP-0543 (row 41171, learn0607-1214, L-745):
+    future_body_stamp() only sees a line-initial 'done HH:MM' >5m ahead;
+    body claim stamps '10:23 EST dispatcher: claimed' (39571) and 10:25
+    (40771) -- UTC labelled EST -- landed past the fm gate. Refuse a ctx
+    row whose BODY carries a claim/report/done/review stamp >2m ahead of
+    America/New_York now, full-datetime or bare HH:MM EST forms. Exempt
+    (L-646): deadline/dl/waiting_for tokens, and lines quoting a planted/
+    evidence/example stamp -- those name a time, they do not claim it."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    now = now or _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
+    m = re.match(r'---\n.*?\n---\n?(.*)', text, re.S)
+    body = m.group(1) if m else text
+    verb = re.compile(r'\b(claimed|claim|report|done|reviewed|flipped|landed)\b', re.I)
+    for ln in body.splitlines():
+        low = ln.lower()
+        if not verb.search(ln):
+            continue
+        if any(k in low for k in ('deadline', 'waiting_for', 'planted', 'evidence', 'example', 'exempt')):
+            continue
+        ln2 = re.sub(r'\bdl\s*\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}', '', ln)
+        ln2 = re.sub(r'\bdl\s*\d{2}:\d{2}\b', '', ln2)
+        for dm in re.finditer(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', ln2):
+            try:
+                stamp = _dt.datetime.strptime(dm.group(1) + ' ' + dm.group(2), '%Y-%m-%d %H:%M')
+            except ValueError:
+                continue
+            if (stamp - now).total_seconds() > 120:
+                return ln.strip()[:80]
+        for dm in re.finditer(r'(?<!\d)(\d{2}):(\d{2})\s*EST\b', ln2):
+            stamp = now.replace(hour=int(dm.group(1)), minute=int(dm.group(2)), second=0, microsecond=0)
+            if (stamp - now).total_seconds() > 120:
+                return ln.strip()[:80]
+    return None
+
+def test_body_claim_future_stamp():
+    """GATE-BODY-FUTURE-STAMP-0543 planted: '10:23 EST dispatcher: claimed'
+    at 05:46 NY refused; NY-time claim stamp passes; deadline/waiting_for
+    dl tokens exempt; fm deadline never scanned."""
+    import datetime as _dt
+    now = _dt.datetime(2026, 12, 14, 5, 46)
+    bad = '---\nid: X\nstatus: claimed\ndeadline: "2026-12-14 06:45 EST"\n---\n- 10:23 EST dispatcher: claimed row\n'
+    bad2 = '---\nid: X\nstatus: claimed\n---\n- claimed 2026-12-14 10:25 EST by dispatcher\n'
+    good = '---\nid: X\nstatus: claimed\n---\n- claimed 2026-12-14 05:46 EST by learning\n'
+    exempt = '---\nid: X\nstatus: pending\n---\n- claimed slot, deadline 2026-12-14 06:45 EST, waiting_for dl 2026-12-14 07:00 EST\n'
+    ok = (bool(body_claim_future_stamp(bad, now)) and bool(body_claim_future_stamp(bad2, now))
+          and not body_claim_future_stamp(good, now) and not body_claim_future_stamp(exempt, now))
+    print('BODY-FUTURE-STAMP-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
 def gate_row_missing(text, ctx_dir=None):
     """REV-1613-1213 RETURN (L-614 repeat): AUDIO-BASE-100 gate named with
     11 rows waiting, no row; same day JSON-COMPARTMENTS gate parked 380 rows
@@ -449,6 +500,8 @@ def test_esc_claim_gate():
 def main(argv):
     if argv == ['--test-atom-src-cite']:
         return 0 if test_atom_src_cite() else 1
+    if argv == ['--test-body-future-stamp']:
+        return 0 if test_body_claim_future_stamp() else 1
     if argv == ['--test-esc-claim']:
         return 0 if test_esc_claim_gate() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
@@ -729,6 +782,13 @@ def main(argv):
             if _ec:
                 print(f'jobcommit: REFUSED {job_id} - {_ec}; then commit again')
                 return 27
+    # BODY-CLAIM FUTURE-STAMP GATE (GATE-BODY-FUTURE-STAMP-0543 row41171): see body_claim_future_stamp.
+    for _f in files:
+        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            _bc = body_claim_future_stamp(open(_f, errors='ignore').read())
+            if _bc:
+                print(f'jobcommit: REFUSED {job_id} - {_f} body claim stamp "{_bc}" is >2m ahead of America/New_York now; stamp from the NY clock at write (L-745), then commit again')
+                return 28
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

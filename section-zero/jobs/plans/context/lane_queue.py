@@ -10,6 +10,7 @@
                                   against a non-empty backlog exits 3 naming every skip
                                   (GATE-CLAIMREVIEW-EMPTY-0043)
   lane_queue.py settle-gap [--dry-run]  writer: flip auto-settled GAP rows to done + settled_by gate
+  lane_queue.py reown-esc [--dry-run]   writer: GATE-ESC-REOWN-0543 past-dl unclaimed ESC/GATE-ESC any lane -> lane dispatcher in fm
   lane_queue.py --test            planted test
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
@@ -322,6 +323,47 @@ def esc_autoclaim_due(d, now=None):
     if not dl:
         return False
     return (dl-(now or _now_est())).total_seconds() <= 15*60
+
+def reown_esc_rows(dry_run=False, now=None):
+    """GATE-ESC-REOWN-0543 (row 41131, learn0607-1214): esc_autoclaim_due()
+    only SURFACES a past-dl unclaimed ESC/GATE-ESC row in the dispatcher
+    listing (read path); the fm lane never moved, so every other consumer
+    (lane listing, claim writer, dashboard) still saw reviews/main and the
+    row rotted unclaimed past dl (37357+ dl05:30, 30352 dl05:40, M-04).
+    This explicit writer is the claim path: under flock it re-owns each
+    pending, claimed_by-empty, non-held, non-frozen ESC-/GATE-ESC row whose
+    deadline_of() is past (any lane) to lane: dispatcher in front matter
+    (+ reowned_by/reowned_at/updated, body note), status stays pending and
+    claimed_by stays empty so the dispatcher claim itself is still a real
+    claim, not a stamp. Claimed rows and far-deadline rows are untouched.
+    Returns re-owned paths."""
+    import fcntl
+    now = now or _now_est()
+    stamp = now.strftime('%Y-%m-%d %H:%M') + ' EST'
+    os.makedirs(CTX, exist_ok=True)
+    with open(os.path.join(CTX, '.reown-esc.lock'), 'w') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        _ROWS_CACHE.clear()
+        reowned = []
+        for d in rows():
+            i = (d.get('id') or '').upper()
+            if not (i.startswith('ESC-') or i.startswith('GATE-ESC')):
+                continue
+            if d.get('status') != 'pending' or str(d.get('claimed_by') or '').strip():
+                continue  # claimed rows untouched
+            if held(d) or _frozen_beat(d) is not None or lane_of(d) == 'dispatcher':
+                continue
+            dl = deadline_of(d)
+            if not dl or dl > now:
+                continue  # far/future deadline untouched; past-dl only
+            reowned.append(d['_path'])
+            if not dry_run:
+                _set_fm(d['_path'], {'lane': 'dispatcher', 'reowned_by': 'gate-esc-reown',
+                                     'reowned_at': stamp, 'updated': stamp})
+                with open(d['_path'], 'a') as f:
+                    f.write(f"\n- reowned-by gate {stamp}: past-dl unclaimed ESC lane {lane_of(d)} -> dispatcher (GATE-ESC-REOWN-0543 row 41131)\n")
+        _ROWS_CACHE.clear()
+        return reowned
 
 def claimable(lane):
     sub = None
@@ -684,7 +726,8 @@ def test():
     ok &= layer_of({'family':'FIX','id':'x'})=='process'
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     ok &= test_overflow_deadline()
-    ok &= test_esc_autoclaim()  # GATE-ESC-AUTOCLAIM-0443-R row 40731: was dead code after strategy_header return, never ran
+    ok &= test_esc_autoclaim()
+    ok &= test_esc_reown()  # GATE-ESC-REOWN-0543 row 41131  # GATE-ESC-AUTOCLAIM-0443-R row 40731: was dead code after strategy_header return, never ran
     _h0 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 0, 'context')
     _h2 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 2, 'context')
     ok_unfillable = ('UNFILLABLE' in _h0 and 'spends' not in _h0 and 'spends >=1 slots' in _h2)
@@ -727,6 +770,37 @@ def test_esc_autoclaim():
     ok = ('ESC-AUTO-DUE-1' in disp and 'ESC-AUTO-CLAIMED-1' not in disp
           and 'GATE-ESC-FAR-1' not in disp)
     print('ESC-AUTOCLAIM', 'PASS' if ok else 'FAIL', disp)
+    CTX, ALLOC = old, oldA; _ROWS_CACHE.clear(); _M99.clear(); shutil.rmtree(tmp)
+    return ok
+
+def test_esc_reown():
+    """GATE-ESC-REOWN-0543 planted (row 41131): past-dl unclaimed ESC lane
+    reviews -> writer re-owns fm lane dispatcher + dispatcher-claimable;
+    claimed past-dl and far-deadline rows untouched; dry-run writes nothing."""
+    import tempfile, shutil
+    global CTX, ALLOC
+    old, oldA = CTX, ALLOC; tmp = tempfile.mkdtemp(); CTX = tmp
+    ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
+    now = _now_est()
+    def ts(mins): return (now + datetime.timedelta(minutes=mins)).strftime('%Y-%m-%d %H:%M')
+    def w(n, fm): open(os.path.join(tmp, n + '.md'), 'w').write('---\n' + fm + '\n---\nbody\n')
+    w('961', f'id: ESC-REOWN-PAST\nrow: 961\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-30)} EST"')
+    w('962', f'id: ESC-REOWN-CLAIMED\nrow: 962\nfamily: FIX\nlane: reviews\nstatus: pending\nclaimed_by: reviews\ntarget_file: "y"\ndeadline: "{ts(-30)} EST"')
+    w('963', f'id: GATE-ESC-REOWN-FAR\nrow: 963\nfamily: GATE\nlane: learning\nstatus: pending\ntarget_file: "z"\ndeadline: "{ts(120)} EST"')
+    _ROWS_CACHE.clear()
+    dry = reown_esc_rows(dry_run=True, now=now)
+    ok_dry = len(dry) == 1 and parse(os.path.join(tmp, '961.md')).get('lane') == 'reviews'
+    _ROWS_CACHE.clear()
+    got = reown_esc_rows(now=now)
+    r961 = parse(os.path.join(tmp, '961.md')); r962 = parse(os.path.join(tmp, '962.md')); r963 = parse(os.path.join(tmp, '963.md'))
+    _ROWS_CACHE.clear()
+    disp = [d['id'] for d in claimable('dispatcher')]
+    ok = (ok_dry and len(got) == 1 and r961.get('lane') == 'dispatcher'
+          and r961.get('reowned_by') == 'gate-esc-reown' and r961.get('status') == 'pending'
+          and 'ESC-REOWN-PAST' in disp
+          and r962.get('lane') == 'reviews' and 'reowned_by' not in r962
+          and r963.get('lane') == 'learning' and 'reowned_by' not in r963)
+    print('ESC-REOWN', 'PASS' if ok else 'FAIL', got, r961.get('lane'), disp)
     CTX, ALLOC = old, oldA; _ROWS_CACHE.clear(); _M99.clear(); shutil.rmtree(tmp)
     return ok
 
@@ -1036,6 +1110,12 @@ if __name__ == '__main__':
         got = settle_gap_rows(dry_run=dry)
         for pth in got: print(pth)
         print(f'# {"would settle" if dry else "settled"} {len(got)} GAP rows (done + settled_by gate)')
+        sys.exit(0)
+    if a[0] == 'reown-esc':
+        dry = '--dry-run' in a
+        got = reown_esc_rows(dry_run=dry)
+        for pth in got: print(pth)
+        print(f'# {"would reown" if dry else "reowned"} {len(got)} past-dl ESC rows to lane dispatcher (GATE-ESC-REOWN-0543)')
         sys.exit(0)
     if a[0] == '--test': test()
     if a[0] == '--stats':
