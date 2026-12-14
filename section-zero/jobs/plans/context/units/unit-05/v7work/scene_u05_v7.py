@@ -298,7 +298,7 @@ def build(shot):
         for k in range(0, n, 2): tube([a0.lerp(a1, k / n), a0.lerp(a1, (k + 1) / n)], ds.get('r', 0.01), m)
     if kind == 'custom':   # v6b P120: explicit 3D arrows (fit_p120.json: tips on the speed print's camera rays)
         for ar in shot['arrows']:
-            arrow([Vector(ar['from']), Vector(ar['to'])], hexrgb(ar['col']), r=shot.get('r', 0.014), strength=shot.get('strength', 1.0), head=shot.get('head'))
+            arrow([Vector(ar['from']), Vector(ar['to'])], hexrgb(ar['col']), r=ar.get('r', shot.get('r', 0.014)), strength=ar.get('strength', shot.get('strength', 1.0)), head=ar.get('head', shot.get('head')))   # v7: per-arrow r/strength/head
             proj[ar['name']] = list(world_to_camera_view(sc, cam, Vector(ar['to'])))[:2]
         if shot.get('core', 0.05) > 0: sphere(Vector(shot['origin']), shot.get('core', 0.05), emis(hexrgb('#fff3c4'), 12))
         proj['origin'] = list(world_to_camera_view(sc, cam, Vector(shot['origin'])))[:2]

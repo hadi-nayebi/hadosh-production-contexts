@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phantom Origins 3D — 54D Fractal Concept Space</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #05070d;
+      --panel: rgba(10, 14, 24, 0.86);
+      --panel-soft: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --rose: #f472b6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #canvas-wrap:active { cursor: grabbing; }
+
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .label-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+      padding: 2px 7px;
+      border-radius: 5px;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      will-change: transform, opacity;
+    }
+
+    .label-global {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .label-origin {
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-weight: 600;
+    }
+
+    .label-origin.focused {
+      color: #ffffff;
+      background: rgba(251, 191, 36, 0.28);
+      border-color: rgba(251, 191, 36, 0.9);
+    }
+
+    .label-word {
+      color: #e2e8f0;
+      background: rgba(5, 7, 13, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 10px;
+    }
+
+    .label-word.focused {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.34);
+      border-color: rgba(56, 189, 248, 0.9);
+      font-weight: 600;
+      font-size: 11px;
+      z-index: 10;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .brand-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: rgba(30, 41, 59, 0.94);
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+
+    .btn.primary {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.58);
+      color: #e0f2fe;
+    }
+
+    .btn.primary:hover {
+      background: rgba(56, 189, 248, 0.32);
+    }
+
+    .btn.sm {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    /* Control Drawer */
+    .panel {
+      position: fixed;
+      top: 56px;
+      left: 12px;
+      width: min(332px, calc(100vw - 24px));
+      max-height: calc(100vh - 70px);
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      backdrop-filter: blur(14px);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .panel.collapsed {
+      transform: translateX(-115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .segmented-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 3px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.24);
+      color: #f0f9ff;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .val-chip {
+      min-width: 38px;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-soft);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 11px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pocket-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 98px;
+      overflow-y: auto;
+    }
+
+    .pill {
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s;
+    }
+
+    .pill:hover {
+      color: #fff;
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .pill.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.8);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      outline: none;
+      margin-bottom: 6px;
+    }
+
+    .search-input:focus {
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+
+    .word-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 82px;
+      overflow-y: auto;
+    }
+
+    /* 54D Vector Readout */
+    .vector-box {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lens-meta {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .triple-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      max-height: 104px;
+      overflow-y: auto;
+    }
+
+    .triple-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.8);
+      color: #64748b;
+    }
+
+    .triple-chip.nonzero {
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .highway-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .highway-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hint-bar {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      z-index: 15;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 640px) {
+      .stat-badge { display: none; }
+      .hint-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="labels-layer"></div>
+
+  <div class="topbar">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span class="brand-title">Phantom Origins 3D</span>
+      <span class="stat-badge" id="stat-badge">54D · 180 arrows · 18 spaces</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btn-clear-focus">Clear Focus</button>
+      <button class="btn" id="btn-reset-cam">Reset View</button>
+      <button class="btn primary" id="btn-toggle-panel">Controls</button>
+    </div>
+  </div>
+
+  <aside class="panel" id="control-panel">
+    <div>
+      <div class="section-label"><span>View Mode</span></div>
+      <div class="segmented-4" id="mode-segmented">
+        <button class="seg-btn" data-mode="sphere">Sphere</button>
+        <button class="seg-btn active" data-mode="fractal">Fractal</button>
+        <button class="seg-btn" data-mode="core">Core 30</button>
+        <button class="seg-btn" data-mode="spotlight">Spotlight</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Background Dim (Gray-Out)</span>
+        <span id="dim-val">75%</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="dim-slider" min="0" max="96" value="75" />
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Fractal Scale (Origin Spacing)</span>
+        <span id="scale-val">1.0×</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="scale-slider" min="50" max="160" value="100" />
+      </div>
+    </div>
+
+    <div class="highway-box">
+      <div class="section-label" style="margin-bottom:0;color:#bae6fd;">
+        <span>Reverse Highway Zoom (boat)</span>
+        <span id="ride-pct">0%</span>
+      </div>
+      <div class="highway-row">
+        <button class="btn primary sm" id="btn-play-ride">Play Ride</button>
+        <input type="range" id="ride-slider" min="0" max="100" value="0" />
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label"><span>Display</span></div>
+      <div class="toggle-grid">
+        <label class="toggle-chip"><input type="checkbox" id="chk-grids" checked /> Pocket Grids</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-labels" checked /> Labels</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-trunks" checked /> Parent Spines</label>
+        <label class="toggle-chip"><input type="checkbox" id="chk-sphere" /> Outer Sphere</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Pocket Dimensions (Click to Fly &amp; Focus)</span>
+      </div>
+      <div class="pocket-pills" id="pocket-pills"></div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span>Focus Specific Arrows</span>
+        <span id="focus-count-label" style="color:#38bdf8;">1 focused</span>
+      </div>
+      <input type="text" class="search-input" id="word-search" placeholder="Filter 244 words (e.g. boat, house, bank, king)..." />
+      <div class="word-results" id="word-results"></div>
+    </div>
+
+    <div class="vector-box">
+      <div class="section-label" style="margin-bottom:0;">
+        <span id="vec-title">boat — 54D Sparse Vector</span>
+        <span id="vec-active" style="color:#38bdf8;"></span>
+      </div>
+      <div class="lens-meta" id="lens-meta"></div>
+      <div class="triple-grid" id="triple-grid"></div>
+    </div>
+  </aside>
+
+  <div class="hint-bar">Drag: orbit · Right-drag / Shift+drag: pan · Scroll: zoom</div>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // 1. 54-DIMENSIONAL FRACTAL HIERARCHY (18 ORIGINS × 3 LOCAL AXES = 54 DIMS)
+      //    5× larger spacing (~22u Tier 1, ~46u Tier 2) radiating in all 3D dirs
+      // =========================================================================
+      const ORIGINS = [
+        // Tier 0: Global Center
+        { id: 0,  name: 'Global Origin',    tier: 0, parent: -1, pos: [0, 0, 0],          color: 0x38bdf8, hex: '#38bdf8', lens: 'Root 3D (dims 1–3)' },
+
+        // Tier 1: 6 Abstract Trunks radiating in all 3D directions (radius ~22)
+        { id: 1,  name: 'Inventions',       tier: 1, parent: 0,  pos: [21, 7, -6],        color: 0xf59e0b, hex: '#f59e0b', lens: 'Utility · Complexity · Scale (4–6)' },
+        { id: 2,  name: 'Nature',           tier: 1, parent: 0,  pos: [-20, -6, 11],      color: 0x22c55e, hex: '#22c55e', lens: 'Living · Terrain · Element (7–9)' },
+        { id: 3,  name: 'Actions',          tier: 1, parent: 0,  pos: [-8, 20, -10],      color: 0xa78bfa, hex: '#a78bfa', lens: 'Energy · Motion · Agency (10–12)' },
+        { id: 4,  name: 'Qualities (-ness)',tier: 1, parent: 0,  pos: [7, 19, 13],        color: 0xf472b6, hex: '#f472b6', lens: 'Abstractness · Valence · Degree (13–15)' },
+        { id: 5,  name: 'People & Places',  tier: 1, parent: 0,  pos: [10, -18, 12],      color: 0xfb7185, hex: '#fb7185', lens: 'Social · Status · Settlement (16–18)' },
+        { id: 6,  name: 'Language',         tier: 1, parent: 0,  pos: [-12, -16, -15],    color: 0xfacc15, hex: '#facc15', lens: 'Tongue · Meaning · Context (19–21)' },
+
+        // Tier 2: 11 Specialized Pocket Dimensions (radius ~46–52)
+        // Off Inventions (1)
+        { id: 7,  name: 'Boats',            tier: 2, parent: 1,  pos: [43, 15, -18],      color: 0x38bdf8, hex: '#38bdf8', lens: 'Size · History · Speed (22–24)' },
+        { id: 8,  name: 'Houses',           tier: 2, parent: 1,  pos: [41, -3, 10],       color: 0x34d399, hex: '#34d399', lens: 'Size · Material · Era (25–27)' },
+        { id: 9,  name: 'Tools & Tech',     tier: 2, parent: 1,  pos: [37, 23, 5],        color: 0xfb923c, hex: '#fb923c', lens: 'Precision · Power · Digital (28–30)' },
+
+        // Off Nature (2)
+        { id: 10, name: 'Landscapes',       tier: 2, parent: 2,  pos: [-42, -3, 24],      color: 0x2dd4bf, hex: '#2dd4bf', lens: 'Water/Land · Altitude · Vastness (31–33)' },
+        { id: 11, name: 'Materials',        tier: 2, parent: 2,  pos: [-39, -22, 6],      color: 0x86efac, hex: '#86efac', lens: 'Hardness · Organic · Weight (34–36)' },
+        { id: 12, name: 'Living Things',    tier: 2, parent: 2,  pos: [-38, 11, 27],      color: 0x4ade80, hex: '#4ade80', lens: 'Habitat · Size · Mobility (37–39)' },
+
+        // Off Actions (3)
+        { id: 13, name: 'Travel & Sport',   tier: 2, parent: 3,  pos: [-19, 41, -21],     color: 0x818cf8, hex: '#818cf8', lens: 'Speed · Water/Land · Skill (40–42)' },
+        { id: 14, name: 'Craft & Thought',  tier: 2, parent: 3,  pos: [5, 42, -23],       color: 0xc084fc, hex: '#c084fc', lens: 'Creation · Analysis · Focus (43–45)' },
+
+        // Off Qualities (4)
+        { id: 15, name: 'Suffix (-ness)',   tier: 2, parent: 4,  pos: [17, 38, 28],       color: 0xf9a8d4, hex: '#f9a8d4', lens: 'Quality-of-Being · Root · Shift (46–48)' },
+
+        // Off People & Places (5)
+        { id: 16, name: 'Roles & Towns',    tier: 2, parent: 5,  pos: [22, -38, 25],      color: 0xfda4af, hex: '#fda4af', lens: 'Gender · Status · Rural/Urban (49–51)' },
+
+        // Off Language (6)
+        { id: 17, name: 'Translations',     tier: 2, parent: 6,  pos: [-26, -34, -33],    color: 0xfde047, hex: '#fde047', lens: 'Language · Polysemy · Register (52–54)' }
+      ];
+
+      // Deterministic pseudo-random helper so clustering is reproducible & clean
+      function seededRand(seed) {
+        let x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
+      // =========================================================================
+      // 2. CURATED 180-WORD VOCABULARY WITH GENUINE 54D SPARSE VECTORS
+      //    Every word has a 54-element array (18 triples). Triples for unvisited
+      //    pockets are strictly [0, 0, 0] — so arrows only differentiate in the
+      //    pocket dimensions that apply to them!
+      // =========================================================================
+      const POCKET_WORDS = {
+        7: { // Boats (parent: 1 Inventions)
+          core: [
+            ['boat',       [ 0.85, 0.45, -0.35]],
+            ['canoe',      [-0.9, -0.7, -0.5]],
+            ['kayak',      [-1.0, -0.4, -0.2]],
+            ['yacht',      [ 0.9,  0.6,  0.5]],
+            ['galleon',    [ 1.2, -1.1, -0.6]],
+            ['houseboat',  [ 0.4,  0.3, -0.9]],
+            ['speedboat',  [-0.2,  0.9,  1.2]],
+            ['cutter',     [ 0.3, -0.2,  0.4]],
+            ['hovercraft', [ 0.2,  1.1,  1.0]],
+            ['runabout',   [-0.4,  0.6,  0.8]]
+          ],
+          extra: ['coracle','longship','trireme','carrack','dinghy','skiff','sloop','schooner','frigate','catamaran','tugboat','barge','ferry','trawler','raft','gondola','rowboat','sailboat']
+        },
+        8: { // Houses (parent: 1 Inventions)
+          core: [
+            ['house',         [ 0.1,  0.1,  0.1]],
+            ['stone cottage', [-0.7,  0.9, -0.8]],
+            ['timber cabin',  [-0.8, -0.9, -0.6]],
+            ['brick house',   [ 0.2,  0.4,  0.3]]
+          ],
+          extra: ['villa','bungalow','chalet','manor','castle','hut','igloo','yurt','tent','lodge','farmhouse','townhouse','duplex','mansion','palace','shack','barn','tower']
+        },
+        9: { // Tools & Tech (parent: 1 Inventions)
+          core: [
+            ['compass', [ 0.4, -0.5, -0.6]],
+            ['lantern', [-0.3, -0.4, -0.7]],
+            ['calculator', [0.8, 0.5, 0.9]]
+          ],
+          extra: ['hammer','chisel','saw','wrench','lathe','anvil','pulley','lever','clock','telescope','microscope','engine','turbine','battery','radio','camera','radar','keyboard']
+        },
+        10: { // Landscapes (parent: 2 Nature)
+          core: [
+            ['river',  [ 0.9, -0.4,  0.3]],
+            ['lake',   [ 1.0, -0.5,  0.2]],
+            ['shore',  [ 0.5, -0.6, -0.2]],
+            ['fields', [-0.6, -0.3,  0.5]]
+          ],
+          extra: ['ocean','stream','creek','fjord','bay','harbor','estuary','valley','meadow','plain','plateau','ridge','summit','canyon','glacier','desert','island','marsh']
+        },
+        11: { // Materials (parent: 2 Nature)
+          core: [
+            ['wood',  [-0.5,  0.9, -0.4]],
+            ['stone', [ 0.9, -0.8,  0.8]],
+            ['brick', [ 0.7, -0.4,  0.6]]
+          ],
+          extra: ['oak','pine','cedar','granite','marble','slate','clay','sand','gravel','iron','steel','copper','bronze','glass','linen','wool','leather','amber']
+        },
+        12: { // Living Things (parent: 2 Nature)
+          core: [
+            ['tree',  [-0.4,  0.6, -0.9]],
+            ['whale', [ 1.0,  1.2,  0.7]]
+          ],
+          extra: ['pinewood','willow','fern','moss','kelp','salmon','trout','dolphin','gull','heron','eagle','wolf','deer','fox','horse','owl','bee','coral']
+        },
+        13: { // Travel & Sport (parent: 3 Actions)
+          core: [
+            ['patrol',    [ 0.3,  0.4,  0.6]],
+            ['sport',     [ 0.8, -0.2,  0.9]],
+            ['transport', [ 0.5,  0.3, -0.4]]
+          ],
+          extra: ['sail','row','paddle','steer','anchor','dock','glide','race','sprint','climb','hike','swim','dive','drift','voyage','explore','navigate','cross']
+        },
+        14: { // Craft & Thought (parent: 3 Actions)
+          core: [
+            ['build',  [ 0.9, -0.3,  0.4]],
+            ['borrow', [-0.2,  0.7,  0.5]],
+            ['guess',  [-0.5,  0.9, -0.3]]
+          ],
+          extra: ['carve','forge','weave','sketch','measure','weigh','sort','group','count','solve','learn','read','write','translate','predict','compare','align','tune']
+        },
+        15: { // Suffix -ness (parent: 4 Qualities)
+          core: [
+            ['ness',       [ 1.1,  0.0,  0.0]],
+            ['boatness',   [ 0.6,  0.8, -0.5]],
+            ['houseness',  [ 0.6,  0.4,  0.6]],
+            ['newness',    [ 0.8, -0.4,  0.3]],
+            ['usefulness', [ 0.7, -0.7, -0.3]],
+            ['cleverness', [ 0.9, -0.6,  0.5]]
+          ],
+          extra: ['largeness','smallness','swiftness','oldness','warmness','brightness','sharpness','softness','wildness','calmness','darkness','closeness','sameness','strangeness']
+        },
+        16: { // Roles & Towns (parent: 5 People & Places)
+          core: [
+            ['man',     [-0.8,  0.0,  0.0]],
+            ['woman',   [ 0.8,  0.0,  0.0]],
+            ['king',    [-0.8,  1.0,  0.3]],
+            ['queen',   [ 0.8,  1.0,  0.3]],
+            ['town',    [ 0.0,  0.2,  0.7]],
+            ['village', [ 0.0, -0.2, -0.7]]
+          ],
+          extra: ['brother','sister','prince','princess','keeper','captain','sailor','builder','smith','baker','farmer','mayor','scholar','city','hamlet','port','market','bridge']
+        },
+        17: { // Translations & Context (parent: 6 Language)
+          core: [
+            ['barco (ES)',  [ 0.8, -0.5,  0.3]],
+            ['bateau (FR)', [ 0.6, -0.5,  0.7]],
+            ['Boot (DE)',   [ 0.3, -0.5,  0.9]],
+            ['fune (JA)',   [-0.7, -0.5,  0.5]],
+            ['ghayegh (FA)',[-0.9, -0.5, -0.4]],
+            ['bank',        [ 0.0,  1.1,  0.0]]
+          ],
+          extra: ['riverbank','banknote','prompt','context','token','sentence','phrase','chapter','book','dictionary','word','meaning','verb','noun','metaphor','idiom','dialect','accent']
+        }
+      };
+
+      // Build the full 180-word dataset with 54D sparse arrays
+      const WORDS = [];
+      let globalSeed = 1;
+
+      Object.keys(POCKET_WORDS).forEach((pocketIdStr) => {
+        const pocketId = parseInt(pocketIdStr, 10);
+        const pocket = ORIGINS[pocketId];
+        const trunkId = pocket.parent;
+
+        const addWord = (label, localTriple, isCore) => {
+          const vec54 = new Array(54).fill(0);
+
+          // Small shared direction at Global Origin (dims 0..2) pointing toward trunk
+          const tPos = ORIGINS[trunkId].pos;
+          const tLen = Math.hypot(tPos[0], tPos[1], tPos[2]) || 1;
+          vec54[0] = +(tPos[0] / tLen).toFixed(2);
+          vec54[1] = +(tPos[1] / tLen).toFixed(2);
+          vec54[2] = +(tPos[2] / tLen).toFixed(2);
+
+          // Trunk-level triple (dims trunkId*3 .. trunkId*3+2) pointing toward pocket
+          const pPos = pocket.pos;
+          const dx = pPos[0] - tPos[0], dy = pPos[1] - tPos[1], dz = pPos[2] - tPos[2];
+          const pLen = Math.hypot(dx, dy, dz) || 1;
+          vec54[trunkId * 3 + 0] = +(dx / pLen).toFixed(2);
+          vec54[trunkId * 3 + 1] = +(dy / pLen).toFixed(2);
+          vec54[trunkId * 3 + 2] = +(dz / pLen).toFixed(2);
+
+          // Pocket-level differentiating triple (dims pocketId*3 .. pocketId*3+2)
+          vec54[pocketId * 3 + 0] = +localTriple[0].toFixed(2);
+          vec54[pocketId * 3 + 1] = +localTriple[1].toFixed(2);
+          vec54[pocketId * 3 + 2] = +localTriple[2].toFixed(2);
+
+          // Special cross-pocket links for Section Zero hero concepts (e.g., boatness links Boats + Suffix)
+          const path = [0, trunkId, pocketId];
+          if (label === 'boatness') {
+            vec54[7 * 3 + 0] = 0.25; vec54[7 * 3 + 1] = 0.65; vec54[7 * 3 + 2] = -0.2;
+          } else if (label === 'houseness') {
+            vec54[8 * 3 + 0] = 0.25; vec54[8 * 3 + 1] = 0.55; vec54[8 * 3 + 2] = 0.3;
+          } else if (label === 'bank') {
+            vec54[10 * 3 + 0] = 0.7; vec54[10 * 3 + 1] = -0.3; vec54[10 * 3 + 2] = 0.2;
+          }
+
+          WORDS.push({
+            id: 'w_' + WORDS.length,
+            label,
+            trunkId,
+            pocketId,
+            path,
+            localTriple,
+            vec54,
+            color: pocket.color,
+            hex: pocket.hex,
+            isCore
+          });
+        };
+
+        const group = POCKET_WORDS[pocketId];
+        group.core.forEach(([lbl, tri]) => addWord(lbl, tri, true));
+        group.extra.forEach((lbl) => {
+          // Distribute nicely on a local 3D shell around the pocket origin
+          const u = seededRand(globalSeed++) * 2 - 1;
+          const theta = seededRand(globalSeed++) * Math.PI * 2;
+          const r = 0.65 + seededRand(globalSeed++) * 0.75;
+          const s = Math.sqrt(Math.max(0, 1 - u * u));
+          addWord(lbl, [r * s * Math.cos(theta), r * u, r * s * Math.sin(theta)], false);
+        });
+      });
+
+      // =========================================================================
+      // 3. APP STATE
+      // =========================================================================
+      const state = {
+        mode: 'fractal',             // 'sphere' | 'fractal' | 'core' | 'spotlight'
+        dimPercent: 75,              // 0..96 background gray-out strength
+        scaleFactor: 1.0,            // 0.5..1.6 multiplier on 5x spacing
+        showGrids: true,
+        showLabels: true,
+        showTrunks: true,
+        showSphere: false,
+        focusedPocketId: null,       // null or 0..17
+        focusedWordIds: new Set(), // click any word or pocket to spotlight
+        searchQuery: '',
+        rideProgress: 0,
+        playingRide: false
+      };
+
+      // =========================================================================
+      // 4. THREE.JS SCENE & SMOOTH DAMPED ORBIT / PAN / ZOOM / FLY-TO CAMERA
+      // =========================================================================
+      const container = document.getElementById('canvas-wrap');
+      const labelsLayer = document.getElementById('labels-layer');
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x05070d);
+      scene.fog = new THREE.FogExp2(0x05070d, 0.0028);
+
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.2, 650);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xdbeafe, 0.7));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
+      keyLight.position.set(60, 80, 70);
+      scene.add(keyLight);
+
+      // Subtle void depth dust
+      const dustGeo = new THREE.BufferGeometry();
+      const dustPos = new Float32Array(450 * 3);
+      for (let i = 0; i < 450; i++) {
+        dustPos[i * 3 + 0] = (seededRand(i + 100) - 0.5) * 260;
+        dustPos[i * 3 + 1] = (seededRand(i + 200) - 0.5) * 220;
+        dustPos[i * 3 + 2] = (seededRand(i + 300) - 0.5) * 260;
+      }
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x334155, size: 0.45, transparent: true, opacity: 0.45 })));
+
+      const worldGroup = new THREE.Group();
+      scene.add(worldGroup);
+
+      // Smooth damped orbit controller (handles mouse, wheel, right-pan, shift-pan, 2-finger pinch)
+      const camCtrl = {
+        target: new THREE.Vector3(0, 0, 0),
+        desiredTarget: new THREE.Vector3(0, 0, 0),
+        spherical: new THREE.Spherical(128, Math.PI * 0.41, Math.PI * 0.22),
+        desiredSpherical: new THREE.Spherical(128, Math.PI * 0.41, Math.PI * 0.22),
+        pointers: new Map(),
+        prevPinchDist: 0,
+        prevX: 0,
+        prevY: 0,
+        mode: 'none' // 'orbit' | 'pan' | 'pinch'
+      };
+
+      function stopRide() {
+        if (state.playingRide || state.rideProgress > 0) {
+          state.playingRide = false;
+          state.rideProgress = 0;
+          document.getElementById('ride-slider').value = '0';
+          document.getElementById('ride-pct').textContent = '0%';
+          document.getElementById('btn-play-ride').textContent = 'Play Ride';
+        }
+      }
+
+      function flyTo(targetVec, radius) {
+        stopRide();
+        camCtrl.desiredTarget.copy(targetVec);
+        if (typeof radius === 'number') {
+          camCtrl.desiredSpherical.radius = radius;
+        }
+      }
+
+      function resetCamera() {
+        stopRide();
+        camCtrl.desiredTarget.set(-14, 2, 0); // Slight left offset so fractal frames cleanly beside HUD
+        camCtrl.desiredSpherical.set(148 * state.scaleFactor, Math.PI * 0.42, Math.PI * 0.24);
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        stopRide();
+        container.setPointerCapture(e.pointerId);
+        camCtrl.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (camCtrl.pointers.size === 2) {
+          camCtrl.mode = 'pinch';
+          const pts = Array.from(camCtrl.pointers.values());
+          camCtrl.prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        } else {
+          camCtrl.mode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+          camCtrl.prevX = e.clientX;
+          camCtrl.prevY = e.clientY;
+        }
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!camCtrl.pointers.has(e.pointerId)) return;
+        camCtrl.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (camCtrl.mode === 'pinch' && camCtrl.pointers.size === 2) {
+          const pts = Array.from(camCtrl.pointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (camCtrl.prevPinchDist > 0) {
+            const ratio = camCtrl.prevPinchDist / Math.max(10, dist);
+            camCtrl.desiredSpherical.radius = Math.max(8, Math.min(320, camCtrl.desiredSpherical.radius * ratio));
+          }
+          camCtrl.prevPinchDist = dist;
+          return;
+        }
+
+        const dx = e.clientX - camCtrl.prevX;
+        const dy = e.clientY - camCtrl.prevY;
+        camCtrl.prevX = e.clientX;
+        camCtrl.prevY = e.clientY;
+
+        if (camCtrl.mode === 'pan') {
+          const panSpeed = camCtrl.spherical.radius * 0.0014;
+          const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+          const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+          camCtrl.desiredTarget.addScaledVector(right, -dx * panSpeed);
+          camCtrl.desiredTarget.addScaledVector(up, dy * panSpeed);
+        } else if (camCtrl.mode === 'orbit') {
+          camCtrl.desiredSpherical.theta -= dx * 0.0065;
+          camCtrl.desiredSpherical.phi = Math.max(0.08, Math.min(Math.PI - 0.08, camCtrl.desiredSpherical.phi - dy * 0.0065));
+        }
+      });
+
+      function endPointer(e) {
+        camCtrl.pointers.delete(e.pointerId);
+        if (camCtrl.pointers.size === 0) camCtrl.mode = 'none';
+      }
+      container.addEventListener('pointerup', endPointer);
+      container.addEventListener('pointercancel', endPointer);
+      container.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        stopRide();
+        const factor = Math.exp(e.deltaY * 0.0011);
+        camCtrl.desiredSpherical.radius = Math.max(8, Math.min(320, camCtrl.desiredSpherical.radius * factor));
+      }, { passive: false });
+
+      // =========================================================================
+      // 5. GEOMETRY & SCENE BUILDER (FAST FOR 180+ ARROWS)
+      // =========================================================================
+      let labelAnchors = [];
+      let pocketGrids = [];
+      let boatHighwayCurve = null;
+
+      function scaledOriginPos(id) {
+        const p = ORIGINS[id].pos;
+        return new THREE.Vector3(p[0] * state.scaleFactor, p[1] * state.scaleFactor, p[2] * state.scaleFactor);
+      }
+
+      function createPocketGrid(radius, colorHex, opacity) {
+        const group = new THREE.Group();
+        const bgCol = new THREE.Color(0x05070d);
+        const tint = new THREE.Color(colorHex);
+
+        // Three distinct shaded colors for the 3 orthogonal planes (X-plane YZ, Y-plane XZ, Z-plane XY)
+        const planeColors = {
+          x: new THREE.Color(0xfb7185).lerp(tint, 0.25), // X-normal (YZ plane) — warm coral/rose
+          y: new THREE.Color(0x34d399).lerp(tint, 0.25), // Y-normal (XZ plane) — emerald/teal
+          z: new THREE.Color(0x60a5fa).lerp(tint, 0.25)  // Z-normal (XY plane) — cool sky/indigo
+        };
+
+        const pts = [];
+        const cols = [];
+        const linesPerSide = 2; // -2..+2 grid lines per side
+        const step = radius / linesPerSide;
+        const subSegs = 14;     // subdivide each line so vertex colors fade smoothly with distance
+
+        function addFadedLine(x1, y1, z1, x2, y2, z2, baseColor, planeWeight) {
+          for (let sIdx = 0; sIdx < subSegs; sIdx++) {
+            const t0 = sIdx / subSegs;
+            const t1 = (sIdx + 1) / subSegs;
+            const ax = x1 + (x2 - x1) * t0, ay = y1 + (y2 - y1) * t0, az = z1 + (z2 - z1) * t0;
+            const bx = x1 + (x2 - x1) * t1, by = y1 + (y2 - y1) * t1, bz = z1 + (z2 - z1) * t1;
+
+            const da = Math.min(1, Math.hypot(ax, ay, az) / (radius * 1.08));
+            const db = Math.min(1, Math.hypot(bx, by, bz) / (radius * 1.08));
+            // Smoothstep-like cubic falloff to 0 at boundary (no sharp edges)
+            const fa = Math.pow(Math.max(0, 1 - da), 2.1) * planeWeight;
+            const fb = Math.pow(Math.max(0, 1 - db), 2.1) * planeWeight;
+
+            const ca = bgCol.clone().lerp(baseColor, fa);
+            const cb = bgCol.clone().lerp(baseColor, fb);
+
+            pts.push(ax, ay, az, bx, by, bz);
+            cols.push(ca.r, ca.g, ca.b, cb.r, cb.g, cb.b);
+          }
+        }
+
+        for (let v = -radius; v <= radius + 0.001; v += step) {
+          // Y-plane (XZ horizontal)
+          addFadedLine(-radius, 0, v, radius, 0, v, planeColors.y, 0.95);
+          addFadedLine(v, 0, -radius, v, 0, radius, planeColors.y, 0.95);
+          // Z-plane (XY vertical)
+          addFadedLine(-radius, v, 0, radius, v, 0, planeColors.z, 0.72);
+          addFadedLine(v, -radius, 0, v, radius, 0, planeColors.z, 0.72);
+          // X-plane (YZ vertical)
+          addFadedLine(0, -radius, v, 0, radius, v, planeColors.x, 0.72);
+          addFadedLine(0, v, -radius, 0, v, radius, planeColors.x, 0.72);
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+        geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+        const mat = new THREE.LineBasicMaterial({
+          vertexColors: true,
+          transparent: true,
+          opacity: Math.min(0.95, opacity * 1.9),
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        group.add(new THREE.LineSegments(geo, mat));
+
+        // Softly fading local 3-axis triad
+        const ax = radius * 0.85;
+        [[ax,0,0,0xfb7185],[0,ax,0,0x34d399],[0,0,ax,0x60a5fa]].forEach(([x,y,z,col]) => {
+          const ap = [];
+          const ac = [];
+          const cBase = new THREE.Color(col);
+          for (let k = 0; k < 10; k++) {
+            const t0 = k / 10, t1 = (k + 1) / 10;
+            const fa = Math.pow(1 - t0, 1.4), fb = Math.pow(1 - t1, 1.4);
+            const ca = bgCol.clone().lerp(cBase, fa), cb = bgCol.clone().lerp(cBase, fb);
+            ap.push(x * t0, y * t0, z * t0, x * t1, y * t1, z * t1);
+            ac.push(ca.r, ca.g, ca.b, cb.r, cb.g, cb.b);
+          }
+          const ag = new THREE.BufferGeometry();
+          ag.setAttribute('position', new THREE.Float32BufferAttribute(ap, 3));
+          ag.setAttribute('color', new THREE.Float32BufferAttribute(ac, 3));
+          group.add(new THREE.LineSegments(ag, new THREE.LineBasicMaterial({
+            vertexColors: true,
+            transparent: true,
+            opacity: Math.min(0.95, opacity * 2.5),
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })));
+        });
+        return group;
+      }
+
+      function computeWordCurve(word) {
+        const s = state.scaleFactor;
+        const p0 = scaledOriginPos(0);
+        const pTrunk = scaledOriginPos(word.trunkId);
+        const pPocket = scaledOriginPos(word.pocketId);
+        const tri = word.localTriple;
+
+        // Subtle bundle offset along trunk so bundled arrows read as a rich fiber bundle
+        const bundleSpread = 0.85 * s;
+        const bOff = new THREE.Vector3(tri[0] * bundleSpread, tri[1] * bundleSpread, tri[2] * bundleSpread);
+
+        // Approach near trunk & near pocket so bending happens sharply near each local origin
+        const nearTrunk = p0.clone().lerp(pTrunk, 0.84).add(bOff.clone().multiplyScalar(0.35));
+        const atTrunk = pTrunk.clone().add(bOff.clone().multiplyScalar(0.55));
+        const nearPocket = pTrunk.clone().lerp(pPocket, 0.84).add(bOff.clone().multiplyScalar(0.55));
+
+        // Local 3D fan-out inside the pocket dimension (scaled generously for 5x spacing)
+        const fanRadius = 9.5 * s;
+        const fanVec = new THREE.Vector3(tri[0], tri[1], tri[2]).multiplyScalar(fanRadius);
+        const tip = pPocket.clone().add(fanVec);
+
+        // In Sphere mode, project tip cleanly onto the outer hypersphere shell (radius ~68 * s)
+        if (state.mode === 'sphere') {
+          const sphereR = 66 * s;
+          tip.normalize().multiplyScalar(sphereR);
+        }
+
+        return new THREE.CatmullRomCurve3([p0, nearTrunk, atTrunk, nearPocket, pPocket.clone().lerp(tip, 0.45), tip], false, 'catmullrom', 0.35);
+      }
+
+      function isWordHighlighted(word) {
+        if (state.focusedWordIds.has(word.id)) return true;
+        if (state.focusedPocketId !== null) {
+          if (state.focusedPocketId === 0) return true;
+          if (word.pocketId === state.focusedPocketId || word.trunkId === state.focusedPocketId) return true;
+        }
+        return false;
+      }
+
+      function rebuildScene() {
+        while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+        labelsLayer.innerHTML = '';
+        labelAnchors = [];
+        pocketGrids = [];
+        boatHighwayCurve = null;
+
+        const s = state.scaleFactor;
+        const hasAnyFocus = state.focusedWordIds.size > 0 || state.focusedPocketId !== null;
+        const dimOpacity = Math.max(0.04, (100 - state.dimPercent) / 100 * 0.45);
+
+        // 1. Optional Outer Hypersphere Shell (always on in Sphere mode, or toggled)
+        if (state.mode === 'sphere' || state.showSphere) {
+          const shellGeo = new THREE.SphereGeometry(66 * s, 36, 24);
+          const shellMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            wireframe: true,
+            transparent: true,
+            opacity: state.mode === 'sphere' ? 0.12 : 0.06
+          });
+          worldGroup.add(new THREE.Mesh(shellGeo, shellMat));
+        }
+
+        // 2. Render all 18 Origins (Global + 6 Trunks + 11 Pocket Dimensions)
+        ORIGINS.forEach((o) => {
+          const pos = scaledOriginPos(o.id);
+          const isGlobal = o.id === 0;
+          const isFocusedOrigin =
+            state.focusedPocketId === o.id ||
+            (state.focusedPocketId !== null && ORIGINS[state.focusedPocketId].parent === o.id);
+
+          const originDimmed =
+            (state.mode === 'spotlight' || state.focusedPocketId !== null) &&
+            !isGlobal && !isFocusedOrigin;
+
+          const coreR = (isGlobal ? 1.35 : (o.tier === 1 ? 0.85 : 0.65)) * Math.sqrt(s);
+          const core = new THREE.Mesh(
+            new THREE.SphereGeometry(coreR, 18, 18),
+            new THREE.MeshBasicMaterial({
+              color: originDimmed ? 0x475569 : (isGlobal ? 0xffffff : o.color),
+              transparent: true,
+              opacity: originDimmed ? 0.35 : 0.95
+            })
+          );
+          core.position.copy(pos);
+          worldGroup.add(core);
+
+          // Halo
+          const halo = new THREE.Mesh(
+            new THREE.SphereGeometry(coreR * 2.2, 14, 14),
+            new THREE.MeshBasicMaterial({
+              color: originDimmed ? 0x334155 : o.color,
+              transparent: true,
+              opacity: originDimmed ? 0.05 : (isGlobal ? 0.22 : 0.14)
+            })
+          );
+          halo.position.copy(pos);
+          worldGroup.add(halo);
+
+          // 3D Local Coordinate Grid
+          if (state.showGrids) {
+            const gRadius = (isGlobal ? 7.5 : (o.tier === 1 ? 5.2 : 6.2)) * s;
+            const gOp = originDimmed ? 0.05 : (isFocusedOrigin ? 0.42 : 0.2);
+            const grid = createPocketGrid(gRadius, originDimmed ? 0x475569 : o.color, gOp);
+            grid.position.copy(pos);
+            worldGroup.add(grid);
+            pocketGrids.push({ grid, pos: pos.clone(), baseOp: gOp });
+          }
+
+          // Parent Spine Connector (dashed)
+          if (state.showTrunks && o.parent >= 0) {
+            const pPos = scaledOriginPos(o.parent);
+            const sGeo = new THREE.BufferGeometry().setFromPoints([pPos, pos]);
+            const sMat = new THREE.LineDashedMaterial({
+              color: originDimmed ? 0x334155 : o.color,
+              dashSize: 1.4 * s,
+              gapSize: 0.9 * s,
+              transparent: true,
+              opacity: originDimmed ? 0.12 : 0.42
+            });
+            const sLine = new THREE.Line(sGeo, sMat);
+            sLine.computeLineDistances();
+            worldGroup.add(sLine);
+          }
+
+          if (state.showLabels && (!originDimmed || isGlobal)) {
+            const el = document.createElement('div');
+            el.className = 'label-3d ' + (isGlobal ? 'label-global' : ('label-origin' + (isFocusedOrigin ? ' focused' : '')));
+            el.textContent = isGlobal ? 'O₀ Global (1–3)' : ('P' + o.id + ' · ' + o.name);
+            labelsLayer.appendChild(el);
+            labelAnchors.push({ el, pos: pos.clone().add(new THREE.Vector3(0, coreR * 2.8 + 1.2, 0)), priority: isGlobal ? 3 : 2 });
+          }
+        });
+
+        // 3. Filter active words by View Mode
+        const visibleWords = WORDS.filter((w) => {
+          if (state.mode === 'core') return w.isCore || isWordHighlighted(w);
+          return true;
+        });
+
+        // Split into highlighted (thick 3D glowing tubes) vs background (batched fast lines + instanced tips)
+        const hiWords = [];
+        const bgWords = [];
+        visibleWords.forEach((w) => {
+          const hi = hasAnyFocus ? isWordHighlighted(w) : (state.mode === 'core' ? w.isCore : false);
+          if (hi) hiWords.push(w);
+          else bgWords.push(w);
+        });
+
+        // Fast batched LineSegments for all background/unfocused arrows
+        const segsPerCurve = 26;
+        const bgPositions = new Float32Array(bgWords.length * segsPerCurve * 2 * 3);
+        const bgColors = new Float32Array(bgWords.length * segsPerCurve * 2 * 3);
+        const grayColor = new THREE.Color(0x475569);
+        const tmpColor = new THREE.Color();
+
+        // Instanced tip dots/cones for background arrows
+        const tipGeo = state.mode === 'sphere'
+          ? new THREE.SphereGeometry(0.42 * Math.sqrt(s), 8, 8)
+          : new THREE.ConeGeometry(0.32 * Math.sqrt(s), 1.15 * Math.sqrt(s), 7);
+        const tipMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: hasAnyFocus ? Math.max(0.14, dimOpacity * 1.4) : 0.78 });
+        const tipInst = new THREE.InstancedMesh(tipGeo, tipMat, Math.max(1, bgWords.length));
+        const dummy = new THREE.Object3D();
+        const upVec = new THREE.Vector3(0, 1, 0);
+
+        let ptr = 0;
+        bgWords.forEach((w, idx) => {
+          const curve = computeWordCurve(w);
+          if (w.label === 'boat') boatHighwayCurve = curve;
+          const pts = curve.getPoints(segsPerCurve);
+          const useGray = hasAnyFocus && (state.mode === 'spotlight' || state.dimPercent >= 50);
+          tmpColor.setHex(useGray ? 0x475569 : w.color);
+          if (useGray) tmpColor.lerp(grayColor, 0.5);
+
+          for (let j = 0; j < segsPerCurve; j++) {
+            const a = pts[j], b = pts[j + 1];
+            bgPositions[ptr] = a.x; bgPositions[ptr + 1] = a.y; bgPositions[ptr + 2] = a.z;
+            bgColors[ptr] = tmpColor.r; bgColors[ptr + 1] = tmpColor.g; bgColors[ptr + 2] = tmpColor.b;
+            ptr += 3;
+            bgPositions[ptr] = b.x; bgPositions[ptr + 1] = b.y; bgPositions[ptr + 2] = b.z;
+            bgColors[ptr] = tmpColor.r; bgColors[ptr + 1] = tmpColor.g; bgColors[ptr + 2] = tmpColor.b;
+            ptr += 3;
+          }
+
+          const tipPos = pts[pts.length - 1];
+          const tan = curve.getTangent(1).normalize();
+          dummy.position.copy(tipPos);
+          dummy.quaternion.setFromUnitVectors(upVec, tan);
+          dummy.updateMatrix();
+          tipInst.setMatrixAt(idx, dummy.matrix);
+          tipInst.setColorAt(idx, tmpColor);
+
+          // In Core mode (no focus), label core words lightly
+          if (state.showLabels && !hasAnyFocus && state.mode === 'core' && w.isCore) {
+            const el = document.createElement('div');
+            el.className = 'label-3d label-word';
+            el.textContent = w.label;
+            labelsLayer.appendChild(el);
+            labelAnchors.push({ el, pos: tipPos.clone().add(tan.clone().multiplyScalar(1.4)), priority: 1 });
+          }
+        });
+
+        if (bgWords.length > 0) {
+          const bgGeo = new THREE.BufferGeometry();
+          bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPositions, 3));
+          bgGeo.setAttribute('color', new THREE.BufferAttribute(bgColors, 3));
+          const bgLineMat = new THREE.LineBasicMaterial({
+            vertexColors: true,
+            transparent: true,
+            opacity: hasAnyFocus ? dimOpacity : (state.mode === 'sphere' ? 0.44 : 0.68)
+          });
+          worldGroup.add(new THREE.LineSegments(bgGeo, bgLineMat));
+          tipInst.instanceMatrix.needsUpdate = true;
+          if (tipInst.instanceColor) tipInst.instanceColor.needsUpdate = true;
+          worldGroup.add(tipInst);
+        }
+
+        // Highlighted / Focused arrows rendered as luminous 3D tubes with crisp arrowheads
+        hiWords.forEach((w) => {
+          const curve = computeWordCurve(w);
+          if (w.label === 'boat') boatHighwayCurve = curve;
+          const isExplicit = state.focusedWordIds.has(w.id);
+          const r = (isExplicit ? 0.28 : 0.14) * Math.sqrt(s);
+
+          const tubeGeo = new THREE.TubeGeometry(curve, 52, r, 8, false);
+          const tubeMat = new THREE.MeshStandardMaterial({
+            color: w.color,
+            emissive: w.color,
+            emissiveIntensity: isExplicit ? 0.72 : 0.4,
+            roughness: 0.3,
+            transparent: true,
+            opacity: isExplicit ? 1.0 : 0.85
+          });
+          worldGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+          const tipPos = curve.getPoint(1);
+          const tan = curve.getTangent(1).normalize();
+          const cone = new THREE.Mesh(
+            new THREE.ConeGeometry(r * 2.6, r * 6.5, 10),
+            new THREE.MeshBasicMaterial({ color: w.color })
+          );
+          cone.position.copy(tipPos);
+          cone.quaternion.setFromUnitVectors(upVec, tan);
+          worldGroup.add(cone);
+
+          if (state.showLabels && (isExplicit || hiWords.length <= 28)) {
+            const el = document.createElement('div');
+            el.className = 'label-3d label-word' + (isExplicit ? ' focused' : '');
+            el.textContent = w.label;
+            labelsLayer.appendChild(el);
+            labelAnchors.push({ el, pos: tipPos.clone().add(tan.clone().multiplyScalar(1.8)), priority: isExplicit ? 4 : 1 });
+          }
+        });
+
+        // Guarantee boatHighwayCurve is always available for Reverse Highway Zoom
+        if (!boatHighwayCurve) {
+          boatHighwayCurve = computeWordCurve(WORDS[0]);
+        }
+
+        // Update top badge
+        document.getElementById('stat-badge').textContent =
+          '54D · ' + visibleWords.length + ' arrows · 18 spaces';
+        updateVectorInspector();
+      }
+
+      // =========================================================================
+      // 6. UI BUILDERS (POCKETS, WORD SEARCH, 54D VECTOR INSPECTOR)
+      // =========================================================================
+      function buildPocketPills() {
+        const wrap = document.getElementById('pocket-pills');
+        wrap.innerHTML = '';
+        ORIGINS.forEach((o) => {
+          const btn = document.createElement('button');
+          btn.className = 'pill' + (state.focusedPocketId === o.id ? ' active' : '');
+          btn.innerHTML = '<span class="pill-dot" style="background:' + o.hex + '"></span>' + (o.id === 0 ? 'O₀ Global' : o.name);
+          btn.addEventListener('click', () => {
+            if (state.focusedPocketId === o.id) {
+              state.focusedPocketId = null;
+              resetCamera();
+            } else {
+              state.focusedPocketId = o.id;
+              const target = scaledOriginPos(o.id);
+              flyTo(target, o.id === 0 ? 110 * state.scaleFactor : 36 * state.scaleFactor);
+            }
+            buildPocketPills();
+            rebuildScene();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildWordResults() {
+        const wrap = document.getElementById('word-results');
+        wrap.innerHTML = '';
+        const q = state.searchQuery.trim().toLowerCase();
+        const matches = WORDS.filter((w) => !q || w.label.toLowerCase().includes(q)).slice(0, 28);
+
+        matches.forEach((w) => {
+          const active = state.focusedWordIds.has(w.id);
+          const btn = document.createElement('button');
+          btn.className = 'pill' + (active ? ' active' : '');
+          btn.innerHTML = '<span class="pill-dot" style="background:' + w.hex + '"></span>' + w.label;
+          btn.addEventListener('click', () => {
+            if (state.focusedWordIds.has(w.id)) {
+              state.focusedWordIds.delete(w.id);
+            } else {
+              state.focusedWordIds.add(w.id);
+              // Fly softly toward the word's pocket so user sees its separation immediately
+              flyTo(scaledOriginPos(w.pocketId), 42 * state.scaleFactor);
+            }
+            document.getElementById('focus-count-label').textContent = state.focusedWordIds.size + ' focused';
+            buildWordResults();
+            rebuildScene();
+          });
+          wrap.appendChild(btn);
+        });
+        document.getElementById('focus-count-label').textContent = state.focusedWordIds.size + ' focused';
+      }
+
+      function updateVectorInspector() {
+        const lastId = Array.from(state.focusedWordIds).pop();
+        const word = WORDS.find((w) => w.id === lastId) || WORDS[0];
+        const pocket = ORIGINS[word.pocketId];
+
+        document.getElementById('vec-title').textContent = word.label + ' — 54D Vector';
+        document.getElementById('lens-meta').textContent =
+          'Active pocket lens (' + pocket.name + '): ' + pocket.lens + '. Zero triples do not differentiate this arrow.';
+
+        const grid = document.getElementById('triple-grid');
+        grid.innerHTML = '';
+        let nonZeroCount = 0;
+
+        for (let i = 0; i < 18; i++) {
+          const a = word.vec54[i * 3], b = word.vec54[i * 3 + 1], c = word.vec54[i * 3 + 2];
+          const isNZ = (a !== 0 || b !== 0 || c !== 0);
+          if (isNZ) nonZeroCount++;
+          const chip = document.createElement('div');
+          chip.className = 'triple-chip' + (isNZ ? ' nonzero' : '');
+          chip.textContent = (i === 0 ? 'O₀' : 'P' + i) + '[' + a.toFixed(1) + ',' + b.toFixed(1) + ',' + c.toFixed(1) + ']';
+          chip.title = ORIGINS[i].name + ': ' + ORIGINS[i].lens;
+          grid.appendChild(chip);
+        }
+
+        document.getElementById('vec-active').textContent = nonZeroCount + '/18 active';
+      }
+
+      // =========================================================================
+      // 7. REVERSE HIGHWAY ZOOM CAMERA & PROJECTED LABELS
+      // =========================================================================
+      function updateRideCamera() {
+        if (!boatHighwayCurve || state.rideProgress <= 0) return;
+        const u = Math.max(0.02, Math.min(0.98, 0.98 - state.rideProgress * 0.95));
+        const pt = boatHighwayCurve.getPointAt(u);
+        const lookPt = boatHighwayCurve.getPointAt(Math.max(0, u - 0.07));
+
+        const camPos = pt.clone().add(new THREE.Vector3(0.8, 2.2 * state.scaleFactor, 1.5));
+        camera.position.copy(camPos);
+        camera.lookAt(lookPt);
+
+        pocketGrids.forEach((item) => {
+          const dist = camPos.distanceTo(item.pos);
+          const prox = Math.max(item.baseOp, Math.min(0.85, 1.15 - dist / (34 * state.scaleFactor)));
+          item.grid.children[0].material.opacity = prox;
+        });
+      }
+
+      const tmpProj = new THREE.Vector3();
+      function updateLabels() {
+        if (!state.showLabels) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let i = 0; i < labelAnchors.length; i++) {
+          const item = labelAnchors[i];
+          tmpProj.copy(item.pos).project(camera);
+          if (tmpProj.z > 1 || tmpProj.z < -1) {
+            item.el.style.opacity = '0';
+            continue;
+          }
+          const x = (tmpProj.x * 0.5 + 0.5) * w;
+          const y = (-tmpProj.y * 0.5 + 0.5) * h;
+          item.el.style.left = x + 'px';
+          item.el.style.top = y + 'px';
+          item.el.style.opacity = '1';
+        }
+      }
+
+      // =========================================================================
+      // 8. WIRE ALL CONTROLS
+      // =========================================================================
+      document.querySelectorAll('#mode-segmented .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mode-segmented .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = btn.dataset.mode;
+          if (state.mode === 'spotlight' && state.focusedWordIds.size === 0 && state.focusedPocketId === null) {
+            state.focusedPocketId = 7; // Default spotlight to Boats
+            buildPocketPills();
+          }
+          rebuildScene();
+        });
+      });
+
+      const dimSlider = document.getElementById('dim-slider');
+      dimSlider.addEventListener('input', () => {
+        state.dimPercent = parseInt(dimSlider.value, 10);
+        document.getElementById('dim-val').textContent = state.dimPercent + '%';
+        rebuildScene();
+      });
+
+      const scaleSlider = document.getElementById('scale-slider');
+      scaleSlider.addEventListener('input', () => {
+        state.scaleFactor = parseInt(scaleSlider.value, 10) / 100;
+        document.getElementById('scale-val').textContent = state.scaleFactor.toFixed(1) + '×';
+        rebuildScene();
+      });
+
+      document.getElementById('chk-grids').addEventListener('change', (e) => { state.showGrids = e.target.checked; rebuildScene(); });
+      document.getElementById('chk-labels').addEventListener('change', (e) => { state.showLabels = e.target.checked; rebuildScene(); });
+      document.getElementById('chk-trunks').addEventListener('change', (e) => { state.showTrunks = e.target.checked; rebuildScene(); });
+      document.getElementById('chk-sphere').addEventListener('change', (e) => { state.showSphere = e.target.checked; rebuildScene(); });
+
+      document.getElementById('word-search').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        buildWordResults();
+      });
+
+      document.getElementById('btn-clear-focus').addEventListener('click', () => {
+        state.focusedPocketId = null;
+        state.focusedWordIds.clear();
+        buildPocketPills();
+        buildWordResults();
+        rebuildScene();
+        resetCamera();
+      });
+
+      document.getElementById('btn-reset-cam').addEventListener('click', resetCamera);
+
+      document.getElementById('btn-toggle-panel').addEventListener('click', () => {
+        document.getElementById('control-panel').classList.toggle('collapsed');
+      });
+
+      const rideSlider = document.getElementById('ride-slider');
+      const ridePct = document.getElementById('ride-pct');
+      const btnPlayRide = document.getElementById('btn-play-ride');
+
+      rideSlider.addEventListener('input', () => {
+        state.playingRide = false;
+        btnPlayRide.textContent = 'Play Ride';
+        state.rideProgress = parseInt(rideSlider.value, 10) / 100;
+        ridePct.textContent = rideSlider.value + '%';
+      });
+
+      btnPlayRide.addEventListener('click', () => {
+        state.playingRide = !state.playingRide;
+        if (state.playingRide) {
+          if (state.rideProgress >= 0.99) state.rideProgress = 0.01;
+          btnPlayRide.textContent = 'Pause';
+        } else {
+          btnPlayRide.textContent = 'Play Ride';
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // =========================================================================
+      // 9. ANIMATION LOOP (WITH SMOOTH CAMERA DAMPING)
+      // =========================================================================
+      let lastTime = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (state.playingRide) {
+          state.rideProgress += dt * 0.13;
+          if (state.rideProgress >= 1) {
+            state.rideProgress = 1;
+            state.playingRide = false;
+            btnPlayRide.textContent = 'Replay';
+          }
+          const pct = Math.round(state.rideProgress * 100);
+          rideSlider.value = String(pct);
+          ridePct.textContent = pct + '%';
+        }
+
+        if (state.rideProgress > 0) {
+          updateRideCamera();
+        } else {
+          // Smoothly damp orbit/pan/zoom/fly-to transitions
+          const lerpAlpha = 1 - Math.exp(-8.5 * dt);
+          camCtrl.target.lerp(camCtrl.desiredTarget, lerpAlpha);
+          camCtrl.spherical.radius += (camCtrl.desiredSpherical.radius - camCtrl.spherical.radius) * lerpAlpha;
+          camCtrl.spherical.phi += (camCtrl.desiredSpherical.phi - camCtrl.spherical.phi) * lerpAlpha;
+          camCtrl.spherical.theta += (camCtrl.desiredSpherical.theta - camCtrl.spherical.theta) * lerpAlpha;
+
+          const offset = new THREE.Vector3().setFromSpherical(camCtrl.spherical);
+          camera.position.copy(camCtrl.target).add(offset);
+          camera.lookAt(camCtrl.target);
+        }
+
+        renderer.render(scene, camera);
+        updateLabels();
+      }
+
+      // Init
+      buildPocketPills();
+      buildWordResults();
+      rebuildScene();
+      resetCamera();
+      camCtrl.target.copy(camCtrl.desiredTarget);
+      camCtrl.spherical.copy(camCtrl.desiredSpherical);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Section Zero: deliverable contract (architecture)
 
-Last updated: 2026-12-13 EST. Applies to every team making a version of Section Zero. This is the "deliverable architecture" file: it says what artifact you must hand over, not how to write it.
+Last updated: 2026-12-14 EST. Applies to every team making a version of Section Zero. This is the "deliverable architecture" file: it says what artifact you must hand over, not how to write it.
 
 The story is shared. How you build is yours, with one floor: the **L0 contract** below. Every version is checked against it the same way.
 
@@ -25,6 +25,7 @@ Every version is **video as code**, made of exactly three parts:
 ### B. Structure every version keeps
 
 1. **Beats keep their IDs and order.** Use the beat IDs and order in [TRANSCRIPT_LOCKED_ALL.md](TRANSCRIPT_LOCKED_ALL.md). A beat split across a unit boundary (s1/s2) keeps both halves. New beats you add get point IDs (for example B035.2) and never reuse an existing ID.
+   - **Warning: beat IDs are not in numeric order everywhere.** Playback order is the order of lines in TRANSCRIPT_LOCKED_ALL.md, never a sort of the IDs. Out-of-order stretches: Unit 7 (B071 → B076 → B073 → B075.1 → B072 → B078 → B081 → B082 → B079) and Unit 10 (B094 → B094.3 → B094.2 → B088 … B088.7 → B094.1). Sorting IDs, numerically or as text, scrambles both units. Keep an explicit ordered list.
 2. **Narration is the locked text.** Every spoken line matches its locked line word for word, unless it is a marked proposal for a weakest part (see [README.md](README.md#weakest-parts)).
 3. **Timing is derived, never stored as drifting copies.** A beat's length comes from what is inside it: its voice take plus lead-in and tail, or a hold length for a silent beat, or a source window for a picture-only beat. Pauses are values on the beat before them. Film time for a beat is the sum of the beats before it. Do not store absolute film seconds in more than one place.
 4. **Each beat is a closed compartment.** Everything that belongs to a beat (voice, picture, captions, emphasis) is timed from the start of that beat. Anything that spans beats (music, a camera move across a cut) is anchored to beat IDs plus an offset, not to absolute seconds. Every voice mode or variant puts its first spoken word on the same beat-local moment.
@@ -33,7 +34,14 @@ Every version is **video as code**, made of exactly three parts:
 7. **Variants rejoin cleanly.** If you keep alternative versions of a stretch (A/B), each says which beat it leaves from and which beat it rejoins at, and the default plays when nobody chooses.
 8. **Provenance.** Each beat points back to the locked line it comes from. A visual added to serve a story point says which point.
 
-A version passes L0 when a checker can confirm A and B1 to B8 from the project files alone. Simple checks: open the compiler and find no film-specific names; change one JSON value and see only that change; remove one asset and see the manifest check fail.
+A version passes L0 when a checker can confirm A, B1 to B8 and C from the project files and the captured file alone. Simple checks: open the compiler and find no film-specific names; change one JSON value and see only that change; remove one asset and see the manifest check fail.
+
+### C. Technical delivery floor
+
+- **Frame rate:** 30 fps (the rate our reference player renders at).
+- **Resolution and aspect:** 16:9, at 1920×1080 or 1280×720.
+- **Colour:** sRGB.
+- **Loudness:** −14 LUFS integrated (ITU-R BS.1770 / EBU R128 measurement), true peak at or below −1.0 dBTP.
 
 ## L1: our reference format (optional)
 

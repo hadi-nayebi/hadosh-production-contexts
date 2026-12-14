@@ -1,6 +1,6 @@
 # Section Zero: current reference timing
 
-Last updated: 2026-12-13 EST. Measured from the Muse version's live film (whole film; draft voice takes; pictures so far only up to B039, the rest plays as audio).
+Last updated: 2026-12-14 EST. Measured from the Muse version's live film (whole film; draft voice takes; pictures so far only up to B039, the rest plays as audio).
 
 **This is a reference, not a target.** About 20 minutes is the working size, not a hard limit; final timing is adjusted at the very end once visuals exist. Pace is measured in syllables per second over speech only (floor 4.8 to 5.4, see [FEEL_AND_PACING.md](FEEL_AND_PACING.md)); there is no words-per-minute target.
 
@@ -47,6 +47,7 @@ The recommended floor is about 1.5 to 3 s (FEEL_AND_PACING.md). We will lengthen
 | Beat | Our hold | Range in VISUAL_REQUIREMENTS.md |
 |---|---|---|
 | B049.1 | 2.5 s | ~2 to 4 s |
+| B052.1 (mid-beat hold after "Look closer.") | ~3 s (in the locked line) | ~3 s |
 | B059.1 | spoken line plus a short roll (not a pure hold) | ~2 s after its line |
 | B082.4 | 2.0 s | ~2 to 4 s |
 | B082.7 | 3.0 s | ~3 s |

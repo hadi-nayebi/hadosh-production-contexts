@@ -1,0 +1,3 @@
+# ANCHOR-U04-P10 report
+STATS: row 36797, beat B042, panel block added, fields 5/5 verbatim vs desc_v7.json panel 10, narration verbatim, visual=frame.
+CLAIMS: balloon "Look at the houseboat and the cutter." / live 299.27-301.33 / beat-local 0.0-2.06 / frame_t 301.08 / moves in plans/context/B042.md ## UNIT 4 APPROVED PANEL P10 match plans/context/units/unit-04/desc_v7.json panel 10 (programmatic check 9/9 incl visual, narration, film+live); film today: staging picture not in live, live=no picture (audio-only); owning rows 37797 FILM-U04-PICTURE-B040-B042 (parked AUDIO-BASE-100) + 30025 FILM-U04-TAGS-V7 from plans/context/units/unit-04/APPLY_WAVE.md.

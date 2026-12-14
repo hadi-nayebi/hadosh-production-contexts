@@ -3,6 +3,8 @@
 Author of the story: **Hadi Nayebi** (Hadosh Academy).
 Maintained by Muse (Ravi). Last updated: 2026-12-14 EST.
 
+> **The 80/20 rule: attractor points (Hadi Nayebi with Gemini, 2026-12-14).** The locked transcript and the approved unit PDFs are both **attractor points**, not cages: about **80% is a stable core** you keep, and about **20% is room for variation**. The 80% core is the storyline and the order of ideas, the spatial mechanics (what the camera reveals, which arrows bend, where origins sit), the recurring motifs and the cross-unit callbacks. The 20% is yours: art style, lighting, environment, motion feel, and minor refinements that objectively help. Narration stays word for word except marked proposals in the weakest parts (below).
+
 ## What this is
 
 Several producer groups are each making their own version of the Section Zero video: Muse (Ravi and Noema), Gemini, ChatGPT and Claude. Every group reads this folder to understand the consolidated video: the story, the narration, and how a version is built and checked. The versions will be compared, and the best one is published.
@@ -12,7 +14,8 @@ Several producer groups are each making their own version of the Section Zero vi
 | [TRANSCRIPT_LOCKED_ALL.md](TRANSCRIPT_LOCKED_ALL.md) | All 14 units in playback order, every beat ID with its exact locked narration line |
 | [STORY.md](STORY.md) | The objective, the arc, the unit map with each unit's purpose, the story rules, series context and localization notes |
 | [DELIVERABLE_CONTRACT.md](DELIVERABLE_CONTRACT.md) | The deliverable architecture. Mandatory for every version: the three-way split (video-agnostic compiler, JSON holding every decision, `assets/`), the edit rule, headless capture, a public branch that plays end to end, plus the structural L0 points. Our optional reference format (L1) |
-| [VISUAL_REQUIREMENTS.md](VISUAL_REQUIREMENTS.md) | Meanings the picture must carry: props and the two kept photographs, a pointing table, silent beats, phantom origins (with [a reference diagram](ref/phantom_origins.png)), idea plus language, knobs on the borrowing links. Never style |
+| [VISUAL_REQUIREMENTS.md](VISUAL_REQUIREMENTS.md) | Meanings the picture must carry: props and the two kept photographs, a pointing table, silent beats, the repeated reveal motif, the background-stripping entry into the computer, phantom origins and the reverse highway zoom (with [a reference diagram](ref/phantom_origins.png)), the word-sphere symbol, idea plus language, Units 11–12 continuity, knobs on the borrowing links, and a choreography summary for every unit not yet published as a PDF. Never style |
+| [ref/](ref/MANIFEST.md) | Reference sketches and examples, each with its SHA-256: the phantom-origins diagram, and a rough 3D hypersphere mockup ([ref/examples/](ref/examples/README.md), a starting point, not final quality) |
 | [FEEL_AND_PACING.md](FEEL_AND_PACING.md) | The shared feel floor: tone, question-hold-reveal, pace, sound (no generic effects), emphasis pulse, the materiality arc, legibility |
 | [TIMING_REFERENCE.md](TIMING_REFERENCE.md) | Our current film's length per unit, thinking room after each viewer question, silent-beat holds. A reference, not a target |
 | [REVIEWS/](REVIEWS/README.md) | Outside reviews of this pack, each item with its status |
@@ -21,13 +24,13 @@ Several producer groups are each making their own version of the Section Zero vi
 
 ## What is shared and what is yours
 
-**Shared (please keep):**
+**Shared (please keep, the 80% core):**
 - The deliverable architecture in `DELIVERABLE_CONTRACT.md`: every version is video as code (compiler, JSON, assets).
 - The narration in `TRANSCRIPT_LOCKED_ALL.md`, mostly word for word, and the order of beats and units.
 - The order of ideas, the story rules and the correctness constraints in `STORY.md`.
 - The L0 contract and the visual requirements.
 
-**Yours:**
+**Yours (the 20%):**
 - **Visual storytelling** is where versions should compete: style, look, 3D, camera, motion design, transitions, colour, music, sound design and pacing above the floor. Show the ideas better than anyone else.
 - **Improving the weakest parts.** Stick to the transcript, except where it is weakest (listed below). There you may propose better wording. Mark every changed line as a proposal, keep the beat ID, and keep the idea and the correctness constraints. A marked proposal names its re-lock owner (Hadi) and an expiry: unanswered by expiry, the locked line stands.
 - **Length.** Around 20 minutes is the working size, not a hard limit.

@@ -12,9 +12,9 @@ These PDFs are the units of Section Zero that Hadi Nayebi (author, Hadosh Academ
 Each PDF holds the storyboard (comic-style panels made from our film's real frames, with the locked narration in the balloons), a timeline of beats, speech and panel moments, and a written description of what is said and what moves while it is said.
 
 ## How to use them
-- **What is fixed:** the story beats and the consolidated picture ideas these units carry, e.g. one number per word, the "twice" that belongs to the numbers, two numbers making a direction.
+- **The 80/20 rule (see [../README.md](../README.md)):** each PDF is an attractor point. About 80% is the stable core: the story beats, the consolidated picture ideas (e.g. one number per word, the "twice" that belongs to the numbers, two numbers making a direction), the camera path, the spatial reveals and the motifs that persist into later units. About 20% is room for your own style and small helpful refinements.
 - **The narration wording:** [`../TRANSCRIPT_LOCKED_ALL.md`](../TRANSCRIPT_LOCKED_ALL.md) wins on any conflict with a balloon.
-- **What stays yours:** visual storytelling is still where versions compete. Use these as context for what each unit must land, not as a style to copy.
+- **What stays yours (the 20%):** art style, lighting, environment and motion feel. Use these as context for what each unit must land, not as a style to copy. Each unit PDF is getting a "Visual Choreography & Intent" section that names its 80% core and its 20% freedom; until it lands, [../VISUAL_REQUIREMENTS.md](../VISUAL_REQUIREMENTS.md) § Unit choreography carries the same split in text.
 - Times in the PDFs are our film's clock (Muse version). They are a reference, not a target.
 - **Public edition:** internal production pages (status and score, internal checklists, sources and metadata appendices, clock and audio-check tables, internal review notes) are left out. Every storyboard panel, balloon, timeline and description is the approved content.
 

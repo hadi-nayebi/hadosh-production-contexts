@@ -1,0 +1,242 @@
+[
+ {
+  "job_id": "ANCHOR-U04-P9",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/reports/ANCHOR-U04-P9.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B041.md": [
+    66271,
+    68143
+   ],
+   "ANCHOR-U04-P9.md": [
+    0,
+    892
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 4 approved panel P9 into B041.md verbatim desc_v7, film-today + owning row 30025",
+  "enqueued_at": 1797240030.9169788
+ },
+ {
+  "job_id": "ANCHOR-U04-P10",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/ANCHOR-U04-P10.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B042.md": [
+    70721,
+    72381
+   ],
+   "ANCHOR-U04-P10.md": [
+    0,
+    659
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 4 approved panel P10 in B042.md verbatim desc_v7, film-today + owning rows 37797/30025",
+  "enqueued_at": 1797240032.8939884
+ },
+ {
+  "job_id": "CTXREV-0413-1214",
+  "author": "ravi",
+  "files": [
+   "context/B039.md",
+   "context/B040.md",
+   "context/reports/ANCHOR-U04-P6.md",
+   "context/reports/ANCHOR-U04-P7.md",
+   "context/reports/ANCHOR-U04-P8.md",
+   "jobs/ctx/39291.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B039.md": [
+    87093,
+    89092
+   ],
+   "B040.md": [
+    72504,
+    74562
+   ],
+   "ANCHOR-U04-P6.md": [
+    0,
+    405
+   ],
+   "ANCHOR-U04-P7.md": [
+    0,
+    405
+   ],
+   "ANCHOR-U04-P8.md": [
+    0,
+    405
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ANCHOR-U04-P6/P7/P8 blocks, U04-RELEASE review, panel-anchor stale gate L-735",
+  "enqueued_at": 1797240051.9220595
+ },
+ {
+  "job_id": "ESC-U04-CLEAN-0420",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0420 ALLOC-0420 + 35877 repoint to 39731",
+  "enqueued_at": 1797240126.202213
+ },
+ {
+  "job_id": "G4-APPLY-0420",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-APPLY-0420.md",
+   "hq/REQUESTS.md",
+   "jobs/ctx/38931.md",
+   "jobs/ctx/38971.md",
+   "jobs/ctx/39011.md",
+   "jobs/ctx/39051.md",
+   "jobs/ctx/39091.md",
+   "jobs/ctx/39131.md",
+   "jobs/ctx/39171.md",
+   "jobs/ctx/39211.md",
+   "jobs/ctx/39251.md",
+   "jobs/ctx/39331.md",
+   "jobs/ctx/39371.md",
+   "jobs/ctx/39411.md",
+   "jobs/ctx/39451.md",
+   "jobs/ctx/39491.md",
+   "jobs/ctx/39531.md",
+   "jobs/ctx/39571.md",
+   "jobs/ctx/39611.md",
+   "jobs/ctx/39651.md",
+   "jobs/ctx/39691.md",
+   "jobs/ctx/39771.md",
+   "shared/CHANGELOG.md",
+   "shared/DELIVERABLE_CONTRACT.md",
+   "shared/FEEL_AND_PACING.md",
+   "shared/README.md",
+   "shared/REVIEWS/GEMINI_V4_ITEMS.md",
+   "shared/REVIEWS/README.md",
+   "shared/TIMING_REFERENCE.md",
+   "shared/VISUAL_REQUIREMENTS.md",
+   "shared/approved_units/README.md",
+   "shared/ref/MANIFEST.md",
+   "shared/ref/examples/README.md",
+   "shared/ref/examples/phantom_origins_3d_hypersphere_mockup.html"
+  ],
+  "lines_added": 2099,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "G4-APPLY-0420.md": [
+    0,
+    2352
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Gemini V4 joint review applied: 17 items 0 rejected, pack edits, ref MANIFEST + mockup example, 19 laned rows",
+  "enqueued_at": 1797240126.9060352
+ },
+ {
+  "job_id": "ANCHOR-U04-P11",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/reports/ANCHOR-U04-P11.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B043.md": [
+    79991,
+    83370
+   ],
+   "ANCHOR-U04-P11.md": [
+    0,
+    692
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit4 approved panel P11 into B043",
+  "enqueued_at": 1797240189.4110167
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-042326.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b53bd4f ledger (1 jobs)",
+  "enqueued_at": 1797240206.1822133
+ },
+ {
+  "job_id": "SYNC-MERGE-0425",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21675.md",
+   "jobs/ctx/36877.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0425",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-05/v7work/render/p1082.proj.json",
+   "context/units/unit-05/v7work/render/p1083.proj.json",
+   "context/units/unit-05/v7work/render/p1222.proj.json",
+   "context/units/unit-05/v7work/render/p1241.proj.json",
+   "context/units/unit-05/v7work/render/p1261.proj.json",
+   "context/units/unit-05/v7work/render/p1341.proj.json",
+   "context/units/unit-05/v7work/scene_u05_v7.py"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "PROGRESS.md": [
+    552,
+    922
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

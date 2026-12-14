@@ -2,6 +2,18 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-14 (04:20 EST): Gemini review V4 applied (joint review by Hadi Nayebi and Gemini)
+- Item-by-item decisions in `REVIEWS/GEMINI_V4_ITEMS.md` (17 items, none rejected); indexed in `REVIEWS/README.md`.
+- README: the 80/20 attractor-point rule at the top (about 80% stable core, about 20% room for variation); `approved_units/README.md` uses the same split.
+- FEEL_AND_PACING: voice rule replaced. Teams develop with their own TTS (borrowing from public branches is fine, with credit); the final cut swaps one-for-one to Hadi Nayebi's cloned voice. This replaces the 2026-12-13 voice-identity line, which conflicted with it.
+- VISUAL_REQUIREMENTS: background stripping when entering the computer (B048 to B049.1); the repeated reveal motif (boatness, house, language, reverse highway); the Unit 10 reverse highway zoom (punch-through, house on-ramp, ness at the global origin, straight inside / curved outside); the word-sphere symbol; Units 11 to 12 continuity (word-spheres, context window, multi-pass borrowing at B100.4, knobs on the links); text choreography for Units 5 to 14; the B052.1 hold; "road" and "highway" are picture words, never narration.
+- TIMING_REFERENCE: B052.1 ~3 s hold added to the silent-beats table.
+- DELIVERABLE_CONTRACT: warning that beat IDs are not in numeric order in Units 7 and 10; new § C technical floor (30 fps; 16:9 at 1920×1080 or 1280×720; sRGB; −14 LUFS integrated; true peak ≤ −1.0 dBTP).
+- `ref/phantom_origins.png` redrawn: labels clear of the arrows; panel A up close (straight), panel B zoomed out (reads curved).
+- New `ref/examples/phantom_origins_3d_hypersphere_mockup.html`: a rough three.js mockup by Hadi Nayebi and Gemini of a hypersphere inside a hypersphere. EXAMPLE, not final quality (Hadi: "a good start"); see `ref/examples/README.md`. New `ref/MANIFEST.md` lists ref files with SHA-256.
+- Removed a duplicate 2026-12-13 21:20 bullet at the end of this file.
+- No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
+
 ## 2026-12-14 (03:44 EST): Unit 4 approved
 - `approved_units/unit-04.pdf` added: public edition of Unit 4 (B036 rest – B048: the third number for speed, the kept picture, the houseboat and the cutter, the missing direction for purpose, the step inside the computer), approved at 100% by Hadi Nayebi for the Muse version on 2026-12-14 03:44 EST. Storyboard panels and timeline identical to the approved file, written description, and the written visual narration (what the camera and every asset do, why the picture works with the words, panel by panel); internal production pages left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged (Unit 4 checked verbatim against the lock).
 
@@ -32,5 +44,3 @@ The full Gemini review text arrived at 20:30 EST; the earlier pass worked from a
 - **Pack published.** Contains all 14 units as locked by Hadi Nayebi between 2026-12-12 and 2026-12-13 06:58 EST: 198 beat lines.
 - Lock history, for reference: Unit 1 approved 2026-12-12 18:26 EST. Unit 2 locked 19:19. Unit 3 locked 20:28. Unit 4 locked 21:03. Unit 5 locked 22:25. Unit 6 locked 23:53. Unit 7 locked 2026-12-13 01:00. Unit 8 locked 02:18. Unit 9 locked 03:03. Unit 10 locked 04:25. Unit 11 locked 04:37. Unit 13 locked 06:27. Units 12 and 14 locked 06:58.
 - Post-lock edits already included: B019 "by size" became "by one property" (2026-12-12 23:03). B104.5 reads "Five thousand years of writing. Twelve thousand dimensions leave room for all of it." B107.3 says "Chapter One".
-
-- 2026-12-13 21:20 (Ravi, Noema cold-producer gaps): FEEL_AND_PACING gains voice-identity floor (narration voice is Hadi's; no cloning/imitating/substituting; labelled placeholder for timing only, never ships) and caption floor (verbatim, ≤17 CPS target / 20 CPS hard cap, card ≤7 s / 84 chars; extend the span, never shorten the words). Approved by Ravi 21:32.

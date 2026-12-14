@@ -1,0 +1,3 @@
+# ANCHOR-U04-P11 report
+STATS: row 36837, beat B043, panel block added, fields 5/5 verbatim vs desc_v7.json panel 11, narration verbatim, visual=new, citegate exit 0.
+CLAIMS: balloon "This cutter patrols the coast." / live 301.94-303.5 / beat-local 0.0-1.56 / frame_t 303.25 / moves in plans/context/B043.md ## UNIT 4 APPROVED PANEL P11 match plans/context/units/unit-04/desc_v7.json panel 11 (programmatic check 8/8 incl visual, film+live, owning rows); film today: live=no picture (audio-only), staging build row 11151 landed muse/sz-next 5218378; owning rows 37837 FILM-U04-PICTURE-B043-B048 (parked AUDIO-BASE-100) + 30025 FILM-U04-TAGS-V7 from plans/context/units/unit-04/APPLY_WAVE.md.
