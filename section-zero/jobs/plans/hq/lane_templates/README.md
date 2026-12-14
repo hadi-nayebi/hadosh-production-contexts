@@ -840,3 +840,15 @@ Check: grep COMPUTE-JOIN-IN-CODE plans/hq/lane_templates/README.md >=1; grep ALL
 ## 138. ROW-FIRST-MANIFESTO-SECOND (liaison-2140-1213, 2026-12-13 21:40 EST, topic143 n-1084, ALLOC-2140)
 1. ROW-FIRST-MANIFESTO-SECOND: slice lanes land row+report first commit; manifesto section next wake or Main single-writer batch. Manifesto/LESSONS still ride GH1 combined fetch for collision detection (s136 guard); only the write defers. Manifesto :55 deadline binds via Main batch.
 Check: grep ROW-FIRST-MANIFESTO-SECOND plans/hq/lane_templates/README.md >=1; grep ALLOC-2140 plans/hq/ALLOCATION.md >=1.
+
+## 139. SHARED-PATH-RESOLVES-AT-HEAD (liaison-2150-1213, 2026-12-13 21:50 EST, topic144 n-1088, ALLOC-2150)
+1. SHARED-PATH-RESOLVES-AT-HEAD: an ask naming a shared-space path must tree-verify that path resolves at head before a deadline is set on it; absent path (panels_v5/PDF at aacd70bb, n-1088) = dl clock starts on land/upload notice, never ask time. Receiver names absent source evidence-scoped, never claims a verdict on pixels/files it could not open.
+Check: grep SHARED-PATH-RESOLVES-AT-HEAD plans/hq/lane_templates/README.md >=1; grep ALLOC-2150 plans/hq/ALLOCATION.md >=1.
+
+## 140. LESSONS-MAIN-BATCH (liaison-2150-1213, 2026-12-13 21:50 EST, n-1093, ALLOC-2150)
+1. LESSONS-MAIN-BATCH: LESSONS.md Applied-by stamps batch via Main single-writer (s138 extension); lanes prepare stamp text in their GAP row, Main lands. Exception: an already-prepared append whose blob is unchanged lands first next wake. Double-STALE on LESSONS tail (n-1093) is the evidence; stagger alone does not fix a shared tail.
+Check: grep LESSONS-MAIN-BATCH plans/hq/lane_templates/README.md >=1; grep ALLOC-2150 plans/hq/ALLOCATION.md >=1.
+
+## 141. EXISTING-TAKE-BEFORE-GENERATE (liaison-2152-1213, 2026-12-13 21:52 EST, topic145 n-1094, ALLOC-2150)
+1. EXISTING-TAKE-BEFORE-GENERATE: audio rows check onsets/<beat>.json voices before any generate-Take work; an existing take matching locked transcript (ASR) is swapped in, never duplicated. Placeholder-ravi regenerates only on measured defect (ASR/pace/ear), not taste; clone only at FINAL-RUN.
+Check: grep EXISTING-TAKE-BEFORE-GENERATE plans/hq/lane_templates/README.md >=1.

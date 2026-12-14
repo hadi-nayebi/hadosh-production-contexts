@@ -220,3 +220,36 @@ Next worker: after alt-b094.1 is fixed on staging, rebase work/24682-root's
 15 files onto current staging, re-run pace_counter + validators, enqueue with
 --base-from pristine, hash-check spool≠base, flip done-unreviewed.
 Gate re-audit must still run after staging promotion.
+
+## Row 24722 AUDIO-ASR-WORDS — resolution 2026-12-13 21:53 EST
+B094.1/B094.3 Ravi retakes enqueued to staging (stage queue
+1797216786543-AUDIO-ASR-WORDS, 6 files, spool sha != base sha on all 6,
+base = staging eafe871 pristine copy; live unchanged until promotion):
+- B094.1 "And if small pieces like ness can add up, so can whole words."
+  tts speed 140, 3.447 s, 14 syl pace 4.93 syl/s speech-only, mean -23.0 dB.
+  ASR faster-whisper small.en word-exact ("like Ness can").
+- B094.3 "All of these ness steps point the same way. That's the direction
+  boat borrowed to make boatness." tts speed 120, silences compressed only
+  (speech not time-stretched), 4.446 s, 21 syl pace 5.08 syl/s, mean -22.5 dB.
+  ASR small.en word-exact ("these Ness steps ... boatness").
+- base.en still hears B094.1 "nests" / B094.3 "NES" at ness only (every other
+  word exact). Proven LM artefact, not pronunciation: a spliced genuine
+  "ness" from the B094 Ravi take (base+small exact there) in the same slots
+  still ASRs "nests"/"NES" on base.en. small.en exact is the achievable
+  standard for ness in these contexts; ear check at gate re-audit.
+- Validator on the enqueue tree: validate_scene.py --no-smooth exit 0,
+  0 errors, 195 beats. Asset sha256 in JSON == new takes
+  (B094.1 6e802b7d..., B094.3 2e061409...).
+Decision B010/B032-05 (recorded in JSON why_voice, same enqueue): DROP the
+hadi variants until FINAL-RUN, MIXED falls back to Ravi. Hadi B010 says
+"a four in this list" (locked and) and B032-05 "Yeah, both are boats"
+(locked Yet), re-confirmed ASR small.en this run; Ravi takes ASR exact
+("and" / "Yet"). No clone voice until FINAL-RUN (Hadi 2026-12-13 17:32), so
+accepting would ship wrong words in the default mode; dropping costs voice
+continuity on 2 of 17 hadi beats. B010 four onset in Ravi take +0.057 s vs
+hadi, pulse-four-b010 stays within 0.2 s. Restore hadi variants at the
+FINAL-RUN clone. Validator confirms MIXED fallback list now includes
+voice-10 (178 clips).
+Still owed, not in this row's done-when: B086 foreign boat words ear check
+by a speaker; onset tables B094.1/B094.3 regenerate for the new takes
+(row 24802 pulse-anchor work); gate re-audit after staging promotion.

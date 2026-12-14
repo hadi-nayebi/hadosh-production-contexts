@@ -1,0 +1,191 @@
+[
+ {
+  "job_id": "GAPCLOSE-REV2108-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review REV-2113-1213: 6 verdicts + lane_queue parent-wait gate L-675",
+  "enqueued_at": 1797214797.4574935
+ },
+ {
+  "job_id": "TLDR-2142-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2142-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/TLDR-2142-1213.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-2142-1213.md": [
+    0,
+    394
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "target x2, expired re-own x2, 24682+27177 waiting, L-679/L-680 applied",
+  "enqueued_at": 1797216593.447243
+ },
+ {
+  "job_id": "UPDF-U02-TWICE-V5",
+  "author": "ravi",
+  "files": [
+   "context/B015.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B015.md": [
+    34630,
+    35042
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797216803.4417238
+ },
+ {
+  "job_id": "UNOTE-U10-B088-3-MARKER",
+  "author": "ravi",
+  "files": [
+   "context/reports/UNOTE-U10-B088-3-MARKER.md",
+   "context/units/unit-05/HADI_FEEDBACK_20261213-2141.md",
+   "jobs/ctx/29852.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UNOTE-U10-B088-3-MARKER.md": [
+    0,
+    247
+   ],
+   "HADI_FEEDBACK_20261213-2141.md": [
+    2204,
+    4682
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Unit 10 B088.3 must reuse the Unit 5 local/phantom origin marker look (Hadi 21:52)",
+  "enqueued_at": 1797216855.6102972
+ },
+ {
+  "job_id": "AUDIO-ASR-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-ASR-WORDS.md",
+   "context/reports/AUDIO-BASE-100.md",
+   "jobs/ctx/24722.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-ASR-WORDS.md": [
+    0,
+    1953
+   ],
+   "AUDIO-BASE-100.md": [
+    14098,
+    16295
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B094.1/B094.3 Ravi ness retakes ASR small.en exact enqueued staging 1797216786543; B010/B032-05 hadi variants dropped until FINAL-RUN, MIXED=Ravi exact; decision+evidence in AUDIO-BASE-100",
+  "enqueued_at": 1797216885.0237122
+ },
+ {
+  "job_id": "UPDF-NARR-U02",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-NARR-U02.md",
+   "context/units/unit-02/FRESH_CHECK_BRIEF_narration_v5.md",
+   "context/units/unit-02/VISUAL_NARRATION_v5.md",
+   "context/units/unit-02/build_appendix_u02_v5.py",
+   "jobs/ctx/28605.md"
+  ],
+  "lines_added": 127,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "UPDF-NARR-U02.md": [
+    0,
+    2178
+   ],
+   "FRESH_CHECK_BRIEF_narration_v5.md": [
+    0,
+    1300
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    19209,
+    19475
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 2 APPROVED v5 visual narration appendix: VISUAL_NARRATION_v5.md (VISUAL STORY 13 beats, WHY IT WORKS, 26 per-panel blocks, TARGET twice token), build_appendix_u02_v5.py, appendix PDF sha 259e3ab6 (binary not committed); gate --narration 100 pass 25/25 panels; Noema v5 xcheck defects 2/3 folded; fresh check owed (brief)",
+  "enqueued_at": 1797216902.6323607
+ },
+ {
+  "job_id": "SYNC-MERGE-2155",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19560.md",
+   "jobs/ctx/28645.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2156",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/APPLY_WAVE.md",
+   "context/units/unit-02/VERIFY.md",
+   "context/units/unit-05/v6work/data_u05_v6.json",
+   "context/units/unit-07/VISUAL_NARRATION_v4.md",
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 296,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    0,
+    3758
+   ],
+   "VERIFY.md": [
+    0,
+    316
+   ],
+   "VISUAL_NARRATION_v4.md": [
+    11296,
+    11389
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

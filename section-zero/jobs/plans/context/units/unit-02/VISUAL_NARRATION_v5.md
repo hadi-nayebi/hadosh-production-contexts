@@ -71,7 +71,7 @@ The second B012 line, "What could they tell you about the meanings of the words?
 Camera locked. A brass folding rule appears along the line, hinged at 4: one leg lies flat to 4 while the other swings up toward 8, measuring 4 then 8. TARGET (not yet in film): a quoted "twice" token in numeral ink appears between 4 and 8 and pulses with a brass glow just before the spoken "twice". Frame beat +3.29 s.
 
 ## P9 — B013 63.40–65.92 s
-Camera locked. The rule now lies straight from 0 to 8, and two stickers drop back above the line: yacht over 4, galleon over 8, with their cream labels; the canoe is absent. TARGET: the "twice" token stays between 4 and 8 without pulsing through the question about the word galleon. Frame beat +6.49 s.
+Camera locked. The rule now lies straight from 0 to 8, and two stickers drop back above the line: yacht over 4, galleon over 8, with their cream labels; the canoe is absent. TARGET: the "twice" token stays between 4 and 8 without pulsing through the question about the word galleon, although the question says "twice" (Noema defect 2: pulse here, or first mention per beat only). Frame beat +6.49 s.
 
 ## P10 — B014 66.94–68.78 s
 Camera locked. The canoe is back and the label trade is in motion: the galleon lifts high toward the centre while canoe and yacht cross over each other near the 4. The brass rule and numerals do not move; TARGET: neither does the "twice" token. Frame beat +2.19 s, mid-trade.
@@ -86,7 +86,7 @@ Camera locked. A small brass setting tool comes down at the top right and lowers
 Camera locked. "anything" now rests over 8. TARGET: on "That 'twice' belongs to the numbers" the token pulses, a curved ink link draws under the numerals from 4 to 8, and the three word cards (galleon, yacht, anything) dim slightly. Rule and numbers do not change. Frame beat +5.76 s.
 
 ## P14 — B015 83.02–86.90 s
-Camera locked. The word cards and stickers have cleared; the tray shows only the brass rule, the line and 2, 4, 8 (TARGET: with the 4→8 link and the token) through the arithmetic line, played in Ravi's voice live. At the end of the beat the rule leaves, taking the token with it. Frame beat +7.66 s.
+Camera locked. The word cards and stickers have cleared; the tray shows only the brass rule, the line and 2, 4, 8 (TARGET: with the 4→8 link and the token) through the arithmetic line, played in Ravi's voice live. At the end of the beat the rule leaves, taking the token with it (described in desc_v5, not shown in any panel). The frame is beat +7.66 s, 0.4 s before the line starts, so it is the held state the line plays over (Noema NOEMA_XCHECK_U02_v5.md defect 3).
 
 ## P15 — B016 89.62–94.38 s
 Camera locked. The tray is completely empty felt at the frame (beat +2.59 s) while "Maybe we could choose the numbers more carefully" is spoken. TARGET timing (adopted, ALLOC-1840): the wooden size guide slides in on "choose the numbers more carefully" and is fully in by "in order by size".

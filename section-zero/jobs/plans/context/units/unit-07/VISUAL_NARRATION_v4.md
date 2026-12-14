@@ -11,7 +11,7 @@ FILM TODAY: a flat 2D homes map, 13 cream rays with the timber-cabin and stone-m
 TARGET. The camera settles at the house tip. The thick "house" bundle enters from the left edge and runs to a small glowing local-origin halo just left of centre. There it bends open into 13 lit, shaded tube arrows with cone heads, opening all round the origin in 3D on a dark void, with no planes and no axis lines. Two ceramic props sit at their tips: the stone manor ("284 sq m, 135 yr") at the top left and the timber cabin ("48 sq m, 75 yr") at the lower right. The arrows open during the first sentence.
 
 ### P2 — B066 436.6–439.4 s (frame 438.9 s)
-TARGET. On "Just like the boats" the camera eases slightly closer to the same 13 directions; the arrows and both props hold. On "floor area and age" a two-line key fades in at the bottom centre: "floor area: how far it leans / age: which way round". These are directions only, with no axis lines drawn, mirroring the boat map the viewer saw in Unit 3.
+TARGET. On "Just like the boats" the framing holds on the same 13 directions (desc: an ease slightly closer, barely visible between P1 and P2); the arrows and both props hold. On "floor area and age" a two-line key fades in at the bottom centre: "floor area: how far it leans / age: which way round". These are directions only, with no axis lines drawn, mirroring the boat map the viewer saw in Unit 3.
 
 ## B067 · 439.6–445.1 s · two homes look alike
 The mirror of the houseboat/cutter pair from B042–B043: two look-alikes, then a question.
@@ -35,7 +35,7 @@ FILM TODAY at 448.4 s: a flat recolour with labels. TARGET: on "wood, brick, or 
 This is the missing transition Hadi asked for at 00:42: the new direction sorts the homes.
 
 ### P7 — B068.1 450.7–452.9 s (frame 451.8 s)
-TARGET. The camera re-centres the origin. On "pull apart" the homes sort by material in 3D: cream (wood) up and to the left, rose (brick) to the right, blue-grey (stone) downward. The timber cabin rides with the wood group to the top of frame and the stone cottage drops with the stone group to the bottom, at opposite ends of the frame. The incoming bundle shortens to short stubs at the lower left. PROPOSED: homes lift or drop to their tier on the words.
+TARGET. The camera holds the local origin where it was. On "pull apart" the homes sort by material in 3D: cream (wood) up and to the left, rose (brick) to the right, blue-grey (stone) downward. The timber cabin rides with the wood group to the top of frame and the stone cottage drops with the stone group to the bottom, at opposite ends of the frame. The incoming bundle shortens to short stubs at the lower left. PROPOSED: homes lift or drop to their tier on the words.
 
 ### P8 — B068.1 452.9–456.1 s (frame 454.5 s)
 TARGET. On "point together" the cabin and cottage props leave, and coloured words label the three bundles: "wood" at the upper left, "brick" at the upper right, "stone" at the bottom. PROPOSED: same-material arrows tighten into their bundle on the word. In the panels the grouping already shows in P7, so the tightening is not drawn as a change.
@@ -75,7 +75,7 @@ TARGET. Both clusters sit in one shot: the house arrow with its material steps a
 ## B078 · 484.0–487.5 s · the concept space appears
 
 ### P16 — B078 484.3–487.3 s (frame 485.8 s)
-TARGET. A cut to the concept space. Thirteen straight 3D arrows come out of one central origin; concept directions do not bend. Each has its own depth, so the set reads as a sphere sector, not a flat fan. Each is labelled at its tip: brick, wood, house, home, boat, patrol, sport, transport, speed, age, size, floor area, stone. Size, age and speed arrive brighter at the lower left. PROPOSED: they fly in from the maps they came from.
+TARGET. A cut to the concept space. Thirteen straight 3D arrows come out of one central origin; concept directions do not bend. Each has its own depth, so the set reads as a sphere sector, not a flat fan. Each is labelled at its tip: brick, wood, house, home, boat, patrol, sport, transport, speed, age, size, floor area, stone. Size, age and speed sit at the lower left and bottom (desc: they arrive brighter). PROPOSED: they fly in from the maps they came from.
 
 ## B081 · 487.5–494.8 s · directions regroup into families
 
