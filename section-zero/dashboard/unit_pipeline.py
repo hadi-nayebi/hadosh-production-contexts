@@ -72,8 +72,11 @@ def _skel_cell(per_n, n=None, live_frags=None):
                3: ["b021-025.json", "b026-030.json", "b031-035.json"]}
     _need = _bfrags.get(n) or (["unit-%02d.json" % n] if n else [])
     if n and live_frags and _need and all(f in live_frags for f in _need):
-        cell["stage"] = "audio live"; cell["stage_label"] = "audio live"
-        cell["pct"] = 100; cell["live_frag"] = "+".join(_need)
+        cell["stage"] = "audio live"
+        _open=[i for i,s in tx if s not in ("done","done-unreviewed")]
+        cell["stage_label"] = "audio live" + (f" · caption/TX open: {','.join(_open)}" if _open else "")
+        cell["pct"] = 100; cell["pct_label"] = "100 = audio compartment in live frags, not SKEL/caption rows done (done/total are row counts)"
+        cell["live_frag"] = "+".join(_need)
     return cell
 
 def build(plans_dir, beats_panel=None, live_frags=None):
