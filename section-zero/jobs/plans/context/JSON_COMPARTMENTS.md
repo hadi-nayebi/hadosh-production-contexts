@@ -260,3 +260,155 @@ Python/JS resolvers + converter + music_fill all implement them):
   hop a separate fetch. The playbook carries one standard validator bundle path list, fetched in ONE call;
   before spending that call, static-scan the already-fetched validator's imports against the bundle list.
   A hop missing from the bundle is a named blocker in the report, never an extra fetch past the GH cap.
+
+## v2 proposal (Gemini V4 §6) — design only, row 39651, 2026-12-14
+
+Source: `plans/shared/REVIEWS/GEMINI_V4_20261214.md` §6 (joint Hadi+Gemini
+review, Hadi 2026-12-14 04:07 EST: apply unless factually/objectively wrong) +
+`plans/shared/REVIEWS/GEMINI_V4_ITEMS.md` G4-§6 (APPLY queued: "Muse format v2
+design with validator tests first; then gated migration steps… No change to the
+live film until the audio base passes"). This section is that design. **Zero
+live scene-JSON edits in this row**; every migration step below is minted as
+its own row gated `AUDIO-BASE-100` (row gate_note). SFX: the format may carry
+an `sfx` role, but Section Zero adds no new SFX — camera shutter at the photo
+moments only (Hadi 2026-12-10; GEMINI_V4_ITEMS scope note). The §6 example's
+`sfx_punch` is format shape only and is a planted REFUSED case below.
+
+Target shape (one nested pipeline, v1 invariants kept: no stored film time
+below root, duration derived, one voice onset, `src` on every beat/layer):
+
+```jsonc
+{ "units": [ { "id": "unit-10", "title": "…", "north_star": "…",
+  "assets": { "aud_b090_ravi": {"src": "assets/audio/ravi/B090.wav",
+                "role": "narration", "dur_s": 4.12, "speech_s": [0.15, 3.92],
+                "sha256": "…"},                       // measured, never hand-typed
+              "stem_void_pad": {"src": "…", "role": "music_stem", "sha256": "…"} },
+  "audio": { "music": [ {"stem": "stem_void_pad", "anchor": ["B087", 0.0],
+                          "until": ["B094.1", 0.0], "gain_db": -18,
+                          "duck_on_speech_db": -6} ] },   // unit music anchors
+  "beats": [ { "id": "B090", "src": "shared/TRANSCRIPT_LOCKED_ALL.md#B090",
+    "timing": {"lead_s": 0.25, "tail_s": 0.20, "pause_after_s": 0.60},
+    "active_variant": "A",
+    "variants": {
+      "A": { "label": "80% core",
+             "written": {"narration": "…", "words": [{"id": "w_home", "at_speech_frac": 0.88}]},
+             "audio": {"narration": {"voices": {"placeholder": "aud_b090_ravi", "final": null}},
+                       "sfx": []},                  // shutter only in Section Zero
+             "visuals": {"layout": {"stage": "void_3d"},
+                         "camera": {"mode": "ride_along", "target_ref": "boat_spine",
+                                    "from_u": 0.96, "to_u": 0.72, "ease": "smooth"},
+                         "carry_over": ["boat_spine"],
+                         "nodes": [{"id": "boat_spine", "type": "…", "time": [0.0, 3.8],
+                                    "src": "unit-10 PDF panel …"}]},
+             "end_state": {"camera_u": 0.72, "active_origin": "P3_boats"} },
+      "B": { "label": "alt camera", "inherits": "A",
+             "visuals": {"camera": {"mode": "ride_along", "offset": [1.2, 2.4, 1.8]}},
+             "end_state": {"camera_u": 0.72} } } } ] } ] }
+```
+
+Measured current state (this run, real files; no invented numbers): v1 landed
+2026-12-13 with 195 beat windows identity-exact, 15 units `src_complete`,
+6 legacy `clock` hold-wrappers counted INFO, 0 new-form visual nodes yet
+(§§ above); staging carries 12 dormant variant groups and one `timing.dur_s`
+instance (B060). The local pre-compartment copy
+`pipeline/wt/system/scenes/section-zero-b001-035.final.json` (554,992 bytes,
+duration 278.907, measured this run) shows the legacy shape v2 retires:
+1,673 flat root `assets`, top-level `cameras`/`music`/`root`, 9 `"clock"`
+occurrences, 0 `carry_over`/`persist`/`audio_runs`/`variants` — it is a stale
+local copy, cited for shape only, not as the live film.
+
+### B1 — Split visual architecture (B001–B035 root tree)
+- Target: B001–B035 become ordinary `units[].beats[]` compartments with
+  `visuals.nodes` (beat-local) / unit nodes anchored `[["@B036",0.4],…]`;
+  `timing.src` windows and `clock` wrappers are deleted, not translated.
+  One compiler path `units[] -> beats[] -> variants{}` for the whole film.
+- Migration (gated AUDIO-BASE-100, one unit per row): (1) freeze identity
+  baseline (beat windows, onsets, music joins — the v1 identity method);
+  (2) convert one unit's root-tree nodes to beat/unit nodes with `src`;
+  (3) validator + identity diff = 0 ms; (4) phone/ear check; (5) next unit.
+  Units 1–4 are Hadi-approved PDFs: conversion must not change a frame.
+- Planted test: `B1 root tree + clock` REFUSED (below).
+
+### B2 — Variants decoupled from audio_runs / music.edits / assets
+- Target: `variants` lives inside the beat (unit-level variant = same shape
+  one level up); a variant overrides any of `timing`/`written`/`audio`/
+  `visuals` via `"inherits": "A"` (deep-merge, base named, no cycles), and
+  every variant that touches visuals/camera declares `end_state`; the base
+  variant always declares it. Fork/rejoin/default + end-state equality stay
+  validator ERRORs (red-team classes 8/31). Assets/music a variant needs are
+  declared in its unit's `assets`/`audio.music`, so toggling A/B never edits
+  a second file.
+- Migration: (1) move each root variant group into its fork beat; (2) fold
+  its audio/music/asset deltas into the variant/unit blocks; (3) dormant
+  groups (12 on staging) stay dormant until re-anchored editorially;
+  (4) A/B toggle identity check per group.
+- Planted tests: `B2 root.variants`, `B2 inherits unknown`,
+  `B2/B6 base variant no end_state` REFUSED.
+
+### B3 — Separate audio_runs
+- Target: narration + SFX live in `variants.<v>.audio` (`voices` = asset ids
+  only, one onset — v1 rule unchanged; SFX anchored `@word_id` + offset).
+  No `audio_runs` array at any level; a take swap is a one-compartment edit.
+- Migration: (1) per unit, distribute `audio_runs` entries into their beats;
+  (2) assert onset identity per voice mode; (3) delete the array; validator
+  ERRORs if it reappears.
+- Planted test: `B3 top-level audio_runs` REFUSED.
+
+### B4 — Global-only music & cameras
+- Target: unit owns `audio.music[]` cues (`stem` + `[beat_id, offset]`
+  anchor/until + gain/duck — never seconds; bar-grid/duck derivation as v1)
+  and beats own `visuals.camera` blocks; root keeps only the global grade,
+  voice modes, and the derived duration cache. Cross-unit camera moves are
+  unit-level anchored spans, same rule as cross-beat nodes.
+- Migration: (1) split root `music.edits` by the unit containing each anchor
+  beat; (2) move camera blocks into their beats/units; (3) `music_fill`
+  regenerates per unit; stale edits = validator ERROR (v1 rule kept).
+- Planted test: `B4 music anchor in seconds` REFUSED.
+
+### B5 — Flat root assets
+- Target: each unit declares a portable `assets` manifest (`src`, `role`,
+  measured `dur_s`/`speech_s`/`sha256` for audio); root assets shrink to
+  genuinely global items (grade LUT, shared stems) referenced by id. A unit
+  folder can be borrowed/remixed cross-branch with its manifest intact.
+- Migration: (1) assign each root asset to the first unit referencing it
+  (shared = stays global, listed); (2) move entries, ids unchanged;
+  (3) sha/existence re-verified on branch HEAD (class 12).
+- Planted tests: `B5 flat root assets`, `B5 unit asset no sha256` REFUSED.
+
+### B6 — No carry_over / persist contract
+- Target: `visuals.carry_over: [node_id…]` names props that intentionally
+  span beats (kept photographs, `boatness`, boat spine); every carried node
+  has an explicit end in its last beat, and the variant `end_state` records
+  what the next beat inherits. Undeclared cross-beat persistence stays
+  structurally impossible (v1: no `src` = no legacy picture, no bleed).
+- Migration: (1) inventory global-timeline layers spanning >1 beat;
+  (2) declare each as `carry_over` in its owning beat + end in its last;
+  (3) validator ERRORs on undeclared or end-less carry-over.
+- Planted tests: `B6 carry_over undeclared node`, node-without-`time` REFUSED.
+
+### Planted validator tests (run this row)
+`plans/context/jsonc_v2_planted_test.py` — design-only in-memory validator
+for the shape above (no scene JSON read/written). Run 2026-12-14 06:47 EST:
+
+```
+PASSED  good v2 sample: 0 errors
+REFUSED B1 root tree + clock: B1: legacy root tree present; B1: clock wrapper present
+REFUSED B2 root.variants: B2: variants outside beat/unit boundary
+REFUSED B2 inherits unknown: B2: B090.B inherits unknown variant
+REFUSED B2/B6 base variant no end_state: B2/B6: B090.A has no end_state
+REFUSED B3 top-level audio_runs: B3: top-level audio_runs
+REFUSED B4 music anchor in seconds: B4: unit music anchor not a [beat_id, offset] anchor
+REFUSED B5 flat root assets: B5: flat root assets
+REFUSED B5 unit asset no sha256: B5: unit asset aud_b090_ravi missing src, role or sha256
+REFUSED B6 carry_over undeclared node: B6: carry_over ghost is not a declared node
+REFUSED SFX punch not approved (Section Zero): SFX: sfx_punch not approved for Section Zero (shutter only)
+OK: good sample passes, 10/10 planted bad samples refused
+```
+
+When migration rows are minted (gated AUDIO-BASE-100), these cases move into
+`tools/test_compartments.py` beside the v1 planted cases and the rules into
+`tools/validate_compartments.py`; until then v1 remains the live schema and
+this proposal changes no film file. Open design points for the migration
+rows, not decided here: deep-merge semantics for `inherits` arrays
+(replace vs append — propose replace, named per key), and whether unit-level
+variants reuse beat-variant merge or stay fork/rejoin groups.

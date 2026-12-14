@@ -2005,3 +2005,12 @@ Evidence: reviews queue 06:43 rows 45098/45145/45192/45239 all STALE?-flagged, o
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-0643: redo_of stamps + gate row 45806 | 06:50 EST |
+
+## L-751 gate-spec-no-consumer-mint · 2026-12-14 06:53 EST · Teamwork audit109
+Mistake: gate40691 emitted ESCALATE specs (read-only, caller mints) but no caller minted rows, so dash0344-1 sat fault192m with a spec and no owner; adoption re-list acks also did not close self-addressed liaison asks in comm_audit.
+Fix: an ESCALATE spec without a laned row in 15m is itself a fault — caller (dispatcher wake) mints via rowmint same wake; comm_audit closes self-addressed/adoption-cited asks (gate45853, planted lia-1 closed / self-1 open).
+Apply: every lane running comm_audit or acking in adoption re-lists.
+Evidence: comm_audit 06:43 escalations 3 specs 0 rows; row45900 minted audit109 dl07:30; faults6->4 after 45853.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit109: gate45853 done-unreviewed, row45900 minted, L-749 not relevant (no frame rows), L-750 applied claim-review 0 live-claimed filled lease with 45526/gate production | 06:53 EST |

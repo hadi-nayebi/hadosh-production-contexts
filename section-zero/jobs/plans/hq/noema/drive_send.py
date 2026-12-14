@@ -23,6 +23,19 @@ detects the race instead of trusting it away:
      id with a different body overwriting ours read back as 'sent' under the old check.
 Residual window: an append landing between the gate re-pull and the upload itself can still be
 overwritten by us (or overwrite us); the loser's readback then misses its id and its retry lands it.
+  6. DELAYED RE-VERIFY (ESC-HQ-VERIFY-DELAY-0640, row 45646, n-1311): immediate
+     readback is NOT landed proof -- Learning's post read back present, then a
+     lock-ignoring whole-file upload clobbered it and its id was reused. After
+     readback passes, wait HQ_VERIFY_DELAY_S (default 6s), re-pull, and require
+     own id exactly once + token present + every base id surviving (a legit
+     concurrent append after ours passes). Clobbered/id-reused with our token
+     absent -> restate ONCE under a NEW id (max of original/existing prefix
+     numbers +1, never reuse; restated_from names the lost id), itself delayed-
+     verified; original gets ZERO credit. Token present but id duplicated ->
+     detected id-reuse, exit 1, no restate. Second clobber -> exit 1, zero
+     credit. Residual, named not closed: a clobber landing AFTER the delayed
+     re-pull is undetectable in-process (no Drive CAS); the next poster's
+     fresh-tail check / watchdog is the catcher -- delay narrows, not closes.
 
 BODY-HASH IDEMPOTENCE (ESC-HQ-IDEMPOTENT-0330, row 35488, n-1203): r-472 duplicated r-471
 when a token-verify false-fail made the sender retry an append that had already landed.
@@ -56,7 +69,7 @@ body appends.
 Exit 0 = sent and verified (or already sent by this call, idempotent); 1 = pull/upload/verify
 failed; 2 = duplicate id / duplicate body; 3 = stale-tail rejected.
 """
-import copy, fcntl, hashlib, json, os, re, subprocess, sys
+import copy, fcntl, hashlib, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Landed in sz-jobs at plans/hq/noema/ (row 35081, L-722: gate must be reviewer-rerunnable
@@ -130,6 +143,49 @@ def verify_appended(messages, new):
         if token and token not in json.dumps(hits[0], ensure_ascii=False):
             fails.append(f"{m.get('id')}: id present but token absent (collision, L-717)")
     return fails
+
+
+def _verify_delay_s(delay_s=None):
+    if delay_s is not None:
+        return float(delay_s)
+    try:
+        return float(os.environ.get('HQ_VERIFY_DELAY_S', '6'))
+    except ValueError:
+        return 6.0
+
+
+def _own_token_present(messages, m):
+    token = str(m.get('re') or '') or str(m.get('body') or '')[:60] or str(m.get('text') or '')[:60]
+    return bool(token) and any(x.get('id') == m.get('id')
+                               and token in json.dumps(x, ensure_ascii=False)
+                               for x in messages)
+
+
+def delayed_verify_failures(messages, new, base_ids=()):
+    """ESC-HQ-VERIFY-DELAY-0640: failures on the delayed re-pull -- own
+    id+token exactly once (verify_appended) and no base id clobbered."""
+    fails = verify_appended(messages, new)
+    ids = [str(z.get('id')) for z in messages]
+    missing = [i for i in base_ids if i not in ids]
+    if missing:
+        fails.append(f'base id(s) clobbered after readback: {missing}')
+    return fails
+
+
+def restate_id(old_id, messages):
+    """New id for a restatement, never reusing old_id: numeric suffix ->
+    max(original, existing same-prefix numbers)+1; else -restated suffix."""
+    m = re.fullmatch(r'([A-Za-z]+)-(\d+)', str(old_id))
+    if m:
+        pre, n = m.group(1), int(m.group(2))
+        nums = [int(x.group(1)) for x in
+                (re.match(rf'^{pre}-(\d+)$', str(z.get('id', ''))) for z in messages) if x]
+        return f'{pre}-{max(nums + [n]) + 1:03d}'
+    ids = {str(z.get('id')) for z in messages}
+    cand, i = f'{old_id}-restated', 2
+    while cand in ids or cand == str(old_id):
+        cand = f'{old_id}-restated-{i}'; i += 1
+    return cand
 
 
 def body_key(m):
@@ -212,7 +268,7 @@ def find_near_duplicate(existing, m, threshold=0.95):
     return best
 
 
-def send(template, pull_fn=pull, upload_fn=upload):
+def send(template, pull_fn=pull, upload_fn=upload, delay_s=None, sleep_fn=None, _restated=False):
     """Append template (dict) with the merge-reject gate. Returns exit code."""
     sent_id = None  # id this call already uploaded (readback may false-fail)
     for attempt in (0, 1):
@@ -278,8 +334,36 @@ def send(template, pull_fn=pull, upload_fn=upload):
         survived = mid in ids2 and all(i in ids2 for i in base_ids)
         token_fails = verify_appended(m2, [msg])
         if (exact or survived) and not token_fails:
-            print(f"sent {mid} at {msg['at']} count {len(m2)} (base {base_fp[0]}+1, prev-tail {base_fp[1]} preserved)")
-            return 0
+            # ESC-HQ-VERIFY-DELAY-0640: delayed tail re-verify before
+            # claiming sent (n-1311 clobber-after-readback class).
+            _delay = _verify_delay_s(delay_s)
+            (sleep_fn or time.sleep)(_delay)
+            d3 = pull_fn()
+            m3 = msgs_of(d3) if d3 is not None else []
+            _dfails = delayed_verify_failures(m3, [msg], base_ids) if d3 is not None \
+                else ['delayed re-pull failed']
+            if not _dfails:
+                print(f"sent {mid} at {msg['at']} count {len(m3)} (base {base_fp[0]}+1, prev-tail {base_fp[1]} preserved; delayed re-verify {_delay:g}s own id+token present, no id reuse)")
+                return 0
+            print(f'DELAYED VERIFY FAILED {mid}: {_dfails} count {len(m3)} '
+                  f'(clobber-after-readback, ESC-HQ-VERIFY-DELAY-0640); '
+                  f'original {mid} zero credit')
+            if _own_token_present(m3, msg):
+                print(f'detected id-reuse/duplicate for {mid}: our token present '
+                      f'but id not exactly once; not restating, zero credit')
+                return 1
+            if _restated:
+                print(f'restatement {mid} also clobbered; no second restate, zero credit')
+                return 1
+            _new_id = restate_id(mid, m3)
+            _tmpl = copy.deepcopy(template)
+            _tmpl['id'] = _new_id
+            _tmpl['restated_from'] = mid
+            _tmpl['supersedes'] = mid
+            _tmpl.pop('at', None); _tmpl.pop('claimed_at', None)
+            print(f'restating once as {_new_id} (never reuse {mid}), zero credit for {mid}')
+            return send(_tmpl, pull_fn, upload_fn, delay_s=delay_s,
+                        sleep_fn=sleep_fn, _restated=True)
         print(f'verify failed attempt {attempt}: readback count {len(m2)} last {ids2[-1] if ids2 else None} '
               f'own id present={mid in ids2} token_fails={token_fails}')
         if attempt == 1:
@@ -291,6 +375,7 @@ def send(template, pull_fn=pull, upload_fn=upload):
 def selftest():
     """Planted bad cases (L-696), in-memory: no Drive pull/upload, no real HQ touched."""
     ok = True
+    os.environ['HQ_VERIFY_DELAY_S'] = '0'  # legacy cases: delayed pull, no wait
 
     def check(name, cond, detail):
         nonlocal ok
@@ -435,6 +520,58 @@ def selftest():
           check_tail_unchanged(_fp, [{'id': 'r-508'}, {'id': 'n-1302'}]) is None
           and bool(check_tail_unchanged(_fp, [{'id': 'r-508'}])),
           'same count+tail passes, count/tail change refused (ESC-HQ-STALE-TAIL-0630)')
+    # S11 planted clobber-after-readback + id reuse (ESC-HQ-VERIFY-DELAY-
+    # 0640, n-1311 class): immediate readback passes, then during the
+    # delay a lock-ignoring writer overwrites us reusing our id. Delayed
+    # re-verify must detect it and restate ONCE under a new id.
+    box11 = {'msgs': [{'id': 'r-509', 'body': 'base'}], 'uploads': 0}
+    def upload11(d):
+        box11['uploads'] += 1; box11['msgs'] = copy.deepcopy(d); return True
+    _clob11 = {'done': False}
+    def sleep_clobber_once(_s):
+        if not _clob11['done']:
+            _clob11['done'] = True
+            box11['msgs'] = [{'id': 'r-509', 'body': 'base'},
+                             {'id': 'r-510', 'body': 'theirs, id reused'}]
+    rc = send({'id': 'r-NEXT', 'from': 'ravi', 'body': 'our delayed body'},
+              lambda: copy.deepcopy(box11['msgs']), upload11,
+              delay_s=6, sleep_fn=sleep_clobber_once)
+    _ids11 = [z['id'] for z in box11['msgs']]
+    check('planted clobber-after-readback restated once new id',
+          rc == 0 and box11['uploads'] == 2 and _ids11 == ['r-509', 'r-510', 'r-511']
+          and box11['msgs'][1]['body'] == 'theirs, id reused'
+          and box11['msgs'][2]['body'] == 'our delayed body'
+          and box11['msgs'][2].get('restated_from') == 'r-510',
+          f'rc={rc} uploads={box11["uploads"]} ids={_ids11} theirs kept, ours restated r-511 zero credit r-510')
+    # S12 clobbered again on the restatement -> exit 1, no second restate.
+    box12 = {'msgs': [{'id': 'r-509', 'body': 'base'}], 'uploads': 0}
+    def upload12(d):
+        box12['uploads'] += 1; box12['msgs'] = copy.deepcopy(d); return True
+    def sleep_clobber_always(_s):
+        box12['msgs'] = [z for z in box12['msgs'] if z.get('body') != 'our delayed body']
+    rc = send({'id': 'r-NEXT', 'from': 'ravi', 'body': 'our delayed body'},
+              lambda: copy.deepcopy(box12['msgs']), upload12,
+              delay_s=6, sleep_fn=sleep_clobber_always)
+    check('planted double clobber refused zero credit',
+          rc == 1 and box12['uploads'] == 2
+          and all(z.get('body') != 'our delayed body' for z in box12['msgs']),
+          f'rc={rc} uploads={box12["uploads"]} (original+one restate only) ours absent')
+    # S13 legit concurrent append during delay: own id+token survive -> sent, 1 upload.
+    box13 = {'msgs': [{'id': 'r-509', 'body': 'base'}], 'uploads': 0}
+    def upload13(d):
+        box13['uploads'] += 1; box13['msgs'] = copy.deepcopy(d); return True
+    _legit = {'done': False}
+    def sleep_legit(_s):
+        if not _legit['done']:
+            _legit['done'] = True
+            box13['msgs'].append({'id': 'n-1312', 'body': 'concurrent legit'})
+    rc = send({'id': 'r-NEXT', 'from': 'ravi', 'body': 'our delayed body'},
+              lambda: copy.deepcopy(box13['msgs']), upload13,
+              delay_s=6, sleep_fn=sleep_legit)
+    check('delayed re-verify passes with concurrent append',
+          rc == 0 and box13['uploads'] == 1
+          and [z['id'] for z in box13['msgs']] == ['r-509', 'r-510', 'n-1312'],
+          f'rc={rc} uploads={box13["uploads"]} own id+token present after delay')
     print('selftest', 'OK' if ok else 'FAILED')
     return 0 if ok else 1
 

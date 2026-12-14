@@ -2,6 +2,9 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-14 (06:05 EST): Unit 5 approved
+- `approved_units/unit-05.pdf` added: public edition of Unit 5 (B049–B056: back inside the computer, the two kept workshop pictures lose their backgrounds and their arrows become objects, one more direction, the far origin, straight lines or a local origin, and the average of the boats named boatness), approved at 100% by Hadi Nayebi for the Muse version on 2026-12-14 06:05 EST. It opens with the unit's Visual Choreography & Intent (80% core / 20% freedom), then the storyboard with a written visual description beside every panel, VISUAL STORY, WHY IT WORKS and the transcript. Panels with balloons are the film as built; panels without balloons are rendered from the unit's data and show the intended picture. Internal production pages and annotations left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
+
 ## 2026-12-14 (04:33 EST): Unit 4 public edition corrected — production annotations stripped
 - Correction to the 03:44 entry below: the first public `approved_units/unit-04.pdf` still carried baked production annotations in its captions and text pages (beat ids, live timings and a timeline, NEW VISUAL / TARGET / film-defect notes). Those are internal tracking, so the file was rebuilt clean the same morning: storyboard panels and story identical to the approved Unit 4, written description and visual narration kept with the annotations removed, 16 pages. SHA-256 updated in `approved_units/MANIFEST.md`. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
 

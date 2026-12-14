@@ -8,6 +8,7 @@ These PDFs are the units of Section Zero that Hadi Nayebi (author, Hadosh Academ
 | [unit-02.pdf](unit-02.pdf) | Unit 2 | B009 (rest)–B021 (first sentence) | 2026-12-13 21:48 EST |
 | [unit-03.pdf](unit-03.pdf) | Unit 3 | B021 (rest)–B036 (first sentence) | 2026-12-13 21:27 EST |
 | [unit-04.pdf](unit-04.pdf) | Unit 4 | B036 (rest)–B048 | 2026-12-14 03:44 EST |
+| [unit-05.pdf](unit-05.pdf) | Unit 5 | B049–B056 | 2026-12-14 06:05 EST |
 
 Each PDF holds the storyboard (comic-style panels made from our film's real frames, with the locked narration in the balloons), a timeline of beats, speech and panel moments, and a written description of what is said and what moves while it is said.
 
@@ -20,7 +21,7 @@ Each PDF holds the storyboard (comic-style panels made from our film's real fram
 
 ## What comes next
 - More units are added here only after they are approved at 100%. Drafts are never added.
-- Written visual narration (camera moves, every asset named, how things move, and why the picture works with the transcript): Unit 4 carries it inside the approved PDF (VISUAL STORY, WHY IT WORKS, panel by panel). Units 1–3 have it as appendices that will appear here once approved.
+- Written visual narration (camera moves, every asset named, how things move, and why the picture works with the transcript): Units 4 and 5 carry it inside the approved PDF (VISUAL STORY, WHY IT WORKS, and a written visual description beside every panel). Unit 5 also opens with its Visual Choreography & Intent pages (80% core / 20% freedom). Units 1–3 have it as appendices that will appear here once approved.
 - Visual Choreography & Intent for Unit 1 (80% core / 20% freedom) is written as an appendix to its approved storyboard and will appear here with the public edition: the core is one wide still workshop camera, WORDS growing out of the dictionary and NUMBERS flying out of the computer to land apart on one table, the pencil route that forks where the idea runs into trouble and reappears on the screen, the table clearing, and the tray dropping into the centre as the stage for the single camera push that hands off to Unit 2; art style, materials, motion feel and room dressing are yours.
 - Visual Choreography & Intent for Unit 2 (80% core / 20% freedom) is written as an appendix to its approved storyboard and will appear here with the public edition: the core is one locked overhead camera on the tray, the number line that first names words and then orders them by size, the "twice" that stays with the numbers while labels trade, and the "c. 1600" era tag the single line cannot hold; art style, materials, motion feel and hardware design are yours.
 - Visual Choreography & Intent for Unit 3 (80% core / 20% freedom) is written as an appendix to its approved storyboard and will appear here with the public edition: the core is the second number arriving inside the "[8]" readout, the one camera tilt that turns the tray into a plane, size right and history up, arrows from one centre making likeness a direction, the fan of twelve vessel words and the kept picture, and speed sliding until it proves it needs its own direction perpendicular to both; art style, materials, motion feel and hardware design are yours.

@@ -56,8 +56,19 @@ never in this append path or drive_send.py. An append whose body is
 refused (exit 2, nothing appended) naming the existing id; a genuinely
 new body, a short body, or one citing the prior id in `supersedes`
 passes.
+DELAYED RE-VERIFY (ESC-HQ-VERIFY-DELAY-0640, row 45646, n-1311): immediate
+readback is NOT landed proof -- a post read back present, then a lock-ignoring
+whole-file writer clobbered it and its id was reused. After the immediate
+re-read passes, wait HQ_VERIFY_DELAY_S (default 6s, flock held), re-read, and
+require each appended id exactly once + token present + every base id
+surviving. Clobbered/id-reused with our token absent -> restate ONCE under a
+NEW id (numeric suffix max+1, never reuse; restated_from names the lost id),
+itself delayed-verified; original zero credit. Token present but id
+duplicated -> detected id-reuse, exit 1, no restate. Second clobber ->
+exit 1, zero credit. Residual, named not closed: a clobber after the delayed
+re-read is undetectable in-process; next poster's fresh-tail/watchdog catches.
 """
-import fcntl, hashlib, json, sys, os, shutil, re
+import fcntl, hashlib, json, sys, os, shutil, re, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clock import stamp  # FIX-FUTURESTAMP-1410: `at` comes from the clock at append time, never typed
 
@@ -355,17 +366,62 @@ def stale_tail_refusal(base_fp, fresh_t):
             f'(ESC-HQ-STALE-TAIL-0630)')
 
 
-def main(a, _before_write=None, _attempt=0):
+def _verify_delay_s(delay_s=None):
+    if delay_s is not None:
+        return float(delay_s)
+    try:
+        return float(os.environ.get('HQ_VERIFY_DELAY_S', '6'))
+    except ValueError:
+        return 6.0
+
+
+def _own_token_present(messages, m):
+    token = str(m.get('re') or '') or str(m.get('body') or '')[:60]
+    return bool(token) and any(x.get('id') == m.get('id')
+                               and token in json.dumps(x, ensure_ascii=False)
+                               for x in messages)
+
+
+def delayed_verify_failures(messages, new, base_ids=()):
+    """ESC-HQ-VERIFY-DELAY-0640: failures on the delayed re-read -- own
+    id+token exactly once and no base id clobbered."""
+    fails = verify_appended(messages, new)
+    ids = [str(z.get('id')) for z in messages]
+    missing = [i for i in base_ids if i not in ids]
+    if missing:
+        fails.append(f'base id(s) clobbered after readback: {missing}')
+    return fails
+
+
+def restate_id(old_id, messages):
+    """New id for a restatement, never reusing old_id: numeric suffix ->
+    max(original, existing same-prefix numbers)+1; else -restated suffix."""
+    m = re.fullmatch(r'([A-Za-z][A-Za-z0-9_]*)-(\d+)', str(old_id))
+    if m:
+        pre, n = m.group(1), int(m.group(2))
+        nums = [int(x.group(1)) for x in
+                (re.match(rf'^{re.escape(pre)}-(\d+)$', str(z.get('id', ''))) for z in messages) if x]
+        cand = f'{pre}-{max(nums + [n]) + 1:03d}'
+        if cand not in {str(z.get('id')) for z in messages}:
+            return cand
+    ids = {str(z.get('id')) for z in messages}
+    cand, i = f'{old_id}-restated', 2
+    while cand in ids or cand == str(old_id):
+        cand = f'{old_id}-restated-{i}'; i += 1
+    return cand
+
+
+def main(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=None, _restated=False):
     # flock serializes Ravi lanes on this VM; recheck inside still guards
     # writers that ignore the lock (Drive-side / hand-rolled).
     if _attempt == 0:
         with open(HQ + '.lock', 'w') as _lock:
             fcntl.flock(_lock, fcntl.LOCK_EX)
-            return _main_locked(a, _before_write, _attempt)
-    return _main_locked(a, _before_write, _attempt)
+            return _main_locked(a, _before_write, _attempt, _delay_s, _sleep_fn, _restated)
+    return _main_locked(a, _before_write, _attempt, _delay_s, _sleep_fn, _restated)
 
 
-def _main_locked(a, _before_write=None, _attempt=0):
+def _main_locked(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=None, _restated=False):
     t = open(HQ, encoding='utf-8').read()
     spans, close = msg_spans(t)
     byid = {m[0]: m for m in spans}
@@ -463,7 +519,7 @@ def _main_locked(a, _before_write=None, _attempt=0):
         if _attempt < 2:
             # Rebase: re-run on the fresh tail; duplicate body/id gates
             # re-run there, so a taken id is refused, never reused.
-            return _main_locked(a, _before_write, _attempt + 1)
+            return _main_locked(a, _before_write, _attempt + 1, _delay_s, _sleep_fn, _restated)
         return 3
     shutil.copy(HQ, HQ + '.bak')
     open(HQ, 'w', encoding='utf-8').write(new_t)
@@ -473,12 +529,58 @@ def _main_locked(a, _before_write=None, _attempt=0):
         fails = verify_appended(chk['messages'], new)
         if fails:
             print('NOT LANDED', fails); return 1
+        # ESC-HQ-VERIFY-DELAY-0640: delayed re-verify before claiming ok.
+        _delay = _verify_delay_s(_delay_s)
+        (_sleep_fn or time.sleep)(_delay)
+        try:
+            _dmsgs = json.load(open(HQ))['messages']
+            _dfails = delayed_verify_failures(_dmsgs, new, [sp[0] for sp in spans])
+        except Exception as _e:  # clobbered into unreadable/missing file
+            _dmsgs, _dfails = [], [f'delayed re-read failed: {_e}']
+        if _dfails:
+            _lost = [m.get('id') for m in new]
+            print(f'DELAYED VERIFY FAILED {_lost}: {_dfails} '
+                  f'(clobber-after-readback, ESC-HQ-VERIFY-DELAY-0640); '
+                  f'original {_lost} zero credit')
+            if any(_own_token_present(_dmsgs, m) for m in new):
+                print('detected id-reuse/duplicate: our token present but id '
+                      'not exactly once; not restating, zero credit')
+                return 1
+            if _restated:
+                print('restatement also clobbered; no second restate, zero credit')
+                return 1
+            import copy as _copy, tempfile as _tf
+            _restated_msgs = []
+            for m in new:
+                _c = _copy.deepcopy(m)
+                _c['restated_from'] = m.get('id')
+                _c['supersedes'] = m.get('id')
+                _c['id'] = restate_id(m.get('id'), _dmsgs + _restated_msgs)
+                _c.pop('at', None); _c.pop('claimed_at', None)
+                _tail = str(_dmsgs[-1].get('id')) if _dmsgs else ''
+                if re.fullmatch(r'[rn]-\d+', _tail):
+                    _c['hq_tail'] = _tail  # explicit fresh tail wins over body declaration
+                _restated_msgs.append(_c)
+            print(f"restating once as {[m['id'] for m in _restated_msgs]} "
+                  f"(never reuse {_lost}), zero credit for {_lost}")
+            _fd, _tmp = _tf.mkstemp(suffix='.json')
+            try:
+                with os.fdopen(_fd, 'w') as _f:
+                    json.dump(_restated_msgs, _f)
+                return _main_locked(['append', _tmp], None, 0,
+                                    _delay_s, _sleep_fn, True)
+            finally:
+                os.unlink(_tmp)
+        print(f'ok edits={len(edits)} messages={len(_dmsgs)} bytes {len(t)}->{len(new_t)} '
+              f'delayed re-verify {_delay:g}s own id+token present, no id reuse')
+        return 0
     print(f'ok edits={len(edits)} messages={len(chk["messages"])} bytes {len(t)}->{len(new_t)}')
     return 0
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--test']:
+        os.environ['HQ_VERIFY_DELAY_S'] = '0'  # legacy cases: delayed re-read, no wait
         mine = [{'id': 'n-1169', 're': 'learn0217-1214', 'body': 'learning'}]
         theirs = [{'id': 'n-1169', 're': 'rev0218-1214', 'body': 'reviews'}]
         assert verify_appended(theirs, mine), 'collision must fail'
@@ -634,6 +736,47 @@ if __name__ == '__main__':
                 _t = open(HQ).read()
                 assert stale_tail_refusal(tail_fingerprint(_t), _t) is None
                 assert stale_tail_refusal((1, 'r-508', 'x'), _t)
+                # 5. ESC-HQ-VERIFY-DELAY-0640 planted clobber-after-
+                # readback + id reuse: immediate readback passes, then
+                # during the delay a lock-ignoring writer overwrites us
+                # reusing r-509. Delayed re-verify detects, restates
+                # once as r-510, theirs preserved, zero credit r-509.
+                _write_hq(list(_base['messages']))
+                _clob = {'done': False}
+                def _sleep_clobber_once(_s):
+                    if not _clob['done']:
+                        _clob['done'] = True
+                        _write_hq(_base['messages'] +
+                                  [{'id': 'r-509', 'from': 'noema', 'body': 'theirs, id reused'}])
+                assert main(['append', _msgf], _delay_s=6,
+                            _sleep_fn=_sleep_clobber_once) == 0
+                _msgs = json.load(open(HQ))['messages']
+                assert _read_ids() == ['r-508', 'r-509', 'r-510'], _read_ids()
+                assert _msgs[1]['body'] == 'theirs, id reused'
+                assert _msgs[2]['body'] == 'our distinct append'
+                assert _msgs[2].get('restated_from') == 'r-509'
+                # 6. clobbered again on restatement -> exit 1, no
+                # second restate, ours absent (zero credit).
+                _write_hq(list(_base['messages']))
+                def _sleep_clobber_always(_s):
+                    _cur = [m for m in json.load(open(HQ))['messages']
+                            if m.get('body') != 'our distinct append']
+                    _write_hq(_cur)
+                assert main(['append', _msgf], _delay_s=6,
+                            _sleep_fn=_sleep_clobber_always) == 1
+                assert all(m.get('body') != 'our distinct append'
+                           for m in json.load(open(HQ))['messages'])
+                # 7. legit concurrent append during delay passes, no restate.
+                _write_hq(list(_base['messages']))
+                _legit = {'done': False}
+                def _sleep_legit(_s):
+                    if not _legit['done']:
+                        _legit['done'] = True
+                        _cur = json.load(open(HQ))['messages']
+                        _write_hq(_cur + [{'id': 'n-1312', 'body': 'concurrent legit'}])
+                assert main(['append', _msgf], _delay_s=6,
+                            _sleep_fn=_sleep_legit) == 0
+                assert _read_ids() == ['r-508', 'r-509', 'n-1312'], _read_ids()
         finally:
             HQ = _saved_hq
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
@@ -641,6 +784,7 @@ if __name__ == '__main__':
               '+ rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214) '
               '+ fresh-tail stale-tail-refused/fresh-tail-pass (ESC-HQ-FRESH-GATE-0610) '
               '+ similarity near-duplicate-refused/new-body-pass (ESC-HQ-SIMILARITY-GATE-0620) '
-              '+ stale-tail concurrent-preserved/id-reuse-refused/always-stale-exit3 (ESC-HQ-STALE-TAIL-0630)')
+              '+ stale-tail concurrent-preserved/id-reuse-refused/always-stale-exit3 (ESC-HQ-STALE-TAIL-0630) '
+              '+ delayed-verify clobber-after-readback-restated-new-id/double-clobber-exit1/concurrent-pass (ESC-HQ-VERIFY-DELAY-0640)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))

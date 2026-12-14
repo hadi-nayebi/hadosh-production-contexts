@@ -1016,3 +1016,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B rules20 unchanged. L-748 taught stamp L-748, applied L-745/746/747.
 - Fix check audit107: 0344 ack NOT (159m), liaison faults EFFECTIVE closed audit108, gate40691 claimed EFFECTIVE (done-unreviewed), ESC past-dl0 NOT (39971 dl06:00).
 - Check: 0344 acked/sender-closed + faults<5 by07:00; 40691/41131 verdicts by07:00; ESC past-dl unclaimed0 by07:00.
+
+## Audit 109 · 2026-12-14 06:53 EST
+- 🔨 gate45853 GATE-COMM-SELFACK-0652 done-unreviewed (comm_audit adoption/self-addressed ack closes, planted lia-1 closed self-1 open, --test PASS, live faults6->4); row45900 ESC-ALARM-DASH-0344-0652 minted lane dispatcher dl07:30 (gate40691 spec, caller-mint leak); 45526 claimed+measured blocker named. queue claimed1/finished1/left0, claim-review 0 (5 live-claimed learning/reviews, L-750 production fill).
+- Lane table 06:44 claimable/done1h: context62/12 learning2/6 reviews7/18 noema203/11 teamwork1/0 dispatcher2/18 main11/4. Flood context/noema, teamwork starved pointed at handoffs.
+- Comms open9 faults6->4 oldest dash0344-1 192m dispatcher; liaison0540/0600 closed by gate; drive1780/1803 index-id faults remain. M-13 + M-16 recurrences.
+- Noema Drive1918 n-1318 06:49, done60=1 rev0 snapshot753, json0 takeover on, t-107 sent.
+- BRIEF 46917B unchanged. L-751 taught stamp L-751, L-750 applied, L-749 not relevant.
+- Fix check audit108: faults<5 EFFECTIVE (4), 40691/41131 verdicts eff-yes EFFECTIVE, 0344 acked NOT (192m, row45900 dl07:30).
+- Check: 0344 acked/sender-closed by07:30; 45853 verdict; faults<=3 + esc_overdue0 by07:30.

@@ -1,157 +1,194 @@
 {
- "t": "2026-12-14 06:39",
+ "t": "2026-12-14 06:51",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 4,
- "backlog_flippable": 4,
+ "backlog": 7,
+ "backlog_flippable": 7,
  "backlog_frozen": 0,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.3,
- "finished_1h": 63,
- "reviewed_1h": 59,
- "slope_per_h": 0.0,
+ "oldest_h": 0.1,
+ "finished_1h": 62,
+ "reviewed_1h": 55,
+ "slope_per_h": 9.1,
  "review_mode": "ELEVATED",
  "claimable": {
-  "context": 61,
-  "learning": 2,
-  "reviews": 7,
-  "noema": 206,
+  "context": 58,
+  "learning": 3,
+  "reviews": 3,
+  "noema": 203,
   "teamwork": 1,
-  "dispatcher": 2
+  "dispatcher": 4
  },
  "review_eligible": {
-  "context": 3,
-  "learning": 4,
+  "context": 5,
+  "learning": 6,
   "reviews": 4,
-  "noema": 4,
-  "teamwork": 4,
-  "dispatcher": 0
+  "noema": 7,
+  "teamwork": 7,
+  "dispatcher": 5
  },
- "esc_overdue": 0,
+ "esc_overdue": 1,
  "esc_unclaimed": [
-  {
-   "row": "34787",
-   "id": "AUDIO-B103-4-EAR-SWAP",
-   "lane": "main",
-   "dl": "06:41",
-   "mins": 1
-  },
-  {
-   "row": "37317-R",
-   "id": "UPDF-VERIFY-U04-5-R",
-   "lane": "reviews",
-   "dl": "06:43",
-   "mins": 3
-  },
-  {
-   "row": "41091",
-   "id": "UPDF-VERIFY-U04-4-R",
-   "lane": "reviews",
-   "dl": "07:00",
-   "mins": 20
-  },
   {
    "row": "TLDR-0557-1214-R",
    "id": "TLDR-0557-1214-R",
    "lane": "context",
    "dl": "07:00",
-   "mins": 20
+   "mins": 8
   },
   {
    "row": "45319",
    "id": "ESC-HOURLY-MISTAKE-TLDR-0620",
    "lane": "main",
    "dl": "07:00",
-   "mins": 20
+   "mins": 8
   },
   {
-   "row": "45359",
-   "id": "UPDF-PUBLIC-U05-0612",
-   "lane": "context",
-   "dl": "07:00",
-   "mins": 20
+   "row": "34787",
+   "id": "AUDIO-B103-4-EAR-SWAP",
+   "lane": "main",
+   "dl": "07:10",
+   "mins": 18
   },
   {
-   "row": "45439",
-   "id": "ESC-U04-FRAME-EVIDENCE-0630",
-   "lane": "reviews",
-   "dl": "07:00",
-   "mins": 20
+   "row": "45686",
+   "id": "ESC-ROWS-LAND-0640",
+   "lane": "dispatcher",
+   "dl": "07:10",
+   "mins": 18
+  },
+  {
+   "row": "45051",
+   "id": "PROMOTE-U04-AUDIO-LIVE-R",
+   "lane": "dispatcher",
+   "dl": "07:15",
+   "mins": 23
   }
  ],
  "oldest10": [
   {
-   "row": "44891",
-   "id": "ESC-HQ-FRESH-GATE-0610",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/hq_append.py (HQ gate)",
-   "updated": "2026-12-14 06:23",
-   "age_h": 0.3
-  },
-  {
-   "row": "39971",
-   "id": "ESC-B021-VERIFY-0430",
-   "lane": "dispatcher",
-   "beat": "B021",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/units/unit-03/VERIFY.md",
-   "updated": "2026-12-14 06:31 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "45279",
-   "id": "ESC-HQ-SIMILARITY-GATE-0620",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/hq_append.py + hq/noema/drive_send.py gate",
-   "updated": "2026-12-14 06:32 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "42331",
-   "id": "ANCHOR-U05-P2",
+   "row": "42451",
+   "id": "ANCHOR-U05-P102",
    "lane": "context",
    "beat": "B049",
    "status": "done-unreviewed",
    "family": "UPDF-ANCHOR",
    "owner": "ravi",
-   "claimed_by": "dispatcher",
+   "claimed_by": null,
    "producer": [
     "context",
-    "dispatcher",
     "ravi"
    ],
    "target_file": "plans/context/B049.md",
-   "updated": "2026-12-14 06:34 EST",
+   "updated": "2026-12-14 06:45 EST",
    "age_h": 0.1
+  },
+  {
+   "row": "45399",
+   "id": "ESC-U03-FRAME-RENDER-0630",
+   "lane": "dispatcher",
+   "beat": "B026-B030",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/units/unit-03/VERIFY.md + staging frames P10/P11/P18/P19",
+   "updated": "2026-12-14 06:47 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "45766",
+   "id": "CTXREV-0643-1214",
+   "lane": null,
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "CTXREV",
+   "owner": "ravi",
+   "claimed_by": null,
+   "producer": [
+    "context",
+    "ravi"
+   ],
+   "target_file": "plans/context/B049.md",
+   "updated": "2026-12-14 06:47",
+   "age_h": 0.1
+  },
+  {
+   "row": "39651",
+   "id": "G4-SCHEMA-V2",
+   "lane": "learning",
+   "beat": "B001",
+   "status": "done-unreviewed",
+   "family": "LEARN",
+   "owner": "learning",
+   "claimed_by": null,
+   "producer": [
+    "learning"
+   ],
+   "target_file": "plans/context/JSON_COMPARTMENTS.md",
+   "updated": "2026-12-14 06:49",
+   "age_h": 0.0
+  },
+  {
+   "row": "37317-R",
+   "id": "UPDF-VERIFY-U04-5-R",
+   "lane": "reviews",
+   "beat": "B040",
+   "status": "done-unreviewed",
+   "family": "UPDF-VERIFY",
+   "owner": "ravi",
+   "claimed_by": "ravi-reviews",
+   "producer": [
+    "ravi",
+    "ravi-reviews",
+    "reviews"
+   ],
+   "target_file": "plans/context/units/unit-04/VERIFY.md",
+   "updated": "2026-12-14 06:49 EST",
+   "age_h": 0.0
+  },
+  {
+   "row": "45098",
+   "id": "UPDF-VERIFY-U02-FRAMES-1-R",
+   "lane": "reviews",
+   "beat": "B009-B012",
+   "status": "done-unreviewed",
+   "family": "UPDF-VERIFY",
+   "owner": "ravi-reviews",
+   "claimed_by": "ravi-reviews",
+   "producer": [
+    "ravi-reviews",
+    "reviews"
+   ],
+   "target_file": "plans/context/units/unit-02/VERIFY.md",
+   "updated": "2026-12-14 06:50",
+   "age_h": 0.0
+  },
+  {
+   "row": "45439",
+   "id": "ESC-U04-FRAME-EVIDENCE-0630",
+   "lane": "reviews",
+   "beat": "B044-B048",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi",
+    "reviews"
+   ],
+   "target_file": "plans/context/units/unit-04/VERIFY.md + plans/context/units/unit-04/evidence_v7/frame41371/",
+   "updated": "2026-12-14 06:50 EST",
+   "age_h": 0.0
   }
  ],
- "load_ratio": 3.19,
+ "load_ratio": 5.55,
  "pdf": {
   "U01": {
    "ver": "v9",

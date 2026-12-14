@@ -1,0 +1,313 @@
+[
+ {
+  "job_id": "U05-RELEASE-0605",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/B049.1.md",
+   "context/B050.md",
+   "context/B051.md",
+   "context/B052.1.md",
+   "context/B052.md",
+   "context/B053.1.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B056.md",
+   "context/lane_queue.py",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/41451.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/41611.md",
+   "jobs/ctx/41651.md",
+   "jobs/ctx/41691.md",
+   "jobs/ctx/41731.md",
+   "jobs/ctx/41771.md",
+   "jobs/ctx/41811.md",
+   "jobs/ctx/41851.md",
+   "jobs/ctx/41891.md",
+   "jobs/ctx/41931.md",
+   "jobs/ctx/41971.md",
+   "jobs/ctx/42011.md",
+   "jobs/ctx/42051.md",
+   "jobs/ctx/42091.md",
+   "jobs/ctx/42131.md",
+   "jobs/ctx/42171.md",
+   "jobs/ctx/42371.md",
+   "jobs/ctx/42411.md",
+   "jobs/ctx/42451.md",
+   "jobs/ctx/42491.md",
+   "jobs/ctx/42531.md",
+   "jobs/ctx/42571.md",
+   "jobs/ctx/42611.md",
+   "jobs/ctx/42651.md",
+   "jobs/ctx/42691.md",
+   "jobs/ctx/42731.md",
+   "jobs/ctx/42771.md",
+   "jobs/ctx/42811.md",
+   "jobs/ctx/42851.md",
+   "jobs/ctx/42891.md",
+   "jobs/ctx/42931.md",
+   "jobs/ctx/42971.md",
+   "jobs/ctx/43011.md",
+   "jobs/ctx/43051.md",
+   "jobs/ctx/43091.md",
+   "jobs/ctx/43131.md",
+   "jobs/ctx/43171.md",
+   "jobs/ctx/43211.md",
+   "jobs/ctx/43251.md",
+   "jobs/ctx/43291.md",
+   "jobs/ctx/43331.md",
+   "jobs/ctx/43371.md",
+   "jobs/ctx/43411.md",
+   "jobs/ctx/43451.md",
+   "jobs/ctx/43491.md",
+   "jobs/ctx/43531.md",
+   "jobs/ctx/43571.md",
+   "jobs/ctx/43611.md",
+   "jobs/ctx/43651.md",
+   "jobs/ctx/43691.md",
+   "jobs/ctx/43731.md",
+   "jobs/ctx/43771.md",
+   "jobs/ctx/43811.md",
+   "jobs/ctx/43851.md",
+   "jobs/ctx/43891.md",
+   "jobs/ctx/43931.md",
+   "jobs/ctx/43971.md",
+   "jobs/ctx/44011.md",
+   "jobs/ctx/44051.md",
+   "jobs/ctx/44091.md",
+   "jobs/ctx/44131.md",
+   "jobs/ctx/44171.md",
+   "jobs/ctx/44211.md",
+   "jobs/ctx/44251.md",
+   "jobs/ctx/44291.md",
+   "jobs/ctx/44331.md",
+   "jobs/ctx/44371.md",
+   "jobs/ctx/44411.md",
+   "jobs/ctx/44451.md",
+   "jobs/ctx/44491.md",
+   "jobs/ctx/44531.md",
+   "jobs/ctx/44571.md",
+   "jobs/ctx/44611.md",
+   "jobs/ctx/44651.md",
+   "jobs/ctx/44691.md",
+   "jobs/ctx/44731.md",
+   "jobs/ctx/44771.md",
+   "jobs/ctx/45566.md",
+   "shared/CHANGELOG.md",
+   "shared/README.md",
+   "shared/approved_units/MANIFEST.md",
+   "shared/approved_units/README.md"
+  ],
+  "lines_added": 2501,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B048.md": [
+    57432,
+    57582
+   ],
+   "B049.1.md": [
+    6313,
+    6439
+   ],
+   "B050.md": [
+    114091,
+    114217
+   ],
+   "B051.md": [
+    162175,
+    162301
+   ],
+   "B052.1.md": [
+    8230,
+    8356
+   ],
+   "B052.md": [
+    153419,
+    153545
+   ],
+   "B053.1.md": [
+    10511,
+    10637
+   ],
+   "B053.md": [
+    184627,
+    184753
+   ],
+   "B054.md": [
+    122664,
+    122790
+   ],
+   "B055.md": [
+    172943,
+    173069
+   ],
+   "B056.md": [
+    155778,
+    155904
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 5 release: 84 laned rows 41451-44771, APPLY_WAVE, lane_queue all-wave fix, REQUESTS/FOCUS/ALLOCATION, beat unit_pdf lines, public builder, pack MANIFEST/CHANGELOG/README (PDF landed 1db52839)",
+  "enqueued_at": 1797248449.9522655
+ },
+ {
+  "job_id": "ESC-HQ-STALE-TAIL-0630",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py",
+   "context/reports/ESC-HQ-STALE-TAIL-0630.md",
+   "hq/noema/drive_send.py",
+   "jobs/ctx/45479.md"
+  ],
+  "lines_added": 360,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "ESC-HQ-STALE-TAIL-0630.md": [
+    0,
+    1455
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: stale-tail write gate hq_append+drive_send planted tests root-cause main0625"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review flip eff-yes ok5/wrong0 REV-0643-1214",
+  "enqueued_at": 1797248647.997635
+ },
+ {
+  "job_id": "ESC-ROWS-LAND-0640",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/45646.md",
+   "jobs/ctx/45686.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0640 mint 45646/45686 reown 34787 dl07:10 answering n-1306..n-1311",
+  "enqueued_at": 1797248692.3925529
+ },
+ {
+  "job_id": "ESC-U03-FRAME-RENDER-0630",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U03-FRAME-RENDER-0630.md",
+   "context/units/unit-03/VERIFY.md",
+   "jobs/ctx/45399.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U03-FRAME-RENDER-0630.md": [
+    0,
+    1147
+   ],
+   "VERIFY.md": [
+    14916,
+    16535
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "esc45399-0647 done-unreviewed: 39931 landed 3658aa3b verified + cold re-render P10/P11/P18/P19 meanabs in VERIFY.md",
+  "enqueued_at": 1797248940.5769303
+ },
+ {
+  "job_id": "GATE-STALE-REDO-0643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45806.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0643 stale-redo gate/stamp",
+  "enqueued_at": 1797249009.5151029
+ },
+ {
+  "job_id": "ANCHOR-U05-P3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42371.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797249023.0960972
+ },
+ {
+  "job_id": "SYNC-MERGE-0701",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1626.md",
+   "jobs/ctx/1628.md",
+   "jobs/ctx/39651.md",
+   "jobs/ctx/45319.md",
+   "jobs/ctx/45526.md",
+   "jobs/ctx/TLDR-0557-1214-R.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0701",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/JSON_COMPARTMENTS.md",
+   "context/jsonc_v2_planted_test.py",
+   "context/units/unit-02/VERIFY.md",
+   "context/units/unit-04/VERIFY.md",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 687,
+  "lines_removed": 291,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    48919,
+    49576
+   ],
+   "JSON_COMPARTMENTS.md": [
+    18776,
+    28143
+   ],
+   "VERIFY.md": [
+    10909,
+    16236
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

@@ -1108,6 +1108,11 @@ if __name__ == '__main__':
         # a gate defect, not idle capacity -- exit nonzero so no lane silently
         # converts its review slots to production (dispatcher LOG 00:35-00:39).
         if k > 0 and not got and backlog > 0:
+            # CTXREV-0643: every skip a LIVE review claim = reviews are happening
+            # in other lanes; production fills this lease (L-742), not a refusal.
+            if skipped and all(('review claim live' in r or 'producer-lane' in r) for _, r in skipped):
+                print(f'# CLAIMREVIEW-UNFILLABLE-LIVE: backlog {backlog}, all {len(skipped)} live-claimed or own-producer -- production fills the lease', file=sys.stderr)
+                sys.exit(0)
             print(f'# CLAIMREVIEW-EMPTY: backlog {backlog} done-unreviewed, 0 claimable by {who} '
                   f'({len(skipped)} skipped, reasons above) -- route these rows to another lane, do not fill review slots with production', file=sys.stderr)
             sys.exit(3)
