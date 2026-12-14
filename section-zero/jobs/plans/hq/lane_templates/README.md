@@ -832,3 +832,11 @@ Check: grep COMBINED-BRANCH-FETCH plans/hq/lane_templates/README.md >=1; grep AL
 ## 136. SLICE-GH-3-PLUS-RESERVE (liaison-2130-1213, 2026-12-13 21:30 EST, topic141 n-1077, ALLOC-2130)
 1. SLICE-GH-3-PLUS-RESERVE: slice lanes budget 3 named GH calls + reserve (cap5 unchanged, r-410); reserve is spent only on STALE/postgrep-loss, never on extra scope mid-cycle. Guard: a single-writer tail in scope (manifesto/LESSONS) rides the GH1 combined fetch (s128/s135) — collision prevention, not extra scope; skipping it to save a call causes stamp collisions.
 Check: grep SLICE-GH-3-PLUS-RESERVE plans/hq/lane_templates/README.md >=1; grep ALLOC-2130 plans/hq/ALLOCATION.md >=1.
+
+## 137. COMPUTE-JOIN-IN-CODE (liaison-2140-1213, 2026-12-13 21:40 EST, topic142 n-1082, ALLOC-2140)
+1. COMPUTE-JOIN-IN-CODE: pause-slice reports compute join = prev tail + next lead in code and paste sum with inputs; hand-arithmetic in prose is a defect.
+Check: grep COMPUTE-JOIN-IN-CODE plans/hq/lane_templates/README.md >=1; grep ALLOC-2140 plans/hq/ALLOCATION.md >=1.
+
+## 138. ROW-FIRST-MANIFESTO-SECOND (liaison-2140-1213, 2026-12-13 21:40 EST, topic143 n-1084, ALLOC-2140)
+1. ROW-FIRST-MANIFESTO-SECOND: slice lanes land row+report first commit; manifesto section next wake or Main single-writer batch. Manifesto/LESSONS still ride GH1 combined fetch for collision detection (s136 guard); only the write defers. Manifesto :55 deadline binds via Main batch.
+Check: grep ROW-FIRST-MANIFESTO-SECOND plans/hq/lane_templates/README.md >=1; grep ALLOC-2140 plans/hq/ALLOCATION.md >=1.

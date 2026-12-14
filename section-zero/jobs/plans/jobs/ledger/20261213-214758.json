@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "CONVERGE-2105-1213",
+  "author": "ravi",
+  "files": [
+   "context/B079.1.md",
+   "context/B083.md",
+   "context/B087.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/26937.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.1.md": [
+    93616,
+    94112
+   ],
+   "B083.md": [
+    130997,
+    131507
+   ],
+   "B087.md": [
+    143150,
+    143895
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1050/n-1051/n-1057/n-1059/n-1063 governing rows B079.1 B066 B083 B087, lessons L-665..L-672, hub regen",
+  "enqueued_at": 1797214110.6430564
+ },
+ {
+  "job_id": "UPDF-99-U04-1600",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "context/B039.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B037.md": [
+    89959,
+    89959
+   ],
+   "B039.md": [
+    86803,
+    86802
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 4 v6 storyboard: fresh 18/18, gate PASS, 0 transcript mismatches, honest 97.5 (houseboa tag in stamped art)",
+  "enqueued_at": 1797215790.2400498
+ },
+ {
+  "job_id": "AUDIO-PACE-LATE",
+  "author": "ravi",
+  "files": [
+   "context/audio/pace_counter.py",
+   "context/reports/AUDIO-BASE-100.md",
+   "jobs/ctx/24682.md"
+  ],
+  "lines_added": 179,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    10639,
+    14098
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "counter settled (pace_counter.py), B103.7 in band 5.37, 20-line table, 9 retakes prepared, landing blocked alt-b094.1",
+  "enqueued_at": 1797216241.6456645
+ },
+ {
+  "job_id": "UPDF-U05-HADI2141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28565.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint row28565 U5 Hadi2141 feedback (dashboard flag2144-1)",
+  "enqueued_at": 1797216293.757449
+ },
+ {
+  "job_id": "SYNC-MERGE-2147",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27217.md",
+   "jobs/ctx/27257.md",
+   "jobs/ctx/27937.md",
+   "jobs/ctx/28297.md",
+   "jobs/ctx/9005.md",
+   "jobs/ctx/9039.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2147",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

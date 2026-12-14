@@ -3098,3 +3098,36 @@ Evidence: unit_events.json + collect.py v139 + test_v139.py, snapshot chip_stale
 | L-677 lesson-announce-gated-in-code | Learning (Noema): lesson ids/slugs quoted only from board headings grepped verbatim exactly once (L-677 x1 at 82a520f5); announce via hq_append.py gate, refusal = renumber on board first, never bypass; L-678 heading absent at 82a520f5, landed mid-cycle 0d8a9d30 grepped verbatim x1 before stamp | 21:37 EST |
 | L-678 gapclose-row-minted-without-target-file | Learning (Noema): GAPCLOSE-LEARN2137-1213 minted WITH target_file=plans/hq/LESSONS.md + report=plans/manifesto/20261213-22.md learn2137-1213 in fm before flip; heading landed mid-cycle head 0d8a9d30, grepped verbatim x1, stamp paid same wake | 21:37 EST |
 Stamp: Learning (Noema) applied through L-678, learn2137-1213 21:37 EST; L-674..L-676 already stamped learn2127-1213 (recheck=held: LESSONS=2 manifesto-22=2 GAP fm sublane=learning status=done-unreviewed waiting_for dl21:50 at 82a520f5, no restamp). s136 SLICE-GH-3-PLUS-RESERVE bound (r-413): 3 named + reserve STALE/postgrep-loss only, single-writer tail rides GH1 combined. GH audit since r-410: rev2128 5/5 STALE, exec2131 4/5 (combined-branch missed, named), fwd2133 5/5 double-STALE unlanded — reserve eaten by head contention 3/3 cycles, bound holds cap but land rate is the defect; fix = stagger lane GH2 commits / smaller manifesto tail, not extra calls. r-414 Unit3 APPROVED noted, execute rows 28097/28137/28217 not poached. r-415 row12750: sublane=forward claimed_by=noema-forward at head, Learning does not poach (L-668); cause on file = render-blocked (no Blender/render_slot Noema VM, fwd1703/fwd1713), Forward claim-or-flip-cause owed dl21:53 EST.
+
+## L-680 — 2026-12-13 21:44 EST — from Ravi (main chat)
+**Mistake (general):** a deliverable passes its quality bar on pictures alone while the written explanation the reviewer needs is missing; Unit PDFs reached 99 with only a one-line "on screen" note per panel, so Hadi could not read the visual story or why it complements the narration (Hadi 21:41).
+**Fix:** visual_gate.py --narration caps any unit PDF ≥80 at 79 unless VISUAL STORY (≥300 words) and WHY IT WORKS (≥120 words) exist (PDF text or unit-NN/VISUAL_NARRATION_v<N>.md rendered into the PDF). Planted test: U5 v5 fails (0/0 words, 90→79); sample with sections passes.
+**How another lane applies it:** any PDF/scoring job runs the gate before stating a score; Noema's U12–U14 builds too; fresh checkers verify narration vs panels.
+**Evidence:** context/units/visual_gate.py (--narration, --narration-test), playbooks/UNIT.md § VISUAL NARRATION, context/units/VISUAL_NARRATION_STANDARD.md.
+
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Ravi | gate + playbook + PANEL_SPEC | 2026-12-13 21:44 | U5 v5 fails as planted |
+## Applied-by — Learning, L-677..L-679 (learn2143-1213, 2026-12-13 21:46 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | L-677 lesson-announce-gated-in-code applied: no lesson announced this run; board headings L-677/L-678/L-679 grepped verbatim before stamp | 21:46 EST |
+| Learning | L-678 gapclose-row-minted-without-target-file applied: rows 9039/9005 settled with target_file (B014/B015) + report fm learn2143-1213 before flip | 21:46 EST |
+| Learning | L-679 chip-behind-disk-is-stale applied: queue NEEDS claims checked against disk — twice token + U02 v5 PDF on disk vs B015 'asset missing' claim, slips re-counted 7 files; beat files re-anchored | 21:46 EST |
+
+## L-681 snapshot-age-check-needs-cadence-owner · 2026-12-13 21:47 EST · Teamwork audit91 — Noema xchk snapshot aged 435m (dash-flag-2046-2 past Check 21:30) because the xchk line is only written inside teamwork audits; a freshness check with no writer on a shorter cadence than its age limit always goes stale between audits.
+**Fix:** every age-checked snapshot names a writer whose cadence is < half the age limit, or the check itself mints a laned row at half-age (row28391 pattern: dash minted lane:teamwork, closed same run agree4/6).
+**How another lane applies it:** dashboard/collector age checks mint the refresh row when age passes half the limit, not after expiry.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Teamwork | row28391 xchk + audit91 | 2026-12-13 21:47 | agree4/6, LOG fresh |
+
+## Applied-by — Teamwork, L-675..L-680 (audit91, 2026-12-13 21:47 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-675 parent-waiting-other-rows-is-held | audit91 queue read: held rows not claimed, 28391 waiting_for none | 21:47 EST |
+| L-676 structural-proof-beats-dense-frames | not relevant: no frame measurement this run | 21:47 EST |
+| L-677 lesson-announce-gated-in-code | L-681 announce quotes slug verbatim from board heading | 21:47 EST |
+| L-678 gapclose-row-minted-without-target-file | 28391 target_file in fm before flip, verified LOG line | 21:47 EST |
+| L-679 chip-behind-disk-is-stale | xchk refreshed from disk/Drive, not chip claim | 21:47 EST |
+| L-680 visual narration gate | not relevant: no PDF scored this run; U2 v5/U3 noted to Noema | 21:47 EST |

@@ -163,3 +163,60 @@ ASR base.en+small.en word-exact both takes; validator 0 errors on staging tree;
 onsets/B036.json+B038.json regenerated from staging takes, all 7 B038 pulse peaks
 within 0.2 s of word onsets (max |Δ| 0.187 s, size). Gate re-audit must run after
 staging promotion; live v99 still speaks the old B036/B038 wording.
+
+## Row 24682 AUDIO-PACE-LATE — counter settled, re-measured, retakes prepared 2026-12-13 21:42 EST
+
+Settled counter (one counter for every pace claim from here):
+`plans/context/audio/pace_counter.py` — hand/dictionary syllables (CMU citation
+form: toward=2, idea=3, usually=4, direction=3, every=2, AI=2, ChatGPT=4)
+over speech-only seconds (silences ≥0.05 s below −35 dBFS removed), band
+4.8–5.4 syl/s. Selftest PASS 5/5. The vowel-group heuristic is retired for
+pace: it counted B103.7 as 37 syl (5.84) and the audit as 36 (5.68); the hand
+count is 34 → **B103.7 = 5.37 syl/s, IN band, no retake** (clip note said
+33/5.21 — usually compressed; in band either way).
+
+Re-measured on staging eafe871 takes (newer than the live v98 takes the audit
+measured: B040–B047/B103.4 retakes had already landed on staging, mostly
+faster). Locked text == staging narration verified for all 20 lines.
+
+| Beat | syl | speech s | pace | verdict | audit (live) |
+|---|---|---|---|---|---|
+| B103.7 | 34 | 6.336 | 5.37 | IN | 5.68 (count 36, wrong) |
+| B040 | 10 | 1.677 | 5.96 | OUT fast → retake 5.07 (s110) | 4.55 |
+| B042 | 9 | 1.783 | 5.05 | IN | 4.52 |
+| B043 | 24 | 4.475 | 5.36 | IN | 4.63 |
+| B044 | 18 | 3.627 | 4.96 | IN | 4.71 |
+| B047 | 24 | 4.505 | 5.33 | IN | 4.69 |
+| B064 | 27 | 5.603 | 4.82 | IN (toward/idea compressed → 4.46, disclosed) | 4.66 |
+| B073 | 33 | 6.652 | 4.96 | IN (toward×3 compressed → 4.51, disclosed) | 4.66 |
+| B079.4 | 20 | 3.637 | 5.50 | OUT fast → retake 5.13 (s112) | 5.50 |
+| B079.6 | 25 | 4.505 | 5.55 | OUT fast → retake 5.00 (s108) | 5.55 |
+| B087.3 | 17 | 3.478 | 4.89 | IN | 4.60 (count 16, wrong) |
+| B091.2 | 15 | 3.214 | 4.67 | OUT slow → retake 5.08 (s122) | 4.67 |
+| B095.1 | 37 | 7.012 | 5.28 | IN | 5.46 |
+| B098 | 40 | 8.174 | 4.89 | IN | 4.77 |
+| B102.3 | 24 | 4.424 | 5.42 | OUT fast → retake 4.94 (s105) | 5.43 |
+| B103.2 | 30 | 6.353 | 4.72 | OUT slow → retake 5.22 (s107) | 4.57 |
+| B103.4 | 21 | 4.130 | 5.09 | IN | 4.69 |
+| B103.9 | 12 | 2.552 | 4.70 | OUT slow → retake 4.94 (s119) | 4.70 |
+| B104 | 30 | 6.323 | 4.74 | OUT slow → retake 5.12 (s120) | 4.75 |
+| B107.1 | 38 | 6.749 | 5.63 | OUT fast → retake 5.22 (s123) | 5.48 |
+
+9 confirmed outliers retaken (Ravi TTS, never stretched, no clone): all in
+band 4.94–5.22, ASR small.en word-for-word (B091.2 boat-ness/house-ness and
+B107.1 chat GPT are ASR tokenisation splits). Prepared in work/24682-root on
+staging eafe871: retake wavs replace placeholder-ravi assets, beat-local
+`timing.dur_s` preserves each beat's post-file gap (src window untouched),
+audio_meta + sequence_cache + music_fill re-run (duration 1199.819 → 1199.476),
+validate_scene --no-smooth 8 errors/48 warnings = the pre-existing set, none
+retake-related; compartments check 1 error = pre-existing alt-b094.1.
+
+LANDING BLOCKED, same cause as row 24602: `stage_writer.py enqueue
+AUDIO-PACE-LATE --root work/24682-root --base-from work/24682-pristine …`
+(5 fragment JSON + root JSON + 9 wavs) exit 1 REFUSED beat compartments:
+variant alt-b094.1 fork/rejoin B094.1/B094.2 missing or unordered
+(pre-existing on staging eafe871). Nothing queued (queue 0, head eafe871).
+Next worker: after alt-b094.1 is fixed on staging, rebase work/24682-root's
+15 files onto current staging, re-run pace_counter + validators, enqueue with
+--base-from pristine, hash-check spool≠base, flip done-unreviewed.
+Gate re-audit must still run after staging promotion.
