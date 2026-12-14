@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "ESC-RENDER-U12-A-2210",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-RENDER-U12-A-2210.md",
+   "context/units/unit-12/v3work/render.log",
+   "context/units/unit-12/v3work/run_render_v3.sh"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-RENDER-U12-A-2210.md": [
+    0,
+    1559
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "chunk A rendered P13/P2/P4/P11/P12/P17 via render_slot, PNGs+sha in v3work/RENDER_A.md, hands to 21888 assembly",
+  "enqueued_at": 1797223525.2326128
+ },
+ {
+  "job_id": "SYNC-MERGE-2352",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27617.md",
+   "jobs/ctx/27657.md",
+   "jobs/ctx/GAPCLOSE-EXEC2111-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2121-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2103-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2113-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2105-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2115-1213.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ }
+]
