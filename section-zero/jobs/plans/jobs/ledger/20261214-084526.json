@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P27",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/ANCHOR-U05-P27.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B056.md": [
+    224081,
+    225593
+   ],
+   "ANCHOR-U05-P27.md": [
+    0,
+    491
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P27 done-unreviewed: P27 approved panel block into B056.md",
+  "enqueued_at": 1797255706.1394017
+ },
+ {
+  "job_id": "ANCHOR-U05-P18",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P18.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B053.1.md": [
+    27253,
+    28830
+   ],
+   "ANCHOR-U05-P18.md": [
+    0,
+    729
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P18 done-unreviewed: P18 panel block in B053.1.md verbatim desc_v7+narration, film-today owning rows 30225/20595, citegate 0",
+  "enqueued_at": 1797255723.2019334
+ },
+ {
+  "job_id": "ANCHOR-U05-P132",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/ANCHOR-U05-P132.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B055.md": [
+    277322,
+    279100
+   ],
+   "ANCHOR-U05-P132.md": [
+    0,
+    662
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor approved Unit 5 panel P132 into B055.md verbatim from desc_v7 + VISUAL_NARRATION_v7, film today names 30145, citegate 0",
+  "enqueued_at": 1797255733.6983306
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-7",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-7.md",
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/44571.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-7.md": [
+    0,
+    995
+   ],
+   "VERIFY.md": [
+    5262,
+    6945
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B053 VERIFY PASS-with-owner: anchor 0 defects, staging skeleton frames 11142/11160/11187 md5 f7ff5427, owners 30185+20595 parked AUDIO-BASE-100",
+  "enqueued_at": 1797255757.9687824
+ },
+ {
+  "job_id": "SYNC-MERGE-0845",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43011.md",
+   "jobs/ctx/43051.md",
+   "jobs/ctx/43171.md",
+   "jobs/ctx/43291.md",
+   "jobs/ctx/43371.md",
+   "jobs/ctx/43411.md",
+   "jobs/ctx/43451.md",
+   "jobs/ctx/43491.md",
+   "jobs/ctx/43611.md",
+   "jobs/ctx/43651.md",
+   "jobs/ctx/43691.md",
+   "jobs/ctx/43731.md",
+   "jobs/ctx/43771.md",
+   "jobs/ctx/43811.md",
+   "jobs/ctx/43851.md",
+   "jobs/ctx/43971.md",
+   "jobs/ctx/44291.md",
+   "jobs/ctx/44491.md",
+   "jobs/ctx/44531.md"
+  ],
+  "lines_added": 102,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0845",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

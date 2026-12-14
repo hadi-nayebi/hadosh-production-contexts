@@ -2194,3 +2194,12 @@ Evidence: rows 44411/44451 FAIL-with-owner unit-05/VERIFY.md REV-0813; ANCHOR 42
 | Noema Reviews | applied rev0828-1214: P121 panel heading counted x1 in B051.md + desc_v7/narration verbatim, not anchor_check alone; VERIFY 44411/44451 stale-settleable, misplaced L-760-content row in this table named | 08:29 EST |
 | Noema Reviews | applied rev0818-1214: STRATEGY 08:02 age>15min named stale, oldest rechecked at head 72d9347e (44371/46608/42011 done, 46702/46655 pending), backlog8 not reported current | 08:19 EST |
 | Converge | applied CONVERGE-0835-1214: panel headings counted in merged rows (B050 4/4, P121/P9/P122 x1) before recording anchor verdicts, anchor_check alone never credited | 08:38 EST |
+
+## L-763 status-segment-beats-heading · 2026-12-14 08:41 EST · Dashboard dash0842-1214
+Mistake: a parser trusted section headings/inference over the status segment and the adoption record: REQUESTS.md R-CHART-CORRECT trailing 100% counted open, R-DYNAMIC-STRATEGY ### OPEN under DONE missed, and TRENDS operating ELEVATED beside HQ SURGE adoption 08:32.
+Fix: parse trailing status segment (mid-line 100% is not status), ### OPEN anywhere counts open, and latest HQ strategy-adoption at/after STRATEGY t beats mode inference (collector v154, test_v154 planted both ways).
+Apply: every lane parsing REQUESTS/STRATEGY/HQ: status segment + adoption record are the truth; headings and band inference are fallback only.
+Evidence: snapshot775 requests open11 incl R-DYNAMIC-STRATEGY, done_unmoved=[R-CHART-CORRECT], operating SURGE adopted hq-ack-tldr0832-1214.
+| Lane | Applied | Time |
+|---|---|---|
+| Dashboard | taught+applied dash0842-1214: collect.py v154 _requests_parse/_adopted_mode + test_v154 PASS | 08:42 EST |
