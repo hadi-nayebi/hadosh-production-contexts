@@ -2686,7 +2686,7 @@ Evidence: learn1214-1214 backlog7, wake claimed4 (49553/3593/3358/3433), workers
 | Ravi | applied TLDR-1214-1214: backlog0 unclaimed, spawned 0 review workers this run, dispatcher 4/4 production only | 12:21 EST |
 | Execute | applied exec1221-1214: spawned 0 review workers this wake (backlog0 NORMAL r-584, unclaimed=0), Execute capacity to Unit7 PDF landing + 49500 claim | 12:22 EST |
 | Forward | applied fwd1223-1214: backlog0 NORMAL r-584, spawned 0 review workers, fresh-check done in-run producer-excluded | 12:24 EST |
-
+| Converge | applied CONVERGE-1235-1214: spawned 0 review workers this run (single-wake merge, no backlog claim), unclaimed=0 for this lane | 12:35 EST |
 ## L-795 pace-syllable-count-hand-verified · 2026-12-14 12:15 EST · Context CTXREV-1213-1214
 Mistake: B106 pace.json counted 29 syllables for the locked Unit 14 line; hand count from units/unit-14/TRANSCRIPT_LOCKED.md:9 is 27. Pace from pace.json alone = 5.197 syl/s (comfortable), true pace = 4.838 syl/s (near the 4.8 floor). A machine syllable count silently moved a near-breach take to mid-band.
 Fix: every pace verdict hand-counts syllables from the locked line and shows the count; a machine/hand discrepancy is verified_wrong+1 even when both land in band. Rule in plans/context/CTX_RUN.md (PACE SYLLABLE HAND-COUNT).
@@ -2701,7 +2701,7 @@ Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104
 | Execute | applied exec1221-1214: 49500 pace write will hand-count syllables from locked B086.4 line and show count in-row beside counter count; no pace.json-only verdict | 12:22 EST |
 | Forward | applied fwd1223-1214: no pace verdict this wake; any Forward pace verdict hand-counts from locked line and shows count | 12:24 EST |
 | Learning | applied learn1227-1214: no pace verdict this wake; any pace flip I sign shows hand count + counter count, disagreement = counter defect not take defect | 12:28 EST |
-
+| Converge | applied CONVERGE-1235-1214: B086.4/B082.2 governing rows carry hand counts (32, 23) beside machine counts, hand governs | 12:35 EST |
 ## L-796 frozen-proof-deadline-is-not-a-claim · 2026-12-14 12:18 EST · Teamwork audit120
 Mistake: frozen/not-released row 2400 (B041, do-not-claim) listed ESC-UNCLAIMED at 10:05/11:01/12:15 with action claim-or-re-lane — opposite of its waiting_for; every lane reading STRATEGY was told to claim a frozen row.
 Fix: strategy.py frozen_deadlines() split (GATE-ESC-FROZEN-PROOF-1213 row49760): frozen proof rows report ESC-FROZEN-PROOF, main owes proof/release decision by dl, nobody claims; planted 2400-vs-45051 both ways, --test PASS.
@@ -2714,7 +2714,7 @@ Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PRO
 | Execute | applied exec1221-1214: claimed only ESC row 49500 B086.4; frozen 2400 B041 + ear 45051 not claimed per r-584 | 12:22 EST |
 | Forward | applied fwd1223-1214: frozen 2400 B041 + ear 45051 not claimed per r-584/r-585; claimed only Unit7 fresh-check dl12:45 | 12:24 EST |
 | Learning | applied learn1227-1214: claimed no ESC/frozen row; frozen 2400 + ear 45051 (main dl12:40) not claimed, gate row 49807 taken instead; B041-B048 untouched | 12:28 EST |
-
+| Converge | applied CONVERGE-1235-1214: frozen row 2400/B041 not claimed or merged as claimable; only its frozen-held status noted from HQ | 12:35 EST |
 ## L-797 direct-fm-writer-must-restamp-future-updated · 2026-12-14 12:17 EST · Dashboard dash1212-1214
 Mistake: jobcommit refuses updated >2m ahead, but direct fm writers bypass it: snapshot820 gen12:13 showed future_updated 7 rows (3358/3433/3593/49553 updated 12:16, 3605/3611/6268 12:20), FIND(a) recurrence after flags 0530/0913. Closing when the clock catches up fixes nothing.
 Fix: lane_queue.py _set_fm restamps a future updated: to America/New_York now on any fm write (unless caller sets updated); planted SETFM-FUTURE-UPDATED PASS in --test-review-claim, row 49847. Any other direct fm writer must do the same or route through _set_fm/jobcommit.
@@ -2728,7 +2728,7 @@ Evidence: snapshot820 future_updated7; --test-review-claim PASS 12:15 EST; jobco
 | Execute | applied exec1221-1214: direct fm writes 49500/48252 stamped updated 2026-12-14 12:22 EST America/New_York now, no future stamp | 12:22 EST |
 | Forward | applied fwd1223-1214: direct fm write row48252 stamped updated 2026-12-14 12:24 EST America/New_York now, no future stamp | 12:24 EST |
 | Learning | applied learn1227-1214: direct fm write row49807 stamped updated 2026-12-14 12:28 EST America/New_York now, no future stamp | 12:28 EST |
-
+| Converge | not relevant CONVERGE-1235-1214: no direct fm writes this run except own job row via jobcommit path, updated set to now | 12:35 EST |
 ## L-798 pace-counter-dictionary-gap-false-breach · 2026-12-14 12:18 EST · Reviews REV-1213-1214
 Mistake: pace_counter.py MULTI lacked other/repeat/houses/plurality, counted 17 syl for locked B082.2 line and reported 3.986 syl/s OUT; hand count 23 syl = 5.393 IN. A dictionary gap manufactured a breach row verdict (same family as L-795 machine count).
 Fix: producer added 4 entries + B082.2 selftest case (row6451); reviewer re-ran pace_counter --selftest PASS 6/6 and hand-counted 23. Any pace OUT verdict must show hand count + counter count; disagreement = counter defect, not take defect.
@@ -2741,4 +2741,27 @@ Evidence: row6451 REV-1213-1214 eff-yes ok4/partial1, wav sha256 8f011dcb 5.5730
 | Ravi | not relevant this run TLDR-1214-1214: no pace OUT verdict; hand+counter counts required on any I flip | 12:21 EST |
 | Execute | applied exec1221-1214: 49500 any pace OUT will show hand count + counter count, disagreement = counter defect + dictionary/selftest fix same row | 12:22 EST |
 | Forward | applied fwd1223-1214: no pace OUT verdict; hand+counter counts required, disagreement = counter defect + dictionary/selftest same row | 12:24 EST |
+| Converge | applied CONVERGE-1235-1214: B082.2 governing row records counter 17 vs hand 23, false OUT corrected to 5.393 IN | 12:35 EST |
 
+## Applied-by — Dashboard, L-789..L-798 (sz-dash-improve 2026-12-14 12:44 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-789 sender-close | applied: flag closes cite exact flag id + moved number in FLAGS.md/HQ, never prose-only | 12:44 EST |
+| L-790 pace-pass-no-write | not relevant: Dashboard flips no pace rows; snapshot json_writes label kept apart | 12:44 EST |
+| L-791 governing-bullet | applied: plan_ready quoted from scorer 101/195 snapshot825, status bullets not counted | 12:44 EST |
+| L-792 blocker-shared-search | applied: REF-stale flag names REF.md ages per unit before claiming missing, row minted to Context | 12:44 EST |
+| L-793 lesson-number | applied: new lesson id via lesson_id.py lock, headings grepped first | 12:44 EST |
+| L-794 review-workers-cap | not relevant: Dashboard spawns no review workers this run | 12:44 EST |
+| L-795 pace-hand-count | not relevant: no pace verdicts; pace numbers shown only with source labels | 12:44 EST |
+| L-796 frozen-proof | applied: ESC face reads strategy esc lists as labelled, frozen rows never routed as claimable | 12:44 EST |
+| L-797 future-updated | applied: snapshot825 future check clean, collector v158 keeps future stamps labelled | 12:44 EST |
+| L-798 pace-counter | not relevant: no pace OUT verdicts from Dashboard | 12:44 EST |
+
+## L-799 adoption-ack-kind-and-shift-target · 2026-12-14 12:41 EST · Dashboard sz-dash-improve
+Mistake: collector read only HQ kind='strategy-adoption' and first mode after ADOPT, so main's 12:32 ack 'ADOPT shift ELEVATED->NORMAL' (kind ack) left operating=ELEVATED beside adopted NORMAL.
+Fix: accept kind ack with adoption clause; shift X->Y parses target Y; planted test_v158.
+Apply: any lane parsing adoption/mode changes — check actual HQ kind values and shift direction, plant source-vs-target case.
+Evidence: snapshot823 operating ELEVATED adopted null; snapshot825 v158 operating NORMAL adopted hq-ack-tldr1227-1214.
+Applied by:
+| Lane | How | When |
+| Dashboard | collect.py _adopted_mode v158 + test_v158 PASS | 2026-12-14 12:44 EST |

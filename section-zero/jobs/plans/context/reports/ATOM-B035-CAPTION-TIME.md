@@ -1,0 +1,8 @@
+# ATOM-B035-CAPTION-TIME (row 6995) — 2026-12-14 12:38 EST
+Already fixed, no JSON change: B035 renders as 4 sentence cues of 2.415–4.926 s, all inside the 0.83–7 s caption_time band and under 17 CPS; the 12.47 s breached span was the whole voice-035 clip counted as one cue. 7027 minhold has landed on staging and is a no-op on these cues. json_writes=0, no staging enqueue, live untouched, no GitHub calls.
+STATS new_items=1 sourced_items=1 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. B035 cues beat-local start/dur: 0.283/4.926 s (65 ch, 13.19 CPS), 5.210/2.612 s (34 ch, 13.01 CPS), 7.822/2.762 s (36 ch, 13.04 CPS), 10.584/2.415 s (28 ch, 11.60 CPS) — src: scene_include materialised spec from work/6822-root (b031-035.json blob 4d7f56c439cca4afc7d511557add259268c307a3 = staging rem, head 4b63125e), captions() word-length rule, spec.words has no B035, voice-035 clip beat-local 0.283–12.748 s.
+2. consumer-check: SZ_TREE=work/6822-root python3 plans/knowledge/obs/legibility_census.py B035 -> dur 13.10, narr 166, cps 13.3, rcps 13.2, cue_s 4.93 — src: census run 2026-12-14 12:38 EST (census already includes the 7027 minhold rule).
+3. 7027 minhold landed on staging (batch 4b63125e, queue 0; rem live.js 59743904 / review.py c1ed77c8 = 7027 new blobs) and changes none of the 4 cue ends: chars/17 = 3.82/2.00/2.12/1.65 s, all below existing durations — src: stage_writer --status + state.json rem vs row 7027 RESULT blobs, both rules computed on the materialised spec.
+4. validate_compartments 0 errors/15 warnings; validate_scene 24 errors/50 warnings pre-existing, untouched by this row — src: work/6822-root/tools validators 2026-12-14 12:38 EST.

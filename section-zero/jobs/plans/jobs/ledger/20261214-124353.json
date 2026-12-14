@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "ATOM-B036-PERP-DRAW-ANCHOR-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B036-PERP-DRAW-ANCHOR-R.md",
+   "jobs/ctx/13192.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B036-PERP-DRAW-ANCHOR-R.md": [
+    0,
+    2851
+   ]
+  },
+  "steps": [
+   "?/pending: TLDR-1227 re-own expired dl12:00 to noema dl13:00"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: landing receipt verified commit 6edc9dd3, perp draw values in current staging e571d244, compartments 0 errors, frame route unavailable named",
+  "enqueued_at": 1797269477.376792
+ },
+ {
+  "job_id": "ATOM-B035-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B035-CAPTION-TIME.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B035-CAPTION-TIME.md": [
+    0,
+    1730
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B035 caption already split 4 cues 2.42-4.93s inside 0.83-7s band, 7027 minhold landed and changes nothing, no JSON change",
+  "enqueued_at": 1797269985.6055112
+ },
+ {
+  "job_id": "CONVERGE-1235-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B076.md",
+   "context/B082.2.md",
+   "context/B086.4.md",
+   "context/B097.md",
+   "context/B099.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/50007.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B071.md": [
+    124069,
+    124589
+   ],
+   "B072.md": [
+    154575,
+    155443
+   ],
+   "B076.md": [
+    124168,
+    124563
+   ],
+   "B082.2.md": [
+    102087,
+    102527
+   ],
+   "B086.4.md": [
+    78370,
+    78955
+   ],
+   "B097.md": [
+    68455,
+    68782
+   ],
+   "B099.md": [
+    85333,
+    85724
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge Unit7 v6 in-tree/fresh-check + P9/P10 partials + B097/B099 flips + B086.4 pace + B082.2 counter fix from Drive HQ n-1515..n-1532",
+  "enqueued_at": 1797270049.3939445
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/49593.md",
+   "jobs/ctx/50047.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1240 liaison n-1530..n-1535: mint 50047 stale-alloc stamp, re-own 49593/45051/34787-R dl13:10",
+  "enqueued_at": 1797270088.6052127
+ }
+]
