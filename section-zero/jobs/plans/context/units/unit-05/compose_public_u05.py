@@ -10,7 +10,7 @@ from PIL import ImageDraw
 H = os.path.dirname(os.path.abspath(__file__))
 mode, OUTD = sys.argv[1], os.path.abspath(sys.argv[2]); os.makedirs(OUTD, exist_ok=True)
 
-DROP = re.compile(r'^\s*(Recipe:|cut reference|Frame 2 = |Colour = the boat word|Ghosts:|Five tags are tracked|P\d+ → P\d+ become)', re.I)
+DROP = re.compile(r'^\s*(Recipe:|cut reference|Frame 2 = |P\d+ → P\d+ become)', re.I)
 def SAN(t):
     s = str(t)
     if 'TARGET' in s and 'film' in s: return ''

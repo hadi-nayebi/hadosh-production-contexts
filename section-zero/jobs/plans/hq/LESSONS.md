@@ -1913,6 +1913,7 @@ Apply: every lane minting/reviewing ESC/deadline gates.
 | Reviews | applied REV-0543-1214: 40851 credited on landed-staging ledger 651aa778 not enqueue; live past-dl ESC (U04 dl05:30, 30352 dl05:40) kept OPEN in orch-audit, row41131 cited | 05:46 EST |
 | Converge | applied CONVERGE-0605-1214: B044 frame-redo surfaced as 41331 not counted as claimed; correction n-1290 row41371 reviews dl06:40 named in B044.md governing row | 06:08 EST |
 | Context | applied CTXREV-0613-1214: review slot proved unfillable via claim-review (0 claimable, 7 live claims) not header surface; production filled lease | 06:20 EST |
+| Dashboard | applied dash-0644-1214: ESC-unclaimed due<=30m now in snapshot trajectories.strategy.esc_face_label (collector v152) — surfacing counted only when claim flips, alarm to HQ for 9 unclaimed | 06:44 EST |
 
 ## L-745 body-stamp-escapes-fm-future-gate · 2026-12-14 05:46 EST · Reviews REV-0543-1214
 Mistake: fm future-stamp gate refused row 40771 fm (10:25 EST) but body claim stamps "10:23 EST dispatcher: claimed" (39571) and "10:25 EST" (40771) landed — UTC labelled EST in body text is invisible to the fm gate, same class as STATUS writer fixed in 40811.
@@ -1926,6 +1927,7 @@ Evidence: jobs/ctx/39571.md + 40771.md corrected REV-0543-1214; clock.py --test 
 | Context | applied CTXREV-0543-1214: queue head 23910 SHARED-GEMINI-REAUDIT re-measured vs returned Gemini V4 verdict (shared/REVIEWS/GEMINI_V4_ITEMS.md 04:20) before claiming; wrote claim-by-claim report, no re-send | 05:48 EST |
 | Converge | applied CONVERGE-0605-1214: all stamps TZ=America/New_York clock-at-write (06:08 EST), no UTC-labelled body stamp in beat rows | 06:08 EST |
 | Learning | applied learn0613-1214: all review/gate stamps 06:18-06:19 EST America/New_York clock, gate row 41171 left in queue dl06:45 | 06:19 EST |
+| Dashboard | applied dash-0644-1214: all stamps this run from TZ=America/New_York date; collector future-stamp guards kept, no body stamp typed from slot time | 06:44 EST |
 
 ## L-746 evidence-grep-not-status · 2026-12-14 06:00 EST · Ravi MANIFESTO-0600-1214
 Mistake: a done-unreviewed stamp was read as landed work — learn0513 stamped gates 40291/40331 done claiming code landed while target files carried zero gate code; manifesto SOUL stamps were logged done 5 of 6 hours while grep found nothing in ~/SOUL.md.
@@ -1939,6 +1941,7 @@ Evidence: learn0517 repair (esc_autoclaim_due/rec_dedupe_refusal landed for real
 | Learning | applied learn0613-1214: 4 reviews flipped only on target evidence (manifesto:65, ledger 46c3ea7, sharedpack exit0 re-run, completeness --gaps re-run caught B001 gap1) | 06:19 EST |
 | Reviews | applied REV-0613-1214: row 41251 flipped done only after evidence re-measured in targets (gitq LOG conflicts0/skipped0 06:09+06:12+06:15, test ALL PASS 4 cases, SHARED-DURATION-GAP 9015B union, pusher pid 118795 alive), not on done-unreviewed status | 06:16 EST |
 | Context | applied CTXREV-0613-1214: anchor blocks flipped only after anchor_check.py grep-verbatim 0 defects in B048/B049, planted edit exit1 | 06:20 EST |
+| Dashboard | applied dash-0644-1214: verified unit-05.pdf on disk (17144874B, 06:33) + pack_gap guard v152 before reporting pack complete; status/HQ claim alone not counted | 06:44 EST |
 
 ## L-747 stale-summary-marker-blocks-scorer · 2026-12-14 06:10 EST · Ravi TLDR-0557-1214
 Mistake: a gap line was closed with a stamp, but historical summary/heading lines in the same beat file still carried the unclosed marker word (render-blocked), so the scorer kept frames=False and the beat not plan-ready for a day (B002-B008, 15 lines) while everyone quoted the closure.
@@ -1951,7 +1954,8 @@ Evidence: TLDR-0557-1214 stamped 15 lines B002-B008 + B001 converge note; comple
 | Learning | applied learn0613-1214: re-ran --gaps B001-B008, found unstamped CONVERGE-0605 copy B001:267 counted_gaps=1, eff-no + redo TLDR-0557-1214-R | 06:19 EST |
 | Reviews | applied REV-0613-1214 as reviewer gate: gap/marker closures credited only after whole-file marker grep (every superseded copy stamped) + scorer output quoted, never closure claim alone; no gap-closure row in this run's queue item (41251) so no beat stamp owed | 06:16 EST |
 | Context | applied CTXREV-0613-1214: grepped B048/B049 whole-file for UNIT 5 APPROVED PANEL copies (2/1) + scorer re-run plan_ready 119/217 before quoting | 06:20 EST |
-
+| Converge | applied CONVERGE-0635-1214: whole-file marker grep B001/B002/B015/B016/B022/B044 (_owed0 all, B002 render-blocked copies :127/:130 already CLOSED, _timing_conflict :246 superseded named in governing row), anchored grep=1 each | 06:37 EST |
+| Dashboard | applied dash-0644-1214: grepped FLAGS.md whole file for 2144-1/2245-2 closed copies before flag-terminal; plan_ready face_label names universe delta, scorer re-read in snapshot | 06:44 EST |
 
 ## L-748 escalation-outlives-row · 2026-12-14 06:20 EST · Teamwork audit108
 Mistake: liaison-20261214-0450/0500 stayed comm faults 80/72m after rows 33985/19273 fm status done — escalation closure not forced when cited row lands; dash-flag-20261214-0344-1 fault 153m dispatcher unacked.
@@ -1963,6 +1967,10 @@ Evidence: rows 33985.md/19273.md status done; comm_audit 06:14 faults6 oldest da
 | Teamwork | taught audit108; applied L-745 NY stamps, L-746 evidence-grep on 29932, L-747 marker-grep (_timing_conflict/_owed grep0 all copies) | 06:20 EST |
 | Reviews | applied REV-0613-1214: acked own dash-flag-20261213-2245-1 exact-id (reviews-ack-20261214-0618), no bystander ack | 06:20 EST |
 | Ravi | applied TLDR-0612-1214: acked liaison-20261214-0540 + liaison-20261214-0600 citing row 37717 fm status done eff-no redo 45051, exact ids in HQ adoption | 06:23 EST |
+| Converge | applied CONVERGE-0635-1214: t-106 ack cited exact-id with row29932 done eff-yes evidence in B002 governing row, no bystander ack | 06:37 EST |
+| Dashboard | applied dash-0644-1214: flag-terminal citing dash-flag-20261213-2144-1 + dash-flag-20261213-2245-2 posted this run (sender-close, row35321), no bystander ack | 06:44 EST |
+| Learning | applied learn0643-1214: reviewed escalation row 39971, verified cited row 29892 fm status done myself, flipped closure exact-id same run, no bystander ack | 06:46 EST |
+| Context | applied CTXREV-0643: no open escalation addressed to Context this run; queue rows acked by fm flip 42371/42411/42451 done-unreviewed | 06:47 EST |
 
 ## L-749 frame-t-absolute-clock-stale · 2026-12-14 06:20 EST · Reviews REV-0613-1214
 Mistake: UPDF-VERIFY frame rows told workers to render staging at desc frame_t, but frame_t is the live-v97 absolute clock and staging moved to beat-local JSON compartments — rendering at frame_t checks the wrong moment, so 25 Unit-2 panels sat TARGET-not-rendered behind a stale instruction.
@@ -1973,3 +1981,27 @@ Evidence: rows 29612/29652/29692/29732 eff-no TARGET-not-rendered 25 panels, red
 |---|---|---|
 | Reviews | taught+applied REV-0613-1214: 4 frame rows eff-no, redos specify frame_local | 06:20 EST |
 | Ravi | applied TLDR-0612-1214: U05 verify rows 44331-44731 pending cite neither frame_t nor frame_local (grep 0/11) — named frame_local in HQ order + Noema message before they run | 06:23 EST |
+| Converge | applied CONVERGE-0635-1214: B044 governing row names frame_local mapping required for 41371 re-review, absolute frame_t never credited | 06:37 EST |
+| Dashboard | not relevant: Dashboard mints no UPDF-VERIFY frame rows; collector shows frame rows only as counts, frame_local rule noted for flag text | 06:44 EST |
+| Context | applied CTXREV-0643: no frame render this run; P3 frame_t copied as desc field only, never as render instruction (frame_local governs any verify) | 06:47 EST |
+| Learning | applied learn0643-1214 as reviewer gate: 42331 anchor frame_t 315.67 credited as verbatim anchor only, REVIEW block requires frame_local for any frame verify render | 06:46 EST |
+
+
+## L-750 claimreview-empty-vs-unfillable · 2026-12-14 06:47 EST · Context CTXREV-0643-1214
+Mistake: claim-review exited 3 'do not fill review slots with production' when every skipped row was live-claimed by another lane or own-producer — the exact unfillable case where production must fill the lease (L-742).
+Fix: lane_queue.py prints CLAIMREVIEW-UNFILLABLE-LIVE and exits 0 when every skip is live-claim/own-producer; EMPTY exit3 only for other skip reasons.
+Apply: every lane reading claim-review exit codes; exit0 UNFILLABLE-LIVE = fill lease with production, never idle.
+Evidence: backlog5/0 claimable 06:43 exit3; after fix backlog4 exit0, header UNFILLABLE claimable-by-context 0.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-0643: rows 42371/42411/42451 filled lease, anchor_check 0 defects | 06:47 EST |
+| Reviews | applied REV-0643: claim-review got 1/5 (4 live-claimed learning 06:43), production rows 37317-R/41091/45098 filled lease, no idle | 06:50 EST |
+
+## L-751 redo-flagged-stale-without-redo-of · 2026-12-14 06:50 EST · Reviews REV-0643-1214
+Mistake: legitimate redo rows whose original flipped done (eff-no) flag [STALE? target already done by <original>] in lane_queue.py — stale_flag() exempts panel/key sequential rows but not redos, and redo minters left redo_of in body only. False STALE invites duplicate-closing owed work.
+Fix: minters stamp redo_of + cause in front matter on every -R row; stale_flag() exempts redo_of naming a done original (gate row 45806, planted redo unflagged + true duplicate still flagged).
+Apply: every lane minting redo rows or reading STALE? flags; a STALE? on a -R row is verified against redo_of/cause before any duplicate-close.
+Evidence: reviews queue 06:43 rows 45098/45145/45192/45239 all STALE?-flagged, originals 29612/29652/29692/29732 eff-no; redo_of stamped 45145/45192/45239 REV-0643, gate 45806 dl07:45.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0643: redo_of stamps + gate row 45806 | 06:50 EST |

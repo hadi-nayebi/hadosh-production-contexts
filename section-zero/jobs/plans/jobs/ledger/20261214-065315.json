@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P2",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/reports/ANCHOR-U05-P2.md",
+   "jobs/ctx/42331.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B049.md": [
+    214358,
+    221258
+   ],
+   "ANCHOR-U05-P2.md": [
+    0,
+    373
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit5 P2 into B049 verbatim desc_v7+narration, film-today owning 41451/20595, citegate 0",
+  "enqueued_at": 1797248129.923303
+ },
+ {
+  "job_id": "DASH-NOEMA-BAR-0633",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45526.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-0540-2: Noema bar dl07:30",
+  "enqueued_at": 1797248162.0746229
+ },
+ {
+  "job_id": "ESC-ALT2-B002-APPLY-0610",
+  "author": "ravi",
+  "files": [
+   "context/B002.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B002.md": [
+    53131,
+    53937
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797248202.1993175
+ },
+ {
+  "job_id": "CONVERGE-0635-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B002.md",
+   "context/B044.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/45606.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B001.md": [
+    53676,
+    54280
+   ],
+   "B044.md": [
+    97237,
+    97900
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge governing rows B001/B002/B015/B016/B022/B044 from HQ n-1294..n-1308, lessons L-747..L-749 applied",
+  "enqueued_at": 1797248310.0090144
+ },
+ {
+  "job_id": "SYNC-MERGE-0653",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1567.md",
+   "jobs/ctx/1624.md",
+   "jobs/ctx/1625.md",
+   "jobs/ctx/34787.md",
+   "jobs/ctx/37317-R.md",
+   "jobs/ctx/39651.md",
+   "jobs/ctx/39971.md",
+   "jobs/ctx/41091.md",
+   "jobs/ctx/45098.md",
+   "jobs/ctx/45145.md",
+   "jobs/ctx/45192.md",
+   "jobs/ctx/45239.md",
+   "jobs/ctx/45279.md",
+   "jobs/ctx/45359.md"
+  ],
+  "lines_added": 96,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0653",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/build_pdf_u05_public.py",
+   "context/units/unit-05/compose_public_u05.py",
+   "context/units/unit-05/land_public_pdf.py"
+  ],
+  "lines_added": 229,
+  "lines_removed": 41,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
