@@ -1,20 +1,285 @@
 {
- "title": "3.2 Quadrillion Tokens \u00b7 Claude scale cut",
+ "schema": "quadrillion-video v3",
+ "title": "3.2 quadrillion tokens a month",
+ "about": "Every decision of the film lives here, in cues.json and in the unit files. engine/ is a video-agnostic compiler and assets/ holds only media. Change the film by editing a field or replacing an asset, never code.",
  "frame": [
   1920,
   1080
  ],
  "fps": 30,
- "duration": 151.0,
- "background": "#070607",
- "audio": "assets/audio/mix.wav",
- "seqCache": 160,
- "fonts": [
+ "duration": "@L25:end+5.0",
+ "length": {
+  "limit_s": 180,
+  "why": "Hadi (Dec 13, 20:45 ET) allowed up to 3 minutes. The script stays within 20% net expansion (cues.json transcript), so the extra time goes to pauses and to letting each picture land, never to more words."
+ },
+ "cues": "cues.json",
+ "units": [
   {
-   "family": "Plex Sans",
-   "weight": 400,
-   "src": "assets/fonts/IBMPlexSans-Regular.ttf"
+   "id": "u1",
+   "src": "units/u1/unit.json",
+   "chapter": "Scale",
+   "span": "0 to the start of L08"
   },
+  {
+   "id": "u2",
+   "src": "units/u2/unit.json",
+   "chapter": "Work",
+   "span": "L08 to the end of L17"
+  },
+  {
+   "id": "u3",
+   "src": "units/u3/unit.json",
+   "chapter": "Origin",
+   "span": "L18 to the end of N32"
+  },
+  {
+   "id": "u4",
+   "src": "units/u4/unit.json",
+   "chapter": "The series",
+   "span": "L24 to the end title"
+  }
+ ],
+ "style": {
+  "idea": "Token light. A token is a small warm tile of amber resin, the film's one recurring character. It lives in the night sky over a city (humanity, whose language it is), and every number in the film is shown as a quantity of these tiles at one physical scale. Human text is cream; electricity and the industrial era are cold blue. Nothing else gets a colour.",
+  "why": "One consistent character and one scale turn abstract numbers into sizes the eye can compare (r4-weaknesses W040-W047); a warm, cold and cream palette keeps every frame readable at phone size.",
+  "scale_rule": "1 token = one 1 cm tile; 1 world unit = 100 m. Month cube (3.2e15 tokens) side 14.74; May 2024 cube (9.7e12) side 2.13; public text cube (3.0e14) side 6.69 (plan/facts.md).",
+  "palette": {
+   "background": "#04070f",
+   "sky0": "#02040a",
+   "sky1": "#0a1226",
+   "sky2": "#1a2440",
+   "navy": "#0b1224",
+   "navy2": "#101a30",
+   "amber": "#f2a64a",
+   "hot": "#ffcf7a",
+   "cream": "#f3e7d3",
+   "paper": "#ece3d2",
+   "ink": "#1c140b",
+   "cold": "#8fb3ff",
+   "dim": "#a7afc2"
+  },
+  "type": {
+   "title": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 104,
+    "color": "#f3e7d3",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.75)",
+     28,
+     4
+    ],
+    "why": "titles 80-120 px (motion-graphics-explainer s3)"
+   },
+   "number": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 132,
+    "color": "#ffcf7a",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.8)",
+     30,
+     4
+    ],
+    "why": "the film's numbers are its headlines"
+   },
+   "must": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 68,
+    "color": "#f3e7d3",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     22,
+     3
+    ],
+    "why": "must-read text at least 63 px (BBC 7% line height)"
+   },
+   "mustL": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 68,
+    "color": "#f3e7d3",
+    "align": "left",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     22,
+     3
+    ]
+   },
+   "amber": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 68,
+    "color": "#ffcf7a",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     22,
+     3
+    ]
+   },
+   "amberL": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 68,
+    "color": "#ffcf7a",
+    "align": "left",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     22,
+     3
+    ]
+   },
+   "cold": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 68,
+    "color": "#8fb3ff",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     22,
+     3
+    ]
+   },
+   "source": {
+    "family": "Plex Sans",
+    "weight": 500,
+    "size": 50,
+    "color": "#b9c0d0",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     18,
+     2
+    ],
+    "why": "secondary text: 60-80% of primary, never under 48 px"
+   },
+   "sourceL": {
+    "family": "Plex Sans",
+    "weight": 500,
+    "size": 50,
+    "color": "#b9c0d0",
+    "align": "left",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     18,
+     2
+    ]
+   },
+   "tile": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 66,
+    "color": "#2a1606",
+    "align": "center"
+   },
+   "tileC": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 64,
+    "color": "#2a1606",
+    "align": "center"
+   },
+   "ink": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 68,
+    "color": "#1c140b",
+    "align": "center"
+   },
+   "inkL": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 66,
+    "color": "#1c140b",
+    "align": "left"
+   },
+   "inkS": {
+    "family": "Plex Sans",
+    "weight": 500,
+    "size": 50,
+    "color": "#4a3a28",
+    "align": "center"
+   },
+   "mono": {
+    "family": "Plex Mono",
+    "weight": 500,
+    "size": 66,
+    "color": "#f3e7d3",
+    "align": "left"
+   },
+   "monoC": {
+    "family": "Plex Mono",
+    "weight": 500,
+    "size": 70,
+    "color": "#f3e7d3",
+    "align": "center"
+   },
+   "flap": {
+    "family": "Plex Mono",
+    "weight": 500,
+    "size": 66,
+    "color": "#f3e7d3",
+    "align": "center"
+   },
+   "flapS": {
+    "family": "Plex Mono",
+    "weight": 500,
+    "size": 64,
+    "color": "#f3e7d3",
+    "align": "center",
+    "why": "64 px: stays at or above 63 px through the card shots' 1.0 to 1.05 push; cells 39 x 80 with a 1 px gap fit 18 characters on the card"
+   },
+   "amberS": {
+    "family": "Plex Sans",
+    "weight": 600,
+    "size": 64,
+    "color": "#ffcf7a",
+    "align": "center",
+    "shadow": [
+     "rgba(0,0,0,0.85)",
+     18,
+     2
+    ],
+    "why": "must-read result line above the right card: 64 px so it never reads under 63"
+   }
+  },
+  "motion": {
+   "why": "One signature ease (quint out) for about 80% of entrances, eased exits, in-out for moves inside the frame; three durations; one entrance pattern (rise with a short blur), so the film moves with one personality (motion-graphics-explainer s1.4).",
+   "enter": "quint",
+   "exit": "in",
+   "move": "inoutquint",
+   "dur": {
+    "quick": 0.4,
+    "std": 0.7,
+    "slow": 1.4
+   },
+   "presets": {
+    "fade": {
+     "opacity": 0
+    },
+    "rise": {
+     "opacity": 0,
+     "y": 36,
+     "blur": 6
+    },
+    "pop": {
+     "opacity": 0,
+     "scale": 0.82
+    },
+    "drop": {
+     "opacity": 0,
+     "y": -30
+    }
+   }
+  }
+ },
+ "fonts": [
   {
    "family": "Plex Sans",
    "weight": 500,
@@ -27,39 +292,489 @@
   },
   {
    "family": "Plex Mono",
-   "weight": 400,
-   "src": "assets/fonts/IBMPlexMono-Regular.ttf"
-  },
-  {
-   "family": "Plex Mono",
    "weight": 500,
    "src": "assets/fonts/IBMPlexMono-Medium.ttf"
   }
  ],
- "units": [
-  {
-   "id": "u1",
-   "title": "Measure",
-   "start": 0.0,
-   "src": "units/u1/direction.json"
+ "assets": {
+  "token": {
+   "src": "assets/sprites/tile_amber.webp",
+   "why": "the hero: one token, a resin tile"
   },
-  {
-   "id": "u2",
-   "title": "Work",
-   "start": 39.9,
-   "src": "units/u2/direction.json"
+  "cream": {
+   "src": "assets/sprites/tile_cream.webp",
+   "why": "human-written text, the same tile in paper colour"
   },
-  {
-   "id": "u3",
-   "title": "Origin",
-   "start": 87.8,
-   "src": "units/u3/direction.json"
+  "wordtile": {
+   "src": "assets/sprites/wordtile_amber.webp",
+   "why": "a flat token tile that carries a word, floor shadow removed (tools/sprites/tile_clean.py)"
   },
-  {
-   "id": "u4",
-   "title": "The road ahead",
-   "start": 125.24,
-   "src": "units/u4/direction.json"
+  "papertile": {
+   "src": "assets/sprites/wordtile_paper.webp",
+   "why": "the paper version, for human words"
+  },
+  "electron": {
+   "src": "assets/sprites/electron.webp",
+   "why": "electricity, the cold-blue counterpart of the token"
+  },
+  "card_search": {
+   "src": "assets/sprites/card_search.png",
+   "why": "job card, search (tools/sprites/cards.py)"
+  },
+  "card_voice": {
+   "src": "assets/sprites/card_voice.png",
+   "why": "job card, voice to text"
+  },
+  "card_doc": {
+   "src": "assets/sprites/card_doc.png",
+   "why": "job card, document to summary"
+  },
+  "card_translate": {
+   "src": "assets/sprites/card_translate.png",
+   "why": "job card, translation"
+  },
+  "skyline": {
+   "src": "assets/world/skyline.webp",
+   "why": "the place: the night city seen low across its roofs (tools/blender/horizon.py); the far plane of every sky shot"
+  },
+  "city_base": {
+   "src": "assets/u2/city_base.webp",
+   "why": "the same city from above at night, with the month cube (tools/blender/u2_city.py)"
+  },
+  "city_net": {
+   "src": "assets/u2/city_net.webp",
+   "why": "emission pass: the amber token network along every street"
+  },
+  "city_ind": {
+   "src": "assets/u2/city_ind.webp",
+   "why": "emission pass: the old industrial district lit cold blue"
+  },
+  "desk_paper": {
+   "src": "assets/u3/paper.webp",
+   "why": "the place of the 2017 paper: a desk by a night window, one page under the lamp (tools/blender/u3_desk.py)"
+  },
+  "desk_top": {
+   "src": "assets/u3/top.webp",
+   "why": "the same desk from above, where sentences are worked"
+  },
+  "tower0": {
+   "src": "assets/u3/tower0.webp",
+   "why": "the desk before the stack: tower step 0 of 6 (tools/blender/u3_desk.py)"
+  },
+  "tower1": {
+   "src": "assets/u3/tower1.webp",
+   "why": "tower step 1 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  },
+  "tower2": {
+   "src": "assets/u3/tower2.webp",
+   "why": "tower step 2 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  },
+  "tower3": {
+   "src": "assets/u3/tower3.webp",
+   "why": "tower step 3 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  },
+  "tower4": {
+   "src": "assets/u3/tower4.webp",
+   "why": "tower step 4 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  },
+  "tower5": {
+   "src": "assets/u3/tower5.webp",
+   "why": "tower step 5 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  },
+  "tower6": {
+   "src": "assets/u3/tower6.webp",
+   "why": "the layer stack on the desk, built one layer at a time"
+  },
+  "window": {
+   "src": "assets/u3/win.webp",
+   "why": "the desk's window seen from outside, the way back out to today's city"
+  },
+  "keys": {
+   "kind": "audio",
+   "src": "assets/audio/score/keys.flac",
+   "why": "score stem (CREDITS.md)"
+  },
+  "pad": {
+   "kind": "audio",
+   "src": "assets/audio/score/pad.flac",
+   "why": "score stem (CREDITS.md)"
+  },
+  "pulse": {
+   "kind": "audio",
+   "src": "assets/audio/score/pulse.flac",
+   "why": "score stem (CREDITS.md); its return marks the series' promise"
+  },
+  "token_hero": {
+   "src": "assets/sprites/token_hero.webp",
+   "why": "the same token rendered at 1024 px for the opening close-up (tools/blender/token_sprite.py 256 1024)"
+  },
+  "desk_cards": {
+   "src": "assets/u3/cards.webp",
+   "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)"
   }
- ]
+ },
+ "beats": [
+  {
+   "id": "b01",
+   "lines": [
+    "L01"
+   ],
+   "idea": "The number is enormous.",
+   "visual": "One token, close; the camera pulls back as it multiplies into a flood over the night city; a counter runs from 1 to 3.2 quadrillion.",
+   "link": "the flood stays behind as the sky of the next beat",
+   "energy": 4,
+   "why": "Open on the character, then the scale, so the number has a body before it has digits."
+  },
+  {
+   "id": "b02",
+   "lines": [
+    "N02"
+   ],
+   "idea": "What a token is.",
+   "visual": "A sentence assembles as tiles, one per spoken word; a short word is one tile; 'tokenization' splits into two.",
+   "link": "the camera pulls back from the tiles into the flood",
+   "energy": 2,
+   "why": "W014: the film never defined its key word."
+  },
+  {
+   "id": "b03",
+   "lines": [
+    "N03"
+   ],
+   "idea": "This is one company's count.",
+   "visual": "The flood condenses into one cube, Google's month, with its source.",
+   "link": "the cube becomes the yardstick for every later comparison",
+   "energy": 3,
+   "why": "A cube at true scale is the unit the rest of U1 measures with."
+  },
+  {
+   "id": "b04",
+   "lines": [
+    "L03"
+   ],
+   "idea": "It grew 330 times in two years.",
+   "visual": "The May 2024 cube beside the May 2026 cube; the multiplier counts up between them.",
+   "link": "camera swings right toward the next quantity",
+   "energy": 3,
+   "why": "Side by side at one scale: the eye reads x330 as volume."
+  },
+  {
+   "id": "b05",
+   "lines": [
+    "L04"
+   ],
+   "idea": "All public human writing is smaller.",
+   "visual": "Cream tiles fly in and build the public-text cube; label with its estimate and source.",
+   "link": "the cream cube stays beside the amber one",
+   "energy": 3,
+   "why": "Cream is human text from here to the end."
+  },
+  {
+   "id": "b06",
+   "lines": [
+    "L05"
+   ],
+   "idea": "About a tenth.",
+   "visual": "Hold on both cubes; 'about a tenth' lands.",
+   "link": "the camera whips back on 'let me say that again'",
+   "energy": 2,
+   "why": "A held two-shot lets the ratio sink in before the repeat."
+  },
+  {
+   "id": "b07",
+   "lines": [
+    "L06",
+    "N10"
+   ],
+   "idea": "Every month, ten times all of it, again and again.",
+   "visual": "Ten cream copies line up, flatten into slabs and stack inside the month cube; then cream words circulate through it in a loop.",
+   "link": "the loop opens into a stream that leaves the cube",
+   "energy": 4,
+   "why": "The repeat is the point, so the picture repeats: ten copies, then endless passes."
+  },
+  {
+   "id": "b08",
+   "lines": [
+    "L08",
+    "L09",
+    "L12"
+   ],
+   "idea": "Every token does a job.",
+   "visual": "The stream becomes a river of job cards; a search types and answers; pull back to a field of thousands of searches.",
+   "link": "the river carries us to the next job",
+   "energy": 4,
+   "why": "Concrete jobs before the abstract claim."
+  },
+  {
+   "id": "b09",
+   "lines": [
+    "L10",
+    "L13"
+   ],
+   "idea": "Many kinds of job.",
+   "visual": "A voice becomes typed text, a document folds into a summary, a sentence flips from English to Spanish.",
+   "link": "the river narrows into one bright stream",
+   "energy": 3,
+   "why": "Variety means variety: four distinct jobs, four distinct cards."
+  },
+  {
+   "id": "b10",
+   "lines": [
+    "L14"
+   ],
+   "idea": "Like electricity, but for intelligence.",
+   "visual": "A cold electron stream and a warm token stream run side by side over the city, each labelled as it is named.",
+   "link": "the camera tilts down to the city",
+   "energy": 3,
+   "why": "The analogy is two streams; seeing both makes the comparison."
+  },
+  {
+   "id": "b11",
+   "lines": [
+    "L15",
+    "L16"
+   ],
+   "idea": "Humanity now processes language at this scale.",
+   "visual": "The city from above: the token network lights every street; on 'think about it' the music stops and the light holds.",
+   "link": "the same city keeps the next beat",
+   "energy": 2,
+   "why": "Silence is the designed moment before the thesis."
+  },
+  {
+   "id": "b12",
+   "lines": [
+    "L17"
+   ],
+   "idea": "Physical power, then cognitive power.",
+   "visual": "The industrial district lights cold blue on 'physical power'; the amber network brightens across the whole city on 'cognitive power'.",
+   "link": "an amber thread leaves the city, back in time",
+   "energy": 3,
+   "why": "Two eras as two lights over one city."
+  },
+  {
+   "id": "b13",
+   "lines": [
+    "L18"
+   ],
+   "idea": "It started with one paper.",
+   "visual": "The stream runs back along a timeline from 2026 to 2017 to a page on a desk; the title types onto the page.",
+   "link": "the desk becomes the workshop for the next beats",
+   "energy": 3,
+   "why": "W015/W021: the trail is literal."
+  },
+  {
+   "id": "b14",
+   "lines": [
+    "L19"
+   ],
+   "idea": "Understanding and translating language was a holy grail.",
+   "visual": "On the desk, a translation keeps scrambling and never settles.",
+   "link": "the same desk holds the next sentence",
+   "energy": 2,
+   "why": "Show the unsolved problem so the later records mean something."
+  },
+  {
+   "id": "b15",
+   "lines": [
+    "L20"
+   ],
+   "idea": "Predict the next word.",
+   "visual": "'I tied my boat at the ___' with next-word probabilities growing (illustrative).",
+   "link": "the sentence stays; arcs grow from the blank",
+   "energy": 3,
+   "why": "One sentence carries U3 so attention has something to act on."
+  },
+  {
+   "id": "b16",
+   "lines": [
+    "L21",
+    "L22"
+   ],
+   "idea": "Attention weighs earlier words.",
+   "visual": "A layer stack builds on the desk; then weighted arcs reach from the blank back to the words that matter.",
+   "link": "the arcs stay for the example",
+   "energy": 3,
+   "why": "Weights shown as arc thickness; illustrative."
+  },
+  {
+   "id": "b17",
+   "lines": [
+    "N29"
+   ],
+   "idea": "Change one word and attention changes the answer.",
+   "visual": "boat points to dock; boat flips to horse, the arcs re-weight and dock flips to post.",
+   "link": "the sentence becomes the translation test",
+   "energy": 4,
+   "why": "W016: the concrete example of attention."
+  },
+  {
+   "id": "b18",
+   "lines": [
+    "N30"
+   ],
+   "idea": "It worked: new records in translation.",
+   "visual": "The same sentence now settles into German and French; the records and their benchmark appear.",
+   "link": "the stack on the desk lights up",
+   "energy": 4,
+   "why": "Pays off the holy grail of b14."
+  },
+  {
+   "id": "b19",
+   "lines": [
+    "L23",
+    "N32"
+   ],
+   "idea": "The Transformer, still inside today's AI.",
+   "visual": "The lit stack; 'Transformer' types; then 'ChatGPT' with its T expanding into Generative Pre-trained Transformer.",
+   "link": "out through the window to today's sky",
+   "energy": 4,
+   "why": "W015: the arc returns from 2017 to today."
+  },
+  {
+   "id": "b20",
+   "lines": [
+    "L24",
+    "L25"
+   ],
+   "idea": "This series traces how it grew, so you can understand, use and live through it.",
+   "visual": "A timeline from 2017 to today in the token sky; abilities appear along it as the stream thickens; three promises; the stream gathers back into one token.",
+   "link": "the opening token closes the film",
+   "energy": 3,
+   "why": "Ring structure: the film ends on the character it opened on."
+  }
+ ],
+ "audio": {
+  "sampleRate": 48000,
+  "why": "explainer-audio-mix: voice is the anchor; music 22 dB under it; ducking 8 dB, 50 ms, 400 ms; -14 LUFS, -1 dBTP; no noise bed.",
+  "voice": {
+   "lufs": -16,
+   "eq": {
+    "cloned": [
+     {
+      "type": "peak",
+      "hz": 7500,
+      "db": 9,
+      "q": 1.2,
+      "why": "the cloned-voice takes measure 8-13 dB darker than the master recording between 4 and 11 kHz (long-term spectra, Dec 13); a moderate presence lift brings them closer without lifting their noise"
+     }
+    ]
+   }
+  },
+  "music": {
+   "stems": [
+    {
+     "asset": "keys"
+    },
+    {
+     "asset": "pad"
+    },
+    {
+     "asset": "pulse"
+    }
+   ],
+   "edit": {
+    "start": 0.02,
+    "pieces": [
+     [
+      0.73,
+      120.02
+     ],
+     [
+      94.68,
+      150.0
+     ]
+    ],
+    "xfade": 0.04,
+    "why": "Cut on bar lines (0.56 + 3.62k). The first piece puts the score's built-in stop (source 80.20) at 79.49, on the last word of L15; repeating seven bars (94.68-120.02) brings the pulse back (source 127.4) at 152.0, 1.7 s before L24, and the score's ending (source 148-149.3) at 172.6-173.9, right after the last word."
+   },
+   "under_voice_db": 22,
+   "duck": {
+    "depth": 8,
+    "attack": 0.05,
+    "release": 0.7,
+    "why": " Release 0.7 s (the slow end of the 250-700 ms range): the music stays down through the short pauses inside a line, so quiet word endings keep their separation."
+   },
+   "automation": [
+    [
+     0,
+     -60
+    ],
+    [
+     1.0,
+     -3
+    ],
+    [
+     "@L05:end",
+     0
+    ],
+    [
+     "@L05:end+0.15",
+     -10
+    ],
+    [
+     "@L06:start-0.1",
+     -10
+    ],
+    [
+     "@N10:start",
+     0
+    ],
+    [
+     "@L15:end-0.05",
+     0
+    ],
+    [
+     "@L15:end+0.3",
+     -60
+    ],
+    [
+     "@L16:end+0.4",
+     -60
+    ],
+    [
+     "@L17:start",
+     0
+    ],
+    [
+     "@N32:end",
+     0
+    ],
+    [
+     "@N32:end+0.6",
+     2
+    ],
+    [
+     "@L24:start+1.0",
+     0
+    ],
+    [
+     "@L25:end+3.5",
+     0
+    ],
+    [
+     "@L25:end+5.0",
+     -40
+    ]
+   ],
+   "automation_why": "fade in under the first token; a dip in the L05/L06 gap for the rewind; silence for 'think about it' (L16) on the score's own stop; a small swell as the pulse returns before the series chapter; the tail fades under the end title."
+  },
+  "effects": [
+   {
+    "name": "rewind",
+    "source": "music",
+    "from": 32.2,
+    "to": 33.9,
+    "reverse": true,
+    "rate": 1.8,
+    "at": "@L05:end+0.32",
+    "fade": 0.12,
+    "under_voice_db": 12,
+    "why": "'Let me say that again': the score itself plays backwards for one second in the gap, heard as a rewind, made from the film's own music (no synthesized effect). It runs 0.94 s, starting 0.32 s after 'volume' and ending 0.33 s before 'Let me', so it sits wholly in the gap (explainer-audio-mix: gap effects keep 0.3 s from speech and stay 10 dB or more under the voice)."
+   }
+  ],
+  "master": {
+   "lufs": -14,
+   "true_peak": -1
+  }
+ }
 }

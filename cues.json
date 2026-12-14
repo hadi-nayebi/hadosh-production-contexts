@@ -1,1957 +1,2535 @@
 {
- "source": "Hadi's recorded narration (published master take), placed per line with no time-stretch. Two lines are re-takes in Hadi's cloned voice (delivered by ChatGPT): L01 adds the lead-in 'did you know' (Hadi's r2 note P8) and L13 says past-tense 'read' as /red/ (r2 note P7). L23: stray 'a' removed.",
- "fps": 30,
- "duration": 151.0,
+ "about": "The cue sheet: every voice line, where it is placed (a chain of gaps, each with a reason), and its word timings (seconds from the start of its clip). The compiler places the clips and resolves every @time in the film from this file.",
+ "transcript": {
+  "published_words": 345,
+  "changes": [
+   {
+    "line": "L01",
+    "kind": "added",
+    "words": 3,
+    "text": "did you know",
+    "why": "Hadi r2 note P8"
+   },
+   {
+    "line": "L13",
+    "kind": "re-spoken",
+    "words": 1,
+    "text": "read (/red/)",
+    "why": "Hadi r2 note P7: past tense"
+   },
+   {
+    "line": "L23",
+    "kind": "removed",
+    "words": 1,
+    "text": "a",
+    "why": "grammar slip in the published take"
+   },
+   {
+    "line": "N02",
+    "kind": "added",
+    "words": 15,
+    "text": "A token is a small piece of text: a short word, or part of a longer one.",
+    "why": "W014: the film never said what a token is"
+   },
+   {
+    "line": "N03",
+    "kind": "replaces L02",
+    "words": 1,
+    "text": "number",
+    "why": "W032: \"that\" was vague after the definition; same sentence with one word added"
+   },
+   {
+    "line": "N29",
+    "kind": "added",
+    "words": 24,
+    "text": "Finish the sentence: “I tied my boat at the …” The word boat points to dock. Change boat to horse, and it points to post.",
+    "why": "W016: attention needed a concrete example"
+   },
+   {
+    "line": "N32",
+    "kind": "added",
+    "words": 18,
+    "text": "That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.",
+    "why": "W015: the arc did not return from 2017 to today"
+   },
+   {
+    "line": "N10",
+    "kind": "replaces L07",
+    "words": -5,
+    "text": "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.",
+    "why": "W-ed1: L07 repeated the 9-word phrase 'the estimated usable public text written by people' right after L04 said it; 'that whole estimate' keeps the repeat's force and drops the redundancy"
+   },
+   {
+    "line": "L11",
+    "kind": "removed",
+    "words": -7,
+    "text": "millions of hours of speech become text",
+    "why": "W-ed2: restated L10 ('a voice becomes text') at scale; one scale line is enough, and the stronger one (billions of searches) stays"
+   },
+   {
+    "line": "L12",
+    "kind": "moved",
+    "words": 0,
+    "text": "billions of searches are answered in written words",
+    "why": "W-ed3: now follows the single search it scales up, so the list reads one job, that job at scale, then the other kinds of job"
+   },
+   {
+    "line": "N30",
+    "kind": "added",
+    "words": 17,
+    "text": "The team tested it on translation, English into German and French, and it set new records.",
+    "why": "W-ed4: the arc set up translation as the holy grail (L19) and never paid it off; this is the proof the idea worked (Vaswani et al. 2017, WMT 2014 En-De and En-Fr state of the art)"
+   }
+  ],
+  "share": "net expansion 67 / 345 = 19.4% (limit 20%); film narration 410 words",
+  "net_added_words": 67,
+  "film_words": 410,
+  "length": {
+   "limit_s": 180,
+   "why": "Hadi, Dec 13 20:45 ET: the video may run up to 3 minutes; the extra time goes to pauses and visual storytelling, not words"
+  }
+ },
  "lines": [
   {
    "id": "L01",
-   "t0": 1.48,
-   "t1": 6.34,
    "text": "did you know three point two quadrillion tokens are processed every month",
+   "clip": "assets/voice/L01.wav",
+   "voice": "Hadi, cloned voice re-take (ChatGPT/Codex): adds 'did you know' (r2 note P8)",
+   "place": {
+    "at": 1.6,
+    "why": "the first token moves 1.6 s before the first word"
+   },
    "words": [
     {
      "w": "did",
-     "t": 1.54,
-     "e": 1.68
+     "s": 0.12,
+     "e": 0.26
     },
     {
      "w": "you",
-     "t": 1.68,
-     "e": 1.81
+     "s": 0.26,
+     "e": 0.39
     },
     {
      "w": "know",
-     "t": 1.81,
-     "e": 2.07
+     "s": 0.39,
+     "e": 0.65
     },
     {
      "w": "three",
-     "t": 2.07,
-     "e": 2.44
+     "s": 0.65,
+     "e": 1.02
     },
     {
      "w": "point",
-     "t": 2.44,
-     "e": 2.86
+     "s": 1.02,
+     "e": 1.44
     },
     {
      "w": "two",
-     "t": 2.86,
-     "e": 3.15
+     "s": 1.44,
+     "e": 1.73
     },
     {
      "w": "quadrillion",
-     "t": 3.15,
-     "e": 3.94
+     "s": 1.73,
+     "e": 2.52
     },
     {
      "w": "tokens",
-     "t": 3.94,
-     "e": 4.61
+     "s": 2.52,
+     "e": 3.19
     },
     {
      "w": "are",
-     "t": 4.61,
-     "e": 4.77
+     "s": 3.19,
+     "e": 3.35
     },
     {
      "w": "processed",
-     "t": 4.77,
-     "e": 5.5
+     "s": 3.35,
+     "e": 4.08
     },
     {
      "w": "every",
-     "t": 5.5,
-     "e": 5.77
+     "s": 4.08,
+     "e": 4.35
     },
     {
      "w": "month",
-     "t": 5.77,
-     "e": 6.24
+     "s": 4.35,
+     "e": 4.82
     }
    ],
-   "voice": "Hadi cloned-voice re-take"
+   "source": "cloned"
   },
   {
-   "id": "L02",
-   "t0": 6.67,
-   "t1": 10.27,
-   "text": "and that is google alone by google's own count",
+   "id": "N02",
+   "text": "A token is a small piece of text: a short word, or part of a longer one.",
+   "clip": "assets/voice/N02.wav",
+   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N02)",
+   "place": {
+    "after": "L01",
+    "gap": 0.6,
+    "why": "the definition answers the question the hook raises, so it follows within the thought"
+   },
    "words": [
     {
-     "w": "and",
-     "t": 6.79,
-     "e": 6.98
+     "w": "A",
+     "s": 0.12,
+     "e": 0.21
     },
     {
-     "w": "that",
-     "t": 6.98,
-     "e": 7.21
+     "w": "token",
+     "s": 0.21,
+     "e": 0.49
     },
     {
      "w": "is",
-     "t": 7.21,
-     "e": 7.35
+     "s": 0.49,
+     "e": 0.91
     },
     {
-     "w": "google",
-     "t": 7.35,
-     "e": 7.72
+     "w": "a",
+     "s": 0.91,
+     "e": 1.09
     },
     {
-     "w": "alone",
-     "t": 7.72,
-     "e": 8.27
+     "w": "small",
+     "s": 1.09,
+     "e": 1.43
+    },
+    {
+     "w": "piece",
+     "s": 1.43,
+     "e": 1.83
+    },
+    {
+     "w": "of",
+     "s": 1.83,
+     "e": 2.07
+    },
+    {
+     "w": "text:",
+     "s": 2.07,
+     "e": 2.45
+    },
+    {
+     "w": "a",
+     "s": 3.13,
+     "e": 3.25
+    },
+    {
+     "w": "short",
+     "s": 3.25,
+     "e": 3.53
+    },
+    {
+     "w": "word,",
+     "s": 3.53,
+     "e": 3.99
+    },
+    {
+     "w": "or",
+     "s": 3.99,
+     "e": 4.55
+    },
+    {
+     "w": "part",
+     "s": 4.55,
+     "e": 4.83
+    },
+    {
+     "w": "of",
+     "s": 4.83,
+     "e": 5.07
+    },
+    {
+     "w": "a",
+     "s": 5.07,
+     "e": 5.17
+    },
+    {
+     "w": "longer",
+     "s": 5.17,
+     "e": 5.51
+    },
+    {
+     "w": "one.",
+     "s": 5.51,
+     "e": 6.09
+    }
+   ],
+   "source": "cloned"
+  },
+  {
+   "id": "N03",
+   "text": "And that number is Google alone, by Google's own count.",
+   "clip": "assets/voice/N03.wav",
+   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N03)",
+   "place": {
+    "after": "N02",
+    "gap": 1.2,
+    "why": "a new idea (who processes it): paragraph gap, and time to see the word split into tokens"
+   },
+   "words": [
+    {
+     "w": "And",
+     "s": 0.12,
+     "e": 0.21
+    },
+    {
+     "w": "that",
+     "s": 0.21,
+     "e": 0.39
+    },
+    {
+     "w": "number",
+     "s": 0.39,
+     "e": 0.77
+    },
+    {
+     "w": "is",
+     "s": 0.77,
+     "e": 1.01
+    },
+    {
+     "w": "Google",
+     "s": 1.01,
+     "e": 1.27
+    },
+    {
+     "w": "alone,",
+     "s": 1.27,
+     "e": 1.81
     },
     {
      "w": "by",
-     "t": 8.72,
-     "e": 8.88
+     "s": 1.81,
+     "e": 2.35
     },
     {
-     "w": "google's",
-     "t": 8.88,
-     "e": 9.42
+     "w": "Google's",
+     "s": 2.35,
+     "e": 2.91
     },
     {
      "w": "own",
-     "t": 9.42,
-     "e": 9.69
+     "s": 2.91,
+     "e": 3.11
     },
     {
-     "w": "count",
-     "t": 9.69,
-     "e": 10.12
+     "w": "count.",
+     "s": 3.11,
+     "e": 3.45
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "cloned"
   },
   {
    "id": "L03",
-   "t0": 10.6,
-   "t1": 15.01,
    "text": "its monthly processing grew by more than three hundred times in two years",
+   "clip": "assets/voice/L03.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "N03",
+    "gap": 0.6,
+    "why": "same thought: growth of the same number"
+   },
    "words": [
     {
      "w": "its",
-     "t": 10.72,
-     "e": 10.96
+     "s": 0.12,
+     "e": 0.36
     },
     {
      "w": "monthly",
-     "t": 10.96,
-     "e": 11.35
+     "s": 0.36,
+     "e": 0.75
     },
     {
      "w": "processing",
-     "t": 11.35,
-     "e": 12.14
+     "s": 0.75,
+     "e": 1.54
     },
     {
      "w": "grew",
-     "t": 12.14,
-     "e": 12.4
+     "s": 1.54,
+     "e": 1.8
     },
     {
      "w": "by",
-     "t": 12.4,
-     "e": 12.62
+     "s": 1.8,
+     "e": 2.02
     },
     {
      "w": "more",
-     "t": 12.62,
-     "e": 12.94
+     "s": 2.02,
+     "e": 2.34
     },
     {
      "w": "than",
-     "t": 12.94,
-     "e": 13.15
+     "s": 2.34,
+     "e": 2.55
     },
     {
      "w": "three",
-     "t": 13.15,
-     "e": 13.38
+     "s": 2.55,
+     "e": 2.78
     },
     {
      "w": "hundred",
-     "t": 13.38,
-     "e": 13.73
+     "s": 2.78,
+     "e": 3.13
     },
     {
      "w": "times",
-     "t": 13.73,
-     "e": 14.18
+     "s": 3.13,
+     "e": 3.58
     },
     {
      "w": "in",
-     "t": 14.18,
-     "e": 14.28
+     "s": 3.58,
+     "e": 3.68
     },
     {
      "w": "two",
-     "t": 14.28,
-     "e": 14.52
+     "s": 3.68,
+     "e": 3.92
     },
     {
      "w": "years",
-     "t": 14.52,
-     "e": 14.86
+     "s": 3.92,
+     "e": 4.26
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
    "id": "L04",
-   "t0": 15.94,
-   "t1": 23.15,
    "text": "to understand the scale consider this the usable public text written by people is estimated at three hundred trillion tokens",
+   "clip": "assets/voice/L04.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L03",
+    "gap": 1.2,
+    "why": "paragraph: the comparison begins"
+   },
    "words": [
     {
      "w": "to",
-     "t": 16.06,
-     "e": 16.15
+     "s": 0.12,
+     "e": 0.21
     },
     {
      "w": "understand",
-     "t": 16.15,
-     "e": 16.57
+     "s": 0.21,
+     "e": 0.63
     },
     {
      "w": "the",
-     "t": 16.57,
-     "e": 16.63
+     "s": 0.63,
+     "e": 0.69
     },
     {
      "w": "scale",
-     "t": 16.63,
-     "e": 16.97
+     "s": 0.69,
+     "e": 1.03
     },
     {
      "w": "consider",
-     "t": 17.52,
-     "e": 17.88
+     "s": 1.58,
+     "e": 1.94
     },
     {
      "w": "this",
-     "t": 17.88,
-     "e": 18.15
+     "s": 1.94,
+     "e": 2.21
     },
     {
      "w": "the",
-     "t": 18.3,
-     "e": 18.92
+     "s": 2.36,
+     "e": 2.98
     },
     {
      "w": "usable",
-     "t": 18.92,
-     "e": 19.33
+     "s": 2.98,
+     "e": 3.39
     },
     {
      "w": "public",
-     "t": 19.33,
-     "e": 19.7
+     "s": 3.39,
+     "e": 3.76
     },
     {
      "w": "text",
-     "t": 19.7,
-     "e": 20.19
+     "s": 3.76,
+     "e": 4.25
     },
     {
      "w": "written",
-     "t": 20.19,
-     "e": 20.52
+     "s": 4.25,
+     "e": 4.58
     },
     {
      "w": "by",
-     "t": 20.52,
-     "e": 20.65
+     "s": 4.58,
+     "e": 4.71
     },
     {
      "w": "people",
-     "t": 20.65,
-     "e": 20.96
+     "s": 4.71,
+     "e": 5.02
     },
     {
      "w": "is",
-     "t": 20.96,
-     "e": 21.08
+     "s": 5.02,
+     "e": 5.14
     },
     {
      "w": "estimated",
-     "t": 21.08,
-     "e": 21.54
+     "s": 5.14,
+     "e": 5.6
     },
     {
      "w": "at",
-     "t": 21.54,
-     "e": 21.74
+     "s": 5.6,
+     "e": 5.8
     },
     {
      "w": "three",
-     "t": 21.74,
-     "e": 21.94
+     "s": 5.8,
+     "e": 6.0
     },
     {
      "w": "hundred",
-     "t": 21.94,
-     "e": 22.23
+     "s": 6.0,
+     "e": 6.29
     },
     {
      "w": "trillion",
-     "t": 22.23,
-     "e": 22.58
+     "s": 6.29,
+     "e": 6.64
     },
     {
      "w": "tokens",
-     "t": 22.58,
-     "e": 23.0
+     "s": 6.64,
+     "e": 7.06
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
    "id": "L05",
-   "t0": 24.08,
-   "t1": 26.96,
    "text": "that's about a tenth of google's monthly volume",
+   "clip": "assets/voice/L05.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L04",
+    "gap": 1.2,
+    "why": "the viewer needs a beat to see the public-text cube before the ratio"
+   },
    "words": [
     {
      "w": "that's",
-     "t": 24.2,
-     "e": 24.52
+     "s": 0.12,
+     "e": 0.44
     },
     {
      "w": "about",
-     "t": 24.52,
-     "e": 24.81
+     "s": 0.44,
+     "e": 0.73
     },
     {
      "w": "a",
-     "t": 24.81,
-     "e": 24.9
+     "s": 0.73,
+     "e": 0.82
     },
     {
      "w": "tenth",
-     "t": 24.9,
-     "e": 25.38
+     "s": 0.82,
+     "e": 1.3
     },
     {
      "w": "of",
-     "t": 25.38,
-     "e": 25.57
+     "s": 1.3,
+     "e": 1.49
     },
     {
      "w": "google's",
-     "t": 25.57,
-     "e": 25.96
+     "s": 1.49,
+     "e": 1.88
     },
     {
      "w": "monthly",
-     "t": 25.96,
-     "e": 26.34
+     "s": 1.88,
+     "e": 2.26
     },
     {
      "w": "volume",
-     "t": 26.34,
-     "e": 26.81
+     "s": 2.26,
+     "e": 2.73
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
    "id": "L06",
-   "t0": 27.89,
-   "t1": 29.27,
    "text": "let me say that again",
+   "clip": "assets/voice/L06.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L05",
+    "gap": 1.6,
+    "why": "let 'a tenth' land before the repeat; also part of the +1.9 s that puts L15's last word on the score's stop (src 80.20)"
+   },
    "words": [
     {
      "w": "let",
-     "t": 28.01,
-     "e": 28.2
+     "s": 0.12,
+     "e": 0.31
     },
     {
      "w": "me",
-     "t": 28.2,
-     "e": 28.32
+     "s": 0.31,
+     "e": 0.43
     },
     {
      "w": "say",
-     "t": 28.32,
-     "e": 28.61
+     "s": 0.43,
+     "e": 0.72
     },
     {
      "w": "that",
-     "t": 28.61,
-     "e": 28.78
+     "s": 0.72,
+     "e": 0.89
     },
     {
      "w": "again",
-     "t": 28.78,
-     "e": 29.12
+     "s": 0.89,
+     "e": 1.23
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
-   "id": "L07",
-   "t0": 29.6,
-   "t1": 39.26,
-   "text": "every month google alone processes more than ten times the estimated usable public text written by people the same words passing through again and again",
+   "id": "N10",
+   "text": "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.",
+   "clip": "assets/voice/N10.wav",
+   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N10)",
+   "place": {
+    "after": "L06",
+    "gap": 0.6,
+    "why": "answers 'let me say that again' at once: the repeat is the point, so no pause"
+   },
    "words": [
     {
-     "w": "every",
-     "t": 29.72,
-     "e": 29.95
+     "w": "Every",
+     "s": 0.12,
+     "e": 0.35
     },
     {
-     "w": "month",
-     "t": 29.95,
-     "e": 30.22
+     "w": "month,",
+     "s": 0.35,
+     "e": 0.65
     },
     {
-     "w": "google",
-     "t": 30.42,
-     "e": 30.82
+     "w": "Google",
+     "s": 0.91,
+     "e": 1.07
     },
     {
      "w": "alone",
-     "t": 30.82,
-     "e": 31.06
+     "s": 1.07,
+     "e": 1.59
     },
     {
      "w": "processes",
-     "t": 31.06,
-     "e": 31.69
+     "s": 1.59,
+     "e": 2.07
     },
     {
      "w": "more",
-     "t": 31.69,
-     "e": 31.93
+     "s": 2.07,
+     "e": 2.47
     },
     {
      "w": "than",
-     "t": 31.93,
-     "e": 32.16
+     "s": 2.47,
+     "e": 2.69
     },
     {
      "w": "ten",
-     "t": 32.16,
-     "e": 32.55
+     "s": 2.69,
+     "e": 2.95
     },
     {
      "w": "times",
-     "t": 32.55,
-     "e": 33.02
+     "s": 2.95,
+     "e": 3.31
     },
     {
-     "w": "the",
-     "t": 33.02,
-     "e": 33.15
+     "w": "that",
+     "s": 3.31,
+     "e": 3.57
     },
     {
-     "w": "estimated",
-     "t": 33.15,
-     "e": 33.7
+     "w": "whole",
+     "s": 3.57,
+     "e": 3.77
     },
     {
-     "w": "usable",
-     "t": 33.7,
-     "e": 34.18
+     "w": "estimate.",
+     "s": 3.77,
+     "e": 4.19
     },
     {
-     "w": "public",
-     "t": 34.18,
-     "e": 34.62
-    },
-    {
-     "w": "text",
-     "t": 34.62,
-     "e": 35.11
-    },
-    {
-     "w": "written",
-     "t": 35.37,
-     "e": 35.68
-    },
-    {
-     "w": "by",
-     "t": 35.68,
-     "e": 35.84
-    },
-    {
-     "w": "people",
-     "t": 35.84,
-     "e": 36.37
-    },
-    {
-     "w": "the",
-     "t": 36.37,
-     "e": 36.64
+     "w": "The",
+     "s": 4.55,
+     "e": 4.65
     },
     {
      "w": "same",
-     "t": 36.64,
-     "e": 37.02
+     "s": 4.65,
+     "e": 4.89
     },
     {
-     "w": "words",
-     "t": 37.02,
-     "e": 37.33
+     "w": "words,",
+     "s": 4.89,
+     "e": 5.21
     },
     {
      "w": "passing",
-     "t": 37.33,
-     "e": 37.8
+     "s": 5.55,
+     "e": 5.75
     },
     {
      "w": "through",
-     "t": 37.8,
-     "e": 38.03
+     "s": 5.75,
+     "e": 6.07
     },
     {
      "w": "again",
-     "t": 38.03,
-     "e": 38.45
+     "s": 6.07,
+     "e": 6.43
     },
     {
      "w": "and",
-     "t": 38.45,
-     "e": 38.69
+     "s": 6.43,
+     "e": 6.81
     },
     {
-     "w": "again",
-     "t": 38.69,
-     "e": 39.11
+     "w": "again.",
+     "s": 6.81,
+     "e": 7.09
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "cloned"
   },
   {
    "id": "L08",
-   "t0": 40.99,
-   "t1": 45.78,
    "text": "and here is what it does every token of it goes to work",
+   "clip": "assets/voice/L08.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "N10",
+    "gap": 2.6,
+    "why": "unit break: the cube opens into the work; +0.6 s for the camera move into the first job (and the score stop alignment)"
+   },
    "words": [
     {
      "w": "and",
-     "t": 41.11,
-     "e": 41.36
+     "s": 0.12,
+     "e": 0.37
     },
     {
      "w": "here",
-     "t": 41.36,
-     "e": 41.6
+     "s": 0.37,
+     "e": 0.61
     },
     {
      "w": "is",
-     "t": 41.6,
-     "e": 41.83
+     "s": 0.61,
+     "e": 0.84
     },
     {
      "w": "what",
-     "t": 41.83,
-     "e": 42.0
+     "s": 0.84,
+     "e": 1.01
     },
     {
      "w": "it",
-     "t": 42.0,
-     "e": 42.12
+     "s": 1.01,
+     "e": 1.13
     },
     {
      "w": "does",
-     "t": 42.12,
-     "e": 42.63
+     "s": 1.13,
+     "e": 1.64
     },
     {
      "w": "every",
-     "t": 43.47,
-     "e": 43.84
+     "s": 2.48,
+     "e": 2.85
     },
     {
      "w": "token",
-     "t": 43.84,
-     "e": 44.36
+     "s": 2.85,
+     "e": 3.37
     },
     {
      "w": "of",
-     "t": 44.36,
-     "e": 44.57
+     "s": 3.37,
+     "e": 3.58
     },
     {
      "w": "it",
-     "t": 44.57,
-     "e": 44.69
+     "s": 3.58,
+     "e": 3.7
     },
     {
      "w": "goes",
-     "t": 44.69,
-     "e": 45.2
+     "s": 3.7,
+     "e": 4.21
     },
     {
      "w": "to",
-     "t": 45.2,
-     "e": 45.38
+     "s": 4.21,
+     "e": 4.39
     },
     {
      "w": "work",
-     "t": 45.38,
-     "e": 45.63
+     "s": 4.39,
+     "e": 4.64
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
    "id": "L09",
-   "t0": 46.11,
-   "t1": 49.0,
    "text": "a search comes back as a written answer",
+   "clip": "assets/voice/L09.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L08",
+    "gap": 0.6,
+    "why": "list item"
+   },
    "words": [
     {
      "w": "a",
-     "t": 46.23,
-     "e": 46.31
+     "s": 0.12,
+     "e": 0.2
     },
     {
      "w": "search",
-     "t": 46.31,
-     "e": 46.88
+     "s": 0.2,
+     "e": 0.77
     },
     {
      "w": "comes",
-     "t": 46.88,
-     "e": 47.28
+     "s": 0.77,
+     "e": 1.17
     },
     {
      "w": "back",
-     "t": 47.28,
-     "e": 47.72
+     "s": 1.17,
+     "e": 1.61
     },
     {
      "w": "as",
-     "t": 47.72,
-     "e": 47.99
+     "s": 1.61,
+     "e": 1.88
     },
     {
      "w": "a",
-     "t": 47.99,
-     "e": 48.05
+     "s": 1.88,
+     "e": 1.94
     },
     {
      "w": "written",
-     "t": 48.05,
-     "e": 48.45
+     "s": 1.94,
+     "e": 2.34
     },
     {
      "w": "answer",
-     "t": 48.45,
-     "e": 48.85
+     "s": 2.34,
+     "e": 2.74
     }
    ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L10",
-   "t0": 49.33,
-   "t1": 52.83,
-   "text": "a voice becomes text a long document a summary",
-   "words": [
-    {
-     "w": "a",
-     "t": 49.45,
-     "e": 49.51
-    },
-    {
-     "w": "voice",
-     "t": 49.51,
-     "e": 49.78
-    },
-    {
-     "w": "becomes",
-     "t": 49.78,
-     "e": 50.18
-    },
-    {
-     "w": "text",
-     "t": 50.18,
-     "e": 50.54
-    },
-    {
-     "w": "a",
-     "t": 50.91,
-     "e": 51.0
-    },
-    {
-     "w": "long",
-     "t": 51.0,
-     "e": 51.29
-    },
-    {
-     "w": "document",
-     "t": 51.29,
-     "e": 51.72
-    },
-    {
-     "w": "a",
-     "t": 52.07,
-     "e": 52.14
-    },
-    {
-     "w": "summary",
-     "t": 52.14,
-     "e": 52.68
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L11",
-   "t0": 53.16,
-   "t1": 55.85,
-   "text": "millions of hours of speech become text",
-   "words": [
-    {
-     "w": "millions",
-     "t": 53.28,
-     "e": 53.68
-    },
-    {
-     "w": "of",
-     "t": 53.68,
-     "e": 53.84
-    },
-    {
-     "w": "hours",
-     "t": 53.84,
-     "e": 54.18
-    },
-    {
-     "w": "of",
-     "t": 54.18,
-     "e": 54.28
-    },
-    {
-     "w": "speech",
-     "t": 54.28,
-     "e": 54.74
-    },
-    {
-     "w": "become",
-     "t": 54.74,
-     "e": 55.1
-    },
-    {
-     "w": "text",
-     "t": 55.1,
-     "e": 55.7
-    }
-   ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
    "id": "L12",
-   "t0": 56.18,
-   "t1": 58.89,
    "text": "billions of searches are answered in written words",
+   "clip": "assets/voice/L12.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L09",
+    "gap": 0.6,
+    "why": "zoom out: the same job, at scale, straight after the single search"
+   },
    "words": [
     {
      "w": "billions",
-     "t": 56.3,
-     "e": 56.81
+     "s": 0.12,
+     "e": 0.63
     },
     {
      "w": "of",
-     "t": 56.81,
-     "e": 56.9
+     "s": 0.63,
+     "e": 0.72
     },
     {
      "w": "searches",
-     "t": 56.9,
-     "e": 57.5
+     "s": 0.72,
+     "e": 1.32
     },
     {
      "w": "are",
-     "t": 57.5,
-     "e": 57.66
+     "s": 1.32,
+     "e": 1.48
     },
     {
      "w": "answered",
-     "t": 57.66,
-     "e": 58.05
+     "s": 1.48,
+     "e": 1.87
     },
     {
      "w": "in",
-     "t": 58.05,
-     "e": 58.16
+     "s": 1.87,
+     "e": 1.98
     },
     {
      "w": "written",
-     "t": 58.16,
-     "e": 58.43
+     "s": 1.98,
+     "e": 2.25
     },
     {
      "w": "words",
-     "t": 58.43,
-     "e": 58.74
+     "s": 2.25,
+     "e": 2.56
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
-   "id": "L13",
-   "t0": 59.22,
-   "t1": 62.15,
-   "text": "words written in one language are read in another",
+   "id": "L10",
+   "text": "a voice becomes text a long document a summary",
+   "clip": "assets/voice/L10.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L12",
+    "gap": 0.6,
+    "why": "list item: the next kind of job"
+   },
    "words": [
-    {
-     "w": "words",
-     "t": 59.28,
-     "e": 59.68
-    },
-    {
-     "w": "written",
-     "t": 59.68,
-     "e": 60.0
-    },
-    {
-     "w": "in",
-     "t": 60.0,
-     "e": 60.11
-    },
-    {
-     "w": "one",
-     "t": 60.11,
-     "e": 60.37
-    },
-    {
-     "w": "language",
-     "t": 60.37,
-     "e": 60.91
-    },
-    {
-     "w": "are",
-     "t": 61.01,
-     "e": 61.14
-    },
-    {
-     "w": "read",
-     "t": 61.14,
-     "e": 61.42
-    },
-    {
-     "w": "in",
-     "t": 61.42,
-     "e": 61.54
-    },
-    {
-     "w": "another",
-     "t": 61.54,
-     "e": 62.05
-    }
-   ],
-   "voice": "Hadi cloned-voice re-take"
-  },
-  {
-   "id": "L14",
-   "t0": 63.08,
-   "t1": 70.27,
-   "text": "if the electron stream was a general form of energy the token stream is a general form of intelligence",
-   "words": [
-    {
-     "w": "if",
-     "t": 63.2,
-     "e": 63.34
-    },
-    {
-     "w": "the",
-     "t": 63.34,
-     "e": 63.46
-    },
-    {
-     "w": "electron",
-     "t": 63.46,
-     "e": 63.96
-    },
-    {
-     "w": "stream",
-     "t": 63.96,
-     "e": 64.44
-    },
-    {
-     "w": "was",
-     "t": 64.44,
-     "e": 64.58
-    },
     {
      "w": "a",
-     "t": 64.58,
-     "e": 64.65
+     "s": 0.12,
+     "e": 0.18
     },
     {
-     "w": "general",
-     "t": 64.65,
-     "e": 65.19
+     "w": "voice",
+     "s": 0.18,
+     "e": 0.45
     },
     {
-     "w": "form",
-     "t": 65.19,
-     "e": 65.54
-    },
-    {
-     "w": "of",
-     "t": 65.54,
-     "e": 65.69
-    },
-    {
-     "w": "energy",
-     "t": 65.69,
-     "e": 66.09
-    },
-    {
-     "w": "the",
-     "t": 66.23,
-     "e": 66.49
-    },
-    {
-     "w": "token",
-     "t": 66.96,
-     "e": 67.47
-    },
-    {
-     "w": "stream",
-     "t": 67.47,
-     "e": 67.98
-    },
-    {
-     "w": "is",
-     "t": 67.98,
-     "e": 68.19
-    },
-    {
-     "w": "a",
-     "t": 68.19,
-     "e": 68.28
-    },
-    {
-     "w": "general",
-     "t": 68.28,
-     "e": 68.79
-    },
-    {
-     "w": "form",
-     "t": 68.79,
-     "e": 69.27
-    },
-    {
-     "w": "of",
-     "t": 69.27,
-     "e": 69.49
-    },
-    {
-     "w": "intelligence",
-     "t": 69.49,
-     "e": 70.12
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L15",
-   "t0": 71.2,
-   "t1": 75.76,
-   "text": "so humanity with its machines is now processing language at this scale",
-   "words": [
-    {
-     "w": "so",
-     "t": 71.32,
-     "e": 71.46
-    },
-    {
-     "w": "humanity",
-     "t": 71.67,
-     "e": 72.26
-    },
-    {
-     "w": "with",
-     "t": 72.26,
-     "e": 72.46
-    },
-    {
-     "w": "its",
-     "t": 72.46,
-     "e": 72.6
-    },
-    {
-     "w": "machines",
-     "t": 72.6,
-     "e": 73.17
-    },
-    {
-     "w": "is",
-     "t": 73.17,
-     "e": 73.36
-    },
-    {
-     "w": "now",
-     "t": 73.36,
-     "e": 73.58
-    },
-    {
-     "w": "processing",
-     "t": 73.58,
-     "e": 74.26
-    },
-    {
-     "w": "language",
-     "t": 74.26,
-     "e": 74.73
-    },
-    {
-     "w": "at",
-     "t": 74.73,
-     "e": 74.91
-    },
-    {
-     "w": "this",
-     "t": 74.91,
-     "e": 75.14
-    },
-    {
-     "w": "scale",
-     "t": 75.14,
-     "e": 75.61
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L16",
-   "t0": 76.09,
-   "t1": 77.39,
-   "text": "think about it",
-   "words": [
-    {
-     "w": "think",
-     "t": 76.21,
-     "e": 76.59
-    },
-    {
-     "w": "about",
-     "t": 76.59,
-     "e": 76.93
-    },
-    {
-     "w": "it",
-     "t": 76.93,
-     "e": 77.24
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L17",
-   "t0": 78.32,
-   "t1": 85.87,
-   "text": "if industrialization multiplied humanity's physical power this could be the start of an era that multiplies humanity's cognitive power",
-   "words": [
-    {
-     "w": "if",
-     "t": 78.44,
-     "e": 78.56
-    },
-    {
-     "w": "industrialization",
-     "t": 78.56,
-     "e": 79.45
-    },
-    {
-     "w": "multiplied",
-     "t": 79.45,
-     "e": 79.95
-    },
-    {
-     "w": "humanity's",
-     "t": 79.95,
-     "e": 80.54
-    },
-    {
-     "w": "physical",
-     "t": 80.54,
-     "e": 80.92
-    },
-    {
-     "w": "power",
-     "t": 80.92,
-     "e": 81.23
-    },
-    {
-     "w": "this",
-     "t": 81.88,
-     "e": 82.11
-    },
-    {
-     "w": "could",
-     "t": 82.11,
-     "e": 82.26
-    },
-    {
-     "w": "be",
-     "t": 82.26,
-     "e": 82.38
-    },
-    {
-     "w": "the",
-     "t": 82.38,
-     "e": 82.46
-    },
-    {
-     "w": "start",
-     "t": 82.46,
-     "e": 82.86
-    },
-    {
-     "w": "of",
-     "t": 82.86,
-     "e": 83.01
-    },
-    {
-     "w": "an",
-     "t": 83.01,
-     "e": 83.11
-    },
-    {
-     "w": "era",
-     "t": 83.11,
-     "e": 83.44
-    },
-    {
-     "w": "that",
-     "t": 83.44,
-     "e": 83.62
-    },
-    {
-     "w": "multiplies",
-     "t": 83.62,
-     "e": 84.22
-    },
-    {
-     "w": "humanity's",
-     "t": 84.22,
-     "e": 84.82
-    },
-    {
-     "w": "cognitive",
-     "t": 84.82,
-     "e": 85.29
-    },
-    {
-     "w": "power",
-     "t": 85.29,
-     "e": 85.72
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L18",
-   "t0": 87.8,
-   "t1": 94.82,
-   "text": "what set this in motion the trail leads back to a paper from twenty seventeen attention is all you need",
-   "words": [
-    {
-     "w": "what",
-     "t": 87.92,
-     "e": 88.05
-    },
-    {
-     "w": "set",
-     "t": 88.05,
-     "e": 88.3
-    },
-    {
-     "w": "this",
-     "t": 88.3,
-     "e": 88.54
-    },
-    {
-     "w": "in",
-     "t": 88.54,
-     "e": 88.68
-    },
-    {
-     "w": "motion",
-     "t": 88.68,
-     "e": 89.15
-    },
-    {
-     "w": "the",
-     "t": 89.79,
-     "e": 89.86
-    },
-    {
-     "w": "trail",
-     "t": 89.86,
-     "e": 90.21
-    },
-    {
-     "w": "leads",
-     "t": 90.21,
-     "e": 90.49
-    },
-    {
-     "w": "back",
-     "t": 90.49,
-     "e": 90.7
-    },
-    {
-     "w": "to",
-     "t": 90.7,
-     "e": 90.8
-    },
-    {
-     "w": "a",
-     "t": 90.8,
-     "e": 90.86
-    },
-    {
-     "w": "paper",
-     "t": 90.86,
-     "e": 91.29
-    },
-    {
-     "w": "from",
-     "t": 91.29,
-     "e": 91.53
-    },
-    {
-     "w": "twenty",
-     "t": 91.53,
-     "e": 91.78
-    },
-    {
-     "w": "seventeen",
-     "t": 91.78,
-     "e": 92.21
-    },
-    {
-     "w": "attention",
-     "t": 92.4,
-     "e": 92.88
-    },
-    {
-     "w": "is",
-     "t": 93.38,
-     "e": 94.03
-    },
-    {
-     "w": "all",
-     "t": 94.03,
-     "e": 94.25
-    },
-    {
-     "w": "you",
-     "t": 94.25,
-     "e": 94.38
-    },
-    {
-     "w": "need",
-     "t": 94.38,
-     "e": 94.67
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L19",
-   "t0": 95.15,
-   "t1": 101.83,
-   "text": "by then building ai models that could understand and translate language had long been a holy grail",
-   "words": [
-    {
-     "w": "by",
-     "t": 95.27,
-     "e": 95.45
-    },
-    {
-     "w": "then",
-     "t": 95.45,
-     "e": 95.63
-    },
-    {
-     "w": "building",
-     "t": 95.9,
-     "e": 96.37
-    },
-    {
-     "w": "ai",
-     "t": 96.37,
-     "e": 96.7
-    },
-    {
-     "w": "models",
-     "t": 96.7,
-     "e": 97.3
-    },
-    {
-     "w": "that",
-     "t": 97.47,
-     "e": 97.65
-    },
-    {
-     "w": "could",
-     "t": 97.65,
-     "e": 97.82
-    },
-    {
-     "w": "understand",
-     "t": 97.82,
-     "e": 98.45
-    },
-    {
-     "w": "and",
-     "t": 98.45,
-     "e": 98.6
-    },
-    {
-     "w": "translate",
-     "t": 98.6,
-     "e": 99.09
-    },
-    {
-     "w": "language",
-     "t": 99.09,
-     "e": 99.66
-    },
-    {
-     "w": "had",
-     "t": 99.93,
-     "e": 100.12
-    },
-    {
-     "w": "long",
-     "t": 100.12,
-     "e": 100.46
-    },
-    {
-     "w": "been",
-     "t": 100.46,
-     "e": 100.76
-    },
-    {
-     "w": "a",
-     "t": 100.76,
-     "e": 100.91
-    },
-    {
-     "w": "holy",
-     "t": 100.91,
-     "e": 101.27
-    },
-    {
-     "w": "grail",
-     "t": 101.27,
-     "e": 101.68
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L20",
-   "t0": 102.16,
-   "t1": 107.01,
-   "text": "learning to predict the next word offered a way into the patterns of language",
-   "words": [
-    {
-     "w": "learning",
-     "t": 102.28,
-     "e": 102.67
-    },
-    {
-     "w": "to",
-     "t": 102.67,
-     "e": 102.82
-    },
-    {
-     "w": "predict",
-     "t": 102.82,
-     "e": 103.33
-    },
-    {
-     "w": "the",
-     "t": 103.33,
-     "e": 103.45
-    },
-    {
-     "w": "next",
-     "t": 103.45,
-     "e": 103.85
-    },
-    {
-     "w": "word",
-     "t": 103.85,
-     "e": 104.17
-    },
-    {
-     "w": "offered",
-     "t": 104.17,
-     "e": 104.68
-    },
-    {
-     "w": "a",
-     "t": 104.68,
-     "e": 104.77
-    },
-    {
-     "w": "way",
-     "t": 104.77,
-     "e": 105.32
-    },
-    {
-     "w": "into",
-     "t": 105.32,
-     "e": 105.53
-    },
-    {
-     "w": "the",
-     "t": 105.53,
-     "e": 105.64
-    },
-    {
-     "w": "patterns",
-     "t": 105.64,
-     "e": 106.28
-    },
-    {
-     "w": "of",
-     "t": 106.28,
-     "e": 106.4
-    },
-    {
-     "w": "language",
-     "t": 106.4,
-     "e": 106.86
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L21",
-   "t0": 107.34,
-   "t1": 111.22,
-   "text": "so a team at google built a new architecture around attention",
-   "words": [
-    {
-     "w": "so",
-     "t": 107.46,
-     "e": 108.1
-    },
-    {
-     "w": "a",
-     "t": 108.1,
-     "e": 108.18
-    },
-    {
-     "w": "team",
-     "t": 108.18,
-     "e": 108.51
-    },
-    {
-     "w": "at",
-     "t": 108.51,
-     "e": 108.6
-    },
-    {
-     "w": "google",
-     "t": 108.6,
-     "e": 109.03
-    },
-    {
-     "w": "built",
-     "t": 109.03,
-     "e": 109.35
-    },
-    {
-     "w": "a",
-     "t": 109.35,
-     "e": 109.41
-    },
-    {
-     "w": "new",
-     "t": 109.41,
-     "e": 109.65
-    },
-    {
-     "w": "architecture",
-     "t": 109.65,
-     "e": 110.34
-    },
-    {
-     "w": "around",
-     "t": 110.34,
-     "e": 110.66
-    },
-    {
-     "w": "attention",
-     "t": 110.66,
-     "e": 111.07
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L22",
-   "t0": 111.55,
-   "t1": 118.05,
-   "text": "it could learn which earlier words mattered and pay more attention to them when predicting the next word",
-   "words": [
-    {
-     "w": "it",
-     "t": 111.67,
-     "e": 111.81
-    },
-    {
-     "w": "could",
-     "t": 111.81,
-     "e": 112.05
-    },
-    {
-     "w": "learn",
-     "t": 112.05,
-     "e": 112.37
-    },
-    {
-     "w": "which",
-     "t": 112.37,
-     "e": 112.65
-    },
-    {
-     "w": "earlier",
-     "t": 112.78,
-     "e": 113.14
-    },
-    {
-     "w": "words",
-     "t": 113.14,
-     "e": 113.51
-    },
-    {
-     "w": "mattered",
-     "t": 113.51,
-     "e": 114.31
-    },
-    {
-     "w": "and",
-     "t": 114.31,
-     "e": 114.62
-    },
-    {
-     "w": "pay",
-     "t": 114.62,
-     "e": 114.89
-    },
-    {
-     "w": "more",
-     "t": 114.89,
-     "e": 115.24
-    },
-    {
-     "w": "attention",
-     "t": 115.24,
-     "e": 115.86
-    },
-    {
-     "w": "to",
-     "t": 115.86,
-     "e": 115.99
-    },
-    {
-     "w": "them",
-     "t": 115.99,
-     "e": 116.32
-    },
-    {
-     "w": "when",
-     "t": 116.32,
-     "e": 116.5
-    },
-    {
-     "w": "predicting",
-     "t": 116.5,
-     "e": 117.17
-    },
-    {
-     "w": "the",
-     "t": 117.17,
-     "e": 117.26
-    },
-    {
-     "w": "next",
-     "t": 117.26,
-     "e": 117.63
-    },
-    {
-     "w": "word",
-     "t": 117.63,
-     "e": 117.9
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L23",
-   "t0": 118.38,
-   "t1": 124.389,
-   "text": "the transformer was born a model of language that could learn from vast collections of text",
-   "words": [
-    {
-     "w": "the",
-     "t": 118.5,
-     "e": 118.62
-    },
-    {
-     "w": "transformer",
-     "t": 118.62,
-     "e": 119.26
-    },
-    {
-     "w": "was",
-     "t": 119.26,
-     "e": 119.5
-    },
-    {
-     "w": "born",
-     "t": 119.5,
-     "e": 119.83
-    },
-    {
-     "w": "a",
-     "t": 119.96,
-     "e": 120.22
-    },
-    {
-     "w": "model",
-     "t": 120.76,
-     "e": 121.18
-    },
-    {
-     "w": "of",
-     "t": 121.18,
-     "e": 121.32
-    },
-    {
-     "w": "language",
-     "t": 121.269,
-     "e": 121.859
-    },
-    {
-     "w": "that",
-     "t": 121.859,
-     "e": 122.049
-    },
-    {
-     "w": "could",
-     "t": 122.049,
-     "e": 122.219
-    },
-    {
-     "w": "learn",
-     "t": 122.219,
-     "e": 122.629
-    },
-    {
-     "w": "from",
-     "t": 122.629,
-     "e": 122.879
-    },
-    {
-     "w": "vast",
-     "t": 122.879,
-     "e": 123.209
-    },
-    {
-     "w": "collections",
-     "t": 123.209,
-     "e": 123.759
-    },
-    {
-     "w": "of",
-     "t": 123.759,
-     "e": 123.869
+     "w": "becomes",
+     "s": 0.45,
+     "e": 0.85
     },
     {
      "w": "text",
-     "t": 123.869,
-     "e": 124.239
+     "s": 0.85,
+     "e": 1.21
+    },
+    {
+     "w": "a",
+     "s": 1.58,
+     "e": 1.67
+    },
+    {
+     "w": "long",
+     "s": 1.67,
+     "e": 1.96
+    },
+    {
+     "w": "document",
+     "s": 1.96,
+     "e": 2.39
+    },
+    {
+     "w": "a",
+     "s": 2.74,
+     "e": 2.81
+    },
+    {
+     "w": "summary",
+     "s": 2.81,
+     "e": 3.35
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "master"
   },
   {
-   "id": "L24",
-   "t0": 126.119,
-   "t1": 134.419,
-   "text": "in this series we will learn how one ability grew into another how predicting the next word became agentic systems doing jobs",
+   "id": "L13",
+   "text": "words written in one language are read in another",
+   "clip": "assets/voice/L13.wav",
+   "voice": "Hadi, cloned voice re-take (ChatGPT/Codex): past-tense 'read' (r2 note P7)",
+   "place": {
+    "after": "L10",
+    "gap": 0.6,
+    "why": "list item: the last kind of job"
+   },
    "words": [
     {
+     "w": "words",
+     "s": 0.12,
+     "e": 0.52
+    },
+    {
+     "w": "written",
+     "s": 0.52,
+     "e": 0.84
+    },
+    {
      "w": "in",
-     "t": 126.239,
-     "e": 126.409
-    },
-    {
-     "w": "this",
-     "t": 126.409,
-     "e": 126.669
-    },
-    {
-     "w": "series",
-     "t": 126.669,
-     "e": 126.969
-    },
-    {
-     "w": "we",
-     "t": 127.639,
-     "e": 127.749
-    },
-    {
-     "w": "will",
-     "t": 127.749,
-     "e": 127.949
-    },
-    {
-     "w": "learn",
-     "t": 127.949,
-     "e": 128.189
-    },
-    {
-     "w": "how",
-     "t": 128.189,
-     "e": 128.359
+     "s": 0.84,
+     "e": 0.95
     },
     {
      "w": "one",
-     "t": 128.359,
-     "e": 128.619
+     "s": 0.95,
+     "e": 1.21
     },
     {
-     "w": "ability",
-     "t": 128.619,
-     "e": 129.059
+     "w": "language",
+     "s": 1.21,
+     "e": 1.75
     },
     {
-     "w": "grew",
-     "t": 129.059,
-     "e": 129.399
+     "w": "are",
+     "s": 1.85,
+     "e": 1.98
     },
     {
-     "w": "into",
-     "t": 129.399,
-     "e": 129.659
+     "w": "read",
+     "s": 1.98,
+     "e": 2.26
+    },
+    {
+     "w": "in",
+     "s": 2.26,
+     "e": 2.38
     },
     {
      "w": "another",
-     "t": 129.659,
-     "e": 130.069
-    },
+     "s": 2.38,
+     "e": 2.89
+    }
+   ],
+   "source": "cloned"
+  },
+  {
+   "id": "L14",
+   "text": "if the electron stream was a general form of energy the token stream is a general form of intelligence",
+   "clip": "assets/voice/L14.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L13",
+    "gap": 1.7,
+    "why": "paragraph: the analogy; +0.5 s so the electron stream is on screen before it is named"
+   },
+   "words": [
     {
-     "w": "how",
-     "t": 130.849,
-     "e": 130.999
-    },
-    {
-     "w": "predicting",
-     "t": 130.999,
-     "e": 131.529
+     "w": "if",
+     "s": 0.12,
+     "e": 0.26
     },
     {
      "w": "the",
-     "t": 131.529,
-     "e": 131.619
+     "s": 0.26,
+     "e": 0.38
     },
     {
-     "w": "next",
-     "t": 131.619,
-     "e": 131.949
+     "w": "electron",
+     "s": 0.38,
+     "e": 0.88
     },
     {
-     "w": "word",
-     "t": 131.949,
-     "e": 132.239
+     "w": "stream",
+     "s": 0.88,
+     "e": 1.36
     },
     {
-     "w": "became",
-     "t": 132.239,
-     "e": 132.649
+     "w": "was",
+     "s": 1.36,
+     "e": 1.5
     },
     {
-     "w": "agentic",
-     "t": 132.649,
-     "e": 133.149
+     "w": "a",
+     "s": 1.5,
+     "e": 1.57
     },
     {
-     "w": "systems",
-     "t": 133.149,
-     "e": 133.739
+     "w": "general",
+     "s": 1.57,
+     "e": 2.11
     },
     {
-     "w": "doing",
-     "t": 133.739,
-     "e": 134.039
-    },
-    {
-     "w": "jobs",
-     "t": 134.039,
-     "e": 134.269
-    }
-   ],
-   "voice": "Hadi recorded master"
-  },
-  {
-   "id": "L25",
-   "t0": 134.749,
-   "t1": 144.679,
-   "text": "we will trace how it matured from twenty seventeen to today and build an intuitive understanding of it how to use it and how to live through it",
-   "words": [
-    {
-     "w": "we",
-     "t": 134.869,
-     "e": 135.009
-    },
-    {
-     "w": "will",
-     "t": 135.009,
-     "e": 135.249
-    },
-    {
-     "w": "trace",
-     "t": 135.249,
-     "e": 135.679
-    },
-    {
-     "w": "how",
-     "t": 135.679,
-     "e": 135.859
-    },
-    {
-     "w": "it",
-     "t": 135.859,
-     "e": 135.929
-    },
-    {
-     "w": "matured",
-     "t": 135.929,
-     "e": 136.639
-    },
-    {
-     "w": "from",
-     "t": 136.799,
-     "e": 137.029
-    },
-    {
-     "w": "twenty",
-     "t": 137.029,
-     "e": 137.319
-    },
-    {
-     "w": "seventeen",
-     "t": 137.319,
-     "e": 137.939
-    },
-    {
-     "w": "to",
-     "t": 137.939,
-     "e": 138.169
-    },
-    {
-     "w": "today",
-     "t": 138.169,
-     "e": 138.949
-    },
-    {
-     "w": "and",
-     "t": 139.449,
-     "e": 139.649
-    },
-    {
-     "w": "build",
-     "t": 139.649,
-     "e": 139.919
-    },
-    {
-     "w": "an",
-     "t": 139.919,
-     "e": 140.019
-    },
-    {
-     "w": "intuitive",
-     "t": 140.019,
-     "e": 140.629
-    },
-    {
-     "w": "understanding",
-     "t": 140.629,
-     "e": 141.279
+     "w": "form",
+     "s": 2.11,
+     "e": 2.46
     },
     {
      "w": "of",
-     "t": 141.279,
-     "e": 141.429
+     "s": 2.46,
+     "e": 2.61
+    },
+    {
+     "w": "energy",
+     "s": 2.61,
+     "e": 3.01
+    },
+    {
+     "w": "the",
+     "s": 3.15,
+     "e": 3.41
+    },
+    {
+     "w": "token",
+     "s": 3.88,
+     "e": 4.39
+    },
+    {
+     "w": "stream",
+     "s": 4.39,
+     "e": 4.9
+    },
+    {
+     "w": "is",
+     "s": 4.9,
+     "e": 5.11
+    },
+    {
+     "w": "a",
+     "s": 5.11,
+     "e": 5.2
+    },
+    {
+     "w": "general",
+     "s": 5.2,
+     "e": 5.71
+    },
+    {
+     "w": "form",
+     "s": 5.71,
+     "e": 6.19
+    },
+    {
+     "w": "of",
+     "s": 6.19,
+     "e": 6.41
+    },
+    {
+     "w": "intelligence",
+     "s": 6.41,
+     "e": 7.04
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L15",
+   "text": "so humanity with its machines is now processing language at this scale",
+   "clip": "assets/voice/L15.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L14",
+    "gap": 1.5,
+    "why": "paragraph: the summing up; +0.3 s so the last word of L15 meets the score's stop"
+   },
+   "words": [
+    {
+     "w": "so",
+     "s": 0.12,
+     "e": 0.26
+    },
+    {
+     "w": "humanity",
+     "s": 0.47,
+     "e": 1.06
+    },
+    {
+     "w": "with",
+     "s": 1.06,
+     "e": 1.26
+    },
+    {
+     "w": "its",
+     "s": 1.26,
+     "e": 1.4
+    },
+    {
+     "w": "machines",
+     "s": 1.4,
+     "e": 1.97
+    },
+    {
+     "w": "is",
+     "s": 1.97,
+     "e": 2.16
+    },
+    {
+     "w": "now",
+     "s": 2.16,
+     "e": 2.38
+    },
+    {
+     "w": "processing",
+     "s": 2.38,
+     "e": 3.06
+    },
+    {
+     "w": "language",
+     "s": 3.06,
+     "e": 3.53
+    },
+    {
+     "w": "at",
+     "s": 3.53,
+     "e": 3.71
+    },
+    {
+     "w": "this",
+     "s": 3.71,
+     "e": 3.94
+    },
+    {
+     "w": "scale",
+     "s": 3.94,
+     "e": 4.41
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L16",
+   "text": "think about it",
+   "clip": "assets/voice/L16.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L15",
+    "gap": 1.2,
+    "why": "silence as an effect: music out, tokens freeze, then the line"
+   },
+   "words": [
+    {
+     "w": "think",
+     "s": 0.12,
+     "e": 0.5
+    },
+    {
+     "w": "about",
+     "s": 0.5,
+     "e": 0.84
     },
     {
      "w": "it",
-     "t": 141.429,
-     "e": 141.669
+     "s": 0.84,
+     "e": 1.15
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L17",
+   "text": "if industrialization multiplied humanity's physical power this could be the start of an era that multiplies humanity's cognitive power",
+   "clip": "assets/voice/L17.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L16",
+    "gap": 1.2,
+    "why": "the frozen frame holds for the thought before the comparison"
+   },
+   "words": [
+    {
+     "w": "if",
+     "s": 0.12,
+     "e": 0.24
     },
     {
-     "w": "how",
-     "t": 142.089,
-     "e": 142.389
+     "w": "industrialization",
+     "s": 0.24,
+     "e": 1.13
+    },
+    {
+     "w": "multiplied",
+     "s": 1.13,
+     "e": 1.63
+    },
+    {
+     "w": "humanity's",
+     "s": 1.63,
+     "e": 2.22
+    },
+    {
+     "w": "physical",
+     "s": 2.22,
+     "e": 2.6
+    },
+    {
+     "w": "power",
+     "s": 2.6,
+     "e": 2.91
+    },
+    {
+     "w": "this",
+     "s": 3.56,
+     "e": 3.79
+    },
+    {
+     "w": "could",
+     "s": 3.79,
+     "e": 3.94
+    },
+    {
+     "w": "be",
+     "s": 3.94,
+     "e": 4.06
+    },
+    {
+     "w": "the",
+     "s": 4.06,
+     "e": 4.14
+    },
+    {
+     "w": "start",
+     "s": 4.14,
+     "e": 4.54
+    },
+    {
+     "w": "of",
+     "s": 4.54,
+     "e": 4.69
+    },
+    {
+     "w": "an",
+     "s": 4.69,
+     "e": 4.79
+    },
+    {
+     "w": "era",
+     "s": 4.79,
+     "e": 5.12
+    },
+    {
+     "w": "that",
+     "s": 5.12,
+     "e": 5.3
+    },
+    {
+     "w": "multiplies",
+     "s": 5.3,
+     "e": 5.9
+    },
+    {
+     "w": "humanity's",
+     "s": 5.9,
+     "e": 6.5
+    },
+    {
+     "w": "cognitive",
+     "s": 6.5,
+     "e": 6.97
+    },
+    {
+     "w": "power",
+     "s": 6.97,
+     "e": 7.4
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L18",
+   "text": "what set this in motion the trail leads back to a paper from twenty seventeen attention is all you need",
+   "clip": "assets/voice/L18.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L17",
+    "gap": 2.2,
+    "why": "unit break: the stream runs back to 2017"
+   },
+   "words": [
+    {
+     "w": "what",
+     "s": 0.12,
+     "e": 0.25
+    },
+    {
+     "w": "set",
+     "s": 0.25,
+     "e": 0.5
+    },
+    {
+     "w": "this",
+     "s": 0.5,
+     "e": 0.74
+    },
+    {
+     "w": "in",
+     "s": 0.74,
+     "e": 0.88
+    },
+    {
+     "w": "motion",
+     "s": 0.88,
+     "e": 1.35
+    },
+    {
+     "w": "the",
+     "s": 1.99,
+     "e": 2.06
+    },
+    {
+     "w": "trail",
+     "s": 2.06,
+     "e": 2.41
+    },
+    {
+     "w": "leads",
+     "s": 2.41,
+     "e": 2.69
+    },
+    {
+     "w": "back",
+     "s": 2.69,
+     "e": 2.9
     },
     {
      "w": "to",
-     "t": 142.389,
-     "e": 142.529
+     "s": 2.9,
+     "e": 3.0
     },
     {
-     "w": "use",
-     "t": 142.529,
-     "e": 142.859
+     "w": "a",
+     "s": 3.0,
+     "e": 3.06
     },
     {
-     "w": "it",
-     "t": 142.859,
-     "e": 143.199
+     "w": "paper",
+     "s": 3.06,
+     "e": 3.49
+    },
+    {
+     "w": "from",
+     "s": 3.49,
+     "e": 3.73
+    },
+    {
+     "w": "twenty",
+     "s": 3.73,
+     "e": 3.98
+    },
+    {
+     "w": "seventeen",
+     "s": 3.98,
+     "e": 4.41
+    },
+    {
+     "w": "attention",
+     "s": 4.6,
+     "e": 5.08
+    },
+    {
+     "w": "is",
+     "s": 5.58,
+     "e": 6.23
+    },
+    {
+     "w": "all",
+     "s": 6.23,
+     "e": 6.45
+    },
+    {
+     "w": "you",
+     "s": 6.45,
+     "e": 6.58
+    },
+    {
+     "w": "need",
+     "s": 6.58,
+     "e": 6.87
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L19",
+   "text": "by then building ai models that could understand and translate language had long been a holy grail",
+   "clip": "assets/voice/L19.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L18",
+    "gap": 0.6,
+    "why": "same story"
+   },
+   "words": [
+    {
+     "w": "by",
+     "s": 0.12,
+     "e": 0.3
+    },
+    {
+     "w": "then",
+     "s": 0.3,
+     "e": 0.48
+    },
+    {
+     "w": "building",
+     "s": 0.75,
+     "e": 1.22
+    },
+    {
+     "w": "ai",
+     "s": 1.22,
+     "e": 1.55
+    },
+    {
+     "w": "models",
+     "s": 1.55,
+     "e": 2.15
+    },
+    {
+     "w": "that",
+     "s": 2.32,
+     "e": 2.5
+    },
+    {
+     "w": "could",
+     "s": 2.5,
+     "e": 2.67
+    },
+    {
+     "w": "understand",
+     "s": 2.67,
+     "e": 3.3
     },
     {
      "w": "and",
-     "t": 143.199,
-     "e": 143.399
+     "s": 3.3,
+     "e": 3.45
     },
     {
-     "w": "how",
-     "t": 143.399,
-     "e": 143.659
+     "w": "translate",
+     "s": 3.45,
+     "e": 3.94
+    },
+    {
+     "w": "language",
+     "s": 3.94,
+     "e": 4.51
+    },
+    {
+     "w": "had",
+     "s": 4.78,
+     "e": 4.97
+    },
+    {
+     "w": "long",
+     "s": 4.97,
+     "e": 5.31
+    },
+    {
+     "w": "been",
+     "s": 5.31,
+     "e": 5.61
+    },
+    {
+     "w": "a",
+     "s": 5.61,
+     "e": 5.76
+    },
+    {
+     "w": "holy",
+     "s": 5.76,
+     "e": 6.12
+    },
+    {
+     "w": "grail",
+     "s": 6.12,
+     "e": 6.53
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L20",
+   "text": "learning to predict the next word offered a way into the patterns of language",
+   "clip": "assets/voice/L20.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L19",
+    "gap": 0.6,
+    "why": "same story"
+   },
+   "words": [
+    {
+     "w": "learning",
+     "s": 0.12,
+     "e": 0.51
     },
     {
      "w": "to",
-     "t": 143.659,
-     "e": 143.769
+     "s": 0.51,
+     "e": 0.66
     },
     {
-     "w": "live",
-     "t": 143.769,
-     "e": 144.049
+     "w": "predict",
+     "s": 0.66,
+     "e": 1.17
     },
     {
-     "w": "through",
-     "t": 144.049,
-     "e": 144.329
+     "w": "the",
+     "s": 1.17,
+     "e": 1.29
+    },
+    {
+     "w": "next",
+     "s": 1.29,
+     "e": 1.69
+    },
+    {
+     "w": "word",
+     "s": 1.69,
+     "e": 2.01
+    },
+    {
+     "w": "offered",
+     "s": 2.01,
+     "e": 2.52
+    },
+    {
+     "w": "a",
+     "s": 2.52,
+     "e": 2.61
+    },
+    {
+     "w": "way",
+     "s": 2.61,
+     "e": 3.16
+    },
+    {
+     "w": "into",
+     "s": 3.16,
+     "e": 3.37
+    },
+    {
+     "w": "the",
+     "s": 3.37,
+     "e": 3.48
+    },
+    {
+     "w": "patterns",
+     "s": 3.48,
+     "e": 4.12
+    },
+    {
+     "w": "of",
+     "s": 4.12,
+     "e": 4.24
+    },
+    {
+     "w": "language",
+     "s": 4.24,
+     "e": 4.7
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L21",
+   "text": "so a team at google built a new architecture around attention",
+   "clip": "assets/voice/L21.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L20",
+    "gap": 0.6,
+    "why": "same story"
+   },
+   "words": [
+    {
+     "w": "so",
+     "s": 0.12,
+     "e": 0.76
+    },
+    {
+     "w": "a",
+     "s": 0.76,
+     "e": 0.84
+    },
+    {
+     "w": "team",
+     "s": 0.84,
+     "e": 1.17
+    },
+    {
+     "w": "at",
+     "s": 1.17,
+     "e": 1.26
+    },
+    {
+     "w": "google",
+     "s": 1.26,
+     "e": 1.69
+    },
+    {
+     "w": "built",
+     "s": 1.69,
+     "e": 2.01
+    },
+    {
+     "w": "a",
+     "s": 2.01,
+     "e": 2.07
+    },
+    {
+     "w": "new",
+     "s": 2.07,
+     "e": 2.31
+    },
+    {
+     "w": "architecture",
+     "s": 2.31,
+     "e": 3.0
+    },
+    {
+     "w": "around",
+     "s": 3.0,
+     "e": 3.32
+    },
+    {
+     "w": "attention",
+     "s": 3.32,
+     "e": 3.73
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L22",
+   "text": "it could learn which earlier words mattered and pay more attention to them when predicting the next word",
+   "clip": "assets/voice/L22.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L21",
+    "gap": 0.6,
+    "why": "same story"
+   },
+   "words": [
+    {
+     "w": "it",
+     "s": 0.12,
+     "e": 0.26
+    },
+    {
+     "w": "could",
+     "s": 0.26,
+     "e": 0.5
+    },
+    {
+     "w": "learn",
+     "s": 0.5,
+     "e": 0.82
+    },
+    {
+     "w": "which",
+     "s": 0.82,
+     "e": 1.1
+    },
+    {
+     "w": "earlier",
+     "s": 1.23,
+     "e": 1.59
+    },
+    {
+     "w": "words",
+     "s": 1.59,
+     "e": 1.96
+    },
+    {
+     "w": "mattered",
+     "s": 1.96,
+     "e": 2.76
+    },
+    {
+     "w": "and",
+     "s": 2.76,
+     "e": 3.07
+    },
+    {
+     "w": "pay",
+     "s": 3.07,
+     "e": 3.34
+    },
+    {
+     "w": "more",
+     "s": 3.34,
+     "e": 3.69
+    },
+    {
+     "w": "attention",
+     "s": 3.69,
+     "e": 4.31
+    },
+    {
+     "w": "to",
+     "s": 4.31,
+     "e": 4.44
+    },
+    {
+     "w": "them",
+     "s": 4.44,
+     "e": 4.77
+    },
+    {
+     "w": "when",
+     "s": 4.77,
+     "e": 4.95
+    },
+    {
+     "w": "predicting",
+     "s": 4.95,
+     "e": 5.62
+    },
+    {
+     "w": "the",
+     "s": 5.62,
+     "e": 5.71
+    },
+    {
+     "w": "next",
+     "s": 5.71,
+     "e": 6.08
+    },
+    {
+     "w": "word",
+     "s": 6.08,
+     "e": 6.35
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "N29",
+   "text": "Finish the sentence: “I tied my boat at the …” The word boat points to dock. Change boat to horse, and it points to post.",
+   "clip": "assets/voice/N29.wav",
+   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N29)",
+   "place": {
+    "after": "L22",
+    "gap": 0.6,
+    "why": "the example illustrates the line just said"
+   },
+   "words": [
+    {
+     "w": "Finish",
+     "s": 0.12,
+     "e": 0.35
+    },
+    {
+     "w": "the",
+     "s": 0.35,
+     "e": 0.61
+    },
+    {
+     "w": "sentence:",
+     "s": 0.61,
+     "e": 0.99
+    },
+    {
+     "w": "“I",
+     "s": 1.73,
+     "e": 1.79
+    },
+    {
+     "w": "tied",
+     "s": 1.79,
+     "e": 2.05
+    },
+    {
+     "w": "my",
+     "s": 2.05,
+     "e": 2.37
+    },
+    {
+     "w": "boat",
+     "s": 2.37,
+     "e": 2.69
+    },
+    {
+     "w": "at",
+     "s": 2.69,
+     "e": 2.89
+    },
+    {
+     "w": "the",
+     "s": 2.89,
+     "e": 3.13
+    },
+    {
+     "w": "…”",
+     "s": 3.13,
+     "e": 3.49
+    },
+    {
+     "w": "The",
+     "s": 3.49,
+     "e": 3.69
+    },
+    {
+     "w": "word",
+     "s": 3.69,
+     "e": 3.91
+    },
+    {
+     "w": "boat",
+     "s": 3.91,
+     "e": 4.25
+    },
+    {
+     "w": "points",
+     "s": 4.25,
+     "e": 4.63
+    },
+    {
+     "w": "to",
+     "s": 4.63,
+     "e": 5.03
+    },
+    {
+     "w": "dock.",
+     "s": 5.03,
+     "e": 5.25
+    },
+    {
+     "w": "Change",
+     "s": 5.73,
+     "e": 5.99
+    },
+    {
+     "w": "boat",
+     "s": 5.99,
+     "e": 6.41
+    },
+    {
+     "w": "to",
+     "s": 6.41,
+     "e": 6.67
+    },
+    {
+     "w": "horse,",
+     "s": 6.67,
+     "e": 6.95
+    },
+    {
+     "w": "and",
+     "s": 7.45,
+     "e": 7.55
     },
     {
      "w": "it",
-     "t": 144.329,
-     "e": 144.529
+     "s": 7.55,
+     "e": 7.67
+    },
+    {
+     "w": "points",
+     "s": 7.67,
+     "e": 7.91
+    },
+    {
+     "w": "to",
+     "s": 7.91,
+     "e": 8.21
+    },
+    {
+     "w": "post.",
+     "s": 8.21,
+     "e": 8.45
     }
    ],
-   "voice": "Hadi recorded master"
+   "source": "cloned"
+  },
+  {
+   "id": "N30",
+   "text": "The team tested it on translation, English into German and French, and it set new records.",
+   "clip": "assets/voice/N30.wav",
+   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N30)",
+   "place": {
+    "after": "N29",
+    "gap": 1.2,
+    "why": "paragraph: from how attention works to the proof that it worked"
+   },
+   "words": [
+    {
+     "w": "The",
+     "s": 0.12,
+     "e": 0.23
+    },
+    {
+     "w": "team",
+     "s": 0.23,
+     "e": 0.49
+    },
+    {
+     "w": "tested",
+     "s": 0.49,
+     "e": 0.97
+    },
+    {
+     "w": "it",
+     "s": 0.97,
+     "e": 1.15
+    },
+    {
+     "w": "on",
+     "s": 1.15,
+     "e": 1.39
+    },
+    {
+     "w": "translation,",
+     "s": 1.39,
+     "e": 2.03
+    },
+    {
+     "w": "English",
+     "s": 2.55,
+     "e": 2.73
+    },
+    {
+     "w": "into",
+     "s": 2.73,
+     "e": 3.07
+    },
+    {
+     "w": "German",
+     "s": 3.07,
+     "e": 3.39
+    },
+    {
+     "w": "and",
+     "s": 3.39,
+     "e": 3.73
+    },
+    {
+     "w": "French,",
+     "s": 3.73,
+     "e": 4.01
+    },
+    {
+     "w": "and",
+     "s": 4.39,
+     "e": 4.59
+    },
+    {
+     "w": "it",
+     "s": 4.59,
+     "e": 4.71
+    },
+    {
+     "w": "set",
+     "s": 4.71,
+     "e": 4.93
+    },
+    {
+     "w": "new",
+     "s": 4.93,
+     "e": 5.21
+    },
+    {
+     "w": "records.",
+     "s": 5.21,
+     "e": 5.63
+    }
+   ],
+   "source": "cloned"
+  },
+  {
+   "id": "L23",
+   "text": "the transformer was born a model of language that could learn from vast collections of text",
+   "clip": "assets/voice/L23.wav",
+   "voice": "Hadi, published master recording (stray \"a\" removed)",
+   "place": {
+    "after": "N30",
+    "gap": 1.2,
+    "why": "paragraph: the conclusion of the origin story; the layers assemble in this gap"
+   },
+   "words": [
+    {
+     "w": "the",
+     "s": 0.12,
+     "e": 0.24
+    },
+    {
+     "w": "transformer",
+     "s": 0.24,
+     "e": 0.88
+    },
+    {
+     "w": "was",
+     "s": 0.88,
+     "e": 1.12
+    },
+    {
+     "w": "born",
+     "s": 1.12,
+     "e": 1.45
+    },
+    {
+     "w": "a",
+     "s": 1.58,
+     "e": 1.84
+    },
+    {
+     "w": "model",
+     "s": 2.38,
+     "e": 2.8
+    },
+    {
+     "w": "of",
+     "s": 2.8,
+     "e": 2.94
+    },
+    {
+     "w": "language",
+     "s": 2.889,
+     "e": 3.479
+    },
+    {
+     "w": "that",
+     "s": 3.479,
+     "e": 3.669
+    },
+    {
+     "w": "could",
+     "s": 3.669,
+     "e": 3.839
+    },
+    {
+     "w": "learn",
+     "s": 3.839,
+     "e": 4.249
+    },
+    {
+     "w": "from",
+     "s": 4.249,
+     "e": 4.499
+    },
+    {
+     "w": "vast",
+     "s": 4.499,
+     "e": 4.829
+    },
+    {
+     "w": "collections",
+     "s": 4.829,
+     "e": 5.379
+    },
+    {
+     "w": "of",
+     "s": 5.379,
+     "e": 5.489
+    },
+    {
+     "w": "text",
+     "s": 5.489,
+     "e": 5.859
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "N32",
+   "text": "That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.",
+   "clip": "assets/voice/N32.wav",
+   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N32)",
+   "place": {
+    "after": "L23",
+    "gap": 0.6,
+    "why": "the payoff follows the birth directly"
+   },
+   "words": [
+    {
+     "w": "That",
+     "s": 0.12,
+     "e": 0.35
+    },
+    {
+     "w": "design",
+     "s": 0.35,
+     "e": 0.75
+    },
+    {
+     "w": "is",
+     "s": 0.75,
+     "e": 0.97
+    },
+    {
+     "w": "still",
+     "s": 0.97,
+     "e": 1.25
+    },
+    {
+     "w": "inside",
+     "s": 1.25,
+     "e": 1.69
+    },
+    {
+     "w": "the",
+     "s": 1.69,
+     "e": 1.93
+    },
+    {
+     "w": "AI",
+     "s": 1.93,
+     "e": 2.23
+    },
+    {
+     "w": "you",
+     "s": 2.23,
+     "e": 2.45
+    },
+    {
+     "w": "hear",
+     "s": 2.45,
+     "e": 2.65
+    },
+    {
+     "w": "about",
+     "s": 2.65,
+     "e": 2.93
+    },
+    {
+     "w": "today.",
+     "s": 2.93,
+     "e": 3.33
+    },
+    {
+     "w": "The",
+     "s": 3.75,
+     "e": 3.91
+    },
+    {
+     "w": "T",
+     "s": 3.91,
+     "e": 4.17
+    },
+    {
+     "w": "in",
+     "s": 4.17,
+     "e": 4.41
+    },
+    {
+     "w": "ChatGPT",
+     "s": 4.41,
+     "e": 5.25
+    },
+    {
+     "w": "stands",
+     "s": 5.25,
+     "e": 5.63
+    },
+    {
+     "w": "for",
+     "s": 5.63,
+     "e": 5.89
+    },
+    {
+     "w": "Transformer.",
+     "s": 5.89,
+     "e": 6.37
+    }
+   ],
+   "source": "cloned"
+  },
+  {
+   "id": "L24",
+   "text": "in this series we will learn how one ability grew into another how predicting the next word became agentic systems doing jobs",
+   "clip": "assets/voice/L24.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "N32",
+    "gap": 2.0,
+    "why": "unit break: the promise of the series"
+   },
+   "words": [
+    {
+     "w": "in",
+     "s": 0.12,
+     "e": 0.29
+    },
+    {
+     "w": "this",
+     "s": 0.29,
+     "e": 0.55
+    },
+    {
+     "w": "series",
+     "s": 0.55,
+     "e": 0.85
+    },
+    {
+     "w": "we",
+     "s": 1.52,
+     "e": 1.63
+    },
+    {
+     "w": "will",
+     "s": 1.63,
+     "e": 1.83
+    },
+    {
+     "w": "learn",
+     "s": 1.83,
+     "e": 2.07
+    },
+    {
+     "w": "how",
+     "s": 2.07,
+     "e": 2.24
+    },
+    {
+     "w": "one",
+     "s": 2.24,
+     "e": 2.5
+    },
+    {
+     "w": "ability",
+     "s": 2.5,
+     "e": 2.94
+    },
+    {
+     "w": "grew",
+     "s": 2.94,
+     "e": 3.28
+    },
+    {
+     "w": "into",
+     "s": 3.28,
+     "e": 3.54
+    },
+    {
+     "w": "another",
+     "s": 3.54,
+     "e": 3.95
+    },
+    {
+     "w": "how",
+     "s": 4.73,
+     "e": 4.88
+    },
+    {
+     "w": "predicting",
+     "s": 4.88,
+     "e": 5.41
+    },
+    {
+     "w": "the",
+     "s": 5.41,
+     "e": 5.5
+    },
+    {
+     "w": "next",
+     "s": 5.5,
+     "e": 5.83
+    },
+    {
+     "w": "word",
+     "s": 5.83,
+     "e": 6.12
+    },
+    {
+     "w": "became",
+     "s": 6.12,
+     "e": 6.53
+    },
+    {
+     "w": "agentic",
+     "s": 6.53,
+     "e": 7.03
+    },
+    {
+     "w": "systems",
+     "s": 7.03,
+     "e": 7.62
+    },
+    {
+     "w": "doing",
+     "s": 7.62,
+     "e": 7.92
+    },
+    {
+     "w": "jobs",
+     "s": 7.92,
+     "e": 8.15
+    }
+   ],
+   "source": "master"
+  },
+  {
+   "id": "L25",
+   "text": "we will trace how it matured from twenty seventeen to today and build an intuitive understanding of it how to use it and how to live through it",
+   "clip": "assets/voice/L25.wav",
+   "voice": "Hadi, published master recording",
+   "place": {
+    "after": "L24",
+    "gap": 0.6,
+    "why": "same sentence continued"
+   },
+   "words": [
+    {
+     "w": "we",
+     "s": 0.12,
+     "e": 0.26
+    },
+    {
+     "w": "will",
+     "s": 0.26,
+     "e": 0.5
+    },
+    {
+     "w": "trace",
+     "s": 0.5,
+     "e": 0.93
+    },
+    {
+     "w": "how",
+     "s": 0.93,
+     "e": 1.11
+    },
+    {
+     "w": "it",
+     "s": 1.11,
+     "e": 1.18
+    },
+    {
+     "w": "matured",
+     "s": 1.18,
+     "e": 1.89
+    },
+    {
+     "w": "from",
+     "s": 2.05,
+     "e": 2.28
+    },
+    {
+     "w": "twenty",
+     "s": 2.28,
+     "e": 2.57
+    },
+    {
+     "w": "seventeen",
+     "s": 2.57,
+     "e": 3.19
+    },
+    {
+     "w": "to",
+     "s": 3.19,
+     "e": 3.42
+    },
+    {
+     "w": "today",
+     "s": 3.42,
+     "e": 4.2
+    },
+    {
+     "w": "and",
+     "s": 4.7,
+     "e": 4.9
+    },
+    {
+     "w": "build",
+     "s": 4.9,
+     "e": 5.17
+    },
+    {
+     "w": "an",
+     "s": 5.17,
+     "e": 5.27
+    },
+    {
+     "w": "intuitive",
+     "s": 5.27,
+     "e": 5.88
+    },
+    {
+     "w": "understanding",
+     "s": 5.88,
+     "e": 6.53
+    },
+    {
+     "w": "of",
+     "s": 6.53,
+     "e": 6.68
+    },
+    {
+     "w": "it",
+     "s": 6.68,
+     "e": 6.92
+    },
+    {
+     "w": "how",
+     "s": 7.34,
+     "e": 7.64
+    },
+    {
+     "w": "to",
+     "s": 7.64,
+     "e": 7.78
+    },
+    {
+     "w": "use",
+     "s": 7.78,
+     "e": 8.11
+    },
+    {
+     "w": "it",
+     "s": 8.11,
+     "e": 8.45
+    },
+    {
+     "w": "and",
+     "s": 8.45,
+     "e": 8.65
+    },
+    {
+     "w": "how",
+     "s": 8.65,
+     "e": 8.91
+    },
+    {
+     "w": "to",
+     "s": 8.91,
+     "e": 9.02
+    },
+    {
+     "w": "live",
+     "s": 9.02,
+     "e": 9.3
+    },
+    {
+     "w": "through",
+     "s": 9.3,
+     "e": 9.58
+    },
+    {
+     "w": "it",
+     "s": 9.58,
+     "e": 9.78
+    }
+   ],
+   "source": "master"
   }
  ]
 }

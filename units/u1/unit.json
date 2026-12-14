@@ -1,0 +1,1926 @@
+{
+ "type": "group",
+ "id": "u1",
+ "chapter": "Scale",
+ "time": [
+  0,
+  47.2
+ ],
+ "place": "The night sky over a city, seen from about two kilometres up. The city is humanity; the tokens are its language in motion.",
+ "why": "Every number of the chapter becomes a quantity of the same tile at one physical scale (1 token = 1 cm tile; 1 unit = 100 m), so the viewer compares sizes, not digits.",
+ "children": [
+  {
+   "type": "gradient",
+   "id": "u1-sky",
+   "linear": [
+    0,
+    0,
+    0,
+    1080
+   ],
+   "stops": [
+    [
+     0,
+     "$sky0"
+    ],
+    [
+     0.45,
+     "$sky1"
+    ],
+    [
+     0.85,
+     "#131a2a"
+    ],
+    [
+     1,
+     "#131a2a"
+    ]
+   ],
+   "why": "the film's sky; the skyline plate is keyed so this gradient shows above the roofs"
+  },
+  {
+   "type": "space3d",
+   "id": "u1-world",
+   "camera": {
+    "fov": 40,
+    "pos": [
+     [
+      0,
+      [
+       0.001,
+       14,
+       1.35
+      ]
+     ],
+     [
+      2.1,
+      [
+       0.001,
+       14,
+       1.2
+      ],
+      "sine"
+     ],
+     [
+      6.3,
+      [
+       0.001,
+       26,
+       104
+      ],
+      "inoutquint",
+      "log"
+     ],
+     [
+      6.95,
+      [
+       0,
+       24.2,
+       87.2
+      ],
+      "inoutquint"
+     ],
+     [
+      13.1,
+      [
+       0.8,
+       24.0,
+       86.0
+      ],
+      "sine"
+     ],
+     [
+      16.2,
+      [
+       13,
+       25.5,
+       35
+      ],
+      "inoutquint"
+     ],
+     [
+      17.6,
+      [
+       12.4,
+       25.3,
+       34
+      ],
+      "sine"
+     ],
+     [
+      19.3,
+      [
+       -4,
+       24.2,
+       38.5
+      ],
+      "inoutquint"
+     ],
+     [
+      22.4,
+      [
+       -3.6,
+       24.2,
+       37.5
+      ],
+      "sine"
+     ],
+     [
+      24.4,
+      [
+       3,
+       22,
+       42
+      ],
+      "inoutquint"
+     ],
+     [
+      35.9,
+      [
+       3.6,
+       22.2,
+       41
+      ],
+      "sine"
+     ],
+     [
+      39.6,
+      [
+       0,
+       30,
+       92
+      ],
+      "inoutquint"
+     ],
+     [
+      41.1,
+      [
+       0,
+       30,
+       90
+      ],
+      "sine"
+     ],
+     [
+      42.6,
+      [
+       20,
+       40,
+       54
+      ],
+      "inoutquint"
+     ],
+     [
+      44.4,
+      [
+       21,
+       39,
+       52
+      ],
+      "sine"
+     ],
+     [
+      47.2,
+      [
+       40,
+       22,
+       60
+      ],
+      "inoutquint"
+     ]
+    ],
+    "target": [
+     [
+      0,
+      [
+       0,
+       14,
+       0
+      ]
+     ],
+     [
+      2.1,
+      [
+       0,
+       14,
+       0
+      ]
+     ],
+     [
+      6.3,
+      [
+       0,
+       23,
+       -20
+      ],
+      "inoutquint"
+     ],
+     [
+      6.95,
+      [
+       0,
+       24,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      13.1,
+      [
+       0,
+       24,
+       0
+      ]
+     ],
+     [
+      16.2,
+      [
+       0,
+       23.2,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      17.6,
+      [
+       0,
+       23.2,
+       0
+      ]
+     ],
+     [
+      19.3,
+      [
+       -5,
+       21.2,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      22.4,
+      [
+       -5,
+       21.2,
+       0
+      ]
+     ],
+     [
+      24.4,
+      [
+       2.5,
+       24.6,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      35.9,
+      [
+       2.5,
+       24.6,
+       0
+      ]
+     ],
+     [
+      39.6,
+      [
+       0,
+       13,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      41.1,
+      [
+       0,
+       13,
+       0
+      ]
+     ],
+     [
+      42.6,
+      [
+       0,
+       19,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      44.4,
+      [
+       1,
+       19,
+       0
+      ]
+     ],
+     [
+      47.2,
+      [
+       80,
+       16,
+       10
+      ],
+      "inoutquint"
+     ]
+    ],
+    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read.",
+    "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them"
+   },
+   "fog": {
+    "near": 90,
+    "far": 520,
+    "min": 0.28
+   },
+   "focus": {
+    "dist": [
+     [
+      0,
+      1.3
+     ],
+     [
+      2.1,
+      1.2
+     ],
+     [
+      6.3,
+      110
+     ],
+     [
+      7.4,
+      16
+     ],
+     [
+      13.1,
+      15
+     ],
+     [
+      16.2,
+      31
+     ],
+     [
+      19.3,
+      38
+     ],
+     [
+      24.4,
+      42
+     ],
+     [
+      39.6,
+      92
+     ],
+     [
+      42.6,
+      58
+     ]
+    ],
+    "aperture": [
+     [
+      0,
+      6
+     ],
+     [
+      4.5,
+      3
+     ],
+     [
+      6.3,
+      2
+     ],
+     [
+      7.4,
+      7
+     ],
+     [
+      13.1,
+      7
+     ],
+     [
+      16.2,
+      2
+     ]
+    ]
+   },
+   "entities": [
+    {
+     "type": "panel",
+     "id": "skyline",
+     "asset": "skyline",
+     "size": [
+      3840,
+      1280
+     ],
+     "at": [
+      0,
+      -302,
+      -1400
+     ],
+     "width": 4300,
+     "noFog": true,
+     "noBlur": true,
+     "why": "the city far below; far enough that camera moves give it real, slow parallax"
+    },
+    {
+     "type": "swarm",
+     "id": "city-traffic",
+     "count": 520,
+     "asset": "token",
+     "size": 2.4,
+     "seed": 21,
+     "opacity": 0.7,
+     "streak": 1.2,
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          -1100,
+          -265,
+          -1150
+         ],
+         [
+          -300,
+          -250,
+          -1050
+         ],
+         [
+          400,
+          -258,
+          -1080
+         ],
+         [
+          1100,
+          -270,
+          -1180
+         ]
+        ],
+        "speed": 30,
+        "spread": 140,
+        "flat": true
+       }
+      }
+     ],
+     "why": "ambient layer: the city's own token traffic, tiny warm sparks crossing just above the roofs"
+    },
+    {
+     "type": "panel",
+     "id": "hero",
+     "asset": "token_hero",
+     "size": [
+      781,
+      666
+     ],
+     "at": [
+      0,
+      14,
+      0
+     ],
+     "width": 0.62,
+     "noFog": true,
+     "tracks": {
+      "rotate": [
+       [
+        0,
+        -3
+       ],
+       [
+        4.6,
+        3,
+        "sine"
+       ]
+      ]
+     },
+     "out": {
+      "at": 4.6,
+      "dur": 0.6,
+      "preset": "fade"
+     },
+     "why": "the character in close-up, rendered at 1024 px; it hands over to the swarm's first tile as the camera pulls back"
+    },
+    {
+     "type": "panel",
+     "id": "n02-card",
+     "at": [
+      0,
+      24,
+      71
+     ],
+     "size": [
+      1500,
+      640
+     ],
+     "width": 16.2,
+     "fill": "$navy2/0.82",
+     "radius": 30,
+     "stroke": "$amber/0.35",
+     "strokeWidth": 4,
+     "shadow": true,
+     "noBlur": true,
+     "in": {
+      "at": 6.5,
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": "@N02:end+0.25",
+      "dur": "quick"
+     },
+     "why": "the definition sits on a card floating in front of the flood (which goes soft behind it), so the camera can push to it and away without a cut",
+     "children": [
+      {
+       "type": "tiles",
+       "id": "n02-sentence",
+       "asset": "wordtile",
+       "tier": "tile",
+       "at": [
+        750,
+        250
+       ],
+       "tile": [
+        150,
+        120
+       ],
+       "gap": 12,
+       "items": [
+        {
+         "word": "A",
+         "w": 96,
+         "at": "@N02.a"
+        },
+        {
+         "word": "token",
+         "w": 236,
+         "at": "@N02.token"
+        },
+        {
+         "word": "is",
+         "w": 112,
+         "at": "@N02.is"
+        },
+        {
+         "word": "a",
+         "w": 96,
+         "at": "@N02.a#2"
+        },
+        {
+         "word": "small",
+         "w": 236,
+         "at": "@N02.small"
+        },
+        {
+         "word": "piece",
+         "w": 236,
+         "at": "@N02.piece"
+        },
+        {
+         "word": "of",
+         "w": 112,
+         "at": "@N02.of"
+        },
+        {
+         "word": "text",
+         "w": 200,
+         "at": "@N02.text"
+        }
+       ],
+       "why": "the sentence assembles tile by tile as it is spoken: each tile here is one word; each tile is at least 28 px wider than its word on both sides and 120 px tall, so every word sits fully on its tile (measured contrast needs the tile behind the whole word)"
+      },
+      {
+       "type": "tiles",
+       "id": "n02-cat",
+       "asset": "wordtile",
+       "tier": "tile",
+       "at": [
+        330,
+        470
+       ],
+       "tile": [
+        200,
+        120
+       ],
+       "items": [
+        {
+         "word": "cat",
+         "w": 200,
+         "at": "@N02.short"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "n02-cat-l",
+       "tier": "source",
+       "at": [
+        330,
+        566
+       ],
+       "text": "1 word, 1 token",
+       "in": {
+        "at": "@N02.word",
+        "dur": "std",
+        "preset": "rise"
+       }
+      },
+      {
+       "type": "tiles",
+       "id": "n02-long",
+       "asset": "wordtile",
+       "tier": "tile",
+       "at": [
+        1010,
+        470
+       ],
+       "tile": [
+        470,
+        120
+       ],
+       "items": [
+        {
+         "word": "tokenization",
+         "w": 470,
+         "at": "@N02.part"
+        }
+       ],
+       "out": {
+        "at": "@N02.longer+0.1",
+        "dur": 0.15,
+        "preset": "fade"
+       }
+      },
+      {
+       "type": "tiles",
+       "id": "n02-split",
+       "asset": "wordtile",
+       "tier": "tile",
+       "at": [
+        1010,
+        470
+       ],
+       "tile": [
+        250,
+        120
+       ],
+       "gap": 40,
+       "items": [
+        {
+         "word": "token",
+         "w": 250,
+         "at": "@N02.longer+0.12"
+        },
+        {
+         "word": "ization",
+         "w": 270,
+         "at": "@N02.longer+0.2"
+        }
+       ],
+       "why": "a longer word splits into pieces; the split shown is illustrative (real splits depend on the tokenizer)"
+      },
+      {
+       "type": "text",
+       "id": "n02-split-l",
+       "tier": "source",
+       "at": [
+        1010,
+        566
+       ],
+       "text": "1 word, 2 tokens (illustrative)",
+       "in": {
+        "at": "@N02.one",
+        "dur": "std",
+        "preset": "rise"
+       }
+      }
+     ]
+    },
+    {
+     "type": "swarm",
+     "id": "inflow",
+     "count": 1600,
+     "asset": "token",
+     "size": 0.75,
+     "seed": 31,
+     "streak": 1.0,
+     "streakMin": 0.6,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       2.5,
+       0
+      ],
+      [
+       4.6,
+       1,
+       "quint"
+      ]
+     ],
+     "out": {
+      "at": "@N03.number+0.6",
+      "dur": "slow"
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          -170,
+          52,
+          -70
+         ],
+         [
+          -60,
+          36,
+          -95
+         ],
+         [
+          40,
+          24,
+          -125
+         ],
+         [
+          160,
+          8,
+          -170
+         ],
+         [
+          260,
+          -40,
+          -230
+         ]
+        ],
+        "speed": 14,
+        "spread": 26
+       }
+      }
+     ],
+     "why": "tokens in motion: a broad river crossing the sky toward the city behind the pull-back, so 'processed' is seen as flow"
+    },
+    {
+     "type": "swarm",
+     "id": "flood",
+     "count": 2648,
+     "asset": "token",
+     "size": 0.62,
+     "seed": 3,
+     "streak": 0.8,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       2.13,
+       0
+      ],
+      [
+       4.0,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        1
+       ],
+       [
+        41.25,
+        1
+       ],
+       [
+        42.0,
+        0.3,
+        "inoutquint"
+       ],
+       [
+        44.4,
+        0.3
+       ],
+       [
+        45.2,
+        1,
+        "inoutquint"
+       ]
+      ]
+     },
+     "jitter": {
+      "amp": 0.04,
+      "freq": 0.5
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         0,
+         26,
+         -80
+        ],
+        "size": [
+         240,
+         54,
+         130
+        ],
+        "drift": 1.6
+       }
+      },
+      {
+       "at": "@N03.and-0.2",
+       "dur": 1.8,
+       "stagger": 0.7,
+       "order": "distance",
+       "origin": [
+        0,
+        22,
+        0
+       ],
+       "arc": 2,
+       "shape": {
+        "kind": "cube",
+        "n": 22,
+        "side": 14.74,
+        "center": [
+         0,
+         22,
+         0
+        ],
+        "shell": true
+       }
+      },
+      {
+       "at": "@N10:end+0.15",
+       "dur": 2.4,
+       "stagger": 1.2,
+       "order": "distance",
+       "origin": [
+        14,
+        22,
+        7
+       ],
+       "arc": 1.5,
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          0,
+          22,
+          0
+         ],
+         [
+          16,
+          20,
+          12
+         ],
+         [
+          36,
+          18,
+          24
+         ],
+         [
+          70,
+          16,
+          26
+         ],
+         [
+          130,
+          16,
+          18
+         ],
+         [
+          200,
+          16,
+          10
+         ]
+        ],
+        "speed": 9,
+        "spread": 5
+       }
+      }
+     ],
+     "why": "one token becomes 3.2 quadrillion: copies appear across the sky as the camera pulls back from the first one, then they condense into Google's month as one cube of the same tiles (2648 tiles stand for 3.2e15 at true side 1474 m), then the cube opens into the river of chapter 2",
+     "streakMin": 1.2
+    },
+    {
+     "type": "swarm",
+     "id": "may2024",
+     "count": 98,
+     "asset": "token",
+     "size": 0.42,
+     "seed": 5,
+     "in": {
+      "at": "@L03.its",
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "point",
+        "center": [
+         -12,
+         15.7,
+         3
+        ],
+        "spread": 0.05
+       }
+      },
+      {
+       "at": "@L03.its+0.05",
+       "dur": 1.2,
+       "order": "distance",
+       "origin": [
+        -12,
+        15.7,
+        3
+       ],
+       "ease": "quint",
+       "shape": {
+        "kind": "box",
+        "size": [
+         2.13,
+         2.13,
+         2.13
+        ],
+        "n": [
+         5,
+         5,
+         5
+        ],
+        "center": [
+         -12,
+         15.7,
+         3
+        ]
+       }
+      }
+     ],
+     "why": "May 2024, 9.7 trillion a month, side 213 m; bottoms aligned with the 2026 cube so the eye compares like with like",
+     "streakMin": 1.2,
+     "out": {
+      "at": 44.6,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "line3d",
+     "id": "grew-arc",
+     "color": "$hot/0.9",
+     "width": 6,
+     "glow": 14,
+     "points": [
+      [
+       -12,
+       17.1,
+       3
+      ],
+      [
+       -12.6,
+       22.5,
+       2.6
+      ],
+      [
+       -11.2,
+       27.4,
+       1.6
+      ],
+      [
+       -8.0,
+       29.6,
+       0.5
+      ]
+     ],
+     "tracks": {
+      "draw": [
+       [
+        19.42,
+        0
+       ],
+       [
+        21.0,
+        1,
+        "inoutquint"
+       ]
+      ]
+     },
+     "in": {
+      "at": 19.42,
+      "dur": "quick"
+     },
+     "out": {
+      "at": 23.0,
+      "dur": "std"
+     },
+     "why": "the growth path from the 2024 cube to the 2026 cube, drawn while 'grew by more than three hundred times' is spoken"
+    },
+    {
+     "type": "swarm",
+     "id": "public-text",
+     "count": 296,
+     "asset": "cream",
+     "size": 0.78,
+     "seed": 8,
+     "in": {
+      "at": 24.4,
+      "dur": "slow",
+      "preset": "fade"
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         46,
+         34,
+         -24
+        ],
+        "size": [
+         36,
+         18,
+         30
+        ],
+        "drift": 2.2
+       }
+      },
+      {
+       "at": "@L04.usable",
+       "dur": 2.2,
+       "stagger": 1.0,
+       "order": "distance",
+       "origin": [
+        13.5,
+        18,
+        3
+       ],
+       "arc": 4,
+       "shape": {
+        "kind": "box",
+        "size": [
+         6.69,
+         6.69,
+         6.69
+        ],
+        "n": [
+         8,
+         8,
+         8
+        ],
+        "center": [
+         13.5,
+         17.98,
+         3
+        ]
+       }
+      },
+      {
+       "at": "@L05:end+0.28",
+       "dur": 0.55,
+       "stagger": 0.25,
+       "order": "reverse",
+       "ease": "in",
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         46,
+         34,
+         -24
+        ],
+        "size": [
+         36,
+         18,
+         30
+        ],
+        "drift": 2.2
+       }
+      },
+      {
+       "at": "@L05:end+0.9",
+       "dur": 0.65,
+       "stagger": 0.3,
+       "order": "distance",
+       "origin": [
+        13.5,
+        18,
+        3
+       ],
+       "ease": "quint",
+       "shape": {
+        "kind": "box",
+        "size": [
+         6.69,
+         6.69,
+         6.69
+        ],
+        "n": [
+         8,
+         8,
+         8
+        ],
+        "center": [
+         13.5,
+         17.98,
+         3
+        ]
+       }
+      }
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        1
+       ],
+       [
+        40.0,
+        1
+       ],
+       [
+        40.5,
+        0
+       ]
+      ]
+     },
+     "why": "cream is human writing: all usable public text (about 300 trillion tokens, side 669 m). On 'let me say that again' the build plays backwards and forwards like a rewind.",
+     "streakMin": 1.2,
+     "out": {
+      "at": 44.6,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "swarm",
+     "id": "ten-copies",
+     "count": 1520,
+     "asset": "cream",
+     "size": 0.78,
+     "seed": 9,
+     "in": {
+      "at": "@N10.ten-0.05",
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "box",
+        "size": [
+         6.69,
+         6.69,
+         6.69
+        ],
+        "n": [
+         6,
+         6,
+         6
+        ],
+        "centers": [
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ],
+         [
+          13.5,
+          17.98,
+          3
+         ]
+        ]
+       }
+      },
+      {
+       "at": "@N10.ten",
+       "dur": 0.75,
+       "stagger": 0.35,
+       "order": "index",
+       "ease": "inoutquint",
+       "arc": 3,
+       "shape": {
+        "kind": "box",
+        "size": [
+         6.69,
+         6.69,
+         6.69
+        ],
+        "n": [
+         6,
+         6,
+         6
+        ],
+        "centers": [
+         [
+          -40.5,
+          4,
+          18
+         ],
+         [
+          -31.5,
+          4,
+          18
+         ],
+         [
+          -22.5,
+          4,
+          18
+         ],
+         [
+          -13.5,
+          4,
+          18
+         ],
+         [
+          -4.5,
+          4,
+          18
+         ],
+         [
+          4.5,
+          4,
+          18
+         ],
+         [
+          13.5,
+          4,
+          18
+         ],
+         [
+          22.5,
+          4,
+          18
+         ],
+         [
+          31.5,
+          4,
+          18
+         ],
+         [
+          40.5,
+          4,
+          18
+         ]
+        ]
+       }
+      },
+      {
+       "at": "@N10.estimate+0.45",
+       "dur": 0.95,
+       "stagger": 0.45,
+       "order": "index",
+       "ease": "inoutquint",
+       "arc": 2,
+       "shape": {
+        "kind": "box",
+        "size": [
+         14.0,
+         1.2,
+         14.0
+        ],
+        "n": [
+         9,
+         2,
+         9
+        ],
+        "shell": false,
+        "centers": [
+         [
+          0,
+          15.32,
+          0
+         ],
+         [
+          0,
+          16.7,
+          0
+         ],
+         [
+          0,
+          18.07,
+          0
+         ],
+         [
+          0,
+          19.45,
+          0
+         ],
+         [
+          0,
+          20.83,
+          0
+         ],
+         [
+          0,
+          22.2,
+          0
+         ],
+         [
+          0,
+          23.58,
+          0
+         ],
+         [
+          0,
+          24.96,
+          0
+         ],
+         [
+          0,
+          26.33,
+          0
+         ],
+         [
+          0,
+          27.71,
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "at": "@N10.passing",
+       "dur": 1.2,
+       "stagger": 0.6,
+       "order": "random",
+       "ease": "inoutquint",
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          -26,
+          22,
+          -2
+         ],
+         [
+          0,
+          22,
+          0
+         ],
+         [
+          26,
+          22,
+          2
+         ],
+         [
+          31,
+          22,
+          10
+         ],
+         [
+          24,
+          22,
+          19
+         ],
+         [
+          0,
+          22,
+          21
+         ],
+         [
+          -24,
+          22,
+          19
+         ],
+         [
+          -31,
+          22,
+          10
+         ],
+         [
+          -26,
+          22,
+          -2
+         ]
+        ],
+        "speed": 16,
+        "spread": 3.2,
+        "flat": true
+       }
+      }
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        1
+       ],
+       [
+        44.37,
+        1
+       ],
+       [
+        45.4,
+        0,
+        "in"
+       ]
+      ]
+     },
+     "why": "'more than ten times that whole estimate': ten copies of the cream cube in a row, then flattened into ten slabs that fill Google's month; then the same words circulate through it again and again",
+     "streakMin": 1.2
+    },
+    {
+     "type": "swarm",
+     "id": "word-loop",
+     "count": 26,
+     "asset": "papertile",
+     "size": 3.0,
+     "seed": 12,
+     "wordMin": 40,
+     "wordScale": 0.34,
+     "family": "Plex Sans",
+     "words": [
+      "the",
+      "of",
+      "and",
+      "to",
+      "in",
+      "is",
+      "that",
+      "it",
+      "for",
+      "you",
+      "on",
+      "with",
+      "as",
+      "was"
+     ],
+     "in": {
+      "at": "@N10.passing+0.3",
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": "@N10:end+0.4",
+      "dur": "std"
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          -26,
+          22,
+          -2
+         ],
+         [
+          0,
+          22,
+          0
+         ],
+         [
+          26,
+          22,
+          2
+         ],
+         [
+          31,
+          22,
+          10
+         ],
+         [
+          24,
+          22,
+          19
+         ],
+         [
+          0,
+          22,
+          21
+         ],
+         [
+          -24,
+          22,
+          19
+         ],
+         [
+          -31,
+          22,
+          10
+         ],
+         [
+          -26,
+          22,
+          -2
+         ]
+        ],
+        "speed": 16,
+        "spread": 2.4,
+        "flat": true
+       }
+      }
+     ],
+     "why": "close to the camera, the passing tiles carry the most common English words: the same words, passing through again and again"
+    },
+    {
+     "type": "label3d",
+     "id": "l03-2024",
+     "at": [
+      -12,
+      15.7,
+      3
+     ],
+     "dy": -20,
+     "tier": "source",
+     "text": "May 2024",
+     "in": {
+      "at": "@L03.its+0.3",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 23.0,
+      "dur": "quick"
+     },
+     "dx": -70,
+     "style": {
+      "align": "right"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l03-2024v",
+     "at": [
+      -12,
+      15.7,
+      3
+     ],
+     "dy": 52,
+     "tier": "amber",
+     "text": "9.7 trillion",
+     "in": {
+      "at": "@L03.monthly",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 23.0,
+      "dur": "quick"
+     },
+     "dx": -70,
+     "style": {
+      "align": "right"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l03-2026",
+     "at": [
+      0,
+      14.6,
+      0
+     ],
+     "dy": 185,
+     "tier": "amber",
+     "text": "May 2026: 3.2 quadrillion",
+     "in": {
+      "at": "@L03.processing",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 23.0,
+      "dur": "quick"
+     },
+     "why": "placed 185 px below the cube's base point so the label sits on the dark city under the cube, never on its tiles"
+    },
+    {
+     "type": "label3d",
+     "id": "l03-times",
+     "as": "counter",
+     "at": [
+      -16.6,
+      25.6,
+      3
+     ],
+     "tier": "number",
+     "format": {
+      "style": "times"
+     },
+     "tracks": {
+      "value": [
+       [
+        19.42,
+        1
+       ],
+       [
+        21.0,
+        330,
+        "inoutquint",
+        "log"
+       ]
+      ]
+     },
+     "in": {
+      "at": "@L03.grew",
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "out": {
+      "at": 23.0,
+      "dur": "quick"
+     },
+     "why": "x330 = 3.2e15 / 9.7e12 (plan/facts.md)"
+    },
+    {
+     "type": "label3d",
+     "id": "l04-google",
+     "at": [
+      0,
+      14.63,
+      7.37
+     ],
+     "dy": 46,
+     "tier": "source",
+     "text": "Google, one month",
+     "in": {
+      "at": 24.6,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 34.2,
+      "dur": "quick"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "n10-ten",
+     "at": [
+      0,
+      0.6,
+      20
+     ],
+     "dy": 96,
+     "tier": "amber",
+     "text": "more than 10 × all public text, every month",
+     "in": {
+      "at": "@N10.ten",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": "@N10.estimate+0.3",
+      "dur": "quick"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l04-tag",
+     "at": [
+      13.5,
+      14.63,
+      6.35
+     ],
+     "dy": 46,
+     "tier": "source",
+     "text": "all public text",
+     "in": {
+      "at": "@L04.estimated",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 34.2,
+      "dur": "quick"
+     }
+    }
+   ],
+   "why": "one continuous 3D night sky over the model city for the whole chapter, so every quantity is the same tile seen at one scale and the camera can travel without a cut"
+  },
+  {
+   "type": "counter",
+   "id": "l01-count",
+   "tier": "number",
+   "at": [
+    960,
+    196
+   ],
+   "format": {
+    "style": "scale",
+    "decimals": 1
+   },
+   "tracks": {
+    "value": [
+     [
+      2.13,
+      1
+     ],
+     [
+      4.0,
+      3200000000000000.0,
+      "inoutquint",
+      "log"
+     ]
+    ]
+   },
+   "in": {
+    "at": "@L01.three",
+    "dur": "quick",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 6.45,
+    "dur": "quick"
+   },
+   "why": "the number rolls through thousand, million, billion and trillion while the camera pulls back"
+  },
+  {
+   "type": "text",
+   "id": "l01-cap",
+   "tier": "must",
+   "at": [
+    960,
+    290
+   ],
+   "text": "tokens processed every month",
+   "sync": "L01",
+   "out": {
+    "at": 6.45,
+    "dur": "quick"
+   }
+  },
+  {
+   "type": "text",
+   "id": "n03-month",
+   "tier": "amber",
+   "at": [
+    960,
+    128
+   ],
+   "text": "Google: 3.2 quadrillion tokens a month",
+   "in": {
+    "at": "@N03.googles-0.1",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 17.9,
+    "dur": "quick"
+   },
+   "why": "statements sit at the top of the frame, in the sky, the same place every time"
+  },
+  {
+   "type": "text",
+   "id": "n03-src",
+   "tier": "source",
+   "at": [
+    960,
+    196
+   ],
+   "text": "Google's own count, Google I/O keynote, May 2026",
+   "in": {
+    "at": "@N03.own",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 17.9,
+    "dur": "quick"
+   }
+  },
+  {
+   "type": "text",
+   "id": "l04-what",
+   "tier": "must",
+   "at": [
+    960,
+    118
+   ],
+   "text": "All usable public text written by people",
+   "sync": "L04",
+   "out": {
+    "at": 31.2,
+    "dur": "quick"
+   },
+   "why": "the statement goes in the empty sky above the three cubes, so no label sits on a cube"
+  },
+  {
+   "type": "text",
+   "id": "l04-value",
+   "tier": "amber",
+   "at": [
+    960,
+    200
+   ],
+   "text": "≈ 300 trillion tokens",
+   "in": {
+    "at": "@L04.three",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 31.2,
+    "dur": "quick"
+   }
+  },
+  {
+   "type": "text",
+   "id": "l04-src",
+   "tier": "source",
+   "at": [
+    960,
+    262
+   ],
+   "text": "Epoch AI estimate (Villalobos et al.)",
+   "in": {
+    "at": "@L04.estimated",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 31.2,
+    "dur": "quick"
+   }
+  },
+  {
+   "type": "text",
+   "id": "l05-tenth",
+   "tier": "amber",
+   "at": [
+    960,
+    150
+   ],
+   "text": "about a tenth of Google's month",
+   "sync": "L05",
+   "out": {
+    "at": 34.25,
+    "dur": "quick"
+   }
+  },
+  {
+   "type": "gradient",
+   "id": "u1-vignette",
+   "radial": [
+    960,
+    540,
+    380,
+    960,
+    540,
+    1150
+   ],
+   "stops": [
+    [
+     0,
+     "rgba(0,0,0,0)"
+    ],
+    [
+     1,
+     "rgba(0,0,0,0.5)"
+    ]
+   ]
+  }
+ ]
+}

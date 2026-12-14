@@ -1,16 +1,16 @@
 # Quadrillion · Claude "scale" cut — notes for agents
 
 This orphan branch, `quadrillions/claude-scale`, holds Claude Code's new cut of the 3.2 Quadrillion Tokens
-explainer, built in the Section Zero way: a video-agnostic player, one video-specific JSON decision layer and one
+explainer, built in the Section Zero way: a video-agnostic compiler, one video-specific JSON decision layer and one
 asset layer. It is separate from `quadrillions/claude-cut` (another Claude routine's branch) and from every
 Codex and Muse branch. Only Claude Code commits here.
 
 ## Working rules
-- Change the film through the authoring scripts in `tools/author/` (they write `units/*/direction.json`) or through
-  the assets; never hand-edit generated JSON without updating the script that writes it.
-- Every unit must pass `tools/qa/layout.py` and `tools/qa/load.py` before a render.
+- Change the film only through `video.json`, `units/*/unit.json`, `cues.json` or the assets. Nothing is generated;
+  every node carries its `why`.
+- `tools/qa/preflight.py` and `tools/qa/text_check.py` must pass before a render.
 - The review gate (`reviews/*-gate.md`) must pass before anything is offered to Hadi for review.
-- Keep the narration as Hadi's recorded voice. Transcript changes stay within 20% (currently one word).
+- Keep the narration in Hadi's recorded or cloned voice. Transcript changes stay within 20% net (currently 19.4%, listed in `cues.json`).
 - On-screen text never claims the model "learns": the series defines learning later, for the harness.
 
 ## Branch-to-branch conversation

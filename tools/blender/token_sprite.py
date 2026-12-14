@@ -4,8 +4,8 @@ Replaces the flat amber square used by every token flock."""
 import sys, math
 sys.path.insert(0, '/home/claude/q4/blender')
 from maquette import *
-OUT = '/home/claude/q4/render/sprites/tile_amber.png'
-S = 192
+OUT = sys.argv[3] if len(sys.argv) > 3 else '/home/claude/q4/render/sprites/tile_amber.png'
+S = int(sys.argv[2]) if len(sys.argv) > 2 else 192   # 1024 for the hero close-up (token_hero)
 reset(); sc = bpy.context.scene
 RES = token_resin('resin')
 t = box(0, 0, 0.10, 0.10, 0.055, RES, z=-0.0275, bevel=0.09, name='tok'); t.rotation_euler = (0, 0, math.radians(32))

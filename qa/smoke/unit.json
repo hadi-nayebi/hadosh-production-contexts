@@ -1,0 +1,8 @@
+{"type":"group","id":"u-smoke","children":[
+ {"type":"space3d","camera":{"pos":[[0,[0,2,30]],["@N02:end",[0,6,60],"inoutquint"]],"target":[0,0,0],"fov":40},"fog":{"near":30,"far":120,"min":0.15},"focus":{"dist":30,"aperture":4},
+  "entities":[{"type":"grid","y":-6,"spacing":6,"extent":120},
+   {"type":"swarm","count":600,"asset":"tile","size":1.4,"seed":3,"streak":1,"formations":[{"at":0,"shape":{"kind":"point","center":[0,0,0],"spread":0.5}},{"at":"@L01.quadrillion","dur":2.0,"stagger":0.8,"order":"distance","arc":3,"shape":{"kind":"cube","n":10,"side":14,"shell":true}}],"jitter":{"amp":0.08,"freq":0.6}},
+   {"type":"label3d","at":[0,9,0],"tier":"must","text":"3.2 quadrillion","in":{"at":"@L01.quadrillion","preset":"rise","dur":"std"}}]},
+ {"type":"text","tier":"title","at":[960,980],"sync":"N02","text":"A token is a small piece of text"},
+ {"type":"counter","tier":"must","at":[120,150],"value":[[0,9.7e12],["@L01:end",3.2e15,"quint","log"]],"format":"scale"}
+]}

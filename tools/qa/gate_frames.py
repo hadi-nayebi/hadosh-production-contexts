@@ -5,8 +5,7 @@
 Writes:
   contact-NN.jpg     1 frame per second at 480x270 (25%), 4 columns, 40 frames a sheet
   phone-NN.jpg       the opening 15 s and every second with a label, at 390 px wide (phone view)
-  seams.jpg          every unit boundary and every shot change in video.json / direction.json:
-                     the frames 0.2 s before and 0.2 s after, full width 960
+  seams.jpg          every shot change (a group or plate fading in) in the units: 0.2 s before, 0.4 s after
   frozen.txt         stretches where consecutive frames are identical (unintended holds show up here)
 """
 import json, os, subprocess, sys, glob
@@ -35,27 +34,29 @@ def sheet(times, w, cols, name, per=40):
 # 1. contact sheet, 1 fps at 25 %
 sheet([t+0.5 for t in range(int(dur))], 480, 4, 'contact')
 
-# 2. phone view: the opening 15 s, then every second that shows a label
+# 2. phone view: the opening 15 s, then every second that shows readable text (from the renderer's QA log)
 V = json.load(open(os.path.join(ROOT, 'video.json')))
 lab_t = set(range(15))
-for u in V['units']:
-    for L in json.load(open(os.path.join(ROOT, 'qa', f"labels-{u['id']}.json")))['labels']:
-        a, b = L['t']; b = 151 if b is None else b; lab_t.update(range(int(a+0.6), int(min(b, 150.9))+1))
+for smp in json.load(open(os.path.join(ROOT, 'qa', 'text.json'))):
+    if any(x['alpha'] >= 0.6 for x in smp['texts']): lab_t.add(int(smp['t']))
 sheet([t+0.5 for t in sorted(lab_t) if t+0.5 < dur], 390, 5, 'phone', per=50)
 
-# 3. seams: unit boundaries plus every shot start recorded by the authoring scripts
-cuts = sorted({u['start'] for u in V['units'][1:]})
-for u in V['units']:                       # every stage (shot) start inside a unit, in film time
-    D = json.load(open(os.path.join(ROOT, u['src'])))
-    for n in D['root'].get('children', []):
-        if n.get('type') == 'stage' and 'time' in n: cuts.append(u['start'] + n['time'][0])
+# 3. seams: every group or plate that fades in (a shot change) in the units, in film time
+cuts = []
+def walk(n):
+    if isinstance(n, dict):
+        if n.get('type') in ('group', 'image', 'space3d') and isinstance(n.get('in'), dict) and isinstance(n['in'].get('at'), (int, float)): cuts.append(n['in']['at'])
+        for x in n.values(): walk(x)
+    elif isinstance(n, list):
+        for x in n: walk(x)
+for u in V['units']: walk(json.load(open(os.path.join(ROOT, u['src']))))
 cuts = sorted(set(round(c, 2) for c in cuts if 0.3 < c < dur-0.3))
-ims = [(c, frame(c-0.2, 480), frame(c+0.2, 480)) for c in cuts]
+ims = [(c, frame(c-0.2, 480), frame(c+0.4, 480)) for c in cuts]
 if ims:
     h = ims[0][1].height; S = Image.new('RGB', (960, (h+18)*len(ims)), (20, 20, 20))
     for i, (c, a, b) in enumerate(ims):
         y = i*(h+18); S.paste(a, (0, y+18)); S.paste(b, (480, y+18))
-        ImageDraw.Draw(S).text((4, y+3), f'cut {c:.2f} s: -0.2 s | +0.2 s', fill=(255, 0, 255))
+        ImageDraw.Draw(S).text((4, y+3), f'cut {c:.2f} s: -0.2 s | +0.4 s', fill=(255, 0, 255))
     S.save(os.path.join(out, 'seams.jpg'), quality=88)
 
 # 4. frozen stretches (mpdecimate keeps only frames that differ; gaps > 0.5 s are holds)

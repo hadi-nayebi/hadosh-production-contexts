@@ -1,0 +1,1936 @@
+{
+ "type": "group",
+ "id": "u3",
+ "chapter": "Origin",
+ "time": [
+  92.2,
+  154.4
+ ],
+ "place": "2017: one lit window in a night-time office block, and the desk behind it where the paper was written. Every shot is a camera angle on that one desk (tools/blender/u3_desk.py).",
+ "why": "the film travels back from 2026's city to the small desk where it started; the desk set gives the origin story one concrete place and a sense of scale against the sky chapters",
+ "children": [
+  {
+   "type": "counter",
+   "id": "l18-year",
+   "tier": "number",
+   "at": [
+    1540,
+    250
+   ],
+   "format": {
+    "style": "year"
+   },
+   "tracks": {
+    "value": [
+     [
+      92.3,
+      2026
+     ],
+     [
+      "@L18.trail",
+      2026
+     ],
+     [
+      "@L18.paper+0.15",
+      2017,
+      "inoutquint"
+     ]
+    ]
+   },
+   "time": [
+    92.2,
+    96.4
+   ],
+   "in": {
+    "at": 92.5,
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 95.7,
+    "dur": "quick"
+   },
+   "why": "'the trail leads back': the year rolls back from 2026 to 2017 while the city's token network goes dark beneath it; it sits right of the month cube, never on it"
+  },
+  {
+   "type": "group",
+   "id": "u3-win",
+   "time": [
+    95.2,
+    97.4
+   ],
+   "in": {
+    "at": 95.3,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 96.7,
+    "dur": "std"
+   },
+   "anchor": [
+    960,
+    556
+   ],
+   "tracks": {
+    "scale": [
+     [
+      95.3,
+      1.0
+     ],
+     [
+      96.9,
+      3.6,
+      "inquint"
+     ]
+    ]
+   },
+   "why": "push-through: one lit window in 2017, the camera travels into it (the window is the shared element into the desk)",
+   "children": [
+    {
+     "type": "image",
+     "id": "win",
+     "asset": "window",
+     "box": [
+      -480,
+      -270,
+      2880,
+      1620
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "u3-paper",
+   "time": [
+    96.5,
+    102.0
+   ],
+   "in": {
+    "at": 96.6,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 101.3,
+    "dur": "std"
+   },
+   "anchor": [
+    950,
+    495
+   ],
+   "tracks": {
+    "scale": [
+     [
+      96.6,
+      1.14
+     ],
+     [
+      97.6,
+      1.02,
+      "outquint"
+     ],
+     [
+      101.9,
+      1.0,
+      "sine"
+     ]
+    ],
+    "blur": [
+     [
+      96.6,
+      12
+     ],
+     [
+      97.3,
+      0,
+      "quint"
+     ]
+    ]
+   },
+   "children": [
+    {
+     "type": "image",
+     "id": "paper-plate",
+     "asset": "desk_paper",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ]
+    },
+    {
+     "type": "text",
+     "id": "l18-t1",
+     "tier": "ink",
+     "at": [
+      950,
+      270
+     ],
+     "text": "Attention Is",
+     "sync": "L18"
+    },
+    {
+     "type": "text",
+     "id": "l18-t2",
+     "tier": "ink",
+     "at": [
+      950,
+      352
+     ],
+     "text": "All You Need",
+     "sync": "L18"
+    },
+    {
+     "type": "text",
+     "id": "l18-a1",
+     "tier": "inkS",
+     "at": [
+      950,
+      458
+     ],
+     "text": "Vaswani et al.",
+     "in": {
+      "at": "@L18.need+0.2",
+      "dur": "std",
+      "preset": "rise"
+     }
+    },
+    {
+     "type": "text",
+     "id": "l18-a2",
+     "tier": "inkS",
+     "at": [
+      950,
+      522
+     ],
+     "text": "Google, 2017",
+     "in": {
+      "at": "@L18.need+0.35",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "why": "the paper's real title, first author and year (arXiv 1706.03762)"
+    },
+    {
+     "type": "group",
+     "id": "l18-print",
+     "texture": true,
+     "in": {
+      "at": "@L18.need+0.5",
+      "dur": "slow",
+      "preset": "fade"
+     },
+     "why": "lines of print: texture, not meant to be read",
+     "children": [
+      {
+       "type": "rect",
+       "box": [
+        720,
+        590,
+        455,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      },
+      {
+       "type": "rect",
+       "box": [
+        720,
+        628,
+        430,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      },
+      {
+       "type": "rect",
+       "box": [
+        720,
+        666,
+        470,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      },
+      {
+       "type": "rect",
+       "box": [
+        720,
+        704,
+        445,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      },
+      {
+       "type": "rect",
+       "box": [
+        720,
+        742,
+        410,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      },
+      {
+       "type": "rect",
+       "box": [
+        720,
+        780,
+        462,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      },
+      {
+       "type": "rect",
+       "box": [
+        720,
+        818,
+        300,
+        10
+       ],
+       "fill": "rgba(40,28,14,0.42)",
+       "radius": 5
+      }
+     ]
+    }
+   ],
+   "why": "the desk by the window in 2017: the paper is the first thing seen inside, its title set as it is spoken"
+  },
+  {
+   "type": "group",
+   "id": "u3-cards19",
+   "time": [
+    101.0,
+    106.8
+   ],
+   "in": {
+    "at": 101.1,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 105.9,
+    "dur": "std"
+   },
+   "anchor": [
+    960,
+    537
+   ],
+   "tracks": {
+    "scale": [
+     [
+      101.1,
+      1.0
+     ],
+     [
+      106.8,
+      1.05,
+      "sine"
+     ]
+    ]
+   },
+   "why": "the same desk seen from the front: two cards, English on the left, the other language on the right. In 2017 the right card cannot settle: translation was still unsolved ('a holy grail').",
+   "children": [
+    {
+     "type": "image",
+     "id": "cards-plate",
+     "asset": "desk_cards",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ]
+    },
+    {
+     "type": "text",
+     "id": "l19-en-l",
+     "tier": "source",
+     "at": [
+      486,
+      372
+     ],
+     "text": "English",
+     "in": {
+      "at": "@L19.understand",
+      "dur": "std",
+      "preset": "rise"
+     }
+    },
+    {
+     "type": "typewriter",
+     "id": "l19-en",
+     "tier": "ink",
+     "at": [
+      486,
+      500
+     ],
+     "wrap": 470,
+     "start": "@L19.understand",
+     "cps": 30,
+     "caret": false,
+     "text": "I tied my boat at the dock."
+    },
+    {
+     "type": "flap",
+     "id": "l19-f1",
+     "tier": "flapS",
+     "at": [
+      1422,
+      525
+     ],
+     "cell": [
+      39,
+      80
+     ],
+     "gap": 1,
+     "cellFill": "#1c140b",
+     "texture": true,
+     "charStagger": 0.012,
+     "steps": [
+      [
+       -1000000000.0,
+       "                  "
+      ],
+      [
+       103.0,
+       "eb léb h äèubm rjr"
+      ],
+      [
+       103.2,
+       " ädudctvyslzyspxtd"
+      ],
+      [
+       103.4,
+       "fen yzklscèwbjvjüa"
+      ],
+      [
+       103.6,
+       "ldgemöfreöwlme vpf"
+      ],
+      [
+       103.8,
+       "a tè èvoyvmm bgdb "
+      ],
+      [
+       104.0,
+       "r a m lp oj  iwaèe"
+      ],
+      [
+       104.2,
+       "é uwqfhyuzyzmhpazi"
+      ],
+      [
+       104.4,
+       "toxèchkttplcdzgfuz"
+      ],
+      [
+       104.6,
+       "xmcfaüu plr  u eöö"
+      ],
+      [
+       104.8,
+       "iqsre üsqéeqöfyf d"
+      ],
+      [
+       105.0,
+       "kqzühbqaé qgozèqèé"
+      ],
+      [
+       105.2,
+       "èo  cn z èvièxmfäw"
+      ],
+      [
+       105.4,
+       "qnk komtè zü bfeöä"
+      ],
+      [
+       105.6,
+       "m sk  niu tcdknibh"
+      ],
+      [
+       105.8,
+       "ffjqjvli  ghdupüqg"
+      ],
+      [
+       106.0,
+       "küu ba ib öjwoiikr"
+      ],
+      [
+       106.2,
+       "bjf puqcc m h övzm"
+      ],
+      [
+       106.4,
+       "xetbwuweyäaswwc  d"
+      ],
+      [
+       106.6,
+       "ou hacqccpchgupcvb"
+      ]
+     ],
+     "why": "letters that never settle: texture for 'not yet solved'"
+    },
+    {
+     "type": "flap",
+     "id": "l19-f2",
+     "tier": "flapS",
+     "at": [
+      1422,
+      611
+     ],
+     "cell": [
+      39,
+      80
+     ],
+     "gap": 1,
+     "cellFill": "#1c140b",
+     "texture": true,
+     "charStagger": 0.012,
+     "steps": [
+      [
+       -1000000000.0,
+       "               "
+      ],
+      [
+       103.1,
+       "ut xtapv pqodrc"
+      ],
+      [
+       103.3,
+       "acèiég  ieuü pp"
+      ],
+      [
+       103.5,
+       "f ox k käèw imö"
+      ],
+      [
+       103.7,
+       "lybbjeiklnzmègb"
+      ],
+      [
+       103.9,
+       "ny p enjxihrdf "
+      ],
+      [
+       104.1,
+       "zhkorcr igxmqib"
+      ],
+      [
+       104.3,
+       "seqöchuèäa ypp "
+      ],
+      [
+       104.5,
+       "éqodev wycb  bj"
+      ],
+      [
+       104.7,
+       "uuy  sit oküqh "
+      ],
+      [
+       104.9,
+       "uaün nhwnmzöggä"
+      ],
+      [
+       105.1,
+       "oydpünbebt   ük"
+      ],
+      [
+       105.3,
+       "ckuxjmkd lü gyä"
+      ],
+      [
+       105.5,
+       "c lolp zm   ick"
+      ],
+      [
+       105.7,
+       "kt wixéèadèyiäé"
+      ],
+      [
+       105.9,
+       "axwtölt yn  knc"
+      ],
+      [
+       106.1,
+       "cnwfnüxydjsigfe"
+      ],
+      [
+       106.3,
+       "ék hhdb äobh äé"
+      ],
+      [
+       106.5,
+       " fivdwg bi éanf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "u3-top20",
+   "time": [
+    105.8,
+    112.0
+   ],
+   "in": {
+    "at": 105.9,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 111.4,
+    "dur": "std"
+   },
+   "anchor": [
+    960,
+    520
+   ],
+   "tracks": {
+    "scale": [
+     [
+      105.9,
+      1.05
+     ],
+     [
+      112.0,
+      1.0,
+      "sine"
+     ]
+    ]
+   },
+   "why": "top-down on the desk: predicting the next word, shown on the most predictable phrase in English",
+   "children": [
+    {
+     "type": "image",
+     "id": "top-plate-20",
+     "asset": "desk_top",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ]
+    },
+    {
+     "type": "tiles",
+     "id": "l20-tiles",
+     "asset": "papertile",
+     "tier": "tile",
+     "tile": [
+      280,
+      102
+     ],
+     "gap": 18,
+     "at": [
+      960,
+      500
+     ],
+     "items": [
+      {
+       "word": "Once",
+       "at": "@L20:start"
+      },
+      {
+       "word": "upon",
+       "at": "@L20:start+0.12"
+      },
+      {
+       "word": "a",
+       "w": 170,
+       "at": "@L20:start+0.24"
+      },
+      {
+       "word": "?",
+       "at": "@L20.next",
+       "swap": [
+        "@L20.patterns",
+        "time"
+       ],
+       "glow": [
+        [
+         "@L20.patterns",
+         0
+        ],
+        [
+         "@L20.patterns+0.3",
+         1
+        ],
+        [
+         111.4,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "id": "l20-bars",
+     "tier": "ink",
+     "at": [
+      860,
+      600
+     ],
+     "width": 560,
+     "barHeight": 56,
+     "gap": 20,
+     "fill": "#c8771f",
+     "hiFill": "#e08a22",
+     "track": "rgba(40,24,8,0.12)",
+     "items": [
+      {
+       "label": "time",
+       "value": [
+        [
+         "@L20.word",
+         0
+        ],
+        [
+         "@L20.word+0.8",
+         0.88,
+         "quint"
+        ]
+       ],
+       "highlight": [
+        [
+         "@L20.patterns",
+         0
+        ],
+        [
+         "@L20.patterns+0.01",
+         1
+        ]
+       ]
+      },
+      {
+       "label": "dream",
+       "value": [
+        [
+         "@L20.word+0.1",
+         0
+        ],
+        [
+         "@L20.word+0.9",
+         0.05,
+         "quint"
+        ]
+       ]
+      },
+      {
+       "label": "hill",
+       "value": [
+        [
+         "@L20.word+0.2",
+         0
+        ],
+        [
+         "@L20.word+1.0",
+         0.03,
+         "quint"
+        ]
+       ]
+      }
+     ],
+     "why": "likely next words; values illustrative; the candidates appear only when the narration asks for the next word",
+     "in": {
+      "at": "@L20.word-0.4",
+      "dur": "std",
+      "preset": "rise"
+     }
+    },
+    {
+     "type": "text",
+     "id": "l20-ill",
+     "tier": "inkS",
+     "at": [
+      960,
+      900
+     ],
+     "text": "likely next words (illustrative)",
+     "in": {
+      "at": "@L20.word+0.4",
+      "dur": "std",
+      "preset": "rise"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "u3-tower21",
+   "time": [
+    111.2,
+    116.6
+   ],
+   "in": {
+    "at": 111.3,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 115.9,
+    "dur": "std"
+   },
+   "why": "'built a new architecture': the same desk, a layered tower assembling level by level on its beats; a slow push keeps the shot alive between the layer beats (no still stretch)",
+   "children": [
+    {
+     "type": "image",
+     "id": "tw0",
+     "asset": "tower0",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ]
+    },
+    {
+     "type": "image",
+     "id": "tw1",
+     "asset": "tower1",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ],
+     "in": {
+      "at": "@L21.team",
+      "dur": 0.16,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tw2",
+     "asset": "tower2",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ],
+     "in": {
+      "at": "@L21.google",
+      "dur": 0.16,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tw3",
+     "asset": "tower3",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ],
+     "in": {
+      "at": "@L21.built",
+      "dur": 0.16,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tw4",
+     "asset": "tower4",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ],
+     "in": {
+      "at": "@L21.new",
+      "dur": 0.16,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tw5",
+     "asset": "tower5",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ],
+     "in": {
+      "at": "@L21.architecture+0.15",
+      "dur": 0.16,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "image",
+     "id": "tw6",
+     "asset": "tower6",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ],
+     "in": {
+      "at": "@L21.around",
+      "dur": 0.16,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "id": "l21-cap",
+     "tier": "must",
+     "at": [
+      960,
+      118
+     ],
+     "text": "a new architecture, built around attention",
+     "in": {
+      "at": "@L21.new",
+      "dur": "std",
+      "preset": "rise"
+     }
+    }
+   ],
+   "anchor": [
+    972,
+    555
+   ],
+   "tracks": {
+    "scale": [
+     [
+      111.3,
+      1.0
+     ],
+     [
+      116.6,
+      1.045,
+      "sine"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "group",
+   "id": "u3-top22",
+   "time": [
+    115.5,
+    132.4
+   ],
+   "in": {
+    "at": 115.6,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 131.5,
+    "dur": "std"
+   },
+   "anchor": [
+    960,
+    480
+   ],
+   "tracks": {
+    "scale": [
+     [
+      115.6,
+      1.0
+     ],
+     [
+      122.8,
+      1.03,
+      "sine"
+     ],
+     [
+      126.2,
+      1.08,
+      "inoutquint"
+     ],
+     [
+      132.4,
+      1.08
+     ]
+    ]
+   },
+   "why": "attention made visible: arcs from the blank to the earlier words, their weight is their thickness; one word changes and the answer changes with it",
+   "children": [
+    {
+     "type": "image",
+     "id": "top-plate-22",
+     "asset": "desk_top",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ]
+    },
+    {
+     "type": "arcs",
+     "id": "l22-arcs",
+     "to": [
+      1593,
+      492
+     ],
+     "from": [
+      [
+       272,
+       492
+      ],
+      [
+       473,
+       492
+      ],
+      [
+       694,
+       492
+      ],
+      [
+       925,
+       492
+      ],
+      [
+       1146,
+       492
+      ],
+      [
+       1347,
+       492
+      ]
+     ],
+     "color": "#b8620f",
+     "minWidth": 6,
+     "maxWidth": 18,
+     "lift": 150,
+     "pulse": 0.7,
+     "pulseColor": "#fff3dc",
+     "tracks": {
+      "draw": [
+       [
+        "@L22.earlier",
+        0
+       ],
+       [
+        "@L22.words+0.4",
+        1,
+        "outquint"
+       ]
+      ],
+      "weights": [
+       [
+        "@L22.earlier",
+        [
+         0.3,
+         0.3,
+         0.3,
+         0.3,
+         0.3,
+         0.3
+        ]
+       ],
+       [
+        "@L22.mattered",
+        [
+         0.3,
+         0.3,
+         0.3,
+         0.3,
+         0.3,
+         0.3
+        ]
+       ],
+       [
+        "@L22.attention",
+        [
+         0.05,
+         0.55,
+         0.08,
+         0.95,
+         0.12,
+         0.06
+        ],
+        "inoutquint"
+       ],
+       [
+        "@N29.boat#2",
+        [
+         0.05,
+         0.55,
+         0.08,
+         0.95,
+         0.12,
+         0.06
+        ]
+       ],
+       [
+        "@N29.points",
+        [
+         0.02,
+         0.3,
+         0.03,
+         1.0,
+         0.06,
+         0.03
+        ],
+        "inoutquint"
+       ]
+      ]
+     },
+     "why": "weights are illustrative; the point is which word the blank looks at"
+    },
+    {
+     "type": "tiles",
+     "id": "l22-tiles",
+     "asset": "papertile",
+     "tier": "tile",
+     "tile": [
+      200,
+      100
+     ],
+     "gap": 16,
+     "at": [
+      960,
+      600
+     ],
+     "items": [
+      {
+       "word": "I",
+       "w": 150,
+       "at": 116.1
+      },
+      {
+       "word": "tied",
+       "w": 220,
+       "at": 116.18
+      },
+      {
+       "word": "my",
+       "w": 190,
+       "at": 116.26
+      },
+      {
+       "word": "boat",
+       "w": 240,
+       "at": 116.34,
+       "swap": [
+        [
+         "@N29.horse",
+         "horse"
+        ]
+       ],
+       "glow": [
+        [
+         "@N29.boat#2",
+         0
+        ],
+        [
+         "@N29.boat#2+0.3",
+         1
+        ],
+        [
+         "@N29.change",
+         1
+        ],
+        [
+         "@N29.change+0.3",
+         0.3
+        ],
+        [
+         "@N29.horse",
+         1
+        ]
+       ]
+      },
+      {
+       "word": "at",
+       "w": 170,
+       "at": 116.42
+      },
+      {
+       "word": "the",
+       "w": 200,
+       "at": 116.5
+      },
+      {
+       "word": "?",
+       "w": 260,
+       "at": 116.6,
+       "swap": [
+        [
+         "@N29.dock",
+         "dock"
+        ],
+        [
+         "@N29.change",
+         "?"
+        ],
+        [
+         "@N29.post",
+         "post"
+        ]
+       ],
+       "glow": [
+        [
+         "@N29.dock",
+         0
+        ],
+        [
+         "@N29.dock+0.3",
+         1
+        ],
+        [
+         "@N29.change",
+         0
+        ],
+        [
+         "@N29.post",
+         0
+        ],
+        [
+         "@N29.post+0.3",
+         1
+        ]
+       ]
+      }
+     ],
+     "why": "N29's sentence, word by word; dock and post are the expected answers"
+    },
+    {
+     "type": "text",
+     "id": "l22-cap",
+     "tier": "must",
+     "at": [
+      960,
+      150
+     ],
+     "text": "which earlier words matter for the next one?",
+     "in": {
+      "at": "@L22.which",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": "@N29:start",
+      "dur": "std"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n29-ill",
+     "tier": "inkS",
+     "at": [
+      960,
+      900
+     ],
+     "text": "line thickness: how much attention (illustrative)",
+     "in": {
+      "at": "@L22.attention",
+      "dur": "std",
+      "preset": "rise"
+     }
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "u3-cards30",
+   "time": [
+    131.5,
+    140.4
+   ],
+   "in": {
+    "at": 131.6,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 138.6,
+    "dur": "std"
+   },
+   "anchor": [
+    960,
+    537
+   ],
+   "tracks": {
+    "scale": [
+     [
+      131.6,
+      1.05
+     ],
+     [
+      140.4,
+      1.0,
+      "sine"
+     ]
+    ]
+   },
+   "why": "the same desk seen from the front: two cards, English on the left, the other language on the right. In 2017 the same card settles: correct German, then correct French.",
+   "children": [
+    {
+     "type": "image",
+     "id": "cards-plate-30",
+     "asset": "desk_cards",
+     "box": [
+      -192,
+      -54,
+      2304,
+      1188
+     ]
+    },
+    {
+     "type": "text",
+     "id": "n30-en-l",
+     "tier": "source",
+     "at": [
+      486,
+      372
+     ],
+     "text": "English"
+    },
+    {
+     "type": "typewriter",
+     "id": "n30-en",
+     "tier": "ink",
+     "at": [
+      486,
+      500
+     ],
+     "wrap": 470,
+     "start": "@N30:start",
+     "cps": 200,
+     "caret": false,
+     "text": "I tied my boat at the dock."
+    },
+    {
+     "type": "flap",
+     "id": "n30-f1",
+     "tier": "flapS",
+     "at": [
+      1422,
+      525
+     ],
+     "cell": [
+      39,
+      80
+     ],
+     "gap": 1,
+     "cellFill": "#1c140b",
+     "charStagger": 0.015,
+     "steps": [
+      [
+       -1000000000.0,
+       "                  "
+      ],
+      [
+       133.7,
+       "czp  rr wjnjün zgm"
+      ],
+      [
+       133.85,
+       "afä lf   m lf qc z"
+      ],
+      [
+       134.0,
+       "zebptm wfömgfbql x"
+      ],
+      [
+       134.15,
+       "g yvdouusmof poyäp"
+      ],
+      [
+       134.3,
+       "c cqb  kq üèatä  j"
+      ],
+      [
+       134.45,
+       "évéäykio ésql fiüz"
+      ],
+      [
+       134.6,
+       "dblosü uxillcfè iè"
+      ],
+      [
+       134.75,
+       "süah nleta j hjgäe"
+      ],
+      [
+       134.9,
+       " w  öiibrtoqha mf "
+      ],
+      [
+       135.05,
+       "aveqqnfcbxwmxcodu "
+      ],
+      [
+       "@N30.german-0.15",
+       "Ich band mein Boot"
+      ],
+      [
+       "@N30.french+0.75",
+       "J'ai attaché mon"
+      ]
+     ],
+     "why": "correct translations: German 'Ich band mein Boot am Steg fest.', French \"J'ai attaché mon bateau au quai.\" (plan/facts.md)"
+    },
+    {
+     "type": "flap",
+     "id": "n30-f2",
+     "tier": "flapS",
+     "at": [
+      1422,
+      611
+     ],
+     "cell": [
+      39,
+      80
+     ],
+     "gap": 1,
+     "cellFill": "#1c140b",
+     "charStagger": 0.015,
+     "steps": [
+      [
+       -1000000000.0,
+       "               "
+      ],
+      [
+       133.8,
+       "xèw vziég fhgxg"
+      ],
+      [
+       133.95,
+       "kmuvräanhjmcf  "
+      ],
+      [
+       134.1,
+       " lw  u   yärcyè"
+      ],
+      [
+       134.25,
+       "hd éu ud uki j "
+      ],
+      [
+       134.4,
+       "éèptzndw wcjajb"
+      ],
+      [
+       134.55,
+       " päpèifghdy wdl"
+      ],
+      [
+       134.7,
+       " ücu irmuo wu q"
+      ],
+      [
+       134.85,
+       "ärfwsküqjäehtfè"
+      ],
+      [
+       135.0,
+       "èdv exiuimazhua"
+      ],
+      [
+       135.15,
+       " m ösuhuysvdkw "
+      ],
+      [
+       "@N30.german",
+       "am Steg fest."
+      ],
+      [
+       "@N30.french+0.9",
+       "bateau au quai."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "id": "n30-de",
+     "tier": "amberS",
+     "at": [
+      1422,
+      318
+     ],
+     "text": "German: 28.4 BLEU",
+     "in": {
+      "at": "@N30.german+0.2",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": "@N30.french+0.6",
+      "dur": "quick"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n30-de2",
+     "tier": "source",
+     "at": [
+      1422,
+      376
+     ],
+     "text": "a new record",
+     "in": {
+      "at": "@N30.german+0.35",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": "@N30.french+0.6",
+      "dur": "quick"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n30-fr",
+     "tier": "amberS",
+     "at": [
+      1422,
+      318
+     ],
+     "text": "French: 41.8 BLEU",
+     "in": {
+      "at": "@N30.french+0.9",
+      "dur": "std",
+      "preset": "rise"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n30-fr2",
+     "tier": "source",
+     "at": [
+      1422,
+      376
+     ],
+     "text": "best single model",
+     "in": {
+      "at": "@N30.french+1.05",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "why": "the abstract: 'a new single-model state-of-the-art BLEU score of 41.8' (arXiv 1706.03762)"
+    },
+    {
+     "type": "text",
+     "id": "n30-src",
+     "tier": "source",
+     "at": [
+      960,
+      120
+     ],
+     "text": "WMT 2014 test scores (BLEU) · Vaswani et al., 2017",
+     "in": {
+      "at": "@N30.german+0.5",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "why": "BLEU is the standard machine-translation score; 28.4 beat every earlier result for English to German"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "u3-tower23",
+   "time": [
+    139.3,
+    153.2
+   ],
+   "in": {
+    "at": 139.4,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 152.4,
+    "dur": "slow"
+   },
+   "children": [
+    {
+     "type": "group",
+     "id": "tw6-cam",
+     "anchor": [
+      973,
+      560
+     ],
+     "tracks": {
+      "scale": [
+       [
+        139.4,
+        1.0
+       ],
+       [
+        148.3,
+        1.07,
+        "sine"
+       ],
+       [
+        150.0,
+        1.1,
+        "inoutquint"
+       ],
+       [
+        152.6,
+        1.14,
+        "sine"
+       ]
+      ],
+      "blur": [
+       [
+        148.2,
+        0
+       ],
+       [
+        149.2,
+        9,
+        "inoutquint"
+       ]
+      ],
+      "brightness": [
+       [
+        148.2,
+        1.0
+       ],
+       [
+        149.2,
+        0.45,
+        "inoutquint"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "tw6-plate",
+       "asset": "tower6",
+       "box": [
+        -192,
+        -54,
+        2304,
+        1188
+       ]
+      },
+      {
+       "type": "gradient",
+       "id": "tw6-glow",
+       "blend": "lighter",
+       "radial": [
+        973,
+        560,
+        40,
+        973,
+        560,
+        520
+       ],
+       "stops": [
+        [
+         0,
+         "rgba(255,180,90,0.35)"
+        ],
+        [
+         1,
+         "rgba(255,180,90,0)"
+        ]
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          145.4,
+          0
+         ],
+         [
+          "@N32.still",
+          0
+         ],
+         [
+          "@N32.inside+0.4",
+          1,
+          "inoutquint"
+         ],
+         [
+          149.0,
+          1
+         ]
+        ]
+       },
+       "why": "'that design is still inside': the tower glows from within"
+      },
+      {
+       "type": "space3d",
+       "id": "tw6-feed",
+       "camera": {
+        "fov": 40,
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "target": [
+         0,
+         0,
+         -1
+        ]
+       },
+       "fog": {
+        "near": 1000,
+        "far": 2000,
+        "min": 1
+       },
+       "time": [
+        142.4,
+        145.8
+       ],
+       "out": {
+        "at": 145.0,
+        "dur": "std"
+       },
+       "entities": [
+        {
+         "type": "swarm",
+         "id": "text-in",
+         "count": 420,
+         "asset": "cream",
+         "size": 0.75,
+         "seed": 91,
+         "streak": 0.6,
+         "show": [
+          [
+           0,
+           0
+          ],
+          [
+           "@L23.learn-0.3",
+           0
+          ],
+          [
+           "@L23.vast",
+           1,
+           "quint"
+          ]
+         ],
+         "formations": [
+          {
+           "at": 0,
+           "shape": {
+            "kind": "stream",
+            "points": [
+             [
+              -58,
+              13,
+              -60
+             ],
+             [
+              -24,
+              6.5,
+              -60
+             ],
+             [
+              -7,
+              2.6,
+              -60
+             ],
+             [
+              0.1,
+              1.2,
+              -60
+             ]
+            ],
+            "speed": 18,
+            "spread": 3.5
+           }
+          }
+         ],
+         "why": "'vast collections of text': human-written text (the cream tiles of chapter one) pours into the tower"
+        }
+       ],
+       "why": "a small 3D space over the tower plate so the stream of text tiles can fall into the tower's top with real depth"
+      }
+     ],
+     "why": "a slow push on the tower while it is named; it dims and softens behind the ChatGPT line so the words carry the frame; the push continues gently through the ChatGPT line so the frame never freezes"
+    },
+    {
+     "type": "text",
+     "id": "l23-title",
+     "tier": "title",
+     "at": [
+      960,
+      175
+     ],
+     "text": "Transformer",
+     "in": {
+      "at": "@L23.transformer",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": "@N32.today",
+      "dur": "std"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n32-chat",
+     "tier": "title",
+     "style": {
+      "align": "right"
+     },
+     "at": [
+      1112,
+      560
+     ],
+     "text": "ChatGP",
+     "in": {
+      "at": "@N32.the#2-0.1",
+      "dur": "std",
+      "preset": "rise"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n32-t",
+     "tier": "title",
+     "style": {
+      "align": "left",
+      "color": "#ffcf7a"
+     },
+     "at": [
+      1112,
+      560
+     ],
+     "text": "T",
+     "anchor": [
+      1114,
+      525
+     ],
+     "in": {
+      "at": "@N32.the#2-0.1",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "tracks": {
+      "scale": [
+       [
+        "@N32.t",
+        1.0
+       ],
+       [
+        "@N32.t+0.25",
+        1.3,
+        "outquint"
+       ],
+       [
+        "@N32.t+0.7",
+        1.0,
+        "inoutquint"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "id": "n32-gen",
+     "tier": "must",
+     "style": {
+      "align": "right"
+     },
+     "at": [
+      1136,
+      690
+     ],
+     "text": "Generative Pre-trained ",
+     "in": {
+      "at": "@N32.stands",
+      "dur": "std",
+      "preset": "rise"
+     }
+    },
+    {
+     "type": "text",
+     "id": "n32-tr",
+     "tier": "amber",
+     "style": {
+      "align": "left"
+     },
+     "at": [
+      1136,
+      690
+     ],
+     "text": "Transformer",
+     "in": {
+      "at": "@N32.transformer",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "why": "GPT stands for Generative Pre-trained Transformer (OpenAI, 2018)"
+    }
+   ],
+   "why": "the finished layer stack on the desk: the Transformer is named, text pours in, and the T of ChatGPT is traced back to it"
+  },
+  {
+   "type": "group",
+   "id": "u3-winout",
+   "time": [
+    152.1,
+    154.4
+   ],
+   "in": {
+    "at": 152.2,
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 153.5,
+    "dur": "std"
+   },
+   "anchor": [
+    960,
+    556
+   ],
+   "tracks": {
+    "scale": [
+     [
+      152.2,
+      3.4
+     ],
+     [
+      154.2,
+      1.0,
+      "outquint"
+     ]
+    ]
+   },
+   "why": "back out through the same window into today's sky: the push-through of b13 reversed",
+   "children": [
+    {
+     "type": "image",
+     "id": "win-out",
+     "asset": "window",
+     "box": [
+      -480,
+      -270,
+      2880,
+      1620
+     ]
+    }
+   ]
+  }
+ ]
+}

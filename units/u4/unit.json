@@ -1,0 +1,1241 @@
+{
+ "type": "group",
+ "id": "u4",
+ "chapter": "The series",
+ "time": [
+  153.2,
+  177.0
+ ],
+ "in": {
+  "at": 153.3,
+  "dur": 0.9,
+  "preset": "fade"
+ },
+ "out": {
+  "at": 176.2,
+  "dur": 0.77
+ },
+ "place": "today's night sky over the city, the same sky as chapter one",
+ "why": "the promise of the series as a path through the sky, left to right, 2017 to today; then the film closes on the single token it opened on",
+ "children": [
+  {
+   "type": "gradient",
+   "id": "u4-sky",
+   "linear": [
+    0,
+    0,
+    0,
+    1080
+   ],
+   "stops": [
+    [
+     0,
+     "$sky0"
+    ],
+    [
+     0.45,
+     "$sky1"
+    ],
+    [
+     0.85,
+     "#131a2a"
+    ],
+    [
+     1,
+     "#131a2a"
+    ]
+   ]
+  },
+  {
+   "type": "space3d",
+   "id": "u4-world",
+   "camera": {
+    "fov": 40,
+    "pos": [
+     [
+      153.3,
+      [
+       -66,
+       23,
+       36
+      ]
+     ],
+     [
+      155.6,
+      [
+       -62,
+       27,
+       48
+      ],
+      "sine"
+     ],
+     [
+      157.6,
+      [
+       -30,
+       28,
+       80
+      ],
+      "inoutquint"
+     ],
+     [
+      158.3,
+      [
+       -44,
+       22,
+       31
+      ],
+      "inoutquint"
+     ],
+     [
+      159.6,
+      [
+       -42,
+       22,
+       29.5
+      ],
+      "sine"
+     ],
+     [
+      160.3,
+      [
+       42,
+       33,
+       52
+      ],
+      "inoutquint"
+     ],
+     [
+      161.8,
+      [
+       44,
+       33,
+       50
+      ],
+      "sine"
+     ],
+     [
+      163.4,
+      [
+       0.001,
+       31,
+       126
+      ],
+      "inoutquint"
+     ],
+     [
+      171.6,
+      [
+       0.001,
+       30,
+       118
+      ],
+      "sine"
+     ],
+     [
+      173.6,
+      [
+       0.001,
+       22.18,
+       2.3
+      ],
+      "inoutquint",
+      "log"
+     ],
+     [
+      177.0,
+      [
+       0.001,
+       22.18,
+       2.0
+      ],
+      "sine"
+     ]
+    ],
+    "target": [
+     [
+      153.3,
+      [
+       -26,
+       22.5,
+       0
+      ]
+     ],
+     [
+      155.6,
+      [
+       -18,
+       22.5,
+       0
+      ],
+      "sine"
+     ],
+     [
+      157.6,
+      [
+       0,
+       24,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      158.3,
+      [
+       -48,
+       19,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      159.6,
+      [
+       -48,
+       19,
+       0
+      ]
+     ],
+     [
+      160.3,
+      [
+       52,
+       29,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      161.8,
+      [
+       52,
+       29,
+       0
+      ]
+     ],
+     [
+      163.4,
+      [
+       0,
+       23,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      171.6,
+      [
+       0,
+       23,
+       0
+      ]
+     ],
+     [
+      173.6,
+      [
+       0,
+       22.18,
+       0
+      ],
+      "inoutquint"
+     ],
+     [
+      177.0,
+      [
+       0,
+       22.18,
+       0
+      ]
+     ]
+    ],
+    "why": "establish the path; arrive at the first ability as it is named; travel to the last as it is named; pull back for the whole span; then push into the one token, framed exactly as the first shot"
+   },
+   "fog": {
+    "near": 90,
+    "far": 520,
+    "min": 0.28
+   },
+   "focus": {
+    "dist": [
+     [
+      153.3,
+      90
+     ],
+     [
+      158.3,
+      31
+     ],
+     [
+      160.3,
+      52
+     ],
+     [
+      163.4,
+      126
+     ],
+     [
+      171.6,
+      118
+     ],
+     [
+      173.6,
+      2.3
+     ]
+    ],
+    "aperture": [
+     [
+      153.3,
+      2
+     ],
+     [
+      171.6,
+      2
+     ],
+     [
+      173.6,
+      6
+     ]
+    ]
+   },
+   "entities": [
+    {
+     "type": "panel",
+     "id": "skyline4",
+     "asset": "skyline",
+     "size": [
+      3840,
+      1280
+     ],
+     "at": [
+      0,
+      -302,
+      -1400
+     ],
+     "width": 4300,
+     "noFog": true,
+     "noBlur": true
+    },
+    {
+     "type": "swarm",
+     "id": "traffic4",
+     "count": 520,
+     "asset": "token",
+     "size": 2.4,
+     "seed": 121,
+     "opacity": 0.7,
+     "streak": 1.2,
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          -900,
+          -265,
+          -1150
+         ],
+         [
+          -100,
+          -250,
+          -1050
+         ],
+         [
+          600,
+          -258,
+          -1080
+         ],
+         [
+          1300,
+          -270,
+          -1180
+         ]
+        ],
+        "speed": 30,
+        "spread": 140,
+        "flat": true
+       }
+      }
+     ],
+     "why": "ambient layer: the city's traffic continues under the path"
+    },
+    {
+     "type": "line3d",
+     "id": "u4-path",
+     "points": [
+      [
+       -80,
+       16,
+       0
+      ],
+      [
+       -56,
+       18,
+       0
+      ],
+      [
+       -28,
+       21,
+       0
+      ],
+      [
+       0,
+       24,
+       0
+      ],
+      [
+       28,
+       27,
+       0
+      ],
+      [
+       56,
+       30,
+       0
+      ],
+      [
+       90,
+       33,
+       0
+      ]
+     ],
+     "color": "rgba(255,207,122,0.55)",
+     "width": 6,
+     "glow": 14,
+     "tracks": {
+      "draw": [
+       [
+        153.6,
+        0
+       ],
+       [
+        155.2,
+        1,
+        "inoutquint"
+       ]
+      ],
+      "opacity": [
+       [
+        171.4,
+        1
+       ],
+       [
+        172.4,
+        0
+       ]
+      ]
+     },
+     "why": "the path of the series, 2017 on the left, today on the right"
+    },
+    {
+     "type": "swarm",
+     "id": "u4-river",
+     "count": 900,
+     "asset": "token",
+     "size": 0.55,
+     "seed": 131,
+     "streakMin": 1.0,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       155.0,
+       0
+      ],
+      [
+       156.6,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        171.4,
+        1
+       ],
+       [
+        172.6,
+        0
+       ]
+      ]
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "stream",
+        "points": [
+         [
+          -80,
+          16,
+          0
+         ],
+         [
+          -56,
+          18,
+          0
+         ],
+         [
+          -28,
+          21,
+          0
+         ],
+         [
+          0,
+          24,
+          0
+         ],
+         [
+          28,
+          27,
+          0
+         ],
+         [
+          56,
+          30,
+          0
+         ],
+         [
+          90,
+          33,
+          0
+         ]
+        ],
+        "speed": 7,
+        "spread": 3.5
+       }
+      }
+     ],
+     "why": "tokens keep flowing along it: the work of chapter two continues. They join only once the path has drawn, so the line always leads."
+    },
+    {
+     "type": "swarm",
+     "id": "ab0",
+     "count": 27,
+     "asset": "token",
+     "size": 0.92,
+     "seed": 100,
+     "streakMin": 1.2,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       155.70000000000002,
+       0
+      ],
+      [
+       156.3,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        172.1,
+        1
+       ],
+       [
+        172.75,
+        0,
+        "in"
+       ]
+      ]
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         -56,
+         24,
+         -10
+        ],
+        "size": [
+         9.0,
+         6.0,
+         6.0
+        ],
+        "drift": 0.8
+       }
+      },
+      {
+       "at": 155.9,
+       "dur": 1.0,
+       "stagger": 0.35,
+       "order": "distance",
+       "shape": {
+        "kind": "cube",
+        "n": 3,
+        "side": 3.0,
+        "center": [
+         -56,
+         18,
+         0
+        ],
+        "shell": true
+       }
+      },
+      {
+       "at": 171.5,
+       "dur": 0.9,
+       "stagger": 0.3,
+       "order": "distance",
+       "ease": "inoutquint",
+       "shape": {
+        "kind": "point",
+        "center": [
+         0,
+         22,
+         0
+        ]
+       }
+      }
+     ],
+     "why": "one ability growing into the next: each cluster larger than the one before (sizes illustrative)"
+    },
+    {
+     "type": "swarm",
+     "id": "ab1",
+     "count": 64,
+     "asset": "token",
+     "size": 1.1500000000000001,
+     "seed": 101,
+     "streakMin": 1.2,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       156.02,
+       0
+      ],
+      [
+       156.62,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        172.1,
+        1
+       ],
+       [
+        172.75,
+        0,
+        "in"
+       ]
+      ]
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         -28,
+         27,
+         -10
+        ],
+        "size": [
+         15.0,
+         10.0,
+         10.0
+        ],
+        "drift": 0.8
+       }
+      },
+      {
+       "at": 156.22,
+       "dur": 1.0,
+       "stagger": 0.35,
+       "order": "distance",
+       "shape": {
+        "kind": "cube",
+        "n": 4,
+        "side": 5.0,
+        "center": [
+         -28,
+         21,
+         0
+        ],
+        "shell": true
+       }
+      },
+      {
+       "at": 171.56,
+       "dur": 0.9,
+       "stagger": 0.3,
+       "order": "distance",
+       "ease": "inoutquint",
+       "shape": {
+        "kind": "point",
+        "center": [
+         0,
+         22,
+         0
+        ]
+       }
+      }
+     ],
+     "why": "one ability growing into the next: each cluster larger than the one before (sizes illustrative)"
+    },
+    {
+     "type": "swarm",
+     "id": "ab2",
+     "count": 125,
+     "asset": "token",
+     "size": 1.3800000000000001,
+     "seed": 102,
+     "streakMin": 1.2,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       156.34,
+       0
+      ],
+      [
+       156.94,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        172.1,
+        1
+       ],
+       [
+        172.75,
+        0,
+        "in"
+       ]
+      ]
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         0,
+         30,
+         -10
+        ],
+        "size": [
+         22.5,
+         15.0,
+         15.0
+        ],
+        "drift": 0.8
+       }
+      },
+      {
+       "at": 156.54,
+       "dur": 1.0,
+       "stagger": 0.35,
+       "order": "distance",
+       "shape": {
+        "kind": "cube",
+        "n": 5,
+        "side": 7.5,
+        "center": [
+         0,
+         24,
+         0
+        ],
+        "shell": true
+       }
+      },
+      {
+       "at": 171.62,
+       "dur": 0.9,
+       "stagger": 0.3,
+       "order": "distance",
+       "ease": "inoutquint",
+       "shape": {
+        "kind": "point",
+        "center": [
+         0,
+         22,
+         0
+        ]
+       }
+      }
+     ],
+     "why": "one ability growing into the next: each cluster larger than the one before (sizes illustrative)"
+    },
+    {
+     "type": "swarm",
+     "id": "ab3",
+     "count": 216,
+     "asset": "token",
+     "size": 1.5333333333333334,
+     "seed": 103,
+     "streakMin": 1.2,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       156.66000000000003,
+       0
+      ],
+      [
+       157.26000000000002,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        172.1,
+        1
+       ],
+       [
+        172.75,
+        0,
+        "in"
+       ]
+      ]
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         28,
+         33,
+         -10
+        ],
+        "size": [
+         30.0,
+         20.0,
+         20.0
+        ],
+        "drift": 0.8
+       }
+      },
+      {
+       "at": 156.86,
+       "dur": 1.0,
+       "stagger": 0.35,
+       "order": "distance",
+       "shape": {
+        "kind": "cube",
+        "n": 6,
+        "side": 10.0,
+        "center": [
+         28,
+         27,
+         0
+        ],
+        "shell": true
+       }
+      },
+      {
+       "at": 171.68,
+       "dur": 0.9,
+       "stagger": 0.3,
+       "order": "distance",
+       "ease": "inoutquint",
+       "shape": {
+        "kind": "point",
+        "center": [
+         0,
+         22,
+         0
+        ]
+       }
+      }
+     ],
+     "why": "one ability growing into the next: each cluster larger than the one before (sizes illustrative)"
+    },
+    {
+     "type": "swarm",
+     "id": "ab4",
+     "count": 343,
+     "asset": "token",
+     "size": 1.7085714285714286,
+     "seed": 104,
+     "streakMin": 1.2,
+     "show": [
+      [
+       0,
+       0
+      ],
+      [
+       156.98000000000002,
+       0
+      ],
+      [
+       157.58,
+       1,
+       "quint"
+      ]
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        172.1,
+        1
+       ],
+       [
+        172.75,
+        0,
+        "in"
+       ]
+      ]
+     },
+     "formations": [
+      {
+       "at": 0,
+       "shape": {
+        "kind": "scatter",
+        "center": [
+         56,
+         36,
+         -10
+        ],
+        "size": [
+         39.0,
+         26.0,
+         26.0
+        ],
+        "drift": 0.8
+       }
+      },
+      {
+       "at": 157.18,
+       "dur": 1.0,
+       "stagger": 0.35,
+       "order": "distance",
+       "shape": {
+        "kind": "cube",
+        "n": 7,
+        "side": 13.0,
+        "center": [
+         56,
+         30,
+         0
+        ],
+        "shell": true
+       }
+      },
+      {
+       "at": 171.74,
+       "dur": 0.9,
+       "stagger": 0.3,
+       "order": "distance",
+       "ease": "inoutquint",
+       "shape": {
+        "kind": "point",
+        "center": [
+         0,
+         22,
+         0
+        ]
+       }
+      }
+     ],
+     "why": "one ability growing into the next: each cluster larger than the one before (sizes illustrative)"
+    },
+    {
+     "type": "panel",
+     "id": "hero-end",
+     "asset": "token_hero",
+     "size": [
+      781,
+      666
+     ],
+     "at": [
+      0,
+      22,
+      0
+     ],
+     "width": 0.62,
+     "in": {
+      "at": 172.5,
+      "dur": "slow",
+      "preset": "fade"
+     },
+     "tracks": {
+      "rotate": [
+       [
+        172.9,
+        -4
+       ],
+       [
+        177,
+        2,
+        "sine"
+       ]
+      ]
+     },
+     "why": "ring closure: the same single token the film opened on"
+    },
+    {
+     "type": "label3d",
+     "id": "l24-first",
+     "at": [
+      -56,
+      18,
+      0
+     ],
+     "dx": -40,
+     "dy": 170,
+     "tier": "amber",
+     "style": {
+      "align": "left"
+     },
+     "text": "predicting the next word",
+     "in": {
+      "at": "@L24.predicting",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 159.6,
+      "dur": "quick"
+     },
+     "why": "leaves before the camera turns away to the newest node; it returns on the wide shot (l24-first-wide)"
+    },
+    {
+     "type": "label3d",
+     "id": "l24-first-wide",
+     "at": [
+      -56,
+      18,
+      0
+     ],
+     "dx": -40,
+     "dy": 170,
+     "tier": "amber",
+     "style": {
+      "align": "left"
+     },
+     "text": "predicting the next word",
+     "in": {
+      "at": 163.0,
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l24-last",
+     "at": [
+      56,
+      30,
+      0
+     ],
+     "dx": 60,
+     "dy": -260,
+     "tier": "amber",
+     "style": {
+      "align": "right"
+     },
+     "text": "agentic systems doing jobs",
+     "in": {
+      "at": "@L24.agentic",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l25-2017",
+     "at": [
+      -56,
+      18,
+      0
+     ],
+     "dy": -90,
+     "tier": "cold",
+     "text": "2017",
+     "in": {
+      "at": "@L25.twenty",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l25-today",
+     "at": [
+      56,
+      30,
+      0
+     ],
+     "dy": 230,
+     "tier": "cold",
+     "text": "today",
+     "in": {
+      "at": "@L25.today",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     }
+    }
+   ],
+   "why": "the same sky again, the path of the series drawn through it; the camera visits the first and newest ability and returns to the single token"
+  },
+  {
+   "type": "text",
+   "id": "l25-u",
+   "tier": "must",
+   "at": [
+    540,
+    960
+   ],
+   "text": "understand",
+   "in": {
+    "at": "@L25.understanding",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 171.9,
+    "dur": "std"
+   }
+  },
+  {
+   "type": "text",
+   "id": "l25-use",
+   "tier": "must",
+   "at": [
+    960,
+    960
+   ],
+   "text": "use",
+   "in": {
+    "at": "@L25.use",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 171.9,
+    "dur": "std"
+   }
+  },
+  {
+   "type": "text",
+   "id": "l25-live",
+   "tier": "must",
+   "at": [
+    1380,
+    960
+   ],
+   "text": "live through",
+   "in": {
+    "at": "@L25.live",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 171.9,
+    "dur": "std"
+   },
+   "why": "the series' three promises, each as it is spoken"
+  },
+  {
+   "type": "text",
+   "id": "end-num",
+   "tier": "number",
+   "at": [
+    960,
+    196
+   ],
+   "text": "3.2 quadrillion",
+   "in": {
+    "at": 173.8,
+    "dur": "slow",
+    "preset": "rise"
+   }
+  },
+  {
+   "type": "text",
+   "id": "end-cap",
+   "tier": "must",
+   "at": [
+    960,
+    290
+   ],
+   "text": "tokens processed every month",
+   "in": {
+    "at": 174.1,
+    "dur": "slow",
+    "preset": "rise"
+   },
+   "why": "the opening's own words, back where they started (ring structure)"
+  },
+  {
+   "type": "text",
+   "id": "end-series",
+   "tier": "source",
+   "at": [
+    960,
+    985
+   ],
+   "text": "An explainer series",
+   "in": {
+    "at": 174.6,
+    "dur": "slow",
+    "preset": "rise"
+   }
+  },
+  {
+   "type": "gradient",
+   "id": "u4-vignette",
+   "radial": [
+    960,
+    540,
+    380,
+    960,
+    540,
+    1150
+   ],
+   "stops": [
+    [
+     0,
+     "rgba(0,0,0,0)"
+    ],
+    [
+     1,
+     "rgba(0,0,0,0.5)"
+    ]
+   ]
+  }
+ ]
+}

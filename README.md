@@ -1,14 +1,15 @@
 # 3.2 Quadrillion Tokens · Claude "scale" cut
 
-A new cut of the published Quadrillion explainer, built as a system rather than a single video file:
+A new cut of the published Quadrillion explainer, built as a system rather than a single video file.
 
 | Layer | Where | What it holds |
 |---|---|---|
-| Player (video-agnostic) | `engine/player.js`, `engine/index.html` | Draws any film described in JSON: plates, stages with a camera, text, paths, token flocks. Knows nothing about this film. |
-| Decisions (video-specific) | `video.json`, `units/*/direction.json`, `cues.json`, `assets/audio/cues.json` | Every timing, position, word, camera move and mix decision. |
-| Assets (video-specific) | `assets/` | Blender renders (plates and sequences), sprites, fonts, narration, score stems. |
+| Compiler (video-agnostic) | `engine/compiler.js`, `engine/audio.js`, `engine/index.html` | Draws and mixes any film described in JSON: 2D nodes (text, typewriter, split-flap, counter, tiles, bars, arcs, waveform, images, gradients), a 3D space with a camera (swarms, panels, 3D labels, lines), word-anchored time, and the sound mix. It knows nothing about this film. |
+| Decisions (video-specific) | `video.json`, `units/u1..u4/unit.json`, `cues.json` | Every word, timing, position, camera key, style token, beat and mix decision, each with its `why`. Times are written as words of the narration (`@L17.cognitive+0.2`), so moving a pause moves everything after it. |
+| Assets (video-specific) | `assets/`, listed in `assets/manifest.json` | Blender plates and sprites, fonts, the voice clips, the score stems. Each file has its sha256 and its reason. |
 
-Iterate by changing the JSON (or the authoring scripts that write it) and the assets, then re-render.
+Every change is a JSON field or an asset. Nothing is generated: the JSON is written by hand and is the only
+place a decision lives. Tools only make assets (`tools/blender`, `tools/sprites`, `tools/voice`) or measure (`tools/qa`).
 
 ## Watch it in a browser
 ```
@@ -16,21 +17,21 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 Open `http://127.0.0.1:8000/engine/index.html` and click the film to play it from the start with sound.
 
-## Rebuild
+## Check and render
 ```
-python3 tools/author/u1.py && python3 tools/author/u2.py && python3 tools/author/u3.py && python3 tools/author/u4.py
-python3 tools/qa/layout.py u1 && python3 tools/qa/load.py u1      # and u2, u3, u4
-python3 tools/qa/drift.py u1 u2 u3 u4                             # text printed on objects stays safe and large through every camera frame
-python3 tools/audio/mix.py                                         # writes assets/audio/mix.wav and reviews/audio-table.md
-python3 tools/qa/contrast.py                                       # WCAG contrast of every label, measured on rendered frames
-python3 tools/qa/preflight.py                                      # must pass: no placeholders, no missing or stale files, nothing private
-node tools/render.mjs --out renders/quadrillion-claude-scale.mp4   # frames, then the MP4 with the mix (about an hour on 4 CPU cores)
-python3 tools/qa/gate_frames.py renders/quadrillion-claude-scale.mp4 reviews/r3-evidence   # contact sheets, phone view, seams, still stretches
+python3 tools/assets/manifest.py                                   # after any asset change
+python3 tools/qa/preflight.py                                      # must pass: hashes, why fields, ids, times, nothing private
+node tools/render.mjs --quiet --qa qa/text.json --every 0.25       # log every readable text at every quarter second
+python3 tools/qa/text_check.py qa/text.json --out reviews/r4-text.md   # size, title-safe, overlaps
+node tools/render.mjs --sound renders/mix.wav                      # the mix and its loudness report
+node tools/render.mjs --out renders/quadrillion-claude-scale.mp4   # the film (about an hour on 4 CPU cores)
+python3 tools/qa/contrast.py renders/quadrillion-claude-scale.mp4 --out reviews/r4-contrast.md
+python3 tools/qa/gate_frames.py renders/quadrillion-claude-scale.mp4 reviews/r4-evidence
 ```
-Blender scripts that make every plate and sequence are in `tools/blender/` (Blender 5.3, Cycles).
 
 ## Read first
-- `plan/DIRECTOR.md`: the idea, the style, the beat sheet and the reasons behind each choice.
-- `plan/facts.md`: every number in the film and its source.
-- `reviews/`: the review gate, the measured audio table and the evidence frames.
+- `plan/DIRECTOR.md`: the idea, the style and the arc, and where each decision is recorded.
+- `plan/facts.md`: every number and example on screen, and its source.
+- `reviews/r4-weaknesses.md`: the 100 weaknesses of round 3 and how each was fixed.
+- `reviews/r4-gate.md`: the review gate for this cut.
 - `AGENTS.md`: how agents work on this branch, and the HQ.json conversation.

@@ -1,0 +1,10 @@
+{"title":"smoke","frame":[1920,1080],"fps":30,"duration":"@N02:end+1","cues":"../../cues.json",
+ "style":{"palette":{"background":"#070b16","amber":"#f2a64a","cream":"#f3e7d3"},
+   "type":{"must":{"family":"Plex Sans","weight":600,"size":72,"color":"#f3e7d3"},"title":{"family":"Plex Sans","weight":600,"size":104,"color":"#f3e7d3","align":"center"}},
+   "motion":{"dur":{"quick":0.35,"std":0.6,"slow":1.2},"enter":"quint","exit":"in","presets":{"fade":{"opacity":0},"rise":{"opacity":0,"y":40,"blur":8}}}},
+ "fonts":[{"family":"Plex Sans","weight":600,"src":"../../assets/fonts/IBMPlexSans-SemiBold.ttf"}],
+ "assets":{"tile":{"src":"../../assets/sprites/tile_amber.webp"},"keys":{"kind":"audio","src":"../../assets/audio/score/keys.flac"},"pad":{"kind":"audio","src":"../../assets/audio/score/pad.flac"}},
+ "units":[{"src":"unit.json"}],
+ "audio":{"sampleRate":48000,"voice":{"lufs":-16,"eq":{"cloned":[{"type":"peak","hz":7500,"db":9,"q":1.2}]}},
+   "music":{"stems":[{"asset":"keys"},{"asset":"pad"}],"edit":{"start":0.02,"pieces":[[0.73,120.02],[94.68,150.0]],"xfade":0.04},"under_voice_db":22,"duck":{"depth":8,"attack":0.05,"release":0.4},"automation":[[0,-60],[1.2,0]]},
+   "effects":[],"master":{"lufs":-14,"true_peak":-1}}}

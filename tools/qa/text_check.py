@@ -1,0 +1,41 @@
+"""Measured text checks from the renderer's QA log (node tools/render.mjs --qa qa/text.json --every 0.25).
+
+  python3 tools/qa/text_check.py qa/text.json [--out reviews/r4-text.md]
+
+For every readable text (texture is never logged) at every sample where it is at least 60% opaque:
+  - effective size >= its class minimum: titles 80, must-read 63, secondary (source/inkS tiers) 48
+  - its box inside title-safe (90%: 96..1824 x 54..1026)
+  - no two readable boxes overlap
+  - no on-screen string says 'learn' (narration may; on-screen claims about the model may not)
+Exit 1 on any failure."""
+import json, sys, re
+SAFE = (96, 54, 1824, 1026)
+SECONDARY = {'source', 'sourceL', 'inkS'}; TITLE = {'title'}
+def minimum(tier): return 80 if tier in TITLE else 48 if tier in SECONDARY else 63
+def main():
+    src = sys.argv[1]; out = sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else None
+    data = json.load(open(src)); fails = {}; n = 0
+    def fail(kind, key, t, msg):
+        k = (kind, key); f = fails.setdefault(k, {'kind': kind, 'key': key, 'from': t, 'to': t, 'msg': msg}); f['to'] = t
+    for s in data:
+        t = s['t']; vis = [x for x in s['texts'] if x['alpha'] >= 0.6]
+        n += len(vis)
+        for x in vis:
+            key = f"{x['id']}:{x['text']}"
+            if x['px'] < minimum(x['tier']) - 0.5: fail('size', key, t, f"{x['px']:.0f}px < {minimum(x['tier'])} ({x['tier']})")
+            b = x['box']
+            if b[0] < SAFE[0]-1 or b[1] < SAFE[1]-1 or b[0]+b[2] > SAFE[2]+1 or b[1]+b[3] > SAFE[3]+1: fail('safe', key, t, 'outside title-safe ' + str([round(v) for v in b]))
+            if re.search(r'\blearn', x['text'], re.I): fail('learn', key, t, 'on-screen text says learn')
+        for i in range(len(vis)):
+            for j in range(i+1, len(vis)):
+                a, b = vis[i]['box'], vis[j]['box']
+                if vis[i]['id'] == vis[j]['id']: continue
+                ox = min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0]); oy = min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1])
+                if ox > 2 and oy > 2: fail('overlap', f"{vis[i]['id']}:{vis[i]['text']} x {vis[j]['id']}:{vis[j]['text']}", t, f'{ox:.0f}x{oy:.0f}px')
+    rows = sorted(fails.values(), key=lambda f: f['from'])
+    lines = [f"# Text check ({src}): {n} text samples, {len(rows)} failures", '', '| kind | element | from | to | detail |', '|---|---|---|---|---|']
+    lines += [f"| {f['kind']} | {f['key']} | {f['from']:.2f} | {f['to']:.2f} | {f['msg']} |" for f in rows]
+    txt = '\n'.join(lines); print(txt)
+    if out: open(out, 'w').write(txt + '\n')
+    sys.exit(1 if rows else 0)
+main()

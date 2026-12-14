@@ -1,0 +1,359 @@
+{
+ "about": "Every file the film loads, with its sha256. Written by tools/assets/manifest.py; checked by tools/qa/preflight.py.",
+ "files": {
+  "assets/audio/score/keys.flac": {
+   "id": "keys",
+   "why": "score stem (CREDITS.md)",
+   "sha256": "7265f075261f5509ec38b6efd66be5876659b6e6b6ea2b58a60b334b0dc1958d",
+   "bytes": 1826147
+  },
+  "assets/audio/score/pad.flac": {
+   "id": "pad",
+   "why": "score stem (CREDITS.md)",
+   "sha256": "a14dba01676827b193d4f03eaf9a21e95921ef476dcf4eb661ee2fd4705c46c3",
+   "bytes": 1492223
+  },
+  "assets/audio/score/pulse.flac": {
+   "id": "pulse",
+   "why": "score stem (CREDITS.md); its return marks the series' promise",
+   "sha256": "28571133747ab6c6846b9c481064590bb3fc00ba86e3906141258df03989ace1",
+   "bytes": 480514
+  },
+  "assets/fonts/IBMPlexMono-Medium.ttf": {
+   "id": "font:Plex Mono 500",
+   "why": "type (IBM Plex, OFL 1.1)",
+   "sha256": "de3b7640030ddc1a1c8bfd948883d4944f175e2c5f9745e406d9887c921f3cfc",
+   "bytes": 172288
+  },
+  "assets/fonts/IBMPlexSans-Medium.ttf": {
+   "id": "font:Plex Sans 500",
+   "why": "type (IBM Plex, OFL 1.1)",
+   "sha256": "6ff916cc710ac0ec72f18652d64c9ff1ecdd027493feae1ae50d45c32f52a318",
+   "bytes": 208404
+  },
+  "assets/fonts/IBMPlexSans-SemiBold.ttf": {
+   "id": "font:Plex Sans 600",
+   "why": "type (IBM Plex, OFL 1.1)",
+   "sha256": "f2d26e595451b9e00c54cb7b69e8735ab19298bd8857e24d48a99fac21f8ed8f",
+   "bytes": 208628
+  },
+  "assets/sprites/card_doc.png": {
+   "id": "card_doc",
+   "why": "job card, document to summary",
+   "sha256": "4cb518837b4926e3ff8a6863fa610035f1db156432a5ad778533e1573914bc0d",
+   "bytes": 17834
+  },
+  "assets/sprites/card_search.png": {
+   "id": "card_search",
+   "why": "job card, search (tools/sprites/cards.py)",
+   "sha256": "2092307e4b74d371a1c368ae21756b7d12014ca1215ea3c9a0564d0998138007",
+   "bytes": 18332
+  },
+  "assets/sprites/card_translate.png": {
+   "id": "card_translate",
+   "why": "job card, translation",
+   "sha256": "5d1014063ec081f01ee8ceeda5040342c9dfd57bc68c069acd122a9a2c67b1b2",
+   "bytes": 18334
+  },
+  "assets/sprites/card_voice.png": {
+   "id": "card_voice",
+   "why": "job card, voice to text",
+   "sha256": "92fa86e699ab6d315eaf54c1055198adc16fafa2a815b20a54269634843b849f",
+   "bytes": 13523
+  },
+  "assets/sprites/electron.webp": {
+   "id": "electron",
+   "why": "electricity, the cold-blue counterpart of the token",
+   "sha256": "7cad39fe4b3470286705942dfe117784a07af88f4fa4e086945ef82d29ef25af",
+   "bytes": 1986
+  },
+  "assets/sprites/tile_amber.webp": {
+   "id": "token",
+   "why": "the hero: one token, a resin tile",
+   "sha256": "d8b532060e3d4aa43e1e5b4e3dfdaa165a176ae93c309690bd0b18dc472dd1ae",
+   "bytes": 3732
+  },
+  "assets/sprites/tile_cream.webp": {
+   "id": "cream",
+   "why": "human-written text, the same tile in paper colour",
+   "sha256": "c71ae0932c56f6caf4f0e096a0e94d8eb6a634dd35d522cd34a216cd62a9b713",
+   "bytes": 20538
+  },
+  "assets/sprites/token_hero.webp": {
+   "id": "token_hero",
+   "why": "the same token rendered at 1024 px for the opening close-up (tools/blender/token_sprite.py 256 1024)",
+   "sha256": "c34d3ea0d78e0c38714c21ca524a4aba29a4b8c2d6dd5c29543e23012c9b654b",
+   "bytes": 25654
+  },
+  "assets/sprites/wordtile_amber.webp": {
+   "id": "wordtile",
+   "why": "a flat token tile that carries a word, floor shadow removed (tools/sprites/tile_clean.py)",
+   "sha256": "a07532922a83e4466029c089cd1abbafa225682b98748616b3068e71d7282c6c",
+   "bytes": 5978
+  },
+  "assets/sprites/wordtile_paper.webp": {
+   "id": "papertile",
+   "why": "the paper version, for human words",
+   "sha256": "42d6b053165a50208c0c7cb0695ccbd22c3b72afbbb69cb7d3d226b12d078d21",
+   "bytes": 4576
+  },
+  "assets/u2/city_base.webp": {
+   "id": "city_base",
+   "why": "the same city from above at night, with the month cube (tools/blender/u2_city.py)",
+   "sha256": "7c0762e566eceb712bf95646370be80d4e9cfd84d0b873183f675bf57e2a14ec",
+   "bytes": 538528
+  },
+  "assets/u2/city_ind.webp": {
+   "id": "city_ind",
+   "why": "emission pass: the old industrial district lit cold blue",
+   "sha256": "19f20ad8613f7fdb61a77702a9d0d22d73cf9f6c6a0dd82656f704b14070680d",
+   "bytes": 31798
+  },
+  "assets/u2/city_net.webp": {
+   "id": "city_net",
+   "why": "emission pass: the amber token network along every street",
+   "sha256": "06ea554052f3be24cd1b624e838b6146e236245aad9e7fe1831a621a6ee9e707",
+   "bytes": 544654
+  },
+  "assets/u3/cards.webp": {
+   "id": "desk_cards",
+   "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)",
+   "sha256": "1ca1ca23f94a3f9899ad3f54eeaa12e8e974d40727ac459693619bf6fca7f925",
+   "bytes": 37802
+  },
+  "assets/u3/paper.webp": {
+   "id": "desk_paper",
+   "why": "the place of the 2017 paper: a desk by a night window, one page under the lamp (tools/blender/u3_desk.py)",
+   "sha256": "69bb747cfafecf92bb24d266a3d56b9cfdc1f4ded2439aff577d1514d3e9f393",
+   "bytes": 37274
+  },
+  "assets/u3/top.webp": {
+   "id": "desk_top",
+   "why": "the same desk from above, where sentences are worked",
+   "sha256": "2f8a6b2f045147fdbf5f7f8820dc0384c039ff6fc5dd4b0ac654b9e50f24d8e5",
+   "bytes": 30746
+  },
+  "assets/u3/tower0.webp": {
+   "id": "tower0",
+   "why": "the desk before the stack: tower step 0 of 6 (tools/blender/u3_desk.py)",
+   "sha256": "6b578389fbc5f118f3204d235695bc3f6257a587a2015b1dfd2b5f2f6819c173",
+   "bytes": 41378
+  },
+  "assets/u3/tower1.webp": {
+   "id": "tower1",
+   "why": "tower step 1 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
+   "sha256": "7466ca279fe585f77c0f42e43f368304e6b70d3dda882cc14cb1ecce6b0d225b",
+   "bytes": 48754
+  },
+  "assets/u3/tower2.webp": {
+   "id": "tower2",
+   "why": "tower step 2 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
+   "sha256": "bb7498dd56f11ec68fad429639d34eda5a2714683bcecad3e5ef19e739a07309",
+   "bytes": 51552
+  },
+  "assets/u3/tower3.webp": {
+   "id": "tower3",
+   "why": "tower step 3 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
+   "sha256": "be6a75daedc014f9368b7c2d50fbb98f2e293ea1fdab535f1c9da4300d65a3b9",
+   "bytes": 53266
+  },
+  "assets/u3/tower4.webp": {
+   "id": "tower4",
+   "why": "tower step 4 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
+   "sha256": "a9ed88e082c1c34d3cc853f1a4ddd3a344af041da6134788f6ac0447e98f2ce3",
+   "bytes": 54898
+  },
+  "assets/u3/tower5.webp": {
+   "id": "tower5",
+   "why": "tower step 5 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
+   "sha256": "c38262e5bbbe03a8d051a07264fcca9765ee067ac7111ec5aab869e8a615ee0c",
+   "bytes": 58052
+  },
+  "assets/u3/tower6.webp": {
+   "id": "tower6",
+   "why": "the layer stack on the desk, built one layer at a time",
+   "sha256": "8e63ebec0505e62328981cbc8777e655f0d7920289ad9e36e71039f1d588f913",
+   "bytes": 62844
+  },
+  "assets/u3/win.webp": {
+   "id": "window",
+   "why": "the desk's window seen from outside, the way back out to today's city",
+   "sha256": "4b0b63f6c8ac863db9b41f4ada8e8b4ac4d188d8750f8177af17920babb92424",
+   "bytes": 24182
+  },
+  "assets/voice/L01.wav": {
+   "id": "L01",
+   "why": "voice line L01 (Hadi, cloned voice re-take (ChatGPT/Codex): adds 'did you know' (r2 note P8))",
+   "sha256": "14013d2fdceca7bc820ffe26de6f6b3439fbcdba9a89f53d985fbba31a7a6718",
+   "bytes": 730182
+  },
+  "assets/voice/L03.wav": {
+   "id": "L03",
+   "why": "voice line L03 (Hadi, published master recording)",
+   "sha256": "30282c955db9560af09aaf52e3726ae3021f22779e7e41c414f0955e5e12d43e",
+   "bytes": 649542
+  },
+  "assets/voice/L04.wav": {
+   "id": "L04",
+   "why": "voice line L04 (Hadi, published master recording)",
+   "sha256": "b071b6234c2047af10ced705753cca021a8fbc7fa8079c7f559ef68216dff8cc",
+   "bytes": 1052742
+  },
+  "assets/voice/L05.wav": {
+   "id": "L05",
+   "why": "voice line L05 (Hadi, published master recording)",
+   "sha256": "7fe4c9bfabaf5c86727dc9b5a4bdb85dd22864d218cdfebdcca2075dd259ea5c",
+   "bytes": 429222
+  },
+  "assets/voice/L06.wav": {
+   "id": "L06",
+   "why": "voice line L06 (Hadi, published master recording)",
+   "sha256": "1ec807245be4290e67658a58fe40067639ee35923a3fb645b356ddcb9b3914b4",
+   "bytes": 213222
+  },
+  "assets/voice/L08.wav": {
+   "id": "L08",
+   "why": "voice line L08 (Hadi, published master recording)",
+   "sha256": "5dccf29f40650a894a2e29222ef68530210ff984e4cf86fbf08ed8c4639df93d",
+   "bytes": 704262
+  },
+  "assets/voice/L09.wav": {
+   "id": "L09",
+   "why": "voice line L09 (Hadi, published master recording)",
+   "sha256": "4dffcbe6008cd3beb0e175c0d6da53abb8b2a8d626121e4ad584030040f8e719",
+   "bytes": 430662
+  },
+  "assets/voice/L10.wav": {
+   "id": "L10",
+   "why": "voice line L10 (Hadi, published master recording)",
+   "sha256": "3369309441e4fdd295ba2db169be2e527f5f8a719028fa3937464c68ed7e009c",
+   "bytes": 518502
+  },
+  "assets/voice/L12.wav": {
+   "id": "L12",
+   "why": "voice line L12 (Hadi, published master recording)",
+   "sha256": "4f73f6dbff9ed14c42f6decf4bf40bef5b0f4af2657402e322c98202397da733",
+   "bytes": 404742
+  },
+  "assets/voice/L13.wav": {
+   "id": "L13",
+   "why": "voice line L13 (Hadi, cloned voice re-take (ChatGPT/Codex): past-tense 'read' (r2 note P7))",
+   "sha256": "3e364e5fae25842c67fd32b5271dfbb94dd5a22b3d8b39aa6f7beeba308e9a07",
+   "bytes": 452262
+  },
+  "assets/voice/L14.wav": {
+   "id": "L14",
+   "why": "voice line L14 (Hadi, published master recording)",
+   "sha256": "3ebfb544b8fde5c3184c0ac465c8d719964d57dd9e8f6d62b9d51af5592b1243",
+   "bytes": 1049862
+  },
+  "assets/voice/L15.wav": {
+   "id": "L15",
+   "why": "voice line L15 (Hadi, published master recording)",
+   "sha256": "2ccfd32925fd7e7aa1c353ecea5cb842d472cbe5ec0a84ac70e5fa5303236b5a",
+   "bytes": 671146
+  },
+  "assets/voice/L16.wav": {
+   "id": "L16",
+   "why": "voice line L16 (Hadi, published master recording)",
+   "sha256": "b8d68804c4bf3b806d670704e285786fa50aaee190acf022aaed533542c80ffb",
+   "bytes": 201702
+  },
+  "assets/voice/L17.wav": {
+   "id": "L17",
+   "why": "voice line L17 (Hadi, published master recording)",
+   "sha256": "93271c6086d2f5f531787cae027e5b676f8be0fc53272c2e93423ac5b32b9f47",
+   "bytes": 1101706
+  },
+  "assets/voice/L18.wav": {
+   "id": "L18",
+   "why": "voice line L18 (Hadi, published master recording)",
+   "sha256": "dc37c33d7973977c5db4b2e5914865eb5ef815c790293482e9584020ce76a574",
+   "bytes": 1025382
+  },
+  "assets/voice/L19.wav": {
+   "id": "L19",
+   "why": "voice line L19 (Hadi, published master recording)",
+   "sha256": "ea8fff184b42632fafc869e77067fba804ff17616d263757d5e894510b3ac3ec",
+   "bytes": 976422
+  },
+  "assets/voice/L20.wav": {
+   "id": "L20",
+   "why": "voice line L20 (Hadi, published master recording)",
+   "sha256": "7517086d9027c3d262e659069701b5c0d190e97ca4c72cbb7d7bc2a3470ed5b2",
+   "bytes": 712902
+  },
+  "assets/voice/L21.wav": {
+   "id": "L21",
+   "why": "voice line L21 (Hadi, published master recording)",
+   "sha256": "06473f1fe4f95b393a6776069fb48ca63cebfae035ae38935512e72af26e2abe",
+   "bytes": 573226
+  },
+  "assets/voice/L22.wav": {
+   "id": "L22",
+   "why": "voice line L22 (Hadi, published master recording)",
+   "sha256": "6670c000d45df244cbfad7f690f3a1204e7a1a6e5e0c57eccfd5d9cb045a2ee4",
+   "bytes": 950502
+  },
+  "assets/voice/L23.wav": {
+   "id": "L23",
+   "why": "voice line L23 (Hadi, published master recording (stray \"a\" removed))",
+   "sha256": "dc73dc5fed1e1c4f1c33ce211b8f81006090954400f82db75a79ec32c8bad5f6",
+   "bytes": 879798
+  },
+  "assets/voice/L24.wav": {
+   "id": "L24",
+   "why": "voice line L24 (Hadi, published master recording)",
+   "sha256": "be021fd665d90c7c7ecbfc0f21a24996e3763651d4dfbbc79f8c0fb75bf118c6",
+   "bytes": 1209702
+  },
+  "assets/voice/L25.wav": {
+   "id": "L25",
+   "why": "voice line L25 (Hadi, published master recording)",
+   "sha256": "361f27fe262b869a84395c7a7281693c25c86184cfa8a3d8ec12c22bedf84e5f",
+   "bytes": 1444422
+  },
+  "assets/voice/N02.wav": {
+   "id": "N02",
+   "why": "voice line N02 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N02))",
+   "sha256": "f6bf3265801ca8dcc83e32dab2a9b16f14824924e2ac9c5d3626ff81889ffb32",
+   "bytes": 920262
+  },
+  "assets/voice/N03.wav": {
+   "id": "N03",
+   "why": "voice line N03 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N03))",
+   "sha256": "47a82dea1b2cc218e6ad4dfb0534a260a97d4d30428e8fb5a811244d06757113",
+   "bytes": 540102
+  },
+  "assets/voice/N10.wav": {
+   "id": "N10",
+   "why": "voice line N10 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N10))",
+   "sha256": "7999951bf2e238853bb6e4074b0ff5690eb66f2c5c51c8ec49ce74e481f69588",
+   "bytes": 1064262
+  },
+  "assets/voice/N29.wav": {
+   "id": "N29",
+   "why": "voice line N29 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N29))",
+   "sha256": "364632d8679ee47bc2a7a031bca620dd906cff65573d55331d77dedf87d2f897",
+   "bytes": 1260102
+  },
+  "assets/voice/N30.wav": {
+   "id": "N30",
+   "why": "voice line N30 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N30))",
+   "sha256": "09cb54f6f69683a786f9fa632fe1f469574138cf110586000303619a1496c576",
+   "bytes": 854022
+  },
+  "assets/voice/N32.wav": {
+   "id": "N32",
+   "why": "voice line N32 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N32))",
+   "sha256": "c4109e45a71e6f1ccf8866913cc0c1105bde65352cf8bb9ae4c950f3cdf9a20e",
+   "bytes": 960582
+  },
+  "assets/world/skyline.webp": {
+   "id": "skyline",
+   "why": "the place: the night city seen low across its roofs (tools/blender/horizon.py); the far plane of every sky shot",
+   "sha256": "44dded38bf6bf4806f735a268fff744522f69648e67db1ea8de9e76908a2f22b",
+   "bytes": 448274
+  }
+ }
+}

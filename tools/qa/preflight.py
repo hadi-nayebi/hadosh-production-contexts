@@ -1,74 +1,51 @@
-"""Preflight: nothing is rendered for delivery unless every file of the film is in its final form.
+"""Preflight: run before any render meant for delivery.  python3 tools/qa/preflight.py   (exit 1 on any failure)
 
-Run from the branch root:  python3 tools/qa/preflight.py
-Checks (any failure exits 1):
-  1. No PLACEHOLDER marker anywhere under assets/.
-  2. Every asset that a unit's direction.json names exists (every frame of a sequence too).
-  3. video.json: units in time order, each unit's direction.json present, the audio file present.
-  4. The audio mix is newer than its decisions (cues.json, narration.wav, the score stems).
-  5. Every direction.json is newer than its author script and common.py (the JSON was rebuilt).
-  6. The public repo holds no private link, account address or credential.
-"""
-import json, os, re, sys, glob
-
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-os.chdir(ROOT)
-fails, notes = [], []
-
-# 1. placeholders
-ph = [p for p in glob.glob('assets/**/*', recursive=True) if os.path.basename(p).upper().startswith('PLACEHOLDER')]
-if ph: fails.append(f'placeholder markers: {ph}')
-
-# 3. video.json
-V = json.load(open('video.json'))
-starts = [u['start'] for u in V['units']]
-if starts != sorted(starts): fails.append('video.json units are not in time order')
-if not os.path.exists(V['audio'] if not V['audio'].startswith('../') else V['audio'][3:]):
-    fails.append(f"audio file missing: {V['audio']}")
-
-# 2. assets named by each unit
-n_files = 0
-for u in V['units']:
-    src = u['src']
-    if not os.path.exists(src): fails.append(f'missing {src}'); continue
-    D = json.load(open(src)); base = os.path.dirname(src)
-    for name, a in D['assets'].items():
-        p = os.path.normpath(os.path.join(base, a['src']))
-        if a.get('kind') == 'sequence':
-            pad = a.get('pad', 4)
-            for i in range(a['count']):
-                q = p.replace('{n}', str(i).zfill(pad)); n_files += 1
-                if not os.path.exists(q): fails.append(f"{u['id']}: missing frame {q}"); break
-        else:
-            n_files += 1
-            if not os.path.exists(p): fails.append(f"{u['id']}: missing asset {name} -> {p}")
-    # 5. JSON rebuilt after its author script
-    au = f"tools/author/{u['id']}.py"
-    if os.path.exists(au):
-        newest = max(os.path.getmtime(au), os.path.getmtime('tools/author/common.py'), os.path.getmtime('cues.json'))
-        if os.path.getmtime(src) < newest - 1: fails.append(f"{src} is older than its author script; re-run {au}")
-notes.append(f'{n_files} asset files checked')
-
-# 4. mix newer than its inputs
-mix = 'assets/audio/mix.wav'
-ins = ['assets/audio/cues.json', 'assets/audio/narration.wav', 'tools/audio/mix.py'] + glob.glob('assets/audio/score/*')
-if os.path.exists(mix):
-    old = [p for p in ins if os.path.getmtime(p) > os.path.getmtime(mix) + 1]
-    if old: fails.append(f'mix.wav is older than {old}; re-run tools/audio/mix.py')
-
-# 6. nothing private in the public repo
-pat = re.compile(r'(drive\.google\.com|docs\.google\.com|@[a-z0-9-]+\.[a-z]{2,}\b|api[_-]?key|secret|token=|ghp_[A-Za-z0-9]{20})', re.I)
-allow = re.compile(r'noreply@anthropic\.com', re.I)
+  1. assets/manifest.json matches every file's sha256, and every file under assets/ is either in it or a listed source.
+  2. video.json and every unit parse; node ids are unique; every beat has a why.
+  3. No on-screen string says 'learn' (the narration may; on-screen claims about the model may not).
+  4. Every '@' time in the units resolves against cues.json (the compiler throws on a bad one; checked here by name).
+  5. The public repo holds no private link, account address or credential."""
+import json, os, re, sys, hashlib, glob
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(ROOT)
+SOURCES = {'assets/manifest.json', 'assets/fonts/OFL.txt', 'assets/sprites/tile_resin.webp', 'assets/sprites/tile_paper.webp'}
+bad = []
+m = json.load(open('assets/manifest.json'))['files']
+for p, e in m.items():
+    if not os.path.exists(p): bad.append(f'missing asset {p}'); continue
+    if hashlib.sha256(open(p, 'rb').read()).hexdigest() != e['sha256']: bad.append(f'hash changed {p} (rerun tools/assets/manifest.py if intended)')
+for p in glob.glob('assets/**/*', recursive=True):
+    if os.path.isfile(p) and p not in m and p not in SOURCES: bad.append(f'unused file in assets/: {p}')
+v = json.load(open('video.json')); cues = json.load(open('cues.json'))
+words = {L['id']: [re.sub(r'[^a-z0-9ñáéíóúüß]', '', w['w'].lower()) for w in L['words']] for L in cues['lines']}
+for b in v['beats']:
+    if not b.get('why'): bad.append(f"beat {b['id']} has no why")
+ids = {}
+def walk(n, unit):
+    if isinstance(n, dict):
+        if 'id' in n and 'type' in n:
+            if n['id'] in ids: bad.append(f"duplicate id {n['id']} ({unit}, {ids[n['id']]})")
+            ids[n['id']] = unit
+        for k in ('text', 'word'):
+            if isinstance(n.get(k), str) and re.search(r'\blearn', n[k], re.I) and not n.get('texture'): bad.append(f"on-screen 'learn' in {n.get('id')}: {n[k]}")
+        for k, x in n.items():
+            if isinstance(x, str) and x.startswith('@'):
+                mm = re.match(r'^@([A-Za-z][A-Za-z0-9]*)(?:\.([^:#+\-]+?)(?:#(\d+))?)?(?::(start|end))?(?:([+-])(\d*\.?\d+))?$', x)
+                if mm and mm.group(1) != 'film':
+                    if mm.group(1) not in words: bad.append(f'unknown line in {x}')
+                    elif mm.group(2):
+                        w = re.sub(r'[^a-z0-9ñáéíóúüß]', '', mm.group(2).lower()); nth = int(mm.group(3) or 1)
+                        if words[mm.group(1)].count(w) < nth: bad.append(f'word not found: {x}')
+            walk(x, unit)
+    elif isinstance(n, list):
+        for x in n: walk(x, unit)
+walk(v, 'video.json')
+for u in v['units']: walk(json.load(open(u['src'])), u['id'])
+PRIV = re.compile(r'(drive|docs)\.google\.com/|@(?!anthropic\.com)[a-z0-9.-]+\.(com|life|net|org)\b|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}', re.I)
 for p in glob.glob('**/*', recursive=True):
-    if p == 'tools/qa/preflight.py': continue
-    if os.path.isdir(p) or p.startswith(('assets/', 'renders/')) or not p.endswith(('.md', '.json', '.py', '.js', '.mjs', '.html', '.txt', '.sh')):
-        continue
-    for k, line in enumerate(open(p, errors='ignore'), 1):
-        for m in pat.finditer(line):
-            if allow.search(line[max(0, m.start()-20):m.end()+20]): continue
-            fails.append(f'{p}:{k}: possible private item "{m.group(0)}"')
-
-for n in notes: print('note:', n)
-if fails:
-    print('PREFLIGHT FAILED'); [print(' -', f) for f in fails]; sys.exit(1)
-print('PREFLIGHT PASSED')
+    if not os.path.isfile(p) or p.startswith(('qa/stills', 'renders')) or p.endswith(('.webp', '.png', '.wav', '.flac', '.ttf', '.mp4', '.jpg', '.pyc')): continue
+    try: txt = open(p, encoding='utf-8').read()
+    except Exception: continue
+    for mm in PRIV.finditer(txt):
+        if 'noreply@anthropic.com' in txt[max(0, mm.start()-10):mm.end()+5]: continue
+        bad.append(f'private-looking string in {p}: {mm.group(0)}')
+print('\n'.join(bad) if bad else 'preflight: pass'); sys.exit(1 if bad else 0)

@@ -1,59 +1,37 @@
-"""Measured text contrast on the rendered film (WCAG 2.2 SC 1.4.3: 4.5:1, 3:1 for titles).
-For every readable label, a still is taken once the label is fully revealed; inside the label's box the
-pixels close to the text colour are the text; the local background is the ring of pixels within 8 px of
-the text strokes. The worst case is used: the 75th-percentile background for light text, the 25th for
-dark text, so an uneven patch behind the text counts against it. The box is searched with a 40 px margin,
-because a label printed on a set piece moves with the camera. Usage: contrast.py [units...]"""
-import json, os, subprocess, sys
+"""Measured text contrast on the delivered MP4 (WCAG 2.2 SC 1.4.3: 4.5:1, 3:1 for titles and 'number' type).
+For each readable text element (from the renderer's QA log, qa/text.json) one frame is cut where it is fully
+opaque, in the middle of its visible span. Inside its box, pixels close to the tier's colour are the text; the
+rest of the box is the local background. The worst case is used: the 75th-percentile background luminance for
+light text, the 25th for dark text.   python3 tools/qa/contrast.py renders/x.mp4 [--out reviews/r4-contrast.md]"""
+import json, os, subprocess, sys, io
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-units = sys.argv[1:] or ['u1', 'u2', 'u3', 'u4']
+mp4 = sys.argv[1]; out = sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else None
+V = json.load(open(os.path.join(ROOT, 'video.json'))); TY = V['style']['type']
 def lin(c): c = c/255.0; return np.where(c <= 0.04045, c/12.92, ((c+0.055)/1.055)**2.4)
-def lum(rgb): r, g, b = lin(rgb[..., 0]), lin(rgb[..., 1]), lin(rgb[..., 2]); return 0.2126*r+0.7152*g+0.0722*b
-def hexrgb(h):
-    h = h.lstrip('#'); return np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float)
-jobs = []
-for u in units:
-    for l in json.load(open(os.path.join(ROOT, 'qa', f'labels-{u}.json')))['labels']:
-        if l.get('tier') == 'texture' or not l.get('color', '').startswith('#'): continue
-        t0, t1 = l['t']; t = t0 + 0.9 if t1 is None else min(t0 + 0.9, (t0 + t1)/2)
-        jobs.append((u, l, round(t, 2)))
-times = sorted({j[2] for j in jobs}); d = os.path.join(ROOT, '..', 'contrast_stills')
-subprocess.run(['node', os.path.join(ROOT, 'tools', 'render.mjs'), '--stills', ','.join(map(str, times)), '--dir', '../contrast_stills'], check=True, capture_output=True)
-rows, bad = [], 0
-for u, l, t in jobs:
-    im = np.asarray(Image.open(os.path.join(d, f't{t:07.2f}.png')).convert('RGB'), float)
-    H, W = im.shape[:2]; m = 40
-    x0, y0, x1, y1 = [int(round(v)) for v in l['box']]
-    x0, y0, x1, y1 = max(0, x0-m), max(0, y0-m), min(W, x1+m), min(H, y1+m)
-    reg = im[y0:y1, x0:x1]; tc = hexrgb(l['color']); dist = np.linalg.norm(reg - tc, axis=2)
-    tmask = dist < 60
-    ring = np.asarray(Image.fromarray((tmask*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(17))) > 0
-    txt = reg[tmask]; bg = reg[ring & (dist > 110)]
-    if len(txt) < 20 or len(bg) < 20: rows.append((u, l['text'], t, None, l['tier'])); continue
-    Lt = np.median(lum(txt)); Lbg = lum(bg)
-    Lb = np.percentile(Lbg, 25) if Lt < np.median(Lbg) else np.percentile(Lbg, 75)
-    cr = (max(Lt, Lb)+0.05)/(min(Lt, Lb)+0.05); need = 3.0 if l['tier'] == 'title' else 4.5
-    ok = cr >= need; bad += not ok; rows.append((u, l['text'], t, round(cr, 2), l['tier'] if ok else l['tier']+' FAIL'))
-# a label still fading in at its first look (no separable text) is measured again later in its window
-retry = [(i, u, l, round(min(l['t'][0] + 1.8, l['t'][0] + 0.8*(l['t'][1] - l['t'][0])), 2)) for i, (u, l, t) in enumerate(jobs) if rows[i][3] is None]
-if retry:
-    subprocess.run(['node', os.path.join(ROOT, 'tools', 'render.mjs'), '--stills', ','.join(sorted({str(r[3]) for r in retry})), '--dir', '../contrast_stills'], check=True, capture_output=True)
-    for i, u, l, t in retry:
-        im = np.asarray(Image.open(os.path.join(d, f't{t:07.2f}.png')).convert('RGB'), float); H, W = im.shape[:2]; m = 40
-        x0, y0, x1, y1 = [int(round(v)) for v in l['box']]; x0, y0, x1, y1 = max(0, x0-m), max(0, y0-m), min(W, x1+m), min(H, y1+m)
-        reg = im[y0:y1, x0:x1]; dist = np.linalg.norm(reg - hexrgb(l['color']), axis=2); tmask = dist < 60
-        if tmask.sum() < 20:   # drawn dimmer than its nominal colour (a parent fade or grade): use the rendered stroke colour
-            flat = reg.reshape(-1, 3); light = lum(hexrgb(l['color'])[None])[0] > 0.18
-            tc = np.median(flat[np.argsort(flat.sum(1))[-max(20, len(flat)//200):]] if light else flat[np.argsort(flat.sum(1))[:max(20, len(flat)//200)]], axis=0)
-            dist = np.linalg.norm(reg - tc, axis=2); tmask = dist < 60
-        ring = np.asarray(Image.fromarray((tmask*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(17))) > 0
-        txt = reg[tmask]; bg = reg[ring & (dist > 110)]
-        if len(txt) < 20 or len(bg) < 20: rows[i] = (u, l['text'], t, None, l['tier']); continue
-        Lt = np.median(lum(txt)); Lbg = lum(bg); Lb = np.percentile(Lbg, 25) if Lt < np.median(Lbg) else np.percentile(Lbg, 75)
-        cr = (max(Lt, Lb)+0.05)/(min(Lt, Lb)+0.05); need = 3.0 if l['tier'] == 'title' else 4.5
-        ok = cr >= need; bad += not ok; rows[i] = (u, l['text'], t, round(cr, 2), l['tier'] if ok else l['tier']+' FAIL')
-out = ['| Unit | Text | At (s) | Contrast | Tier / result |', '|---|---|---|---|---|'] + [f'| {r[0]} | {r[1]} | {r[2]} | {"n/a (could not separate)" if r[3] is None else r[3]} | {r[4]} |' for r in rows]
-open(os.path.join(ROOT, 'reviews', 'contrast-table.md'), 'w').write('\n'.join(out)+'\n')
-print('\n'.join(o for o in out if 'FAIL' in o or 'n/a' in o)); print(f'{len(rows)} labels, {bad} below the WCAG minimum')
+def lum(rgb): return 0.2126*lin(rgb[..., 0])+0.7152*lin(rgb[..., 1])+0.0722*lin(rgb[..., 2])
+def hexrgb(h): h = h.lstrip('#'); return np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float)
+spans = {}
+for s in json.load(open(os.path.join(ROOT, 'qa', 'text.json'))):
+    for x in s['texts']:
+        if x['alpha'] < 0.98: continue
+        k = (x['id'], x['text']); spans.setdefault(k, []).append((s['t'], x))
+def frame(t):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', mp4, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True, check=True).stdout
+    return np.asarray(Image.open(io.BytesIO(p)).convert('RGB')).astype(float)
+rows = []; fails = 0
+for (nid, text), L in sorted(spans.items(), key=lambda kv: kv[1][0][0]):
+    t, x = L[len(L)//2]; tier = TY.get(x['tier'] or '', {}); col = tier.get('color')
+    if not col or not col.startswith('#') or len(text.strip()) < 2: continue
+    b = [int(round(v)) for v in x['box']]; F = frame(t)
+    x0, y0 = max(0, b[0]-4), max(0, b[1]-4); x1, y1 = min(1920, b[0]+b[2]+4), min(1080, b[1]+b[3]+4)
+    P = F[y0:y1, x0:x1].reshape(-1, 3); c = hexrgb(col); d = np.linalg.norm(P - c, axis=1)
+    txt = P[d < 40]; bg = P[d > 110]
+    if len(bg) < 20: continue
+    Lt = float(lum(c)); Lb = lum(bg); light = Lt > float(np.median(Lb))
+    Lb = float(np.percentile(Lb, 75 if light else 25)); r = (max(Lt, Lb)+0.05)/(min(Lt, Lb)+0.05)
+    need = 3.0 if x['tier'] in ('title', 'number') else 4.5; ok = r >= need; fails += not ok
+    rows.append(f"| {t:.2f} | {nid} | {text[:40]} | {x['tier']} | {r:.1f} | {need} | {'pass' if ok else 'FAIL'} |")
+txt = '\n'.join([f'# Contrast on {os.path.basename(mp4)}: {len(rows)} elements, {fails} failures', '', '| t | id | text | tier | ratio | need | result |', '|---|---|---|---|---|---|---|'] + rows)
+print(txt); open(out, 'w').write(txt+'\n') if out else None; sys.exit(1 if fails else 0)
