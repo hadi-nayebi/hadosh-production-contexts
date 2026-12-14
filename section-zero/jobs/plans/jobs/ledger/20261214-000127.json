@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "AUDIO-U03-B026-RAVI",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28137.md",
+   "jobs/ctx/AUDIO-U03-B026-RAVI-R.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 28137 eff-no ok4/wrong3 flip done, redo AUDIO-U03-B026-RAVI-R loudness+pace",
+  "enqueued_at": 1797224373.9177291
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27297.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 27297 effective yes B023 anchored Unit3 v5 P6 4/4",
+  "enqueued_at": 1797224377.1480587
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27337.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 27337 effective yes ok5 wrong0",
+  "enqueued_at": 1797224377.508487
+ },
+ {
+  "job_id": "MANIFESTO-0000-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0000-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/26657.md",
+   "jobs/ctx/5424.md",
+   "jobs/ctx/GAPCLOSE-EXEC2141-1213.md",
+   "jobs/ctx/MANIFESTO-0000-1214.md",
+   "manifesto/20261214-00.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "MANIFESTO-0000-1214.md": [
+    0,
+    442
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 00:00",
+  "enqueued_at": 1797224416.0792134
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-5",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27377.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797224472.9382968
+ },
+ {
+  "job_id": "AUDIO-U14-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "jobs/ctx/19600.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B106.md": [
+    100949,
+    100949
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797224473.9228396
+ },
+ {
+  "job_id": "SYNC-MERGE-0001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md",
+   "jobs/ctx/27777.md",
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0001",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 20,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

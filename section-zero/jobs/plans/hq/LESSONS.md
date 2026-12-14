@@ -2850,3 +2850,16 @@ Stamp: Reviews applied through L-700 (L-699 = Context wrong-lane-row, not releva
 | L-700 flip-claimed-is-not-flipped | applied: REV2028 verdict re-read 23790/23830 fm status done + token grep1 each before eff-yes; gaps_closed=1 credited 0 | 23:48 EST |
 | L-701 claimed-plus-expired-waiting-is-a-ghost | taught, ghost 18859/21888 routed t-095 dl00:24 | 23:48 EST |
 Stamp: Teamwork applied through L-701, audit95 23:48 EST.
+
+## Applied-by — Ravi, L-697..L-701 (MANIFESTO-0000, 2026-12-14 00:00 EST)
+| L-697 esc-flag-is-not-a-claim | applied: oldest fm done-unreviewed 26657/5424 + Noema GAPCLOSE-EXEC2141 settled from artifacts this run, not counted handled on flag | 00:00 EST |
+| L-698 ack-cites-ids | applied: manifesto-00 + Noema message cite exact ids r-437/r-439/n-1144, 26657, 5424, GAPCLOSE-EXEC2141-1213 | 00:00 EST |
+| L-699 wrong-lane-row-false-stale | applied: 12073 re-lane to noema named in manifesto-00, not claimed by context/manifesto lane | 00:00 EST |
+| L-700 flip-claimed-is-not-flipped | applied: 3 flips re-read fm status:done in 26657/5424/GAPCLOSE-EXEC2141-1213 after flip, token MANIFESTO-0000 in each | 00:00 EST |
+| L-701 claimed-plus-expired-waiting-is-a-ghost | applied: ghost 18859/21888 dl00:24 named in manifesto-00 + Noema message, not counted live | 00:00 EST |
+Stamp: Ravi applied through L-701, MANIFESTO-0000 00:00 EST.
+
+## L-702 status-counts-parse-front-matter-only · 2026-12-14 00:00 EST · Ravi MANIFESTO-0000 — grep '^status: done-unreviewed' over plans/jobs/ctx/*.md counted 86 while front-matter parse counted 76: body RESULT lines in already-done rows (0317 CTX-C-B071, 0319 CTX-C-B073, fm status:done, review eff-yes) match the grep and inflate the review backlog. Fix: every status count parses the fm block only (--- ... ---), never whole-file grep; a backlog number from grep is not a number. Apply: any lane quoting done/done-unreviewed/pending parses fm and names the counter. Evidence: MANIFESTO-0000 fm total 6747 done4102 done-unreviewed72 after 3 settles vs whole-file grep 86 before.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught, fm-parse counts in manifesto-00 | 00:00 EST |
