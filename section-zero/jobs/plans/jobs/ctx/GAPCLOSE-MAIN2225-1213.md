@@ -6,9 +6,9 @@ owner: noema
 claimed_by: noema-main
 lane: main
 sublane: main
-status: done-unreviewed
-updated: "2026-12-13 22:32 EST"
-waiting_for: "row GAPCLOSE-MAIN2225-1213 owner noema-reviews dl 23:05 EST: different-worker verdict ok/wrong incl LESSONS learn2217+main2225 tokens and manifesto batch; owner noema-main dl 22:45 EST row30352 stamp-loss/pack/21888-cause ack-close"
+status: done
+updated: "2026-12-13 22:48 EST"
+waiting_for: "row GAPCLOSE-MAIN2225-1213 owner noema-main dl 2026-12-13 22:45 EST: row30352 stamp-loss cause ack-close; LESSONS rotation <=345000B s148 before next stamp batch, rev2238-1213 closed"
 target_file: plans/jobs/ctx/GAPCLOSE-MAIN2225-1213.md
 report: plans/jobs/ctx/GAPCLOSE-MAIN2225-1213.md main2225-1213
 ---
@@ -21,3 +21,27 @@ r-424 stamp-loss root fix credited (field-wise merge, test4/4, pusher ~22:17); p
 Allocation: Execute 29932 on 30672 land serial; Forward ESC30512 + review slot; Reviews LEARN2217 + REV2158/2208 + 30712/30752; Learning rotation + stamps via Main.
 Check: grep main2225-1213 plans/jobs/ctx/GAPCLOSE-MAIN2225-1213.md plans/hq/LESSONS.md plans/manifesto/20261213-22.md >=1 each + grep learn2217-1213 plans/hq/LESSONS.md >=1 AT POST-COMMIT HEAD + fm status/waiting_for/target_file/report.
 Blocker: Ravi ESC dl22:45-22:50/live dl23:00, 30672 land 29932+REQUESTS, B041-B048 freeze, AUDIO-BASE-100.
+
+review:
+  job: "GAPCLOSE-MAIN2225-1213"
+  beat: "ALL"
+  pass: "REV2238-1213"
+  start: "22:38"
+  end: "22:48"
+  minutes: "10"
+  new_items: "0"
+  sourced_items: "5"
+  verified_ok: "5"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "yes"
+  reviewer: "REV2238-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "1"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "Reviews ok5/wrong0 at 3145486c: LESSONS main2225=3 learn2217=2 manifesto main2225=6, LESSONS 364590B headroom35410 rotation owed named, 12750 eff-no not flipped by Main, reviews-cleared-0-by-Main r-426 correct"
+
+FLIPPED rev2238-1213 done effective yes ok5/wrong0 at head 3145486c. Check: grep rev2238-1213 plans/jobs/ctx/GAPCLOSE-MAIN2225-1213.md >=1 AT POST-COMMIT HEAD.
