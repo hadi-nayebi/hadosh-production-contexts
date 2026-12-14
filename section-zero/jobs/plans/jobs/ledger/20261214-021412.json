@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "CTX-CLK-B014",
+  "author": "ravi",
+  "files": [
+   "context/B014.md",
+   "context/reports/CTX-CLK-B014.md",
+   "jobs/ctx/1887.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B014.md": [
+    43207,
+    45645
+   ],
+   "CTX-CLK-B014.md": [
+    0,
+    717
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B014 clock fresh scan film-cut offsets final_clock gap closed",
+  "enqueued_at": 1797232294.812178
+ },
+ {
+  "job_id": "CTX-CLK-B015",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/reports/CTX-CLK-B015.md",
+   "jobs/ctx/1888.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B015.md": [
+    37480,
+    40073
+   ],
+   "CTX-CLK-B015.md": [
+    0,
+    773
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B015 CLOCK cut/film/offsets/final_clock fresh scan, 6 pass rows, 1 gap closed",
+  "enqueued_at": 1797232312.4571996
+ },
+ {
+  "job_id": "CTX-CLK-B016",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/reports/CTX-CLK-B016.md",
+   "jobs/ctx/1889.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B016.md": [
+    34389,
+    37109
+   ],
+   "CTX-CLK-B016.md": [
+    0,
+    1071
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B016 clock own -35/-40dB scan, film-cut offset both ends, gap closed",
+  "enqueued_at": 1797232322.5810924
+ },
+ {
+  "job_id": "ESC-U12-ASSETS-0210",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U12-ASSETS-0210.md",
+   "context/units/unit-12/panels_v3_DRIVE.md",
+   "hq/HQ.json",
+   "jobs/ctx/34065.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-U12-ASSETS-0210.md": [
+    0,
+    984
+   ],
+   "panels_v3_DRIVE.md": [
+    0,
+    2125
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U12 panels_v3 17 assets landed Drive 1qd7fv0EP5_7qShjGI_r5S8s48vAiCuE9 sha manifest HQ posted",
+  "enqueued_at": 1797232373.2934854
+ },
+ {
+  "job_id": "SYNC-MERGE-0213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1890.md",
+   "jobs/ctx/1895.md",
+   "jobs/ctx/1899.md",
+   "jobs/ctx/1901.md",
+   "jobs/ctx/31809.md",
+   "jobs/ctx/32077.md",
+   "jobs/ctx/32157.md",
+   "jobs/ctx/32197.md",
+   "jobs/ctx/32404.md",
+   "jobs/ctx/32444.md",
+   "jobs/ctx/33124.md",
+   "jobs/ctx/33338.md",
+   "jobs/ctx/33378.md",
+   "jobs/ctx/33778.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ }
+]
