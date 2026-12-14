@@ -41,7 +41,7 @@
    },
    "timing": {
     "lead_s": 0.25,
-    "tail_s": 0.64975
+    "tail_s": 1.222083
    },
    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040"
   },
@@ -225,12 +225,12 @@
  "assets": {
   "ravi-b040": {
    "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
-   "sha256": "9fd9467bfa806a8221830f32b13ae24f7a3550795d7c6f66750dc35604ad8113",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let's keep a picture of this pattern, too.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 6.559 syl/s); new take tts speed 78, not time-stretched, pace 5.002 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 2.79125,
+   "sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let’s keep a picture of this pattern, too.\" 2.218917 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 110, not time-stretched; settled counter pace_counter.py: syl 10 speech 1.973 pace 5.068 IN (band 4.8-5.4); ASR faster-whisper small.en: \"Let's keep a picture of this pattern too.\" (word-exact). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.218917,
    "speech_s": [
     0.0,
-    2.79
+    2.21
    ]
   },
   "ravi-b041": {
@@ -327,8 +327,8 @@
    {
     "id": "voice-b040",
     "asset": "ravi-b040",
-    "gain": 0.891,
-    "why": "B040 line, Ravi placeholder (audio layer retake): locked wording, pace 5.002 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 0.929,
+    "why": "B040 line, Ravi placeholder AUDIO-PACE-LATE (row 24682) promoted live (row 46274): locked wording, syl 10 speech 1.973 pace 5.068 IN (band 4.8-5.4), ASR word-exact, never clone, never time-stretched. Gain = loudness rule (row 46274).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b040",
@@ -339,7 +339,7 @@
    {
     "id": "voice-b041",
     "asset": "ravi-b041",
-    "gain": 0.891,
+    "gain": 0.863,
     "why": "B041 line, Ravi placeholder (audio layer retake): locked wording, pace 5.073 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -352,7 +352,7 @@
    {
     "id": "voice-b042",
     "asset": "ravi-b042",
-    "gain": 0.891,
+    "gain": 0.7861,
     "why": "B042 line, Ravi placeholder (audio layer retake): locked wording, pace 5.021 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -364,7 +364,7 @@
    {
     "id": "voice-b043",
     "asset": "ravi-b043",
-    "gain": 0.891,
+    "gain": 0.861,
     "why": "B043 line, Ravi placeholder (audio layer retake): locked wording, pace 5.017 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -376,7 +376,7 @@
    {
     "id": "voice-b044",
     "asset": "ravi-b044",
-    "gain": 0.891,
+    "gain": 0.975,
     "why": "B044 line, Ravi placeholder (audio layer retake): locked wording, pace 5.23 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -388,7 +388,7 @@
    {
     "id": "voice-b045",
     "asset": "ravi-b045",
-    "gain": 0.891,
+    "gain": 0.7161,
     "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
     "voices": {
      "hadi": null,
@@ -400,7 +400,7 @@
    {
     "id": "voice-b046",
     "asset": "ravi-b046",
-    "gain": 0.891,
+    "gain": 1.0233,
     "why": "B046 line, Ravi placeholder (audio layer retake): locked wording, pace 5.273 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -412,7 +412,7 @@
    {
     "id": "voice-b047",
     "asset": "ravi-b047",
-    "gain": 0.891,
+    "gain": 1.0387,
     "why": "B047 line, Ravi placeholder (audio layer retake): locked wording, pace 5.076 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -424,7 +424,7 @@
    {
     "id": "voice-b048",
     "asset": "ravi-b048",
-    "gain": 0.891,
+    "gain": 0.9365,
     "why": "B048 line, Ravi placeholder (audio layer retake): locked wording, pace 5.271 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,

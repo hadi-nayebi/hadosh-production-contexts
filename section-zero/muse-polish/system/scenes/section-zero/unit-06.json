@@ -351,7 +351,7 @@
    {
     "id": "voice-b057",
     "asset": "ravi-b057",
-    "gain": 0.891,
+    "gain": 0.7396,
     "why": "B057 line, Ravi placeholder SKEL-FIX-B057: onset = B056 speech end 369.247728 + 0.650 gap (clip lead 0.139708 at -35dB, d=0.05; take unchanged, pace 4.86 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -363,7 +363,7 @@
    {
     "id": "voice-b058",
     "asset": "ravi-b058",
-    "gain": 0.891,
+    "gain": 0.7595,
     "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -375,7 +375,7 @@
    {
     "id": "voice-b059",
     "asset": "ravi-b059",
-    "gain": 0.891,
+    "gain": 0.7718,
     "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -387,7 +387,7 @@
    {
     "id": "voice-b059.1",
     "asset": "ravi-b059.1",
-    "gain": 0.891,
+    "gain": 1.2023,
     "why": "B059.1 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059 speech end 385.252333 + 0.650 gap; locked wording speed 142, 8 syl pace 5.281 syl/s, ASR exact; then 2.0 s silent slot-machine roll before B060. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -399,7 +399,7 @@
    {
     "id": "voice-b060",
     "asset": "ravi-b060",
-    "gain": 0.891,
+    "gain": 1.0268,
     "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -411,7 +411,7 @@
    {
     "id": "voice-b061",
     "asset": "ravi-b061",
-    "gain": 0.891,
+    "gain": 0.7595,
     "why": "B061 line, Ravi placeholder SKEL-FIX-B061: onset = B060 speech end 395.516874 + 0.650 gap (clip lead 0.174021 at -35dB, d=0.05; take unchanged, pace 5.06 syl/s in band). Gain = -1 dB rule. SKEL-FIX-B061-TRAIL (row 5587): clip end 403.733478 -> 403.71454 = speech end 403.21454 + 0.5 trailing-silence limit (take tail beyond is silence).",
     "voices": {
      "hadi": null,
@@ -423,7 +423,7 @@
    {
     "id": "voice-b062",
     "asset": "ravi-b062",
-    "gain": 0.891,
+    "gain": 0.7577,
     "why": "B062 line, Ravi placeholder SKEL-FIX-B062: onset = B061 speech end 403.21454 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.02 syl/s speech-only at -35 dB (4.89 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -435,7 +435,7 @@
    {
     "id": "voice-b063",
     "asset": "ravi-b063",
-    "gain": 0.891,
+    "gain": 0.7736,
     "why": "B063 line, Ravi placeholder SKEL-FIX-B063: onset = B062 speech end 410.340457 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.18 syl/s speech-only in band, old take 5.53 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -447,7 +447,7 @@
    {
     "id": "voice-b064",
     "asset": "ravi-b064",
-    "gain": 0.891,
+    "gain": 0.7727,
     "why": "B064 line, Ravi placeholder SKEL-FIX-B064: onset = B063 speech end 418.018561 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.00 syl/s speech-only in band, old take 6.13 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -459,7 +459,7 @@
    {
     "id": "voice-b065",
     "asset": "ravi-b065",
-    "gain": 0.891,
+    "gain": 0.9258,
     "why": "B065 line, Ravi placeholder (audio layer retake): locked wording, pace 5.21 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,

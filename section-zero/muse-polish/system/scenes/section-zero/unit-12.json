@@ -529,12 +529,12 @@
   },
   "ravi-b102.3": {
    "src": "assets/audio/voice/placeholder-ravi/B102.3_ravi.wav",
-   "sha256": "1cb714dae432446e642573f6c666a767982dd8e3882ad6ca926b52ff56a3f04c",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B102.3: \"And to guess the next word well, a model has to know how every word before it shapes the meaning.\" 5.154792 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 23 syl pace 5.199 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 5.154792,
+   "sha256": "3ae4f92e88d7f6d51c5588d1ae7efb6deb83fbf0d0351a24fc8baf409a7f241b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B102.3: \"And to guess the next word well, a model has to know how every word before it shapes the meaning.\" 5.563000 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 105, not time-stretched; settled counter pace_counter.py: syl 24 speech 4.861 pace 4.937 IN (band 4.8-5.4); ASR faster-whisper small.en: \"And to guess the next word well, a model has to know how every word before it shapes the meaning.\" (word-exact). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.563,
    "speech_s": [
     0.0,
-    5.15
+    5.56
    ]
   }
  },
@@ -543,7 +543,7 @@
    {
     "id": "voice-b099",
     "asset": "ravi-b099",
-    "gain": 0.891,
+    "gain": 1.0399,
     "why": "B099 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 19 syl pace 5.035 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -555,7 +555,7 @@
    {
     "id": "voice-b099.1",
     "asset": "ravi-b099.1",
-    "gain": 0.891,
+    "gain": 0.7638,
     "why": "B099.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 121, 16 syl pace 5.295 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -567,7 +567,7 @@
    {
     "id": "voice-b099.2",
     "asset": "ravi-b099.2",
-    "gain": 0.891,
+    "gain": 0.859,
     "why": "B099.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 102, 32 syl pace 5.158 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -579,7 +579,7 @@
    {
     "id": "voice-b099.3",
     "asset": "ravi-b099.3",
-    "gain": 0.891,
+    "gain": 1.1285,
     "why": "B099.3 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 17 syl pace 5.055 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -591,7 +591,7 @@
    {
     "id": "voice-b100",
     "asset": "ravi-b100",
-    "gain": 0.891,
+    "gain": 1.1041,
     "why": "B100 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 24 syl pace 5.337 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -603,7 +603,7 @@
    {
     "id": "voice-b100.1",
     "asset": "ravi-b100.1",
-    "gain": 0.891,
+    "gain": 0.7682,
     "why": "B100.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 19 syl pace 5.053 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -615,7 +615,7 @@
    {
     "id": "voice-b100.2",
     "asset": "ravi-b100.2",
-    "gain": 0.891,
+    "gain": 0.858,
     "why": "B100.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 105, 35 syl pace 5.288 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -627,7 +627,7 @@
    {
     "id": "voice-b100.3",
     "asset": "ravi-b100.3",
-    "gain": 0.891,
+    "gain": 0.8346,
     "why": "B100.3 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 20 syl pace 5.361 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -639,7 +639,7 @@
    {
     "id": "voice-b100.4",
     "asset": "ravi-b100.4",
-    "gain": 0.891,
+    "gain": 1.0035,
     "why": "B100.4 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 23 syl pace 5.318 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -651,7 +651,7 @@
    {
     "id": "voice-b101",
     "asset": "ravi-b101",
-    "gain": 0.891,
+    "gain": 1.0814,
     "why": "B101 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 92, 32 syl pace 5.28 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -663,7 +663,7 @@
    {
     "id": "voice-b101.1",
     "asset": "ravi-b101.1",
-    "gain": 0.891,
+    "gain": 0.8128,
     "why": "B101.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 95, 43 syl pace 5.008 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -675,7 +675,7 @@
    {
     "id": "voice-b101.2",
     "asset": "ravi-b101.2",
-    "gain": 0.891,
+    "gain": 1.0046,
     "why": "B101.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 121, 19 syl pace 4.979 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -687,7 +687,7 @@
    {
     "id": "voice-b102",
     "asset": "ravi-b102",
-    "gain": 0.891,
+    "gain": 0.9966,
     "why": "B102 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 33 syl pace 5.362 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -699,7 +699,7 @@
    {
     "id": "voice-b102.1",
     "asset": "ravi-b102.1",
-    "gain": 0.891,
+    "gain": 1.0977,
     "why": "B102.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 22 syl pace 4.98 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -711,7 +711,7 @@
    {
     "id": "voice-b102.2",
     "asset": "ravi-b102.2",
-    "gain": 0.891,
+    "gain": 1.0,
     "why": "B102.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 100, 26 syl pace 5.209 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -723,8 +723,8 @@
    {
     "id": "voice-b102.3",
     "asset": "ravi-b102.3",
-    "gain": 0.891,
-    "why": "B102.3 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 23 syl pace 5.199 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 1.0292,
+    "why": "B102.3 line, Ravi placeholder AUDIO-PACE-LATE (row 24682) promoted live (row 46274): locked wording, syl 24 speech 4.861 pace 4.937 IN (band 4.8-5.4), ASR word-exact, never clone, never time-stretched. Gain = loudness rule (row 46274).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b102.3",

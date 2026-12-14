@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 1211.314963,
+ "duration": 1210.465837,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -14426,7 +14426,7 @@
     ],
     "at": [
      "B079.5",
-     5.356842
+     5.113092
     ],
     "xfade_beats": 1,
     "seam": 0.637,
@@ -14439,19 +14439,19 @@
     ],
     "at": [
      "B087.1",
-     0.250035
+     0.250044
     ],
     "cue": {
      "out_from": [
       "B087",
-      2.039035
+      1.582744
      ],
      "in_s": 0.01,
      "clip": "voice-b087.1",
      "onset_s": 0.0
     },
     "seam": 0.017,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (754.960 s; B087.1 beat start 754.710); outgoing bar 66 fades from its downbeat 752.749 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (755.416 s; B087.1 beat start 755.166); outgoing bar 66 fades from its downbeat 752.749 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
    },
    {
     "bars": [
@@ -14460,7 +14460,7 @@
     ],
     "at": [
      "B088.6",
-     4.213193
+     4.960577
     ],
     "xfade_beats": 1,
     "seam": 0.644,
@@ -14473,19 +14473,19 @@
     ],
     "at": [
      "B095.1",
-     0.250026
+     0.249977
     ],
     "cue": {
      "out_from": [
       "B095",
-      0.756726
+      1.290777
      ],
      "in_s": 0.01,
      "clip": "voice-b095.1",
      "onset_s": 0.0
     },
     "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (867.875 s; B095.1 beat start 867.625); outgoing bar 44 fades from its downbeat 864.381 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (867.797 s; B095.1 beat start 867.547); outgoing bar 44 fades from its downbeat 864.838 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
    },
    {
     "bars": [
@@ -14494,7 +14494,7 @@
     ],
     "at": [
      "B099",
-     5.476516
+     5.476467
     ],
     "xfade_beats": 1,
     "seam": 0.648,
@@ -14507,11 +14507,11 @@
     ],
     "at": [
      "B102.3",
-     4.449808
+     4.449759
     ],
     "xfade_beats": 2,
     "seam": 0.417,
-    "why": "anchor: bar 13 on B103 (1049.046 s, downbeat -1.155 s) - AUDIO LAYER 2026-12-13: Unit 13 opener starts a score section; bar 13 chosen so the joins into B103 (seam 0.42) and B106 bar 58 (0.15) are the cleanest available and the outro runs continuous."
+    "why": "anchor: bar 13 on B103 (1049.377 s, downbeat -1.563 s) - AUDIO LAYER 2026-12-13: Unit 13 opener starts a score section; bar 13 chosen so the joins into B103 (seam 0.42) and B106 bar 58 (0.15) are the cleanest available and the outro runs continuous."
    },
    {
     "bars": [
@@ -14519,12 +14519,12 @@
      74
     ],
     "at": [
-     "B104.6",
-     5.593133
+     "B106",
+     0.505043
     ],
     "xfade_beats": 2,
     "seam": 0.147,
-    "why": "anchor: bar 58 on B106 (1154.405 s, downbeat -0.621 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
+    "why": "anchor: bar 58 on B106 (1153.201 s, downbeat +0.505 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
    }
   ],
   "generated": {

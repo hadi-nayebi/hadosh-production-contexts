@@ -372,7 +372,7 @@
    {
     "id": "voice-b049",
     "asset": "ravi-b049",
-    "gain": 0.891,
+    "gain": 0.7807,
     "why": "B049 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, 35 syl pace 5.218 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -384,7 +384,7 @@
    {
     "id": "voice-b050",
     "asset": "ravi-b050",
-    "gain": 0.891,
+    "gain": 0.798,
     "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -396,7 +396,7 @@
    {
     "id": "voice-b051",
     "asset": "ravi-b051",
-    "gain": 0.891,
+    "gain": 1.0304,
     "why": "B051 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 31 syl pace 4.85 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -408,7 +408,7 @@
    {
     "id": "voice-b052",
     "asset": "ravi-b052",
-    "gain": 0.891,
+    "gain": 0.9806,
     "why": "B052 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 107, 31 syl pace 5.265 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -420,7 +420,7 @@
    {
     "id": "voice-b052.1",
     "asset": "ravi-b052.1",
-    "gain": 0.891,
+    "gain": 1.0447,
     "why": "B052.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 145 \"Look closer.\" + 3.0 s silent hold + speed 115 rest, spliced (no time-stretch), 31 syl pace 5.109 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -432,7 +432,7 @@
    {
     "id": "voice-b053",
     "asset": "ravi-b053",
-    "gain": 0.891,
+    "gain": 0.8995,
     "why": "B053 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 115, 12 syl pace 4.819 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -444,7 +444,7 @@
    {
     "id": "voice-b053.1",
     "asset": "ravi-b053.1",
-    "gain": 0.891,
+    "gain": 0.862,
     "why": "B053.1 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 100, 68 syl pace 4.989 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -456,7 +456,7 @@
    {
     "id": "voice-b054",
     "asset": "ravi-b054",
-    "gain": 0.891,
+    "gain": 0.9528,
     "why": "B054 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 105, 28 syl pace 4.814 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -468,7 +468,7 @@
    {
     "id": "voice-b055",
     "asset": "ravi-b055",
-    "gain": 0.891,
+    "gain": 0.9365,
     "why": "B055 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 97, 88 syl pace 5.026 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -480,7 +480,7 @@
    {
     "id": "voice-b056",
     "asset": "ravi-b056",
-    "gain": 0.891,
+    "gain": 0.8902,
     "why": "B056 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, 34 syl pace 5.272 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,

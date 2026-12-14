@@ -404,12 +404,12 @@
   },
   "ravi-b103.2": {
    "src": "assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
-   "sha256": "f89b9d46eaaeb2a0c8a5f74a51b15b23cfcf73981e735b99cef24bcce1365001",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B103.2: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.\" 7.357042 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 108), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
-   "dur_s": 7.357042,
+   "sha256": "672ea798c59870e4e6f50e3401fff36fe68a6cc4c851b70a55064c950e315295",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B103.2: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.\" 6.555750 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 107, not time-stretched; settled counter pace_counter.py: syl 30 speech 5.748 pace 5.219 IN (band 4.8-5.4); ASR faster-whisper small.en: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead toward what should come next.\" (word-exact). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.55575,
    "speech_s": [
     0.0,
-    7.35
+    6.55
    ]
   },
   "ravi-b103.3": {
@@ -474,22 +474,22 @@
   },
   "ravi-b103.9": {
    "src": "assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
-   "sha256": "9f1b429ba111b9a46b57045aa96af6ad7244d6a94d4f63a95da7fbc5b44fc7bd",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B103.9: \"It's a bias, baked in from the text it learned from.\" 2.89325 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 110), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
-   "dur_s": 2.89325,
+   "sha256": "c1d7f6623a875a59722aee4e7f6ca794f55b66daae706ecb469fcf9549bdeee1",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B103.9: \"It's a bias, baked in from the text it learned from.\" 2.677917 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 119, not time-stretched; settled counter pace_counter.py: syl 12 speech 2.429 pace 4.941 IN (band 4.8-5.4); ASR faster-whisper small.en: \"It's a bias, baked in from the text it learned from.\" (word-exact). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.677917,
    "speech_s": [
     0.0,
-    2.89
+    2.67
    ]
   },
   "ravi-b104": {
    "src": "assets/audio/voice/placeholder-ravi/B104_ravi.wav",
-   "sha256": "73d552d4c23e0702bdb925190e9299de93cb99a43f3266e45add6d5569631fe6",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B104: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" 7.3965 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
-   "dur_s": 7.3965,
+   "sha256": "05294bc55156293c1a007d2a8faa3582ad605d677390c7cd179a46d38c78ef65",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B104: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" 6.878875 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 120, not time-stretched; settled counter pace_counter.py: syl 30 speech 5.858 pace 5.121 IN (band 4.8-5.4); ASR faster-whisper small.en: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" (word-exact). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.878875,
    "speech_s": [
     0.0,
-    7.39
+    6.87
    ]
   },
   "ravi-b104.1": {
@@ -558,7 +558,7 @@
    {
     "id": "voice-b103",
     "asset": "ravi-b103",
-    "gain": 0.891,
+    "gain": 0.9365,
     "why": "B103 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -570,7 +570,7 @@
    {
     "id": "voice-b103.1",
     "asset": "ravi-b103.1",
-    "gain": 0.891,
+    "gain": 1.0965,
     "why": "B103.1 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -582,8 +582,8 @@
    {
     "id": "voice-b103.2",
     "asset": "ravi-b103.2",
-    "gain": 0.891,
-    "why": "B103.2 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 1.0174,
+    "why": "B103.2 line, Ravi placeholder AUDIO-PACE-LATE (row 24682) promoted live (row 46274): locked wording, syl 30 speech 5.748 pace 5.219 IN (band 4.8-5.4), ASR word-exact, never clone, never time-stretched. Gain = loudness rule (row 46274).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b103.2",
@@ -594,7 +594,7 @@
    {
     "id": "voice-b103.3",
     "asset": "ravi-b103.3",
-    "gain": 0.891,
+    "gain": 0.7843,
     "why": "B103.3 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -606,7 +606,7 @@
    {
     "id": "voice-b103.4",
     "asset": "ravi-b103.4",
-    "gain": 0.891,
+    "gain": 0.9806,
     "why": "B103.4 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -618,7 +618,7 @@
    {
     "id": "voice-b103.5",
     "asset": "ravi-b103.5",
-    "gain": 0.891,
+    "gain": 1.1735,
     "why": "B103.5 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -630,7 +630,7 @@
    {
     "id": "voice-b103.6",
     "asset": "ravi-b103.6",
-    "gain": 0.891,
+    "gain": 0.9705,
     "why": "B103.6 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -642,7 +642,7 @@
    {
     "id": "voice-b103.7",
     "asset": "ravi-b103.7",
-    "gain": 0.891,
+    "gain": 0.9397,
     "why": "B103.7 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -654,7 +654,7 @@
    {
     "id": "voice-b103.8",
     "asset": "ravi-b103.8",
-    "gain": 0.891,
+    "gain": 0.9616,
     "why": "B103.8 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -666,8 +666,8 @@
    {
     "id": "voice-b103.9",
     "asset": "ravi-b103.9",
-    "gain": 0.891,
-    "why": "B103.9 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 1.0728,
+    "why": "B103.9 line, Ravi placeholder AUDIO-PACE-LATE (row 24682) promoted live (row 46274): locked wording, syl 12 speech 2.429 pace 4.941 IN (band 4.8-5.4), ASR word-exact, never clone, never time-stretched. Gain = loudness rule (row 46274).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b103.9",
@@ -678,8 +678,8 @@
    {
     "id": "voice-b104",
     "asset": "ravi-b104",
-    "gain": 0.891,
-    "why": "B104 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 0.862,
+    "why": "B104 line, Ravi placeholder AUDIO-PACE-LATE (row 24682) promoted live (row 46274): locked wording, syl 30 speech 5.858 pace 5.121 IN (band 4.8-5.4), ASR word-exact, never clone, never time-stretched. Gain = loudness rule (row 46274).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b104",
@@ -690,7 +690,7 @@
    {
     "id": "voice-b104.1",
     "asset": "ravi-b104.1",
-    "gain": 0.891,
+    "gain": 0.8453,
     "why": "B104.1 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -702,7 +702,7 @@
    {
     "id": "voice-b104.2",
     "asset": "ravi-b104.2",
-    "gain": 0.891,
+    "gain": 1.0666,
     "why": "B104.2 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -714,7 +714,7 @@
    {
     "id": "voice-b104.3",
     "asset": "ravi-b104.3",
-    "gain": 0.891,
+    "gain": 0.9026,
     "why": "B104.3 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -726,7 +726,7 @@
    {
     "id": "voice-b104.4",
     "asset": "ravi-b104.4",
-    "gain": 0.891,
+    "gain": 0.9268,
     "why": "B104.4 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -738,7 +738,7 @@
    {
     "id": "voice-b104.5",
     "asset": "ravi-b104.5",
-    "gain": 0.891,
+    "gain": 0.9627,
     "why": "B104.5 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -750,7 +750,7 @@
    {
     "id": "voice-b104.6",
     "asset": "ravi-b104.6",
-    "gain": 0.891,
+    "gain": 0.9594,
     "why": "B104.6 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
