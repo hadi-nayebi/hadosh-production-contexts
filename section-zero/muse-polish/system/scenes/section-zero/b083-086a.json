@@ -9,7 +9,8 @@
   "LAYER-B083-3 (row 3399, 2026-12-14): B083 visual.camera declaration - smooth 2D pull-back to English chart (origin centre->(332,404), tip centre->(942,326), map scale 1->0.13, beat-fraction keys 0/0.16/0.38/0.72/1.0 from B083.md:37-38); declaration only, no node/key placed (geometry owed per LAYER-B083-2, AUDIO-BASE-100 pending), no absolute film second added.",
   "LAYER-B083-4 (row 3400, 2026-12-14): B083 visual.pulses declaration - 'English' (B083.w07, peak beat-local 1.85) on the English shaft/label and 'boat' (B083.w13, peak 4.03) on the focal boat arrow, peak = onset-20ms, 2.18s apart; declaration only (geometry owed, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
   "LAYER-B084-2 (row 3404, 2026-12-14): B084 visual.main_assets declaration (Spanish local chart settling aligned with barco: 12 concept arrows + Spanish shaft as 13th, barco callout, English chart held dim, faceted surface, root glow, void reland owed; other ten languages wait for silent B085.1 per locked Unit 9), beat-local at [@B084,0], declaration only - no node/timing/picture change, no absolute film second.",
-  "LAYER-B084-3 (row 3405, 2026-12-14): B084 visual.camera declaration - B083.1 carry settles (smoothstep, beat-fraction keys 0/0.25/0.85/1.0) into Spanish local space aligned with barco, then hold with English dim; no pull-back (silent B085.1) and pre-lock cut widening for the 12-chart fan superseded by locked Unit 9; declaration only, no node/key placed (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no absolute film second added."
+  "LAYER-B084-3 (row 3405, 2026-12-14): B084 visual.camera declaration - B083.1 carry settles (smoothstep, beat-fraction keys 0/0.25/0.85/1.0) into Spanish local space aligned with barco, then hold with English dim; no pull-back (silent B085.1) and pre-lock cut widening for the 12-chart fan superseded by locked Unit 9; declaration only, no node/key placed (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no absolute film second added.",
+  "LAYER-B084-4 (row 3406, 2026-12-14): B084 visual.pulses declaration - 'Barco' (B084.w01, peak beat-local 0.23) on the focal barco arrow/callout and 'Spanish' (B084.w07, peak 3.35) on the Spanish shaft/label, peak = onset-20ms, 3.12s apart; 'same idea, same direction' skipped (no distinct object, already cued on Barco); declaration only (geometry owed per LAYER-B084-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second."
  ],
  "beats": [
   {
@@ -273,7 +274,37 @@
       }
      ],
      "status": "owed-geometry-and-audio-gate"
-    }
+    },
+    "pulses": [
+     {
+      "mention": "Barco",
+      "word_id": "B084.w01",
+      "object": "barco/boatness concept arrow (focal, Spanish chart) + 'barco' callout",
+      "at": [
+       "@B084",
+       0.23
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 0.25,
+      "why": "LAYER-B084-4 (row 3406) pulses: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed syllable; 'Barco.' is the discovery word and the focal arrow the carry settles aligned with, so the barco arrow/callout pulses as the word lands. Declaration only: geometry owed-procedural (LAYER-B084-2) and AUDIO-BASE-100 gate still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no pulse node/signal is placed; anchor to word B084.w01 when geometry lands, re-measure onset by ear/energy (ASR onset is an estimate).",
+      "src": "plans/context/audio/onsets/B084.json B084.w01 Barco onset_beat_local_s 0.25; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8 settles in Spanish local space aligned with barco; plans/context/B084.md:18 unit anchor, :38-40 objects (boatness identical); plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     },
+     {
+      "mention": "Spanish",
+      "word_id": "B084.w07",
+      "object": "common-to-Spanish shaft (13th arrow) + 'Spanish' label",
+      "at": [
+       "@B084",
+       3.35
+      ],
+      "peak_offset_s": -0.02,
+      "onset_beat_local_s": 3.37,
+      "why": "LAYER-B084-4 (row 3406) pulses: 'in Spanish.' names the local space the beat has settled into, so the Spanish shaft/label pulses once at its mention; 3.12 s after the 'Barco' pulse peak (>=0.5 s apart, never two at once). Skipped: 'same idea, same direction' names no distinct on-screen object (the idea IS the barco arrow and direction is its alignment with English boat, both already cued on 'Barco'; extra cues would double-cue and break one-at-a-time). Declaration only, same gate as above; anchor to word B084.w07 when geometry lands.",
+      "src": "plans/context/audio/onsets/B084.json B084.w07 Spanish onset_beat_local_s 3.37; plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:8-9 Spanish local space, B085 both glow; plans/context/B084.md:38 shaft+label per chart; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+      "status": "owed-geometry-and-audio-gate"
+     }
+    ]
    },
    "skeleton": {
     "job": "TX-U09-LOCK",

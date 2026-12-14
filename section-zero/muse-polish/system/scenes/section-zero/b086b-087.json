@@ -7,7 +7,8 @@
   "SKEL-FIX-B086c-B087-GAPS (row 6040, 2026-12-12): gaps (-35 dB d=0.05) B086b->B086c 0.644999 / B086c->B086d 0.591958 / B086d->B086e 0.589812 -> 0.650 each; chain shifts B086c+ +0.005001, B086d+ +0.058042, B086e+ +0.060188 (total +0.123231 on B087 and every later fragment, alt, unit, duration); captions = voice start - 2.133333.",
   "TX-U09-LOCK (row 11236, 2026-12-13): Unit 9 LOCKED transcript (Hadi 2026-12-13 03:03, plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) applied: 12 beats B083 B083.1 B084 B085 B085.1(silent ~3s pullback) B086 B086.1-B086.6 as audio+caption on black; pre-lock wording removed (old B083 question opening, house/casa step, token-space line, transformer/thirteen none); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 9 PDF.",
   "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B087 B087.1 B087.2 B087.3 B087.4 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
-  "LAYER-B086b-2 (row 3428, 2026-12-14): B086.2 visual.main_assets declaration only (sentence-pair stream between directions, one readable <=3-word fragment pair at a time + faint unlabelled pairs, books/laws/websites/subtitles source tags, direction anchors owed background row 3427, shared direction left brighter for B086.3), sourced unit-09 TRANSCRIPT_LOCKED.md:13 + B086.2.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local timing untouched, no absolute film second added."
+  "LAYER-B086b-2 (row 3428, 2026-12-14): B086.2 visual.main_assets declaration only (sentence-pair stream between directions, one readable <=3-word fragment pair at a time + faint unlabelled pairs, books/laws/websites/subtitles source tags, direction anchors owed background row 3427, shared direction left brighter for B086.3), sourced unit-09 TRANSCRIPT_LOCKED.md:13 + B086.2.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local timing untouched, no absolute film second added.",
+  "LAYER-B086b-3 (row 3429, 2026-12-14): B086.2 visual.camera declaration only (hold B086.1 wide-reveal framing, no zoom/pan/cut, stream is the motion, exit unchanged into B086.3; donor panel shift = composition not camera) - AUDIO-BASE-100 pending + background row 3427 not built, so no camera node/keys placed and no picture/timing change; beat-local anchor [@B086.2, 0] only."
  ],
  "beats": [
   {
@@ -64,6 +65,50 @@
        "status": "owed-procedural-and-audio-gate",
        "why": "hand-off: B086.3 spends the pairs as equations the directions must satisfy, so the shared direction must read as tightened/held, not reset",
        "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.2.md proposed-pair-stream-mechanics"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and LAYER-B086b-1 background/space not built (row 3427 review-failed), so no framing exists to key; no camera node/keys placed, skeleton caption on black stays",
+     "move": "hold the B086.1 wide-reveal framing for the whole beat: no zoom, no pan, no cut at either boundary; the sentence-pair stream (main_assets, row 3428) is the motion, quantity reads against a still wide language space",
+     "why": "B086.1 names the wide reveal and B086.2 immediately spends it (pairs stream between directions, millions of sentences in multiple languages); moving the camera would shrink the very multiplicity the line claims, and B086.3 needs the same framing so directions wobbling/settling tighter reads as the directions changing, not the view",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle); plans/context/b086-090.style.md camera row (2D zoom/pan only, cut parent pull-back completes to full radial then static hold) + rule 4; plans/context/B086.2.md EVENTS/picture (cut parent pull-back+hold, B086.2 content missing in cut, wholly new picture on held radial)",
+     "keys": [
+      {
+       "key": "entry framing = B086.1 wide reveal, held",
+       "status": "owed-background-layer-3427-and-audio-gate",
+       "why": "entry is inherited, never re-framed: no numeric zoom/pan keys invented here because the radial/background they would measure is not built",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13; plans/context/B086.2.md picture"
+      },
+      {
+       "key": "no move during pair stream",
+       "status": "owed-audio-gate",
+       "why": "stream arrivals carry the beat; a zoom into one pair would contradict 'multiple languages' and break the readable-label budget by enlarging fragments",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13; plans/context/B086.2.md proposed-sentence-stream/proposed-labels"
+      },
+      {
+       "key": "exit framing unchanged into B086.3",
+       "status": "owed-audio-gate",
+       "why": "hand-off: B086.3 directions wobble and settle tighter in the same view, so tightening is attributable to training, not camera",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "key": "donor panel shift/scale is composition, not camera",
+       "status": "owed-background-and-assets-layers",
+       "why": "language_space.py panel ease shifts/scales the map for a side panel; that belongs to background/assets composition (rows 3427/3428), never faked here as camera keys, and locked Unit 9 wide framing outranks the pre-lock donor panel",
+       "src": "plans/context/B086.2.md chatgpt-panel-composition (language_space.py:104-107); plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-13"
+      },
+      {
+       "key": "smoothness contract for any future move",
+       "status": "owed-audio-gate",
+       "why": "if a later approved move replaces the hold it is one smooth spline, 0 interior stops, ease both ends, >=1 s settle, never broken into parts",
+       "src": "plans/context/B086.2.md std.motion.move (MOTION.md:11,13,14)"
       }
      ]
     }
