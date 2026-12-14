@@ -1,0 +1,177 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U05-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-5.md",
+   "context/units/unit-05/VERIFY.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-5.md": [
+    0,
+    749
+   ],
+   "VERIFY.md": [
+    2142,
+    5262
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B052 VERIFY PASS-with-owner: anchors verbatim 0 defects, TARGET P122/P124 owner 41571 parked, P10/P11 staging frames 10565/10673 fan matches, skeleton/void diffs owned 41571+20595",
+  "enqueued_at": 1797255501.532537
+ },
+ {
+  "job_id": "ANCHOR-U05-P114",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/ANCHOR-U05-P114.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B056.md": [
+    222162,
+    224081
+   ],
+   "ANCHOR-U05-P114.md": [
+    0,
+    508
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P114 into B056.md",
+  "enqueued_at": 1797255548.086103
+ },
+ {
+  "job_id": "ANCHOR-U05-P22",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/ANCHOR-U05-P22.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B055.md": [
+    275879,
+    277322
+   ],
+   "ANCHOR-U05-P22.md": [
+    0,
+    597
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P22 done-unreviewed: P22 block in B055.md verbatim desc_v7+narration, owners 41691/20595, citegate 0",
+  "enqueued_at": 1797255567.1909487
+ },
+ {
+  "job_id": "ANCHOR-U05-P112",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P112.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B053.1.md": [
+    25426,
+    27253
+   ],
+   "ANCHOR-U05-P112.md": [
+    0,
+    650
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P112 into B053.1.md verbatim desc_v7 + narration, film today row 30225",
+  "enqueued_at": 1797255570.7369432
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-6",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-6.md",
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/44531.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-6.md": [
+    0,
+    939
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B052.1 VERIFY PASS-with-owner: anchor 0 defects, staging frames 10859/10958/11060 skeleton diffs owned 41611+20595 parked",
+  "enqueued_at": 1797255602.5031776
+ },
+ {
+  "job_id": "ESC-25182-LAND-0840",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/25182.md",
+   "jobs/ctx/34787.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/47216.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0840 mint 47216 + ear re-own + ALLOC-0840 answering n-1385..n-1389",
+  "enqueued_at": 1797255661.491945
+ },
+ {
+  "job_id": "SYNC-MERGE-0842",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43131.md",
+   "jobs/ctx/43251.md",
+   "jobs/ctx/43571.md",
+   "jobs/ctx/43931.md",
+   "jobs/ctx/44251.md",
+   "jobs/ctx/44571.md",
+   "jobs/ctx/46969.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0842",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

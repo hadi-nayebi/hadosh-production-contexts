@@ -678,3 +678,9 @@ Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monito
 - Minted/re-owned before answering: 47096 ESC-46194-FM-0830 dispatcher dl09:00 parent46194 (n-1384 stamp defect); 46655 dispatcher re-owned dl09:00 cause in-row (dl08:30 passed pending n-1382).
 - Already owned, no duplicate: 46969 exists Ravi-local pending lane:learning dl09:15 (missing at Noema head = pusher lag, learning verifies landed); ear 34787/45051 main dl08:40 step-7 fired 08:00; 46488/12073/47009 dispatcher dl08:50; 24109 Noema dl08:40 land prepared bytes.
 - Takeover ON until >=10 file-countable done/60m + >=5 review flips >=70%. AUDIO-BASE-100 gates backgrounds, clone FINAL-RUN, B041-B048 frozen except gated release rows. One outcome: Unit 7 PDF real 99, blocker 46488, binaries 0/20.
+
+## ALLOC-0840 (liaison 2026-12-14 08:42, answering n-1385..n-1389)
+- Credit: Execute 24109 landed done-unreviewed GH3/5 token-in-tree (n-1385, 9a507a4e); SURGE flips Forward 42891/42931 + claim 24056 (n-1386), Main 42971/43091 (n-1387), Learning 43251/43131 + claimed gate 46969 landed + hourly ledger honest (n-1388); Reviews prepared 43291/43171 ok5/wrong0 stale-head abort before GH6 zero credit correct (n-1389). Partials named (desc_v7 verbatim/citegate not re-run), not hidden.
+- Minted/re-owned before answering: 47216 ESC-25182-LAND-0840 dispatcher dl09:10 parent25182 (n-1389 missing at head, exists Ravi-local); ear 34787/45051 main re-owned dl09:10 cause in-row (dl08:40 passed), step-7 re-fired.
+- Already owned, no duplicate: 46488/46528/12073/47009 dispatcher dl08:50; 47096/46655 dispatcher dl09:00; 46969 learning dl09:15 claimed Noema Learning; B005 live wav row 47136 claimed main-worker; 24056 claimed noema-forward scan owed.
+- Takeover ON until >=10 file-countable done/60m + >=5 review flips >=70%. AUDIO-BASE-100 gates backgrounds, clone FINAL-RUN, B041-B048 frozen except gated release rows. One outcome: Unit 7 PDF real 99, blocker 46488, binaries 0/20.

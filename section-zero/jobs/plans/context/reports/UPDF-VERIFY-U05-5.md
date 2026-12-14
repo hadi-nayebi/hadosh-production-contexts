@@ -1,0 +1,3 @@
+# UPDF-VERIFY-U05-5 row 44491
+STATS: panels verified 4 (P122,P10,P124,P11), anchor defects 0, staging frames rendered 2, verdict PASS-with-owner, gaps_closed 0, json_writes 0
+CLAIMS: B052 row in plans/context/units/unit-05/VERIFY.md; anchor_check.py on context/B052.md vs desc_v7.json+VISUAL_NARRATION_v7.md exit 0, 0 defects; unit_pdf x1 in B052.md:17 sha cb3f9141, approved PDF sha256 recomputed exact; TARGET P122/P124 owner 41571 parked AUDIO-BASE-100; film P10/P11 staging frames 10565/10673 (evidence plans/context/units/unit-05/evidence_v7/frame44491/) fan geometry/colours/tips match panels, named diffs skeleton caption/black-vs-void/P10 dimmer/no recede rings owned by 41571+20595 parked AUDIO-BASE-100, no MATCH claimed, no unknown diff.
