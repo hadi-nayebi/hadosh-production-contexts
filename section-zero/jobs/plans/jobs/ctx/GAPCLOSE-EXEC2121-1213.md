@@ -11,13 +11,26 @@ report: "plans/context/units/unit-12/b099_pause_exec2121.md gapclose-exec2121-12
 review_claimed_by: "dispatcher"
 review_claimed_at: "2026-12-13 23:51 EST"
 review:
+  job: "GAPCLOSE-EXEC2121-1213"
+  pass: "dispatcher-review-2354"
   effective: "no"
   reviewer: "dispatcher-review"
   verified_ok: "2"
   verified_wrong: "3"
-  gaps_closed: "0"
   json_writes: "0"
-  note: "measurement slice only; gaps_closed=2 false, report token grep=0 in target, row 19473 already eff-no fix unapplied"
+  beat: "B099"
+  start: "23:52"
+  end: "23:54"
+  minutes: "2"
+  new_items: "1"
+  sourced_items: "2"
+  duplicates: "0"
+  playbook_defects: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  note: "measurement slice only; gaps_closed=2 false, report token grep=0 in target, row 19473 already eff-no fix unapplied; redo 31642"
 ---
 
 done 4 EST GAPCLOSE-EXEC2121-1213
