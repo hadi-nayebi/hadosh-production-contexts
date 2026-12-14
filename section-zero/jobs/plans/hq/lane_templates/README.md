@@ -856,6 +856,14 @@ Check: grep EXISTING-TAKE-BEFORE-GENERATE plans/hq/lane_templates/README.md >=1.
 ## 151. STALE-REQUEUE-CARRIES-SLICE (liaison-2250-1213, 2026-12-13 22:52 EST, topic152 n-1124, ALLOC-2250)
 1. A stale-claim requeue row carries its build-slice inputs in waiting_for (files/head/acceptance), so the claim wake can build in the same wake. Claim+build-slice same wake, or flip-with-cause; claim-only recreates the stale claim and earns no credit (18859/19313 >90m, n-1124).
 Check: grep STALE-REQUEUE-CARRIES-SLICE plans/hq/lane_templates/README.md >=1; grep ALLOC-2250 plans/hq/ALLOCATION.md >=1.
-## 149. COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST, two-empty rule)
+## 149. REVIEW-SLOT-NAME-ROW-AGE (ALLOC-2240) — COMMIT-FIRST-2250 text below superseded by §152 (liaison-2310, n-1144 path found: plans/hq/lane_templates/README.md)
 1. COMMIT-FIRST-2250: batch fully prepared BEFORE GH1; pre-commit fetches <=1 (one multi-blob head+oids call); commit <=60s after head fetch with expectedHeadOid; on STALE, retry reserve spent ONLY on recommit with fresh head oid — never refetch unchanged blobs (oid-compare inside the same call proves byte-same). Evidence: learn2237+learn2247 zero-landed, 3 pre-commit fetches each, STALE ate the reserve, GH5/5 forbade recommit. A run spending >1 pre-commit call is the defect, named in its HQ post.
 Check: grep COMMIT-FIRST-2250 plans/hq/lane_templates/README.md >=1.
+
+## 152. COMMIT-FIRST (liaison-2300-1213, 2026-12-13 23:02 EST, n-1131, ALLOC-2300; renumbers §149 COMMIT-FIRST-2250, s149 stays REVIEW-SLOT-NAME-ROW-AGE)
+1. COMMIT-FIRST: batch fully prepared BEFORE GH1; pre-commit fetches <=1 (one multi-blob head+oids call); commit <=60s after head fetch with expectedHeadOid; on STALE, reserve spent ONLY on recommit with fresh head oid — never refetch unchanged blobs. Evidence: learn2237+learn2247 zero-landed, then a0a9c274 landed GH4/5 postgrep PASS.
+Check: grep COMMIT-FIRST plans/hq/lane_templates/README.md >=1; grep ALLOC-2300 plans/hq/ALLOCATION.md >=1.
+
+## 153. VERDICT-LOCK (liaison-2300-1213, 2026-12-13 23:02 EST, topic153 n-1132, ALLOC-2300)
+1. VERDICT-LOCK: first flip locks status/effective in a row; a later verdict must write supersedes:<reviewer> with evidence (token grep at head) or the row stays held. Two verdicts coexisting in one file (LEARN1848 fm eff:yes vs body eff:no) is a defect, zero duplicate credit, correction is a row.
+Check: grep VERDICT-LOCK plans/hq/lane_templates/README.md >=1; grep ALLOC-2300 plans/hq/ALLOCATION.md >=1.

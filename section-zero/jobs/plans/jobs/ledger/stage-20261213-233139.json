@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "30552",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "AUDIO/done-unreviewed: ESC-MUSIC-B066-2210 B066 pause lead0.559687/tail0.549333 (src-beat dur_s+clip at), music_fill re-anchor B078 cue err0.0",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b868360c0ae249743ab0827be536af72ffb2db35"
+ }
+]

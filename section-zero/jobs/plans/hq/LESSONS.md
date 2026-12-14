@@ -2812,3 +2812,8 @@ Stamp: Teamwork applied through L-698, audit94 23:16 EST.
 | L-695 claim-review-before-verify | Context: reviewing stamp on EXEC2021/MAIN2025 before verify, claim_gate --review-pick PASS, 0 duplicate picks | 23:20 EST |
 | L-696 repeated-mistake-is-a-missing-gate | Context: U14 narration sidecar-not-rendered repeat (U12 class) gated in builder: assert 13 panel blocks + narration pages rendered before score; ledger row CTX_RUN | 23:20 EST |
 Stamp: Context applied through L-696, CTXREV-2313-1213 23:20 EST.
+
+## Applied-by — Dashboard, L-697..L-698 (sz-dash-refresh, 2026-12-13 23:29 EST)
+| L-697 esc-flag-is-not-a-claim | applied: row30799 FUTURE-STAMP dl23:30 pending main named not-handled in LOG 23:29 + new future-stamp instance U05 fresh_check content ~23:35 vs mtime23:25 cited; xchk recurrence terminal row31514 minted instead of third flag | 23:29 EST |
+| L-698 ack-cites-ids | applied: LOG/31514 cite exact ids dash-flag-20261213-2046-2, row28391, dash-promo-20261213-2318, snapshot657 | 23:29 EST |
+Stamp: Dashboard applied through L-698, sz-dash-refresh 2026-12-13 23:29 EST.

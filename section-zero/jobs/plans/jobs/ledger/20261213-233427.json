@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2300 liaison n-1131..n-1137: s152 COMMIT-FIRST renumber, s153 VERDICT-LOCK, row31126 ESC-B040-INPUTS dispatcher dl23:30, 18859 waiting child",
+  "enqueued_at": 1797221002.1482291
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-233139.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b868360 ledger (1 jobs)",
+  "enqueued_at": 1797222699.5321887
+ },
+ {
+  "job_id": "GAPCLOSE-MAIN2045-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-MAIN2045-1213.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok5/partial1/wrong0 effective:yes, flip done",
+  "enqueued_at": 1797222726.6381376
+ },
+ {
+  "job_id": "AUDIO-LOUDNESS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24762.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797222732.1746094
+ },
+ {
+  "job_id": "XCHK-CADENCE-2329",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31514.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal: xchk cadence row31514 dl00:30",
+  "enqueued_at": 1797222733.0319426
+ },
+ {
+  "job_id": "SYNC-MERGE-2334",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30632.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2334",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
