@@ -1,0 +1,49 @@
+{
+ "token": "exec0201-1214",
+ "row": 31642,
+ "at": "2026-12-14 02:05 EST",
+ "live_head": "7e15b25d83432088520df0142b1af70851d7010d",
+ "live_blob": "b09a55b83f6b",
+ "staged_sha256": "10b1e592e84ce6ec457f32d3e7b4e90d3ede61d595ad4f28d972a1fcc8ce8743",
+ "checks": {
+  "diffs_only_b099_timing": true,
+  "diffs": [
+   [
+    "/beats[0]/timing/lead_s",
+    0.25,
+    0.6
+   ],
+   [
+    "/beats[0]/timing/tail_s",
+    0.2,
+    0.55
+   ]
+  ],
+  "joins": {
+   "entry": 0.8,
+   "exit": 0.8
+  },
+  "joins_ge_0.6": true,
+  "beat_count": 16,
+  "beat_order_unchanged": true,
+  "no_absolute_start_s": true,
+  "all_timing_nonneg": true,
+  "narration_unchanged": true,
+  "top_keys": [
+   "_readme",
+   "assets",
+   "audio_runs",
+   "beats",
+   "units"
+  ]
+ },
+ "validators_named_not_run": {
+  "audio_layout": "script path not in fetched sources; not claimed",
+  "music_fill": "not claimed",
+  "validate_compartments": "not claimed",
+  "ear_?t=B099": "requires Ravi live promotion row33985 dl02:30; staging not served by player, not claimed"
+ },
+ "gaps_closed": 0,
+ "live_json_writes": 0,
+ "staging_json_writes": 1
+}

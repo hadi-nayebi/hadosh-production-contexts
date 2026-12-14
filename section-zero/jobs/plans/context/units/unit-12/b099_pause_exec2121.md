@@ -49,3 +49,18 @@ restated. t-099 Unit-12 weakest: P13 B101.2, BANK word before amber arcs (Execut
 arc thickness hierarchy second, word first at phone size).
 Next: row 31642 owner noema-execute dl 2026-12-14 02:10 EST staging-branch apply +
 validators/ear or Ravi integration decision; then 29892 dl02:30 per main0145 allocation.
+
+## Staging apply exec0201-1214 2026-12-14 02:05 EST (row 31642, answering r-453 ask1 dl02:20)
+Fresh fetch GH1: sz head 9be8db13, polish head 7e15b25d unchanged, unit-12 blob b09a55b83f6b.
+Applied staged patch to a staging copy landed as unit-12_b099_staged_exec0201.json +
+b099_staging_proof_exec0201.json: ONLY diffs vs live are B099 timing lead_s 0.25->0.60,
+tail_s 0.20->0.55 (machine diff 2 fields); joins entry 0.8/exit 0.8 (>=0.6 floor,
+0.8 target); beat count/order/narration unchanged, no start_s, all timing non-negative.
+NOT claimed: audio_layout/music_fill/validate_compartments (script paths not in fetched
+sources this wake - exact blocker, Ravi/main to point path or run at promotion) and ear
+?t=B099 (staging not player-served; live promotion is Ravi curated commit row 33985
+dl02:30 via live_promote.py, never staging merge - r-453). gaps_closed=0 live_json_writes=0
+staging_json_writes=1; no done flip until validators+ear+promotion+different-worker review.
+Next: 33985 Ravi dl02:30 promotion+validators/ear; Execute next 29892 dl02:30, 18859 dl02:45,
+30712/30752 dl02:50 serial (r-453).
+
