@@ -259,15 +259,24 @@ def unit_of(d):
     return m.group(1).zfill(2) if m else ''
 def is_pdf_row(d):
     f = (d.get('family') or '').upper(); i = (d.get('id') or '').upper()
-    return (f.startswith('UPDF') or i.startswith('UPDF') or f == 'UALT') and not i.startswith('UPDF-APPLY')
+    return f.startswith('UPDF') or i.startswith('UPDF') or f == 'UALT'
 def unit_rank(d):
     u = unit_of(d)
     return UNIT_APPROVAL_ORDER.index(u) if u in UNIT_APPROVAL_ORDER else len(UNIT_APPROVAL_ORDER)
 def pdf_priority_key(d, lane):
     tier = TIER_ORDER.get(d.get('tier', 'T4'), 5); upd = d.get('updated', '')
+    # ESC-FIRST (MAIN-BOTTLENECK-2212, Hadi 22:10): a liaison/main escalation converted to a row
+    # (id ESC-*) carries a <=30 min deadline; it sorts ahead of every tier in every lane, else it
+    # lands at queue position 76-81 and rots exactly like the message it replaced.
+    if (d.get('id') or '').upper().startswith('ESC-'):
+        return (-1, 0, 0, 0, upd)
     if lane in ('context', 'dispatcher', 'overflow') and is_pdf_row(d):
-        verify = 1 if 'VERIFY' in (d.get('id') or '').upper() else 0
-        return (0, unit_rank(d), verify, tier, upd)
+        i = (d.get('id') or '').upper()
+        # CTXREV-2213-1213: UPDF-APPLY (anchoring an approved PDF) is PDF-line work,
+        # after build/verify inside its unit but ahead of non-PDF rows; excluding it
+        # put unit-less UALT-ABUNIT-1 (T2) ahead of T1 UPDF-APPLY-U03 rows at queue head.
+        subtype = 2 if i.startswith('UPDF-APPLY') else 1 if 'VERIFY' in i else 0
+        return (0, unit_rank(d), subtype, tier, upd)
     return (2, 0, 0, tier, upd)
 
 # PDF-PRIORITY-1815: units a main-chat worker is taking to 99% (ALLOCATION.md section
@@ -417,6 +426,12 @@ def test():
     ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
     print('STALE-CLAIM', 'PASS' if ok_claim else 'FAIL', sc)
     ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent
+    ok_apply = (pdf_priority_key({'id':'UPDF-APPLY-U03-3','family':'UPDF-APPLY','tier':'T1'},'context')
+                < pdf_priority_key({'id':'UALT-ABUNIT-1','family':'UALT','tier':'T2'},'context')
+                < pdf_priority_key({'id':'GAP-B050-X','family':'GAP','tier':'T0'},'context')
+                and pdf_priority_key({'id':'UPDF-FIX-U03-X','family':'UPDF','tier':'T3'},'context')
+                < pdf_priority_key({'id':'UPDF-APPLY-U03-3','family':'UPDF-APPLY','tier':'T1'},'context'))
+    print('APPLY-PRIORITY', 'PASS' if ok_apply else 'FAIL'); ok &= ok_apply
     ok &= layer_of({'family':'UPDF-VERIFY','id':'x'})=='pdf'
     ok &= layer_of({'family':'LAYER-BG','id':'x'})=='json-background'
     ok &= layer_of({'family':'FIX','id':'x'})=='process'

@@ -391,12 +391,12 @@ def merge_moved(api, old_head, new_head, groups, rem):
         local = open(p, 'rb').read()
         if rel.startswith('jobs/ctx/'):
             rt, lt = theirs.decode(errors='replace'), local.decode(errors='replace')
-            if fmval(rt, 'owner') and fmval(rt, 'owner') != fmval(lt, 'owner') and fmval(rt, 'status') in ('claimed', 'running', 'done', 'done-unreviewed'):
-                import jobguard  # FIX-OVERWRITE-0151: newest wins by full `updated`, body never stripped
-                if jobguard.guarded_write(p, rt, 'pusher.merge_moved'):
-                    log_line(f'LOST {rel}: {fmval(rt, "owner")} committed first and newer, kept theirs')
-                else:
-                    log_line(f'KEPT {rel}: theirs ({fmval(rt, "owner")}) older/undated than local, local stands')
+            import jobguard  # STAMP-LOSS-ROOT: field-wise merge (newer fm, union body) - never drop their stamp lines
+            bt = cache_get(api, rem.get(rp))
+            out = jobguard.merge_row(lt, rt, bt.decode(errors='replace') if bt else None)
+            if out != lt:
+                open(p, 'w', encoding='utf-8').write(out)
+                log_line(f'MERGED {rel}: moved-head row merged field-wise (theirs {fmval(rt, "owner")}/{fmval(rt, "status")})')
             continue
         base = cache_get(api, rem.get(rp)) or b''
         with tempfile.TemporaryDirectory() as d:

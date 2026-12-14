@@ -69,3 +69,41 @@ def guarded_write(path, incoming, who):
         return False
     open(path, 'w', encoding='utf-8').write(incoming)
     return True
+
+
+# STAMP-LOSS-ROOT (MAIN-BOTTLENECK-2212, 2026-12-13 22:20 EST). Root cause of rows 23870/12750/
+# 13342/21888 losing teammates' stamp lines: job rows were reconciled WHOLE-FILE newest-`updated`
+# wins (branchsync.reconcile both-changed + "local unchanged but remote not newer" kept-local,
+# pusher.merge_moved). A teammate appends a body stamp (often without bumping `updated`, or with
+# an older one) while a Ravi lane bumps `updated` on its own copy -> the Ravi copy wins whole and
+# the batch pushes it, deleting her line. Fix: rows merge FIELD-WISE: front matter from the newer
+# side, body = union of both sides' lines (3-way vs base when known), nothing either side added
+# is ever dropped; objective guard kept.
+def _split(t):
+    m = re.match(r'^(---\n.*?\n---\n?)(.*)$', t or '', re.S)
+    return (m.group(1), m.group(2)) if m else ('', t or '')
+
+
+def merge_row(local, theirs, base=None):
+    """Field-wise merge of two copies of one job row. Returns merged text."""
+    if local is None: return theirs
+    if theirs is None or local == theirs: return local
+    newer_is_theirs = incoming_wins(local, theirs)
+    lfm, lb = _split(local); tfm, tb = _split(theirs)
+    fmx = tfm if newer_is_theirs else lfm
+    first, second = (tb, lb) if newer_is_theirs else (lb, tb)
+    bb = _split(base)[1] if base else None
+    if bb is not None:
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            fs = []
+            for n_, v in (('a', first), ('b', bb), ('c', second)):
+                fp = os.path.join(d, n_); open(fp, 'w', encoding='utf-8').write(v); fs.append(fp)
+            body = subprocess.run(['git', 'merge-file', '-p', '--union'] + fs, capture_output=True).stdout.decode('utf-8', 'replace')
+    else:
+        have = set(first.splitlines())
+        extra = [l for l in second.splitlines() if l.strip() and l not in have]
+        body = first.rstrip('\n') + ('\n' + '\n'.join(extra) if extra else '') + '\n'
+    # never strip the objective
+    if has_objective(local) and not has_objective(fmx + body): return local
+    return fmx + body

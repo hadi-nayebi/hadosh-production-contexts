@@ -46,12 +46,12 @@ d.text((mar + 60, 140), f"Consolidated: {score:g}%", font=fnt(150, True), fill=I
 d.text((mar + 60, 340), f"{C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 d.text((mar + 60, 458), ('80% GATE (actual visuals, Hadi 00:23): PASS — every panel has a visual; ' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]} · ') + 'LAYOUT: 2x2 storyboard only, each comic image appears once (no collage pages)', font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
-d.text((mar + 60, 492), 'PANELS: panels_v7 = panels_v5 + code fix (fix_tags_v7.py): P8-P11/P13-P17 houseboat plate 62 px left (both tags whole, contrast >=7:1), P7-P9 arrows to frame teal; changed pixels only in the tag box / arrow strokes (evidence_v7/)', font=fnt(27, True), fill=(30, 60, 150))
-d.text((mar + 60, 380), ('NARRATION GATE PASS' if NARR_OK else 'NARRATION GATE FAIL (capped 79)') + f": VISUAL STORY {NARR_R.get('visual_story_words', '?')} w · WHY IT WORKS {NARR_R.get('why_words', '?')} w · per-panel descriptions {NARR_R.get('panels_described', '?')}/{NARR_R.get('panels', '?')}", font=fnt(30, True), fill=(30, 110, 50) if NARR_OK else RED)
+d.text((mar + 60, 492), 'PANELS v7 (fix_tags_v7.py, by code): P8-P11/P13-P17 houseboat tag whole (plate 62 px left, contrast >=7:1); P7-P9 arrows to frame teal', font=fnt(27, True), fill=(30, 60, 150))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
 d.text((bx0, 315), 'CLOCK: live v97 (12f52f4b), mixed mode · + beat-local offsets', font=fnt(36, True), fill=RED)
 d.text((bx0, 360), 'STAMPED by Hadi 02:46 (v4) · v7 consolidation', font=fnt(36, True), fill=RED)
+d.text((bx0, 405), ('NARRATION GATE PASS' if NARR_OK else 'NARRATION GATE FAIL (capped 79)') + f": VISUAL STORY + WHY IT WORKS + panel descriptions {NARR_R.get('panels_described', '?')}/{NARR_R.get('panels', '?')}", font=fnt(28, True), fill=(30, 110, 50) if NARR_OK else RED)
 y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
@@ -254,7 +254,7 @@ def narr_pages(title, text):
 narr_pages('VISUAL STORY — what the camera and every asset do, beat by beat (staging build shown in the panels; TARGET = fix the film still owes)', _section('VISUAL STORY'))
 narr_pages('WHY IT WORKS — how the picture complements the words', _section('WHY IT WORKS'))
 PB = {}
-for m in _re.finditer(r'(?ms)^## P(\d+)\s*(.*?)\n(.*?)(?=^#|\Z)', NARR): PB[int(m.group(1))] = (m.group(2).strip(), m.group(3).strip().replace('\n', ' '))
+for m in _re.finditer(r'(?ms)^## P(\d+)\s*(.*?)\n(.*?)(?=^#|\Z)', NARR): PB[int(m.group(1))] = (m.group(2).strip().lstrip('—').strip(), m.group(3).strip().replace('\n', ' '))
 tw, th = 1300, 731
 for s0 in range(0, len(P), 3):
     pg, d = newp(); header(d, f'panel by panel {s0 // 3 + 1}/{math.ceil(len(P) / 3)} — each still with its written visual description beside it')
@@ -264,9 +264,9 @@ for s0 in range(0, len(P), 3):
         d.text((mar + 14, yv + 10), f'P{n}', font=fnt(48, True), fill=(255, 255, 255), stroke_width=4, stroke_fill=INK)
         hd, body = PB.get(n, ('', 'MISSING'))
         tx0 = mar + tw + 60; yy = yv
-        for l in textwrap.wrap(f'P{n} — ' + hd, 70): d.text((tx0, yy), l, font=fnt(38, True), fill=INK); yy += 50
+        for l in textwrap.wrap(f'P{n} — ' + hd, 66): d.text((tx0, yy), l, font=fnt(42, True), fill=INK); yy += 50
         yy += 10
-        for l in textwrap.wrap(body, 84): d.text((tx0, yy), l, font=fnt(34), fill=(30, 110, 50) if False else (45, 45, 45)); yy += 44
+        for l in textwrap.wrap(body, 74): d.text((tx0, yy), l, font=fnt(40), fill=(45, 45, 45)); yy += 52
     pages.append(pg)
 A = json.load(open(os.path.join(H, 'appendix_v6.json')))
 textpage('Appendix: boundary, sources, clock, conventions, score', [(a[0], a[1]) for a in A] +

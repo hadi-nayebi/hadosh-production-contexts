@@ -1,0 +1,171 @@
+[
+ {
+  "job_id": "AUDIO-LOUDNESS",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-LOUDNESS.md",
+   "jobs/ctx/24762.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    16295,
+    18234
+   ],
+   "AUDIO-LOUDNESS.md": [
+    0,
+    1799
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "AUDIO-LOUDNESS done-unreviewed: per-take gains to -23 LUFS adj spread 0.32 LU main, TP<=-1, enqueued 68 files (row 24762)",
+  "enqueued_at": 1797218146.9171104
+ },
+ {
+  "job_id": "AUDIO-DEFECT-CLAIM-2030",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-DEFECT-CLAIM-2030.md",
+   "jobs/ctx/26617.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "AUDIO-DEFECT-CLAIM-2030.md": [
+    0,
+    1022
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "26617 done-unreviewed: all six audio defect rows claimed_by dispatcher (24562/24642 done, 24602/24722/24762 done-unreviewed, 24682 claimed 22:13)",
+  "enqueued_at": 1797218197.9101143
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-221648.json"
+  ],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 991b8ce ledger (2 jobs)",
+  "enqueued_at": 1797218208.9353392
+ },
+ {
+  "job_id": "FIXR-2155-6",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIXR-2155-6.md",
+   "jobs/ctx/5424.md",
+   "playbooks/REVIEW.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FIXR-2155-6.md": [
+    0,
+    2709
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "tool-visible outcome gate in REVIEW.md; re-review 10 yes rows, 8 flip",
+  "enqueued_at": 1797218232.3201537
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN1727-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN1727-1213.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "learn2213 review eff-yes ok4/partial1",
+  "enqueued_at": 1797218298.0408967
+ },
+ {
+  "job_id": "SYNC-MERGE-2219",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/18859.md",
+   "jobs/ctx/19273.md",
+   "jobs/ctx/19313.md",
+   "jobs/ctx/19600.md",
+   "jobs/ctx/19800.md",
+   "jobs/ctx/21888.md",
+   "jobs/ctx/26897.md",
+   "jobs/ctx/27297.md",
+   "jobs/ctx/27337.md",
+   "jobs/ctx/27377.md",
+   "jobs/ctx/28097.md",
+   "jobs/ctx/28137.md",
+   "jobs/ctx/28391.md",
+   "jobs/ctx/29005.md",
+   "jobs/ctx/29972.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/CAP-U04-B037-B040-MAIN2155-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2131-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2141-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2123-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2203-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2107-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2127-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2118-1213.md",
+   "jobs/ctx/TLDR-2112-1213.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 62,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 28 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2220",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/branchsync.py",
+   "context/jobguard.py",
+   "context/lane_queue.py",
+   "context/pusher.py",
+   "context/tests/test_stamp_loss.py",
+   "context/units/unit-04/build_pdf_u04_v7.py",
+   "context/units/unit-04/consolidation_v7.json",
+   "context/units/unit-05/fresh_check_v6_independent.md",
+   "hq/LANES.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 284,
+  "lines_removed": 64,
+  "beat_bytes": {
+   "fresh_check_v6_independent.md": [
+    0,
+    14088
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

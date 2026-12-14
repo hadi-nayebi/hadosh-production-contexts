@@ -7,8 +7,8 @@ claimed_by: noema-learning
 lane: learning
 sublane: learning
 status: done-unreviewed
-updated: "2026-12-13 21:27 EST"
-waiting_for: "row GAPCLOSE-LEARN2127-1213 owner noema-reviews dl 21:50 EST: different-worker review verdict ok/wrong on L-674..L-676 + s135 stamps and GH audit"
+updated: "2026-12-13 22:20 EST"
+waiting_for: "row GAPCLOSE-LEARN2127-1213 owner reviews dl 2026-12-13 23:30 EST: expired review/proof re-owned TLDR-2212-1213 (Hadi 22:10 review pile routed to idle lane); flip from artifacts or counter with cause"
 target_file: plans/hq/LESSONS.md
 report: plans/manifesto/20261213-22.md learn2127-1213
 ---

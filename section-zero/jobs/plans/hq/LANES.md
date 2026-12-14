@@ -29,3 +29,6 @@ Order of claim inside the context lane (and for any spare capacity): the unit NE
 2. U7 (79.25, all panels real) → U5 / U6 (visual rebuild to real 3D) → U9 → U8 → U10/U11.
 3. U12–U14 (Noema).
 An approved PDF immediately releases its APPLY/VERIFY rows (held behind JSON-COMPARTMENTS for JSON writes, but REF/beat-file/context alignment runs at once).
+
+## APPROVED UNITS → SHARED PACK (Hadi 2026-12-13 21:55)
+When Hadi approves a unit at 100%, the same run adds its PUBLIC EDITION to `plans/shared/approved_units/unit-NN.pdf` (story pages only: storyboard, timeline, written description, and visual-narration appendix once approved; drop status/score, internal checklists, sources/metadata, clock/audio-check tables, strengths/weaknesses; strip internal attributions such as row ids, Noema/HQ refs, lane names; panels byte-identical), + `MANIFEST.md` SHA-256 + `CHANGELOG.md` dated entry + README index. PDFs are binary: commit via Git Data API (gh.py, non-force, retry on moved head), never via the text pusher. Drafts never. Recipe: rebuild the approved unit's build script against a sanitized desc copy in /tmp and select pages (see shared/approved_units/MANIFEST.md for the page map used for Units 1–3).

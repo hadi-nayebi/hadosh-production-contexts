@@ -152,6 +152,29 @@ Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --st
 
 ## NOVELTY GATE (FIX-2155-6, Hadi 21:52 "are we faking it"; SPOTCHECK-2155: 20/20 rows true, but restated-report rows and copies of rows already in the file were scored effective)
 Before `effective: yes`, check each counted row: does it add a NEW measurement, quote or source fact not already in the beat file before this job (grep the file's earlier lines)? Rows that restate the job's own report/log ("re-read verbatim", "gap CLOSED", one-line done notes) or copy another family's row (CLK repeating AUD times) count as duplicates. effective = yes only if ≥1 new fact closes a named gap; write `new_facts: N` and `duplicates: N` in the review block.
+
+## TOOL-VISIBLE OUTCOME GATE (FIXR-2155-6, 2026-12-13; supersedes novelty-only yes)
+Novelty is necessary, never sufficient: the novelty fields were present in 62/62 review blocks while
+reviewed-effective ran 97% against 12% of jobs moving a requirement row — the verdict did not discriminate.
+`effective: yes` now ALSO requires ≥1 tool-visible outcome, cited in the review block as
+`outcome: <kind> <evidence a tool can re-check>`:
+1. **Requirement row moved** — a named gap/requirement line in a beat file changes open→closed citing an
+   outside source, with before→after counts quoted (completeness_beats.jsonl / open_gap_lines). A bare
+   `gaps_closed: N` field, a token/stamp grep, or closing a gap in a manifesto/lesson/report file is not
+   a requirement row moved. A newly opened gap offsetting the count is named, not hidden.
+2. **Staging commit landed** — a stage_writer `_landed` receipt / ledger entry naming the job with
+   spool sha ≠ base sha (an enqueue id or exit 0 alone is not landed; json_writes ≥1 credited).
+3. **ALT row created** (TX/ALT work) — the created ALT row id, existing as a file.
+4. **Measured pace in band** (TX/audio wording) — the take's measured pace in syl/s inside 4.8–5.4,
+   with the measurement named; a join/pause duration is not a pace.
+No outcome of these kinds → `effective: no` with the cause named, and an `-R` redo row minted in the
+same step (never a silent yes, never a family exception invented by the reviewer: a family that cannot
+produce one of these outcomes is scored no under this gate until HQ writes it a named outcome kind here).
+Correctness (ok/wrong counts) is still scored separately — a job can be correct and still effective:no.
+Check (rolling, by family): reviewed-effective % and moved-a-row % within 30 points of each other, or
+every point of the gap explained by a named family outcome above. Re-review evidence: FIXR-2155-6
+sampled 10 random effective:yes rows updated 21:14–22:14 EST 2026-12-13 (seed 5424, pool 22); 8/10 flip
+to no under this gate (plans/context/reports/FIXR-2155-6.md).
 - Load `plans/knowledge/COLOUR.md` for any colour/emphasis beat: run `plans/knowledge/obs/colour_census.py` — categorical ≤6 target/≤8 hard per frame, 1 accent hue, colour never alone (2nd cue or lightness ≥3:1), meaningful graphics ≥3:1 vs bg, dim opacity 0.25–0.45 with 1 highlighted group, palette values in JSON.
 
 ## CHANGELOG

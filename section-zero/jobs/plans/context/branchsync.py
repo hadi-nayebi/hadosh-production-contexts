@@ -168,15 +168,20 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
             continue
         is_job = rel.startswith('jobs/ctx/')
         if not local_changed:                                   # PULL
-            if is_job and not jobguard.incoming_wins(local.decode(errors='replace'), theirs.decode(errors='replace')):
-                res['kept'] += 1; res['push'].add(rel); continue
+            if is_job:   # STAMP-LOSS-ROOT: local == base, so remote is a descendant; merge, never keep-and-push over it
+                out = jobguard.merge_row(local.decode(errors='replace'), theirs.decode(errors='replace'), local.decode(errors='replace')).encode()
+                open(p, 'wb').write(out); base[rp] = rs
+                if out != theirs: res['push'].add(rel)
+                res['pulled'] += 1; continue
             open(p, 'wb').write(theirs); base[rp] = rs; res['pulled'] += 1; continue
         # both changed (or base unknown)
-        if is_job:
-            if jobguard.incoming_wins(local.decode(errors='replace'), theirs.decode(errors='replace')):
-                open(p, 'wb').write(theirs); base[rp] = rs; res['pulled'] += 1
-            else:
-                res['local_wins'] += 1; res['push'].add(rel)
+        if is_job:   # STAMP-LOSS-ROOT: field-wise merge, both sides' body lines kept
+            bd = get_blob(b) if b else None
+            out = jobguard.merge_row(local.decode(errors='replace'), theirs.decode(errors='replace'),
+                                     bd.decode(errors='replace') if bd is not None else None).encode()
+            open(p, 'wb').write(out); base[rp] = rs
+            if out == theirs: res['pulled'] += 1
+            else: res['merged'] += 1; res['push'].add(rel)
             continue
         bd = get_blob(b) if b else None
         if bd is not None:

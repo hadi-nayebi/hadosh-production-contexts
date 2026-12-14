@@ -253,3 +253,31 @@ voice-10 (178 clips).
 Still owed, not in this row's done-when: B086 foreign boat words ear check
 by a speaker; onset tables B094.1/B094.3 regenerate for the new takes
 (row 24802 pulse-anchor work); gate re-audit after staging promotion.
+
+## Row 24762 AUDIO-LOUDNESS — resolution 2026-12-13 22:14 EST
+Per-take gains normalized in beat-local JSON, enqueued to staging sz-next
+(queue 1797218069131-AUDIO-LOUDNESS, 68 files: 24 main fragments + 43 alt
+fragments + root final JSON; --base-from pristine staging 2683952 copy
+rebased on the queued AUDIO-B005-TRUNC b001-005.json, spool sha != base sha
+68/68, spool == root 68/68; live unchanged until promotion).
+Method: ffmpeg loudnorm integrated LUFS + true peak, whole take, every
+playable take measured on current staging takes (audit's 6.1 LU was on older
+takes; B040 retake is now loud, not quiet). Before: main 208 takes
+(193 ravi + 15 hadi) gain-adjusted median -23.00, range -25.64 (B088.7 ravi)
+.. -20.35 (B004 hadi) = 5.29 LU spread, max true peak -1.63 dBTP.
+Target stated: -23.0 LUFS gain-adjusted per take (= measured median, so the
+mix level does not move), true-peak cap -1.0 dBTP. Clip gain carries the
+Ravi take; the 15 hadi takes get their own voices.hadi.gain (compiler
+voice-variant override), so MIXED and RAVI ONLY are each normalized, killing
+the ~1.6 LU mode jump; hadi_held clips keep clip gain, their ravi override
+gain was updated. Alt (A/B) takes normalized the same way.
+After (recomputed from edited JSON gains x measured takes): main 208 median
+-23.00, range -23.32..-23.00, spread 0.32 LU; ravi 193 spread 0.32, hadi 15
+spread 0.00; alt 45 range -23.57..-23.00, spread 0.57; all 253 spread
+0.57 LU (done-when <=3). Max gain-adjusted true peak -1.00 dBTP (<= -1).
+Only peak-capped takes below target: B086.4 ravi -23.32 (alt -23.57) and
+B091.1 ravi -23.08, each peak exactly -1.00. Gain deltas -2.65..+2.64 dB.
+Master gain_db 4.8 unchanged: duration-weighted voice-energy shift
+-0.06 dB (mixed) / -0.08 dB (ravi-only), inside its 0.1 dB resolution;
+noted in root master.why. validate_scene.py --no-smooth on the enqueue tree:
+exit 0, 0 errors, 48 warnings, 195 beats. Gate re-audit after promotion.

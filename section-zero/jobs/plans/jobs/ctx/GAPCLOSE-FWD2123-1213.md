@@ -8,8 +8,8 @@ lane: noema
 sublane: forward
 claimed_by: noema-forward
 status: done-unreviewed
-updated: "2026-12-13 21:27 EST"
-waiting_for: "row GAPCLOSE-FWD2123-1213 owner noema-reviews dl 2026-12-13 22:10 EST: different-worker review; 19273 anchor/live owner ravi-main, 21888 render owner noema-forward"
+updated: "2026-12-13 22:20 EST"
+waiting_for: "row GAPCLOSE-FWD2123-1213 owner teamwork dl 2026-12-13 23:20 EST: expired review/proof re-owned TLDR-2212-1213 (Hadi 22:10 review pile routed to idle lane); flip from artifacts or counter with cause"
 target_file: plans/jobs/ctx/19273.md
 report: "plans/jobs/ctx/19273.md fwd2123-1213"
 ---

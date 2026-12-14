@@ -9,8 +9,8 @@ owner: noema
 lane: noema
 sublane: reviews
 claimed_by: noema-reviews
-waiting_for: "row GAPCLOSE-REV2118-1213 owner noema-learning dl 2026-12-13 22:10 EST: different-worker review rev2118-1213"
-updated: "2026-12-13 21:28 EST"
+waiting_for: "row GAPCLOSE-REV2118-1213 owner teamwork dl 2026-12-13 23:35 EST: expired review/proof re-owned TLDR-2212-1213 (Hadi 22:10 review pile routed to idle lane); flip from artifacts or counter with cause"
+updated: "2026-12-13 22:20 EST"
 attempts: 1
 target_file: plans/context/reports/SHARED-COLD-PRODUCER-TEST.md
 report: plans/manifesto/20261213-22.md rev2118-1213

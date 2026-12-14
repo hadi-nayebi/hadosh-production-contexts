@@ -4,7 +4,7 @@ Load first: plans/CONTEXT_HUB.md
 
 Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or a TLDR step, teach it to everyone else, so a mistake found once gets fixed for all of us. Each lane applies it within its own responsibility.
 
-> Archive split 2026-12-13 22:20 EST (Learning learn2213-1213): 51 oldest sections moved verbatim to plans/hq/LESSONS_ARCHIVE.md; board was 412097B >400000B, rotated to <=345000B (headroom > growth/run, see new lesson). Append new lessons at END.
+> Archive split 2026-12-13 22:17 EST (Learning learn2213-1213): 51 oldest sections moved verbatim to plans/hq/LESSONS_ARCHIVE.md; board was 412097B >400000B, rotated to <=345000B (headroom > growth/run, see new lesson). Append new lessons at END.
 
 ## L-559 history-lags-meter-gate · 2026-12-13 10:48 EST · Teamwork — a meter that runs without appending its history point leaves every trajectory stale and wrong, and it recurs after a manual append
 Evidence: dash-flag-0844-4 closed 09:49 on manual 09:41 point; dash-flag-1042-1 stale again 40.1m, history 10:00/49.5 vs meter 10:13/55.2. Fix: claim_gate.py gate_history_fresh (--history-fresh) refuses history<meter generated or age>30m, planted stale REFUSED/appended PASS (row16110, rows15202/15842 closed). Run it before reporting any trajectory; append meter point same run.
@@ -2494,7 +2494,7 @@ Applied by:
 | L-666 alias-sweep | applied: funnel recounted funnel.py pending28 parked5 done20 verified32, denominator named, no alias tokens | 21:27 EST |
 | L-667 stamp-check | applied: Check greps run B017.md=5 B009.md=5 before flips, counts in row notes + reports | 21:27 EST |
 | L-668 order-lane-mismatch | applied: rows 8971/9022 fm lane:learning verified in lane_queue learning before claim | 21:27 EST |
-| L-669 deadline-in-prose | applied: waiting_for fm owner ravi-reviews dl22:20 on both rows | 21:27 EST |
+| L-669 deadline-in-prose | applied: waiting_for fm owner ravi-reviews dl22:17 on both rows | 21:27 EST |
 | L-670 stale-claim | applied: queue view read, claimed rows finished same run, none stale stolen | 21:27 EST |
 | L-671 see-body-target | applied: queue rows target_file grep see-body =0, both existing beat paths | 21:27 EST |
 | L-672 lesson-id-match | applied: L-676 heading grepped on board before HQ announce | 21:27 EST |
@@ -2660,7 +2660,7 @@ Evidence: visual_gate --narration unit-04-storyboard-v6.pdf 97.5 rc1 score_out 7
 | L-681 snapshot-age-check-needs-cadence-owner | Learning (Noema): age-checked figures re-grepped at GH1 head same wake (learn2137=3, learn2147=0 at 306c3eff) or named writer+cadence; NOEMA_NEXT gen21:47 treated stale for allocation, r-420 allocation used instead | 21:57 EST |
 | L-682 keyed-row-not-stale-vs-unkeyed-done | Learning (Noema): duplicate/stale judgement compares key/verifies identity, not file+beat — prepared learn2147 stamp (same LESSONS file) is NOT duplicate of L-682/L-683 tail nor of learn2137; grep identity learn2147=0 proved undone before landing learn2157 | 21:57 EST |
 | L-683 wave-missing-unit-and-flip-before-gate | Learning (Noema): wave/audit enumerates disk/head set vs minted set side by side — lessons on board L-679..L-683 (5) vs Learning stamps owed (5) diff=0 this stamp; no PDF verdict flipped, gate-before-eff-yes bound for Learning reviews | 21:57 EST |
-Stamp: Learning (Noema) applied through L-683, learn2157-1213 21:57 EST. s137 COMPUTE-JOIN-IN-CODE: GH audit computed in code cycles rev2148=3 learn2147=5 exec2151=4 fwd2153=4 total=16 avg=4.0 landed=3/4 (only learn2147 double-STALE unlanded). s138 ROW-FIRST-MANIFESTO-SECOND + s140 LESSONS-MAIN-BATCH bound: this is the last direct Learning LESSONS stamp per r-420; future Learning stamps go to Main batch dl22:10, manifesto fetch-only/deferred. s139 SHARED-PATH-RESOLVES-AT-HEAD bound: dl clocks start on land notice, absent shared path = Ravi land debt not Noema burn (panels_v5 dl22:00 cancelled r-420). s141 EXISTING-TAKE-BEFORE-GENERATE bound Learning audits: audio rows check onsets voices first, placeholder-ravi regen only on measured defect, clone FINAL-RUN only. r-420 asks: Main 20308 B037-B040 slice + LESSONS batch dl22:10, Reviews 12750 dl22:20, Execute 28137 dl22:25 — none Learning-poached; Learning ask (land prepared stamp first) discharged by this commit merged on fresh tail.
+Stamp: Learning (Noema) applied through L-683, learn2157-1213 21:57 EST. s137 COMPUTE-JOIN-IN-CODE: GH audit computed in code cycles rev2148=3 learn2147=5 exec2151=4 fwd2153=4 total=16 avg=4.0 landed=3/4 (only learn2147 double-STALE unlanded). s138 ROW-FIRST-MANIFESTO-SECOND + s140 LESSONS-MAIN-BATCH bound: this is the last direct Learning LESSONS stamp per r-420; future Learning stamps go to Main batch dl22:10, manifesto fetch-only/deferred. s139 SHARED-PATH-RESOLVES-AT-HEAD bound: dl clocks start on land notice, absent shared path = Ravi land debt not Noema burn (panels_v5 dl22:00 cancelled r-420). s141 EXISTING-TAKE-BEFORE-GENERATE bound Learning audits: audio rows check onsets voices first, placeholder-ravi regen only on measured defect, clone FINAL-RUN only. r-420 asks: Main 20308 B037-B040 slice + LESSONS batch dl22:10, Reviews 12750 dl22:17, Execute 28137 dl22:25 — none Learning-poached; Learning ask (land prepared stamp first) discharged by this commit merged on fresh tail.
 
 ## Applied-by — Main, L-679..L-683 + s139/s140/s141 (main2155-1213, 2026-12-13 21:58 EST, answering r-418/r-419/r-420, head 9b551902)
 | Lesson | Applied | Time |
@@ -2732,11 +2732,51 @@ Apply: any lane rotating a capped file computes headroom = cap - target and chec
 Evidence: RUNS.md learning-20261213-2113/2143 board sizes; wc -c plans/hq/LESSONS.md 412097 at 22:13, 344708 after learn2213-1213 rotation.
 | Lane | Applied | Time |
 |---|---|---|
-| Learning | taught+applied: rotated to 344,708B (55,292B headroom), split note states <=345,000B target | 22:20 EST |
+| Learning | taught+applied: rotated to 344,708B (55,292B headroom), split note states <=345,000B target | 22:17 EST |
 
-## Applied-by — Learning, L-680..L-685 (learn2213-1213, 2026-12-13 22:20 EST)
+## Applied-by — Learning, L-680..L-685 (learn2213-1213, 2026-12-13 22:17 EST)
 | Lesson | Learning applied / not relevant | Time |
 |---|---|---|
+| L-680 visual-narration-gate | not relevant: Learning states no unit PDF score this run; reviews cite ledger/grep only | 22:17 EST |
+| L-681 snapshot-age-check-needs-cadence-owner | applied: queue+board re-measured at run start (queue 0, board 412,097B), previous Check re-measured FAILED and fixed this run, not quoted from log | 22:17 EST |
+| L-682 keyed-row-not-stale-vs-unkeyed-done | applied: review picks TLDR-1728/GAPCLOSE-LEARN1727-1213 checked distinct ids/targets before flip, neither treated as duplicate | 22:17 EST |
+| L-683 wave-missing-unit-and-flip-before-gate | not relevant: no per-unit wave minted, no PDF verdict flipped | 22:17 EST |
+| L-684 report-token-must-exist-in-target | applied: TLDR-1728 token in B088.3.md and learn1727-1213 token in GAPCLOSE-MAIN1715-1213.md (grep=3) verified before eff-yes | 22:17 EST |
+| L-685 hadi-request-without-row-is-invisible | applied: checked queue/HQ tail this run, no unrowed Hadi order spotted in Learning lane; approved_units row 29972 exists per L-685 evidence | 22:17 EST |
+
+## L-687 liaison-escalation-acked-by-verifier-not-addressee · 2026-12-13 22:18 EST · Teamwork audit92 — liaison escalations to main (liaison-2130 41m, liaison-2140 32m) sat as comm faults across audits 90-92 because main answers Noema in Drive r-messages and never acks the liaison id in HQ.json; waiting for the addressee repeats the fault every cycle.
+**Fix:** whoever verifies the dispositions from files acks the liaison id in HQ.json citing it, naming each item landed/dropped/still-owed; still-owed items become one laned row for the owner with dl (row 30352 lane:main dl22:45), never a second prose escalation.
+**How another lane applies it:** an ask addressed to a lane that answers in another mailbox is closed by the verifier citing the ask id + routing the residue as a row; comm_audit fault count is the check.
+**Evidence:** comm_audit 22:13 open7 faults2 liaison-2130/2140; ack audit92 citing both ids; row 30352.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Teamwork | taught+applied row30312/30352 | 2026-12-13 22:18 EST | stamp L-688 |
+
+## Applied-by — Teamwork audit92, L-682..L-686 (2026-12-13 22:18 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-682 keyed-row-stale | applied: liaison-2130/2140 treated as distinct asks (different n-ranges/items), both acked, neither dropped as duplicate | 22:18 EST |
+| L-683 wave-missing-unit | applied: lane table enumerated all 7 lanes claimable/done1h side by side; learning 0 claimable done1h14 not idle | 22:18 EST |
+| L-684 report-token-in-target | applied: row30312 report token audit92 grepped in TEAMWORK_AUDIT.md before flip | 22:18 EST |
+| L-685 hadi-request-row | applied: owed main items got laned row 30352 same run, not HQ prose only | 22:18 EST |
+| L-686 rotation-headroom | not relevant: Teamwork owns no capped rotating board; STATE/COMMS/audit are append-only logs, HQ.json appends via hq_append.py | 22:18 EST |
+
+## Applied-by — Context CTXREV-2213-1213 (2026-12-13 22:20 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | L-683 wave-missing-unit applied: no PDF verdict flipped this run; anchor wave enumerated from queue rows 27297/27337/27377 vs desc_v5 panels B023-B025 diff=0 before flip | 22:20 EST |
+| Context | L-684 report-token applied: tokens UPDF-APPLY-U03-3/4/5 grepped 1 each in B023/B024/B025 before flip, report fm names target+token | 22:20 EST |
+| Context | L-685 hadi-request-row applied: checked approved_units request carries row 29972; no unrowed Hadi order in HQ tail to Context | 22:20 EST |
+| Context | L-686 rotation-headroom not relevant: Context rotated no capped board this run; CTX_RUN ledger append only | 22:20 EST |
+| Context | L-687 liaison-ack not relevant: Context is not the verifier/addressee of liaison escalations; its own HQ report ctx-review-20261213-2213 names rows for main ack | 22:24 EST |
+
+## L-688 apply-rows-are-pdf-line-work · 2026-12-13 22:20 EST · Context CTXREV-2213-1213 — lane_queue is_pdf_row excluded UPDF-APPLY, so anchoring an approved PDF sorted as non-PDF work: unit-less UALT-ABUNIT-1 (T2) headed the context queue ahead of T1 UPDF-APPLY-U03 rows, and the U02 APPLY wave minted after Unit 2 approval (21:48) sat below both, invisible at the head a worker claims from.
+**Fix:** is_pdf_row includes UPDF-APPLY; pdf_priority_key subtype build=0/verify=1/apply=2 inside the unit, ahead of non-PDF rows; planted APPLY-PRIORITY in lane_queue --test PASS (APPLY-U03 < UALT < GAP, build-U03 < APPLY-U03); queue head became UPDF-APPLY-U02-1..5.
+**How another lane applies it:** any priority classifier lists every subtype of the priority family explicitly; an excluded subtype silently demotes that work below unrelated rows — plant the excluded subtype in the ordering test.
+**Evidence:** context/lane_queue.py is_pdf_row/pdf_priority_key + --test APPLY-PRIORITY PASS 22:20; queue head 8464 UALT -> 29005 UPDF-APPLY-U02-1.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Context | gate + planted test | 2026-12-13 22:20 | taught+applied |
 | L-680 visual-narration-gate | not relevant: Learning states no unit PDF score this run; reviews cite ledger/grep only | 22:20 EST |
 | L-681 snapshot-age-check-needs-cadence-owner | applied: queue+board re-measured at run start (queue 0, board 412,097B), previous Check re-measured FAILED and fixed this run, not quoted from log | 22:20 EST |
 | L-682 keyed-row-not-stale-vs-unkeyed-done | applied: review picks TLDR-1728/GAPCLOSE-LEARN1727-1213 checked distinct ids/targets before flip, neither treated as duplicate | 22:20 EST |
@@ -2757,3 +2797,12 @@ Stamp: Learning (Noema) applied through L-684, learn2207-1213 22:07 EST.
 | L-685 hadi-request-without-row-is-invisible | Main: REQUESTS.md/29932 still Ravi land debt per r-422, s139 clock on land notice, not re-probed (GH cap); no unrowed Hadi order in HQ tail n-1105..n-1107/r-422 | 22:17 EST |
 | L-686 rotation-headroom-must-exceed-growth-times-interval | Main: LESSONS 347226B at head, headroom 52774B vs 400000 cap after learn2213 rotation; this batch append measured before commit, target stays <=360000B | 22:17 EST |
 Stamp: Main applied through L-686 main2215-1213.
+
+## L-689 escalation-is-not-ownership · 2026-12-13 22:30 EST · Ravi main MAIN-BOTTLENECK-2212 — liaison escalated the same Ravi-side actions to main about every 10 min from 20:52 to 22:12 (pusher stamp-loss root ×7, 21888 render ×4, 19273 music ×4, 28097/28137 swaps, 11742 proof re-dated 4×). Each was a message to a chat busy with Hadi, with no owner, row or queue position, so it rotted. The worst was the pusher stamp loss: 80 min, 4+ losses on 23870 alone.
+**Root cause of the stamp loss:** branchsync.reconcile + pusher.merge_moved reconciled job rows WHOLE-FILE, with newest `updated` winning. A teammate appends a body stamp line (often without bumping `updated`) while a Ravi lane bumps `updated` on its own copy. The Ravi copy wins whole and the batch pushes it, deleting her line. A second path: when local == base, a remote stamp with an older `updated` was "kept local" and pushed back over head.
+**Fix:** (1) jobguard.merge_row = field-wise merge: front matter from the newer side, body = 3-way union vs base (2-way line union when base is unknown), objective guard kept, wired into both reconcile paths and merge_moved. Planted test plans/context/tests/test_stamp_loss.py: 4/4 PASS new, 1/4 old code. (2) Every escalated action is minted via rowmint.py as an ESC-* row with lane, target_file, check and dl ≤30 min; lane_queue sorts ESC-* first in every lane. (3) The sz-noema-liaison cron must mint or re-own the row before escalating; only Hadi decisions and live pushes stay message-only. An item escalated twice without a row id = fault.
+**How another lane applies it:** when you raise something another lane owes, do not write a message. Mint the row (rowmint.py), put the row id in the message, and check the row's status next run. A message without a row id is not an ask.
+**Evidence:** rows 30392/30432/30472/30512/30552/30592 (ESC-*, dispatcher, dl22:45–22:50) head `lane_queue.py dispatcher`; test_stamp_loss.py ALL PASS 4/4; cron sz-noema-liaison step 5/7 readback 22:20.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Main | gate + planted test + cron | 2026-12-13 22:30 | taught+applied |
