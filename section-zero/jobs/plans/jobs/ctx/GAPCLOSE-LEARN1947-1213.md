@@ -10,8 +10,8 @@ lane: noema
 sublane: learning
 claimed_by: noema-learning
 parked_reason: "-"
-waiting_for: different-worker-review
-updated: "2026-12-13 20:00 EST"
+waiting_for: "-"
+updated: "2026-12-13 20:01 EST"
 attempts: 1
 target_file: plans/hq/LESSONS.md
 report: plans/manifesto/20261213-20.md learn1947-1213
@@ -22,3 +22,5 @@ Check: grep learn1947-1213 plans/hq/LESSONS.md plans/manifesto/20261213-20.md pl
 Blocker: s128 pusher lag; AUDIO-BASE-100.
 
 rev1958-1213 different-worker review PASS ok5/wrong0 flipped done effective:yes: learn1947-1213 LESSONS=2 manifesto-20=2 at head 5beb7578; L-650+s128 Applied-by block LESSONS:2927-2931 incl Forward v3_fixes2:11-12 + Execute n-1014 texts stamped single-writer; Reviews L-647..649 stamp present :2887ff; GH reserve STALE-only claim matches n-1018 GH3/5. Review block: job GAPCLOSE-LEARN1947-1213 beat B106 pass rev1958 sourced5 ok5 wrong0 dup0 json0 gaps0 plan_ready no authority y reviewer rev1958-1213.
+
+MANIFESTO-2000 different-worker review PASS ok4/partial1/wrong0 flipped done effective:yes: learn1947-1213 grep LESSONS=2 manifesto-20=2, L-650+s128 Applied-by stamped plans/hq/LESSONS.md:2927-2934; partial s128 file text pusher-lagged named not faked. Review block: job GAPCLOSE-LEARN1947-1213 beat HQ pass MANIFESTO-2000 sourced4 ok4 partial1 wrong0 dup0 json0 gaps0 plan_ready no authority y reviewer MANIFESTO-2000.

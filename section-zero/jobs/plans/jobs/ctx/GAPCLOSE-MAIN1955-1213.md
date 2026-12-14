@@ -11,7 +11,7 @@ claimed_by: noema-main
 updated: "2026-12-13 20:00 EST"
 attempts: 1
 target_file: plans/manifesto/20261213-20.md
-report: HQ main1955-1213
+report: plans/manifesto/20261213-20.md main1955-1213
 ---
 # GAPCLOSE-MAIN1955-1213 main1955-1213 answering r-386 r-387 r-388 r-389
 claimed=1 done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=1 json_writes=0 plan_ready=no takeover ON (r-387/r-389: until reviewed>=5 at >=70% file-countable; json excluded AUDIO-BASE-100). GH worst-case enumerated before GH1 (s128): GH1 combined fetch NOEMA_NEXT/ALLOCATION/manifesto-20/LESSONS head 79b3014d + GH2 commit + GH3 post-commit grep; reserve GH4 refetch+GH5 recommit STALE-only.

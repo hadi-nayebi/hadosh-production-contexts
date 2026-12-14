@@ -91,7 +91,7 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
     free = lambda x0, y0, x1, y1: S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
     for bi, text in enumerate(balloons):
         best = None
-        for B in (Lt.B_MAIN, 48, 46, 44):  # 44 px = still above the LETTERING_STANDARD 42 px floor
+        for B in (Lt.B_MAIN, 48, 46, 44, 42):  # 42 px = the LETTERING_STANDARD floor (10 pt), last resort (fresh v10 P13)
             for mw in (0.62, 0.52, 0.44, 0.36, 0.30, 0.25, 0.21, 0.185, 0.17, 0.16, 0.14, 0.75, 0.88):
                 L = Lt.layout(text, mw * iw, B); w, h = int(L['w']), int(L['h'])
                 if w > 0.9 * iw: continue
@@ -148,13 +148,13 @@ def panel_at(pg, d, p, x, yv):
     if len(p['balloons']) == 2 and p['words'] <= 20 and p['panel'] != 17: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 2 and p['panel'] != 17:  # v6: other split points (P17 keeps its authored sentence split, fresh_check_v9) of the same words, so a left-to-right / top-to-bottom order can be found (P17)
         w = ' '.join(p['balloons']).replace('… …', ' ').split(); c = sorted(range(3, len(w) - 2), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
-        for k in c[:8]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
+        for k in c[:8]: tries.append([' '.join(w[:k]) + '…', '…' + ' '.join(w[k:])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"
         w = p['balloons'][0].split(); c = [i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + sorted(set(range(2, len(w) - 1)) - set(i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))  # fresh v10: comma (phrase) splits first, never mid-phrase when a comma split fits
-        for k in c[:6]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])  # v6: more split points so a left-to-right / top-to-bottom order can be found
+        for k in c[:6]: tries.append([' '.join(w[:k]) + '…', '…' + ' '.join(w[k:])])  # v6: more split points so a left-to-right / top-to-bottom order can be found
     for i, bl in enumerate(tries):
         im = base.copy()
-        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 8)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
+        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 5)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
         except SystemExit as e:
             if i == len(tries) - 1: raise
     BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))

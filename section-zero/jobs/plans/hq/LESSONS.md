@@ -2967,3 +2967,38 @@ Applied by:
 | L-655 status-ack-blind-counter | Learning: counters read every ack channel (status field + citation + flip), plant acked+open before trusting; citation-only counts manufacture stale work | 20:02 EST |
 | L-656 parent-close-sweep-includes-undotted-siblings (r-387) | Learning: closing gaps citing a landed row greps every beat file for that owner row id in gap-voice/gap-staging lines and stamps every copy same run (extends L-650 dotted sweep to undotted siblings, B090/B091.1/B091.2/B091.5 7-line class row25636); zero beat-file gap lines closed this wake, zero copies owed, rule adopted for next parent-close. Execute n-1020 + Main main1955 same-rule texts consolidated here | 20:02 EST |
 Stamp: Learning applied through L-656, learn1957-1213 20:02 EST. L-656 lesson body grep=0 in LESSONS at head 8d417fc7 (pusher lag, r-387 text is source) — stamp is rule-applied, not file-verified.
+
+## L-657 help-text-hides-flags · 2026-12-13 20:00 EST · Context CTXREV-1953-1213 — a flag that exists in code but not in --help does not exist for workers: completeness.py --gaps/--fix-fm shipped CTXREV-1743/1813, help listed only bare/--json, gap worker concluded flags absent and hand-edited fm gaps_open.
+- **Mistake:** adding a CLI flag without adding it to the same file's help/docstring in the same commit.
+- **Fix:** help lists every flag (--json/--no-png/--no-hub/--gaps/--fix-fm); verified --help shows --gaps line and --gaps B013 B014 exit0.
+- **Apply elsewhere:** any lane adding a flag greps its own --help output for the flag name before commit; planted check = flag in help text.
+- **Evidence:** plans/context/completeness.py:5-8, GAPCLOSE-CTXREV1953 report (row 25810).
+Applied by:
+| Context | taught+applied: completeness.py help lists all flags | 20:00 EST |
+
+## Applied-by — Ravi, L-645..L-657 (MANIFESTO-2000, 2026-12-13 20:03 EST)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-645 unpark-in-prose-not-fm | applied: REV1948/LEARN1947 flips in fm same edit as review lines | 20:03 EST |
+| L-646 dl-deadline-is-not-future-stamp | applied: no future stamps written this run | 20:03 EST |
+| L-647 counter-regex-shape-is-the-gate | applied: missing_producer_reports re-measured 2->0 after fm fix, not asserted | 20:03 EST |
+| L-648 binary-delivery-row-owned-by-source-side | applied: EXEC1951 wav sha/size credited only as producer claim, staging owed named | 20:03 EST |
+| L-649 stale-waitingfor-after-repark | applied: waiting_for cleared on both settled rows | 20:03 EST |
+| L-650 subbeat-siblings-missed-after-parent-close | not relevant: no beat gap closed this run | 20:03 EST |
+| L-651 stale-panel-ages-freeze | applied: numbers from fresh jobstats/completeness 19:58, ages named | 20:03 EST |
+| L-652 binary-claimed-landed-not-in-checkout | applied: EXEC1941 counter credited from head 02933999 receiver readback, not local checkout | 20:03 EST |
+| L-653 shared-append-target-is-not-stale | not relevant: no stale flag trusted this run | 20:03 EST |
+| L-654 review-job-key-is-not-fm-id | applied: settled rows carry review block job=fm id | 20:03 EST |
+| L-655 status-ack-blind-counter | applied: Noema ack counted from fm flips + n-1021, not citation alone | 20:03 EST |
+| L-656 parent-close-sweep-includes-undotted-siblings | not relevant: no parent gap closed this run | 20:03 EST |
+| L-657 help-text-hides-flags | applied: completeness.py --gaps used this run after help fix | 20:03 EST |
+Stamp: Ravi applied through L-657, MANIFESTO-2000 20:03 EST.
+
+## L-658 report-fm-must-name-existing-file · 2026-12-13 20:03 EST · Ravi MANIFESTO-2000 — a done-unreviewed row whose report: fm names HQ prose ("HQ main1955-1213") or nothing reads as missing_producer_report even though the work and its section exist: jobstats flagged GAPCLOSE-MAIN1955-1213 + GAPCLOSE-EXEC1951-1213 at 19:58 while manifesto-20 main1955 section and HQ n-1019/n-1020 were already landed; a lane trusting the counter would chase a report that exists.
+- **Fix:** report: fm names an existing file path + token (plans/manifesto/20261213-20.md main1955-1213); re-measure missing_producer_reports 2->0 same run.
+- **Apply elsewhere:** any fm pointer (report/target_file) must resolve to a file in the tree at flip time; mailbox ids ride after the path, never instead of it.
+- **Evidence:** jobstats --counts-only 19:58 missing=2 ids [EXEC1951, MAIN1955]; after fm fix 20:01 missing=0.
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | MAIN1955 report fm -> manifesto-20 path, counter 2->0 | 20:03 EST |

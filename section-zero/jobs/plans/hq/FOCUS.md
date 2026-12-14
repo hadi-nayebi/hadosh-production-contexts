@@ -1,0 +1,32 @@
+# CURRENT FOCUS (what the TLDR, the chart and the manifesto report on)
+
+Set by Hadi. Main chat (Ravi) rewrites this file the same turn Hadi shifts the work. Every TLDR reads it FIRST, and leads with why this report matters for the current work. When the workflow changes, the report and the chart change with it; nothing here is permanent.
+
+Last set: 2026-12-13 19:59 EST (Hadi: "your TLDR should always be focusing and bringing the reason why this is a good TLDR for the current work… the chart also needs to be more aligned with current focus").
+
+## Areas, in priority order
+
+### F1 — PDF layer: storyboards for all 14 units
+Why now: approved unit PDFs are the reference every beat file, context row and JSON value must match; only Unit 1 is approved. Order: U2 → U3 → U4 → U7 → U5/U6 → U9 → U8 → U10/U11 → U12–U14 (plans/hq/LANES.md § PDF APPROVAL PRIORITY).
+Measure per unit: newest version, score (capped 79 until clear real-3D visuals), fresh check confirmed/total, state (approved / real-99 awaiting Hadi / ≥80 shown / held <80), who owns it now. Headline: units approved, units at real 99, units shown, change since last TLDR.
+Sources: plans/context/units/unit-NN/ (consolidation*.json, fresh_check*.md, *storyboard-v*.pdf), ~/workspace/your_files/section-zero/unit-*-storyboard-*.pdf, row files for UPDF-* rows.
+
+### F2 — Job orchestration
+Why now: lanes mint and consume atomic rows; capacity is wasted if rows sit unclaimed, expire, or wait for review.
+Measure: finished/h (last hour vs 3 h), waiting-review count and trend, pending/claimable per lane (lane_queue.py), dispatcher busy/slots, expired claims re-owned.
+Sources: jobstats.py, lane_queue.py, dispatch_busy.py, hidden_files/dispatcher/LOG.md.
+
+### F3 — JSON compartments: maintain and improve
+Why now: compartments went live 18:25 and staging migrated 19:51; everything after audio is built on them. Backgrounds stay held until AUDIO-BASE-100 passes.
+Measure: live + staging both compartment form (yes/no), validate_compartments errors, test_compartments pass count, rows parked by gate (AUDIO-BASE-100 / FINAL-RUN / RETIRED-BEAT), audio-base defect rows open vs done (24562–24842, 19720, 19800).
+Sources: plans/context/JSON_COMPARTMENTS.md, plans/context/reports/AUDIO-BASE-100.md, row frontmatter waiting_for.
+
+### F4 — Team: Noema, side chats, communication
+Why now: communication must never be the bottleneck (Hadi 16:05); Noema is supervised and taught every run.
+Measure: Noema done/60 min and review flips at ≥70% (takeover bar, ALLOCATION § TAKEOVER), oldest unanswered Noema message age (liaison WATERMARK vs Drive HQ tail), open cross-chat asks >30 min (comm_audit.py), each side-chat lane's last run output (claimed/finished).
+Sources: hq/noema/drive_fresh.json, hidden_files/noema_liaison/, plans/context/comm_audit.py, hidden_files/dispatcher/NOEMA_TAKEOVER.
+
+### F5 — Shared pack for all producers (Muse/Ravi+Noema, Gemini, ChatGPT, Claude)
+Why now: Hadi 19:59 ordered the shared directory improved to address Gemini's review; more reviews will follow.
+Measure: review items addressed / open per review (plans/shared/REVIEWS/), sharedpack_check exit code, last CHANGELOG entry date.
+Sources: plans/shared/, plans/shared/REVIEWS/.

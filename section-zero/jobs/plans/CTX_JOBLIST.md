@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 00:45 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 01:01 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2267,7 +2267,7 @@
 | 2273 | B076-B086 | RES | deferred 18:20 RES-2273 |
 | 2274 | B075-B105 | RES | deferred 18:20 RES-2274 |
 | 2275 | B046-B086 | RES | deferred 18:20 RES-2275 |
-| 2276 | ALL | TOOLS | pending 16:52 CTX-TOOLS-1652 |
+| 2276 | ALL | TOOLS | done 5 EST CTX-TOOLS-1652 |
 | 2277 | ALL | RES | done 17:22 RES-SCOUT-1657 |
 | 2278 | B009 | H | deferred 18:20 CTX-H-B009-R113 |
 | 2279 | B001-B005 | H | deferred 18:20 CTX-H-B001-B005 |
@@ -2763,59 +2763,59 @@
 | 3112 | ALL | DISPATCH | done 20:07 DISPATCH-QUEUE-TIERS |
 | 3113 | B040-B044 | SKEL | deferred 20:12 SKEL-B040-BATCH |
 | 3114 | B040 | SKEL | done 03:19 SKEL-B040 |
-| 3115 | B040 | LAYER-space | parked 16:02 LAYER-B040-1 |
-| 3116 | B040 | LAYER-assets | parked 16:02 LAYER-B040-2 |
-| 3117 | B040 | LAYER-camera | parked 16:02 LAYER-B040-3 |
-| 3118 | B040 | LAYER-pulses | parked 16:02 LAYER-B040-4 |
-| 3119 | B040 | LAYER-pace | parked 16:02 LAYER-B040-5 |
+| 3115 | B040 | LAYER-space | pending 20:13 LAYERED later layer 1/5 for B040 (space). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
+| 3116 | B040 | LAYER-assets | pending 20:13 LAYERED later layer 2/5 for B040 (assets). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
+| 3117 | B040 | LAYER-camera | pending 20:13 LAYERED later layer 3/5 for B040 (camera). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
+| 3118 | B040 | LAYER-pulses | pending 20:13 LAYERED later layer 4/5 for B040 (pulses). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
+| 3119 | B040 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B040 (pace). Claim only when the gate holds (SKEL-B040 is on muse/sz-next). |
 | 3120 | B041 | SKEL | done 01:17 SKEL-B041 |
-| 3121 | B041 | LAYER-space | parked 16:02 LAYER-B041-1 |
-| 3122 | B041 | LAYER-assets | parked 16:02 LAYER-B041-2 |
-| 3123 | B041 | LAYER-camera | parked 16:02 LAYER-B041-3 |
-| 3124 | B041 | LAYER-pulses | parked 16:02 LAYER-B041-4 |
-| 3125 | B041 | LAYER-pace | parked 16:02 LAYER-B041-5 |
+| 3121 | B041 | LAYER-space | pending 04:08 LAYER-B041-1 |
+| 3122 | B041 | LAYER-assets | pending 04:08 LAYER-B041-2 |
+| 3123 | B041 | LAYER-camera | pending 04:08 LAYER-B041-3 |
+| 3124 | B041 | LAYER-pulses | pending 04:08 LAYER-B041-4 |
+| 3125 | B041 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B041 (pace). Claim only when the gate holds (SKEL-B041 is on muse/sz-next). |
 | 3126 | B042 | SKEL | done 01:18 SKEL-B042 |
 | 3127 | B042 | LAYER-space | done 12:34 LAYER-B042-1 |
-| 3128 | B042 | LAYER-assets | parked 16:02 LAYER-B042-2 |
-| 3129 | B042 | LAYER-camera | parked 16:02 LAYER-B042-3 |
-| 3130 | B042 | LAYER-pulses | parked 16:02 LAYER-B042-4 |
-| 3131 | B042 | LAYER-pace | parked 16:02 LAYER-B042-5 |
+| 3128 | B042 | LAYER-assets | pending 03:20 LAYER-B042-2 |
+| 3129 | B042 | LAYER-camera | pending 03:20 LAYER-B042-3 |
+| 3130 | B042 | LAYER-pulses | pending 03:20 LAYER-B042-4 |
+| 3131 | B042 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B042 (pace). Claim only when the gate holds (SKEL-B042 is on muse/sz-next). |
 | 3132 | B043 | SKEL | done 01:17 SKEL-B043 |
-| 3133 | B043 | LAYER-space | parked 16:02 LAYER-B043-1 |
-| 3134 | B043 | LAYER-assets | parked 16:02 LAYER-B043-2 |
-| 3135 | B043 | LAYER-camera | parked 16:02 LAYER-B043-3 |
-| 3136 | B043 | LAYER-pulses | parked 16:02 LAYER-B043-4 |
-| 3137 | B043 | LAYER-pace | parked 16:02 LAYER-B043-5 |
+| 3133 | B043 | LAYER-space | pending 04:08 LAYER-B043-1 |
+| 3134 | B043 | LAYER-assets | pending 04:08 LAYER-B043-2 |
+| 3135 | B043 | LAYER-camera | pending 04:08 LAYER-B043-3 |
+| 3136 | B043 | LAYER-pulses | pending 04:08 LAYER-B043-4 |
+| 3137 | B043 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B043 (pace). Claim only when the gate holds (SKEL-B043 is on muse/sz-next). |
 | 3138 | B044 | SKEL | done 01:20 SKEL-B044 |
 | 3139 | B044 | LAYER-space | done 13:09 LAYER-B044-1 |
-| 3140 | B044 | LAYER-assets | parked 16:02 LAYER-B044-2 |
-| 3141 | B044 | LAYER-camera | parked 16:02 LAYER-B044-3 |
-| 3142 | B044 | LAYER-pulses | parked 16:02 LAYER-B044-4 |
-| 3143 | B044 | LAYER-pace | parked 16:02 LAYER-B044-5 |
+| 3140 | B044 | LAYER-assets | pending 03:20 LAYER-B044-2 |
+| 3141 | B044 | LAYER-camera | pending 03:20 LAYER-B044-3 |
+| 3142 | B044 | LAYER-pulses | pending 03:20 LAYER-B044-4 |
+| 3143 | B044 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B044 (pace). Claim only when the gate holds (SKEL-B044 is on muse/sz-next). |
 | 3144 | B045 | SKEL | done 01:21 SKEL-B045 |
 | 3145 | B045 | LAYER-space | done 13:35 LAYER-B045-1 |
-| 3146 | B045 | LAYER-assets | parked 16:02 LAYER-B045-2 |
-| 3147 | B045 | LAYER-camera | parked 16:02 LAYER-B045-3 |
-| 3148 | B045 | LAYER-pulses | parked 16:02 LAYER-B045-4 |
-| 3149 | B045 | LAYER-pace | parked 16:02 LAYER-B045-5 |
+| 3146 | B045 | LAYER-assets | pending 04:08 LAYER-B045-2 |
+| 3147 | B045 | LAYER-camera | pending 04:08 LAYER-B045-3 |
+| 3148 | B045 | LAYER-pulses | pending 04:08 LAYER-B045-4 |
+| 3149 | B045 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B045 (pace). Claim only when the gate holds (SKEL-B045 is on muse/sz-next). |
 | 3150 | B046 | SKEL | done 03:19 SKEL-B046 |
 | 3151 | B046 | LAYER-space | done 13:37 LAYER-B046-1 |
-| 3152 | B046 | LAYER-assets | parked 16:02 LAYER-B046-2 |
-| 3153 | B046 | LAYER-camera | parked 16:02 LAYER-B046-3 |
-| 3154 | B046 | LAYER-pulses | parked 16:02 LAYER-B046-4 |
-| 3155 | B046 | LAYER-pace | parked 16:02 LAYER-B046-5 |
+| 3152 | B046 | LAYER-assets | pending 03:48 LAYER-B046-2 |
+| 3153 | B046 | LAYER-camera | pending 03:48 LAYER-B046-3 |
+| 3154 | B046 | LAYER-pulses | pending 03:48 LAYER-B046-4 |
+| 3155 | B046 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B046 (pace). Claim only when the gate holds (SKEL-B046 is on muse/sz-next). |
 | 3156 | B047 | SKEL | done 03:31 SKEL-B047 |
 | 3157 | B047 | LAYER-space | done 05:00 LAYER-B047-1 |
 | 3158 | B047 | LAYER-assets | done 05:00 LAYER-B047-2 |
-| 3159 | B047 | LAYER-camera | parked 16:02 LAYER-B047-3 |
-| 3160 | B047 | LAYER-pulses | parked 16:02 LAYER-B047-4 |
-| 3161 | B047 | LAYER-pace | parked 16:02 LAYER-B047-5 |
+| 3159 | B047 | LAYER-camera | pending 04:08 LAYER-B047-3 |
+| 3160 | B047 | LAYER-pulses | pending 04:08 LAYER-B047-4 |
+| 3161 | B047 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B047 (pace). Claim only when the gate holds (SKEL-B047 is on muse/sz-next). |
 | 3162 | B048 | SKEL | done 03:31 SKEL-B048 |
 | 3163 | B048 | LAYER-space | done 05:00 LAYER-B048-1 |
-| 3164 | B048 | LAYER-assets | parked 16:02 LAYER-B048-2 |
+| 3164 | B048 | LAYER-assets | pending 03:20 LAYER-B048-2 |
 | 3165 | B048 | LAYER-camera | blocked 05:00 LAYER-B048-3 |
-| 3166 | B048 | LAYER-pulses | parked 16:02 LAYER-B048-4 |
-| 3167 | B048 | LAYER-pace | parked 16:02 LAYER-B048-5 |
+| 3166 | B048 | LAYER-pulses | pending 03:20 LAYER-B048-4 |
+| 3167 | B048 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B048 (pace). Claim only when the gate holds (SKEL-B048 is on muse/sz-next). |
 | 3168 | B049 | SKEL | done 03:48 SKEL-B049 |
 | 3169 | B049 | LAYER-space | done 06:02 LAYER-B049-1 |
 | 3170 | B049 | LAYER-assets | done 05:42 LAYER-B049-2 |
@@ -2859,9 +2859,9 @@
 | 3208 | B055 | LAYER-pulses | done 21:48 LAYER-B055-4 |
 | 3209 | B055 | LAYER-pace | done 06:27 LAYER-B055-5 |
 | 3210 | B056 | SKEL | done 06:27 SKEL-B056 |
-| 3211 | B056 | LAYER-space | parked 16:02 LAYER-B056-1 |
+| 3211 | B056 | LAYER-space | pending 08:42 LAYER-B056-1 |
 | 3212 | B056 | LAYER-assets | done 05:00 LAYER-B056-2 |
-| 3213 | B056 | LAYER-camera | parked 16:02 LAYER-B056-3 |
+| 3213 | B056 | LAYER-camera | pending 08:42 LAYER-B056-3 |
 | 3214 | B056 | LAYER-pulses | reviewed-effective 18:22 LAYER-B056-4 |
 | 3215 | B056 | LAYER-pace | done 06:17 LAYER-B056-5 |
 | 3216 | B057 | SKEL | done 06:17 SKEL-B057 |
@@ -2898,24 +2898,24 @@
 | 3247 | B062 | LAYER-space | done 14:16 LAYER-B062-1 |
 | 3248 | B062 | LAYER-assets | done 05:00 LAYER-B062-2 |
 | 3249 | B062 | LAYER-camera | blocked 05:00 LAYER-B062-3 |
-| 3250 | B062 | LAYER-pulses | parked 16:02 LAYER-B062-4 |
+| 3250 | B062 | LAYER-pulses | pending 0 EST LAYER-B062-4 |
 | 3251 | B062 | LAYER-pace | done 06:27 LAYER-B062-5 |
 | 3252 | B063 | SKEL | done 06:38 SKEL-B063 |
 | 3253 | B063 | LAYER-space | done 13:46 LAYER-B063-1 |
 | 3254 | B063 | LAYER-assets | done 03:10 LAYER-B063-2 |
 | 3255 | B063 | LAYER-camera | done 06:48 LAYER-B063-3 |
-| 3256 | B063 | LAYER-pulses | done 6 EST LAYER-B063-4 |
+| 3256 | B063 | LAYER-pulses | done 0 EST LAYER-B063-4 |
 | 3257 | B063 | LAYER-pace | done 06:27 LAYER-B063-5 |
 | 3258 | B064 | SKEL | done 06:38 SKEL-B064 |
 | 3259 | B064 | LAYER-space | done 14:20 LAYER-B064-1 |
 | 3260 | B064 | LAYER-assets | reviewed-effective 18:22 LAYER-B064-2 |
-| 3261 | B064 | LAYER-camera | parked 16:02 LAYER-B064-3 |
-| 3262 | B064 | LAYER-pulses | parked 16:02 LAYER-B064-4 |
+| 3261 | B064 | LAYER-camera | pending 0 EST LAYER-B064-3 |
+| 3262 | B064 | LAYER-pulses | pending 0 EST LAYER-B064-4 |
 | 3263 | B064 | LAYER-pace | done 06:32 LAYER-B064-5 |
 | 3264 | B065 | SKEL | done 06:42 SKEL-B065 |
 | 3265 | B065 | LAYER-space | done 05:00 LAYER-B065-1 |
 | 3266 | B065 | LAYER-assets | done 07:48 LAYER-B065-2 |
-| 3267 | B065 | LAYER-camera | done 6 EST LAYER-B065-3 |
+| 3267 | B065 | LAYER-camera | done 0 EST LAYER-B065-3 |
 | 3268 | B065 | LAYER-pulses | done 13:16 LAYER-B065-4 |
 | 3269 | B065 | LAYER-pace | done 06:32 LAYER-B065-5 |
 | 3270 | B066 | SKEL | done 06:42 SKEL-B066 |
@@ -2933,14 +2933,14 @@
 | 3282 | B068 | SKEL | done 06:48 SKEL-B068 |
 | 3283 | B068 | LAYER-space | done 16:04 LAYER-B068-1 |
 | 3284 | B068 | LAYER-assets | done 05:00 LAYER-B068-2 |
-| 3285 | B068 | LAYER-camera | parked 16:02 LAYER-B068-3 |
+| 3285 | B068 | LAYER-camera | pending 20:22 LAYER-B068-3 |
 | 3286 | B068 | LAYER-pulses | done 16:18 LAYER-B068-4 |
 | 3287 | B068 | LAYER-pace | done 06:38 LAYER-B068-5 |
 | 3288 | B071 | SKEL | done 06:48 SKEL-B071 |
 | 3289 | B071 | LAYER-space | done 13:03 LAYER-B071-1 |
-| 3290 | B071 | LAYER-assets | done 6 EST LAYER-B071-2 |
+| 3290 | B071 | LAYER-assets | done 0 EST LAYER-B071-2 |
 | 3291 | B071 | LAYER-camera | pending 16:02 LAYER-B071-3 |
-| 3292 | B071 | LAYER-pulses | parked 16:02 LAYER-B071-4 |
+| 3292 | B071 | LAYER-pulses | pending 0 EST LAYER-B071-4 |
 | 3293 | B071 | LAYER-pace | done 06:38 LAYER-B071-5 |
 | 3294 | B072 | SKEL | superseded 07:19 SKEL-B072 |
 | 3295 | B072 | LAYER-space | done 06:48 LAYER-B072-1 |
@@ -2951,26 +2951,26 @@
 | 3300 | B073 | SKEL | superseded 07:19 SKEL-B073 |
 | 3301 | B073 | LAYER-space | done-partial 10:48 LAYER-B073-1 |
 | 3302 | B073 | LAYER-assets | done-partial 11:34 LAYER-B073-2 |
-| 3303 | B073 | LAYER-camera | parked 16:02 LAYER-B073-3 |
-| 3304 | B073 | LAYER-pulses | parked 16:02 LAYER-B073-4 |
+| 3303 | B073 | LAYER-camera | pending 0 EST LAYER-B073-3 |
+| 3304 | B073 | LAYER-pulses | pending 0 EST LAYER-B073-4 |
 | 3305 | B073 | LAYER-pace | done 06:48 LAYER-B073-5 |
 | 3306 | B074 | SKEL | done-skip 01:15 SKEL-B074 |
-| 3307 | B074 | LAYER-space | parked 16:02 LAYER-B074-1 |
-| 3308 | B074 | LAYER-assets | parked 16:02 LAYER-B074-2 |
-| 3309 | B074 | LAYER-camera | parked 16:02 LAYER-B074-3 |
-| 3310 | B074 | LAYER-pulses | parked 16:02 LAYER-B074-4 |
+| 3307 | B074 | LAYER-space | parked 0 EST LAYER-B074-1 |
+| 3308 | B074 | LAYER-assets | parked 0 EST LAYER-B074-2 |
+| 3309 | B074 | LAYER-camera | parked 0 EST LAYER-B074-3 |
+| 3310 | B074 | LAYER-pulses | parked 0 EST LAYER-B074-4 |
 | 3311 | B074 | LAYER-pace | done 06:53 LAYER-B074-5 |
 | 3312 | B075 | SKEL | done-skip 01:15 SKEL-B075 |
 | 3313 | B075 | LAYER-space | done 14:39 LAYER-B075-1 |
-| 3314 | B075 | LAYER-assets | parked 16:02 LAYER-B075-2 |
-| 3315 | B075 | LAYER-camera | parked 16:02 LAYER-B075-3 |
-| 3316 | B075 | LAYER-pulses | parked 16:02 LAYER-B075-4 |
-| 3317 | B075 | LAYER-pace | parked 16:02 LAYER-B075-5 |
+| 3314 | B075 | LAYER-assets | parked 0 EST LAYER-B075-2 |
+| 3315 | B075 | LAYER-camera | parked 0 EST LAYER-B075-3 |
+| 3316 | B075 | LAYER-pulses | parked 0 EST LAYER-B075-4 |
+| 3317 | B075 | LAYER-pace | parked 0 EST LAYER-B075-5 |
 | 3318 | B075a | SKEL | superseded 07:19 SKEL-B075a |
-| 3319 | B075.1 | LAYER-space | parked 16:02 LAYER-B075a-1 |
-| 3320 | B075.1 | LAYER-assets | parked 16:02 LAYER-B075a-2 |
-| 3321 | B075.1 | LAYER-camera | parked 16:02 LAYER-B075a-3 |
-| 3322 | B075.1 | LAYER-pulses | parked 16:02 LAYER-B075a-4 |
+| 3319 | B075.1 | LAYER-space | pending 0 EST LAYER-B075a-1 |
+| 3320 | B075.1 | LAYER-assets | pending 0 EST LAYER-B075a-2 |
+| 3321 | B075.1 | LAYER-camera | pending 0 EST LAYER-B075a-3 |
+| 3322 | B075.1 | LAYER-pulses | pending 0 EST LAYER-B075a-4 |
 | 3323 | B075a | LAYER-pace | review-failed 06:08 LAYER-B075a-5 |
 | 3324 | B076 | SKEL | superseded 07:19 SKEL-B076 |
 | 3325 | B076 | LAYER-space | done 06:53 LAYER-B076-1 |
@@ -2986,351 +2986,351 @@
 | 3335 | B077 | LAYER-pace | done 07:04 LAYER-B077-5 |
 | 3336 | B078 | SKEL | done 06:45 SKEL-B078 |
 | 3337 | B078 | LAYER-space | done 16:04 LAYER-B078-1 |
-| 3338 | B078 | LAYER-assets | parked 16:02 LAYER-B078-2 |
-| 3339 | B078 | LAYER-camera | parked 16:02 LAYER-B078-3 |
-| 3340 | B078 | LAYER-pulses | parked 16:02 LAYER-B078-4 |
+| 3338 | B078 | LAYER-assets | pending 0 EST LAYER-B078-2 |
+| 3339 | B078 | LAYER-camera | pending 0 EST LAYER-B078-3 |
+| 3340 | B078 | LAYER-pulses | pending 0 EST LAYER-B078-4 |
 | 3341 | B078 | LAYER-pace | done 07:04 LAYER-B078-5 |
 | 3342 | B079 | SKEL | done 06:45 SKEL-B079 |
 | 3343 | B079 | LAYER-space | done 16:32 LAYER-B079-1 |
-| 3344 | B079 | LAYER-assets | parked 16:02 LAYER-B079-2 |
-| 3345 | B079 | LAYER-camera | parked 16:02 LAYER-B079-3 |
-| 3346 | B079 | LAYER-pulses | parked 16:02 LAYER-B079-4 |
+| 3344 | B079 | LAYER-assets | pending 0 EST LAYER-B079-2 |
+| 3345 | B079 | LAYER-camera | pending 0 EST LAYER-B079-3 |
+| 3346 | B079 | LAYER-pulses | pending 0 EST LAYER-B079-4 |
 | 3347 | B079 | LAYER-pace | done 07:04 LAYER-B079-5 |
 | 3348 | B079.1 | SKEL | superseded 07:19 SKEL-B079a |
 | 3349 | B079a | LAYER-space | done 05:00 LAYER-B079a-1 |
-| 3350 | B079.1 | LAYER-assets | parked 16:02 LAYER-B079a-2 |
-| 3351 | B079.1 | LAYER-camera | parked 16:02 LAYER-B079a-3 |
-| 3352 | B079.1 | LAYER-pulses | parked 16:02 LAYER-B079a-4 |
+| 3350 | B079.1 | LAYER-assets | pending 0 EST LAYER-B079a-2 |
+| 3351 | B079.1 | LAYER-camera | pending 0 EST LAYER-B079a-3 |
+| 3352 | B079.1 | LAYER-pulses | pending 0 EST LAYER-B079a-4 |
 | 3353 | B079a | LAYER-pace | done 07:04 LAYER-B079a-5 |
 | 3354 | B080 | SKEL | superseded 07:19 SKEL-B080 |
 | 3355 | B080 | LAYER-space | done 05:00 LAYER-B080-1 |
-| 3356 | B080 | LAYER-assets | parked 16:02 LAYER-B080-2 |
-| 3357 | B080 | LAYER-camera | parked 16:02 LAYER-B080-3 |
-| 3358 | B080 | LAYER-pulses | parked 16:02 LAYER-B080-4 |
+| 3356 | B080 | LAYER-assets | pending 0 EST LAYER-B080-2 |
+| 3357 | B080 | LAYER-camera | pending 0 EST LAYER-B080-3 |
+| 3358 | B080 | LAYER-pulses | pending 0 EST LAYER-B080-4 |
 | 3359 | B080 | LAYER-pace | done 07:04 LAYER-B080-5 |
 | 3360 | B081 | SKEL | done 07:16 SKEL-B081 |
 | 3361 | B081 | LAYER-space | done 05:00 LAYER-B081-1 |
-| 3362 | B081 | LAYER-assets | parked 16:02 LAYER-B081-2 |
-| 3363 | B081 | LAYER-camera | parked 16:02 LAYER-B081-3 |
-| 3364 | B081 | LAYER-pulses | parked 16:02 LAYER-B081-4 |
+| 3362 | B081 | LAYER-assets | pending 0 EST LAYER-B081-2 |
+| 3363 | B081 | LAYER-camera | pending 0 EST LAYER-B081-3 |
+| 3364 | B081 | LAYER-pulses | pending 0 EST LAYER-B081-4 |
 | 3365 | B081 | LAYER-pace | review-failed 06:27 LAYER-B081-5 |
 | 3366 | B082 | SKEL | done 07:16 SKEL-B082 |
 | 3367 | B082 | LAYER-space | done 05:00 LAYER-B082-1 |
-| 3368 | B082 | LAYER-assets | parked 16:02 LAYER-B082-2 |
-| 3369 | B082 | LAYER-camera | parked 16:02 LAYER-B082-3 |
-| 3370 | B082 | LAYER-pulses | parked 16:02 LAYER-B082-4 |
+| 3368 | B082 | LAYER-assets | pending 0 EST LAYER-B082-2 |
+| 3369 | B082 | LAYER-camera | pending 0 EST LAYER-B082-3 |
+| 3370 | B082 | LAYER-pulses | pending 0 EST LAYER-B082-4 |
 | 3371 | B082 | LAYER-pace | review-failed 06:32 LAYER-B082-5 |
 | 3372 | B082a | SKEL | done 07:30 SKEL-B082a |
-| 3373 | B082.1 | LAYER-space | parked 16:02 LAYER-B082a-1 |
-| 3374 | B082.1 | LAYER-assets | parked 16:02 LAYER-B082a-2 |
-| 3375 | B082.1 | LAYER-camera | parked 16:02 LAYER-B082a-3 |
-| 3376 | B082.1 | LAYER-pulses | parked 16:02 LAYER-B082a-4 |
+| 3373 | B082.1 | LAYER-space | pending 0 EST LAYER-B082a-1 |
+| 3374 | B082.1 | LAYER-assets | pending 0 EST LAYER-B082a-2 |
+| 3375 | B082.1 | LAYER-camera | pending 0 EST LAYER-B082a-3 |
+| 3376 | B082.1 | LAYER-pulses | pending 0 EST LAYER-B082a-4 |
 | 3377 | B082a | LAYER-pace | review-failed 06:32 LAYER-B082a-5 |
 | 3378 | B082b | SKEL | done 07:30 SKEL-B082b |
-| 3379 | B082.2 | LAYER-space | parked 16:02 LAYER-B082b-1 |
-| 3380 | B082.2 | LAYER-assets | parked 16:02 LAYER-B082b-2 |
-| 3381 | B082.2 | LAYER-camera | parked 16:02 LAYER-B082b-3 |
-| 3382 | B082.2 | LAYER-pulses | parked 16:02 LAYER-B082b-4 |
+| 3379 | B082.2 | LAYER-space | pending 0 EST LAYER-B082b-1 |
+| 3380 | B082.2 | LAYER-assets | pending 0 EST LAYER-B082b-2 |
+| 3381 | B082.2 | LAYER-camera | pending 0 EST LAYER-B082b-3 |
+| 3382 | B082.2 | LAYER-pulses | pending 0 EST LAYER-B082b-4 |
 | 3383 | B082b | LAYER-pace | review-failed 06:32 LAYER-B082b-5 |
 | 3384 | B082c | SKEL | done 07:46 SKEL-B082c |
-| 3385 | B082.3 | LAYER-space | parked 16:02 LAYER-B082c-1 |
-| 3386 | B082.3 | LAYER-assets | parked 16:02 LAYER-B082c-2 |
-| 3387 | B082.3 | LAYER-camera | parked 16:02 LAYER-B082c-3 |
-| 3388 | B082.3 | LAYER-pulses | parked 16:02 LAYER-B082c-4 |
-| 3389 | B082c | LAYER-pace | parked 16:02 LAYER-B082c-5 |
+| 3385 | B082.3 | LAYER-space | parked 0 EST LAYER-B082c-1 |
+| 3386 | B082.3 | LAYER-assets | parked 0 EST LAYER-B082c-2 |
+| 3387 | B082.3 | LAYER-camera | parked 0 EST LAYER-B082c-3 |
+| 3388 | B082.3 | LAYER-pulses | parked 0 EST LAYER-B082c-4 |
+| 3389 | B082c | LAYER-pace | parked 0 EST LAYER-B082c-5 |
 | 3390 | B082d | SKEL | done 07:46 SKEL-B082d |
-| 3391 | B082.4 | LAYER-space | parked 16:02 LAYER-B082d-1 |
-| 3392 | B082.4 | LAYER-assets | parked 16:02 LAYER-B082d-2 |
-| 3393 | B082.4 | LAYER-camera | parked 16:02 LAYER-B082d-3 |
-| 3394 | B082.4 | LAYER-pulses | parked 16:02 LAYER-B082d-4 |
+| 3391 | B082.4 | LAYER-space | pending 0 EST LAYER-B082d-1 |
+| 3392 | B082.4 | LAYER-assets | pending 0 EST LAYER-B082d-2 |
+| 3393 | B082.4 | LAYER-camera | pending 0 EST LAYER-B082d-3 |
+| 3394 | B082.4 | LAYER-pulses | pending 0 EST LAYER-B082d-4 |
 | 3395 | B082d | LAYER-pace | done 06:42 LAYER-B082d-5 |
 | 3396 | B083 | SKEL | done 08:02 SKEL-B083 |
 | 3397 | B083 | LAYER-space | done 05:00 LAYER-B083-1 |
-| 3398 | B083 | LAYER-assets | parked 16:02 LAYER-B083-2 |
-| 3399 | B083 | LAYER-camera | parked 16:02 LAYER-B083-3 |
-| 3400 | B083 | LAYER-pulses | parked 16:02 LAYER-B083-4 |
+| 3398 | B083 | LAYER-assets | pending 0 EST LAYER-B083-2 |
+| 3399 | B083 | LAYER-camera | pending 0 EST LAYER-B083-3 |
+| 3400 | B083 | LAYER-pulses | pending 0 EST LAYER-B083-4 |
 | 3401 | B083 | LAYER-pace | done 06:42 LAYER-B083-5 |
 | 3402 | B084 | SKEL | done 00:48 SKEL-B084 |
 | 3403 | B084 | LAYER-space | done 15:51 LAYER-B084-1 |
-| 3404 | B084 | LAYER-assets | parked 16:02 LAYER-B084-2 |
-| 3405 | B084 | LAYER-camera | parked 16:02 LAYER-B084-3 |
-| 3406 | B084 | LAYER-pulses | parked 16:02 LAYER-B084-4 |
+| 3404 | B084 | LAYER-assets | pending 0 EST LAYER-B084-2 |
+| 3405 | B084 | LAYER-camera | pending 0 EST LAYER-B084-3 |
+| 3406 | B084 | LAYER-pulses | pending 0 EST LAYER-B084-4 |
 | 3407 | B084 | LAYER-pace | review-failed 06:42 LAYER-B084-5 |
 | 3408 | B085 | SKEL | done 00:50 SKEL-B085 |
 | 3409 | B085 | LAYER-space | done 16:24 LAYER-B085-1 |
-| 3410 | B085 | LAYER-assets | parked 16:02 LAYER-B085-2 |
-| 3411 | B085 | LAYER-camera | parked 16:02 LAYER-B085-3 |
-| 3412 | B085 | LAYER-pulses | parked 16:02 LAYER-B085-4 |
+| 3410 | B085 | LAYER-assets | pending 0 EST LAYER-B085-2 |
+| 3411 | B085 | LAYER-camera | pending 0 EST LAYER-B085-3 |
+| 3412 | B085 | LAYER-pulses | pending 0 EST LAYER-B085-4 |
 | 3413 | B085 | LAYER-pace | review-failed 06:42 LAYER-B085-5 |
 | 3414 | B086 | SKEL | done 00:50 SKEL-B086 |
 | 3415 | B086 | LAYER-space | done 16:16 LAYER-B086-1 |
-| 3416 | B086 | LAYER-assets | parked 16:02 LAYER-B086-2 |
-| 3417 | B086 | LAYER-camera | parked 16:02 LAYER-B086-3 |
-| 3418 | B086 | LAYER-pulses | parked 16:02 LAYER-B086-4 |
+| 3416 | B086 | LAYER-assets | pending 0 EST LAYER-B086-2 |
+| 3417 | B086 | LAYER-camera | pending 0 EST LAYER-B086-3 |
+| 3418 | B086 | LAYER-pulses | pending 0 EST LAYER-B086-4 |
 | 3419 | B086 | LAYER-pace | review-failed 06:42 LAYER-B086-5 |
 | 3420 | B086a | SKEL | done 00:49 SKEL-B086a |
-| 3421 | B086.1 | LAYER-space | parked 16:02 LAYER-B086a-1 |
-| 3422 | B086.1 | LAYER-assets | parked 16:02 LAYER-B086a-2 |
-| 3423 | B086.1 | LAYER-camera | parked 16:02 LAYER-B086a-3 |
-| 3424 | B086.1 | LAYER-pulses | parked 16:02 LAYER-B086a-4 |
+| 3421 | B086.1 | LAYER-space | pending 0 EST LAYER-B086a-1 |
+| 3422 | B086.1 | LAYER-assets | pending 0 EST LAYER-B086a-2 |
+| 3423 | B086.1 | LAYER-camera | pending 0 EST LAYER-B086a-3 |
+| 3424 | B086.1 | LAYER-pulses | pending 0 EST LAYER-B086a-4 |
 | 3425 | B086a | LAYER-pace | done 03:40 LAYER-B086a-5 |
 | 3426 | B086b | SKEL | done 00:51 SKEL-B086b |
 | 3427 | B086b | LAYER-space | review-failed 06:42 LAYER-B086b-1 |
-| 3428 | B086.2 | LAYER-assets | parked 16:02 LAYER-B086b-2 |
-| 3429 | B086.2 | LAYER-camera | parked 16:02 LAYER-B086b-3 |
-| 3430 | B086.2 | LAYER-pulses | parked 16:02 LAYER-B086b-4 |
-| 3431 | B086.2 | LAYER-pace | parked 16:02 LAYER-B086b-5 |
+| 3428 | B086.2 | LAYER-assets | pending 03:48 LAYER-B086b-2 |
+| 3429 | B086.2 | LAYER-camera | pending 03:48 LAYER-B086b-3 |
+| 3430 | B086.2 | LAYER-pulses | pending 03:48 LAYER-B086b-4 |
+| 3431 | B086.2 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086b (pace). Claim only when the gate holds (SKEL-B086b is on muse/sz-next). |
 | 3432 | B086c | SKEL | done 00:48 SKEL-B086c |
-| 3433 | B086.3 | LAYER-space | parked 16:02 LAYER-B086c-1 |
-| 3434 | B086.3 | LAYER-assets | parked 16:02 LAYER-B086c-2 |
-| 3435 | B086.3 | LAYER-camera | parked 16:02 LAYER-B086c-3 |
-| 3436 | B086.3 | LAYER-pulses | parked 16:02 LAYER-B086c-4 |
-| 3437 | B086.3 | LAYER-pace | parked 16:02 LAYER-B086c-5 |
+| 3433 | B086.3 | LAYER-space | pending 0 EST LAYER-B086c-1 |
+| 3434 | B086.3 | LAYER-assets | pending 0 EST LAYER-B086c-2 |
+| 3435 | B086.3 | LAYER-camera | pending 0 EST LAYER-B086c-3 |
+| 3436 | B086.3 | LAYER-pulses | pending 0 EST LAYER-B086c-4 |
+| 3437 | B086.3 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086c (pace). Claim only when the gate holds (SKEL-B086c is on muse/sz-next). |
 | 3438 | B086d | SKEL | done 00:46 SKEL-B086d |
-| 3439 | B086.4 | LAYER-space | parked 16:02 LAYER-B086d-1 |
-| 3440 | B086.4 | LAYER-assets | parked 16:02 LAYER-B086d-2 |
-| 3441 | B086.4 | LAYER-camera | parked 16:02 LAYER-B086d-3 |
-| 3442 | B086.4 | LAYER-pulses | parked 16:02 LAYER-B086d-4 |
-| 3443 | B086.4 | LAYER-pace | parked 16:02 LAYER-B086d-5 |
+| 3439 | B086.4 | LAYER-space | pending 03:20 LAYER-B086d-1 |
+| 3440 | B086.4 | LAYER-assets | pending 03:20 LAYER-B086d-2 |
+| 3441 | B086.4 | LAYER-camera | pending 03:20 LAYER-B086d-3 |
+| 3442 | B086.4 | LAYER-pulses | pending 03:20 LAYER-B086d-4 |
+| 3443 | B086.4 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086d (pace). Claim only when the gate holds (SKEL-B086d is on muse/sz-next). |
 | 3444 | B086e | SKEL | done 00:46 SKEL-B086e |
-| 3445 | B086.5 | LAYER-space | parked 16:02 LAYER-B086e-1 |
-| 3446 | B086.5 | LAYER-assets | parked 16:02 LAYER-B086e-2 |
-| 3447 | B086.5 | LAYER-camera | parked 16:02 LAYER-B086e-3 |
-| 3448 | B086.5 | LAYER-pulses | parked 16:02 LAYER-B086e-4 |
-| 3449 | B086.5 | LAYER-pace | parked 16:02 LAYER-B086e-5 |
+| 3445 | B086.5 | LAYER-space | pending 0 EST LAYER-B086e-1 |
+| 3446 | B086.5 | LAYER-assets | pending 0 EST LAYER-B086e-2 |
+| 3447 | B086.5 | LAYER-camera | pending 0 EST LAYER-B086e-3 |
+| 3448 | B086.5 | LAYER-pulses | pending 0 EST LAYER-B086e-4 |
+| 3449 | B086.5 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086e (pace). Claim only when the gate holds (SKEL-B086e is on muse/sz-next). |
 | 3450 | B087 | SKEL | done 00:46 SKEL-B087 |
 | 3451 | B087 | LAYER-space | done 05:00 LAYER-B087-1 |
-| 3452 | B087 | LAYER-assets | parked 16:02 LAYER-B087-2 |
-| 3453 | B087 | LAYER-camera | parked 16:02 LAYER-B087-3 |
-| 3454 | B087 | LAYER-pulses | parked 16:02 LAYER-B087-4 |
-| 3455 | B087 | LAYER-pace | parked 16:02 LAYER-B087-5 |
+| 3452 | B087 | LAYER-assets | pending 0 EST LAYER-B087-2 |
+| 3453 | B087 | LAYER-camera | pending 0 EST LAYER-B087-3 |
+| 3454 | B087 | LAYER-pulses | pending 0 EST LAYER-B087-4 |
+| 3455 | B087 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B087 (pace). Claim only when the gate holds (SKEL-B087 is on muse/sz-next). |
 | 3456 | B088 | SKEL | done 00:45 SKEL-B088 |
 | 3457 | B088 | LAYER-space | done 05:00 LAYER-B088-1 |
-| 3458 | B088 | LAYER-assets | parked 16:02 LAYER-B088-2 |
-| 3459 | B088 | LAYER-camera | parked 16:02 LAYER-B088-3 |
-| 3460 | B088 | LAYER-pulses | parked 16:02 LAYER-B088-4 |
-| 3461 | B088 | LAYER-pace | parked 16:02 LAYER-B088-5 |
+| 3458 | B088 | LAYER-assets | pending 0 EST LAYER-B088-2 |
+| 3459 | B088 | LAYER-camera | pending 0 EST LAYER-B088-3 |
+| 3460 | B088 | LAYER-pulses | pending 0 EST LAYER-B088-4 |
+| 3461 | B088 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B088 (pace). Claim only when the gate holds (SKEL-B088 is on muse/sz-next). |
 | 3462 | B089 | SKEL | done 00:44 SKEL-B089 |
 | 3463 | B089 | LAYER-space | reviewed-effective 19:07 LAYER-B089-1 |
-| 3464 | B089 | LAYER-assets | parked 16:02 LAYER-B089-2 |
-| 3465 | B089 | LAYER-camera | parked 16:02 LAYER-B089-3 |
-| 3466 | B089 | LAYER-pulses | parked 16:02 LAYER-B089-4 |
-| 3467 | B089 | LAYER-pace | parked 16:02 LAYER-B089-5 |
+| 3464 | B089 | LAYER-assets | parked 0 EST LAYER-B089-2 |
+| 3465 | B089 | LAYER-camera | parked 0 EST LAYER-B089-3 |
+| 3466 | B089 | LAYER-pulses | parked 0 EST LAYER-B089-4 |
+| 3467 | B089 | LAYER-pace | parked 0 EST LAYER-B089-5 |
 | 3468 | B092 | SKEL | done 00:45 SKEL-B092 |
 | 3469 | B092 | LAYER-space | reviewed-effective 19:17 LAYER-B092-1 |
-| 3470 | B092 | LAYER-assets | parked 16:02 LAYER-B092-2 |
-| 3471 | B092 | LAYER-camera | parked 16:02 LAYER-B092-3 |
-| 3472 | B092 | LAYER-pulses | parked 16:02 LAYER-B092-4 |
-| 3473 | B092 | LAYER-pace | parked 16:02 LAYER-B092-5 |
+| 3470 | B092 | LAYER-assets | parked 0 EST LAYER-B092-2 |
+| 3471 | B092 | LAYER-camera | parked 0 EST LAYER-B092-3 |
+| 3472 | B092 | LAYER-pulses | parked 0 EST LAYER-B092-4 |
+| 3473 | B092 | LAYER-pace | parked 0 EST LAYER-B092-5 |
 | 3474 | B092a | SKEL | done 00:44 SKEL-B092a |
 | 3475 | B092a | LAYER-space | reviewed-effective 19:31 LAYER-B092a-1 |
-| 3476 | B092.1 | LAYER-assets | parked 16:02 LAYER-B092a-2 |
-| 3477 | B092.1 | LAYER-camera | parked 16:02 LAYER-B092a-3 |
-| 3478 | B092.1 | LAYER-pulses | parked 16:02 LAYER-B092a-4 |
-| 3479 | B092.1 | LAYER-pace | parked 16:02 LAYER-B092a-5 |
+| 3476 | B092.1 | LAYER-assets | parked 0 EST LAYER-B092a-2 |
+| 3477 | B092.1 | LAYER-camera | parked 0 EST LAYER-B092a-3 |
+| 3478 | B092.1 | LAYER-pulses | parked 0 EST LAYER-B092a-4 |
+| 3479 | B092.1 | LAYER-pace | parked 0 EST LAYER-B092a-5 |
 | 3480 | B092b | SKEL | done 00:44 SKEL-B092b |
 | 3481 | B092b | LAYER-space | done 20:02 LAYER-B092b-1 |
-| 3482 | B092.2 | LAYER-assets | parked 16:02 LAYER-B092b-2 |
-| 3483 | B092.2 | LAYER-camera | parked 16:02 LAYER-B092b-3 |
-| 3484 | B092.2 | LAYER-pulses | parked 16:02 LAYER-B092b-4 |
-| 3485 | B092.2 | LAYER-pace | parked 16:02 LAYER-B092b-5 |
+| 3482 | B092.2 | LAYER-assets | parked 0 EST LAYER-B092b-2 |
+| 3483 | B092.2 | LAYER-camera | parked 0 EST LAYER-B092b-3 |
+| 3484 | B092.2 | LAYER-pulses | parked 0 EST LAYER-B092b-4 |
+| 3485 | B092.2 | LAYER-pace | parked 0 EST LAYER-B092b-5 |
 | 3486 | B093 | SKEL | done 00:43 SKEL-B093 |
 | 3487 | B093 | LAYER-space | done 18:47 LAYER-B093-1 |
-| 3488 | B093 | LAYER-assets | parked 16:02 LAYER-B093-2 |
-| 3489 | B093 | LAYER-camera | parked 16:02 LAYER-B093-3 |
-| 3490 | B093 | LAYER-pulses | parked 16:02 LAYER-B093-4 |
-| 3491 | B093 | LAYER-pace | parked 16:02 LAYER-B093-5 |
+| 3488 | B093 | LAYER-assets | parked 0 EST LAYER-B093-2 |
+| 3489 | B093 | LAYER-camera | parked 0 EST LAYER-B093-3 |
+| 3490 | B093 | LAYER-pulses | parked 0 EST LAYER-B093-4 |
+| 3491 | B093 | LAYER-pace | parked 0 EST LAYER-B093-5 |
 | 3492 | B094 | SKEL | done 00:44 SKEL-B094 |
 | 3493 | B094 | LAYER-space | reviewed-effective 18:51 LAYER-B094-1 |
-| 3494 | B094 | LAYER-assets | parked 16:02 LAYER-B094-2 |
-| 3495 | B094 | LAYER-camera | parked 16:02 LAYER-B094-3 |
-| 3496 | B094 | LAYER-pulses | parked 16:02 LAYER-B094-4 |
-| 3497 | B094 | LAYER-pace | parked 16:02 LAYER-B094-5 |
+| 3494 | B094 | LAYER-assets | pending 0 EST LAYER-B094-2 |
+| 3495 | B094 | LAYER-camera | pending 0 EST LAYER-B094-3 |
+| 3496 | B094 | LAYER-pulses | pending 0 EST LAYER-B094-4 |
+| 3497 | B094 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094 (pace). Claim only when the gate holds (SKEL-B094 is on muse/sz-next). |
 | 3498 | B094a | SKEL | done 00:43 SKEL-B094a |
 | 3499 | B094a | LAYER-space | done 20:02 LAYER-B094a-1 |
-| 3500 | B094.1 | LAYER-assets | parked 16:02 LAYER-B094a-2 |
-| 3501 | B094.1 | LAYER-camera | parked 16:02 LAYER-B094a-3 |
-| 3502 | B094.1 | LAYER-pulses | parked 16:02 LAYER-B094a-4 |
-| 3503 | B094.1 | LAYER-pace | parked 16:02 LAYER-B094a-5 |
+| 3500 | B094.1 | LAYER-assets | pending 0 EST LAYER-B094a-2 |
+| 3501 | B094.1 | LAYER-camera | pending 0 EST LAYER-B094a-3 |
+| 3502 | B094.1 | LAYER-pulses | pending 0 EST LAYER-B094a-4 |
+| 3503 | B094.1 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094a (pace). Claim only when the gate holds (SKEL-B094a is on muse/sz-next). |
 | 3504 | B094b | SKEL | done 00:43 SKEL-B094b |
 | 3505 | B094b | LAYER-space | done 20:48 LAYER-B094b-1 |
-| 3506 | B094.2 | LAYER-assets | parked 16:02 LAYER-B094b-2 |
-| 3507 | B094.2 | LAYER-camera | parked 16:02 LAYER-B094b-3 |
-| 3508 | B094.2 | LAYER-pulses | parked 16:02 LAYER-B094b-4 |
-| 3509 | B094.2 | LAYER-pace | parked 16:02 LAYER-B094b-5 |
+| 3506 | B094.2 | LAYER-assets | pending 0 EST LAYER-B094b-2 |
+| 3507 | B094.2 | LAYER-camera | pending 0 EST LAYER-B094b-3 |
+| 3508 | B094.2 | LAYER-pulses | pending 0 EST LAYER-B094b-4 |
+| 3509 | B094.2 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094b (pace). Claim only when the gate holds (SKEL-B094b is on muse/sz-next). |
 | 3510 | B094c | SKEL | done 00:43 SKEL-B094c |
 | 3511 | B094c | LAYER-space | done 21:32 LAYER-B094c-1 |
-| 3512 | B094.3 | LAYER-assets | parked 16:02 LAYER-B094c-2 |
-| 3513 | B094.3 | LAYER-camera | parked 16:02 LAYER-B094c-3 |
-| 3514 | B094.3 | LAYER-pulses | parked 16:02 LAYER-B094c-4 |
-| 3515 | B094.3 | LAYER-pace | parked 16:02 LAYER-B094c-5 |
+| 3512 | B094.3 | LAYER-assets | pending 0 EST LAYER-B094c-2 |
+| 3513 | B094.3 | LAYER-camera | pending 0 EST LAYER-B094c-3 |
+| 3514 | B094.3 | LAYER-pulses | pending 0 EST LAYER-B094c-4 |
+| 3515 | B094.3 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094c (pace). Claim only when the gate holds (SKEL-B094c is on muse/sz-next). |
 | 3516 | B094d | SKEL | done 00:43 SKEL-B094d |
 | 3517 | B094d | LAYER-space | done 21:46 LAYER-B094d-1 |
-| 3518 | B094.4 | LAYER-assets | parked 16:02 LAYER-B094d-2 |
-| 3519 | B094.4 | LAYER-camera | parked 16:02 LAYER-B094d-3 |
-| 3520 | B094.4 | LAYER-pulses | parked 16:02 LAYER-B094d-4 |
-| 3521 | B094.4 | LAYER-pace | parked 16:02 LAYER-B094d-5 |
+| 3518 | B094.4 | LAYER-assets | parked 0 EST LAYER-B094d-2 |
+| 3519 | B094.4 | LAYER-camera | parked 0 EST LAYER-B094d-3 |
+| 3520 | B094.4 | LAYER-pulses | parked 0 EST LAYER-B094d-4 |
+| 3521 | B094.4 | LAYER-pace | parked 0 EST LAYER-B094d-5 |
 | 3522 | B094e | SKEL | done 00:44 SKEL-B094e |
 | 3523 | B094e | LAYER-space | done 22:17 LAYER-B094e-1 |
-| 3524 | B094.5 | LAYER-assets | parked 16:02 LAYER-B094e-2 |
-| 3525 | B094.5 | LAYER-camera | parked 16:02 LAYER-B094e-3 |
-| 3526 | B094.5 | LAYER-pulses | parked 16:02 LAYER-B094e-4 |
-| 3527 | B094.5 | LAYER-pace | parked 16:02 LAYER-B094e-5 |
+| 3524 | B094.5 | LAYER-assets | parked 0 EST LAYER-B094e-2 |
+| 3525 | B094.5 | LAYER-camera | parked 0 EST LAYER-B094e-3 |
+| 3526 | B094.5 | LAYER-pulses | parked 0 EST LAYER-B094e-4 |
+| 3527 | B094.5 | LAYER-pace | parked 0 EST LAYER-B094e-5 |
 | 3528 | B094f | SKEL | done 00:44 SKEL-B094f |
-| 3529 | B094.6 | LAYER-space | parked 16:02 LAYER-B094f-1 |
-| 3530 | B094.6 | LAYER-assets | parked 16:02 LAYER-B094f-2 |
-| 3531 | B094.6 | LAYER-camera | parked 16:02 LAYER-B094f-3 |
-| 3532 | B094.6 | LAYER-pulses | parked 16:02 LAYER-B094f-4 |
-| 3533 | B094.6 | LAYER-pace | parked 16:02 LAYER-B094f-5 |
+| 3529 | B094.6 | LAYER-space | parked 0 EST LAYER-B094f-1 |
+| 3530 | B094.6 | LAYER-assets | parked 0 EST LAYER-B094f-2 |
+| 3531 | B094.6 | LAYER-camera | parked 0 EST LAYER-B094f-3 |
+| 3532 | B094.6 | LAYER-pulses | parked 0 EST LAYER-B094f-4 |
+| 3533 | B094.6 | LAYER-pace | parked 0 EST LAYER-B094f-5 |
 | 3534 | B094g | SKEL | done 00:41 SKEL-B094g |
-| 3535 | B094.7 | LAYER-space | parked 16:02 LAYER-B094g-1 |
-| 3536 | B094.7 | LAYER-assets | parked 16:02 LAYER-B094g-2 |
-| 3537 | B094.7 | LAYER-camera | parked 16:02 LAYER-B094g-3 |
-| 3538 | B094.7 | LAYER-pulses | parked 16:02 LAYER-B094g-4 |
-| 3539 | B094.7 | LAYER-pace | parked 16:02 LAYER-B094g-5 |
+| 3535 | B094.7 | LAYER-space | parked 0 EST LAYER-B094g-1 |
+| 3536 | B094.7 | LAYER-assets | parked 0 EST LAYER-B094g-2 |
+| 3537 | B094.7 | LAYER-camera | parked 0 EST LAYER-B094g-3 |
+| 3538 | B094.7 | LAYER-pulses | parked 0 EST LAYER-B094g-4 |
+| 3539 | B094.7 | LAYER-pace | parked 0 EST LAYER-B094g-5 |
 | 3540 | B094h | SKEL | done 00:42 SKEL-B094h |
-| 3541 | B094.8 | LAYER-space | parked 16:02 LAYER-B094h-1 |
-| 3542 | B094.8 | LAYER-assets | parked 16:02 LAYER-B094h-2 |
-| 3543 | B094.8 | LAYER-camera | parked 16:02 LAYER-B094h-3 |
-| 3544 | B094.8 | LAYER-pulses | parked 16:02 LAYER-B094h-4 |
-| 3545 | B094.8 | LAYER-pace | parked 16:02 LAYER-B094h-5 |
+| 3541 | B094.8 | LAYER-space | parked 0 EST LAYER-B094h-1 |
+| 3542 | B094.8 | LAYER-assets | parked 0 EST LAYER-B094h-2 |
+| 3543 | B094.8 | LAYER-camera | parked 0 EST LAYER-B094h-3 |
+| 3544 | B094.8 | LAYER-pulses | parked 0 EST LAYER-B094h-4 |
+| 3545 | B094.8 | LAYER-pace | parked 0 EST LAYER-B094h-5 |
 | 3546 | B094i | SKEL | done 00:42 SKEL-B094i |
-| 3547 | B094.9 | LAYER-space | parked 16:02 LAYER-B094i-1 |
-| 3548 | B094.9 | LAYER-assets | parked 16:02 LAYER-B094i-2 |
-| 3549 | B094.9 | LAYER-camera | parked 16:02 LAYER-B094i-3 |
-| 3550 | B094.9 | LAYER-pulses | parked 16:02 LAYER-B094i-4 |
-| 3551 | B094.9 | LAYER-pace | parked 16:02 LAYER-B094i-5 |
+| 3547 | B094.9 | LAYER-space | parked 0 EST LAYER-B094i-1 |
+| 3548 | B094.9 | LAYER-assets | parked 0 EST LAYER-B094i-2 |
+| 3549 | B094.9 | LAYER-camera | parked 0 EST LAYER-B094i-3 |
+| 3550 | B094.9 | LAYER-pulses | parked 0 EST LAYER-B094i-4 |
+| 3551 | B094.9 | LAYER-pace | parked 0 EST LAYER-B094i-5 |
 | 3552 | B094j | SKEL | done 00:41 SKEL-B094j |
-| 3553 | B094.10 | LAYER-space | parked 16:02 LAYER-B094j-1 |
-| 3554 | B094.10 | LAYER-assets | parked 16:02 LAYER-B094j-2 |
-| 3555 | B094.10 | LAYER-camera | parked 16:02 LAYER-B094j-3 |
-| 3556 | B094.10 | LAYER-pulses | parked 16:02 LAYER-B094j-4 |
-| 3557 | B094.10 | LAYER-pace | parked 16:02 LAYER-B094j-5 |
+| 3553 | B094.10 | LAYER-space | parked 0 EST LAYER-B094j-1 |
+| 3554 | B094.10 | LAYER-assets | parked 0 EST LAYER-B094j-2 |
+| 3555 | B094.10 | LAYER-camera | parked 0 EST LAYER-B094j-3 |
+| 3556 | B094.10 | LAYER-pulses | parked 0 EST LAYER-B094j-4 |
+| 3557 | B094.10 | LAYER-pace | parked 0 EST LAYER-B094j-5 |
 | 3558 | B095 | SKEL | done 00:43 SKEL-B095 |
 | 3559 | B095 | LAYER-space | done 05:00 LAYER-B095-1 |
-| 3560 | B095 | LAYER-assets | parked 16:02 LAYER-B095-2 |
-| 3561 | B095 | LAYER-camera | parked 16:02 LAYER-B095-3 |
-| 3562 | B095 | LAYER-pulses | parked 16:02 LAYER-B095-4 |
-| 3563 | B095 | LAYER-pace | parked 16:02 LAYER-B095-5 |
+| 3560 | B095 | LAYER-assets | pending 0 EST LAYER-B095-2 |
+| 3561 | B095 | LAYER-camera | pending 0 EST LAYER-B095-3 |
+| 3562 | B095 | LAYER-pulses | pending 0 EST LAYER-B095-4 |
+| 3563 | B095 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B095 (pace). Claim only when the gate holds (SKEL-B095 is on muse/sz-next). |
 | 3564 | B096 | SKEL | done 00:40 SKEL-B096 |
 | 3565 | B096 | LAYER-space | reviewed-effective 18:51 LAYER-B096-1 |
-| 3566 | B096 | LAYER-assets | parked 16:02 LAYER-B096-2 |
-| 3567 | B096 | LAYER-camera | parked 16:02 LAYER-B096-3 |
-| 3568 | B096 | LAYER-pulses | parked 16:02 LAYER-B096-4 |
-| 3569 | B096 | LAYER-pace | parked 16:02 LAYER-B096-5 |
+| 3566 | B096 | LAYER-assets | pending 0 EST LAYER-B096-2 |
+| 3567 | B096 | LAYER-camera | pending 0 EST LAYER-B096-3 |
+| 3568 | B096 | LAYER-pulses | pending 0 EST LAYER-B096-4 |
+| 3569 | B096 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B096 (pace). Claim only when the gate holds (SKEL-B096 is on muse/sz-next). |
 | 3570 | B097 | SKEL | done 00:40 SKEL-B097 |
 | 3571 | B097 | LAYER-space | done 05:00 LAYER-B097-1 |
-| 3572 | B097 | LAYER-assets | parked 16:02 LAYER-B097-2 |
-| 3573 | B097 | LAYER-camera | parked 16:02 LAYER-B097-3 |
-| 3574 | B097 | LAYER-pulses | parked 16:02 LAYER-B097-4 |
-| 3575 | B097 | LAYER-pace | parked 16:02 LAYER-B097-5 |
+| 3572 | B097 | LAYER-assets | pending 0 EST LAYER-B097-2 |
+| 3573 | B097 | LAYER-camera | pending 0 EST LAYER-B097-3 |
+| 3574 | B097 | LAYER-pulses | pending 0 EST LAYER-B097-4 |
+| 3575 | B097 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097 (pace). Claim only when the gate holds (SKEL-B097 is on muse/sz-next). |
 | 3576 | B097a | SKEL | review-failed 08:24 SKEL-B097a |
 | 3577 | B097a | LAYER-space | done 05:00 LAYER-B097a-1 |
-| 3578 | B097.1 | LAYER-assets | parked 16:02 LAYER-B097a-2 |
-| 3579 | B097.1 | LAYER-camera | parked 16:02 LAYER-B097a-3 |
-| 3580 | B097.1 | LAYER-pulses | parked 16:02 LAYER-B097a-4 |
-| 3581 | B097.1 | LAYER-pace | parked 16:02 LAYER-B097a-5 |
+| 3578 | B097.1 | LAYER-assets | pending 0 EST LAYER-B097a-2 |
+| 3579 | B097.1 | LAYER-camera | pending 0 EST LAYER-B097a-3 |
+| 3580 | B097.1 | LAYER-pulses | pending 0 EST LAYER-B097a-4 |
+| 3581 | B097.1 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097a (pace). Claim only when the gate holds (SKEL-B097a is on muse/sz-next). |
 | 3582 | B099 | SKEL | done 00:41 SKEL-B099 |
 | 3583 | B099 | LAYER-space | done 05:00 LAYER-B099-1 |
-| 3584 | B099 | LAYER-assets | parked 16:02 LAYER-B099-2 |
-| 3585 | B099 | LAYER-camera | parked 16:02 LAYER-B099-3 |
-| 3586 | B099 | LAYER-pulses | parked 16:02 LAYER-B099-4 |
-| 3587 | B099 | LAYER-pace | parked 16:02 LAYER-B099-5 |
+| 3584 | B099 | LAYER-assets | pending 0 EST LAYER-B099-2 |
+| 3585 | B099 | LAYER-camera | pending 0 EST LAYER-B099-3 |
+| 3586 | B099 | LAYER-pulses | pending 0 EST LAYER-B099-4 |
+| 3587 | B099 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B099 (pace). Claim only when the gate holds (SKEL-B099 is on muse/sz-next). |
 | 3588 | B102 | SKEL | done 00:37 SKEL-B102 |
 | 3589 | B102 | LAYER-space | done 05:00 LAYER-B102-1 |
-| 3590 | B102 | LAYER-assets | parked 16:02 LAYER-B102-2 |
-| 3591 | B102 | LAYER-camera | parked 16:02 LAYER-B102-3 |
-| 3592 | B102 | LAYER-pulses | parked 16:02 LAYER-B102-4 |
-| 3593 | B102 | LAYER-pace | parked 16:02 LAYER-B102-5 |
+| 3590 | B102 | LAYER-assets | pending 0 EST LAYER-B102-2 |
+| 3591 | B102 | LAYER-camera | pending 0 EST LAYER-B102-3 |
+| 3592 | B102 | LAYER-pulses | pending 0 EST LAYER-B102-4 |
+| 3593 | B102 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B102 (pace). Claim only when the gate holds (SKEL-B102 is on muse/sz-next). |
 | 3594 | B105 | SKEL | done 00:33 SKEL-B105 |
 | 3595 | B105 | LAYER-space | done 21:46 LAYER-B105-1 |
-| 3596 | B105 | LAYER-assets | parked 16:02 LAYER-B105-2 |
-| 3597 | B105 | LAYER-camera | parked 16:02 LAYER-B105-3 |
-| 3598 | B105 | LAYER-pulses | parked 16:02 LAYER-B105-4 |
-| 3599 | B105 | LAYER-pace | parked 16:02 LAYER-B105-5 |
+| 3596 | B105 | LAYER-assets | parked 0 EST LAYER-B105-2 |
+| 3597 | B105 | LAYER-camera | parked 0 EST LAYER-B105-3 |
+| 3598 | B105 | LAYER-pulses | parked 0 EST LAYER-B105-4 |
+| 3599 | B105 | LAYER-pace | parked 0 EST LAYER-B105-5 |
 | 3600 | B106 | SKEL | done 00:36 SKEL-B106 |
-| 3601 | B106 | LAYER-space | parked 16:02 LAYER-B106-1 |
-| 3602 | B106 | LAYER-assets | parked 16:02 LAYER-B106-2 |
-| 3603 | B106 | LAYER-camera | parked 16:02 LAYER-B106-3 |
-| 3604 | B106 | LAYER-pulses | parked 16:02 LAYER-B106-4 |
-| 3605 | B106 | LAYER-pace | parked 16:02 LAYER-B106-5 |
+| 3601 | B106 | LAYER-space | pending 0 EST LAYER-B106-1 |
+| 3602 | B106 | LAYER-assets | pending 0 EST LAYER-B106-2 |
+| 3603 | B106 | LAYER-camera | pending 0 EST LAYER-B106-3 |
+| 3604 | B106 | LAYER-pulses | pending 0 EST LAYER-B106-4 |
+| 3605 | B106 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B106 (pace). Claim only when the gate holds (SKEL-B106 is on muse/sz-next). |
 | 3606 | B107 | SKEL | done 00:33 SKEL-B107 |
-| 3607 | B107 | LAYER-space | parked 16:02 LAYER-B107-1 |
-| 3608 | B107 | LAYER-assets | parked 16:02 LAYER-B107-2 |
-| 3609 | B107 | LAYER-camera | parked 16:02 LAYER-B107-3 |
-| 3610 | B107 | LAYER-pulses | parked 16:02 LAYER-B107-4 |
-| 3611 | B107 | LAYER-pace | parked 16:02 LAYER-B107-5 |
+| 3607 | B107 | LAYER-space | pending 0 EST LAYER-B107-1 |
+| 3608 | B107 | LAYER-assets | pending 0 EST LAYER-B107-2 |
+| 3609 | B107 | LAYER-camera | pending 0 EST LAYER-B107-3 |
+| 3610 | B107 | LAYER-pulses | pending 0 EST LAYER-B107-4 |
+| 3611 | B107 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B107 (pace). Claim only when the gate holds (SKEL-B107 is on muse/sz-next). |
 | 3612 | B108 | SKEL | done 00:32 SKEL-B108 |
-| 3613 | B108 | LAYER-space | parked 16:02 LAYER-B108-1 |
-| 3614 | B108 | LAYER-assets | parked 16:02 LAYER-B108-2 |
-| 3615 | B108 | LAYER-camera | parked 16:02 LAYER-B108-3 |
-| 3616 | B108 | LAYER-pulses | parked 16:02 LAYER-B108-4 |
-| 3617 | B108 | LAYER-pace | parked 16:02 LAYER-B108-5 |
+| 3613 | B108 | LAYER-space | parked 0 EST LAYER-B108-1 |
+| 3614 | B108 | LAYER-assets | parked 0 EST LAYER-B108-2 |
+| 3615 | B108 | LAYER-camera | parked 0 EST LAYER-B108-3 |
+| 3616 | B108 | LAYER-pulses | parked 0 EST LAYER-B108-4 |
+| 3617 | B108 | LAYER-pace | parked 0 EST LAYER-B108-5 |
 | 3618 | B109 | SKEL | done 00:33 SKEL-B109 |
-| 3619 | B109 | LAYER-space | parked 16:02 LAYER-B109-1 |
-| 3620 | B109 | LAYER-assets | parked 16:02 LAYER-B109-2 |
-| 3621 | B109 | LAYER-camera | parked 16:02 LAYER-B109-3 |
-| 3622 | B109 | LAYER-pulses | parked 16:02 LAYER-B109-4 |
-| 3623 | B109 | LAYER-pace | parked 16:02 LAYER-B109-5 |
+| 3619 | B109 | LAYER-space | parked 0 EST LAYER-B109-1 |
+| 3620 | B109 | LAYER-assets | parked 0 EST LAYER-B109-2 |
+| 3621 | B109 | LAYER-camera | parked 0 EST LAYER-B109-3 |
+| 3622 | B109 | LAYER-pulses | parked 0 EST LAYER-B109-4 |
+| 3623 | B109 | LAYER-pace | parked 0 EST LAYER-B109-5 |
 | 3624 | B040 | PLAN-ATOM-pulse | duplicate-done 00:53 ATOM-B040-1 |
-| 3625 | B040 | PLAN-ATOM-camera | parked 16:02 ATOM-B040-2 |
-| 3626 | B040 | PLAN-ATOM-space | parked 16:02 ATOM-B040-3 |
-| 3627 | B040 | PLAN-ATOM-text | parked 16:02 ATOM-B040-4 |
+| 3625 | B040 | PLAN-ATOM-camera | pending 0 EST ATOM-B040-2 |
+| 3626 | B040 | PLAN-ATOM-space | pending 0 EST ATOM-B040-3 |
+| 3627 | B040 | PLAN-ATOM-text | pending 0 EST ATOM-B040-4 |
 | 3628 | B041 | PLAN-ATOM-timing | duplicate-done 01:54 ATOM-B041-1 |
 | 3629 | B041 | PLAN-ATOM-pulse | duplicate-done 01:46 ATOM-B041-2 |
-| 3630 | B041 | PLAN-ATOM-camera | parked 16:02 ATOM-B041-3 |
-| 3631 | B041 | PLAN-ATOM-space | parked 16:02 ATOM-B041-4 |
-| 3632 | B042 | PLAN-ATOM-pulse | parked 16:02 ATOM-B042-1 |
-| 3633 | B042 | PLAN-ATOM-camera | parked 16:02 ATOM-B042-2 |
-| 3634 | B042 | PLAN-ATOM-space | parked 16:02 ATOM-B042-3 |
-| 3635 | B042 | PLAN-ATOM-text | parked 16:02 ATOM-B042-4 |
-| 3636 | B043 | PLAN-ATOM-camera | parked 16:02 ATOM-B043-1 |
+| 3630 | B041 | PLAN-ATOM-camera | pending 0 EST ATOM-B041-3 |
+| 3631 | B041 | PLAN-ATOM-space | pending 0 EST ATOM-B041-4 |
+| 3632 | B042 | PLAN-ATOM-pulse | pending 0 EST ATOM-B042-1 |
+| 3633 | B042 | PLAN-ATOM-camera | pending 0 EST ATOM-B042-2 |
+| 3634 | B042 | PLAN-ATOM-space | pending 0 EST ATOM-B042-3 |
+| 3635 | B042 | PLAN-ATOM-text | pending 0 EST ATOM-B042-4 |
+| 3636 | B043 | PLAN-ATOM-camera | pending 0 EST ATOM-B043-1 |
 | 3637 | B044 | PLAN-ATOM-timing | done 01:47 ATOM-B044-1 |
 | 3638 | B044 | PLAN-ATOM-pulse | duplicate-done 01:49 ATOM-B044-2 |
-| 3639 | B044 | PLAN-ATOM-camera | parked 16:02 ATOM-B044-3 |
-| 3640 | B044 | PLAN-ATOM-space | parked 16:02 ATOM-B044-4 |
-| 3641 | B044 | PLAN-ATOM-text | parked 16:02 ATOM-B044-5 |
+| 3639 | B044 | PLAN-ATOM-camera | pending 0 EST ATOM-B044-3 |
+| 3640 | B044 | PLAN-ATOM-space | pending 0 EST ATOM-B044-4 |
+| 3641 | B044 | PLAN-ATOM-text | pending 0 EST ATOM-B044-5 |
 | 3642 | B045 | PLAN-ATOM-camera | done 01:49 ATOM-B045-1 |
 | 3643 | B045 | PLAN-ATOM-space | done 01:51 ATOM-B045-2 |
 | 3644 | B045 | PLAN-ATOM-text | done 01:51 ATOM-B045-3 |
-| 3645 | B046 | PLAN-ATOM-space | parked 16:02 ATOM-B046-1 |
-| 3646 | B047 | PLAN-ATOM-camera | parked 16:02 ATOM-B047-1 |
-| 3647 | B048 | PLAN-ATOM-camera | parked 16:02 ATOM-B048-1 |
-| 3648 | B048 | PLAN-ATOM-space | parked 16:02 ATOM-B048-2 |
-| 3649 | B048 | PLAN-ATOM-text | parked 16:02 ATOM-B048-3 |
-| 3650 | B049 | PLAN-ATOM-camera | parked 16:02 ATOM-B049-1 |
-| 3651 | B049 | PLAN-ATOM-space | parked 16:02 ATOM-B049-2 |
+| 3645 | B046 | PLAN-ATOM-space | pending 0 EST ATOM-B046-1 |
+| 3646 | B047 | PLAN-ATOM-camera | pending 0 EST ATOM-B047-1 |
+| 3647 | B048 | PLAN-ATOM-camera | pending 0 EST ATOM-B048-1 |
+| 3648 | B048 | PLAN-ATOM-space | pending 0 EST ATOM-B048-2 |
+| 3649 | B048 | PLAN-ATOM-text | pending 0 EST ATOM-B048-3 |
+| 3650 | B049 | PLAN-ATOM-camera | pending 0 EST ATOM-B049-1 |
+| 3651 | B049 | PLAN-ATOM-space | pending 0 EST ATOM-B049-2 |
 | 3652 | B050 | PLAN-ATOM-camera | done 01:59 ATOM-B050-1 |
 | 3653 | B050 | PLAN-ATOM-space | done 01:58 ATOM-B050-2 |
-| 3654 | B053 | PLAN-ATOM-space | parked 16:02 ATOM-B053-1 |
+| 3654 | B053 | PLAN-ATOM-space | pending 0 EST ATOM-B053-1 |
 | 3655 | B056 | PLAN-ATOM-space | done 02:42 ATOM-B056-1 |
 | 3656 | B059 | PLAN-ATOM-space | done 2026-12-12 03:41 ATOM-B059-1 reviewed effective=yes (R18) |
-| 3657 | B071 | PLAN-ATOM-space | parked 16:02 ATOM-B071-1 |
+| 3657 | B071 | PLAN-ATOM-space | pending 0 EST ATOM-B071-1 |
 | 3658 | B072 | PLAN-ATOM-pulse | done 22:25 ATOM-B072-1 |
-| 3659 | B072 | PLAN-ATOM-space | parked 16:02 ATOM-B072-2 |
+| 3659 | B072 | PLAN-ATOM-space | pending 0 EST ATOM-B072-2 |
 | 3660 | B073 | PLAN-ATOM-pulse | done 22:50 ATOM-B073-1 |
-| 3661 | B073 | PLAN-ATOM-text | parked 16:02 ATOM-B073-2 |
+| 3661 | B073 | PLAN-ATOM-text | pending 0 EST ATOM-B073-2 |
 | 3662 | B074 | PLAN-ATOM-pulse | done 23:05 ATOM-B074-1 |
-| 3663 | B075.1 | PLAN-ATOM-space | parked 16:02 ATOM-B075a-1 |
-| 3664 | B078 | PLAN-ATOM-space | parked 16:02 ATOM-B078-1 |
-| 3665 | B079 | PLAN-ATOM-space | parked 16:02 ATOM-B079-1 |
-| 3666 | B079.1 | PLAN-ATOM-space | parked 16:02 ATOM-B079a-1 |
-| 3667 | B080 | PLAN-ATOM-space | parked 16:02 ATOM-B080-1 |
+| 3663 | B075.1 | PLAN-ATOM-space | pending 0 EST ATOM-B075a-1 |
+| 3664 | B078 | PLAN-ATOM-space | pending 0 EST ATOM-B078-1 |
+| 3665 | B079 | PLAN-ATOM-space | pending 0 EST ATOM-B079-1 |
+| 3666 | B079.1 | PLAN-ATOM-space | pending 0 EST ATOM-B079a-1 |
+| 3667 | B080 | PLAN-ATOM-space | pending 0 EST ATOM-B080-1 |
 | 3668 | B081 | PLAN-ATOM-pulse | done 23:05 ATOM-B081-1 |
-| 3669 | B081 | PLAN-ATOM-text | parked 16:02 ATOM-B081-2 |
-| 3670 | B082.4 | PLAN-ATOM-space | parked 16:02 ATOM-B082d-1 |
-| 3671 | B083 | PLAN-ATOM-text | parked 16:02 ATOM-B083-1 |
+| 3669 | B081 | PLAN-ATOM-text | pending 0 EST ATOM-B081-2 |
+| 3670 | B082.4 | PLAN-ATOM-space | pending 0 EST ATOM-B082d-1 |
+| 3671 | B083 | PLAN-ATOM-text | pending 0 EST ATOM-B083-1 |
 | 3672 | B084 | PLAN-ATOM-text | done 22:55 ATOM-B084-1 |
 | 3673 | B085 | PLAN-ATOM-pulse | done 22:58 ATOM-B085-1 |
-| 3674 | B085 | PLAN-ATOM-text | parked 16:02 ATOM-B085-2 |
+| 3674 | B085 | PLAN-ATOM-text | pending 0 EST ATOM-B085-2 |
 | 3675 | B086 | PLAN-ATOM-text | done 23:01 ATOM-B086-1 |
-| 3676 | B088 | PLAN-ATOM-space | parked 16:02 ATOM-B088-1 |
-| 3677 | B094.1 | PLAN-ATOM-space | parked 16:02 ATOM-B094a-1 |
-| 3678 | B095 | PLAN-ATOM-text | parked 16:02 ATOM-B095-1 |
-| 3679 | B105 | PLAN-ATOM-camera | parked 16:02 ATOM-B105-1 |
-| 3680 | B105 | PLAN-ATOM-space | parked 16:02 ATOM-B105-2 |
+| 3676 | B088 | PLAN-ATOM-space | pending 0 EST ATOM-B088-1 |
+| 3677 | B094.1 | PLAN-ATOM-space | pending 0 EST ATOM-B094a-1 |
+| 3678 | B095 | PLAN-ATOM-text | pending 0 EST ATOM-B095-1 |
+| 3679 | B105 | PLAN-ATOM-camera | parked 0 EST ATOM-B105-1 |
+| 3680 | B105 | PLAN-ATOM-space | parked 0 EST ATOM-B105-2 |
 | 3681 | B106 | PLAN-ATOM-pulse | done 23:04 ATOM-B106-1 |
-| 3682 | B109 | PLAN-ATOM-space | parked 16:02 ATOM-B109-1 |
+| 3682 | B109 | PLAN-ATOM-space | parked 0 EST ATOM-B109-1 |
 | 3683 | B040-B109 | LAYERED | done 23:26 LAYERED-BC-JOBS |
 | 4000 | B036 | H | done 00:25 CTX-H-B036-R |
 | 4001 | B037 | H | done 00:25 CTX-H-B037-R |
@@ -3771,7 +3771,7 @@
 | 5464 | B081-B082.3 | STYLE | duplicate-done 01:38 CTX-STYLE-B081-B082c-R |
 | 5465 | B021 | W | parked 07:19 CTX-W-B021-R |
 | 5466 | B036-B039 | TOOLS | done 18:48 GAP-1848-R |
-| 5467 | none | TOOLS | pending 23:25 NOEMA-5050-1906-R |
+| 5467 | none | TOOLS | done 5 EST NOEMA-5050-1906-R |
 | 5468 | ALL | REVIEW | done 23:24 REVIEW-ACT-1825 |
 | 5469 | B097 | REVIEW | done 23:24 REVIEW-CTX-W-B097: review CTX-W-B097 row 0116, effective yes, verified 5 ok / 0 wrong |
 | 5470 | ALL | TOOLS | done-skip superseded: redo of CONVERGE-1912 has no open objective; later converge runs covered the same branch/Noema/load-first checks. |
@@ -4344,7 +4344,7 @@
 | 6054 | B054 | GAPCLOSE | review-failed 08:50 TLDR-0842 |
 | 6055 | B054 | REVIEW | done-skip 21:28 REVIEW-TLDR-0842 |
 | 6056 | B057 | LAYER-assets | done 05:00 LAYER-B057-PICTURE |
-| 6057 | B076 | ATOM | parked 16:02 ATOM-B076-ENTRY-SYNC |
+| 6057 | B076 | ATOM | pending 0 EST ATOM-B076-ENTRY-SYNC |
 | 6058 | B085 | ATOM | duplicate-done 21:28 ATOM-B085-LABEL-PERSISTENCE |
 | 6059 | ALL | CTXREV | done 12:36 CTXREV-0843 |
 | 6060 | B064 | GAPCLOSE | done 12:20 GAPCLOSE-0843-A |
@@ -4364,7 +4364,7 @@
 | 6074 | b066-070 | STD-T | done 09:17 STD-T-b066-070-R |
 | 6075 | B086 | ATOM | done 23:54 ATOM-B086-LABEL-CAP |
 | 6076 | B066 | ATOM | done 00:17 ATOM-B066-GAP-MAX |
-| 6077 | B050 | CODE | done-partial 18:52 N-310-R-R |
+| 6077 | B050 | CODE | done 5 EST N-310-R-R |
 | 6078 | B012 | ATOM | done 01:25 ATOM-B012-EASE-KIND |
 | 6079 |  | LEARN | done 09:19 LEARN-0918 bookkeeping for learning-20261212-0918: STD-T rows 6499+6074 done reviewed effective=yes, ATOM 6075/6076/6078, lessons L-218..L-222 applied stamp L-222, uptake 09:18 row, INDEX census fix. json_writes 0. |
 | 6080 | ALL | CTXREV | done 09:22 CTXREV-0920 |
@@ -4423,8 +4423,8 @@
 | 6133 | B062-B063 | GAPCLOSE | done 04:52 GAPCLOSE-B062-B063-0444 |
 | 6134 | B053-B055 | GAPCLOSE | done 04:47 GAPCLOSE-B053-B055-0444 |
 | 6135 | B053,B065 | GAPCLOSE | review-failed 09:19 TLDR-0442 |
-| 6136 | B031 | ATOM | parked 16:02 ATOM-B031-EVENT-SPACING |
-| 6137 | B032 | ATOM | parked 16:02 ATOM-B032-DENSITY |
+| 6136 | B031 | ATOM | pending 0 EST ATOM-B031-EVENT-SPACING |
+| 6137 | B032 | ATOM | pending 21:16 ATOM-B032-DENSITY |
 | 6138 |  | LEARN | done 04:52 LEARN-0452 |
 | 6139 | B044 | GAPCLOSE | done 04:21 GAPCLOSE-B044-XR |
 | 6140 | B010 | ATOM | done 05:12 ATOM-B010-PULSE-SYNC |
@@ -4472,7 +4472,7 @@
 | 6183 | B076 | ASSET | pending 01:58 CTX-ASSET-B076-R |
 | 6184 |  | FIX | done 05:58 FIX-COMPLETENESS-CLOSED-WORD |
 | 6185 | B036 | ATOM | done 07:42 ATOM-B036-MOTION-INTERIOR-STOPS |
-| 6186 |  | ATOM | parked 16:02 ATOM-GAP-B086e-B087-B092b-B093 |
+| 6186 |  | ATOM | parked 0 EST ATOM-GAP-B086e-B087-B092b-B093 |
 | 6187 | B082b | CLK | done 07:44 CTX-CLK-B082b-R |
 | 6188 | B082c | CLK | done 07:51 CTX-CLK-B082c-R |
 | 6189 | B035 | ATOM | done 08:02 ATOM-B035-GAP-MAX |
@@ -4483,7 +4483,7 @@
 | 6194 | B093 | SKEL-FIX | superseded 07:19 SKEL-FIX-B093-GAP-R |
 | 6195 | B087 | SKEL-FIX | superseded 07:19 SKEL-FIX-B087-GAP-R |
 | 6196 | B085 | SKEL-FIX | superseded 07:19 SKEL-FIX-B085-GAP-R |
-| 6197 | B038 | ATOM | parked 16:02 ATOM-B038-DENSITY |
+| 6197 | B038 | ATOM | pending 20:49 ATOM-B038-DENSITY (unblocked by 9492; was blocked 07:42) |
 | 6198 |  | STD | done 05:54 STD-DENSITY-REFRESH-0552 |
 | 6199 | B037 | ATOM | done 07:36 ATOM-B037-SYNC-ENTRY |
 | 6200 |  | ATOM | done 06:22 ATOM-GAP-B071-B072 |
@@ -4554,7 +4554,7 @@
 | 6265 | B075a | STD | done 07:18 STD-B075a |
 | 6266 | B079a | STD | done 07:18 STD-B079a |
 | 6267 | B075.1 | ATOM | done-skip 01:15 ATOM-B075A-PACE |
-| 6268 | B079.1 | ATOM | parked 16:02 ATOM-B079A-PACE |
+| 6268 | B079.1 | ATOM | pending 07:18 ATOM-B079A-PACE |
 | 6269 | B053 | GAPCLOSE | done 11:20 TLDR-0712 |
 | 6270 | B086b | GAPCLOSE | done 07:50 GAPCLOSE-B086b-NEWKIND-0715 |
 | 6271 | B086b+B086c+B086d | GAPCLOSE | done 07:19 GAPCLOSE-B086bcd-0713 |
@@ -4637,8 +4637,8 @@
 | 6447 | B036 | ATOM | done 07:53 ATOM-B036-HB-INTERIOR-STOPS |
 | 6448 | B082a | STD | done 2026-12-12 07:45 STD-B082a: 16 std.* bullets, density BREACH 89.6% -> ATOM row 6450; review re-measured 6.9/7.7=89.6%, 32/6.9=4.64; sub-beat missed by STD-T-b081-085; json_writes 0. |
 | 6449 | B082b | STD | done 2026-12-12 07:45 STD-B082b: 16 std.* bullets, voice_pace BREACH 4.03 + density 90.6% -> ATOM row 6451; review re-measured 25/6.205=4.03, 6.205/6.852=90.6%; sub-beat missed by STD-T-b081-085; json_writes 0. |
-| 6450 | B082.1 | ATOM | parked 16:02 ATOM-B082A-DENSITY |
-| 6451 | B082.2 | ATOM | parked 16:02 ATOM-B082B-PACE |
+| 6450 | B082.1 | ATOM | pending 2026-12-12 07:45 ATOM-B082A-DENSITY |
+| 6451 | B082.2 | ATOM | pending 2026-12-12 07:45 ATOM-B082B-PACE |
 | 6452 | ALL | CTXREV | done 07:49 CTXREV-0745 |
 | 6453 | B052 | GAPCLOSE | done 07:46 GAPCLOSE-B052-0745 |
 | 6454 | B082d | GAPCLOSE | done 11:46 GAPCLOSE-B082d-0745 |
@@ -4658,9 +4658,9 @@
 | 6468 | B053 | REVIEW-REDO | done 07:56 CTX-CODE-B053-R |
 | 6469 | B061-065 | REVIEW-REDO | done 08:08 CTX-DOC-B061-065-R |
 | 6470 | B092b | FIX | done 07:55 FIX-B092b-DEDUPE-VOICE-GAP |
-| 6471 | B003 | ATOM | parked 16:02 ATOM-B003-MIN-GAP |
-| 6472 | B011 | ATOM | parked 16:02 ATOM-B011-GAP-BEFORE |
-| 6473 | B002 | ATOM | parked 16:02 ATOM-B002-DENSITY |
+| 6471 | B003 | ATOM | pending 2026-12-12 07:50 ATOM-B003-MIN-GAP |
+| 6472 | B011 | ATOM | pending 2026-12-12 07:50 ATOM-B011-GAP-BEFORE |
+| 6473 | B002 | ATOM | pending 2026-12-12 07:50 ATOM-B002-DENSITY |
 | 6474 | B066-070 | DOC | done 08:05 CTX-DOC-B066-070-R |
 | 6475 | B066-B072 | FIX | done 07:59 CTX-STYLE-B066-B072-R-R |
 | 6476 | B094h | GAPCLOSE | done 11:46 TLDR-0757 |
@@ -4675,8 +4675,8 @@
 | 6491 | B092 | REVIEW | done-skip 21:28 REVIEW-TLDR-0812 |
 | 6492 | B082c | STD | done 2026-12-12 08:17 STD-B082c: 16 std.* bullets, density BREACH 98.0% (19 syl, 3.73/3.8) -> ATOM row 6494, wave spacing 0.25 s BREACH noted; review re-measured 19/5.1=3.73, 3.73/3.8=98.0%, dur needed 4.97 s; lettered sub-beat missed by STD-T-b081-085; json_writes 0. |
 | 6493 | B082d | STD | done 2026-12-12 08:17 STD-B082d: 16 std.* bullets, pulse spacing BREACH 0.39 s -> ATOM row 6495, voice_pace corrected 4.87 span -> 5.47 pauses-removed WATCH; review re-measured segments 4.02 s, 22/4.02=5.47, density 4.02/6.2=64.8%; lettered sub-beat missed by STD-T-b081-085; json_writes 0. |
-| 6494 | B082.3 | ATOM | parked 16:02 ATOM-B082C-DENSITY |
-| 6495 | B082.4 | ATOM | parked 16:02 ATOM-B082D-PULSE |
+| 6494 | B082.3 | ATOM | parked 0 EST ATOM-B082C-DENSITY |
+| 6495 | B082.4 | ATOM | pending 2026-12-12 08:17 ATOM-B082D-PULSE |
 | 6496 | B082c-B082d | LEARN | done 08:17 LEARN-0817 |
 | 6497 | b076-080 | STD-T | done 08:46 STD-T-b076-080-R |
 | 6498 | b081-085 | STD-T | done 08:46 STD-T-b081-085-R |
@@ -4776,7 +4776,7 @@
 | 6597 | B057 | JSON-AUDIT | duplicate-done 07:28 JSON-AUDIT-B057-0900 |
 | 6600 | B086f |  | done 16:50 CTX-ENDING-LINES-RAVI-R |
 | 6601 | B077 |  | done 05:00 LAYER-B077-1-R |
-| 6602 | B077 |  | parked 16:02 LAYER-B077-2-R |
+| 6602 | B077 |  | parked 0 EST LAYER-B077-2-R |
 | 6700 | B059 | GAPCLOSE | done 10:03 GAPCLOSE-B059-0905 |
 | 6701 | B061 | GAPCLOSE | done 10:03 GAPCLOSE-B061-0905 |
 | 6702 | B071 | GAPCLOSE | done 10:03 GAPCLOSE-B071-0905 |
@@ -4835,7 +4835,7 @@
 | 6755 | B066 | GAPCLOSE | done 10:33 GAPCLOSE-B066-0940 |
 | 6756 | B073 | GAPCLOSE | done 10:33 GAPCLOSE-B073-0940 |
 | 6757 | B072 | ATOM | duplicate-done 05:00 ATOM-B072-LABEL-CAP |
-| 6758 | B092 | ATOM | parked 16:02 ATOM-B092-GAP |
+| 6758 | B092 | ATOM | parked 0 EST ATOM-B092-GAP |
 | 6759 | B071-B095 | LEARN | done 09:47 LEARN-0947 |
 | 6760 | B050 | GAPCLOSE | done 10:33 GAPCLOSE-B050-0955 |
 | 6761 | B052 | GAPCLOSE | done 10:33 GAPCLOSE-B052-0955 |
@@ -4857,11 +4857,11 @@
 | 6777 | B092 | GAPCLOSE | done 10:43 GAPCLOSE-B092-1005 |
 | 6778 | b094a-e | STD-T | done 10:15 STD-T-b094a-e-R |
 | 6779 | b094f-j | STD-T | done 10:15 STD-T-b094f-j-R |
-| 6780 | B094.10 | ATOM | parked 16:02 ATOM-B094J-DENSITY |
-| 6781 | B094.5 | ATOM | parked 16:02 ATOM-B094E-DENSITY |
+| 6780 | B094.10 | ATOM | parked 0 EST ATOM-B094J-DENSITY |
+| 6781 | B094.5 | ATOM | parked 0 EST ATOM-B094E-DENSITY |
 | 6782 | B060 | GAPCLOSE | done 10:48 GAPCLOSE-B060-1010 |
 | 6783 | B062 | GAPCLOSE | done 10:48 GAPCLOSE-B062-1010 |
-| 6784 | B001 | ATOM | parked 16:02 ATOM-B001-DENSITY |
+| 6784 | B001 | ATOM | pending 2026-12-12 10:18 ATOM-B001-DENSITY |
 | 6785 | B094a-B094j | LEARN | done 10:18 LEARN-1018 |
 | 6786 | B065 | GAPCLOSE | done 10:48 GAPCLOSE-B065-1015 |
 | 6787 | B066 | GAPCLOSE | done 10:48 GAPCLOSE-B066-1015 |
@@ -4893,13 +4893,13 @@
 | 6813 | B049 | GAPCLOSE | done 11:03 GAPCLOSE-B049-1035 |
 | 6814 | b096-102 | STD-T | done 10:45 STD-T-b096-102-R |
 | 6815 | b105-109 | STD-T | done 10:45 STD-T-b105-109-R |
-| 6816 | B102 | ATOM | parked 16:02 ATOM-B102-CLUTTER |
-| 6817 | B108 | ATOM | parked 16:02 ATOM-B108-DENSITY |
+| 6816 | B102 | ATOM | pending 2026-12-12 10:45 ATOM-B102-CLUTTER |
+| 6817 | B108 | ATOM | parked 0 EST ATOM-B108-DENSITY |
 | 6818 | ALL | CTXREV | done 10:55 CTXREV-1043 |
 | 6819 | B078,B080 | GAPCLOSE | done 11:14 GAPCLOSE-B078-B080-1043 |
 | 6820 | B082,B083,B088 | GAPCLOSE | done 11:14 GAPCLOSE-B082-B083-B088-1043 |
 | 6821 | ALL | REVIEW | review-failed 08:00 REVIEW-1043 |
-| 6822 | B004 | ATOM | parked 16:02 ATOM-B004-ENTRY-SYNC |
+| 6822 | B004 | ATOM | pending 10:50 ATOM-B004-ENTRY-SYNC |
 | 6823 |  | LEARN | done 10:48 LEARN-1048: STD rows 6814/6815 reviewed effective=yes, ATOM 6816/6817/6822, INDEX footer 10:48 census, UPTAKE row, lessons L-231..236 applied/not-relevant, HQ learning-20261212-1048. json_writes 0. |
 | 6824 | B061 | GAPCLOSE | done 11:03 GAPCLOSE-B061-1045 |
 | 6825 | B063 | GAPCLOSE | done 11:03 GAPCLOSE-B063-1050 |
@@ -4921,8 +4921,8 @@
 | 6841 | B092a/B094a/B094b/B094i | GAPCLOSE | done 11:23 GAPCLOSE-PACE-1113 |
 | 6842 | B094e/B094f/B094h | GAPCLOSE | done 11:46 GAPCLOSE-B094efh-1113 |
 | 6843 | ALL | REVIEW | review-failed 08:00 REVIEW-1113 |
-| 6844 | B015 | ATOM | parked 16:02 ATOM-B015-CAPTION-CPS |
-| 6845 | B001 | ATOM | parked 16:02 ATOM-B001-MIN-GAP |
+| 6844 | B015 | ATOM | pending 11:18 ATOM-B015-CAPTION-CPS |
+| 6845 | B001 | ATOM | pending 11:18 ATOM-B001-MIN-GAP |
 | 6846 |  | LEARN | done 11:18 LEARN-1118: STD rows 6838/6839 reviewed effective=yes, ATOM 6844/6845, INDEX footer 11:18 census, UPTAKE row, lessons L-237..242 applied + L-243 taught, HQ learning-20261212-1118. json_writes 0. |
 | 6847 | B086 | GAPCLOSE | done 11:23 GAPCLOSE-B086-1115 |
 | 6848 | B083 | GAPCLOSE | done 11:23 GAPCLOSE-B083-1115 |
@@ -4944,7 +4944,7 @@
 | 6865 | B092a | GAPCLOSE | done 11:46 GAPCLOSE-B092a-1135 |
 | 6866 | B067 | STD | done 11:52 STD-DEDUPE-B067 |
 | 6867 | B068 | STD | done 11:52 STD-DEDUPE-B068 |
-| 6868 | B067 | ATOM | parked 16:02 ATOM-B067-CAPTION-CPS |
+| 6868 | B067 | ATOM | pending 11:52 ATOM-B067-CAPTION-CPS |
 | 6869 | B068 | ATOM | duplicate-done 05:00 ATOM-B068-13TH-RAY |
 | 6870 | ALL | CTXREV | done 0 EST CTXREV-1143 |
 | 6871 | B078+B079a | GAPCLOSE | review-failed 07:47 GAPCLOSE-1143-A |
@@ -4976,7 +4976,7 @@
 | 6897 | B081 | STD | done 12:26 STD-CANON-B081 |
 | 6898 | B082 | STD | done 12:26 STD-CANON-B082 |
 | 6899 | B081 | ATOM | done-skip 01:15 ATOM-B081-GAP |
-| 6900 | B005 | ATOM | parked 16:02 ATOM-B005-CAPTION-CPS |
+| 6900 | B005 | ATOM | pending 12:24 ATOM-B005-CAPTION-CPS |
 | 6901 | ALL | CTXREV | done 1 EST CTXREV-1213 |
 | 6902 | B093+B094f | GAPCLOSE | superseded 04:31 GAPCLOSE-1213-A |
 | 6903 | B094.1+B092 | GAPCLOSE | superseded 04:31 GAPCLOSE-1213-B |
@@ -5040,14 +5040,14 @@
 | 6963 | B085 | STD | done 13:16 STD-CANON-B085 |
 | 6964 | B085 | ATOM | superseded 03:14 ATOM-B085-LABEL-PERSIST |
 | 6965 | B041 | STD | done 13:16 STD-CANON-B041 |
-| 6966 | B041 | ATOM | parked 16:02 ATOM-B041-FAN-LABELS |
+| 6966 | B041 | ATOM | pending 13:15 ATOM-B041-FAN-LABELS |
 | 6967 | ALL | CTXREV | done 13:24 CTXREV-1313 |
 | 6968 | B088+B079 | GAPCLOSE | done 14:16 GAPCLOSE-1313-A |
 | 6969 | B086a+B094d | GAPCLOSE | done 14:16 GAPCLOSE-1313-B |
 | 6970 | ALL | REVIEW | done 15:18 REVIEW-1313 |
-| 6971 | B027 | ATOM | parked 16:02 ATOM-B027-CAPTION-TIME |
-| 6972 | B029 | ATOM | parked 16:02 ATOM-B029-CAPTION-TIME |
-| 6973 | B030 | ATOM | parked 16:02 ATOM-B030-CAPTION-TIME |
+| 6971 | B027 | ATOM | pending 13:18 ATOM-B027-CAPTION-TIME |
+| 6972 | B029 | ATOM | pending 13:18 ATOM-B029-CAPTION-TIME |
+| 6973 | B030 | ATOM | pending 13:18 ATOM-B030-CAPTION-TIME |
 | 6974 | B050 | GAPCLOSE | done 14:16 GAPCLOSE-B050-1320 |
 | 6975 | B094i | GAPCLOSE | duplicate-done 13:50 TLDR-1313-DUP6975 |
 | 6976 | B094i | REVIEW | done-skip 21:28 REVIEW-6975 |
@@ -5065,11 +5065,11 @@
 | 6989 | ALL | REVIEW | done-skip 21:28 REVIEW-1343 |
 | 6990 | B042 | STD | done 13:47 STD-CANON-B042 |
 | 6991 | B043 | STD | done 13:47 STD-CANON-B043 |
-| 6992 | B042 | ATOM | parked 16:02 ATOM-B042-DIM-OPACITY |
-| 6993 | B043 | ATOM | parked 16:02 ATOM-B043-HIGHLIGHT-EVENT |
-| 6994 | B032 | ATOM | parked 16:02 ATOM-B032-CAPTION-TIME |
-| 6995 | B035 | ATOM | parked 16:02 ATOM-B035-CAPTION-TIME |
-| 6996 | B033 | ATOM | parked 16:02 ATOM-B033-CAPTION-TIME |
+| 6992 | B042 | ATOM | pending 13:47 ATOM-B042-DIM-OPACITY |
+| 6993 | B043 | ATOM | pending 13:47 ATOM-B043-HIGHLIGHT-EVENT |
+| 6994 | B032 | ATOM | pending 13:47 ATOM-B032-CAPTION-TIME |
+| 6995 | B035 | ATOM | pending 13:47 ATOM-B035-CAPTION-TIME |
+| 6996 | B033 | ATOM | pending 13:47 ATOM-B033-CAPTION-TIME |
 | 6997 | B009-B020 | UPDF-FRAMES | done 18:12 UPDF-FRAMES-U02 |
 | 6998 | B009-B020 | UPDF-DESC | done 19:15 UPDF-DESC-U02 |
 | 6999 | B009-B020 | UPDF-PANELS | superseded 18:12 UPDF-PANELS-U02 |
@@ -5100,7 +5100,7 @@
 | 7024 | B001-B009 | UNIT | done-skip 21:28 UNIT01-V4-EVIDENCE |
 | 7025 | B039 | STD | done 14:22 LEARN-VERIFY-6218 |
 | 7026 | B040 | STD | done 14:22 LEARN-VERIFY-6219 |
-| 7027 | B040 | ATOM | parked 16:02 ATOM-PLAYER-CAPTION-MINHOLD |
+| 7027 | B040 | ATOM | pending 14:21 ATOM-PLAYER-CAPTION-MINHOLD |
 | 7028 | ALL | CTXREV | done 14:31 CTXREV-1413 |
 | 7029 | B086+B089 | GAPCLOSE | done 16:16 GAPCLOSE-1413-A |
 | 7030 | B049 | GAPCLOSE | done 14:35 GAPCLOSE-B049-1425 |
@@ -5198,24 +5198,24 @@
 | 7178 | B007-B009 | UPDF-APPLY | done 22:37 UPDF-APPLY-U01-6 |
 | 7179 | B007-B009 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7180 | B007 | UPDF-APPLY | done 00:35 UPDF-APPLY-U01-7 |
-| 7181 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7181 | B007 | UPDF-VERIFY | done 19:58 UPDF-VERIFY-U01-7 |
 | 7182 | B007 | UPDF-APPLY | done 00:35 UPDF-APPLY-U01-8 |
 | 7183 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7184 | B007 | UPDF-APPLY | done 02:34 UPDF-APPLY-U01-9 |
 | 7185 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7186 | B007 | UPDF-APPLY | parked 16:02 UPDF-APPLY-U01-10 |
+| 7186 | B007 | UPDF-APPLY | parked 0 EST UPDF-APPLY-U01-10 |
 | 7187 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7188 | B007 | UPDF-APPLY | parked 16:02 UPDF-APPLY-U01-11 |
+| 7188 | B007 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7189 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7190 | B007 | UPDF-APPLY | parked 16:02 UPDF-APPLY-U01-12 |
+| 7190 | B007 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7191 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7192 | B007 | UPDF-APPLY | done 03:50 UPDF-APPLY-U01-13 |
 | 7193 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7194 | B006-B009 | UPDF-APPLY | parked 16:02 UPDF-APPLY-U01-14 |
+| 7194 | B006-B009 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7195 | B006-B009 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7196 | B001-B008 | UPDF-APPLY | parked 16:02 UPDF-APPLY-U01-15 |
+| 7196 | B001-B008 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7197 | B001-B008 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
-| 7198 | B001-B008 | UPDF-APPLY | parked 16:02 UPDF-APPLY-U01-16 |
+| 7198 | B001-B008 | UPDF-APPLY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7199 | B001-B008 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7200 | B001 | UPDF-APPLY | done 20:20 UPDF-APPLY-U01-17 |
 | 7201 | B002 | UPDF-APPLY | done 20:20 UPDF-APPLY-U01-18 |
@@ -5418,7 +5418,7 @@
 | 8408 | B097 | GAPCLOSE | done 19:11 GAPCLOSE-B097-1840 |
 | 8414 | B001-B008 | UNIT | done 18:47 UNIT1-APPROVED |
 | 8424 | B009-B020 | UPDF-MATCH | superseded 16:36 UPDF-MATCH-U02 |
-| 8434 | B001-B008 | UALT | done-partial 5 EST UALT-U01-1 |
+| 8434 | B001-B008 | UALT | done 5 EST UALT-U01-1 |
 | 8444 | B001-B008 | UALT | pending 18:35 UALT-U01-2 |
 | 8454 | B001-B008 | UALT | pending 18:35 UALT-U01-3 |
 | 8464 | B001-B009 | UALT | pending 18:35 UALT-ABUNIT-1 |
@@ -5452,7 +5452,7 @@
 | 8740 | B023 | STD | done 18:49 LEARN-UNBLOCK-5969 |
 | 8741 | B025 | STD | done 18:49 LEARN-UNBLOCK-6010 |
 | 8742 | none | FIX | done 19:16 TEAMWORK-STATUS-CYCLES-1847 |
-| 8751 | B054 | LAYER-pulses | parked 16:02 LAYER-B054-4-R |
+| 8751 | B054 | LAYER-pulses | pending 18:48 LAYER-B054-4-R |
 | 8752 | none | FIX | pending 18:51 DASH-TRENDSPAWNS-STALE-1848 |
 | 8753 | B023-B025 | STD | done 18:55 LEARN-1855 |
 | 8763 | B003 | TLDR | done 18:55 TLDR-1855 |
@@ -5620,7 +5620,7 @@
 | 9912 | B049-B056 | GAPCLOSE | done 22:25 GAPCLOSE-2213 |
 | 9929 | ALL | REVIEW | done 22:22 REVIEW-2213 |
 | 9935 | B049-B054 | TLDR | done 22:15 TLDR-2215 |
-| 9936 | B072 | EXEC-ATOM | parked 16:02 ATOM-B072-1-X |
+| 9936 | B072 | EXEC-ATOM | pending 22:25 ATOM-B072-1 (row 3658): EXEC-ATOM for the B072 4-pulse plan. |
 | 9946 | B049 | TX | done 08:34 TX-U05-LOCK |
 | 9956 | B049-B056 | TLDR | done 22:27 TLDR-2227 |
 | 9966 | B049-B056 | REVIEW | done 23:41 REVIEW-TLDR-2227 |
@@ -5628,13 +5628,13 @@
 | 9977 | B049 | CONVERGE | done 22:37 CONVERGE-2235-1212 |
 | 9987 | B049-B068 | TLDR | done 0 EST TLDR-2234 |
 | 9997 | B049-B068 | REVIEW | done 22:52 REVIEW-TLDR-2234 |
-| 9998 | B073 | EXEC-ATOM | parked 16:02 ATOM-B073-1-X |
-| 9999 | B074 | EXEC-ATOM | parked 16:02 ATOM-B074-1-X |
+| 9998 | B073 | EXEC-ATOM | pending 22:43 ATOM-B073-1 (row 3660): EXEC-ATOM for the B073 4-pulse plan. |
+| 9999 | B074 | EXEC-ATOM | parked 0 EST ATOM-B074-1-X |
 | 10000 | B081 | EXEC-ATOM | done-skip 01:15 ATOM-B081-1-X |
-| 10001 | B084 | EXEC-ATOM | parked 16:02 ATOM-B084-1-X |
-| 10002 | B085 | EXEC-ATOM | parked 16:02 ATOM-B085-1-X |
-| 10003 | B086 | EXEC-ATOM | parked 16:02 ATOM-B086-1-X |
-| 10004 | B106 | EXEC-ATOM | parked 16:02 ATOM-B106-1-X |
+| 10001 | B084 | EXEC-ATOM | pending 22:55 ATOM-B084-1 (row 3672): EXEC-ATOM for the B084 language name-label plan. |
+| 10002 | B085 | EXEC-ATOM | pending 22:58 ATOM-B085-1 (row 3673): EXEC-ATOM for the B085 callout-pulse plan. |
+| 10003 | B086 | EXEC-ATOM | pending 23:00 ATOM-B086-1 (row 3675): EXEC-ATOM for the B086 on-screen-text plan. |
+| 10004 | B106 | EXEC-ATOM | pending 23:04 ATOM-B106-1 (row 3681): EXEC-ATOM for the B106 pulse plan. |
 | 10008 | B049-B056 | STD | done 22:49 LEARN-UNIT05-STANDARDS-LOCKED |
 | 10018 | B001-B008 | STD | done 22:49 LEARN-UNIT01-STANDARDS |
 | 10028 | ALL | CTXREV | done 22:44 CTXREV-2243 |
@@ -5807,7 +5807,7 @@
 | 11531 | B025 | TLDR | done 04:48 TLDR-0403 |
 | 11541 | B083-B086.6 | UPDF-MATCH | done 04:05 UPDF-MATCH-U09 |
 | 11551 | B063 | CONVERGE | done 04:48 CONVERGE-0405-1213 |
-| 11552 | B056 | VERIFY-ATOM | parked 16:02 ATOM-B056-1-V-R |
+| 11552 | B056 | VERIFY-ATOM | pending 04:12 ATOM-B056-1-V-R (5951-R) |
 | 11562 | B059.1 | VERIFY | done 2 EST TX-U06-EAR-CHECK |
 | 11572 | B036 | UPDF-99 | done 16:22 UPDF-99-U04-R |
 | 11582 | B087-B094 | STD | done 04:18 LEARN-UNIT10-STANDARDS-V9 |
@@ -5816,7 +5816,7 @@
 | 11612 | ALL | REVIEW | done 04:21 CTX-REVIEWS-0413 |
 | 11622 | B001-B086 | CTX | done 04:16 CTX-GAPS-0413 |
 | 11632 | B087-B098 | UPDF-CTX | done 04:17 UPDF-CTX-U10V9-0413 |
-| 11642 | B083 | UPDF | claimed 7 EST UPDF-FIX-U09-KEEPOUT |
+| 11642 | B083 | UPDF | done-partial 8 EST UPDF-FIX-U09-KEEPOUT |
 | 11652 | B050 | TLDR | done 04:48 TLDR-0416 |
 | 11702 | B021-B035 | FIX | done 2026-12-13 04:18 TEAMWORK-AUDIT56 |
 | 11712 | B075.1-B097.1 | BUILD | done 05:18 BUILD-GAP-PLANREADY-0413 |
@@ -5847,7 +5847,7 @@
 | 12003 | B087.1 | CTX-GAP | done 05:21 CTX-GAP-B087-0443 |
 | 12013 | B050 | CTX-REVIEW | done 14:15 ATOM-B050-1-X-R2 |
 | 12023 | B050 | EXEC-ATOM | review-failed 06:16 ATOM-B050-1-X-R |
-| 12033 | B066 | LAYER | parked 16:02 LAYER-U07-3D |
+| 12033 | B066 | LAYER | pending 04:51 LAYER-U07-3D |
 | 12073 | B067 | DATA | parked 0 EST DATA-U07-COTTAGE |
 | 12088 | B063 | LAYER-camera | review-failed 05:26 LAYER-B063-3-R |
 | 12098 | ALL | CONVERGE | done 05:21 CONVERGE-0505-1213 |
@@ -5871,7 +5871,7 @@
 | 12284 | B104-B104.6 | STD | done 05:48 LEARN-UNIT13-STANDARDS-V2 |
 | 12294 | B106-B107.2 | STD | done 05:48 LEARN-UNIT14-STANDARDS-V1 |
 | 12295 | B046 | EXEC | done 06:50 ATOM-B046-CROWD-R |
-| 12296 | B019 | EXEC | parked 0 EST TX-B019-IDENT-R2 |
+| 12296 | B019 | EXEC | pending 05:46 TX-B019-IDENT-R2 |
 | 12304 | ALL | FIX | done 06:17 TEAMWORK-AUDIT59 |
 | 12314 | B019 | TX | pending 14:19 TX-B019-IDENTITY-R2 |
 | 12324 | B046 | ATOM | duplicate-done 14:23 ATOM-B046-PLATE-GAP |
@@ -5898,7 +5898,7 @@
 | 12560 | B103 | TX | done 17:20 TX-U13-LOCK |
 | 12570 | B103 | UPDF | done 09:27 UPDF-MATCH-U13V1 |
 | 12580 | B051 | FIX | done 14:47 VALIDATOR-SEAM-B051-B055 |
-| 12590 | B061 | FIX | pending 0 EST VALIDATOR-SEAM-B061-B065 |
+| 12590 | B061 | FIX | done 5 EST VALIDATOR-SEAM-B061-B065 |
 | 12600 | B063 | CONVERGE | done 06:48 CONVERGE-0635-1213 |
 | 12610 | ALL | CTXREV | done 06:44 CTXREV-0643-1213 |
 | 12620 | B036 | TLDR | done 06:56 TLDR-0633-1213 |
@@ -5908,7 +5908,7 @@
 | 12664 | B099-B102 | UPDF-CTX | done 06:47 UPDFCTX-U12-0643 |
 | 12681 | ALL | CTX-REV | done 06:50 REV-0643 |
 | 12691 | ALL | FIX | done 07:18 TEAMWORK-AUDIT61 |
-| 12701 | B035 | TX | parked 3 EST TX-B035-BRIDGE-R |
+| 12701 | B035 | TX | pending 10:16 TX-B035-BRIDGE-R |
 | 12711 | B063 | LAYER-camera | done 09:30 LAYER-B063-3-R2-R |
 | 12721 | B046 | REVIEW | duplicate-done 06:51 REVIEW-12295 |
 | 12731 | B065 | LAYER-assets | duplicate-done 14:23 LAYER-B065-2-R |
@@ -5960,8 +5960,8 @@
 | 13148 | B043 | ASSET | done 10:35 ASSET-U04-CUTTER |
 | 13158 | B044 | ASSET | done 14:06 ASSET-U04-HOUSEBOAT-HOME |
 | 13168 | B045 | ASSET | pending 07:18 ASSET-U04-TRAY-AXES |
-| 13175 | B036 | ATOM | parked 16:02 ATOM-B036-GHOST-CHIPS-END-R |
-| 13192 | B036 | ATOM | parked 16:02 ATOM-B036-PERP-DRAW-ANCHOR-R |
+| 13175 | B036 | ATOM | pending 5 EST ATOM-B036-GHOST-CHIPS-END-R |
+| 13192 | B036 | ATOM | pending 5 EST ATOM-B036-PERP-DRAW-ANCHOR-R |
 | 13202 | ALL | FIX | done 07:47 TEAMWORK-AUDIT62 |
 | 13212 | B065 | REVIEW | done 07:28 REVIEW-12404 |
 | 13222 | B001 | TOOLS | done-partial 18:22 LESSONS-SPLIT |
@@ -5969,14 +5969,14 @@
 | 13242 | B056 | REVIEW | done 07:39 REVIEW-12762 |
 | 13252 | B063 | CONVERGE | done 07:46 CONVERGE-0735-1213 |
 | 13262 | ALL | TLDR | done 07:37 TLDR-0729 |
-| 13272 | B061 | EXEC-ATOM | parked 3 EST VAL-CONTIG-B061-CASCADE |
+| 13272 | B061 | EXEC-ATOM | pending 0 EST VAL-CONTIG-B061-CASCADE |
 | 13282 |  | STD | done 07:47 LEARN-UNBLOCK-0743 |
 | 13292 | ALL | FIX | done 07:48 TEAMWORK-AUDIT63 |
 | 13302 | ALL | FIX | done 09:29 RENDER-QUEUE-TIMEOUT-R |
 | 13312 | ALL | CTXREV | done 08:15 CTXREV-0743-1213 |
 | 13329 | ALL | CTX-REV | done 08:47 CTXREV-0743-1213-REV |
 | 13339 | ALL | TLDR | done 07:52 TLDR-0740 |
-| 13342 | B106 | UPDF | claimed 6 EST UPDF-FIX-U14V1 |
+| 13342 | B106 | UPDF | claimed 5 EST UPDF-FIX-U14V1 |
 | 13376 | B095 | CTX-GAPS | done 08:15 CTX-GAP-0743-B |
 | 13416 | B001-B039 | ADMIN | done 08:15 LIVE-PROMO-PREP |
 | 13456 | B097.1 | TLDR | done 08:00 TLDR-0754 |
@@ -6017,13 +6017,13 @@
 | 14805 | B021-B035 | REF | done 09:51 REF-U03-BUILD-0913 |
 | 14852 | B004-B008 | GAP | done 09:51 GAP-0913 |
 | 14892 | ALL | TEAMWORK | done 09:27 TEAMWORK-AUDIT66 |
-| 14893 | B063 | REVIEW | parked 6 EST STILL-REREVIEW-0924 |
+| 14893 | B063 | REVIEW | pending 5 EST STILL-REREVIEW-0924 |
 | 14933 | B065 | CONVERGE | done 09:51 CONVERGE-0935-1213 |
 | 14973 | B087-B094.1 | UPDF-MATCH | duplicate-done 09:47 UPDF-U10-V2 |
 | 14974 | ALL | TLDR | done 09:47 TLDR-0947 |
 | 15021 | ALL | GAP | done 10:01 GAP-0943 |
 | 15068 | ALL | REF | done 09:55 REF-U13-BUILD-0943 |
-| 15108 | B087 | UPDF | claimed 7 EST UPDF-MATCH-U10V2 |
+| 15108 | B087 | UPDF | done 2 EST UPDF-MATCH-U10V2 |
 | 15155 | ALL | REVIEW | done 09:55 REV-0943 |
 | 15202 | B001 | PIPE | done 10:45 PIPE-ASSET-SKEL-0948 |
 | 15249 | B001 | TEAMWORK | done 10:16 NOEMA-EFFECT-0948 |
@@ -6043,7 +6043,7 @@
 | 15672 | ALL | REVIEW | done 10:23 REV-1013-1213 |
 | 15712 | ALL | TEAMWORK | done 10:16 TEAMWORK-AUDIT68 |
 | 15752 | ALL | TLDR | pending 11:35 TLDR-1018-1213 |
-| 15753 | B065 | LAYER | parked 16:02 LAYER-B065-3-R |
+| 15753 | B065 | LAYER | pending 13:24 LAYER-B065-3-R |
 | 15754 | B065 | LAYER | done 13:47 LAYER-B065-4-R |
 | 15755 | B071 | LAYER | done 13:16 LAYER-B071-1-R |
 | 15795 | B073 | CONVERGE | done 10:37 CONVERGE-1035-1213 |
@@ -6076,8 +6076,8 @@
 | 16811 | ALL | REVIEW | done 12:18 REV-1143-CTX |
 | 16851 | ALL | GAPCLOSE | done 12:08 GAPCLOSE-1143 |
 | 16891 | B095-B098 | REF | done 12:08 REF-U11-FILL-1143 |
-| 16931 | B073 | LAYER | parked 18:55 LAYER-B073-1-R |
-| 16971 | B073 | LAYER | parked 18:55 LAYER-B073-2-R |
+| 16931 | B073 | LAYER | pending 0 EST LAYER-B073-1-R |
+| 16971 | B073 | LAYER | pending 0 EST LAYER-B073-2-R |
 | 17011 | ALL | TLDR | done 11:56 TLDR-1147-1213 |
 | 17051 | B063 | CONVERGE | done 12:09 CONVERGE-1205-1213 |
 | 17091 | ALL | CTXREV | done 12:28 CTXREV-1213-1213 |
@@ -6152,25 +6152,25 @@
 | 18811 | B073 | ATOM | done 15:05 FIX-B072-VOID-DUP-1424 |
 | 18812 | B052.1 | FIX | pending 14:35 CAPTION-HOLD-B052-1 |
 | 18813 | ALL | FIX | done 0 EST FIX-STAGEWRITER-PUTBACK |
-| 18859 | B036 | SKEL | parked 16:02 SKEL-U03-AUDIO |
+| 18859 | B036 | SKEL | pending 5 EST SKEL-U03-AUDIO |
 | 18899 | ALL | CTXREV | done 15:00 CTXREV-1443-1213 |
 | 18939 | B103.5 | STD | done 5 EST STD-B103-5-1 |
 | 18979 | B103.6 | STD | done 6 EST STD-B103-6-1 |
 | 19019 | ALL | TEAMWORK | done 2026-12-13 14:48 TEAMWORK-AUDIT77 |
 | 19066 | B021 | UPDF-CTX | done 0 EST REF-U03-1443 |
 | 19113 | B103 | REVIEW | done 0 EST REV-1443-CTX |
-| 19153 | B040 | AUDIO | parked 6 EST AUDIO-U04-PAUSE |
-| 19193 | B049 | AUDIO | parked 6 EST AUDIO-U05-PAUSE |
+| 19153 | B040 | AUDIO | pending 0 EST AUDIO-U04-PAUSE |
+| 19193 | B049 | AUDIO | pending 0 EST AUDIO-U05-PAUSE |
 | 19233 | B057 | AUDIO | done 16:47 AUDIO-U06-PAUSE |
-| 19273 | B066 | AUDIO | parked 16:02 AUDIO-U07-PAUSE |
-| 19313 | B079.1 | AUDIO | parked 16:02 AUDIO-U08-PAUSE |
-| 19353 | B083 | AUDIO | parked 16:02 AUDIO-U09-PAUSE |
-| 19393 | B087 | AUDIO | parked 16:02 AUDIO-U10-PAUSE |
-| 19433 | B095 | AUDIO | parked 16:02 AUDIO-U11-PAUSE |
-| 19473 | B099 | AUDIO | parked 16:02 AUDIO-U12-PAUSE |
+| 19273 | B066 | AUDIO | pending 14:50 AUDIO-U07-PAUSE |
+| 19313 | B079.1 | AUDIO | pending 14:50 AUDIO-U08-PAUSE |
+| 19353 | B083 | AUDIO | pending 14:50 AUDIO-U09-PAUSE |
+| 19393 | B087 | AUDIO | pending 14:51 AUDIO-U10-PAUSE |
+| 19433 | B095 | AUDIO | pending 14:51 AUDIO-U11-PAUSE |
+| 19473 | B099 | AUDIO | pending 14:51 AUDIO-U12-PAUSE |
 | 19520 | B107.2 | GAPCLOSE | done 0 EST GAPCLOSE-1443B |
-| 19560 | B103 | AUDIO | parked 16:02 AUDIO-U13-PAUSE |
-| 19600 | B106 | AUDIO | parked 16:02 AUDIO-U14-PAUSE |
+| 19560 | B103 | AUDIO | pending 14:51 AUDIO-U13-PAUSE |
+| 19600 | B106 | AUDIO | pending 14:51 AUDIO-U14-PAUSE |
 | 19640 | B040 | AUDIO | done 17:28 AUDIO-LOAD (live v99 839f00d0: generic sound streaming) |
 | 19680 | B049 | AUDIO | deferred 15:23 AUDIO-RUNTIME (cause: Hadi 2026-12-13 15:18, timing adjusted at the end) |
 | 19720 | B049 | AUDIO | pending 14:51 AUDIO-MUSIC |
@@ -6188,23 +6188,23 @@
 | 20214 |  | TEAMWORK | done 2026-12-13 15:20 TEAMWORK-AUDIT78 |
 | 20221 | ALL | REVIEW | done 15:22 REV-CTX-1513 |
 | 20261 | B074 | TLDR | done 15:22 TLDR-1512-1213 |
-| 20308 | B037-B048 | SKEL | parked 16:02 SKEL-U04-CAPTION-KEYS |
+| 20308 | B037-B048 | SKEL | pending 0 EST SKEL-U04-CAPTION-KEYS |
 | 20355 | B043-B048 | REF | done 15:52 REF-U04-ARROW-COUNTS |
 | 20395 | B107.2 | LAYER | done 16:15 LAYER-B1072-PIC-1513 |
-| 20435 | B107.3 | LAYER | parked 16:02 LAYER-B1073-PIC-1513 |
-| 20475 | B107.4 | LAYER | parked 16:02 LAYER-B1074-PIC-1513 |
+| 20435 | B107.3 | LAYER | pending 0 EST LAYER-B1073-PIC-1513 |
+| 20475 | B107.4 | LAYER | pending 0 EST LAYER-B1074-PIC-1513 |
 | 20515 | B103.8 | LEARN | done 15:22 LEARN-1513 |
-| 20555 | B040 | LAYER-BG | parked 16:02 LAYER-BG-U04 |
-| 20595 | B049 | LAYER-BG | parked 16:02 LAYER-BG-U05 |
-| 20635 | B057 | LAYER-BG | parked 16:02 LAYER-BG-U06 |
-| 20675 | B066 | LAYER-BG | parked 16:02 LAYER-BG-U07 |
-| 20715 | B079.1 | LAYER-BG | parked 16:02 LAYER-BG-U08 |
-| 20755 | B083 | LAYER-BG | parked 16:02 LAYER-BG-U09 |
-| 20795 | B087 | LAYER-BG | parked 16:02 LAYER-BG-U10 |
-| 20835 | B095 | LAYER-BG | parked 16:02 LAYER-BG-U11 |
-| 20875 | B099 | LAYER-BG | parked 16:02 LAYER-BG-U12 |
-| 20915 | B103 | LAYER-BG | parked 16:02 LAYER-BG-U13 |
-| 20955 | B106 | LAYER-BG | parked 16:02 LAYER-BG-U14 |
+| 20555 | B040 | LAYER-BG | parked 0 EST LAYER-BG-U04 |
+| 20595 | B049 | LAYER-BG | parked 0 EST LAYER-BG-U05 |
+| 20635 | B057 | LAYER-BG | parked 0 EST LAYER-BG-U06 |
+| 20675 | B066 | LAYER-BG | parked 0 EST LAYER-BG-U07 |
+| 20715 | B079.1 | LAYER-BG | parked 0 EST LAYER-BG-U08 |
+| 20755 | B083 | LAYER-BG | parked 0 EST LAYER-BG-U09 |
+| 20795 | B087 | LAYER-BG | parked 0 EST LAYER-BG-U10 |
+| 20835 | B095 | LAYER-BG | parked 0 EST LAYER-BG-U11 |
+| 20875 | B099 | LAYER-BG | parked 0 EST LAYER-BG-U12 |
+| 20915 | B103 | LAYER-BG | parked 0 EST LAYER-BG-U13 |
+| 20955 | B106 | LAYER-BG | parked 0 EST LAYER-BG-U14 |
 | 20995 | ALL | CONVERGE | done 15:38 CONVERGE-1535-1213 |
 | 21035 | B036 | TLDR | done 15:50 TLDR-1532-1213 |
 | 21075 | ALL | CTXREV | pending 16:47 CTXREV-1543-1213 |
@@ -6215,28 +6215,28 @@
 | 21275 | B049-B056 | REF | done 16:15 REF-U05-1543 |
 | 21315 |  | TEAMWORK | done 2026-12-13 15:49 TEAMWORK-AUDIT79-1213 |
 | 21355 | ALL | GAP | done 16:29 GAP-1543-1213 |
-| 21395 | B068.1 | LAYER | parked 16:02 LAYER-B0681-PIC-1543 |
-| 21435 | B087.1 | LAYER | parked 16:02 LAYER-B0871-PIC-1543 |
-| 21475 | B087.2 | LAYER | parked 16:02 LAYER-B0872-PIC-1543 |
-| 21515 | B087.3 | LAYER | parked 16:02 LAYER-B0873-PIC-1543 |
-| 21555 | B087.4 | LAYER | parked 16:02 LAYER-B0874-PIC-1543 |
-| 21595 | B099 | LAYER | parked 16:02 LAYER-B099-PIC-1543 |
+| 21395 | B068.1 | LAYER | parked 0 EST LAYER-B0681-PIC-1543 |
+| 21435 | B087.1 | LAYER | parked 0 EST LAYER-B0871-PIC-1543 |
+| 21475 | B087.2 | LAYER | parked 0 EST LAYER-B0872-PIC-1543 |
+| 21515 | B087.3 | LAYER | parked 0 EST LAYER-B0873-PIC-1543 |
+| 21555 | B087.4 | LAYER | parked 0 EST LAYER-B0874-PIC-1543 |
+| 21595 | B099 | LAYER | parked 0 EST LAYER-B099-PIC-1543 |
 | 21635 | B104.5 | LEARN | done 15:51 LEARN-1543-1213 |
-| 21675 | B049-B056 | SKEL | parked 16:02 SKEL-U05-CAPTION-KEYS |
+| 21675 | B049-B056 | SKEL | pending 0 EST SKEL-U05-CAPTION-KEYS |
 | 21715 | B050-B055 | REF | done 2 EST REF-U05-ARROW-COUNTS |
 | 21755 | B049-B056 | TX | parked 3 EST TX-U05-CLONE-SWAP |
 | 21795 | ALL | SHARED | done 2 EST SHARED-STORY-PACK-1213 |
 | 21835 | B079.1 | UPDF | claimed 17:20 UPDF-FIX-U08-3D |
 | 21888 | B099 | UPDF | claimed 8 EST UPDF-FIX-U12V2 |
-| 21889 | B089 | LAYER-space | parked -0500 LAYER-B089-JSON-1606 |
+| 21889 | B089 | LAYER-space | parked 0 EST LAYER-B089-JSON-1606 |
 | 21929 | ALL | CONVERGE | done 16:13 CONVERGE-1605-1213 |
 | 21969 | ALL | ALLOC | done 2 EST ALLOC-1600 |
 | 22009 | B102 | TLDR | done 6 EST TLDR-1611-1213 |
 | 22049 | B106.1 | STD | done 16:17 STD-B106-1-1 |
 | 22089 | B106.2 | STD | done 16:18 STD-B106-2-1 |
 | 22129 | - | OBSERVE | done 4 EST JSONC-STUDY-STRUCTURE |
-| 22169 | - | TOOLS | pending 9 EST JSONC-TESTS-REDTEAM |
-| 22209 | - | REVIEW | pending 9 EST REVIEW-JSONC-IDENTITY |
+| 22169 | - | TOOLS | pending 0 EST JSONC-TESTS-REDTEAM |
+| 22209 | - | REVIEW | pending 0 EST REVIEW-JSONC-IDENTITY |
 | 22249 | - | REVIEW | pending 9 EST REVIEW-AUDIO-BASE-20 |
 | 22289 |  | TEAMWORK | done 2026-12-13 16:22 TEAMWORK-AUDIT80-1213 |
 | 22329 | B106.1 | LEARN | done 16:24 LEARN-1613-1213 |
@@ -6255,7 +6255,7 @@
 | 22870 | - | TEAMWORK | done 2026-12-13 17:22 TEAMWORK-AUDIT82-1213 |
 | 22910 | - | TEAMWORK | done 8 EST NS-FAMILY-LAYER |
 | 22950 | - | OBSERVE | done 8 EST NS-ENGINE-EPISODE |
-| 22990 | B019 | REVIEW | pending 17:17 NS-AB-VARIANT-TEST |
+| 22990 | B019 | REVIEW | pending 0 EST NS-AB-VARIANT-TEST |
 | 23030 | ALL | CTXREV | RUNNING 17:18 CTXREV-1713-1213 |
 | 23070 | - | NS | done 17:19 NORTHSTAR-1213 |
 | 23110 | ALL | FIX | pending 17:29 PLAYER-IMG-WINDOW |
@@ -6279,7 +6279,7 @@
 | 23830 | ALL | OBSERVE | parked 18:21 SHARED-DURATION-GAP |
 | 23870 | ALL | REVIEW | parked 18:21 SHARED-COLD-PRODUCER-TEST |
 | 23910 | ALL | REVIEW | parked 18:21 SHARED-GEMINI-REAUDIT |
-| 23963 | B106-B107 | UPDF | done-partial 0 EST UPDF-U14-PANELS-DELIVERY |
+| 23963 | B106-B107 | UPDF | done 2 EST UPDF-U14-PANELS-DELIVERY |
 | 24003 | B103-B104 | VERIFY | done 8 EST TX-U13-PROOF-1816 |
 | 24056 | B007 | AUD | pending 18:21 AUD-B007-PEAK50 |
 | 24109 | ALL | TOOLS | pending 18:21 LAND-TOKEN-IN-TREE |
@@ -6310,12 +6310,20 @@
 | 25089 | B099.1 | TLDR | done 9 EST TLDR-1905-1213 |
 | 25129 | - | TEAMWORK | done-partial 1 EST TEAMWORK-AUDIT86-1213 |
 | 25182 | B016 | FIX | pending 19:18 FIX-B016-B020-CUE-DRIFT-V99 |
-| 25222 | B001 | ALT | claimed 2 EST ALT-ADD-B001 |
-| 25262 | B002 | ALT | pending 5 EST ALT-ADD-B002 |
+| 25222 | B001 | ALT | claimed 3 EST ALT-ADD-B001 |
+| 25262 | B002 | ALT | claimed 3 EST ALT-ADD-B002 |
 | 25302 | B103 | TLDR | done-partial 19:24 TLDR-1912-1213 |
-| 25342 | ALL | CTXREV | RUNNING 19:26 CTXREV-1913-1213 |
-| 25389 | ALL | GAPCLOSE | done-partial 19:27 GAPCLOSE-CTXREV1913 |
+| 25342 | ALL | CTXREV | done-partial 19:26 CTXREV-1913-1213 |
+| 25389 | ALL | GAPCLOSE | done 19:27 GAPCLOSE-CTXREV1913 |
 | 25436 | ALL | REVIEW | done-partial 19:27 REV-CTXREV1913 |
 | 25476 | B011 | CONVERGE | done 19:37 CONVERGE-1935-1213 |
-| 25516 | B001 | JSON | pending 19:40 JSONC-UNPARK-1828 |
-| 25556 | B106 | TLDR | done-partial 19:41 TLDR-1932-1213 |
+| 25516 | B001 | JSON | done 2 EST JSONC-UNPARK-1828 |
+| 25556 | B106 | TLDR | done 19:41 TLDR-1932-1213 |
+| 25596 | - | TEAMWORK | done-partial 0 EST TEAMWORK-AUDIT87-1213 |
+| 25636 | B090 | TLDR | done 0 EST TLDR-1942-1213 |
+| 25676 | B089 | JSON | parked 6 EST RETIRED-BEAT |
+| 25676 | B089 | JSON | parked 6 EST RETIRED-BEAT |
+| 25716 | ALL | CTXREV | RUNNING 19:51 CTXREV-1953-1213 |
+| 25763 | ALL | REVIEW | done 19:53 REVIEW-CTXREV1953 |
+| 25810 | B013 | GAPCLOSE | done 19:53 GAPCLOSE-CTXREV1953 |
+| 25857 | B001-B008 | UALT | pending 19:55 UALT-U01-1-R |

@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "CTX-TOOLS-1652",
+  "author": "ravi",
+  "files": [
+   "context/STATS.csv",
+   "context/reports/CTX-TOOLS-1652.md",
+   "context/reports/NOEMA-5050-1906-R.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/LESSONS_ARCHIVE.md"
+  ],
+  "lines_added": 297,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CTX-TOOLS-1652.md": [
+    0,
+    475
+   ],
+   "NOEMA-5050-1906-R.md": [
+    0,
+    1138
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "5467 recount report + 2276 STATS ghost keys reconciled + L-654 + board split",
+  "enqueued_at": 1797209454.6122677
+ },
+ {
+  "job_id": "SYNC-MERGE-2004",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25857.md",
+   "jobs/ctx/7183.md",
+   "jobs/ctx/8444.md",
+   "jobs/ctx/8454.md",
+   "jobs/ctx/GAPCLOSE-LEARN1947-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1955-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1948-1213.md",
+   "manifesto/20261213-20.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2004",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "hq/ALLOCATION.md",
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 528,
+  "lines_removed": 481,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    34834,
+    35189
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
