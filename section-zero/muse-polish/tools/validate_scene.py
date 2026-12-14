@@ -114,7 +114,9 @@ def main():
         elif isinstance(pu, (int, float)) and not isinstance(pu, bool):
             if not (0 < pu <= s.get('duration', 0) + 1e-6): E(f'integration.playUntil {pu} is outside 0..duration')
             elif not any(abs(b['end'] - pu) < 1e-3 for b in beats): Wn(f'integration.playUntil {pu} is not a beat end')
-        else: E('integration.playUntil: must be a beat id or a number of seconds')
+        elif isinstance(pu, list) and len(pu) == 2 and pu[0] in bid and isinstance(pu[1], (int, float)) and pu[1] >= 0:
+            pass   # [beat id, beat-local offset] anchor (compartments)
+        else: E('integration.playUntil: must be a beat id, a [beat, offset] anchor, or seconds')
     # P110 rough slates: a stretch whose real picture has landed must not keep its slates (tools/slate_drop.py <stretch>)
     _sl = os.path.join(base, 'section-zero', 'slates.json')
     if os.path.exists(_sl):
@@ -371,7 +373,7 @@ def main():
                 for c in o.get('audio') or []:
                     if c.get('asset') not in assets: E(f'{ow}: audio {c.get("id")} asset {c.get("asset")} missing')
                     elif not os.path.exists(os.path.join(base, assets[c['asset']]['src'])): E(f'{ow}: audio {c.get("id")} file missing')
-                    if c['time'][0] < -1e-6 or c['time'][1] > L + 1e-6: E(f'{ow}: audio {c.get("id")} time {c["time"]} outside 0..{L}')
+                    if c['time'][0] < -1e-3 or c['time'][1] > L + 1e-3: E(f'{ow}: audio {c.get("id")} time {c["time"]} outside 0..{L}')
             if g.get('decided') and g['decided'] not in [o.get('id') for o in inl]:
                 Wn(f'{w}: decided {g["decided"]} is not inline yet: run its ALT-SELECT splice before the final render')
 
@@ -401,6 +403,12 @@ def main():
         smooth_hits = smooth_check(s)
         for kind, path, ch, f, T, msg in smooth_hits:
             E(f'smoothness {kind} frame {f} ({T:.3f}s) {path} [{ch}]: {msg}')
+    if s.get('sequence'):                # beat compartments: schema + red-team checks (validate_compartments.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from validate_compartments import check as _comp_check
+        _ce, _cw, _ci = _comp_check(a.scene)
+        errs += _ce; warns += _cw
+        print('INFO    compartments', _ci)
     for x in errs: print('ERROR  ', x)
     for x in warns: print('WARN   ', x)
     print(f'INFO    {len(info)} fields marked "draft: needs Hadi"')

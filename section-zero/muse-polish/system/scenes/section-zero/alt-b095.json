@@ -15,14 +15,18 @@
   "alt-b095-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 104, words exactly as the option's narration, never fal/clone, not time-stretched; 35 syll manual recount 5+7+23 / 6.88 s speech-only pauses excluded at -35 dBFS governing = 5.09 syll/s, 7.47 s at -40 dBFS = 4.69 syll/s disclosed, band 4.8-5.4 governing; pauses 0.44/0.54/0.25/0.23 s; 48 kHz mono 24-bit, 8.59 s file, span RMS -22.5 dBFS, peak -2.0 dBFS). Named like the future clone take B095-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
    "sha256": "d5bc704b54b7cbbab5f770f726d1d8527357e85d646cade50e83a31b15b350a0",
-   "src": "assets/audio/voice/alt/B095-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B095-b_ravi.wav",
+   "dur_s": 8.589833,
+   "speech_s": [
+    0.06,
+    8.49
+   ]
   }
  },
  "variants": {
   "alt-b095": {
    "decided": null,
    "default": "a",
-   "fork": 856.90394,
    "fork_beat": "B095",
    "job": "ALT-ADD-B095",
    "options": [
@@ -41,16 +45,14 @@
        "asset": "alt-b095-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b095-b",
-       "time": [
-        0.25,
-        8.84
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b095-b-voice"
        },
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "beat": "B095",
+       "at": 0.31
       }
      ],
      "beats": [
@@ -60,9 +62,7 @@
         "pace_syll_s": 5.09,
         "voice": "voice-alt-b095-b"
        },
-       "end": 9.04,
        "id": "B095",
-       "start": 0,
        "unit": "U08",
        "visual": {
         "layers": [
@@ -76,12 +76,15 @@
        },
        "written": {
         "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the lake crossing those five words describe, too."
-       }
+       },
+       "timing": {
+        "hold_s": 9.04
+       },
+       "src": "src: jobs/ctx/5411.md ALT-ADD-B095 (from TX-B095 row 5238); context/B095.md picture/on_screen_text/continuity_hint (conceptual_scenes.py:208-223, label 'lake crossing'); HADI_ARC_20261211-1635.md ARC-15; final_script.json B095 (start 763.06, speech 7.0, dur 7.8); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "id": "b",
      "label": "B · “the lake crossing those five words describe”",
-     "length": 9.04,
      "nodes": [
       {
        "asset": "skel-black",
@@ -121,9 +124,9 @@
      "why": "Exactly one phrase replacement, 'the crossing too' -> 'the lake crossing those five words describe, too' (+7 syl), scope open, same meaning, no new idea; pace in band on the Ravi ALT take, never time-stretched. Option length 9.04 (0.25 lead + 8.59 take + 0.2 tail) exceeds the 6.97 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 863.87394,
    "rejoin_beat": "B096",
-   "why": "B095 wording: A = current line (28 syl); B replaces 'the crossing too' with 'the lake crossing those five words describe, too' (35 syl manual recount 5+7+23, Ravi take 5.09 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4) naming what is on screen (five word-arrows The/boat/crossed/the/lake beaming to ROOT, aqua result arrow labelled 'lake crossing') and setting up B096 adding a clause below the same five words. Hadi picks in the video."
+   "why": "B095 wording: A = current line (28 syl); B replaces 'the crossing too' with 'the lake crossing those five words describe, too' (35 syl manual recount 5+7+23, Ravi take 5.09 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4) naming what is on screen (five word-arrows The/boat/crossed/the/lake beaming to ROOT, aqua result arrow labelled 'lake crossing') and setting up B096 adding a clause below the same five words. Hadi picks in the video.",
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  }
 }

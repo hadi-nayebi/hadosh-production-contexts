@@ -845,8 +845,6 @@
     "B001",
     "B008"
    ],
-   "start": 0,
-   "end": 38.578,
    "theme_rules": {
     "motion_style": "bouncy-physical: props drop in on a shallow arc, touch down and rebound once; exit by tipping edge-first away from the camera and withdrawing behind the tipping edge (from ChatGPT cues.json/motion-plan.json direction text)",
     "entrance_ease": "bounce (single rebound)",
@@ -863,7 +861,8 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09"
+   "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09",
+   "src_complete": true
   },
   {
    "id": "U02",
@@ -874,8 +873,6 @@
     "B009",
     "B020"
    ],
-   "start": 38.578,
-   "end": 131.39415,
    "theme_rules": {
     "motion_style": "tabletop-physical: ceramic vessels, plaques, brass and wooden rulers slide and settle on the tray",
     "entrance_ease": "bounce for tabletop prop entrances; ease-in-out for slides",
@@ -885,7 +882,8 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "src_complete": true
   },
   {
    "id": "U03",
@@ -896,8 +894,6 @@
     "B021",
     "B033"
    ],
-   "start": 131.39415,
-   "end": 238.05115,
    "theme_rules": {
     "motion_style": "tabletop-physical; arrows draw from a shared center",
     "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
@@ -907,7 +903,8 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "src_complete": true
   },
   {
    "id": "U04",
@@ -918,8 +915,6 @@
     "B034",
     "B048"
    ],
-   "start": 238.05115,
-   "end": 324.996588,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1080,7 +1075,8 @@
      "no doubled labels, no plaques, labels readable at phone size",
      "B048 ends inside the CRT (dark screen, one dot), reached by a continuous camera push"
     ]
-   }
+   },
+   "src_complete": true
   },
   {
    "id": "U05",
@@ -1091,8 +1087,6 @@
     "B049",
     "B072"
    ],
-   "start": 324.996588,
-   "end": 558.490897,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1539,7 +1533,8 @@
      "B077 ends opening translucent fans that continue into U06 radial (c2_515)",
      "side-by-side ours-vs-cut sheet at frames 330/360/400/440/480 s must show ours >= cut before going live"
     ]
-   }
+   },
+   "src_complete": true
   },
   {
    "id": "U06",
@@ -1550,8 +1545,6 @@
     "B078",
     "B086.6"
    ],
-   "start": 558.490897,
-   "end": 743.988731,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1805,7 +1798,8 @@
      "Camera moves continuously B078-B084 (turn, fly, pull back); no static flat 2D framing",
      "Labels >=27 px cap at 720p and contrast >=4.5:1 against void (cut labels are small; enlarge, do not copy)"
     ]
-   }
+   },
+   "src_complete": true
   },
   {
    "id": "U07",
@@ -1816,8 +1810,6 @@
     "B087",
     "B094.1"
    ],
-   "start": 743.988731,
-   "end": 856.90394,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1967,7 +1959,8 @@
      "exact cut beat times beyond sampled frame (cut clock drifts up to ~12 s from B083)",
      "any camera micro-motion between samples"
     ]
-   }
+   },
+   "src_complete": true
   },
   {
    "id": "U08",
@@ -1978,8 +1971,6 @@
     "B095",
     "B107.4"
    ],
-   "start": 856.90394,
-   "end": 1199.819254,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -2115,37 +2106,8 @@
      "Assets come from assets-intake/grounded (mesh, stage, room-extension, river-exterior, river-ambience); no frames grabbed from the cut MP4",
      "Inset fade/entrance timing: unverified, must be measured from cut before build"
     ]
-   }
-  },
-  {
-   "id": "U09",
-   "name": "Not-yet-built section 1",
-   "purpose": "Placeholder for the first of two sections Hadi says are not yet in the video. Content unknown to Muse.",
-   "serves_objective": "unknown",
-   "beats": [],
-   "start": null,
-   "end": null,
-   "theme_rules": {
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "not built",
-   "position": "after 12:16.033 or elsewhere; placement not stated in sources",
-   "draft": "needs Hadi — placeholder only"
-  },
-  {
-   "id": "U10",
-   "name": "Not-yet-built section 2",
-   "purpose": "Placeholder for the second of two sections Hadi says are not yet in the video. Content unknown to Muse.",
-   "serves_objective": "unknown",
-   "beats": [],
-   "start": null,
-   "end": null,
-   "theme_rules": {
-    "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
-   },
-   "scope": "not built",
-   "position": "after 12:16.033 or elsewhere; placement not stated in sources",
-   "draft": "needs Hadi — placeholder only"
+   "src_complete": true
   }
  ],
  "beats": [
@@ -3273,7 +3235,12 @@
   },
   "closing-voice-20": {
    "src": "assets/opening/assets/closing-question/voice-20.wav",
-   "sha256": "3335fe450d233094be0c684e09128139a0d85de2c1eb4b7c1b7952ca70b4c644"
+   "sha256": "3335fe450d233094be0c684e09128139a0d85de2c1eb4b7c1b7952ca70b4c644",
+   "dur_s": 7.08,
+   "speech_s": [
+    0.18,
+    6.82
+   ]
   },
   "era-folio": {
    "src": "assets/opening/assets/era-question/folio.png",
@@ -3321,7 +3288,12 @@
   },
   "era-voice-17": {
    "src": "assets/opening/assets/era-question/voice-17.wav",
-   "sha256": "a26ff6f7611e0c60f920308ba8582d8529eaae7a38af2e7076b067ddefe6d1a0"
+   "sha256": "a26ff6f7611e0c60f920308ba8582d8529eaae7a38af2e7076b067ddefe6d1a0",
+   "dur_s": 6.12,
+   "speech_s": [
+    0.17,
+    5.76
+   ]
   },
   "fold-brass-leaf": {
    "src": "assets/opening/assets/twice-four/brass-leaf.png",
@@ -3881,7 +3853,12 @@
   },
   "size-voice": {
    "src": "assets/opening/assets/size-order/voice-16.wav",
-   "sha256": "98dbf0a71d5d94e1554b43da2ca9fb869645503b8ba048159285cc79178e61d2"
+   "sha256": "98dbf0a71d5d94e1554b43da2ca9fb869645503b8ba048159285cc79178e61d2",
+   "dur_s": 7.4,
+   "speech_s": [
+    0.09,
+    7.22
+   ]
   },
   "swap-tongue": {
    "src": "assets/opening/assets/trade-labels/tongue.png",
@@ -3973,7 +3950,12 @@
   },
   "fold-voice-13": {
    "src": "assets/opening/assets/twice-four/voice-13.wav",
-   "sha256": "adabe484c7c3000bb898371b28bb99da44dc82510389b2d192150a68774df50c"
+   "sha256": "adabe484c7c3000bb898371b28bb99da44dc82510389b2d192150a68774df50c",
+   "dur_s": 6.23,
+   "speech_s": [
+    0.14,
+    5.91
+   ]
   },
   "lookup-index-trace": {
    "src": "assets/opening/assets/four-to-yacht/index-trace.png",
@@ -4017,11 +3999,21 @@
   },
   "swap-voice-14": {
    "src": "assets/opening/assets/trade-labels/voice-14.wav",
-   "sha256": "b6c292491da45bfabef6bde606859f0da0708e9f802945986bc634bd9c1c7898"
+   "sha256": "b6c292491da45bfabef6bde606859f0da0708e9f802945986bc634bd9c1c7898",
+   "dur_s": 7.13,
+   "speech_s": [
+    0.15,
+    7.02
+   ]
   },
   "voice-12": {
    "src": "assets/opening/assets/numbers-only/voice-12.wav",
-   "sha256": "b4e16d49be37ca526b7b297ab0cccd0e071f14c57e0db709d45c4070158f4487"
+   "sha256": "b4e16d49be37ca526b7b297ab0cccd0e071f14c57e0db709d45c4070158f4487",
+   "dur_s": 5.04,
+   "speech_s": [
+    0.16,
+    4.82
+   ]
   },
   "attempt-mark": {
    "src": "assets/opening/assets/graphite-line.webp",
@@ -4285,11 +4277,21 @@
   },
   "voice-08": {
    "src": "assets/opening/assets/voice-08.wav",
-   "sha256": "e66307d5fa06ca192ad8fa73947de27ebb6d639a39b0b002434412d6e0f00574"
+   "sha256": "e66307d5fa06ca192ad8fa73947de27ebb6d639a39b0b002434412d6e0f00574",
+   "dur_s": 4.425,
+   "speech_s": [
+    0.04,
+    4.37
+   ]
   },
   "voice-09": {
    "src": "assets/opening/assets/one-number/voice-09.wav",
-   "sha256": "f267b943c36e2c60590aa3e279f1e5a5b79c7a3d9ae72aa77b10105cd1dc152d"
+   "sha256": "f267b943c36e2c60590aa3e279f1e5a5b79c7a3d9ae72aa77b10105cd1dc152d",
+   "dur_s": 7.393333,
+   "speech_s": [
+    0.57,
+    7.23
+   ]
   },
   "words20": {
    "src": "assets/opening/assets/tabletop-polish/words20.webp",
@@ -4573,23 +4575,48 @@
   },
   "voice-01": {
    "src": "assets/opening/assets/voice-01.wav",
-   "sha256": "961005c79b82a474bea0324296ecc34a83c11d4527d9c105c4f757fce8c23a10"
+   "sha256": "961005c79b82a474bea0324296ecc34a83c11d4527d9c105c4f757fce8c23a10",
+   "dur_s": 4.895,
+   "speech_s": [
+    0.03,
+    4.85
+   ]
   },
   "voice-02": {
    "src": "assets/opening/assets/voice-02.wav",
-   "sha256": "959d3012d3a8c2801240c9940dcaff9ab983649daed22c20a4645ea4548bde3c"
+   "sha256": "959d3012d3a8c2801240c9940dcaff9ab983649daed22c20a4645ea4548bde3c",
+   "dur_s": 3.76,
+   "speech_s": [
+    0.03,
+    3.71
+   ]
   },
   "voice-03": {
    "src": "assets/opening/assets/voice-03.wav",
-   "sha256": "68d4ea41892f9cbd7b6f558b19a6df14a77afcac0e0c8c1c45aeeb7a904e8c14"
+   "sha256": "68d4ea41892f9cbd7b6f558b19a6df14a77afcac0e0c8c1c45aeeb7a904e8c14",
+   "dur_s": 4.79,
+   "speech_s": [
+    0.03,
+    4.74
+   ]
   },
   "voice-04": {
    "src": "assets/opening/assets/voice-04.wav",
-   "sha256": "ca223d8c73d4f51a8fbfa6c7200d4c1b1a5aabbec67966c3dadd63b0e97d4caa"
+   "sha256": "ca223d8c73d4f51a8fbfa6c7200d4c1b1a5aabbec67966c3dadd63b0e97d4caa",
+   "dur_s": 1.04,
+   "speech_s": [
+    0.03,
+    0.99
+   ]
   },
   "voice-05": {
    "src": "assets/opening/assets/voice-05.wav",
-   "sha256": "6bd1716f0324925a49f1fdfd558d20408922567729b1a295b88051a28d8a1429"
+   "sha256": "6bd1716f0324925a49f1fdfd558d20408922567729b1a295b88051a28d8a1429",
+   "dur_s": 3.15,
+   "speech_s": [
+    0.04,
+    3.1
+   ]
   },
   "words-seed-dark": {
    "src": "assets/opening/assets/words-seed-dark.webp",
@@ -4690,17 +4717,32 @@
   "voice-10-revised": {
    "src": "assets/opening/review-source/voice-10-revised.wav",
    "sha256": "4a1854c5347c8589fd2d9e558b0e677cd96c2309ab9e14217585f7c9c18e9ce1",
-   "note": "ChatGPT Full-Review-Source voice/10.wav (revised B010 line in the cut)."
+   "note": "ChatGPT Full-Review-Source voice/10.wav (revised B010 line in the cut).",
+   "dur_s": 4.88,
+   "speech_s": [
+    0.22,
+    4.58
+   ]
   },
   "voice-11-revised": {
    "src": "assets/opening/review-source/voice-11-revised.wav",
    "sha256": "b5e89a1351bb502e6dcf51717f027f947f0e964daaa79ddac0185a079a384276",
-   "note": "ChatGPT Full-Review-Source voice/11.wav (revised B011 line in the cut: \"So one number can serve as a name tag.\")."
+   "note": "ChatGPT Full-Review-Source voice/11.wav (revised B011 line in the cut: \"So one number can serve as a name tag.\").",
+   "dur_s": 2.28,
+   "speech_s": [
+    0.12,
+    2.16
+   ]
   },
   "voice-18-revised": {
    "src": "assets/opening/review-source/voice-18-revised.wav",
    "sha256": "2a8e58fc476e7bb91da4ac1466bf5b0c4deb2650a0f31b07caad30daf37b30fa",
-   "note": "ChatGPT Full-Review-Source voice/18.wav (revised B018 line in the cut: \"Move it left and the size number gets smaller...\"). Played from 0.175 s to 7.41 s (the same silence crop ChatGPT's audio pass applied), set by sourceStart/time in the JSON."
+   "note": "ChatGPT Full-Review-Source voice/18.wav (revised B018 line in the cut: \"Move it left and the size number gets smaller...\"). Played from 0.175 s to 7.41 s (the same silence crop ChatGPT's audio pass applied), set by sourceStart/time in the JSON.",
+   "dur_s": 7.92,
+   "speech_s": [
+    0.22,
+    7.47
+   ]
   },
   "cer-b21-workshop8": {
    "src": "assets/opening/ceramic-direction/assets/two-numbers/workshop/008.webp",
@@ -7669,37 +7711,72 @@
   "line-b006": {
    "src": "assets/voice/lines/B006_find-the-next-move.wav",
    "sha256": "896c593aecd018b91f5b12c3415743ceb210c5c83475dfbe497f4bdab3d2001f",
-   "note": "Clean voice line B006 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Before the answer appears, try to find the next move.\""
+   "note": "Clean voice line B006 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Before the answer appears, try to find the next move.\"",
+   "dur_s": 3.68,
+   "speech_s": [
+    0.2,
+    3.32
+   ]
   },
   "line-b021": {
    "src": "assets/voice/lines/B021_add-one-more-number.wav",
    "sha256": "30f04c0c37aca06ead53baf76901fb6a46cc105e7bfaee9b1fc10cf28ae51186",
-   "note": "Clean voice line B021 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.\""
+   "note": "Clean voice line B021 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.\"",
+   "dur_s": 7.59,
+   "speech_s": [
+    0.2,
+    7.21
+   ]
   },
   "line-b022": {
    "src": "assets/voice/lines/B022_think-about-the-galleon.wav",
    "sha256": "cd33ad90c63d611e0b659fb0752ea4f11a1dc7676f85df1dea3788172143a7ee",
-   "note": "Clean voice line B022 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?\""
+   "note": "Clean voice line B022 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?\"",
+   "dur_s": 7.1,
+   "speech_s": [
+    0.32,
+    6.65
+   ]
   },
   "line-b023": {
    "src": "assets/voice/lines/B023_above-and-below-the-line.wav",
    "sha256": "bdca7df85f6aaac00700da42087f70fb69140cbfaa04cd8e0bf2d1149703de85",
-   "note": "Clean voice line B023 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.\""
+   "note": "Clean voice line B023 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.\"",
+   "dur_s": 7.295,
+   "speech_s": [
+    0.29,
+    6.84
+   ]
   },
   "line-b024": {
    "src": "assets/voice/lines/B024_what-about-a-yacht.wav",
    "sha256": "df7819986c5e637276ac99641208569a465f84fe6b45894590d7aff2003a7fad",
-   "note": "Clean voice line B024 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?\""
+   "note": "Clean voice line B024 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?\"",
+   "dur_s": 5.61,
+   "speech_s": [
+    0.3,
+    5.16
+   ]
   },
   "line-b025": {
    "src": "assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
    "sha256": "01faa925fb2566ba75e1c0a8e889b9b8fd4908af6244379655c249d624cf8292",
-   "note": "Clean voice line B025 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.\""
+   "note": "Clean voice line B025 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.\"",
+   "dur_s": 7.975,
+   "speech_s": [
+    0.29,
+    7.68
+   ]
   },
   "line-b026": {
    "src": "assets/voice/lines/B026_size-and-history.wav",
    "sha256": "0c17da9f7a9c96b99ef754b724609cf46c0111182514f11760e3e6785a7ba2f1",
-   "note": "Clean voice line B026 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.\""
+   "note": "Clean voice line B026 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.\"",
+   "dur_s": 6.965,
+   "speech_s": [
+    0.29,
+    6.51
+   ]
   },
   "line-b027": {
    "src": "assets/voice/lines/B027_draw-an-arrow.wav",
@@ -7709,62 +7786,122 @@
   "line-b028": {
    "src": "assets/voice/lines/B028_canoe-and-kayak.wav",
    "sha256": "2fb1b6fcfaa9a6c3529c57e5223b5dc08fd8fca33f51e804d539412d33244e2d",
-   "note": "Clean voice line B028 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?\""
+   "note": "Clean voice line B028 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?\"",
+   "dur_s": 6.58,
+   "speech_s": [
+    0.33,
+    6.13
+   ]
   },
   "line-b029": {
    "src": "assets/voice/lines/B029_almost-the-same-way.wav",
    "sha256": "24293c7050d6c680f3597128df4e78e09d0b3c392d333d2f9b475052dcfe82e4",
-   "note": "Clean voice line B029 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.\""
+   "note": "Clean voice line B029 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.\"",
+   "dur_s": 8.83,
+   "speech_s": [
+    0.31,
+    8.39
+   ]
   },
   "line-b031": {
    "src": "assets/voice/lines/B031_add-more-vessel-words.wav",
    "sha256": "030c49824b52940af87958d28f63b19e65fca8a235d360a31c0feb1becca8620",
-   "note": "Clean voice line B031 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s add a few more vessel words.\""
+   "note": "Clean voice line B031 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s add a few more vessel words.\"",
+   "dur_s": 2.1525,
+   "speech_s": [
+    0.29,
+    2.07
+   ]
   },
   "line-b033b": {
    "src": "assets/voice/lines/B033b_back-to-the-tray.wav",
    "sha256": "a34dd703e614f3e01c5297facaa74d5336dd6a579eb6f4426024189a84793b44",
-   "note": "Clean voice line B033b (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Now, back to the tray. Can you spot another pair whose arrows point in similar directions?\""
+   "note": "Clean voice line B033b (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Now, back to the tray. Can you spot another pair whose arrows point in similar directions?\"",
+   "dur_s": 4.185,
+   "speech_s": [
+    0.28,
+    3.73
+   ]
   },
   "line-b034": {
    "src": "assets/voice/lines/B034_houseboat-and-speedboat.wav",
    "sha256": "ac15c811de4c9f79ac06cbce0395e5978c81dbf19b6fd52c6cabdd6d101f9e40",
-   "note": "Clean voice line B034 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?\""
+   "note": "Clean voice line B034 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?\"",
+   "dur_s": 7.05,
+   "speech_s": [
+    0.29,
+    6.59
+   ]
   },
   "line-b035": {
    "src": "assets/voice/lines/B035_slide-the-speedboat.wav",
    "sha256": "b70f52c2038e65e4097f0c4286085801192d7fab0145ce8c50d7009ebda749df",
-   "note": "Clean voice line B035 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\""
+   "note": "Clean voice line B035 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\"",
+   "dur_s": 12.465,
+   "speech_s": [
+    0.29,
+    12.01
+   ]
   },
   "voice-07-take": {
    "src": "assets/voice/lines/B007_voice_language-models.wav",
    "sha256": "4821a4a3f222ee6ba4ce8d31c49feaeb70cce1aae78c798dd8d48ab593b143bb",
-   "note": "B007 line, FINAL take (Hadi approved 2026-12-10 12:09 EST): \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "B007 line, FINAL take (Hadi approved 2026-12-10 12:09 EST): \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 9.76,
+   "speech_s": [
+    0.38,
+    9.41
+   ]
   },
   "line-b032-01": {
    "src": "assets/voice/lines/B032-01_voice.wav",
    "sha256": "3fe1712fa5b99e074df6203be8c6ddf3d0024d575d417faef429de65a66364fe",
-   "note": "\"The canoe and kayak pointed almost the same way.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"The canoe and kayak pointed almost the same way.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 2.96,
+   "speech_s": [
+    0.55,
+    2.52
+   ]
   },
   "line-b032-02": {
    "src": "assets/voice/lines/B032-02_voice.wav",
    "sha256": "6a31a3199a526a1df1171358bd10d222865bfcfe5a52cfbbfa46dc439204e3db",
-   "note": "\"Their direction gave us a clue to their meaning.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Their direction gave us a clue to their meaning.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 2.76,
+   "speech_s": [
+    0.55,
+    2.48
+   ]
   },
   "line-b032-03": {
    "src": "assets/voice/lines/B032-03_voice.wav",
    "sha256": "00aa51236d25c04435e4b7e3d5a644c99ad824ee7c80afc2b368da846ffdfec6",
-   "note": "\"Now look at the canoe and the hovercraft.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Now look at the canoe and the hovercraft.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 3.0,
+   "speech_s": [
+    0.52,
+    2.62
+   ]
   },
   "line-b032-04": {
    "src": "assets/voice/lines/B032-04_voice.wav",
    "sha256": "0433dc33956047fda13bbab8af9ec5eaf5fab1dbc3ba2717ab6dd33dad6b0e48",
-   "note": "\"Their arrows point almost opposite ways.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Their arrows point almost opposite ways.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 3.16,
+   "speech_s": [
+    0.51,
+    2.61
+   ]
   },
   "line-b032-05": {
    "src": "assets/voice/lines/B032-05_voice.wav",
    "sha256": "70d9ce1c2f9e6c940ec77db21ffb00552ccc71608758c8ac9fc636d0531ad6dc",
-   "note": "\"Yet both are boats.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working."
+   "note": "\"Yet both are boats.\" 48 kHz 24-bit mono, digital silence both ends. Codex delivery 2026-12-10, Drive Hadosh Studio - Muse/Section Zero/working.",
+   "dur_s": 2.0,
+   "speech_s": [
+    0.35,
+    1.69
+   ]
   },
   "line-b033-01": {
    "src": "assets/voice/lines/B033-01_voice.wav",
@@ -9554,7 +9691,12 @@
   "camera-shutter": {
    "src": "assets/audio/sfx/camera-shutter.wav",
    "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff",
-   "note": "Camera shutter recording from ChatGPT/Codex workshop package (workshop/camera-shutter.oga, 96 kHz Vorbis; freedesktop sound theme, CC-BY/CC-BY-SA/GPL - credit in camera-shutter.CREDIT.txt). Resampled to 48 kHz 24-bit stereo (soxr), no other processing. Noise floor -91 dBFS, peak -1.1 dBFS, 0.87 s; clicks between 0.062 and 0.37 s."
+   "note": "Camera shutter recording from ChatGPT/Codex workshop package (workshop/camera-shutter.oga, 96 kHz Vorbis; freedesktop sound theme, CC-BY/CC-BY-SA/GPL - credit in camera-shutter.CREDIT.txt). Resampled to 48 kHz 24-bit stereo (soxr), no other processing. Noise floor -91 dBFS, peak -1.1 dBFS, 0.87 s; clicks between 0.062 and 0.37 s.",
+   "dur_s": 0.872229,
+   "speech_s": [
+    0.06,
+    0.37
+   ]
   },
   "$include": [
    "section-zero/b001-005.json#/assets",
@@ -12631,8 +12773,11 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": 282.110484,
-  "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
+  "playUntil": [
+   "B039",
+   0.09
+  ],
+  "playUntil_why": "Verified prefix ends inside this beat: [beat id, beat-local offset] anchor (derived time; follows pauses/inserts). Never film seconds. ?full=1 ignores it.",
   "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
   "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
   "retired_beats": [
@@ -15430,51 +15575,87 @@
   "gain": 0.06,
   "gainKeys": [
    [
-    240.0473,
+    [
+     "B034",
+     1.99615
+    ],
     1.0
    ],
    [
-    240.0523,
+    [
+     "B034",
+     2.00115
+    ],
     0.3548
    ],
    [
-    247.1118,
+    [
+     "B035",
+     1.76065
+    ],
     1.0
    ],
    [
-    325.241617,
+    [
+     "B049",
+     0.245029
+    ],
     1.0
    ],
    [
-    325.246617,
+    [
+     "B049",
+     0.250029
+    ],
     0.7079
    ],
    [
-    332.306117,
+    [
+     "B049",
+     7.309529
+    ],
     1.0
    ],
    [
-    599.708958,
+    [
+     "B079.3",
+     11.294059
+    ],
     1.0
    ],
    [
-    599.713958,
+    [
+     "B079.3",
+     11.299059
+    ],
     0.3548
    ],
    [
-    606.773458,
+    [
+     "B079.4",
+     1.555767
+    ],
     1.0
    ],
    [
-    748.2337,
+    [
+     "B087.1",
+     0.244969
+    ],
     1.0
    ],
    [
-    748.2387,
+    [
+     "B087.1",
+     0.249969
+    ],
     0.7079
    ],
    [
-    755.298178,
+    [
+     "B087.2",
+     2.022072
+    ],
     1.0
    ]
   ],
@@ -15574,7 +15755,7 @@
     "cue_seam_weight": 1.0,
     "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
    },
-   "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits.",
+   "rule": "Edits are GENERATED and anchored to beats: run tools/music_fill.py --write in the same commit whenever a pause/take changes (validator fails on stale edits). Never hand-edit music.edits; never write a film second.",
    "cue": {
     "min_fade_beats": 1.0,
     "in_s": 0.01,
@@ -15598,7 +15779,10 @@
      1,
      68
     ],
-    "at": 0.03,
+    "at": [
+     "B001",
+     0.03
+    ],
     "pre_s": 0.03,
     "why": "score from its first bar on the film grid"
    },
@@ -15607,7 +15791,10 @@
      25,
      49
     ],
-    "at": 240.0523,
+    "at": [
+     "B034",
+     2.00115
+    ],
     "xfade_beats": 1,
     "seam": 0.648,
     "why": "fill: loop seam 0.65 (bar 68 -> 25)"
@@ -15617,9 +15804,15 @@
      9,
      62
     ],
-    "at": 325.2466,
+    "at": [
+     "B049",
+     0.250012
+    ],
     "cue": {
-     "out_from": 321.2362,
+     "out_from": [
+      "B048",
+      0.278737
+     ],
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
@@ -15632,7 +15825,10 @@
      34,
      46
     ],
-    "at": 515.8525,
+    "at": [
+     "B068",
+     1.818728
+    ],
     "xfade_beats": 2,
     "seam": 0.22,
     "why": "fill: loop seam 0.22 (bar 62 -> 34)"
@@ -15642,9 +15838,15 @@
      45,
      60
     ],
-    "at": 558.9516,
+    "at": [
+     "B078",
+     0.460703
+    ],
     "cue": {
-     "out_from": 554.6796,
+     "out_from": [
+      "B075.1",
+      4.119369
+     ],
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
@@ -15657,7 +15859,10 @@
      29,
      66
     ],
-    "at": 615.4274,
+    "at": [
+     "B079.5",
+     5.356876
+    ],
     "xfade_beats": 1,
     "seam": 0.637,
     "why": "fill: loop seam 0.64 (bar 60 -> 29)"
@@ -15667,9 +15872,15 @@
      9,
      36
     ],
-    "at": 748.2387,
+    "at": [
+     "B087.1",
+     0.249969
+    ],
     "cue": {
-     "out_from": 746.0278,
+     "out_from": [
+      "B087",
+      2.039069
+     ],
      "in_s": 0.01,
      "clip": "voice-b087.1",
      "onset_s": 0.0
@@ -15682,7 +15893,10 @@
      41,
      44
     ],
-    "at": 847.0714,
+    "at": [
+     "B088.6",
+     4.213127
+    ],
     "xfade_beats": 1,
     "seam": 0.644,
     "why": "fill: loop seam 0.64 (bar 36 -> 41)"
@@ -15692,9 +15906,15 @@
      45,
      66
     ],
-    "at": 861.1539,
+    "at": [
+     "B095.1",
+     0.24996
+    ],
     "cue": {
-     "out_from": 857.6606,
+     "out_from": [
+      "B095",
+      0.75666
+     ],
      "in_s": 0.01,
      "clip": "voice-b095.1",
      "onset_s": 0.0
@@ -15707,7 +15927,10 @@
      1,
      74
     ],
-    "at": 938.8082,
+    "at": [
+     "B098.3",
+     3.130842
+    ],
     "xfade_beats": 1,
     "seam": 0.415,
     "why": "fill: loop seam 0.41 (bar 66 -> 1)"
@@ -15716,14 +15939,21 @@
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 1199.819,
-   "closing_downbeat_s": 1200.009
+   "note": "derived: end = last beat end; closing downbeat = last edit at + its bars (tools/music_fill.py)"
   }
  },
  "spaces": {
   "$include": [
    "section-zero/b036-040.json#/spaces",
    "section-zero/b051-055.json#/spaces"
+  ]
+ },
+ "sequence": {
+  "model": "beat-compartments/1",
+  "why": "Hadi 2026-12-13 15:58: film time is never stored below the root. Beats are an ordered sequence of closed compartments in beat-local seconds; the compiler derives every start by summing durations. One speech onset per beat for every voice mode; cross-beat items anchor to beat ids; pauses are values. Schema: plans/context/JSON_COMPARTMENTS.md. Validator: tools/validate_scene.py.",
+  "legacy_picture": "beats with timing.src show the root picture tree (its own source timecode) at src[0] + beat-local time, held at src[1]; beats without src show no legacy picture (background only, or their own visual.nodes)",
+  "sfx_approved": [
+   "camera-shutter"
   ]
  }
 }

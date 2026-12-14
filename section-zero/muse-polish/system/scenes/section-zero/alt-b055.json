@@ -10,8 +10,6 @@
    "job": "ALT-ADD-B055",
    "fork_beat": "B055",
    "rejoin_beat": "B056",
-   "fork": 398.924066,
-   "rejoin": 423.314274,
    "default": "a",
    "decided": null,
    "options": [
@@ -28,15 +26,12 @@
      "id": "b",
      "label": "B · drop “in concept space”",
      "picture": "own",
-     "length": 7.37,
      "why": "Exactly one phrase dropped, 'in concept space' (keep 'Here,'); same meaning, naming reveal saved for B079, plant clause kept verbatim. Length 7.37 = 0.25 lead + 6.92 take + 0.2 tail, under the re-pinned slot 8.302917 s (fork 354.348478 SKEL-FIX-B055 prep, onset 354.598478; rejoin 362.651395 after SKEL-FIX-B056). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced.",
      "src": "src: jobs/ctx/5261.md ALT-ADD-B055 (from TX-B055 row 5179); context/B055.md ## TX 2026-12-11 22:00 EST + AUDIO take/pace; context/HADI_ARC_20261211-1635.md:30-31 ARC-7/8; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
      "beats": [
       {
        "id": "B055",
        "unit": "U05",
-       "start": 0,
-       "end": 7.37,
        "arc": "ARC-7",
        "written": {
         "narration": "This middle arrow is their average. Here, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
@@ -54,7 +49,11 @@
        "audio": {
         "voice": "voice-alt-b055-b",
         "pace_syll_s": 4.96
-       }
+       },
+       "timing": {
+        "hold_s": 7.37
+       },
+       "src": "src: jobs/ctx/5261.md ALT-ADD-B055 (from TX-B055 row 5179); context/B055.md ## TX 2026-12-11 22:00 EST + AUDIO take/pace; context/HADI_ARC_20261211-1635.md:30-31 ARC-7/8; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI"
       }
      ],
      "nodes": [
@@ -95,17 +94,15 @@
       {
        "id": "voice-alt-b055-b",
        "asset": "alt-b055-b-voice",
-       "time": [
-        0.25,
-        7.17
-       ],
        "gain": 0.891,
        "why": "this option's line, 0.25 s lead, -1 dB gain, full plant clause included",
        "voices": {
         "hadi": null,
         "ravi": "alt-b055-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B055",
+       "at": 0.32
       }
      ]
     }
@@ -116,7 +113,12 @@
   "alt-b055-b-voice": {
    "src": "assets/audio/voice/alt/B055-b_ravi.wav",
    "sha256": "186532db76d36236b388d32523eb52c8a9989500f8b82a99d3adabc0e8f7d33f",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 115, words exactly as option narration incl. 'a word you rarely hear', never fal/clone, not time-stretched; recount 29 syl (10+8+11) / 5.85 s speech-only = 4.96 syl/s, band 4.8-5.4; 10 ms RMS -35 dBFS, pauses 1.69-2.17 (0.48 s) + 3.91-4.27 (0.36 s) excluded, speech span 0.08-6.77 s; -40 dB cross-check 6.18 s = 4.69 syl/s; trimmed 0.00-6.92 s, gain +0.16 dB, 48 kHz mono 24-bit, 6.920 s, speech RMS -20.40 dBFS (below ~-19.5 target: peak cap binds first), peak -2.00 dBFS). Clone swap B055-b_hadi.wav only if Hadi approves wording as final."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 115, words exactly as option narration incl. 'a word you rarely hear', never fal/clone, not time-stretched; recount 29 syl (10+8+11) / 5.85 s speech-only = 4.96 syl/s, band 4.8-5.4; 10 ms RMS -35 dBFS, pauses 1.69-2.17 (0.48 s) + 3.91-4.27 (0.36 s) excluded, speech span 0.08-6.77 s; -40 dB cross-check 6.18 s = 4.69 syl/s; trimmed 0.00-6.92 s, gain +0.16 dB, 48 kHz mono 24-bit, 6.920 s, speech RMS -20.40 dBFS (below ~-19.5 target: peak cap binds first), peak -2.00 dBFS). Clone swap B055-b_hadi.wav only if Hadi approves wording as final.",
+   "dur_s": 6.92,
+   "speech_s": [
+    0.07,
+    6.92
+   ]
   },
   "alt-b055-b-cap": {
    "src": "assets/alt/captions/B055-b.png",

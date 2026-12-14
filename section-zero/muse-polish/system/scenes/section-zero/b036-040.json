@@ -4,36 +4,49 @@
     {
       "id": "B036",
       "unit": "U04",
-      "start": 264.05115,
-      "end": 269.78815,
       "written": {
         "narration": "You guessed it again. We need a third number, pointing straight up from the tray.",
         "caption": "You guessed it again. We need a third number, pointing straight up from the tray."
-      }
+      },
+      "timing": {
+        "src": [
+          264.05115,
+          269.78815
+        ]
+      },
+      "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B036"
     },
     {
       "id": "B037",
       "unit": "U04",
-      "start": 269.78815,
-      "end": 275.87115,
       "written": {
         "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below."
-      }
+      },
+      "timing": {
+        "src": [
+          269.78815,
+          275.87115
+        ]
+      },
+      "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B037"
     },
     {
       "id": "B038",
       "unit": "U04",
-      "start": 275.87115,
-      "end": 282.020484,
       "written": {
         "narration": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history."
-      }
+      },
+      "timing": {
+        "src": [
+          275.87115,
+          282.020484
+        ]
+      },
+      "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B038"
     },
     {
       "id": "B039",
       "unit": "U04",
-      "start": 282.020484,
-      "end": 287.040484,
       "written": {
         "narration": "What would our map look like if we gave every vessel a number for speed?"
       },
@@ -48,7 +61,14 @@
             "why": "13 rays grow in turn from the tray origin, as in the cut 260-266"
           }
         ]
-      }
+      },
+      "timing": {
+        "src": [
+          282.020484,
+          287.040484
+        ]
+      },
+      "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B039"
     }
   ],
   "nodes": {
@@ -7615,17 +7635,32 @@
     "ravi-b036": {
       "src": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
       "sha256": "41f592ed7a631465fc9e82336bfe9e86c6915a1bc39e81a818ebcab59ea9a32c",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, pointing straight up from the tray.\" 4.225 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 105, not time-stretched, pace 5.195 syl/s. One-for-one swap when the final clone take exists."
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, pointing straight up from the tray.\" 4.225 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 105, not time-stretched, pace 5.195 syl/s. One-for-one swap when the final clone take exists.",
+      "dur_s": 4.225458,
+      "speech_s": [
+        0.0,
+        4.22
+      ]
     },
     "ravi-b037": {
       "src": "assets/audio/voice/placeholder-ravi/B037_ravi.wav",
       "sha256": "c254df0ca7f9f527c92ae9fd021fe618fdc195b9fb678f69f7c136218fdedbad",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B037: \"Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.\" 5.633 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B037: \"Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.\" 5.633 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists.",
+      "dur_s": 5.63275,
+      "speech_s": [
+        0.07,
+        5.58
+      ]
     },
     "ravi-b038": {
       "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
       "sha256": "db8cebdd5b33d7f74f260f39d8177ea2a8c866def7faab919858a12d4562506f",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.\" 5.699 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 125, not time-stretched, pace 5.026 syl/s. One-for-one swap when the final clone take exists."
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.\" 5.699 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 125, not time-stretched, pace 5.026 syl/s. One-for-one swap when the final clone take exists.",
+      "dur_s": 5.699292,
+      "speech_s": [
+        0.0,
+        5.69
+      ]
     },
     "b036-wood": {
       "src": "assets/cut-parity/b036-040/wood.png",
@@ -7950,7 +7985,12 @@
     "ravi-b039": {
       "src": "assets/audio/voice/placeholder-ravi/B039_ravi.wav",
       "sha256": "658f3a1eec2dcd406a2323e7167f03e0f92a7161b232c10fc59fdb17b0d38077",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B039: \"What would our map look like if we gave every vessel a number for speed?\" 4.240 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B039: \"What would our map look like if we gave every vessel a number for speed?\" 4.240 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists.",
+      "dur_s": 4.240333,
+      "speech_s": [
+        0.42,
+        4.0
+      ]
     },
     "b039-chip_canoe": {
       "src": "assets/cut-parity/b041-045/chip_canoe.png",
@@ -8073,72 +8113,62 @@
       {
         "id": "voice-b036",
         "asset": "ravi-b036",
-        "time": [
-          264.149492,
-          268.37495
-        ],
         "gain": 0.891,
         "why": "B036 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 105, not time-stretched, lead/trail 0 at -35 dBFS), 4.225458 s, 18 syl, pace 5.195 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
         "voices": {
           "hadi": null,
           "ravi": "ravi-b036",
           "previous": null
-        }
+        },
+        "beat": "B036",
+        "at": 0.098342
       },
       {
         "id": "voice-b037",
         "asset": "ravi-b037",
-        "time": [
-          270.038575,
-          275.671325
-        ],
         "gain": 0.891,
         "why": "B037 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
         "voices": {
           "hadi": null,
           "ravi": "ravi-b037",
           "previous": null
-        }
+        },
+        "beat": "B037",
+        "at": 0.320425
       },
       {
         "id": "voice-b038",
         "asset": "ravi-b038",
-        "time": [
-          276.121325,
-          281.820617
-        ],
         "gain": 0.891,
         "why": "B038 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 125, not time-stretched, lead/trail 0 at -35 dBFS), 5.699292 s, 24 syl, pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
         "voices": {
           "hadi": null,
           "ravi": "ravi-b038",
           "previous": null
-        }
+        },
+        "beat": "B038",
+        "at": 0.250175
       },
       {
         "id": "voice-b039",
         "asset": "ravi-b039",
-        "time": [
-          282.270617,
-          286.51095
-        ],
         "gain": 0.891,
         "why": "B039 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
         "voices": {
           "hadi": null,
           "ravi": "ravi-b039",
           "previous": null
-        }
+        },
+        "beat": "B039",
+        "at": 0.670133
       },
       {
         "id": "sfx-shutter-b040",
         "asset": "camera-shutter",
-        "time": [
-          287.564784,
-          288.436984
-        ],
         "gain": 0.47,
-        "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before flash peak film 278.8333333333333 (EXEC-B040-REPLACE-SKEL, PLN-B040-043-v2 r2-J2)."
+        "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before flash peak film 278.8333333333333 (EXEC-B040-REPLACE-SKEL, PLN-B040-043-v2 r2-J2).",
+        "beat": "B040",
+        "at": 0.5243
       }
     ]
   },

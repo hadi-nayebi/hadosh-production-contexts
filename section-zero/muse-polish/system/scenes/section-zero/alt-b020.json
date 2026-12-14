@@ -8,8 +8,6 @@
    "job": "ALT-ADD-B020",
    "fork_beat": "B020",
    "rejoin_beat": "B021",
-   "fork": 122.89315,
-   "rejoin": 131.39415,
    "default": "a",
    "decided": null,
    "options": [
@@ -26,15 +24,12 @@
      "id": "b",
      "label": "B · “what else could we add”",
      "picture": "own",
-     "length": 7.5,
      "why": "Exactly one wording change, add \"else\", scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5144.md TX-B020 verdict/review + context/B020.md ## TX; jobs/ctx/5416.md ALT-ADD-B020; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
      "beats": [
       {
        "id": "B020",
        "unit": "U02",
-       "start": 0,
-       "end": 7.5,
        "arc": "ARC-2",
        "written": {
         "narration": "We want to build a map of meaning for all words. What else could we add to represent the galleon’s size and era independently?"
@@ -52,7 +47,11 @@
        "audio": {
         "voice": "voice-alt-b020-b",
         "pace_syll_s": 5.07
-       }
+       },
+       "timing": {
+        "hold_s": 7.5
+       },
+       "src": "src: jobs/ctx/5144.md TX-B020 verdict/review + context/B020.md ## TX; jobs/ctx/5416.md ALT-ADD-B020; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD"
       }
      ],
      "nodes": [
@@ -93,17 +92,15 @@
       {
        "id": "voice-alt-b020-b",
        "asset": "alt-b020-b-voice",
-       "time": [
-        0.25,
-        7.302
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b020-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B020",
+       "at": 0.45
       }
      ]
     }
@@ -114,7 +111,12 @@
   "alt-b020-b-voice": {
    "src": "assets/audio/voice/alt/B020-b_ravi.wav",
    "sha256": "e1608453e368b705177cc4195df8a5e2299a40df65db52cd0ecfc9b71f7e28aa",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 120, words exactly as the option's narration, not time-stretched; 34 syll / 6.702 s speech span at -35 dBFS = 5.07 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 0.2 s lead + speech + 0.15 s tail = 7.052 s, speech RMS -19.8 dBFS, peak -2.0 dBFS). Named like the future clone take B020-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 120, words exactly as the option's narration, not time-stretched; 34 syll / 6.702 s speech span at -35 dBFS = 5.07 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 0.2 s lead + speech + 0.15 s tail = 7.052 s, speech RMS -19.8 dBFS, peak -2.0 dBFS). Named like the future clone take B020-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 7.052375,
+   "speech_s": [
+    0.2,
+    6.91
+   ]
   },
   "alt-b020-b-cap": {
    "src": "assets/alt/captions/B020-b.png",

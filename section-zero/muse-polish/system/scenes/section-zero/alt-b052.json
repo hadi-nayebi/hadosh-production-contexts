@@ -9,8 +9,6 @@
    "job": "ALT-ADD-B052",
    "fork_beat": "B052",
    "rejoin_beat": "B053",
-   "fork": 351.740962,
-   "rejoin": 370.496295,
    "default": "a",
    "decided": null,
    "options": [
@@ -28,15 +26,12 @@
      "id": "b",
      "label": "B · “much farther back”",
      "picture": "own",
-     "length": 4.6,
      "why": "Exactly one wording change, add \"much\" before \"farther back\", scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5256.md ALT-ADD-B052 (from TX-B052 row 5176); context/B052.md ## TX + AUDIO pace + PICTURE origin-move-visibility; hadi-chat 2026-12-11 13:52 walkthrough + 21:10 TX + 21:29 ALT-ADD; HADI_ARC_20261211-1635.md:29 ARC-6",
      "beats": [
       {
        "id": "B052",
        "unit": "U05",
-       "start": 0,
-       "end": 4.6,
        "arc": "ARC-6",
        "written": {
         "narration": "Look at the tips. Keep them where they are, and move the shared starting point much farther back."
@@ -54,7 +49,11 @@
        "audio": {
         "voice": "voice-alt-b052-b",
         "pace_syll_s": 5.1
-       }
+       },
+       "timing": {
+        "hold_s": 4.6
+       },
+       "src": "src: jobs/ctx/5256.md ALT-ADD-B052 (from TX-B052 row 5176); context/B052.md ## TX + AUDIO pace + PICTURE origin-move-visibility; hadi-chat 2026-12-11 13:52 walkthrough + 21:10 TX + 21:29 ALT-ADD; HADI_ARC_20261211-1635.md:29 ARC-6"
       }
      ],
      "nodes": [
@@ -95,17 +94,15 @@
       {
        "id": "voice-alt-b052-b",
        "asset": "alt-b052-b-voice",
-       "time": [
-        0.25,
-        4.4
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b052-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B052",
+       "at": 0.31
       }
      ]
     }
@@ -116,7 +113,12 @@
   "alt-b052-b-voice": {
    "src": "assets/audio/voice/alt/B052-b_ravi.wav",
    "sha256": "1e7544ce277eee171482c1a0cba8257bce985dbf5ae40a3f6140df93d7fed260",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 145, words exactly as the option's narration, not time-stretched; 20 syll recount / 3.92 s speech span at -35 dBFS = 5.10 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 4.15 s file, speech RMS -19.7 dBFS, peak -2.0 dBFS). Named like the future clone take B052-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 145, words exactly as the option's narration, not time-stretched; 20 syll recount / 3.92 s speech span at -35 dBFS = 5.10 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 4.15 s file, speech RMS -19.7 dBFS, peak -2.0 dBFS). Named like the future clone take B052-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 4.15,
+   "speech_s": [
+    0.06,
+    4.15
+   ]
   },
   "alt-b052-b-cap": {
    "src": "assets/alt/captions/B052-b.png",

@@ -9,8 +9,6 @@
    "job": "ALT-ADD-B056",
    "fork_beat": "B056",
    "rejoin_beat": "B057",
-   "fork": 423.314274,
-   "rejoin": 431.748816,
    "default": "a",
    "decided": null,
    "options": [
@@ -27,15 +25,12 @@
      "id": "b",
      "label": "B · “all the arrows”",
      "picture": "own",
-     "length": 7.56,
      "why": "Exactly one phrase (\"the shafts\" -> \"all the arrows\"), scope minor, same meaning; length 7.56 s = 0.25 lead + 7.31 s redo take, longer than the 6.856625 s beat window (fork B056 362.651395 / rejoin B057 369.50802 on current staging clock after SKEL-FIX B054-B059 shifts; prep clock was 368.063/374.658), so picking B shifts the rejoin (and everything after) by +0.703375 s; default A runtime unchanged. Pace 5.00 syl/s speech-only (-35 dBFS governing, pauses excluded; -40 dBFS 4.80 disclosed), never time-stretched.",
      "src": "src: jobs/ctx/5260.md ALT-ADD-B056 (from TX-B056 row 5180); plans/context/B056.md ## TX; plans/context/HADI_WALKTHROUGH_20261211-1352.md:16,20; plans/context/HADI_ARC_20261211-1635.md:31 ARC-8; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
      "beats": [
       {
        "id": "B056",
        "unit": "U05",
-       "start": 0,
-       "end": 7.56,
        "arc": "ARC-8",
        "written": {
         "narration": "Look back along boatness. As all the arrows line up, the pattern from our second workshop photograph comes back into view."
@@ -53,7 +48,11 @@
        "audio": {
         "voice": "voice-alt-b056-b",
         "pace_syll_s": 5.0
-       }
+       },
+       "timing": {
+        "hold_s": 7.56
+       },
+       "src": "src: jobs/ctx/5260.md ALT-ADD-B056 (from TX-B056 row 5180); plans/context/B056.md ## TX; plans/context/HADI_WALKTHROUGH_20261211-1352.md:16,20; plans/context/HADI_ARC_20261211-1635.md:31 ARC-8; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD"
       }
      ],
      "nodes": [
@@ -94,17 +93,15 @@
       {
        "id": "voice-alt-b056-b",
        "asset": "alt-b056-b-voice",
-       "time": [
-        0.25,
-        7.56
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat (OLD clip fork+0.25)",
        "voices": {
         "hadi": null,
         "ravi": "alt-b056-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B056",
+       "at": 0.45
       }
      ]
     }
@@ -115,7 +112,12 @@
   "alt-b056-b-voice": {
    "src": "assets/audio/voice/alt/B056-b_ravi.wav",
    "sha256": "24fcb932a9c520f4ac0b5d8010351df196d62cfa20eedea23015fdd8e2daf1b2",
-   "note": "Ravi TTS draft for A/B redo (tts speak --speed 111, words exactly as the option's narration, not time-stretched, never fal/clone; recount 30 syll, speech-only net 6.00 s at -35 dBFS governing (10 ms RMS, gaps <=0.15 s bridged, segments 0.22-1.53, 1.83-3.32, 3.70-5.90, 6.09-7.09, pauses excluded) = 5.00 syll/s, band 4.8-5.4; -40 dBFS disclosed net 6.25 s = 4.80 syll/s; 48 kHz mono 24-bit, 0.2 s lead pad + speech + 0.15 s tail = 7.31 s, speech RMS -20.3 dBFS, peak -2.0 dBFS. Supersedes speed-132 take (6.00 syll/s speech-only, review 22:47). Named like the future clone take B056-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B redo (tts speak --speed 111, words exactly as the option's narration, not time-stretched, never fal/clone; recount 30 syll, speech-only net 6.00 s at -35 dBFS governing (10 ms RMS, gaps <=0.15 s bridged, segments 0.22-1.53, 1.83-3.32, 3.70-5.90, 6.09-7.09, pauses excluded) = 5.00 syll/s, band 4.8-5.4; -40 dBFS disclosed net 6.25 s = 4.80 syll/s; 48 kHz mono 24-bit, 0.2 s lead pad + speech + 0.15 s tail = 7.31 s, speech RMS -20.3 dBFS, peak -2.0 dBFS. Supersedes speed-132 take (6.00 syll/s speech-only, review 22:47). Named like the future clone take B056-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 7.31,
+   "speech_s": [
+    0.2,
+    7.16
+   ]
   },
   "alt-b056-b-cap": {
    "src": "assets/alt/captions/B056-b.png",

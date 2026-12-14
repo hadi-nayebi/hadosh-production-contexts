@@ -8,8 +8,6 @@
    "job": "ALT-ADD-B034",
    "fork_beat": "B034",
    "rejoin_beat": "B035",
-   "fork": 238.05115,
-   "rejoin": 245.35115,
    "default": "a",
    "decided": null,
    "options": [
@@ -26,15 +24,12 @@
      "id": "b",
      "label": "B · merged, drop one",
      "picture": "own",
-     "length": 7.48,
      "why": "One minor same-meaning change: merge fragments, drop redundant 'one'; matches teal/amber chips + near-parallel rays, prediction question kept.",
      "src": "src: jobs/ctx/5158.md TX-B034; context/B034.md ## TX; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
      "beats": [
       {
        "id": "B034",
        "unit": "U04",
-       "start": 0,
-       "end": 7.48,
        "arc": "ARC-3",
        "written": {
         "narration": "Look at houseboat and speedboat: their arrows point almost the same way. Which would you expect to move faster?"
@@ -52,7 +47,11 @@
        "audio": {
         "voice": "voice-alt-b034-b",
         "pace_syll_s": 4.93
-       }
+       },
+       "timing": {
+        "hold_s": 7.48
+       },
+       "src": "src: jobs/ctx/5158.md TX-B034; context/B034.md ## TX; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD"
       }
      ],
      "nodes": [
@@ -93,17 +92,15 @@
       {
        "id": "voice-alt-b034-b",
        "asset": "alt-b034-b-voice",
-       "time": [
-        0.25,
-        7.28
-       ],
        "gain": 0.891,
        "why": "this option's line, 0.25 s lead, -1 dB gain",
        "voices": {
         "hadi": null,
         "ravi": "alt-b034-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B034",
+       "at": 0.29
       }
      ]
     }
@@ -114,7 +111,12 @@
   "alt-b034-b-voice": {
    "src": "assets/audio/voice/alt/B034-b_ravi.wav",
    "sha256": "a95726b19f8ee4cb77fecca50f56f4aef37c5e7b5cbcb7222b5ad515d8aa287e",
-   "note": "Ravi TTS draft for A/B (tts speak speed 100, words exactly as narration, never time-stretched; 25 syl / 5.07 s speech = 4.93 syl/s, 48 kHz mono 24-bit). Clone swap later = B034-b_hadi.wav only if Hadi approves wording."
+   "note": "Ravi TTS draft for A/B (tts speak speed 100, words exactly as narration, never time-stretched; 25 syl / 5.07 s speech = 4.93 syl/s, 48 kHz mono 24-bit). Clone swap later = B034-b_hadi.wav only if Hadi approves wording.",
+   "dur_s": 7.03,
+   "speech_s": [
+    0.04,
+    7.03
+   ]
   },
   "alt-b034-b-cap": {
    "src": "assets/alt/captions/B034-b_caption.png",

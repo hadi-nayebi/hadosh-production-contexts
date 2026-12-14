@@ -14,14 +14,18 @@
   "alt-b093-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 107, words exactly as the option's narration, never fal/clone, not time-stretched; 40 syll manual recount 10+8+6+16 / 7.89 s speech-only pauses excluded at -35 dBFS governing = 5.07 syll/s, 8.15 s at -40 dBFS = 4.91 syll/s, band 4.8-5.4; pauses 0.32/0.66/0.37/0.25 s; 48 kHz mono 24-bit, 9.72 s file, span RMS -22.9 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B093-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
    "sha256": "e9e6532b5415a196c6dd86357fdb8ba72ce53e90dd5964bf65756c811d886f09",
-   "src": "assets/audio/voice/alt/B093-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B093-b_ravi.wav",
+   "dur_s": 9.72,
+   "speech_s": [
+    0.06,
+    9.71
+   ]
   }
  },
  "variants": {
   "alt-b093": {
    "decided": null,
    "default": "a",
-   "fork": 776.132837,
    "fork_beat": "B093",
    "job": "ALT-ADD-B093",
    "options": [
@@ -40,16 +44,14 @@
        "asset": "alt-b093-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b093-b",
-       "time": [
-        0.25,
-        9.97
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b093-b-voice"
        },
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "beat": "B093",
+       "at": 0.31
       }
      ],
      "beats": [
@@ -59,9 +61,7 @@
         "pace_syll_s": 5.07,
         "voice": "voice-alt-b093-b"
        },
-       "end": 10.17,
        "id": "B093",
-       "start": 0,
        "unit": "U07",
        "visual": {
         "layers": [
@@ -75,12 +75,15 @@
        },
        "written": {
         "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container, since just one word has changed."
-       }
+       },
+       "timing": {
+        "hold_s": 10.17
+       },
+       "src": "src: jobs/ctx/5397.md ALT-ADD-B093 (from TX-B093 row 5226); context/B093.md CLOCK/PICTURE/AUDIO + CONCEPTS C091-095-4 + hadi_direction[3] DICTIONARY; HADI_ARC_20261211-1635.md:35 ARC-12; final_script.json B093/B094 via job 5226; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "id": "b",
      "label": "B · “since just one word has changed”",
-     "length": 10.17,
      "nodes": [
       {
        "asset": "skel-black",
@@ -120,9 +123,9 @@
      "why": "Exactly one insertion, ', since just one word has changed' (+6 syl), scope minor, same meaning, no new idea; pace in band on the Ravi ALT take, never time-stretched. Option length 10.17 (0.25 lead + 9.72 take + 0.2 tail) exceeds the 8.449 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 784.330775,
    "rejoin_beat": "B094",
-   "why": "B093 wording: A = current line (34 syl); B appends ', since just one word has changed' (40 syl manual recount, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.91 at -40 dB, band 4.8-5.4) naming the only on-screen cause (dictionary panel 'travel on' -> 'store', everything else still until the container arrow grows) and setting up B094. Hadi picks in the video."
+   "why": "B093 wording: A = current line (34 syl); B appends ', since just one word has changed' (40 syl manual recount, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.91 at -40 dB, band 4.8-5.4) naming the only on-screen cause (dictionary panel 'travel on' -> 'store', everything else still until the container arrow grows) and setting up B094. Hadi picks in the video.",
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  }
 }

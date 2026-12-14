@@ -10,8 +10,6 @@
    "job": "ALT-ADD-B062",
    "fork_beat": "B062",
    "rejoin_beat": "B063",
-   "fork": 470.999855,
-   "rejoin": 478.125772,
    "default": "a",
    "decided": null,
    "options": [
@@ -28,15 +26,12 @@
      "id": "b",
      "label": "B · “reaches the houseboat”",
      "picture": "own",
-     "length": 7.13,
      "why": "Exactly 1 wording change, \"sets it apart\" -> \"reaches the houseboat\"; names the dashed step's destination endpoint held on screen, so the question and B063's copy have a visible referent; keeps Hadi's \"Look at the houseboat\".",
      "src": "src: jobs/ctx/5264.md (from TX-B062 row 5186); context/B062.md ## TX + PICTURE picture/picture_delta + HADI hadi_doc; context/B063.md ## CLOCK; plans/observe/cut_times.json [62,406.333,414.233]; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
      "beats": [
       {
        "id": "B062",
        "unit": "U05",
-       "start": 0,
-       "end": 7.13,
        "arc": "ARC-8",
        "written": {
         "narration": "Look at the houseboat. That little step from the tip of boatness reaches the houseboat. Where does that direction come from?"
@@ -54,7 +49,11 @@
        "audio": {
         "voice": "voice-alt-b062-b",
         "pace_syll_s": 4.92
-       }
+       },
+       "timing": {
+        "hold_s": 7.13
+       },
+       "src": "src: jobs/ctx/5264.md (from TX-B062 row 5186); context/B062.md ## TX + PICTURE picture/picture_delta + HADI hadi_doc; context/B063.md ## CLOCK; plans/observe/cut_times.json [62,406.333,414.233]; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI"
       }
      ],
      "nodes": [
@@ -95,17 +94,15 @@
       {
        "id": "voice-alt-b062-b",
        "asset": "alt-b062-b-voice",
-       "time": [
-        0.25,
-        6.93
-       ],
        "gain": 0.891,
        "why": "this option's line, 0.25 s lead, -1 dB gain; phrase onsets rel 0.34 / 1.32 / 5.20 (take 0.09/1.07/4.95 + lead) for caption/endpoint-ring timing",
        "voices": {
         "hadi": null,
         "ravi": "alt-b062-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B062",
+       "at": 0.34
       }
      ]
     }
@@ -116,7 +113,12 @@
   "alt-b062-b-voice": {
    "src": "assets/audio/voice/alt/B062-b_ravi.wav",
    "sha256": "97aff5abaeb647acb250113689000564c7a9dcd5e631c4f0501f6d70e601c498",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 108, NEW verbatim, never fal/clone, not time-stretched; recount 28 syl / 5.69 s speech-only (10 ms scan -35 dB, pauses >=0.20 s excluded: segs 0.09-0.84, 1.07-4.43, 4.95-6.53) = 4.92 syl/s, band 4.8-5.4; -40 dB cross-check 5.77 s = 4.85, also in band; 48 kHz mono 24-bit, 6.680 s, trim speech -0.2/+0.15 clamped at 0, gain +0.95 dB, peak -2.00 dBFS, speech RMS -22.09 dBFS — peak cap binds before the ~-19.5 RMS target, lander may raise clip gain if loudness check wants it, do not re-limit). Clone swap B062-b_hadi.wav only if Hadi approves wording as final."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 108, NEW verbatim, never fal/clone, not time-stretched; recount 28 syl / 5.69 s speech-only (10 ms scan -35 dB, pauses >=0.20 s excluded: segs 0.09-0.84, 1.07-4.43, 4.95-6.53) = 4.92 syl/s, band 4.8-5.4; -40 dB cross-check 5.77 s = 4.85, also in band; 48 kHz mono 24-bit, 6.680 s, trim speech -0.2/+0.15 clamped at 0, gain +0.95 dB, peak -2.00 dBFS, speech RMS -22.09 dBFS — peak cap binds before the ~-19.5 RMS target, lander may raise clip gain if loudness check wants it, do not re-limit). Clone swap B062-b_hadi.wav only if Hadi approves wording as final.",
+   "dur_s": 6.68,
+   "speech_s": [
+    0.09,
+    6.62
+   ]
   },
   "alt-b062-b-cap": {
    "src": "assets/alt/captions/B062-b_caption.png",

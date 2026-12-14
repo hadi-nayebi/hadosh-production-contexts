@@ -10,8 +10,6 @@
   {
    "id": "B090",
    "unit": "U07",
-   "start": 768.956189,
-   "end": 773.488772,
    "arc": "ARC-12",
    "written": {
     "narration": "So what does ness mean on its own? To find out, we follow boat home."
@@ -30,13 +28,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B090 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     768.956189,
+     773.488772
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B090"
   },
   {
    "id": "B090.1",
    "unit": "U07",
-   "start": 773.488772,
-   "end": 778.94323,
    "arc": "ARC-12",
    "written": {
     "narration": "Every word belongs to bigger and bigger families, all the way back to the center."
@@ -55,13 +58,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B090.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     773.488772,
+     778.94323
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B090.1"
   },
   {
    "id": "B091",
    "unit": "U07",
-   "start": 778.94323,
-   "end": 780.978855,
    "arc": "ARC-12",
    "written": {
     "narration": "A boat is an invention."
@@ -80,13 +88,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B091 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     778.94323,
+     780.978855
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091"
   },
   {
    "id": "B091.1",
    "unit": "U07",
-   "start": 780.978855,
-   "end": 785.720105,
    "arc": "ARC-12",
    "written": {
     "narration": "So is a house. And house takes the same ending: houseness, what makes a house a house."
@@ -105,13 +118,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B091.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     780.978855,
+     785.720105
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091.1"
   },
   {
    "id": "B091.2",
    "unit": "U07",
-   "start": 785.720105,
-   "end": 790.004772,
    "arc": "ARC-12",
    "written": {
     "narration": "Boatness, houseness: different words, the same kind of idea."
@@ -130,13 +148,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B091.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     785.720105,
+     790.004772
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091.2"
   },
   {
    "id": "B091.3",
    "unit": "U07",
-   "start": 790.004772,
-   "end": 792.88523,
    "arc": "ARC-12",
    "written": {
     "narration": "And every invention starts as an idea."
@@ -155,13 +178,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B091.3 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     790.004772,
+     792.88523
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091.3"
   },
   {
    "id": "B091.4",
    "unit": "U07",
-   "start": 792.88523,
-   "end": 797.474647,
    "arc": "ARC-12",
    "written": {
     "narration": "Ideas can be new, useful, clever. Newness, usefulness, cleverness."
@@ -180,13 +208,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B091.4 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     792.88523,
+     797.474647
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091.4"
   },
   {
    "id": "B091.5",
    "unit": "U07",
-   "start": 797.474647,
-   "end": 799.474647,
    "arc": "ARC-12",
    "written": {
     "narration": "(no narration: silent ~2 s, ness arrows combine at the origin)"
@@ -205,7 +238,14 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B091.5 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     797.474647,
+     799.474647
+    ]
+   },
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091.5"
   }
  ],
  "nodes": {
@@ -360,7 +400,12 @@
   "ravi-b090": {
    "src": "assets/audio/voice/placeholder-ravi/B090_ravi.wav",
    "sha256": "06175fb9b24f2164d4ebcf4dded3e87d26f82b725a5b2f56bc9ea19b59639f61",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B090: \"So what does ness mean on its own? To find out, we follow boat home.\" 4.082583 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 129, not time-stretched, 17 syl pace 5.329 syl/s speech-only, ASR exact except 'ness' heard as 'NES' (alternate s126 same; ear check owed) (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B090: \"So what does ness mean on its own? To find out, we follow boat home.\" 4.082583 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 129, not time-stretched, 17 syl pace 5.329 syl/s speech-only, ASR exact except 'ness' heard as 'NES' (alternate s126 same; ear check owed) (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.082583,
+   "speech_s": [
+    0.0,
+    4.08
+   ]
   },
   "skel-cap-b090": {
    "src": "assets/skeleton/captions/B090.png",
@@ -370,7 +415,12 @@
   "ravi-b090.1": {
    "src": "assets/audio/voice/placeholder-ravi/B090.1_ravi.wav",
    "sha256": "6408902a207caf7e6ff272f762d6251b31ec91d56122d65ffe71d825bb9ddbc6",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B090.1: \"Every word belongs to bigger and bigger families, all the way back to the center.\" 5.004458 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 89, not time-stretched, 22 syl pace 5.026 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B090.1: \"Every word belongs to bigger and bigger families, all the way back to the center.\" 5.004458 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 89, not time-stretched, 22 syl pace 5.026 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.004458,
+   "speech_s": [
+    0.0,
+    5.0
+   ]
   },
   "skel-cap-b090.1": {
    "src": "assets/skeleton/captions/B090.1.png",
@@ -380,7 +430,12 @@
   "ravi-b091": {
    "src": "assets/audio/voice/placeholder-ravi/B091_ravi.wav",
    "sha256": "c532a94ddc454fd2a47c3d6bc7d0e4b85f8115a24352096b5ea1632eba1492b7",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B091: \"A boat is an invention.\" 1.585625 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 124, not time-stretched, 7 syl pace 4.845 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B091: \"A boat is an invention.\" 1.585625 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 124, not time-stretched, 7 syl pace 4.845 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 1.585625,
+   "speech_s": [
+    0.0,
+    1.58
+   ]
   },
   "skel-cap-b091": {
    "src": "assets/skeleton/captions/B091.png",
@@ -390,7 +445,12 @@
   "ravi-b091.1": {
    "src": "assets/audio/voice/placeholder-ravi/B091.1_ravi.wav",
    "sha256": "ffd2569793041b1937a6d1106375f69b268722d3e8dd93aa94ce5929ac9c600c",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.1: \"So is a house. And house takes the same ending: houseness, what makes a house a house.\" 4.29125 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 127, not time-stretched, 19 syl pace 5.308 syl/s speech-only, ASR word-for-word except 'houseness' split as 'house-ness' (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.1: \"So is a house. And house takes the same ending: houseness, what makes a house a house.\" 4.29125 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 127, not time-stretched, 19 syl pace 5.308 syl/s speech-only, ASR word-for-word except 'houseness' split as 'house-ness' (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.29125,
+   "speech_s": [
+    0.0,
+    4.29
+   ]
   },
   "skel-cap-b091.1": {
    "src": "assets/skeleton/captions/B091.1.png",
@@ -400,7 +460,12 @@
   "ravi-b091.2": {
    "src": "assets/audio/voice/placeholder-ravi/B091.2_ravi.wav",
    "sha256": "c9098e1fc770f2b3ccff8aae7e7b1470ac38a81fc30b7bff25e053792162e802",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.2: \"Boatness, houseness: different words, the same kind of idea.\" 3.834667 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 112, not time-stretched, 16 syl pace 4.978 syl/s speech-only, ASR word-for-word except 'boatness, houseness' split as 'boat-ness, house-ness' (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.2: \"Boatness, houseness: different words, the same kind of idea.\" 3.834667 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 112, not time-stretched, 16 syl pace 4.978 syl/s speech-only, ASR word-for-word except 'boatness, houseness' split as 'boat-ness, house-ness' (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.834667,
+   "speech_s": [
+    0.0,
+    3.83
+   ]
   },
   "skel-cap-b091.2": {
    "src": "assets/skeleton/captions/B091.2.png",
@@ -410,7 +475,12 @@
   "ravi-b091.3": {
    "src": "assets/audio/voice/placeholder-ravi/B091.3_ravi.wav",
    "sha256": "6e10d100fc232e3d08c23e895832243c3bad0e8f07ad8009d933433d6e187203",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.3: \"And every invention starts as an idea.\" 2.430458 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 122, not time-stretched, 12 syl pace 5.288 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.3: \"And every invention starts as an idea.\" 2.430458 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 122, not time-stretched, 12 syl pace 5.288 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.430458,
+   "speech_s": [
+    0.0,
+    2.43
+   ]
   },
   "skel-cap-b091.3": {
    "src": "assets/skeleton/captions/B091.3.png",
@@ -420,7 +490,12 @@
   "ravi-b091.4": {
    "src": "assets/audio/voice/placeholder-ravi/B091.4_ravi.wav",
    "sha256": "49d58834ec88ab6ebc6923439d475e1dd5e0952792f278126ea42950f7288b87",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.4: \"Ideas can be new, useful, clever. Newness, usefulness, cleverness.\" 4.139417 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 130, not time-stretched, 18 syl pace 4.862 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.4: \"Ideas can be new, useful, clever. Newness, usefulness, cleverness.\" 4.139417 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 130, not time-stretched, 18 syl pace 4.862 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.139417,
+   "speech_s": [
+    0.0,
+    4.13
+   ]
   },
   "skel-cap-b091.4": {
    "src": "assets/skeleton/captions/B091.4.png",
@@ -438,107 +513,93 @@
    {
     "id": "voice-b090",
     "asset": "ravi-b090",
-    "time": [
-     769.206189,
-     773.288772
-    ],
     "gain": 0.891,
     "why": "B090 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 129, 17 syl pace 5.329 syl/s speech-only (-35 dB d=0.05), ASR exact except 'ness' heard as 'NES' (alternate s126 same; ear check owed), never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b090",
      "previous": null
-    }
+    },
+    "beat": "B090",
+    "at": 0.25
    },
    {
     "id": "voice-b090.1",
     "asset": "ravi-b090.1",
-    "time": [
-     773.738772,
-     778.74323
-    ],
     "gain": 0.891,
     "why": "B090.1 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 89, 22 syl pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b090.1",
      "previous": null
-    }
+    },
+    "beat": "B090.1",
+    "at": 0.25
    },
    {
     "id": "voice-b091",
     "asset": "ravi-b091",
-    "time": [
-     779.19323,
-     780.778855
-    ],
     "gain": 0.891,
     "why": "B091 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 124, 7 syl pace 4.845 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b091",
      "previous": null
-    }
+    },
+    "beat": "B091",
+    "at": 0.25
    },
    {
     "id": "voice-b091.1",
     "asset": "ravi-b091.1",
-    "time": [
-     781.228855,
-     785.520105
-    ],
     "gain": 0.891,
     "why": "B091.1 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 127, 19 syl pace 5.308 syl/s speech-only (-35 dB d=0.05), ASR word-for-word except 'houseness' split as 'house-ness', never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b091.1",
      "previous": null
-    }
+    },
+    "beat": "B091.1",
+    "at": 0.25
    },
    {
     "id": "voice-b091.2",
     "asset": "ravi-b091.2",
-    "time": [
-     785.970105,
-     789.804772
-    ],
     "gain": 0.891,
     "why": "B091.2 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 112, 16 syl pace 4.978 syl/s speech-only (-35 dB d=0.05), ASR word-for-word except 'boatness, houseness' split as 'boat-ness, house-ness', never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b091.2",
      "previous": null
-    }
+    },
+    "beat": "B091.2",
+    "at": 0.25
    },
    {
     "id": "voice-b091.3",
     "asset": "ravi-b091.3",
-    "time": [
-     790.254772,
-     792.68523
-    ],
     "gain": 0.891,
     "why": "B091.3 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 122, 12 syl pace 5.288 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b091.3",
      "previous": null
-    }
+    },
+    "beat": "B091.3",
+    "at": 0.25
    },
    {
     "id": "voice-b091.4",
     "asset": "ravi-b091.4",
-    "time": [
-     793.13523,
-     797.274647
-    ],
     "gain": 0.891,
     "why": "B091.4 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 130, 18 syl pace 4.862 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b091.4",
      "previous": null
-    }
+    },
+    "beat": "B091.4",
+    "at": 0.25
    }
   ]
  }

@@ -12,8 +12,6 @@
    "job": "ALT-ADD-B082b",
    "fork_beat": "B082.2",
    "rejoin_beat": "B082.4",
-   "fork": 639.770941,
-   "rejoin": 645.793983,
    "default": "a",
    "decided": null,
    "options": [
@@ -30,15 +28,12 @@
      "id": "b",
      "label": "B · “sail to sailed”",
      "picture": "own",
-     "length": 6.39,
      "why": "Exactly one wording change, 'sail becomes sailed' -> 'sail to sailed', scope minor, parallel X-to-Y step form; pace in band on the Ravi ALT take, never time-stretched. Option length 6.39 < inline span 6.803, so no beat lengthening needed if picked (job's 4.1s dur was stale vs skeleton clock).",
      "src": "src: jobs/ctx/5385.md ALT-ADD-B082b (from TX-B082b row 5208); context/B082b.md ## TX + concept.C081-085-4; context/B081.md style.step_symbol/style.colours/style.type; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B082.2",
        "unit": "U06",
-       "start": 0,
-       "end": 6.39,
        "arc": "ARC-10",
        "written": {
         "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail to sailed."
@@ -56,7 +51,11 @@
        "audio": {
         "voice": "voice-alt-b082b-b",
         "pace_syll_s": 5.22
-       }
+       },
+       "timing": {
+        "hold_s": 6.39
+       },
+       "src": "src: jobs/ctx/5385.md ALT-ADD-B082b (from TX-B082b row 5208); context/B082b.md ## TX + concept.C081-085-4; context/B081.md style.step_symbol/style.colours/style.type; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -97,17 +96,15 @@
       {
        "id": "voice-alt-b082b-b",
        "asset": "alt-b082b-b-voice",
-       "time": [
-        0.25,
-        6.19
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b082b-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B082.2",
+       "at": 0.32
       }
      ]
     }
@@ -118,7 +115,12 @@
   "alt-b082b-b-voice": {
    "src": "assets/audio/voice/alt/B082b-b_ravi.wav",
    "sha256": "3521125f9fab4b3d272681a62943f88fabc3f2fd04970e24d00f1922726c5904",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 122, words exactly as the option's narration, never fal/clone, not time-stretched; 24 syl manual recount / 4.60 s speech-only at -35 dBFS governing, pauses 0.48/0.20/0.43 excluded, = 5.22 syl/s; -40 dB disclosed 24/4.77=5.03; band 4.8-5.4; 48 kHz mono 24-bit, 5.94 s file trimmed to speech -0.2/+0.15 s clipped at 0, speech-span RMS -22.5 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B082b-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 122, words exactly as the option's narration, never fal/clone, not time-stretched; 24 syl manual recount / 4.60 s speech-only at -35 dBFS governing, pauses 0.48/0.20/0.43 excluded, = 5.22 syl/s; -40 dB disclosed 24/4.77=5.03; band 4.8-5.4; 48 kHz mono 24-bit, 5.94 s file trimmed to speech -0.2/+0.15 s clipped at 0, speech-span RMS -22.5 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B082b-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 5.94,
+   "speech_s": [
+    0.07,
+    5.87
+   ]
   },
   "alt-b082b-b-cap": {
    "src": "assets/alt/captions/B082b-b.png",

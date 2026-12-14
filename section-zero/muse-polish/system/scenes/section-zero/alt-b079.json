@@ -9,8 +9,6 @@
    "job": "ALT-ADD-B079",
    "fork_beat": "B079",
    "rejoin_beat": "B079.1",
-   "fork": 574.462648,
-   "rejoin": 579.004815,
    "default": "a",
    "decided": null,
    "options": [
@@ -27,15 +25,12 @@
      "id": "b",
      "label": "B · “many, many more than three”",
      "picture": "own",
-     "length": 8.5,
      "why": "One sentence only changed (scope minor): 'The concept space has room for many more.' -> 'But this space has room for many, many more than three.'; pace into band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5384.md ALT-ADD-B079 (from TX-B079 row 5202); context/B079.md ## TX + CONCEPTS C076-080-4; HADI_ARC_20261211-1635.md:31-34 ARC-10; comment-ledger.md:32; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B079",
        "unit": "U06",
-       "start": 0,
-       "end": 8.5,
        "arc": "ARC-10",
        "written": {
         "narration": "This is our concept space. We chose three directions for this view of the houses. But this space has room for many, many more than three."
@@ -53,7 +48,11 @@
        "audio": {
         "voice": "voice-alt-b079-b",
         "pace_syll_s": 5.11
-       }
+       },
+       "timing": {
+        "hold_s": 8.5
+       },
+       "src": "src: jobs/ctx/5384.md ALT-ADD-B079 (from TX-B079 row 5202); context/B079.md ## TX + CONCEPTS C076-080-4; HADI_ARC_20261211-1635.md:31-34 ARC-10; comment-ledger.md:32; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -94,17 +93,15 @@
       {
        "id": "voice-alt-b079-b",
        "asset": "alt-b079-b-voice",
-       "time": [
-        0.25,
-        8.3
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b079-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B079",
+       "at": 0.33
       }
      ]
     }
@@ -115,7 +112,12 @@
   "alt-b079-b-voice": {
    "src": "assets/audio/voice/alt/B079-b_ravi.wav",
    "sha256": "1501ba0954266659427fdd6a444ea19ff1cdbb2f6eac0f56d77d149a5f56489a",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 106, words exactly as the option's narration, never fal/clone, not time-stretched; 33 syll manual recount (6+13+14) / 6.46 s speech-only at -35 dBFS, pauses [0.44, 0.24, 0.38, 0.14, 0.15] s excluded, = 5.11 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 8.05 s file trimmed speech -0.2/+0.15 s, speech RMS -22.4 dBFS, peak -2.0 dBFS). Named like the future clone take B079-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 106, words exactly as the option's narration, never fal/clone, not time-stretched; 33 syll manual recount (6+13+14) / 6.46 s speech-only at -35 dBFS, pauses [0.44, 0.24, 0.38, 0.14, 0.15] s excluded, = 5.11 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 8.05 s file trimmed speech -0.2/+0.15 s, speech RMS -22.4 dBFS, peak -2.0 dBFS). Named like the future clone take B079-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 8.05,
+   "speech_s": [
+    0.08,
+    8.04
+   ]
   },
   "alt-b079-b-cap": {
    "src": "assets/alt/captions/B079-b.png",

@@ -83,7 +83,11 @@ def resolve(spec, root_path):
 
 def load(path):
     path = pathlib.Path(path)
-    return resolve(json.loads(path.read_text()), path)
+    spec = resolve(json.loads(path.read_text()), path)
+    if spec.get('sequence'):            # beat compartments: derive every film time (scene_sequence.py)
+        import scene_sequence
+        spec = scene_sequence.resolve(spec)
+    return spec
 
 
 def fragment_files(path):

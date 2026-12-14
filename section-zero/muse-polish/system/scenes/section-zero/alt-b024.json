@@ -8,8 +8,6 @@
    "job": "ALT-ADD-B024",
    "fork_beat": "B024",
    "rejoin_beat": "B025",
-   "fork": 154.56115,
-   "rejoin": 160.46115,
    "default": "a",
    "decided": null,
    "options": [
@@ -26,15 +24,12 @@
      "id": "b",
      "label": "B · “on the plane”",
      "picture": "own",
-     "length": 7.53,
      "why": "Exactly 1 minor same-meaning change: add 'on the plane' to the closing question; matches the picture (yacht slides across the tray to settle below the galleon at same Size x).",
      "src": "src: jobs/ctx/5148.md TX-B024 verdict change/effective yes; context/B024.md ## TX 2026-12-11 21:45 EST; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
      "beats": [
       {
        "id": "B024",
        "unit": "U03",
-       "start": 0,
-       "end": 7.53,
        "arc": "ARC-3",
        "written": {
         "narration": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go on the plane?"
@@ -52,7 +47,11 @@
        "audio": {
         "voice": "voice-alt-b024-b",
         "pace_syll_s": 5.04
-       }
+       },
+       "timing": {
+        "hold_s": 7.53
+       },
+       "src": "src: jobs/ctx/5148.md TX-B024 verdict change/effective yes; context/B024.md ## TX 2026-12-11 21:45 EST; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD"
       }
      ],
      "nodes": [
@@ -93,17 +92,15 @@
       {
        "id": "voice-alt-b024-b",
        "asset": "alt-b024-b-voice",
-       "time": [
-        0.25,
-        7.33
-       ],
        "gain": 0.891,
        "why": "this option's line, 0.25 s lead, -1 dB gain",
        "voices": {
         "hadi": null,
         "ravi": "alt-b024-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B024",
+       "at": 0.32
       }
      ]
     }
@@ -114,7 +111,12 @@
   "alt-b024-b-voice": {
    "src": "assets/audio/voice/alt/B024-b_ravi.wav",
    "sha256": "5f1a3a6ca1c68aef6fa0ee66f3dcd017f66b29fa7c9e7fc933af811dc14d2fc2",
-   "note": "Ravi TTS draft for A/B (tts speak speed 97, words exactly as narration, never time-stretched; 29 syl / 5.76 s speech = 5.04 syl/s, 48 kHz mono 24-bit). Clone swap later = B024-b_hadi.wav only if Hadi approves wording."
+   "note": "Ravi TTS draft for A/B (tts speak speed 97, words exactly as narration, never time-stretched; 29 syl / 5.76 s speech = 5.04 syl/s, 48 kHz mono 24-bit). Clone swap later = B024-b_hadi.wav only if Hadi approves wording.",
+   "dur_s": 7.08,
+   "speech_s": [
+    0.07,
+    7.08
+   ]
   },
   "alt-b024-b-cap": {
    "src": "assets/alt/captions/B024-b_caption.png",

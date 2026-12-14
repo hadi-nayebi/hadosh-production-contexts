@@ -11,8 +11,6 @@
    "job": "ALT-ADD-B086b",
    "fork_beat": "B086.2",
    "rejoin_beat": "B086.3",
-   "fork": 691.692023,
-   "rejoin": 700.099731,
    "default": "a",
    "decided": null,
    "options": [
@@ -29,15 +27,12 @@
      "id": "b",
      "label": "B · “language model”",
      "picture": "own",
-     "length": 6.08,
      "why": "Exactly one-word insertion, 'a model' -> 'a language model', scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5389.md ALT-ADD-B086b (from TX-B086b row 5216); context/B086b.md CONCEPTS C086-090-3 + PICTURE/PROPOSED; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md ARC-12",
      "beats": [
       {
        "id": "B086.2",
        "unit": "U06",
-       "start": 0,
-       "end": 6.08,
        "arc": "ARC-12",
        "written": {
         "narration": "How does a language model learn steps like this? Its training text holds millions of translated sentences."
@@ -55,7 +50,11 @@
        "audio": {
         "voice": "voice-alt-b086b-b",
         "pace_syll_s": 5.01
-       }
+       },
+       "timing": {
+        "hold_s": 6.08
+       },
+       "src": "src: jobs/ctx/5389.md ALT-ADD-B086b (from TX-B086b row 5216); context/B086b.md CONCEPTS C086-090-3 + PICTURE/PROPOSED; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md ARC-12"
       }
      ],
      "nodes": [
@@ -96,17 +95,15 @@
       {
        "id": "voice-alt-b086b-b",
        "asset": "alt-b086b-b-voice",
-       "time": [
-        0.25,
-        5.88
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b086b-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B086.2",
+       "at": 0.29
       }
      ]
     }
@@ -117,7 +114,12 @@
   "alt-b086b-b-voice": {
    "src": "assets/audio/voice/alt/B086b-b_ravi.wav",
    "sha256": "bfa3d9bb04e419129ba96dada2dc6f8969bc3aaa246dfa164071654d8d333d48",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 112, words exactly as the option's narration, not time-stretched, never fal/clone; 25 syll manual recount / 4.99 s speech-only at -35 dBFS 10 ms windows, pauses [0.43] s excluded = 5.01 syll/s, band 4.8-5.4; disclosed -40 dBFS 5.13 s = 4.87 syll/s; 48 kHz mono 24-bit, 5.63 s file, speech-span RMS -21.4 dBFS, peak -2.0 dBFS). Named like the future clone take B086b-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 112, words exactly as the option's narration, not time-stretched, never fal/clone; 25 syll manual recount / 4.99 s speech-only at -35 dBFS 10 ms windows, pauses [0.43] s excluded = 5.01 syll/s, band 4.8-5.4; disclosed -40 dBFS 5.13 s = 4.87 syll/s; 48 kHz mono 24-bit, 5.63 s file, speech-span RMS -21.4 dBFS, peak -2.0 dBFS). Named like the future clone take B086b-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 5.63,
+   "speech_s": [
+    0.04,
+    5.54
+   ]
   },
   "alt-b086b-b-cap": {
    "src": "assets/alt/captions/B086b-b.png",

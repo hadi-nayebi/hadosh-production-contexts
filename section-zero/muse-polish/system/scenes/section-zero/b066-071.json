@@ -8,8 +8,6 @@
   {
    "id": "B066",
    "unit": "U05",
-   "start": 500.188897,
-   "end": 507.479564,
    "arc": "ARC-9",
    "written": {
     "narration": "At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age."
@@ -41,13 +39,18 @@
      "LAYER-B066-2 main assets (13-ray homes map, flat)",
      "LAYER-B066-4 pulses (tip/map/homes/floor/age, explicit scale keys)"
     ]
-   }
+   },
+   "timing": {
+    "src": [
+     500.188897,
+     507.479564
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B066"
   },
   {
    "id": "B067",
    "unit": "U05",
-   "start": 507.479564,
-   "end": 514.033772,
    "arc": "ARC-9",
    "written": {
     "narration": "A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?"
@@ -82,13 +85,18 @@
      "LAYER-B067-2 main assets (carried 13-ray homes map + '?' chip)",
      "LAYER-B067-4 pulses ('property' chip 440.716, 'homes' cabin+manor 441.756; Speed/boats off-screen, third = chip still entering; explicit scale keys)"
     ]
-   }
+   },
+   "timing": {
+    "src": [
+     507.479564,
+     514.033772
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B067"
   },
   {
    "id": "B068",
    "unit": "U05",
-   "start": 514.033772,
-   "end": 520.552689,
    "arc": "ARC-9",
    "written": {
     "narration": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts."
@@ -118,13 +126,18 @@
     "layers_done": [
      "LAYER-B068-2 main assets (13-ray fan, flat)"
     ]
-   }
+   },
+   "timing": {
+    "src": [
+     514.033772,
+     520.552689
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B068"
   },
   {
    "id": "B068.1",
    "unit": "U05",
-   "start": 520.552689,
-   "end": 527.104189,
    "arc": "ARC-9",
    "written": {
     "narration": "Now the cabin and the cottage pull apart. And homes built from the same material start to point together."
@@ -143,13 +156,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B068.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     520.552689,
+     527.104189
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B068.1"
   },
   {
    "id": "B071",
    "unit": "U05",
-   "start": 527.104189,
-   "end": 532.983356,
    "arc": "ARC-9",
    "written": {
     "narration": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
@@ -181,7 +199,14 @@
      "LAYER-B071-2 main assets (13 cream rays + centre glow, static; camera/re-base shared arrow, pulses, house label owed LAYER-B071-3/4)",
      "LAYER-B071-3 camera (one eased pull-back scale 1.00->0.72, rays dim 0.45, centre glow 1.8x; origin-travel/mean-recolour gaps named in node why)"
     ]
-   }
+   },
+   "timing": {
+    "src": [
+     527.104189,
+     532.983356
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B071"
   }
  ],
  "nodes": {
@@ -357,7 +382,7 @@
         }
        ]
       },
-      "why": "floor-area axis line arrives with its label (cut 439.07-440.0, B066.md EVENTS; node=cut-3.482 beat-boundary mapping); same geometry/ink as b068 axis so the pair carries unchanged (style sheet rule 1). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' \u2014 /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "why": "floor-area axis line arrives with its label (cut 439.07-440.0, B066.md EVENTS; node=cut-3.482 beat-boundary mapping); same geometry/ink as b068 axis so the pair carries unchanged (style sheet rule 1). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' — /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -411,7 +436,7 @@
         }
        ]
       },
-      "why": "age axis line arrives with its label (cut 440.1-440.3); same geometry/ink as b068 axis. LAYER-B066-4 pulse: swells 1.10x on spoken 'age' \u2014 vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "why": "age axis line arrives with its label (cut 440.1-440.3); same geometry/ink as b068 axis. LAYER-B066-4 pulse: swells 1.10x on spoken 'age' — vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -475,7 +500,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 1 'timber cabin' (48 m2, 75 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -542,7 +567,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 2 'wood bungalow' (92 m2, 32 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -609,7 +634,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 3 'frame farmhouse' (185 m2, 115 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -676,7 +701,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 4 'timber lodge' (260 m2, 22 yr, wood); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -743,7 +768,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -810,7 +835,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -877,7 +902,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -944,7 +969,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1011,7 +1036,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1078,7 +1103,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1145,7 +1170,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 10 'stone farmhouse' (174 m2, 94 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1212,7 +1237,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 11 'stone manor' (284 m2, 135 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1279,7 +1304,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' \u2014 /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' \u2014 /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 12 'stone courtyard house' (135 m2, 56 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1341,7 +1366,7 @@
       "fill": {
        "color": "#F9D274"
       },
-      "why": "house mean arrow seen end-on = glowing centre (purpose_return.py:191-193 width 5.5 BGR(116,210,249)=#F9D274; cut centre px #E3D09D glow-blended, B066.md ASSETS). LAYER-B066-4 pulses: centre glow (house-arrow tip seen end-on) swells 1.10x on spoken 'tip' \u2014 /t/ burst clip +0.580 s = node 431.815, peak 431.795 = onset -20 ms (plans/context/B066.md:65 tip-pulse proposal); and with the rays on 'map' peak 433.615; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3). 'house' gets no pulse: peak would be node 432.225, 0.43 s after tip (<0.5 s, SYNC rule 9) and the house label has faded out by 432.12.",
+      "why": "house mean arrow seen end-on = glowing centre (purpose_return.py:191-193 width 5.5 BGR(116,210,249)=#F9D274; cut centre px #E3D09D glow-blended, B066.md ASSETS). LAYER-B066-4 pulses: centre glow (house-arrow tip seen end-on) swells 1.10x on spoken 'tip' — /t/ burst clip +0.580 s = node 431.815, peak 431.795 = onset -20 ms (plans/context/B066.md:65 tip-pulse proposal); and with the rays on 'map' peak 433.615; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3). 'house' gets no pulse: peak would be node 432.225, 0.43 s after tip (<0.5 s, SYNC rule 9) and the house label has faded out by 432.12.",
       "origin": [
        0.5,
        0.497222
@@ -1518,7 +1543,7 @@
        131,
        31
       ],
-      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' \u2014 /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'floor' — /f/ frication onset clip +4.600 s = node 435.835, peak 435.815 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -1563,7 +1588,7 @@
        57,
        32
       ],
-      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'age' \u2014 vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
+      "why": "axis label, no units (Age decided GAPCLOSE-0843-A, not History; floor area exact term Doc B066); same asset/box as B068 so it carries unchanged (style rule 1). Fades in with its axis line on the spoken word (cut timing, node=cut-3.482). LAYER-B066-4 pulse: swells 1.10x on spoken 'age' — vowel onset after silence clip +5.820 s = node 437.055, peak 437.035 = onset -20 ms; attack 0.15 / release 0.20, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; plans/context/B066.md:283 pulse-on-axis proposal).",
       "tracks": {
        "opacity": [
         [
@@ -3106,7 +3131,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "origin": [
        0.5,
        0.497222
@@ -3159,7 +3184,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 5 'brick terrace' (78 m2, 110 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -3223,7 +3248,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "origin": [
        0.5,
        0.497222
@@ -3276,7 +3301,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 6 'brick duplex' (152 m2, 45 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -3340,7 +3365,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "origin": [
        0.5,
        0.497222
@@ -3393,7 +3418,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 7 'brick villa' (227 m2, 84 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -3457,7 +3482,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "origin": [
        0.5,
        0.497222
@@ -3510,7 +3535,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 8 'brick townhouse' (101 m2, 12 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -3574,7 +3599,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "origin": [
        0.5,
        0.497222
@@ -3627,7 +3652,7 @@
         "color": "#E392AA"
        }
       },
-      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' \u2014 /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
+      "why": "home 13 'brick home 13 (seeded)' (248 m2, 100 yr, brick); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. brick ink fades in over 0.3 s from the spoken 'brick' onset (grouped set, GAPCLOSE-B068-0835). LAYER-B068-4 pulse: brick group swells 1.10x from the fan origin (640,358) on spoken 'brick' — /b/ burst measured on the placed Ravi take at clip +0.430 s = node 443.511 (film 445.644); peak 443.491 = onset - 20 ms, attack 0.15 s / release 0.20 s (plans/knowledge/SYNC.md rules 1, 9, shape check 3). Only pulse in B068: 'wood' peak would fall before the fan enters (443.081), 'stone' peak 443.781 is 0.29 s after brick (< 0.5 s), price/durability have no on-screen object.",
       "tracks": {
        "opacity": [
         [
@@ -4971,7 +4996,12 @@
   "ravi-b066": {
    "src": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
    "sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B066: \"At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.\" 6.840667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 111, not time-stretched, 30 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B066: \"At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.\" 6.840667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 111, not time-stretched, 30 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.840667,
+   "speech_s": [
+    0.0,
+    6.84
+   ]
   },
   "skel-cap-b066": {
    "src": "assets/skeleton/captions/B066.png",
@@ -5006,7 +5036,12 @@
   "ravi-b067": {
    "src": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
    "sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B067: \"A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?\" 6.104208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B067: \"A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?\" 6.104208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.104208,
+   "speech_s": [
+    0.0,
+    6.1
+   ]
   },
   "skel-cap-b067": {
    "src": "assets/skeleton/captions/B067.png",
@@ -5016,7 +5051,12 @@
   "ravi-b068": {
    "src": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
    "sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B068: \"Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.\" 6.068917 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 133, not time-stretched, 24 syl pace 4.904 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068: \"Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.\" 6.068917 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 133, not time-stretched, 24 syl pace 4.904 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.068917,
+   "speech_s": [
+    0.0,
+    6.06
+   ]
   },
   "skel-cap-b068": {
    "src": "assets/skeleton/captions/B068.png",
@@ -5051,7 +5091,12 @@
   "ravi-b068.1": {
    "src": "assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
    "sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B068.1: \"Now the cabin and the cottage pull apart. And homes built from the same material start to point together.\" 6.1015 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 110, not time-stretched, 27 syl pace 5.286 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B068.1: \"Now the cabin and the cottage pull apart. And homes built from the same material start to point together.\" 6.1015 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 110, not time-stretched, 27 syl pace 5.286 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.1015,
+   "speech_s": [
+    0.0,
+    6.1
+   ]
   },
   "skel-cap-b068.1": {
    "src": "assets/skeleton/captions/B068.1.png",
@@ -5061,7 +5106,12 @@
   "ravi-b071": {
    "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
    "sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B071: \"Pulling back from the house local space, the arrows draw together into the shared direction for house.\" 5.429167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.063 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B071: \"Pulling back from the house local space, the arrows draw together into the shared direction for house.\" 5.429167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.063 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.429167,
+   "speech_s": [
+    0.0,
+    5.42
+   ]
   },
   "skel-cap-b071": {
    "src": "assets/skeleton/captions/B071.png",
@@ -5074,77 +5124,67 @@
    {
     "id": "voice-b066",
     "asset": "ravi-b066",
-    "time": [
-     500.438897,
-     507.279564
-    ],
     "gain": 0.891,
     "why": "B066 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 111, 30 syl pace 5.114 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b066",
      "previous": null
-    }
+    },
+    "beat": "B066",
+    "at": 0.25
    },
    {
     "id": "voice-b067",
     "asset": "ravi-b067",
-    "time": [
-     507.729564,
-     513.833772
-    ],
     "gain": 0.891,
     "why": "B067 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.01 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b067",
      "previous": null
-    }
+    },
+    "beat": "B067",
+    "at": 0.25
    },
    {
     "id": "voice-b068",
     "asset": "ravi-b068",
-    "time": [
-     514.283772,
-     520.352689
-    ],
     "gain": 0.891,
     "why": "B068 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 133, 24 syl pace 4.904 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b068",
      "previous": null
-    }
+    },
+    "beat": "B068",
+    "at": 0.25
    },
    {
     "id": "voice-b068.1",
     "asset": "ravi-b068.1",
-    "time": [
-     520.802689,
-     526.904189
-    ],
     "gain": 0.891,
     "why": "B068.1 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 110, 27 syl pace 5.286 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b068.1",
      "previous": null
-    }
+    },
+    "beat": "B068.1",
+    "at": 0.25
    },
    {
     "id": "voice-b071",
     "asset": "ravi-b071",
-    "time": [
-     527.354189,
-     532.783356
-    ],
     "gain": 0.891,
     "why": "B071 line, Ravi placeholder TX-U07-LOCK (row 10628): locked Unit 7 wording (plans/context/units/unit-07/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 01:00), tts speed 118, 25 syl pace 5.063 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b071",
      "previous": null
-    }
+    },
+    "beat": "B071",
+    "at": 0.25
    }
   ]
  }

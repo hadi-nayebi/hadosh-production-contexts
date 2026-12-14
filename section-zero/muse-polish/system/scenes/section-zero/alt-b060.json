@@ -12,14 +12,18 @@
   "alt-b060-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 98, words exactly as option narration, never fal, not time-stretched; recount 30 syl (10+20) / 5.95 s speech-only = 5.04 syl/s (review-corrected, row 5262), band 4.8-5.4, -40 dB disclosed 6.57 s = 4.57 syl/s threshold-sensitive; 10 ms RMS -35 dBFS governing, pauses >=0.10 s excluded (0.60 s), speech span 0.10-6.65 s; trimmed 0.00-6.80 s, gain +2.0 dB, 48 kHz mono 24-bit, 6.800 s, speech RMS -20.60 dBFS (below ~-19.5 target: peak cap binds first), peak -2.07 dBFS). Clone swap B060-b_hadi.wav only if Hadi approves wording as final.",
    "sha256": "df5b8040d5ea8acaae3c4cfeec9ba5ee02fb918ffb5e6370353536a4ea3518e2",
-   "src": "assets/audio/voice/alt/B060-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B060-b_ravi.wav",
+   "dur_s": 6.8,
+   "speech_s": [
+    0.04,
+    6.8
+   ]
   }
  },
  "variants": {
   "alt-b060": {
    "decided": null,
    "default": "a",
-   "fork": 454.974503,
    "fork_beat": "B060",
    "job": "ALT-ADD-B060",
    "options": [
@@ -38,16 +42,14 @@
        "asset": "alt-b060-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b060-b",
-       "time": [
-        0.25,
-        7.05
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b060-b-voice"
        },
-       "why": "this option's line, 0.25 s lead, -1 dB gain"
+       "why": "this option's line, 0.25 s lead, -1 dB gain",
+       "beat": "B060",
+       "at": 0.29
       }
      ],
      "beats": [
@@ -57,10 +59,8 @@
         "pace_syll_s": 5.04,
         "voice": "voice-alt-b060-b"
        },
-       "end": 7.25,
        "id": "B060",
        "unit": "U05",
-       "start": 0,
        "visual": {
         "layers": [
          {
@@ -73,12 +73,15 @@
        },
        "written": {
         "narration": "Here we can choose different properties. Group the boats by purpose, and similar directions now mean similar uses."
-       }
+       },
+       "timing": {
+        "hold_s": 7.25
+       },
+       "src": "src: jobs/ctx/5262.md (ALT-ADD-B060) + 5184.md TX-B060 change verdict; context/B060.md ## TX; context/HADI_ARC_20261211-1635.md:31 ARC-8; final_script.json:593-600; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI"
       }
      ],
      "id": "b",
      "label": "B · “different properties”",
-     "length": 7.25,
      "nodes": [
       {
        "asset": "skel-black",
@@ -118,7 +121,6 @@
      "why": "Exactly 1 phrase change, \"a different view\" -> \"different properties\"; matches the on-screen regroup (no camera move), echoes B059 properties/three and ARC-8 wording. Length 7.25 = 0.25 lead + 6.80 take + 0.2 tail, 0.544146 s over the beat's own 6.705854 s slot, so picking B shifts everything after the rejoin by +0.544146 s (player handles it); ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced/decided."
     }
    ],
-   "rejoin": 463.128168,
    "rejoin_beat": "B061",
    "why": "B060 wording: A = current line (\"Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.\"); B = \"Here we can choose different properties. Group the boats by purpose, and similar directions now mean similar uses.\" — one phrase matches the regroup (axes/chips fade, rays regroup into purpose clusters, no camera move) and lifts pace 4.60 -> 5.04 syl/s. Hadi picks in the video."
   }

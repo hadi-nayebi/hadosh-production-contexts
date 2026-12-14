@@ -15,14 +15,18 @@
   "alt-b097-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 108, words exactly as the option's narration, never fal/clone, not time-stretched; 42 syll manual recount 10+10+22 / 8.07 s speech-only pauses excluded at -35 dBFS governing = 5.20 syll/s, 8.44 s at -40 dBFS = 4.98 syll/s, band 4.8-5.4; pauses 0.27/0.48/0.38/0.18 s; 48 kHz mono 24-bit, 9.68 s file, span RMS -22.0 dBFS, peak -2.99 dBFS). Named like the future clone take B097-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
    "sha256": "fbfc2754cdeece5dd7a9323a50763528ad268d19e4a612ed9dbc4862b48ead28",
-   "src": "assets/audio/voice/alt/B097-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B097-b_ravi.wav",
+   "dur_s": 9.680375,
+   "speech_s": [
+    0.08,
+    9.59
+   ]
   }
  },
  "variants": {
   "alt-b097": {
    "decided": null,
    "default": "a",
-   "fork": 870.700085,
    "fork_beat": "B097",
    "job": "ALT-ADD-B097",
    "options": [
@@ -41,16 +45,14 @@
        "asset": "alt-b097-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b097-b",
-       "time": [
-        0.25,
-        9.93
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b097-b-voice"
        },
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "beat": "B097",
+       "at": 0.33
       }
      ],
      "beats": [
@@ -60,9 +62,7 @@
         "pace_syll_s": 5.2,
         "voice": "voice-alt-b097-b"
        },
-       "end": 10.13,
        "id": "B097",
-       "start": 0,
        "unit": "U08",
        "visual": {
         "layers": [
@@ -76,12 +76,15 @@
        },
        "written": {
         "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. Together, the three sentences form one paragraph direction: how the keeper got home."
-       }
+       },
+       "timing": {
+        "hold_s": 10.13
+       },
+       "src": "src: jobs/ctx/5410.md ALT-ADD-B097 (from TX-B097 row 5240); context/B097.md picture/direction_geometry/events (bracket + aqua 'lantern journey' arrow to PARA_TIP on 'together') + hadi_direction SENTENCES (paragraphs main point); HADI_ARC_20261211-1635.md ARC-15; final_script.json B097 (36 syl/8.2 s) + B096/B097a neighbours; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "id": "b",
      "label": "B · “one paragraph direction”",
-     "length": 10.13,
      "nodes": [
       {
        "asset": "skel-black",
@@ -121,9 +124,9 @@
      "why": "Exactly one phrase, third sentence 'The three sentences together tell us' -> 'Together, the three sentences form one paragraph direction:' (+6 syl, 36->42), naming what is on screen as the bracket closes and the aqua paragraph arrow beams to PARA_TIP (three sentence arrows combine into ONE paragraph direction) and planting B097a ('lands in the same place... your prompt, becomes a direction'); pace in band on the Ravi ALT take, never time-stretched. Option length 10.13 (0.25 lead + 9.68 take + 0.2 tail) exceeds the 8.45 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 879.286232,
    "rejoin_beat": "B097.1",
-   "why": "B097 wording: A = current line (36 syl); B rewrites the third sentence to 'Together, the three sentences form one paragraph direction: how the keeper got home.' (42 syl manual recount 10+10+22, Ravi take 5.20 syl/s speech-only at -35 dB governing, 4.98 at -40 dB, band 4.8-5.4) naming the on-screen paragraph direction (bracket closes, aqua arrow to PARA_TIP) and setting up B097a. Hadi picks in the video."
+   "why": "B097 wording: A = current line (36 syl); B rewrites the third sentence to 'Together, the three sentences form one paragraph direction: how the keeper got home.' (42 syl manual recount 10+10+22, Ravi take 5.20 syl/s speech-only at -35 dB governing, 4.98 at -40 dB, band 4.8-5.4) naming the on-screen paragraph direction (bracket closes, aqua arrow to PARA_TIP) and setting up B097a. Hadi picks in the video.",
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  }
 }

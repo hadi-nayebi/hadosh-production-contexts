@@ -169,12 +169,18 @@ s0 = 0
 for k in range(1, len(seq) + 1):
     if k < len(seq) and seq[k] == seq[k - 1] + 1 and not (anchorK.get(k) or {}).get('cue_e'): continue   # continuous: no edit
     bars = [seq[s0], seq[k - 1]]; at = round(tpos[s0], 4)
-    e = {'bars': bars, 'at': at}
+    _sb = sorted(times.items(), key=lambda kv: kv[1])   # edits anchor to beats, never seconds
+    _anchor = lambda t: ([b for b, st in _sb if st <= t + 1e-9][-1],
+                         round(t - [st for b, st in _sb if st <= t + 1e-9][-1], 6)) if _sb else t
+    _a = _anchor(at)
+    e = {'bars': bars, 'at': [_a[0], _a[1]] if isinstance(_a, tuple) else at}
     if not edits: e['pre_s'] = d0; why = 'score from its first bar on the film grid'
     else:
         sm = seam(bars[0], edits[-1]['bars'][1]); ax = anchorK.get(s0)
         if ax and ax.get('cue_e'):
-            e['cue'] = ax['cue_e']; e['seam'] = round(sm, 3)
+            e['cue'] = dict(ax['cue_e']); _o = _anchor(e['cue']['out_from'])
+            if isinstance(_o, tuple): e['cue']['out_from'] = [_o[0], _o[1]]
+            e['seam'] = round(sm, 3)
             why = (f"cue: bar {bars[0]} downbeat ON {ax['cue_e']['clip']} voice onset ({ax['t']:.3f} s; {ax['beat']} beat start "
                    f"{ax['beat_start']:.3f}); outgoing bar {edits[-1]['bars'][1]} fades from its downbeat {ax['cue_e']['out_from']:.3f} "
                    f"to 0 at the cue - {ax.get('why', '')}")
@@ -186,8 +192,8 @@ for k in range(1, len(seq) + 1):
     e['why'] = why
     edits.append(e); s0 = k
 Dclose = anchors[-1]['D'] + nend * bar
-gen = {'edits': edits, 'generated': {'by': 'tools/music_fill.py', 'times': src, 'end_s': round(end, 3),
-       'closing_downbeat_s': round(Dclose, 3)}}
+gen = {'edits': edits, 'generated': {'by': 'tools/music_fill.py', 'times': src,
+       'note': 'derived: end = last beat end; closing downbeat = last edit anchor + its bars'}}
 
 rep = {'times': src, 'end': end, 'segments': len(edits), 'joins': len(edits) - 1,
        'anchors': [{'beat': x['beat'], 'bar': x['bar'], 'beat_t': round(x['t'], 3), 'downbeat_t': round(x['D'], 3),

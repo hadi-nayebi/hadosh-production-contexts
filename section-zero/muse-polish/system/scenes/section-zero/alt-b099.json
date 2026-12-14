@@ -13,8 +13,6 @@
    "job": "ALT-ADD-B099",
    "fork_beat": "B099",
    "rejoin_beat": "B102",
-   "fork": 940.39115,
-   "rejoin": 948.461108,
    "default": "a",
    "decided": null,
    "options": [
@@ -31,15 +29,12 @@
      "id": "b",
      "label": "B · “add up to”",
      "picture": "own",
-     "length": 8.64,
      "why": "Exactly one verb change: 'carry' -> 'add up to' (35->36 syl); directions ADDING is the beat's point (ARC-15 ladder phrases->sentences->paragraphs->books, concept C096-100-5), proposed picture is sentence arrows head-to-tail collapsing into one book arrow, and it sets up B102's arrow borrowing from two directions. Pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5412.md ALT-ADD-B099 (from TX-B099 row 5242); context/B099.md CONCEPTS C096-100-5 + PROPOSED idea_sum_visible + NEIGHBOURS B099->B102; context/HADI_ARC_20261211-1635.md:38 ARC-15; final_script.json B099 (est 37 syl/7.9 s, start 796.16); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B099",
        "unit": "U08",
-       "start": 0,
-       "end": 8.64,
        "arc": "ARC-15",
        "written": {
         "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they add up to the whole journey."
@@ -57,7 +52,11 @@
        "audio": {
         "voice": "voice-alt-b099-b",
         "pace_syll_s": 5.09
-       }
+       },
+       "timing": {
+        "hold_s": 8.64
+       },
+       "src": "src: jobs/ctx/5412.md ALT-ADD-B099 (from TX-B099 row 5242); context/B099.md CONCEPTS C096-100-5 + PROPOSED idea_sum_visible + NEIGHBOURS B099->B102; context/HADI_ARC_20261211-1635.md:38 ARC-15; final_script.json B099 (est 37 syl/7.9 s, start 796.16); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -98,28 +97,32 @@
       {
        "id": "voice-alt-b099-b",
        "asset": "alt-b099-b-voice",
-       "time": [
-        0.25,
-        8.44
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b099-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B099",
+       "at": 0.33
       }
      ]
     }
-   ]
+   ],
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  },
  "assets": {
   "alt-b099-b-voice": {
    "src": "assets/audio/voice/alt/B099-b_ravi.wav",
    "sha256": "e88ac25208c529e02bf3e153d005938b0e9e67c109873ac9fb9efb83adffd5b1",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 110, words exactly as the option's narration, not time-stretched, never fal/clone; manual recount 36 syl (In1 one1 line1 the1 book1 is1 a-bout2 some-bod-y3 find-ing2 the1 way1 home1 =16; Each1 sen-tence2 adds1 a1 di-rec-tion3 and1 to-geth-er3 they1 add1 up1 to1 the1 whole1 jour-ney2 =20) / 7.07 s speech-only at -35 dBFS governing (segments 0.09-2.19/2.44-3.29/3.92-8.04, pauses 0.25+0.63 excluded) = 5.09 syl/s, band 4.8-5.4; -40 dBFS disclose 7.11 s = 5.06 syl/s, also in band; 48 kHz mono 24-bit, 8.19 s file, active speech RMS -20.69 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B099-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 110, words exactly as the option's narration, not time-stretched, never fal/clone; manual recount 36 syl (In1 one1 line1 the1 book1 is1 a-bout2 some-bod-y3 find-ing2 the1 way1 home1 =16; Each1 sen-tence2 adds1 a1 di-rec-tion3 and1 to-geth-er3 they1 add1 up1 to1 the1 whole1 jour-ney2 =20) / 7.07 s speech-only at -35 dBFS governing (segments 0.09-2.19/2.44-3.29/3.92-8.04, pauses 0.25+0.63 excluded) = 5.09 syl/s, band 4.8-5.4; -40 dBFS disclose 7.11 s = 5.06 syl/s, also in band; 48 kHz mono 24-bit, 8.19 s file, active speech RMS -20.69 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B099-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 8.19,
+   "speech_s": [
+    0.08,
+    8.09
+   ]
   },
   "alt-b099-b-cap": {
    "src": "assets/alt/captions/B099-b.png",

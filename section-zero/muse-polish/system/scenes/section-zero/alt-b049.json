@@ -8,8 +8,6 @@
    "job": "ALT-ADD-B049",
    "fork_beat": "B049",
    "rejoin_beat": "B050",
-   "fork": 324.996588,
-   "rejoin": 336.391421,
    "default": "a",
    "decided": null,
    "options": [
@@ -27,15 +25,12 @@
      "id": "b",
      "label": "B · “each boat”",
      "picture": "own",
-     "length": 8.25,
      "why": "Exactly one wording change, \"boat word\" -> \"boat\", scope minor, same meaning; pace 5.21 syl/s speech-only in band on the Ravi ALT take (option length 8.25 s fits the re-pinned 8.333438 s fork-rejoin window (314.500104->322.833542)), never time-stretched.",
      "src": "src: jobs/ctx/5173.md TX-B049 + context/B049.md ## TX; jobs/ctx/5254.md ALT-ADD-B049; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD; plans/context/HADI_ARC_20261211-1635.md ARC-5",
      "beats": [
       {
        "id": "B049",
        "unit": "U05",
-       "start": 0,
-       "end": 8.25,
        "arc": "ARC-5",
        "written": {
         "narration": "Remember this photograph? We gave each boat two numbers. One for size, one for history. Together they gave the word a direction."
@@ -53,7 +48,11 @@
        "audio": {
         "voice": "voice-alt-b049-b",
         "pace_syll_s": 5.21
-       }
+       },
+       "timing": {
+        "hold_s": 8.25
+       },
+       "src": "src: jobs/ctx/5173.md TX-B049 + context/B049.md ## TX; jobs/ctx/5254.md ALT-ADD-B049; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD; plans/context/HADI_ARC_20261211-1635.md ARC-5"
       }
      ],
      "nodes": [
@@ -94,17 +93,15 @@
       {
        "id": "voice-alt-b049-b",
        "asset": "alt-b049-b-voice",
-       "time": [
-        0.25,
-        8.25
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b049-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B049",
+       "at": 0.43
       }
      ]
     }
@@ -115,7 +112,12 @@
   "alt-b049-b-voice": {
    "src": "assets/audio/voice/alt/B049-b_ravi.wav",
    "sha256": "662e1596b77ba602f24cfe4c3d9e92928c0c2515a3e4b99d36c4956b59303977",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 106, words exactly as the option narration, never fal/clone/time-stretched; REDO after review: speed-128 take was 6.12 syl/s speech-only, worker had divided by span. 33 syll / 6.33 s net speech-only at -35 dBFS governing (10 ms RMS, gaps <=0.15 s bridged, segments 0.19-1.17, 1.47-2.43, 2.63-3.19, 3.50-5.19, 5.67-7.81) = 5.21 syll/s, band 4.8-5.4; -40 dBFS disclosed net 6.59 s = 5.01 syll/s. 48 kHz mono 24-bit, 8.00 s, speech RMS -18.7 dBFS, peak -2.0 dBFS). Caption 128 chars / 8.25 s option length = 15.5 CPS. Named like the future clone take B049-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 106, words exactly as the option narration, never fal/clone/time-stretched; REDO after review: speed-128 take was 6.12 syl/s speech-only, worker had divided by span. 33 syll / 6.33 s net speech-only at -35 dBFS governing (10 ms RMS, gaps <=0.15 s bridged, segments 0.19-1.17, 1.47-2.43, 2.63-3.19, 3.50-5.19, 5.67-7.81) = 5.21 syll/s, band 4.8-5.4; -40 dBFS disclosed net 6.59 s = 5.01 syll/s. 48 kHz mono 24-bit, 8.00 s, speech RMS -18.7 dBFS, peak -2.0 dBFS). Caption 128 chars / 8.25 s option length = 15.5 CPS. Named like the future clone take B049-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 8.000083,
+   "speech_s": [
+    0.18,
+    7.87
+   ]
   },
   "alt-b049-b-cap": {
    "src": "assets/alt/captions/B049-b.png",

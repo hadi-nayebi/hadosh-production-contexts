@@ -10,8 +10,6 @@
   {
    "id": "B056",
    "unit": "U05",
-   "start": 423.314274,
-   "end": 431.748816,
    "arc": "ARC-8",
    "written": {
     "narration": "Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view."
@@ -38,13 +36,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B056-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     423.314274,
+     431.748816
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B056"
   },
   {
    "id": "B057",
    "unit": "U05",
-   "start": 431.748816,
-   "end": 437.477441,
    "arc": "ARC-8",
    "written": {
     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
@@ -71,13 +74,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B057-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     431.748816,
+     437.477441
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B057"
   },
   {
    "id": "B058",
    "unit": "U05",
-   "start": 437.477441,
-   "end": 444.550316,
    "arc": "ARC-8",
    "written": {
     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
@@ -104,13 +112,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B058-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     437.477441,
+     444.550316
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B058"
   },
   {
    "id": "B059",
    "unit": "U05",
-   "start": 444.550316,
-   "end": 451.277795,
    "arc": "ARC-8",
    "written": {
     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
@@ -139,13 +152,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B059-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     444.550316,
+     451.277795
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B059"
   },
   {
    "id": "B059.1",
    "unit": "U05",
-   "start": 451.277795,
-   "end": 454.974503,
    "arc": "ARC-8",
    "written": {
     "narration": "So let's choose a different three."
@@ -176,13 +194,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "B060 axis relabel (price/carry/time) + ear/phone check"
-   }
+   },
+   "timing": {
+    "src": [
+     451.277795,
+     454.974503
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B059.1"
   },
   {
    "id": "B060",
    "unit": "U05",
-   "start": 454.974503,
-   "end": 463.72369,
    "arc": "ARC-8",
    "written": {
     "narration": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions."
@@ -209,7 +232,15 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B060-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     454.974503,
+     463.72369
+    ],
+    "dur_s": 8.153665
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B060"
   }
  ],
  "nodes": {
@@ -14675,7 +14706,12 @@
   "ravi-b056": {
    "src": "assets/audio/voice/placeholder-ravi/B056_ravi.wav",
    "sha256": "1c3f987a044366c5c0d30f7c92e3a13144b291fe9519c617130fc77acaf22167",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B056: \"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.\" 7.984542 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, not time-stretched, 34 syl pace 5.272 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B056: \"Now look back down that arrow, toward the local origin. As the shafts line up, the pattern from our second photograph comes back into view.\" 7.984542 s. TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, not time-stretched, 34 syl pace 5.272 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 7.984542,
+   "speech_s": [
+    0.0,
+    7.98
+   ]
   },
   "skel-cap-b056": {
    "src": "assets/skeleton/captions/B056.png",
@@ -14685,7 +14721,12 @@
   "ravi-b057": {
    "src": "assets/audio/voice/placeholder-ravi/B057_ravi.wav",
    "sha256": "c773f10a9314c9efe2a2451e4b812c0a9b917fb86c8cf90d1aa6d2141673333d",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B057 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B057 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 5.4,
+   "speech_s": [
+    0.13,
+    5.11
+   ]
   },
   "skel-cap-b057": {
    "src": "assets/skeleton/captions/B057.png",
@@ -14695,7 +14736,12 @@
   "ravi-b058": {
    "src": "assets/audio/voice/placeholder-ravi/B058_ravi.wav",
    "sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
-   "note": "Ravi TTS placeholder, SKEL-FIX-B058 new take speed 108, same words as final_script B058, not time-stretched, pace 5.05 syl/s speech-only (-35dB; 4.87 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder, SKEL-FIX-B058 new take speed 108, same words as final_script B058, not time-stretched, pace 5.05 syl/s speech-only (-35dB; 4.87 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 6.640333,
+   "speech_s": [
+    0.0,
+    6.64
+   ]
   },
   "skel-cap-b058": {
    "src": "assets/skeleton/captions/B058.png",
@@ -14705,7 +14751,12 @@
   "ravi-b059": {
    "src": "assets/audio/voice/placeholder-ravi/B059_ravi.wav",
    "sha256": "e738f28bd649c40463e47e0e13e2978f8516d7e1a66d98cae57d514eb8dbc3b4",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B059 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B059 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 6.3795,
+   "speech_s": [
+    0.21,
+    6.1
+   ]
   },
   "skel-cap-b059": {
    "src": "assets/skeleton/captions/B059.png",
@@ -14715,7 +14766,12 @@
   "ravi-b060": {
    "src": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
    "sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B060: \"Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.\" 8.273 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 109, not time-stretched, 37 syl pace 4.935 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B060: \"Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.\" 8.273 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 109, not time-stretched, 37 syl pace 4.935 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 8.273208,
+   "speech_s": [
+    0.04,
+    8.27
+   ]
   },
   "skel-cap-b060": {
    "src": "assets/skeleton/captions/B060.png",
@@ -14795,7 +14851,12 @@
   "ravi-b059.1": {
    "src": "assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
    "sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B059.1: \"So let's choose a different three.\" 1.697 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 142, not time-stretched, 8 syl pace 5.281 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B059.1: \"So let's choose a different three.\" 1.697 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 142, not time-stretched, 8 syl pace 5.281 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 1.696708,
+   "speech_s": [
+    0.0,
+    1.69
+   ]
   },
   "skel-cap-b059.1": {
    "src": "assets/skeleton/captions/B059.1.png",
@@ -14808,92 +14869,84 @@
    {
     "id": "voice-b056",
     "asset": "ravi-b056",
-    "time": [
-     423.564274,
-     431.548816
-    ],
     "gain": 0.891,
     "why": "B056 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, 34 syl pace 5.272 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b056",
      "previous": null
-    }
+    },
+    "beat": "B056",
+    "at": 0.25
    },
    {
     "id": "voice-b057",
     "asset": "ravi-b057",
-    "time": [
-     431.998816,
-     437.398816
-    ],
     "gain": 0.891,
     "why": "B057 line, Ravi placeholder SKEL-FIX-B057: onset = B056 speech end 369.247728 + 0.650 gap (clip lead 0.139708 at -35dB, d=0.05; take unchanged, pace 4.86 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b057",
      "previous": null
-    }
+    },
+    "beat": "B057",
+    "at": 0.38
    },
    {
     "id": "voice-b058",
     "asset": "ravi-b058",
-    "time": [
-     437.727441,
-     444.367774
-    ],
     "gain": 0.891,
     "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b058",
      "previous": null
-    }
+    },
+    "beat": "B058",
+    "at": 0.25
    },
    {
     "id": "voice-b059",
     "asset": "ravi-b059",
-    "time": [
-     444.800316,
-     451.179816
-    ],
     "gain": 0.891,
     "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b059",
      "previous": null
-    }
+    },
+    "beat": "B059",
+    "at": 0.46
    },
    {
     "id": "voice-b059.1",
     "asset": "ravi-b059.1",
-    "time": [
-     451.527795,
-     453.224503
-    ],
     "gain": 0.891,
     "why": "B059.1 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059 speech end 385.252333 + 0.650 gap; locked wording speed 142, 8 syl pace 5.281 syl/s, ASR exact; then 2.0 s silent slot-machine roll before B060. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b059.1",
      "previous": null
-    }
+    },
+    "beat": "B059.1",
+    "at": 0.25
    },
    {
     "id": "voice-b060",
     "asset": "ravi-b060",
-    "time": [
-     455.224503,
-     463.497711
-    ],
     "gain": 0.891,
     "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b060",
+     "ravi": {
+      "asset": "ravi-b060",
+      "len": 8.153665
+     },
      "previous": null
-    }
+    },
+    "beat": "B060",
+    "at": 0.29,
+    "len": 8.153665
    }
   ]
  }

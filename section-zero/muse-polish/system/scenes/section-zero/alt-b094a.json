@@ -14,14 +14,18 @@
   "alt-b094a-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 120, words exactly as the option's narration, never fal/clone, not time-stretched; 22 syll manual recount 4+10+8 / 4.34 s speech-only pauses excluded at -35 dBFS governing = 5.07 syll/s, 4.69 s at -40 dBFS = 4.69 syll/s disclosed, band 4.8-5.4 governing; pauses 0.26/0.16/0.22 s; 48 kHz mono 24-bit, 5.21 s file, span RMS -20.9 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B094a-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
    "sha256": "56cba8e76a303738ec24e3540b03f497599dbcfd228cf9a44ae4c776d1c526d6",
-   "src": "assets/audio/voice/alt/B094a-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B094a-b_ravi.wav",
+   "dur_s": 5.21,
+   "speech_s": [
+    0.06,
+    5.21
+   ]
   }
  },
  "variants": {
   "alt-b094.1": {
    "decided": null,
    "default": "a",
-   "fork": 789.750296,
    "fork_beat": "B094.1",
    "job": "ALT-ADD-B094a",
    "options": [
@@ -40,16 +44,14 @@
        "asset": "alt-b094a-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b094a-b",
-       "time": [
-        0.25,
-        5.46
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b094a-b-voice"
        },
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "beat": "B094.1",
+       "at": 0.31
       }
      ],
      "beats": [
@@ -59,9 +61,7 @@
         "pace_syll_s": 5.07,
         "voice": "voice-alt-b094a-b"
        },
-       "end": 5.66,
        "id": "B094.1",
-       "start": 0,
        "unit": "U07",
        "visual": {
         "layers": [
@@ -75,12 +75,15 @@
        },
        "written": {
         "narration": "Back to our ball. This time, give every arrow its length back, and so the ball bursts wide open."
-       }
+       },
+       "timing": {
+        "hold_s": 5.66
+       },
+       "src": "src: jobs/ctx/5398.md ALT-ADD-B094a (from TX-B094a row 5228); context/B094a.md CONCEPTS C091-095-6 + STORY/VISUAL; HADI_ARC_20261211-1635.md:36 ARC-13; final_script.json B094a/B094b via job 5228; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "id": "b",
      "label": "B · “and so the ball bursts wide open”",
-     "length": 5.66,
      "nodes": [
       {
        "asset": "skel-black",
@@ -120,9 +123,9 @@
      "why": "Exactly one clause, 'and it bursts open' -> 'and so the ball bursts wide open' (+3 syl), scope minor, same meaning: 'the ball' names the on-screen subject, 'so' marks the cause, 'wide' matches the ARC-13 zoom-out to clusters B094b names. Pace in band on the Ravi ALT take, never time-stretched. Option length 5.66 (0.25 lead + 5.21 take + 0.2 tail) exceeds the 4.834 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 794.618129,
    "rejoin_beat": "B094.2",
-   "why": "B094a wording: A = current line (19 syl manual recount, 4.22 syl/s est, below band); B = 'and so the ball bursts wide open' (22 syl manual recount 4+10+8, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+   "why": "B094a wording: A = current line (19 syl manual recount, 4.22 syl/s est, below band); B = 'and so the ball bursts wide open' (22 syl manual recount 4+10+8, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video.",
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  }
 }

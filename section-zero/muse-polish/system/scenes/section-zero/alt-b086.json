@@ -13,8 +13,6 @@
    "job": "ALT-ADD-B086",
    "fork_beat": "B086",
    "rejoin_beat": "B086.1",
-   "fork": 682.964857,
-   "rejoin": 690.20869,
    "default": "a",
    "decided": null,
    "options": [
@@ -31,15 +29,12 @@
      "id": "b",
      "label": "B · “a step that follows”",
      "picture": "own",
-     "length": 4.67,
      "why": "Exactly one wording change, 'a way to follow' -> 'a step that follows', scope minor, same meaning, 19 syl both; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5390.md ALT-ADD-B086 (from TX-B086 row 5214); context/B086.md PICTURE/EVENTS + CONCEPTS C086-090-1/teaches; final_script.json B085/B086/B086a; context/HADI_ARC_20261211-1635.md:35 ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B086",
        "unit": "U06",
-       "start": 0,
-       "end": 4.67,
        "arc": "ARC-12",
        "written": {
         "narration": "That gives us a step that follows one meaning from one language to another."
@@ -57,7 +52,11 @@
        "audio": {
         "voice": "voice-alt-b086-b",
         "pace_syll_s": 4.99
-       }
+       },
+       "timing": {
+        "hold_s": 4.67
+       },
+       "src": "src: jobs/ctx/5390.md ALT-ADD-B086 (from TX-B086 row 5214); context/B086.md PICTURE/EVENTS + CONCEPTS C086-090-1/teaches; final_script.json B085/B086/B086a; context/HADI_ARC_20261211-1635.md:35 ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -98,17 +97,15 @@
       {
        "id": "voice-alt-b086-b",
        "asset": "alt-b086-b-voice",
-       "time": [
-        0.25,
-        4.47
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b086-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B086",
+       "at": 0.32
       }
      ]
     }
@@ -119,7 +116,12 @@
   "alt-b086-b-voice": {
    "src": "assets/audio/voice/alt/B086-b_ravi.wav",
    "sha256": "8c2cc905235cffbe5c17ae6abd7c4bf3dbdd32ca164305186dc5668bdb9b6391",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 110, words exactly as the option's narration, never fal/clone, not time-stretched; 19 syl manual recount / 3.81 s speech-only at -35 dBFS governing with the 0.17 s pause excluded, = 4.99 syl/s, band 4.8-5.4; at -40 dBFS 3.87 s = 4.91 syl/s disclosed; 48 kHz mono 24-bit, 4.22 s file trimmed to speech -0.2/+0.15 s, speech RMS -19.7 dBFS, peak -2.0 dBFS). Named like the future clone take B086-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 110, words exactly as the option's narration, never fal/clone, not time-stretched; 19 syl manual recount / 3.81 s speech-only at -35 dBFS governing with the 0.17 s pause excluded, = 4.99 syl/s, band 4.8-5.4; at -40 dBFS 3.87 s = 4.91 syl/s disclosed; 48 kHz mono 24-bit, 4.22 s file trimmed to speech -0.2/+0.15 s, speech RMS -19.7 dBFS, peak -2.0 dBFS). Named like the future clone take B086-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 4.22,
+   "speech_s": [
+    0.07,
+    4.19
+   ]
   },
   "alt-b086-b-cap": {
    "src": "assets/alt/captions/B086-b.png",

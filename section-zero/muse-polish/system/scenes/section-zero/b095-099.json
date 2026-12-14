@@ -12,8 +12,6 @@
   {
    "id": "B095",
    "unit": "U08",
-   "start": 856.90394,
-   "end": 860.90394,
    "arc": "ARC-15",
    "written": {
     "narration": "(no narration: silent ~4 s, zoom out to the exploded token space; map slides left)"
@@ -32,13 +30,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B095 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     856.90394,
+     860.90394
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095"
   },
   {
    "id": "B095.1",
    "unit": "U08",
-   "start": 860.90394,
-   "end": 870.47319,
    "arc": "ARC-15",
    "written": {
     "narration": "Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water."
@@ -57,13 +60,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B095.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     860.90394,
+     870.47319
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095.1"
   },
   {
    "id": "B095.2",
    "unit": "U08",
-   "start": 870.47319,
-   "end": 875.437857,
    "arc": "ARC-15",
    "written": {
     "narration": "Each word has its own direction. Added together, they point toward boat."
@@ -82,13 +90,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B095.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     870.47319,
+     875.437857
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095.2"
   },
   {
    "id": "B095.3",
    "unit": "U08",
-   "start": 875.437857,
-   "end": 879.81819,
    "arc": "ARC-15",
    "written": {
     "narration": "That's how a dictionary works. Every word is explained with other words."
@@ -107,13 +120,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B095.3 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     875.437857,
+     879.81819
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095.3"
   },
   {
    "id": "B095.4",
    "unit": "U08",
-   "start": 879.81819,
-   "end": 885.830482,
    "arc": "ARC-15",
    "written": {
     "narration": "And every definition is one more equation: these directions, added up, should land on that word."
@@ -132,13 +150,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B095.4 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     879.81819,
+     885.830482
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095.4"
   },
   {
    "id": "B095.5",
    "unit": "U08",
-   "start": 885.830482,
-   "end": 892.496524,
    "arc": "ARC-15",
    "written": {
     "narration": "Millions of them, from every dictionary and every page ever written. Training solves them all at once."
@@ -157,13 +180,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B095.5 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     885.830482,
+     892.496524
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095.5"
   },
   {
    "id": "B096",
    "unit": "U08",
-   "start": 892.496524,
-   "end": 895.434024,
    "arc": "ARC-15",
    "written": {
     "narration": "Now change one word. A vessel made to store water."
@@ -182,13 +210,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B096 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     892.496524,
+     895.434024
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B096"
   },
   {
    "id": "B096.1",
    "unit": "U08",
-   "start": 895.434024,
-   "end": 899.185816,
    "arc": "ARC-15",
    "written": {
     "narration": "Same vessel, same water. Now we're describing a container."
@@ -207,13 +240,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B096.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     895.434024,
+     899.185816
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B096.1"
   },
   {
    "id": "B097",
    "unit": "U08",
-   "start": 899.185816,
-   "end": 905.031483,
    "arc": "ARC-15",
    "written": {
     "narration": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home."
@@ -232,13 +270,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B097 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     899.185816,
+     905.031483
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B097"
   },
   {
    "id": "B097.1",
    "unit": "U08",
-   "start": 905.031483,
-   "end": 907.358275,
    "arc": "ARC-15",
    "written": {
     "narration": "A lantern waited on the far shore."
@@ -257,13 +300,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B097.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     905.031483,
+     907.358275
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B097.1"
   },
   {
    "id": "B097.2",
    "unit": "U08",
-   "start": 907.358275,
-   "end": 910.995442,
    "arc": "ARC-15",
    "written": {
     "narration": "Sentence by sentence, the direction carries more of the story."
@@ -282,13 +330,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B097.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     907.358275,
+     910.995442
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B097.2"
   },
   {
    "id": "B097.3",
    "unit": "U08",
-   "start": 910.995442,
-   "end": 916.22065,
    "arc": "ARC-15",
    "written": {
     "narration": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
@@ -307,13 +360,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B097.3 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     910.995442,
+     916.22065
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B097.3"
   },
   {
    "id": "B098",
    "unit": "U08",
-   "start": 916.22065,
-   "end": 926.075025,
    "arc": "ARC-15",
    "written": {
     "narration": "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
@@ -332,13 +390,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B098 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     916.22065,
+     926.075025
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B098"
   },
   {
    "id": "B098.1",
    "unit": "U08",
-   "start": 926.075025,
-   "end": 932.17365,
    "arc": "ARC-15",
    "written": {
     "narration": "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does."
@@ -357,13 +420,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B098.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     926.075025,
+     932.17365
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B098.1"
   },
   {
    "id": "B098.2",
    "unit": "U08",
-   "start": 932.17365,
-   "end": 935.677358,
    "arc": "ARC-15",
    "written": {
     "narration": "Later in this series, we'll see how far that steering can go."
@@ -382,13 +450,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B098.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     932.17365,
+     935.677358
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B098.2"
   },
   {
    "id": "B098.3",
    "unit": "U08",
-   "start": 935.677358,
-   "end": 940.39115,
    "arc": "ARC-15",
    "written": {
     "narration": "But adding has a catch. The same word doesn't always point the same way."
@@ -407,13 +480,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B098.3 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     935.677358,
+     940.39115
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B098.3"
   },
   {
    "id": "B099",
    "unit": "U08",
-   "start": 940.39115,
-   "end": 946.1394,
    "arc": "ARC-16",
    "written": {
     "narration": "Language is tricky. Some words are spelled the same, but mean different things. Take bank."
@@ -432,13 +510,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B099 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     940.39115,
+     946.1394
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B099"
   },
   {
    "id": "B099.1",
    "unit": "U08",
-   "start": 946.1394,
-   "end": 950.001171,
    "arc": "ARC-16",
    "written": {
     "narration": "The river rose over its bank. She paid the cash into the bank."
@@ -457,13 +540,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B099.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     946.1394,
+     950.001171
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B099.1"
   },
   {
    "id": "B099.2",
    "unit": "U08",
-   "start": 950.001171,
-   "end": 958.041296,
    "arc": "ARC-16",
    "written": {
     "narration": "On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart."
@@ -482,13 +570,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B099.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     950.001171,
+     958.041296
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B099.2"
   },
   {
    "id": "B099.3",
    "unit": "U08",
-   "start": 958.041296,
-   "end": 962.366504,
    "arc": "ARC-16",
    "written": {
     "narration": "We never mix these up, because we read every word in its context."
@@ -507,13 +600,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B099.3 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     958.041296,
+     962.366504
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B099.3"
   },
   {
    "id": "B100",
    "unit": "U08",
-   "start": 962.366504,
-   "end": 968.120629,
    "arc": "ARC-16",
    "written": {
     "narration": "So the words before bank have to change what it means. And the only thing they have is their direction."
@@ -532,13 +630,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B100 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     962.366504,
+     968.120629
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B100"
   },
   {
    "id": "B100.1",
    "unit": "U08",
-   "start": 968.120629,
-   "end": 972.986087,
    "arc": "ARC-16",
    "written": {
     "narration": "Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money."
@@ -557,13 +660,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B100.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     968.120629,
+     972.986087
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B100.1"
   },
   {
    "id": "B100.2",
    "unit": "U08",
-   "start": 972.986087,
-   "end": 981.453462,
    "arc": "ARC-16",
    "written": {
     "narration": "It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning."
@@ -582,13 +690,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B100.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     972.986087,
+     981.453462
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B100.2"
   },
   {
    "id": "B100.3",
    "unit": "U08",
-   "start": 981.453462,
-   "end": 986.212587,
    "arc": "ARC-16",
    "written": {
     "narration": "Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing."
@@ -607,13 +720,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B100.3 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     981.453462,
+     986.212587
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B100.3"
   },
   {
    "id": "B100.4",
    "unit": "U08",
-   "start": 986.212587,
-   "end": 992.22717,
    "arc": "ARC-16",
    "written": {
     "narration": "And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper."
@@ -632,13 +750,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B100.4 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     986.212587,
+     992.22717
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B100.4"
   },
   {
    "id": "B101",
    "unit": "U08",
-   "start": 992.22717,
-   "end": 1000.149587,
    "arc": "ARC-16",
    "written": {
     "narration": "This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need."
@@ -657,13 +780,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B101 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     992.22717,
+     1000.149587
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B101"
   },
   {
    "id": "B101.1",
    "unit": "U08",
-   "start": 1000.149587,
-   "end": 1011.046545,
    "arc": "ARC-16",
    "written": {
     "narration": "Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it."
@@ -682,13 +810,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B101.1 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     1000.149587,
+     1011.046545
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B101.1"
   },
   {
    "id": "B101.2",
    "unit": "U08",
-   "start": 1011.046545,
-   "end": 1015.982087,
    "arc": "ARC-16",
    "written": {
     "narration": "But how much should each word lend, and to which? That's a whole new set of knobs to set."
@@ -707,7 +840,14 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER B101.2 picture"
-   }
+   },
+   "timing": {
+    "src": [
+     1011.046545,
+     1015.982087
+    ]
+   },
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B101.2"
   }
  ],
  "nodes": {
@@ -1187,7 +1327,12 @@
   "ravi-b095.1": {
    "src": "assets/audio/voice/placeholder-ravi/B095.1_ravi.wav",
    "sha256": "aab67f44983dc97bf1270184d93bf65a5678ca561386d18cb5a942159437a355",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.1: \"Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.\" 9.11925 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 37 syl pace 5.276 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.1: \"Boat and ness added up to boatness: two pieces, one new direction. Whole words add up the same way. Take a phrase. A vessel made to travel on water.\" 9.11925 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 37 syl pace 5.276 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 9.11925,
+   "speech_s": [
+    0.04,
+    9.1
+   ]
   },
   "skel-cap-b095.1": {
    "src": "assets/skeleton/captions/B095.1.png",
@@ -1197,7 +1342,12 @@
   "ravi-b095.2": {
    "src": "assets/audio/voice/placeholder-ravi/B095.2_ravi.wav",
    "sha256": "af0585416c9439523fcfbe0b513d7d7ebf36144b28ca20358e385ab3a56c95a7",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.2: \"Each word has its own direction. Added together, they point toward boat.\" 4.514667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 112, not time-stretched, 17 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.2: \"Each word has its own direction. Added together, they point toward boat.\" 4.514667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 112, not time-stretched, 17 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.514667,
+   "speech_s": [
+    0.0,
+    4.51
+   ]
   },
   "skel-cap-b095.2": {
    "src": "assets/skeleton/captions/B095.2.png",
@@ -1207,7 +1357,12 @@
   "ravi-b095.3": {
    "src": "assets/audio/voice/placeholder-ravi/B095.3_ravi.wav",
    "sha256": "d24a9bd6fef3cc7e0c904a390cebcdb2febcb8231bfe0105c8ae0ac3270e26cd",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.3: \"That's how a dictionary works. Every word is explained with other words.\" 3.930333 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 18 syl pace 5.09 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.3: \"That's how a dictionary works. Every word is explained with other words.\" 3.930333 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 18 syl pace 5.09 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.930333,
+   "speech_s": [
+    0.0,
+    3.93
+   ]
   },
   "skel-cap-b095.3": {
    "src": "assets/skeleton/captions/B095.3.png",
@@ -1217,7 +1372,12 @@
   "ravi-b095.4": {
    "src": "assets/audio/voice/placeholder-ravi/B095.4_ravi.wav",
    "sha256": "e0df71ac2d49e22636185096e23f289bf2e72d01cf8952e70577c0d09667d031",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.4: \"And every definition is one more equation: these directions, added up, should land on that word.\" 5.562292 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 25 syl pace 5.332 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.4: \"And every definition is one more equation: these directions, added up, should land on that word.\" 5.562292 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 25 syl pace 5.332 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.562292,
+   "speech_s": [
+    0.0,
+    5.56
+   ]
   },
   "skel-cap-b095.4": {
    "src": "assets/skeleton/captions/B095.4.png",
@@ -1227,7 +1387,12 @@
   "ravi-b095.5": {
    "src": "assets/audio/voice/placeholder-ravi/B095.5_ravi.wav",
    "sha256": "ffbcc1155909e4837a992d4139f7b92d21374f8a1088fccb42dc20774bc9695a",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.5: \"Millions of them, from every dictionary and every page ever written. Training solves them all at once.\" 6.216042 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 103, not time-stretched, 26 syl pace 5.362 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095.5: \"Millions of them, from every dictionary and every page ever written. Training solves them all at once.\" 6.216042 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 103, not time-stretched, 26 syl pace 5.362 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 6.216042,
+   "speech_s": [
+    0.0,
+    6.21
+   ]
   },
   "skel-cap-b095.5": {
    "src": "assets/skeleton/captions/B095.5.png",
@@ -1237,7 +1402,12 @@
   "ravi-b096": {
    "src": "assets/audio/voice/placeholder-ravi/B096_ravi.wav",
    "sha256": "9490f13914fdd54b8f9621ec6b7204a96c5878cdff59b1de08f03ba2643415cd",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B096: \"Now change one word. A vessel made to store water.\" 2.4875 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 12 syl pace 5.171 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B096: \"Now change one word. A vessel made to store water.\" 2.4875 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 12 syl pace 5.171 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.4875,
+   "speech_s": [
+    0.0,
+    2.48
+   ]
   },
   "skel-cap-b096": {
    "src": "assets/skeleton/captions/B096.png",
@@ -1247,7 +1417,12 @@
   "ravi-b096.1": {
    "src": "assets/audio/voice/placeholder-ravi/B096.1_ravi.wav",
    "sha256": "e63ebe097831ce82e6a0ee174d11ca844da842c2e15a688d906fd33da30f1aa5",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B096.1: \"Same vessel, same water. Now we're describing a container.\" 3.301792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 124, not time-stretched, 15 syl pace 5.024 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B096.1: \"Same vessel, same water. Now we're describing a container.\" 3.301792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 124, not time-stretched, 15 syl pace 5.024 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.301792,
+   "speech_s": [
+    0.0,
+    3.3
+   ]
   },
   "skel-cap-b096.1": {
    "src": "assets/skeleton/captions/B096.1.png",
@@ -1257,7 +1432,12 @@
   "ravi-b097": {
    "src": "assets/audio/voice/placeholder-ravi/B097_ravi.wav",
    "sha256": "3402d4379798d9aabba055595d96e3405af0cb0c1ffdf87e31564da6c7279fac",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B097: \"Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.\" 5.395667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 22 syl pace 5.262 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097: \"Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.\" 5.395667 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 22 syl pace 5.262 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.395667,
+   "speech_s": [
+    0.0,
+    5.39
+   ]
   },
   "skel-cap-b097": {
    "src": "assets/skeleton/captions/B097.png",
@@ -1267,7 +1447,12 @@
   "ravi-b097.1": {
    "src": "assets/audio/voice/placeholder-ravi/B097.1_ravi.wav",
    "sha256": "f048632cfb025c1421762ced636dc34a47ee5b0cd0acce21079bc759fb54a684",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.1: \"A lantern waited on the far shore.\" 1.876792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 9 syl pace 5.146 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.1: \"A lantern waited on the far shore.\" 1.876792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 145, not time-stretched, 9 syl pace 5.146 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 1.876792,
+   "speech_s": [
+    0.0,
+    1.87
+   ]
   },
   "skel-cap-b097.1": {
    "src": "assets/skeleton/captions/B097.1.png",
@@ -1277,7 +1462,12 @@
   "ravi-b097.2": {
    "src": "assets/audio/voice/placeholder-ravi/B097.2_ravi.wav",
    "sha256": "7056d03cfffd64b8ecedaac436377a74c9625e4c00d02e7ecc34f81e8f1b6231",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.2: \"Sentence by sentence, the direction carries more of the story.\" 3.187167 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 16 syl pace 5.02 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.2: \"Sentence by sentence, the direction carries more of the story.\" 3.187167 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 16 syl pace 5.02 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.187167,
+   "speech_s": [
+    0.0,
+    3.18
+   ]
   },
   "skel-cap-b097.2": {
    "src": "assets/skeleton/captions/B097.2.png",
@@ -1287,7 +1477,12 @@
   "ravi-b097.3": {
    "src": "assets/audio/voice/placeholder-ravi/B097.3_ravi.wav",
    "sha256": "23dcdac2a8e90f01a53c7702943e6f7a83ae9500d5315ed18b489491ab8dd9e6",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.3: \"Paragraphs, chapters, a whole book: each one a direction, built from its pieces.\" 4.775208 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 19 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097.3: \"Paragraphs, chapters, a whole book: each one a direction, built from its pieces.\" 4.775208 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 19 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.775208,
+   "speech_s": [
+    0.0,
+    4.77
+   ]
   },
   "skel-cap-b097.3": {
    "src": "assets/skeleton/captions/B097.3.png",
@@ -1297,7 +1492,12 @@
   "ravi-b098": {
    "src": "assets/audio/voice/placeholder-ravi/B098_ravi.wav",
    "sha256": "9a3d5b17712b41981fc41ea4b60fe2f18c05963fd813d665a149232895f328c9",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B098: \"A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.\" 9.404375 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 100, not time-stretched, 40 syl pace 4.894 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098: \"A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now.\" 9.404375 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 100, not time-stretched, 40 syl pace 4.894 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 9.404375,
+   "speech_s": [
+    0.0,
+    9.4
+   ]
   },
   "skel-cap-b098": {
    "src": "assets/skeleton/captions/B098.png",
@@ -1307,7 +1507,12 @@
   "ravi-b098.1": {
    "src": "assets/audio/voice/placeholder-ravi/B098.1_ravi.wav",
    "sha256": "a4e168cd2201125803ec7a20926e683df01278e3bf29da640f98d70d493454ff",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.1: \"Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.\" 5.648625 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 24 syl pace 5.066 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.1: \"Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does.\" 5.648625 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 24 syl pace 5.066 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.648625,
+   "speech_s": [
+    0.0,
+    5.64
+   ]
   },
   "skel-cap-b098.1": {
    "src": "assets/skeleton/captions/B098.1.png",
@@ -1317,7 +1522,12 @@
   "ravi-b098.2": {
    "src": "assets/audio/voice/placeholder-ravi/B098.2_ravi.wav",
    "sha256": "6e54b290d2664003e71a7f9910626da4ec7b7d6188057ccab385c2167c210c91",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.2: \"Later in this series, we'll see how far that steering can go.\" 3.053708 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 15 syl pace 4.912 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.2: \"Later in this series, we'll see how far that steering can go.\" 3.053708 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 115, not time-stretched, 15 syl pace 4.912 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.053708,
+   "speech_s": [
+    0.0,
+    3.05
+   ]
   },
   "skel-cap-b098.2": {
    "src": "assets/skeleton/captions/B098.2.png",
@@ -1327,7 +1537,12 @@
   "ravi-b098.3": {
    "src": "assets/audio/voice/placeholder-ravi/B098.3_ravi.wav",
    "sha256": "007d3b1acf983a6bd94a28279ea4859ddd75ab7c1a66da78d4aeae759601de2a",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.3: \"But adding has a catch. The same word doesn't always point the same way.\" 4.263792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 17 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B098.3: \"But adding has a catch. The same word doesn't always point the same way.\" 4.263792 s. TX-U11-LOCK (row 11822): locked Unit 11 wording, tts speed 108, not time-stretched, 17 syl pace 5.103 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.263792,
+   "speech_s": [
+    0.0,
+    4.26
+   ]
   },
   "skel-cap-b098.3": {
    "src": "assets/skeleton/captions/B098.3.png",
@@ -1337,7 +1552,12 @@
   "ravi-b099": {
    "src": "assets/audio/voice/placeholder-ravi/B099_ravi.wav",
    "sha256": "7a3e9cca3d47f05972933fb052e8a2332087f2691ec897b33aba464ef4319407",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B099: \"Language is tricky. Some words are spelled the same, but mean different things. Take bank.\" 5.29825 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 19 syl pace 5.035 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B099: \"Language is tricky. Some words are spelled the same, but mean different things. Take bank.\" 5.29825 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 19 syl pace 5.035 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.29825,
+   "speech_s": [
+    0.0,
+    5.23
+   ]
   },
   "skel-cap-b099": {
    "src": "assets/skeleton/captions/B099.png",
@@ -1347,7 +1567,12 @@
   "ravi-b099.1": {
    "src": "assets/audio/voice/placeholder-ravi/B099.1_ravi.wav",
    "sha256": "4fe30b623fc30a4353691356cbbefe1037cd7ec07a35d6078e2294d498d42684",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B099.1: \"The river rose over its bank. She paid the cash into the bank.\" 3.411771 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 121, not time-stretched, 16 syl pace 5.295 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B099.1: \"The river rose over its bank. She paid the cash into the bank.\" 3.411771 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 121, not time-stretched, 16 syl pace 5.295 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.411771,
+   "speech_s": [
+    0.0,
+    3.41
+   ]
   },
   "skel-cap-b099.1": {
    "src": "assets/skeleton/captions/B099.1.png",
@@ -1357,7 +1582,12 @@
   "ravi-b099.2": {
    "src": "assets/audio/voice/placeholder-ravi/B099.2_ravi.wav",
    "sha256": "d944d7bbcc36d564114da9a75c8dab3f14b7bf099be701fd6c1916435605494d",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B099.2: \"On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart.\" 7.590125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 102, not time-stretched, 32 syl pace 5.158 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B099.2: \"On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart.\" 7.590125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 102, not time-stretched, 32 syl pace 5.158 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 7.590125,
+   "speech_s": [
+    0.0,
+    7.59
+   ]
   },
   "skel-cap-b099.2": {
    "src": "assets/skeleton/captions/B099.2.png",
@@ -1367,7 +1597,12 @@
   "ravi-b099.3": {
    "src": "assets/audio/voice/placeholder-ravi/B099.3_ravi.wav",
    "sha256": "f6b03d3ba4e237c58f06c76b2193374007e5a4e8e71795f5a6a376148beb69dc",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B099.3: \"We never mix these up, because we read every word in its context.\" 3.875208 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 17 syl pace 5.055 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B099.3: \"We never mix these up, because we read every word in its context.\" 3.875208 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 17 syl pace 5.055 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.875208,
+   "speech_s": [
+    0.0,
+    3.87
+   ]
   },
   "skel-cap-b099.3": {
    "src": "assets/skeleton/captions/B099.3.png",
@@ -1377,7 +1612,12 @@
   "ravi-b100": {
    "src": "assets/audio/voice/placeholder-ravi/B100_ravi.wav",
    "sha256": "6e0b0d196a43782d03748f3b9e3120d24d0960943fe633e2c0773895a5a6a2db",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B100: \"So the words before bank have to change what it means. And the only thing they have is their direction.\" 5.304125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 24 syl pace 5.337 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B100: \"So the words before bank have to change what it means. And the only thing they have is their direction.\" 5.304125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 24 syl pace 5.337 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.304125,
+   "speech_s": [
+    0.0,
+    5.3
+   ]
   },
   "skel-cap-b100": {
    "src": "assets/skeleton/captions/B100.png",
@@ -1387,7 +1627,12 @@
   "ravi-b100.1": {
    "src": "assets/audio/voice/placeholder-ravi/B100.1_ravi.wav",
    "sha256": "ebca142ad3b4c07a6c83eac4fc31a9bda02a2ed0ffda95f0947ec37c3df62a59",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.1: \"Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money.\" 4.415458 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 19 syl pace 5.053 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.1: \"Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money.\" 4.415458 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 19 syl pace 5.053 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.415458,
+   "speech_s": [
+    0.0,
+    4.4
+   ]
   },
   "skel-cap-b100.1": {
    "src": "assets/skeleton/captions/B100.1.png",
@@ -1397,7 +1642,12 @@
   "ravi-b100.2": {
    "src": "assets/audio/voice/placeholder-ravi/B100.2_ravi.wav",
    "sha256": "cad4a3ff9761bf5f7b5a4a35a4ec7625513d07bd009668f684ce8fed59c625c7",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.2: \"It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning.\" 8.017375 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 105, not time-stretched, 35 syl pace 5.288 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.2: \"It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning.\" 8.017375 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 105, not time-stretched, 35 syl pace 5.288 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 8.017375,
+   "speech_s": [
+    0.0,
+    8.01
+   ]
   },
   "skel-cap-b100.2": {
    "src": "assets/skeleton/captions/B100.2.png",
@@ -1407,7 +1657,12 @@
   "ravi-b100.3": {
    "src": "assets/audio/voice/placeholder-ravi/B100.3_ravi.wav",
    "sha256": "3e7172e3efc74d1129d285a183c4940b691fe654506cfeb6e246320e8757b4d3",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.3: \"Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing.\" 4.309125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 20 syl pace 5.361 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.3: \"Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing.\" 4.309125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 20 syl pace 5.361 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.309125,
+   "speech_s": [
+    0.0,
+    4.28
+   ]
   },
   "skel-cap-b100.3": {
    "src": "assets/skeleton/captions/B100.3.png",
@@ -1417,7 +1672,12 @@
   "ravi-b100.4": {
    "src": "assets/audio/voice/placeholder-ravi/B100.4_ravi.wav",
    "sha256": "54087a29dce4185013139f31bcf273d6e0a4bb102f4e553942f790337a1b0d6f",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.4: \"And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper.\" 5.564583 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 23 syl pace 5.318 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B100.4: \"And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper.\" 5.564583 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 23 syl pace 5.318 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.564583,
+   "speech_s": [
+    0.0,
+    5.52
+   ]
   },
   "skel-cap-b100.4": {
    "src": "assets/skeleton/captions/B100.4.png",
@@ -1427,7 +1687,12 @@
   "ravi-b101": {
    "src": "assets/audio/voice/placeholder-ravi/B101_ravi.wav",
    "sha256": "b38a92dff935f45cf9386bda26eee1734febb832599f62ee015d973b05ce589a",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B101: \"This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need.\" 7.472417 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 92, not time-stretched, 32 syl pace 5.28 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B101: \"This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need.\" 7.472417 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 92, not time-stretched, 32 syl pace 5.28 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 7.472417,
+   "speech_s": [
+    0.0,
+    7.47
+   ]
   },
   "skel-cap-b101": {
    "src": "assets/skeleton/captions/B101.png",
@@ -1437,7 +1702,12 @@
   "ravi-b101.1": {
    "src": "assets/audio/voice/placeholder-ravi/B101.1_ravi.wav",
    "sha256": "71e625d98fc07a099612f9d746d216bb50524f2bd3621051deca4a13ce702760",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B101.1: \"Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it.\" 10.446958 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 95, not time-stretched, 43 syl pace 5.008 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B101.1: \"Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it.\" 10.446958 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 95, not time-stretched, 43 syl pace 5.008 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 10.446958,
+   "speech_s": [
+    0.0,
+    10.44
+   ]
   },
   "skel-cap-b101.1": {
    "src": "assets/skeleton/captions/B101.1.png",
@@ -1447,7 +1717,12 @@
   "ravi-b101.2": {
    "src": "assets/audio/voice/placeholder-ravi/B101.2_ravi.wav",
    "sha256": "472f648945339a52b3ce47ce302b89056b8057d2381788a930defdeb8da48a02",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B101.2: \"But how much should each word lend, and to which? That's a whole new set of knobs to set.\" 4.485542 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 121, not time-stretched, 19 syl pace 4.979 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists."
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B101.2: \"But how much should each word lend, and to which? That's a whole new set of knobs to set.\" 4.485542 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 121, not time-stretched, 19 syl pace 4.979 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.485542,
+   "speech_s": [
+    0.0,
+    4.48
+   ]
   },
   "skel-cap-b101.2": {
    "src": "assets/skeleton/captions/B101.2.png",
@@ -1460,407 +1735,353 @@
    {
     "id": "voice-b095.1",
     "asset": "ravi-b095.1",
-    "time": [
-     861.15394,
-     870.27319
-    ],
     "gain": 0.891,
     "why": "B095.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 37 syl pace 5.276 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b095.1",
      "previous": null
-    }
+    },
+    "beat": "B095.1",
+    "at": 0.29
    },
    {
     "id": "voice-b095.2",
     "asset": "ravi-b095.2",
-    "time": [
-     870.72319,
-     875.237857
-    ],
     "gain": 0.891,
     "why": "B095.2 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 112, 17 syl pace 5.01 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b095.2",
      "previous": null
-    }
+    },
+    "beat": "B095.2",
+    "at": 0.25
    },
    {
     "id": "voice-b095.3",
     "asset": "ravi-b095.3",
-    "time": [
-     875.687857,
-     879.61819
-    ],
     "gain": 0.891,
     "why": "B095.3 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 18 syl pace 5.09 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b095.3",
      "previous": null
-    }
+    },
+    "beat": "B095.3",
+    "at": 0.25
    },
    {
     "id": "voice-b095.4",
     "asset": "ravi-b095.4",
-    "time": [
-     880.06819,
-     885.630482
-    ],
     "gain": 0.891,
     "why": "B095.4 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 25 syl pace 5.332 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b095.4",
      "previous": null
-    }
+    },
+    "beat": "B095.4",
+    "at": 0.25
    },
    {
     "id": "voice-b095.5",
     "asset": "ravi-b095.5",
-    "time": [
-     886.080482,
-     892.296524
-    ],
     "gain": 0.891,
     "why": "B095.5 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 103, 26 syl pace 5.362 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b095.5",
      "previous": null
-    }
+    },
+    "beat": "B095.5",
+    "at": 0.25
    },
    {
     "id": "voice-b096",
     "asset": "ravi-b096",
-    "time": [
-     892.746524,
-     895.234024
-    ],
     "gain": 0.891,
     "why": "B096 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 145, 12 syl pace 5.171 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b096",
      "previous": null
-    }
+    },
+    "beat": "B096",
+    "at": 0.25
    },
    {
     "id": "voice-b096.1",
     "asset": "ravi-b096.1",
-    "time": [
-     895.684024,
-     898.985816
-    ],
     "gain": 0.891,
     "why": "B096.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 124, 15 syl pace 5.024 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b096.1",
      "previous": null
-    }
+    },
+    "beat": "B096.1",
+    "at": 0.25
    },
    {
     "id": "voice-b097",
     "asset": "ravi-b097",
-    "time": [
-     899.435816,
-     904.831483
-    ],
     "gain": 0.891,
     "why": "B097 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 108, 22 syl pace 5.262 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b097",
      "previous": null
-    }
+    },
+    "beat": "B097",
+    "at": 0.25
    },
    {
     "id": "voice-b097.1",
     "asset": "ravi-b097.1",
-    "time": [
-     905.281483,
-     907.158275
-    ],
     "gain": 0.891,
     "why": "B097.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 145, 9 syl pace 5.146 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b097.1",
      "previous": null
-    }
+    },
+    "beat": "B097.1",
+    "at": 0.25
    },
    {
     "id": "voice-b097.2",
     "asset": "ravi-b097.2",
-    "time": [
-     907.608275,
-     910.795442
-    ],
     "gain": 0.891,
     "why": "B097.2 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 16 syl pace 5.02 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b097.2",
      "previous": null
-    }
+    },
+    "beat": "B097.2",
+    "at": 0.25
    },
    {
     "id": "voice-b097.3",
     "asset": "ravi-b097.3",
-    "time": [
-     911.245442,
-     916.02065
-    ],
     "gain": 0.891,
     "why": "B097.3 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 19 syl pace 5.103 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b097.3",
      "previous": null
-    }
+    },
+    "beat": "B097.3",
+    "at": 0.25
    },
    {
     "id": "voice-b098",
     "asset": "ravi-b098",
-    "time": [
-     916.47065,
-     925.875025
-    ],
     "gain": 0.891,
     "why": "B098 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 100, 40 syl pace 4.894 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b098",
      "previous": null
-    }
+    },
+    "beat": "B098",
+    "at": 0.25
    },
    {
     "id": "voice-b098.1",
     "asset": "ravi-b098.1",
-    "time": [
-     926.325025,
-     931.97365
-    ],
     "gain": 0.891,
     "why": "B098.1 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 24 syl pace 5.066 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b098.1",
      "previous": null
-    }
+    },
+    "beat": "B098.1",
+    "at": 0.25
    },
    {
     "id": "voice-b098.2",
     "asset": "ravi-b098.2",
-    "time": [
-     932.42365,
-     935.477358
-    ],
     "gain": 0.891,
     "why": "B098.2 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 115, 15 syl pace 4.912 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b098.2",
      "previous": null
-    }
+    },
+    "beat": "B098.2",
+    "at": 0.25
    },
    {
     "id": "voice-b098.3",
     "asset": "ravi-b098.3",
-    "time": [
-     935.927358,
-     940.19115
-    ],
     "gain": 0.891,
     "why": "B098.3 line, Ravi placeholder TX-U11-LOCK (row 11822): locked Unit 11 wording (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:37), tts speed 108, 17 syl pace 5.103 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b098.3",
      "previous": null
-    }
+    },
+    "beat": "B098.3",
+    "at": 0.25
    },
    {
     "id": "voice-b099",
     "asset": "ravi-b099",
-    "time": [
-     940.64115,
-     945.9394
-    ],
     "gain": 0.891,
     "why": "B099 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 19 syl pace 5.035 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b099",
      "previous": null
-    }
+    },
+    "beat": "B099",
+    "at": 0.25
    },
    {
     "id": "voice-b099.1",
     "asset": "ravi-b099.1",
-    "time": [
-     946.3894,
-     949.801171
-    ],
     "gain": 0.891,
     "why": "B099.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 121, 16 syl pace 5.295 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b099.1",
      "previous": null
-    }
+    },
+    "beat": "B099.1",
+    "at": 0.25
    },
    {
     "id": "voice-b099.2",
     "asset": "ravi-b099.2",
-    "time": [
-     950.251171,
-     957.841296
-    ],
     "gain": 0.891,
     "why": "B099.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 102, 32 syl pace 5.158 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b099.2",
      "previous": null
-    }
+    },
+    "beat": "B099.2",
+    "at": 0.25
    },
    {
     "id": "voice-b099.3",
     "asset": "ravi-b099.3",
-    "time": [
-     958.291296,
-     962.166504
-    ],
     "gain": 0.891,
     "why": "B099.3 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 17 syl pace 5.055 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b099.3",
      "previous": null
-    }
+    },
+    "beat": "B099.3",
+    "at": 0.25
    },
    {
     "id": "voice-b100",
     "asset": "ravi-b100",
-    "time": [
-     962.616504,
-     967.920629
-    ],
     "gain": 0.891,
     "why": "B100 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 24 syl pace 5.337 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b100",
      "previous": null
-    }
+    },
+    "beat": "B100",
+    "at": 0.25
    },
    {
     "id": "voice-b100.1",
     "asset": "ravi-b100.1",
-    "time": [
-     968.370629,
-     972.786087
-    ],
     "gain": 0.891,
     "why": "B100.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 19 syl pace 5.053 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b100.1",
      "previous": null
-    }
+    },
+    "beat": "B100.1",
+    "at": 0.25
    },
    {
     "id": "voice-b100.2",
     "asset": "ravi-b100.2",
-    "time": [
-     973.236087,
-     981.253462
-    ],
     "gain": 0.891,
     "why": "B100.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 105, 35 syl pace 5.288 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b100.2",
      "previous": null
-    }
+    },
+    "beat": "B100.2",
+    "at": 0.25
    },
    {
     "id": "voice-b100.3",
     "asset": "ravi-b100.3",
-    "time": [
-     981.703462,
-     986.012587
-    ],
     "gain": 0.891,
     "why": "B100.3 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 20 syl pace 5.361 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b100.3",
      "previous": null
-    }
+    },
+    "beat": "B100.3",
+    "at": 0.25
    },
    {
     "id": "voice-b100.4",
     "asset": "ravi-b100.4",
-    "time": [
-     986.462587,
-     992.02717
-    ],
     "gain": 0.891,
     "why": "B100.4 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 112, 23 syl pace 5.318 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b100.4",
      "previous": null
-    }
+    },
+    "beat": "B100.4",
+    "at": 0.25
    },
    {
     "id": "voice-b101",
     "asset": "ravi-b101",
-    "time": [
-     992.47717,
-     999.949587
-    ],
     "gain": 0.891,
     "why": "B101 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 92, 32 syl pace 5.28 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b101",
      "previous": null
-    }
+    },
+    "beat": "B101",
+    "at": 0.25
    },
    {
     "id": "voice-b101.1",
     "asset": "ravi-b101.1",
-    "time": [
-     1000.399587,
-     1010.846545
-    ],
     "gain": 0.891,
     "why": "B101.1 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 95, 43 syl pace 5.008 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b101.1",
      "previous": null
-    }
+    },
+    "beat": "B101.1",
+    "at": 0.25
    },
    {
     "id": "voice-b101.2",
     "asset": "ravi-b101.2",
-    "time": [
-     1011.296545,
-     1015.782087
-    ],
     "gain": 0.891,
     "why": "B101.2 line, Ravi placeholder TX-U12-LOCK (row 12810): locked Unit 12 wording (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 06:58), tts speed 121, 19 syl pace 4.979 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b101.2",
      "previous": null
-    }
+    },
+    "beat": "B101.2",
+    "at": 0.25
    }
   ]
  }

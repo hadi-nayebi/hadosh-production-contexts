@@ -8,8 +8,6 @@
    "id": "B011",
    "title": "A name tag",
    "unit": "U02",
-   "start": 50.812,
-   "end": 54.278,
    "purpose": "A name tag — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -44,14 +42,19 @@
      "voice-11"
     ]
    },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     50.812,
+     54.278
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B011"
   },
   {
    "id": "B012",
    "title": "What the numbers tell us",
    "unit": "U02",
-   "start": 54.278,
-   "end": 59.512,
    "purpose": "What the numbers tell us — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -82,14 +85,19 @@
      "voice-12"
     ]
    },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     54.278,
+     59.512
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B012"
   },
   {
    "id": "B013",
    "title": "Twice a yacht?",
    "unit": "U02",
-   "start": 59.512,
-   "end": 66.812,
    "purpose": "Twice a yacht? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -122,14 +130,19 @@
      "voice-13"
     ]
    },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     59.512,
+     66.812
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B013"
   },
   {
    "id": "B014",
    "title": "Trade two labels",
    "unit": "U02",
-   "start": 66.812,
-   "end": 74.945,
    "purpose": "Trade two labels — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -163,14 +176,19 @@
      "voice-14"
     ]
    },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     66.812,
+     74.945
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B014"
   },
   {
    "id": "B015",
    "title": "Anything over eight",
    "unit": "U02",
-   "start": 74.945,
-   "end": 89.4158,
    "purpose": "Anything over eight — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -204,7 +222,14 @@
      "voice-15"
     ]
    },
-   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)",
+   "timing": {
+    "src": [
+     74.945,
+     89.4158
+    ]
+   },
+   "src": "plans/context/units/unit-02/TRANSCRIPT_v1.md#B015"
   }
  ],
  "nodes": {
@@ -9116,23 +9141,53 @@
  "assets": {
   "ravi-b013": {
    "src": "assets/voice/lines/placeholder-ravi/voice-13.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 5.681 s vs 5.784 s); HADI variant = asset 'fold-voice-13' (assets/opening/assets/twice-four/voice-13.wav), clip window [60.078333, 66.308333]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 5.681 s vs 5.784 s); HADI variant = asset 'fold-voice-13' (assets/opening/assets/twice-four/voice-13.wav), clip window [60.078333, 66.308333]. P063 voice modes convert this to variants.",
+   "dur_s": 5.680667,
+   "speech_s": [
+    0.05,
+    5.66
+   ],
+   "sha256": "f620679b3a2e0847492ae0d99c22aa6e1cc2d71a01ece88e16ed8e5c25a8d89d"
   },
   "ravi-b014": {
    "src": "assets/voice/lines/placeholder-ravi/voice-14.wav",
-   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.006 s vs 6.976 s); HADI variant = asset 'swap-voice-14' (assets/opening/assets/trade-labels/voice-14.wav), clip window [66.945, 74.075]. P063 voice modes convert this to variants."
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.006 s vs 6.976 s); HADI variant = asset 'swap-voice-14' (assets/opening/assets/trade-labels/voice-14.wav), clip window [66.945, 74.075]. P063 voice modes convert this to variants.",
+   "dur_s": 7.006125,
+   "speech_s": [
+    0.05,
+    6.98
+   ],
+   "sha256": "9180e21fd2f63dc527b4ff808b5ad8955708922fbe756cec42109e822be32e70"
   },
   "ravi-b015": {
    "src": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
-   "note": "RAVI-ONLY: locked Unit 2 wording incl. arithmetic sentence (TX-B015-ARITH row 8954); Hadi clone take pending. Ravi TTS placeholder (speed 100, 11.953 s, pace 5.253 syl/s), never ships, one-for-one swap."
+   "note": "RAVI-ONLY: locked Unit 2 wording incl. arithmetic sentence (TX-B015-ARITH row 8954); Hadi clone take pending. Ravi TTS placeholder (speed 100, 11.953 s, pace 5.253 syl/s), never ships, one-for-one swap.",
+   "dur_s": 11.9525,
+   "speech_s": [
+    0.0,
+    11.95
+   ],
+   "sha256": "a8d3b96ca1209275f0c88f8ecd7a8eb8080f8dea416b500885b30d809b8de1fa"
   },
   "ravi-b011": {
    "src": "assets/voice/lines/placeholder-ravi/voice-11-revised.wav",
-   "note": "RAVI variant of an unchanged line (B011: \"So one number can serve as a name tag.\"), TTS length-matched to the Hadi take within 3% (J0196, plans/jobs/J0084-voice-ravi-full/gen_one.py). HADI variant = asset 'voice-11-revised'."
+   "note": "RAVI variant of an unchanged line (B011: \"So one number can serve as a name tag.\"), TTS length-matched to the Hadi take within 3% (J0196, plans/jobs/J0084-voice-ravi-full/gen_one.py). HADI variant = asset 'voice-11-revised'.",
+   "dur_s": 2.279875,
+   "speech_s": [
+    0.13,
+    2.17
+   ],
+   "sha256": "e91255a6b9c2cf2e4d1fa649a24f4d0c8b0812be2ffc7515bf42c779bc84ae83"
   },
   "ravi-b012": {
    "src": "assets/voice/lines/placeholder-ravi/voice-12.wav",
-   "note": "RAVI variant of an unchanged line (B012: \"But suppose you only had the numbers. What could they tell you about the meanings of the words?\"), TTS length-matched to the Hadi take within 3% (J0196, plans/jobs/J0084-voice-ravi-full/gen_one.py). HADI variant = asset 'voice-12'."
+   "note": "RAVI variant of an unchanged line (B012: \"But suppose you only had the numbers. What could they tell you about the meanings of the words?\"), TTS length-matched to the Hadi take within 3% (J0196, plans/jobs/J0084-voice-ravi-full/gen_one.py). HADI variant = asset 'voice-12'.",
+   "dur_s": 5.039542,
+   "speech_s": [
+    0.18,
+    4.73
+   ],
+   "sha256": "ea579f08843a9e9c7ea2bb02c64979664a00a8f47211c6cdaa035a3beffbcc3c"
   }
  },
  "audio_runs": {
@@ -9140,10 +9195,6 @@
    {
     "id": "voice-11",
     "asset": "voice-11-revised",
-    "time": [
-     50.986667,
-     53.266667
-    ],
     "gain": 0.7021,
     "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B011 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
@@ -9152,10 +9203,6 @@
      "hadi_held": "voice-11-revised",
      "ravi": {
       "asset": "ravi-b011",
-      "time": [
-       50.986667,
-       53.266542
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -9163,25 +9210,19 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B011",
+    "at": 0.294667
    },
    {
     "id": "voice-12",
     "asset": "voice-12",
-    "time": [
-     54.178333,
-     59.218333
-    ],
     "gain": 0.8785,
     "why": "Voices (J0196): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B012 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi_held": "voice-12",
      "ravi": {
       "asset": "ravi-b012",
-      "time": [
-       54.178333,
-       59.217875
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -9189,15 +9230,13 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B012",
+    "at": 0.060333
    },
    {
     "id": "voice-13",
     "asset": "fold-voice-13",
-    "time": [
-     60.078333,
-     66.308333
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B013 Ravi placeholder take (tts speed 125, 5.13 syl/s), speech onset 60.218 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8741,
     "fadeIn": 0.01,
@@ -9206,10 +9245,6 @@
      "hadi_held": "fold-voice-13",
      "ravi": {
       "asset": "ravi-b013",
-      "time": [
-       60.2185,
-       65.8992
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -9217,15 +9252,13 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B013",
+    "at": 0.706333
    },
    {
     "id": "voice-14",
     "asset": "swap-voice-14",
-    "time": [
-     66.945,
-     74.075
-    ],
     "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B014 Ravi placeholder take (tts speed 106, 5.06 syl/s), speech onset 67.099 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8705,
     "fadeIn": 0.01,
@@ -9234,10 +9267,6 @@
      "hadi_held": "swap-voice-14",
      "ravi": {
       "asset": "ravi-b014",
-      "time": [
-       67.0987,
-       74.1048
-      ],
       "gain": 0.871,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
@@ -9245,15 +9274,13 @@
      },
      "previous": null
     },
-    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap"
+    "voices_why": "Hadi 2026-12-11 02:32: iterated part plays Ravi until final clone swap",
+    "beat": "B014",
+    "at": 0.283
    },
    {
     "id": "voice-15",
     "asset": "ravi-b015",
-    "time": [
-     75.0371,
-     86.9896
-    ],
     "gain": 0.871,
     "fadeIn": 0.01,
     "fadeOut": 0.02,
@@ -9263,7 +9290,9 @@
      "hadi": null,
      "ravi": "ravi-b015",
      "previous": null
-    }
+    },
+    "beat": "B015",
+    "at": 0.0921
    }
   ]
  }

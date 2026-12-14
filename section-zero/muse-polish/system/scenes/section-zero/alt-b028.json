@@ -8,8 +8,6 @@
    "job": "ALT-ADD-B028",
    "fork_beat": "B028",
    "rejoin_beat": "B029",
-   "fork": 187.36115,
-   "rejoin": 194.42815,
    "default": "a",
    "decided": null,
    "options": [
@@ -26,15 +24,12 @@
      "id": "b",
      "label": "B · “and both have”",
      "picture": "own",
-     "length": 6.797,
      "why": "Exactly 1 wording change, \"with\" -> \"and both have\"; same meaning, both shared values explicit (small on one axis, long history on the other).",
      "src": "src: jobs/ctx/5152.md TX-B028 change verdict; context/B028.md ## TX 2026-12-11 21:46 EST; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
      "beats": [
       {
        "id": "B028",
        "unit": "U03",
-       "start": 0,
-       "end": 6.797,
        "arc": "ARC-3",
        "written": {
         "narration": "Think about a canoe and a kayak. Both are small boats, and both have long histories. Which way would their arrows point?"
@@ -52,7 +47,11 @@
        "audio": {
         "voice": "voice-alt-b028-b",
         "pace_syll_s": 5.03
-       }
+       },
+       "timing": {
+        "hold_s": 6.797
+       },
+       "src": "src: jobs/ctx/5152.md TX-B028 change verdict; context/B028.md ## TX 2026-12-11 21:46 EST; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI"
       }
      ],
      "nodes": [
@@ -93,17 +92,15 @@
       {
        "id": "voice-alt-b028-b",
        "asset": "alt-b028-b-voice",
-       "time": [
-        0.25,
-        6.597
-       ],
        "gain": 0.891,
        "why": "this option's line, 0.25 s lead, -1 dB gain",
        "voices": {
         "hadi": null,
         "ravi": "alt-b028-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B028",
+       "at": 0.32
       }
      ]
     }
@@ -114,7 +111,12 @@
   "alt-b028-b-voice": {
    "src": "assets/audio/voice/alt/B028-b_ravi.wav",
    "sha256": "726f240bf0adf9527acc3fc85acd728308489c45da21d64d1edccfd25a3f8895",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 132, words exactly as option narration, not time-stretched; recount 28 syll / 5.56 s net speech = 5.03 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 6.347 s, speech RMS -19.5 dBFS, peak -4.1 dBFS). Clone swap B028-b_hadi.wav only if Hadi approves wording as final."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 132, words exactly as option narration, not time-stretched; recount 28 syll / 5.56 s net speech = 5.03 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 6.347 s, speech RMS -19.5 dBFS, peak -4.1 dBFS). Clone swap B028-b_hadi.wav only if Hadi approves wording as final.",
+   "dur_s": 6.347,
+   "speech_s": [
+    0.07,
+    6.23
+   ]
   },
   "alt-b028-b-cap": {
    "src": "assets/alt/captions/B028-b.png",

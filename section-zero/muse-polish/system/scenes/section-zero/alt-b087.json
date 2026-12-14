@@ -11,8 +11,6 @@
    "job": "ALT-ADD-B087",
    "fork_beat": "B087",
    "rejoin_beat": "B088",
-   "fork": 743.988731,
-   "rejoin": 748.422773,
    "default": "a",
    "decided": null,
    "options": [
@@ -29,15 +27,12 @@
      "id": "b",
      "label": "B · “a defining phrase”",
      "picture": "own",
-     "length": 5.04,
      "why": "Exactly one wording change, insertion of 'defining' before 'phrase', scope minor, same meaning, 16 -> 19 syl; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5394.md ALT-ADD-B087 (from TX-B087 row 5220); context/B087.md EVENTS/static_hold + CONCEPTS C086-090-7; final_script.json B087/B088 via job 5220; context/HADI_ARC_20261211-1635.md:35 ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B087",
        "unit": "U07",
-       "start": 0,
-       "end": 5.04,
        "arc": "ARC-12",
        "written": {
         "narration": "The word boat points us toward boatness. Can a defining phrase take us there too?"
@@ -55,7 +50,11 @@
        "audio": {
         "voice": "voice-alt-b087-b",
         "pace_syll_s": 4.99
-       }
+       },
+       "timing": {
+        "hold_s": 5.04
+       },
+       "src": "src: jobs/ctx/5394.md ALT-ADD-B087 (from TX-B087 row 5220); context/B087.md EVENTS/static_hold + CONCEPTS C086-090-7; final_script.json B087/B088 via job 5220; context/HADI_ARC_20261211-1635.md:35 ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -96,28 +95,36 @@
       {
        "id": "voice-alt-b087-b",
        "asset": "alt-b087-b-voice",
-       "time": [
-        0.25,
-        4.84
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
-        "ravi": "alt-b087-b-voice",
+        "ravi": {
+         "asset": "alt-b087-b-voice",
+         "len": 4.59
+        },
         "previous": null
-       }
+       },
+       "beat": "B087",
+       "at": 0.32,
+       "len": 4.59
       }
      ]
     }
-   ]
+   ],
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  },
  "assets": {
   "alt-b087-b-voice": {
    "src": "assets/audio/voice/alt/B087-b_ravi.wav",
    "sha256": "2e00105eaf40b1b8b440bdda0e9d4758bc3add2c2a09142a44961f9e0e10f904",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 125, words exactly as the option's narration, never fal/clone, not time-stretched; 19 syl manual recount / 3.81 s speech-only at -35 dBFS governing with pauses [0.19, 0.44] excluded, = 4.99 syl/s, band 4.8-5.4; at -40 dBFS 4.04 s = 4.70 syl/s disclosed; 48 kHz mono 24-bit, 4.59 s file, speech RMS -19.8 dBFS, peak -2.1 dBFS). Named like the future clone take B087-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 125, words exactly as the option's narration, never fal/clone, not time-stretched; 19 syl manual recount / 3.81 s speech-only at -35 dBFS governing with pauses [0.19, 0.44] excluded, = 4.99 syl/s, band 4.8-5.4; at -40 dBFS 4.04 s = 4.70 syl/s disclosed; 48 kHz mono 24-bit, 4.59 s file, speech RMS -19.8 dBFS, peak -2.1 dBFS). Named like the future clone take B087-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 4.592,
+   "speech_s": [
+    0.07,
+    4.53
+   ]
   },
   "alt-b087-b-cap": {
    "src": "assets/alt/captions/B087-b.png",

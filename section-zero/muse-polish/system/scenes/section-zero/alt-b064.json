@@ -10,8 +10,6 @@
    "job": "ALT-ADD-B064",
    "fork_beat": "B064",
    "rejoin_beat": "B065",
-   "fork": 485.803876,
-   "rejoin": 493.206584,
    "default": "a",
    "decided": null,
    "options": [
@@ -28,15 +26,12 @@
      "id": "b",
      "label": "B · “added house part”",
      "picture": "own",
-     "length": 7.86,
      "why": "Exactly one wording change, \"It is part of what makes\" -> \"That added house part is what makes\", scope minor; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5188.md TX-B064 + context/B064.md ## TX; jobs/ctx/5265.md ALT-ADD-B064; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD; plans/context/HADI_ARC_20261211-1635.md ARC-8; assets-intake/grounded/audit.md:11-12 (D02)",
      "beats": [
       {
        "id": "B064",
        "unit": "U05",
-       "start": 0,
-       "end": 7.86,
        "arc": "ARC-8",
        "written": {
         "narration": "That step points toward the idea of a house. That added house part is what makes the houseboat a boat you can live on."
@@ -54,7 +49,11 @@
        "audio": {
         "voice": "voice-alt-b064-b",
         "pace_syll_s": 4.94
-       }
+       },
+       "timing": {
+        "hold_s": 7.86
+       },
+       "src": "src: jobs/ctx/5188.md TX-B064 + context/B064.md ## TX; jobs/ctx/5265.md ALT-ADD-B064; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD; plans/context/HADI_ARC_20261211-1635.md ARC-8; assets-intake/grounded/audit.md:11-12 (D02)"
       }
      ],
      "nodes": [
@@ -95,17 +94,15 @@
       {
        "id": "voice-alt-b064-b",
        "asset": "alt-b064-b-voice",
-       "time": [
-        0.25,
-        7.66
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b064-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B064",
+       "at": 0.44
       }
      ]
     }
@@ -116,7 +113,12 @@
   "alt-b064-b-voice": {
    "src": "assets/audio/voice/alt/B064-b_ravi.wav",
    "sha256": "fab487ed2224e64bffd60ca24621afbc082e63768f0f5ed9495cb977a3adc6ea",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 105, words exactly as the option's narration, not time-stretched; 30 syll / 6.07 s speech-only at -35 dBFS, pauses >0.15 s excluded, = 4.94 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 7.41 s, peak -2.0 dBFS). Named like the future clone take B064-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 105, words exactly as the option's narration, not time-stretched; 30 syll / 6.07 s speech-only at -35 dBFS, pauses >0.15 s excluded, = 4.94 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 7.41 s, peak -2.0 dBFS). Named like the future clone take B064-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 7.41,
+   "speech_s": [
+    0.19,
+    7.41
+   ]
   },
   "alt-b064-b-cap": {
    "src": "assets/alt/captions/B064-b.png",

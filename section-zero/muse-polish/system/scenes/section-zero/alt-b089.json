@@ -11,8 +11,6 @@
    "job": "ALT-ADD-B089",
    "fork_beat": "B089",
    "rejoin_beat": "B092",
-   "fork": 752.655106,
-   "rejoin": 755.71244,
    "default": "a",
    "decided": null,
    "options": [
@@ -29,15 +27,12 @@
      "id": "b",
      "label": "B · “the words point back”",
      "picture": "own",
-     "length": 3.43,
      "why": "Exactly one phrase change ('they' -> 'the words'), scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5395.md ALT-ADD-B089 (from TX-B089 row 5222); context/B089.md ## TX + visual_motion version B (mint bracket under 7 words, mint arrow beside gold ray) + CONCEPTS C086-090-9; final_script.json B088/B089/B092; HADI_ARC_20261211-1635.md ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B089",
        "unit": "U07",
-       "start": 0,
-       "end": 3.43,
        "arc": "ARC-12",
        "written": {
         "narration": "Together, the words point back toward the same idea."
@@ -55,7 +50,11 @@
        "audio": {
         "voice": "voice-alt-b089-b",
         "pace_syll_s": 5.02
-       }
+       },
+       "timing": {
+        "hold_s": 3.43
+       },
+       "src": "src: jobs/ctx/5395.md ALT-ADD-B089 (from TX-B089 row 5222); context/B089.md ## TX + visual_motion version B (mint bracket under 7 words, mint arrow beside gold ray) + CONCEPTS C086-090-9; final_script.json B088/B089/B092; HADI_ARC_20261211-1635.md ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -96,28 +95,32 @@
       {
        "id": "voice-alt-b089-b",
        "asset": "alt-b089-b-voice",
-       "time": [
-        0.25,
-        3.23
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b089-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B089",
+       "at": 0.32
       }
      ]
     }
-   ]
+   ],
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  },
  "assets": {
   "alt-b089-b-voice": {
    "src": "assets/audio/voice/alt/B089-b_ravi.wav",
    "sha256": "2041b8a911344f40182c44f0ee0ece9a87698ac1c8a19e3b862b6de7678fc667",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 114, words exactly as the option's narration, never fal/clone, not time-stretched; 13 syl manual recount: To-geth-er(3) the(1) words(1) point(1) back(1) to-ward(2) the(1) same(1) i-dea(2)=13, matching job file / 2.59 s speech-only at -35 dBFS governing with 0.17 s pause excluded = 5.02 syl/s, band 4.8-5.4; -40 dBFS disclosed: 2.78 s speech-only = 4.68 syl/s; 48 kHz mono 24-bit, 2.98 s file trimmed to speech -0.2 clamped to 0/+0.15 s, span RMS -20.9 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B089-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 114, words exactly as the option's narration, never fal/clone, not time-stretched; 13 syl manual recount: To-geth-er(3) the(1) words(1) point(1) back(1) to-ward(2) the(1) same(1) i-dea(2)=13, matching job file / 2.59 s speech-only at -35 dBFS governing with 0.17 s pause excluded = 5.02 syl/s, band 4.8-5.4; -40 dBFS disclosed: 2.78 s speech-only = 4.68 syl/s; 48 kHz mono 24-bit, 2.98 s file trimmed to speech -0.2 clamped to 0/+0.15 s, span RMS -20.9 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B089-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 2.98,
+   "speech_s": [
+    0.07,
+    2.95
+   ]
   },
   "alt-b089-b-cap": {
    "src": "assets/alt/captions/B089-b.png",

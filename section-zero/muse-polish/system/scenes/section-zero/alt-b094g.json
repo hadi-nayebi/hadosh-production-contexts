@@ -14,14 +14,18 @@
   "alt-b094g-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 125, words exactly as the option's narration, never fal/clone, not time-stretched; 23 syll manual recount / 4.57 s speech-only pauses excluded at -35 dBFS governing = 5.03 syll/s, 4.78 s at -40 dBFS = 4.81 syll/s disclosed, band 4.8-5.4 governing; pauses 0.18/0.36/0.45 s; 48 kHz mono 24-bit, 5.936 s file, span RMS -22.7 dBFS, peak -2.04 dBFS). Named like the future clone take B094g-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
    "sha256": "0e28c309d18ec585310bf2143524403186da24f80ec404b4e8cc223eaf5e2353",
-   "src": "assets/audio/voice/alt/B094g-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B094g-b_ravi.wav",
+   "dur_s": 5.936,
+   "speech_s": [
+    0.09,
+    5.79
+   ]
   }
  },
  "variants": {
   "alt-b094.7": {
    "decided": null,
    "default": "a",
-   "fork": 821.835045,
    "fork_beat": "B094.7",
    "job": "ALT-ADD-B094g",
    "options": [
@@ -40,16 +44,14 @@
        "asset": "alt-b094g-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b094g-b",
-       "time": [
-        0.25,
-        6.186
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b094g-b-voice"
        },
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "beat": "B094.7",
+       "at": 0.34
       }
      ],
      "beats": [
@@ -59,9 +61,7 @@
         "pace_syll_s": 5.03,
         "voice": "voice-alt-b094g-b"
        },
-       "end": 6.386,
        "id": "B094.7",
-       "start": 0,
        "unit": "U07",
        "visual": {
         "layers": [
@@ -75,12 +75,15 @@
        },
        "written": {
         "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way as its word."
-       }
+       },
+       "timing": {
+        "hold_s": 6.386
+       },
+       "src": "src: jobs/ctx/5401.md ALT-ADD-B094g (from TX-B094g row 5234); context/B094g.md ## TX + CONCEPTS C091-095-12; observe/OBS_boatness-arc.md A3/§4; HADI_ARC_20261211-1635.md:37 ARC-14; final_script.json:1096-1103 via job 5234; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "id": "b",
      "label": "B · “as its word”",
-     "length": 6.386,
      "nodes": [
       {
        "asset": "skel-black",
@@ -120,9 +123,9 @@
      "why": "Exactly one insertion, 'as its word' (+3 syl), same beat meaning, no new idea: names what each phrase points the same way as (its -ness word, boatness/houseness on the wagon/arrow), the beat's teaching; honesty 'points the same way' kept. Pace in band on the Ravi ALT take, never time-stretched. Option length 6.386 (0.25 lead + 5.936 take + 0.2 tail) exceeds the 5.707 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 827.559233,
    "rejoin_beat": "B094.8",
-   "why": "B094g wording: A = current line (20 syl manual recount, script 21 overcount, 3.85 syl/s est, below band); B = 'as its word' (23 syl manual recount, Ravi take 5.03 syl/s speech-only at -35 dB governing, 4.81 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+   "why": "B094g wording: A = current line (20 syl manual recount, script 21 overcount, 3.85 syl/s est, below band); B = 'as its word' (23 syl manual recount, Ravi take 5.03 syl/s speech-only at -35 dB governing, 4.81 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video.",
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  }
 }

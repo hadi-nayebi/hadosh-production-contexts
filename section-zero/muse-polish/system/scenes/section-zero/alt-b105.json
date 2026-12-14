@@ -14,8 +14,6 @@
    "job": "ALT-ADD-B105",
    "fork_beat": "B105",
    "rejoin_beat": "B106",
-   "fork": 1041.62565,
-   "rejoin": 1046.325713,
    "default": "a",
    "decided": null,
    "options": [
@@ -32,15 +30,12 @@
      "id": "b",
      "label": "B · “in a row”",
      "picture": "own",
-     "length": 5.75,
      "why": "Exactly one insertion: 'in a row' after 'twice' (19->22 syl); meaning unchanged, sets up B106/B107 bank pair and B108 attention (ARC-16). Pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5413.md ALT-ADD-B105 (from TX-B105 row 5244); context/B105.md CONCEPTS C101-105-2 + teaches (B106/B107 bank pair, B108 attention); context/HADI_ARC_20261211-1635.md ARC-16; final_script.json B105 (19 syl/4.3 s); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B105",
        "unit": "U08",
-       "start": 0,
-       "end": 5.75,
        "arc": "ARC-16",
        "written": {
         "narration": "Hear the same word twice in a row. If the words around it change, could its direction change too?"
@@ -58,7 +53,11 @@
        "audio": {
         "voice": "voice-alt-b105-b",
         "pace_syll_s": 5.18
-       }
+       },
+       "timing": {
+        "hold_s": 5.75
+       },
+       "src": "src: jobs/ctx/5413.md ALT-ADD-B105 (from TX-B105 row 5244); context/B105.md CONCEPTS C101-105-2 + teaches (B106/B107 bank pair, B108 attention); context/HADI_ARC_20261211-1635.md ARC-16; final_script.json B105 (19 syl/4.3 s); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -99,28 +98,36 @@
       {
        "id": "voice-alt-b105-b",
        "asset": "alt-b105-b-voice",
-       "time": [
-        0.25,
-        5.55
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
-        "ravi": "alt-b105-b-voice",
+        "ravi": {
+         "asset": "alt-b105-b-voice",
+         "len": 5.3
+        },
         "previous": null
-       }
+       },
+       "beat": "B105",
+       "at": 0.29,
+       "len": 5.3
       }
      ]
     }
-   ]
+   ],
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  },
  "assets": {
   "alt-b105-b-voice": {
    "src": "assets/audio/voice/alt/B105-b_ravi.wav",
    "sha256": "09e7fc79f2e486f30e425dba7631eb4f86e28bdd638860b5513eb57c59417a6d",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 115, words exactly as the option's narration, not time-stretched, never fal/clone; manual recount 22 syl (Hear1 the1 same1 word1 twice1 in1 a1 row1 =8; If1 the1 words1 a-round2 it1 change1 could1 its1 di-rec-tion3 change1 too1 =14) / 4.25 s speech-only at -35 dBFS governing (segments 0.09-1.59/2.13-3.42/3.73-5.19, pauses 0.54+0.31 excluded) = 5.18 syl/s, band 4.8-5.4, target 5.1; -40 dBFS disclose 4.41 s = 4.99 syl/s, also in band; 48 kHz mono 24-bit, 5.30 s file, active speech RMS -22.73 dBFS peak-capped, peak -2.08 dBFS). Named like the future clone take B105-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 115, words exactly as the option's narration, not time-stretched, never fal/clone; manual recount 22 syl (Hear1 the1 same1 word1 twice1 in1 a1 row1 =8; If1 the1 words1 a-round2 it1 change1 could1 its1 di-rec-tion3 change1 too1 =14) / 4.25 s speech-only at -35 dBFS governing (segments 0.09-1.59/2.13-3.42/3.73-5.19, pauses 0.54+0.31 excluded) = 5.18 syl/s, band 4.8-5.4, target 5.1; -40 dBFS disclose 4.41 s = 4.99 syl/s, also in band; 48 kHz mono 24-bit, 5.30 s file, active speech RMS -22.73 dBFS peak-capped, peak -2.08 dBFS). Named like the future clone take B105-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 5.301792,
+   "speech_s": [
+    0.04,
+    5.21
+   ]
   },
   "alt-b105-b-cap": {
    "src": "assets/alt/captions/B105-b.png",

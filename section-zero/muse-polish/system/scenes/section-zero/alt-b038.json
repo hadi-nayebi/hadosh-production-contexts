@@ -8,8 +8,6 @@
    "job": "ALT-ADD-B038",
    "fork_beat": "B038",
    "rejoin_beat": "B039",
-   "fork": 275.87115,
-   "rejoin": 282.020484,
    "default": "a",
    "decided": null,
    "options": [
@@ -26,15 +24,12 @@
      "id": "b",
      "label": "B · “its tray mark stays put”",
      "picture": "own",
-     "length": 8.38,
      "why": "Exactly one wording change, add \"tray\" before \"mark\", scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5257.md ALT-ADD-B038 (from TX-B038 row 5162); context/B038.md ## TX + ## HADI (Doc mark-clear) + ## EVENTS foot-line; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
      "beats": [
       {
        "id": "B038",
        "unit": "U04",
-       "start": 0,
-       "end": 8.38,
        "arc": "ARC-4",
        "written": {
         "narration": "Watch the speedboat rise. Its tray mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray."
@@ -52,7 +47,11 @@
        "audio": {
         "voice": "voice-alt-b038-b",
         "pace_syll_s": 4.96
-       }
+       },
+       "timing": {
+        "hold_s": 8.38
+       },
+       "src": "src: jobs/ctx/5257.md ALT-ADD-B038 (from TX-B038 row 5162); context/B038.md ## TX + ## HADI (Doc mark-clear) + ## EVENTS foot-line; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD"
       }
      ],
      "nodes": [
@@ -93,17 +92,15 @@
       {
        "id": "voice-alt-b038-b",
        "asset": "alt-b038-b-voice",
-       "time": [
-        0.25,
-        8.18
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b038-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B038",
+       "at": 0.32
       }
      ]
     }
@@ -114,7 +111,12 @@
   "alt-b038-b-voice": {
    "src": "assets/audio/voice/alt/B038-b_ravi.wav",
    "sha256": "5d9209ceaa404331feb570a1549e446e583757104cf0fae176137cd3c3c444f0",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 110 raw110.wav, words exactly as the option's narration, not time-stretched, no fal/clone; REDO after review: pace is syllables over net speech, pauses excluded — 10 ms scan at -35 dBFS, gaps <=0.15 s bridged, segments 0.08-2.63, 3.10-5.72, 5.89-7.78 = 7.06 s net, 35/7.06 = 4.96 syll/s, band 4.8-5.4; trim speech -0.2/+0.15 s (lead clamped at 0), loudnorm I=-19.5 TP=-2; 48 kHz mono 24-bit, 7.93 s file, speech-span RMS -19.6 dBFS, peak -2.0 dBFS). Named like the future clone take B038-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 110 raw110.wav, words exactly as the option's narration, not time-stretched, no fal/clone; REDO after review: pace is syllables over net speech, pauses excluded — 10 ms scan at -35 dBFS, gaps <=0.15 s bridged, segments 0.08-2.63, 3.10-5.72, 5.89-7.78 = 7.06 s net, 35/7.06 = 4.96 syll/s, band 4.8-5.4; trim speech -0.2/+0.15 s (lead clamped at 0), loudnorm I=-19.5 TP=-2; 48 kHz mono 24-bit, 7.93 s file, speech-span RMS -19.6 dBFS, peak -2.0 dBFS). Named like the future clone take B038-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 7.93,
+   "speech_s": [
+    0.07,
+    7.9
+   ]
   },
   "alt-b038-b-cap": {
    "src": "assets/alt/captions/B038-b.png",

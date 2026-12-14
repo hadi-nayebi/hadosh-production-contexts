@@ -14,14 +14,18 @@
   "alt-b094e-b-voice": {
    "note": "Ravi TTS draft for A/B (tts speak --speed 128, words exactly as the option's narration, never fal/clone, not time-stretched; 31 syll manual recount 5+3+23 / 5.98 s speech-only pauses excluded at -35 dBFS governing = 5.18 syll/s, 6.24 s at -40 dBFS = 4.97 syll/s disclosed, band 4.8-5.4 governing; pauses 0.35/0.29/0.32 s; 48 kHz mono 24-bit, 7.19 s file, span RMS -22.3 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B094e-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
    "sha256": "988392b83e0518ca993baed283eb13e09195ae01450993b9bd21826503d5932f",
-   "src": "assets/audio/voice/alt/B094e-b_ravi.wav"
+   "src": "assets/audio/voice/alt/B094e-b_ravi.wav",
+   "dur_s": 7.19,
+   "speech_s": [
+    0.08,
+    7.19
+   ]
   }
  },
  "variants": {
   "alt-b094.5": {
    "decided": null,
    "default": "a",
-   "fork": 810.446108,
    "fork_beat": "B094.5",
    "job": "ALT-ADD-B094e",
    "options": [
@@ -40,16 +44,14 @@
        "asset": "alt-b094e-b-voice",
        "gain": 0.891,
        "id": "voice-alt-b094e-b",
-       "time": [
-        0.25,
-        7.44
-       ],
        "voices": {
         "hadi": null,
         "previous": null,
         "ravi": "alt-b094e-b-voice"
        },
-       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "beat": "B094.5",
+       "at": 0.33
       }
      ],
      "beats": [
@@ -59,9 +61,7 @@
         "pace_syll_s": 5.18,
         "voice": "voice-alt-b094e-b"
        },
-       "end": 7.64,
        "id": "B094.5",
-       "start": 0,
        "unit": "U07",
        "visual": {
         "layers": [
@@ -75,12 +75,15 @@
        },
        "written": {
         "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add up to boatness."
-       }
+       },
+       "timing": {
+        "hold_s": 7.64
+       },
+       "src": "src: jobs/ctx/5400.md ALT-ADD-B094e (from TX-B094e row 5232); context/B094e.md CONCEPTS C091-095-10 + PICTURE/STORY/NEIGHBOURS; HADI_ARC_20261211-1635.md ARC-14; final_script.json B094e via job 5232; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "id": "b",
      "label": "B · “simply add up to boatness”",
-     "length": 7.64,
      "nodes": [
       {
        "asset": "skel-black",
@@ -120,9 +123,9 @@
      "why": "Exactly one phrase extension, 'simply add' -> 'simply add up to boatness' (+4 syl), same beat meaning, no new idea: names the result the picture shows (token chips boat|ness, wagon labelled boatness), bookends the B055 rare-word plant, and makes B094f's 'Take boat away' a subtraction from a named sum. Honesty kept: no claim the model knows boatness, only that the two token directions add. Pace in band on the Ravi ALT take, never time-stretched. Option length 7.64 (0.25 lead + 7.19 take + 0.2 tail) exceeds the 6.383 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
     }
    ],
-   "rejoin": 816.886316,
    "rejoin_beat": "B094.6",
-   "why": "B094e wording: A = current line (27 syl manual recount, 4.22 syl/s est, below band); B = 'simply add up to boatness' (31 syl manual recount 5+3+23, Ravi take 5.18 syl/s speech-only at -35 dB governing, 4.97 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+   "why": "B094e wording: A = current line (27 syl manual recount, 4.22 syl/s est, below band); B = 'simply add up to boatness' (31 syl manual recount 5+3+23, Ravi take 5.18 syl/s speech-only at -35 dB governing, 4.97 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video.",
+   "dormant": "fork/rejoin beat is not in the current sequence, or its window no longer matches the stored fork/rejoin seconds (retired/renamed beat); re-anchor fork_beat/rejoin_beat editorially before use"
   }
  }
 }

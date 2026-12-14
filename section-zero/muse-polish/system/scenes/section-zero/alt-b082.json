@@ -11,8 +11,6 @@
    "job": "ALT-ADD-B082",
    "fork_beat": "B082",
    "rejoin_beat": "B079",
-   "fork": 570.693106,
-   "rejoin": 574.462648,
    "default": "a",
    "decided": null,
    "options": [
@@ -29,15 +27,12 @@
      "id": "b",
      "label": "B · “on the ball”",
      "picture": "own",
-     "length": 5.52,
      "why": "Exactly one wording change, insert \"on the ball\" after \"together\", scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
      "src": "src: jobs/ctx/5386.md ALT-ADD-B082 (from TX-B082 row 5206); context/B082.md ## TX + CONCEPTS C081-085-2; context/B081.md:20,37; final_script.json B081/B082/B082a; HADI_ARC_20261211-1635.md ARC-10; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
      "beats": [
       {
        "id": "B082",
        "unit": "U06",
-       "start": 0,
-       "end": 5.52,
        "arc": "ARC-10",
        "written": {
         "narration": "Patrol, sport, and transport cluster together on the ball, too. Each describes something people do."
@@ -55,7 +50,11 @@
        "audio": {
         "voice": "voice-alt-b082-b",
         "pace_syll_s": 5.07
-       }
+       },
+       "timing": {
+        "hold_s": 5.52
+       },
+       "src": "src: jobs/ctx/5386.md ALT-ADD-B082 (from TX-B082 row 5206); context/B082.md ## TX + CONCEPTS C081-085-2; context/B081.md:20,37; final_script.json B081/B082/B082a; HADI_ARC_20261211-1635.md ARC-10; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT"
       }
      ],
      "nodes": [
@@ -96,17 +95,15 @@
       {
        "id": "voice-alt-b082-b",
        "asset": "alt-b082-b-voice",
-       "time": [
-        0.25,
-        5.32
-       ],
        "gain": 0.891,
        "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
        "voices": {
         "hadi": null,
         "ravi": "alt-b082-b-voice",
         "previous": null
-       }
+       },
+       "beat": "B082",
+       "at": 0.32
       }
      ]
     }
@@ -117,7 +114,12 @@
   "alt-b082-b-voice": {
    "src": "assets/audio/voice/alt/B082-b_ravi.wav",
    "sha256": "f58ec33bbcf2ef046faa02664067f33ee2935b39b0472d41ae9cbc9cd98c76e0",
-   "note": "Ravi TTS draft for A/B (tts speak --speed 135, words exactly as the option's narration, never fal/clone, not time-stretched; 23 syl hand count / 4.539 s speech-only (silencedetect -35 dBFS d=0.05, speech 0.0739-4.9482 minus 0.335 s sentence pause), = 5.07 syl/s, band 4.8-5.4; 48 kHz mono 24-bit, 5.07 s file trimmed to speech -0.2/+0.15 s, speech RMS -21.4 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B082-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+   "note": "Ravi TTS draft for A/B (tts speak --speed 135, words exactly as the option's narration, never fal/clone, not time-stretched; 23 syl hand count / 4.539 s speech-only (silencedetect -35 dBFS d=0.05, speech 0.0739-4.9482 minus 0.335 s sentence pause), = 5.07 syl/s, band 4.8-5.4; 48 kHz mono 24-bit, 5.07 s file trimmed to speech -0.2/+0.15 s, speech RMS -21.4 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B082-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "dur_s": 5.07,
+   "speech_s": [
+    0.07,
+    5.02
+   ]
   },
   "alt-b082-b-cap": {
    "src": "assets/alt/captions/B082-b.png",

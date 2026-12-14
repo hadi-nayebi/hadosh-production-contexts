@@ -7,8 +7,6 @@
   {
    "id": "B061",
    "unit": "U05",
-   "start": 463.128168,
-   "end": 470.999855,
    "arc": "ARC-8",
    "written": {
     "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard."
@@ -339,13 +337,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B061-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     463.128168,
+     470.999855
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B061"
   },
   {
    "id": "B062",
    "unit": "U05",
-   "start": 470.999855,
-   "end": 478.125772,
    "arc": "ARC-8",
    "written": {
     "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?"
@@ -584,16 +587,21 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B062-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     470.999855,
+     478.125772
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B062"
   },
   {
    "id": "B063",
    "unit": "U05",
-   "start": 478.125772,
-   "end": 485.803876,
    "arc": "ARC-8",
    "written": {
-    "narration": "Let\u2019s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
+    "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
    },
    "visual": {
     "layers": [
@@ -897,13 +905,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B063-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     478.125772,
+     485.803876
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B063"
   },
   {
    "id": "B064",
    "unit": "U05",
-   "start": 485.803876,
-   "end": 493.206584,
    "arc": "ARC-8",
    "written": {
     "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on."
@@ -1194,13 +1207,18 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B064-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     485.803876,
+     493.206584
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B064"
   },
   {
    "id": "B065",
    "unit": "U05",
-   "start": 493.206584,
-   "end": 500.188897,
    "arc": "ARC-9",
    "written": {
     "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average."
@@ -1551,7 +1569,14 @@
     "plan_ready": "no",
     "maturity": "skeleton",
     "next": "LAYER-B065-1..5 (background/space, main assets, camera, pulses, pace check)"
-   }
+   },
+   "timing": {
+    "src": [
+     493.206584,
+     500.188897
+    ]
+   },
+   "src": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md#B065"
   }
  ],
  "nodes": {
@@ -11174,7 +11199,7 @@
         "why": "houseboat label (asset void-houseboat.png from row 3248), lit for \"the HOUSEboat\" (film 423.42) and held to the bundle exit; cut dims it 426.0-427.0 right as it is spoken = defect not copied (GAPCLOSE-0843-A). No boat pictures on screen in B064 (B064.md CTX-ASSET-B064 ceramic row: not needed), so the name breaks no rule."
        }
       ],
-      "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit). LAYER-B065-2 (row 3266): bundle held at opacity 0 for all of B065 \u2014 no boat picture on screen in cut 428.0-434.567, B065 inherits only origin + house arrow + house label (plans/context/B065.md ASSETS boat bundle row); the earlier dim-to-0.35 track resurrected the bundle b064-bundle had already faded out at node 425.93.",
+      "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit). LAYER-B065-2 (row 3266): bundle held at opacity 0 for all of B065 — no boat picture on screen in cut 428.0-434.567, B065 inherits only origin + house arrow + house label (plans/context/B065.md ASSETS boat bundle row); the earlier dim-to-0.35 track resurrected the bundle b064-bundle had already faded out at node 425.93.",
       "tracks": {
        "opacity": [
         [
@@ -12363,7 +12388,12 @@
   "ravi-b061": {
    "src": "assets/audio/voice/placeholder-ravi/B061_ravi.wav",
    "sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B061 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B061 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 7.740625,
+   "speech_s": [
+    0.17,
+    7.24
+   ]
   },
   "skel-cap-b061": {
    "src": "assets/skeleton/captions/B061.png",
@@ -12383,7 +12413,12 @@
   "ravi-b062": {
    "src": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
    "sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
-   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B062 2026-12-11 (tts speak --speed 104, words == final_script B062 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass -20.5 LUFS, peak -1.7 dBFS, 48 kHz s24 mono, 6.527417 s; 27 syl / 5.381707 s speech = 5.02 syl/s at -35 dB, 4.89 at -40 dB; old take 6.18 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B062 2026-12-11 (tts speak --speed 104, words == final_script B062 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass -20.5 LUFS, peak -1.7 dBFS, 48 kHz s24 mono, 6.527417 s; 27 syl / 5.381707 s speech = 5.02 syl/s at -35 dB, 4.89 at -40 dB; old take 6.18 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 6.527417,
+   "speech_s": [
+    0.0,
+    6.51
+   ]
   },
   "skel-cap-b062": {
    "src": "assets/skeleton/captions/B062.png",
@@ -12398,7 +12433,12 @@
   "ravi-b063": {
    "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
    "sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B063 new take: tts speak --speed 100, words == final_script B063 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 7.028104 s, never time-stretched; pace 5.18 syl/s at -35 dB / 5.01 at -40 dB, 29 syl). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder (SKEL-FIX-B063 new take: tts speak --speed 100, words == final_script B063 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 7.028104 s, never time-stretched; pace 5.18 syl/s at -35 dB / 5.01 at -40 dB, 29 syl). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 7.028104,
+   "speech_s": [
+    0.0,
+    7.02
+   ]
   },
   "skel-cap-b063": {
    "src": "assets/skeleton/captions/B063.png",
@@ -12408,7 +12448,12 @@
   "ravi-b064": {
    "src": "assets/audio/voice/placeholder-ravi/B064_ravi.wav",
    "sha256": "d10b034f4abc3e15dc4029730e6e7f03b42dd8bf8fd7b5759c7311d959730409",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B064 new take: tts speak --speed 94, words == final_script B064 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 6.752708 s, never time-stretched; pace 5.00 syl/s at -35 dB / 4.87 at -40 dB, 28 syl). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder (SKEL-FIX-B064 new take: tts speak --speed 94, words == final_script B064 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 6.752708 s, never time-stretched; pace 5.00 syl/s at -35 dB / 4.87 at -40 dB, 28 syl). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 6.752708,
+   "speech_s": [
+    0.0,
+    6.75
+   ]
   },
   "skel-cap-b064": {
    "src": "assets/skeleton/captions/B064.png",
@@ -12418,7 +12463,12 @@
   "ravi-b065": {
    "src": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
    "sha256": "94acb18573c16a49e48b74ef061698d45cccc3ab2650b2a1cc83ccf1dda2225d",
-   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B065 2026-12-11 (tts speak --speed 104, words == final_script B065 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, -20.60 LUFS, peak -1.6 dBFS, 48 kHz s24 mono, 6.493125 s; 28 syl / 5.504246 s speech = 5.09 syl/s at -35 dB, 4.82 at -40 dB; old take 6.12 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder, re-take SKEL-FIX-B065 2026-12-11 (tts speak --speed 104, words == final_script B065 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, -20.60 LUFS, peak -1.6 dBFS, 48 kHz s24 mono, 6.493125 s; 28 syl / 5.504246 s speech = 5.09 syl/s at -35 dB, 4.82 at -40 dB; old take 6.12 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 6.493125,
+   "speech_s": [
+    0.0,
+    6.49
+   ]
   },
   "skel-cap-b065": {
    "src": "assets/skeleton/captions/B065.png",
@@ -12431,77 +12481,71 @@
    {
     "id": "voice-b061",
     "asset": "ravi-b061",
-    "time": [
-     463.378168,
-     471.099855
-    ],
     "gain": 0.891,
     "why": "B061 line, Ravi placeholder SKEL-FIX-B061: onset = B060 speech end 395.516874 + 0.650 gap (clip lead 0.174021 at -35dB, d=0.05; take unchanged, pace 5.06 syl/s in band). Gain = -1 dB rule. SKEL-FIX-B061-TRAIL (row 5587): clip end 403.733478 -> 403.71454 = speech end 403.21454 + 0.5 trailing-silence limit (take tail beyond is silence).",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b061",
+     "ravi": {
+      "asset": "ravi-b061",
+      "len": 7.721687
+     },
      "previous": null
-    }
+    },
+    "beat": "B061",
+    "at": 0.42,
+    "len": 7.721687
    },
    {
     "id": "voice-b062",
     "asset": "ravi-b062",
-    "time": [
-     471.249855,
-     477.777272
-    ],
     "gain": 0.891,
     "why": "B062 line, Ravi placeholder SKEL-FIX-B062: onset = B061 speech end 403.21454 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.02 syl/s speech-only at -35 dB (4.89 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b062",
      "previous": null
-    }
+    },
+    "beat": "B062",
+    "at": 0.25
    },
    {
     "id": "voice-b063",
     "asset": "ravi-b063",
-    "time": [
-     478.375772,
-     485.403876
-    ],
     "gain": 0.891,
     "why": "B063 line, Ravi placeholder SKEL-FIX-B063: onset = B062 speech end 410.340457 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.18 syl/s speech-only in band, old take 5.53 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b063",
      "previous": null
-    }
+    },
+    "beat": "B063",
+    "at": 0.25
    },
    {
     "id": "voice-b064",
     "asset": "ravi-b064",
-    "time": [
-     486.053876,
-     492.806584
-    ],
     "gain": 0.891,
     "why": "B064 line, Ravi placeholder SKEL-FIX-B064: onset = B063 speech end 418.018561 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.00 syl/s speech-only in band, old take 6.13 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b064",
      "previous": null
-    }
+    },
+    "beat": "B064",
+    "at": 0.25
    },
    {
     "id": "voice-b065",
     "asset": "ravi-b065",
-    "time": [
-     493.456584,
-     499.949709
-    ],
     "gain": 0.891,
     "why": "B065 line, Ravi placeholder SKEL-FIX-B065: onset = B064 speech end 425.421269 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.09 syl/s speech-only at -35 dB (4.82 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b065",
      "previous": null
-    }
+    },
+    "beat": "B065",
+    "at": 0.25
    }
   ]
  }
