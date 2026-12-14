@@ -1,0 +1,323 @@
+[
+ {
+  "job_id": "LAYER-B040-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B040-3.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B040-3.md": [
+    0,
+    2047
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B040-3 camera hold declared in B040 compartment, done-unreviewed"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797257905.31938
+ },
+ {
+  "job_id": "LAYER-B073-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B073-3.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B073-3.md": [
+    0,
+    1585
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B073 camera M3 beat-local reframe track declared, stage_writer enqueued"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review eff-yes tldr-0942 duplicate updated removed L-772 applied",
+  "enqueued_at": 1797258528.7076154
+ },
+ {
+  "job_id": "CONVERGE-0935-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B016.md",
+   "context/B053.1.md",
+   "context/B055.md",
+   "context/B072.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/47952.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "B016.md": [
+    40473,
+    42049
+   ],
+   "B053.1.md": [
+    29710,
+    30420
+   ],
+   "B055.md": [
+    287463,
+    288587
+   ],
+   "B072.md": [
+    150154,
+    152121
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge governing B055/B056/B053.1 anchor re-reviews, B072 Unit7 binaries+P15 FAIL, B051 44451-R, B016 25182 blocker (n-1405..n-1424); lessons L-768..L-771",
+  "enqueued_at": 1797259140.3305943
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/47872.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison-0940 ALLOC-0940 answering n-1421..n-1427: 47992 share row, ear re-own, 47437-R partial",
+  "enqueued_at": 1797259277.8287182
+ },
+ {
+  "job_id": "LAYER-B083-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B083-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B083-2.md": [
+    0,
+    1939
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: execute/done-unreviewed: LAYER-B083-2 B083 main_assets declaration enqueued 1797259590816, validators 0 compartment errors"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797259609.8521364
+ },
+ {
+  "job_id": "LAYER-B079a-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B079a-2.md",
+   "jobs/ctx/3350.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B079a-2.md": [
+    0,
+    2197
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B079a-2 done-unreviewed: B079.1 main assets declaration staged, AUDIO-BASE-100 pending",
+  "enqueued_at": 1797260796.913413
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-100749.json"
+  ],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch cb2843e ledger (5 jobs)",
+  "enqueued_at": 1797260869.2790017
+ },
+ {
+  "job_id": "LAYER-B085-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B085-3.md",
+   "jobs/ctx/3411.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B085-3.md": [
+    0,
+    1955
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B085 camera declaration hold both spaces glow, declaration only AUDIO-BASE-100 pending, stage 1797260860864",
+  "enqueued_at": 1797260879.118592
+ },
+ {
+  "job_id": "LAYER-B086b-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086b-5.md",
+   "jobs/ctx/3431.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B086b-5.md": [
+    0,
+    2265
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.2 pace in-band 5.006 syl/s declaration, done-unreviewed",
+  "enqueued_at": 1797260892.4099267
+ },
+ {
+  "job_id": "LAYER-B085-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B085-4.md",
+   "jobs/ctx/3412.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B085-4.md": [
+    0,
+    2136
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B085 pulses declaration: translation w05 peak beat-local 1.09 both-spaces glow/arc, declaration only AUDIO-BASE-100 pending, stage 1797260974434 spool e78f9bdb != base 321db341",
+  "enqueued_at": 1797260996.2381673
+ },
+ {
+  "job_id": "LAYER-B079a-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B079a-3.md",
+   "jobs/ctx/3351.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B079a-3.md": [
+    0,
+    1807
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B079.1 camera pull-back into slow orbit, staging declaration, AUDIO-BASE-100 pending",
+  "enqueued_at": 1797261003.143863
+ },
+ {
+  "job_id": "LAYER-B086c-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086c-2.md",
+   "jobs/ctx/3434.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B086c-2.md": [
+    0,
+    2180
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.3 visual.main_assets declaration only, AUDIO-BASE-100 pending, stage 1797260989362",
+  "enqueued_at": 1797261010.1593325
+ },
+ {
+  "job_id": "SYNC-MERGE-1019",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3319.md",
+   "jobs/ctx/3344.md",
+   "jobs/ctx/3345.md",
+   "jobs/ctx/3346.md",
+   "jobs/ctx/3352.md",
+   "jobs/ctx/3356.md",
+   "jobs/ctx/3357.md",
+   "jobs/ctx/3405.md",
+   "jobs/ctx/3406.md",
+   "jobs/ctx/3410.md",
+   "jobs/ctx/3416.md",
+   "jobs/ctx/3417.md",
+   "jobs/ctx/3418.md",
+   "jobs/ctx/3429.md",
+   "jobs/ctx/3430.md",
+   "jobs/ctx/3435.md",
+   "jobs/ctx/3436.md",
+   "jobs/ctx/47738.md",
+   "jobs/ctx/47785.md",
+   "jobs/ctx/48079.md"
+  ],
+  "lines_added": 283,
+  "lines_removed": 56,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 20 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1019",
+  "author": "ravi",
+  "files": [
+   "context/B086.2.md",
+   "context/COMPLETENESS.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B086.2.md": [
+    89063,
+    89064
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

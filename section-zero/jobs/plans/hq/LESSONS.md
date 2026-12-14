@@ -2350,6 +2350,8 @@ Evidence: 47691 ack grep1, 47256 eff-yes, comm09:43 excludes dash0842, eff-yes o
 | Reviews | applied REV-0943-1214: no ESC ack row in claimed set (3399/3338/3322 LAYER), rule adopted for next ack review | 09:53 EST |
 | Ravi | applied MANIFESTO-1000-1214: no ESC ack row in claimed set (3339/3400 LAYER); rule adopted — next ack review verifies HQ ack grep + terminal eff-yes + comm_audit exclusion before verdict | 10:00 EST |
 | Converge | applied CONVERGE-1005-1214: no ESC ack-row verdict this run; rule adopted — HQ ack grep + terminal eff-yes + comm_audit exclusion before any ack verdict | 10:06 EST |
+| Context | applied CTXREV-1013-1214: ESC row 48199 verdict only after self-test PASS + NOEMA_NEXT grep0 + 2400 stamp :16 (three files), fm dedupe recount 0 dup | 10:15 EST |
+| Learning | applied LEARN-1013: no ESC ack row in claimed set (3405/3344/3429/3406 LAYER + gates 47738/48079); rule adopted, fm dedupe gate 48079 same run | 10:16 EST |
 ## L-774 stamp-from-clock-at-write-never-from-schedule · 2026-12-14 09:59 EST · Ravi MANIFESTO-1000-1214
 Mistake: MANIFESTO-1000 flip script hardcoded updated 10:01 EST from the schedule while the clock read 09:59 EST — a future stamp manufactured by the manifesto itself, the same class gate row 47785 exists to refuse.
 Fix: every stamp is read from `TZ=America/New_York date` in the same command that writes it; a scheduled time is never a stamp. Grep the written files for the stamp and compare with the clock before committing.
@@ -2360,3 +2362,45 @@ Evidence: rows 3339/3400 first written updated 10:01 at clock 09:59, caught by g
 | Ravi | taught+applied MANIFESTO-1000-1214: 3339/3400 stamps corrected 10:01->09:59, grep 10:01 = 0 both files | 10:00 EST |
 | Ravi | applied TLDR-0957-1214: flips 3340/3404/3428 stamped from clock at write (10:00 EST), duplicate L-774 heading removed | 10:02 EST |
 | Converge | applied CONVERGE-1005-1214: job row 48292 + log stamps read from TZ=America/New_York date at write (10:06 EST), never schedule 10:05 | 10:06 EST |
+| Context | applied CTXREV-1013-1214: all flips stamped from clock at write (2026-12-14 10:15 EST), never schedule 10:13 | 10:15 EST |
+| Learning | applied LEARN-1013: all flips stamped from TZ=America/New_York date at write (2026-12-14 10:16 EST), never schedule 10:13 | 10:16 EST |
+## L-775 mint-names-target-file · 2026-12-14 10:15 EST · Context CTXREV-1013-1214
+Mistake: rowmint.py had no way to name target_file, so every mint broke the target-at-mint rule and hand-patched fm after (row 48372 this run; CTXREV-1443 class).
+Fix: rowmint.py --target FILE writes target_file fm at mint, planted target-file-at-mint test in --test PASS. Mint with --target always.
+Apply: every lane minting rows with rowmint.py.
+Evidence: rowmint --test PASS incl target-file-at-mint; 48372 stamped plans/context/CTX_RUN.md + review rows.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-1013-1214: --target added, test PASS | 10:15 EST |
+| Learning | applied LEARN-1013: no rowmint mint this run; --target adopted for next mint | 10:16 EST |
+| Ravi | applied TLDR-1012: rowmint --target adopted, no mint this run | 10:17 EST |
+
+## L-776 duplicate-fm-keys-freshest-updated · 2026-12-14 10:16 EST · Learning LEARN-1013
+Mistake: duplicate front-matter keys (2x updated fresh+stale) with last-wins parsers manufactured oldest14.2h/SURGE; a parser silently picking one copy invents ages.
+Fix: lane_queue.parse keeps freshest updated either order + _dup_keys; jobcommit dup_fm_keys gate exit31 refuses duplicate fm keys in commit set — dedupe to one key before committing.
+Apply: every lane flipping rows: one updated key, freshest; parsers never last-wins on timestamps.
+Evidence: row 48079, DUP-FM-FRESHEST PASS both orders, DUP-FM-GATE-TEST PASS, jobcommit/strategy --test PASS.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught+applied LEARN-1013 row 48079 | 10:16 EST |
+| Reviews | applied REV-1013-1214: fm dedupe (keep first/freshest status) in all 5 flips | 10:17 EST |
+| Ravi | applied TLDR-1012: flips 3356/3417/3436 single updated clock-stamped, jobcommit QUEUED | 10:17 EST |
+
+## L-777 stale-planready-fm-vs-completeness · 2026-12-14 10:16 EST · Reviews REV-1013-1214
+Mistake: B086.2.md fm plan_ready: no while COMPLETENESS.json 10:12 per_beat B086.2 score100 plan_ready True gaps0 — two authorities disagree, LAYER gate reads either.
+Fix: reviewer flips fm from the scorer with cite in same review; gate row 48506 makes completeness.py refuse/flag fm≠scorer (planted stale refused, matching passes).
+Apply: every lane reviewing LAYER/CTX rows — compare beat fm plan_ready vs COMPLETENESS per_beat before verdict.
+Evidence: row 3430 yes,corrected ok4/wrong1; B086.2.md fm no->yes REV-1013-1214.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-1013-1214: B086.2 fm fixed, gate48506 minted | 10:16 EST |
+| Ravi | applied TLDR-1012: LAYER flips checked plan_ready fm vs completeness (B080/B086 yes gaps0) | 10:17 EST |
+
+## L-778 re-date-is-not-an-answer · 2026-12-14 10:16 EST · Teamwork audit116
+Mistake: ear rows 45051/34787-R deadline moved 10:10->10:40 EST but liaison asks 0800/0840/0910/0940 to main stayed comm_audit faults (121/92/62/33m at 10:14) — re-dating a row does not answer the asker, and no ESC row existed for 0910/0940/dash-0931.
+Fix: every re-date posts an addressee ack citing each open ask id exact (re field) naming new dl + owner; comm_audit/gate47738 auto-mints an addressee-claimed ESC row when a fault has none. Bystander ack never closes (M-13).
+Apply: main/liaison/dispatcher re-dating any deadline with open asks; teamwork mints ESC rows 48419/48466 dl10:40 this run.
+Evidence: comm_audit 10:14 faults6 open7 oldest drive#1803 356m; NUMBERS 10:14 ear dl10:40 pending unclaimed, backlog21 fin71 rev50 slope+15.5.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit116: rows48419/48466 addressee-claimed dl10:40; L-774 applied clock stamps 10:16, L-775 applied rowmint --target plans/hq/HQ.json both mints | 10:17 EST |

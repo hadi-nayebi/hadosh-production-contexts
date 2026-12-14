@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "LAYER-B079-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging/done-unreviewed: LAYER-B079-4 B079 pulses declaration (directions/concept-space peaks 1.19/2.05, room/more none - camera cue) beat-local, AUDIO-BASE-100 pending declaration only",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cb2843ecf4c9f9f6b7f40fb8f9e57931d26c2a7c"
+ },
+ {
+  "job_id": "LAYER-B085-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B085-2 B085 main_assets declaration (both local spaces glow, hold)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cb2843ecf4c9f9f6b7f40fb8f9e57931d26c2a7c"
+ },
+ {
+  "job_id": "LAYER-B086b-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B086.2 visual.pulses declaration only (AUDIO-BASE-100 gated)",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cb2843ecf4c9f9f6b7f40fb8f9e57931d26c2a7c"
+ },
+ {
+  "job_id": "LAYER-B079a-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B079a-2 B079.1 main assets declaration (13 inherited + 117 added concept stems, AUDIO-BASE-100 pending, no live)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cb2843ecf4c9f9f6b7f40fb8f9e57931d26c2a7c"
+ },
+ {
+  "job_id": "LAYER-B085-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B085-3 B085 visual.camera declaration (hold both spaces glow, no zoom/pull-back; declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cb2843ecf4c9f9f6b7f40fb8f9e57931d26c2a7c"
+ }
+]

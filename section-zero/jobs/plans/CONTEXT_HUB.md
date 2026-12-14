@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 10:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 10:13 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7195** files — done 4770 · to review 13 · claimed 4 · pending 228 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 144 · ineffective 1 · machine-checked 16 · no-change 1 · parked 294 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **7196** files — done 4770 · to review 21 · claimed 5 · pending 220 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 144 · ineffective 1 · machine-checked 16 · no-change 1 · parked 294 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **108 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -94,9 +94,9 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | LAYER-B064-4 (09:34) |
 | 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | CONVERGE-1005-1214 (10:06) |
-| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | LAYER-B079a-2 (10:06) |
+| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | LAYER-B080-2 (10:12) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082d-1 (01:58) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B086b-5 (10:06) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B086c-3 (10:12) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | ATOM-B094a-1 (02:02) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | G4-CHOREO-DETAIL-U12 (05:43) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 10:12 LAYER-B086-2 (B086, done-unreviewed)
+- 10:12 LAYER-B086c-3 (B086.3, done-unreviewed)
+- 10:11 LAYER-B079a-4 (B079.1, done-unreviewed)
+- 10:10 LAYER-B079a-3 (B079.1, done-unreviewed)
+- 10:09 LAYER-B085-4 (B085, done-unreviewed)
+- 10:09 LAYER-B086c-2 (B086.3, done-unreviewed)
+- 10:07 LAYER-B085-3 (B085, done-unreviewed)
+- 10:07 LAYER-B086b-5 (B086.2, done-unreviewed)
 - 10:06 LAYER-B079a-2 (B079.1, done-unreviewed)
 - 10:06 CONVERGE-1005-1214 (B072, done)
-- 10:05 LAYER-B086b-4 (B086.2, done-unreviewed)
-- 10:05 ESC-NEXT-FILTER-1000 (B041, done-unreviewed)
-- 10:04 LAYER-B079-4 (B079, done-unreviewed)
-- 10:03 LAYER-B085-2 (B085, done-unreviewed)
-- 10:02 LAYER-B079-3 (B079, done-unreviewed)
-- 10:02 MANIFESTO-1000-1214 (ALL, done-unreviewed)
-- 10:01 LAYER-B084-4 (B084, done-unreviewed)
-- 10:00 LAYER-B078-4 (B078, done)
 
 ## Cross-project
 
