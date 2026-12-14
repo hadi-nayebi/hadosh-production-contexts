@@ -1620,7 +1620,7 @@
    {
     "id": "voice-b040",
     "asset": "ravi-b040",
-    "gain": 0.891,
+    "gain": 0.7203,
     "why": "B040 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -1633,7 +1633,7 @@
    {
     "id": "voice-b041",
     "asset": "ravi-b041",
-    "gain": 0.891,
+    "gain": 0.7219,
     "why": "B041 line, Ravi placeholder, SKEL-FIX-B041: new Ravi TTS take (speed 148, same final_script words, not time-stretched), clip at beat start so gap after B040 speech <=0.8 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -1647,7 +1647,7 @@
    {
     "id": "voice-b042",
     "asset": "ravi-b042",
-    "gain": 0.891,
+    "gain": 0.7236,
     "why": "B042 line, Ravi placeholder, SKEL-FIX-B042-PACE: clip pinned so speech onset 283.998 = B041 speech end 283.348 + 0.650 gap; B043 onset 286.684 = B042 speech end 286.034 + 0.650. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -1660,7 +1660,7 @@
    {
     "id": "voice-b043",
     "asset": "ravi-b043",
-    "gain": 0.891,
+    "gain": 0.7456,
     "why": "B043 line, Ravi placeholder, SKEL-FIX-B043: new Ravi TTS take (speed 132, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B042 speech <=0.8 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -1673,7 +1673,7 @@
    {
     "id": "voice-b044",
     "asset": "ravi-b044",
-    "gain": 0.891,
+    "gain": 0.975,
     "why": "B044 line, Ravi placeholder, SKEL-FIX-B044: new Ravi TTS take (speed 125, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B043 speech <=0.8 s. Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 120, not time-stretched, lead/trail 0 at -35 dBFS), 4.308500 s, 18 syl, pace 4.962 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
     "voices": {
      "hadi": null,
@@ -1686,7 +1686,7 @@
    {
     "id": "voice-b045",
     "asset": "ravi-b045",
-    "gain": 0.891,
+    "gain": 0.7161,
     "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
     "voices": {
      "hadi": null,

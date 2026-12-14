@@ -14869,7 +14869,7 @@
    {
     "id": "voice-b056",
     "asset": "ravi-b056",
-    "gain": 0.891,
+    "gain": 0.8902,
     "why": "B056 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 104, 34 syl pace 5.272 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -14882,7 +14882,7 @@
    {
     "id": "voice-b057",
     "asset": "ravi-b057",
-    "gain": 0.891,
+    "gain": 0.7396,
     "why": "B057 line, Ravi placeholder SKEL-FIX-B057: onset = B056 speech end 369.247728 + 0.650 gap (clip lead 0.139708 at -35dB, d=0.05; take unchanged, pace 4.86 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -14895,7 +14895,7 @@
    {
     "id": "voice-b058",
     "asset": "ravi-b058",
-    "gain": 0.891,
+    "gain": 0.7595,
     "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -14908,7 +14908,7 @@
    {
     "id": "voice-b059",
     "asset": "ravi-b059",
-    "gain": 0.891,
+    "gain": 0.7718,
     "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -14921,7 +14921,7 @@
    {
     "id": "voice-b059.1",
     "asset": "ravi-b059.1",
-    "gain": 0.891,
+    "gain": 1.2023,
     "why": "B059.1 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059 speech end 385.252333 + 0.650 gap; locked wording speed 142, 8 syl pace 5.281 syl/s, ASR exact; then 2.0 s silent slot-machine roll before B060. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -14934,7 +14934,7 @@
    {
     "id": "voice-b060",
     "asset": "ravi-b060",
-    "gain": 0.891,
+    "gain": 1.0268,
     "why": "B060 line, Ravi placeholder TX-U06-LOCK (row 10372): onset = B059.1 speech end 387.599041 + 2.0 silent slot-machine roll; locked wording speed 109, 37 syl pace 4.935 syl/s, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,

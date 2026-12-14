@@ -11378,7 +11378,7 @@
    "release_ms": 50,
    "oversample": 4
   },
-  "why": "Whole-mix loudness to the YouTube/streaming standard: -14 LUFS integrated (ITU-R BS.1770 / EBU R128), true peak <= -1 dBTP. gain_db = measured two-pass loudness normalisation of the JSON mix (capture2 --audio-only); the 4x-oversampled brick-wall limiter only catches the loudest speech peaks. Re-measure and update gain_db whenever clip gains change (tools: polish/audio-fix/meas.py)."
+  "why": "Whole-mix loudness to the YouTube/streaming standard: -14 LUFS integrated (ITU-R BS.1770 / EBU R128), true peak <= -1 dBTP. gain_db = measured two-pass loudness normalisation of the JSON mix (capture2 --audio-only); the 4x-oversampled brick-wall limiter only catches the loudest speech peaks. Re-measure and update gain_db whenever clip gains change (tools: polish/audio-fix/meas.py). Row 24762 AUDIO-LOUDNESS (2026-12-13): per-take clip/voice gains normalized to -23.0 LUFS gain-adjusted (ffmpeg loudnorm integrated, whole take), true-peak capped at -1.0 dBTP; master gain_db unchanged (duration-weighted voice energy shift -0.06 dB mixed / -0.08 dB ravi-only, inside the 0.1 dB gain_db resolution)."
  },
  "root": {
   "id": "film",

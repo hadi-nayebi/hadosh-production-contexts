@@ -12378,13 +12378,16 @@
    {
     "id": "voice-01",
     "asset": "voice-01",
-    "gain": 0.8803,
+    "gain": 0.8045,
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "voice-01",
+     "hadi": {
+      "asset": "voice-01",
+      "gain": 0.811
+     },
      "ravi": {
       "asset": "ravi-b001",
       "sourceStart": 0.03
@@ -12397,12 +12400,15 @@
    {
     "id": "voice-02",
     "asset": "voice-02",
-    "gain": 0.8776,
+    "gain": 0.7612,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "voice-02",
+     "hadi": {
+      "asset": "voice-02",
+      "gain": 0.7211
+     },
      "ravi": {
       "asset": "ravi-b002",
       "len": 3.79
@@ -12415,13 +12421,16 @@
    {
     "id": "voice-03",
     "asset": "voice-03",
-    "gain": 0.8723,
+    "gain": 0.756,
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "voice-03",
+     "hadi": {
+      "asset": "voice-03",
+      "gain": 0.8213
+     },
      "ravi": "ravi-b003",
      "previous": null
     },
@@ -12431,12 +12440,15 @@
    {
     "id": "voice-04",
     "asset": "voice-04",
-    "gain": 0.8821,
+    "gain": 0.7194,
     "why": "B004 line. Checked 2026-12-10: no hiss; the quiet parts are the voiced tail of 'begin' (centroid ~140 Hz, >4 kHz share -47 dB), so the take is used unprocessed. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "voices": {
-     "hadi": "voice-04",
+     "hadi": {
+      "asset": "voice-04",
+      "gain": 0.6501
+     },
      "ravi": {
       "asset": "ravi-b004",
       "len": 1.07
@@ -12449,14 +12461,14 @@
    {
     "id": "voice-05",
     "asset": "voice-05",
-    "gain": 0.8643,
+    "gain": 0.7422,
     "why": "Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "voice-05",
-     "ravi": {
-      "asset": "ravi-b005",
-      "len": 3.18
+     "hadi": {
+      "asset": "voice-05",
+      "gain": 0.8279
      },
+     "ravi": "ravi-b005",
      "previous": null
     },
     "beat": "B005",
@@ -12465,12 +12477,13 @@
    {
     "id": "voice-006",
     "asset": "line-b006",
-    "gain": 0.865,
+    "gain": 0.7943,
     "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": {
       "asset": "line-b006",
-      "len": 3.125
+      "len": 3.125,
+      "gain": 0.9183
      },
      "ravi": {
       "asset": "ravi-b006",

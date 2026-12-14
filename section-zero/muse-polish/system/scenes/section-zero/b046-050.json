@@ -2174,7 +2174,7 @@
    {
     "id": "voice-b046",
     "asset": "ravi-b046",
-    "gain": 0.891,
+    "gain": 0.717,
     "why": "B046 line, Ravi placeholder, SKEL-FIX-B046: new Ravi TTS take (speed 122, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B045 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -2187,7 +2187,7 @@
    {
     "id": "voice-b047",
     "asset": "ravi-b047",
-    "gain": 0.891,
+    "gain": 0.7621,
     "why": "B047 line, Ravi placeholder, SKEL-FIX-B047: existing take kept (pace in band), clip shifted earlier by 4.640104 so onset (clip start + 0.266437 lead) = 305.403333, gap after B046 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -2200,7 +2200,7 @@
    {
     "id": "voice-b048",
     "asset": "ravi-b048",
-    "gain": 0.891,
+    "gain": 0.7161,
     "why": "B048 line, Ravi placeholder, SKEL-FIX-B048: new Ravi TTS take (speed 121, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 310.710979, gap after B047 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
@@ -2213,7 +2213,7 @@
    {
     "id": "voice-b049",
     "asset": "ravi-b049",
-    "gain": 0.891,
+    "gain": 0.7807,
     "why": "B049 line, Ravi placeholder TX-U05-LOCK (row 9946): locked Unit 5 wording, tts speed 98, 35 syl pace 5.218 syl/s speech-only, ASR exact. Gain = -1 dB rule. src: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
     "voices": {
      "hadi": null,
@@ -2226,7 +2226,7 @@
    {
     "id": "voice-b050",
     "asset": "ravi-b050",
-    "gain": 0.891,
+    "gain": 0.798,
     "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,

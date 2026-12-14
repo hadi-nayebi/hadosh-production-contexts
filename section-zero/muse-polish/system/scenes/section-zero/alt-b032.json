@@ -52,7 +52,7 @@
       {
        "id": "voice-alt-b032-b",
        "asset": "alt-b032-b-voice",
-       "gain": 0.891,
+       "gain": 0.7253,
        "why": "Ravi TTS draft take, 0.25 s lead; speech 0.316-10.700 on option clock (take lead silence 0.066), tail 0.533 s to rejoin",
        "voices": {
         "hadi": null,
@@ -92,7 +92,7 @@
       {
        "id": "voice-alt-b032-c",
        "asset": "alt-b032-c-voice",
-       "gain": 0.891,
+       "gain": 0.695,
        "why": "Ravi TTS placeholder take (row 9109 TX-B032-CONTRAST), 0.25 s lead; contrast line after 'Yet both are boats.' before B033 'Let's keep that picture for later.'; ASR exact WER 0; pace 4.87 syl/s in 4.8-5.4 band",
        "voices": {
         "hadi": null,
@@ -132,7 +132,7 @@
       {
        "id": "voice-alt-b032-d",
        "asset": "alt-b032-d-voice",
-       "gain": 0.891,
+       "gain": 0.7079,
        "why": "Ravi TTS placeholder take (row 9109 TX-B032-CONTRAST), 0.25 s lead; contrast line after 'Yet both are boats.' before B033 'Let's keep that picture for later.'; ASR exact WER 0; pace 5.19 syl/s in 4.8-5.4 band",
        "voices": {
         "hadi": null,

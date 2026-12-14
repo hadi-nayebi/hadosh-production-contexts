@@ -53,7 +53,7 @@
       {
        "id": "voice-alt-b036-b",
        "asset": "alt-b036-b-voice",
-       "gain": 0.891,
+       "gain": 0.8463,
        "why": "this option's line, 0.25 s lead and -1 dB gain; 0.25 + 6.48 take + 0.2 tail = 6.93 <= 7.487; cue \"perpendicular\" rel 5.71 (+0.07 s vs OLD 5.638)",
        "voices": {
         "hadi": null,

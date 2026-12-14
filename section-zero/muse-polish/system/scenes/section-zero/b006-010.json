@@ -5380,7 +5380,7 @@
    {
     "id": "voice-07",
     "asset": "ravi-b007",
-    "gain": 0.8509,
+    "gain": 0.7551,
     "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": null,
@@ -5394,13 +5394,16 @@
    {
     "id": "voice-08",
     "asset": "voice-08",
-    "gain": 0.8705,
+    "gain": 0.749,
     "why": "B008 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
     "voices": {
-     "hadi": "voice-08",
+     "hadi": {
+      "asset": "voice-08",
+      "gain": 0.877
+     },
      "ravi": "ravi-b008",
      "previous": null
     },
@@ -5410,10 +5413,13 @@
    {
     "id": "voice-09",
     "asset": "voice-09",
-    "gain": 0.8821,
+    "gain": 0.7422,
     "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "voice-09",
+     "hadi": {
+      "asset": "voice-09",
+      "gain": 0.826
+     },
      "ravi": "ravi-b009",
      "previous": null
     },
@@ -5423,7 +5429,7 @@
    {
     "id": "voice-10",
     "asset": "ravi-b010",
-    "gain": 0.695,
+    "gain": 0.7807,
     "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
     "fadeCurve": "linear",

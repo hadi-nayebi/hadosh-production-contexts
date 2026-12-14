@@ -8113,7 +8113,7 @@
       {
         "id": "voice-b036",
         "asset": "ravi-b036",
-        "gain": 0.891,
+        "gain": 0.863,
         "why": "B036 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 105, not time-stretched, lead/trail 0 at -35 dBFS), 4.225458 s, 18 syl, pace 5.195 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
         "voices": {
           "hadi": null,
@@ -8126,7 +8126,7 @@
       {
         "id": "voice-b037",
         "asset": "ravi-b037",
-        "gain": 0.891,
+        "gain": 0.7161,
         "why": "B037 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
         "voices": {
           "hadi": null,
@@ -8139,7 +8139,7 @@
       {
         "id": "voice-b038",
         "asset": "ravi-b038",
-        "gain": 0.891,
+        "gain": 0.9005,
         "why": "B038 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule. TX-U04-LOCK (row 9551, 2026-12-13): new Ravi TTS take of the LOCKED words (speed 125, not time-stretched, lead/trail 0 at -35 dBFS), 5.699292 s, 24 syl, pace 5.026 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md (Hadi locked Unit 4 transcript 2026-12-12 21:03 EST).",
         "voices": {
           "hadi": null,
@@ -8152,7 +8152,7 @@
       {
         "id": "voice-b039",
         "asset": "ravi-b039",
-        "gain": 0.891,
+        "gain": 0.7898,
         "why": "B039 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
         "voices": {
           "hadi": null,

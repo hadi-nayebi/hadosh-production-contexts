@@ -23621,12 +23621,13 @@
    {
     "id": "voice-b032-01",
     "asset": "line-b032-01",
-    "gain": 0.9436,
+    "gain": 0.7413,
     "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": {
       "asset": "line-b032-01",
-      "len": 2.49
+      "len": 2.49,
+      "gain": 0.7889
      },
      "ravi": {
       "asset": "ravi-b032-01",
@@ -23641,12 +23642,13 @@
    {
     "id": "voice-b032-02",
     "asset": "line-b032-02",
-    "gain": 0.9017,
+    "gain": 0.7269,
     "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": {
       "asset": "line-b032-02",
-      "len": 2.595
+      "len": 2.595,
+      "gain": 0.7551
      },
      "ravi": {
       "asset": "ravi-b032-02",
@@ -23661,12 +23663,13 @@
    {
     "id": "voice-b032-03",
     "asset": "line-b032-03",
-    "gain": 0.9115,
+    "gain": 0.7137,
     "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": {
       "asset": "line-b032-03",
-      "len": 2.5
+      "len": 2.5,
+      "gain": 0.7595
      },
      "ravi": {
       "asset": "ravi-b032-03",
@@ -23681,12 +23684,13 @@
    {
     "id": "voice-b032-04",
     "asset": "line-b032-04",
-    "gain": 0.7582,
+    "gain": 0.7269,
     "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": {
       "asset": "line-b032-04",
-      "len": 2.51
+      "len": 2.51,
+      "gain": 0.6361
      },
      "ravi": {
       "asset": "ravi-b032-04",
@@ -23701,7 +23705,7 @@
    {
     "id": "voice-b032-05",
     "asset": "ravi-b032-05",
-    "gain": 0.7413,
+    "gain": 0.7194,
     "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": null,
@@ -23715,7 +23719,7 @@
    {
     "id": "voice-b033-01",
     "asset": "line-b033-01-ravi",
-    "gain": 0.861,
+    "gain": 0.7211,
     "why": "B033 sentence 1 \"Let's keep that picture for later.\" (Ravi placeholder, P093): speech 211.06-212.715 (file 0.05-1.705 s), same speech start as the old take (just after the shutter flash 210.80); gain -> -21.4 LUFS like B033-02 (incl. -1 dB rule).",
     "voices": {
      "hadi": null,
@@ -23728,10 +23732,13 @@
    {
     "id": "voice-b033-02",
     "asset": "line-b033-02",
-    "gain": 0.7852,
+    "gain": 0.7253,
     "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.331-214.598 (file 0.349-1.616 s); 0.62 s after \"Let's keep that picture for later.\" (speech ends 212.715) and 0.65 s before B033b's question. Shifted +0.30 s by P093 (longer sentence 1), absorbed in the 1.79 s pause before B034, no global time insert.",
     "voices": {
-     "hadi": "line-b033-02",
+     "hadi": {
+      "asset": "line-b033-02",
+      "gain": 0.6531
+     },
      "ravi": "ravi-b033-02",
      "previous": null
     },
@@ -23749,10 +23756,13 @@
    {
     "id": "voice-033b",
     "asset": "line-b033b",
-    "gain": 0.8702,
+    "gain": 0.7789,
     "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. Shifted +0.30 s by P093 with B033-02 (keeps the 0.65 s turn); speech now ends 218.694, 1.49 s before B034 speech (220.181).",
     "voices": {
-     "hadi": "line-b033b",
+     "hadi": {
+      "asset": "line-b033b",
+      "gain": 0.7727
+     },
      "ravi": {
       "asset": "ravi-b033b",
       "len": 4.035
@@ -23765,10 +23775,13 @@
    {
     "id": "voice-034",
     "asset": "line-b034",
-    "gain": 0.8685,
+    "gain": 0.788,
     "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "line-b034",
+     "hadi": {
+      "asset": "line-b034",
+      "gain": 0.7525
+     },
      "ravi": "ravi-b034",
      "previous": null
     },
@@ -23778,7 +23791,7 @@
    {
     "id": "voice-035",
     "asset": "ravi-b035",
-    "gain": 0.8523,
+    "gain": 0.7534,
     "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | row 9221: wording LOCKED (Unit 3); hadi=null until a clone of the locked line exists, old clone kept as 'previous'; asset = default (mixed) pick = ravi-b035. Window unchanged (take = 12.465 s).",
     "voices": {
      "hadi": null,
@@ -23794,7 +23807,7 @@
    {
     "id": "voice-035-1",
     "asset": "ravi-b035-1",
-    "gain": 0.8523,
+    "gain": 0.749,
     "why": "B035.1 (row 9221): 0.20 s after B035's window end; speech 0.05-5.12 s of the take (slower re-take, row 14270), then ~0.2 s still for 'Can you find it?' before B036 (window 250.17-255.77, inserted 5.6 s with time_insert). Gain = voice-035's (same -20.1 LUFS Ravi take level).",
     "voices": {
      "hadi": null,

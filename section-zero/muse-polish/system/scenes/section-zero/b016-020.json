@@ -6033,7 +6033,7 @@
      "hadi_held": "size-voice",
      "ravi": {
       "asset": "ravi-b016",
-      "gain": 0.871,
+      "gain": 0.7396,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
       "fadeCurve": "linear"
@@ -6053,7 +6053,7 @@
      "hadi_held": "era-voice-17",
      "ravi": {
       "asset": "ravi-b017",
-      "gain": 0.871,
+      "gain": 0.7303,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
       "fadeCurve": "linear"
@@ -6080,7 +6080,7 @@
      },
      "ravi": {
       "asset": "ravi-b018",
-      "gain": 0.871,
+      "gain": 0.7691,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
       "fadeCurve": "linear",
@@ -6097,7 +6097,7 @@
     "id": "voice-19",
     "asset": "ravi-b019",
     "why": "B019 Ravi placeholder take of the Unit 2 default-fix wording \"by one property\" (was \"by size\") (TX-B019-PROPERTY row 10092, 2026-12-13; tts speed 90, 37 syl, pace 5.219 syl/s speech-only -35dB d=0.05, 9.16475 s, not time-stretched, ASR word-for-word match faster-whisper small.en), speech onset 112.9677 kept, B019 end 120.6158->122.89315 (0.7607 s hold after voice kept), later beats +2.27735 s. Gain -1.2 dB so the mix peaks below -1 dBFS. Voices: Ravi take only until a Hadi clone of this wording exists (clone owed); old Hadi take asset recap-voice-19 says the old \"by size\" wording, held out of every mode. src: plans/context/units/unit-02/TRANSCRIPT_v1.md B019 (Hadi default fix 2026-12-12 23:02 EST).",
-    "gain": 0.871,
+    "gain": 1.0023,
     "fadeIn": 0.01,
     "fadeCurve": "linear",
     "voices": {
@@ -6122,7 +6122,7 @@
      "hadi_held": "closing-voice-20",
      "ravi": {
       "asset": "ravi-b020",
-      "gain": 0.871,
+      "gain": 0.7525,
       "fadeIn": 0.01,
       "fadeOut": 0.02,
       "fadeCurve": "linear"
