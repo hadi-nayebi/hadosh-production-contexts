@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "C3-WORDTABLE-FIX-1643",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/55604.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "learning-1643: mint fix row for 5 C26/C27 findings + lessons L-841/uptake/HQ/sample-expect/team post",
+  "enqueued_at": 1797285172.828637
+ },
+ {
+  "job_id": "C3-MIGRATE-U04",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U04.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U04.md": [
+    0,
+    1121
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "C3-MIGRATE-U04: unit-04 compartments/3 file staged, core+scene_load exit 0, identity max|dt|=0ms",
+  "enqueued_at": 1797285936.4074485
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-170606.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch bd1653b ledger (2 jobs)",
+  "enqueued_at": 1797285966.9952292
+ },
+ {
+  "job_id": "SYNC-MERGE-1707",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52767.md",
+   "jobs/ctx/52927.md",
+   "jobs/ctx/53007.md",
+   "manifesto/20261214-17.md"
+  ],
+  "lines_added": 131,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1707",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261214-1704-2__manifesto__1704.md",
+   "hq/team_ravi/manifesto-20261214-1704__manifesto__1704.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

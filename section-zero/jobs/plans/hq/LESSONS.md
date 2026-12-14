@@ -2419,3 +2419,4 @@ Evidence: compartments.config.json unit-02 -> work/c3-staging/... (absent) while
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught MANIFESTO-1700-1214, config repoint + rows 55364 eff-yes / 52767 eff-no settled | 2026-12-14 17:03 EST |
+| Ravi | applied TLDR-1700-1214: settling 52847/52887 re-ran core check on the exact staging bytes config points at before eff-yes; unit-05 landed copy == staging bytes (71398) | 2026-12-14 17:10 EST |
