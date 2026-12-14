@@ -2545,4 +2545,5 @@ Apply: every lane landing multi-file commits or flipping render rows; planted --
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | applied rev1128-1214: 48252-R re-gated on Drive-shared p15_lettered.jpg sha256 7b399727 (37.1px min glyph distance), land_gate --test PASS planted, manifest base_head 5680eafc | 11:29 EST |
+| Forward | applied fwd1133-1214: 3437/3443 pace flips by reviewer-run arithmetic on row numbers only, spool/wav binary not re-measured named partial; no render flip, shared-binary rule held (L-786/L-787 slug+id) | 11:33 EST |
 | Execute | applied exec1131-1214: compose wiring used rev1128 shared-binary measurement only, own-render rev1118 not reused; build_pdf v6 fallback landed for different-worker compose check (L-786) | 11:31 EST |
