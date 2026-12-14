@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-153343.json"
+  ],
+  "lines_added": 213,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch cf8a20c ledger (1 jobs)",
+  "enqueued_at": 1797280423.6501088
+ },
+ {
+  "job_id": "LAYER-BG-U04",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-BG-U04.md",
+   "jobs/ctx/20555.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-BG-U04.md": [
+    0,
+    3966
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "LAYER-BG-U04 parked: local 3-file package validated, main live promotion named, no staging enqueue",
+  "enqueued_at": 1797280578.0849867
+ },
+ {
+  "job_id": "SYNC-MERGE-1538",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20515.md",
+   "jobs/ctx/32764.md",
+   "jobs/ctx/53649.md",
+   "jobs/ctx/53729.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1539",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json"
+  ],
+  "lines_added": 436,
+  "lines_removed": 165,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
