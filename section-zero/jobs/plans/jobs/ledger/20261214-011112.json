@@ -1,0 +1,126 @@
+[
+ {
+  "job_id": "ORCH-AUDIT-2257-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ORCH-AUDIT-2257.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "jobs/ctx/ORCH-AUDIT-2257-R.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 93,
+  "beat_bytes": {
+   "ORCH-AUDIT-2257.md": [
+    3464,
+    6234
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "redo blocked-on-main: TLDR body verified, runs coalesced/queued no output; ESC 14 past named owner+dl; NUMBERS 01:08 gate PASS",
+  "enqueued_at": 1797228510.4760704
+ },
+ {
+  "job_id": "AUDIO-VALIDATOR-BEATSTART-REDO",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-VALIDATOR-BEATSTART-REDO.md",
+   "jobs/ctx/33258.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    21264,
+    23762
+   ],
+   "AUDIO-VALIDATOR-BEATSTART-REDO.md": [
+    0,
+    1337
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "validator wired beat-local early-start/speech-cut ERROR, 17 staging errors listed, enqueued 1797228530143",
+  "enqueued_at": 1797228549.8392968
+ },
+ {
+  "job_id": "ATOM-B042-2-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-2-X.md",
+   "jobs/ctx/32077.md",
+   "jobs/ctx/33338.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B042-2-X.md": [
+    0,
+    1150
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ATOM-B042-2-X done-unreviewed: fixed B042 camera key enqueued 1797228559954 spool e297e0d1!=base 12e7dcf1, validators compartments 0/0 scene--no-smooth 0err; mint VERIFY 33338 ATOM-B042-2-V",
+  "enqueued_at": 1797228583.3537705
+ },
+ {
+  "job_id": "ATOM-B043-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B043-1-X.md",
+   "jobs/ctx/32157.md",
+   "jobs/ctx/33378.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B043-1-X.md": [
+    0,
+    1303
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B043 camera fixed static key [@B043,0] enqueued 1797228583509 spool!=base, VERIFY row 33378",
+  "enqueued_at": 1797228601.9174933
+ },
+ {
+  "job_id": "SYNC-MERGE-0111",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32197.md",
+   "jobs/ctx/32364.md",
+   "jobs/ctx/32404.md",
+   "jobs/ctx/32444.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0111",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

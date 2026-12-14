@@ -325,3 +325,37 @@ beam 5, per-file (work/24722/asr.py); pace = pace_counter.py speech-only.
   AUDIO-LOUDNESS rule -23.0 LUFS adj, TP cap -1), regenerate onsets/B103.4,
   gate re-audit after promotion. Until then defect stays open at gate level:
   base.en gas on the current take.
+
+## Row 33258 AUDIO-VALIDATOR-BEATSTART-REDO — validator wired 2026-12-14 01:08 EST
+Redo of reviewed-ineffective 24842 (standalone audio_anchor_check.py was unwired).
+Now wired into the beat-local form validate_scene.py runs: tools/validate_compartments.py
+(per voice mode, picked take only, deduped across modes) ERRORs when a narration clip
+starts before its NAMED beat (src beats previously got lo=start-1.0, so the check never
+fired) and when >0.05 s of speech (asset speech_s, -50 dB audible span) lies past the
+clip window; a silent tail >0.15 s past the window WARNs. Held takes (voice key in no
+mode: hadi_held/previous) WARN instead, naming what a restore would ship.
+tools/validate_scene.py generic voice check: speech past window ERROR / silent tail
+WARN, skipped for sequence films (compartments owns it, no duplicate lines).
+Planted cases in tools/test_compartments.py (early-start, speech-cut, silent-tail
+WARN-only); positive cases now assert no NEW errors over the tree baseline.
+Enqueued to staging sz-next (queue 1797228530143-AUDIO-VALIDATOR-BEATSTART-REDO,
+3 files, spool sha != base sha 3/3, based on queued AUDIO-PULSE-ANCHOR-REDO copies
+after a stale-base refusal; live untouched, no GitHub calls by worker).
+
+Proof on staging tree (work/33258-root, 195 beats): before = validate_scene
+--no-smooth exit 0, 0 errors/47 warnings (blind); after = exit 1, 17 errors /
+43 warnings. Early-start errors (playable takes): B003 ravi -0.040, B006 hadi
+-0.130/ravi -0.150, B007 ravi -0.335, B009 hadi -0.366/ravi -0.376, B010 ravi
+-0.075, B012 ravi -0.120. Audit's B022/B023/B031 early starts are held takes only
+(playable ravi starts inside the beat) -> WARN. Speech-cut errors: B006 hadi
+0.195, B018 ravi 0.080, B032-01 ravi 0.640, B032-02 ravi 0.355, B032-03 hadi
+0.120/ravi 0.170, B032-04 hadi 0.100/ravi 0.140, B060 ravi 0.116 (B005, the
+audit's 0.389 s cut, is fixed on staging and no longer errors; B032/B060 cuts are
+at the -50 dB speech_s definition, audit measured -35 dB/ASR — fix row must
+ear-check whether audible speech or breath tail). Silent-tail WARNs: B006 ravi,
+B032-01/02 hadi. test_compartments.py 46/46 PASS; audio_anchor_check --selftest
+PASS 7/7.
+Consequence: once landed on staging, stage_writer JSON enqueues from a tree with
+this validator refuse until the 17 errors are fixed — a fix row for the early
+clips (trim head silence via sourceStart, speech onset unchanged) + B032/B060/B006/
+B018 window ends is the next step; gate re-audit after promotion.

@@ -1,17 +1,17 @@
 {
- "t": "2026-12-14 00:58",
- "backlog": 42,
- "backlog_with_target": 42,
- "oldest_h": 0.9,
- "finished_1h": 123,
- "reviewed_1h": 81,
+ "t": "2026-12-14 01:08",
+ "backlog": 50,
+ "backlog_with_target": 50,
+ "oldest_h": 1.0,
+ "finished_1h": 118,
+ "reviewed_1h": 71,
  "claimable": {
   "context": 36,
   "learning": 2,
   "reviews": 6,
   "noema": 274,
   "teamwork": 3,
-  "dispatcher": 50
+  "dispatcher": 46
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
@@ -20,112 +20,105 @@
    "id": "LAYER-B1073-PIC-1513",
    "lane": "noema",
    "dl": "17:15",
-   "mins": -464
+   "mins": -473
   },
   {
    "row": "20475",
    "id": "LAYER-B1074-PIC-1513",
    "lane": "noema",
    "dl": "17:30",
-   "mins": -449
+   "mins": -458
   },
   {
    "row": "28438",
    "id": "FUTURE-UPDATED-U03",
    "lane": "context",
    "dl": "22:30",
-   "mins": -149
+   "mins": -158
   },
   {
    "row": "30799",
    "id": "FUTURE-STAMP-TLDR2212",
    "lane": "main",
    "dl": "23:30",
-   "mins": -89
+   "mins": -98
   },
   {
    "row": "20308",
    "id": "SKEL-U04-CAPTION-KEYS",
    "lane": "noema",
    "dl": "23:40",
-   "mins": -79
+   "mins": -88
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "00:00",
-   "mins": -59
+   "mins": -68
   },
   {
    "row": "29052",
    "id": "UPDF-NARR-U04",
    "lane": "context",
    "dl": "00:30",
-   "mins": -29
+   "mins": -38
   },
   {
    "row": "31514",
    "id": "XCHK-CADENCE-2329",
    "lane": "teamwork",
    "dl": "00:30",
-   "mins": -29
+   "mins": -38
   },
   {
    "row": "GAPCLOSE-REV2148-1213-R",
    "id": "GAPCLOSE-REV2148-1213-R",
    "lane": "noema",
    "dl": "00:30",
-   "mins": -29
+   "mins": -38
   },
   {
    "row": "GATE-REVIEW-CLAIM-2343",
    "id": "GATE-REVIEW-CLAIM-2343",
    "lane": "learning",
    "dl": "00:45",
-   "mins": -14
+   "mins": -23
   },
   {
    "row": "12073",
    "id": "DATA-U07-COTTAGE",
    "lane": "noema",
    "dl": "00:47",
-   "mins": -12
+   "mins": -21
   },
   {
    "row": "29892",
    "id": "UPDF-VERIFY-U03-FRAMES-1-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": 1
+   "mins": -8
   },
   {
    "row": "30712",
    "id": "UPDF-VERIFY-U03-FRAMES-2-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": 1
+   "mins": -8
   },
   {
    "row": "30752",
    "id": "UPDF-VERIFY-U03-FRAMES-3-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": 1
-  },
-  {
-   "row": "31990",
-   "id": "AUDIO-GATE-REDO-0015",
-   "lane": "dispatcher",
-   "dl": "01:15",
-   "mins": 16
+   "mins": -8
   },
   {
    "row": "31809",
    "id": "GATE-FETCH-COMPLETE-0013",
    "lane": "learning",
    "dl": "01:15",
-   "mins": 16
+   "mins": 7
   }
  ],
  "oldest10": [
@@ -134,77 +127,77 @@
    "id": "DASH-PLANREADY-DIVERGE-0013",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:06 EST",
-   "age_h": 0.9
+   "age_h": 1.0
   },
   {
    "row": "10618",
    "id": "DASH-FUTURE-BYPASS-0051",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:07 EST",
-   "age_h": 0.9
+   "age_h": 1.0
   },
   {
    "row": "27857",
    "id": "UPDF-APPLY-U03-17",
    "lane": "context",
    "updated": "2026-12-14 00:07 EST",
-   "age_h": 0.9
+   "age_h": 1.0
   },
   {
    "row": "8464",
    "id": "UALT-ABUNIT-1",
    "lane": "context",
    "updated": "2026-12-14 00:12 EST",
-   "age_h": 0.8
+   "age_h": 0.9
   },
   {
    "row": "29212-R",
    "id": "UPDF-APPLY-U02-5-R",
    "lane": "context",
    "updated": "2026-12-14 00:18 EST",
-   "age_h": 0.7
+   "age_h": 0.8
   },
   {
    "row": "19800",
    "id": "AUDIO-B103-4",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:23 EST",
-   "age_h": 0.6
+   "age_h": 0.8
   },
   {
    "row": null,
    "id": "ESC-FIRST-2240-R",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:24 EST",
-   "age_h": 0.6
+   "age_h": 0.7
   },
   {
    "row": "5674",
    "id": "GHOST-ACTIVITY-0015",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:25 EST",
-   "age_h": 0.6
+   "age_h": 0.7
   },
   {
    "row": "22823",
    "id": "NS-DIFF-TO-ROWS",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:27 EST",
-   "age_h": 0.5
+   "age_h": 0.7
   },
   {
    "row": "3625",
    "id": "ATOM-B040-2",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:30 EST",
-   "age_h": 0.5
+   "age_h": 0.6
   }
  ],
- "load_ratio": 1.15,
+ "load_ratio": 1.35,
  "review_mode": "ELEVATED",
- "slope_per_h": -44.2,
- "projected_1h": 42,
- "stuck_runs": 0,
+ "slope_per_h": -34.0,
+ "projected_1h": 50,
+ "stuck_runs": 1,
  "alloc": {
   "dispatcher_review_slots": 2,
   "lane_min_reviews": 1,
@@ -214,13 +207,11 @@
  "actions": [
   "FLOOD context: claimable 36 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
   "FLOOD noema: claimable 274 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "LOAD 1.15\u00d7 CPUs \u2192 headroom: scale.py may add workers",
-  "ESC-UNCLAIMED 16 deadline rows due \u226430 min with no claim: 20435(noema dl17:15), 20475(noema dl17:30), 28438(context dl22:30), 30799(main dl23:30), 20308(noema dl23:40), 30352(main dl00:00), 29052(context dl00:30), 31514(teamwork dl00:30), GAPCLOSE-REV2148-1213-R(noema dl00:30), GATE-REVIEW-CLAIM-2343(learning dl00:45) \u2192 dispatcher claims them NOW; main promises no time to Hadi on an unclaimed row (M-04)"
+  "LOAD 1.35\u00d7 CPUs \u2192 headroom: scale.py may add workers",
+  "ESC-UNCLAIMED 15 deadline rows due \u226430 min with no claim: 20435(noema dl17:15), 20475(noema dl17:30), 28438(context dl22:30), 30799(main dl23:30), 20308(noema dl23:40), 30352(main dl00:00), 29052(context dl00:30), 31514(teamwork dl00:30), GAPCLOSE-REV2148-1213-R(noema dl00:30), GATE-REVIEW-CLAIM-2343(learning dl00:45) \u2192 dispatcher claims them NOW; main promises no time to Hadi on an unclaimed row (M-04)"
  ],
- "prev_effective": true,
- "changed": [
-  "review mode SURGE \u2192 ELEVATED"
- ],
+ "prev_effective": false,
+ "changed": [],
  "recs": [
   "Section Zero \u00b7 Reviews (41c38fbc) @00:15: shift SURGE\u2192ELEVATED because backlog 69 slope -54.9/h oldest 1.9h",
   "Teamwork (18f176a8) @00:15: keep SURGE because backlog 101 oldest 2.0h finished112/h > reviewed89/h (NUMBERS 23:38, stale \u2014 rerun strategy.py), but carve gate/ESC rows out of the 100% review lease",

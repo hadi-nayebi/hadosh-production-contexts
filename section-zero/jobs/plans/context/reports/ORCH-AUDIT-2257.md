@@ -30,3 +30,21 @@ pdf {'U01': (100.0, 'approved'), 'U02': (100.0, 'approved'), 'U03': (100.0, 'app
 - U04 v7: at 23:01 pdfscore said real-99 (fresh_status_v7 v16 PASS on PDF sha 9877f229); at 23:12 the storyboard PDF had been rebuilt (new sha) after that check, so pdfscore now says 85, fresh 'stale (other PDF)' — exactly the M-01 case: no 'real-99' until a fresh check covers the PDF that will be sent.
 - U05–U10 have no fresh_status json carrying a sha → their fresh check is 'unverified'; scores capped 79 anyway.
 - ESC-UNCLAIMED first live run: 21 pending rows with deadline past or ≤30 min and no claim (incl. 20435/20475 noema dl17:15/17:30, 10398/10512/10618 dispatcher dl19:30–20:00, 30352 main dl22:45).
+
+## ORCH-AUDIT-2257-R redo (2026-12-14 01:08 EST) — BLOCKED ON MAIN, not done
+
+### (1) TLDR side: body correct, no TLDR output exists to prove
+- cron_view sz-tldr-5min (01:07): body carries REPORT SHAPE (1c) '🪞 own mistakes: new N, gated M, recurring K', 🧭(c) adopt/reject every orch-audit/strategy-rec in last 60 min with HQ ack, 🧭(f) gate rows, 🔢 ONE NUMBERS SOURCE + numbers_gate PASS before delivery. No body fix needed.
+- But cron_runs sz-tldr-5min: 23:57, 00:12, 00:27, 00:42 occurrences all `scheduled_occurrence_coalesced` (cancelled), 00:57 run still `queued`. /tmp/tldr_report.txt absent; hidden_files/tldr/LAST is the 22:42 run. So no post-gate TLDR output/log with a 🪞 line exists — main must let the queued TLDR run execute; a worker-written line would be a fake TLDR.
+- Ledger-derived line the TLDR must carry (RAVI_MISTAKES.md: M-01..M-04 GATED, M-05..M-10 OPEN, recurrence classes M-02/M-04/M-05/M-06/M-08): `🪞 own mistakes: new 6, gated 4, recurring 5`
+- Fresh numbers: strategy.py rerun 01:08 → NUMBERS.json t 2026-12-14 01:08 (≤20m), backlog 50, ELEVATED.
+- numbers_gate on that line + backlog: `NUMBERS-GATE PASS (backlog 50 @ 2026-12-14 01:08)` exit 0.
+- Latest orch-audits awaiting main adopt/reject by id-cite: reviews-orch-20261214-0043, teamwork-orch-20261214-0046 (also 0013/0015 pair); HQ esc-strategy-2226-r-0105 already escalated the silence. Adoption is main/TLDR's act, not a dispatcher worker's.
+
+consumer-check: python3 plans/context/numbers_gate.py --test
+NUMBERS-GATE-TEST PASS
+
+### (2) M-04 ESC: past-deadline count is NOT 0 — survivors named with owner lane + proposed new dl (main/lane to stamp, not promised here)
+strategy.py 01:08: ESC-UNCLAIMED 15 due ≤30m, 14 past deadline:
+20435 LAYER-B1073-PIC-1513 noema dl17:15 (-473m) → new dl 02:00; 20475 LAYER-B1074-PIC-1513 noema dl17:30 → 02:00; 28438 FUTURE-UPDATED-U03 context dl22:30 → 01:45; 30799 FUTURE-STAMP-TLDR2212 main dl23:30 → 01:45; 20308 SKEL-U04-CAPTION-KEYS noema dl23:40 → 02:15; 30352 MAIN-OWED-2213 main dl00:00 → 01:45; 29052 UPDF-NARR-U04 context dl00:30 → 01:45; 31514 XCHK-CADENCE-2329 teamwork dl00:30 → 01:45; GAPCLOSE-REV2148-1213-R noema dl00:30 → 02:15; GATE-REVIEW-CLAIM-2343 learning dl00:45 → 01:45; 12073 DATA-U07-COTTAGE noema dl00:47 → 02:30; 29892/30712/30752 UPDF-VERIFY-U03-FRAMES-1/2/3-R noema dl01:00 → 02:30; 31809 GATE-FETCH-COMPLETE-0013 learning dl01:15 (+7m, not yet past) → claim now.
+Dispatcher slots cannot claim 14 rows across 5 lanes, and re-dating other lanes' rows from here would repeat M-04 (a deadline nobody owning the work promised). Main/dispatcher to claim top ESC rows or stamp these owners+deadlines in fm; check then: strategy.py --dry past-deadline esc_unclaimed=0.
