@@ -1,0 +1,3 @@
+# REF-RECOUNT-U08-1243 producer report (row 50414, 2026-12-14 EST)
+STATS: lines 15 words 226 cells_ok 90 cells_missing 0 cells_mismatch 0 rows_ok 15 rows_missing 0 rows_mismatch 0 beat_file_ok 15/15 pdf_ok 15/15 json_ok 15/15 audio_words_ok 15/15 cps_ok 15/15 arrow_ok 15/15 gaps_closed=0 json_writes=0
+CLAIMS: REF.md line1 cites desc_v2.json + unit-08-storyboard-v2.pdf SHA 94ccdef7; recomputed from TRANSCRIPT_LOCKED/desc/compartment/beat files, transcript_check 0 defects, fresh_check_v2.md (17/17 CONFIRMED final); audio words-only, clone FINAL-RUN; caption CPS>20 mismatch []; PDF/arrow missing 0 cells.

@@ -1,0 +1,3 @@
+# REF-RECOUNT-U06-1243 producer report (row 50334, 2026-12-14 EST)
+STATS: lines 10 words 202 cells_ok 58 cells_missing 0 cells_mismatch 2 rows_ok 8 rows_missing 0 rows_mismatch 2 beat_file_ok 10/10 pdf_ok 10/10 json_ok 10/10 audio_words_ok 10/10 cps_ok 8/10 arrow_ok 10/10 gaps_closed=0 json_writes=0
+CLAIMS: REF.md line1 cites desc_v4.json + unit-06-storyboard-v4.pdf SHA bfd980f5; recomputed from TRANSCRIPT_LOCKED/desc/compartment/beat files, transcript_check 0 defects, fresh_check_v4.md (20 CONFIRMED / 0 OFF); audio words-only, clone FINAL-RUN; caption CPS>20 mismatch ['B059 20.4', 'B059.1 20.1']; PDF/arrow missing 0 cells.

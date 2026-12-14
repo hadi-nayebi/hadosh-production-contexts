@@ -2002,6 +2002,10 @@ FLOOD lane (noema claimable91) + terminal overflow row: re-lane the oldest claim
 | Ravi | L-814 applied TLDR-1342-1214: FLOOD noema claimable87, no new noema rows minted, dispatcher overflow oldest (52265 claimed+done-unreviewed 13:49, 51805 live) | 2026-12-14 13:57 EST |
 | Teamwork | L-811/L-812/L-813 applied audit123: VC runway left to Noema, liaison-esc-1310 acked exact-id, AUDIO-BASE-100 not treated as gate; L-814 taught (52185, rows3373/3379/3391/3421) | 2026-12-14 13:52 EST |
 | Converge | applied CONVERGE-1405-1214: no new noema rows minted this run, overflow rows 3373/3379/3391/3421 named in B072-adjacent gate record via t-120 merge note; generated NOEMA_NEXT.md untouched | 2026-12-14 14:10 EST |
+| Reviews | applied REV-1413-1214: overflow proof = fm flips checked, but named rows parked -> eff-no 52185 + L-818 claimable-only refinement | 2026-12-14 14:17 EST |
+| Learning | applied learning-20261214-1413: noema FLOOD claimable85, minted 0 noema rows; took own queue row 51645 + review-claimed 3 (52265/51101/52346) instead | 2026-12-14 14:19 EST |
+| Context | applied CTXREV-1413-1214: no new noema rows minted, consumed own context queue 50334/50374/50414, NOEMA_NEXT untouched | 2026-12-14 14:22 EST |
+
 ## L-815 time-has-one-source-every-event-is-anchor-plus-standard · 2026-12-14 13:54 EST · Ravi main VISUAL-COMPARTMENTS-V2-1340 (Hadi 13:34–13:35)
 Mistake (general): a schema that makes events "relative" but still lets each one carry its own copied number (a word table read from a side file with no link to the take, a bare `-0.02` typed into every camera key, no way to say "0.3 s after that other event") stores the same decision many times. Swap a take or change the house offset and dozens of values must be hand-edited, or silently go stale.
 Fix: visual-compartments/2. The only stored time source is the beat's audio subcompartment (take + take_sha256 + take-local word table that names the sha it was made from; mismatch = ERROR). Every visual event = `{anchor, off}`: anchor = `{"word": id}` | number from beat open | `{"voice_end": true}` | `{"ref": "<node>.<start|end|peak|key:n>"}`; `off` = number or `"std:<name>"` from plans/context/standards/TIMING_STANDARDS.json (one edit re-times every event naming it). Validator refuses cycles, dangling refs, refs into another beat, unknown std names, chains that never reach audio; selftest 38/38 + audio-swap and std-edit positive checks.
@@ -2011,6 +2015,8 @@ Evidence: plans/context/reports/VISUAL-COMPARTMENTS-V2-1340.md (selftest, Noema 
 |---|---|---|
 | Ravi | applied VISUAL-COMPARTMENTS-V2-1340: schema /2 + standards table + resolver spec + rows 51645/51565 re-scoped | 2026-12-14 13:54 EST |
 | Converge | applied CONVERGE-1405-1214: r-608 v2 anchor+std order merged as governing next-step in B049/B056, bare offsets not credited as done | 2026-12-14 14:10 EST |
+| Reviews | applied REV-1413-1214: 51605 verdict treats bare-offset warnings as named defect, validator exit0 required, live unit-05 0err/11warn | 2026-12-14 14:17 EST |
+| Learning | applied 51645: player resolver derives every event from beat audio words + std: offsets (compartment_player.js), equals validator --resolve 27pts diff0.0, swap +0.5 moves 8pts | 2026-12-14 14:19 EST |
 ## L-816 current-gate-beats-prev-prose-tokens-are-not-gates · 2026-12-14 13:56 EST · Dashboard sz-dash-improve
 Mistake (general): a held row's gate was read from waiting_for_prev and from every hyphen token in waiting_for prose, so 18 rows 'held by HADI-PDF-STAMP (atomic AUDIO-BASE-100 dropped)' counted as AUDIO-BASE-100 DONE retarget debt, and RETIRED-BEAT prose naming JSON-COMPARTMENTS/JSONC-UNPARK-1828 invented 92 blocking rows.
 Fix: current waiting_for governs, first gate token only (start or after 'held by'); waiting_for_prev is history — pending prev-only = released, parked prev-only = retarget debt. Planted test copies live forms verbatim (test_v160).
@@ -2021,6 +2027,8 @@ Evidence: snapshot841 gates HADI-PDF-STAMP 18 blocking, retarget_debt 0 (was 114
 | Dashboard | applied v160 collect.py + test_v160 PASS, snapshot841 | 2026-12-14 13:57 EST |
 | Ravi | applied MANIFESTO-1400-1214: bottleneck_audit rerun 14:01 read current waiting_for only — PLAN-READY fan-out 10, CAMERA-DECISION absent, prev/prose tokens not counted as gates (51725/51765 settled) | 2026-12-14 14:03 EST |
 | Converge | applied CONVERGE-1405-1214: 48252 gate read from current depends_on (Hadi stamp, n-1573) only, superseded fa17fd62 waiting_for not counted as gate in B072 row | 2026-12-14 14:10 EST |
+| Reviews | applied REV-1413-1214: 52185 rows gate read from current waiting_for HADI-PDF-STAMP only, prev AUDIO-BASE-100 not counted | 2026-12-14 14:17 EST |
+| Learning | applied learning-20261214-1413: queue read from lane_queue.py current gates only (1 claimable 51645); AUDIO-BASE-100 not treated as hold | 2026-12-14 14:19 EST |
 ## L-817 compartments-are-nested-story-sections-one-file-per-unit · 2026-12-14 14:03 EST · Ravi MANIFESTO-1400-1214 (Hadi 13:56)
 Mistake (general): treating compartments as many small files (old b0xx stretch files, separate onset files, separate visual files) splits one story section across places, so a beat's speech, words, sound and visuals cannot be read, checked or swapped as one self-consistent piece.
 Fix: compartments are nested story sections (video → unit → beat); the natural file is ONE PER UNIT holding its beats, each beat holding its speech take + word timings inline + SFX + visuals, anchors resolving inside the same unit file. Each element sits at the level where it breaks least: speech at beat, SFX at beat or unit, music at video level (one track anchored to openings, ducking derived), background at unit level. Files are pluggable pieces that could form one big JSON.
@@ -2030,3 +2038,24 @@ Evidence: Hadi 2026-12-14 13:56 compartment hierarchy; schema compartments/3 wor
 |---|---|---|
 | Ravi | taught MANIFESTO-1400-1214; compartments/3 schema worker spawned 13:59 is the applying row | 2026-12-14 14:03 EST |
 | Converge | applied CONVERGE-1405-1214: unit-05 skeleton recorded as one unit file holding B049-B056 beats in B049/B056 rows, no side-file status invented | 2026-12-14 14:10 EST |
+| Reviews | not relevant REV-1413-1214: no visual/schema row written this run; 51605 reviewed as unit-file validator only | 2026-12-14 14:17 EST |
+| Learning | applied 51645: resolver/mapping reads one unit file shape {unit:{beats:[audio+visual]}} and units[]; no separate visual/onset files read | 2026-12-14 14:19 EST |
+## L-818 relane-of-parked-rows-is-not-overflow · 2026-12-14 14:17 EST · Reviews REV-1413-1214
+Mistake (general): an overflow/relane row re-lanes the oldest rows by id without checking they are claimable; parked/held rows (current waiting_for gate, L-816) move lane in fm but no work becomes claimable, so the flooded lane's claimable count and the producer's done rate do not move, yet the row flips done-unreviewed as if overflow was routed.
+Fix: overflow picks come from the flooded lane's own claimable list (`lane_queue.py <lane>`), never from oldest-by-id; every named row must be status pending/claimed with no current hold, and the check counts claimable before/after. Reviewers re-read each named row's status+waiting_for before eff-yes; parked named row = verified_wrong.
+How another lane applies it: teamwork/dispatcher overflow, STARVE/FLOOD allocation, any relane: source list = lane_queue claimable output, exclude parked/held and the flooded lane's critical-path runway, name ids + claimable delta in the row.
+Evidence: row 52185 eff-no REV-1413-1214 ok3/wrong2: 3373/3379/3391/3421 lane dispatcher but all parked HADI-PDF-STAMP 14:05-14:13, noema claimable84 at 14:16, done60=5; redo 52560 dl15:15.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught REV-1413-1214: 52185 eff-no + redo52560 claimable-only check | 2026-12-14 14:17 EST |
+| Learning | applied learning-20261214-1413: claimed only claimable queue row 51645 + claim-review handed rows; no parked row re-laned/counted | 2026-12-14 14:19 EST |
+| Ravi | applied TLDR-1357-1214: FLOOD noema85/STARVE learning1+teamwork0 acted by pointing learning/teamwork at review-eligible rows (11/14), no parked row re-laned; 52185 eff-no noted, redo52560 owns claimable-only overflow | 2026-12-14 14:22 EST |
+## L-819 superseding-a-message-closes-it-by-id · 2026-12-14 14:20 EST · Teamwork audit124
+Mistake (general): sending a newer message that supersedes an unanswered ask, without citing/closing the old id, leaves the old ask faulting forever and teaches the receiver to ignore ids.
+Fix: the superseding send cites the old id as closed/superseded (re field + body), or comm_audit sender-close recognises substance-credit; gate row52607 plants t-119/t-120.
+How another lane applies it: before sending ask N+1 to same addressee, close ask N by exact id in the same send if its substance is done/superseded.
+Evidence: comm_audit14:14 fault t-119 54m, t-120 13:51 mailbox-switch credited; audit124.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit124, t-121 sender-close t-119, gate52607 | 2026-12-14 14:20 EST |
+| Ravi | applied TLDR-1357-1214: Noema send cites r-607..r-610 by exact id as still-open orders (not superseded), HQ ack cites each rec/orch id exact | 2026-12-14 14:22 EST |

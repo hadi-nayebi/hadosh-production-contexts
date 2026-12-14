@@ -1,0 +1,3 @@
+# REF-RECOUNT-U07-1243 producer report (row 50374, 2026-12-14 EST)
+STATS: lines 13 words 235 cells_ok 50 cells_missing 26 cells_mismatch 2 rows_ok 0 rows_missing 11 rows_mismatch 2 beat_file_ok 13/13 pdf_ok 0/13 json_ok 13/13 audio_words_ok 13/13 cps_ok 11/13 arrow_ok 0/13 gaps_closed=0 json_writes=0
+CLAIMS: REF.md line1 cites desc_v6.json + unit-07-storyboard-v4.pdf SHA 3d6576e4; recomputed from TRANSCRIPT_LOCKED/desc/compartment/beat files, transcript_check 0 defects, fresh_check_v4_narration.md (desc_v3-era narration check, PDF v4 behind desc_v6); audio words-only, clone FINAL-RUN; caption CPS>20 mismatch ['B081 20.5', 'B079 20.0']; PDF/arrow missing 26 cells.

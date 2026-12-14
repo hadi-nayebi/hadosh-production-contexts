@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "CTXREV-1413-1214",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1413-1214.md",
+   "context/reports/REF-RECOUNT-U06-1243.md",
+   "context/reports/REF-RECOUNT-U07-1243.md",
+   "context/reports/REF-RECOUNT-U08-1243.md",
+   "context/units/unit-06/REF.md",
+   "context/units/unit-07/REF.md",
+   "context/units/unit-08/REF.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/52513.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 289,
+  "beat_bytes": {
+   "B065.md": [
+    151648,
+    152160
+   ],
+   "CTX_RUN.md": [
+    57951,
+    58763
+   ],
+   "CTXREV-1413-1214.md": [
+    0,
+    373
+   ],
+   "REF-RECOUNT-U06-1243.md": [
+    0,
+    632
+   ],
+   "REF-RECOUNT-U07-1243.md": [
+    0,
+    672
+   ],
+   "REF-RECOUNT-U08-1243.md": [
+    0,
+    609
+   ],
+   "REF.md": [
+    17719,
+    11343
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF recounts U06/U07/U08 + CTX_RUN PDF-behind-desc rule",
+  "enqueued_at": 1797276162.25683
+ },
+ {
+  "job_id": "GATE-COMM-SUPERSEDE-CLOSE-1414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52607.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audit124 mint M-13 gate learning dl15:20 planted t-119/t-120",
+  "enqueued_at": 1797276180.0773122
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-142341.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 61ac99a ledger (1 jobs)",
+  "enqueued_at": 1797276221.4469695
+ },
+ {
+  "job_id": "ATOM-B053-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B053-1-X.md",
+   "jobs/ctx/32564.md",
+   "jobs/ctx/52687.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B053-1-X.md": [
+    0,
+    1196
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B053 inherited void space layer enqueued (spool 014a3297!=base a3ea4f40), validators 0 errors, VERIFY row 52687",
+  "enqueued_at": 1797276261.3400586
+ },
+ {
+  "job_id": "SYNC-MERGE-1426",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51565.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1426",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/CARRY_CHECK_U5.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CARRY_CHECK_U5.md": [
+    0,
+    6959
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
