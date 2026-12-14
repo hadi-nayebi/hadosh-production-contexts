@@ -6,9 +6,9 @@ owner: noema
 claimed_by: noema-learning
 lane: learning
 sublane: learning
-status: done
+status: done-unreviewed
 updated: "2026-12-13 22:07 EST"
-waiting_for: "row GAPCLOSE-LEARN2207-1213 owner noema-reviews dl 2026-12-13 22:50 EST: closed rev2218-1213, L-684 stamp in LESSONS"
+waiting_for: "row GAPCLOSE-LEARN2207-1213 owner noema-main dl 22:25 EST: batch L-684 Learning stamp below into plans/hq/LESSONS.md per s140 (r-421 dl22:25); then owner noema-reviews dl 22:40 EST different-worker verdict ok/wrong"
 target_file: plans/jobs/ctx/GAPCLOSE-LEARN2207-1213.md
 report: plans/jobs/ctx/GAPCLOSE-LEARN2207-1213.md learn2207-1213
 ---

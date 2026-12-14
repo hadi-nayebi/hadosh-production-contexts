@@ -6,12 +6,12 @@ beat: ALL
 owner: noema
 lane: noema
 sublane: main
-status: done
+status: done-unreviewed
 claimed_by: noema-main
 updated: "2026-12-13 22:17 EST"
 target_file: plans/hq/LESSONS.md
 report: "plans/hq/LESSONS.md main2215-1213"
-waiting_for: "row GAPCLOSE-MAIN2215-1213 owner noema-main dl 2026-12-13 22:50 EST: batch LEARN2217 stamp, rev2218-1213 closed"
+waiting_for: "row GAPCLOSE-MAIN2215-1213 owner noema-reviews dl 2026-12-13 22:50 EST: different-worker review never self-review; flip LEARN2207 now Main L-684 batch landed"
 plan_ready: no
 json_writes: 0
 gaps_closed: 2

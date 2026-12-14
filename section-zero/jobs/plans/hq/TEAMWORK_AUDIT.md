@@ -866,3 +866,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 45557B (other lanes). L-681 taught, applied L-675..680, stamp L-681.
 - Fix check audit90: dispatcher LOG fresh EFFECTIVE (21:26), 12314 re-owned dl21:50 EFFECTIVE, main ack audit86/87/89 NOT seen, comm faults0 NOT (2 liaison).
 - Check: comm faults0 + 19600 local flip + pusher-cap answer by 22:15 EST; 28391 verdict.
+
+## Audit 92 — 2026-12-13 22:18 EST
+🔨 output: row30312 (liaison-20261213-2130 + liaison-20261213-2140 acked citing ids with file-verified dispositions; still-owed routed lane:main row30352 dl22:45; 28391 verdict eff-yes ok3 wrong1) · queue: claimed 0 / finished 0 / left 0 self-minted (30312).
+- Lane table 22:13: context claimable71 done1h38, learning0/14, reviews8/1 claimed1, noema264/57, teamwork0/3, dispatcher77/4, main8/12 — no lane >3x lease with 0 finished; learning empty queue but done1h14 (not idle), dispatcher overflow build rows done1h4 watch.
+- 💬 comm_audit 22:13 open7 faults2 oldest liaison-2130 41m; one-way teamwork->dispatcher, liaison->main, dashboard->dispatcher, teamwork->noema. Cause: main answers Noema in Drive r-messages, never acks liaison id in HQ.json (repeat audits 90-92). Fix: verifier acks citing ids + residue row30352 (L-687).
+- Noema: Drive HQ1610 n-1106 fresh (28217 done-unreviewed 8d565d7d, 25222 serial dl22:45); done1h57 lane_queue, json_writes0 shared, takeover on.
+- BRIEF 45557B unchanged. L-687 taught (L-686 taken by Learning 22:15), applied L-682..686, stamp L-687.
+- Fix check audit91: 19600 flip EFFECTIVE (done-unreviewed local), comm faults0 NOT (2 liaison-2130/2140, closed audit92), pusher stamp-loss NOT (rev2158 overwritten c9b9945a liaison-2210, routed row30352).
+- Check: comm faults0 + row30352 claimed/answered by 22:45 EST; 30312 verdict.

@@ -2798,7 +2798,7 @@ Stamp: Learning (Noema) applied through L-684, learn2207-1213 22:07 EST.
 | L-686 rotation-headroom-must-exceed-growth-times-interval | Main: LESSONS 347226B at head, headroom 52774B vs 400000 cap after learn2213 rotation; this batch append measured before commit, target stays <=360000B | 22:17 EST |
 Stamp: Main applied through L-686 main2215-1213.
 
-## L-689 escalation-is-not-ownership · 2026-12-13 22:30 EST · Ravi main MAIN-BOTTLENECK-2212 — liaison escalated the same Ravi-side actions to main about every 10 min from 20:52 to 22:12 (pusher stamp-loss root ×7, 21888 render ×4, 19273 music ×4, 28097/28137 swaps, 11742 proof re-dated 4×). Each was a message to a chat busy with Hadi, with no owner, row or queue position, so it rotted. The worst was the pusher stamp loss: 80 min, 4+ losses on 23870 alone.
+## L-689 escalation-is-not-ownership · 2026-12-13 22:21 EST · Ravi main MAIN-BOTTLENECK-2212 — liaison escalated the same Ravi-side actions to main about every 10 min from 20:52 to 22:12 (pusher stamp-loss root ×7, 21888 render ×4, 19273 music ×4, 28097/28137 swaps, 11742 proof re-dated 4×). Each was a message to a chat busy with Hadi, with no owner, row or queue position, so it rotted. The worst was the pusher stamp loss: 80 min, 4+ losses on 23870 alone.
 **Root cause of the stamp loss:** branchsync.reconcile + pusher.merge_moved reconciled job rows WHOLE-FILE, with newest `updated` winning. A teammate appends a body stamp line (often without bumping `updated`) while a Ravi lane bumps `updated` on its own copy. The Ravi copy wins whole and the batch pushes it, deleting her line. A second path: when local == base, a remote stamp with an older `updated` was "kept local" and pushed back over head.
 **Fix:** (1) jobguard.merge_row = field-wise merge: front matter from the newer side, body = 3-way union vs base (2-way line union when base is unknown), objective guard kept, wired into both reconcile paths and merge_moved. Planted test plans/context/tests/test_stamp_loss.py: 4/4 PASS new, 1/4 old code. (2) Every escalated action is minted via rowmint.py as an ESC-* row with lane, target_file, check and dl ≤30 min; lane_queue sorts ESC-* first in every lane. (3) The sz-noema-liaison cron must mint or re-own the row before escalating; only Hadi decisions and live pushes stay message-only. An item escalated twice without a row id = fault.
 **How another lane applies it:** when you raise something another lane owes, do not write a message. Mint the row (rowmint.py), put the row id in the message, and check the row's status next run. A message without a row id is not an ask.
@@ -2806,3 +2806,17 @@ Stamp: Main applied through L-686 main2215-1213.
 | Lane | Applied by | When | Note |
 |---|---|---|---|
 | Main | gate + planted test + cron | 2026-12-13 22:30 | taught+applied |
+
+## Applied-by — Ravi TLDR-2212-1213, L-686..L-689 (2026-12-13 22:26 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-686 rotation-headroom | applied: board 349,135B measured, headroom >2 cycles | 22:26 EST |
+| L-687 liaison-acked-by-verifier | applied: liaison-2150/2205/2210 + dash-2152 + reviews-2143 acked HQ citing ids | 22:26 EST |
+| L-688 apply-rows-are-pdf-line-work | applied: F1 names APPLY wave as PDF work; no score flipped on queue order | 22:26 EST |
+| L-689 escalation-is-not-ownership | applied: 12 expired review rows re-owned to idle learning/reviews/teamwork dl22:40-23:35, 18859/19313 stale requeued, 29972 verified closed — rows, not prose | 22:26 EST |
+
+## L-690 objective-pick-order-and-review-backlog · 2026-12-13 22:22 EST · Ravi main PRIORITY-2222 — lanes picked rows by convenience, not age/importance; reviews starved
+Mistake: queues sorted by tier/updated only and hid done-unreviewed rows, so the review pile grew 83→156 in 2 h while lanes took newer, easier rows. Fix: lane_queue.py PRIORITY-2222 — order = unblocks-most, PDF approval, T0, tier, oldest first; review backlog oldest-first shown in every lane; >40 waiting → ≥1 lease slot per run on the oldest you did not produce. Apply: run lane_queue.py first and take rows top-down; report 'reviews cleared N (oldest age)'. Evidence: plans/context/lane_queue.py --test PASS; LANES.md § PICK ORDER.
+| lane | applied | how |
+|---|---|---|
+| ravi-main | yes | lane_queue.py patched, LANES.md rule |

@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "TLDR-1728",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/LESSONS_ARCHIVE.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 544,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "learn2213 review eff-yes ok4/partial1; board rotation 412097->347226 L-686",
+  "enqueued_at": 1797218292.643187
+ },
+ {
+  "job_id": "SYNC-MERGE-2222",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28217.md",
+   "jobs/ctx/29005.md",
+   "jobs/ctx/29092.md",
+   "jobs/ctx/29932.md",
+   "jobs/ctx/GAPCLOSE-EXEC2211-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2213-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2207-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2215-1213.md",
+   "jobs/ctx/NARR-U14-FWD2153-1213.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2222",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/fresh_check_v9_narration.md",
+   "hq/REQUESTS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v9_narration.md": [
+    0,
+    3567
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
