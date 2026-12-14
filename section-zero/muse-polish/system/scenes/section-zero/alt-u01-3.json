@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "A/B variants for Unit 1 (alt-u01-3, row 8454 UALT-U01-3 opening camera move; Hadi 2026-12-11 21:29/22:23 A/B forks, 2026-12-12 18:26 ALT openings, default keeps playing). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default, approved Unit 1 B001-B008); B is a complete unit container on its own local clock (0 = fork B001, rejoin B009), wording unchanged, slow push-in B001 0.94->0.975, B002 ->1.00, identity from B003, caption cards on black (approved workshop picture not yet drawn for this option), B001 new Ravi take, B002-B008 approved takes at approved onsets. Staged row 41011 from variants.proposed.json, beat compartments (no stored fork/rejoin/length seconds)."
+  "A/B variants for Unit 1 (alt-u01-3, row 8454 UALT-U01-3 opening camera move; Hadi 2026-12-11 21:29/22:23 A/B forks, 2026-12-12 18:26 ALT openings, default keeps playing). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default, approved Unit 1 B001-B008); B is a complete unit container on its own local clock (0 = fork B001, rejoin B009), wording unchanged, slow push-in B001 0.94->0.975, B002 ->1.00, identity from B003, caption cards on black (approved workshop picture not yet drawn for this option), B001/B002 new Ravi takes, B003-B008 approved takes at approved onsets. Staged rows 41011 (B001) + 41211 (B002) from variants.proposed.json, beat compartments (no stored fork/rejoin/length seconds)."
  ],
  "variants": {
   "alt-u01-3": {
@@ -11,7 +11,7 @@
    "default": "a",
    "decided": null,
    "sequence": false,
-   "src": "row 8454 UALT-U01-3; plans/context/units/unit-01/alt-3/REASON.md; hadi-chat 2026-12-12 18:26 UNIT1-APPROVED ALT openings; rows 25977/41011",
+   "src": "row 8454 UALT-U01-3; plans/context/units/unit-01/alt-3/REASON.md; hadi-chat 2026-12-12 18:26 UNIT1-APPROVED ALT openings; rows 25977/41011; rows 26017/41211 (B002 take)",
    "options": [
     {
      "id": "a",
@@ -33,8 +33,8 @@
      "id": "b",
      "label": "B · opening camera move (slow push-in B001-B002)",
      "picture": "own",
-     "why": "Camera only: B001 scale 0.94->0.975, B002 ->1.00, identity B003 onward; B001 Ravi take pace 5.23 in band 4.8-5.4, window-fit speech ends 5.07<5.267, ASR WER 0; B002-B008 approved takes unchanged.",
-     "src": "rows 25977/41011; plans/context/units/unit-01/alt-3/REASON.md",
+     "why": "Camera only: B001 scale 0.94->0.975, B002 ->1.00, identity B003 onward; B001 Ravi take pace 5.23, B002 Ravi take pace 5.21, both in band 4.8-5.4, speech ends inside holds, ASR WER 0; B003-B008 approved takes unchanged.",
+     "src": "rows 25977/41011 (B001), 26017/41211 (B002); plans/context/units/unit-01/alt-3/REASON.md",
      "beats": [
       {
        "id": "B001",
@@ -74,7 +74,7 @@
        "timing": {
         "hold_s": 4.1
        },
-       "src": "plans/context/units/unit-01/alt-3/variants.proposed.json (row 8454); approved Unit 1 lines unchanged; staged row 41011"
+       "src": "plans/context/units/unit-01/alt-3/variants.proposed.json (row 8454); approved Unit 1 lines unchanged; staged row 41011; B002 Ravi take row 41211"
       },
       {
        "id": "B003",
@@ -429,17 +429,17 @@
        "at": 0.1
       },
       {
-       "id": "voice-alt-u01-3-b002",
-       "asset": "voice-02",
-       "gain": 0.7612,
-       "why": "unchanged approved Unit 1 take at approved onset (0 s delta; camera only)",
+       "id": "voice-alt-u01-3-b002-b",
+       "asset": "alt-u01-3-b002-ravi",
+       "gain": 0.891,
+       "why": "approved B002 line unchanged, new Ravi take pace 5.21 in band, speech ends 3.59 inside B002 hold 4.1, ASR WER 0; camera settles 0.975->1.00 across this beat (row 41211); at 5.33 = B002 beat start 5.267 + approved onset 0.063 (41011 at 0.063 placed approved take over B001 in option clock, fixed here)",
        "voices": {
-        "hadi": "voice-02",
-        "ravi": "ravi-b002",
+        "hadi": null,
+        "ravi": "alt-u01-3-b002-ravi",
         "previous": null
        },
        "beat": "B002",
-       "at": 0.063
+       "at": 5.33
       },
       {
        "id": "voice-alt-u01-3-b003",
@@ -573,6 +573,16 @@
    "speech_s": [
     0.087,
     5.056
+   ]
+  },
+  "alt-u01-3-b002-ravi": {
+   "src": "assets/audio/voice/alt/alt-u01-3-b002-ravi.wav",
+   "sha256": "dba77581acfd6fbf1a7c65578d6f6fe9406c037ab3aeba73ea157fd47ba72966",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 135, approved B002 wording unchanged, never clone, not time-stretched; 18 syll / 3.456 s speech at -35 dBFS = 5.21 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, peak -2 dBFS; ASR faster-whisper-small.en WER 0.0 exact row 41211). Regenerated row 41211: parent 26017 take 177776B sha256 79edc63b (speed140 pace5.27) absent on Ravi VM; speed140 here pace5.53 out of band, rejected. Clone swap only at final run.",
+   "dur_s": 3.75,
+   "speech_s": [
+    0.074,
+    3.529
    ]
   }
  }
