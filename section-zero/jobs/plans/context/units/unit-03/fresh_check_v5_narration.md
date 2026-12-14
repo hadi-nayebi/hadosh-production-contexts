@@ -56,3 +56,60 @@ Checker: fresh worker, not the narration author. Method: read VISUAL_NARRATION_v
 Re-verified only the changed passages against stamped panels_v5 P13, P14, P18, P21, P22 (viewed), desc_v5.json and appendix_v5.json. All six former OFFs are now correct: P14 "hold at the same strength" (no dimming vs P13); P18 dimmed boats/arrows, no tag fan yet; P21 hovercraft line plain brown, green bar first at P22 (also fixed in the B031–B032 paragraph); B025 galleon–runabout share neither size nor era; B027 dashed boat guides still faintly visible in P13; B035.1 speedboat pulse + shimmer off the speedboat tag per desc_v5 proposal (appendix 1 wording: "off the tray" — source wording difference noted above, not a narration error against desc_v5). No still-wrong item found among the changed passages.
 
 OFF count: 0
+
+## Independent full check round 2 — 2026-12-13 ~22:50 EST
+Checker: Ravi subagent d7a045de. I am not the narration author, and I did not write the check above. That check already existed (03:08 UTC) when this re-check started. No FRESH_CHECK_BRIEF exists in unit-03. Method: every '## P<n>' block and every VISUAL STORY / WHY IT WORKS paragraph of VISUAL_NARRATION_v5.md read against all 31 panels_v5 images (eight 2×2 contact sheets at 800 px per panel). Zoomed crops: the yacht across P7/P8/P9a/P9 (same box), and the speedboat/houseboat tags across P26/P27/P29/P30 (same box). Also used: desc_v5.json moves, CHANGELOG_v5.md, groundtruth/live_v97. Rendered unit-03-APPROVED-v5-narration-appendix.pdf (sha256 077c9081…e8b0, 15 pp). Page 1 header reads "Section Zero · Unit 3 · APPROVED v5 · visual narration appendix · cover". The panel pages (p6 checked: P11–P13) and VISUAL STORY pages (p14 checked) carry the md wording exactly. Banned words road / thirteen / transformer: grep = 0.
+
+| P<n> | Verdict | note |
+|---|---|---|
+| P1 | CONFIRMED | Overhead tray; canoe/yacht/galleon left→right on the wooden guide with cream labels; "c. 1600" tag top-centre; "[8]" lower right; book cropped left; leaf/key cards left. |
+| P2 | CONFIRMED | Only change: readout "[8, −5]" in the same box. |
+| P3 | CONFIRMED | Low oblique view; guide, labels and tag gone; faint grid and teal line; three boats on the line; "[8, −5]" under the galleon; book and cards at left. |
+| P4 | CONFIRMED | Galleon alone right, brown loop at its base, "Size" at right; canoe, yacht and chip gone. |
+| P5 | CONFIRMED | Dashed teal vertical guide through the galleon. |
+| P6 | CONFIRMED | Galleon top-right on its dashed guide; vertical axis through the centre; "Longer history" top-left; "More recent designs" bottom-left. |
+| P7 | OFF | Position error: "just under the size line". In the zoom the yacht's pin sits ON the size line, with the hull entirely above it next to "Size" (desc_v5: "arrives on the axis"). The yacht only drops below the line by P9a. Fix: "sits on the size line, directly below the galleon". |
+| P8 | CONFIRMED | Same picture as P7. Note: it inherits P7's position (on the line), and P8 itself makes no under/over claim. |
+| P9a | OFF | "galleon and yacht hold at the right". Against P8 (same crop box), the yacht has dropped about one grid row: the hull is now entirely below the size line, pin at the next row down. Nothing in the narration says the yacht moves down (P9 only says it "has settled just below the size axis"). Fix: name the yacht's drop below the size line as the runabout glides in, or at least do not call it a hold. |
+| P9 | CONFIRMED | Runabout lower-left, level with the yacht, both below the size line; dashed horizontal guide runabout→yacht; galleon top-right. |
+| P10a | CONFIRMED | Size axis warm brown; runabout and yacht below it on the dashed guide. (The runabout sits further left than in P9; that is not claimed either way.) |
+| P10 | CONFIRMED | Both guides solid. |
+| P11 | CONFIRMED | Guides dashed; centre dot where the axes cross, low middle; no arrows. |
+| P12 | CONFIRMED | Three brown arrows from the dot, with dashed/brown projections to the axes. ("right to the yacht" is slightly down-right; fair.) |
+| P13 | CONFIRMED | Arrows hold, projections gone, dashed boat-to-boat guides still faint. |
+| P14 | CONFIRMED | Teal kayak and red-brown canoe upper-left with small pin rings below; older arrows at full strength. |
+| P15 | CONFIRMED | Kayak/canoe slightly higher; no new arrows. |
+| P16 | CONFIRMED | Two near-parallel arrows to kayak/canoe; the older three dimmed. |
+| P17 | CONFIRMED | Yacht arrow dark and pointing right; galleon and runabout arrows dim. |
+| P18 | CONFIRMED | Dashed drops kayak/canoe→size axis, small red double chevron, everything else dimmed but visible, no tag fan. |
+| P19 | CONFIRMED | Brown loop round kayak+canoe; drops to size; dotted line across to the history axis; other boats hold. |
+| P20 | CONFIRMED | Models gone; seven tags at the stated positions (longship upper, just left of the vertical axis). |
+| P21 | CONFIRMED | Twelve tags (counted); green kayak/canoe wedge; the hovercraft line still plain brown. |
+| P22 | CONFIRMED | One green bar canoe→centre→hovercraft; kayak plain. |
+| P24 | CONFIRMED | Fan thumbnail top-left corner above the book; full fan beneath. |
+| P25 | CONFIRMED | Same picture held. |
+| P26 | CONFIRMED | Thumbnail gone; speedboat orange, houseboat mint, near-parallel red-orange and teal arrows at the bottom. |
+| P27 | CONFIRMED | Held pair picture (the other tags are slightly paler; not claimed either way). |
+| P29 | OFF | Clock/picture contradiction. The block calls this "Frame 257.67 s" on the live v97 clock and says live freezes the picture at 255.97 s. If that is true, a 257.67 s live frame must equal the frozen frame shown in P30 (tag low, slightly right of home). P29 instead shows the speedboat tag lifted straight up to just under the centre dot, with its orange arrow swung to the right. P29 is a different picture. CHANGELOG_v5 shows P29 is the stamped panels_v2b image (byte-identical to panels_v4/p29.jpg), not a live v97 frame. Also, the tag's x position is unchanged from P26: it moved UP toward the centre, not "up-right". Fix: label the P29 picture as the stamped (pre-freeze) slide frame, not live 257.67 s, and say "slides up toward the centre". |
+| P30 | CONFIRMED | Tag at home height, shifted right of its P26 home; full fan; matches desc and groundtruth 07815.png; shimmer correctly labelled PROPOSAL. |
+| P31 | CONFIRMED | TARGET correctly labelled: low cleared tray, History/Size axes, houseboat lower-left with "[6, 2]" under it, teal speedboat lower-right. |
+
+| Section | Verdict | note |
+|---|---|---|
+| Intro | CONFIRMED | Approval, hinge-in/out, retired P23/P28, TARGET scope and film defects as stated. |
+| B021 | CONFIRMED | Matches P1–P3. The cards sit mid-to-lower left, so "lower left" is fair. |
+| B022 | CONFIRMED | Matches P4–P5. |
+| B023 | CONFIRMED | Matches P6. |
+| B024 | OFF | Same error as P7: "arrives at the right side below the galleon, just under the size line". The yacht sits ON the size line in P7/P8. |
+| B025 | CONFIRMED | Glide, landing and pair-sharing clause correct. The yacht's unnarrated drop is counted under P9a. |
+| B026 | CONFIRMED | Matches P10a/P10. |
+| B027 | CONFIRMED | Matches P11–P13. |
+| B028–B030 | CONFIRMED | Matches P14–P19. |
+| B031–B032 | CONFIRMED | Matches P20–P22. |
+| B033 | CONFIRMED | Matches P24–P25. |
+| B034–B035 | CONFIRMED | The pair, the hold and the 255.97 s freeze are as desc records. Note: "slides up-right" has the same "up, not right" nuance as P29 (not counted twice). |
+| B035.1 | CONFIRMED | Matches P30. Proposal labelled. |
+| B036 | CONFIRMED | Matches P31 as TARGET. |
+| WHY IT WORKS | OFF | Wrong-beat sequencing: "The 'c. 1600' tag … leaves once the axis itself carries the idea." The tag dissolves during the B021 tilt (gone in P3), two beats BEFORE the history axis is drawn in B023 (P6). Between P3 and P6 neither the tag nor the axis carries history. Fix: "it dissolves during the tilt, and two beats later the vertical axis takes over its job". The rest is supported by the panels. |
+
+OFF: 5

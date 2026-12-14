@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "STRATEGY-2226",
+  "author": "ravi",
+  "files": [
+   "context/reports/STRATEGY-2226.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/30919.md",
+   "jobs/ctx/STRATEGY-2226.md"
+  ],
+  "lines_added": 130,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "STRATEGY-2226.md": [
+    0,
+    3985
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "dynamic strategy + side-chat recs: strategy.py TZ/recs/backlog-denominator fixes, LANES DYNAMIC STRATEGY, L-692, first recs",
+  "enqueued_at": 1797219952.827963
+ },
+ {
+  "job_id": "GAPCLOSE-REV1818-1213",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/24282-R.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "rev2243 reviews: 5 GAPCLOSE yes, 24282 eff-no redo 24282-R, L-692/693",
+  "enqueued_at": 1797220037.8102226
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN1848-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/N-310-R-R.md",
+   "jobs/ctx/GAPCLOSE-LEARN1848-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "N-310-R-R.md": [
+    382,
+    478
+   ]
+  },
+  "steps": [
+   "learning/done-unreviewed: teamwork-audit93 review claim"
+  ],
+  "stage": "learning",
+  "status": "done",
+  "what": "teamwork-audit93 SURGE review eff-yes ok2 wrong1 token restored",
+  "enqueued_at": 1797220104.809313
+ },
+ {
+  "job_id": "GAPCLOSE-FWD1843-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD1843-1213.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "REVIEW PASS ok4/wrong1 effective yes dispatcher different-worker",
+  "enqueued_at": 1797220115.1370637
+ },
+ {
+  "job_id": "SHARED-COLD-PRODUCER-TEST",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23870.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-2242 review flip done effective-yes, expired dl settled",
+  "enqueued_at": 1797220119.7271075
+ },
+ {
+  "job_id": "SYNC-MERGE-2250",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24882.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/GAPCLOSE-REV1828-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1838-1213.md",
+   "jobs/ctx/UPDF-U12-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2250",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/units/unit-03/fresh_check_v5_narration.md",
+   "context/units/unit-09/VISUAL_NARRATION_v4.md",
+   "context/units/unit-12/build_pdf_u12_v2.py",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "fresh_check_v5_narration.md": [
+    11006,
+    18259
+   ],
+   "VISUAL_NARRATION_v4.md": [
+    8987,
+    9004
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
