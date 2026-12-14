@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "FILM-U04-PICTURE-B036-B039",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER/done-unreviewed: unit-04 B036-B039 picture vs approved v7 P1-P7 (carry_in P2, grid/guide/readout, foot-ring hold, flower clear)",
+  "files": [
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8e00d4d212989696290ee5419366393fa8329cd0"
+ },
+ {
+  "job_id": "FILM-U05-B054-TRAY-RECALL",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B054 P126 tray recall - first-print ghost w01-w17 opacity 0.2, camera pull at w17 to P105 far side origin left (row 41651)",
+  "files": [
+   "system/scenes/section-zero/unit-05.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8e00d4d212989696290ee5419366393fa8329cd0"
+ }
+]

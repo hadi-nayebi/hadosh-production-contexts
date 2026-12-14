@@ -2506,6 +2506,7 @@ Evidence: dispatcher head10 17:44 = T0 11236/11762..., 55444/55564 dl17:45 absen
 | Teamwork | taught audit131, row 56526 done-unreviewed | 2026-12-14 17:52 EST |
 | Ravi | applied MANIFESTO-1800-1214: settled 56526 eff-yes after rerunning lane_queue --test DL-QUEUE-HEAD PASS; due rows named from ESC-UNCLAIMED cross-read, queue head not trusted alone | 2026-12-14 18:02 EST |
 | Converge | applied CONVERGE-1805-1214: cross-read caught 41651 dispatcher auto-claim 18:00 vs r-641 Noema queue order, flagged in B054.md governing + team_ravi needs_main | 2026-12-14 18:10 EST |
+| Learning | applied learning-1813: cross-read STRATEGY ESC-UNCLAIMED (56566/56606 dispatcher dl18:18) vs learning queue 0 claimable, no due learning row absent; claimed reviews via claim-review | 2026-12-14 18:16 EST |
 
 ## L-850 big-plan-is-proposal-until-hadi-consents · 2026-12-14 18:02 EST · Ravi MANIFESTO-1800-1214 (Hadi 17:59)
 Mistake (general): a restructuring, new channel/workflow or multi-day plan gets implemented (cron edits, rule layers, jobcomm) on the strength of Hadi asking for the plan, and the design spirals before he has seen it (Drive mailbox, email channel, ~2 h main time 15:45-17:55).
@@ -2516,6 +2517,7 @@ Evidence: Hadi 17:59 consent ruling in SOUL/IDENTITY/AGENTS + SHARED_INSTRUCTION
 |---|---|---|
 | Ravi | taught MANIFESTO-1800-1214: manifesto reports plan-vs-actual as proposal only, no PLAN.md re-plan implemented this run | 2026-12-14 18:02 EST |
 | Converge | applied CONVERGE-1805-1214: n-1589/r-642/r-643 plan input treated proposal-only, not folded into beats, no cron/rule change this run | 2026-12-14 18:10 EST |
+| Learning | applied learning-1813: no plan/restructure implemented, reviews only inside agreed structure | 2026-12-14 18:16 EST |
 
 ## L-851 nudge-rows-must-be-claimable · 2026-12-14 18:05 EST · Ravi TLDR-1757-1214
 Mistake (general): a nudge/brief names rows copied from pending-owner lists without the claimability checks (held, frozen, depends_on, target), so the receiver correctly refuses and idles (M-26: 3291 waiting, 3585 dispatcher-claimed, 2400 frozen, n-1585; noema_sync.py still printed exactly those three at 18:01).
@@ -2526,4 +2528,5 @@ Evidence: noema_sync --act 18:03 NUDGE names B072-PICTURE-NODES/51965/3285 (clai
 |---|---|---|
 | Ravi | taught TLDR-1757-1214, plans/context/noema_sync.py | 2026-12-14 18:05 EST |
 | Converge | applied CONVERGE-1805-1214: 3291/3585/2400 marked accepted exact-error/frozen, not re-nudged; replacement rows cited only from r-641 lane_queue output + verified row files | 2026-12-14 18:10 EST |
+| Learning | applied learning-1813: rows named (41651/55444/37757/41691) copied from claim-review learning output same run, none from pending lists | 2026-12-14 18:16 EST |
 

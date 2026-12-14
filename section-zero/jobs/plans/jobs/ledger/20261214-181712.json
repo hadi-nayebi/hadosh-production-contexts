@@ -1,0 +1,309 @@
+[
+ {
+  "job_id": "TLDR-1712-1214",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/TLDR-1712-1214.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "config U05-U08 repoint, 53729 re-date, L-845",
+  "enqueued_at": 1797287085.3195863
+ },
+ {
+  "job_id": "C3-MIGRATE-U13",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U13.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U13.md": [
+    0,
+    1938
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: unit-13 compartments/3 one unit file, checks 1/2/3/5 pass, 4 blocked C3-ROOT 53289"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797287389.3007014
+ },
+ {
+  "job_id": "C3-MIGRATE-U14",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U14.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U14.md": [
+    0,
+    2032
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: unit-14 compartments/3 one unit file, checks 1/3/5 pass, identity max|dt|=0 vs live, check4 deferred C3-ROOT 53289"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1742 review flip row 53249",
+  "enqueued_at": 1797287487.21435
+ },
+ {
+  "job_id": "C3-MIGRATE-U01",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U01.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U01.md": [
+    0,
+    1595
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: C3 unit-01: fix C26 yacht zero-span, stage one unit file, identity max|dt| 0.4899s both refs, root deferred 53289"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1742 review flip row 52647",
+  "enqueued_at": 1797287625.706606
+ },
+ {
+  "job_id": "CONVERGE-1735-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B049.md",
+   "context/B071.md",
+   "context/B099.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/56392.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B041.md": [
+    74029,
+    75286
+   ],
+   "B049.md": [
+    254704,
+    256125
+   ],
+   "B071.md": [
+    125783,
+    126869
+   ],
+   "B099.md": [
+    85724,
+    86750
+   ]
+  },
+  "steps": [
+   "?/done: merge n-1582/n-1584/r-639 governing rows B049/B071/B099/B041 + lessons L-845..847 + hub"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "correct lesson stamp 17:40->17:37 clock",
+  "enqueued_at": 1797287876.2092457
+ },
+ {
+  "job_id": "C3-MIGRATE-U12",
+  "author": "ravi",
+  "files": [
+   "context/B099.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797288396.5114145
+ },
+ {
+  "job_id": "CTXREV-1743-1214",
+  "author": "ravi",
+  "files": [
+   "context/B059.1.md",
+   "context/reports/DASH-GHOST-1731.md",
+   "context/reports/UPDF-U12-FRESH-1643.md",
+   "jobs/ctx/54496.md",
+   "jobs/ctx/55404.md",
+   "jobs/ctx/55484.md",
+   "jobs/ctx/55524.md",
+   "jobs/ctx/56432.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B059.1.md": [
+    24001,
+    24553
+   ],
+   "DASH-GHOST-1731.md": [
+    0,
+    597
+   ],
+   "UPDF-U12-FRESH-1643.md": [
+    0,
+    432
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ghosts settled by liveness, CHECK-LOOP exit0 closed, U12 fresh 13/17",
+  "enqueued_at": 1797288564.3042452
+ },
+ {
+  "job_id": "GATE-COMM-ACK-1653",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-CARD-PROOF-1719.md",
+   "context/reports/GATE-COMM-ACK-1653.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-CARD-PROOF-1719.md": [
+    0,
+    544
+   ],
+   "GATE-COMM-ACK-1653.md": [
+    0,
+    554
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 55651 mint_ack_rows + 56225 card_proof_refusal gates, L-848 learning-1743"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: comm_audit mint_ack_rows exact-id/dedupe/answered-none re-measured, --test PASS",
+  "enqueued_at": 1797288578.1042418
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-181102.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8e00d4d ledger (2 jobs)",
+  "enqueued_at": 1797289862.8560119
+ },
+ {
+  "job_id": "FILM-U05-B055-AVERAGE-NESS",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U05-B055-AVERAGE-NESS.md",
+   "jobs/ctx/41691.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FILM-U05-B055-AVERAGE-NESS.md": [
+    0,
+    1058
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B055 P134/P133/P135 staged (enqueue 1797289954356, base 41651 spool 890128d2)",
+  "enqueued_at": 1797289998.7273881
+ },
+ {
+  "job_id": "FILM-U04-PICTURE-B040-B042",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-PICTURE-B040-B042.md",
+   "jobs/ctx/37797.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FILM-U04-PICTURE-B040-B042.md": [
+    0,
+    1320
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B040-B042 P8-P10 keepsake/flower/pair staged, validate 0",
+  "enqueued_at": 1797290081.4183397
+ },
+ {
+  "job_id": "SYNC-MERGE-1817",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37757.md",
+   "jobs/ctx/37877.md",
+   "jobs/ctx/41651.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/55444.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1817",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/PIPELINES_PROPOSAL.md",
+   "hq/PLAN_PROPOSAL_v2.md",
+   "hq/job_templates_PROPOSAL/ALT-VARIANT.md",
+   "hq/job_templates_PROPOSAL/ASSET-MAKE.md",
+   "hq/job_templates_PROPOSAL/AUD-TAKE.md",
+   "hq/job_templates_PROPOSAL/C3-MIGRATE.md",
+   "hq/job_templates_PROPOSAL/C3-TIMING.md",
+   "hq/job_templates_PROPOSAL/CHECK-ALL.md",
+   "hq/job_templates_PROPOSAL/CTX-GAPCLOSE.md",
+   "hq/job_templates_PROPOSAL/LAYER-BUILD.md",
+   "hq/job_templates_PROPOSAL/LIVE-PROMOTE.md",
+   "hq/job_templates_PROPOSAL/REVIEW.md",
+   "hq/job_templates_PROPOSAL/TX-LOCK.md",
+   "hq/job_templates_PROPOSAL/UPDF-APPLY.md",
+   "hq/job_templates_PROPOSAL/UPDF-CARRY.md",
+   "hq/job_templates_PROPOSAL/UPDF-FRESH.md",
+   "hq/job_templates_PROPOSAL/UPDF-NARR.md",
+   "hq/job_templates_PROPOSAL/UPDF-PANEL.md"
+  ],
+  "lines_added": 751,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]
