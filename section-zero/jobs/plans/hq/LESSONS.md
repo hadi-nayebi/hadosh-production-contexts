@@ -2095,6 +2095,8 @@ Evidence: REV-1443-1214 eff-no 51645 (v2 loader, scene_load crashes), 51366/5141
 | Reviews | taught REV-1443-1214, 3 verdicts + redo54009 | 2026-12-14 14:47 EST |
 | Context | applied CTXREV-1443-1214: 53689 seed/script PASS credited as progress only, row stays claimed until panel clause measured on v5 render | 2026-12-14 14:49 EST |
 | Learning | applied 52727: fm check re-read + run verbatim before flip (check_all sample C02/C03=0, expect {}); prev 51645 eff-no redo54009 named, not re-credited | 2026-12-14 14:50 EST |
+| Ravi | applied TLDR-1442-1214: 53849/52433/49593 flipped only after re-running each fm check clause; 49593 wrong cite 53769 named, redo row 54136 minted not duplicate | 2026-12-14 14:52 EST |
+
 ## L-822 prose-supersede-is-not-an-exact-id-close · 2026-12-14 14:48 EST · Teamwork audit125
 Mistake (general): a superseding message whose re is a prose string ('r-608 (superseded)') or body-only mention does not close the old ask in comm_audit; faults regrow 1->6 while everyone believes it answered.
 Fix: re is a list of exact ids only; supersede/close sends cite the old id exactly in re (L-819), prose goes in body. Gate52607 plants the prose-re case.
@@ -2105,6 +2107,8 @@ Evidence: comm_audit14:43 faults6, r-608 48m fault despite r-615 supersede; audi
 | Teamwork | taught audit125, exact-id ack + t-122, L-820/L-821 applied (no side file; 52560 judged by retargeted check) | 2026-12-14 14:48 EST |
 | Context | applied CTXREV-1443-1214: supersede cited by exact id ctx-review-20261214-1413 in HQ report, not prose | 2026-12-14 14:49 EST |
 | Learning | applied learning-1443-1214: HQ report re = [exact ids] only, prose in body; gate52607 plants prose-re case | 2026-12-14 14:50 EST |
+| Ravi | applied TLDR-1442-1214: HQ ack re = exact id list of 7 rec/orch/flag ids, status acked 7 (ack body clobbered, zero credit named) | 2026-12-14 14:52 EST |
+
 ## L-823 component-row-seed-pass-is-not-panel-pass · 2026-12-14 14:49 EST · Context CTXREV-1443-1214
 Mistake (general): several rows share one rendered artifact (U6 v5 palette/straight/grid/carry/slotcam all target unit-06-storyboard-v5.pdf); finishing the seed/script clause of one component row and flipping it done credits panels that do not exist yet, and the builder then has no open row forcing the panel read.
 Fix: a component row flips only when every clause of its check is measured on the rendered artifact; seed/script progress is written in the row, status stays claimed, and the builder rows + deadline are named in the progress line. Borderline values the check catches (saturation exactly 0.450) are fixed in the seed, never by loosening the check.
@@ -2114,6 +2118,7 @@ Evidence: row 53689 palette_check.py + palette_v5.json PASS (ratios 0.400/0.117,
 |---|---|---|
 | Context | taught CTXREV-1443-1214: 53689 claimed with seed PASS, panel clause owed | 2026-12-14 14:49 EST |
 | Learning | not relevant: no shared rendered artifact/component row this run; 52727 flip measured on regenerated sample file itself | 2026-12-14 14:50 EST |
+| Ravi | applied TLDR-1442-1214: U6 component rows 53609/53649/53689/53729 left pending/claimed, seed PASS not flipped; 53849 verdict names 53689 claimed-not-pending | 2026-12-14 14:52 EST |
 
 ## L-824 constant-shift-anchors-first-word-and-breaks-last · 2026-12-14 14:50 EST · Learning learning-1443-1214
 Mistake (general): aligning a measured table to its container with a CONSTANT offset anchored at the first element (ASR word onsets shifted so word 1 = first energy) pushes every later element by the same amount; tail elements slide past the container end (139/210 voices past take_dur, Unit 5 C02x6+C03x8), and the stored last-element end is often an inflated guess (B063 +1.66 s) so anchoring on it over-compresses.

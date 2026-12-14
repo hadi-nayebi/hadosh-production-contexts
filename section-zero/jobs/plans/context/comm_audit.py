@@ -85,6 +85,65 @@ def cited_text(m):
     return t + ' ' + ' '.join(extra)
 
 
+COLLAB_KINDS = {'collaboration', 'order+collaboration', 'order+collab'}
+CLOSE_WORDS = re.compile(r'supersed\w*|sender-clos\w*|\bclosed\b|no answer owed|\bwithdrawn\b|'
+                         r'\bobsolete\b|replaced by|\bcredit(?:ed|s)?\b', re.I)
+CLOSE_NEGATED = re.compile(r'remain\w*\s+open|still\s+open|not\s+superseded|not\s+closed|'
+                           r'stays?\s+open', re.I)
+CREDIT_WORDS = {'credit', 'credited', 'credits'}
+STOPWORDS = {'this', 'that', 'with', 'from', 'your', 'yours', 'have', 'will', 'then', 'than',
+             'into', 'over', 'under', 'about', 'there', 'their', 'them', 'they', 'what',
+             'which', 'when', 'where', 'first', 'next', 'same', 'only', 'also', 'been'}
+
+
+def _tokens(text):
+    return re.findall(r'[a-z][a-z0-9]+', text.lower())
+
+
+def sender_supersede_close(m, later):
+    """GATE-COMM-SUPERSEDE-CLOSE-1414 (52607, L-819): a later message from the
+    SAME sender to the SAME addressee supersede-closes an earlier unanswered
+    ask when it (a) cites the earlier id (exact or in a range) with close
+    language near the citation (superseded/closed/credited/no answer owed)
+    and no negation near it ('r-607..r-610 remain open, not superseded'
+    r-613 must NOT close them; 'SUPERSEDES r-608' r-615 must), or
+    (b) substance-credit without a cite: earlier and later are both
+    collaboration, and the later message puts a credit word next to a
+    distinctive content bigram from the earlier body (t-119 'mailbox switch'
+    ask -> t-120 'mailbox switch credited'). A later same-sender message
+    with neither cite+close nor substance-credit closes nothing."""
+    if later['frm'] != m['frm'] or later['to'] != m['to'] or later['to'] in ('all', '?', ''):
+        return False
+    text = later['re'] + ' ' + later['body']
+    # (a) cite + close language, negation-guarded, proximity-bounded
+    positions = [x.start() for x in
+                 re.finditer(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])', text)]
+    for x in RANGE.finditer(text):  # range citation covering the id, e.g. r-607..r-610
+        p, a, b = x.group(1), int(x.group(2)), int(x.group(3))
+        mm = re.fullmatch(r'([nrt])-(\d+)', m['id'])
+        if mm and mm.group(1) == p and a <= int(mm.group(2)) <= b:
+            positions.append(x.start())
+    for pos in positions:
+        near = text[max(0, pos - 120):pos + 160]
+        if CLOSE_WORDS.search(near) and not CLOSE_NEGATED.search(near):
+            return True
+    # (b) substance-credit: collaboration -> collaboration, credit word beside
+    # a shared content bigram (both words >=4 chars, not stopwords)
+    if m['kind'] in COLLAB_KINDS and later['kind'] in COLLAB_KINDS:
+        early = _tokens(m['body'])
+        early_bigrams = {(early[i], early[i + 1]) for i in range(len(early) - 1)
+                         if len(early[i]) >= 4 and len(early[i + 1]) >= 4
+                         and early[i] not in STOPWORDS and early[i + 1] not in STOPWORDS}
+        late = _tokens(text)
+        for i, w in enumerate(late):
+            if w not in CREDIT_WORDS:
+                continue
+            for j in range(max(0, i - 8), min(len(late) - 1, i + 8)):
+                if (late[j], late[j + 1]) in early_bigrams:
+                    return True
+    return False
+
+
 def audit(msgs, now, max_age, window_h=6):
     by_src = defaultdict(list)
     for m in msgs:
@@ -99,6 +158,9 @@ def audit(msgs, now, max_age, window_h=6):
             idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
             for later in ms[k + 1:]:
+                if sender_supersede_close(m, later):  # 52607/L-819, see helper
+                    answered = later['id']
+                    break
                 # audit119: sender terminal close in prose ('sender-closing my own drive#2135')
                 # counts like flag-close; t-115 discussion citing drive#2135 was skipped, fault repeated.
                 sender_close = 'sender-clos' in later['body'].lower()
@@ -329,6 +391,36 @@ def selftest():
     ok = ok and [x['id'] for x in _f] == ['ESC-A'] and _f[0]['mins_past'] == 50 \
         and _f[0]['escalation']['claimed_by'] == 'main' \
         and not validate_alarm_esc_row(_f[0]['escalation'])
+    # GATE-COMM-SUPERSEDE-CLOSE-1414 (52607, L-819) planted t-119/t-120 pattern:
+    # earlier collaboration alone faults 1; later same-sender collaboration to
+    # same addressee crediting its substance ('mailbox switch credited', no
+    # cite of t-119) closes it 1->0; later message with no cite/credit stays
+    # fault; cite+supersedes closes; cite+'remain open, not superseded' stays.
+    _t119 = dict(src='x', i=0, id='t-119', frm='teamwork', to='noema', kind='collaboration',
+                 re='r-593', body='read r-593 mailbox switch first, switch due now. Which panel lands weakest?',
+                 at=t0, status='open')
+    _now = t0 + dt.timedelta(minutes=45)
+    _alone = [f['id'] for f in audit([_t119], _now, 30)['faults']]
+    _t120 = dict(src='x', i=1, id='t-120', frm='teamwork', to='noema', kind='collaboration',
+                 re='n-1572', body='mailbox switch credited (union tail at pull). Which beat lands weakest?',
+                 at=t0 + dt.timedelta(minutes=31), status='open')
+    _good = [f['id'] for f in audit([_t119, _t120], _now, 30)['faults']]
+    _bad120 = dict(_t120, body='new question: which beat lands weakest visually, and what change helps?')
+    _bad = [f['id'] for f in audit([_t119, _bad120], _now, 30)['faults']]
+    _sup1 = dict(src='x', i=0, id='sup-1', frm='main', to='noema', kind='order', re='',
+                 body='upgrade the visual file to v2 by 14:15?', at=t0, status='open')
+    _sup2 = dict(src='x', i=1, id='sup-2', frm='main', to='noema', kind='order', re='sup-1 (superseded)',
+                 body='ONE order, SUPERSEDES sup-1. Build compartments instead?', at=t0 + dt.timedelta(minutes=31),
+                 status='open')
+    _cite_good = [f['id'] for f in audit([_sup1, _sup2], _now, 30)['faults']]
+    _neg2 = dict(_sup2, re='sup-1', body='sup-1 remain open orders, not superseded. Claim the next row?')
+    _cite_bad = [f['id'] for f in audit([_sup1, _neg2], _now, 30)['faults']]
+    _sup_ok = (_alone == ['t-119'] and _good == [] and _bad == ['t-119']
+               and _cite_good == [] and _cite_bad == ['sup-1'])
+    ok = ok and _sup_ok
+    print('SUPERSEDE-CLOSE-1414', 'PASS' if _sup_ok else 'FAIL',
+          'alone=', _alone, 'substance-credit=', _good, 'no-credit=', _bad,
+          'cite+supersedes=', _cite_good, 'cite+remain-open=', _cite_bad)
     print('ESC-CLAIMED-PASTDL-1115', 'PASS' if [x['id'] for x in _f] == ['ESC-A'] else 'FAIL', _f)
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
           'auto-claim=', [(e['id'], e['claimed_by']) for e in auto])

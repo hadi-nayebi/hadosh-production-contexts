@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-1442-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1442-1214.md",
+   "jobs/ctx/54136.md",
+   "jobs/ctx/54176.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1442-1214.md": [
+    0,
+    332
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "53849+52433+49593 eff-yes, 54136 extras review minted",
+  "enqueued_at": 1797277888.6601405
+ },
+ {
+  "job_id": "GATE-COMM-SUPERSEDE-CLOSE-1414",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/GATE-COMM-SUPERSEDE-CLOSE-1414.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-COMM-SUPERSEDE-CLOSE-1414.md": [
+    0,
+    867
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "52607 sender supersede-close gate L-819, planted PASS, live faults 5->1 r-607 open",
+  "enqueued_at": 1797277914.5787723
+ },
+ {
+  "job_id": "C3-ONSET-DRIFT",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons applied 819-823 taught L-824 + HQ learning-20261214-1443",
+  "enqueued_at": 1797277964.419534
+ },
+ {
+  "job_id": "TLDR-1427-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53809.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row53809 ok7/wrong1 effective yes-partial: REF flips+FROZEN+reowns+HQ9 verified, r-616 unproven",
+  "enqueued_at": 1797277967.8541672
+ },
+ {
+  "job_id": "SYNC-MERGE-1455",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51101.md",
+   "jobs/ctx/53008.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
