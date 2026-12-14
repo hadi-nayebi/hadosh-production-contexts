@@ -5,3 +5,4 @@
 - 2026-12-14 04:34 EST UPDF-99-U05-V7: candidate v7 built (37 pages, 53 panels, page-1 score 94 until the Noema-item cross-check lands); independent cross-check worker running on candidate sha 683d4610. Left: apply its fixes, final build, fresh check, deliver.
 - 2026-12-14 04:41 EST UPDF-99-U05-V7: final v7 built (sha e946386e, page-1 99 = 85 done + fresh 14), Noema-item cross-check done 1.0; independent fresh check running on the exact bytes. pdfscore now 'stamped 85' until fresh_status_v7 lands.
 - 2026-12-14 04:49 EST UPDF-99-U05-V7: fresh check round 1 (e946386e) 51/53, 2 OFF (P131 caption line, P120 caption clip) fixed; rebuilt cb3f9141 (page-1 99 unchanged), round-2 fresh check by a new worker running.
+- 2026-12-14 04:59 EST UPDF-99-U05-V7: DONE real-99. v7 cb3f9141, fresh round 2 53/53 PASS, pdfscore real-99 raw 99. Left: Hadi's last 1%. U05 removed from ALLOCATION.

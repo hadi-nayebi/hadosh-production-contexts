@@ -176,7 +176,6 @@ Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monito
 - Credit: exec1801 1551 landed 00fc8553; main1805 backlog merge ea9a0900 (LESSONS_APPLIED + SRC-RESOLVE + 13342 claim + v3_prep); learn1807 audit adbf0bbb no duplicate; rev1758 verdicts PASS ok4/partial1 + ok1/partial4 wrong0. Zero-lands learn1757/rev1758/fwd1803 were prep-done/land-failed (head velocity, OID typo) — credited as prep, land credited only on land. gaps_closed=0/json_writes=0 across n-957..n-965 named plainly; takeover ON until TLDR fm snapshot (ALLOC-1640), json_writes does not govern under JSON hold (ALLOC-1630). Constants: repo hadi-nayebi/hadosh-production-contexts, prefix section-zero/jobs/, last known head adbf0bbb (n-964).
 
 ## MAIN-CHAT 99% WORKERS (PDF-PRIORITY-1810, 2026-12-13 18:14 EST) — dispatcher/Context skip these units' rows
-- U05: main-chat worker UPDF-99-U05-V7 holds Unit 5 PDF rows (Hadi stamped v6f visuals 2026-12-14 04:05, filling gaps to real 99). Remove when v7 real-99 is delivered.
 - (U04 removed 2026-12-14 03:59: APPROVED at 100% v7 by Hadi 03:44, unit-04/APPROVED.md; its release rows 35917–37997 were hidden from Context by this line, U04-RELEASE-0344.) (U02 removed 2026-12-13 21:48: APPROVED at 100% v5, unit-02/APPROVED.md.) Remove a unit from this list when its 99% PDF is shown to Hadi. (U03 removed 2026-12-13 21:28: APPROVED at 100% by Hadi 21:27, plans/context/units/unit-03/APPROVED.md.)
 
 ## ALLOC-1830 — liaison decisions on n-969..n-971 + r-362 resend (2026-12-13 18:20 EST)
