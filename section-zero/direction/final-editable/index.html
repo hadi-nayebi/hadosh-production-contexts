@@ -27,7 +27,23 @@
 #bar button:focus-visible,#jump:focus-visible{outline:2px solid #88efe3}
 @media(max-width:640px){#bar{gap:3px;flex-wrap:wrap;padding:5px 3vw max(6px,env(safe-area-inset-bottom));justify-content:space-between;font-size:13px}#bar input{order:-1;min-width:94vw;margin:0;height:18px}#bar button{padding:3px 6px}#jump{width:5.6em}#full{font-size:18px!important}}
 @media(orientation:portrait){#bar,#bar.fade{opacity:1;pointer-events:auto;background:#03060b}#revision,#bar.fade+#revision:not(:empty){display:block}#revision:empty{display:none}}
-</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output><div id="cc" hidden><span></span></div><nav id="bar" class="fade" aria-label="Playback"><button id="toggle">Play</button><input type="range" min="0" step="0.01" value="0" aria-label="Seek"><span></span><select id="jump" aria-label="Jump to beat" hidden></select><button id="sub" aria-label="Captions">CC</button><button id="full" aria-label="Full screen">⛶</button></nav><span id="revision"></span></main>
+
+#panel{position:absolute;bottom:max(65px,env(safe-area-inset-bottom) + 60px);left:50%;transform:translateX(-50%);padding:6px 9px;background:#0b1b25f7;border:1px solid #ffffff33;border-radius:12px;box-shadow:0 5px 20px #0004;display:flex;align-items:center;gap:6px;z-index:4;font:500 14px system-ui;white-space:nowrap}
+#panel[hidden]{display:none}#panel[aria-busy=true]{opacity:.7;pointer-events:none}
+#panel button,#panel select,#unitJump{min-height:38px;border:1px solid #ffffff38;border-radius:7px;background:#102b36;color:#f1fcff;font:inherit;padding:5px 9px;cursor:pointer}
+#panel button[aria-pressed=true]{background:#91e9d9;color:#042c2c;font-weight:600}
+#panel #dismiss{background:transparent;border:none;font-size:18px;padding-inline:8px}
+#panel #edition{font-size:12px;max-width:20vw;text-overflow:ellipsis;overflow:hidden;padding-inline:4px}
+#unitJump{width:5.3em;min-height:40px}
+#bar button#compare{background:#153442;font-weight:600;color:#bff8ee;border-radius:7px;min-width:42px}
+#bar button#compare[aria-expanded=true]{background:#a6e9de;color:#0f3330}
+#bar.fade~#panel{display:none}#bar.fade~#revision{display:none}
+#bar select{max-width:24vw}
+#bar button,#bar select{touch-action:manipulation}
+@media(max-width:720px){#bar{flex-wrap:wrap;font-size:12px;gap:3px;justify-content:space-between;padding-inline:2.3vw}#bar input{order:-1;min-width:94vw}#bar button{padding:4px}#unitJump{width:4em;padding:2px}#jump{width:5em}#panel{font-size:12px;gap:4px;bottom:80px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:97vw;padding:4px}#panel #edition{max-width:92%;width:100%;text-align:center}#panel button,#panel select{padding:3px 6px}#bar span{font-size:11px}}
+@media(orientation:portrait){#panel,#bar.fade~#panel:not([hidden]){display:flex;bottom:max(82px,env(safe-area-inset-bottom) + 75px)}#panel[hidden]{display:none}#bar.fade~#revision:not(:empty){display:block}}
+@media(max-width:390px){#bar span{font-size:10px}#bar button{padding:3px}#jump{width:4.6em}#unitJump{width:3.8em}}
+</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output><div id="cc" hidden><span></span></div><nav id="bar" class="fade" aria-label="Playback"><button id="toggle">Play</button><input type="range" min="0" step="0.01" value="0" aria-label="Seek"><span></span><select id="unitJump" aria-label="Jump to unit"></select><select id="jump" aria-label="Jump to beat" hidden></select><button id="compare" aria-expanded="false" title="Compare versions" hidden>A/B</button><button id="sub" aria-label="Captions">CC</button><button id="full" aria-label="Full screen">⛶</button></nav><span id="revision"></span><aside id="panel" aria-label="Compare versions" hidden><span id="edition"></span><select id="scope" aria-label="Comparison length"><option value="beat">Beat</option><option value="unit">Unit</option></select><button id="pickA">A</button><button id="pickB">B</button><button id="dismiss" aria-label="Return to film" title="Return to film">×</button></aside></main>
 
 <script>
 'use strict';
@@ -71,9 +87,9 @@ function scheduleSound(time) {
   for (const clip of audioClips) {
     const globalStart = clip.u.start + clip.bounds[0];
     const globalEnd = clip.u.start + clip.bounds[1];
-    if (clip.mute || globalEnd <= time) continue;
+    if (clip.mute || globalEnd <= time || (focus&&globalStart>=focus.end)) continue;
     const at = Math.max(globalStart, time);
-    const length = globalEnd - at;
+    const length = Math.min(globalEnd,focus?.end??Infinity) - at;if(length<=.00001)continue;
     const source = soundContext.createBufferSource();
     source.buffer = clip.buffer;
     const volume = soundContext.createGain();
@@ -717,6 +733,201 @@ async function buildNode(u, n, parent) {
 const bar=document.querySelector('#bar'),slider=bar.querySelector('input'),displayTime=bar.querySelector('span'),captionBox=document.querySelector('#cc'),toggle=document.querySelector('#toggle');
 let hideId,ccOn=false;
 const tc=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+// BEGIN SEQUENCE
+// Pure compilation. All offsets below are seconds local to a clip or beat.
+// Only this result contains running times. Nothing is written back to a scene.
+function sequence(data, fps, selected = () => false) {
+  let frame=0;
+  const timeline=[], groups=[], byId=new Map();
+  for (const u of data) {
+    const base=frame, beats=[], clips=[];
+    for (const input of u.beats) {
+      const alt=selected(u,input) && u.comparison;
+      const b=alt ? {...input,...alt.overrides,...alt.beats?.[input.id]} : {...input};
+      const samples=b.clips||[];
+      const last=Math.max(0,...samples.map(c=>c.at+c.length));
+      const span=samples.length ? last+(b.tail??0) : b.hold;
+      const count=Math.round((span+(b.pauseAfter||0))*fps);
+      if(!Number.isSafeInteger(count)||count<=0||byId.has(b.id)||!(span>0)||b.pauseAfter<0)
+        throw Error('Invalid beat '+b.id);
+      b.startFrame=frame;b.endFrameExclusive=frame+count;b.unitId=u.id;
+      b.start=frame/fps;b.end=(frame+count)/fps;b.span=span;b.alt=!!alt;
+      const offset=(frame-base)/fps;
+      for(const c of samples) {
+        if(!Number.isFinite(c.at)||c.at<0||!(c.length>0)||c.at+c.length>count/fps+.0001)
+          throw Error('Clip outside '+b.id+' '+c.id);
+        const t=offset+c.at;
+        clips.push({...c,beat:b.id,bounds:[t,t+c.length],offset:c.source||0,
+          gain:Array.isArray(c.gain)?c.gain.map(([k,g,m])=>[t+k,g,m]):c.gain});
+      }
+      frame+=count;beats.push(b);timeline.push(b);byId.set(b.id,b);
+    }
+    groups.push({start:base/fps,duration:(frame-base)/fps,beats,clips});
+  }
+  return {groups,timeline,byId,duration:frame/fps,frameCount:frame};
+}
+function samplePicture(b,t) {
+  const keys=b.picture;
+  let local=Math.max(0,t-b.start);
+  if(!keys?.length)return local;
+  // A shot can spend the pause settling into its final pose. A hold uses
+  // the last visible sample, never the first sample of the following shot.
+  const last=keys.at(-1)[0], start=b.settleFrom;
+  if(!b.alt && start!=null && start<last && local>start && b.pauseAfter>0) {
+    const end=last+b.pauseAfter, p=Math.min(1,(local-start)/(end-start));
+    const slope=Math.min(3,(end-start)/(last-start));
+    local=start+(last-start)*p*(slope+(3-2*slope)*p+(slope-2)*p*p);
+  }
+  local=Math.min(local,Math.max(0,last-.00005));
+  for(let i=1;i<keys.length;i++){
+    const [d,y]=keys[i],[a,x]=keys[i-1];
+    if(local<=d)return x+(y-x)*Math.max(0,(local-a)/(d-a));
+  }
+  return keys.at(-1)[1];
+}
+function patchPicture(original,changes) {
+  const next=structuredClone(original);
+  for(const p of changes) {
+    if(!p.path?.length||p.path.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('Invalid variant path');
+    const owner=p.path.slice(0,-1).reduce((o,k)=>o[k],next), name=p.path.at(-1);
+    if(p.splice)owner[name].splice(...p.splice);
+    else if(p.remove)delete owner[name];
+    else owner[name]=p.value;
+  }
+  return next;
+}
+function scoreWindows(spec,clock){
+  function at(ref) {
+    const b=clock.byId.get(ref.beat);
+    if(!b)throw Error('Missing bed anchor '+ref.beat);
+    return (ref.edge==='end'?b.end:b.start)+(ref.offset||0);
+  }
+  const begin=at(spec.start), end=at(spec.end),windows=[];
+  const loop=spec.loop,fade=loop?.crossfade||0;
+  if(end<=begin || (loop && !(loop.to>loop.from+fade && fade>=0)))throw Error('Invalid bed');
+  for(let t=begin;t<end-.00001;){
+    const offset=t===begin?(spec.source||0):loop.from;
+    const stop=loop?Math.min(end,t+loop.to-offset):end;
+    if(stop<=t)throw Error('Invalid loop');
+    const span=stop-t,g=spec.gain??1;
+    const fadeIn=Math.min(t===begin?spec.fadeIn||0:fade,span/2);
+    const fadeOut=Math.min(stop===end?spec.fadeOut||0:fade,span/2);
+    const gain=[[t,fadeIn?0:g],[t+fadeIn,g],[stop-fadeOut,g],[stop,fadeOut?0:g]].filter(([x],i,a)=>!i||x>a[i-1][0]);
+    windows.push({bounds:[t,stop],gain,offset});
+    if(stop===end)break;
+    t=stop-fade;
+  }
+  return windows;
+}
+// END SEQUENCE
+
+const compare=document.querySelector('#compare'),panel=document.querySelector('#panel'),
+  scope=document.querySelector('#scope'), edition=document.querySelector('#edition'),
+  atUnit=document.querySelector('#unitJump'),pickA=document.querySelector('#pickA'),pickB=document.querySelector('#pickB');
+let focus=null,choice='A',switching=false,layout,sourceData=[],beds=[];
+function bindTimeline(){
+  layout=sequence(sourceData,manifest.fps,(u,b)=>choice==='B'&&focus?.ids.has(b.id));
+  duration=layout.duration;timeline=layout.timeline;
+  audioClips.length=0;
+  units.forEach((u,i)=>{
+    const g=layout.groups[i];
+    Object.assign(u,{start:g.start,duration:g.duration,beats:g.beats});
+    for (const c of g.clips)audioClips.push({...c,u,buffer:u.buffers.get(c.asset)});
+  });
+  for (const {spec,buffer} of beds) for(const win of scoreWindows(spec,layout)) {
+    if(win.offset+win.bounds[1]-win.bounds[0]>buffer.duration+.015)throw Error('Music outside source');
+    audioClips.push({...win,u:{start:0},buffer});
+  }
+  jump.replaceChildren(...timeline.map(b=>new Option(b.id+'  ·  '+tc(b.start)+'  ·  '+(b.title||b.narration||'').slice(0,58),String(b.startFrame))));
+  atUnit.replaceChildren(...units.map((u,i)=>new Option(String(i+1).padStart(2,'0')+'  ·  '+u.title,u.id)));
+  if(focus){
+    focus.start=layout.byId.get(focus.a).start;focus.end=layout.byId.get(focus.z).end;
+    edition.textContent=(scope.value==='unit'?focus.name:focus.a)+'  ·  '+tc(focus.end-focus.start);
+  }
+  pickA.setAttribute('aria-pressed',choice==='A');pickB.setAttribute('aria-pressed',choice==='B');
+}
+function currentBeat(){
+  return timeline.find(b=>elapsed+1e-7<b.end)||timeline.at(-1);
+}
+async function mount(data,id,assets){
+  const view={...data,id,assets,ids:new Set(),references:[],nodesById:new Map()};
+  view.duration=Math.max(...data.beats.map(b=>b.picture?.at(-1)?.[1]||0),data.duration||0)+.001;
+  view.el=make(film,id,'unit');setVisible(view.el,false);
+  function index(n){view.nodesById.set(n.id,n);(n.children||[]).forEach(index)}
+  index(view.root);
+  view.render=await buildNode(view,view.root,view.el);
+  for(const ref of view.references)if(!view.ids.has(ref))throw Error(id+' missing scene reference '+ref);
+  return view;
+}
+async function other(u){
+  if(!u.comparison?.patches?.length)return;
+  if(u.other)return;
+  const raw=patchPicture(u.source,u.comparison.patches);
+  u.other=await mount({...raw,root:{...raw.root,children:[...u.extra,...raw.root.children]}},u.id+'--alternative',u.assets);
+}
+function setFocus(b){
+  const u=units.find(u=>u.id===b.unitId),list=scope.value==='unit'?u.beats:[b];
+  focus={a:list[0].id,z:list.at(-1).id,ids:new Set(list.map(x=>x.id)),u,name:u.title,origin:b.id};
+}
+function lineUp(b,base){
+  setFocus(b);panel.hidden=false;compare.setAttribute('aria-expanded','true');
+  focus.start=layout.byId.get(focus.a).start;focus.end=layout.byId.get(focus.z).end;
+  edition.textContent=(scope.value==='unit'?focus.name:focus.a)+'  ·  '+tc(focus.end-focus.start);
+  if(base)seek(focus.start);action.hidden=true;
+  reveal();
+}
+async function playChoice(which,run=true){
+  if(switching||!focus)return;
+  switching=true;stop();action.hidden=true;panel.setAttribute('aria-busy','true');
+  try {
+    if(run&&audioClips.length){
+      soundContext ||= new AudioContext({sampleRate:manifest.audio.sampleRate});
+      await soundContext.resume();
+    }
+    if(which==='B')await other(focus.u);
+    choice=which;bindTimeline();seek(focus.start);
+    if(run)await start();else paused('Play');
+  } finally {switching=false;panel.removeAttribute('aria-busy')}
+}
+function leaveCompare(){
+  if(!focus)return;
+  const b=currentBeat(),progress=elapsed-b.start,was=playing;
+  stop();focus=null;choice='A';bindTimeline();
+  panel.hidden=true;compare.setAttribute('aria-expanded','false');
+  const back=layout.byId.get(b.id);seek(Math.min(back.end-.001,back.start+progress));
+  if(was)start();else paused('Resume');
+}
+function navigate(id){
+  if(switching)return;
+  const was=playing;
+  if(focus){
+    stop();choice='A';focus=null;bindTimeline();
+    lineUp(layout.byId.get(id),false);seek(focus.start);
+    if(was)start();else paused('Play');
+  }else seek(layout.byId.get(id).start);
+  reveal();
+}
+panel.onclick=e=>e.stopPropagation();
+panel.onpointerdown=e=>e.stopPropagation();
+compare.onclick=()=>{
+  if(switching)return;
+  if(focus)return leaveCompare();
+  const b=currentBeat();paused('Play');lineUp(b,true);
+};
+scope.onchange=()=>{if(!focus||switching)return;setFocus(layout.byId.get(focus.origin));playChoice(choice,false).catch(fail)};
+pickA.onclick=()=>playChoice('A').catch(fail);pickB.onclick=()=>playChoice('B').catch(fail);
+document.querySelector('#dismiss').onclick=()=>{if(!switching)leaveCompare()};
+atUnit.onchange=()=>{const u=units.find(x=>x.id===atUnit.value);navigate(u.beats[0].id);atUnit.blur()};
+jump.onchange=()=>{const id=timeline[jump.selectedIndex]?.id;if(id)navigate(id);jump.blur()};
+function transport(t){
+  if(switching)return;
+  if(focus&&(t<focus.start||t>=focus.end)){
+    const b=timeline.find(x=>x.end>t)||timeline.at(-1),dt=t-b.start;
+    leaveCompare();t=layout.byId.get(b.id).start+dt;
+  }
+  seek(t);reveal();
+}
+
 function reveal(){
  if(!ready)return;
  bar.classList.remove('fade');clearTimeout(hideId);
@@ -724,35 +935,29 @@ function reveal(){
 }
 bar.onclick=e=>e.stopPropagation();bar.onpointerdown=e=>e.stopPropagation();
 document.addEventListener('pointermove',reveal);document.addEventListener('pointerdown',reveal);bar.onfocusin=reveal;
-slider.oninput=()=>seek(+slider.value);
+slider.oninput=()=>transport(+slider.value);
 toggle.onclick=()=>{if(playing)paused('Resume');else start();reveal()};
 document.querySelector('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():screenEl.requestFullscreen?.();
 document.querySelector('#sub').onclick=e=>{ccOn=!ccOn;e.target.setAttribute('aria-pressed',ccOn);paint(elapsed)};
 function paint(t) {
  const index=timeline.findIndex(b=>t*manifest.fps+1e-7<b.endFrameExclusive);
  if(index>=0 && index!==jump.selectedIndex)jump.selectedIndex=index;
+ if(index>=0 && atUnit.value!==timeline[index].unitId)atUnit.value=timeline[index].unitId;
  slider.max=duration;slider.value=t;displayTime.textContent=tc(t)+' / '+tc(duration);toggle.textContent=playing?'Pause':'Play';
  if(ccOn){
    const unit=units.find(u=>t>=u.start&&t<u.start+u.duration),f=t*manifest.fps;
    const line=unit?.beats?.find(b=>f>=b.startFrame&&f<b.endFrameExclusive);
-   captionBox.firstElementChild.textContent=line?.caption??line?.narration??'';
+   const cue=line?.captionCues?.findLast(c=>c[0]<=t-line.start);
+   captionBox.firstElementChild.textContent=cue?line.narration.slice(cue[1],cue[2]):line?.caption??line?.narration??'';
    captionBox.hidden=!captionBox.firstElementChild.textContent;
  }else captionBox.hidden=true;
   for (const u of units) {
     const active = t+1e-9 >= u.start && t+1e-9 < u.start + u.duration;
-    setVisible(u.el, active);
-    if (active) {
-      const localTime = Math.max(0,t-u.start);
-      const map = u.visualTimeline;
-      if (map && map.length > 1) {
-        const end = map.findIndex(point => point[0] >= localTime);
-        if (end < 1) u.render(end === 0 ? map[0][1] : map[map.length - 1][1]);
-        else {
-          const [a, b] = map[end - 1], [c, d] = map[end];
-          u.render(b + (localTime - a) * (d - b) / (c - a));
-        }
-      } else u.render(localTime);
-    }
+    const b=timeline[index];
+    const alternate=!!(active&&b?.alt&&u.other);
+    setVisible(u.el,active&&!alternate);
+    if(u.other)setVisible(u.other.el,alternate);
+    if(active&&b)(alternate?u.other:u).render(samplePicture(b,t));
   }
 }
 function seek(t) {
@@ -769,13 +974,16 @@ function stop() {
 function paused(label) {
   toggle.textContent="Play";reveal();
   stop();
-  button(label, start, true);
+  button(label, start, true);if(focus)action.hidden=true;
 }
 
 function tick(now) {
   if (!playing) return;
   const position = audioClips.length ? soundContext.currentTime - soundOrigin : (now - origin) / 1000;
-  elapsed = Math.max(0, Math.min(duration, position));
+  if(focus && position>=focus.end){
+    elapsed=Math.max(focus.start,focus.end-1/manifest.fps);paint(elapsed);paused('Replay');action.hidden=true;return;
+  }
+  elapsed = Math.max(focus?.start||0, Math.min(duration, position));
   paint(Math.min(elapsed, duration - .001));
   if (elapsed >= duration) {
     paused('Replay');
@@ -787,7 +995,8 @@ async function start() {
   if (playing || !ready) return;
   try {
     action.hidden = true;
-    if (elapsed >= duration) elapsed = 0;
+    if(focus && (elapsed>=focus.end-1.01/manifest.fps||elapsed<focus.start))elapsed=focus.start;
+    else if(elapsed>=duration)elapsed=0;
     if (audioClips.length) {
       soundContext ||= new AudioContext({sampleRate:manifest.audio.sampleRate});
       await soundContext.resume();
@@ -812,59 +1021,43 @@ async function init() {
   document.title = manifest.title || 'Film';
   const global = register(manifest.assets, 'video.json'),
     entries = manifest.units.filter(e => e.src && (!manifest.review || manifest.review.includes(e.id)));
-  for (const entry of entries) {
-    const data = await json(entry.src);
-    for(const variant of data.variants||[]){
-      const chosen = options.get(variant.id)||variant.selected;
-      const patch = variant.options[chosen];
-      if(!patch)throw Error('Unknown variant '+chosen);
-      for(const update of patch){
-        const node = update.path.slice(0,-1).reduce((obj,key)=>obj[key],data);
-        node[update.path.at(-1)]=update.value;
-      }
-    }
-    if (data.layerFiles) {
-      const parts = await Promise.all(data.layerFiles.map(file => json(pathFrom(entry.src, file))));
-      data.root.children = [...parts.flatMap(part => part.layers), ...(data.root.children || [])];
-    }
-    const u = {
-        ...data,
-        id: entry.id,
-        ids: new Set(),
-        references: [],
-        start: duration,
-        assets: {
-          ...global,
-          ...register(data.assets, entry.src)
-        }
-      };
-    if (!Number.isFinite(u.duration) || u.duration <= 0) throw Error(u.id + ' invalid duration');
-    u.el = make(film, u.id, 'unit');
-    u.nodesById = new Map();
-    function indexNode(node) {
-      u.nodesById.set(node.id, node);
-      (node.children || []).forEach(indexNode);
-    }
-    indexNode(u.root);
-    u.render = await buildNode(u, u.root, u.el);
-    for (const ref of u.references) if (!u.ids.has(ref)) throw Error(u.id + ' missing scene reference ' + ref);
+  const files=await Promise.all(entries.map(e=>json(e.src)));
+  sourceData=files.map((data,i)=>({...data,id:entries[i].id}));
+  for(const [i,data] of sourceData.entries()){
+    const entry=entries[i],assets={...global,...register(data.assets,entry.src)};
+    const parts=await Promise.all((data.layerFiles||[]).map(p=>json(pathFrom(entry.src,p))));
+    const extra=parts.flatMap(p=>p.layers);
+    const raw={...data,root:{...data.root,children:[...extra,...data.root.children]}};
+    const view=await mount(raw,entry.id,assets);
+    const u={...view,source:data,title:entry.title,extra,buffers:new Map()};
+    await Promise.all(data.beats.flatMap(b=>b.clips).map(async c=>{
+      const buffer=await soundAsset(u,c.asset);
+      if((c.source||0)+c.length>buffer.duration+.015)throw Error('Clip exceeds '+c.asset);
+      u.buffers.set(c.asset,buffer);
+    }));
     units.push(u);
-    duration += u.duration;
   }
-  if (document.fonts?.ready) await document.fonts.ready;
-  if (!duration) throw Error('No playable units in review range');
-  timeline=units.flatMap(u=>u.beats||[]);
-  if (timeline.length) {
-    jump.hidden=false;
-    jump.replaceChildren(...timeline.map(b=>new Option(b.id+'  ·  '+tc(b.startFrame/manifest.fps)+'  ·  '+(b.title||b.narration||'').slice(0,58),String(b.startFrame))));
-    jump.onchange=()=>{seek(Number(jump.value)/manifest.fps);reveal();jump.blur()};
+  for(const spec of manifest.audio.beds||[])beds.push({spec,buffer:await soundAsset({assets:global},spec.asset)});
+  if(document.fonts?.ready)await document.fonts.ready;
+  bindTimeline();
+  if(!duration)throw Error('No playable units');
+  jump.hidden=false;
+  compare.hidden=!manifest.versions;
+  if(manifest.versions){
+    pickA.title=manifest.versions.labels.A;pickB.title=manifest.versions.labels.B;
+    pickA.textContent='A · '+pickA.title;pickB.textContent='B · '+pickB.title;
   }
-  ready = true;
-  const at=options.get('t')||'0', match=timeline.find(b=>b.id.toLowerCase()===at.toLowerCase());
-  seek(match ? match.startFrame/manifest.fps : Math.max(0,Number(at)||0));
+  ready=true;
+  const at=options.get('t')||'0',match=timeline.find(b=>b.id.toLowerCase()===at.toLowerCase());
+  seek(match?match.start:Math.max(0,Number(at)||0));
+  if(options.has('compare')&&manifest.versions){
+    scope.value=options.get('compare')==='unit'?'unit':'beat';
+    lineUp(currentBeat(),true);
+    if(options.get('v')==='B')await playChoice('B',false);
+  }
   reveal();
   notifyHost('ready');
-  button('Play', start, true);
+  button('Play',start,true);
 }
 function loadFolder(list) {
   for (const f of list) {
@@ -880,15 +1073,15 @@ function loadFolder(list) {
 }
 document.querySelector('#folder').onchange = e => loadFolder(e.target.files);
 screenEl.onclick = () => {
-  if(playing) paused('Resume'); else if(ready) start();
+  if(switching)return;if(playing) paused('Resume'); else if(ready) start();
 };
 document.onkeydown = e => {
   if (!ready) return;
-  if(e.target.tagName==='SELECT'||(e.target.tagName==='BUTTON'&&e.key===' '))return;
+  if(switching||e.target.tagName==='SELECT'||(e.target.tagName==='BUTTON'&&e.key===' '))return;
   if ([' ', 'k', 'ArrowRight', 'ArrowLeft', 'Home'].includes(e.key)) e.preventDefault();
   if (e.key === ' ' || e.key === 'k') {
     if (playing) paused('Resume');else start();
-  } else if (e.key === 'Home') seek(0);else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') seek(elapsed + (e.key === 'ArrowRight' ? 5 : -5));
+  } else if(e.key==='Escape'&&focus)leaveCompare();else if (e.key === 'Home') transport(0);else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') transport(elapsed + (e.key === 'ArrowRight' ? 5 : -5));
 };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) paused('Resume');
@@ -896,6 +1089,7 @@ document.addEventListener('visibilitychange', () => {
 window.filmPlayer = {
   seek,
   renderFrame: paint,
+  get beats(){return timeline.map(({id,start,end,unitId})=>({id,start,end,unitId}))},
   get time() {
     return elapsed;
   },
