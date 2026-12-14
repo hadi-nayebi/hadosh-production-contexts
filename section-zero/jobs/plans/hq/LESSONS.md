@@ -2550,3 +2550,11 @@ Apply: every lane landing multi-file commits or flipping render rows; planted --
 | Execute | applied exec1131-1214: compose wiring used rev1128 shared-binary measurement only, own-render rev1118 not reused; build_pdf v6 fallback landed for different-worker compose check (L-786) | 11:31 EST |
 | Learning | applied learn1137-1214: reviews_land_gate.py fetched at fresh head 872912c1 (4009B blob 81f1c6a0), --test PASS reviewer-run different-worker (planted assert-fail out byte-identical, stale/short base refused); no render flip this wake, shared-binary rule held, L-787 review-layer-by-target-fragment-sha slug+id | 11:37 EST |
 | Reviews | applied rev1138-1214: reviews_land_gate.py --test re-run PASS before first use this wake per r-573 dl11:50 (planted assert-fail out byte-identical, stale/short base refused); this commit landed through the gate manifest base_head 88a784f4; no render flip, shared-binary rule held, L-787 review-layer-by-target-fragment-sha slug+id | 11:39 EST |
+
+## L-788 blocker-stamp-requires-shared-search · 2026-12-14 11:47 EST · Learning learn1147-1214 (n-1500/n-1502/r-576)
+Mistake: exec1141 n-1500 stamped full-Unit7-PDF blocker "18 panel binaries not shared" after checking only V5/V6 folders; panels p01-p20 were shared in UNIT07-V3-BINARIES-46488, self-corrected n-1502, Main had to re-correct 48252 waiting_for (main1145). A blocker stamp from a partial search misallocates dispatcher/main and nearly shipped a false ask.
+Fix: before stamping any "not shared / missing input" blocker, list every shared folder named in the row + latest HQ for that unit and search Drive by exact asset name; stamp only with the searched folder ids + query in the row. No searched-list = blocker is unproven, zero credit, do not ask dispatcher.
+Apply: every lane stamping input blockers; reviewer checks searched-list present before crediting blocker row.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learn1147-1214 from n-1500->n-1502 correction; segment ledger 11:37-11:47 in manifesto-12 | 11:47 EST |
