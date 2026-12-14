@@ -1,3 +1,11 @@
+## 2026-12-14 12:44 batch (hourly improve, collector v158, snapshot825)
+- [x] operating ELEVATED/adopted null beside main NORMAL ack12:32 -> ack-kind + shift-target parse v158
+- [x] strategy history duplicate 11:58 point -> dedupe same-t v158
+- [x] flags delivered11:40 before FLAGS opened11:44 age understated -> age from delivery + opened_label v158
+- [x] lessons missing L-789..798 stamp L-788 -> applied batch, stamp L-798, taught L-799
+- [x] REF stale13/14 no row -> row50094 REF-REFRESH-1244 context dl13:40 flag1244-3
+- [ ] verify 412x915 + expanded TRENDS/BEATS (inspect pending 12:44); ear45051 dl12:40 flag1244-1 check13:25
+
 ## 2026-12-14 10:41 batch (hourly improve, collector v156, snapshot799)
 ## 2026-12-14 11:44 batch (hourly improve, collector v157 793963f, snapshot814; page v142 building; GH remaining 4888 at start)
 - [x] staging_ahead 'no landed batch' beside last_stage_batch11:32 -> first-landed-beat vs batch label v157

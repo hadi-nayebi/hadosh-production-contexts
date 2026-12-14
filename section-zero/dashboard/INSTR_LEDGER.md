@@ -91,3 +91,5 @@
 - 2026-12-14 10:41 EST improved: stale-face gate test_v156 planted (ESC row-fm dl + redo guard, delta split, desc-ahead) · signal: esc dl==row fm and desc_ahead=[U07] next 3 collects · Check: 11:41 EST · verified: v155 adoption kept ELEVATED backlog7, dup-dangerous 16->8 flag0944 check10:45
 
 - 2026-12-14 11:44 EST improved: stale-read/universe label gate test_v157 planted (staging batch vs first-landed, ESC total, jobs view, noema unit, REF cells) · signal: snapshot814 flags3 lessons_missing=[] esc label recomputed governs · Check: 12:44 EST · verified: v156 desc-ahead kept (U07 desc v6 chip snapshot812), HQ verify-fail readback landed once not resent
+
+- 2026-12-14 12:44 EST improved: adoption-parse gate test_v158 planted (ack kind, shift target, duplicate history, delivered-before-opened) · signal: operating==adopted NORMAL + history no duplicate t next 3 collects · Check: 13:44 EST · verified: v157 stale-read kept (red_why STALE label snapshot825)
