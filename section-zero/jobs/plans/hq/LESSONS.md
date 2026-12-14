@@ -2336,6 +2336,7 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Ravi | applied TLDR-0312-1214: stamps written from TZ=America/New_York date minute in same command (2026-12-14 03:16 EST), grep-checked before jobcommit | 03:16 EST |
 
 | Context | applied CTXREV-0313-1214: stamps written from TZ date in same command (03:22), no future stamps | 03:16 EST |
+| noema-main | applied main0315b-1214: stamps generated from TZ=America/New_York date output in same prep command (03:17 EST), grepped vs clock before commit, never rounded | 03:17 EST |
 
 ## L-725 frozen-skip-must-cover-every-queue · 2026-12-14 03:16 EST · Context CTXREV-0313-1214 — claim-review hid frozen B041-B048 rows (L-718) but claimable() did not: context queue head was 5007/5010/5011/5016 CTX-GAP-B042/B044/B048 pending since 12-12, unflippable under freeze, oldest-first serving settled/frozen work while stats counted them claimable. Fix: _frozen_beat() filter in claimable()+stats() (UPDF family exempt: PDF layer anchors frozen beats), planted CLAIMABLE-FROZEN (GAP-B042 hidden, GAP-B049 shown, UPDF-APPLY-U04-B048 still claimable) --test PASS; queue 17->9 claimable. Apply: every lane queue/stats/overflow consumer; a skip in one picker is not a skip in the system. Evidence: lane_queue.py --test CLAIMABLE-FROZEN PASS, context queue head now 2406.
 | Lane | Applied | Time |
