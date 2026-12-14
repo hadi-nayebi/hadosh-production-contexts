@@ -18,3 +18,18 @@ Sentence gap size.->On =0.54s; other gaps <=0.32s. Voices: ravi only, zero clone
 NOT claimed: staging swap landed, validator 0, loudness vs neighbours, ear/music/live —
 owner ravi-stage enqueue dl22:25, live proof dl23:00. Clone re-take parked FINAL-RUN row 28177.
 Check: grep exec2201-1213 plans/context/units/unit-03/b026_audio_exec2201.md plans/jobs/ctx/28137.md >=1 each AT POST-COMMIT HEAD.
+
+## Redo checks b026-ravi-r-1213 (2026-12-14 02:33 EST, row AUDIO-U03-B026-RAVI-R)
+Loudness (ffmpeg loudnorm input_i, staged takes): B025 ravi -20.19 LUFS, old B026 ravi
+-20.53 (sha256 0bb18a0b), B027 ravi -20.36; deltas -0.34/-0.17 dB, within +/-1 dB, no gain fix.
+Pace old take: 27 syl / 6.420 s span = 4.21 syl/s, below 4.8-5.4 band -> Ravi retake
+(never clone, FINAL-RUN): tts speed 135 exact locked text, lead trimmed to 0.055 s,
+loudnorm linear to neighbours, 192 kHz mono pcm_s16 like neighbours. New take
+sha256 d081296d, dur 5.828 s, speech 0.055->5.675 s span 5.620 s, pace 27/5.620 =
+4.80 syl/s (in band), loudness -20.40 LUFS TP -2.00 (vs B025 -0.21 dB, B027 -0.04 dB).
+Staging: stage_writer enqueue 1797233575899-AUDIO-U03-B026-RAVI-R, spool sha d081296d
+!= base 0bb18a0b, rel system/scenes/assets/voice/lines/placeholder-ravi/B026_size-and-history.wav;
+clip at 0.195 unchanged, lead stays 0.25, tail grows (shorter take, no overlap risk).
+NOT claimed: ASR on new take (no faster-whisper on VM; words = exact TTS input, sentence
+gap 2.377->2.689 s), onset table regen for new take, ear/music/live, staging landed
+(enqueued only). Check: grep b026-ravi-r-1213 in this file + row >=1 each.

@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "JSONC-VALIDATOR-GAPS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "TOOLS/done-unreviewed: validator ERRORs on red-team classes 15/23/24/31/8 + planted cases + per-case progress (row 26497)",
+  "files": [
+   "tools/validate_compartments.py",
+   "tools/test_compartments.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8e7b71cb53088c5394aa1045032361fce193b480"
+ },
+ {
+  "job_id": "AUDIO-U03-B026-RAVI-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "stage/done-unreviewed: B026 ravi retake pace 4.80 syl/s loudness -20.40 LUFS (row AUDIO-U03-B026-RAVI-R)",
+  "files": [
+   "system/scenes/assets/voice/lines/placeholder-ravi/B026_size-and-history.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8e7b71cb53088c5394aa1045032361fce193b480"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "LAYER-B067-1-R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B067-1-R2.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B067-1-R2.md": [
+    0,
+    5132
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 390px join+midpoint stills, Unit7 P3/P4 comparison, validators 0 errors; join shows B066 caption black hold",
+  "enqueued_at": 1797233585.5981658
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-023327.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8e7b71c ledger (2 jobs)",
+  "enqueued_at": 1797233607.2830575
+ },
+ {
+  "job_id": "AUDIO-U03-B026-RAVI-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U03-B026-RAVI-R.md",
+   "context/units/unit-03/b026_audio_exec2201.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U03-B026-RAVI-R.md": [
+    0,
+    801
+   ],
+   "b026_audio_exec2201.md": [
+    1640,
+    2841
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B026 loudness measured within 1dB; Ravi retake 4.80 syl/s enqueued spool!=base",
+  "enqueued_at": 1797233623.4993684
+ },
+ {
+  "job_id": "JSONC-VALIDATOR-GAPS",
+  "author": "ravi",
+  "files": [
+   "context/reports/JSONC-VALIDATOR-GAPS.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "JSONC-VALIDATOR-GAPS.md": [
+    0,
+    1196
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "validator ERRORs classes 15/23/24/31/8, probe 5/5 exit 0, suite 53/53, staging queued 1797233575336",
+  "enqueued_at": 1797233628.4017138
+ }
+]
