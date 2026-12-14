@@ -187,6 +187,30 @@
    "sha256": "42d6b053165a50208c0c7cb0695ccbd22c3b72afbbb69cb7d3d226b12d078d21",
    "bytes": 4576
   },
+  "assets/u2/board.webp": {
+   "id": "board",
+   "why": "a hanging station board (tools/blender/u2_objects.py); flap recess plate px [80, 530, 1600, 220], header strip [80, 335, 1600, 120]; rods feathered out at the top",
+   "sha256": "c55b43764d6768974e6a6a64a985ba5467e87b8c83a6ca1b3de8ab1a74e883bd",
+   "bytes": 17650
+  },
+  "assets/u2/laptop.webp": {
+   "id": "laptop",
+   "why": "a laptop, screen face-on (tools/blender/u2_objects.py); screen area plate px [120, 93.3, 1360, 850]",
+   "sha256": "266752c2c1e4f10265961b20aa97c64ec9f0269bffb306798b1af5c01cb26911",
+   "bytes": 28280
+  },
+  "assets/u2/paper.webp": {
+   "id": "paper_sheet",
+   "why": "a sheet of paper with a slight curl (tools/blender/u2_objects.py); sheet area plate px [30, 30, 720, 960]",
+   "sha256": "b7a780e0e56c78db552edacbfcd9f87aa67f6d6cd801bc12daa80dcc216c3c63",
+   "bytes": 8108
+  },
+  "assets/u2/tablet.webp": {
+   "id": "tablet",
+   "why": "a white-fronted tablet (tools/blender/u2_objects.py); screen area plate px [50, 49.5, 900, 620]",
+   "sha256": "fdc4ffdb2006c79d27b6b14d7bd3a8954aeb6e5fed684f931f47e965bd5363e7",
+   "bytes": 11556
+  },
   "assets/u3/cards.webp": {
    "id": "desk_cards",
    "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)",

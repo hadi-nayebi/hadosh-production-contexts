@@ -1083,57 +1083,51 @@
       {
        "type": "panel",
        "id": "p-search",
+       "asset": "laptop",
+       "size": [
+        1600,
+        1320
+       ],
        "at": [
         126,
         22,
         34
        ],
-       "size": [
-        1400,
-        560
-       ],
-       "width": 24.5,
-       "fill": "$navy2/0.9",
-       "radius": 30,
-       "stroke": "$amber/0.4",
-       "strokeWidth": 4,
-       "shadow": true,
-       "noBlur": true,
+       "width": 21.6,
        "zBias": 2,
        "in": {
-        "at": 51.9,
-        "dur": "std",
+        "at": 49.8,
+        "dur": "slow",
         "preset": "fade"
        },
        "out": {
-        "at": 55.05,
-        "dur": "quick"
+        "at": 57.4,
+        "dur": "slow"
        },
-       "why": "one job up close: a question goes in, a written answer comes back",
        "children": [
         {
          "type": "rect",
          "id": "p-search-bar",
          "box": [
-          70,
-          60,
-          1260,
-          120
+          160,
+          150,
+          1280,
+          130
          ],
          "fill": "$cream",
-         "radius": 60
+         "radius": 65
         },
         {
          "type": "text",
          "id": "p-search-icon",
          "tier": "inkL",
          "at": [
-          118,
-          142
+          205,
+          243
          ],
          "text": "⌕",
          "style": {
-          "size": 72,
+          "size": 84,
           "color": "#8a6a3a"
          }
         },
@@ -1142,31 +1136,119 @@
          "id": "p-search-q",
          "tier": "inkL",
          "at": [
-          200,
-          143
+          270,
+          243
          ],
          "start": "@L09.search",
          "cps": 20,
          "text": "how far away is the moon?",
          "caretColor": "#8a6a3a",
-         "caretUntil": "@L09.back"
+         "caretUntil": "@L09.back",
+         "style": {
+          "size": 84
+         },
+         "out": {
+          "at": 55.05,
+          "dur": "quick"
+         }
         },
         {
          "type": "typewriter",
          "id": "p-search-a",
          "tier": "mustL",
          "at": [
-          90,
-          330
+          170,
+          430
          ],
-         "wrap": 1220,
+         "wrap": 1240,
          "start": "@L09.back",
          "cps": 48,
          "caret": false,
          "text": "The Moon is about 384,400 km from Earth, on average.",
-         "why": "a true answer (mean Earth-Moon distance, NASA); the film never shows a wrong fact"
+         "why": "a true answer (mean Earth-Moon distance, NASA); the film never shows a wrong fact",
+         "style": {
+          "size": 88
+         },
+         "out": {
+          "at": 55.05,
+          "dur": "quick"
+         }
+        },
+        {
+         "type": "group",
+         "id": "p-search-results",
+         "texture": true,
+         "in": {
+          "at": "@L09.back+0.6",
+          "dur": "slow",
+          "preset": "fade"
+         },
+         "out": {
+          "at": 55.05,
+          "dur": "quick"
+         },
+         "children": [
+          {
+           "type": "rect",
+           "box": [
+            170,
+            700,
+            980,
+            14
+           ],
+           "fill": "rgba(190,205,235,0.28)",
+           "radius": 7
+          },
+          {
+           "type": "rect",
+           "box": [
+            170,
+            740,
+            1120,
+            14
+           ],
+           "fill": "rgba(190,205,235,0.28)",
+           "radius": 7
+          },
+          {
+           "type": "rect",
+           "box": [
+            170,
+            780,
+            860,
+            14
+           ],
+           "fill": "rgba(190,205,235,0.28)",
+           "radius": 7
+          },
+          {
+           "type": "rect",
+           "box": [
+            170,
+            840,
+            1040,
+            14
+           ],
+           "fill": "rgba(190,205,235,0.28)",
+           "radius": 7
+          },
+          {
+           "type": "rect",
+           "box": [
+            170,
+            880,
+            700,
+            14
+           ],
+           "fill": "rgba(190,205,235,0.28)",
+           "radius": 7
+          }
+         ],
+         "why": "more results under the answer: texture, not meant to be read"
         }
-       ]
+       ],
+       "why": "a search typed on a laptop standing in the night city, rendered in Blender (tools/blender/u2_objects.py): the screen faces the camera, so the live query and answer are drawn on its screen area (plate px 120,93 to 1480,943). It is in the world before the camera arrives and stays as it leaves, so the camera finds it instead of a card fading up. Effective size: f = 21.6/1600 x 1483.6/d = 0.79 to 0.76 over the hold, so 84 px type reads at 64 px and 88 px at 67 px",
+       "noBlur": true
       },
       {
        "type": "swarm",
@@ -1222,43 +1304,38 @@
       },
       {
        "type": "panel",
-       "id": "p-voice-doc",
-       "at": [
-        190,
-        22,
-        26
-       ],
+       "id": "p-voice",
+       "asset": "tablet",
        "size": [
-        1700,
-        640
+        1000,
+        780
        ],
-       "width": 29.8,
-       "fill": "$navy2/0.9",
-       "radius": 30,
-       "stroke": "$amber/0.4",
-       "strokeWidth": 4,
-       "shadow": true,
-       "noBlur": true,
+       "at": [
+        182.6,
+        23.7,
+        27.5
+       ],
+       "width": 14.78,
        "zBias": 2,
        "in": {
-        "at": 58.1,
-        "dur": "std",
+        "at": 56.6,
+        "dur": "slow",
         "preset": "fade"
        },
        "out": {
-        "at": 62.1,
-        "dur": "quick"
+        "at": 63.6,
+        "dur": "slow"
        },
        "children": [
         {
          "type": "waveform",
          "id": "pv-wave",
          "at": [
-          90,
-          200
+          160,
+          170
          ],
          "width": 680,
-         "height": 150,
+         "height": 170,
          "bars": 40,
          "color": "$cold",
          "tracks": {
@@ -1280,6 +1357,10 @@
             0.08
            ]
           ]
+         },
+         "out": {
+          "at": 62.1,
+          "dur": "quick"
          }
         },
         {
@@ -1287,40 +1368,50 @@
          "id": "pv-text",
          "tier": "mustL",
          "at": [
-          90,
-          410
+          160,
+          470
          ],
          "start": "@L10.text",
          "cps": 26,
          "caret": false,
-         "text": "See you at noon."
-        },
-        {
-         "type": "text",
-         "id": "pv-label",
-         "tier": "sourceL",
-         "at": [
-          90,
-          540
-         ],
-         "text": "a voice becomes text",
-         "in": {
-          "at": "@L10.text",
-          "dur": "std",
-          "preset": "rise"
+         "text": "See you at noon.",
+         "style": {
+          "size": 84
+         },
+         "out": {
+          "at": 62.1,
+          "dur": "quick"
          }
-        },
-        {
-         "type": "rect",
-         "id": "pv-div",
-         "box": [
-          848,
-          70,
-          4,
-          500
-         ],
-         "fill": "$dim/0.35"
-        },
+        }
+       ],
+       "why": "a voice becomes text on a white tablet (tools/blender/u2_objects.py); screen area plate px 50,50 to 950,670. f = 0.86 at 25.5 units: 84 px type reads at 72 px, the 58 px label at 50 px; no caption under it: the narration says these exact words as they happen, and a caption there would sit on the busy river",
+       "noBlur": true
+      },
+      {
+       "type": "panel",
+       "id": "p-doc",
+       "asset": "paper_sheet",
+       "size": [
+        780,
+        1020
+       ],
+       "at": [
+        198.45,
+        23.35,
+        24
+       ],
+       "width": 13.04,
+       "zBias": 2,
+       "in": {
+        "at": 56.6,
+        "dur": "slow",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 63.6,
+        "dur": "slow"
+       },
+       "children": [
         {
          "type": "group",
          "id": "pd-doc",
@@ -1334,233 +1425,378 @@
           "at": "@L10.summary-0.1",
           "dur": "quick"
          },
-         "why": "a long document, shown as lines of print (texture: not meant to be read)",
+         "why": "a long lease, lines of print: texture, not meant to be read",
          "children": [
           {
            "type": "rect",
            "box": [
-            930,
-            80,
-            680,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            116,
-            620,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            152,
-            660,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            188,
-            560,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            224,
-            680,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            260,
-            600,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            296,
-            670,
-            14
-           ],
-           "fill": "$cream/0.55",
-           "radius": 7
-          },
-          {
-           "type": "rect",
-           "box": [
-            930,
-            332,
+            60,
+            110,
             640,
-            14
+            12
            ],
-           "fill": "$cream/0.55",
-           "radius": 7
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
           },
           {
            "type": "rect",
            "box": [
-            930,
-            368,
-            680,
-            14
+            60,
+            144,
+            600,
+            12
            ],
-           "fill": "$cream/0.55",
-           "radius": 7
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
           },
           {
            "type": "rect",
            "box": [
-            930,
-            404,
-            520,
-            14
+            60,
+            178,
+            655,
+            12
            ],
-           "fill": "$cream/0.55",
-           "radius": 7
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
           },
           {
            "type": "rect",
            "box": [
-            930,
-            440,
+            60,
+            212,
+            620,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            246,
+            540,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            280,
+            650,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            314,
+            630,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            348,
+            600,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            382,
             660,
-            14
+            12
            ],
-           "fill": "$cream/0.55",
-           "radius": 7
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
           },
           {
            "type": "rect",
            "box": [
-            930,
-            476,
+            60,
+            416,
             610,
-            14
+            12
            ],
-           "fill": "$cream/0.55",
-           "radius": 7
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            450,
+            500,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            484,
+            640,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            518,
+            620,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            552,
+            655,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            586,
+            590,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            620,
+            640,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            654,
+            600,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            688,
+            630,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            722,
+            560,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            756,
+            650,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            790,
+            620,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            824,
+            600,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            858,
+            640,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            892,
+            580,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
+          },
+          {
+           "type": "rect",
+           "box": [
+            60,
+            926,
+            650,
+            12
+           ],
+           "fill": "rgba(40,32,24,0.42)",
+           "radius": 6
           }
          ]
         },
         {
          "type": "text",
          "id": "pd-sum1",
-         "tier": "mustL",
+         "tier": "inkL",
          "at": [
-          930,
-          180
+          60,
+          250
          ],
          "text": "Lease: 12 months",
          "in": {
           "at": "@L10.summary",
           "dur": "std",
           "preset": "rise"
+         },
+         "style": {
+          "size": 76
+         },
+         "out": {
+          "at": 62.1,
+          "dur": "quick"
          }
         },
         {
          "type": "text",
          "id": "pd-sum2",
-         "tier": "mustL",
+         "tier": "inkL",
          "at": [
-          930,
-          280
+          60,
+          370
          ],
-         "text": "Rent due on the 1st",
+         "text": "Rent due the 1st",
          "in": {
           "at": "@L10.summary+0.15",
           "dur": "std",
           "preset": "rise"
+         },
+         "style": {
+          "size": 76
+         },
+         "out": {
+          "at": 62.1,
+          "dur": "quick"
          }
         },
         {
          "type": "text",
          "id": "pd-sum3",
-         "tier": "mustL",
+         "tier": "inkL",
          "at": [
-          930,
-          380
+          60,
+          490
          ],
          "text": "60 days' notice",
          "in": {
           "at": "@L10.summary+0.3",
           "dur": "std",
           "preset": "rise"
-         }
-        },
-        {
-         "type": "text",
-         "id": "pd-label",
-         "tier": "sourceL",
-         "at": [
-          930,
-          540
-         ],
-         "text": "a long document, a summary",
-         "in": {
-          "at": "@L10.summary",
-          "dur": "std",
-          "preset": "rise"
          },
-         "why": "the summary is an illustrative example, not a real lease"
+         "style": {
+          "size": 76
+         },
+         "out": {
+          "at": 62.1,
+          "dur": "quick"
+         }
         }
-       ]
+       ],
+       "why": "the long document is a real sheet of paper (tools/blender/u2_objects.py), a little further back than the tablet so the pair has depth; its print gives way to a three-line summary set in ink on the same sheet. f = 0.87 at 28.5 units: 76 px ink reads at 66 px, the 58 px label at 50 px; no caption under it: the narration says these exact words as they happen, and a caption there would sit on the busy river",
+       "noBlur": true
       },
       {
        "type": "panel",
        "id": "p-translate",
+       "asset": "board",
+       "size": [
+        1760,
+        900
+       ],
        "at": [
         240,
-        22,
+        24.28,
         20
        ],
-       "size": [
-        1500,
-        460
-       ],
-       "width": 26.3,
-       "fill": "$navy2/0.9",
-       "radius": 30,
-       "stroke": "$amber/0.4",
-       "strokeWidth": 4,
-       "shadow": true,
-       "noBlur": true,
+       "width": 30.84,
        "zBias": 2,
        "in": {
-        "at": 62.7,
-        "dur": "std",
+        "at": 61.4,
+        "dur": "slow",
         "preset": "fade"
        },
        "out": {
-        "at": 65.6,
-        "dur": "quick"
+        "at": 67.2,
+        "dur": "slow"
        },
        "children": [
         {
@@ -1568,8 +1804,8 @@
          "id": "pt-flap",
          "tier": "flap",
          "at": [
-          750,
-          250
+          880,
+          640
          ],
          "cell": [
           50,
@@ -1588,15 +1824,19 @@
           ]
          ],
          "charStagger": 0.018,
-         "why": "the same sentence, read in another language (correct Spanish)"
+         "why": "the same sentence, read in another language (correct Spanish)",
+         "out": {
+          "at": 65.6,
+          "dur": "quick"
+         }
         },
         {
          "type": "text",
          "id": "pt-en",
          "tier": "source",
          "at": [
-          750,
-          370
+          880,
+          413
          ],
          "text": "English",
          "out": {
@@ -1609,17 +1849,23 @@
          "id": "pt-es",
          "tier": "source",
          "at": [
-          750,
-          370
+          880,
+          413
          ],
          "text": "Spanish",
          "in": {
           "at": "@L13.read+0.2",
           "dur": "std",
           "preset": "rise"
+         },
+         "out": {
+          "at": 65.6,
+          "dur": "quick"
          }
         }
-       ]
+       ],
+       "why": "translation on a station departures board hanging over the river (tools/blender/u2_objects.py): the split flaps turn from English to Spanish in its recess, the language is named on its header strip. f = 1.0 at 26 units",
+       "noBlur": true
       },
       {
        "type": "swarm",

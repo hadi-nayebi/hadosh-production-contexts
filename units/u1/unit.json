@@ -540,11 +540,6 @@
       640
      ],
      "width": 16.2,
-     "fill": "$navy2/0.82",
-     "radius": 30,
-     "stroke": "$amber/0.35",
-     "strokeWidth": 4,
-     "shadow": true,
      "noBlur": true,
      "in": {
       "at": 6.5,
@@ -555,7 +550,7 @@
       "at": "@N02:end+0.25",
       "dur": "quick"
      },
-     "why": "the definition sits on a card floating in front of the flood (which goes soft behind it), so the camera can push to it and away without a cut",
+     "why": "the definition is built from the tiles themselves, floating in front of the flood (which goes soft behind it): no card behind them, so the camera pushes to real objects and away without a cut",
      "children": [
       {
        "type": "tiles",

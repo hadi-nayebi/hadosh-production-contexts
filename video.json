@@ -482,6 +482,22 @@
   "win_facade_close": {
    "src": "assets/u3/win_facade_close.webp",
    "why": "the facade's centre at 200 px per unit, feathered, laid over the wide plate so the window's reveals stay sharp at the end of the push (tools/assets/window_layers.py)"
+  },
+  "laptop": {
+   "src": "assets/u2/laptop.webp",
+   "why": "a laptop, screen face-on (tools/blender/u2_objects.py); screen area plate px [120, 93.3, 1360, 850]"
+  },
+  "tablet": {
+   "src": "assets/u2/tablet.webp",
+   "why": "a white-fronted tablet (tools/blender/u2_objects.py); screen area plate px [50, 49.5, 900, 620]"
+  },
+  "paper_sheet": {
+   "src": "assets/u2/paper.webp",
+   "why": "a sheet of paper with a slight curl (tools/blender/u2_objects.py); sheet area plate px [30, 30, 720, 960]"
+  },
+  "board": {
+   "src": "assets/u2/board.webp",
+   "why": "a hanging station board (tools/blender/u2_objects.py); flap recess plate px [80, 530, 1600, 220], header strip [80, 335, 1600, 120]; rods feathered out at the top"
   }
  },
  "beats": [
