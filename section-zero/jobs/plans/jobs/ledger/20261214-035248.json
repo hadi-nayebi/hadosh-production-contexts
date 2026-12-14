@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-0344-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/30752.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ESC re-owns dl04:15 + lessons L-727..729 Ravi rows + NOEMA_NEXT",
+  "enqueued_at": 1797238116.9164886
+ },
+ {
+  "job_id": "ESC-LESSONS-ROTATE-0350",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35837.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "ALLOC-0350 liaison n-1209..n-1212 rows 35837/35877",
+  "enqueued_at": 1797238298.6085148
+ },
+ {
+  "job_id": "ESC-U04-SHARED-0350",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35877.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row 35877 U4 shared pack public edition dl04:20",
+  "enqueued_at": 1797238305.2188437
+ },
+ {
+  "job_id": "SYNC-MERGE-0352",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md",
+   "jobs/ctx/35488.md",
+   "jobs/ctx/35623.md",
+   "jobs/ctx/35710.md",
+   "jobs/ctx/GAPCLOSE-REV1758-1213-R.md",
+   "jobs/ctx/UPDF-FIX-U14P11-1214.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0352",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-04/build_pdf_u04_public.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 473,
+  "lines_removed": 158,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    44645,
+    45681
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
