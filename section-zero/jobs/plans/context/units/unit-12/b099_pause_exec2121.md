@@ -64,3 +64,9 @@ staging_json_writes=1; no done flip until validators+ear+promotion+different-wor
 Next: 33985 Ravi dl02:30 promotion+validators/ear; Execute next 29892 dl02:30, 18859 dl02:45,
 30712/30752 dl02:50 serial (r-453).
 
+
+## CLOSED exec0501-1214 2026-12-14 05:03 EST (rows 31642/19473 verify)
+- ✅ CLOSED B099 pause gap gapclose-exec2121-1213: live muse/section-zero-polish head 5c36e22d5f48b692a4c92b6c85fa5950c5b59209 (curated commit row 33985, diff exactly B099 lead_s 0.25->0.60 tail_s 0.20->0.55 + root duration/music re-anchor).
+- Independently recomputed this wake from live files: unit-12.json blob d3ebbcd632fc B099 timing lead_s 0.6 tail_s 0.55; unit-11.json blob 77e1435aa087 B098.3 tail_s 0.2; B099.1 lead_s 0.25. Entry join 0.80s, exit join 0.80s, both >=0.6 FEEL floor / at 0.8 target.
+- Validators: row 38077 done effective:yes (validate_compartments 0 errors, audio_layout ok, music_fill check exit 0). Ear/ASR: row 33985 measured take sha matches live JSON, speech 0.00-5.22s, ASR word-for-word locked line.
+- gaps_closed=1 json_writes=0 by Execute (live write main 33985) plan_ready=no. Rows 31642+19473 flipped done-unreviewed; different-worker review dl 2026-12-14 05:30 EST, producer excluded. token exec0501-1214
