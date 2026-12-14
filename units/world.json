@@ -116,6 +116,168 @@
      -122
     ],
     "sine"
+   ],
+   [
+    "@L08.and",
+    [
+     865,
+     337,
+     -124
+    ],
+    "sine"
+   ],
+   [
+    "@L08.every",
+    [
+     520.0,
+     260.0,
+     520.0
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L08.work",
+    [
+     528.0,
+     256.0,
+     512.0
+    ],
+    "sine"
+   ],
+   [
+    "@L09.a",
+    [
+     763.75,
+     6.4,
+     -12.7
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L10.a-0.6",
+    [
+     763.75,
+     6.4,
+     -13.1
+    ],
+    "sine"
+   ],
+   [
+    "@L10.a",
+    [
+     771.25,
+     6.4,
+     -12.7
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L10.a#2-0.6",
+    [
+     771.25,
+     6.4,
+     -13.1
+    ],
+    "sine"
+   ],
+   [
+    "@L10.a#2",
+    [
+     778.75,
+     6.4,
+     -12.7
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L13.words-0.6",
+    [
+     778.75,
+     6.4,
+     -13.1
+    ],
+    "sine"
+   ],
+   [
+    "@L13.words",
+    [
+     786.25,
+     6.4,
+     -12.7
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L11.millions-0.6",
+    [
+     786.25,
+     6.4,
+     -13.1
+    ],
+    "sine"
+   ],
+   [
+    "@L11.millions",
+    [
+     520.0,
+     190.0,
+     250.0
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L12.words:end",
+    [
+     490.0,
+     230.0,
+     310.0
+    ],
+    "sine"
+   ],
+   [
+    "@L14.if",
+    [
+     490.0,
+     230.0,
+     310.0
+    ],
+    "sine"
+   ],
+   [
+    "@L15.scale:end",
+    [
+     460.0,
+     260.0,
+     370.0
+    ],
+    "sine"
+   ],
+   [
+    "@L16.it:end+0.2",
+    [
+     460.0,
+     260.0,
+     370.0
+    ],
+    "sine"
+   ],
+   [
+    "@L17.industrialization",
+    [
+     -50.0,
+     1500.0,
+     2400.0
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L17.power#2:end+0.6",
+    [
+     -50.0,
+     1480.0,
+     2340.0
+    ],
+    "sine"
    ]
   ],
   "target": [
@@ -219,9 +381,170 @@
      322,
      -250
     ]
+   ],
+   [
+    "@L08.and",
+    [
+     925,
+     322,
+     -250
+    ]
+   ],
+   [
+    "@L08.every",
+    [
+     860.0,
+     150.0,
+     -140.0
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L08.work",
+    [
+     860.0,
+     150.0,
+     -140.0
+    ],
+    "sine"
+   ],
+   [
+    "@L09.a",
+    [
+     763.75,
+     6.0,
+     -20.5
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L10.a-0.6",
+    [
+     763.75,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@L10.a",
+    [
+     771.25,
+     6.0,
+     -20.5
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L10.a#2-0.6",
+    [
+     771.25,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@L10.a#2",
+    [
+     778.75,
+     6.0,
+     -20.5
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L13.words-0.6",
+    [
+     778.75,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@L13.words",
+    [
+     786.25,
+     6.0,
+     -20.5
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L11.millions-0.6",
+    [
+     786.25,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@L11.millions",
+    [
+     760.0,
+     10.0,
+     -420.0
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L12.words:end",
+    [
+     760.0,
+     10.0,
+     -420.0
+    ],
+    "sine"
+   ],
+   [
+    "@L14.if",
+    [
+     760.0,
+     10.0,
+     -420.0
+    ],
+    "sine"
+   ],
+   [
+    "@L15.scale:end",
+    [
+     760.0,
+     10.0,
+     -460.0
+    ],
+    "sine"
+   ],
+   [
+    "@L16.it:end+0.2",
+    [
+     760.0,
+     10.0,
+     -460.0
+    ],
+    "sine"
+   ],
+   [
+    "@L17.industrialization",
+    [
+     -50.0,
+     0.0,
+     -600.0
+    ],
+    "inoutquint"
+   ],
+   [
+    "@L17.power#2:end+0.6",
+    [
+     -50.0,
+     0.0,
+     -600.0
+    ],
+    "sine"
    ]
   ],
-  "why": "One camera for the whole film, no cuts. Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one axis of intent with in-out quint easing; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject."
+  "why": "One camera for the whole film, no cuts. Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one axis of intent with in-out quint easing; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject. Act 2: it rises to see the month drain into the city (L08), comes down along the streams into the first window as a search is spoken (L09), trucks right one window per job, each move in the 0.5 s before that job is named (L10, L13), cranes up and back as the work spreads to every window (L11-L12), drifts over the lit city while electricity and tokens are compared (L14-L16), and pulls out to the whole city so both eras are in one frame (L17)."
  },
  "sky": {
   "top": "#02040a",
@@ -236,8 +559,23 @@
  },
  "fog": {
   "color": "#18213c",
-  "density": 0.00062,
-  "why": "distance haze: far blocks lose contrast so the near subject reads first"
+  "density": [
+   [
+    0,
+    0.00062
+   ],
+   [
+    "@L16.think",
+    0.00062
+   ],
+   [
+    "@L17.industrialization",
+    0.00024,
+    "inout"
+   ]
+  ],
+  "why": "distance haze: far blocks lose contrast so the near subject reads first",
+  "density_why": "the haze thins for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet"
  },
  "bloom": {
   "strength": 0.42,
@@ -325,9 +663,106 @@
     [
      0,
      0.55
+    ],
+    [
+     "@L15.humanity",
+     0.55
+    ],
+    [
+     "@L15.machines:end",
+     0.8,
+     "quint"
+    ],
+    [
+     "@L17.industrialization",
+     0.8
+    ],
+    [
+     "@L17.industrialization:end",
+     0.45,
+     "inout"
     ]
    ],
-   "why": "a city at night: about one window in six is lit; the seed decides which"
+   "why": "a city at night: about one window in six is lit; the seed decides which",
+   "wave": {
+    "center": [
+     775.0,
+     -20.5
+    ],
+    "radius": [
+     [
+      0,
+      0
+     ],
+     [
+      "@L11.millions",
+      0
+     ],
+     [
+      "@L12.words:end",
+      2600,
+      "inout"
+     ]
+    ],
+    "lit": [
+     [
+      0,
+      0.16
+     ],
+     [
+      "@L11.millions",
+      0.16
+     ],
+     [
+      "@L11.millions+0.5",
+      0.6,
+      "quint"
+     ]
+    ],
+    "why": "S14: 'millions of hours of speech... billions of searches': from the street the camera leaves, a wave of lit windows spreads across the whole city (2.6 km in 5 s): the four jobs are happening in every window"
+   },
+   "gain_why": "brighter on 'humanity, with its machines': people and machines together; dimmed for L17 so the two eras can be lit in turn",
+   "coldGain": [
+    [
+     0,
+     1
+    ],
+    [
+     "@L17.industrialization",
+     1
+    ],
+    [
+     "@L17.power:end",
+     4.0,
+     "quint"
+    ],
+    [
+     "@L17.era",
+     4.0
+    ],
+    [
+     "@L17.cognitive",
+     1.4,
+     "inout"
+    ]
+   ],
+   "coldGain_why": "L17: the old industrial district (north-west, cold blue) lights up on 'industrialization... physical power'",
+   "coldLit": [
+    [
+     0,
+     0
+    ],
+    [
+     "@L17.industrialization",
+     0
+    ],
+    [
+     "@L17.power:end",
+     0.7,
+     "quint"
+    ]
+   ],
+   "coldLit_why": "L17: the old industrial district fills with cold electric light on 'physical power' (more windows, not only brighter ones), so it reads at 3.5 km"
   },
   "wall": "#0b1224",
   "roof": "#080d1a",
@@ -341,9 +776,123 @@
     [
      0,
      0.5
+    ],
+    [
+     "@L14.electron",
+     0.5
+    ],
+    [
+     "@L14.stream",
+     1.5,
+     "quint"
+    ],
+    [
+     "@L15.humanity",
+     1.5
+    ],
+    [
+     "@L15.scale:end",
+     0.8,
+     "sine"
     ]
    ],
-   "why": "the electric grid: cold blue street lights, present from the first frame, brightened only on 'electron stream'"
+   "why": "the electric grid: cold blue street lights, present from the first frame, brightened only on 'electron stream'",
+   "inset": 10,
+   "inset_why": "the avenue's lamps stand 10 m in from each kerb, behind the camera while it faces the windows, so no lamp crosses the glass text",
+   "gain_why": "the street lights are the electric grid: they brighten on 'electron stream' (the line names them), then settle"
+  },
+  "hero": [
+   {
+    "x": 775.0,
+    "z": -41.0,
+    "w": 46.0,
+    "d": 30.0,
+    "h": 26.0,
+    "plain": true,
+    "why": "the hero building; its street face is set back to z -26 so the rooms can stand between it and the window plate"
+   },
+   {
+    "x": 725.5,
+    "z": -35.5,
+    "w": 53.0,
+    "d": 30.0,
+    "h": 18.0,
+    "why": "street wall, west neighbour: lower (older), flush with the glass line"
+   },
+   {
+    "x": 675.5,
+    "z": -35.5,
+    "w": 45.0,
+    "d": 30.0,
+    "h": 23.0,
+    "why": "street wall continues west"
+   },
+   {
+    "x": 824.5,
+    "z": -35.5,
+    "w": 51.0,
+    "d": 30.0,
+    "h": 34.0,
+    "why": "street wall, east neighbour: taller (east is the present)"
+   },
+   {
+    "x": 876.0,
+    "z": -35.5,
+    "w": 50.0,
+    "d": 30.0,
+    "h": 41.0,
+    "why": "street wall continues east"
+   }
+  ],
+  "hero_why": "the act 2 street: one building with four big windows, between neighbours that close the street so the windows read as part of a city, not a set",
+  "tint": {
+   "color": "#ffb347",
+   "zone": [
+    [
+     0,
+     [
+      1050,
+      -260,
+      0,
+      450
+     ]
+    ],
+    [
+     "@L17.era",
+     [
+      1050,
+      -260,
+      0,
+      450
+     ]
+    ],
+    [
+     "@L17.cognitive:end",
+     [
+      1050,
+      -260,
+      1100,
+      450
+     ],
+     "inout"
+    ]
+   ],
+   "gain": [
+    [
+     0,
+     0
+    ],
+    [
+     "@L17.era",
+     0
+    ],
+    [
+     "@L17.era+0.2",
+     1,
+     "quint"
+    ]
+   ],
+   "why": "L17: amber windows spread outward from where the token streams went (the sunflower centre, 1050/-260) on 'an era that multiplies cognitive power'; a soft disc that grows, so it reads as spreading, not as a box switching on"
   }
  },
  "populations": [
@@ -355,10 +904,24 @@
    "size": 0.8,
    "streak": 0.12,
    "maxStreak": 5,
-   "gain": 0.65,
+   "gain": [
+    [
+     0,
+     0.65
+    ],
+    [
+     "@L14.token",
+     0.65
+    ],
+    [
+     "@L14.stream#2:end",
+     0.95,
+     "quint"
+    ]
+   ],
    "tint": "#d9bd8c",
    "tintHot": "#e8d3aa",
-   "gain_why": "0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost",
+   "gain_why": "0.65 keeps the dense swarm from blooming white; the streams brighten on 'the token stream' (L14) because that line names them",
    "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
    "start": {
     "kind": "ball",
@@ -766,29 +1329,8 @@
      "why": "S9: 'more than ten times that estimate, every month': the month's cube fills with people's text from the bottom up, one cream-cube volume at a time (10.7 equal steps over 'Every month ... again and again', 0.65 s each); nothing moves, only the colour counts"
     },
     {
-     "id": "cube_back",
-     "at": "@L08.and",
-     "mode": "flock",
-     "agents": [
-      0,
-      6000
-     ],
-     "center": [
-      950,
-      340,
-      -250
-     ],
-     "radius": [
-      90,
-      45,
-      80
-     ],
-     "alpha": 1,
-     "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"
-    },
-    {
      "id": "work",
-     "at": "@L08.every",
+     "at": "@L08.and",
      "mode": "stream",
      "agents": [
       0,
@@ -806,313 +1348,729 @@
       {
        "points": [
         [
-         890.0,
-         295,
-         -280.0
+         928.2,
+         300.8,
+         -266.4
         ],
         [
-         831.5,
-         185.5,
-         -150.2
-        ],
-        [
-         760,
-         22,
-         -6.5
-        ],
-        [
-         760,
-         16,
-         -20.5
-        ]
-       ],
-       "why": "hero window 1 of act 2"
-      },
-      {
-       "points": [
-        [
-         914.0,
-         295,
-         -280.0
-        ],
-        [
-         862.7,
-         188.5,
-         -150.2
-        ],
-        [
-         800,
-         28,
-         -6.5
-        ],
-        [
-         800,
-         22,
-         -20.5
-        ]
-       ],
-       "why": "hero window 2 of act 2"
-      },
-      {
-       "points": [
-        [
-         938.0,
-         295,
-         -280.0
-        ],
-        [
-         893.9,
-         184.0,
-         -150.2
-        ],
-        [
-         840,
-         19,
-         -6.5
-        ],
-        [
-         840,
-         13,
-         -20.5
-        ]
-       ],
-       "why": "hero window 3 of act 2"
-      },
-      {
-       "points": [
-        [
-         962.0,
-         295,
-         -280.0
-        ],
-        [
-         925.1,
-         187.0,
-         -150.2
-        ],
-        [
-         880,
-         25,
-         -6.5
-        ],
-        [
-         880,
-         19,
-         -20.5
-        ]
-       ],
-       "why": "hero window 4 of act 2"
-      },
-      {
-       "points": [
-        [
-         986.0,
-         295,
-         -280.0
-        ],
-        [
-         1019.3,
-         192.5,
-         -210.0
-        ],
-        [
-         1060,
-         36,
-         -130
-        ],
-        [
-         1060,
-         30,
-         -140
-        ]
-       ],
-       "why": "another window in the east district: the work happens all over the city"
-      },
-      {
-       "points": [
-        [
-         1010.0,
-         295,
-         -280.0
-        ],
-        [
-         1086.5,
-         199.5,
-         -185.0
-        ],
-        [
-         1180,
-         50,
-         -80
-        ],
-        [
-         1180,
-         44,
-         -90
-        ]
-       ],
-       "why": "another window in the east district: the work happens all over the city"
-      },
-      {
-       "points": [
-        [
-         890.0,
-         295,
-         -250.0
-        ],
-        [
-         768.5,
-         187.5,
-         -210.0
-        ],
-        [
-         620,
-         26,
-         -160
-        ],
-        [
-         620,
-         20,
-         -170
-        ]
-       ],
-       "why": "another window in the east district: the work happens all over the city"
-      },
-      {
-       "points": [
-        [
-         914.0,
-         295,
-         -250.0
-        ],
-        [
-         1087.7,
-         190.5,
-         -255.0
-        ],
-        [
-         1300,
-         32,
-         -250
-        ],
-        [
-         1300,
-         26,
-         -260
-        ]
-       ],
-       "why": "another window in the east district: the work happens all over the city"
-      },
-      {
-       "points": [
-        [
-         938.0,
-         295,
-         -250.0
-        ],
-        [
-         961.4,
+         908.47,
          186.5,
-         -80.0
+         -236.86
         ],
         [
-         990,
-         24,
-         100
+         788.75,
+         60.0,
+         4.8
         ],
         [
-         990,
-         18,
-         90
+         763.75,
+         8.45,
+         -17.0
+        ],
+        [
+         763.75,
+         5.45,
+         -20.2
         ]
        ],
-       "why": "another window in the east district: the work happens all over the city"
+       "share": 7,
+       "why": "hero window 1: the stream ends on the glass, on the line where its answer is written"
       },
       {
        "points": [
         [
-         962.0,
-         295,
-         -250.0
+         936.9,
+         300.8,
+         -266.4
         ],
         [
-         1033.1,
-         195.5,
-         -45.0
+         917.02,
+         186.5,
+         -236.86
         ],
         [
-         1120,
-         42,
-         170
+         796.25,
+         60.0,
+         4.8
         ],
         [
-         1120,
-         36,
-         160
+         771.25,
+         8.45,
+         -17.0
+        ],
+        [
+         771.25,
+         5.45,
+         -20.2
         ]
        ],
-       "why": "another window in the east district: the work happens all over the city"
+       "share": 7,
+       "why": "hero window 2: the stream ends on the glass, on the line where its answer is written"
       },
       {
        "points": [
         [
-         986.0,
-         295,
-         -250.0
+         928.2,
+         300.8,
+         -255.5
         ],
         [
-         857.3,
-         189.5,
-         -60.0
+         910.27,
+         186.5,
+         -227.26
         ],
         [
-         700,
-         30,
-         140
+         803.75,
+         60.0,
+         4.8
         ],
         [
-         700,
-         24,
-         130
+         778.75,
+         8.45,
+         -17.0
+        ],
+        [
+         778.75,
+         5.45,
+         -20.2
         ]
        ],
-       "why": "another window in the east district: the work happens all over the city"
+       "share": 7,
+       "why": "hero window 3: the stream ends on the glass, on the line where its answer is written"
       },
       {
        "points": [
         [
-         1010.0,
-         295,
-         -250.0
+         936.9,
+         300.8,
+         -255.5
         ],
         [
-         1185.5,
-         202.5,
-         -145.0
+         918.82,
+         186.5,
+         -227.26
         ],
         [
-         1400,
-         56,
-         -30
+         811.25,
+         60.0,
+         4.8
         ],
         [
-         1400,
-         50,
-         -40
+         786.25,
+         8.45,
+         -17.0
+        ],
+        [
+         786.25,
+         5.45,
+         -20.2
         ]
        ],
-       "why": "another window in the east district: the work happens all over the city"
+       "share": 7,
+       "why": "hero window 4: the stream ends on the glass, on the line where its answer is written"
+      },
+      {
+       "points": [
+        [
+         963.1,
+         300.8,
+         -266.4
+        ],
+        [
+         985.86,
+         186.5,
+         -265.63
+        ],
+        [
+         1105.38,
+         57.0,
+         -261.6
+        ],
+        [
+         1152.8,
+         12.0,
+         -260.0
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         971.8,
+         300.8,
+         -266.4
+        ],
+        [
+         965.43,
+         186.5,
+         -254.09
+        ],
+        [
+         931.98,
+         57.0,
+         -189.45
+        ],
+        [
+         918.7,
+         12.0,
+         -163.8
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         928.2,
+         300.8,
+         -255.5
+        ],
+        [
+         945.23,
+         186.5,
+         -278.01
+        ],
+        [
+         1034.62,
+         57.0,
+         -396.2
+        ],
+        [
+         1070.1,
+         12.0,
+         -443.1
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         936.9,
+         300.8,
+         -255.5
+        ],
+        [
+         970.32,
+         186.5,
+         -235.33
+        ],
+        [
+         1145.78,
+         57.0,
+         -129.43
+        ],
+        [
+         1215.4,
+         12.0,
+         -87.4
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         945.6,
+         300.8,
+         -255.5
+        ],
+        [
+         921.7,
+         186.5,
+         -261.2
+        ],
+        [
+         796.2,
+         57.0,
+         -291.12
+        ],
+        [
+         746.4,
+         12.0,
+         -303.0
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         954.4,
+         300.8,
+         -255.5
+        ],
+        [
+         1000.38,
+         186.5,
+         -273.61
+        ],
+        [
+         1241.8,
+         57.0,
+         -368.67
+        ],
+        [
+         1337.6,
+         12.0,
+         -406.4
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         963.1,
+         300.8,
+         -255.5
+        ],
+        [
+         961.98,
+         186.5,
+         -221.68
+        ],
+        [
+         956.12,
+         57.0,
+         -44.15
+        ],
+        [
+         953.8,
+         12.0,
+         26.3
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         971.8,
+         300.8,
+         -255.5
+        ],
+        [
+         959.16,
+         186.5,
+         -289.95
+        ],
+        [
+         892.83,
+         57.0,
+         -470.83
+        ],
+        [
+         866.5,
+         12.0,
+         -542.6
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         928.2,
+         300.8,
+         -244.6
+        ],
+        [
+         990.58,
+         186.5,
+         -232.49
+        ],
+        [
+         1318.05,
+         57.0,
+         -168.92
+        ],
+        [
+         1448.0,
+         12.0,
+         -143.7
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         936.9,
+         300.8,
+         -244.6
+        ],
+        [
+         900.78,
+         186.5,
+         -230.04
+        ],
+        [
+         711.15,
+         57.0,
+         -153.62
+        ],
+        [
+         635.9,
+         12.0,
+         -123.3
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         945.6,
+         300.8,
+         -244.6
+        ],
+        [
+         982.08,
+         186.5,
+         -287.4
+        ],
+        [
+         1173.6,
+         57.0,
+         -512.12
+        ],
+        [
+         1249.6,
+         12.0,
+         -601.3
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         954.4,
+         300.8,
+         -244.6
+        ],
+        [
+         983.57,
+         186.5,
+         -201.3
+        ],
+        [
+         1136.72,
+         57.0,
+         26.0
+        ],
+        [
+         1197.5,
+         12.0,
+         116.2
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         963.1,
+         300.8,
+         -244.6
+        ],
+        [
+         920.18,
+         186.5,
+         -271.18
+        ],
+        [
+         694.83,
+         57.0,
+         -410.73
+        ],
+        [
+         605.4,
+         12.0,
+         -466.1
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         971.8,
+         300.8,
+         -244.6
+        ],
+        [
+         1043.78,
+         186.5,
+         -257.45
+        ],
+        [
+         1421.65,
+         57.0,
+         -324.92
+        ],
+        [
+         1571.6,
+         12.0,
+         -351.7
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         928.2,
+         300.8,
+         -233.7
+        ],
+        [
+         904.62,
+         186.5,
+         -193.39
+        ],
+        [
+         780.83,
+         57.0,
+         18.22
+        ],
+        [
+         731.7,
+         12.0,
+         102.2
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         936.9,
+         300.8,
+         -233.7
+        ],
+        [
+         941.65,
+         186.5,
+         -291.34
+        ],
+        [
+         966.6,
+         57.0,
+         -593.92
+        ],
+        [
+         976.5,
+         12.0,
+         -714.0
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         945.6,
+         300.8,
+         -233.7
+        ],
+        [
+         1012.3,
+         186.5,
+         -200.33
+        ],
+        [
+         1362.45,
+         57.0,
+         -25.12
+        ],
+        [
+         1501.4,
+         12.0,
+         44.4
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         954.4,
+         300.8,
+         -233.7
+        ],
+        [
+         892.97,
+         186.5,
+         -234.44
+        ],
+        [
+         570.48,
+         57.0,
+         -238.35
+        ],
+        [
+         442.5,
+         12.0,
+         -239.9
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         963.1,
+         300.8,
+         -233.7
+        ],
+        [
+         1026.7,
+         186.5,
+         -279.19
+        ],
+        [
+         1360.6,
+         57.0,
+         -518.02
+        ],
+        [
+         1493.1,
+         12.0,
+         -612.8
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
+      },
+      {
+       "points": [
+        [
+         971.8,
+         300.8,
+         -233.7
+        ],
+        [
+         977.63,
+         186.5,
+         -175.31
+        ],
+        [
+         1008.25,
+         57.0,
+         131.25
+        ],
+        [
+         1020.4,
+         12.0,
+         252.9
+        ]
+       ],
+       "share": 1,
+       "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
       }
      ],
      "lanes": 19,
      "radius": 2.2,
-     "speed": 42,
-     "join": "fly",
-     "arrive": 0.7,
+     "widthAlong": [
+      [
+       0,
+       1
+      ],
+      [
+       0.85,
+       1
+      ],
+      [
+       1,
+       0.45
+      ]
+     ],
+     "speed": 115.2,
+     "transit": 5.05,
+     "transit_why": "every stream takes the same 5.05 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), and the first tokens reach the first window as 'a search' is spoken",
+     "slow": {
+      "last": 30.0,
+      "speed": 8.0
+     },
+     "slow_why": "work arriving: a stream runs fast through the sky and eases down to 8 m/s over its last 30 m, so at a window each token is seen going in (the motes close up as they slow, like traffic, so the ribbon thickens at the glass)",
+     "loop": true,
+     "edge": 0.005,
+     "edge_why": "motes fade in and out over the first and last 2.5 m of a stream (0.5% of its length), so they are seen going in through the glass",
+     "arrive": 0.12,
+     "arrive_why": "a mote follows its lane closely (0.12 s spring), so a stream stays laminar through its bends",
      "alpha": 1,
-     "why": "S10: 'every token of it goes to work': the swarm drains from its lower edge (lowest motes first) into twelve streams that run down into the city's windows. Streams are laminar: each mote keeps its lane, 42 m/s for every stream."
+     "tint": 0,
+     "tintFade": 0.6,
+     "share_why": "the four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads",
+     "speed_why": "one speed profile for every stream (115 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 498 m, from 'and' at 46.97 s to 52.02 s)",
+     "widthAlong_why": "each stream narrows to 45% as it enters a window: the same density through a smaller opening",
+     "loop_why": "the month's tokens keep working: once through, a mote starts again at the sky end, so the city never runs dry",
+     "tint_why": "at work they are tokens again: the cream count-colour of the comparison fades back to amber as they leave",
+     "path_why": "every stream first falls straight down out of the month (the sky), then bends toward its window low over the roofs: tokens come down into the city, they do not burst outward",
+     "why": "S10: 'every token of it goes to work': the month drains from its lowest layer first into 24 streams that come down into the city's windows; four of them go into the four windows of the street the camera visits. A stream is laminar: each mote keeps its lane."
     }
-   ]
+   ],
+   "near": [
+    [
+     0,
+     [
+      6,
+      16
+     ]
+    ],
+    [
+     "@L09.a-0.4",
+     [
+      6,
+      16
+     ]
+    ],
+    [
+     "@L09.a",
+     [
+      2.0,
+      4.0
+     ],
+     "sine"
+    ],
+    [
+     "@L11.millions",
+     [
+      2.0,
+      4.0
+     ]
+    ],
+    [
+     "@L11.millions+1.0",
+     [
+      6,
+      16
+     ],
+     "sine"
+    ]
+   ],
+   "near_why": "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
   },
   {
    "id": "cream",
@@ -1238,25 +2196,43 @@
      "why": "S7: people's text gathers into a cube with the same 3 m spacing: 562 motes, about a tenth of the month's 6,000"
     },
     {
-     "id": "cback",
+     "id": "cfade",
      "at": "@L08.and",
-     "mode": "flock",
-     "agents": [
-      0,
-      562
-     ],
-     "center": [
-      820,
-      130,
-      -230
-     ],
-     "radius": [
-      40,
-      25,
-      40
-     ],
-     "alpha": 1,
-     "why": "the loop ends; people's text stays where it was written"
+     "mode": "form",
+     "keep": true,
+     "agents": {
+      "phase": "ccube"
+     },
+     "shape": {
+      "kind": "box",
+      "center": [
+       895.4,
+       315.1,
+       -250
+      ],
+      "size": [
+       24.8,
+       24.8,
+       24.8
+      ],
+      "fill": "solid",
+      "right": [
+       1,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ]
+     },
+     "alpha": 0,
+     "fade": 0.2,
+     "arrive": 0.8,
+     "sway": 0.15,
+     "swayRate": 0.25,
+     "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"
     }
    ]
   },
@@ -1336,6 +2312,148 @@
      "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"
     }
    ]
+  }
+ ],
+ "plates": [
+  {
+   "id": "facade",
+   "asset": "hero_facade",
+   "at": [
+    775.0,
+    13.0,
+    -20.5
+   ],
+   "size": [
+    46.0,
+    26.0
+   ],
+   "gain": 1.0,
+   "alphaTest": 0.5,
+   "why": "the hero facade: dark wall, upper windows on the city's own 3.0 x 3.4 m window grid (same as every building), four large shop windows cut out"
+  },
+  {
+   "id": "room1",
+   "asset": "room_search",
+   "at": [
+    763.75,
+    6.0,
+    -22.1
+   ],
+   "size": [
+    7.5,
+    4.5
+   ],
+   "gain": 0.9,
+   "why": "the room behind window 1, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+  },
+  {
+   "id": "frame1",
+   "asset": "window_frame",
+   "at": [
+    763.75,
+    6.0,
+    -20.45
+   ],
+   "size": [
+    6.0,
+    3.6
+   ],
+   "gain": 1.0,
+   "alphaTest": 0.5,
+   "why": "window frame and transom: the glass is a surface the words are written on"
+  },
+  {
+   "id": "room2",
+   "asset": "room_voice",
+   "at": [
+    771.25,
+    6.0,
+    -22.12
+   ],
+   "size": [
+    7.5,
+    4.5
+   ],
+   "gain": 0.9,
+   "why": "the room behind window 2, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+  },
+  {
+   "id": "frame2",
+   "asset": "window_frame",
+   "at": [
+    771.25,
+    6.0,
+    -20.45
+   ],
+   "size": [
+    6.0,
+    3.6
+   ],
+   "gain": 1.0,
+   "alphaTest": 0.5,
+   "why": "window frame and transom: the glass is a surface the words are written on"
+  },
+  {
+   "id": "room3",
+   "asset": "room_document",
+   "at": [
+    778.75,
+    6.0,
+    -22.14
+   ],
+   "size": [
+    7.5,
+    4.5
+   ],
+   "gain": 0.9,
+   "why": "the room behind window 3, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+  },
+  {
+   "id": "frame3",
+   "asset": "window_frame",
+   "at": [
+    778.75,
+    6.0,
+    -20.45
+   ],
+   "size": [
+    6.0,
+    3.6
+   ],
+   "gain": 1.0,
+   "alphaTest": 0.5,
+   "why": "window frame and transom: the glass is a surface the words are written on"
+  },
+  {
+   "id": "room4",
+   "asset": "room_language",
+   "at": [
+    786.25,
+    6.0,
+    -22.16
+   ],
+   "size": [
+    7.5,
+    4.5
+   ],
+   "gain": 0.9,
+   "why": "the room behind window 4, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+  },
+  {
+   "id": "frame4",
+   "asset": "window_frame",
+   "at": [
+    786.25,
+    6.0,
+    -20.45
+   ],
+   "size": [
+    6.0,
+    3.6
+   ],
+   "gain": 1.0,
+   "alphaTest": 0.5,
+   "why": "window frame and transom: the glass is a surface the words are written on"
   }
  ]
 }

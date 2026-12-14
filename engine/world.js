@@ -37,7 +37,17 @@
     let P = [];
     const R = s.right || [1, 0, 0], U = s.up || [0, 1, 0], C = s.center || [0, 0, 0];
     if (s.kind === 'ball') P = fibBall(n, C, s.radius);
-    else if (s.kind === 'box') {   // an even lattice filling w x h x d (solid) with about n points
+    else if (s.kind === 'box' && s.fill !== 'lattice' && s.fill !== 'shell') {
+      // a solid box, stratified: the lattice of cells for about n points, one point per cell, moved inside its cell by a fixed integer hash of the cell
+      // (up to 0.4 of a cell each way). Every region holds its share, but no rows or diagonals line up, so the camera never sees moire stripes or a starburst.
+      // The hash is fixed: cell (x, y, z) always puts its point in the same place.
+      const [w, h, d] = s.size; const k = Math.cbrt(n/(w*h*d)); const nx = Math.max(1, Math.round(w*k)), ny = Math.max(1, Math.round(h*k)), nz = Math.max(1, Math.round(d*k)); const D = s.depth || [0, 0, 1];
+      const hh = (x, y, z, c) => { let v = (Math.imul(x + 1, 73856093) ^ Math.imul(y + 1, 19349663) ^ Math.imul(z + 1, 83492791) ^ Math.imul(c + 1, 2654435761)) >>> 0;
+        v = Math.imul(v ^ (v >>> 16), 0x45d9f3b) >>> 0; v = Math.imul(v ^ (v >>> 16), 0x45d9f3b) >>> 0; return ((v ^ (v >>> 16)) >>> 0)/4294967296; };
+      for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) {
+        const a = -w/2 + w*(x + 0.5 + 0.8*(hh(x, y, z, 0) - 0.5))/nx, b = -h/2 + h*(y + 0.5 + 0.8*(hh(x, y, z, 1) - 0.5))/ny, c = -d/2 + d*(z + 0.5 + 0.8*(hh(x, y, z, 2) - 0.5))/nz;
+        P.push([C[0] + R[0]*a + U[0]*b + D[0]*c, C[1] + R[1]*a + U[1]*b + D[1]*c, C[2] + R[2]*a + U[2]*b + D[2]*c]); } }
+    else if (s.kind === 'box') {   // an even lattice filling w x h x d (solid, fill 'lattice') or its surface (fill 'shell') with about n points
       const [w, h, d] = s.size; const k = Math.cbrt(n/(w*h*d)); const nx = Math.max(1, Math.round(w*k)), ny = Math.max(1, Math.round(h*k)), nz = Math.max(1, Math.round(d*k));
       for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) {
         if (s.fill === 'shell' && !(x === 0 || y === 0 || z === 0 || x === nx-1 || y === ny-1 || z === nz-1)) continue;
@@ -62,7 +72,14 @@
   function getPath(pts) { const key = JSON.stringify(pts); let p = pathCache.get(key); if (p) return p;
     const curve = new T.CatmullRomCurve3(pts.map(q => new T.Vector3(...q)), false, 'centripetal'); const L = curve.getLength();
     // a frame that does not twist: right = tangent x world up, up = right x tangent
-    p = {curve, L, at(u) { const q = curve.getPointAt(clamp(u)), tg = curve.getTangentAt(clamp(u)); let r = new T.Vector3().crossVectors(tg, new T.Vector3(0, 1, 0)); if (r.lengthSq() < 1e-6) r.set(1, 0, 0); r.normalize(); const up = new T.Vector3().crossVectors(r, tg).normalize(); return {q, tg, r, up}; }};
+    // lanes ride on parallel-transported frames (no flip where the path turns steeply), started from right = tangent x world up
+    const NF = 240; const fr = curve.computeFrenetFrames(NF, false);
+    { const t0 = curve.getTangentAt(0); const r0 = new T.Vector3().crossVectors(t0, new T.Vector3(0, 1, 0)); if (r0.lengthSq() < 1e-6) r0.set(1, 0, 0); r0.normalize();
+      // rotate the transported frame so it starts with right = r0 (the transport keeps the twist-free property)
+      const a0 = Math.atan2(fr.binormals[0].dot(r0), fr.normals[0].dot(r0)); fr.rot = a0; }
+    p = {curve, L, at(u) { const uc = clamp(u); const q = curve.getPointAt(uc), tg = curve.getTangentAt(uc); const k = Math.min(NF, Math.round(uc*NF));
+      const n0 = fr.normals[k], b0 = fr.binormals[k]; const c = Math.cos(fr.rot), s = Math.sin(fr.rot);
+      const r = new T.Vector3().copy(n0).multiplyScalar(c).addScaledVector(b0, s).normalize(); const up = new T.Vector3().crossVectors(r, tg).normalize(); return {q, tg, r, up}; }};
     pathCache.set(key, p); return p; }
 
   // ---------------- population: deterministic simulation ----------------
@@ -72,6 +89,7 @@
       this.pos = new Float32Array(N*3); this.vel = new Float32Array(N*3); this.alpha = new Float32Array(N); this.size = new Float32Array(N); this.tint = new Float32Array(N);
       this.cur = new Int16Array(N).fill(-1); this.next = new Int16Array(N).fill(-1); this.act = new Float32Array(N).fill(1e9);
       this.slot = new Float32Array(N*4);   // per-agent data for its phase: form target xyz / stream path, lane, offset
+      this.slotN = new Float32Array(N*4);  // the same for the phase it will join (written when that phase starts, copied in when the mote joins it)
       this.phases = (spec.phases || []).slice().sort((a, b) => a.at - b.at);
       this.t0 = spec.t0 ?? -6; this.snaps = new Map(); this.reset();
     }
@@ -84,8 +102,8 @@
         this.alpha[i] = st.alpha ?? 0; this.size[i] = 1; this.tint[i] = 0; this.cur[i] = -1; this.next[i] = -1; this.act[i] = 1e9; }
       this.t = this.t0; this.pi = 0; this.snaps.clear();
     }
-    snapshot() { return {t: this.t, pi: this.pi, pos: this.pos.slice(), vel: this.vel.slice(), alpha: this.alpha.slice(), size: this.size.slice(), tint: this.tint.slice(), rank: this.rank ? this.rank.slice() : null, cur: this.cur.slice(), next: this.next.slice(), act: this.act.slice(), slot: this.slot.slice()}; }
-    restore(S) { this.t = S.t; this.pi = S.pi; this.pos.set(S.pos); this.vel.set(S.vel); this.alpha.set(S.alpha); this.size.set(S.size); this.tint.set(S.tint); if (S.rank) { if (!this.rank) this.rank = new Float32Array(this.N); this.rank.set(S.rank); } this.cur.set(S.cur); this.next.set(S.next); this.act.set(S.act); this.slot.set(S.slot); }
+    snapshot() { return {t: this.t, pi: this.pi, pos: this.pos.slice(), vel: this.vel.slice(), alpha: this.alpha.slice(), size: this.size.slice(), tint: this.tint.slice(), rank: this.rank ? this.rank.slice() : null, cur: this.cur.slice(), next: this.next.slice(), act: this.act.slice(), slot: this.slot.slice(), slotN: this.slotN.slice()}; }
+    restore(S) { this.t = S.t; this.pi = S.pi; this.pos.set(S.pos); this.vel.set(S.vel); this.alpha.set(S.alpha); this.size.set(S.size); this.tint.set(S.tint); if (S.rank) { if (!this.rank) this.rank = new Float32Array(this.N); this.rank.set(S.rank); } this.cur.set(S.cur); this.next.set(S.next); this.act.set(S.act); this.slot.set(S.slot); this.slotN.set(S.slotN); }
     seek(t) {
       if (t < this.t - 1e-6 || t - this.t > 4) {   // jump: the nearest snapshot at or before t, else the start
         let best = null; for (const [k, S] of this.snaps) if (k <= t + 1e-6 && (!best || k > best.t)) best = S;
@@ -117,17 +135,31 @@
         const k2 = p => (p[0]*R[0] + p[1]*R[1] + p[2]*R[2]) + 1e-3*(p[0]*U[0] + p[1]*U[1] + p[2]*U[2]);
         const ag = ids.slice().sort((p, q) => k2([P[p*3], P[p*3+1], P[p*3+2]]) - k2([P[q*3], P[q*3+1], P[q*3+2]]));
         const tg = pts.map((p, j) => [k2(p), j]).sort((p, q) => p[0] - q[0]).map(x => pts[x[1]]);
-        ph._agentAt = []; ag.forEach((i, j) => { const ti = Math.min(tg.length - 1, Math.floor(j*tg.length/M)); const p = tg[ti]; this.slot.set([p[0], p[1], p[2], j], i*4); if (ph._agentAt[ti] === undefined) ph._agentAt[ti] = i; });
+        ph._agentAt = []; ag.forEach((i, j) => { const ti = Math.min(tg.length - 1, Math.floor(j*tg.length/M)); const p = tg[ti]; this.slotN.set([p[0], p[1], p[2], j], i*4); if (ph._agentAt[ti] === undefined) ph._agentAt[ti] = i; });
       } else if (ph.mode === 'stream') {
         // each agent joins the path whose source is nearest to it, then takes the next lane and an even place in time
         const paths = ph.paths.map(pp => getPath(pp.points)); const count = paths.map(() => 0); const lanes = ph.lanes || 24;
-        const which = ids.map(i => { let b = 0, bd = 1e18; paths.forEach((p, k) => { if (ph.paths[k].from !== undefined) return; const q = p.curve.getPointAt(0); const d = (q.x - P[i*3])**2 + (q.y - P[i*3+1])**2 + (q.z - P[i*3+2])**2; if (d < bd) { bd = d; b = k; } }); return ph.assign === 'index' ? ids.indexOf(i) % paths.length : b; });
-        ids.forEach((i, j) => { const k = which[j]; const c = count[k]++; this.slot.set([k, c % lanes, Math.floor(c/lanes), 0], i*4); });
+        // share: paths take contiguous runs of motes (sorted west to east, then north to south) in proportion to their weight,
+        // paths in the same west-to-east order of their sources; otherwise each mote joins the path whose source is nearest
+        let shareWhich = null;
+        if (ph.paths.some(pp => pp.share !== undefined)) { const ord = ph.paths.map((pp, k) => k).sort((a, b) => (ph.paths[a].points[0][0] - ph.paths[b].points[0][0]) || (ph.paths[a].points[0][2] - ph.paths[b].points[0][2]));
+          const wsum = ph.paths.reduce((a, pp) => a + (pp.share ?? 1), 0); const srt = ids.slice().sort((p, q) => (P[p*3] - P[q*3]) || (P[p*3+2] - P[q*3+2]));
+          shareWhich = new Map(); let j = 0, acc = 0; ord.forEach(k => { acc += (ph.paths[k].share ?? 1)/wsum; const upto = Math.round(acc*srt.length); for (; j < upto; j++) shareWhich.set(srt[j], k); }); }
+        // slow: a stream runs at 'speed' and eases down to slow.speed over its last slow.last metres (work arriving); time -> length table per path
+        for (const pth of paths) { const n = 400, L = pth.L; const tab = new Float32Array(n + 1); let tt = 0; tab[0] = 0;
+          const v = d => { if (!ph.slow || d < L - ph.slow.last) return ph.speed; const f = (d - (L - ph.slow.last))/ph.slow.last; const e = 0.5 - 0.5*Math.cos(Math.PI*f); return ph.speed + (ph.slow.speed - ph.speed)*e; };
+          for (let k = 1; k <= n; k++) { const d = L*(k - 0.5)/n; tt += (L/n)/v(d); tab[k] = tt; }
+          // transit: every stream takes the same time from source to mouth (its speed profile is scaled by its length)
+          let vs = v; if (ph.transit) { const f = tt/ph.transit; for (let k = 0; k <= n; k++) tab[k] /= f; tt = ph.transit; vs = d => v(d)*f; }
+          pth.T = tt; pth.tab = tab; pth.v = vs;
+          pth.uAt = dt => { if (dt <= 0) return dt/tt; if (dt >= tt) return 1 + (dt - tt)/tt; let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tab[m] <= dt) lo = m; else hi = m; } return (lo + (dt - tab[lo])/(tab[hi] - tab[lo]))/n; }; }
+        const which = shareWhich ? ids.map(i => shareWhich.get(i)) : ids.map(i => { let b = 0, bd = 1e18; paths.forEach((p, k) => { if (ph.paths[k].from !== undefined) return; const q = p.curve.getPointAt(0); const d = (q.x - P[i*3])**2 + (q.y - P[i*3+1])**2 + (q.z - P[i*3+2])**2; if (d < bd) { bd = d; b = k; } }); return ph.assign === 'index' ? ids.indexOf(i) % paths.length : b; });
+        ids.forEach((i, j) => { const k = which[j]; const c = count[k]++; this.slotN.set([k, c % lanes, Math.floor(c/lanes), 0], i*4); });
         ph._count = count; ph._paths = paths;
         // activation: agents of one path enter its source evenly spaced in time over one transit (a steady flow, no gaps)
         const byPath = paths.map(() => []); ids.forEach((i, j) => byPath[which[j]].push(i));
-        byPath.forEach((list, k) => { const rk = list.slice().sort((p, q) => key(p) - key(q)); const span = ph.fill ?? (paths[k].L/ph.speed);
-          rk.forEach((i, r) => { this.act[i] = ph.at + span*r/Math.max(1, rk.length); this.slot[i*4+3] = r/Math.max(1, rk.length); }); });
+        byPath.forEach((list, k) => { const rk = list.slice().sort((p, q) => key(p) - key(q)); const span = ph.fill ?? paths[k].T;
+          rk.forEach((i, r) => { this.act[i] = ph.at + span*r/Math.max(1, rk.length); this.slotN[i*4+3] = r/Math.max(1, rk.length); }); });
       }
     }
     step() {
@@ -140,6 +172,13 @@
           const d = [P[i*3] - c[0], P[i*3+1] - c[1], P[i*3+2] - c[2]]; const tg = cross(nrm, d); const l = Math.hypot(...tg) || 1;
           for (let j = 0; j < 3; j++) V[i*3+j] += tg[j]/l*prev.release; }
         this.cur[i] = this.next[i]; this.next[i] = -1;
+        if (!(this.phases[this.cur[i]].mode === 'form' && this.phases[this.cur[i]].keep)) for (let j = 0; j < 4; j++) this.slot[i*4+j] = this.slotN[i*4+j];
+        // a mote that joins a stream (not 'fly') starts in its own lane at the source, unseen, and fades in over the stream's edge:
+        // the form it leaves loses it in place (a layer drains), no mote is seen crossing from the form to the source
+        { const sp0 = this.phases[this.cur[i]]; if (sp0.mode === 'stream' && sp0.join !== 'fly') { const k = this.slot[i*4], lane = this.slot[i*4+1]; const path = sp0._paths[k]; const f = path.at(0);
+          const lanes = sp0.lanes || 24; const r = sample(sp0.radius, this.t, 2)*(sp0.widthAlong ? sample(sp0.widthAlong, 0, 1) : 1); const rr = Math.sqrt((lane + 0.5)/lanes), th = lane*GOLD;
+          const ox = rr*Math.cos(th)*r, oy = rr*Math.sin(th)*r*(sp0.flat ?? 1); P[i*3] = f.q.x + f.r.x*ox + f.up.x*oy; P[i*3+1] = f.q.y + f.r.y*ox + f.up.y*oy; P[i*3+2] = f.q.z + f.r.z*ox + f.up.z*oy;
+          const v0 = path.v(0); V[i*3] = f.tg.x*v0; V[i*3+1] = f.tg.y*v0; V[i*3+2] = f.tg.z*v0; A[i] = 0; } }
         // launch: a mote that joins a flock leaves with one shared heading; the spread is a sunflower disc (golden angle by rank), never noise
         const nph = this.phases[this.cur[i]]; if (nph.launch) { const Lv = nph.launch, sp = nph.launchSpread || 0, r = Math.sqrt(((this.rank ? this.rank[i] : i) + 0.5)/Math.max(1, nph._n || N)), a = (this.rank ? this.rank[i] : i)*2.399963;
           const l = Math.hypot(...Lv) || 1, f = [Lv[0]/l, Lv[1]/l, Lv[2]/l]; const p1 = Math.abs(f[1]) < 0.9 ? cross(f, [0, 1, 0]) : cross(f, [1, 0, 0]); const l1 = Math.hypot(...p1); const q1 = [p1[0]/l1, p1[1]/l1, p1[2]/l1]; const q2 = cross(f, q1);
@@ -190,13 +229,13 @@
             const th = t*w*6.2832 + j*GOLD*0.05; tx = this.slot[i*4] + sw*Math.cos(th); ty = this.slot[i*4+1] + sw*Math.sin(th*0.7); tz = this.slot[i*4+2];
             const C = ph.move ? sample(ph.move, t, [0, 0, 0]) : null; if (C) { tx += C[0]; ty += C[1]; tz += C[2]; } }
           else { const k = this.slot[i*4], lane = this.slot[i*4+1], ord = this.slot[i*4+3]; const path = ph._paths[k]; const L = path.L;
-            const lanes = ph.lanes || 24; const u = ((t - this.act[i])*ph.speed/L); const uu = ph.loop ? ((u % 1) + 1) % 1 : u;
+            const lanes = ph.lanes || 24; const T0 = path.T; const dt0 = t - this.act[i]; const cyc0 = Math.floor(dt0/T0); const u = ph.loop ? cyc0 + path.uAt(dt0 - cyc0*T0) : path.uAt(dt0); const uu = ph.loop ? ((u % 1) + 1) % 1 : u;
             if (!ph.loop && u > 1) { tx = NaN; }
             const um = ph.loop ? uu : clamp(u); const f = path.at(um);
             const rAlong = ph.widthAlong ? sample(ph.widthAlong, um, 1) : 1; const r = sample(ph.radius, t, 2)*rAlong; const rr = Math.sqrt((lane + 0.5)/lanes), th = lane*GOLD;
             const ox = rr*Math.cos(th)*r, oy = rr*Math.sin(th)*r*(ph.flat ?? 1);
             tx = f.q.x + f.r.x*ox + f.up.x*oy; ty = f.q.y + f.r.y*ox + f.up.y*oy; tz = f.q.z + f.r.z*ox + f.up.z*oy;
-            tvx = f.tg.x*ph.speed; tvy = f.tg.y*ph.speed; tvz = f.tg.z*ph.speed;
+            const vv = path.v(um*L); tvx = f.tg.x*vv; tvy = f.tg.y*vv; tvz = f.tg.z*vv;
             // a stream mote is seen only inside the stream: it fades in at the source and out at the mouth (absorbed by its destination)
             const edge = ph.edge ?? 0.03; const cyc = Math.floor(u); const first = ph.join === 'fly' && cyc === 0;
             let vis = (first ? 1 : clamp(um/edge))*clamp((1 - um)/edge); if (!ph.loop && (u > 1 || u < 0)) vis = 0;
@@ -255,36 +294,46 @@
     }`;
   const CITY_F = `
     uniform vec3 uWall; uniform vec3 uRoof; uniform vec3 uWin; uniform vec3 uWinB; uniform vec3 uFogC; uniform float uFog;
-    uniform float uLit; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain;
+    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain;
     varying vec3 vW; varying vec3 vN; varying vec4 vI; varying vec2 vSz; varying float vDepth;
     float h(vec3 q){ q = fract(q*0.1031 + uSeed*0.017); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
     void main(){
       vec3 c = uWall;
       float face = abs(vN.y) > 0.5 ? 0.0 : 1.0;
+      float tz = uTintGain*(1.0 - smoothstep(uTintZone.z, uTintZone.z + uTintZone.w, length(vW.xz - uTintZone.xy)))*(vI.z > 0.5 ? 0.0 : 1.0);
       if (face < 0.5) c = uRoof;
       else {
         float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
         float fl = floor(vW.y/3.4); float cl = floor(u/3.0);
         vec2 f = vec2(fract(u/3.0), fract(vW.y/3.4));
         float inWin = step(0.22, f.x)*step(f.x, 0.78)*step(0.28, f.y)*step(f.y, 0.78)*step(1.0, fl)*step(vW.y, vI.x - 2.0);
-        float lit = step(h(vec3(vI.y, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), uLit);
+        if (vI.w > 0.5 && vN.z > 0.5) inWin = 0.0;
+        float dW = length(vW.xz - uWave.xy); float lt = mix(uLit, uWave.w, (1.0 - smoothstep(uWave.z, uWave.z + 60.0, dW))*step(0.0, uWave.z));
+        // the cold district keeps its own lit fraction (uDistGain.z), raised when its era is named
+        if (vI.z > 0.5) lt = max(lt, uDistGain.z);
+        // a zone tint is a soft disc (centre x/z, radius, feather): inside it more windows light and they take the tint colour; nothing else changes, so the blocks keep their form
+        lt = mix(lt, max(lt, 0.6), tz);
+        float lit = step(h(vec3(vI.y, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), lt);
         float warm = h(vec3(vI.y + 7.0, fl, cl));
         vec3 wc = vI.z > 0.5 ? uWinB : mix(uWin, uWin*vec3(1.0, 0.86, 0.7), warm);
-        float g = uWinGain*(vI.z > 0.5 ? uDistGain.y : uDistGain.x);
+        wc = mix(wc, uTint, tz);
+        float g = uWinGain*(vI.z > 0.5 ? uDistGain.y : uDistGain.x)*(1.0 + 2.5*tz);
         c += wc*inWin*lit*g*(0.55 + 0.45*warm);
         // a facade is lit slightly from below by the street (light falls off with height)
         c += uWall*0.35*exp(-vW.y/12.0);
       }
-      // a zone tint (a district lighting up): windows inside a box in x/z take on a colour
-      float inZ = step(uTintZone.x, vW.x)*step(vW.x, uTintZone.y)*step(uTintZone.z, vW.z)*step(vW.z, uTintZone.w);
-      c = mix(c, c + uTint*uTintGain*(0.35 + face*0.65), inZ);
+      // a lit district also lifts its own block faces a little (light spill), with the same soft edge as its windows, so the district reads as a mass from far away
+      c += uTint*tz*0.07*(0.4 + 0.6*face);
+      c += uWinB*0.03*max(uDistGain.y - 1.0, 0.0)*vI.z*(0.4 + 0.6*face);
       float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth);
       gl_FragColor = vec4(mix(c, uFogC, fk), 1.0);
     }`;
   const SKY_V = `varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.0); gl_Position = p.xyww; }`;
-  const SKY_F = `uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGlow; uniform vec3 uGlowDir; varying vec3 vD;
+  const SKY_F = `uniform vec3 uFogC; uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGlow; uniform vec3 uGlowDir; varying vec3 vD;
     void main(){ float y = clamp(vD.y, -0.2, 1.0); vec3 c = mix(uHorizon, uTop, pow(clamp(y, 0.0, 1.0), 0.55));
-      float g = max(dot(normalize(vD), normalize(uGlowDir)), 0.0); c += uGlow*pow(g, 6.0)*smoothstep(0.35, -0.02, y); gl_FragColor = vec4(c,1.0); }`;
+      float g = max(dot(normalize(vD), normalize(uGlowDir)), 0.0); c += uGlow*pow(g, 6.0)*smoothstep(0.35, -0.02, y);
+      // the sky meets the fogged ground at the horizon in the fog colour, so the far edge of the ground never shows as a step
+      c = mix(c, uFogC, smoothstep(0.06, -0.01, vD.y)); gl_FragColor = vec4(c,1.0); }`;
   const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; varying float vDepth; void main(){ float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(mix(uCol, uFogC, fk),1.0); }`;
   const GROUND_V = `varying float vDepth; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
 
@@ -304,7 +353,7 @@
       this.buildSky(); this.buildGround(); if (n.city) this.buildCity(n.city);
       this.pops = (n.populations || []).map(p => this.buildPop(p)); this.plates = (n.plates || []).map(p => this.buildPlate(p));
     }
-    buildSky() { const s = this.n.sky || {}; this.skyU = {uTop: {value: col(s.top || '#02040a')}, uHorizon: {value: col(s.horizon || '#1a2440')}, uGlow: {value: col(s.glow || '#000000')}, uGlowDir: {value: new T.Vector3(...(s.glowDir || [1, 0, 0]))}};
+    buildSky() { const s = this.n.sky || {}; this.skyU = {uFogC: {value: this.fogC}, uTop: {value: col(s.top || '#02040a')}, uHorizon: {value: col(s.horizon || '#1a2440')}, uGlow: {value: col(s.glow || '#000000')}, uGlowDir: {value: new T.Vector3(...(s.glowDir || [1, 0, 0]))}};
       const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: SKY_F, uniforms: this.skyU, side: T.BackSide, depthWrite: false}));
       m.renderOrder = -10; m.frustumCulled = false; this.scene.add(m); this.sky = m; }
     buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}};
@@ -319,6 +368,8 @@
       for (let bx = x0; bx < x1; bx += bw + st) for (let bz = z0; bz < z1; bz += bd + st) {
         // the avenue: blocks that would cover it are kept clear
         if (bz < av.z + av.width/2 && bz + bd > av.z - av.width/2) continue;
+        // clear: a block that touches a cleared box is left empty (a hero building stands there instead)
+        if ((c.clear || []).some(b => bx < b[1] && bx + bw > b[0] && bz < b[3] && bz + bd > b[2])) continue;
         const ds = inDist(bx + bw/2, bz + bd/2);
         const nx = ds && ds.d.lots ? ds.d.lots[0] : (hash(bx, bz, seed) < 0.5 ? 2 : 3), nz = ds && ds.d.lots ? ds.d.lots[1] : 2;
         for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
@@ -329,19 +380,21 @@
           const tall = hash(Math.round(x), Math.round(z), seed + 2) < (c.height.towerShare || 0); const hh = tall ? h*(c.height.towerScale || 2) : h;
           boxes.push(x, z, w, d); info.push(hh, ++id, ds ? (ds.d.cold ? 1 : 0) : 0, 0);
         } }
+      // hero buildings: placed by hand; 'plain' keeps the street face free of hash windows (its windows are plates)
+      for (const hb of (c.hero || [])) { boxes.push(hb.x, hb.z, hb.w, hb.d); info.push(hb.h, ++id, 0, hb.plain ? 1 : 0); }
       const base = new T.BoxGeometry(1, 1, 1); base.translate(0, 0.5, 0);
       const g = new T.InstancedBufferGeometry(); g.index = base.index; g.setAttribute('position', base.getAttribute('position')); g.setAttribute('normal', base.getAttribute('normal'));
       g.setAttribute('iBox', new T.InstancedBufferAttribute(new Float32Array(boxes), 4)); g.setAttribute('iInfo', new T.InstancedBufferAttribute(new Float32Array(info), 4)); g.instanceCount = info.length/4;
       const w = c.windows || {};
       this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
-        uLit: {value: w.lit ?? 0.3}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}};
+        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}};
       const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; this.scene.add(m);
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
       if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
         for (let bx = x0 - st/2; bx <= x1; bx += bw + st) for (let z = z0; z <= z1; z += sp) pts.push([bx, y, z]);
         for (let bz = z0 - st/2; bz <= z1; bz += bd + st) for (let x = x0; x <= x1; x += sp) pts.push([x, y, bz]);
-        for (let x = x0; x <= x1; x += sp*0.5) { pts.push([x, y, av.z - av.width/2]); pts.push([x, y, av.z + av.width/2]); }
+        for (let x = x0; x <= x1; x += sp*0.5) { pts.push([x, y, av.z - av.width/2 + (L.inset || 0)]); pts.push([x, y, av.z + av.width/2 - (L.inset || 0)]); }
         this.lights = this.buildPop({id: '_lights', count: pts.length, color: L.color || '#8fb3ff', hot: L.hot || '#dfe8ff', size: L.size || 0.5, streak: 0, gain: L.gain, start: {kind: 'points', points: pts, alpha: 1}, static: true}); }
     }
     // points on building faces inside a box (x0, x1, z0, z1), on the face toward 'face' (+z by default): where people's writing comes from
@@ -359,7 +412,7 @@
       iPos.setUsage(T.DynamicDrawUsage); iVel.setUsage(T.DynamicDrawUsage); iA.setUsage(T.DynamicDrawUsage); iS.setUsage(T.DynamicDrawUsage); iT.setUsage(T.DynamicDrawUsage);
       q.setAttribute('iPos', iPos); q.setAttribute('iVel', iVel); q.setAttribute('iA', iA); q.setAttribute('iS', iS); q.setAttribute('iT', iT); q.instanceCount = N;
       if (p.static) { p.start.points.forEach((pt, i) => iPos.setXYZ(i, ...pt)); iA.array.fill(1); }
-      const U = {uRes: {value: new T.Vector2(this.film.W, this.film.H)}, uSize: {value: p.size || 0.6}, uStreak: {value: p.streak ?? 0.08}, uMaxStreak: {value: p.maxStreak ?? 6}, uMinPx: {value: p.minPx ?? 1.3}, uMaxPx: {value: p.maxPx ?? 7}, uNear: {value: new T.Vector2(...(p.near || [6, 16]))}, uFog: {value: 0},
+      const U = {uRes: {value: new T.Vector2(this.film.W, this.film.H)}, uSize: {value: p.size || 0.6}, uStreak: {value: p.streak ?? 0.08}, uMaxStreak: {value: p.maxStreak ?? 6}, uMinPx: {value: p.minPx ?? 1.3}, uMaxPx: {value: p.maxPx ?? 7}, uNear: {value: new T.Vector2(6, 16)}, uFog: {value: 0},
         uCol: {value: col(p.color || '#f2a64a')}, uHot: {value: col(p.hot || '#ffcf7a')}, uTint: {value: col(p.tint || p.color || '#f2a64a')}, uTintHot: {value: col(p.tintHot || p.tint || p.hot || '#ffcf7a')}, uGain: {value: 1}};
       const m = new T.Mesh(q, new T.ShaderMaterial({vertexShader: MOTE_V, fragmentShader: MOTE_F, uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending}));
       m.frustumCulled = false; m.renderOrder = 5; this.scene.add(m);
@@ -367,7 +420,7 @@
     }
     buildPlate(p) {
       const img = this.film.images.get(p.asset); const tex = new T.Texture(img); tex.colorSpace = T.SRGBColorSpace; tex.needsUpdate = true; tex.anisotropy = 4;
-      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false}));
+      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false, alphaTest: p.alphaTest ?? 0.02, color: new T.Color(p.gain ?? 1, p.gain ?? 1, p.gain ?? 1), fog: p.fog ?? true}));
       m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at); if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
     }
     update(t) {
@@ -377,13 +430,14 @@
       this.cam.fov = sample(c.fov, t, 40); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
       const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
       this.groundU.uFog.value = fd;
-      if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1);
-        this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), 0, 0);
+      if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1); this.cityU.uLit.value = sample(w.lit, t, 0.3);
+        if (w.wave) { const W = w.wave; const c0 = W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); }
+        this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);
         const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
       if (n.bloom) { this.bloom.strength = sample(n.bloom.strength, t, 0.55); this.bloom.radius = n.bloom.radius ?? 0.35; this.bloom.threshold = n.bloom.threshold ?? 0.2; }
       const all = this.lights ? this.pops.concat([this.lights]) : this.pops;
       for (const P of all) {
-        const s = P.spec; P.U.uFog.value = fd*(s.fogScale ?? 1); P.U.uGain.value = sample(s.gain, t, 1); P.U.uSize.value = sample(s.size, t, 0.6);
+        const s = P.spec; P.U.uFog.value = fd*(s.fogScale ?? 1); P.U.uGain.value = sample(s.gain, t, 1); P.U.uSize.value = sample(s.size, t, 0.6); if (s.near) P.U.uNear.value.set(...sample(s.near, t, [6, 16]));
         P.mesh.visible = P.U.uGain.value > 0.001 && (!s.time || (t >= s.time[0] && t <= s.time[1]));
         if (!P.pop || !P.mesh.visible) continue;
         P.pop.seek(t); P.iPos.array.set(P.pop.pos); P.iVel.array.set(P.pop.vel); P.iA.array.set(P.pop.alpha); P.iS.array.set(P.pop.size); P.iT.array.set(P.pop.tint);
@@ -406,7 +460,8 @@
   // at3d: a point, a track of points, or {pop, agent} (a mote). scaleWithDepth: [reference distance] scales the children like the world.
   nodes.pin = function(ctx, n, t, g, alpha) {
     const w = this.world; if (!w) return; let q;
-    if (n.at3d && !Array.isArray(n.at3d) && n.at3d.pop) {   // (an array has a .pop method, so test for an object first) const P = w.pops.find(p => p.spec.id === n.at3d.pop); if (!P) return; let i = n.at3d.agent;
+    if (n.at3d && !Array.isArray(n.at3d) && n.at3d.pop) {   // (an array has a .pop method, so test for an object first)
+      const P = w.pops.find(p => p.spec.id === n.at3d.pop); if (!P) return; let i = n.at3d.agent;
       if (n.at3d.phase) { const ph = P.pop.phases.find(x => x.id === n.at3d.phase); if (!ph || !ph._agentAt) return; i = ph._agentAt[n.at3d.k]; if (i === undefined) return; }
       const a = w.agent(n.at3d.pop, i); if (!a) return; q = a.slice(0, 3); if (n.at3d.offset) q = q.map((v, j) => v + n.at3d.offset[j]); }
     else q = (Array.isArray(n.at3d) && typeof n.at3d[0] === "number") ? n.at3d : sample(n.at3d, t);
