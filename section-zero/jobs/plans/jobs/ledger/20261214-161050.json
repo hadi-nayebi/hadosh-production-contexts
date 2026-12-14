@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "ESC-GENAUDIO-U01U03-1535",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/REQUESTS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/54416.md",
+   "jobs/ctx/54576.md",
+   "jobs/ctx/54656.md"
+  ],
+  "lines_added": 555,
+  "lines_removed": 713,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison r-625: gen-audio U01+U03 dl15:50, waiting_for stamped 51313/51419"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1556: 54416+54136+54656 eff-yes, 2400 re-owned dl18:30, 54576 claimed main, L-831..833 Ravi, R-NOEMA-TALKS",
+  "enqueued_at": 1797280495.3536165
+ },
+ {
+  "job_id": "ATOM-B053-1-V",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52687.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review REV-1543-1214 ATOM-B053-1-V",
+  "enqueued_at": 1797282217.0720453
+ },
+ {
+  "job_id": "SYNC-MERGE-1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22249.md",
+   "jobs/ctx/50574.md",
+   "jobs/ctx/51845.md",
+   "jobs/ctx/54736.md",
+   "jobs/ctx/54776.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1610",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p05.json",
+   "context/units/unit-06/panels_v5/spec_p06.json",
+   "context/units/unit-06/panels_v5/tips_p04.json",
+   "context/units/unit-06/panels_v5/tips_p05.json",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 881,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

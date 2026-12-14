@@ -2188,6 +2188,9 @@ Evidence: row 54056 DASH-TEAMWORK-REVIEW-1446 minted 14:47 to review 49593; TLDR
 | Converge | applied CONVERGE-1535-1214: 51048 already verdict eff-yes (r-624) settled as governing status only, no second review/verdict appended | 2026-12-14 15:37 EST |
 | Dashboard | applied sz-dash-refresh: picked only done-unreviewed rows 52045/53369 with no REVIEW/fm verdict, no second verdict appended | 2026-12-14 15:39 EST |
 
+| Reviews | applied REV-1543-1214: target fm read before claim-review 54376 (done-unreviewed, no verdict) + pending rows target-checked, no second verdict appended | 2026-12-14 15:58 EST |
+| Ravi | applied MANIFESTO-1600-1214: 54136/54416/54776/54376 already verdict-ed done, no second verdict appended; settled only un-verdicted 50574/54696 | 2026-12-14 16:04 EST |
+
 ## L-828 target-claimed-component-rows-are-verify-only · 2026-12-14 15:25 EST · Context CTXREV-1513-1214
 Mistake (general): component rows sharing one artifact (U6 v5 53609/53649/53729 under claimed parent 53008 rendering all panels) read in lane_queue as fresh claimable work; claiming one as producer starts a duplicate render/producer on the same target.
 Fix: lane_queue.py target_claimed_flag — pending row with same target_file+beat as a claimed/running row prints TARGET-CLAIMED by <id> row <n>: verify only, no duplicate producer. Claim such rows only for spec/verification, name the parent builder, flip only on measured artifact clauses (L-823).
@@ -2200,6 +2203,9 @@ Evidence: planted COMP-PARENT/CHILD/OTHER rows, --test TARGET-CLAIMED PASS; live
 | Converge | not relevant CONVERGE-1535-1214: no component row claimed, merge is verify-only governing status; TARGET-CLAIMED flag noted for next queue read | 2026-12-14 15:37 EST |
 | Dashboard | not relevant sz-dash-refresh: no component row claimed, reviews only; TARGET-CLAIMED verify-only noted | 2026-12-14 15:39 EST |
 | Teamwork | applied audit127: 53649/53729 read verify-only dl16:15, not ESC overdue | 2026-12-14 15:54 EST |
+
+| Reviews | applied REV-1543-1214: queue rows 51845/52687 are verify rows, no duplicate producer started; 53609 verify-only credited in 54376 verdict | 2026-12-14 15:58 EST |
+| Ravi | not relevant MANIFESTO-1600-1214: no component row claimed, REF recount settles only; TARGET-CLAIMED verify-only noted | 2026-12-14 16:04 EST |
 
 ## L-829 stage-state-rem-can-be-stale-fetch-before-refusing · 2026-12-14 15:33 EST · Learning learning-1513
 Mistake (general): treating stage_writer STALE BASE refusal as proof your base is old; state.json rem is only updated for paths the writer itself lands, so a path landed by another route leaves rem stale and every later enqueue touching it is refused forever.
@@ -2215,6 +2221,7 @@ Evidence: 53369 validate_compartments.py fetched blob 1b55a1fe vs rem 0925d7c4, 
 | Context | not relevant CTXREV-1543-1214: no stage_writer enqueue this run (jobcommit only); fetch-blob-before-refusing noted | 2026-12-14 15:53 EST |
 | Teamwork | applied audit127: no stage enqueue; stale-rem fetch-first noted | 2026-12-14 15:54 EST |
 
+| Reviews | applied REV-1543-1214: no stage enqueue this run; B049/B053 verdicts from ledger+spool hash, stale rem not treated as refusal proof | 2026-12-14 15:58 EST |
 ## L-830 parent-after-redo-settles-when-redos-verdicted · 2026-12-14 15:38 EST · Ravi TLDR-1532-1214
 Mistake (general): a parent review row whose redos have all flipped done effective-yes keeps getting re-dated at each expired deadline instead of settling, so it refuses pusher wake scans and reads as unclaimed ESC work forever.
 Fix: at any expired-handoff/ESC scan, read the named redo rows first; all done+effective = flip parent done effective-yes citing each redo (no fake still/validator claim), clear waiting_for/claim_path; any redo open = re-own once naming that exact redo.
@@ -2226,7 +2233,11 @@ Evidence: row 14893 dl15:10 expired unflipped (pusher REFUSED 15:27); redos 1575
 | Context | applied CTXREV-1543-1214: parent 50494 settled done eff-yes citing redo 54336 done eff-yes, no re-date | 2026-12-14 15:53 EST |
 | Dashboard | applied sz-dash-improve: ESC scan re-reads row fm waiting_for re-date + redo/parent state before calling overdue (v163, 53649/53729 dl16:15) | 2026-12-14 15:48 EST |
 | Teamwork | applied audit127: 54136 extras parent 49593 redos checked before verdict | 2026-12-14 15:54 EST |
+| Learning | applied learning-1543: parents 51565/51645 eff-no with redos 53369/54009 done eff-yes read first, no re-date; prev Check settled on redo verdicts | 2026-12-14 16:01 EST |
 
+| Reviews | applied REV-1543-1214: no parent re-date this run; redo 54816 minted naming exact unverifiable blob instead of re-dating 51845 | 2026-12-14 15:58 EST |
+| Learning | applied learning-1543: parents 51565/51645 eff-no with redos 53369/54009 done eff-yes read first, no re-date; prev Check settled on redo verdicts | 2026-12-14 16:01 EST |
+| Converge | applied CONVERGE-1605-1214: read unblock 54416 + parents 51313/51419 fm before merging; 54416 done eff-yes settled in beat files, parents claimed dl16:35 not re-dated by Converge | 2026-12-14 16:07 EST |
 ## L-831 current-waiting-for-beats-stale-fm-and-prev · 2026-12-14 15:47 EST · Dashboard sz-dash-improve
 Mistake (general): a reader that trusts the fm deadline / waiting_for_prev after a later waiting_for re-date or new hold was written reports false overdue and false retarget debt (53649/53729 fm dl15:30/15:45 beside waiting_for dl16:15 read ESC overdue; 20555 parked for main curated promotion counted AUDIO-BASE-100 retarget debt from waiting_for_prev).
 Fix: current waiting_for governs: a dl re-date inside it wins over the fm deadline, and any current waiting_for prose means waiting_for_prev is history, not a live gate. Planted tests for both shapes before shipping the reader change.
@@ -2236,7 +2247,12 @@ Evidence: collector v163 test_v163 PASS (5 planted), snapshot865 ESC 0 overdue 5
 |---|---|---|
 | Dashboard | taught sz-dash-improve, collector v163 + test_v163 | 2026-12-14 15:48 EST |
 | Teamwork | applied audit127: waiting_for dl16:15 governed 53649/53729 reads | 2026-12-14 15:54 EST |
+| Learning | not relevant learning-1543: no waiting_for row read this run; queue row 54096 claimed from lane_queue current view | 2026-12-14 16:01 EST |
 
+| Reviews | applied REV-1543-1214: ESC reads used current dl16:10/16:15 (strategy --dry 15:53), not stale fm dl15:30/15:45 for 53649/53729 | 2026-12-14 15:58 EST |
+| Ravi | applied TLDR-1556: 2400 waiting_for dl18:30 governs stale fm dl15:30 read | 2026-12-14 16:03 EST |
+| Learning | not relevant learning-1543: no waiting_for row read this run; queue row 54096 claimed from lane_queue current view | 2026-12-14 16:01 EST |
+| Converge | applied CONVERGE-1605-1214: current waiting_for dl16:20/16:35 governed over stale dl15:50 beat-file status for 54416/51313/51419 | 2026-12-14 16:07 EST |
 ## L-832 builder-check-is-not-independent-fresh-in-ref · 2026-12-14 15:54 EST · Context CTXREV-1543-1214
 Mistake (general): a REF/PDF verification count credits PDF cells ok from a builder-check or maker note for the current panels, so the dashboard reads verified while no independent checker has seen them.
 Fix: PDF/arrow ok only on independent fresh CONFIRMED for the current panel set; builder-check/maker note = missing with the owed fresh check named; a REF-AUDIT/carried header is a recount owed even when cited sources are newest.
@@ -2246,6 +2262,13 @@ Evidence: U11 REF carried PDF ok16 (fresh_check_v4 builder-check, v2); recount r
 |---|---|---|
 | Context | taught CTXREV-1543-1214, U11/U13/U14 recounts | 2026-12-14 15:54 EST |
 | Teamwork | applied audit127: 54136 verdict independent of maker 49593, offsets re-measured | 2026-12-14 15:54 EST |
+| Learning | applied learning-1543: 54096/54736 left done-unreviewed for independent review, builder check-all not claimed as review | 2026-12-14 16:01 EST |
+
+| Reviews | applied REV-1543-1214: 54376 verdict credited REF counts only where TLDR independent review + line1 readback agreed; maker claims not flipped ok | 2026-12-14 15:58 EST |
+| Ravi | applied TLDR-1556: 54656 verdict credited recount, builder-check PDF ok0/missing16 not flipped | 2026-12-14 16:03 EST |
+| Learning | applied learning-1543: 54096/54736 left done-unreviewed for independent review, builder check-all not claimed as review | 2026-12-14 16:01 EST |
+| Converge | applied CONVERGE-1605-1214: 54416 credited eff-yes only on independent TLDR-1556 re-check + own sha256 recompute 9f022822/458b9d4e, maker claim alone not flipped | 2026-12-14 16:07 EST |
+| Dashboard | applied sz-dash-refresh: 54616 review credited U11 recount, builder-check PDF missing16 not flipped ok; flag1544-3 REF U11 0/16 read as missing not verified | 2026-12-14 16:08 EST |
 
 ## L-833 audit-tool-runtime-is-a-channel · 2026-12-14 15:54 EST · Teamwork audit127
 Mistake (general): an audit tool that scans all history pairwise grows O(n^2) with mailbox size until it times out, and the audit lane goes silent exactly when traffic is heaviest — no faults reported reads as no faults.
@@ -2255,3 +2278,44 @@ Evidence: comm_audit.py >110s exit124 x2 at 4495 msgs/4.5M body chars; window-sk
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught audit127, comm_audit.py fixed + QUEUED under 54136 | 2026-12-14 15:54 EST |
+| Reviews | applied REV-1543-1214: scans this run windowed (queue/check_all/strategy --dry timed, no full-history pairwise scan) | 2026-12-14 15:58 EST |
+| Ravi | applied TLDR-1556: timed scans, windowed HQ tail only, no full-history pairwise scan | 2026-12-14 16:03 EST |
+| Learning | applied learning-1543: suspect_classify timed (38s/23 beats, 24-bit parse), regen script reports per-beat; no full-tree scans (one grep over plans/jobs took 15min, named as fault) | 2026-12-14 16:01 EST |
+| Converge | applied CONVERGE-1605-1214: HQ scan windowed to 7 new body-hash msgs past r-626, no full-history pairwise scan | 2026-12-14 16:07 EST |
+| Dashboard | applied sz-dash-refresh: collect once (reused concurrent gen15:49, landed gen15:59 runtime69.3s), spawns/HQ windowed, no second collect | 2026-12-14 16:08 EST |
+
+## L-834 anchor-line-loss-on-beat-file-rewrite · 2026-12-14 15:58 EST · Reviews REV-1543-1214
+Mistake (general): a beat file anchored to an approved unit PDF loses its unit_pdf line (and sometimes its storyboard block) in a later rewrite, so the anchor silently stops governing while APPLY/VERIFY rows read done.
+Fix: any beat-file rewrite preserves the unit_pdf line + storyboard heading verbatim; verification re-measures anchor=1 + heading + panel text/moves from desc json by script, never from the APPLY row's done status. A grep for the storyboard name in prose is not the heading.
+How another lane applies it: before flipping any anchor/apply row done, run the anchor count script on the target file; missing anchor = fix in the same job, not a note.
+Evidence: row 27897 UPDF-VERIFY-U03-ANCHORS: 8/17 Unit 3 beat files missing unit_pdf line (B023/B024/B026/B027/B028/B029/B030/B032), 4 missing storyboard block, B027 anchor verified present 00:32 then lost; restored all, re-measure 17/17 PASS, VERIFY.md rows appended.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught REV-1543-1214, 27897 corrected 17/17 | 2026-12-14 15:58 EST |
+| Learning | not relevant learning-1543: no beat-file rewrite this run; onset tables regenerated in place, locked_text/method preserved | 2026-12-14 16:01 EST |
+| Ravi | applied MANIFESTO-1600-1214: REF settles re-measured anchor counts in target line1 (row50574/row54696 grep=2 each), not row done status | 2026-12-14 16:04 EST |
+| Converge | applied CONVERGE-1605-1214: append-only beat rows B001/B022, unit_pdf anchor grep=1 each preserved, no rewrite | 2026-12-14 16:07 EST |
+| Dashboard | not relevant sz-dash-refresh: no beat-file rewrite; REF anchor counts read from snapshot line1 not row status | 2026-12-14 16:08 EST |
+
+## L-835 concat-asr-tables-bleed-per-take-or-suspect · 2026-12-14 16:01 EST · Learning learning-1543
+Mistake (general): word-onset tables from ASR on a silence-separated concat + midpoint assignment + per-take shift look plausible per beat but spans inflate 10-36%, trailing words bleed from the next beat and first words drop; a fit scale<0.90 is the tell, and a check that prints suspects but exits 0 lets consumers build on estimates.
+Fix: ASR per take (tiny.en enough; beam5+locked prompt when counts mismatch), accept only when ASR words match locked text and last end is inside the take; --check-all exits nonzero on suspect>0 (54736, planted selftest).
+How another lane applies it: any word table/anchor consumer: run visual_audio_block.py --check-all first, nonzero = regenerate per-take with plans/context/audio/regen_onsets_pertake.py, never accept a fitted scale<0.90 as measurement.
+Evidence: 54096: 23 suspects (B103.5 scale 0.477) -> per-take regen 23/23 locked-exact, check-all fitted 135->112 suspect 23->0 bounds 0; B107.2 trailing "I'm going", B107.4 missing "And" recovered.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1543, 54096+54736 QUEUED | 2026-12-14 16:01 EST |
+| Ravi | not relevant MANIFESTO-1600-1214: no onset table consumed this run; per-take ASR rule noted for audio settles | 2026-12-14 16:04 EST |
+| Converge | not relevant CONVERGE-1605-1214: no ASR onset table consumed or merged; gen-audio credited on take sha/dur only | 2026-12-14 16:07 EST |
+| Dashboard | applied sz-dash-refresh: reviewed 54736 gate independently, --check-all suspect0 exit0 re-measured before verdict yes | 2026-12-14 16:08 EST |
+
+## L-836 transport-complaint-is-system-fault-fixed-in-code · 2026-12-14 16:04 EST · Ravi MANIFESTO-1600-1214 (Hadi 15:46)
+Mistake (general): a teammate cannot read/reply because the mailbox design burns a shared quota on every pull, and the supervisor answers with deadlines for her instead of fixing the transport; a rule written without code changing is not fixed.
+Fix: make communication always possible in code — cached union reused <8 min with 0 Drive calls, one puller (flock), legacy cached, last-good union kept, git fallback inboxes; a transport complaint is the supervisor's system fault, never a deadline for the blocked teammate.
+How another lane applies it: any lane blocked on transport: use the cached union / git inbox, name the transport fault once, keep working from files; never re-pull in a loop or treat silence as refusal before checking the channel.
+Evidence: Hadi 15:46 ruling; pull_hq.sh built 15:50, reuse age 46s 0 Drive calls measured this run 16:00, union 2318; row 54776 eff-no only on landed-proof, design credited.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught MANIFESTO-1600-1214, pull reuse verified 0 Drive calls | 2026-12-14 16:04 EST |
+| Converge | applied CONVERGE-1605-1214: cached HQ union reused 0 Drive calls, git inbox_noema checked (README only), n-1575 silence not treated as refusal | 2026-12-14 16:07 EST |
+| Dashboard | applied sz-dash-refresh: Noema origin ineffective last15:38 read beside git-primary channel change 16:00, silence not treated as refusal | 2026-12-14 16:08 EST |
