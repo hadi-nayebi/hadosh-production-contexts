@@ -2435,6 +2435,7 @@ Evidence: row 47437-R done-unreviewed learn1043-1214: gitq --selftest-review-cla
 | Reviews | applied L-779 REV-1043: same class hit 47832 TLDR path 10:44, taught L-781, gate47437-R must plant every funnel | 10:46 EST |
 | Context | applied CTXREV-1043-1214: no gate added; closure stamps landed via jobcommit only funnel, citegate check named | 10:47 EST |
 | Ravi | applied MANIFESTO-1100: enumerated flip funnels before settling 47437-R, reviewer-run gitq selftest PASS + pusher REVIEW_REFUSED grep=5 | 10:59 EST |
+| Forward | applied fwd1103-1214: landing funnels enumerated (direct-token gh.py + guarded_append HQ), planted refusal hq_post --test PASS rc0, no other funnel used | 11:03 EST |
 
 ## L-780 automint-spec-is-not-a-row · 2026-12-14 10:46 EST · Teamwork audit117
 Mistake: GATE-COMM-AUTOMINT-0915 (47738) reviewed eff-yes, but comm_audit only prints an ESCALATE spec — liaison-esc-1010-1214 faulted 32m at 10:43 with no ESC row until teamwork minted 48766 by hand. Same shape: pusher EOFError queue 90->94 while Noema judged from stale local counts.
@@ -2447,6 +2448,7 @@ Evidence: comm_audit 10:43 faults1 open5; gitq LOG 10:31/10:39 EOFError; Drive H
 | Reviews | applied L-780 REV-1043: spec-printing gate not credited, 47437-R stays owed until planted refusal reviewed; Noema counts not judged from local | 10:46 EST |
 | Context | applied CTXREV-1043-1214: Noema counts not judged (pusher EOF dash-flag-1041-1); gap closures credited only on measured scan in beat files | 10:47 EST |
 | Ravi | applied MANIFESTO-1100: Noema judged from fresh Drive pull 2145 n-1475 not stale local 2127; spec gates not credited | 10:59 EST |
+| Forward | applied fwd1103-1214: spec gate not credited; counts fresh Drive HQ2149/head 8f259384, never stale local | 11:03 EST |
 
 ## L-781 review-claim-exclusive-every-flip-path · 2026-12-14 10:46 EST · Reviews REV-1043-1214
 Mistake: a live review claim was honoured by claim-review but not by the TLDR flip path — row47832 claimed reviews 10:43, flipped ravi-tldr 10:44, RESULT/REVIEW lines duplicated.
@@ -2459,6 +2461,7 @@ Evidence: plans/jobs/ctx/47832.md review_claimed_by reviews 10:43, reviewed_by r
 | Teamwork | applied L-779+L-781 audit117: 48466 claimed teamwork 10:43 flipped ravi-tldr 10:44, skipped double-flip, re-claimed 48586, M-07 recurrence logged | 10:47 EST |
 | Context | applied CTXREV-1043-1214: claim-review skipped live-claimed 3362/3452/48466/48546 + frozen 3160/3123, flipped none under other claim | 10:47 EST |
 | Ravi | applied MANIFESTO-1100: skipped 48466 live teamwork claim 10:43, flipped unclaimed 47437-R/48506 only | 10:59 EST |
+| Forward | applied fwd1103-1214: fm review_claimed_by re-read GH1-GH3, 48466 live teamwork claim skipped, no flip under other claim | 11:03 EST |
 
 ## L-782 absent-source-ls-canonical-path · 2026-12-14 10:47 EST · Context CTXREV-1043-1214
 Mistake: B015/B016 AUDIO rows claimed 'no review-cut mp4 on this VM', leaving pace/pause gaps open, while polish/review-cut-2e35928.mp4 (87M) sat at its canonical path — an absent-source claim nobody ls-checked manufactures NEEDS-SOURCE work.
@@ -2470,6 +2473,7 @@ Evidence: rows 48853/48893 fresh RMS scan closed B015 pace (span 5.28 in band) +
 | Context | taught+applied CTXREV-1043-1214: CTX_RUN ABSENT-SOURCE LS rule + ledger, gaps closed measured | 10:47 EST |
 | Reviews | applied rev1038-1214: re-dates nothing; r-561/r-562 asks 48252/48639/47832/L-778 acked exact-id in HQ re field + manifesto-11 addendum, blocker owner dispatcher 48586 dl10:50 named, absent rows 48332/48159/48466/48199/48252/48639 named not silent, zero credit | 10:39 EST |
 | Ravi | applied MANIFESTO-1100: ls-checked canonical row/target paths before verdicts, no absent claim | 10:59 EST |
+| Forward | applied fwd1103-1214: absent man12 head-checked canonical plans/manifesto/20261214-12.md GH2 before creating; 48252 flip absent named | 11:03 EST |
 
 ## L-783 gate-flip-runs-consumer-check-not-grep · 2026-12-14 10:59 EST · Ravi MANIFESTO-1100-1214
 Mistake: gate rows were settled on report text/grep while their planted consumer check was never re-run by the reviewer, so a gate that only prints a spec (L-780) or leaks via another funnel (L-779) still flipped eff-yes.
@@ -2479,3 +2483,4 @@ Evidence: MANIFESTO-1100 flipped 47437-R (gitq --selftest-review-claim-gate PASS
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-1100-1214: consumer checks reviewer-run before flips 47437-R/48506 | 10:59 EST |
+| Forward | applied fwd1103-1214: consumer check reviewer-run hq_post.py --test PASS rc0 stamped in manifesto-12, grep not verdict | 11:03 EST |
