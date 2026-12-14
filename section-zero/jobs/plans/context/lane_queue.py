@@ -19,7 +19,8 @@
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
 FAMILY_LANE map when absent), not held (waiting_for names JSON-COMPARTMENTS or
-AUDIO-BASE-100, or status parked/waiting), target_file present. That is the
+FINAL-RUN, or status parked/waiting; AUDIO-BASE-100 is NOT a gate,
+Hadi 2026-12-14 13:04), target_file present. That is the
 only denominator --stats prints; NOEMA_NEXT's owner pending split and LANES.md
 snapshots count different sets (owner vs lane, held included) and must not be
 compared to claimable without naming the set (n-915).
@@ -35,7 +36,7 @@ CTX = os.environ.get('LANE_QUEUE_CTX') or os.path.join(HERE, '..', 'jobs', 'ctx'
 BEATS = os.environ.get('LANE_QUEUE_BEATS') or HERE  # beat files plans/context/B###.md; env override for planted tests
 LANES = ['context', 'learning', 'reviews', 'noema', 'teamwork', 'dispatcher', 'main']
 SUBLANES = ['execute', 'forward', 'reviews', 'learning']
-HOLD_KEYS = ('JSON-COMPARTMENTS', 'AUDIO-BASE-100', 'FINAL-RUN')
+HOLD_KEYS = ('JSON-COMPARTMENTS', 'FINAL-RUN')  # AUDIO-BASE-100 removed: not a gate (Hadi 2026-12-14 13:04/13:13/13:16); holds come from depends_on, never build order
 TIER_ORDER = {'T0': 0, 'T1': 1, 'T2': 2, 'T3': 3, 'T4': 4}
 
 def family_lane(fam, rid):
@@ -1087,7 +1088,12 @@ def test_esc_reown():
     w('965', f'id: AUDIO-EAR-PAST\nrow: 965\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-34)} EST"')
     w('966', f'id: ESC-DISP-PAST\nrow: 966\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
     w('967', f'id: FIX-NOTARGET-PAST\nrow: 967\nfamily: FIX\nlane: dispatcher\nstatus: pending\ndeadline: "{ts(-10)} EST"')
-    w('968', f'id: ESC-HELD-PAST\nrow: 968\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "AUDIO-BASE-100"\ndeadline: "{ts(-10)} EST"')
+    w('968', f'id: ESC-HELD-PAST\nrow: 968\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "JSON-COMPARTMENTS"\ndeadline: "{ts(-10)} EST"')
+    # ESC-LANEQUEUE-TEST-1330 (row 52085): AUDIO-BASE-100 dropped from
+    # HOLD_KEYS (Hadi 2026-12-14 13:04, not a gate) -- a past-dl row waiting
+    # only on it is NOT held and must reown; the old planted 968 used it as
+    # the held example, so --test FAILed on correct code.
+    w('975', f'id: ESC-AB100-PAST\nrow: 975\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "AUDIO-BASE-100"\ndeadline: "{ts(-10)} EST"')
     w('969', f'id: ESC-MAIN-PAST\nrow: 969\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
     hm=lambda mins: (now + datetime.timedelta(minutes=mins)).strftime('%H:%M')
     w('971', f'id: AUDIO-EAR-REDATED\nrow: 971\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl{hm(-60)} passed, re-owned dl{hm(30)}"')  # row 50661: live 45051 short-stamp format verbatim shape
@@ -1096,16 +1102,17 @@ def test_esc_reown():
     w('973', f'id: FIX-REDATED-NONMAIN\nrow: 973\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl {ts(-60)} EST re-dated dl {ts(30)} EST"')
     _ROWS_CACHE.clear()
     dry = reown_esc_rows(dry_run=True, now=now)
-    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md', '974.md']
+    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md', '974.md', '975.md']
               and parse(os.path.join(tmp, '961.md')).get('lane') == 'reviews'
               and 'claimed_by' not in parse(os.path.join(tmp, '965.md')))
     _ROWS_CACHE.clear()
     got = reown_esc_rows(now=now)
     r = {n: parse(os.path.join(tmp, n + '.md')) for n in
-         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973', '974')}
+         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973', '974', '975')}
     _ROWS_CACHE.clear()
     disp = [d['id'] for d in claimable('dispatcher')]
-    ok = (ok_dry and len(got) == 7
+    ok = (ok_dry and len(got) == 8
+          and r['975'].get('lane') == 'dispatcher' and r['975'].get('claimed_by') == 'dispatcher-auto'
           and r['971'].get('lane') == 'main' and r['971'].get('claimed_by') == 'main'
           and r['971'].get('reowned_by') == 'gate-esc-reown' and r['971'].get('status') == 'pending'
           and r['974'].get('claimed_by') == 'main' and r['974'].get('status') == 'pending'

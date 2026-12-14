@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "VISUAL-COMPARTMENTS-1325",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/51048.md",
+   "jobs/ctx/51101.md",
+   "jobs/ctx/51154.md",
+   "jobs/ctx/51207.md",
+   "jobs/ctx/51260.md",
+   "jobs/ctx/51313.md",
+   "jobs/ctx/51366.md",
+   "jobs/ctx/51419.md",
+   "jobs/ctx/51472.md",
+   "jobs/ctx/51525.md",
+   "jobs/ctx/51565.md",
+   "jobs/ctx/51605.md",
+   "jobs/ctx/51645.md",
+   "jobs/ctx/51685.md",
+   "jobs/ctx/51885.md"
+  ],
+  "lines_added": 276,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "visual-layer compartment schema + validator (23/23 planted) + 14 laned rows, L-811, R-VISUAL-COMPARTMENTS (Hadi 13:13)",
+  "enqueued_at": 1797272710.094287
+ },
+ {
+  "job_id": "MAIN-NOGATE-QUEUE-1332",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/MAIN-NOGATE-QUEUE-1332.md",
+   "jobs/ctx/52005.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "MAIN-NOGATE-QUEUE-1332.md": [
+    0,
+    694
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "lane_queue drops AUDIO-BASE-100 hold; LAYER-BG-U05 front matter repaired; void BG rows T0",
+  "enqueued_at": 1797273044.7951927
+ },
+ {
+  "job_id": "LAYER-B1074-PIC-1513",
+  "author": "ravi",
+  "files": [
+   "context/B107.4.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B107.4.md": [
+    4578,
+    6465
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "parked HADI-PDF-STAMP: unit-14 unstamped (no APPROVED.md, cap79); B107.4 PICTURE SPEC context evidence, no JSON write",
+  "enqueued_at": 1797273110.1724722
+ },
+ {
+  "job_id": "SYNC-MERGE-1334",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3185.md",
+   "jobs/ctx/3191.md",
+   "jobs/ctx/51765.md",
+   "jobs/ctx/6891.md",
+   "jobs/ctx/6933.md",
+   "jobs/ctx/6982.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1335",
+  "author": "ravi",
+  "files": [
+   "context/B082.2.md",
+   "context/B086.1.md",
+   "context/B086.5.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B082.2.md": [
+    102527,
+    102528
+   ],
+   "B086.1.md": [
+    73355,
+    73356
+   ],
+   "B086.5.md": [
+    88239,
+    88240
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
