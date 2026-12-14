@@ -38,3 +38,35 @@
 # Method per panel: (1) desc_v3 moves text for that panel quoted file:line; (2) head count on the panel image itself (13 expected, bundle/step panels: count distinct heads at the house/boat tip separately from step stubs, name overlaps P10/P14/P15 risk); (3) verdict per beat arrow-ok / arrow-missing / bundle-exempt with reason - exemption only if desc moves state the bundle as one shared direction AND no individual heads are drawn.
 # Acceptance: 5 beats each with panel, count, verdict, src; REF header arrow cell recomputed from 8/13 counted + these 5 (never carry missing13/13 method artefact); caption B081 20.5/B079 20.0 CPS unchanged unless real-take timing lands. Done = prep note appended here + different-worker flip; gaps_closed only if a beat verdict changes a REF cell.
 # gaps_closed=0 json_writes=0 plan_ready=no status prep-spec token fwd0703-1214
+
+# PREP3 2026-12-14 07:16 EST Forward fwd0713-1214 Unit 7 panel list + P9-P15 desc verdicts (r-516 outcome Unit7 PDF to real 99, first file step dl07:30; Main n-1326 Forward P9-P15 count flip owner Learning ONLY; no mint, no JSON write)
+# PANEL LIST (desc_v3.json 20 panels, 13 beats B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079; frames renderable now = landed v3 renders per fresh_check_v3b 20 CONFIRMED, PDF sha256 4233e804):
+# P1 B066 img=p01.jpg t=433.37-436.57 frame_t=435.6 status=new visual
+# P2 B066 img=p02.jpg t=436.57-439.37 frame_t=438.9 status=new visual
+# P3 B067 img=p03.jpg t=439.87-443.67 frame_t=441.8 status=new visual
+# P4 B067 img=p04.jpg t=443.67-444.87 frame_t=444.3 status=new visual
+# P5 B068 img=p05.jpg t=445.37-447.57 frame_t=446.5 status=new visual
+# P6 B068 img=p06.jpg t=447.57-450.17 frame_t=448.4 status=new visual
+# P7 B068.1 img=p07.jpg t=450.67-452.87 frame_t=451.8 status=new visual
+# P8 B068.1 img=p08.jpg t=452.87-456.07 frame_t=454.5 status=new visual
+# P9 B071 img=p09.jpg t=456.57-461.77 frame_t=459.2 status=new visual
+# P10 B076 img=p10.jpg t=462.27-464.87 frame_t=463.6 status=new visual
+# P11 B076 img=p11.jpg t=464.87-469.27 frame_t=467.1 status=new visual
+# P12 B073 img=p12.jpg t=469.77-472.97 frame_t=471.4 status=new visual
+# P13 B073 img=p13.jpg t=472.97-476.57 frame_t=474.8 status=new visual
+# P14 B075.1 img=p14.jpg t=477.07-480.67 frame_t=478.9 status=new visual
+# P15 B072 img=p15.jpg t=481.17-483.77 frame_t=482.5 status=new visual
+# P16 B078 img=p16.jpg t=484.27-487.27 frame_t=485.8 status=new visual
+# P17 B081 img=p17.jpg t=487.77-490.57 frame_t=489.2 status=new visual
+# P18 B081 img=p18.jpg t=490.57-494.57 frame_t=492.6 status=new visual
+# P19 B082 img=p19.jpg t=495.07-497.87 frame_t=496.5 status=new visual
+# P20 B079 img=p20.jpg t=498.37-502.37 frame_t=500.4 status=new visual
+# P9-P15 VERDICTS from desc_v3 moves (image head-count NOT done this wake - no panel binary fetched; Learning flip must treat image count as OPEN, not ok):
+# P9 B071 arrow-ok-by-desc: moves state '13 faint thin home shafts draw together into the one thick house arrow'; fresh_check_v3b P9 CONFIRMED clearance30.1px, no head count. Beat B071 arrow cell: desc-ok, image-count owed.
+# P10/P11 B076 bundle-exempt-by-desc: moves state three material sub-bundles (wood/brick/stone, three short arrows each) at house tip + origin copies; no 13 individual heads stated; v3b P10/P11 CONFIRMED, step-head overlap at house tip risk stands. Exemption reason: shared-direction bundle + material steps, not 13-arrow local space.
+# P12/P13 B073 bundle-exempt-by-desc: boat bundle + purpose steps (home/patrol/sport/transport); no 13 heads stated; v3b CONFIRMED clearance9.0/29.6+15.0px.
+# P14 B075.1 bundle-exempt-by-desc: four purpose steps bright+labelled; v3b CONFIRMED clearance11.4px, overlap risk stands.
+# P15 B072 bundle-exempt-by-desc: house arrow+material steps and boat bundle+purpose steps from one origin; v3b CONFIRMED clearance9.0px.
+# REF arrow recompute: counted-ok 8/13 (fwd0653) + B071 desc-ok = 9/13 desc-or-counted; B076/B073/B075.1/B072 bundle-exempt-by-desc 4/13; image head-count owed P9-P15 before any 99 claim; caption B081 20.5/B079 20.0 CPS over cap unchanged. Never missing13/13 artefact.
+# Next toward 99: image head-count P9-P15 on v3 renders + caption timing fix + VISUAL_GRAMMAR_STANDARD check per panel; flip owner Learning ONLY (n-1326).
+# gaps_closed=0 json_writes=0 plan_ready=no status prep-note token fwd0713-1214
