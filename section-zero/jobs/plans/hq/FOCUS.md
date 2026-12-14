@@ -14,7 +14,7 @@ Measure per unit: newest version, score (capped 79 until clear real-3D visuals),
 Sources: plans/context/units/unit-NN/ (consolidation*.json, fresh_check*.md, *storyboard-v*.pdf), ~/workspace/your_files/section-zero/unit-*-storyboard-*.pdf, row files for UPDF-* rows.
 
 ### F2 — JSON compartments + audio base
-Why now: compartments went live 18:25 and staging migrated 19:51; everything after audio is built on them. Backgrounds stay held until AUDIO-BASE-100 passes.
+Why now: compartments went live 18:25 and staging migrated 19:51; everything after audio is built on them. AUDIO-BASE-100 is NOT a gate (Hadi 2026-12-14 13:04/13:13): backgrounds proceed now (void first); audio defects = parallel atomic fix rows; Hadi ear = FINAL-RUN list plans/context/reports/EAR-FINAL.md.
 Measure: live + staging both compartment form (yes/no), validate_compartments errors, test_compartments pass count, rows parked by gate (AUDIO-BASE-100 / FINAL-RUN / RETIRED-BEAT), audio-base defect rows open vs done (24562–24842, 19720, 19800).
 Sources: plans/context/JSON_COMPARTMENTS.md, plans/context/reports/AUDIO-BASE-100.md, row frontmatter waiting_for.
 

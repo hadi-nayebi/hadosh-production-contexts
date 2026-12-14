@@ -176,16 +176,20 @@ def _unflippable(d):
             or 'HELD' in str(d.get('waiting_for') or '').upper(): return 'settled'
     return ''
 
-def review_eligible_by_lane(allr, lanes=None):
+def review_eligible_by_lane(allr, lanes=None, now=None):
     """GATE-REVIEW-ALLOC-0113 (2026-12-14): backlog counts per REVIEWER lane,
     excluding rows that lane produced (lane_queue._review_skip_reason: producer
     lane/owner/claimer, no target_file, live review claim). Allocating review
     slots to a lane with 0 eligible rows silently turned SURGE/ELEVATED slots
-    into overflow production (dispatcher LOG 01:03-01:13 review 0/4)."""
+    into overflow production (dispatcher LOG 01:03-01:13 review 0/4).
+    GATE-ELIGIBLE-DENOM-1243 (row 50708): this IS the claim-review denominator
+    -- same predicate, same rows, same `now` instant claim-review stamps
+    against, so eligible[lane] == rows claim-review can hand that lane on
+    the same tree. Never a second predicate."""
     import lane_queue as lq
     lanes = lanes or list(LEASE)
     du = backlog_rows(allr)
-    return {l: sum(1 for d in du if not lq._review_skip_reason(d, l, None)) for l in lanes}
+    return {l: sum(1 for d in du if not lq._review_skip_reason(d, l, now)) for l in lanes}
 
 def review_alloc(mode, eligible, backlog):
     """Base mode alloc, zeroed for lanes with no eligible rows; names who must
@@ -198,7 +202,7 @@ def review_alloc(mode, eligible, backlog):
         alloc['dispatcher_review_slots'] = 0
         acts.append('REVIEW-ALLOC dispatcher eligible 0/' + str(backlog) +
                     ' (producer-lane backlog) → dispatcher review slots 0, overflow only; ' +
-                    ('/'.join(takers[:3]) if takers else 'NO lane') +
+                    ('/'.join(l for l in ('reviews', 'context', 'learning', 'teamwork', 'noema') if l in takers) or 'NO lane') +
                     ' must take the producer-lane backlog oldest-first (claim-review)')
     if backlog and not eligible.get('learning') and not eligible.get('teamwork'):
         alloc['learning_teamwork_review_share'] = 0.0
@@ -277,18 +281,12 @@ def frozen_deadlines(allr, now, window_min=30):
     return _deadline_rows(allr, now, window_min, frozen=True)
 
 def review_eligible(allr, now=None):
-    # GATE-REVIEW-ALLOC-0113 row33618 (L-710): eligible backlog PER LANE,
-    # producer lane excluded via lane_queue's own skip rule (one rule, two
-    # consumers). Allocating review slots to a lane with 0 eligible rows
-    # silently became overflow production (dispatcher 0/4, REV-0113).
-    try:
-        import lane_queue as lq
-        skip = lq._review_skip_reason
-    except Exception:
-        def skip(d, who, now):
-            return 'no target_file' if not d.get('target_file') else ('producer' if who in (d.get('lane'), d.get('owner'), d.get('claimed_by')) else '')
-    du = backlog_rows(allr)
-    return {l: sum(1 for d in du if not skip(d, l, now)) for l in LEASE}
+    # GATE-REVIEW-ALLOC-0113 row33618 (L-710) + GATE-ELIGIBLE-DENOM-1243
+    # row50708: ONE denominator. The old import-failure fallback predicate
+    # omitted frozen-beat / live-claim / learning-own-id skips, so it could
+    # disagree with claim-review on the same tree; a failed import must
+    # surface, never silently publish a different eligible count.
+    return review_eligible_by_lane(allr, now=now)
 
 def measure():
     import lane_queue as lq
@@ -310,7 +308,7 @@ def measure():
     except Exception: load5 = 0.0
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'generated_at': now.strftime('%Y-%m-%d %H:%M EST'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
             'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'esc_frozen_proof': esc_frozen, 'oldest10': oldest_done_unreviewed(allr, now),
-            'review_eligible': review_eligible_by_lane(allr), **flippable_backlog(allr), 'load_ratio': round(load5 / CPUS, 2)}
+            'review_eligible': review_eligible_by_lane(allr, now=now), **flippable_backlog(allr), 'load_ratio': round(load5 / CPUS, 2)}
 
 def decide(m, hist):
     prev = hist[-1] if hist else {}
@@ -337,14 +335,18 @@ def decide(m, hist):
     ef = m.get('esc_frozen_proof') or []
     if ef: acts.append(f'ESC-FROZEN-PROOF {len(ef)} frozen/not-released rows due ≤30 min: ' + ', '.join(f"{x['row']}({x['lane']} dl{x['dl']})" for x in ef[:10]) + ' → main owes proof/release decision by dl; do NOT claim the row (GATE-ESC-FROZEN-PROOF-1213)')
     if m['esc_overdue']: acts.append(f'ESC {m["esc_overdue"]} escalation rows past deadline → dispatcher takes them first; main checks why same run')
+    # GATE-ELIGIBLE-DENOM-1243 row50708: keep review_alloc's alloc -- the old
+    # `alloc = dict(REVIEW_ALLOC[mode])` overwrite discarded review_lanes
+    # (printed 'review lanes None' beside eligible>0) and the learning/
+    # teamwork share zeroing, so the published allocation contradicted the
+    # eligible denominator it was derived from.
     alloc, alloc_acts = review_alloc(mode, m.get('review_eligible') or {}, m['backlog']); acts += alloc_acts
-    alloc = dict(REVIEW_ALLOC[mode])
     elig = m.get('review_eligible') or {}
     if elig:
         alloc['review_eligible'] = elig
-        want = alloc['dispatcher_review_slots']
+        want = REVIEW_ALLOC[mode]['dispatcher_review_slots']
         alloc['dispatcher_review_slots'] = min(want, elig.get('dispatcher', 0))
-        if alloc['dispatcher_review_slots'] < want:
+        if 0 < elig.get('dispatcher', 0) < want:
             takers = [l for l in ('reviews', 'context', 'learning', 'teamwork', 'noema') if elig.get(l, 0) > 0]
             acts.append(f"REVIEW-ALLOC dispatcher eligible {elig.get('dispatcher',0)} < slots {want} (producer-lane backlog, L-710) → dispatcher review alloc {alloc['dispatcher_review_slots']}; {'/'.join(takers) or 'no lane'} must take producer-lane backlog (eligible " + ', '.join(f"{l}:{elig.get(l,0)}" for l in LEASE) + '); dispatcher slots fill production, named not silent')
     effective = None
@@ -605,6 +607,42 @@ def test():
                 and 'flipped_since/landed_since' in STALE_ALLOC_RULE)
     print('STALE-ALLOC-1240', 'PASS' if ok_stale else 'FAIL', ann, ann_esc, d_ask['allocation_asks'])
     ok &= ok_stale
+    # GATE-ELIGIBLE-DENOM-1243 (row 50708): eligible == claim-review handed
+    # count on the SAME planted tree, producer dispatcher/noema backlog
+    # (REV-1243: dry eligible all-0 while claim-review handed reviews 5).
+    # Uses the real consumer (lane_queue.claim_review_detailed dry-run),
+    # not a re-implementation of its skip rule, per lane.
+    import tempfile as _tf, os as _os
+    _lq3 = _lq2; _old_ctx = _lq3.CTX; _tmp = _tf.mkdtemp(); _lq3.CTX = _tmp; _lq3._ROWS_CACHE.clear()
+    try:
+        _spec = ([('dispatcher', 'ravi', 'dispatcher', 'B060', 'x.md', '')] * 5
+                 + [('noema', 'noema', 'noema', 'B061', 'y.md', '')] * 3
+                 + [('context', 'ravi', 'context', 'B042', 'z.md', ''),          # frozen
+                    ('context', 'ravi', 'context', 'B062', '', ''),              # no target
+                    ('context', 'ravi', 'context', 'B063', 'w.md', 'learning')]) # live claim
+        for _i, (_lane, _own, _cb, _beat, _tgt, _rc) in enumerate(_spec):
+            _extra = (f"review_claimed_by: {_rc}\nreview_claimed_at: \"{_now2.strftime('%Y-%m-%d %H:%M')} EST\"\n" if _rc else '')
+            open(_os.path.join(_tmp, f'{950 + _i}.md'), 'w').write(
+                f'---\nid: DENOM-{_i}\nrow: {950 + _i}\nlane: {_lane}\nowner: {_own}\n'
+                f'claimed_by: {_cb}\nbeat: {_beat}\nstatus: done-unreviewed\n'
+                f'target_file: "{_tgt}"\n{_extra}updated: "2026-12-14 12:00 EST"\n---\nbody\n')
+        _lq3._ROWS_CACHE.clear(); _allr = _lq3.rows()
+        _elig3 = review_eligible_by_lane(_allr, now=_now2)
+        _handed = {l: len(_lq3.claim_review_detailed(l, 999, now=_now2, dry_run=True)[0]) for l in LEASE}
+        _d3 = decide({'t': '2026-12-14 12:46', 'backlog': len(_spec), 'oldest_h': 1.0,
+                      'finished_1h': 0, 'reviewed_1h': 0, 'claimable': {l: 5 for l in LEASE},
+                      'esc_overdue': 0, 'esc_unclaimed': [], 'load_ratio': 1.0,
+                      'review_eligible': _elig3}, [])
+        ok_denom = (_elig3 == _handed and _elig3['reviews'] == 8 and _elig3['dispatcher'] == 3
+                    and _elig3['noema'] == 5 and _elig3['learning'] == 8
+                    and review_eligible(_allr, now=_now2) == _elig3
+                    and _d3['alloc'].get('review_lanes')
+                    and _d3['alloc']['review_eligible'] == _elig3)
+        print('ELIGIBLE-DENOM-1243', 'PASS' if ok_denom else 'FAIL',
+              'eligible', _elig3, 'handed', _handed, 'lanes', _d3['alloc'].get('review_lanes'))
+        ok &= ok_denom
+    finally:
+        _lq3.CTX = _old_ctx; _lq3._ROWS_CACHE.clear()
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':

@@ -15,6 +15,26 @@ tier: T3
 check: "grep MANIFESTO-1300-1214 plans/manifesto/20261214-13.md; rows 13175/12033 status done; L-807 heading exactly 1 in plans/hq/LESSONS.md"
 review_claimed_by: "learning"
 review_claimed_at: "2026-12-14 13:13 EST"
+review:
+  job: "MANIFESTO-1300-1214"
+  beat: "ALL"
+  pass: "LEARN-1313"
+  start: "13:13"
+  end: "13:18"
+  minutes: "5"
+  new_items: "0"
+  sourced_items: "0"
+  verified_ok: "4"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "yes-partial"
+  reviewer: "learning-1313"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "na"
+  authority_read: "na"
 ---
 
 done-partial 8 EST MANIFESTO-1300-1214

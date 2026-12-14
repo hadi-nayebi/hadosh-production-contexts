@@ -12,6 +12,10 @@
   lane_queue.py settle-gap [--dry-run]  writer: flip auto-settled GAP rows to done + settled_by gate
   lane_queue.py reown-esc [--dry-run]   writer: past-dl unclaimed deadline rows (any id) auto-claimed/re-laned in fm; also run by the overflow wake itself (DASH-ESC-REOWN-0711 row 46147)
   lane_queue.py --test            planted test
+  lane_queue.py check-review-targets <lane> <target+check text>
+                                  mint-time gate (GATE-REVIEW-CLAIM-AT-MINT-1245):
+                                  exit 30 if the text names review verdicts on a
+                                  row live review-claimed (<30m) by another lane
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
 FAMILY_LANE map when absent), not held (waiting_for names JSON-COMPARTMENTS or
@@ -492,6 +496,82 @@ def reown_esc_rows(dry_run=False, now=None):
         _ROWS_CACHE.clear()
         return reowned
 
+# GATE-REVIEW-CLAIM-AT-MINT-1245 (row 50614, L-803): 49927 was minted naming
+# review targets 6472/6784, learning review-claimed both 12:43, and the queue
+# still handed 49927 to teamwork, which flipped both under the live claim.
+# A pending row whose check/target names review verdicts on named rows is
+# held (not claimable, counted held) while any named row carries a live
+# review_claimed_by (<30m) from another lane; minters run the same check via
+# mint_review_target_block() / `check-review-targets` before minting.
+# GATE-family rows are exempt: their work is the gate code, not a verdict
+# flip, and their check legitimately names the planted example rows.
+REVIEW_TARGET_CLAIM_TTL = 30
+def _is_review_verdict_row(d):
+    fam = (d.get('family') or '').upper(); rid = (d.get('id') or '').upper()
+    if fam == 'GATE' or rid.startswith('GATE-'):
+        return False
+    if 'REVIEW' in fam or rid.startswith('REVIEW') or (d.get('reviews_row') or '').strip():
+        return True
+    text = ((d.get('target_file') or '') + ' ' + (d.get('check') or '')).lower()
+    return bool(re.search(r'review[^.]{0,40}verdict|verdict[^.]{0,40}review'
+                          r'|review(?:s|ing)?\b[^.]{0,40}\brows?\b', text))
+def named_review_targets(d, by_key):
+    """Rows named as review targets in reviews_row / target_file / check:
+    ctx/<row>.md paths, 'row(s) N[/,M]', and N/M pairs (6472/6784) that
+    exist. Unknown refs cannot prove a claim, so they never hold."""
+    if not _is_review_verdict_row(d):
+        return []
+    text = (d.get('target_file') or '') + ' ' + (d.get('check') or '')
+    refs = []
+    def add(r):
+        if r and r not in refs and r != str(d.get('row') or '') and r in by_key:
+            refs.append(r)
+    for r in re.findall(r'\d+', d.get('reviews_row') or ''):
+        add(r)
+    for r in re.findall(r'ctx/(\d+)\.md', text):
+        add(r)
+    for grp in re.findall(r'\brows?\s+(\d+(?:\s*[/,]\s*\d+)*)', text):
+        for r in re.findall(r'\d+', grp):
+            add(r)
+    for a, b in re.findall(r'\b(\d{3,})/(\d{3,})\b', text):
+        if a in by_key and b in by_key:
+            add(a); add(b)
+    return [by_key[r] for r in refs]
+def review_target_claim_block(d, by_key, lane=None, now=None):
+    """Refusal reason if a named review target is live-claimed by another
+    lane (<30m; a holder stamp with no parseable time fails closed), else ''."""
+    lane = (lane or lane_of(d)).lower()
+    now = now or _now_est()
+    for o in named_review_targets(d, by_key):
+        holder = (o.get('review_claimed_by') or '').strip().split()
+        if not holder:
+            continue
+        holder = holder[0].lower()
+        if holder == lane or holder.startswith(lane + '-'):
+            continue  # own lane's claim (incl. noema-<sublane> under noema)
+        at = (o.get('review_claimed_at') or '').replace(' EST', '').strip()
+        try:
+            age_m = (now - datetime.datetime.strptime(at[:16], '%Y-%m-%d %H:%M')).total_seconds() / 60
+        except ValueError:
+            age_m = None
+        if age_m is None or age_m < REVIEW_TARGET_CLAIM_TTL:
+            return (f"named review target {o.get('row') or '?'} {o.get('id', '?')} "
+                    f"review_claimed_by {holder} at {o.get('review_claimed_at', '?')} "
+                    f"(<{REVIEW_TARGET_CLAIM_TTL}m, other lane) -- held, do not flip")
+    return ''
+def mint_review_target_block(lane, target_file='', check='', reviews_row='', now=None):
+    """Mint-time form of the gate: a minter about to create a review row for
+    <lane> passes its planned target/check; non-empty return = do not mint
+    (or mint held) until the named target's claim expires."""
+    by_key = {}
+    for o in rows():
+        by_key[str(o.get('id'))] = o
+        if o.get('row'):
+            by_key[str(o.get('row'))] = o
+    d = {'family': 'REVIEW', 'lane': lane, 'target_file': target_file,
+         'check': check, 'reviews_row': reviews_row}
+    return review_target_claim_block(d, by_key, lane=lane, now=now)
+
 def claimable(lane):
     sub = None
     if lane.startswith('noema-') and lane[6:] in SUBLANES:
@@ -509,6 +589,8 @@ def claimable(lane):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
         if verifies_unlanded(d, by_id) or verify_anchor_unlanded(d, allr) or waiting_other_unfinished(d, by_key):
             continue
+        if review_target_claim_block(d, by_key, lane=lane):
+            continue  # GATE-REVIEW-CLAIM-AT-MINT-1245 L-803: named target live-claimed by another lane
         if gap_auto_settled(d):
             continue  # GATE-GAP-AUTOSETTLE-0413 L-732: superseded GAP, never claimed
         if _frozen_beat(d) is not None:
@@ -648,6 +730,8 @@ def overflow(now=None, window_min=30):
         else:
             why = []
             if held(d): why.append('held')
+            _rb = review_target_claim_block(d, {str(o.get('row')): o for o in rows() if o.get('row')}, lane='dispatcher')
+            if _rb: why.append(_rb)
             if not d.get('target_file'): why.append('no target_file')
             if str(d.get('claimed_by') or '').strip(): why.append(f"claimed_by={d['claimed_by']}")
             try:
@@ -689,7 +773,7 @@ def stats():
         l = lane_of(d); st = d.get('status', '')
         if st == 'pending':
             S[l]['pending'] += 1
-            if held(d) or verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key) or (_frozen_beat(d) is not None and not str(d.get('family','')).startswith('UPDF')): S[l]['held'] += 1
+            if held(d) or verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key) or review_target_claim_block(d, by_key, lane=l) or (_frozen_beat(d) is not None and not str(d.get('family','')).startswith('UPDF')): S[l]['held'] += 1
             elif d.get('target_file'): S[l]['claimable'] += 1
         elif st == 'parked' and any(k in (d.get('waiting_for') or '') for k in HOLD_KEYS):
             S[l]['held'] += 1
@@ -733,8 +817,8 @@ def test():
     oldA = ALLOC; ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
     open(ALLOC, 'w').write('# x\n## MAIN-CHAT 99% WORKERS (test)\n- U03: main worker\n## NEXT\n- U02: not this section\n')
     w('20', 'id: UPDF-DESC-U03-OLD\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-03/desc_v1.json"\ntier: T0')
-    w('60', 'id: DUPFM-STALE-LAST\nfamily: FIX\nstatus: done\ntarget_file: "x"\nupdated: "2026-12-14 09:38 EST"\nupdated: "2026-12-13 19:30 EST"')
-    w('61', 'id: DUPFM-STALE-FIRST\nfamily: FIX\nstatus: done\ntarget_file: "x"\nupdated: "2026-12-13 19:30 EST"\nupdated: "2026-12-14 09:38 EST"')
+    w('60', 'id: DUPFM-STALE-LAST\nfamily: FIX\nstatus: done\ntarget_file: "dupfm-x"\nupdated: "2026-12-14 09:38 EST"\nupdated: "2026-12-13 19:30 EST"')
+    w('61', 'id: DUPFM-STALE-FIRST\nfamily: FIX\nstatus: done\ntarget_file: "dupfm-x"\nupdated: "2026-12-13 19:30 EST"\nupdated: "2026-12-14 09:38 EST"')
     allr = list(rows())
     by_id = {d['id']: d for d in allr}
     _dup_ok = by_id['DUPFM-STALE-LAST']['updated'].startswith('2026-12-14 09:38') and by_id['DUPFM-STALE-FIRST']['updated'].startswith('2026-12-14 09:38') and by_id['DUPFM-STALE-LAST'].get('_dup_keys') == ['updated']
@@ -877,6 +961,7 @@ def test():
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     ok &= test_overflow_deadline()
     ok &= test_esc_autoclaim()
+    ok &= test_review_target_claim()  # GATE-REVIEW-CLAIM-AT-MINT-1245 row 50614 L-803
     ok &= test_esc_reown()  # GATE-ESC-REOWN-0543 row 41131  # GATE-ESC-AUTOCLAIM-0443-R row 40731: was dead code after strategy_header return, never ran
     _h0 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 0, 'context')
     _h2 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 2, 'context')
@@ -885,6 +970,61 @@ def test():
     ok &= ok_unfillable
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
+
+def test_review_target_claim():
+    """GATE-REVIEW-CLAIM-AT-MINT-1245 planted (row 50614, L-803): 49927-style
+    teamwork REVIEW row naming 6472+6784 (both review_claimed_by learning
+    5m ago) is NOT claimable and mint check refuses; same row naming an
+    unclaimed target, a 31m-expired claim, or own-lane claim passes;
+    check-named 'rows 6472/6784' also held; GATE row naming the planted
+    pair stays claimable. Consumer CLI check-review-targets exit 30/0."""
+    import tempfile, shutil, subprocess
+    global CTX
+    old = CTX; tmp = tempfile.mkdtemp(); CTX = tmp; _ROWS_CACHE.clear()
+    try:
+        now = _now_est()
+        def ts(mins): return (now + datetime.timedelta(minutes=mins)).strftime('%Y-%m-%d %H:%M')
+        def w(n, fm): open(os.path.join(tmp, n + '.md'), 'w').write('---\n' + fm + '\n---\nbody\n')
+        for n, holder, age in [('6472', 'learning', -5), ('6784', 'learning', -5),
+                               ('6474', 'learning', -31), ('6475', 'teamwork', -5)]:
+            w(n, f'id: ATOM-T-{n}\nrow: {n}\nlane: noema\nowner: ravi\nstatus: done-unreviewed\n'
+                 f'target_file: "x/{n}.md"\nreview_claimed_by: "{holder}"\nreview_claimed_at: "{ts(age)} EST"')
+        w('6473', 'id: ATOM-T-6473\nrow: 6473\nlane: noema\nowner: ravi\nstatus: done-unreviewed\ntarget_file: "x/6473.md"')
+        chk = 'independent REVIEW verdicts (effective yes/no) written into both named rows'
+        w('49927', f'id: STARVE-TEAM-REV-TEST\nrow: 49927\nfamily: REVIEW\nlane: teamwork\nstatus: pending\n'
+                   f'target_file: "plans/jobs/ctx/6472.md + plans/jobs/ctx/6784.md (review verdicts)"\ncheck: "{chk}"')
+        w('49928', f'id: REV-UNCLAIMED-TEST\nrow: 49928\nfamily: REVIEW\nlane: teamwork\nstatus: pending\n'
+                   f'target_file: "plans/jobs/ctx/6473.md (review verdicts)"\ncheck: "{chk}"')
+        w('49929', f'id: REV-EXPIRED-TEST\nrow: 49929\nfamily: REVIEW\nlane: teamwork\nstatus: pending\n'
+                   f'target_file: "plans/jobs/ctx/6474.md (review verdicts)"\ncheck: "{chk}"')
+        w('49930', f'id: REV-OWNLANE-TEST\nrow: 49930\nfamily: REVIEW\nlane: teamwork\nstatus: pending\n'
+                   f'target_file: "plans/jobs/ctx/6475.md (review verdicts)"\ncheck: "{chk}"')
+        w('49931', 'id: REV-CHECK-NAMED-TEST\nrow: 49931\nfamily: REVIEW\nlane: teamwork\nstatus: pending\n'
+                   'target_file: "x"\ncheck: "REVIEW verdicts on rows 6472/6784, flip both"')
+        w('50614', 'id: GATE-REVIEW-CLAIM-TEST\nrow: 50614\nfamily: GATE\nlane: teamwork\nstatus: pending\n'
+                   'target_file: "plans/context/lane_queue.py"\ncheck: "review verdicts planted 6472/6784 refused"')
+        _ROWS_CACHE.clear()
+        q = [d['id'] for d in claimable('teamwork')]
+        bad = mint_review_target_block('teamwork',
+                'plans/jobs/ctx/6472.md + plans/jobs/ctx/6784.md (review verdicts)', chk, now=now)
+        good = mint_review_target_block('teamwork', 'plans/jobs/ctx/6473.md (review verdicts)', chk, now=now)
+        env = dict(os.environ, LANE_QUEUE_CTX=tmp)
+        cli_bad = subprocess.run([sys.executable, os.path.abspath(__file__), 'check-review-targets',
+                                  'teamwork', 'REVIEW verdicts plans/jobs/ctx/6472.md'],
+                                 capture_output=True, text=True, env=env)
+        cli_good = subprocess.run([sys.executable, os.path.abspath(__file__), 'check-review-targets',
+                                   'teamwork', 'REVIEW verdicts plans/jobs/ctx/6473.md'],
+                                  capture_output=True, text=True, env=env)
+        ok = ('STARVE-TEAM-REV-TEST' not in q and 'REV-CHECK-NAMED-TEST' not in q
+              and 'REV-UNCLAIMED-TEST' in q and 'REV-EXPIRED-TEST' in q
+              and 'REV-OWNLANE-TEST' in q and 'GATE-REVIEW-CLAIM-TEST' in q
+              and '6472' in bad and 'learning' in bad and good == ''
+              and cli_bad.returncode == 30 and 'REFUSED' in cli_bad.stdout
+              and cli_good.returncode == 0 and 'PASS' in cli_good.stdout)
+        print('REVIEW-TARGET-CLAIM-GATE', 'PASS' if ok else 'FAIL', q, bad, cli_bad.returncode, cli_good.returncode)
+        return ok
+    finally:
+        CTX = old; _ROWS_CACHE.clear(); shutil.rmtree(tmp)
 
 def strategy_header(mode, tstamp, mn, share, claimable_by_lane, lane):
     """CTXREV-0513-1214: never order a review slot the lane cannot fill.
@@ -1358,6 +1498,12 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit(2)
     if a[0] == '--test-review-claim': sys.exit(0 if test_review_claim() else 1)
+    if a[0] == 'check-review-targets':
+        if len(a) < 3: print('usage: lane_queue.py check-review-targets <lane> <target+check text>', file=sys.stderr); sys.exit(2)
+        text = ' '.join(a[2:])
+        why = mint_review_target_block(a[1], target_file=text, check=text)
+        print(f'CHECK-REVIEW-TARGETS {"REFUSED: " + why if why else "PASS"} for {a[1]}')
+        sys.exit(30 if why else 0)
     if a[0] == 'assert-claim':
         if len(a) < 3: print('usage: lane_queue.py assert-claim <who> <row.md>', file=sys.stderr); sys.exit(2)
         why = assert_review_claim(a[2], a[1])

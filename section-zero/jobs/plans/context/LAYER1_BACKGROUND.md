@@ -2,8 +2,7 @@
 
 Load first: plans/CONTEXT_HUB.md
 
-**GATE (Hadi 2026-12-13 15:49): no visual layer starts until the audio base layer (unit compartments, beats, takes, pauses,
-music) is verified 100% perfect. Every LAYER-BG row waits on AUDIO-BASE-100; nothing in this file is built or pushed before then.**
+**NO AUDIO GATE (Hadi 2026-12-14 13:04 + 13:13, supersedes 2026-12-13 15:49): backgrounds consume beat windows (compartments, live) and stamped unit PDFs, not final takes. AUDIO-BASE-100 is done/not a gate; audio defects are parallel atomic rows; Hadi ear = FINAL-RUN (reports/EAR-FINAL.md). A LAYER-BG row holds only on its unit visual stamp (Units 4-5 approved = buildable now).**
 
 Order (Hadi 2026-12-13 14:04 + 15:18): layer 0 = audio (live v97, whole film, unit compartments) → **layer 1 = the base
 scene each unit sits in** → then visual elements one atomic job at a time (from the stamped unit PDFs). This file

@@ -1,0 +1,212 @@
+[
+ {
+  "job_id": "LAYER-B073-2-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B073-2-R.md",
+   "jobs/ctx/16971.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B073-2-R.md": [
+    0,
+    2851
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded: proof unmet, cutter plaque absent, parent 3302 already done eff-no, successor depends_on approved unit-07 pdf panel + pristine staging; gaps_closed=0 json_writes=0",
+  "enqueued_at": 1797272259.7070282
+ },
+ {
+  "job_id": "GATE-REVIEW-CLAIM-AT-MINT-1245",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/GATE-REVIEW-CLAIM-AT-MINT-1245.md"
+  ],
+  "lines_added": 158,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GATE-REVIEW-CLAIM-AT-MINT-1245.md": [
+    0,
+    1025
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row50614 claimable+mint check hold review rows naming live review-claimed targets (<30m other lane), planted 6472/6784 refused, --test PASS",
+  "enqueued_at": 1797272261.4991024
+ },
+ {
+  "job_id": "LAYER-B073-1-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B073-1-R.md",
+   "jobs/ctx/16931.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B073-1-R.md": [
+    0,
+    3705
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "superseded: proof unmet in stated form, void sha proven, zero credit",
+  "enqueued_at": 1797272278.0128262
+ },
+ {
+  "job_id": "GATE-ELIGIBLE-DENOM-1243",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ELIGIBLE-DENOM-1243.md",
+   "context/strategy.py",
+   "jobs/ctx/50708.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "GATE-ELIGIBLE-DENOM-1243.md": [
+    0,
+    1258
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row50708 eligible==claim-review handed same tree: one predicate, same now, decide keeps review_lanes, planted dispatcher/noema test",
+  "enqueued_at": 1797272280.8963606
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-15",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7196.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797272292.200874
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-15-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50995.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "redo minted from VERIFY 7197 FAIL: wire review captions to beat.words (live.js/review.py still word-length fallback)",
+  "enqueued_at": 1797272310.0810926
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-15",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7196.md",
+   "jobs/ctx/7197.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "VERIFY.md": [
+    22485,
+    23974
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "FAIL: beat.words 120 landed staging 1167662f verified, caption overlay never reads beat.words; redo 50995",
+  "enqueued_at": 1797272316.6284924
+ },
+ {
+  "job_id": "SYNC-MERGE-1319",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3285.md",
+   "jobs/ctx/3380.md",
+   "jobs/ctx/3381.md",
+   "jobs/ctx/3382.md",
+   "jobs/ctx/3393.md",
+   "jobs/ctx/3394.md",
+   "jobs/ctx/3424.md",
+   "jobs/ctx/3445.md",
+   "jobs/ctx/3460.md",
+   "jobs/ctx/3602.md",
+   "jobs/ctx/3603.md",
+   "jobs/ctx/3604.md",
+   "jobs/ctx/3610.md",
+   "jobs/ctx/50795.md",
+   "jobs/ctx/50915.md",
+   "jobs/ctx/5377.md",
+   "jobs/ctx/5440.md",
+   "jobs/ctx/5441.md",
+   "jobs/ctx/5442.md",
+   "jobs/ctx/5443.md",
+   "jobs/ctx/5444.md",
+   "jobs/ctx/5445.md",
+   "jobs/ctx/5455.md",
+   "jobs/ctx/5457.md",
+   "jobs/ctx/5459.md",
+   "jobs/ctx/5572.md",
+   "jobs/ctx/5574.md",
+   "jobs/ctx/5583.md",
+   "jobs/ctx/5593.md",
+   "jobs/ctx/5607.md",
+   "jobs/ctx/5642.md",
+   "jobs/ctx/6900.md",
+   "jobs/ctx/7005.md",
+   "jobs/ctx/8751.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/MANIFESTO-1300-1214.md",
+   "jobs/ctx/TLDR-1301-1214.md"
+  ],
+  "lines_added": 239,
+  "lines_removed": 84,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 37 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1319",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/LAYER1_BACKGROUND.md",
+   "hq/BOTTLENECKS.md",
+   "hq/FOCUS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "LAYER1_BACKGROUND.md": [
+    6699,
+    6826
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

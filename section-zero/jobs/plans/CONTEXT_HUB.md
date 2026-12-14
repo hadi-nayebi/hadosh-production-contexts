@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 13:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 13:15 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7269** files — done 4928 · to review 10 · claimed 3 · pending 85 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 144 · ineffective 1 · machine-checked 16 · no-change 1 · parked 358 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 65 · waiting-apply 1 · waiting-boundary 2 · waiting-context 1 · waiting-hadi 18 · withdrawn 12
+- Jobs: **7271** files — done 4941 · to review 5 · running 3 · claimed 6 · pending 153 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 144 · ineffective 1 · machine-checked 16 · no-change 1 · parked 275 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 68 · waiting-apply 1 · waiting-boundary 2 · waiting-context 1 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,15 +85,15 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | UPDF-APPLY-U01-16 (13:06) |
-| 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | UPDF-APPLY-U01-14 (13:06) |
+| 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | UPDF-VERIFY-U01-15 (13:13) |
+| 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | GATE-REVIEW-CLAIM-AT-MINT-1245 (13:14) |
 | 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | ATOM-B033-CAPTION-TIME (13:01) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | ATOM-B036-GHOST-CHIPS-END-R (13:01) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | LAYER-B051-3 (12:48) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | LAYER-B054-4-R (13:02) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | TX-B061 (13:00) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | CONVERGE-1305-1214 (13:10) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B073-1-R (13:13) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | STARVE-CTX-REV-1228 (12:45) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B086D-5-R (12:39) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 13:14 ESC-LESSONS-ROTATE-1310 (ALL, done-unreviewed)
+- 13:12 UPDF-APPLY-U01-16 (B001-B008, done)
+- 13:12 UPDF-VERIFY-U01-16 (B001-B008, done)
+- 13:11 UPDF-APPLY-U01-15 (B001-B008, done-unreviewed)
+- 13:10 UPDF-VERIFY-U01-12 (B007, done)
 - 13:10 CONVERGE-1305-1214 (B072, done)
-- 13:06 UPDF-APPLY-U01-12 (B007, done-unreviewed)
-- 13:06 UPDF-APPLY-U01-14 (B006-B009, done-unreviewed)
-- 13:05 UPDF-VERIFY-U01-11 (B007, done)
-- 13:05 ESC-U07-P15-POLISH-1000 (B067, done)
-- 13:05 ESC-U07-P9P10-RENDER-1300 (B071, done-unreviewed)
-- 13:02 LAYER-B054-4-R (B054, done-unreviewed)
-- 13:01 ATOM-B033-CAPTION-TIME (B033, done)
-- 13:01 UPDF-APPLY-U01-11 (B007, done)
-- 13:01 LAYER-U07-3D (B066, done)
+- 13:08 UPDF-VERIFY-U01-14 (B006-B009, done)
+- 13:08 TX-B019-IDENT-R2 (B019, done)
+- 13:08 GATE-EAR-REDATE-CLAIM-1213-R (ALL, done)
+- 13:06 UPDF-APPLY-U01-12 (B007, done)
 
 ## Cross-project
 

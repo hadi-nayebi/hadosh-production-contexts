@@ -5,22 +5,22 @@ family: AUDIO
 beat: B001
 owner: ravi
 lane: dispatcher
-claimed_by: main
-status: pending
-updated: "2026-12-14 08:30 EST"
+status: done
+effective: "yes"
+not_a_gate: "Hadi 2026-12-14 13:04 + 13:13"
+updated: "2026-12-14 13:18 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "re-audit 2026-12-14 08:30 EST AUDIO-PULSE-46314 on live 8a6857ee: pulses PASS (17 anchored / 0 legacy), player word-anchor resolver fixed (live film failed to load since 4beaa6b7), validate_compartments 0 errors, validate_scene 3 pre-existing picture smoothness errors (B021). Left: 34787 (B103.4 swap landed live c9f1fa37, row verdict owed) + NEW B005_ravi.wav live bytes != JSON (old 3.176 s take, row to mint) ; ears owed 46354, 19720, 45051, 34787. Verdict in plans/context/reports/AUDIO-BASE-100.md."
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
 pending 7 EST AUDIO-BASE-100
 
-# AUDIO-BASE-100 — verify audio base layer 100% (gate for LAYER-BG rows 20555-20955)
+# AUDIO-BASE-100 — audio base layer machine checks (NO LONGER A GATE since 2026-12-14 13:15)
 Minted MANIFESTO-1600: 11 LAYER-BG rows wait on AUDIO-BASE-100 (plans/context/LAYER1_BACKGROUND.md:6,47) but no such row existed in plans/jobs/ctx/ — gate with no owner. Hadi 2026-12-13 15:49: no visual layer until audio base verified 100% perfect.
-Done-when (measured): every beat B001-B107.4 has own take in its unit compartment, pauses are JSON values, one music bed, narration overlap validator passes (real clip spans, beat voice/visual offsets agree), AND word onsets verified: every voice beat has a beat-local word-onset table from ASR on its own take, words == locked line, every word-triggered event anchors to a stable word ID (Noema n-902, adopted 2026-12-13 16:10 liaison; red-team classes 26/15), live link plays whole film; defects listed as rows, none hidden. Only then LAYER-BG rows unwait.
+Done-when (measured): every beat B001-B107.4 has own take in its unit compartment, pauses are JSON values, one music bed, narration overlap validator passes (real clip spans, beat voice/visual offsets agree), AND word onsets verified: every voice beat has a beat-local word-onset table from ASR on its own take, words == locked line, every word-triggered event anchors to a stable word ID (Noema n-902, adopted 2026-12-13 16:10 liaison; red-team classes 26/15), live link plays whole film; defects listed as rows, none hidden. (Superseded 2026-12-14 13:15: no row waits on this; each failing check = its own parallel atomic fix row.)
 Check: grep AUDIO-BASE-100 plans/jobs/ctx/AUDIO-BASE-100.md >=1 and validator overlap check exit 0 on live JSON.
 
 - MANIFESTO-1700 2026-12-13 17:02 EST: gate row sat pending unclaimed (check 17:00 missed for AUDIO-BASE-100); claim deadline 17:30 EST lane dispatcher, main monitors consumption (Hadi 16:11 lanes). Parked rows stay parked until gate done-when measured.
@@ -37,3 +37,5 @@ Audit 2026-12-13 18:47 EST: FAIL, gate stays claimed. Report plans/context/repor
 - 2026-12-14 01:01 EST AUDIO-GATE-REDO-0015 (row 31990) re-audit stamp: FAIL, gate stays pending — exact blockers, no re-escalation of flag2339-1. Defect rows 24562/24642/24602/24682/24722/24762 = done. 24802/24842 reviewed-ineffective -> redos minted+claimed dispatcher: 33211 AUDIO-PULSE-ANCHOR-REDO (24562 done, B038 unblocked), 33258 AUDIO-VALIDATOR-BEATSTART-REDO (audio_anchor_check --selftest PASS 7/7 re-run 2026-12-14 01:01 EST, still no caller in plans/context/*.py or tools/*.py). 19720 AUDIO-MUSIC parked 2026-12-14 01:01 EST dated reason (live listen/push main-owned 31682/31722). 19800 AUDIO-B103-4 done-unreviewed 00:23 EST, ear-check + swap still owed. LAYER-BG rows stay parked behind this gate.
 
 - 2026-12-14 07:38 EST AUDIO-GATE-0715: live promoted a56ea088 -> 4beaa6b7 (B001-B035 audio); re-audit FAIL with numbers; blockers 46274/46314/46354/19720/34787. Gate stays pending, LAYER-BG stay parked.
+
+- NOT-A-GATE 2026-12-14 13:18 EST (Hadi 13:04: ear = FINAL-RUN, one atomic asset swap + timing polish per rejected beat; Hadi 13:13: even machine audio defects are parallel atomic fix rows, a silent placeholder of the right length is enough; only structure many jobs build on may hold visuals). Status done, effective yes, waiting_for removed. Structural part holds: compartments live (validate_compartments live tool 0 errors / 0 warnings, staging tool 0 errors / 14 warnings = silent tails + held takes, 195 beats, 195 clips, anchored pulses 17 / legacy 0, film 1209.917045 s) on live tree work/ag46314-live (= live 1922d0af, B005 sha 52830ced, B103.4 sha cc3cde74). Loudness 208 takes spread 0.73 LU (-23.73..-23.00), peak -1.00 dBTP. Ear items removed from done-when: they live in plans/context/reports/EAR-FINAL.md (rows 45051, 34787-R, 46354, 19720 parked FINAL-RUN). Rows unparked: see plans/context/reports/AUDIO-BASE-100.md section 2026-12-14 13:15. Remaining machine checks (ASR words, pace, file/duration) run as ordinary rows; any defect = its own ESC fix row, never a hold.
