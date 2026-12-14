@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "DASH-NOEMA-EFFECT-0030",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-NOEMA-EFFECT-0030.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "DASH-NOEMA-EFFECT-0030.md": [
+    0,
+    1275
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row10512 fresh noema xchk n=6 agree 6/6 in dispatcher LOG, NOEMA_NEXT regenerated 00:03 done60=34, done-unreviewed",
+  "enqueued_at": 1797224660.1599493
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN2107-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN2107-1213.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5/wrong0",
+  "enqueued_at": 1797224808.9325469
+ },
+ {
+  "job_id": "DASH-PLANREADY-DIVERGE-0013",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/completeness.py",
+   "context/completeness_history.jsonl",
+   "context/reports/DASH-PLANREADY-DIVERGE-0013.md",
+   "jobs/ctx/10398.md"
+  ],
+  "lines_added": 186,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "DASH-PLANREADY-DIVERGE-0013.md": [
+    0,
+    1742
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "label canonical+all-files plan_ready pair in completeness scorer/history (113/216 all-files, 94/195 canonical, consumer-check PASS) row 10398",
+  "enqueued_at": 1797224812.8444648
+ },
+ {
+  "job_id": "TLDR-2112-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2112-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok6 wrong1",
+  "enqueued_at": 1797224832.3155515
+ },
+ {
+  "job_id": "SYNC-MERGE-0007",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10618.md",
+   "jobs/ctx/27857.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

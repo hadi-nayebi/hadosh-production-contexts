@@ -584,6 +584,45 @@ def colour(p):
     return '#d64541' if p < 40 else ('#f0a500' if p < 70 else '#2e9e5b')
 
 
+def canonical_beat_ids():
+    """Canonical beat universe, same definition the dashboard uses (collect.py
+    v100/unitmap): beats listed by the LIVE units in UNITS.md (unstruck
+    '| unit-NN |' table rows; struck rows are absorbed/superseded containers
+    such as old unit-15/16/17 holding B105/B108/B109), read from each live
+    unit's units/unit-NN/unit-NN.json in order. Hinge s1 entries own no beat
+    file (the file belongs to the s2 unit); ALT/version ids are never beats.
+    Row 10398 (DASH-PLANREADY-DIVERGE-0013): history carried only the
+    all-files count unlabelled, so it read as diverging from the dashboard's
+    canonical count by the noncanonical ready beats. Both universes are now
+    scored and labelled in the summary and every history point."""
+    try:
+        live = re.findall(r'^\|\s*(unit-\d\d)\s*\|', open(CTX + 'UNITS.md').read(), re.M)
+    except Exception:
+        live = []
+    ids, seen = [], set()
+    for uid in live:
+        try:
+            d = json.load(open(CTX + 'units/%s/%s.json' % (uid, uid)))
+        except Exception:
+            continue
+        if d.get('retired'):
+            continue
+        for b in d.get('beats', []):
+            if not re.match(r'B\d', b) or '-ALT' in b:
+                continue
+            m = re.match(r'^(B\d{3}(?:\.\d+)?[a-z]?)\(?s(\d)\)?$', beatids.canon(b))
+            if m:
+                if m.group(2) == '1':  # hinge sentence only; file owned by s2 unit
+                    continue
+                b = m.group(1)
+            else:
+                b = beatids.canon(b)
+            if b not in seen:
+                seen.add(b)
+                ids.append(b)
+    return ids
+
+
 def append_history(summary):
     """Append this meter run's point to completeness_history.jsonl (dedupe by t).
 
@@ -600,8 +639,17 @@ def append_history(summary):
             last_t = json.loads(lines[-1]).get('t', '')
     if last_t >= t:
         return False
+    # Row 10398: label both universes. 'plan_ready' stays the all-files count
+    # for trend readers; canonical is the dashboard headline universe. Never
+    # subtract one from the other and call it churn.
     pt = {'t': t, 'overall': summary['overall'], 'req': summary['req_overall'],
-          'plan_ready': summary['plan_ready'], 'all_rows_met': summary['all_rows_met']}
+          'plan_ready': summary['plan_ready'], 'all_rows_met': summary['all_rows_met'],
+          'plan_ready_universe': 'all_files',
+          'plan_ready_all_files': summary['plan_ready_all_files'],
+          'beats_all_files': summary['beats_all_files'],
+          'plan_ready_canonical': summary['plan_ready_canonical'],
+          'beats_canonical': summary['beats_canonical'],
+          'plan_ready_noncanonical': summary['plan_ready_noncanonical']}
     with open(hist, 'a') as f:
         f.write(json.dumps(pt) + '\n')
     return True
@@ -633,9 +681,24 @@ def main():
     for k in REQS:
         ap = [x for x in beats if x['met'][k] is not None]
         reqall[k] = round(100.0 * sum(1 for x in ap if x['met'][k]) / len(ap), 1)
+    canon_ids = canonical_beat_ids()
+    canon_set = set(canon_ids)
+    ready_ids = [x['beat'] for x in beats if x['plan_ready']]
+    noncanon_ready = sorted(set(ready_ids) - canon_set, key=beatids.sort_key)
     summary = {'generated': now.strftime('%Y-%m-%d %H:%M EST'), 'beats': len(beats), 'overall': overall,
                'schema': 'v2-11rows', 'req_keys': REQS,
-               'plan_ready': sum(1 for x in beats if x['plan_ready']), 'all_rows_met': sum(1 for x in beats if x['score'] == 100),
+               'plan_ready': len(ready_ids), 'all_rows_met': sum(1 for x in beats if x['score'] == 100),
+               # Row 10398: both universes labelled, dashboard definitions.
+               'plan_ready_all_files': len(ready_ids), 'beats_all_files': len(beats),
+               'plan_ready_canonical': sum(1 for b in ready_ids if b in canon_set),
+               'beats_canonical': len(canon_ids),
+               'plan_ready_noncanonical': len(noncanon_ready),
+               'plan_ready_noncanonical_ids': noncanon_ready,
+               'canonical_missing_files': sorted(canon_set - {x['beat'] for x in beats}, key=beatids.sort_key),
+               'plan_ready_universe_note': ('plan_ready/plan_ready_all_files = every scored beat file '
+                                            '(old-alias tombstones excluded); plan_ready_canonical = live-unit '
+                                            'beats only (UNITS.md unstruck rows -> unit-NN.json, dashboard '
+                                            'unitmap universe); difference = noncanonical ready files, not churn'),
                'req_overall': reqall,
                'req_counts': {k: {'met': sum(1 for x in beats if x['met'][k] is True), 'not_met': sum(1 for x in beats if x['met'][k] is False),
                                   'na': sum(1 for x in beats if x['met'][k] is None)} for k in REQS},
@@ -649,7 +712,10 @@ def main():
                'per_beat': [{k: v for k, v in x.items()} for x in beats]}
     json.dump(summary, open(CTX + 'COMPLETENESS.json', 'w'), indent=1)
     # CTXREV-1643-1213: summary line BEFORE hub/PNG (158s draw); a killed bare run still yields the number
-    print('plan_ready %d/%d gaps_open %d overall %s gen %s' % (summary['plan_ready'], summary['beats'], summary['gaps_open'], overall, summary['generated']), flush=True)
+    print('plan_ready %d/%d all-files, %d/%d canonical (+%d noncanonical) gaps_open %d overall %s gen %s' % (
+        summary['plan_ready_all_files'], summary['beats_all_files'], summary['plan_ready_canonical'],
+        summary['beats_canonical'], summary['plan_ready_noncanonical'], summary['gaps_open'], overall,
+        summary['generated']), flush=True)
     # CTXREV-1143 (L-559 recurrence 3, dash-flag-1144-2): the meter appends its own
     # history point; manual appends kept lapsing (history 11:29 vs meter 11:48).
     try:

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 23:58 EST",
+ "generated": "2026-12-14 00:06 EST",
  "beats": 216,
  "overall": 55.2,
  "schema": "v2-11rows",
@@ -18,6 +18,34 @@
  ],
  "plan_ready": 113,
  "all_rows_met": 90,
+ "plan_ready_all_files": 113,
+ "beats_all_files": 216,
+ "plan_ready_canonical": 94,
+ "beats_canonical": 195,
+ "plan_ready_noncanonical": 19,
+ "plan_ready_noncanonical_ids": [
+  "B074",
+  "B075",
+  "B077",
+  "B082.3",
+  "B089",
+  "B092",
+  "B092.1",
+  "B092.2",
+  "B093",
+  "B094.4",
+  "B094.5",
+  "B094.6",
+  "B094.7",
+  "B094.8",
+  "B094.9",
+  "B094.10",
+  "B105",
+  "B108",
+  "B109"
+ ],
+ "canonical_missing_files": [],
+ "plan_ready_universe_note": "plan_ready/plan_ready_all_files = every scored beat file (old-alias tombstones excluded); plan_ready_canonical = live-unit beats only (UNITS.md unstruck rows -> unit-NN.json, dashboard unitmap universe); difference = noncanonical ready files, not churn",
  "req_overall": {
   "clock": 51.6,
   "cut": 57.4,
@@ -93,7 +121,7 @@
   "clock",
   "assets"
  ],
- "gaps_open": 81,
+ "gaps_open": 82,
  "checked_rows": 4089,
  "units": [
   {
@@ -545,7 +573,7 @@
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 4,
+   "gaps_open": 5,
    "checked": 46,
    "collections": [
     "b101-105",
@@ -7844,10 +7872,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 3,
+   "gaps_open": 4,
    "plan_ready": false,
    "needed_missing": [],
-   "needed_gaps": 3,
+   "needed_gaps": 4,
    "ceremony_missing": [],
    "checked": 14,
    "clock_note": "CLOCK.md measured row",
