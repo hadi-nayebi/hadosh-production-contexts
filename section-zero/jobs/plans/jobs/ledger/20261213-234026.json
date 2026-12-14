@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "CONVERGE-2335-1213",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B040.md",
+   "context/B041.md",
+   "context/B059.1.md",
+   "context/B066.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/31515.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B040.md": [
+    70376,
+    71179
+   ],
+   "B041.md": [
+    65533,
+    65980
+   ],
+   "B059.1.md": [
+    22603,
+    23310
+   ],
+   "B066.md": [
+    106846,
+    107446
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B040 slice-artifact resolution, B066 pause applied, B059.1 proof, B041 frozen hashes; lessons L-697/L-698; hub regen",
+  "enqueued_at": 1797223084.5161977
+ },
+ {
+  "job_id": "ESC-STAGE-B032-2220",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STAGE-B032-2220.md",
+   "jobs/ctx/30632.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-STAGE-B032-2220.md": [
+    0,
+    1843
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B032 pause_after0.648 head/tail trims enqueued 1797223067933-30632 validator0",
+  "enqueued_at": 1797223095.4328878
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN2117-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN2117-1213.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong0 L-671..673 stamps+s134+recheck verified",
+  "enqueued_at": 1797223123.819572
+ },
+ {
+  "job_id": "ESC-STRATEGY-OLDEST-2250",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STRATEGY-OLDEST-2250.md",
+   "context/strategy.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/31046.md"
+  ],
+  "lines_added": 337,
+  "lines_removed": 235,
+  "beat_bytes": {
+   "ESC-STRATEGY-OLDEST-2250.md": [
+    0,
+    1020
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "strategy.py publishes oldest-10 done-unreviewed ids+age in STRATEGY.md/json + NUMBERS.json; planted test PASS",
+  "enqueued_at": 1797223141.8375795
+ },
+ {
+  "job_id": "SWEEP-2340",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-12/v3work/render/p02.proj.json",
+   "context/units/unit-12/v3work/render/p04.proj.json",
+   "context/units/unit-12/v3work/render/p11.proj.json"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

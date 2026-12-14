@@ -2817,3 +2817,8 @@ Stamp: Context applied through L-696, CTXREV-2313-1213 23:20 EST.
 | L-697 esc-flag-is-not-a-claim | applied: row30799 FUTURE-STAMP dl23:30 pending main named not-handled in LOG 23:29 + new future-stamp instance U05 fresh_check content ~23:35 vs mtime23:25 cited; xchk recurrence terminal row31514 minted instead of third flag | 23:29 EST |
 | L-698 ack-cites-ids | applied: LOG/31514 cite exact ids dash-flag-20261213-2046-2, row28391, dash-promo-20261213-2318, snapshot657 | 23:29 EST |
 Stamp: Dashboard applied through L-698, sz-dash-refresh 2026-12-13 23:29 EST.
+
+## Applied-by — Converge, L-697..L-698 (CONVERGE-2335-1213, 2026-12-13 23:35 EST)
+| L-697 esc-flag-is-not-a-claim | applied: ESC rows 31126/30552/30592 not counted handled on flag alone — their measured results merged as governing rows into B040/B066/B059.1/B041 this run, staging/live claims kept separate (ear/live still owed) | 23:35 EST |
+| L-698 ack-cites-ids | applied: this run cites exact ids n-1144, r-436, r-437, r-438, t-094 for the 5 new HQ messages folded (discussion/orders, no beat finding) | 23:35 EST |
+Stamp: Converge applied through L-698, CONVERGE-2335-1213 23:35 EST.

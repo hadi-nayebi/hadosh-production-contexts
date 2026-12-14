@@ -1,21 +1,21 @@
 {
- "t": "2026-12-13 23:01",
+ "t": "2026-12-13 23:38",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 125,
+ "backlog": 101,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 3.6,
- "finished_1h": 166,
- "reviewed_1h": 83,
- "slope_per_h": -90.0,
+ "oldest_h": 2.0,
+ "finished_1h": 112,
+ "reviewed_1h": 89,
+ "slope_per_h": -38.9,
  "review_mode": "SURGE",
  "claimable": {
   "context": 54,
-  "learning": 0,
+  "learning": 2,
   "reviews": 6,
-  "noema": 269,
-  "teamwork": 1,
-  "dispatcher": 83
+  "noema": 267,
+  "teamwork": 3,
+  "dispatcher": 80
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
@@ -24,150 +24,173 @@
    "id": "LAYER-B1073-PIC-1513",
    "lane": "noema",
    "dl": "17:15",
-   "mins": -346
+   "mins": -384
   },
   {
    "row": "20475",
    "id": "LAYER-B1074-PIC-1513",
    "lane": "noema",
    "dl": "17:30",
-   "mins": -331
+   "mins": -369
   },
   {
    "row": "10398",
    "id": "DASH-PLANREADY-DIVERGE-0013",
    "lane": "dispatcher",
    "dl": "19:30",
-   "mins": -211
+   "mins": -249
   },
   {
    "row": "10512",
    "id": "DASH-NOEMA-EFFECT-0030",
    "lane": "dispatcher",
    "dl": "19:45",
-   "mins": -196
+   "mins": -234
   },
   {
    "row": "10618",
    "id": "DASH-FUTURE-BYPASS-0051",
    "lane": "dispatcher",
    "dl": "20:00",
-   "mins": -181
-  },
-  {
-   "row": "12314",
-   "id": "TX-B019-IDENTITY-R2",
-   "lane": "dispatcher",
-   "dl": "22:30",
-   "mins": -31
+   "mins": -219
   },
   {
    "row": "28344",
    "id": "REV-BACKLOG-2130",
    "lane": "reviews",
    "dl": "22:30",
-   "mins": -31
+   "mins": -69
   },
   {
    "row": "28438",
    "id": "FUTURE-UPDATED-U03",
    "lane": "context",
    "dl": "22:30",
-   "mins": -31
-  },
-  {
-   "row": "30352",
-   "id": "MAIN-OWED-2213",
-   "lane": "main",
-   "dl": "22:45",
-   "mins": -16
+   "mins": -69
   },
   {
    "row": "12073",
    "id": "DATA-U07-COTTAGE",
    "lane": "context",
    "dl": "22:47",
-   "mins": -14
+   "mins": -52
   },
   {
-   "row": "30472",
-   "id": "ESC-STAGE-B040-CAP-2240",
+   "row": "12314",
+   "id": "TX-B019-IDENTITY-R2",
    "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "30512",
-   "id": "ESC-RENDER-U12-A-2210",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "30552",
-   "id": "ESC-MUSIC-B066-2210",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "30592",
-   "id": "ESC-PROOF-B0591-390-2250",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "30632",
-   "id": "ESC-STAGE-B032-2220",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "30839",
-   "id": "ESC-STAGE-B001-2225",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": null,
-   "id": "UPDF-U14-NARR-FWD2233-1213",
-   "lane": "context",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "31046",
-   "id": "ESC-STRATEGY-OLDEST-2250",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": "31086",
-   "id": "ESC-LEARN1848-RECONCILE-2250",
-   "lane": "dispatcher",
-   "dl": "23:20",
-   "mins": 19
-  },
-  {
-   "row": null,
-   "id": "DESC-U12-V2-FWD2243-1213",
-   "lane": "noema",
-   "dl": "23:25",
-   "mins": 24
+   "dl": "23:30",
+   "mins": -9
   },
   {
    "row": "30799",
    "id": "FUTURE-STAMP-TLDR2212",
    "lane": "main",
    "dl": "23:30",
-   "mins": 29
+   "mins": -9
+  },
+  {
+   "row": "20308",
+   "id": "SKEL-U04-CAPTION-KEYS",
+   "lane": "noema",
+   "dl": "23:40",
+   "mins": 1
+  },
+  {
+   "row": "31206",
+   "id": "ESC-HQAPPEND-GATE-2310",
+   "lane": "dispatcher",
+   "dl": "23:40",
+   "mins": 1
+  },
+  {
+   "row": "31086",
+   "id": "ESC-LEARN1848-RECONCILE-2250",
+   "lane": "dispatcher",
+   "dl": "23:50",
+   "mins": 11
+  },
+  {
+   "row": "30352",
+   "id": "MAIN-OWED-2213",
+   "lane": "main",
+   "dl": "00:00",
+   "mins": 21
   }
  ],
- "load_ratio": 3.87,
+ "oldest10": [
+  {
+   "row": "GAPCLOSE-REV2128-1213",
+   "id": "GAPCLOSE-REV2128-1213",
+   "lane": "noema",
+   "updated": "2026-12-13 21:38 EST",
+   "age_h": 2.0
+  },
+  {
+   "row": "GAPCLOSE-FWD2143-1213",
+   "id": "GAPCLOSE-FWD2143-1213",
+   "lane": "noema",
+   "updated": "2026-12-13 21:43 EST",
+   "age_h": 1.9
+  },
+  {
+   "row": "28925",
+   "id": "CTXREV-2143-1213",
+   "lane": null,
+   "updated": "2026-12-13 21:45",
+   "age_h": 1.9
+  },
+  {
+   "row": "9005",
+   "id": "NEEDS-B015-TWICE-1914",
+   "lane": "learning",
+   "updated": "2026-12-13 21:46",
+   "age_h": 1.9
+  },
+  {
+   "row": "9039",
+   "id": "NEEDS-B014-SLIPS-1914",
+   "lane": "learning",
+   "updated": "2026-12-13 21:46",
+   "age_h": 1.9
+  },
+  {
+   "row": "28965",
+   "id": "VISUAL-NARR-GATE-1213",
+   "lane": "main",
+   "updated": "2026-12-13 21:46",
+   "age_h": 1.9
+  },
+  {
+   "row": "GAPCLOSE-REV2138-1213",
+   "id": "GAPCLOSE-REV2138-1213",
+   "lane": "noema",
+   "updated": "2026-12-13 21:48 EST",
+   "age_h": 1.8
+  },
+  {
+   "row": "GAPCLOSE-MAIN2145-1213",
+   "id": "GAPCLOSE-MAIN2145-1213",
+   "lane": "noema",
+   "updated": "2026-12-13 21:48 EST",
+   "age_h": 1.8
+  },
+  {
+   "row": null,
+   "id": "TLDR-2142-1213",
+   "lane": "main",
+   "updated": "2026-12-13 21:50 EST",
+   "age_h": 1.8
+  },
+  {
+   "row": "23430",
+   "id": "UPDF-99-U04-1600",
+   "lane": "context",
+   "updated": "2026-12-13 21:51 EST",
+   "age_h": 1.8
+  }
+ ],
+ "load_ratio": 3.8,
  "pdf": {
   "U01": {
    "ver": "v9",
@@ -192,10 +215,10 @@
   },
   "U04": {
    "ver": "v7",
-   "raw": 99.0,
-   "score": 99.0,
-   "label": "real-99",
-   "fresh": "PASS"
+   "raw": 85.0,
+   "score": 85.0,
+   "label": "stamped",
+   "fresh": "stale (other PDF)"
   },
   "U05": {
    "ver": "v6",

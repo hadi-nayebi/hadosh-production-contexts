@@ -73,6 +73,21 @@ def backlog_rows(allr):
     # status string). Reviewable subset is reported separately, never swapped in.
     return [d for d in allr if d.get('status') == 'done-unreviewed']
 
+def oldest_done_unreviewed(allr, now, n=10):
+    """ESC-STRATEGY-OLDEST-2250 (n-1127): publish oldest ids+age so lanes take
+    top-down; without ids lanes flip recent GAPCLOSEs and oldest age never falls.
+    Sorted oldest first by `updated`; unparseable timestamps rank last (age None)."""
+    out = []
+    for d in backlog_rows(allr):
+        t = parse_t(d.get('updated'))
+        out.append({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'),
+                    'updated': str(d.get('updated') or ''),
+                    'age_h': round((now - t).total_seconds() / 3600, 1) if t else None,
+                    '_t': t})
+    out.sort(key=lambda x: (x['_t'] is None, x['_t'] or now))
+    for x in out[:n]: x.pop('_t', None)
+    return out[:n]
+
 def unclaimed_deadlines(allr, now, window_min=30):
     """M-04 (RAVI_MISTAKES): a deadline row due within 30 min (or past) that nobody claimed.
     Tonight: 23:00 live push promised on row 30552, pending + unclaimed at 22:40.
@@ -108,7 +123,7 @@ def measure():
     try: load5 = float(open('/proc/loadavg').read().split()[1])
     except Exception: load5 = 0.0
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
-            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed,
+            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'oldest10': oldest_done_unreviewed(allr, now),
             'load_ratio': round(load5 / CPUS, 2)}
 
 def decide(m, hist):
@@ -171,6 +186,8 @@ def write(s):
           f"- production minting: {a['mint_production']}",
           f"- previous decision effective: {s['prev_effective']}" + (f" · held {s['stuck_runs']} runs without improving" if s['stuck_runs'] else ''),
           '', '## Other problems → actions'] + [f'- {x}' for x in (s['actions'] or ['none'])] + \
+         ['', '## oldest-10 done-unreviewed (lanes take top-down; ESC-STRATEGY-OLDEST-2250)'] + \
+         ([f"- row {x.get('row')} {x.get('id')} age {x.get('age_h')}h updated {x.get('updated')}" for x in (s.get('oldest10') or [])] or ['- none']) + \
          ['', '## Changed this run'] + [f'- {x}' for x in (s['changed'] or [f"mode {s['review_mode']} kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why"])] + \
          ['', '## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason'] + [f'- {x}' for x in (s.get('recs') or ['none received — a lane missing its rec is a fault the TLDR names'])] + \
          ['', 'Bands: NORMAL <40 · ELEVATED >40 or projected >60 or oldest >2 h · SURGE >90 or projected >120 or oldest >4 h. Down only below 30 / 70 with slope ≤0. Held 3 runs still worsening → one step up.']
@@ -190,7 +207,7 @@ def write_numbers(s):
          'backlog': s['backlog'], 'backlog_rule': 'ALL rows status done-unreviewed (front matter)',
          'oldest_h': s['oldest_h'], 'finished_1h': s['finished_1h'], 'reviewed_1h': s['reviewed_1h'],
          'slope_per_h': s['slope_per_h'], 'review_mode': s['review_mode'], 'claimable': s['claimable'],
-         'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
+         'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
     json.dump(n, open(os.path.join(HQ, 'NUMBERS.json'), 'w'), indent=1, ensure_ascii=False)
 
 def history():
@@ -216,6 +233,12 @@ def test():
             {'row': 3, 'status': 'pending', 'deadline': '2026-12-13 23:40 EST'},                               # 60 min away → ok
             {'row': 4, 'status': 'pending', 'deadline': '2026-12-13 22:30 EST'}]                               # BAD: past, unclaimed
     ok &= [x['row'] for x in unclaimed_deadlines(rows, now)] == [4, 1]
+    planted_old = [{'row': i, 'id': f'R{i}', 'status': 'done-unreviewed',
+                    'updated': f'2026-12-13 {10 + i:02d}:00 EST'} for i in range(12)] + \
+                  [{'row': 99, 'id': 'DONE', 'status': 'done', 'updated': '2026-12-13 01:00 EST'},
+                   {'row': 98, 'id': 'PEND', 'status': 'pending', 'updated': '2026-12-13 02:00 EST'}]
+    o10 = oldest_done_unreviewed(planted_old, datetime.datetime(2026, 12, 13, 23, 0))
+    ok &= [x['row'] for x in o10] == list(range(10)) and o10[0]['age_h'] == 13.0 and o10[-1]['age_h'] == 4.0
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
