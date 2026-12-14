@@ -12,6 +12,27 @@ sublane: execute
 report: "plans/context/reports/SKEL-U03-AUDIO.md exec2021-1213"
 target_file: "plans/context/reports/SKEL-U03-AUDIO.md"
 updated: "2026-12-13 23:14 EST"
+review:
+  job: "GAPCLOSE-EXEC2021-1213"
+  beat: "B036"
+  pass: "CTXREV-2313-1213"
+  start: "23:15"
+  end: "23:20"
+  minutes: "5"
+  new_items: "1"
+  sourced_items: "1"
+  verified_ok: "4"
+  verified_wrong: "1"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "yes"
+  reviewer: "CTXREV-2313-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+- CTXREV-2313-1213 review: report token exec2021-1213 grep=2 in SKEL-U03-AUDIO.md; B036 row + B040 MISSING named (lines 11/15); row 18859 still claimed; validator B040 error named line51. WRONG: gaps_closed=1 claimed, no CLOSED mark for it (L-693) -> measured 0.
 ---
 # GAPCLOSE-EXEC2021-1213 exec2021-1213
 Row 18859 build slice: SKEL-U03-AUDIO report landed (B036-B039 measured, B040 missing

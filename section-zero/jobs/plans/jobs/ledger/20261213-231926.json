@@ -1,0 +1,156 @@
+[
+ {
+  "job_id": "TLDR-2012-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/31293.md",
+   "jobs/ctx/GAPCLOSE-EXEC2021-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2025-1213.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2313 6 oldest verdicts eff-yes, M-04/M-05 orch audit, L-697, gate row 31293",
+  "enqueued_at": 1797221726.3641152
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-231639.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch fa0009e ledger (1 jobs)",
+  "enqueued_at": 1797221799.9098663
+ },
+ {
+  "job_id": "CHART-JOBFLOW-2255",
+  "author": "ravi",
+  "files": [
+   "context/reports/CHART-JOBFLOW-2255.md",
+   "context/tldr_dash/README.md",
+   "context/tldr_dash/jobflow.py",
+   "context/tldr_dash/jobflow_chart.py",
+   "context/tldr_dash/jobflow_runs.sql",
+   "context/tldr_dash/jobflow_save_db.py",
+   "context/tldr_dash/trend_gate.py",
+   "hq/REQUESTS.md",
+   "jobs/ctx/31333.md"
+  ],
+  "lines_added": 897,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CHART-JOBFLOW-2255.md": [
+    0,
+    1340
+   ],
+   "README.md": [
+    0,
+    648
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "job-system composition section in TLDR chart: collector, renderer, gate, db saver mirrored; REQUESTS 90%",
+  "enqueued_at": 1797221818.1610773
+ },
+ {
+  "job_id": "UPDF-U05-FLAGS-V5",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28885.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797221876.1559281
+ },
+ {
+  "job_id": "UPDF-U05-HADI2141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28565.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797221876.8264368
+ },
+ {
+  "job_id": "UPDF-NARR-U09",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/fresh_check_v4_narration.md",
+   "jobs/ctx/28685.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "fresh_check_v4_narration.md": [
+    14684,
+    18917
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U9 narration re-check round 4: 0 OFF, row closed",
+  "enqueued_at": 1797221937.1162043
+ },
+ {
+  "job_id": "SYNC-MERGE-2319",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/UPDF-U14-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2319",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    38520,
+    39077
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

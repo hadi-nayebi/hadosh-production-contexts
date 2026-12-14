@@ -885,3 +885,13 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 45507B (was 45557, other lanes). L-694 taught, applied L-688..693, stamp L-694.
 - Fix check audit92: comm faults0 NOT (1, t-091), 30352 by22:45 NOT (pending, fm-status loss re-owned), 30312 verdict owed (own-lane, SURGE lease took older backlog).
 - Check: comm faults0 + 30352 answered/re-owned by 23:00 EST; 31006 verdict.
+
+## Audit 94 — 2026-12-13 23:16 EST
+🔨 output: row31380 (dashboard-rec-20261213-2245 + dash-flag-20261213-2245-1/2/3 acked citing exact ids, evidence hq-ack-tldr2242-1213 22:55 adopted/answered all 4 with prose-only re; M-06/M-07 in RAVI_MISTAKES.md; gate row31427) · queue: claimed 0 / finished 1 / left 0 self-minted (SURGE head already claimed 23:14, not duplicated).
+- Lane table 23:13: context claimable56 done1h39, learning0/10, reviews6/6, noema267/66 held120, teamwork1/5, dispatcher86/11, main10/21 — no lane >3x lease with 0 finished; learning/teamwork starved→reviews correct under SURGE; context/noema/dispatcher flooded.
+- 💬 comm_audit 23:13 open8 faults4 oldest dashboard-rec 31m; one-way liaison->main dashboard->dispatcher teamwork->noema. Cause: main ack 22:55 prose re, no ids, so answered asks counted open (repeat of t-091/liaison class). Fix: id-citing ack + gate row31427 (hq_append refuses prose-only re).
+- Orch (secondary, Reviews covered M-04/M-05): M-06 ack-without-id-cite x3+; M-07 claim-with-flip duplicate review 26457 learn2313+REV-2313 23:14-16 despite L-695. 30352 fm deadline 22:45 stale vs body re-own 23:20.
+- Noema: Drive1666 r-438 fresh pull; done1h66 lane_queue, json_writes0 shared, takeover on.
+- BRIEF 45985B (was 45507, other lanes; no new prose rule). L-698 taught, applied L-695..697, stamp L-698.
+- Fix check audit93: comm faults0 NOT (4, dashboard prose-re), 30352 by23:00 NOT (pending fm dl22:45), 31006 verdict still owed (own lane, SURGE head taken by others).
+- Check: comm faults0 for dashboard ids + 31427 claimed by 2026-12-14 00:20 EST; 31380 verdict.

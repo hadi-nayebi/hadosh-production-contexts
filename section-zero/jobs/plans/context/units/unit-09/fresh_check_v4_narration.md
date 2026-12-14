@@ -104,3 +104,30 @@ Fixer: Ravi subagent 40ab1592 (not the checker 139be2ff, not re-checkers d7a045d
 | P3 | "the origin sits at the bottom centre" → "the origin sits at the bottom, left of centre". |
 | P13 | "A brief card enters at the centre" → "A brief card enters right of centre". |
 Rebuilt with narr_pages.py rebuild (base unit-09-storyboard-v3.pdf, NARR_IMG panels_v3, NARR_P1_HEADER "Section Zero · Unit 9 · Language space · v4 · status", change line "v4 (fix 3): narration p12-20 corrected after re-check 3 · panels unchanged"). unit-09-storyboard-v4.pdf 20 pp, sha256 a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab; your_files copy identical. Page 1 header + change line and narration p2 (P1–P2) viewed after render. visual_gate --narration 91 → exit 0, pass True, score_out 91, 15/15, VISUAL STORY 1208, WHY 249. A fresh re-check (round 4) of P2, P3, P13 is still needed for 0 OFF.
+
+## Re-check round 4 — 2026-12-13 ~23:18 EST
+Re-checker: Ravi subagent c4423c53. I am not the author (5fd866b5), not the checker (139be2ff), not re-checkers d7a045de or a1a4c49a, and not fixers a0feed2d, d5f313ac or 40ab1592. Method: all 15 panels_v3/p01–p15.jpg (2048×1152) viewed at 1280 px with a 10×10 grid overlay (centre lines in red). Every P-block, beat line and WHY IT WORKS paragraph of VISUAL_NARRATION_v4.md was read against them. PDF: ~/workspace/your_files/section-zero/unit-09-storyboard-v4.pdf, sha256 a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab, 20 pp; cmp shows it identical to the plans copy. The PDF has no text layer (pdftotext output is empty), so pages 12–20 were rendered at 90 dpi and viewed. Page 14 (narration p3) reads "the origin sits at the bottom, left of centre" for P3. Page 18 (narration p7) reads "A brief card enters right of centre" for P13. Page 13 (narration p2) reads "the origin at the bottom, left of centre" for P2. Pages 15–17 and 20 match the md wording for P5–P11 and WHY IT WORKS. Banned words in the md: "thirteen", "transformer" and "road(s)" grep = 0.
+
+| Item | Verdict | note |
+|---|---|---|
+| P2 (changed) | CONFIRMED | Origin at x≈43%, y≈90%, so bottom, left of centre is right. Cluster top right (x≈80%, y≈33%). The boat arrow sits mid-shaft heading down, with beads behind it toward the cluster. |
+| P3 (changed) | CONFIRMED | Origin at x≈39%, y≈92%: bottom, left of centre. English rises up-left to its cluster (x≈18%, y≈40%) and orange Spanish up-right (cluster x≈73%, y≈52%). Both tags are present, and the boat sits near the Spanish tip. |
+| P13 (changed) | CONFIRMED | The slab spans x≈50–79%, so it is right of centre. It is bent, with thickness, and lettered "Attention Is All You Need" and "Google · 2017". The gold and orange directions and the dotted arc show around and behind it. |
+| P1 | CONFIRMED | Origin at the bottom, x≈41% (centre-left). Cluster at x≈64%, y≈48%. The boat arrow points up with the "boat" tag and wireframe boat at its tip. Balloon top left. |
+| P4 | CONFIRMED | Orange shaft from the left (x≈24%) to the cluster at x≈60%, y≈62%. Yellow arrow up, "barco" tag, wireframe boat above, two balloons top left. |
+| P5 | CONFIRMED | Origin at the bottom centre. Gold/boat on the left, orange/barco on the right, dotted arc across the top. |
+| P6 | CONFIRMED | Star at frame centre (x≈50%, y≈53%). Colours interleaved. barco orange at left, bateau teal at right, fune pink at lower left, boat at top. Sparks present; no balloon. |
+| P7 | CONFIRMED | Fan from the bottom-centre origin. bateau teal at right; Boot lilac and ghayegh green at far left; fune pink; boat gold and barco orange in the middle. Small arrows, boats and tags; two balloons. |
+| P8 | CONFIRMED | About 30 directions from the centre origin, colours interleaved, no tags, "This is language space." balloon. |
+| P9 | CONFIRMED | Five directions (lilac, pink, gold, orange, teal) from the bottom origin; several bead arcs. |
+| P10 | CONFIRMED | Ghost copies beside the shafts, a blue direction added, grey thread web. |
+| P11 | CONFIRMED | Ghosts gone, crisp lines, white pins at the tips. |
+| P12 | CONFIRMED | Blue chat bubble lower left. Orange calculator with the screen bar at top and the keypad lower right. English and Spanish from one origin, bead arc tip to tip. |
+| P14 | CONFIRMED | Denser web, more pins, two white non-translation directions. |
+| P15 | CONFIRMED | Gold shaft tagged "English" to the cluster at the upper centre (x≈49%, y≈42%). Boat arrow and wireframe on top; other directions faded below. |
+| Header / beat lines | CONFIRMED | Times and beat titles are consistent with the P-blocks. B085.1 is marked silent, and P6 has no balloon. |
+| WHY IT WORKS | CONFIRMED | Colours mixed round the origin (P6/P8), arc motif P5→P12→P13, ghosts snapping crisp (P10→P11), bubble→calculator (P12), push home (P15), wireframe boat first in Unit 5 (settled round 3). |
+
+Note only (not narration): on PDF pages 14 and 18, the beat heading for the next panel sits alone at the bottom of the page (B085, B086.6), and its panel starts on the next page. This is a layout nit, not OFF.
+
+OFF: 0

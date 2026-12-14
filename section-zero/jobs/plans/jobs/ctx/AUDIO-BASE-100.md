@@ -7,16 +7,16 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: pending
-updated: "2026-12-13 22:04 EST"
+updated: "2026-12-13 23:17 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "row AUDIO-BASE-100 owner dispatcher dl 2026-12-13 22:30 EST: gate proof after defect rows flip: 24722 done-unreviewed 21:53, 24682 pending blocked-landing dl22:05, 24602/24762/19720/19800 pending; expired re-owned TLDR-2157-1213 proof owner dispatcher"
+waiting_for: "re-owned dash-terminal 2026-12-13 23:17 EST: gate proof dl 2026-12-14 00:15 EST lane dispatcher after defect rows flip: 24602/24682/24762 done-unreviewed, 24802/24842 reviewed-ineffective (redo owed), 19720/19800 pending"
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
-claimed 7 EST AUDIO-BASE-100
+pending 7 EST AUDIO-BASE-100
 
 # AUDIO-BASE-100 — verify audio base layer 100% (gate for LAYER-BG rows 20555-20955)
 Minted MANIFESTO-1600: 11 LAYER-BG rows wait on AUDIO-BASE-100 (plans/context/LAYER1_BACKGROUND.md:6,47) but no such row existed in plans/jobs/ctx/ — gate with no owner. Hadi 2026-12-13 15:49: no visual layer until audio base verified 100% perfect.
@@ -31,3 +31,5 @@ Audit 2026-12-13 18:47 EST: FAIL, gate stays claimed. Report plans/context/repor
 - 2026-12-13 21:03 EST TLDR-2057-1213: stale-claim 133m (L-670) claimed->pending with owner/dl in waiting_for fm (L-669); 21 rows parked behind this gate, claimed-but-idle gate hid the bottleneck.
 
 - 2026-12-13 22:04 EST TLDR-2157-1213: expired dl re-owned, proof owner named.
+
+- DASH-TERMINAL 2026-12-13 23:17 EST: flag2245-3 check23:15 passed, live unmoved; promo candidate HQ dash-promo-20261213-2318 handed to main; gate proof re-owned dl 2026-12-14 00:15 EST dispatcher. Flip done only after re-audit passes every check.

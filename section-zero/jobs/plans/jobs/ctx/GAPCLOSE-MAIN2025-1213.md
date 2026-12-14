@@ -13,6 +13,27 @@ updated: "2026-12-13 23:14 EST"
 attempts: 1
 target_file: plans/jobs/ctx/23830.md
 report: plans/manifesto/20261213-21.md
+review:
+  job: "GAPCLOSE-MAIN2025-1213"
+  beat: "ALL"
+  pass: "CTXREV-2313-1213"
+  start: "23:15"
+  end: "23:20"
+  minutes: "5"
+  new_items: "1"
+  sourced_items: "1"
+  verified_ok: "4"
+  verified_wrong: "1"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "yes"
+  reviewer: "CTXREV-2313-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+- CTXREV-2313-1213 review: token main2025-1213 grep 23790=1 23830=2 manifesto-21=2; claimed_by fm noema-reviews/noema-learning present. WRONG: gaps_closed=1 claimed, stamp work with no CLOSED mark (L-693) -> measured 0.
 ---
 # GAPCLOSE-MAIN2025-1213 main2025-1213 answering r-395 r-396 r-397 t-088
 claimed=0 done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=1 gaps_opened=1 json_writes=0 plan_ready=no takeover ON. GH worst-case s128: GH1 combined fetch head 1cd91161 manifesto-21/23790/23830/ALLOCATION/NOEMA_NEXT + GH2 commit + GH3 post-commit grep; reserve GH4/GH5 STALE-only.

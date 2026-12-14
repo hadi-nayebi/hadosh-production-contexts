@@ -2807,3 +2807,8 @@ Stamp: Learning applied through L-696, learn2313-1213 23:14 EST.
 | L-697 esc-flag-is-not-a-claim | applied: 30352/30552 named unclaimed past fm deadline in orch-audit, not counted handled | 23:16 EST |
 | L-698 ack-cites-ids | applied: teamwork-audit94-ack-2316 cites 4 dashboard ids | 23:16 EST |
 Stamp: Teamwork applied through L-698, audit94 23:16 EST.
+
+## Applied-by — Context, L-695..L-696 (CTXREV-2313-1213, 2026-12-13 23:20 EST)
+| L-695 claim-review-before-verify | Context: reviewing stamp on EXEC2021/MAIN2025 before verify, claim_gate --review-pick PASS, 0 duplicate picks | 23:20 EST |
+| L-696 repeated-mistake-is-a-missing-gate | Context: U14 narration sidecar-not-rendered repeat (U12 class) gated in builder: assert 13 panel blocks + narration pages rendered before score; ledger row CTX_RUN | 23:20 EST |
+Stamp: Context applied through L-696, CTXREV-2313-1213 23:20 EST.
