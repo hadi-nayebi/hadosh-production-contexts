@@ -23,8 +23,8 @@
   {
    "label": "Fresh independent panel check",
    "weight": 10,
-   "done": 0.0,
-   "evidence": "fresh_check_v3 pending assembly (row 21888): 17/17 vs desc_v2 + defect measurable; visual_gate cap 79 until every panel fresh-CONFIRMED."
+   "done": 1.0,
+   "evidence": "fresh_check_v3.md fwd0223-1214: 17/17 eyeballed vs desc_v2 + defect measurable, sha256 17/17 vs panels_v3_DRIVE.md; minors named (6 v3 panels bare of balloons/labels, P16 weakest)."
   },
   {
    "label": "Strengths and weaknesses",

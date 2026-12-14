@@ -8,6 +8,10 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 out, ver, fresh = sys.argv[1:4]
 D = json.load(open(os.path.join(H, 'desc_v2.json'))); C = json.load(open(os.path.join(H, 'consolidation_v3.json'))); P = D['panels']
 fr = os.path.join(H, 'panels_v3')
+for _p in P:  # fwd0223: gate reads p['img'] exact; v3 panels are .png for 6 stems, desc_v2 names .jpg
+    _stem = os.path.splitext(_p['img'])[0]
+    for _e in ('.png', '.jpg', '.jpeg'):
+        if os.path.exists(os.path.join(fr, _stem + _e)): _p['img'] = _stem + _e; break
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
