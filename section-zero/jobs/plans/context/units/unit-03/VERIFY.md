@@ -6,8 +6,8 @@ Rows: 27897 anchors (B021–B036), 27937 frames P1–P9a, 27977 P10a–P19, 2801
 
 | row | panel/beat | time s | measured | pass/fail |
 |---|---|---|---|---|
-| 27937 | P1 B021 | staging 132.235 (f3967, beat-local mapped) | meanabs 5.746% px>32 22.685%; eyeball: top-down tray + readout [8] present but canoe/yacht/galleon + labels MISSING vs panel; ASR 4/4 t0/t1 132.056/133.056, frame inside | FAIL |
-| 27937 | P2 B021 | staging 134.605 (f4038) | meanabs 5.423% px>32 22.218%; eyeball: readout [8, −5] correct, boats + labels still MISSING vs panel; ASR 9/9 133.556/135.416 | FAIL |
+| 39971 | P1 B021 | staging 132.235 (f3967) | re-verify 2026-12-14 06:31 EST different worker from 38804/29892 producer: after-03967.png 954473B sha256 3d8c962e4593bc070ad6e4708a62e9a0559a5762547ed50e046c6464e54b4e29 exact vs 38804 shared; eyeball myself canoe/yacht/galleon + labels + c.1600 + slider + [8] present; meanabs 5.746->5.229% px>32 22.685->19.836 residual explained background-still (outside-tray wood 6.484% unchanged, blurred cer-b21-workshop8 vs sharp panel) held AUDIO-BASE-100, not boats; gap corrected 133.699483-125.735=7.964s not ~4.95s; supersedes 27937 FAIL row | PASS (explained) |
+| 39971 | P2 B021 | staging 134.605 (f4038) | re-verify 2026-12-14 06:31 EST different worker: after-04038.png 948642B sha256 2daff6f3ec3aca1e2e4a5aa4ee1d750fa3975a7b6678b9dd04e570e3b5c69531 exact; eyeball myself same tray canoe/yacht/galleon + labels + [8, -5]; meanabs 5.423->4.664% px>32 22.218->18.692 residual explained background-still AUDIO-BASE-100 as P1; P3 after-04149.png 883055B sha256 0b480906d12ac33519d5ed86eca3266458cae7f799d89acc8ed0020635004674 exact = before, tilt untouched; gap 7.964s; supersedes 27937 FAIL row | PASS (explained) |
 | 27937 | P3 B021 | staging 138.285 (f4149) | meanabs 0.982% px>32 1.098%; eyeball identical (tilt done, 3 boats on line, [8, −5]); ASR 15/15 135.716/139.096 | PASS |
 | 27937 | P4 B022 | staging 143.425 (f4303) | meanabs 1.020% px>32 1.148%; eyeball identical (galleon + brown loop, Size); residual = panel JPEG + ~+1 level uniform (median abs diff 1); ASR 17/17 139.761/144.181 | PASS (explained) |
 | 27937 | P5 B022 | staging 145.645 (f4369) | meanabs 0.951% px>32 0.990%; eyeball identical (dashed vertical guide through galleon); ASR 9/9 144.641/146.301 | PASS |
@@ -48,3 +48,5 @@ Update (39931 ESC-B026-SHIFT-0430, dispatcher worker, 2026-12-14 06:00 EST; diff
 Update (30752, main0545-1214, 2026-12-14 05:47 EST): P29 FAIL row above superseded by PASS (explained) row; 30752 flips done on this VERIFY + 38037 landed proof. token main0545-1214
 
 Update (main0555-1214, 2026-12-14 05:57 EST): P29 PASS (explained) row landed with 30752 flip answering r-501. token main0555-1214
+
+Update (39971 ESC-B021-VERIFY-0430, dispatcher worker, 2026-12-14 06:31 EST; different worker from 38804/29892 producer): P1/P2 rows above updated FAIL->PASS (explained) on 38804 eyeball proof re-measured myself (frame sha exact listed in rows, gap 7.964s, residual background-still AUDIO-BASE-100). Row 29892 flip state verified in its file: status done, effective yes (dash-0405 review, landed staging 21926eb), waiting_for still cites 39971 dl05:00 — that owed different-worker VERIFY update is this update, so 29892 needs no further flip. gaps_closed=0 json_writes=0 token esc39971-0631.

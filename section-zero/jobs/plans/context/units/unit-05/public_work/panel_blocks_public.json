@@ -1,0 +1,214 @@
+{
+ "1": [
+  "Into the computer, both prints recalled",
+  "Hinge from Unit 4, comic style. The camera has slid along the table to the cream computer and pushes into its screen. The dark glass fills most of the frame with one small glowing dot at its centre, and zoom streaks at the edges carry the push."
+ ],
+ "100": [
+  "Into the computer, both prints recalled",
+  "Four moments of ONE move on one ease curve. At 0.0 s the camera pushes into the screen. At about 0.8 s the screen fills the frame and only the dot is left. At about 1.6 s the dot opens into a small print. At about 2.4 s the print is near full (P2). There is no hold on the dot and no pop. The camera depth and the dot-to-print scale share the same smooth-step timing."
+ ],
+ "104": [
+  "Into the computer, both prints recalled",
+  "In the void, as the dot has opened, both kept workshop pictures are recalled at once: the first print (the tray photograph: size × history photograph of the tray) comes forward, centre-left and bright, slightly tilted toward the camera; the speed print hangs dimmed behind it, upper right, waiting for the speed line. Both are real Blender planes carrying the actual print images, lit softly. Next the first print's background is stripped (P101–P103, P107) and the speed print's at the speed line (P120), so only arrows remain as the main characters."
+ ],
+ "2": [
+  "The first print's arrows come out",
+  "The first photograph, the size × history print of the tray, hangs in the dark void with a cream border and a soft glow, slightly tilted. Twelve printed tags plus one unlabelled dot (cutter) are visible. \"Remember this photograph?\" lands as the print settles at full size, continuing P100's growth."
+ ],
+ "3": [
+  "The first print's arrows come out",
+  "The camera moves closer over the same print. An earlier version turned and tilted the print the opposite way here; that flip is gone."
+ ],
+ "101": [
+  "The first print's arrows come out",
+  "The print is close and square to the camera. Each printed arrow is traced by a lit tube with a cone head lifting a hair off the paper, from the printed origin to the printed dot.: the cream tags lift with the arrows and sit above the tubes (houseboat, hovercraft, speedboat and yacht taken from a print-only twin render with the same camera), so no head covers a word; the handwritten axis labels stay readable underneath. The picture sits above its own caption band so both caption lines fit. Rendered in Blender from the print photograph, arrows placed from the photo pixel data."
+ ],
+ "102": [
+  "The first print's arrows come out",
+  "Same camera, no flip. The print background fades to about a quarter brightness while the thirteen lit arrows rise slightly and stay exactly where the print drew them, so the viewer sees the arrows come OUT of the picture. This happens on \"Together they gave each word a direction\"."
+ ],
+ "4": [
+  "The first print's arrows come out",
+  ": the thirteen arrows from one glowing origin in the void, seen from above. Its layout does not match the printed lines (FLAGS), so the target replaces it with P102→P103's registered arrows. It is kept so the change is visible."
+ ],
+ "103": [
+  "",
+  "The print is gone and only its thirteen arrows remain, in the same place and orientation. This panel is still the top-down camera; during the silent beat the camera then eases to oblique, and P107 shows where that ease lands. Rendered with the same lit-tube rig and data."
+ ],
+ "107": [
+  "",
+  "The print is gone and the camera has eased from top-down to a low oblique angle, the same arrows and the same lit origin, so the thirteen tubes stand in space as objects for the first time. The print's twelve cream tags ride with their tips, dimmed to about half, so every printed boat word stays attached to its arrow until the orbit brings them back to full. The cutter arrow stays untagged, exactly as on the print, where the cutter is an unlabelled dot (P2, P101)."
+ ],
+ "5": [
+  "",
+  "for the silent beat: the camera tilts to a lower oblique view of the same flat arrows. It differs from P4 only slightly, which is why moves the background vanish into this beat (P103) so the silent beat carries the lift."
+ ],
+ "6": [
+  "Speed, and the second print",
+  "A thin white speed axis rises from the origin with a handwritten \"speed\" label while the arrows are still flat. Flag the axis must be a lit tube with a shaded cone head (that lit tube-and-cone axis look, speed label included, is shown in P121 frame 3); its growth out of the origin on \"its own axis\", seen from a low side camera, is shown in P108."
+ ],
+ "108": [
+  "Speed, and the second print",
+  "Three frames of one move from a low, level side camera at the origin. Frame 1, \"Then we gave speed its own axis\": a thin lit tube with a cone head grows straight up out of the origin, handwritten \"speed\" label beside its head; the coloured arrows still lie flat. Frame 2, \"That third number lifted some arrows above the plane\": every arrow rises or sinks smoothly by its speed value. Frame 3, \"and sent others below it\": full lift; faint flat ghosts with dashed drop lines remain only on the three fastest (speedboat, hovercraft, runabout) and three slowest (houseboat, coracle, canoe). No plane is drawn: the level camera makes screen-up mean above. The camera then rises to the speed print view (P120)."
+ ],
+ "7": [
+  "Speed, and the second print",
+  "Each arrow lifts or sinks by its speed value, with a faint ghost and dashed drop link on most arrows. Flag too busy on a phone and there is no plane cue. Shown in P108: a low side camera with the lift animated, ghosts kept only for the three fastest and three slowest."
+ ],
+ "120": [
+  "Speed, and the second print",
+  "One pinhole camera was fitted to the speed print; each fitted tip was then moved onto the camera ray through its printed tip, so our thirteen lit 3D arrows, rendered through that camera, lie on the print's arrows: print origin = 3D origin, printed tips = our tips. Four steps: (1) the speed print comes close; (2) our arrows on its arrows; (3) the print fades to about 28% and the arrows stay put; (4) the print is gone and only its arrows remain. The camera is set before the print appears, so nothing flips. The title fits the panel."
+ ],
+ "8": [
+  "Each boat at its tip",
+  "The same 3D arrows with a cream word tag just past every head, so each boat sits at its arrow's tip. Flag the layout differs from P7 because of a camera jump. The target joins P7→P8→P9 with one continuous orbit and the tags never reshuffle: shown in P121."
+ ],
+ "121": [
+  "Each boat at its tip",
+  "Three frames of ONE continuous orbit about the origin: the camera starts on the speed-print view where P120 ended, swings about 35°, then reaches a three-quarter view about 70° round and slightly higher. The same thirteen lit arrows in the print's colours; five tracked tags ride on their own tips in every frame; the last frame adds three dim lit axes drawn as thin lit tubes with shaded cone heads (the look), handwritten size, history and speed, the speed axis standing vertical with its label beside its cone."
+ ],
+ "9": [
+  "Each boat at its tip",
+  "Three-quarter view from the other side, with three thin axes (size, history, speed) and dimmer tags as \"But what makes them all boats?\" ends. Flag the axes are flat strokes. Flag the tag positions reshuffle from P8."
+ ],
+ "122": [
+  "One more direction",
+  "Three frames of ONE smooth camera swing: from the P121 three-quarter view (axes fading out) round to head-on along the new direction, at the P120 print camera's bearing. The same lit arrows, the same colours in every frame: each boat word keeps the print/film colour it got at the first lift (P101) for the whole unit, so the head-on fan of the film (P10) is visibly the same object, not a new one. Times follow \"What they share needs one more direction, perpendicular to all three\"."
+ ],
+ "10": [
+  "One more direction",
+  "Film frame: the head-on fan of thirteen arrows round a soft origin glow. Its arrangement is the second photograph's pattern. Flag nothing bridges P9's colour map and layout to this fan. Shown in P122: one smooth swing from the P121 three-quarter view to head-on, the SAME arrows in the one colour map the whole unit now uses (P101–P103 and P107 re-rendered in it)."
+ ],
+ "124": [
+  "One more direction",
+  "Frame 1, \"In the workshop, there was no room for it\": the head-on fan from P122 with a ghost of the print's rectangular frame drawn as thin warm lit lines around it, the workshop's limit. Frame 2, \"In here, there is\": the camera eases about thirty degrees aside, the frame widens, tilts with the view and fades, and a thicker warm-white fourth direction runs out of the frame's plane from the origin, the shaft the whole bundle shares from the slow reveal on."
+ ],
+ "11": [
+  "One more direction",
+  "Held head-on frame at the end of the recede, with faint recede rings. Flag \"no room in the workshop / in here there is\" has no picture. Shown in P124: a ghost of the print frame round the fan that widens and fades on \"In here, there is\" while the fourth direction runs out of its plane."
+ ],
+ "12": [
+  "The slow reveal",
+  "\"Look closer\": a slow push-in, head-on, on the same thirteen tips, the shafts running straight back behind them. Flag some head-on cones read as balls. Flag is covered by P123: the camera turns off the axis far enough that every head shows a side. At about nine degrees the heads still read end-on, so the target is the thirty-eight to thirty-nine degrees that P114 and P123 show."
+ ],
+ "13": [
+  "The slow reveal",
+  "Reveal 1/4: the camera eases off the axis and the shafts begin to show depth. Flag a bright hub where they cross reads as \"they start here\", just before \"They don't start here\". The target removes that glow and lets the shafts run on: shown in P123."
+ ],
+ "123": [
+  "The slow reveal",
+  "The camera has eased about thirty-nine degrees off the axis, so every cone shows its side, as in P114. The thirteen lit shafts are solid just behind their tips, then fade into the dark over the next stretch; the far origin sixty units back lies outside the frame, so no meeting point and no glow appear. The only glow comes later, the real far origin in P14."
+ ],
+ "14": [
+  "The slow reveal",
+  "Reveal 2/4: the camera steps back to a high three-quarter view, with the tips on the right and the shafts converging on a small far origin on the left, revealed on \"much, much farther away\". It holds about two seconds."
+ ],
+ "105": [
+  "The sideways turn, zoom out then in",
+  "A far side view of the whole shaft, about 100 units long, origin glowing left. The tips differ by 3.2% of the length at most, so the bundle reads as one needle, one direction. The camera dollies out continuously from P14 on \"From the side\"."
+ ],
+ "15": [
+  "The sideways turn, zoom out then in",
+  "side view from a closer distance. The spread is about 10% of the visible length, so it does not yet read as \"runs together\". Replaced in timing by the P105 zoom-out followed by the P106 zoom-in, and kept so the change is visible."
+ ],
+ "106": [
+  "The sideways turn, zoom out then in",
+  "The camera dollies along the bundle to a close side view at the tip end. Only here, after the far shot proved one direction, does the small separation between the thirteen tips become readable."
+ ],
+ "16": [
+  "Straight or local",
+  "low view from behind the far origin up the whole length. Flag \"two ways\" with one way shown."
+ ],
+ "110": [
+  "Straight or local",
+  "A far side shot with the origin glowing at the left. Every shaft runs as one straight bundle to its tip at the right, with no marker yet. The camera holds still for the whole sentence so the straight reading settles."
+ ],
+ "111": [
+  "Straight or local",
+  "A second marker, the same glow as the origin but ghosted, splits off the distant origin and glides up the shared shaft toward the tips in one continuous move. Behind it the bundle is a single straight line. Ahead of it the arrows restart from the marker and begin to fan out; at this mid-glide moment the spread is still modest, and the sharp fan lands in P112 when the camera settles on the marker."
+ ],
+ "17": [
+  "Straight or local",
+  "bend panel: a single stem bending near a small local origin into thirteen 3D directions."
+ ],
+ "112": [
+  "Straight or local",
+  "The camera settles close on the marker. The thirteen short arrows fan out in their three local directions around it. A faint dashed line keeps the straight shared run visible behind, back to the distant origin."
+ ],
+ "18": [
+  "Straight or local",
+  ": back to the straight lines, seen high from behind the far origin."
+ ],
+ "113": [
+  "Straight or local",
+  "The marker slides back down the shaft into the distant origin. The arrows' fan collapses as it goes, and the bundle is straight again in the far side shot."
+ ],
+ "19": [
+  "Same way all along",
+  "Near head-on at the tips with the word tags on: the tips look far apart. Flag \"On the tray\" has no tray recall. Shown in P126 frame 1: a faint ghost of the first print behind the tips for this line."
+ ],
+ "126": [
+  "Same way all along",
+  "Frame 1, \"On the tray, those tips looked far apart, as if each boat pointed its own way\": the P123 off-axis view of the tips with a faint ghost of the first print (the tray photograph, tray photograph) hanging behind them, so \"on the tray\" is a recall the viewer sees. Frame 2, \"They've been pointing the same way all along\": the camera pulls back to the SAME far side shot as P105, origin glowing on the left, one narrow bundle. Frame 2 reuses the P105 render small, because the camera is the same by design and the image must not repeat full size."
+ ],
+ "20": [
+  "Same way all along",
+  "Pull back to a view from above: the same thirteen arrows are one narrow bundle from the far origin, \"pointing the same way all along\". Flag this is a different, wider view. Shown in P126 frame 2: the SAME far side shot as P105/P110, origin always left."
+ ],
+ "21": [
+  "The average, boatness",
+  "Side view of the bundle with a thicker warm-white average arrow through its middle. Flag the average is half hidden and has no arrival. Shown in P134: it grows from the origin while the coloured arrows ease to 60%."
+ ],
+ "134": [
+  "The average, boatness",
+  "Far side shot, origin left, the P131 camera. Frame 1, \"This middle arrow\": a warm-white arrow starts out of the far origin, about a third of its length. Frame 2: it grows along the middle of the bundle, thicker than the coloured arrows, which ease down. Frame 3, \"is their average\": full length, brightest thing in frame, the coloured arrows at sixty percent (the P131 base)."
+ ],
+ "131": [
+  "The average, boatness",
+  "Wire diagrams of all the boats stream right to left across the top band at a steady speed while the shaft holds still. The camera does not move."
+ ],
+ "22": [
+  "The average, boatness",
+  ": the coloured arrows dim, the average brightens and a \"boatness\" tag appears at its tip."
+ ],
+ "132": [
+  "The average, boatness",
+  "The cream \"boatness\" tag appears under that boat and a dashed leader drops to the average arrow's tip."
+ ],
+ "23": [
+  "The average, boatness",
+  "Closer: a handwritten \"a made-up word\" note beside the boatness tag on the average arrow while the coloured arrows stay dim. Balloons: \"You won't find it in a typical dictionary.\" / \"We made it up.\""
+ ],
+ "24": [
+  "The average, boatness",
+  "The tag splits \"boat · ness\", with handwritten kind·ness and dark·ness above and below. Flag they float loose. The target stacks the three as a column with the ·ness parts aligned, so boat· stands out as the odd one: shown in P133."
+ ],
+ "133": [
+  "The average, boatness",
+  "Same view as P24, coloured arrows dim. kind·ness and dark·ness in handwriting and the cream boat·ness tag stack as one column, the ·ness parts aligned under each other, so boat· stands out as the odd one, a thing rather than a quality, with a soft glow. A dashed leader ties the tag to the average arrow's tip."
+ ],
+ "25": [
+  "The average, boatness",
+  "The thirteen word tags return dimly at the tips while the boatness tag glows brightest. Flag nothing marks it as the word to hold. Shown in P135: a steady glow and one pulse on \"Hold on to that word\"."
+ ],
+ "135": [
+  "The average, boatness",
+  "Close on the tips with the P106 camera, coloured arrows dimmed, the average bright, each tip's boat word as a small dim tag. Frame 1, \"Still, you can guess what it means… What makes a boat a boat\": the boatness tag on the average arrow keeps a steady warm glow while the others dim. Frame 2, \"Hold on to that word\": one soft pulse ring opens from the tag and fades, the glow stays into the last line. The tag look is the one Unit 10 recalls (Unit 10): reveal 1 of 4."
+ ],
+ "26": [
+  "Back to the local origin",
+  "The camera is just past the tips beside the white average arrow, looking back down it, with the shafts receding to the origin."
+ ],
+ "114": [
+  "Back to the local origin",
+  "Looking back from beyond the tips, the same ghosted marker as \"straight or local\" reappears where the fan opens: the same material and size ratio as P111–P113 (the look Unit 10 Unit 10 recalls) and the only glow in frame, since the far origin is hidden. The camera starts about 38° off the axis so every head reads as a cone, then settles toward the axis (P141), where the tips spread into the second photograph's pattern."
+ ],
+ "27": [
+  "Back to the local origin",
+  "The camera is on the axis, head-on from beyond the tips: the shafts line up and the thirteen tips with their tags spread in the film's held pattern, the same as P10/P11, which is the second photograph's arrangement."
+ ],
+ "141": [
+  "Back to the local origin",
+  "Over the opened marker fan, a ghost of the second photograph fades in at about 20% for roughly one second and then out, so \"the pattern from our second photograph comes back into view\" is shown rather than claimed."
+ ]
+}

@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "ESC-B021-VERIFY-0430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B021-VERIFY-0430.md",
+   "context/units/unit-03/VERIFY.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-B021-VERIFY-0430.md": [
+    0,
+    532
+   ],
+   "VERIFY.md": [
+    13589,
+    14916
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row39971 VERIFY P1/P2 PASS explained different-worker, 29892 done verified",
+  "enqueued_at": 1797247824.5336945
+ },
+ {
+  "job_id": "ALARM-CLOSE-8-0315",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/35321.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row35321 recheck 06:29 still blocked 2144-1+2245-2, esc 0628 dl07:15, released pending re-owned dispatcher dl07:20",
+  "enqueued_at": 1797247839.5124826
+ },
+ {
+  "job_id": "ESC-HQ-SIMILARITY-GATE-0620",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py",
+   "context/reports/ESC-HQ-SIMILARITY-GATE-0620.md",
+   "hq/noema/drive_send.py",
+   "jobs/ctx/45279.md"
+  ],
+  "lines_added": 370,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "ESC-HQ-SIMILARITY-GATE-0620.md": [
+    0,
+    1171
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 45279: >=95% near-duplicate body gate (token/time/id ignored) in hq_append.py + drive_send.py, planted n-1293/n-1297 refused, new body passes, --test/--selftest exit0",
+  "enqueued_at": 1797247977.6405709
+ },
+ {
+  "job_id": "SYNC-MERGE-0643",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/B016.md",
+   "context/B022.md",
+   "jobs/ctx/1560.md",
+   "jobs/ctx/1561.md",
+   "jobs/ctx/1567.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/41371.md",
+   "jobs/ctx/44811.md",
+   "jobs/ctx/44851.md",
+   "jobs/ctx/44891.md",
+   "jobs/ctx/44931.md",
+   "jobs/ctx/45011.md",
+   "jobs/ctx/45319.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B015.md": [
+    42823,
+    43342
+   ],
+   "B016.md": [
+    39442,
+    39812
+   ],
+   "B022.md": [
+    37193,
+    37590
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0643",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/public_work/choreography_public.md",
+   "context/units/unit-05/public_work/drawn_text_public.json",
+   "context/units/unit-05/public_work/narr_public.md",
+   "context/units/unit-05/public_work/panel_blocks_public.json",
+   "context/units/unit-05/public_work/target_panels_clean/_drawn_text.json",
+   "context/units/unit-05/public_work/transcript_public.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1244,
+  "lines_removed": 256,
+  "beat_bytes": {
+   "choreography_public.md": [
+    0,
+    5710
+   ],
+   "narr_public.md": [
+    0,
+    12211
+   ],
+   "transcript_public.md": [
+    0,
+    1799
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

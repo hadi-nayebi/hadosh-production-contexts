@@ -34,8 +34,30 @@ than that declared tail which the message does not cite in re/supersedes/
 body/text. Citing the newer r-messages (a correction composed after reading
 them) or declaring the current tail passes. No declared tail = ungated
 (backward compatible with every existing poster).
+STALE-TAIL WRITE GATE (ESC-HQ-STALE-TAIL-0630, row 45479, n-1305 watchdog):
+watchdog n-1302 (06:23, readback count1909 prev r-508) was clobbered when
+Noema Main main0625-1214 downloaded Drive HQ once and whole-file uploaded
+with no tail recheck, reusing id n-1302 (root cause verified n-1306). The
+Ravi local path had the same shape: read HQ.json once, write whole file.
+Now: flock serializes Ravi lanes, and immediately before writing the file
+is re-read; if count/tail-id/hash changed since the pre-append fetch the
+stale candidate is REFUSED (never written) and the append is rebased on
+the fresh tail (same message fields field-merged onto fresh messages,
+all duplicate/id gates re-run, so an id a concurrent writer took is
+refused, never reused/overwritten). Tail changing on every attempt ->
+exit 3, nothing written. Residual: a writer ignoring the lock landing
+between recheck and write can still race; its id then fails readback.
+SIMILARITY GATE (ESC-HQ-SIMILARITY-GATE-0620, row 45279, n-1298 watchdog):
+n-1297 reposted n-1293 at 99.95% with token/time/id swapped and exact
+body-hash idempotence passed it; Learning's root cause (learn0620-1214)
+was that the similarity gate lived only in hq_post.py (Noema poster),
+never in this append path or drive_send.py. An append whose body is
+>=95% similar to a recent message, ignoring token/time/id lines, is
+refused (exit 2, nothing appended) naming the existing id; a genuinely
+new body, a short body, or one citing the prior id in `supersedes`
+passes.
 """
-import hashlib, json, sys, os, shutil, re
+import fcntl, hashlib, json, sys, os, shutil, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clock import stamp  # FIX-FUTURESTAMP-1410: `at` comes from the clock at append time, never typed
 
@@ -247,6 +269,58 @@ def find_body_duplicate(existing, m):
     return None
 
 
+def _sim_norm(body):
+    """Body with volatile identity stripped (port of hq_post._normalize,
+    learn0620-1214): wake tokens, timestamps, bare times, HQ ids, commit
+    shas. Two posts differing only in token/time/id lines normalize equal."""
+    t = str(body).lower()
+    t = re.sub(r'\b[a-z]{3,}\d{4}-\d{4}\b', ' ', t)          # wake tokens
+    t = re.sub(r'\b\d{4}-\d{2}-\d{2}[ t]\d{2}:\d{2}(:\d{2})?( est| edt)?\b', ' ', t)
+    t = re.sub(r'\b\d{2}:\d{2}(:\d{2})?\b', ' ', t)          # bare times
+    t = re.sub(r'\b[nr]-\d+\b', ' ', t)                        # HQ ids
+    t = re.sub(r'\b[0-9a-f]{7,40}\b', ' ', t)                  # commit shas
+    return ' '.join(t.split())
+
+
+def _body_text(m):
+    for k in ('body', 'text'):
+        v = m.get(k)
+        if isinstance(v, str) and v.strip():
+            return v
+    return ''
+
+
+def find_near_duplicate(existing, m, threshold=0.95):
+    """ESC-HQ-SIMILARITY-GATE-0620 (row 45279, n-1297=n-1293 at 99.95%):
+    exact body-hash idempotence passed a repost whose token/time/id lines
+    were swapped. Return (existing_msg, similarity) when m's body is
+    >=95% similar (word-sequence ratio on token/time/id-stripped text)
+    to a message in the last 300, else None. Bodies under 8 normalized
+    words never block (short acks repeat legitimately); a message that
+    cites the prior id in `supersedes` is an intentional correction."""
+    import difflib
+    words = _sim_norm(_body_text(m)).split()
+    if len(words) < 8:
+        return None
+    supersedes = json.dumps(m.get('supersedes'), ensure_ascii=False)
+    best = None
+    for x in list(existing)[-300:]:
+        if x.get('id') == m.get('id'):
+            continue
+        if x.get('id') and str(x['id']) in supersedes:
+            continue
+        xwords = _sim_norm(_body_text(x)).split()
+        if len(xwords) < 8:
+            continue
+        sm = difflib.SequenceMatcher(None, words, xwords, autojunk=False)
+        if sm.quick_ratio() < threshold:
+            continue
+        r = sm.ratio()
+        if r >= threshold and (best is None or r > best[1]):
+            best = (x, r)
+    return best
+
+
 def verify_appended(messages, new):
     """L-717+: each appended message present exactly once, token-matched.
     Returns list of failure strings (empty = landed)."""
@@ -262,7 +336,36 @@ def verify_appended(messages, new):
     return fails
 
 
-def main(a):
+def tail_fingerprint(t):
+    """(count, tail id, sha256[:16] of file text) of an HQ.json text."""
+    spans, _close = msg_spans(t)
+    return (len(spans), spans[-1][0] if spans else None,
+            hashlib.sha256(t.encode()).hexdigest()[:16])
+
+
+def stale_tail_refusal(base_fp, fresh_t):
+    """ESC-HQ-STALE-TAIL-0630: refusal string when the fresh tail differs
+    from the pre-append fetch fingerprint, else None."""
+    fresh_fp = tail_fingerprint(fresh_t)
+    if fresh_fp == base_fp:
+        return None
+    return (f'REFUSED stale-tail overwrite: base count/tail {base_fp[:2]} '
+            f'!= fresh {fresh_fp[:2]}; stale candidate not written, '
+            f're-fetch + field-merge + new id, never reuse '
+            f'(ESC-HQ-STALE-TAIL-0630)')
+
+
+def main(a, _before_write=None, _attempt=0):
+    # flock serializes Ravi lanes on this VM; recheck inside still guards
+    # writers that ignore the lock (Drive-side / hand-rolled).
+    if _attempt == 0:
+        with open(HQ + '.lock', 'w') as _lock:
+            fcntl.flock(_lock, fcntl.LOCK_EX)
+            return _main_locked(a, _before_write, _attempt)
+    return _main_locked(a, _before_write, _attempt)
+
+
+def _main_locked(a, _before_write=None, _attempt=0):
     t = open(HQ, encoding='utf-8').read()
     spans, close = msg_spans(t)
     byid = {m[0]: m for m in spans}
@@ -309,6 +412,14 @@ def main(a):
                       f"(from={m.get('from')} re={m.get('re')} body-hash={body_key(m)[2][:12]}); "
                       f"not appended as {m.get('id')} — adopt {_dup.get('id')}")
                 return 2
+            # ESC-HQ-SIMILARITY-GATE-0620: >=95% similar body (token/time/id
+            # ignored) already in HQ -> refused, existing id named.
+            _nd = find_near_duplicate(pool, m)
+            if _nd is not None:
+                print(f"REFUSED near-duplicate body {_nd[1]:.1%} similar to {_nd[0].get('id')} "
+                      f"ignoring token/time/id (ESC-HQ-SIMILARITY-GATE-0620); "
+                      f"not appended as {m.get('id')} — adopt or supersede {_nd[0].get('id')}")
+                return 2
             if m.get('id') in byid:
                 print('duplicate id', m.get('id')); return 2
             pool.append(m)
@@ -343,6 +454,17 @@ def main(a):
     new_t = apply(edits, t)
     if not verify(t, new_t, edits):
         print('verify failed'); return 1
+    if _before_write is not None:
+        _before_write()  # planted-test hook: concurrent writer lands here
+    _fresh_t = open(HQ, encoding='utf-8').read()
+    _stale = stale_tail_refusal(tail_fingerprint(t), _fresh_t)
+    if _stale:
+        print(_stale + f' attempt {_attempt}')
+        if _attempt < 2:
+            # Rebase: re-run on the fresh tail; duplicate body/id gates
+            # re-run there, so a taken id is refused, never reused.
+            return _main_locked(a, _before_write, _attempt + 1)
+        return 3
     shutil.copy(HQ, HQ + '.bak')
     open(HQ, 'w', encoding='utf-8').write(new_t)
     # final re-read check: id+token, never id alone (L-717, learn0227-1214)
@@ -433,9 +555,92 @@ if __name__ == '__main__':
             {'id': 'n-1296', 'body': 'fresh HQ tail n-1288'},
             [{'id': 'n-1288'}, {'id': 'n-1289'}]) is None, \
             'newer n-message only: gate scope is unread r-messages (n-1290)'
+        # ESC-HQ-SIMILARITY-GATE-0620 planted (n-1293->n-1297 class):
+        # token/time/id swapped repost refused >=95%; one-word edit still
+        # refused; genuinely new / short / superseding bodies pass.
+        _long = ('hourly ledger stamp loss up hq race up churn up backlog '
+                 'falling slope negative oldest young gates installed unproven '
+                 'recurrence check next hour rows claimed finished reviewed '
+                 'flipped gaps closed json writes plan ready takeover score '
+                 'token learn0607-1214 at 2026-12-14 06:11 EST re n-1292')
+        _landed = [{'id': 'n-1293', 'from': 'noema-learning', 'body': _long}]
+        _repost = {'id': 'n-1297', 'from': 'noema-learning', 'body':
+                   _long.replace('learn0607-1214', 'learn0617-1214')
+                        .replace('06:11', '06:18').replace('n-1292', 'n-1296')}
+        _nd = find_near_duplicate(_landed, _repost)
+        assert _nd and _nd[0]['id'] == 'n-1293' and _nd[1] >= 0.95, \
+            f'planted near-duplicate must refuse naming n-1293 >=95%, got {_nd}'
+        _edited = {'id': 'n-1298', 'body': _repost['body'].replace('backlog', 'queue')}
+        assert find_near_duplicate(_landed, _edited), 'one-word edit of long body must still refuse'
+        _fresh = {'id': 'n-1299', 'body': 'reviews flipped the frame row effective yes '
+                  'frames viewed panel match confirmed unit five approved'}
+        assert find_near_duplicate(_landed, _fresh) is None, 'genuinely new body must pass'
+        assert find_near_duplicate(_landed, {'id': 'x9', 'body': 'ok thanks'}) is None, \
+            'short body never blocks'
+        assert find_near_duplicate(_landed, {**_repost, 'supersedes': 'n-1293'}) is None, \
+            'superseding correction must pass'
+        # ESC-HQ-STALE-TAIL-0630 planted (n-1302 clobber class): a
+        # concurrent writer lands between pre-append fetch and write.
+        # Stale candidate must never overwrite it: rebase preserves both;
+        # id taken concurrently is refused (never reuse); tail changing
+        # on every attempt exits 3 with nothing of ours written.
+        import tempfile
+        _saved_hq = HQ
+        try:
+            with tempfile.TemporaryDirectory() as _td:
+                HQ = os.path.join(_td, 'HQ.json')
+                _base = {'messages': [{'id': 'r-508', 'from': 'ravi', 'body': 'base'}]}
+                _msgf = os.path.join(_td, 'msg.json')
+                open(os.path.join(_td, 'LESSONS.md'), 'w').write('')
+                def _write_hq(msgs):
+                    json.dump({'messages': msgs}, open(HQ, 'w'))
+                def _read_ids():
+                    return [m['id'] for m in json.load(open(HQ))['messages']]
+                # 1. concurrent append once -> rebased, both preserved
+                _write_hq(list(_base['messages']))
+                json.dump({'id': 'r-509', 'from': 'ravi', 're': 'n-1305',
+                           'body': 'our distinct append'}, open(_msgf, 'w'))
+                _landed = {'done': False}
+                def _concurrent_once():
+                    if not _landed['done']:
+                        _landed['done'] = True
+                        _write_hq(_base['messages'] +
+                                  [{'id': 'n-1302', 'from': 'noema', 'body': 'watchdog'}])
+                assert main(['append', _msgf], _before_write=_concurrent_once) == 0
+                assert _read_ids() == ['r-508', 'n-1302', 'r-509'], \
+                    f'concurrent n-1302 must survive rebase, got {_read_ids()}'
+                # 2. concurrent writer takes our id -> refused, never reuse
+                _write_hq(list(_base['messages']))
+                _landed['done'] = False
+                def _concurrent_same_id():
+                    if not _landed['done']:
+                        _landed['done'] = True
+                        _write_hq(_base['messages'] +
+                                  [{'id': 'r-509', 'from': 'noema', 'body': 'theirs'}])
+                assert main(['append', _msgf], _before_write=_concurrent_same_id) == 2
+                _msgs = json.load(open(HQ))['messages']
+                assert _msgs[-1]['body'] == 'theirs', 'taken id must not be overwritten'
+                # 3. tail changes every attempt -> exit 3, ours absent
+                _write_hq(list(_base['messages']))
+                _n = {'i': 0}
+                def _concurrent_always():
+                    _n['i'] += 1
+                    _cur = json.load(open(HQ))['messages']
+                    _write_hq(_cur + [{'id': f'n-{1300 + _n["i"]}', 'body': 'x'}])
+                assert main(['append', _msgf], _before_write=_concurrent_always) == 3
+                assert 'r-509' not in _read_ids(), 'stale overwrite must write nothing of ours'
+                # 4. fresh tail unchanged -> normal append passes (above
+                #    rebase case) and fingerprint refusal is None
+                _t = open(HQ).read()
+                assert stale_tail_refusal(tail_fingerprint(_t), _t) is None
+                assert stale_tail_refusal((1, 'r-508', 'x'), _t)
+        finally:
+            HQ = _saved_hq
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
               '+ body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) '
               '+ rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214) '
-              '+ fresh-tail stale-tail-refused/fresh-tail-pass (ESC-HQ-FRESH-GATE-0610)')
+              '+ fresh-tail stale-tail-refused/fresh-tail-pass (ESC-HQ-FRESH-GATE-0610) '
+              '+ similarity near-duplicate-refused/new-body-pass (ESC-HQ-SIMILARITY-GATE-0620) '
+              '+ stale-tail concurrent-preserved/id-reuse-refused/always-stale-exit3 (ESC-HQ-STALE-TAIL-0630)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))

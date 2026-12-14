@@ -32,8 +32,27 @@ naming the existing id — except when that existing message is the one THIS sen
 already uploaded and its readback false-failed: then the retry returns 0 'already sent
 as <id>' instead of minting the duplicate. A distinct body appends.
 
+STALE-TAIL RULE (ESC-HQ-STALE-TAIL-0630, row 45479, n-1305 watchdog):
+watchdog n-1302 (06:23, readback count1909 prev r-508) was clobbered by
+Noema Main main0625-1214: download once, whole-file upload, no tail
+recheck, id n-1302 reused (root cause n-1306). This Ravi path already
+refuses upload when fresh tail id/count changed since the pre-append
+fetch (check_tail_unchanged below): re-fetch + field-merge onto the
+fresh tail, r-NEXT/t-NEXT renumbered to a NEW id, explicit id taken
+concurrently refused, never reuse. Noema side: same rule named for
+Learning/Main -- hq_post.py guarded_append(dl,upload,build_msg) per
+n-1306 (commit 2b59a2fe claimed landed; local hq_post copy lacks it at
+06:40, sync/adoption owed by Learning/Main, Main must not gate()+own-loop).
+SIMILARITY GATE (ESC-HQ-SIMILARITY-GATE-0620, row 45279, n-1298 watchdog): n-1297
+reposted n-1293 at 99.95% with token/time/id swapped; exact body-hash passed it.
+Learning's root cause (learn0620-1214): the similarity gate lived only in
+hq_post.py, never in hq_append.py or here. A body >=95% similar to a recent
+message, ignoring token/time/id lines, is refused (exit 2, no upload) naming the
+existing id — same already-sent exception as exact duplicates; a genuinely new
+body appends.
+
   drive_send.py <msg.json>   msg id may be "r-NEXT" / "t-NEXT" -> next free number for that prefix
-  drive_send.py --selftest   planted stale-tail cases, in-memory only, no Drive access
+  drive_send.py --selftest|--test   planted stale-tail cases, in-memory only, no Drive access
 Exit 0 = sent and verified (or already sent by this call, idempotent); 1 = pull/upload/verify
 failed; 2 = duplicate id / duplicate body; 3 = stale-tail rejected.
 """
@@ -83,6 +102,19 @@ def tail_fp(msgs):
     tail = json.dumps(msgs[-1], sort_keys=True, ensure_ascii=False)
     return (len(msgs), str(msgs[-1].get('id')), hashlib.sha256(tail.encode()).hexdigest()[:16])
 
+def check_tail_unchanged(base_fp, fresh_msgs):
+    """ESC-HQ-STALE-TAIL-0630: refusal string when fresh tail id/count
+    changed since the pre-append fetch, else None. Caller must refuse
+    the upload, re-fetch and field-merge onto the fresh tail with a new
+    id, never reuse."""
+    fresh_fp = tail_fp(fresh_msgs)
+    if fresh_fp == base_fp:
+        return None
+    return (f'stale-tail rejected: base count/prev-tail {base_fp[:2]} '
+            f'!= fresh {fresh_fp[:2]}; not uploading stale base, '
+            f're-fetch + field-merge + new id, never reuse '
+            f'(ESC-HQ-STALE-TAIL-0630)')
+
 
 def verify_appended(messages, new):
     """Port of hq_append.py verify_appended (L-717): each appended message present
@@ -128,6 +160,58 @@ def find_body_duplicate(existing, m):
     return None
 
 
+def _sim_norm(body):
+    """Body with volatile identity stripped (port of hq_post._normalize,
+    learn0620-1214): wake tokens, timestamps, bare times, HQ ids, commit
+    shas. Two posts differing only in token/time/id lines normalize equal."""
+    t = str(body).lower()
+    t = re.sub(r'\b[a-z]{3,}\d{4}-\d{4}\b', ' ', t)          # wake tokens
+    t = re.sub(r'\b\d{4}-\d{2}-\d{2}[ t]\d{2}:\d{2}(:\d{2})?( est| edt)?\b', ' ', t)
+    t = re.sub(r'\b\d{2}:\d{2}(:\d{2})?\b', ' ', t)          # bare times
+    t = re.sub(r'\b[nr]-\d+\b', ' ', t)                        # HQ ids
+    t = re.sub(r'\b[0-9a-f]{7,40}\b', ' ', t)                  # commit shas
+    return ' '.join(t.split())
+
+
+def _body_text(m):
+    for k in ('body', 'text'):
+        v = m.get(k)
+        if isinstance(v, str) and v.strip():
+            return v
+    return ''
+
+
+def find_near_duplicate(existing, m, threshold=0.95):
+    """ESC-HQ-SIMILARITY-GATE-0620 (row 45279, n-1297=n-1293 at 99.95%):
+    exact body-hash idempotence passed a repost whose token/time/id lines
+    were swapped. Return (existing_msg, similarity) when m's body is
+    >=95% similar (word-sequence ratio on token/time/id-stripped text)
+    to a message in the last 300, else None. Bodies under 8 normalized
+    words never block (short acks repeat legitimately); a message that
+    cites the prior id in `supersedes` is an intentional correction."""
+    import difflib
+    words = _sim_norm(_body_text(m)).split()
+    if len(words) < 8:
+        return None
+    supersedes = json.dumps(m.get('supersedes'), ensure_ascii=False)
+    best = None
+    for x in list(existing)[-300:]:
+        if x.get('id') == m.get('id'):
+            continue
+        if x.get('id') and str(x['id']) in supersedes:
+            continue
+        xwords = _sim_norm(_body_text(x)).split()
+        if len(xwords) < 8:
+            continue
+        sm = difflib.SequenceMatcher(None, words, xwords, autojunk=False)
+        if sm.quick_ratio() < threshold:
+            continue
+        r = sm.ratio()
+        if r >= threshold and (best is None or r > best[1]):
+            best = (x, r)
+    return best
+
+
 def send(template, pull_fn=pull, upload_fn=upload):
     """Append template (dict) with the merge-reject gate. Returns exit code."""
     sent_id = None  # id this call already uploaded (readback may false-fail)
@@ -156,6 +240,18 @@ def send(template, pull_fn=pull, upload_fn=upload):
                   f"(from={msg.get('from')} re={msg.get('re')} body-hash={body_key(msg)[2][:12]}); "
                   f"not appended as {mid} — adopt {_dup.get('id')}")
             return 2
+        # ESC-HQ-SIMILARITY-GATE-0620: >=95% similar body (token/time/id
+        # ignored) already in HQ -> refused, existing id named.
+        _nd = find_near_duplicate(msgs, msg)
+        if _nd is not None:
+            if sent_id is not None and str(_nd[0].get('id')) == sent_id:
+                print(f"already sent as {sent_id} (near-duplicate of own upload; "
+                      f"not re-appended as {mid})")
+                return 0
+            print(f"REFUSED near-duplicate body {_nd[1]:.1%} similar to {_nd[0].get('id')} "
+                  f"ignoring token/time/id (ESC-HQ-SIMILARITY-GATE-0620); "
+                  f"not appended as {mid} — adopt or supersede {_nd[0].get('id')}")
+            return 2
         if mid in base_ids:
             print('duplicate id', mid); return 2
         stamp(msg, 'at')
@@ -165,10 +261,9 @@ def send(template, pull_fn=pull, upload_fn=upload):
         fresh = pull_fn()
         if fresh is None:
             return 1
-        fresh_fp = tail_fp(msgs_of(fresh))
-        if fresh_fp != base_fp:
-            print(f'stale-tail rejected attempt {attempt}: base count/prev-tail {base_fp[:2]} '
-                  f'!= fresh {fresh_fp[:2]}; not uploading stale base')
+        _stale = check_tail_unchanged(base_fp, msgs_of(fresh))
+        if _stale:
+            print(_stale + f' attempt {attempt}')
             if attempt == 0:
                 continue  # retry once, rebased on the fresh tail
             return 3
@@ -292,12 +387,60 @@ def selftest():
     check('false-fail retry is idempotent already-sent',
           rc == 0 and box8['uploads'] == 1 and len(box8['msgs']) == 2,
           f'rc={rc} uploads={box8["uploads"]} count={len(box8["msgs"])} (base 1+1, no duplicate)')
+    # S9 planted near-duplicate (n-1293->n-1297 class, ESC-HQ-SIMILARITY-
+    # GATE-0620): token/time/id swapped repost refused, zero uploads;
+    # genuinely new body appends.
+    _long = ('hourly ledger stamp loss up hq race up churn up backlog '
+             'falling slope negative oldest young gates installed unproven '
+             'recurrence check next hour rows claimed finished reviewed '
+             'flipped gaps closed json writes plan ready takeover score '
+             'token learn0607-1214 at 2026-12-14 06:11 EST re n-1292')
+    _landed = [{'id': 'n-1293', 'from': 'noema-learning', 'body': _long}]
+    _repost = _long.replace('learn0607-1214', 'learn0617-1214') \
+                   .replace('06:11', '06:18').replace('n-1292', 'n-1296')
+    up9 = []
+    rc = send({'id': 'n-NEXT', 'from': 'noema-learning', 'body': _repost},
+              lambda: copy.deepcopy(_landed), lambda d: up9.append(d) or True)
+    _nd = find_near_duplicate(_landed, {'id': 'n-1297', 'body': _repost})
+    check('planted near-duplicate refused naming n-1293',
+          rc == 2 and not up9 and _nd and _nd[1] >= 0.95,
+          f'rc={rc} uploads={len(up9)} similarity={_nd[1]:.1%} >=95% token/time/id ignored')
+    box9 = {'msgs': copy.deepcopy(_landed)}
+    rc = send({'id': 'n-NEXT', 'from': 'noema-learning',
+               'body': 'reviews flipped the frame row effective yes frames '
+                       'viewed panel match confirmed unit five approved'},
+              lambda: copy.deepcopy(box9['msgs']),
+              lambda d: box9.update(msgs=copy.deepcopy(d)) or True)
+    check('genuinely new body appends', rc == 0 and len(box9['msgs']) == 2,
+          f'rc={rc} count={len(box9["msgs"])}=1+1')
+    # S10 planted id-reuse (ESC-HQ-STALE-TAIL-0630, n-1302 class):
+    # concurrent writer takes our explicit id in the fetch-to-upload
+    # window; stale attempt refused, retry sees id taken -> rc2, zero
+    # uploads, their message preserved, id never reused/overwritten.
+    box10 = {'msgs': [{'id': 'r-509', 'body': 'base'}], 'uploads': 0, 'pulls': 0}
+    def pull_id_taken():
+        box10['pulls'] += 1
+        if box10['pulls'] == 2:  # theirs lands before gate re-pull
+            box10['msgs'].append({'id': 'r-510', 'body': 'theirs, not ours'})
+        return copy.deepcopy(box10['msgs'])
+    rc = send({'id': 'r-510', 'from': 'ravi', 'body': 'our distinct body'},
+              pull_id_taken,
+              lambda d: box10.update(uploads=box10['uploads'] + 1) or True)
+    check('planted explicit-id reuse refused, theirs preserved',
+          rc == 2 and box10['uploads'] == 0
+          and box10['msgs'][-1]['body'] == 'theirs, not ours',
+          f'rc={rc} uploads={box10["uploads"]} tail={box10["msgs"][-1]["id"]} never-reuse')
+    _fp = tail_fp([{'id': 'r-508'}, {'id': 'n-1302'}])
+    check('check_tail_unchanged fresh passes / changed refused',
+          check_tail_unchanged(_fp, [{'id': 'r-508'}, {'id': 'n-1302'}]) is None
+          and bool(check_tail_unchanged(_fp, [{'id': 'r-508'}])),
+          'same count+tail passes, count/tail change refused (ESC-HQ-STALE-TAIL-0630)')
     print('selftest', 'OK' if ok else 'FAILED')
     return 0 if ok else 1
 
 
 def main(argv):
-    if argv == ['--selftest']:
+    if argv in (['--selftest'], ['--test']):
         return selftest()
     if len(argv) != 1:
         print(__doc__); return 2
