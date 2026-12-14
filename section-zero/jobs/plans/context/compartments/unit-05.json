@@ -120,10 +120,17 @@
    },
    "carry_in": [
     {
-     "node": "kept-photos",
+     "node": "retro-computer-screen",
      "state": {
       "visible": true,
-      "pose": "two kept workshop pictures recalled in void"
+      "pose": "screen fills frame, one tiny pale dot, hinge into Unit 5"
+     }
+    },
+    {
+     "node": "keepsake-card-13ray",
+     "state": {
+      "visible": false,
+      "pose": "left frame B042; second photo computer rebuilds Unit 5"
      }
     }
    ],

@@ -384,12 +384,19 @@
      "layers": [],
      "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
      "camera": {
-      "move": "hold",
+      "move": "push",
       "src": "plans/context/units/unit-10/CHOREOGRAPHY_INTENT.md B087.1",
       "keys": [
        {
         "at": 0.0,
-        "pose": "hold (audio layer; camera path declared in CHOREOGRAPHY_INTENT.md, built with visual layers)"
+        "pose": "English local space, boatness lit (from B087 silent return)"
+       },
+       {
+        "at": {
+         "word": "B087.1.w14",
+         "off": -0.02
+        },
+        "pose": "close on boatness direction, rest dimming to edges"
        }
       ]
      }

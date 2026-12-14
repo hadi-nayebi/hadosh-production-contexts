@@ -83,6 +83,109 @@ def exclusion(r):
     return None
 
 
+# TAKEOVER-COUNT-CODE-1700 (row 55858, CORE_RULES R60, lead agreement 2026-12-14 16:50/16:58):
+# done_h counts toward the 10 ONLY (a) film-delta rows and (b) genuine different-worker review
+# flips Noema performed; hygiene, restates and duplicate flips count 0. Deterministic from front
+# matter actually present (sampled 2026-12-14: owner/status/family/target_file/claimed_by/
+# reviewed_by/reviewer/effective/json_writes/stage; json_writes is 0-or-absent on every done
+# owner:noema row, so it cannot be the sole film-delta signal). Explicit fm stamps win:
+# film_delta: yes/no, hygiene: yes, restate: yes, duplicate: yes. Otherwise film-delta is
+# inferred ONLY from a direct film artifact target (compartment/scene JSON, asset media, unit
+# PDF/panels/transcript) or a LAYER*/VISUAL/ASSET/UPDF family; beat-context observe rows
+# (CLK/STD/HAND/STYLE/GAP/CTX/GAPCLOSE into B*.md), HQ/manifesto/template/job-row targets and
+# unknown targets are NOT film-delta (fail closed). A review flip is genuine only when
+# effective is yes/no, a reviewer naming a noema worker is stamped, claimed_by is stamped and
+# is a different worker, and the row is not duplicate/hygiene/restate. Reviewed half (R60):
+# owner:noema rows flipped in the same 60-min window with effective yes/no by a different
+# worker; need >=5 flips and yes/(yes+no) >= 70% (ALLOCATION denominator, 2026-12-13).
+_ZERO_RX = re.compile(r'HYGIENE|RESTATE|DUPLICATE|-DUP\b|DUP\d', re.I)
+_FILM_TARGET_RX = re.compile(
+    r'(compartments/[^ ]*\.json|scenes/[^ ]*\.json|assets/[^ ]+|'
+    r'units/unit-\d+/[^ ]*\.(pdf|json)|units/unit-\d+/[^ ]*(TRANSCRIPT|panels)[^ ]*|'
+    r'\.(mp3|wav|m4a|mp4|mov|webm|png|jpe?g|pdf)\b)', re.I)
+_FILM_FAM_RX = re.compile(r'^(LAYER|VISUAL|ASSET|UPDF)', re.I)
+
+
+def _yes(v):
+    return str(v or '').strip().lower() in ('yes', 'true', '1')
+
+
+def _is_zero(r):
+    if _yes(r.get('hygiene')) or _yes(r.get('restate')) or _yes(r.get('duplicate')):
+        return True
+    if (r.get('status') or '') == 'duplicate' or (r.get('stage') or '') == 'duplicate':
+        return True
+    if 'superseded' in (r.get('verdict') or '').lower() or 'duplicate' in (r.get('verdict') or '').lower():
+        return True
+    return bool(_ZERO_RX.search(r.get('id') or '') or _ZERO_RX.search(r.get('family') or ''))
+
+
+def _worker(v):
+    return re.sub(r'[^a-z0-9]+', '', (v or '').lower())
+
+
+def _effective(r):
+    e = (r.get('effective') or '').strip().lower()
+    if e.startswith('yes'):
+        return 'yes'
+    if e.startswith('no'):
+        return 'no'
+    m = re.search(r'effective[:\s]*"?(yes|no)', (r.get('review') or '').lower())
+    return m.group(1) if m else ''
+
+
+def _reviewer(r):
+    return r.get('reviewed_by') or r.get('reviewer') or ''
+
+
+def is_film_delta(r):
+    if _is_zero(r):
+        return False
+    if 'film_delta' in r and str(r.get('film_delta') or '').strip():
+        return _yes(r.get('film_delta'))
+    try:
+        if int(str(r.get('json_writes') or 0).strip() or 0) >= 1:
+            return True
+    except ValueError:
+        pass
+    if _FILM_TARGET_RX.search(r.get('target_file') or ''):
+        return True
+    return bool(_FILM_FAM_RX.match(r.get('family') or ''))
+
+
+def is_genuine_review_flip(r):
+    """A review flip Noema performed on a different worker's row (counts toward the 10)."""
+    if _is_zero(r) or not _effective(r):
+        return False
+    rev, prod = _reviewer(r), r.get('claimed_by') or ''
+    return 'noema' in rev.lower() and bool(prod) and _worker(rev) != _worker(prod)
+
+
+def takeover_counts(rows, now):
+    """Return (done_h, reviewed_yes, reviewed_total) for the last 60 min, R60 counting."""
+    credited, rev_yes, rev_total = set(), 0, 0
+    for r in rows:
+        if not (r.get('status') or '').startswith('done'):
+            continue
+        try:
+            u = datetime.datetime.strptime((r.get('updated') or '')[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+        except ValueError:
+            continue
+        if not (0 <= (now - u).total_seconds() <= 3600):
+            continue
+        if r.get('owner') == 'noema' and is_film_delta(r):
+            credited.add(r.get('p') or r.get('row') or r.get('id'))
+        if is_genuine_review_flip(r):
+            credited.add(r.get('p') or r.get('row') or r.get('id'))
+        # reviewed half: her rows flipped by a different worker in the same window
+        eff, rev, prod = _effective(r), _reviewer(r), r.get('claimed_by') or ''
+        if r.get('owner') == 'noema' and eff and rev and not _is_zero(r) \
+                and (not prod or _worker(rev) != _worker(prod)):
+            rev_total += 1
+            rev_yes += eff == 'yes'
+    return len(credited), rev_yes, rev_total
+
+
 def self_test():
     base = {'owner': 'noema', 'family': 'C', 'beat': 'B050', 'row': '99999', 'id': 'CTX-C-B050'}
     cases = [
@@ -101,6 +204,41 @@ def self_test():
         print(f"{'PASS' if passed else 'FAIL'} {name}: exclusion={got!r}")
     print(f"release rows parsed: {len(RELEASE_U04)} (expect 53)")
     ok &= len(RELEASE_U04) == 53
+    # Planted R60 counting test (55858): hygiene/restate/duplicate-flip done rows in the last
+    # hour must NOT raise done_h; a film-delta row and a genuine different-worker review flip must.
+    now = datetime.datetime(2026, 12, 14, 17, 30, tzinfo=TZ)
+    def planted(**kw):
+        r = {'owner': 'noema', 'status': 'done', 'updated': '2026-12-14 17:10 EST',
+             'family': 'VISUAL', 'id': 'PLANTED', 'row': '1', 'p': kw.pop('p')}
+        r.update(kw)
+        return r
+    film = planted(p='film', target_file='plans/context/compartments/unit-01.json')
+    hygiene = planted(p='hyg', family='CLK', id='HYGIENE-CLK-B052', target_file='plans/context/B052.md')
+    restate = planted(p='rest', family='GAPCLOSE', id='RESTATE-LESSONS', restate='yes',
+                      target_file='plans/hq/LESSONS.md')
+    dup_flip = planted(p='dup', owner='ravi', id='REVIEW-12820-DUP', duplicate='yes',
+                       effective='yes', claimed_by='ravi-context w1',
+                       reviewed_by='noema-reviews rev1')
+    same_worker = planted(p='same', owner='ravi', effective='yes',
+                          claimed_by='noema-reviews rev1', reviewed_by='noema-reviews rev1')
+    real_flip = planted(p='flip', owner='ravi', effective='yes',
+                        claimed_by='ravi-context w1', reviewed_by='noema-reviews rev1')
+    ctx_only = planted(p='ctx', family='STD', id='STD-B102-1', target_file='plans/context/B102.md')
+    counts = [
+        ('hygiene+restate+duplicate-flip+same-worker+ctx-only = 0',
+         takeover_counts([hygiene, restate, dup_flip, same_worker, ctx_only], now)[0], 0),
+        ('film-delta alone = 1', takeover_counts([film], now)[0], 1),
+        ('film-delta + genuine flip = 2 (no double count)',
+         takeover_counts([film, real_flip, hygiene, dup_flip], now)[0], 2),
+        ('reviewed half 4yes/5 = 80% >=70, >=5',
+         takeover_counts([planted(p=f'r{i}', effective='yes' if i < 4 else 'no',
+                                  claimed_by='noema-forward fwd1',
+                                  reviewed_by='ravi-reviews rev1') for i in range(5)], now)[1:], (4, 5)),
+    ]
+    for name, got, want in counts:
+        passed = got == want
+        ok &= passed
+        print(f"{'PASS' if passed else 'FAIL'} planted R60 {name}: got={got} want={want}")
     print('SELF-TEST', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 _GATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/JSON_COMPARTMENTS_GATE')
@@ -180,17 +318,13 @@ def main():
         t = open(p, errors='replace').read(4000)
         if not t.startswith('---'): continue
         h = t.split('---', 2)[1]
-        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file', 'alloc', 'lane', 'waiting_for')} | {'p': p})
+        rows.append({k: fm(h, k) for k in ('id', 'row', 'beat', 'family', 'stage', 'status', 'owner', 'tier', 'updated', 'target_file', 'alloc', 'lane', 'waiting_for', 'claimed_by', 'reviewed_by', 'reviewer', 'effective', 'review', 'verdict', 'json_writes', 'film_delta', 'hygiene', 'restate', 'duplicate')} | {'p': p})
     pend = collections.Counter(r['owner'] for r in rows if r['status'] == 'pending')
     owned = [r for r in rows if r['owner'] == 'noema']
-    done_h = 0
-    for r in owned:
-        if r['status'].startswith('done'):
-            try:
-                u = datetime.datetime.strptime(r['updated'][:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
-                done_h += (now - u).total_seconds() <= 3600
-            except ValueError:
-                pass
+    # R60 (55858): only film-delta + genuine different-worker review flips; hygiene/restate/dup = 0.
+    done_h, rev_yes, rev_total = takeover_counts(rows, now)
+    rev_pct = round(100 * rev_yes / rev_total) if rev_total else 0
+    bar = 'MET' if done_h >= 10 and rev_total >= 5 and rev_pct >= 70 else 'not met'
     # NOEMA-ROUTE-0030-3 (Ravi 2026-12-13 00:45 EST): never hand her a row on a frozen beat (B041–B048: she got
     # 6111 GAPCLOSE-B042-R) or on an old letter alias / MOVED tombstone (BEAT_IDS.md) — dead rows cost a cycle.
     skipped = collections.Counter()
@@ -238,7 +372,7 @@ def main():
          'Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md', '',
          'Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change',
          '(a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".', '',
-         f'Noema: done last hour {done_h} / owned {len(owned)} · pending split ravi {pend["ravi"]} / noema {pend["noema"]}', '',
+         f'Noema takeover bar (CORE_RULES R60: >=10 done/60min counting ONLY film-delta rows + genuine different-worker review flips, hygiene/restates/duplicate flips = 0; AND >=5 reviewed at >=70% effective): done last hour {done_h}/10 · reviewed {rev_yes}/{rev_total} = {rev_pct}% · bar {bar} / owned {len(owned)} · pending split ravi {pend["ravi"]} / noema {pend["noema"]}', '',
          '| # | row | id | beat | tier | owner | playbook |', '|---|---|---|---|---|---|---|']
     if res:
         L[-2:-2] = [f'RESERVED SLOT (row 1, claim it FIRST every cycle until json_writes>=1): {act}. A cycle without this',
@@ -252,7 +386,7 @@ def main():
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'a').write('')
     print(f'RESERVED: {res["row"]} {res["id"]} {res["beat"]} ({act})' if res else f'RESERVED: none ({act})')
     print(f'skipped dead rows: {dict(skipped)}')
-    print(f'NOEMA_NEXT: {len(nxt)} rows · done last hour {done_h}/{len(owned)} owned · pending split R {pend["ravi"]} / N {pend["noema"]}')
+    print(f'NOEMA_NEXT: {len(nxt)} rows · takeover R60 done last hour {done_h}/10 (film-delta + genuine different-worker review flips only; hygiene/restate/duplicate = 0) · reviewed {rev_yes}/{rev_total} = {rev_pct}% (need >=5 at >=70%) · bar {bar} · {len(owned)} owned · pending split R {pend["ravi"]} / N {pend["noema"]}')
 
 
 if __name__ == '__main__':

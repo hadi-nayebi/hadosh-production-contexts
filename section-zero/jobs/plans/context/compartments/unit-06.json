@@ -119,7 +119,21 @@
    "background": {
     "asset": "computer-void",
     "src": "plans/context/units/unit-06/CHOREOGRAPHY_INTENT.md:9 dark computer void held from unit-05; CARRY_CHECK_U5.md:40"
-   }
+   },
+   "carry_in": [
+    {
+     "node": "boatness-tag",
+     "state": {
+      "visible": true
+     }
+    },
+    {
+     "node": "marker",
+     "state": {
+      "visible": true
+     }
+    }
+   ]
   },
   "beats": [
    {

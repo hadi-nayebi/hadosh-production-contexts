@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 17:08 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 17:17 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7410** files — done 5072 · to review 2 · running 2 · claimed 10 · pending 151 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 296 · pending-redo 1 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
+- Jobs: **7416** files — done 5076 · to review 9 · running 3 · claimed 11 · pending 144 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 296 · pending-redo 1 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -89,17 +89,17 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | C3-MIGRATE-U02 (17:01) |
 | 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | VC-CHOREO-U03 (16:30) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | C3-MIGRATE-U04 (17:10) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | C3-MIGRATE-U05 (17:10) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | C3-MIGRATE-U05 (17:11) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | ATOM-B053-1-X (14:28) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | C3-MIGRATE-U06 (17:07) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | C3-MIGRATE-U07 (17:04) |
-| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | C3-MIGRATE-U08 (17:07) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | UPDF-U06-V5-PALETTE (17:21) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | C3-MIGRATE-U07 (17:11) |
+| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | C3-MIGRATE-U08 (17:13) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | TLDR-1312-1214 (13:19) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | C3-MIGRATE-U09 (17:19) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | LAYER-B094c-5 (11:42) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | REF-U12-RECOUNT-1643 (16:47) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | C3-MIGRATE-U12 (17:19) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | CONVERGE-1235 (14:10) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | UPDF-U14-NARR-FWD2233-1213 (00:20) |
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 17:10 C3-MIGRATE-U04 (B037, done)
-- 17:10 C3-MIGRATE-U05 (B049, done)
-- 17:10 TAKEOVER-BAR-1700 (ALL, done)
-- 17:08 NOEMA-QUEUE-CLEAN-1702 (B049, done)
-- 17:07 C3-MIGRATE-U06 (B057, done-unreviewed)
-- 17:04 MANIFESTO-1700-1214 (ALL, done-unreviewed)
-- 17:02 EMAIL-LEADS-1635 (ALL, done)
-- 17:02 COMMS-SWEEP-1645 (HQ, done)
-- 17:01 C3-MIGRATE-U02 (B010, done)
-- 17:01 C3-CONFIG-CHECKED-1643 (ALL, done)
+- 17:21 UPDF-U06-V5-PALETTE (B057, done-unreviewed)
+- 17:21 UPDF-U06-V5-STRAIGHT (B057, done-unreviewed)
+- 17:21 UPDF-U06-V5-GRID (B057, done-unreviewed)
+- 17:21 UPDF-U06-V5-GEOMVERIFY-1713 (B057, done-unreviewed)
+- 17:19 COMMS-ASYM-1712 (-, done)
+- 17:19 C3-MIGRATE-U09 (B083, done)
+- 17:18 C3-CARRY-C23-1713 (ALL, done-unreviewed)
+- 17:17 ESC-LIAISON-1713 (-, done)
+- 17:13 C3-MIGRATE-U08 (B079.1, done-unreviewed)
+- 17:11 C3-MIGRATE-U05 (B049, done)
 
 ## Cross-project
 

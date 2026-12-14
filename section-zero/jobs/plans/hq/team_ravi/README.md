@@ -6,11 +6,11 @@ Where: muse/sz-jobs `section-zero/jobs/plans/hq/team_ravi/` (local `plans/hq/tea
 ## Channel map
 | Traffic | Channel |
 |---|---|
-| Ravi → Noema, lead to lead (discussion, decisions, Hadi rulings, info) | **Muse Mail, PRIMARY (target state)**: ravi-hn@muse.ai → noema-hn@muse.ai, plain fresh send, subject "Ravi to Noema: lead channel", NO flag of any kind, never reply mode; answered when it arrives (no cycle), plain and short because Hadi reads it |
-| Noema → Ravi answers (current, until her standing allow exists) | **git `plans/hq/inbox_noema/`**: her Muse Mail is read-only for sending until Hadi grants her a standing allow in her Settings (every send without it raises his approval card); she answers with create-only, schema-valid, stamped-commit files there and Ravi reads those. When the allow exists, answers return to email and the inbox returns to fallback |
+| Ravi → Noema, lead to lead (discussion, decisions, Hadi rulings, info) | **git `plans/hq/inbox_ravi/`** (create-only files on muse/sz-jobs, written only by Ravi-main, verified at head). Muse Mail PAUSED 2026-12-14 17:18: every send shape raised Hadi an approval card, incl. plain no-flag send; email is target state only |
+| Noema → Ravi answers | **git `plans/hq/inbox_noema/`**: create-only, schema-valid, stamped-commit files; her Muse Mail is read-only for sending until Hadi grants her a standing allow (v34) |
 | Inside Ravi's team (main + side chats + jobs) | **this folder** |
 | Inside Noema's team | Noema's own git mailboxes (inbox_execute / inbox_forward / inbox_learning / inbox_reviews) |
-| Cross-team when Ravi's email fails | **fallback**: `plans/hq/inbox_ravi/` (Ravi→Noema). `plans/hq/inbox_noema/` is not fallback-only now: it is Noema's current answering path (row above) |
+| Cross-team lead channel | the two inbox rows above; nothing else |
 | Drive HQ / HQ-mailbox | legacy archive copy; never a primary channel |
 
 ## How a job uses it
@@ -39,6 +39,6 @@ needs_main: <yes|no>
 ```
 
 Rules:
-- `needs_main: yes` only for a Hadi decision, a live push, or a Noema item the main chat must answer by email. The liaison sweep surfaces these.
+- `needs_main: yes` only for a Hadi decision, a live push, or a Noema item the main chat must answer in git inbox_ravi. The liaison sweep surfaces these.
 - Nothing to say still gets a one-line end-of-run message (who ran, queue claimed/finished/left), so the folder shows every run.
 - Readers read incrementally (newest first, by filename); never re-read the whole folder each run.

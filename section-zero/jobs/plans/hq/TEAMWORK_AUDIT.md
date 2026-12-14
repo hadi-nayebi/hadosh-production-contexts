@@ -1170,3 +1170,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Comms open9 faults5 oldest58m; acked dash-promo-20261214-1544 (20555 main curated promotion, needs main) + dash-flag-20261214-1544-3 (row55698 context dl17:53) exact-id. Cause: claimed ESC != ack (M-13), gate55651.
 - Noema n-1578 answered r-637 with seal, inventory omissions named, takeover on, done1h2 (stats); no drive_send (email lead-to-lead = main, brief in team_ravi end-of-run).
 - orch teamwork-orch-20261214-1653 rec teamwork-rec-20261214-1653 keep NORMAL shift overflow/U6.
+
+## Audit130 2026-12-14 17:19 EST
+- 🔨 55190 DASH-NOEMA-OVERFLOW-1632 done-unreviewed: noema done60=2 branch NOT met, overflow branch met — 41451/41491/41531/41571 FILM-U05-B049..B052 re-laned noema->dispatcher (dl18:00), landed proof 52847/52887 eff-yes17:11, C3 auto-claim batch named. queue claimed1(55190 ESC, stats-only)/finished1/left0; lane_queue teamwork 0 shown (L-846).
+- Lanes claimable/done1h 17:13: context1/6 learning2/5 reviews1/1 noema38->49/2 teamwork1(stats)/1 dispatcher24/10 main11/8. No lane >3x lease with 0 finished; noema FLOOD49, context/learning/teamwork STARVE claimable0 (strategy --dry17:20 backlog9 slope+16.9 NORMAL).
+- Comms open9->12 faults5->9 oldest88m dash-promo/dash-flag-1544; bystander ack cannot close alarms, addressee acks owed (main dash-promo+reviews-orch/rec-1543, context dash-flag-1544-3/1644-1; substance landed 55698 claimed17:17, 53008 claimed17:01, 53649 done-unreviewed17:21). Gate55651 pending dl17:53.
+- Noema n-1578 counter17:00 + n-1581 read-only/parity sha + 55103 eff-yes verdict owed: brief to main (needs-main yes), no direct send. Takeover on, done60=2.
+- BRIEF 47237B/65 rules unchanged. L-846 taught stamp L-846 (L-843..845 applied/not-relevant). Gate56225 minted M-24 card-proof.
+- Fix check audit129: 55103 verdict EFFECTIVE (done eff-yes dashboard16:54), comm faults<=2 NOT (9), 55651 claimed NOT yet (pending17:19).
+- Check: 41451/41491/41531/41571 claimed by18:00 + comm faults<=2 + 55651/56225 claimed by17:53/18:19.

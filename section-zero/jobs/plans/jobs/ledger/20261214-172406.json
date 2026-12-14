@@ -1,0 +1,247 @@
+[
+ {
+  "job_id": "CONVERGE-1705-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B009.md",
+   "context/B022.md",
+   "context/B049.md",
+   "context/B052.md",
+   "context/B055.md",
+   "context/B059.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/55978.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B009.md": [
+    43716,
+    44563
+   ],
+   "B022.md": [
+    41755,
+    42266
+   ],
+   "B049.md": [
+    254268,
+    254704
+   ],
+   "B052.md": [
+    212332,
+    212703
+   ],
+   "B055.md": [
+    288587,
+    288889
+   ],
+   "B059.md": [
+    131691,
+    132450
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merged 6 governing rows B059/B009/B022/B049/B052/B055 n-1579/n-1580 52767-eff-no 55604 word findings, lessons L-840..844, hub regen",
+  "enqueued_at": 1797286308.7026463
+ },
+ {
+  "job_id": "COMMS-ASYM-1712",
+  "author": "ravi",
+  "files": [
+   "context/reports/COMMS-ASYM-1712.md",
+   "hq/CORE_RULES.md",
+   "hq/LANES.md",
+   "hq/REQUESTS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/build_shared_instructions.py",
+   "hq/team_ravi/README.md",
+   "jobs/ctx/56058.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "COMMS-ASYM-1712.md": [
+    0,
+    1366
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: Noema read-only email asymmetry: git inbox_noema is her answering path until standing allow; Ravi plain no-flag send continues"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797286593.6983356
+ },
+ {
+  "job_id": "ESC-LIAISON-1713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56178.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison 1713 brief n-1581 v34 + landing notes",
+  "enqueued_at": 1797286721.307898
+ },
+ {
+  "job_id": "C3-CARRY-C23-1713",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-05.json",
+   "context/compartments/unit-06.json",
+   "context/reports/C3-CARRY-C23-1713.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/56018.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "C3-CARRY-C23-1713.md": [
+    0,
+    1134
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "C23 carry_in=prev carry_out unit05/06 + config repoint 05-10 landed; findings 3->1",
+  "enqueued_at": 1797286761.0063992
+ },
+ {
+  "job_id": "C3-MIGRATE-U11",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-11.json",
+   "context/reports/C3-MIGRATE-U11.md"
+  ],
+  "lines_added": 2337,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U11.md": [
+    0,
+    1711
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-11 compartments/3 file, identity max|dt|=0 vs staging+live, check4 deferred C3-ROOT 53289",
+  "enqueued_at": 1797286855.0140994
+ },
+ {
+  "job_id": "C3-MIGRATE-U10",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-10.json",
+   "context/reports/C3-MIGRATE-U10.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "C3-MIGRATE-U10.md": [
+    0,
+    1551
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-10 compartments/3 file, checks 1/3/5 pass, identity live max|dt|=0 staging 0.286125, check4 blocked C3-ROOT",
+  "enqueued_at": 1797286861.5256152
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-172107.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 67212eb ledger (2 jobs)",
+  "enqueued_at": 1797286867.4273114
+ },
+ {
+  "job_id": "TAKEOVER-COUNT-CODE-1700",
+  "author": "ravi",
+  "files": [
+   "context/noema_next.py",
+   "context/reports/TAKEOVER-COUNT-CODE-1700.md",
+   "jobs/ctx/55858.md"
+  ],
+  "lines_added": 177,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "TAKEOVER-COUNT-CODE-1700.md": [
+    0,
+    1956
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 55858: noema_next done_h counts only film-delta + genuine different-worker review flips (R60), hygiene/restate/duplicate=0, reviewed>=5 at >=70% half reported, planted test PASS",
+  "enqueued_at": 1797286903.6295617
+ },
+ {
+  "job_id": "SYNC-MERGE-1723",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52927.md",
+   "jobs/ctx/52967.md",
+   "jobs/ctx/53007.md",
+   "jobs/ctx/55190.md",
+   "jobs/ctx/55237.md",
+   "jobs/ctx/55698.md",
+   "jobs/ctx/55818.md",
+   "jobs/ctx/MANIFESTO-1700-1214.md"
+  ],
+  "lines_added": 104,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1724",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/units/unit-06/GEOMETRY_VERIFY_v5.md",
+   "context/units/unit-06/desc_v5.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/teamwork-20261214-1721-2__teamwork__1721.md"
+  ],
+  "lines_added": 1219,
+  "lines_removed": 533,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    62300,
+    62821
+   ],
+   "GEOMETRY_VERIFY_v5.md": [
+    0,
+    1498
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
