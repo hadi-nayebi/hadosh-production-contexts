@@ -10,7 +10,16 @@ Lt.SWITCH_MAX = 0   # v2: no Kalam-Regular hand switches — they read as an ita
 from PIL import Image, ImageDraw, ImageFont
 fr, out, ver = sys.argv[1:4]
 DV = os.environ.get('U07_DV', 'v2')   # v3: version of desc/consolidation files
-D = json.load(open(os.path.join(H, f'desc_{DV}.json'))); C = json.load(open(os.path.join(H, f'consolidation_{DV}.json'))); P = D['panels']
+D = json.load(open(os.path.join(H, f'desc_{DV}.json')))
+# exec1131-1214: desc_v6 exists but consolidation_v6 does not (only v1-v3 in tree);
+# U07_DV=v6 crashed before composing the shared-binary-proven P15 (48252-R rev1128).
+# Fall back to newest existing consolidation, named loudly; score is NOT v6-measured.
+_cons = os.path.join(H, f"consolidation_{os.environ.get('U07_CONS', DV)}.json")
+if not os.path.exists(_cons):
+    _avail = sorted(f for f in os.listdir(H) if f.startswith('consolidation_v') and f.endswith('.json'))
+    assert _avail, 'no consolidation_*.json in unit-07'
+    _cons = os.path.join(H, _avail[-1]); print(f'WARNING consolidation_{DV}.json absent, using {_avail[-1]} (score not {DV}-measured)')
+C = json.load(open(_cons)); P = D['panels']
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)

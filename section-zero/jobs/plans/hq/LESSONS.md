@@ -2545,3 +2545,4 @@ Apply: every lane landing multi-file commits or flipping render rows; planted --
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | applied rev1128-1214: 48252-R re-gated on Drive-shared p15_lettered.jpg sha256 7b399727 (37.1px min glyph distance), land_gate --test PASS planted, manifest base_head 5680eafc | 11:29 EST |
+| Execute | applied exec1131-1214: compose wiring used rev1128 shared-binary measurement only, own-render rev1118 not reused; build_pdf v6 fallback landed for different-worker compose check (L-786) | 11:31 EST |
