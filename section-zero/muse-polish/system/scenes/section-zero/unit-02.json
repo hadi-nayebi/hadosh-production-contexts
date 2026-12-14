@@ -1,0 +1,4666 @@
+{
+ "schema": "compartments/3",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "unit": {
+  "id": "unit-02",
+  "visual": {
+   "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md",
+   "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "material": "sticker",
+   "legacy_picture": true,
+   "palette": {
+    "numerals": "dark-green",
+    "labels": "cream",
+    "tray": "pale-green felt",
+    "brass": "brass",
+    "book": "red",
+    "keys": "teal"
+   },
+   "camera_rig": {
+    "default_move": "hold",
+    "ease": "smooth"
+   },
+   "assets": {
+    "workshop-table": {
+     "path": "plans/context/units/unit-02/unit-02-APPROVED-v5.pdf",
+     "sha256": "unmeasured-legacy-picture"
+    },
+    "twice-token": {
+     "path": "plans/jobs/P051-T/twice_token@2x.png",
+     "sha256": "unmeasured-legacy-picture"
+    }
+   },
+   "carry_in": [
+    {
+     "node": "tray",
+     "state": {
+      "visible": true,
+      "pose": "centre overhead, push continues Unit 2"
+     }
+    },
+    {
+     "node": "dictionary-closed",
+     "state": {
+      "visible": true,
+      "pose": "upper left overhead"
+     }
+    },
+    {
+     "node": "crt-computer",
+     "state": {
+      "visible": true,
+      "pose": "cut off right edge overhead"
+     }
+    }
+   ],
+   "carry": [
+    {
+     "node": "dictionary-closed",
+     "from": "B010",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md book cropped top-left whole unit P4-P26"
+    },
+    {
+     "node": "tray",
+     "from": "B010",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md tray stage whole unit P4-P26"
+    },
+    {
+     "node": "number-line",
+     "from": "B010",
+     "until": "B015",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md line P4-P14, cleared for size guide"
+    },
+    {
+     "node": "numerals-248",
+     "from": "B010",
+     "until": "B015",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md numerals P4-P14"
+    },
+    {
+     "node": "canoe-sticker",
+     "from": "B016",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md size-order stickers P16-P26 (earlier spans end in-beat)"
+    },
+    {
+     "node": "yacht-sticker",
+     "from": "B016",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md size-order stickers P16-P26"
+    },
+    {
+     "node": "galleon-sticker",
+     "from": "B016",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md size-order stickers P16-P26"
+    },
+    {
+     "node": "size-guide",
+     "from": "B016",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md guide P15-P26 into Unit 3"
+    },
+    {
+     "node": "era-tag",
+     "from": "B017",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md c. 1600 tag P17-P26"
+    },
+    {
+     "node": "order-register",
+     "from": "B019",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md register P23-P26"
+    },
+    {
+     "node": "counter-4",
+     "from": "B019",
+     "until": "B020",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md counter recap P22-P25"
+    },
+    {
+     "node": "brass-rule",
+     "from": "B013",
+     "until": "B014",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md rule P8-P11, ends B015"
+    },
+    {
+     "node": "twice-token",
+     "from": "B013",
+     "until": "B014",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md TARGET token P8-P11, ends B015"
+    },
+    {
+     "node": "index-arrow",
+     "from": "B016",
+     "until": "B018",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md arrow to carriage marker P16-P21"
+    },
+    {
+     "node": "leaf-card",
+     "from": "B020",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md map cards P24-P26"
+    },
+    {
+     "node": "key-card",
+     "from": "B020",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md map cards P24-P26"
+    },
+    {
+     "node": "keeper-box",
+     "from": "B020",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md keeper P25-P26"
+    },
+    {
+     "node": "red-ribbon",
+     "from": "B020",
+     "until": "B021",
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md ribbon P25-P26"
+    }
+   ],
+   "carry_out": [
+    {
+     "node": "tray",
+     "state": {
+      "visible": true,
+      "pose": "overhead, camera lift Unit 3 excluded"
+     }
+    },
+    {
+     "node": "size-guide",
+     "state": {
+      "visible": true,
+      "pose": "lower tray, register set in"
+     }
+    },
+    {
+     "node": "era-tag",
+     "state": {
+      "visible": true,
+      "pose": "top centre with red ribbon"
+     }
+    },
+    {
+     "node": "order-register",
+     "state": {
+      "visible": true,
+      "pose": "three teal keys, keeper on galleon key"
+     }
+    },
+    {
+     "node": "readout-chip-8",
+     "state": {
+      "visible": true,
+      "pose": "lower right under register"
+     }
+    }
+   ],
+   "background": {
+    "asset": "workshop-table",
+    "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+   }
+  },
+  "beats": [
+   {
+    "id": "B010",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B010_ravi.wav",
+     "take_sha256": "f6562f96d4e9b739ec6ad9c7e5ef8459e9c630e4ff859394b1be6f15578c6370",
+     "take_dur_s": 4.879917,
+     "lead_s": 0,
+     "tail_s": 0.2,
+     "transcript": "Give the computer a four and this list, and it can look up the word yacht.",
+     "words": {
+      "take_sha256": "f6562f96d4e9b739ec6ad9c7e5ef8459e9c630e4ff859394b1be6f15578c6370",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B010.w01",
+        "w": "Give",
+        "t0": 0.251,
+        "t1": 0.771
+       },
+       {
+        "id": "B010.w02",
+        "w": "the",
+        "t0": 0.771,
+        "t1": 0.911
+       },
+       {
+        "id": "B010.w03",
+        "w": "computer",
+        "t0": 0.911,
+        "t1": 1.171
+       },
+       {
+        "id": "B010.w04",
+        "w": "a",
+        "t0": 1.171,
+        "t1": 1.431
+       },
+       {
+        "id": "B010.w05",
+        "w": "four",
+        "t0": 1.431,
+        "t1": 1.771
+       },
+       {
+        "id": "B010.w06",
+        "w": "and",
+        "t0": 1.771,
+        "t1": 2.191
+       },
+       {
+        "id": "B010.w07",
+        "w": "this",
+        "t0": 2.191,
+        "t1": 2.571
+       },
+       {
+        "id": "B010.w08",
+        "w": "list",
+        "t0": 2.571,
+        "t1": 2.851
+       },
+       {
+        "id": "B010.w09",
+        "w": "and",
+        "t0": 2.851,
+        "t1": 3.431
+       },
+       {
+        "id": "B010.w10",
+        "w": "it",
+        "t0": 3.431,
+        "t1": 3.651
+       },
+       {
+        "id": "B010.w11",
+        "w": "can",
+        "t0": 3.651,
+        "t1": 3.751
+       },
+       {
+        "id": "B010.w12",
+        "w": "look",
+        "t0": 3.751,
+        "t1": 3.951
+       },
+       {
+        "id": "B010.w13",
+        "w": "up",
+        "t0": 3.951,
+        "t1": 4.071
+       },
+       {
+        "id": "B010.w14",
+        "w": "the",
+        "t0": 4.071,
+        "t1": 4.211
+       },
+       {
+        "id": "B010.w15",
+        "w": "word",
+        "t0": 4.211,
+        "t1": 4.391
+       },
+       {
+        "id": "B010.w16",
+        "w": "yacht.",
+        "t0": 4.391,
+        "t1": 4.691
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B010.json + assets/audio/voice/placeholder-ravi/B010_ravi.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4 #B010",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the lookup",
+      "move": "camera locked overhead; counter-4 pops in below printed 4, lookup-stroke draws up from numeral to yacht label, nothing else moves",
+      "why": "computer handed a number follows it to a word, shown not explained",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md lookup"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B010",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B010",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "number-line@B010",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "thin dark-green ticked line across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "numerals-248@B010",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B010",
+       "role": "element",
+       "time": [
+        0.0,
+        4.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B010",
+       "role": "element",
+       "time": [
+        0.0,
+        4.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label cream",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B010",
+       "role": "element",
+       "time": [
+        0.0,
+        4.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "counter-4@B010",
+       "role": "element",
+       "time": [
+        1.0,
+        4.6
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "round dark-green counter with cream 4 arrives below printed 4",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "lookup-stroke@B010",
+       "role": "motion",
+       "time": [
+        1.2,
+        4.5
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "thin brass stroke runs from 4 up to yacht label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B011",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-11-revised.wav",
+     "take_sha256": "e91255a6b9c2cf2e4d1fa649a24f4d0c8b0812be2ffc7515bf42c779bc84ae83",
+     "take_dur_s": 2.279875,
+     "lead_s": 0.175,
+     "tail_s": 0.2,
+     "transcript": "So one number can serve as a name tag.",
+     "words": {
+      "take_sha256": "e91255a6b9c2cf2e4d1fa649a24f4d0c8b0812be2ffc7515bf42c779bc84ae83",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B011.w01",
+        "w": "So",
+        "t0": 0.134,
+        "t1": 0.154
+       },
+       {
+        "id": "B011.w02",
+        "w": "one",
+        "t0": 0.154,
+        "t1": 0.494
+       },
+       {
+        "id": "B011.w03",
+        "w": "number",
+        "t0": 0.494,
+        "t1": 0.794
+       },
+       {
+        "id": "B011.w04",
+        "w": "can",
+        "t0": 0.794,
+        "t1": 1.054
+       },
+       {
+        "id": "B011.w05",
+        "w": "serve",
+        "t0": 1.054,
+        "t1": 1.354
+       },
+       {
+        "id": "B011.w06",
+        "w": "as",
+        "t0": 1.354,
+        "t1": 1.474
+       },
+       {
+        "id": "B011.w07",
+        "w": "a",
+        "t0": 1.474,
+        "t1": 1.574
+       },
+       {
+        "id": "B011.w08",
+        "w": "name",
+        "t0": 1.574,
+        "t1": 1.714
+       },
+       {
+        "id": "B011.w09",
+        "w": "tag.",
+        "t0": 1.714,
+        "t1": 1.934
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B011.json + assets/voice/lines/placeholder-ravi/voice-11-revised.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5 #B011",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the name tag",
+      "move": "yacht label morphs cream to dark green on 'name tag'; counter-4 rises onto line right of 4, free-standing with eyelet; canoe/galleon still",
+      "why": "green label plus free counter together name the yacht",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md name tag"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B011",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B011",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "number-line@B011",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "thin dark-green ticked line across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "numerals-248@B011",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B011",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B011",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label dark green, name-tag state",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B011",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "counter-4@B011",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "counter rises onto line right of 4, brass eyelet, not yet tied",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-label-green@B011",
+       "role": "motion",
+       "time": [
+        1.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "morph"
+       },
+       "why": "yacht label turns dark green with cream letters on name tag",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B012",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-12.wav",
+     "take_sha256": "ea579f08843a9e9c7ea2bb02c64979664a00a8f47211c6cdaa035a3beffbcc3c",
+     "take_dur_s": 5.039542,
+     "lead_s": 0,
+     "tail_s": 0.2,
+     "transcript": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+     "words": {
+      "take_sha256": "ea579f08843a9e9c7ea2bb02c64979664a00a8f47211c6cdaa035a3beffbcc3c",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B012.w01",
+        "w": "But",
+        "t0": 0.183,
+        "t1": 0.603
+       },
+       {
+        "id": "B012.w02",
+        "w": "suppose",
+        "t0": 0.603,
+        "t1": 0.983
+       },
+       {
+        "id": "B012.w03",
+        "w": "you",
+        "t0": 0.983,
+        "t1": 1.203
+       },
+       {
+        "id": "B012.w04",
+        "w": "only",
+        "t0": 1.203,
+        "t1": 1.443
+       },
+       {
+        "id": "B012.w05",
+        "w": "had",
+        "t0": 1.443,
+        "t1": 1.763
+       },
+       {
+        "id": "B012.w06",
+        "w": "the",
+        "t0": 1.763,
+        "t1": 1.863
+       },
+       {
+        "id": "B012.w07",
+        "w": "numbers.",
+        "t0": 1.863,
+        "t1": 2.083
+       },
+       {
+        "id": "B012.w08",
+        "w": "What",
+        "t0": 2.703,
+        "t1": 2.823
+       },
+       {
+        "id": "B012.w09",
+        "w": "could",
+        "t0": 2.823,
+        "t1": 2.963
+       },
+       {
+        "id": "B012.w10",
+        "w": "they",
+        "t0": 2.963,
+        "t1": 3.083
+       },
+       {
+        "id": "B012.w11",
+        "w": "tell",
+        "t0": 3.083,
+        "t1": 3.323
+       },
+       {
+        "id": "B012.w12",
+        "w": "you",
+        "t0": 3.323,
+        "t1": 3.463
+       },
+       {
+        "id": "B012.w13",
+        "w": "about",
+        "t0": 3.463,
+        "t1": 3.623
+       },
+       {
+        "id": "B012.w14",
+        "w": "the",
+        "t0": 3.623,
+        "t1": 3.763
+       },
+       {
+        "id": "B012.w15",
+        "w": "meanings",
+        "t0": 3.763,
+        "t1": 4.143
+       },
+       {
+        "id": "B012.w16",
+        "w": "of",
+        "t0": 4.143,
+        "t1": 4.423
+       },
+       {
+        "id": "B012.w17",
+        "w": "the",
+        "t0": 4.423,
+        "t1": 4.523
+       },
+       {
+        "id": "B012.w18",
+        "w": "words?",
+        "t0": 4.523,
+        "t1": 4.743
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B012.json + assets/voice/lines/placeholder-ravi/voice-12.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7 #B012",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "only the numbers",
+      "move": "canoe/yacht/galleon + counter lift/slide away; bare line 2,4,8 holds completely still, empty felt above",
+      "why": "numbers alone say nothing about meaning; empty surface is the answer",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md only the numbers"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B012",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B012",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "number-line@B012",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "thin dark-green ticked line across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "numerals-248@B012",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B012",
+       "role": "element",
+       "time": [
+        0.0,
+        0.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "boats and labels lift away at beat start",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "slide"
+       }
+      },
+      {
+       "id": "yacht-sticker@B012",
+       "role": "element",
+       "time": [
+        0.0,
+        0.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "boats and labels lift away at beat start",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "slide"
+       }
+      },
+      {
+       "id": "galleon-sticker@B012",
+       "role": "element",
+       "time": [
+        0.0,
+        0.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "boats and labels lift away at beat start",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "slide"
+       }
+      },
+      {
+       "id": "counter-4@B012",
+       "role": "element",
+       "time": [
+        0.0,
+        0.6
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "counter leaves with the boats",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+       "exit": {
+        "kind": "slide"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B013",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-13.wav",
+     "take_sha256": "f620679b3a2e0847492ae0d99c22aa6e1cc2d71a01ece88e16ed8e5c25a8d89d",
+     "take_dur_s": 5.680667,
+     "lead_s": 0.566,
+     "tail_s": 0.2,
+     "transcript": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+     "words": {
+      "take_sha256": "f620679b3a2e0847492ae0d99c22aa6e1cc2d71a01ece88e16ed8e5c25a8d89d",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9751,
+       "offset_s": -0.0546,
+       "anchor": "first onset->0, last onset->take_dur-0.220 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2153
+      },
+      "items": [
+       {
+        "id": "B013.w01",
+        "w": "Look",
+        "t0": 0.0,
+        "t1": 0.4291
+       },
+       {
+        "id": "B013.w02",
+        "w": "at",
+        "t0": 0.4291,
+        "t1": 0.5461
+       },
+       {
+        "id": "B013.w03",
+        "w": "four",
+        "t0": 0.5461,
+        "t1": 0.8191
+       },
+       {
+        "id": "B013.w04",
+        "w": "and",
+        "t0": 0.8191,
+        "t1": 1.0336
+       },
+       {
+        "id": "B013.w05",
+        "w": "eight.",
+        "t0": 1.0336,
+        "t1": 1.2091
+       },
+       {
+        "id": "B013.w06",
+        "w": "Eight",
+        "t0": 1.5992,
+        "t1": 1.6967
+       },
+       {
+        "id": "B013.w07",
+        "w": "is",
+        "t0": 1.6967,
+        "t1": 1.9112
+       },
+       {
+        "id": "B013.w08",
+        "w": "twice",
+        "t0": 1.9112,
+        "t1": 2.2038
+       },
+       {
+        "id": "B013.w09",
+        "w": "four.",
+        "t0": 2.2038,
+        "t1": 2.5548
+       },
+       {
+        "id": "B013.w10",
+        "w": "Was",
+        "t0": 2.9254,
+        "t1": 3.0814
+       },
+       {
+        "id": "B013.w11",
+        "w": "there",
+        "t0": 3.0814,
+        "t1": 3.1984
+       },
+       {
+        "id": "B013.w12",
+        "w": "anything",
+        "t0": 3.1984,
+        "t1": 3.4909
+       },
+       {
+        "id": "B013.w13",
+        "w": "in",
+        "t0": 3.4909,
+        "t1": 3.7055
+       },
+       {
+        "id": "B013.w14",
+        "w": "the",
+        "t0": 3.7055,
+        "t1": 3.764
+       },
+       {
+        "id": "B013.w15",
+        "w": "word",
+        "t0": 3.764,
+        "t1": 3.9005
+       },
+       {
+        "id": "B013.w16",
+        "w": "galleon",
+        "t0": 3.9005,
+        "t1": 4.4475
+       },
+       {
+        "id": "B013.w17",
+        "w": "that",
+        "t0": 4.4475,
+        "t1": 4.6026
+       },
+       {
+        "id": "B013.w18",
+        "w": "meant",
+        "t0": 4.6026,
+        "t1": 4.7781
+       },
+       {
+        "id": "B013.w19",
+        "w": "twice",
+        "t0": 4.7781,
+        "t1": 5.2266
+       },
+       {
+        "id": "B013.w20",
+        "w": "a",
+        "t0": 5.2266,
+        "t1": 5.4607
+       },
+       {
+        "id": "B013.w21",
+        "w": "yacht?",
+        "t0": 5.4607,
+        "t1": 5.6806
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B013.json + assets/voice/lines/placeholder-ravi/voice-13.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9 #B013",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "twice is arithmetic first",
+      "move": "brass rule pops in hinged at 4, second leg swings toward 8 (rule-swing draw); twice-token pops between 4 and 8, pulses just before spoken 'twice'; yacht+galleon slide back over 4/8, token stays unpulsed",
+      "why": "relation seen as a length before any word is placed over it; token stays with numbers",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md twice arithmetic/token stays"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B013",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B013",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "number-line@B013",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "thin dark-green ticked line across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "numerals-248@B013",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "brass-rule@B013",
+       "role": "element",
+       "time": [
+        0.3,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "folding rule hinged at 4 swings second leg to 8, then lies straight 0-8",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "twice-token@B013",
+       "role": "element",
+       "time": [
+        2.2,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "TARGET quoted twice token in numeral ink between 4 and 8, stays put",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "asset": "twice-token",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B013",
+       "role": "element",
+       "time": [
+        3.4,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "yacht returns above 4 after rule straightens",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B013",
+       "role": "element",
+       "time": [
+        3.4,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "galleon returns above 8; canoe absent",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "rule-swing@B013",
+       "role": "motion",
+       "time": [
+        0.3,
+        2.6
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "second leg swings up toward 8 measuring the doubling",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "pulse-twice-token@B013",
+       "role": "pulse",
+       "time": [
+        {
+         "word": "B013.w08",
+         "off": -0.02
+        },
+        3.2
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "TARGET token pulses just before spoken twice",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+       "at": {
+        "word": "B013.w08",
+        "off": -0.02
+       },
+       "exit": {
+        "kind": "carry"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B014",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-14.wav",
+     "take_sha256": "9180e21fd2f63dc527b4ff808b5ad8955708922fbe756cec42109e822be32e70",
+     "take_dur_s": 7.006125,
+     "lead_s": 0.133,
+     "tail_s": 0.2,
+     "transcript": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+     "words": {
+      "take_sha256": "9180e21fd2f63dc527b4ff808b5ad8955708922fbe756cec42109e822be32e70",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B014.w01",
+        "w": "Watch",
+        "t0": 0.055,
+        "t1": 0.535
+       },
+       {
+        "id": "B014.w02",
+        "w": "what",
+        "t0": 0.535,
+        "t1": 0.755
+       },
+       {
+        "id": "B014.w03",
+        "w": "happens",
+        "t0": 0.755,
+        "t1": 0.975
+       },
+       {
+        "id": "B014.w04",
+        "w": "if",
+        "t0": 0.975,
+        "t1": 1.195
+       },
+       {
+        "id": "B014.w05",
+        "w": "we",
+        "t0": 1.195,
+        "t1": 1.315
+       },
+       {
+        "id": "B014.w06",
+        "w": "trade",
+        "t0": 1.315,
+        "t1": 1.515
+       },
+       {
+        "id": "B014.w07",
+        "w": "two",
+        "t0": 1.515,
+        "t1": 1.915
+       },
+       {
+        "id": "B014.w08",
+        "w": "labels.",
+        "t0": 1.915,
+        "t1": 2.215
+       },
+       {
+        "id": "B014.w09",
+        "w": "Now",
+        "t0": 2.715,
+        "t1": 2.835
+       },
+       {
+        "id": "B014.w10",
+        "w": "a",
+        "t0": 2.835,
+        "t1": 3.135
+       },
+       {
+        "id": "B014.w11",
+        "w": "canoe",
+        "t0": 3.135,
+        "t1": 3.315
+       },
+       {
+        "id": "B014.w12",
+        "w": "is",
+        "t0": 3.315,
+        "t1": 3.755
+       },
+       {
+        "id": "B014.w13",
+        "w": "twice",
+        "t0": 3.755,
+        "t1": 4.035
+       },
+       {
+        "id": "B014.w14",
+        "w": "a",
+        "t0": 4.035,
+        "t1": 4.355
+       },
+       {
+        "id": "B014.w15",
+        "w": "yacht.",
+        "t0": 4.355,
+        "t1": 4.555
+       },
+       {
+        "id": "B014.w16",
+        "w": "Did",
+        "t0": 4.875,
+        "t1": 5.235
+       },
+       {
+        "id": "B014.w17",
+        "w": "we",
+        "t0": 5.235,
+        "t1": 5.355
+       },
+       {
+        "id": "B014.w18",
+        "w": "just",
+        "t0": 5.355,
+        "t1": 5.495
+       },
+       {
+        "id": "B014.w19",
+        "w": "discover",
+        "t0": 5.495,
+        "t1": 5.995
+       },
+       {
+        "id": "B014.w20",
+        "w": "something",
+        "t0": 5.995,
+        "t1": 6.335
+       },
+       {
+        "id": "B014.w21",
+        "w": "about",
+        "t0": 6.335,
+        "t1": 6.635
+       },
+       {
+        "id": "B014.w22",
+        "w": "canoes?",
+        "t0": 6.635,
+        "t1": 6.975
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B014.json + assets/voice/lines/placeholder-ravi/voice-14.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11 #B014",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "trading labels",
+      "move": "canoe returns; boats trade above line (galleon to 2, yacht stays 4, canoe to 8, label-trade slide) while rule/numerals/token do not move; token pulses in place on 'canoe is twice a yacht'",
+      "why": "what moves is the words, what stays is the arithmetic",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md trading labels"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B014",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B014",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "number-line@B014",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "thin dark-green ticked line across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "numerals-248@B014",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "brass-rule@B014",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "rule straight 0-8, unmoved by trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "twice-token@B014",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "TARGET token stays between 4 and 8 while labels trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "asset": "twice-token",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B014",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "canoe returns, crosses near 4, settles over 8",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B014",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "yacht crosses near 4, settles over 4",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B014",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "galleon lifts high to centre, settles over 2",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "label-trade@B014",
+       "role": "motion",
+       "time": [
+        1.4,
+        4.5
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "trade motion above line on trade two labels",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "pulse-twice-token@B014",
+       "role": "pulse",
+       "time": [
+        {
+         "word": "B014.w13",
+         "off": -0.02
+        },
+        4.6
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "TARGET token pulses once on canoe is twice a yacht",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P11",
+       "at": {
+        "word": "B014.w13",
+        "off": -0.02
+       },
+       "exit": {
+        "kind": "carry"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B015",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
+     "take_sha256": "a8d3b96ca1209275f0c88f8ecd7a8eb8080f8dea416b500885b30d809b8de1fa",
+     "take_dur_s": 11.9525,
+     "lead_s": 0.092,
+     "tail_s": 0.2,
+     "transcript": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words. The arithmetic relationship was there before we put a single word on the line.",
+     "words": {
+      "take_sha256": "a8d3b96ca1209275f0c88f8ecd7a8eb8080f8dea416b500885b30d809b8de1fa",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9695,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.260 (median word dur), last t1=take_dur",
+       "overflow_s": 0.3275
+      },
+      "items": [
+       {
+        "id": "B015.w01",
+        "w": "We",
+        "t0": 0.0,
+        "t1": 0.5429
+       },
+       {
+        "id": "B015.w02",
+        "w": "could",
+        "t0": 0.5429,
+        "t1": 0.7368
+       },
+       {
+        "id": "B015.w03",
+        "w": "give",
+        "t0": 0.7368,
+        "t1": 0.892
+       },
+       {
+        "id": "B015.w04",
+        "w": "anything",
+        "t0": 0.892,
+        "t1": 1.2216
+       },
+       {
+        "id": "B015.w05",
+        "w": "twice",
+        "t0": 1.2216,
+        "t1": 1.7064
+       },
+       {
+        "id": "B015.w06",
+        "w": "Yacht's",
+        "t0": 1.7064,
+        "t1": 2.3463
+       },
+       {
+        "id": "B015.w07",
+        "w": "number",
+        "t0": 2.3463,
+        "t1": 2.5789
+       },
+       {
+        "id": "B015.w08",
+        "w": "by",
+        "t0": 2.5789,
+        "t1": 2.831
+       },
+       {
+        "id": "B015.w09",
+        "w": "putting",
+        "t0": 2.831,
+        "t1": 3.1607
+       },
+       {
+        "id": "B015.w10",
+        "w": "its",
+        "t0": 3.1607,
+        "t1": 3.3352
+       },
+       {
+        "id": "B015.w11",
+        "w": "name",
+        "t0": 3.3352,
+        "t1": 3.5485
+       },
+       {
+        "id": "B015.w12",
+        "w": "over",
+        "t0": 3.5485,
+        "t1": 3.8005
+       },
+       {
+        "id": "B015.w13",
+        "w": "eight.",
+        "t0": 3.8005,
+        "t1": 4.0332
+       },
+       {
+        "id": "B015.w14",
+        "w": "That",
+        "t0": 4.7313,
+        "t1": 4.8089
+       },
+       {
+        "id": "B015.w15",
+        "w": "twice",
+        "t0": 4.8089,
+        "t1": 5.2742
+       },
+       {
+        "id": "B015.w16",
+        "w": "belongs",
+        "t0": 5.2742,
+        "t1": 5.8753
+       },
+       {
+        "id": "B015.w17",
+        "w": "to",
+        "t0": 5.8753,
+        "t1": 6.1468
+       },
+       {
+        "id": "B015.w18",
+        "w": "the",
+        "t0": 6.1468,
+        "t1": 6.2438
+       },
+       {
+        "id": "B015.w19",
+        "w": "numbers,",
+        "t0": 6.2438,
+        "t1": 6.5928
+       },
+       {
+        "id": "B015.w20",
+        "w": "not",
+        "t0": 6.8255,
+        "t1": 6.9418
+       },
+       {
+        "id": "B015.w21",
+        "w": "to",
+        "t0": 6.9418,
+        "t1": 7.1745
+       },
+       {
+        "id": "B015.w22",
+        "w": "the",
+        "t0": 7.1745,
+        "t1": 7.2521
+       },
+       {
+        "id": "B015.w23",
+        "w": "words.",
+        "t0": 7.2521,
+        "t1": 7.5235
+       },
+       {
+        "id": "B015.w24",
+        "w": "The",
+        "t0": 8.2022,
+        "t1": 8.2798
+       },
+       {
+        "id": "B015.w25",
+        "w": "arithmetic",
+        "t0": 8.2798,
+        "t1": 8.4931
+       },
+       {
+        "id": "B015.w26",
+        "w": "relationship",
+        "t0": 8.4931,
+        "t1": 9.3269
+       },
+       {
+        "id": "B015.w27",
+        "w": "was",
+        "t0": 9.3269,
+        "t1": 9.5789
+       },
+       {
+        "id": "B015.w28",
+        "w": "there",
+        "t0": 9.5789,
+        "t1": 9.8116
+       },
+       {
+        "id": "B015.w29",
+        "w": "before",
+        "t0": 9.8116,
+        "t1": 10.1994
+       },
+       {
+        "id": "B015.w30",
+        "w": "we",
+        "t0": 10.1994,
+        "t1": 10.5097
+       },
+       {
+        "id": "B015.w31",
+        "w": "put",
+        "t0": 10.5097,
+        "t1": 10.6648
+       },
+       {
+        "id": "B015.w32",
+        "w": "a",
+        "t0": 10.6648,
+        "t1": 10.7618
+       },
+       {
+        "id": "B015.w33",
+        "w": "single",
+        "t0": 10.7618,
+        "t1": 11.072
+       },
+       {
+        "id": "B015.w34",
+        "w": "word",
+        "t0": 11.072,
+        "t1": 11.421
+       },
+       {
+        "id": "B015.w35",
+        "w": "on",
+        "t0": 11.421,
+        "t1": 11.5955
+       },
+       {
+        "id": "B015.w36",
+        "w": "the",
+        "t0": 11.5955,
+        "t1": 11.6925
+       },
+       {
+        "id": "B015.w37",
+        "w": "line.",
+        "t0": 11.6925,
+        "t1": 11.9525
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B015.json + assets/voice/lines/placeholder-ravi/B015_anything-twice.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14 #B015",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "twice belongs to the numbers",
+      "move": "setting-tool slides down lowering 'anything' label over 8 replacing canoe; token pulses, ink-link-4-8 draws under numerals 4 to 8, word cards dim (cards-dim fade); cards clear, only rule/line/numerals/link/token remain, then rule+token leave together",
+      "why": "any word can get that number; relation anchored to numerals while words fade; arithmetic before words",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md anything/twice belongs/arithmetic before words"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B015",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B015",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "number-line@B015",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "thin dark-green ticked line across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "numerals-248@B015",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "brass-rule@B015",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "rule stays, leaves at beat end taking token with it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P14",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "twice-token@B015",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "TARGET token stays between 4 and 8, leaves with rule",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "asset": "twice-token",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "galleon-sticker@B015",
+       "role": "element",
+       "time": [
+        0.0,
+        8.4
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "galleon over 2, card dims then clears",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "yacht-sticker@B015",
+       "role": "element",
+       "time": [
+        0.0,
+        8.4
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "yacht over 4, card dims then clears",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "canoe-sticker@B015",
+       "role": "element",
+       "time": [
+        0.0,
+        1.0
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "canoe over 8 replaced by anything label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "slide"
+       }
+      },
+      {
+       "id": "anything-label@B015",
+       "role": "element",
+       "time": [
+        1.0,
+        8.4
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "brass setting tool lowers cream anything label over 8",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "ink-link-4-8@B015",
+       "role": "element",
+       "time": [
+        5.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "TARGET curved ink link draws under numerals 4 to 8",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "setting-tool@B015",
+       "role": "motion",
+       "time": [
+        0.8,
+        3.0
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "small brass tool comes down top right, lowers label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+       "exit": {
+        "kind": "slide"
+       }
+      },
+      {
+       "id": "cards-dim@B015",
+       "role": "motion",
+       "time": [
+        5.0,
+        8.4
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "why": "word cards dim slightly as twice belongs to numbers",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "pulse-twice-token@B015",
+       "role": "pulse",
+       "time": [
+        {
+         "word": "B015.w15",
+         "off": -0.02
+        },
+        6.0
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "TARGET token pulses on that twice belongs to the numbers",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+       "at": {
+        "word": "B015.w15",
+        "off": -0.02
+       },
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B016",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-16.wav",
+     "take_sha256": "17bc157ddf68ffa59b5397673bc509ef3374b96149f92f380086894dacd5ea5f",
+     "take_dur_s": 7.143708,
+     "lead_s": 0.2,
+     "tail_s": 0.2,
+     "transcript": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+     "words": {
+      "take_sha256": "17bc157ddf68ffa59b5397673bc509ef3374b96149f92f380086894dacd5ea5f",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0123,
+       "offset_s": -0.0557,
+       "anchor": "first onset->0, last onset->take_dur-0.260 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0913
+      },
+      "items": [
+       {
+        "id": "B016.w01",
+        "w": "Maybe",
+        "t0": 0.0,
+        "t1": 0.5062
+       },
+       {
+        "id": "B016.w02",
+        "w": "we",
+        "t0": 0.5062,
+        "t1": 0.7086
+       },
+       {
+        "id": "B016.w03",
+        "w": "could",
+        "t0": 0.7086,
+        "t1": 0.8706
+       },
+       {
+        "id": "B016.w04",
+        "w": "choose",
+        "t0": 0.8706,
+        "t1": 1.1338
+       },
+       {
+        "id": "B016.w05",
+        "w": "the",
+        "t0": 1.1338,
+        "t1": 1.3362
+       },
+       {
+        "id": "B016.w06",
+        "w": "numbers",
+        "t0": 1.3362,
+        "t1": 1.5994
+       },
+       {
+        "id": "B016.w07",
+        "w": "more",
+        "t0": 1.5994,
+        "t1": 1.8627
+       },
+       {
+        "id": "B016.w08",
+        "w": "carefully.",
+        "t0": 1.8627,
+        "t1": 2.1663
+       },
+       {
+        "id": "B016.w09",
+        "w": "Suppose",
+        "t0": 2.7332,
+        "t1": 2.9559
+       },
+       {
+        "id": "B016.w10",
+        "w": "we",
+        "t0": 2.9559,
+        "t1": 3.2191
+       },
+       {
+        "id": "B016.w11",
+        "w": "put",
+        "t0": 3.2191,
+        "t1": 3.3609
+       },
+       {
+        "id": "B016.w12",
+        "w": "these",
+        "t0": 3.3609,
+        "t1": 3.5431
+       },
+       {
+        "id": "B016.w13",
+        "w": "three",
+        "t0": 3.5431,
+        "t1": 3.8468
+       },
+       {
+        "id": "B016.w14",
+        "w": "vessels",
+        "t0": 3.8468,
+        "t1": 4.1302
+       },
+       {
+        "id": "B016.w15",
+        "w": "in",
+        "t0": 4.1302,
+        "t1": 4.4339
+       },
+       {
+        "id": "B016.w16",
+        "w": "order",
+        "t0": 4.4339,
+        "t1": 4.6161
+       },
+       {
+        "id": "B016.w17",
+        "w": "by",
+        "t0": 4.6161,
+        "t1": 4.8793
+       },
+       {
+        "id": "B016.w18",
+        "w": "size.",
+        "t0": 4.8793,
+        "t1": 5.1223
+       },
+       {
+        "id": "B016.w19",
+        "w": "Now",
+        "t0": 5.7702,
+        "t1": 5.8512
+       },
+       {
+        "id": "B016.w20",
+        "w": "farther",
+        "t0": 5.8512,
+        "t1": 6.2156
+       },
+       {
+        "id": "B016.w21",
+        "w": "right",
+        "t0": 6.2156,
+        "t1": 6.6003
+       },
+       {
+        "id": "B016.w22",
+        "w": "means",
+        "t0": 6.6003,
+        "t1": 6.8837
+       },
+       {
+        "id": "B016.w23",
+        "w": "larger.",
+        "t0": 6.8837,
+        "t1": 7.1437
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B016.json + assets/voice/lines/placeholder-ravi/voice-16.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16 #B016",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the reset and the size guide",
+      "move": "tray clears to empty felt; size-guide slides in on 'choose the numbers more carefully', canoe/yacht/galleon pop above stops small-to-large by 'in order by size'; index-arrow travels right on 'farther right means larger'",
+      "why": "same left-to-right line returns, now chosen so order means something; seed of first axis",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md reset/size guide/line becomes axis"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B016",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B016",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "size-guide@B016",
+       "role": "environment",
+       "time": [
+        1.1,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "TARGET timing guide slides in on choose numbers more carefully, in by order by size",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B016",
+       "role": "element",
+       "time": [
+        3.4,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "small canoe above left stop, cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B016",
+       "role": "element",
+       "time": [
+        3.4,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "medium yacht above middle stop, cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B016",
+       "role": "element",
+       "time": [
+        3.4,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "large galleon above right stop, cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "index-arrow@B016",
+       "role": "element",
+       "time": [
+        5.9,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "brass index arrow on track",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "arrow-travel@B016",
+       "role": "motion",
+       "time": [
+        5.9,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "arrow travels right on farther right means larger",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B017",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-17.wav",
+     "take_sha256": "04f262d55396dbc00b99028d0dbc441f7d98aa585495d27543e5d39149d68bf7",
+     "take_dur_s": 5.560625,
+     "lead_s": 0.034,
+     "tail_s": 0.2,
+     "transcript": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+     "words": {
+      "take_sha256": "04f262d55396dbc00b99028d0dbc441f7d98aa585495d27543e5d39149d68bf7",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B017.w01",
+        "w": "But",
+        "t0": 0.062,
+        "t1": 0.362
+       },
+       {
+        "id": "B017.w02",
+        "w": "a",
+        "t0": 0.362,
+        "t1": 0.542
+       },
+       {
+        "id": "B017.w03",
+        "w": "galleon",
+        "t0": 0.542,
+        "t1": 1.042
+       },
+       {
+        "id": "B017.w04",
+        "w": "also",
+        "t0": 1.042,
+        "t1": 1.282
+       },
+       {
+        "id": "B017.w05",
+        "w": "brings",
+        "t0": 1.282,
+        "t1": 1.562
+       },
+       {
+        "id": "B017.w06",
+        "w": "to",
+        "t0": 1.562,
+        "t1": 1.702
+       },
+       {
+        "id": "B017.w07",
+        "w": "mind",
+        "t0": 1.702,
+        "t1": 1.862
+       },
+       {
+        "id": "B017.w08",
+        "w": "an",
+        "t0": 1.862,
+        "t1": 2.002
+       },
+       {
+        "id": "B017.w09",
+        "w": "earlier",
+        "t0": 2.002,
+        "t1": 2.362
+       },
+       {
+        "id": "B017.w10",
+        "w": "era.",
+        "t0": 2.362,
+        "t1": 2.702
+       },
+       {
+        "id": "B017.w11",
+        "w": "Where",
+        "t0": 3.302,
+        "t1": 3.362
+       },
+       {
+        "id": "B017.w12",
+        "w": "on",
+        "t0": 3.362,
+        "t1": 3.562
+       },
+       {
+        "id": "B017.w13",
+        "w": "this",
+        "t0": 3.562,
+        "t1": 3.682
+       },
+       {
+        "id": "B017.w14",
+        "w": "size",
+        "t0": 3.682,
+        "t1": 3.962
+       },
+       {
+        "id": "B017.w15",
+        "w": "line",
+        "t0": 3.962,
+        "t1": 4.262
+       },
+       {
+        "id": "B017.w16",
+        "w": "could",
+        "t0": 4.262,
+        "t1": 4.482
+       },
+       {
+        "id": "B017.w17",
+        "w": "you",
+        "t0": 4.482,
+        "t1": 4.602
+       },
+       {
+        "id": "B017.w18",
+        "w": "move",
+        "t0": 4.602,
+        "t1": 4.882
+       },
+       {
+        "id": "B017.w19",
+        "w": "it",
+        "t0": 4.882,
+        "t1": 4.982
+       },
+       {
+        "id": "B017.w20",
+        "w": "to",
+        "t0": 4.982,
+        "t1": 5.122
+       },
+       {
+        "id": "B017.w21",
+        "w": "show",
+        "t0": 5.122,
+        "t1": 5.282
+       },
+       {
+        "id": "B017.w22",
+        "w": "that?",
+        "t0": 5.282,
+        "t1": 5.542
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B017.json + assets/voice/lines/placeholder-ravi/voice-17.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18 #B017",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "a second property arrives",
+      "move": "era-tag 'c. 1600' slides/drops in up-left of galleon on 'earlier era'; index-arrow morphs to two-headed carriage under galleon on 'where could you move it'",
+      "why": "era enters as separate thing the one line has no place for",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md second property"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B017",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B017",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "size-guide@B017",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden plank, green track, three stops across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B017",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B017",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label cream",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B017",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "index-arrow@B017",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "arrow at right end, becomes carriage marker under galleon",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "era-tag@B017",
+       "role": "element",
+       "time": [
+        1.6,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "cream c. 1600 tag on brass clip drops top centre, up-left of galleon",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "arrow-to-carriage@B017",
+       "role": "motion",
+       "time": [
+        4.5,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "morph"
+       },
+       "why": "arrow becomes left-right carriage marker on where could you move it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B018",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-18-revised.wav",
+     "take_sha256": "1927021d87edad89e7044c987e0fa64962426328345f98a432bf703651b7a445",
+     "take_dur_s": 7.357042,
+     "lead_s": 0.2,
+     "tail_s": 0.2,
+     "transcript": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we're saying about size.",
+     "words": {
+      "take_sha256": "1927021d87edad89e7044c987e0fa64962426328345f98a432bf703651b7a445",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B018.w01",
+        "w": "Move",
+        "t0": 0.056,
+        "t1": 0.516
+       },
+       {
+        "id": "B018.w02",
+        "w": "it",
+        "t0": 0.516,
+        "t1": 0.616
+       },
+       {
+        "id": "B018.w03",
+        "w": "left",
+        "t0": 0.616,
+        "t1": 0.896
+       },
+       {
+        "id": "B018.w04",
+        "w": "and",
+        "t0": 0.896,
+        "t1": 1.276
+       },
+       {
+        "id": "B018.w05",
+        "w": "the",
+        "t0": 1.276,
+        "t1": 1.496
+       },
+       {
+        "id": "B018.w06",
+        "w": "size",
+        "t0": 1.496,
+        "t1": 1.776
+       },
+       {
+        "id": "B018.w07",
+        "w": "number",
+        "t0": 1.776,
+        "t1": 2.036
+       },
+       {
+        "id": "B018.w08",
+        "w": "gets",
+        "t0": 2.036,
+        "t1": 2.236
+       },
+       {
+        "id": "B018.w09",
+        "w": "smaller.",
+        "t0": 2.236,
+        "t1": 2.576
+       },
+       {
+        "id": "B018.w10",
+        "w": "Move",
+        "t0": 3.256,
+        "t1": 3.296
+       },
+       {
+        "id": "B018.w11",
+        "w": "it",
+        "t0": 3.296,
+        "t1": 3.416
+       },
+       {
+        "id": "B018.w12",
+        "w": "right",
+        "t0": 3.416,
+        "t1": 3.596
+       },
+       {
+        "id": "B018.w13",
+        "w": "and",
+        "t0": 3.596,
+        "t1": 4.016
+       },
+       {
+        "id": "B018.w14",
+        "w": "it",
+        "t0": 4.016,
+        "t1": 4.136
+       },
+       {
+        "id": "B018.w15",
+        "w": "gets",
+        "t0": 4.136,
+        "t1": 4.236
+       },
+       {
+        "id": "B018.w16",
+        "w": "larger.",
+        "t0": 4.236,
+        "t1": 4.476
+       },
+       {
+        "id": "B018.w17",
+        "w": "Both",
+        "t0": 5.276,
+        "t1": 5.277
+       },
+       {
+        "id": "B018.w18",
+        "w": "moves",
+        "t0": 5.277,
+        "t1": 5.536
+       },
+       {
+        "id": "B018.w19",
+        "w": "change",
+        "t0": 5.536,
+        "t1": 5.896
+       },
+       {
+        "id": "B018.w20",
+        "w": "what",
+        "t0": 5.896,
+        "t1": 6.396
+       },
+       {
+        "id": "B018.w21",
+        "w": "we're",
+        "t0": 6.396,
+        "t1": 6.516
+       },
+       {
+        "id": "B018.w22",
+        "w": "saying",
+        "t0": 6.516,
+        "t1": 6.736
+       },
+       {
+        "id": "B018.w23",
+        "w": "about",
+        "t0": 6.736,
+        "t1": 7.016
+       },
+       {
+        "id": "B018.w24",
+        "w": "size.",
+        "t0": 7.016,
+        "t1": 7.236
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B018.json + assets/voice/lines/placeholder-ravi/voice-18-revised.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21 #B018",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "every move is a size move",
+      "move": "galleon label slides left on carriage ('size number gets smaller') then back right with teal arrow ('gets larger'); galleon sticker and era-tag never move; settles right end and holds",
+      "why": "trap of one number felt before stated: both moves change size",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md every move is a size move"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B018",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B018",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "size-guide@B018",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden plank, green track, three stops across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B018",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B018",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label cream",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B018",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "index-arrow@B018",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "carriage marker between stops, then runs right, settles right",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P20",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "era-tag@B018",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "c. 1600 tag never moves",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-label-slide@B018",
+       "role": "motion",
+       "time": [
+        0.4,
+        7.4
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "galleon label slides left toward yacht, back right; sticker stays right end",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "teal-arrow-right@B018",
+       "role": "motion",
+       "time": [
+        3.6,
+        5.2
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "short teal arrow as marker runs right, size larger",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P20",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B019",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-19.wav",
+     "take_sha256": "efe38b664c2459b0ed44d6ada40c65e9aa9616152055acba997ce26f606d046f",
+     "take_dur_s": 9.16475,
+     "lead_s": 0.119,
+     "tail_s": 0.2,
+     "transcript": "So one number can identify a word. And if we assign the numbers by one property, their order can express one aspect of meaning.",
+     "words": {
+      "take_sha256": "efe38b664c2459b0ed44d6ada40c65e9aa9616152055acba997ce26f606d046f",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B019.w01",
+        "w": "So",
+        "t0": 0.098,
+        "t1": 0.658
+       },
+       {
+        "id": "B019.w02",
+        "w": "one",
+        "t0": 0.658,
+        "t1": 1.158
+       },
+       {
+        "id": "B019.w03",
+        "w": "number",
+        "t0": 1.158,
+        "t1": 1.538
+       },
+       {
+        "id": "B019.w04",
+        "w": "can",
+        "t0": 1.538,
+        "t1": 1.838
+       },
+       {
+        "id": "B019.w05",
+        "w": "identify",
+        "t0": 1.838,
+        "t1": 2.238
+       },
+       {
+        "id": "B019.w06",
+        "w": "a",
+        "t0": 2.238,
+        "t1": 2.638
+       },
+       {
+        "id": "B019.w07",
+        "w": "word,",
+        "t0": 2.638,
+        "t1": 2.898
+       },
+       {
+        "id": "B019.w08",
+        "w": "and",
+        "t0": 3.198,
+        "t1": 3.458
+       },
+       {
+        "id": "B019.w09",
+        "w": "if",
+        "t0": 3.458,
+        "t1": 3.858
+       },
+       {
+        "id": "B019.w10",
+        "w": "we",
+        "t0": 3.858,
+        "t1": 3.978
+       },
+       {
+        "id": "B019.w11",
+        "w": "assign",
+        "t0": 3.978,
+        "t1": 4.198
+       },
+       {
+        "id": "B019.w12",
+        "w": "the",
+        "t0": 4.198,
+        "t1": 4.458
+       },
+       {
+        "id": "B019.w13",
+        "w": "numbers",
+        "t0": 4.458,
+        "t1": 4.738
+       },
+       {
+        "id": "B019.w14",
+        "w": "by",
+        "t0": 4.738,
+        "t1": 4.998
+       },
+       {
+        "id": "B019.w15",
+        "w": "one",
+        "t0": 4.998,
+        "t1": 5.238
+       },
+       {
+        "id": "B019.w16",
+        "w": "property,",
+        "t0": 5.238,
+        "t1": 5.698
+       },
+       {
+        "id": "B019.w17",
+        "w": "their",
+        "t0": 6.338,
+        "t1": 6.438
+       },
+       {
+        "id": "B019.w18",
+        "w": "order",
+        "t0": 6.438,
+        "t1": 6.758
+       },
+       {
+        "id": "B019.w19",
+        "w": "can",
+        "t0": 6.758,
+        "t1": 7.118
+       },
+       {
+        "id": "B019.w20",
+        "w": "express",
+        "t0": 7.118,
+        "t1": 7.458
+       },
+       {
+        "id": "B019.w21",
+        "w": "one",
+        "t0": 7.458,
+        "t1": 7.958
+       },
+       {
+        "id": "B019.w22",
+        "w": "aspect",
+        "t0": 7.958,
+        "t1": 8.538
+       },
+       {
+        "id": "B019.w23",
+        "w": "of",
+        "t0": 8.538,
+        "t1": 8.818
+       },
+       {
+        "id": "B019.w24",
+        "w": "meaning.",
+        "t0": 8.818,
+        "t1": 9.038
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B019.json + assets/voice/lines/placeholder-ravi/voice-19.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23 #B019",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "identity recalled, one aspect as hardware",
+      "move": "yacht label morphs dark green again, counter-4 pops clasped beside it (recall B011), then counter moves up beside era-tag; order-register pops into size guide, three keys hold through 'one aspect of meaning'",
+      "why": "name-tag pairing recalled not new art; one ordered line = one aspect, as mechanism",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md identity recalled/order register"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B019",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B019",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "size-guide@B019",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden plank, green track, three stops across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B019",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B019",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label dark green, name-tag state",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B019",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "era-tag@B019",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "c. 1600 tag holds top centre",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "counter-4@B019",
+       "role": "element",
+       "time": [
+        0.6,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "4 counter tied to green yacht label by brass clasp, then moves beside era tag",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "order-register@B019",
+       "role": "element",
+       "time": [
+        4.6,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "three teal keys in brass wells under stops; galleon key cream knob only",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P23",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-label-green@B019",
+       "role": "motion",
+       "time": [
+        0.6,
+        3.2
+       ],
+       "entry": {
+        "kind": "morph"
+       },
+       "why": "yacht label turns dark green again on identify a word",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B020",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/voice-20.wav",
+     "take_sha256": "dabad135bbc422b41276ca72efd77f8285b2ffa291e7316c7d14e092bdb0028f",
+     "take_dur_s": 6.607,
+     "lead_s": 0.133,
+     "tail_s": 0.2,
+     "transcript": "We want to build a map of meaning for all words. What could we add to represent the galleon's size and era independently?",
+     "words": {
+      "take_sha256": "dabad135bbc422b41276ca72efd77f8285b2ffa291e7316c7d14e092bdb0028f",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0612,
+       "offset_s": -0.0584,
+       "anchor": "first onset->0, last onset->take_dur-0.240 (median word dur), last t1=take_dur",
+       "overflow_s": 0.088
+      },
+      "items": [
+       {
+        "id": "B020.w01",
+        "w": "We",
+        "t0": 0.0,
+        "t1": 0.5306
+       },
+       {
+        "id": "B020.w02",
+        "w": "want",
+        "t0": 0.5306,
+        "t1": 0.7004
+       },
+       {
+        "id": "B020.w03",
+        "w": "to",
+        "t0": 0.7004,
+        "t1": 0.7853
+       },
+       {
+        "id": "B020.w04",
+        "w": "build",
+        "t0": 0.7853,
+        "t1": 1.0399
+       },
+       {
+        "id": "B020.w05",
+        "w": "a",
+        "t0": 1.0399,
+        "t1": 1.2097
+       },
+       {
+        "id": "B020.w06",
+        "w": "map",
+        "t0": 1.2097,
+        "t1": 1.5069
+       },
+       {
+        "id": "B020.w07",
+        "w": "of",
+        "t0": 1.5069,
+        "t1": 1.6979
+       },
+       {
+        "id": "B020.w08",
+        "w": "meaning",
+        "t0": 1.6979,
+        "t1": 1.9525
+       },
+       {
+        "id": "B020.w09",
+        "w": "for",
+        "t0": 1.9525,
+        "t1": 2.3133
+       },
+       {
+        "id": "B020.w10",
+        "w": "all",
+        "t0": 2.3133,
+        "t1": 2.5892
+       },
+       {
+        "id": "B020.w11",
+        "w": "words.",
+        "t0": 2.5892,
+        "t1": 2.8651
+       },
+       {
+        "id": "B020.w12",
+        "w": "What",
+        "t0": 3.5655,
+        "t1": 3.6504
+       },
+       {
+        "id": "B020.w13",
+        "w": "could",
+        "t0": 3.6504,
+        "t1": 3.799
+       },
+       {
+        "id": "B020.w14",
+        "w": "we",
+        "t0": 3.799,
+        "t1": 3.9051
+       },
+       {
+        "id": "B020.w15",
+        "w": "add",
+        "t0": 3.9051,
+        "t1": 4.1385
+       },
+       {
+        "id": "B020.w16",
+        "w": "to",
+        "t0": 4.1385,
+        "t1": 4.3508
+       },
+       {
+        "id": "B020.w17",
+        "w": "represent",
+        "t0": 4.3508,
+        "t1": 4.8601
+       },
+       {
+        "id": "B020.w18",
+        "w": "the",
+        "t0": 4.8601,
+        "t1": 5.0299
+       },
+       {
+        "id": "B020.w19",
+        "w": "galleon's",
+        "t0": 5.0299,
+        "t1": 5.5181
+       },
+       {
+        "id": "B020.w20",
+        "w": "size",
+        "t0": 5.5181,
+        "t1": 5.8152
+       },
+       {
+        "id": "B020.w21",
+        "w": "and",
+        "t0": 5.8152,
+        "t1": 6.0911
+       },
+       {
+        "id": "B020.w22",
+        "w": "era",
+        "t0": 6.0911,
+        "t1": 6.367
+       },
+       {
+        "id": "B020.w23",
+        "w": "independently?",
+        "t0": 6.367,
+        "t1": 6.607
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B020.json + assets/voice/lines/placeholder-ravi/voice-20.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25 #B020",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the open question",
+      "move": "leaf-card + key-card grow/fold open at tray left edge on 'map of meaning'; keeper-box pops around galleon key, red-ribbon slides down from era-tag beside galleon; tray holds still to question end",
+      "why": "size and era shown as two things on one object, awaiting a second number",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md open question"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B020",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B020",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "size-guide@B020",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden plank, green track, three stops across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B020",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B020",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label cream",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B020",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "era-tag@B020",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "c. 1600 tag holds beside galleon",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "counter-4@B020",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "counter beside era tag holds",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "order-register@B020",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "register keys hold in guide",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "leaf-card@B020",
+       "role": "element",
+       "time": [
+        1.2,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "grow"
+       },
+       "why": "leaf card folds open on bare wood left edge outside tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "key-card@B020",
+       "role": "element",
+       "time": [
+        1.2,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "grow"
+       },
+       "why": "key card folds open beside leaf card",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "keeper-box@B020",
+       "role": "element",
+       "time": [
+        4.6,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "small brass keeper box closes around galleon key",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "red-ribbon@B020",
+       "role": "element",
+       "time": [
+        4.8,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "slide"
+       },
+       "why": "small red ribbon drops from c. 1600 tag beside galleon",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25",
+       "exit": {
+        "kind": "carry"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B021",
+    "audio": {
+     "take": "assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav",
+     "take_sha256": "d1cc7a972dd87d990131e42183e2b19f4cbc18058b66fff49b6b6acfb063e815",
+     "take_dur_s": 6.932917,
+     "lead_s": 0.197,
+     "tail_s": 0.2,
+     "transcript": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+     "words": {
+      "take_sha256": "d1cc7a972dd87d990131e42183e2b19f4cbc18058b66fff49b6b6acfb063e815",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0019,
+       "offset_s": -0.0561,
+       "anchor": "first onset->0, last onset->take_dur-0.220 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0831
+      },
+      "items": [
+       {
+        "id": "B021.w01",
+        "w": "You",
+        "t0": 0.0,
+        "t1": 0.4408
+       },
+       {
+        "id": "B021.w02",
+        "w": "guessed",
+        "t0": 0.4408,
+        "t1": 0.5611
+       },
+       {
+        "id": "B021.w03",
+        "w": "it",
+        "t0": 0.5611,
+        "t1": 0.7414
+       },
+       {
+        "id": "B021.w04",
+        "w": "right.",
+        "t0": 0.7414,
+        "t1": 0.8617
+       },
+       {
+        "id": "B021.w05",
+        "w": "You",
+        "t0": 1.1823,
+        "t1": 1.2023
+       },
+       {
+        "id": "B021.w06",
+        "w": "can",
+        "t0": 1.2023,
+        "t1": 1.3025
+       },
+       {
+        "id": "B021.w07",
+        "w": "add",
+        "t0": 1.3025,
+        "t1": 1.5229
+       },
+       {
+        "id": "B021.w08",
+        "w": "one",
+        "t0": 1.5229,
+        "t1": 1.8435
+       },
+       {
+        "id": "B021.w09",
+        "w": "more",
+        "t0": 1.8435,
+        "t1": 2.104
+       },
+       {
+        "id": "B021.w10",
+        "w": "number",
+        "t0": 2.104,
+        "t1": 2.3445
+       },
+       {
+        "id": "B021.w11",
+        "w": "to",
+        "t0": 2.3445,
+        "t1": 2.5449
+       },
+       {
+        "id": "B021.w12",
+        "w": "every",
+        "t0": 2.5449,
+        "t1": 2.9657
+       },
+       {
+        "id": "B021.w13",
+        "w": "word.",
+        "t0": 2.9657,
+        "t1": 3.2863
+       },
+       {
+        "id": "B021.w14",
+        "w": "With",
+        "t0": 3.7272,
+        "t1": 3.8474
+       },
+       {
+        "id": "B021.w15",
+        "w": "two",
+        "t0": 3.8474,
+        "t1": 4.0678
+       },
+       {
+        "id": "B021.w16",
+        "w": "numbers",
+        "t0": 4.0678,
+        "t1": 4.3684
+       },
+       {
+        "id": "B021.w17",
+        "w": "we",
+        "t0": 4.3684,
+        "t1": 4.7692
+       },
+       {
+        "id": "B021.w18",
+        "w": "can",
+        "t0": 4.7692,
+        "t1": 4.8694
+       },
+       {
+        "id": "B021.w19",
+        "w": "now",
+        "t0": 4.8694,
+        "t1": 5.0096
+       },
+       {
+        "id": "B021.w20",
+        "w": "place",
+        "t0": 5.0096,
+        "t1": 5.1699
+       },
+       {
+        "id": "B021.w21",
+        "w": "every",
+        "t0": 5.1699,
+        "t1": 5.4906
+       },
+       {
+        "id": "B021.w22",
+        "w": "word",
+        "t0": 5.4906,
+        "t1": 5.8913
+       },
+       {
+        "id": "B021.w23",
+        "w": "at",
+        "t0": 5.8913,
+        "t1": 6.0917
+       },
+       {
+        "id": "B021.w24",
+        "w": "a",
+        "t0": 6.0917,
+        "t1": 6.1518
+       },
+       {
+        "id": "B021.w25",
+        "w": "point",
+        "t0": 6.1518,
+        "t1": 6.4123
+       },
+       {
+        "id": "B021.w26",
+        "w": "on",
+        "t0": 6.4123,
+        "t1": 6.6127
+       },
+       {
+        "id": "B021.w27",
+        "w": "a",
+        "t0": 6.6127,
+        "t1": 6.7129
+       },
+       {
+        "id": "B021.w28",
+        "w": "plane.",
+        "t0": 6.7129,
+        "t1": 6.9329
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B021.json + assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav"
+    },
+    "visual": {
+     "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 #B021",
+     "legacy_picture": true,
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "locked overhead tray, book cropped top-left"
+       }
+      ]
+     },
+     "choreography": {
+      "idea": "the hinge out",
+      "move": "readout-chip-8 pops under register lower right on 'You guessed it right', then fades; camera still locked overhead, lift saved for Unit 3 second number (excluded)",
+      "why": "galleon size number written out; hinge to second number",
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md hinge out"
+     },
+     "layers": [
+      {
+       "id": "dictionary-closed@B021",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "closed red book cropped corner top-left, parked whole unit",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "tray@B021",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "size-guide@B021",
+       "role": "environment",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden plank, green track, three stops across lower tray",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "canoe-sticker@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "wooden canoe die-cut sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "yacht-sticker@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "white motor-yacht sticker; label cream",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "galleon-sticker@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "tall-masted galleon sticker with cream label",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "era-tag@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "c. 1600 tag holds",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "order-register@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "register holds; keeper on galleon key",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "keeper-box@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "keeper box around galleon key holds",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "red-ribbon@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "red ribbon beside galleon holds",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "leaf-card@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "leaf card open at left edge holds",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "key-card@B021",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "key card open at left edge holds",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "readout-chip-8@B021",
+       "role": "element",
+       "time": [
+        0.9,
+        1.4
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "[8] readout chip lower right under register on you guessed it right",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "exit": {
+        "kind": "fade"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
