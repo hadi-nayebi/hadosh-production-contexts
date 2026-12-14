@@ -38,16 +38,17 @@ Quiet time between the question's last word and the next spoken word, in our cur
 | B024 | "Where would it go?" | 0.8 s | short |
 | B035.1 | "Can you find it?" | about 0 s | too short: the answer starts at once |
 | B067 | "What would tell them apart?" | 0.5 s | short |
-| B103.1 | "What word came to your mind?" | about 0 s | too short: the blank needs room |
+| B103.1 | "What word came to your mind?" | about 0 s | after the question, separate from the blank before it |
 
-The recommended floor is about 1.5 to 3 s (FEEL_AND_PACING.md). We will lengthen these holds in our version; your holds are your choice above that floor.
+**Measure two moments in Unit 13.** B103 ends with “flooded the…”. Give the viewer a chance to fill the blank before B103.1. Then measure the silence after the question in B103.1 separately, before B103.2. The [scene timing check](REVIEWS/CODEX_20261213.md#two-different-pauses) gives values from the declared speech spans. The table above uses word timings.
+
+[FEEL_AND_PACING.md](FEEL_AND_PACING.md) recommends 1.5 to 3 s after viewer questions. The general minimum is 0.6 s and question holds should run longer.
 
 ## Silent beats in our film
 
 | Beat | Our hold | Range in VISUAL_REQUIREMENTS.md |
 |---|---|---|
 | B049.1 | 2.5 s | ~2 to 4 s |
-| B059.1 | spoken line plus a short roll (not a pure hold) | ~2 s after its line |
 | B082.4 | 2.0 s | ~2 to 4 s |
 | B082.7 | 3.0 s | ~3 s |
 | B085.1 | 3.0 s | ~3 to 5 s |
@@ -55,3 +56,10 @@ The recommended floor is about 1.5 to 3 s (FEEL_AND_PACING.md). We will lengthen
 | B091.5 | 2.0 s | ~2 s |
 | B094.2 | 2.0 s | ~2 s |
 | B095 | 4.0 s | ~4 s |
+
+## Planned holds in narrated beats
+
+- B052.1 has about 3 s of silence between “Look closer” and “Keep the tips where they are”.
+- B059.1 calls for about 2 s of dial movement after “So let's choose a different three.”
+
+See the [picture cues](VISUAL_REQUIREMENTS.md#holds-inside-narrated-beats). Count existing silence only once.

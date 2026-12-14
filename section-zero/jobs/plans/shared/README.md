@@ -24,7 +24,7 @@ Several producer groups are each making their own version of the Section Zero vi
 - The deliverable architecture in `DELIVERABLE_CONTRACT.md`: every version is video as code (compiler, JSON, assets).
 - The narration in `TRANSCRIPT_LOCKED_ALL.md`, mostly word for word, and the order of beats and units.
 - The order of ideas, the story rules and the correctness constraints in `STORY.md`.
-- The L0 contract and the visual requirements.
+- The L0 contract and the visual requirements. Preserve what is visible before a reveal, what changes on the cue and what carries forward. See [one playback check per unit](REVIEWS/CODEX_20261213.md#one-playback-check-per-unit).
 
 **Yours:**
 - **Visual storytelling** is where versions should compete: style, look, 3D, camera, motion design, transitions, colour, music, sound design and pacing above the floor. Show the ideas better than anyone else.
@@ -38,7 +38,7 @@ These stretches are where reviewers found real friction. Narration changes here 
 | Where | The friction |
 |---|---|
 | B082.8, B084, B086 | "What they share is English", then "same idea, same direction" for barco, then "every language has a direction of its own". It holds only if a direction is read as an idea part plus a language part, which the narration never states |
-| B088 to B088.7 | Five new ideas in five beats (moving the origin, phantom origins, spreading families, fifty dimensions, one straight direction), then the token-space name, with no hold |
+| B088.2 to B088.6 | Five new ideas in five beats (moving the origin, phantom origins, spreading families, fifty dimensions, one straight direction), then the token-space name, with no hold |
 | B101.2 to B102 | Knobs are named late. Units 9 and 11 trained directions; Unit 12 introduces new unknowns (how much each word borrows) and credits translations with setting the first ones. Knobs must sit on the borrowing links; a marked B101.2 proposal is in VISUAL_REQUIREMENTS.md |
 | B082.4 | A silent beat whose action must carry the meaning with no narration to lean on |
 | Unit 7 | 13 beats with no hold, dense with lists and regrouping |

@@ -2,6 +2,9 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-13 · Codex producer review
+- Clarify editable animation, size and origin cues, eight silent beats, two narrated holds and the two pauses around B103.1. Add [failure tests and one playback check per unit](REVIEWS/CODEX_20261213.md). No change to the locked narration, beat order or pacing minimums.
+
 ## 2026-12-13 (late evening): answer to the full Gemini review
 The full Gemini review text arrived at 20:30 EST; the earlier pass worked from a summary of it. This pass answers it item by item (REVIEWS/GEMINI_20261213.md). `TRANSCRIPT_LOCKED_ALL.md` unchanged; no narration changed.
 - DELIVERABLE_CONTRACT: the three-way split (video-agnostic compiler, JSON holding every decision, `assets/`) is now **mandatory L0** for every version, set by Hadi Nayebi, with the edit rule (JSON edit or asset re-render only; no compiler hacks, pixel patches or hand-edited MP4), headless capture, and a public branch that builds and plays end to end with all assets. Schema freedom per team stated.
