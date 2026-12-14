@@ -1,0 +1,234 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U05-8",
+  "author": "ravi",
+  "files": [
+   "context/B053.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B053.md": [
+    244562,
+    245081
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797256983.128869
+ },
+ {
+  "job_id": "ESC-ANCHOR-ABSENT-0900",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/47477.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0900 mint answering n-1398/n-1399 + ALLOC-0900 + parents 44211/43931 waiting_for",
+  "enqueued_at": 1797256992.372802
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-9",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-9.md",
+   "context/units/unit-05/VERIFY.md",
+   "jobs/ctx/44651.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-9.md": [
+    0,
+    1125
+   ],
+   "VERIFY.md": [
+    9339,
+    16119
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B054 PASS-with-owner anchor 0 defects, staging frames 11808/11928 skeleton diffs owned 41651/8751/20595",
+  "enqueued_at": 1797257117.6526728
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-4-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-4-R.md",
+   "context/units/unit-05/VERIFY.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-4-R.md": [
+    0,
+    632
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B051 VERIFY PASS-with-owner anchor 0 defects",
+  "enqueued_at": 1797257164.2083232
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-10",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-10.md",
+   "context/units/unit-05/VERIFY.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-10.md": [
+    0,
+    1404
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B055 PASS-with-owner: anchor 0 defects, staging frames 12004-12598 evidence frame44691, diffs owned 30145/41691/20595 parked AUDIO-BASE-100",
+  "enqueued_at": 1797257271.1428547
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-11",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U05-11.md",
+   "context/units/unit-05/VERIFY.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U05-11.md": [
+    0,
+    1446
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B056 PASS-with-owner: anchor 0 defects, staging frames 12750/12876 skeleton, diffs owned 41731/30225/20595",
+  "enqueued_at": 1797257271.6972759
+ },
+ {
+  "job_id": "CONVERGE-0905-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B007.md",
+   "context/B052.1.md",
+   "context/B052.md",
+   "context/B053.1.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B056.md",
+   "jobs/ctx/47517.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B007.md": [
+    49334,
+    49860
+   ],
+   "B052.1.md": [
+    17651,
+    18376
+   ],
+   "B052.md": [
+    211779,
+    212200
+   ],
+   "B053.1.md": [
+    28884,
+    29710
+   ],
+   "B054.md": [
+    219103,
+    219450
+   ],
+   "B056.md": [
+    225631,
+    226525
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 8 beat governing rows B007/B052/B052.1/B053/B053.1/B054/B055/B056 from HQ n-1387..n-1400+r-542, lessons L-763..L-767 converge rows, hub regen",
+  "enqueued_at": 1797257289.989349
+ },
+ {
+  "job_id": "DASH-ESC-CLAIM-0842",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-ESC-CLAIM-0842.md",
+   "jobs/ctx/47256.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-ESC-CLAIM-0842.md": [
+    0,
+    1204
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "esc_overdue 45->0 verified STRATEGY 08:59, ANCHOR 43411..44291 21 done+2 done-unreviewed, only main ear rows 19720/46354 past dl",
+  "enqueued_at": 1797257327.5892098
+ },
+ {
+  "job_id": "ATOM-B083-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32924.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: depends_on unmet, B083 picture nodes not landed (blob e805afba unchanged), no JSON edit",
+  "enqueued_at": 1797257342.7524664
+ },
+ {
+  "job_id": "SYNC-MERGE-0913",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/15753.md",
+   "jobs/ctx/3115.md",
+   "jobs/ctx/3116.md",
+   "jobs/ctx/3211.md",
+   "jobs/ctx/3250.md",
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/46655.md",
+   "jobs/ctx/47216.md",
+   "jobs/ctx/47437.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ }
+]

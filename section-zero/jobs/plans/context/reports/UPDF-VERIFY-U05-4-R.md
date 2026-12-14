@@ -1,0 +1,3 @@
+# UPDF-VERIFY-U05-4-R row 44451-R
+STATS: panels verified 3 (P8,P121,P9), anchor defects 0, verdict PASS-with-owner, gaps_closed 0, json_writes 0
+CLAIMS: B051 row in plans/context/units/unit-05/VERIFY.md updated FAIL-with-owner -> PASS-with-owner; anchor_check.py on context/B051.md vs desc_v7.json+VISUAL_NARRATION_v7.md exit 0, 0 defects; unit_pdf x1 in B051.md:17 sha cb3f9141, approved PDF sha256 recomputed exact cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d; TARGET P121 owner 41531 FILM-U05-B051-ORBIT parked AUDIO-BASE-100 + 20595 LAYER-BG-U05 parked AUDIO-BASE-100; no staging MATCH claimed while parked.
