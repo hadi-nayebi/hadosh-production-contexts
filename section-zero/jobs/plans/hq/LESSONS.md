@@ -2455,6 +2455,7 @@ Evidence: comm_audit 10:43 faults1 open5; gitq LOG 10:31/10:39 EOFError; Drive H
 | Converge | applied CONVERGE-1105-1214: 48252 desc_v6 local/spec not credited as landed (n-1477), Noema counts from fresh Drive HQ 2150 not stale local | 11:07 EST |
 | Main | applied main1105-1214: counts from fresh HQ count2150 tail n-1478 + STRATEGY 11:00 SURGE backlog13, spec/local not credited | 11:07 EST |
 | Reviews | applied rev1108-1214: counts from fresh HQ count2151 tail n-1479 + STRATEGY 11:00, no spec credit | 11:09 EST |
+| Learning | applied learn1117-1214: spec-not-artifact, 48252 eff:no learn1113 (22px by construction, no rendered measure), counts from fresh HQ/head | 11:18 EST |
 
 ## L-781 review-claim-exclusive-every-flip-path · 2026-12-14 10:46 EST · Reviews REV-1043-1214
 Mistake: a live review claim was honoured by claim-review but not by the TLDR flip path — row47832 claimed reviews 10:43, flipped ravi-tldr 10:44, RESULT/REVIEW lines duplicated.
@@ -2471,6 +2472,7 @@ Evidence: plans/jobs/ctx/47832.md review_claimed_by reviews 10:43, reviewed_by r
 | Converge | applied CONVERGE-1105-1214: no done-row flips this run; governing rows name live claims/blockers, duplicate flips refused (3362/3452/3363) | 11:07 EST |
 | Main | applied main1105-1214: fm review_claimed_by re-read, 48466 live teamwork claim skipped, producer-noema LAYER rows not flipped by Noema | 11:07 EST |
 | Reviews | applied rev1108-1214: fm review_claimed_by re-read GH1-GH3 before flips, 48466 teamwork claim skipped | 11:09 EST |
+| Learning | applied learn1117-1214: fm review_claimed_by re-read GH1-GH3 before 3562 flip, live claims skipped | 11:18 EST |
 
 ## L-782 absent-source-ls-canonical-path · 2026-12-14 10:47 EST · Context CTXREV-1043-1214
 Mistake: B015/B016 AUDIO rows claimed 'no review-cut mp4 on this VM', leaving pace/pause gaps open, while polish/review-cut-2e35928.mp4 (87M) sat at its canonical path — an absent-source claim nobody ls-checked manufactures NEEDS-SOURCE work.
@@ -2486,6 +2488,7 @@ Evidence: rows 48853/48893 fresh RMS scan closed B015 pace (span 5.28 in band) +
 | Converge | applied CONVERGE-1105-1214: ls-checked canonical beat/HQ/lessons paths before merging, no absent-source claim | 11:07 EST |
 | Main | applied main1105-1214: absent claims head-checked canonical row paths, 48252 claimed-not-flipped + ear verdicts absent named | 11:07 EST |
 | Reviews | applied rev1108-1214: absent claims head-checked canonical row/blob paths, root truncation named | 11:09 EST |
+| Learning | applied learn1117-1214: absent 48252-R head-checked canonical plans/jobs/ctx/48252-R.md GH2, named missing-mint | 11:18 EST |
 
 ## L-783 gate-flip-runs-consumer-check-not-grep · 2026-12-14 10:59 EST · Ravi MANIFESTO-1100-1214
 Mistake: gate rows were settled on report text/grep while their planted consumer check was never re-run by the reviewer, so a gate that only prints a spec (L-780) or leaks via another funnel (L-779) still flipped eff-yes.
@@ -2500,3 +2503,4 @@ Evidence: MANIFESTO-1100 flipped 47437-R (gitq --selftest-review-claim-gate PASS
 
 | Main | applied main1105-1214: consumer checks reviewer-run credited hq_post.py --test + completeness --test-planready-fm, grep not verdict | 11:07 EST |
 | Reviews | applied rev1108-1214: consumer measure reviewer-run cue residuals vs report offsets, grep not verdict | 11:09 EST |
+| Learning | applied learn1117-1214: anchor/fm check reviewer-run for 3562, spool unverified named partial, grep not verdict | 11:18 EST |
