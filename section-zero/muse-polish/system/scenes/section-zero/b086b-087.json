@@ -9,7 +9,10 @@
   "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B087 B087.1 B087.2 B087.3 B087.4 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
   "LAYER-B086b-2 (row 3428, 2026-12-14): B086.2 visual.main_assets declaration only (sentence-pair stream between directions, one readable <=3-word fragment pair at a time + faint unlabelled pairs, books/laws/websites/subtitles source tags, direction anchors owed background row 3427, shared direction left brighter for B086.3), sourced unit-09 TRANSCRIPT_LOCKED.md:13 + B086.2.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local timing untouched, no absolute film second added.",
   "LAYER-B086b-3 (row 3429, 2026-12-14): B086.2 visual.camera declaration only (hold B086.1 wide-reveal framing, no zoom/pan/cut, stream is the motion, exit unchanged into B086.3; donor panel shift = composition not camera) - AUDIO-BASE-100 pending + background row 3427 not built, so no camera node/keys placed and no picture/timing change; beat-local anchor [@B086.2, 0] only.",
-  "LAYER-B086b-4 (row 3430, 2026-12-14): B086.2 visual.pulses declaration only (4 word-anchored picks: directions w05 -> direction tips, translations w11 -> pair stream, millions w16 -> faint-pair quantity, languages w22 -> direction tips/labels; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; books/laws/websites/subtitles tags get appearance only, no pulse) - AUDIO-BASE-100 pending + background row 3427/main_assets row 3428 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.2, 0] only, no absolute film second added."
+  "LAYER-B086b-4 (row 3430, 2026-12-14): B086.2 visual.pulses declaration only (4 word-anchored picks: directions w05 -> direction tips, translations w11 -> pair stream, millions w16 -> faint-pair quantity, languages w22 -> direction tips/labels; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; books/laws/websites/subtitles tags get appearance only, no pulse) - AUDIO-BASE-100 pending + background row 3427/main_assets row 3428 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.2, 0] only, no absolute film second added.",
+  "LAYER-B086b-5 (row 3431, 2026-12-14): B086.2 audio.pace declaration only - Ravi take re-measured 37 syl / 7.391811 s speech-only (-35 dB d=0.05, 6 internal silences 0.565897 s, take 7.957708 s) = 5.006 syl/s inside 4.8-5.4 band, no re-take and no take/timing/pause/picture change; AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes), beat-local anchor [@B086.2, 0] only, no absolute film second added.",
+  "LAYER-B086c-2 (row 3434, 2026-12-14): B086.3 visual.main_assets declaration only (one bright pair as equation constraint, wobbling shared direction arrows/unknowns, millions of faint pairs flooding as training solves, language fans owed background row 3433, settled tighter set handed to B086.4), sourced unit-09 TRANSCRIPT_LOCKED.md:14 + B086.3.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B086c-3 (row 3435, 2026-12-14): B086.3 visual.camera declaration only (hold inherited wide language-space framing whole beat, no zoom/pan/cut, one-pair-to-millions flood and wobble/settle are the internal motion, no pair push-in, exit unchanged into B086.4; held composition never frozen frame), sourced unit-09 TRANSCRIPT_LOCKED.md:12-15 + B086.3.md EVENTS/HANDOFF + b086-090.style.md camera row. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background row 3433 not built, so no camera keys placed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -184,7 +187,32 @@
      700.099731
     ]
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.2"
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.2",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.2",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.2 (assets/audio/voice/placeholder-ravi/B086.2_ravi.wav, sha256 433f6ffe1aff9abca0abe6603314c6acdc9073294fde13756a818fabd53cd414, tts speed 122, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 37,
+     "syllable_count": "hand count: No one drew these di-rec-tions (7) + A mod-el learns them from trans-la-tions books laws web-sites sub-ti-tles (16) + mil-lions of sen-ten-ces said in mul-ti-ple lang-uag-es (14) = 37; pace_counter.py undercounts plurals (directions/translations/websites/subtitles/millions/sentences/multiple/languages) so its syl output is not used, only its speech_s method",
+     "take_dur_s": 7.957708,
+     "internal_silence_s": 0.565897,
+     "speech_only_s": 7.391811,
+     "pace_syl_s": 5.006,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 37 syl / 7.391811 s speech-only = 5.006 syl/s inside 4.8-5.4, no re-take, no timing/pause change; matches asset note 5.006",
+     "method": "ffmpeg silencedetect noise=-35dB:d=0.05 on the take in this mirror: 6 internal silences sum 0.565897 s, speech-only = 7.957708 - 0.565897 = 7.391811 s (plans/context/audio/pace_counter.py speech_s definition)",
+     "gate": "AUDIO-BASE-100 still pending (08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed); pace is the audio layer itself and is in band, so declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line is a 3-sentence list (directions / translations sources / millions in multiple languages); in-band pace keeps the list legible without dragging the pair stream, and the final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:13 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.2 note in this fragment (TX-U09-LOCK row 11236)"
+    }
+   }
   },
   {
    "id": "B086.3",
@@ -199,7 +227,100 @@
       "layer": "skel-cap-b086.3",
       "why": "skeleton caption card on black (placeholder); locked Unit 9 language-space beat, picture is a later LAYER job (TX-U09-LOCK row 11236)"
      }
-    ]
+    ],
+    "main_assets": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed) and LAYER-B086c-1 background/space not built (row 3433 pending); no node placed, skeleton caption on black stays",
+     "why": "Locked Unit 9 picture: directions wobble, settle tighter while narration spends each translated pair as a small equation, one equation cannot pin the unknowns, millions can, training is that solving and each pair tightens many directions at once",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md ASSETS/EVENTS/PROPOSED rows; plans/context/b086-090.style.md arrows/emphasis/labels rows",
+     "items": [
+      {
+       "asset": "one translated pair held bright as a single equation constraint, other language fans dimmed",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "main object first: one pair visibly constrains before millions are claimed; donor pair-focus dims other languages to .41, mechanics only, no donor picture copied",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md chatgpt-pair-focus-then-many-return + proposed-line-up-many; plans/context/b086-090.style.md emphasis grammar row"
+      },
+      {
+       "asset": "wobbling shared direction arrows (the unknowns) at the language anchors",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "one shared direction set reused at every language, non-boatness lengths varied +-18% per language, boatness exact; arrows wobble loose under one equation, then settle tighter; arrow count follows background row 3433 (style sheet flags donor 12-arrow fan vs thirteen-arrow rule, not settled here)",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (directions wobble, settle tighter); plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + ASSETS language-fans; plans/context/b086-090.style.md arrows/count row"
+      },
+      {
+       "asset": "millions of faint translated pairs flooding in as training solves",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "quantity is the solving: many faint unlabelled pairs, fans restore staggered (never one mass re-brighten, <=6 readable labels) and every direction settles tighter at once on millions/training; readable text stays <=3-word fragments",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 (one tightening, then millions flood) + STANDARDS clutter WATCH; plans/context/b086-090.style.md labels row"
+      },
+      {
+       "asset": "language fans/anchors the pairs and directions sit on",
+       "status": "owed-background-layer-3433-and-audio-gate",
+       "why": "pairs and arrows need the held language-space fans from B086/B086.1/B086.2; background/space layer not built yet, so anchors are owed, not invented here; no image assets exist, fans rebuild as JSON arrow nodes with seeded data at build",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:11-14; plans/context/B086.3.md ASSETS language-fans + HANDOFF hand-in"
+      },
+      {
+       "asset": "settled, tighter direction set left held at beat end",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-off: B086.4 carries a sentence language to language through these pinned directions, so the set must read solved/held, not reset to wobble",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md neighbours rows"
+      }
+     ]
+    },
+    "camera": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed) and LAYER-B086c-1 background/space not built (row 3433 pending), so no framing exists to key; no camera node/keys placed, skeleton caption on black stays",
+     "move": "hold the inherited wide language-space framing for the whole beat: no zoom, no pan, no cut at either boundary; the one bright pair, the millions of faint pairs flooding in and the directions wobbling then settling tighter (main_assets, row 3434) are the motion inside a still wide view",
+     "why": "the claim is multiplicity and tightening: one equation cannot pin the unknowns, millions can, and each pair tightens many directions at once; a push-in on one pair would shrink the many the line is about, and any camera move while directions settle would make the tightening read as the view changing instead of training solving",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15 (B086.1 wide reveal, B086.2 pair stream, B086.3 wobble/settle, B086.4 sentence carried language to language); plans/context/B086.3.md EVENTS/HANDOFF (not in cut, settled fan held, no teardown or re-zoom at the B086.4 edge) + std.motion.move; plans/context/b086-090.style.md camera row (2D zoom/pan only, parent pull-back completes to full radial then hold) + rule 4",
+     "keys": [
+      {
+       "key": "entry framing = B086.2 wide framing, held",
+       "status": "owed-background-layer-3433-and-audio-gate",
+       "why": "entry is inherited, never re-framed (B086.2 camera declaration exits unchanged into B086.3); no numeric zoom/pan keys invented here because the fans/background they would measure are not built",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14; system/scenes/section-zero/b086b-087.json B086.2 visual.camera (row 3429)"
+      },
+      {
+       "key": "no move while one pair becomes millions",
+       "status": "owed-audio-gate",
+       "why": "internal motion carries the long beat: one pair constrains, faint pairs flood, fans restore staggered and every direction settles; camera stays wide so 'many directions at once' is visible in one frame, readable labels stay within cap",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/context/B086.3.md PROPOSED UPDF-CTX-U09-0313 + EVENTS rows"
+      },
+      {
+       "key": "no push-in on the bright pair",
+       "status": "owed-audio-gate",
+       "why": "pair close-up zoom is the neighbouring donor move (pre-lock B086d naming / cut push-in after the insertion point), not this beat; borrowing it here would spend the wide multiplicity before millions arrive and force a pull-back the locked picture never asks for",
+       "src": "plans/context/B086.3.md EVENTS CTX-C-B086c (beat not in cut, push-in belongs after insertion point); plans/context/B086.4.md chatgpt-pair-closeup-camera; plans/context/b086-090.style.md camera row"
+      },
+      {
+       "key": "exit framing unchanged into B086.4",
+       "status": "owed-audio-gate",
+       "why": "hand-off: B086.4 carries a sentence language to language through the settled, tighter direction set in the same wide space; no teardown, re-zoom or cut at the edge",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md HANDOFF hand-out"
+      },
+      {
+       "key": "held composition, never a frozen frame",
+       "status": "owed-background-and-assets-layers",
+       "why": "camera hold means live internal motion (wobble, flood, settle) inside a still framing; the cut insertion-point freeze is a defect, never copied as a still picture",
+       "src": "plans/context/B086.3.md HANDOFF handoff.last_visual_prev/handoff.last_visual (freeze is a cut defect, settled = held composition with live motion)"
+      },
+      {
+       "key": "smoothness contract for any future move",
+       "status": "owed-audio-gate",
+       "why": "if a later approved move replaces the hold it is one smooth 2D spline, 0 interior stops, ease both ends, >=1 s settle, never broken into parts and never a 3D move",
+       "src": "plans/context/B086.3.md std.motion.move (MOTION.md:11,13,14); plans/context/b086-090.style.md camera row"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "TX-U09-LOCK",

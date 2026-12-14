@@ -379,6 +379,59 @@
       "direction": 3.33
      },
      "src": "plans/context/audio/onsets/B079.1.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34"
+    },
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B079.1",
+        0
+       ],
+       "move": "pull_back_into_slow_orbit",
+       "continues_from": [
+        "@B079",
+        3.79
+       ],
+       "anchor_word": "add",
+       "orbit_start_offset_s": 0.77,
+       "orbit_deg": 6,
+       "dur_s": 4.7,
+       "ease": "easeInOutSine",
+       "max_px_per_frame_720p": 6,
+       "why": "LAYER-B079a-3 (row 3351) camera: no new move starts at the seam - B079's one smooth pull-back (row 3345, from 'room') carries unbroken into B079.1 and, as the added concepts multiply from 'add' (beat-local onset 0.77 s), eases into one slow satellite orbit (6 deg across the beat and its pause) around the common origin, so 'each with a direction of its own' is felt as directions spreading around a surface; never broken into parts, no interior stop or velocity step, origin stays registered, the 3 held labels stay screen-size, end pose handed to B079.2 (ball) with the orbit continuing, not reset. Cut has no B079.1 picture (new insert; fan static, drift/cropping are defects, not copied). Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion from this row; re-anchor to the locked take's word onset at final audio lock.",
+       "src": "plans/context/b076-080.style.md:13 (pull-back M2 continuing into B079a slow orbit; cut drift defect) + plans/context/B079.1.md:100 (Hadi satellite-view rotation around the concept sphere) + plans/context/B079.1.md:147 (surface camera satellite-style) + plans/context/audio/onsets/B079.1.json (add onset beat-local 0.77 s)"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B079a-4 (row 3352) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once (brighten/scale amount 0.10 attack 0.15 release 0.20). Beat-local peaks from plans/context/audio/onsets/B079.1.json (concept onset 1.61, direction onset 3.33): peaks 1.59 / 3.31, gap 1.72 s >=0.5. 'add'/'every' get no pulse: the added-stem growth starting on 'add' (onset 0.77, LAYER-B079a-2) and the continuing pull-back-into-orbit (LAYER-B079a-3) are that phrase's cue, so no pulse stacks on the growth; 'each'/'own' are distributive words over the same stems, carried by the 'direction' pulse. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row; wire each entry as a word-anchored signal {beat B079.1, word_id, offset_s} at final audio lock, re-measuring onsets on the locked take (onset file: corrected ASR estimates, verify by ear/energy). No absolute film second stored.",
+     "src": "plans/context/audio/onsets/B079.1.json (beat-local word onsets add 0.77, concept 1.61, direction 3.33) + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:34 (locked B079.1 wording) + plans/context/B079.1.md:12 (unit-08 locked line) + plans/context/b076-080.style.md:14 (tip/group pulses, one signal) + this fragment B079.1 visual.assets_declaration (LAYER-B079a-2 growth on 'add') and visual.camera track (LAYER-B079a-3)",
+     "mentions": [
+      {
+       "mention": "concept",
+       "target": "b079.1-concept-space (added concept stems multiplying among the regrouped 13 arrows)",
+       "anchor_word": "concept",
+       "word_id": "B079.1.w04",
+       "word_onset_s": 1.61,
+       "peak_s": 1.59,
+       "why": "'every concept we know' names the multiplying stems as one group; single group pulse on stressed CON-cept, not one per stem, 0.82 s after the 'add' growth cue"
+      },
+      {
+       "mention": "direction",
+       "target": "b079.1-concept-space (each added stem's own direction; size/age/speed held, no re-arrival)",
+       "anchor_word": "direction",
+       "word_id": "B079.1.w10",
+       "word_onset_s": 3.33,
+       "peak_s": 3.31,
+       "why": "'each with a direction of its own' names what each stem keeps; one group pulse on stressed di-REC-tion, 1.72 s after the concept peak; 'each'/'own' are the same mention, no second pulse"
+      },
+      {
+       "mention": "add every",
+       "target": "b079.1-concept-space added stems",
+       "pulse": "none",
+       "why": "stem growth (LAYER-B079a-2) starts on 'add' onset 0.77 and the camera orbit eases in on the same word (LAYER-B079a-3); that motion is this phrase's cue, a pulse would stack a second attention event on it"
+      }
+     ]
     }
    },
    "skeleton": {
