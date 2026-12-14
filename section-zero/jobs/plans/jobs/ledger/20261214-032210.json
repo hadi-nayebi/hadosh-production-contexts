@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "TLDR-0312-1214",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ESC 19273/30352/33985 re-owned dl03:50 counted, 30752 inputs landed claim dl03:40, L-724 applied",
+  "enqueued_at": 1797236210.4314594
+ },
+ {
+  "job_id": "GATE-ALARM-ADDRESSEE-0250",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ALARM-ADDRESSEE-0250.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-ALARM-ADDRESSEE-0250.md": [
+    0,
+    513
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: audit102 alarm addressee gate + adoption not ask, --test PASS, faults8 routed row35321"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review 34867 effective yes addressee gate verified",
+  "enqueued_at": 1797236231.8753867
+ },
+ {
+  "job_id": "CTX-W-B063",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-W-B063.md",
+   "jobs/ctx/0063.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-W-B063.md": [
+    0,
+    670
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 0063 stale settled superseded done-unreviewed",
+  "enqueued_at": 1797236432.9726686
+ },
+ {
+  "job_id": "CTXREV-1543-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-1543-1213.md",
+   "jobs/ctx/21075.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CTXREV-1543-1213.md": [
+    0,
+    1235
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "superseded: 15:43 run done rows 21275/21355/21235 + L-609/610 stamp",
+  "enqueued_at": 1797236439.2154672
+ },
+ {
+  "job_id": "N-249-R2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4043-R-R.md",
+   "jobs/ctx/4043-R.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW 4043-R effective:no ok4 wrong1 target B032:180 unpatched, redo 4043-R-R",
+  "enqueued_at": 1797236445.9982235
+ },
+ {
+  "job_id": "SYNC-MERGE-0322",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0058.md",
+   "jobs/ctx/7280.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

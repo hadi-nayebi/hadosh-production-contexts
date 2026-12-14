@@ -1,11 +1,11 @@
-# NOEMA_NEXT — generated 2026-12-14 02:48 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-14 03:15 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 1 / owned 1093 · pending split ravi 273 / noema 64
+Noema: done last hour 1 / owned 1093 · pending split ravi 257 / noema 64
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
