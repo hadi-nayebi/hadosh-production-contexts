@@ -1,0 +1,226 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U05-7",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/reports/UPDF-APPLY-U05-7.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 94,
+  "beat_bytes": {
+   "B053.md": [
+    184753,
+    240109
+   ],
+   "UPDF-APPLY-U05-7.md": [
+    0,
+    2209
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: anchor B053 to approved Unit5 v7 P105/P15/P106, stamp contradicting governing lines superseded"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0757 review eff-yes B053 anchored grep1 citegate0",
+  "enqueued_at": 1797253424.0526798
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-8",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/UPDF-APPLY-U05-8.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B053.1.md": [
+    10637,
+    16242
+   ],
+   "UPDF-APPLY-U05-8.md": [
+    0,
+    2566
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B053.1 to approved Unit 5 v7, 12 superseded stamps, done-unreviewed",
+  "enqueued_at": 1797253688.9821436
+ },
+ {
+  "job_id": "CTXREV-0743-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46608.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0743-1214 review CTXREV-0743-1214",
+  "enqueued_at": 1797253763.5892339
+ },
+ {
+  "job_id": "GATE-BINARY-QUEUE-0643",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46020.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0743-1214 review GATE-BINARY-QUEUE-0643",
+  "enqueued_at": 1797253764.4728959
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-4-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U02-FRAMES-4-R.md",
+   "context/units/unit-02/VERIFY.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "UPDF-VERIFY-U02-FRAMES-4-R.md": [
+    0,
+    1203
+   ],
+   "VERIFY.md": [
+    15911,
+    17334
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P22-P26 rendered: 2 MATCH 3 DIFF, VERIFY.md verdicts + evidence_v5/frame45239",
+  "enqueued_at": 1797253766.8612313
+ },
+ {
+  "job_id": "CTX-ASSET-B035",
+  "author": "ravi",
+  "files": [
+   "context/B035.md",
+   "jobs/ctx/1640.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B035.md": [
+    51280,
+    51826
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REV-0743-1214 review CTX-ASSET-B035",
+  "enqueued_at": 1797253767.1861188
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-9",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/UPDF-APPLY-U05-9.md"
+  ],
+  "lines_added": 248,
+  "lines_removed": 220,
+  "beat_bytes": {
+   "B054.md": [
+    122790,
+    213668
+   ],
+   "UPDF-APPLY-U05-9.md": [
+    0,
+    2608
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B054 to approved Unit5 v7 P19/P126/P20, 216 superseded stamps, locked line verbatim",
+  "enqueued_at": 1797253797.1139884
+ },
+ {
+  "job_id": "FILM-U02-B020-B021-DIFF-P24-P26",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/B021.md",
+   "jobs/ctx/46882.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B020.md": [
+    44136,
+    44136
+   ],
+   "B021.md": [
+    42083,
+    42083
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "REV-0743-1214 mint DIFF owner P24-P26",
+  "enqueued_at": 1797253824.3126135
+ },
+ {
+  "job_id": "ALLOC-0800",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34787.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/46789.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0800 re-own ear rows 45051+34787 main dl08:40 answering n-1348",
+  "enqueued_at": 1797253865.6192966
+ },
+ {
+  "job_id": "SYNC-MERGE-0811",
+  "author": "ravi",
+  "files": [
+   "manifesto/20261214-08.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0812",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

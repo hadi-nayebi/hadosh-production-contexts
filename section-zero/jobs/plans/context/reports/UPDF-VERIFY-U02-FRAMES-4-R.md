@@ -1,0 +1,6 @@
+# UPDF-VERIFY-U02-FRAMES-4-R (row 45239) REV-0743-1214b
+
+STATS: panels_checked=5 match=2 diff=3 target_not_in_film=0 frames_rendered=5 meanabs_p22=4.344 meanabs_p23=3.005 meanabs_p24=8.119 meanabs_p25=13.122 meanabs_p26=12.399
+CLAIMS:
+- Rendered staging P22-P26 from work/jsonc-staging/wt2/system/scenes/section-zero-b001-035.final.json via render_slot.sh RENDER_LANE=fast + warm_png.py (warm capture); L-749 mapping staging src starts B019 112.8488/B020 122.89315 = live beat starts (offset 0), B021 131.39415 vs live 131.85915 (offset -0.465), staging moments 114.004/120.004/125.281/129.781/132.816 frames 3420/3600/3758/3893/3984, frame_local 1.155/7.155/2.388/6.888/1.422; evidence plans/context/units/unit-02/evidence_v5/frame45239/ (pngs + cmp_p22..p26.jpg), eyeballed each vs panels_v5 p21a/p22/p23/p24/p25.jpg
+- P22 MATCH (yacht dark-green tag + '4' counter), P23 MATCH (order register three teal keys, keeper on galleon key); P24 DIFF (leaf/key cards absent at left, frame byte-identical to P23), P25 DIFF and P26 DIFF (vessels+labels gone from tray, background blurred; '[8]' present P26), owner unminted; verdicts replace TARGET-not-rendered in plans/context/units/unit-02/VERIFY.md P22-P26
