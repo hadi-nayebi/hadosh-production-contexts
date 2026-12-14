@@ -1,0 +1,3 @@
+# ATOM-B047-1-V producer report ATOM-B047-1-V 2026-12-14 01:57 EST
+STATS: row 33498 flipped done-unreviewed VERIFY PASS; validators 0 errors both.
+CLAIMS: B047 visual.camera.track = one static key {"at": ["@B047", 0], "pose": "inherited", "hold": true} citing plans/context/B047.md:24 (static evidence :31, no-move :34 named in src) + TRANSCRIPT_LOCKED.md:20; no camera-move key, no absolute film second in camera track; validate_compartments.py 0 errors 0 warnings 195 beats duration 1200.782607; validate_scene.py --no-smooth 0 errors 48 warnings; diff pristine->root = camera block alone; 390px still/identity render not run (bounded verify, metadata-only change).

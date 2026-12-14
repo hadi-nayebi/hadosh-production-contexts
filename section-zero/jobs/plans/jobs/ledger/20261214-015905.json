@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "CTXREV-0143-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/33738.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ctxrev 0143 reviews3651/3654 24310-R 4039 33865 lessons710-713",
+  "enqueued_at": 1797231045.9794748
+ },
+ {
+  "job_id": "GAPCLOSE-CTXREV0143-1214",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/B087.1.md",
+   "context/B103.md",
+   "context/B106.md",
+   "jobs/ctx/33865.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B068.1.md": [
+    12807,
+    13241
+   ],
+   "B087.1.md": [
+    11656,
+    12090
+   ],
+   "B103.md": [
+    5305,
+    6194
+   ],
+   "B106.md": [
+    101540,
+    103648
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close 5 counted CONVERGE governing-note lines B103/B106 non-blocking with srcs, correct eff:yes to effective:no; re-anchor B068.1/B087.1 gap-picture OPEN behind AUDIO-BASE-100; curiosity PROPOSED B106",
+  "enqueued_at": 1797230959.7107599
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0150 liaison decisions n-1145..n-1150",
+  "enqueued_at": 1797231094.265075
+ },
+ {
+  "job_id": "ESC-LIVE-PROMO-DIVERGE",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LIVE-PROMO-DIVERGE.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/31722.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ESC-LIVE-PROMO-DIVERGE.md": [
+    0,
+    1056
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "decision canonical live unit compartments, curated-only promotion gate live_promote.py selftest PASS 9, main dl 04:00 tools / 06:00 staging rebuild",
+  "enqueued_at": 1797231195.78996
+ },
+ {
+  "job_id": "FUTURE-UPDATED-U03",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28438.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 28438 effective yes ok2 partial2 wrong0: jobstats future_updated=0, strict rescan [], U03 wave 0 rows at 21:45",
+  "enqueued_at": 1797231368.1008878
+ },
+ {
+  "job_id": "ATOM-B048-1-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B048-1-V.md",
+   "jobs/ctx/33418.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B048-1-V.md": [
+    0,
+    504
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify PASS B048 camera keys 0.46->6.46->7.36 anchored, validators 0 errors (smooth crash pre-existing), stills skipped playwright missing",
+  "enqueued_at": 1797231463.9787843
+ },
+ {
+  "job_id": "ATOM-B047-1-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B047-1-V.md",
+   "jobs/ctx/33498.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B047-1-V.md": [
+    0,
+    668
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "VERIFY PASS B047 static camera key validators 0 errors",
+  "enqueued_at": 1797231464.1057813
+ },
+ {
+  "job_id": "SYNC-MERGE-0158",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20308.md",
+   "jobs/ctx/30799.md",
+   "jobs/ctx/33538.md",
+   "jobs/ctx/3632.md",
+   "jobs/ctx/3670.md",
+   "jobs/ctx/STRATEGY-2226-R.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0159",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/fresh_check_v6f.md",
+   "context/units/unit-05/fresh_status_v6f.json"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v6f.md": [
+    0,
+    2512
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

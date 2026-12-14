@@ -1,4 +1,5 @@
 ---
+claimed_by: dispatcher
 id: STRATEGY-2226-R
 family: FIX
 owner: ravi
@@ -8,11 +9,11 @@ target_file: plans/hq/HQ.json
 tier: T1
 consumer: "python3 plans/context/strategy.py --dry"
 redo_of: STRATEGY-2226
-updated: "2026-12-14 01:08 EST"
+updated: 2026-12-14 01:57 EST
 cause: "Review 2026-12-14 00:20 EST effective:no ok3/wrong1 on STRATEGY-2226: recs from 3 lanes and slope -38.9/h by 23:38 met, but main TLDR adopted only the first 4 recs (hq-ack-tldr2242-1213 22:55); reviews-rec-20261213-2313, teamwork-rec-20261213-2316, dashboard-rec-20261213-2339, reviews-rec-20261213-2343 had no adopt/reject with reason by the 23:45 check (still none at 00:20; M-08 adoption silence)."
 ---
 
-claimed 8 EST STRATEGY-2226-R
+pending 7 EST STRATEGY-2226-R
 
 
 # STRATEGY-2226-R (redo of STRATEGY-2226)
@@ -26,3 +27,12 @@ Close the adoption loop the check required: get a main-TLDR adopt/reject with a 
 - consumer-check: `python3 plans/context/strategy.py --dry` → review ELEVATED (backlog 48, -37.0/h, oldest 1.0h), dispatcher review slots 2/4, ESC-UNCLAIMED 15, recs received (60 min): 5.
 
 - dispatcher 01:08 EST: released to pending, escalated esc-strategy-2226-r-0105, waiting main ack (worker report above); do not re-claim until ack lands.
+
+- 2026-12-14 01:55 EST dispatcher: overflow claim
+
+## REPORT 2026-12-14 01:57 EST (dispatcher worker) — 6/10 adopted, 4 still unadopted, re-escalated, NOT flipped done
+- Main ack `hq-ack-tldr0112-1214` (01:24 EST, answering esc-strategy-2226-r-0105) ADOPTED by exact id in re[]: teamwork-rec-20261213-2348, reviews-rec-20261214-0013, teamwork-rec-20261214-0015, dash-rec-20261214-0039, reviews-rec-20261214-0043, teamwork-rec-20261214-0046 (body: ADOPT shift SURGE->ELEVATED all recs 2243-0046, REJECT none, strategy rerun 01:18 ELEVATED backlog42 slope-35.4/h).
+- Still NO main adopt/reject citing exact ids (checked all HQ acks 01:56 EST, 1699 msgs; hq-ack-tldr0148-1214 cites teamwork-orch-20261213-2316, not the rec): reviews-rec-20261213-2313, teamwork-rec-20261213-2316, dashboard-rec-20261213-2339, reviews-rec-20261213-2343.
+- Re-escalated via hq_append.py: HQ id `esc-strategy-2226-r-0157` (01:57 EST, re[] = the 4 exact ids + hq-ack-tldr0112-1214 + esc-strategy-2226-r-0105). Dispatcher cannot adopt for main per job text.
+- Exact blocker: main ack citing those 4 ids ADOPTED/REJECTED + reason. Flip done-unreviewed only citing that ack id; do not re-claim until it lands. Status released to pending.
+- consumer-check: `python3 plans/context/strategy.py --dry` → exit 1, IndentationError line 170 unexpected indent (01:56 EST, timeout-guarded).

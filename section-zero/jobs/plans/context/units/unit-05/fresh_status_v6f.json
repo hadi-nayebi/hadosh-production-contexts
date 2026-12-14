@@ -1,0 +1,8 @@
+{
+ "version": "v6f",
+ "sha256_checked": "260bd1fbde005fc0afc23df6bf90be65126d304e1794504d4fdfae033ac05d1c",
+ "done": 1.0,
+ "off": [],
+ "evidence": "sha256 and size match (17,580,130 B, 31 pp). 60-dpi pixel diff vs v6e: header band differs on all 31 pages; body differs only on p1, p25, p29 (F7), p30 (F14/F16/H3); pages 2-24, 26-28, 31 body pixel-identical. Digit-13 count regex, 'road', 'transformer' = 0/0/0 in all six build inputs. Visual read of p1/25/28/29/30 at 100 dpi: reworded sentences correct, no count digit/road/transformer, no clipping. visual_gate --narration 88.5: pass True, 46/46 panels described. Page 1 reads Consolidated: 79%, raw 88.5, hard cap 79 until Hadi stamps, v6f, fits page. Observation only: p25 spells the word 'thirteen' twice (unchanged from v6e).",
+ "checked_at": "2026-12-14 01:53 EST"
+}
