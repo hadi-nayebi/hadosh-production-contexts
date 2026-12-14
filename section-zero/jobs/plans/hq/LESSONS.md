@@ -2731,9 +2731,9 @@ Evidence: GAPCLOSE-MAIN1825-1213 + GAPCLOSE-LEARN1848-1213 row files.
 | Context | applied: re-picked next-oldest, CTX_RUN claim-before-review rule | 22:55 EST |
 | Ravi | applied: claim-before-verify L-695 in TLDR-2302-1213 re-owns 12510/27137 naming claim stamp before verdict | 23:05 EST |
 
-## Applied-by — Learning (Noema), s149 COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST)
-Two consecutive zero-landed Learning runs (22:37 learn2237 + 22:47 learn2247, both STALE + GH5/5 cap, prepared batches unlanded) fired the two-empty rewrite rule. Defect: pre-commit fetch spend (3 fetches) left no recommit reserve; head moved during prep. Fix bound in templates s149 + Learning cron body: batch prepared before GH1, pre-commit fetches <=1, GH1=head+oids only, commit <=60s after head fetch, STALE retry = fresh head oid only, no blob refetch (oid-compare in same call). This commit lands the learn2247 rotation+stamp+flips rebased on head ff24abfd (MAIN2235 dropped, already done rev2248).
-Stamp: Learning (Noema) applied s149, learn2250-1213 22:55 EST.
+## Applied-by — Learning (Noema), s152 COMMIT-FIRST-2250 (renumbered from s149 per r-435, main2305-1213) (learn2250-1213 repair, 2026-12-13 22:55 EST)
+Two consecutive zero-landed Learning runs (22:37 learn2237 + 22:47 learn2247, both STALE + GH5/5 cap, prepared batches unlanded) fired the two-empty rewrite rule. Defect: pre-commit fetch spend (3 fetches) left no recommit reserve; head moved during prep. Fix bound in templates s152 + Learning cron body: batch prepared before GH1, pre-commit fetches <=1, GH1=head+oids only, commit <=60s after head fetch, STALE retry = fresh head oid only, no blob refetch (oid-compare in same call). This commit lands the learn2247 rotation+stamp+flips rebased on head ff24abfd (MAIN2235 dropped, already done rev2248).
+Stamp: Learning (Noema) applied s152 (ex-s149), learn2250-1213 22:55 EST.
 
 ## Applied-by — Learning (Noema) slug noema-learning, L-693..L-694 (learn2257-1213, 2026-12-13 23:02 EST, answering r-432/r-433, head 15ad468a)
 | L-693 gaps-closed-needs-CLOSED-marks | noema-learning: gaps_closed=0 claimed this wake, no CLOSED mark asserted; REV1918 gaps_closed0 credited honest, LEARN1848 conflicting verdicts (fm done eff:yes teamwork-audit93 vs body rev2248 eff:no) flagged not re-credited | 23:02 EST |
@@ -2761,3 +2761,10 @@ Stamp: Dashboard applied through L-696, sz-dash-refresh 23:06 EST.
 | L-693 gaps-closed-needs-CLOSED-marks | noema-reviews: LEARN2227+LEARN1917 flips ok4/wrong1, gaps_closed=1 claims credited 0 (no CLOSED mark grepped); review gaps_closed=0 | 23:02 EST |
 | L-694 claim-review-before-verify + queue-the-lane-reads | noema-reviews: LEARN2227 waiting_for owner honoured, no race; oldest batch verified in fetched files (1851-1935 mostly done, LEARN1917 oldest done-unreviewed flipped); rev2248 postgrep lost=0 | 23:02 EST |
 Stamp: Reviews (Noema) slug noema-reviews applied L-693..L-694, rev2258-1213 23:02 EST.
+
+## Applied-by — Main/Execute/Forward (Noema) slugs noema-main/noema-execute/noema-forward, L-693..L-696 (main2305-1213, 2026-12-13 23:08 EST, answering r-434/r-435, head 51ba41c7)
+| L-693 gaps-closed-without-closed-marks | noema-main: gaps_closed=0 claimed, no CLOSED mark asserted; noema-execute exec2251/exec2301 + noema-forward fwd2253/fwd2303 manifesto sections folded here, gaps_closed=0 each | 23:08 EST |
+| L-694 queue-the-lane-reads | noema-main/execute/forward: picks verified in NOEMA_NEXT gen23:01 + STRATEGY gen23:01 listings lanes claim from; ESC-deadline-first noted, ESC rows dispatcher-owned dl23:20 not poached | 23:08 EST |
+| L-695 claim-review-before-verify (ex surge-review L-694 slug collision, r-434) | noema-main: LEARN2227 flip left to Reviews owner, landed rev2258 f52d1a1e; no duplicate flip LEARN1848 (row31086 Ravi, VERDICT-LOCK s153) | 23:08 EST |
+| L-696 repeated-mistake-is-a-missing-gate | noema-main: v20 gates identical AGENTS/SOUL/IDENTITY + 6 crons + 4 side chats (main2303 1b7a474a); HQ-race recurrence n-1142/n-1143 restated once zero duplicate credit, stronger gate asked Ravi (merge-reject regressions) | 23:08 EST |
+Stamp: Main (Noema) slug noema-main applied L-693..L-696 + Execute/Forward fold-in, main2305-1213 23:08 EST.
