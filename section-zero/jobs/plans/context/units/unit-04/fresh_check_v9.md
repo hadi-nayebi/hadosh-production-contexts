@@ -99,3 +99,77 @@
   - (c) The page 1 "What's left to 99%" list runs past the bottom of its box (the last two bullets are outside the border). The 80% GATE line is crowded against the green STAMPED line.
   - (d) desc_v6 balloons for P12/P16 list one sentence while the drawn text is split. The words are identical.
 - Page 1: shows "Consolidated: 94%" and the line "80% GATE (actual visuals, Hadi 00:23): PASS …". The fresh item shows 10/14. With this check it would be 14/18 = 0.778 × 14 = 10.9.
+
+## Fresh check v11 (rebuild 62b0cfab)
+
+- Checked: 2026-12-13 ~20:15 EST by an independent fresh worker who did not build v6. I edited only this section and fresh_status.json.
+- Under test: unit-04-storyboard-v6.pdf, sha256 62b0cfab2d8bbbbcbebdeacecdca5b61a617c63eb67175244c962d97a52e4240 (verified). Pixels: the embedded 300-dpi page JPEGs (pdfimages -j, 3508×2480). Panels cut at the build geometry (x 118/1783, y 213/1269, 1606×903). Native = page px × 1280/1606 (0.797), so 6 native = 7.5 page px.
+- Clearance method: same as v10. Gap = clean art pixels between the last pixel of the drawn object (plaque border line, pole highlight, arrow shaft) and the first dark balloon-outline pixel, read from the pixel rows and columns of the lettered page and of panels_v5 (art). Candidates came from a Euclidean scan: balloon mask (|lettered−art| > 25) vs art Sobel edges > 80. Each was then checked by hand in the raw pixel values. The setting convention is unchanged (table wood, tray body on frame panels, blurred room).
+- Art unchanged: lettered panels vs panels_v5/pNN.jpg resized. Outside the balloon masks (dilated 3 px), pixels differing by >45 are ≤0.0035% on all 18 panels (JPEG ringing only).
+- Words: every balloon read by eye from the page (P17's 2nd balloon included). My own join of balloons_drawn_v6.json per beat vs TRANSCRIPT_LOCKED.md = 13/13 beats exact, including the commas in "On our map," and "of its own,". transcript_check_u04.py: 0 mismatches. ≤2 balloons on every panel.
+
+### Re-placed panels: measurements (native px, strict pass ≥ 6)
+
+| Panel | Balloon | vs | Pixel evidence | Clean | Result |
+|---|---|---|---|---|---|
+| P10 | 1 (top-right) | galleon plaque, top-right corner | rows 328–334: plaque edge x 1252/1253, outline x 1259 | 6 pg = **4.8** | OFF. Not changed by this rebuild: the layout box starts at x 1272, but the scallops reach x 1258, inside the +9 keep-out |
+| P12 | 1 "On our map,…" (top-centre) | hovercraft plaque (left) | row 84: plaque edge x 888, outline x 899 | 10 pg = 8.0 | ok |
+| P12 | 1 | trireme plaque (below) | Euclidean | 12 pg = 9.6 | ok |
+| P12 | 2 "…it comes close…" (top-right) | galleon plaque | rows 335–347: plaque edge x 1251, outline x 1259 | 7 pg = **5.6** | OFF |
+| P12 | 2 | carrack plaque | Euclidean | 20 pg = 15.9 | ok |
+| P12 | – | runabout plaque | the left balloon moved away | – | fixed |
+| P13 | 1 "But the houseboat…" (left wall) | runabout plaque bottom | cols 300/350: plaque border y 146, outline y 147. Col 150: plaque edge 145, outline 148 | 0–2 pg = **0.0** (touching) | OFF. NEW: the runabout had no keep-out on P13 |
+| P13 | 1 | kayak plaque top | col 360: outline bottom y 338, plaque border y 342 | 3 pg = **2.4** | OFF |
+| P13 | 2 "Where does that purpose show up?" (top-right) | galleon plaque | rows 352–367: plaque edge x 1251, outline x 1259 | 7 pg = **5.6** | OFF |
+| P13 | 2 | carrack plaque top | col 1290: outline y 395, plaque border y 407 | 11 pg = 8.8 | ok |
+| P13 | 2 | tray back rim | b2 bottom y 396, far above the rim | > 100 | fixed |
+| P14 | 1 | trireme plaque | rows 140–212: plaque border x 1209/1210, outline x 1219 | 8 pg = 6.4 | ok (tightest) |
+| P14 | 2 (now right column, under b1) | carrack plaque | Euclidean | 15 pg = 12.0 | ok |
+| P14 | 2 | "Size" ghost boat and label | b2 bottom ≈ y 531, ghost roof ≈ y 650 | > 90 | fixed |
+| P16 | 1 "…of its own,…" (top-right) | galleon plaque | Euclidean | 10.2 pg = 8.1 | ok |
+| P16 | 2 "…we'd need a fourth number." (mid-left) | central pole (13-arrow stem), right highlight | rows 380–404: pole highlight ends x 636, outline x 643 | 6 pg = **4.8** | OFF. NEW: b2 moved here in this rebuild |
+| P16 | 2 | vertical teal up-arrow (right) | rows 504–522: outline x 1018, shaft x 1027 | 8 pg = 6.4 | ok |
+| P16 | 2 | galleon arrow and dashed line (above) | col 978: line y 343/344, outline top y 355 | 10 pg = 8.0 | ok |
+| P17 | 1 | trireme plaque | rows 176–188: plaque border x 1208/1209, outline x 1219 | 9 pg = 7.2 | ok. Nothing drawn under b1, only the blurred room |
+| P17 | 2 (outside, under the panel) | caption / timeline / P18 | caption bottom y 1161, balloon y 1169–1434. Timeline heading y 1450. Scallops reach x 1737 (13 px past the panel edge), P18 starts at x 1783 | 7 / 15 / 46 page px | ok (unchanged from v10, still cramped, covers no art) |
+
+### Per-panel verdicts
+
+| Panel | Verdict | Art / desc | Balloons (words · order · ≤2) | Tightest clearance (native) |
+|---|---|---|---|---|
+| P1 B036 | CONFIRMED | = p01; desc ok | exact · 1 | tray 25+. Scallop on the table back edge (setting, as v10) |
+| P2 B036 | CONFIRMED | = p02 | exact · 1 | nothing within 40 pg |
+| P3 B037 | CONFIRMED | = p03 | exact · 1 | nothing within 40 pg |
+| P4 B037 | CONFIRMED | = p04 | exact · 1 | speedboat / drop line 23.9 |
+| P5 B038 | CONFIRMED | = p05 | exact · 1 | nothing within 40 pg |
+| P6 B038 | CONFIRMED | = p06 | exact · 1 | nothing within 40 pg |
+| P7 B039 | CONFIRMED | = p07 | exact · 1 | over the tray front (setting, v10 convention) |
+| P8 B040 | CONFIRMED | = p08 | exact · 1 | over the tray front (setting) |
+| P9 B041 | CONFIRMED | = p09 | exact · 1 | over the tray front (setting) |
+| P10 B042 | **OFF** | = p10; desc ok | exact · 1 | **galleon plaque 4.8** |
+| P11 B043 | CONFIRMED | = p11 | exact · 1 | trireme plaque 6.4 (border x 1210, outline x 1219) |
+| P12 B043 | **OFF** | = p12; desc ok (desc lists one sentence, drawn split, words identical) | exact incl. "map," · 2 · L→R, same top | **b2 galleon plaque 5.6**. b1 hovercraft 8.0 |
+| P13 B044 | **OFF** | = p13; desc ok | exact · 2 · L→R (b1 left wall, b2 right) | **b1 runabout plaque 0.0, kayak plaque 2.4; b2 galleon plaque 5.6** |
+| P14 B045 | CONFIRMED | = p14; desc ok | exact · 2 · b2 below b1 (the two balloons touch each other, no art between them) | trireme 6.4 · carrack 12.0 · Size ghost >90 |
+| P15 B045 | CONFIRMED | = p15 | exact · 1 | trireme plaque 6.4 |
+| P16 B046 | **OFF** | = p16; bracket "[ size, history, speed, ? ]" with orange ? uncovered; desc ok | exact incl. "own," (now a phrase break) · 2 · b1 top-right, b2 fully below (lower-left) | **b2 central pole 4.8**. Up-arrow 6.4, b1 galleon 8.1 |
+| P17 B047 | CONFIRMED | = p17; desc ok | exact · 2 · b1 top-right, b2 below the panel | b1 trireme 7.2. b2 clears the caption by 7 page px and the timeline by 15 |
+| P18 B048 | CONFIRMED | = p18 | exact · 1 | galleon tag ≥ 8 (tag border x 557, outline ≥ x 571) |
+
+### Result: 14/18 CONFIRMED. OFF: P10, P12, P13, P16 (all balloon clearance)
+
+- Fixed since v10: P14 (Size ghost cleared, now 6.4 min). P12 runabout cleared. P13 tray rim cleared.
+- Still OFF:
+  - P10: galleon 4.8, untouched. The keep-out works on the layout box, not on the drawn scallops, which reach about 14 px past the box.
+  - P12 b2 and P13 b2: galleon 5.6, 7 clean page px where 7.5 are needed.
+- New OFF:
+  - P13 b1 sits on the runabout plaque (0.0) and 2.4 above the kayak plaque. Neither had a P13 keep-out.
+  - P16 b2 (moved to mid-left) is 4.8 from the central pole.
+- Exact fix: apply keep-outs to the drawn balloon outline (scallops included), not the layout box. Equivalently, dilate every keep-out by ≥ 16 panel px (the scallop overhang of about 14 px plus 7.5 for clearance), or shrink the box by the scallop depth. Add keep-outs:
+  - P13: runabout [0.075, 0.04, 0.245, 0.175] and kayak [0.21, 0.37, 0.34, 0.47].
+  - P16: central pole at x ≈ 0.375–0.398, y 0.20–0.70.
+  - Galleon keep-out on P10/P12/P13: push its right edge out to x ≥ 0.79 of the panel width.
+- Page 1:
+  - Shows "Consolidated: 94%" and the line "80% GATE (actual visuals, Hadi 00:23): PASS …", still crowded right under the green STAMPED line. The fresh checklist item shows 11/14. With this check it would be 0.778 × 14 = 10.9.
+  - "What changed" fits its box, but its claim "clearance pad raised to ≥6 px native" is not true of the result (4 panels under 6).
+  - "What's left to 99%" STILL overflows: the box border ends at page y 2386, and the 5th bullet "FILM: clone takes wait for FINAL-RUN (Ravi TTS until then)" is drawn at y 2401–2427, below the border. CHANGELOG item 14 says it fits.

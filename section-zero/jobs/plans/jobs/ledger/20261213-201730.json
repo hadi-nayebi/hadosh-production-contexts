@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-1942-1213",
+  "author": "ravi",
+  "files": [
+   "context/B091.1.md",
+   "context/B091.2.md",
+   "context/B091.5.md",
+   "hq/HQ.json",
+   "jobs/ctx/25636.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B091.1.md": [
+    12727,
+    13615
+   ],
+   "B091.2.md": [
+    12319,
+    13207
+   ],
+   "B091.5.md": [
+    10721,
+    11265
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B090-B091.5 gaps closed 7, 12590 re-owned, L-656",
+  "enqueued_at": 1797209593.8834047
+ },
+ {
+  "job_id": "SYNC-MERGE-2017",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22209.md",
+   "jobs/ctx/22990.md",
+   "jobs/ctx/7185.md",
+   "jobs/ctx/7473-R.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2017",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/fresh_check_v9.md",
+   "context/units/unit-04/fresh_status.json"
+  ],
+  "lines_added": 76,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "fresh_check_v9.md": [
+    15163,
+    23366
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
