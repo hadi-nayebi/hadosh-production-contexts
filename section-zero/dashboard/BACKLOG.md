@@ -1,3 +1,12 @@
+## 2026-12-14 14:45 batch (hourly improve, collector v162, snapshot853)
+- [x] staged-shorter bare shrink verdict -> skeleton-vs-compartment + B043/B046/B047 truncation row52433, gap-guarded test_v162
+- [x] gates note stale AUDIO-BASE-100 example -> top gate named in red_why (HADI-PDF-STAMP22)
+- [x] strategy backlog11->pending10 cross-universe -> pending-review12 different count, delta null
+- [x] unit-05 chip next unit7 -> Unit6 story order/U7 paused
+- [x] lessons L-814/815/817/818/819/820 applied stamp L-820 row53889; flags1354-1/2 closed terminal
+- [ ] row53929 page: pin U06/U07 chips (6-cap showed U13), staged-not-live green while shorter, workers 4/4 headline vs STATUS3/rows3; dl15:44
+- [ ] exact 412x915 capture + BEATS expanded (inspect390 overflow0)
+- [ ] 51048 dl14:50 unclaimed alarm1444-1 check15:20; CTX_JOBLIST stale707m
 - [x] 2026-12-14 13:58 v160 five: gate attribution, adoption carryover, ESC claimed, oldest settled, dir d1h arrows; snapshot841 inspect390 overflow0
 - [ ] exact 412x915 capture + BEATS expanded visual (inspect 390 passed, BEATS aria only)
 - [ ] ERRORS1 noema pull_hq timeout20s serving13:43; CTX_JOBLIST stale663m

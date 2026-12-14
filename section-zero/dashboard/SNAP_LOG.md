@@ -230,3 +230,8 @@
 13:47 ok=true collect_s=193.8 generated=13:43 stale_panels=1 pushed=839 err=-
 13:55 ok=true collect_s=157.6 generated=13:51 stale_panels=1 pushed=842 err=-
 14:02 ok=true collect_s=46.9 generated=14:01 stale_panels=1 pushed=843 err=-
+14:11 ok=true collect_s=97.5 generated=14:07 stale_panels=1 pushed=845 err=-
+14:21 ok=true collect_s=84.1 generated=14:19 stale_panels=1 pushed=846 err=-
+14:26 ok=true collect_s=99.8 generated=14:23 stale_panels=1 pushed=847 err=-
+14:32 ok=true collect_s=52.3 generated=14:30 stale_panels=1 pushed=850 err=-
+14:40 ok=true collect_s=79.1 generated=14:38 stale_panels=1 pushed=852 err=spawns_query_timeout_kept_existing

@@ -95,3 +95,5 @@
 - 2026-12-14 12:44 EST improved: adoption-parse gate test_v158 planted (ack kind, shift target, duplicate history, delivered-before-opened) · signal: operating==adopted NORMAL + history no duplicate t next 3 collects · Check: 13:44 EST · verified: v157 stale-read kept (red_why STALE label snapshot825)
 
 - 2026-12-14 13:58 EST improved: current-gate planted test_v160 (held-by X, Y dropped) · signal: retarget_debt=0 + HADI-PDF-STAMP held named next 3 collects · Check: 14:58 EST · verified: v158 adoption kept (NORMAL adopted snapshot841), v159 REF kept
+
+- 2026-12-14 14:45 EST improved: staged-shorter reason gate test_v162 planted (gap matches row52433 report -> truncation named; gap moved/no report -> generic; stale wins) · signal: snapshot853 red_why B043/B046/B047 + strategy different-count + lessons_missing=[] next collect · Check: 15:45 EST · verified: v161 read-now kept (snapshot853 branch_sync future=false), v160 gate attribution kept (HADI-PDF-STAMP22 retarget0)
