@@ -1,0 +1,185 @@
+[
+ {
+  "job_id": "ESC-B026-INPUTS-0250",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0250 mint 35001/35041/35081 + ALLOC-0250 answering n-1181..n-1186",
+  "enqueued_at": 1797234654.3808641
+ },
+ {
+  "job_id": "ALARM-CLOSE-8-0315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: audit102 mint alarm close row lane dispatcher dl04:15"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "dispatcher acked 5 own alarms, orders to context/reviews for remaining 3, released pending",
+  "enqueued_at": 1797236215.5340986
+ },
+ {
+  "job_id": "CTX-GAP-B044-text",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/reports/CTX-GAP-B044-text.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B044.md": [
+    80689,
+    81323
+   ],
+   "CTX-GAP-B044-text.md": [
+    0,
+    828
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "DECIDED text B044 locked line, no strip, names hidden",
+  "enqueued_at": 1797236352.584074
+ },
+ {
+  "job_id": "CTX-W-B058",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "context/reports/CTX-W-B058.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B058.md": [
+    105744,
+    105885
+   ],
+   "CTX-W-B058.md": [
+    0,
+    779
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 0058 settled verified; BGR->RGB colour fix B058.md:293",
+  "enqueued_at": 1797236466.3284323
+ },
+ {
+  "job_id": "ESC-LESSONS-ROTATE-0320",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LESSONS-ROTATE-0320.md",
+   "hq/ALLOCATION.md",
+   "hq/LESSONS.md",
+   "hq/LESSONS_ARCHIVE_20261214-0322.md",
+   "jobs/ctx/35408.md"
+  ],
+  "lines_added": 264,
+  "lines_removed": 208,
+  "beat_bytes": {
+   "ESC-LESSONS-ROTATE-0320.md": [
+    0,
+    1580
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0320 mint 35408 LESSONS rotate <=280k dl03:50 + ALLOC-0320 answering n-1196..n-1200"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "rotate LESSONS 304806->277804B, 27 sections verbatim to dated archive, stamp-batch byte-budget rule in preamble",
+  "enqueued_at": 1797236473.6053164
+ },
+ {
+  "job_id": "GAPCLOSE-B053-1510-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7280.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok4 wrong1 effective yes flip done",
+  "enqueued_at": 1797236557.09587
+ },
+ {
+  "job_id": "CTX-C-B057",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-C-B057.md",
+   "jobs/ctx/0305.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-C-B057.md": [
+    0,
+    565
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "settled/superseded done-unreviewed: EVENTS already B057.md:328 rows 332-344 grep pass=13, prior review effective yes",
+  "enqueued_at": 1797236571.2368505
+ },
+ {
+  "job_id": "CTX-C-B051",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-C-B051.md",
+   "jobs/ctx/0299.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-C-B051.md": [
+    0,
+    595
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "superseded already settled EVENTS B051",
+  "enqueued_at": 1797236577.0491657
+ },
+ {
+  "job_id": "SYNC-MERGE-0325",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1558.md",
+   "jobs/ctx/24322.md",
+   "jobs/ctx/25436-R.md",
+   "jobs/ctx/35368.md",
+   "jobs/ctx/4043-R-R.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]
