@@ -1,8 +1,8 @@
 {
- "version": "v18",
- "sha256_checked": "202c9c79c5e6005dce43e3b475c8ed6f73c7d6675db5b05c831355a02a0733bd",
+ "version": "v19",
+ "sha256_checked": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
  "done": 1.0,
  "off": [],
- "evidence": "fresh_check_v18.md PASS: p1 PANELS line clears gold border by 10 px at 300 dpi (rows 508-536 vs 547); P8/P9 coracle ray green (37,112,62)/(36,112,62) vs frame (38,114,64), 0 stray green, teal fans (29,72,71); plates whole on 9 panels; 0 edge ink 29 pages; transcript 0 mismatches; narration gate 18/18 pass. Crops work/u4v7/fresh4/.",
- "checked_at": "2026-12-13 23:17 EST"
+ "evidence": "fresh_check_v19.md PASS on the exact delivered f9f8d28d bytes (no rebuild): page-image diff vs v18-checked 202c9c79 at 100 dpi = pages 2-28 pixel-identical, only pages 1 and 29 differ (score/status text); page 1 reads Consolidated 99%, all checks done, left Hadi 1%, checklist sums 99, header block pixel-identical to v18 (10 px PANELS clearance stands); page 29 raw 99.0 gate pass total 99.0; P7/P8/P9 coracle ray frame-green, houseboat whole 9 panels, balloons <=2 (pages identical to v18 PASS); transcript 0 mismatches; narration gate 18/18 pass; 0 right-edge ink 29 pages. Cosmetic: page-1 box heading 'What's left to 99' at 99. Renders work/u4v7/fresh5/.",
+ "checked_at": "2026-12-14 01:23 EST"
 }

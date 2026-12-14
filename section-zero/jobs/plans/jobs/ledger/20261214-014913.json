@@ -1,0 +1,366 @@
+[
+ {
+  "job_id": "UPDF-99-U04-V7",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/fresh_check_v19.md",
+   "context/units/unit-04/fresh_status_v7.json",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "fresh_check_v19.md": [
+    0,
+    2491
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "fresh v19 PASS on exact delivered f9f8d28d (no rebuild); pdfscore real-99; M-01 recurrence",
+  "enqueued_at": 1797229454.4173453
+ },
+ {
+  "job_id": "ATOM-B043-1-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B043-1-V.md",
+   "jobs/ctx/33378.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B043-1-V.md": [
+    0,
+    926
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "VERIFY PASS B043 camera fixed: compartments 0/0, validate_scene --no-smooth 0 errors (default smooth crash pre-existing), one static [@B043,0] inherited hold key, 390px still plans/work/33378/b043-mid-390.png",
+  "enqueued_at": 1797230580.1780357
+ },
+ {
+  "job_id": "ATOM-B042-2-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-2-V.md",
+   "jobs/ctx/33338.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B042-2-V.md": [
+    0,
+    1447
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify PASS B042 fixed camera key landed, validators 0 errors, 390px still + identity framemd5 equal",
+  "enqueued_at": 1797230618.1974273
+ },
+ {
+  "job_id": "UPDF-NARR-U02",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/fresh_check_v5_narration.md",
+   "jobs/ctx/28605.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "fresh_check_v5_narration.md": [
+    14719,
+    20741
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U2 narration appendix fix round 1 + independent re-check round 2 (OFF 0)",
+  "enqueued_at": 1797230683.288567
+ },
+ {
+  "job_id": "CONVERGE-0135-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B042.md",
+   "context/B047.md",
+   "context/B048.md",
+   "context/B049.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/33698.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B042.md": [
+    69943,
+    70430
+   ],
+   "B047.md": [
+    50107,
+    50586
+   ],
+   "B048.md": [
+    47617,
+    48122
+   ],
+   "B049.md": [
+    208957,
+    209505
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge ATOM B042 B047 B048 B049 governing rows, HQ union 1684, lessons L-709..L-711",
+  "enqueued_at": 1797230869.4786682
+ },
+ {
+  "job_id": "ATOM-B049-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ATOM-B049-2.md",
+   "jobs/ctx/3651.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-ATOM-B049-2.md": [
+    0,
+    1020
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review ATOM-B049-2 (CTXREV-0143-1214) effective yes ok6 wrong0",
+  "enqueued_at": 1797230882.2769818
+ },
+ {
+  "job_id": "ATOM-B053-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ATOM-B053-1.md",
+   "jobs/ctx/32564.md",
+   "jobs/ctx/3654.md",
+   "plan/atoms/ATOM-B053-1.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "REVIEW-ATOM-B053-1.md": [
+    0,
+    962
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review ATOM-B053-1 (CTXREV-0143-1214) effective yes ok6 wrong1 cite B053.md:23->33 fixed",
+  "enqueued_at": 1797230887.408573
+ },
+ {
+  "job_id": "REVIEW-LEARN-0143-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3664.md",
+   "jobs/ctx/3665.md",
+   "jobs/ctx/3666.md",
+   "jobs/ctx/x-REVIEW-LEARN-0143-2.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review 3664/3665/3666 effective yes (ok5/0/0, ok4/1/0 stale B079:40 cite, ok5/0/0)",
+  "enqueued_at": 1797230894.0870986
+ },
+ {
+  "job_id": "TLDR-1847-1213-R",
+  "author": "ravi",
+  "files": [
+   "context/B095.5.md",
+   "context/reports/TLDR-1847-1213-R.md",
+   "context/reports/TLDR-1847-1213.md",
+   "jobs/ctx/24310-R.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B095.5.md": [
+    13152,
+    12810
+   ],
+   "TLDR-1847-1213-R.md": [
+    0,
+    1110
+   ],
+   "TLDR-1847-1213.md": [
+    276,
+    740
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "correct gaps_closed 13->10, remove B095.5 std stamp, drop unsubstantiated claims",
+  "enqueued_at": 1797230896.4029546
+ },
+ {
+  "job_id": "N-237-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4039.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "superseded",
+  "what": "superseded: B021 plan-ready counted_gaps=0, approved Unit2 anchor",
+  "enqueued_at": 1797230897.7361698
+ },
+ {
+  "job_id": "ATOM-B075a-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3663.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review eff-yes ok4/wrong0 teamwork audit99",
+  "enqueued_at": 1797230914.3048131
+ },
+ {
+  "job_id": "ATOM-B072-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3659.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW-LEARN-0143-1 learning review effective yes ok5/partial1/wrong0, flipped done",
+  "enqueued_at": 1797230919.1889005
+ },
+ {
+  "job_id": "ATOM-B071-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3657.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW-LEARN-0143-1 learning review effective yes ok5/partial1/wrong0, flipped done",
+  "enqueued_at": 1797230920.039828
+ },
+ {
+  "job_id": "ATOM-B073-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3661.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW-LEARN-0143-1 learning review effective yes ok5/partial1/wrong0, flipped done",
+  "enqueued_at": 1797230920.9241383
+ },
+ {
+  "job_id": "TLDR-TIMEOUT-0120",
+  "author": "ravi",
+  "files": [
+   "context/completeness.py",
+   "context/reports/TLDR-TIMEOUT-0120.md",
+   "jobs/ctx/33778.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TLDR-TIMEOUT-0120.md": [
+    0,
+    2269
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TLDR timeout 7500 + completeness bound (memoize gap lines/detail, walk cache)",
+  "enqueued_at": 1797230929.7987604
+ },
+ {
+  "job_id": "SYNC-MERGE-0149",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18859.md",
+   "jobs/ctx/21888.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/31642.md",
+   "jobs/ctx/31722.md",
+   "jobs/ctx/32324.md",
+   "jobs/ctx/32844.md",
+   "jobs/ctx/33004.md",
+   "jobs/ctx/33418.md",
+   "jobs/ctx/33458.md",
+   "jobs/ctx/3639.md",
+   "jobs/ctx/3640.md",
+   "jobs/ctx/3641.md",
+   "jobs/ctx/3645.md",
+   "jobs/ctx/3646.md",
+   "jobs/ctx/3647.md",
+   "jobs/ctx/3648.md",
+   "jobs/ctx/3649.md",
+   "jobs/ctx/3650.md",
+   "jobs/ctx/3667.md",
+   "jobs/ctx/3669.md"
+  ],
+  "lines_added": 268,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 22 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0149",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 165,
+  "lines_removed": 183,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -98,3 +98,42 @@ Non-counted caveats also corrected: P17, P18 and VS B017 now place the "c. 1600"
 desc_v5.json was not edited. Its errors (P5 tied, P17/P18 tag position, P19 impression, P23 keeper, P25 missing keeper) are listed in unit-02/DESC_V5_ERRATA.md for APPLY rows 29372/29412/29452/29492.
 Rebuild: build_appendix_u02_v5.py → unit-02-APPROVED-v5-narration-appendix.pdf (13 pages, 8,758,380 bytes, SHA-256 89ff7418a6842005ac64a118f5f725e5828867454143b85ea86ee85f6f149091). P25/P26 page and story/why pages rendered at 75–90 dpi: no overflow.
 Gate: visual_gate.py --narration unit-02-APPROVED-v5.pdf 100 → pass True, score_out 100, visual_story_words 1490, why_words 387, panels_described 25/25, fails [], exit 0 (same on the appendix PDF).
+
+## Re-check round 2 (independent fresh checker 9835e336, not the author or the round-1 checker; 2026-12-14 01:43 EST)
+
+Inputs: VISUAL_NARRATION_v5.md (125 lines), panels_v5/*.jpg viewed directly (2x2 contact sheets at 640x360 plus 2–3x crops of p05, p18/p19, p21a, p22/p23/p24/p25), desc_v5.json, context/B020.md, and the appendix PDF your_files/section-zero/unit-02-APPROVED-v5-narration-appendix.pdf (SHA-256 89ff7418a6842005…, same as plans/context/units copy; 13 pages, A4 landscape, rendered with pdftoppm at 80 dpi and every page viewed). Approved PDF unit-02-APPROVED-v5.pdf is untouched (SHA-256 b07e4a918420…, matching APPROVED.md).
+Scripted: all 25 `## P<n>` headers (beat, t0, t1) and every "frame beat +x s" match desc_v5.json panels to 0.01 s (P20–P26 mapped to p20a/p20/p21a/p22/p23/p24/p25). All 13 VISUAL STORY beat windows match desc_v5 beats beat_start/end (B021 s1 ends at 133.3 = sentence 1 only). Banned words ("thirteen", "transformer", "road"): 0 hits in the md.
+
+### Fix round 1 items
+
+| item | VERDICT | image evidence |
+|---|---|---|
+| P5 free counter + brass eyelet | CONFIRMED | p05 crop: dark-green "4" counter on the line between the ticks for 5 and 6 (x≈750–812; ticks at 740/822, 4-tick at 658), small brass eyelet on its upper-left rim, no string, loop or clasp. Yacht label dark green. |
+| VS B011 same | CONFIRMED | same p05 evidence; "not yet tied to anything", "free counter". |
+| P19 plain felt left behind | CONFIRMED | p18 vs p19 crops: label slid left next to the yacht label; its old spot (right of x≈880) is plain felt, no impression. Marker between yacht and galleon stops. Tag unmoved. |
+| VS B018 plain felt | CONFIRMED | same p19 evidence. |
+| P23 no keeper yet | CONFIRMED | p22 (120.0 s) crop: galleon key has the cream reader knob over a plain brass well like the other two keys; no keeper box. Same in p23 (125.3 s). |
+| P25 keeper closes between 125.3 s and 129.8 s, then tray holds | CONFIRMED | p23 (P24 frame, 125.3 s) no keeper; p24 (P25 frame, 129.8 s) D-shaped brass keeper box around the galleon key, and red ribbon hanging from the "c. 1600" tag clip; p25 (P26) keeper still in place, nothing else moved except the [8] chip. Matches B020.md row "NEW: keeper box closes around galleon size marker" and layer row "keeper latches over galleon size key". |
+| VS B009 tray slightly right of centre | CONFIRMED | tray spans x≈270–1130 of 1280 in p02–p25, centre ≈700. |
+| VS B019 recall not exact repeat + clasp + no keeper | CONFIRMED | p21a crop: "4" counter just left of the green yacht label, attached by a brass clasp on the label's left edge; in p05 it stood free on the line. p21 shows the counter later beside the tag. p22: no keeper. |
+| VS B020 keeper then ribbon then hold | CONFIRMED | p23 vs p24 as above; leaf and key cards open on the bare wood at the left edge outside the tray (p23). |
+| WHY 1 "the 4 counter beside it" | CONFIRMED | no tie claimed; p05. |
+| WHY 4 "echoed by", line cleared → new plank; "now tied by a clasp" | CONFIRMED | p14 (line, rule, numerals), p15 empty felt, p16 new wooden plank with green track and stops; p21a clasp. |
+| P17 / P18 / VS B017 tag top centre, up-left of galleon | CONFIRMED | p17/p18: tag x≈650–880 (tray centre ≈700), galleon x≈860–1050, tag at the top. |
+| P22 clasp on its left | CONFIRMED | p21a: clasp between counter and the left edge of the yacht label. |
+
+### Spot-check of all other blocks and paragraphs
+
+CONFIRMED against the images: P1 (book top-left, keyboard top-right, empty tray, angled), P2, P3 (8 fainter), P4 (counter below 4, brass stroke up to the yacht label), P6/P7 (bare line, identical frames), P8 (rule hinged at 4, right leg raised, token glow between 4 and 8), P9 (straight rule, yacht/4, galleon/8, no canoe), P10 (galleon high centre, canoe and yacht overlapping near 4), P11 (galleon/2, yacht/4, canoe/8, token glow), P12 (brass setting tool top right holding "anything" over 8), P13 (token glow, curved 4→8 link, cards dimmed), P14 (only rule, line, numerals, link, token), P15 (empty felt), P16 (plank, three stops, boats small→large, brass arrow at right), P20 (p20a label right past the stop, marker with short arrow pointing right), P21 (p20 settled at right stop), P24 (cards outside tray), P26 ([8] chip lower right under the galleon key). Intro, VS B010, B012–B017, B021 s1, WHY 2, WHY 3 (TARGET), WHY 5: CONFIRMED.
+
+### Rendered PDF
+
+Every page viewed at 80 dpi: cover; panel pages 1/9–9/9 with each block beside its own image (P7 on page 3/9 with the P6 image, P26 alone with P25 on 9/9); VISUAL STORY on 2 pages; WHY IT WORKS on 1 page. The round-1 wording appears in the PDF: P5 "stands free with a small brass eyelet, not yet tied", P17/P18 tag "top centre", P19 "leaving plain felt behind", P22 "brass clasp on its left", P23 "brass keeper does not arrive until B020", P25 keeper box "absent in P24's frame at 125.3 s, in place here at 129.8 s", VS B009 "right of centre", VS B011/B018/B019/B020 and WHY 1/WHY 4 as in the md. No text overflows, is clipped, or runs into an image. P8–P14 headers carry "NEW VISUAL (TARGET)".
+
+### Caveats (not counted)
+
+- Line-number pointers drifted: the Fix round 1 table and DESC_V5_ERRATA.md cite B020.md:56/:64, but those rows are now at B020.md:63 (keeper box closes) and :71 (layer why). The quoted text still exists, so the evidence holds. A future errata touch should cite the text, not the line number.
+- "between the fifth and sixth ticks" (P5, VS B011) counts tick values with 0 as the first tick; the counter sits between the 5 and 6 marks. This is correct under that reading.
+- The PDF still has no text layer (image pages). It is readable, but the text cannot be searched.
+
+OFF: 0. CONFIRMED: 45 (26 panel blocks P1–P26 incl. P7, 13 VISUAL STORY paragraphs, 5 WHY IT WORKS paragraphs, intro). All 11 round-1 OFFs and the 4 caveat corrections are fixed. Result: PASS (pass = 0 OFF). This checker made no edits to the narration, the PDF, desc_v5.json or the approved PDF.

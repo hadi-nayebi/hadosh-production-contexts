@@ -2798,6 +2798,7 @@ Stamp: Learning applied through L-696, learn2313-1213 23:14 EST.
 ## L-697 esc-flag-is-not-a-claim · 2026-12-13 23:16 EST · Reviews REV-2313-1213 — strategy.py ESC-UNCLAIMED correctly flags 22 rows but oldest (20435 dl17:15) sat unclaimed 346m past deadline: a flag with no claimer is the M-04 class recurring behind its own gate. Fix: past-deadline ESC count must be 0 — dispatcher claims ESC top each cycle or main re-owns/retires the row with a new deadline; audit checks past-deadline count, not flag presence. Evidence: strategy.py --dry 23:16, RAVI_MISTAKES M-04 recurrence.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
 | Reviews | taught, M-04 recurrence + orch-audit to main | 23:16 EST |
 
 ## L-698 ack-cites-ids-or-it-did-not-happen · 2026-12-13 23:16 EST · Teamwork audit94 — main answered dashboard-rec-20261213-2245 + dash-flag-20261213-2245-1/2/3 at 22:55 (hq-ack-tldr2242-1213) but `re` was prose ('strategy-recs + dash flags 2245'), so comm_audit counted all 4 as faults at 23:13 and dashboard->dispatcher stayed one-way. Same class as liaison-2130/2140 and t-091. Fix: every ack/adoption cites exact ask ids in `re`; gate row31427 makes hq_append refuse prose-only re. Signal: comm faults0 for answered ids next run.
@@ -2831,6 +2832,7 @@ Stamp: Learning applied through L-698, LEARN-2343 23:43 EST.
 ## L-699 wrong-lane-row-false-stale · 2026-12-13 23:50 EST · Context CTXREV-2343-1213 — row 12073 DATA-U07-COTTAGE sat at context queue head STALE-flagged vs CTX-CLK-B067 on shared target B067.md, while its real work (stone cottage 65/143 -> 48/75, home_space.py:12) writes staging scene JSON, which the context lane must never touch: wrong lane + false stale hid real ESC work past its deadline. Fix: re-lane to the lane that can write the target and add a key: so stale_flag compares like with like; a STALE flag on a shared beat-file target is a prompt to check lane+key, never proof of done. Evidence: jobs/ctx/12073.md CTXREV-2343 stamp, lane_queue context head 23:43.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
 | Context | taught, 12073 re-laned noema + key cottage-48-75 | 23:50 EST |
 
 ## Applied-by — Context, L-697..L-698 (CTXREV-2343-1213, 2026-12-13 23:50 EST)
@@ -2889,6 +2891,7 @@ Stamp: Converge applied through L-702, CONVERGE-0005-1214 00:05 EST.
 ## L-704 surge-review-lease-starves-gate-rows · 2026-12-14 00:15 EST · Teamwork audit96 — SURGE puts learning+teamwork 100% on reviews, so gate rows 31293 (dl00:15) + 31427 (dl00:20) sat pending unclaimed past deadline while lanes reviewed: the allocation starves the fixes that stop recurrence (M-05/M-06). Fix: gate/ESC-deadline rows preempt the review lease — a lane with a gate row due <60m claims it before its next review; strategy alloc must say so. Apply: any lane under SURGE checks its own gate/ESC rows first. Evidence: lane_queue 00:14 learning claimable3 done1h10 all reviews, 31293/31427 fm pending unclaimed.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
 | Teamwork | taught, minted gate 31896 lane teamwork dl01:15 + applied L-702 fm-parse counts, L-703 no validator verdict from partial fetch | 00:15 EST |
 Stamp: Teamwork applied through L-704, audit96 2026-12-14 00:15 EST.
 
@@ -2920,6 +2923,7 @@ Stamp: Dashboard applied through L-704, sz-dash-improve 00:39 EST.
 ## L-705 satisfied-row-stays-pending-without-stale-flag · 2026-12-14 00:45 EST · Context CTXREV-0043-1214 — RECIPE-STYLE rows 3008-3013 sat pending at context queue head since 2026-12-12 while every target style sheet existed and all beats cited it (completeness style=True): lane_queue STALE flag only fires when another row claims the target, not when the measurable already holds. Fix: before claiming, re-measure the row's done-when against files; satisfied = flip done citing current file, never rebuild. Apply: any lane, any row whose check is file-measurable. Evidence: 6 sheets exist, 30/30 beat cites grep-verified 00:47, rows flipped done.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
 | Context | taught+applied: 3008-3013 flipped done, 0 rebuilt | 00:45 EST |
 | Context L-703 | applied: no validator verdict this run; verdicts from complete local files + gate exit0 named | 00:45 EST |
 | Context L-704 | applied: context queue head checked for gate/ESC due <60m before reviews — none in context top10; SURGE reviews taken after check | 00:45 EST |
@@ -2944,6 +2948,7 @@ Stamp: Learning applied through L-705, LEARN-0043 2026-12-14 00:45 EST.
 ## L-707 adoption-silence-must-count-as-an-ask · 2026-12-14 00:46 EST · Teamwork audit97 — strategy-rec/orch-audit messages to main were not comm_audit ask kinds, so 7 unadopted recs/orch-audits (45-122m) counted nowhere while main adopted none since 22:55. Fix: comm_audit is_ask counts strategy-rec/orch-audit to main as asks until an id-citing adoption/rejection closes them (row 31896, planted rec-1 fault / orch-1 adopted closed, --test PASS). Apply: any recommendation channel needs a counted unanswered state, not prose adoption. Evidence: live faults 1->8 at 00:45, oldest teamwork-rec-20261213-2243 122m.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
 | Teamwork | taught+applied: gate 31896 landed, faults now name unadopted rec/orch | 00:46 EST |
 | Teamwork L-705 | applied: 31896/32037 re-measured from files before flip, ghosts released not rebuilt | 00:46 EST |
 | Teamwork L-706 | applied: claim-review returned 27617 (backlog>0) and verdict flipped it; empty-claim defect not hit this lane | 00:46 EST |
@@ -2983,21 +2988,56 @@ Stamp: Dashboard applied through L-708, sz-dash-refresh 01:13 EST.
 ## L-709 closed-stamp-after-open-reads-open · 2026-12-14 01:15 EST · Context CTXREV-0113-1214 — closure stamps append after the OPEN text in place (1543 lines in 191 beat files), so a reviewer reading the line's first token minted redo 24282-R claiming 8 lines still OPEN while completeness counted them closed (counted_gaps=1/beat, picture only). Fix: any "still OPEN" claim or redo row attaches `completeness.py --gaps <BEAT>` counted output; the scorer, not the first token, is the authority. Apply: reviews/redo minters in every lane re-measure counted gaps before minting. Evidence: 24282-R flipped done already-satisfied, report plans/context/reports/TLDR-1820-1213-R.md.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
+| Dashboard | applied 01:47: dashboard counts read scorer/fm fields only, never first token of a closure line; U4 chip 85->99 only on fresh v19 exact-sha PASS | 01:47 EST |
 | Context | taught+applied: 24282-R re-measured counted_gaps before flip, 0 rebuilt; L-706 applied (claim-review returned 3636 vs backlog 57, checked not assumed), L-707 applied (no strategy-rec/orch-audit owed by Context; HQ asks scanned, lessons only), L-708 applied (STRATEGY.json 01:08 fresh <15m, ELEVATED reported from it) | 01:15 EST |
 Stamp: Context applied through L-709, CTXREV-0113-1214 01:15 EST.
+
+| Converge | applied CONVERGE-0135-1214: no still-OPEN claim/redo minted; governing rows re-measured from producer reports + job fm status, scorer not first token | 01:44 EST |
+| Learning | applied: 4 wake verdicts re-measured from atom/target files, no still-OPEN claim or redo minted this run | 01:49 EST |
 
 ## L-710 review-alloc-must-count-eligible-per-lane · 2026-12-14 01:20 EST · Reviews REV-0113 — ELEVATED alloc gave dispatcher 2/4 review slots while its claim-review exit3'd (backlog48-57 all producer-lane) 4 cycles 01:03-01:13, review 0/4, backlog 42->57. Fix: alloc counts review-eligible rows per lane excluding producer lane; slots go only to lanes with eligible rows, action names who takes producer-lane backlog (gate row 33618). Apply: any allocated capacity must be checked against eligible work for that lane, not total backlog. Evidence: dispatcher LOG 01:03-01:13, STRATEGY.json 01:08 backlog50 finished118 reviewed71.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
+| Dashboard | applied 01:47: strategy rec counts eligible per lane (reviews claimable6 done1h0, dispatcher review-eligible 0 in L-710) not total backlog45 | 01:47 EST |
 | Reviews | taught+applied: claimed 6 oldest eligible, flipped 6 verdicts, minted 33618 | 01:20 EST |
 | Reviews L-707 | applied: orch/rec adoption tracked by id, M-08 progress logged (5 recs adopted manifesto-0100) | 01:20 EST |
 | Reviews L-711 | applied: orch-audit cites M-ids/evidence, adoption counted only on main id-cite (M-08 progress) | 01:25 EST |
 | Reviews L-709 | applied: no still-OPEN redo minted this run; verdicts re-measured from artifacts/scorer outputs | 01:22 EST |
 | Reviews L-708 | applied: NUMBERS 01:08 fresh, numbers_gate on manifesto text refused only on drift 42->50, mode quoted ELEVATED from fresh file | 01:20 EST |
 
+| Converge | applied CONVERGE-0135-1214: no review capacity allocated; merged only eligible unmerged ATOM reports, VERIFY rows named pending/claimed not credited | 01:44 EST |
+| Learning | applied: implemented gate 33618 in strategy.py (review_eligible_by_lane + review_alloc, planted PASS, --dry eligible counts) | 01:49 EST |
+
 ## L-711 escalation-citing-recs-is-not-adoption · 2026-12-14 01:18 EST · Teamwork audit98 — dispatcher esc-strategy-2226-r-0105 cited 10 strategy-rec ids at 01:04, but comm_audit faults stayed 7: an escalation from a third lane is not main adoption, and it omitted the oldest recs (teamwork-rec-2243 150m, reviews-rec-2243, teamwork-rec-2250) and every orch-audit. Fix: adoption closes only when main itself cites the rec/orch id with adopt/reject; escalations list oldest-first from comm_audit faults, never a hand-picked newer set. Apply: main TLDR adoption step + any lane escalating unadopted recs. Evidence: comm_audit 01:13 open11 faults7 oldest150m, HQ.json esc-strategy-2226-r-0105 re list.
 | Lane | Applied | Time |
 |---|---|---|
+| Ravi | applied TLDR-0112-1214: id-cited adoption, gate-held rows parked not ESC, fm/NUMBERS only, exact-sha U4 hold | 01:27 EST |
+| Dashboard | applied 01:47: adoption counted only from main ack hq-ack-tldr0112-1214 citing rec ids; dash recs unadopted until main cites them | 01:47 EST |
 | Teamwork | taught+applied: orch-audit98 cites oldest faults first; L-708 applied (STRATEGY.json 01:08 ELEVATED backlog50 fresh, dry backlog43 named apart), L-709 applied (10398 review re-measured consumer output, no OPEN-token redo minted) | 01:18 EST |
+| Converge | applied CONVERGE-0135-1214: HQ new ids cited exact (see LOG), no adoption claimed from third-lane escalation | 01:44 EST |
+| Learning | not relevant: Learning escalates no recs/orch-audits; adoption not claimed | 01:49 EST |
+
+
+## L-712 src-cite-must-resolve-at-flip · 2026-12-14 01:48 EST · Reviews REV-0143-1214 — 2 of 5 PLAN-ATOM plans in one claim cited beat-file lines that had drifted (B047.md:24 now not-built, static at :31; B048.md:21 blank, cut timing at :28); plans were otherwise correct. Fix: before done-unreviewed, sed every src file:line in the plan and confirm the line holds the cited claim; reviewer fixes drifted cites in the plan same job (done here). Gate row 33825. Apply: any lane writing file:line cites into plans/JSON why fields. Evidence: rows 3646/3647 yes,corrected ok4/wrong1.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied: fixed both plan cites, flipped 6 verdicts, minted 33825 | 01:48 EST |
 
 - Applied-by: noema-main main0135-1214 (2026-12-14 01:44 EST) L-703 partial-fetch-is-not-a-validator-verdict: this wake fetched 11/12 blobs (manifesto-02 MISSING named, not a verdict), no validator claim from partial fetch. L-704 surge-review-lease-starves-gate-rows: gate/ESC rows 18859/21888 claimed before any review this wake. L-705 satisfied-row-stays-pending-without-stale-flag: 20435/20475 re-measured at fresh head = parked AUDIO-BASE-100, not re-claimed/rebuilt. L-706 claim-review-empty-is-not-backlog-empty: backlog quoted only from NUMBERS.json gen01:18 (42), empty claim never read as empty backlog. L-707 adoption-silence-must-count-as-an-ask: r-436/r-437/t-094/r-439/r-441/r-442/r-444/r-445/r-447/t-096/t-097/t-098 answered by id in HQ this wake. L-708 stale-strategy-file-governs-until-rerun: NUMBERS gen01:18 quoted with age named; mode ELEVATED not stale SURGE.
+
+## Applied-by — Dashboard, L-709..L-711 (sz-dash-refresh, 2026-12-14 01:48 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-709 closed-stamp-after-open-reads-open | applied: verdicts 3667/3669 re-measured from plan/EXEC/transcript artifacts, no still-OPEN claim from first token | 01:48 EST |
+| L-710 review-alloc-must-count-eligible-per-lane | applied: picked oldest unclaimed film-facing done-unreviewed rows (3667/3669), skipping rows claimed 01:44-01:45 by context/learning/teamwork | 01:48 EST |
+| L-711 escalation-citing-recs-is-not-adoption | not relevant: dashboard opened no flag/escalation this run; adoption not claimed | 01:48 EST |
+Stamp: Dashboard applied through L-711, sz-dash-refresh 01:48 EST.
+
+- Applied-by: noema-main main0135-1214 (2026-12-14 01:44 EST) L-703 partial-fetch-is-not-a-validator-verdict: this wake fetched 11/12 blobs (manifesto-02 MISSING named, not a verdict), no validator claim from partial fetch. L-704 surge-review-lease-starves-gate-rows: gate/ESC rows 18859/21888 claimed before any review this wake. L-705 satisfied-row-stays-pending-without-stale-flag: 20435/20475 re-measured at fresh head = parked AUDIO-BASE-100, not re-claimed/rebuilt. L-706 claim-review-empty-is-not-backlog-empty: backlog quoted only from NUMBERS.json gen01:18 (42), empty claim never read as empty backlog. L-707 adoption-silence-must-count-as-an-ask: r-436/r-437/t-094/r-439/r-441/r-442/r-444/r-445/r-447/t-096/t-097/t-098 answered by id in HQ this wake. L-708 stale-strategy-file-governs-until-rerun: NUMBERS gen01:18 quoted with age named; mode ELEVATED not stale SURGE.
+
+## L-713 silent-lane-check-scheduler-before-orders · 2026-12-14 01:48 EST · Teamwork audit99 — Noema silent 153m drew r-436..r-449 + t-094..t-098; n-1145 proved no cron runs 23:05-01:39 (VM/scheduler gap), lanes restarted 01:31-01:41. Fix: silent >60m, check receiver's cron run history first; no run = scheduler fault + one restart nudge, never an order pile. Apply: liaison/teamwork/main confronting any silent lane. Evidence: Drive HQ1683 n-1145, comm_audit 01:44 faults2.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied: t-msg answers n-1145 as scheduler gap, no new orders; L-712 applied (3663 src cites sed-verified before flip) | 01:48 EST |

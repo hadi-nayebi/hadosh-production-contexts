@@ -306,9 +306,38 @@ _BASENAMES = None
 _JOB_IMAGES = None
 
 
+_WALK_CACHE = '/tmp/completeness_walk_cache.json'
+def _walk_cache_load():
+    # TLDR-TIMEOUT-0120: the two tree walks (context 2.1G, jobs 9G) cost ~14s CPU / far more
+    # wall under load, every run. Cache 15 min in /tmp; staleness only makes _exists() say
+    # 'not found' for a brand-new file (gap stays open = conservative), never a false closure.
+    try:
+        import time as _t
+        d = json.load(open(_WALK_CACHE))
+        if _t.time() - d['t'] < 900:
+            return d
+    except Exception:
+        pass
+    return None
+
+def _walk_cache_save():
+    try:
+        import time as _t
+        if _BASENAMES is not None and _JOB_IMAGES is not None:
+            json.dump({'t': _t.time(), 'basenames': sorted(_BASENAMES), 'job_images': _JOB_IMAGES},
+                      open(_WALK_CACHE, 'w'))
+    except Exception:
+        pass
+
 def _basenames():
-    global _BASENAMES
+    global _BASENAMES, _JOB_IMAGES
     if _BASENAMES is None:
+        _c = _walk_cache_load()
+        if _c:
+            _BASENAMES = set(_c['basenames'])
+            if _JOB_IMAGES is None:
+                _JOB_IMAGES = _c['job_images']
+            return _BASENAMES
         _BASENAMES = set()
         for root, deep in ((CTX, True), (B + 'knowledge/', True), (B + 'plan/', True), (B + 'review/', True),
                            (B + 'verify/', True), (B, False), (_POLISH, False), (_SZ + 'assets-intake/', True), (_POLISH + 'pipeline/wt/', True), (B + '.sz_jobs_base/jobs/P062-full-video/', True),
@@ -317,19 +346,27 @@ def _basenames():
                 _BASENAMES.update(fns)
                 if not deep:
                     break
+        _walk_cache_save()
     return _BASENAMES
 
 
 def _job_images():
     """row 6201: basenames of evidence images under plans/jobs/** (symlinks not followed; built only when needed).
     row 6207: {basename: [dir paths]} so a name with several copies can be tied to the line's beat."""
-    global _JOB_IMAGES
+    global _JOB_IMAGES, _BASENAMES
     if _JOB_IMAGES is None:
+        _c = _walk_cache_load()
+        if _c:
+            _JOB_IMAGES = _c['job_images']
+            if _BASENAMES is None:
+                _BASENAMES = set(_c['basenames'])
+            return _JOB_IMAGES
         _JOB_IMAGES = {}
         for dp, dns, fns in os.walk(B + 'jobs/'):
             for f in fns:
                 if _IMG_EXT_RX.search(f):
                     _JOB_IMAGES.setdefault(f, []).append(dp)
+        _walk_cache_save()
     return _JOB_IMAGES
 
 
@@ -438,7 +475,20 @@ def closed_ok(line, beat=None):
 NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|PROPOSED|idea\.|verdict|gaps_closed|gap_closed)', re.I)  # CTXREV-0143: PROPOSED curiosity bullet inside ## GAPS counted as 4th gap B068.1
 
 
+_OGL_CACHE = {}
 def open_gap_lines(text):
+    # TLDR-TIMEOUT-0120: detail()+needed_gaps() each ran this over the same text, and hub.build()
+    # re-scored every beat in-process: 432 calls / 44,576 closed_ok regex passes. Memoize by content.
+    _k = hash(text)
+    if _k in _OGL_CACHE:
+        return list(_OGL_CACHE[_k])
+    _r = _open_gap_lines(text)
+    if len(_OGL_CACHE) > 600:
+        _OGL_CACHE.clear()
+    _OGL_CACHE[_k] = _r
+    return list(_r)
+
+def _open_gap_lines(text):
     """SWEEP-0135-D (2026-12-12 01:40): every bullet inside a '## GAPS…' / '## … OPEN QUESTIONS' section
     is a gap line, plus keyed gap bullets anywhere (gaps[N] incl. non-numeric ids like gaps[P-1], 'gaps:',
     open_questions, OPEN, '[ ]', '**key OPEN**'). The old regex only saw gaps[<digits>] / open_questions[<digits>] /
@@ -500,7 +550,25 @@ def clock_authority():
     return _CLOCK_AUTH
 
 
+_DETAIL_CACHE = {}
 def detail(path):
+    # TLDR-TIMEOUT-0120: hub.build() re-scores all beats via score_beat in the same process;
+    # reuse detail() while the file is unchanged (mtime+size key).
+    _rp = resolve(path)
+    try:
+        _st = os.stat(_rp); _k = (_rp, _st.st_mtime_ns, _st.st_size)
+    except OSError:
+        _k = None
+    if _k and _k in _DETAIL_CACHE:
+        return _DETAIL_CACHE[_k]
+    _r = _detail(_rp)
+    if _k:
+        if len(_DETAIL_CACHE) > 600:
+            _DETAIL_CACHE.clear()
+        _DETAIL_CACHE[_k] = _r
+    return _r
+
+def _detail(path):
     path = resolve(path)
     beat = os.path.basename(path)[:-3]
     n = num(beat)
