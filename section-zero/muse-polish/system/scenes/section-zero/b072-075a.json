@@ -7,7 +7,8 @@
   "ATOM-GAP-B071-B072 (row 6200, 2026-12-12): B071->B072 speech gap 4.314 s -> 0.650 s (-35 dB d=0.05, both voice modes; not a unit boundary: unit-12 = B071-B075a in plans/context/UNITS.md, cap 1.2 s). Silence was not intentional: staging B071/B072 are skeleton caption cards on black (no camera move, no hold, no music feature), and the cut's own B071->B072 gap is 1.02 s (plans/context/B071.md AUDIO/handoff_out); the 4.3 s came from B071's beat window outliving its re-timed take. Removed 3.664 s of film [454.660, 458.324) after the voice-b071 clip end (454.653) with time_insert.py --at 454.66 --delta -3.664; B072 and everything after moved -3.664 together (fragments, alts fork/rejoin, units, beats, captions = voice start - 2.133333, music re-filled by music_fill --write, duration); takes and wording untouched, never time-stretched.",
   "LAYER-B072-2 (row 3296, 2026-12-12): B072 main-assets layer, labels only: new void label plaques assets/computer/labels/void-house.png + void-boatness.png (cap 36 px at 720p) placed as label-house-b072 / label-boatness-b072, keyed to the Ravi take words. Shafts, house arrow, boat rays, origin and leaders NOT placed here: decided owner-fragment build spec (b061-065/b046-050, B072.md:177-178, GAPCLOSE-B080-B072-1013), B072 consumes those ids when they land.",
   "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
-  "LAYER-B073-2 (row 3302, main1025): B073 main-assets labels boatness+house placed reusing LAYER-B072-2 void plaques cap36, node=film-7.483333; cutter label plaque binary asset owed Ravi (no text schema)."
+  "LAYER-B073-2 (row 3302, main1025): B073 main-assets labels boatness+house placed reusing LAYER-B072-2 void plaques cap36, node=film-7.483333; cutter label plaque binary asset owed Ravi (no text schema).",
+  "LAYER-B073-3 (row 3303, 2026-12-14): B073 visual.camera declared - inherited near-hold open, one beat-local M3 eased reframe [\"@B073\",2.2]->[\"@B073\",3.95] easeInOutSine peak<=6px/frame, settled hold; declaration only, no node/timing/picture change (space/assets layers still skeleton), no absolute film second added."
  ],
  "beats": [
   {
@@ -61,7 +62,40 @@
       "layer": "label-house-b073",
       "why": "names house direction, cap 36px"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B073",
+        0
+       ],
+       "pose": "inherited",
+       "why": "LAYER-B073-3 (row 3303) camera: B073 opens on the recovered local boat arrangement inherited from B072, camera nearly settled (near-hold, no stop, no entry under a moving camera); house+boatness labels already up",
+       "src": "plans/context/B073.md:67 (w.picture_recipe near-hold) + plans/context/b071-075.style.md:13 (M3, settled >=1s)"
+      },
+      {
+       "at": [
+        "@B073",
+        2.2
+       ],
+       "pose": "m3-reframe-start",
+       "ease": "easeInOutSine",
+       "why": "one continuous M3 reframe toward the boat bundle so boatness mean tip, cutter tip and common origin are framed with house arrow still inside title-safe; peak <=6 px/frame, smooth, never broken into parts; cut second drift (~5 px/frame, no landing) is a defect, not copied. Beat-local offset = plan M3 window start minus plan B073 start (472.55-470.345), re-anchored beat-local, no absolute film second",
+       "src": "plans/B071-075.md M3 reframe (472.55-474.30 plan window) + plans/context/B073.md:217 camera_m3_reframe + plans/context/b071-075.style.md:13,23"
+      },
+      {
+       "at": [
+        "@B073",
+        3.95
+       ],
+       "pose": "m3-reframe-settled",
+       "hold": true,
+       "why": "M3 settled (plan window end 474.30-470.345=3.955 beat-local), blue steps pointing up; pose held >=1s through the cutter/patrol and sport/transport naming, no further camera key inside B073; framing rule wins over closeness if house tip would leave title-safe",
+       "src": "plans/B071-075.md M3 reframe + plans/context/B073.md:34,438,443 (reframed by 473.0 cut, settles, held) + plans/context/b071-075.style.md:13"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "SKEL-B073",

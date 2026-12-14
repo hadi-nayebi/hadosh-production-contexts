@@ -10,7 +10,8 @@
   "LAYER-B040-1 (row 3115, 2026-12-14): B040 compartment now declares its background/space layers (b036-world, b039-map-halo, b039-map, all continuous from B039, nodes in b036-040.json) ahead of flash-b040/print-b040, matching B041-B045; declaration only, no node/timing/picture change, no skeleton black under B040.",
   "LAYER-B040-2 (row 3116, 2026-12-14): B040 main-asset layer verified placed and declared in the compartment - flash-b040 + print-b040 (nodes in b036-040.json, never edited here) over the LAYER-B040-1 space, shutter the sole SFX; approved Unit 4 PDF panel P8 governs (cream-bordered snapshot of the 13-ray map fills frame on 'picture', shrinks lower-right, settles as keepsake card; cutter plate arrives beside houseboat plate, tag fix row 30025). Declaration/source record only, no node/timing/picture change; owed picture fixes stay with their own rows (r2-D6 two cards, r2-A1 snapshot remake, 30025 tag).",
   "LAYER-B040-3 (row 3117, 2026-12-14): B040 camera layer declared in the compartment - visual.camera one held pose key at [@B040, 0], pose inherited from the settled B036-B039 low oblique tray view, hold/no interpolation, no camera-move key inside B040 (cut framing identical 264.6/266.5, flower(824) still; plans/context/B040.md style.camera_unit checked, camera fixed from B032, approved Unit 4 PDF panel P8), matching the B043/B047/B049 camera-hold form. Declaration only, no node/timing/picture change; B041 inherits the same pose.",
-  "LAYER-B040-4 (row 3118, 2026-12-14): B040 pulse layer declared in the compartment - visual.pulses records both spoken mentions with pulse none: 'picture' cue is the flash+shutter itself (r2-D2, pulse-picture-b040 must not be re-added), 'pattern' is carried by the full-frame print shrink over the map (a map pulse would be hidden/competing). No signal, node, timing or picture change; never b036-040.json."
+  "LAYER-B040-4 (row 3118, 2026-12-14): B040 pulse layer declared in the compartment - visual.pulses records both spoken mentions with pulse none: 'picture' cue is the flash+shutter itself (r2-D2, pulse-picture-b040 must not be re-added), 'pattern' is carried by the full-frame print shrink over the map (a map pulse would be hidden/competing). No signal, node, timing or picture change; never b036-040.json.",
+  "LAYER-B040-5 (row 3119, 2026-12-14): B040 pace layer declared in the compartment - audio.pace records the Ravi take at 5.068 syl/s speech-only (10 syl, 1.973 s, -35 dB), inside the 4.8-5.4 band, so no re-take and no timing/pause/picture change; never b036-040.json."
  ],
  "beats": [
   {
@@ -48,7 +49,10 @@
     "camera": {
      "track": [
       {
-       "at": ["@B040", 0],
+       "at": [
+        "@B040",
+        0
+       ],
        "pose": "inherited",
        "hold": true,
        "why": "LAYER-B040-3 (row 3117) camera: camera HELD for all of B040, one static pose key inherited at B040 entry from the settled B036-B039 low oblique tray view, no interpolation and no camera-move key inside B040; identical framing at cut 264.6 and 266.5, flower(824) still frame, only assets animate (flash/print); the B036 move is the last camera move before this hold and B041 inherits the same pose",
@@ -86,7 +90,23 @@
     ],
     "dur_s": 3.118667
    },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040"
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040",
+   "audio": {
+    "pace": {
+     "layer": "LAYER-B040-5 (row 3119)",
+     "take": "ravi-b040",
+     "syllables": 10,
+     "speech_only_s": 1.973,
+     "pace_syl_s": 5.068,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "in band, no re-take",
+     "why": "Ravi placeholder take of the locked line (tts speed 110, never time-stretched, AUDIO-PACE-LATE row 24682) re-measured 2026-12-14 from B040_ravi.wav: dur 2.218917 s, internal silences at -35 dB d=0.05 sum 0.246 s, speech-only 1.973 s, 10 syl / 1.973 s = 5.068 syl/s inside 4.8-5.4; the old 5.963 syl/s take and the cut clone take (6.17 syl/s, plans/context/B040.md aud.pace) are both superseded. No timing, pause or picture change; one-for-one Hadi clone swap at the final run must re-check pace.",
+     "src": "assets ravi-b040 note (AUDIO-PACE-LATE row 24682) + own ffmpeg silencedetect -35dB:d=0.05 on assets/audio/voice/placeholder-ravi/B040_ravi.wav 2026-12-14; plans/context/B040.md aud.pace/aud.words_syllables"
+    }
+   }
   },
   {
    "id": "B041",
@@ -234,8 +254,21 @@
       "why": "ATOM-B042-2-X: B042 compartment picture node; settled-flower picture holds on one fixed camera for the whole beat, no move",
       "camera_track": [
        {
-        "at": ["@B042", 0],
-        "pose": {"yaw": 0.86, "dist": 29.44975, "pitch_deg": 5, "focal": 4047.93, "look": [-2.92, 2.82, 1.71]},
+        "at": [
+         "@B042",
+         0
+        ],
+        "pose": {
+         "yaw": 0.86,
+         "dist": 29.44975,
+         "pitch_deg": 5,
+         "focal": 4047.93,
+         "look": [
+          -2.92,
+          2.82,
+          1.71
+         ]
+        },
         "hold": true,
         "why": "fixed settled-flower camera, constant t=1 — src plans/context/B042.md:18 (flower/pair.py L2; flower/flower.py L10; flower/scene/scene.py L14-19)",
         "src": "plans/context/B042.md:18"
@@ -298,7 +331,10 @@
     "camera": {
      "track": [
       {
-       "at": ["@B043", 0],
+       "at": [
+        "@B043",
+        0
+       ],
        "pose": "inherited",
        "hold": true,
        "why": "ATOM-B043-1-X: camera fixed for all of B043, one static pose key, pose inherited at B043 entry, no interpolation and no camera-move key inside B043; strip/word highlights are the motion, only assets animate (Hadi 2026-12-11 10:14 CAMERA FIXED)",
