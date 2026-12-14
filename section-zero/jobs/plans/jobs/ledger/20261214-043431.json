@@ -1,0 +1,175 @@
+[
+ {
+  "job_id": "G4-CHOREO-U02",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U02.md",
+   "context/units/unit-02/CHOREOGRAPHY_INTENT.md",
+   "shared/approved_units/README.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U02.md": [
+    0,
+    1953
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    9640
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "G4-CHOREO-U02 row 38971 Unit 2 Visual Choreography & Intent appendix (80% core cited to approved v5 panels + 20% freedom); public-safe line in shared approved_units README; approved PDF sha unchanged",
+  "enqueued_at": 1797240705.6959693
+ },
+ {
+  "job_id": "GATE-ESC-CLAIM-0347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35797.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row35797 verified5/wrong0 effective yes esc-claim gate re-measured PASS",
+  "enqueued_at": 1797240771.5794368
+ },
+ {
+  "job_id": "SKEL-U04-CAPTION-RELEASE-0430",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/40051.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0430 n-1235: gated release caption row 40051 parent20308 + ALLOC addendum",
+  "enqueued_at": 1797240784.5914721
+ },
+ {
+  "job_id": "G4-MIGRATE-ROOT-B001-B035",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39691.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "parked behind AUDIO-BASE-100 (dash alarm fix)",
+  "enqueued_at": 1797240827.9140022
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-2",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "context/reports/UPDF-APPLY-U04-2.md",
+   "jobs/ctx/35957.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "B037.md": [
+    90250,
+    94662
+   ],
+   "UPDF-APPLY-U04-2.md": [
+    0,
+    1379
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B037 to approved Unit 4 v7 P3/P4, stamp contradicting governing lines superseded",
+  "enqueued_at": 1797240840.3862288
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-1",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/reports/UPDF-APPLY-U04-1.md",
+   "jobs/ctx/35917.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "B036.md": [
+    102536,
+    104742
+   ],
+   "UPDF-APPLY-U04-1.md": [
+    0,
+    1392
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B036 to approved Unit 4 v7 PDF, 37 governing lines superseded, citegate 0",
+  "enqueued_at": 1797240840.6429148
+ },
+ {
+  "job_id": "SYNC-MERGE-0434",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21675.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/35997.md",
+   "jobs/ctx/36037.md",
+   "jobs/ctx/36677.md",
+   "jobs/ctx/36717.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/39731.md",
+   "jobs/ctx/39771.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0434",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/FLAGS_V7_STATUS.md",
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-05/v7work/compose_v7.py",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 201,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "FLAGS_V7_STATUS.md": [
+    0,
+    3161
+   ],
+   "PROGRESS.md": [
+    922,
+    1303
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

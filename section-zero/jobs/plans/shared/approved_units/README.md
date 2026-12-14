@@ -21,6 +21,7 @@ Each PDF holds the storyboard (comic-style panels made from our film's real fram
 ## What comes next
 - More units are added here only after they are approved at 100%. Drafts are never added.
 - Written visual narration (camera moves, every asset named, how things move, and why the picture works with the transcript): Unit 4 carries it inside the approved PDF (VISUAL STORY, WHY IT WORKS, panel by panel). Units 1–3 have it as appendices that will appear here once approved.
+- Visual Choreography & Intent for Unit 2 (80% core / 20% freedom) is written as an appendix to its approved storyboard and will appear here with the public edition: the core is one locked overhead camera on the tray, the number line that first names words and then orders them by size, the "twice" that stays with the numbers while labels trade, and the "c. 1600" era tag the single line cannot hold; art style, materials, motion feel and hardware design are yours.
 
 ## License
 Content is licensed under CC BY-NC-SA 4.0. Credit "Section Zero by Hadi Nayebi / Hadosh Academy". No commercial use. Share derivatives under the same terms. See the repository root license files.
