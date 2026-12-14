@@ -89,7 +89,7 @@ for _p in D['panels']:  # fresh_check_v9 (18:20): with the comic's own content p
     if _p['panel'] == 17: _p['balloons'] = ["Where could its arrow go?", "There's no direction left in this room that's perpendicular to all three."]
 # fresh_check_v9 v10 (2026-12-13): faint tag plaques / ghost boat / tray back rim as keep-outs (measured 0-5.6 px native before)
 _K = {10: [[0.70, 0.33, 0.785, 0.445]], 12: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.075, 0.04, 0.245, 0.175]],
-      13: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.66, 1.0, 0.80]], 14: [[0.76, 0.66, 0.93, 0.80]]}
+      13: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.672, 1.0, 0.80]], 14: [[0.76, 0.66, 0.93, 0.80]]}
 for _p in D['panels']:
     for _k in _K.get(_p['panel'], []):
         if _k not in _p['keepout']: _p['keepout'].append(_k)

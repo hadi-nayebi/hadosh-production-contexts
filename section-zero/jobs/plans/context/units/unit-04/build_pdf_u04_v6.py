@@ -154,7 +154,7 @@ def panel_at(pg, d, p, x, yv):
         for k in c[:6]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])  # v6: more split points so a left-to-right / top-to-bottom order can be found
     for i, bl in enumerate(tries):
         im = base.copy()
-        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 10)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
+        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 8)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
         except SystemExit as e:
             if i == len(tries) - 1: raise
     BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))

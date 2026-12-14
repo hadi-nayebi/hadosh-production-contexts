@@ -53,7 +53,7 @@ def load(path, src):
     out = []
     for i, m in enumerate(msgs):
         out.append(dict(src=src, i=i, id=m.get('id') or f'{src}#{i}', frm=lane(m.get('from')), to=lane(m.get('to')),
-                        kind=(m.get('kind') or ''), re=str(m.get('re') or ''), body=str(m.get('body') or ''),
+                        kind=(m.get('kind') or ''), re=str(m.get('re') or ''), body=str(m.get('body') or ''), status=str(m.get('status') or ''),
                         at=parse_at(m.get('at'))))
     return out
 
@@ -87,6 +87,8 @@ def audit(msgs, now, max_age, window_h=6):
         for k, m in enumerate(ms):
             if not is_ask(m) or not m['at']:
                 continue
+            if m.get('status') in ('acked', 'closed', 'done'):
+                continue  # audit87: receiver ack via status flip is a real ack; citation-only counting kept acked alarms open 300m
             idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
             for later in ms[k + 1:]:
@@ -144,10 +146,12 @@ def selftest():
     t0 = dt.datetime(2026, 12, 13, 12, 0)
     msgs = [dict(src='x', i=0, id='n-1', frm='noema', to='main', kind='discussion', re='', body='Which unit first?', at=t0),
             dict(src='x', i=1, id='n-2', frm='noema', to='main', kind='discussion', re='', body='Proposal: merge PDFs?', at=t0),
-            dict(src='x', i=2, id='r-1', frm='main', to='noema', kind='order', re='n-1', body='Unit 2 first.', at=t0)]
+            dict(src='x', i=2, id='r-1', frm='main', to='noema', kind='order', re='n-1', body='Unit 2 first.', at=t0),
+            dict(src='x', i=3, id='dash-1', frm='dashboard', to='context', kind='alarm', re='', body='stale?', at=t0, status='acked'),
+            dict(src='x', i=4, id='dash-2', frm='dashboard', to='context', kind='alarm', re='', body='stale2?', at=t0, status='open')]
     r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
     ids = [f['id'] for f in r['faults']]
-    ok = 'n-2' in ids and 'n-1' not in ids
+    ok = 'n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids)
     return 0 if ok else 1
 

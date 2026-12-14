@@ -821,3 +821,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Noema: Drive HQ1457 t-086 verified, done1h51, json_writes0, takeover on (r-379 criterion >=10 done + >=5 reviewed >=70%).
 - Fix check audit85: expired PASS did not hold (REFUSED 13342 19:16, 22536) NOT EFFECTIVE as a held state, both dispositioned audit86; comm oldest fell 354->277 EFFECTIVE.
 - Check: 13342 v3 assembly/flip by 20:15 + 12314 claimed by 19:50 + 12590 by 19:30 + comm oldest below dash-flag-1445-2 by 19:50 EST; 25129 verdict.
+
+## Audit 87 — 2026-12-13 19:50 EST
+🔨 output: row25596 TEAMWORK-AUDIT87-1213 (row12590 VALIDATOR-SEAM-B061-B065 report landed plans/context/reports/VALIDATOR-SEAM-B061-B065.md: windows contiguous lead+take+tail exact x5, pauses 0.45/0.5985/0.65/0.65, captions=locked B061-B065; comm_audit.py status-ack gate). queue: claimed 0 / finished 0 / left 0 (self-minted, queue empty).
+- Lane table 19:43: context claimable54 done1h7, learning8/8, reviews0/2, noema33/53 held347, teamwork0/2, dispatcher44/0, main9/9 — no lane >3x lease with 0 finished except dispatcher overflow; fault fixed by closing its expired 12590 in teamwork + order claim 12314 dl19:50 load2.58.
+- 💬 comm_audit 19:44 open24 faults20 oldest dash-flag-1445-2 299m -> 19:49 open24 faults16 oldest liaison-1622 206m; one-way liaison->main dashboard->context/dispatcher teamwork->noema. Cause repeat: acked alarms invisible to citation-only counter. Fix in code: status acked/closed/done not open, planted dash-1/dash-2, --test PASS; acks citing dash-flag-1445-2 + liaison-1618 terminal evidence.
+- Noema: Drive HQ1482 t-087 verified citing n-1013/n-1014 (duplicate topic130 reports named), done1h53 lane_queue, json_writes0, takeover on. Film question: weakest U14 v3 panel vs locked closing line.
+- BRIEF 44232->44232 B. L-655 taught, applied L-649..L-654, stamp L-655.
+- Fix check audit86: 12590 by19:30 NOT EFFECTIVE (expired unclaimed, closed audit87); comm oldest 277->206 EFFECTIVE; 12314/13342 not due at check.
+- Check: 12314 claimed/flipped by 20:10 + 13342 flip by 20:15 + comm oldest below liaison-1622 by 20:20 EST; 25596 verdict.

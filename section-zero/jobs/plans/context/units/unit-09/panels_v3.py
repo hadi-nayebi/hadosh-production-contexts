@@ -166,8 +166,8 @@ def threads(s,tips,col=(200,215,255),alpha=0.45,pairs=None):
 def tag_at(s,text,p,dx=30,dy=20):
     P=s.cam.proj(p); return (text,int(P[0])+dx,int(P[1])+dy)
 def origin_dot(s,o,r=0.1): s.dot(o,(255,252,235),r)
-LANG6=[("ghayegh",PER,(-1.28,0.95,0.3)),("Boot",GER,(-0.8,1.05,0.5)),("fune",JPN,(-0.38,1.12,-0.4)),
-       ("boat",ENG,(0.02,1.14,0.15)),("barco",SPA,(0.46,1.06,-0.35)),("bateau",FRA,(0.98,0.95,0.3))]
+LANG6=[("ghayegh",PER,(-1.28,0.95,0.3)),("Boot",GER,(-0.8,1.05,0.5)),("fune",JPN,(-0.47,1.12,-0.4)),
+       ("boat",ENG,(0.15,1.14,0.15)),("barco",SPA,(0.46,1.06,-0.35)),("bateau",FRA,(0.98,0.95,0.3))]
 def P1():
     s=Scene(Cam(cx=1180,cy=710,ax=0.35,ay=-0.55,dist=6.2)); o=(-2.5,-1.9,0); origin_dot(s,o)
     tip=lang(s,o,(0.78,0.62,-0.1),3.9,ENG); bt=local(s,tip,0.92,11); boat_glyph(s,(bt[0]+0.25,bt[1]+0.35,bt[2]),0.3)
@@ -195,9 +195,9 @@ def P4():
     tip=lang(s,o,(1,0.14,0),4.1,SPA,0.07); bt=local(s,tip,0.95,24); boat_glyph(s,(bt[0]+0.35,bt[1]+0.3,bt[2]),0.3)
     return s.render(),[tag_at(s,"barco",bt,45,0)]
 def P5():
-    s=Scene(Cam(cx=1024,cy=660,ax=0.32,ay=-0.3,dist=7.9)); o=(0,-2.45,0); origin_dot(s,o,0.12)
+    s=Scene(Cam(cx=1024,cy=670,ax=0.3,ay=-0.12,dist=7.9)); o=(0,-2.45,0); origin_dot(s,o,0.12)
     te=lang(s,o,(-0.74,1.0,0.1),3.9,ENG); ts=lang(s,o,(0.74,1.0,-0.1),3.9,SPA)
-    be=local(s,te,0.88,12); bs=local(s,ts,0.88,25)
+    be=local(s,te,0.95,31); bs=local(s,ts,0.95,37)
     beads(s,be,bs,(255,235,190),18,0.7)
     return s.render(),[tag_at(s,"boat",be,-150,-40),tag_at(s,"barco",bs,45,-40)]
 def P6():
@@ -217,8 +217,8 @@ def P7():
     for k,(name,col,d) in enumerate(LANG6):
         tip=lang(s,o,d,3.8,col,0.064)
         bt=s.curved_arrow(tip,(d[0]*0.4,1,0.15),0.62,BOAT,hash(name)%997,0.04)
-        boat_glyph(s,(bt[0]+0.38,bt[1]+0.05,bt[2]),0.19)
-        tags.append(tag_at(s,name,bt,{"Boot":-95,"fune":75,"ghayegh":-185,"boat":-40}.get(name,-45),-72-(k%2)*58))
+        boat_glyph(s,(bt[0]+0.58,bt[1]-0.18,bt[2]),0.19)
+        tags.append(tag_at(s,name,bt,{"Boot":-95,"fune":-175,"ghayegh":-200,"boat":35,"barco":-45}.get(name,-45),-66-(k%2)*52))
     return s.render(),tags
 def P8():
     s=Scene(Cam(cx=1024,cy=600,ax=0.38,ay=-0.55,dist=9.3)); o=(0,-0.1,0); origin_dot(s,o,0.12)
