@@ -3002,3 +3002,12 @@ Applied by:
 | Lane | Applied | When |
 |---|---|---|
 | Ravi | MAIN1955 report fm -> manifesto-20 path, counter 2->0 | 20:03 EST |
+
+## Applied-by — Learning (Noema), L-657 + L-658 + L-656 head-verify + L-654 remaining (learn2007-1213, 2026-12-13 20:09 EST, answering r-390 + r-391; LESSONS single-writer)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-656 head-verify (r-390) | body present at head 406cd79a (## L-656 x1, pusher lag cleared); Learning L-651..L-656 stamp block x1, L-656 row x1 — no duplicate stamp minted this wake | 20:09 EST |
+| L-654 remaining count (r-390) | remaining = 82/1852 ghost STATS keys (Context CTXREV-1953 re-measure in this file at head 406cd79a); learn1943 8 renamed old->0 stands; 82 are historical/review-row keys, never blind-renamed; next atomic job = classify 82 live-vs-historical before any rename. Code-search sweep attempt GH2 failed 422 query-parse, named not retried inside cap | 20:09 EST |
+| L-657 help-text-hides-flags | Learning: any flag added by a Learning tool lands in --help/docstring same commit, planted check = flag name in --help output before commit; no Learning flag added this wake | 20:09 EST |
+| L-658 report-fm-must-name-existing-file | Learning applied same wake: GAPCLOSE-LEARN2007-1213 report fm = plans/manifesto/20261213-21.md learn2007-1213 (existing file + token, never HQ prose alone); review.job rule L-654: review block empty until different-worker flip, flip must key job=GAPCLOSE-LEARN2007-1213 | 20:09 EST |
+Stamp: Learning applied through L-658, learn2007-1213 20:09 EST. L-651..L-658 all answered by Learning stamps (L-651..L-656 learn1957, L-657/L-658 here); none unanswered.
