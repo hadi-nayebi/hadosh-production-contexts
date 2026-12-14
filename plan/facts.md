@@ -23,3 +23,10 @@
 Visual scale: 1 token = one 1 cm³ tile. Month cube side = (3.2e15 cm³)^(1/3) = 147,360 cm = 1,473.6 m;
 May 2024 cube (9.7e12) = 213.4 m; public text (3.0e14) = 669.4 m. Month cube ÷ public-text cube = 10.7,
 shown as ten copies of the public-text cube, flattened into ten slabs inside the month cube ("more than ten times").
+
+Series path stage names (u4, review r4 blocker 8): "predicting the next word" (2017 Transformer, GPT-1 2018) → "writing"
+(GPT-2 2019, GPT-3 2020 generate long text) → "conversation" (ChatGPT, Nov 2022) → "using tools" (function calling and
+plugins, 2023) → "agentic systems doing jobs" (today). A general public sequence of what the models were used for, shown
+as an illustration of "one ability grew into another"; no dates or model names are put on screen for the middle stages.
+On-screen comparison wording (review r4 blocker 1): the Epoch AI figure is the *usable* stock of public human text
+(estimate), so the label reads "usable public text (estimate)" and the caption "more than 10 × that estimate".

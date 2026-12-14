@@ -7,7 +7,7 @@
   5. The public repo holds no private link, account address or credential."""
 import json, os, re, sys, hashlib, glob
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(ROOT)
-SOURCES = {'assets/manifest.json', 'assets/fonts/OFL.txt', 'assets/sprites/tile_resin.webp', 'assets/sprites/tile_paper.webp'}
+SOURCES = {'assets/manifest.json', 'assets/fonts/OFL.txt', 'assets/sprites/tile_resin.webp', 'assets/sprites/tile_paper.webp', 'assets/u3/win.webp'}
 bad = []
 m = json.load(open('assets/manifest.json'))['files']
 for p, e in m.items():

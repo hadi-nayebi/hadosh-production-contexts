@@ -4,7 +4,7 @@
  "chapter": "Work",
  "time": [
   46.55,
-  96.9
+  97.4
  ],
  "in": {
   "at": 46.6,
@@ -19,12 +19,11 @@
    "id": "u2-sky-part",
    "time": [
     46.55,
-    75.4
+    97.4
    ],
    "out": {
-    "at": 74.5,
-    "dur": 0.9,
-    "preset": "fade"
+    "at": 96.75,
+    "dur": "quick"
    },
    "children": [
     {
@@ -178,11 +177,74 @@
         "sine"
        ],
        [
-        75.4,
+        76.4,
         [
-         312,
+         350,
+         35,
+         -12
+        ],
+        "inoutquint"
+       ],
+       [
+        79.6,
+        [
+         376,
+         36,
+         -70
+        ],
+        "sine"
+       ],
+       [
+        82.5,
+        [
+         386,
+         37,
+         -68
+        ],
+        "sine"
+       ],
+       [
+        85.0,
+        [
+         392,
+         62,
+         4
+        ],
+        "inoutquint"
+       ],
+       [
+        91.6,
+        [
+         394,
          60,
-         30
+         0
+        ],
+        "sine"
+       ],
+       [
+        93.6,
+        [
+         388,
+         40,
+         -52
+        ],
+        "inoutquint"
+       ],
+       [
+        95.4,
+        [
+         384,
+         6,
+         -138
+        ],
+        "inoutquint"
+       ],
+       [
+        96.85,
+        [
+         380.2,
+         4.2,
+         -181.5
         ],
         "inoutquint"
        ]
@@ -301,16 +363,77 @@
         "sine"
        ],
        [
-        75.4,
+        76.4,
         [
-         340,
+         400,
+         28,
+         -110
+        ],
+        "inoutquint"
+       ],
+       [
+        79.6,
+        [
+         400,
+         30,
+         -110
+        ],
+        "sine"
+       ],
+       [
+        82.5,
+        [
+         400,
+         30,
+         -110
+        ]
+       ],
+       [
+        85.0,
+        [
+         400,
          -60,
-         -60
+         -330
+        ],
+        "inoutquint"
+       ],
+       [
+        91.6,
+        [
+         400,
+         -58,
+         -330
+        ]
+       ],
+       [
+        93.6,
+        [
+         400,
+         30,
+         -110
+        ],
+        "inoutquint"
+       ],
+       [
+        95.4,
+        [
+         380,
+         4,
+         -190
+        ],
+        "inoutquint"
+       ],
+       [
+        96.85,
+        [
+         380,
+         3.9,
+         -200
         ],
         "inoutquint"
        ]
       ],
-      "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away."
+      "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away. From 73 s it follows the token stream into the month cube that forms over the city (L15), circles it slowly through \"think about it\", cranes up and back on \"industrialization\" to see the city under the two fans of power (L17), turns back to the cube on \"what set this in motion\", then follows the amber thread past the cube and down into the dark city beyond it and through one lit window (L18): a true push-through, the facade passing the lens while the room behind it holds."
      },
      "fog": {
       "near": 90,
@@ -346,6 +469,38 @@
        [
         66.7,
         90
+       ],
+       [
+        76.4,
+        90
+       ],
+       [
+        79.6,
+        45
+       ],
+       [
+        82.5,
+        43
+       ],
+       [
+        85.0,
+        150
+       ],
+       [
+        91.6,
+        150
+       ],
+       [
+        93.6,
+        60
+       ],
+       [
+        95.4,
+        50
+       ],
+       [
+        96.95,
+        10
        ]
       ],
       "aperture": [
@@ -376,6 +531,30 @@
        [
         66.7,
         2
+       ],
+       [
+        79.6,
+        3
+       ],
+       [
+        82.5,
+        3
+       ],
+       [
+        85.0,
+        1.5
+       ],
+       [
+        91.6,
+        1.5
+       ],
+       [
+        93.6,
+        2.5
+       ],
+       [
+        96.95,
+        3
        ]
       ]
      },
@@ -410,6 +589,15 @@
           75.4,
           [
            300,
+           -302,
+           -1400
+          ],
+          "linear"
+         ],
+         [
+          97.0,
+          [
+           340,
            -302,
            -1400
           ],
@@ -529,7 +717,11 @@
          }
         }
        ],
-       "why": "the river of tokens leaving Google's month: every token of it goes to work"
+       "why": "the river of tokens leaving Google's month: every token of it goes to work; it leaves as the camera follows the token stream into the month cube (74.9 s), so nothing from the river crosses the later shots",
+       "out": {
+        "at": 74.9,
+        "dur": "slow"
+       }
       },
       {
        "type": "swarm",
@@ -615,7 +807,11 @@
          }
         }
        ],
-       "why": "on 'goes to work' the river carries jobs: four distinct kinds of card, not one icon repeated"
+       "why": "on 'goes to work' the river carries jobs: four distinct kinds of card, not one icon repeated; it leaves as the camera follows the token stream into the month cube (74.9 s), so nothing from the river crosses the later shots",
+       "out": {
+        "at": 74.9,
+        "dur": "slow"
+       }
       },
       {
        "type": "swarm",
@@ -700,7 +896,11 @@
          }
         }
        ],
-       "why": "voice cards on the river (see jobs-search)"
+       "why": "voice cards on the river (see jobs-search); it leaves as the camera follows the token stream into the month cube (74.9 s), so nothing from the river crosses the later shots",
+       "out": {
+        "at": 74.9,
+        "dur": "slow"
+       }
       },
       {
        "type": "swarm",
@@ -785,7 +985,11 @@
          }
         }
        ],
-       "why": "document cards on the river (see jobs-search)"
+       "why": "document cards on the river (see jobs-search); it leaves as the camera follows the token stream into the month cube (74.9 s), so nothing from the river crosses the later shots",
+       "out": {
+        "at": 74.9,
+        "dur": "slow"
+       }
       },
       {
        "type": "swarm",
@@ -870,7 +1074,11 @@
          }
         }
        ],
-       "why": "translation cards on the river (see jobs-search)"
+       "why": "translation cards on the river (see jobs-search); it leaves as the camera follows the token stream into the month cube (74.9 s), so nothing from the river crosses the later shots",
+       "out": {
+        "at": 74.9,
+        "dur": "slow"
+       }
       },
       {
        "type": "panel",
@@ -1527,6 +1735,1194 @@
         }
        ],
        "why": "tokens: the same kind of stream, warm amber, the general form of intelligence"
+      },
+      {
+       "type": "swarm",
+       "id": "month2",
+       "count": 2648,
+       "asset": "token",
+       "size": 0.62,
+       "seed": 5,
+       "streak": 0.8,
+       "streakMin": 0.8,
+       "show": [
+        [
+         0,
+         0
+        ],
+        [
+         73.9,
+         0
+        ],
+        [
+         74.7,
+         1,
+         "quint"
+        ]
+       ],
+       "jitter": {
+        "amp": 0.04,
+        "freq": 0.5
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          1
+         ],
+         [
+          "@L17.industrialization",
+          1
+         ],
+         [
+          85.0,
+          0.85
+         ]
+        ]
+       },
+       "out": {
+        "at": 96.4,
+        "dur": "std"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            220,
+            22,
+            34
+           ],
+           [
+            270,
+            20,
+            6
+           ],
+           [
+            320,
+            18,
+            -24
+           ],
+           [
+            362,
+            24,
+            -70
+           ],
+           [
+            400,
+            30,
+            -110
+           ]
+          ],
+          "speed": 22,
+          "spread": 6
+         }
+        },
+        {
+         "at": "@L15.humanity",
+         "dur": 1.6,
+         "stagger": 1.7,
+         "order": "distance",
+         "origin": [
+          400,
+          30,
+          -110
+         ],
+         "arc": 2,
+         "shape": {
+          "kind": "cube",
+          "n": 22,
+          "side": 14.74,
+          "center": [
+           400,
+           30,
+           -110
+          ],
+          "shell": true
+         }
+        }
+       ],
+       "why": "the stream of tokens gathers, as it did in chapter one, into the month cube: 3.2 quadrillion tokens, the same resin tiles and the same size, now hanging over the city ('at this scale')"
+      },
+      {
+       "type": "label3d",
+       "id": "l15-month",
+       "at": [
+        400,
+        22.63,
+        -110
+       ],
+       "dy": 140,
+       "tier": "amber",
+       "text": "3.2 quadrillion tokens, one month",
+       "in": {
+        "at": "@L15.scale",
+        "dur": "std",
+        "preset": "rise"
+       },
+       "out": {
+        "at": 82.6,
+        "dur": "quick"
+       },
+       "why": "names the cube once it is whole, so 'this scale' is a picture with its number, not a caption repeating the line"
+      },
+      {
+       "type": "swarm",
+       "id": "phys-1",
+       "count": 200,
+       "asset": "electron",
+       "size": 1.5,
+       "seed": 80,
+       "streak": 1.4,
+       "streakMin": 0.5,
+       "streakColor": "rgba(140,180,255,0.6)",
+       "in": {
+        "at": "@L17.multiplied+0.00",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 90.8,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            282.7,
+            0.5,
+            -138.0
+           ],
+           [
+            325.1,
+            -5.2,
+            -135.0
+           ],
+           [
+            295.8,
+            -49.5,
+            -146.2
+           ]
+          ],
+          "speed": 18,
+          "spread": 1.6
+         }
+        }
+       ],
+       "why": "physical power, multiplied: one stream of electricity splitting into six over the city (cold blue, the industrial age)"
+      },
+      {
+       "type": "swarm",
+       "id": "phys-2",
+       "count": 200,
+       "asset": "electron",
+       "size": 1.5,
+       "seed": 81,
+       "streak": 1.4,
+       "streakMin": 0.5,
+       "streakColor": "rgba(140,180,255,0.6)",
+       "in": {
+        "at": "@L17.multiplied+0.12",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 90.8,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            282.7,
+            0.5,
+            -138.0
+           ],
+           [
+            325.1,
+            -5.2,
+            -135.0
+           ],
+           [
+            323.9,
+            -42.6,
+            -142.8
+           ]
+          ],
+          "speed": 18,
+          "spread": 1.6
+         }
+        }
+       ],
+       "why": "one branch of the physical-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "phys-3",
+       "count": 200,
+       "asset": "electron",
+       "size": 1.5,
+       "seed": 82,
+       "streak": 1.4,
+       "streakMin": 0.5,
+       "streakColor": "rgba(140,180,255,0.6)",
+       "in": {
+        "at": "@L17.multiplied+0.24",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 90.8,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            282.7,
+            0.5,
+            -138.0
+           ],
+           [
+            325.1,
+            -5.2,
+            -135.0
+           ],
+           [
+            347.6,
+            -53.2,
+            -149.1
+           ]
+          ],
+          "speed": 18,
+          "spread": 1.6
+         }
+        }
+       ],
+       "why": "one branch of the physical-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "phys-4",
+       "count": 200,
+       "asset": "electron",
+       "size": 1.5,
+       "seed": 83,
+       "streak": 1.4,
+       "streakMin": 0.5,
+       "streakColor": "rgba(140,180,255,0.6)",
+       "in": {
+        "at": "@L17.multiplied+0.36",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 90.8,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            282.7,
+            0.5,
+            -138.0
+           ],
+           [
+            325.1,
+            -5.2,
+            -135.0
+           ],
+           [
+            369.3,
+            -35.9,
+            -139.0
+           ]
+          ],
+          "speed": 18,
+          "spread": 1.6
+         }
+        }
+       ],
+       "why": "one branch of the physical-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "phys-5",
+       "count": 200,
+       "asset": "electron",
+       "size": 1.5,
+       "seed": 84,
+       "streak": 1.4,
+       "streakMin": 0.5,
+       "streakColor": "rgba(140,180,255,0.6)",
+       "in": {
+        "at": "@L17.multiplied+0.48",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 90.8,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            282.7,
+            0.5,
+            -138.0
+           ],
+           [
+            325.1,
+            -5.2,
+            -135.0
+           ],
+           [
+            343.1,
+            -26.9,
+            -137.5
+           ]
+          ],
+          "speed": 18,
+          "spread": 1.6
+         }
+        }
+       ],
+       "why": "one branch of the physical-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "phys-6",
+       "count": 200,
+       "asset": "electron",
+       "size": 1.5,
+       "seed": 85,
+       "streak": 1.4,
+       "streakMin": 0.5,
+       "streakColor": "rgba(140,180,255,0.6)",
+       "in": {
+        "at": "@L17.multiplied+0.60",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 90.8,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            282.7,
+            0.5,
+            -138.0
+           ],
+           [
+            325.1,
+            -5.2,
+            -135.0
+           ],
+           [
+            317.0,
+            -32.7,
+            -141.2
+           ]
+          ],
+          "speed": 18,
+          "spread": 1.6
+         }
+        }
+       ],
+       "why": "one branch of the physical-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-1",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 120,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.00",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            354.4,
+            -4.8,
+            -126.3
+           ],
+           [
+            308.9,
+            -44.2,
+            -142.6
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "cognitive power, multiplied: the month cube pours out over the whole city in twelve streams, twice the physical fan and wider (amber, the token)"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-2",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 121,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.09",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            366.2,
+            -8.0,
+            -127.5
+           ],
+           [
+            332.4,
+            -50.6,
+            -145.1
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-3",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 122,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.18",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            379.7,
+            -3.2,
+            -126.3
+           ],
+           [
+            359.4,
+            -41.0,
+            -142.7
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-4",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 123,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.27",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            392.0,
+            -9.9,
+            -128.9
+           ],
+           [
+            384.0,
+            -54.4,
+            -147.9
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-5",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 124,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.36",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            404.9,
+            -3.7,
+            -125.6
+           ],
+           [
+            409.8,
+            -42.0,
+            -141.2
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-6",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 125,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.45",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            418.4,
+            -8.9,
+            -127.7
+           ],
+           [
+            436.9,
+            -52.5,
+            -145.3
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-7",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 126,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.54",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            430.1,
+            -3.2,
+            -125.2
+           ],
+           [
+            460.2,
+            -41.0,
+            -140.5
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-8",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 127,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.63",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            444.1,
+            -7.4,
+            -126.1
+           ],
+           [
+            488.1,
+            -49.5,
+            -142.2
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-9",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 128,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.72",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            399.1,
+            3.9,
+            -123.2
+           ],
+           [
+            398.1,
+            -26.9,
+            -136.3
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-10",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 129,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.81",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            409.8,
+            3.4,
+            -122.8
+           ],
+           [
+            419.6,
+            -27.9,
+            -135.5
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-11",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 130,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.90",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            387.2,
+            3.4,
+            -123.2
+           ],
+           [
+            374.4,
+            -27.9,
+            -136.4
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "swarm",
+       "id": "cog-12",
+       "count": 170,
+       "asset": "token",
+       "size": 1.25,
+       "seed": 131,
+       "streak": 1.3,
+       "streakMin": 0.5,
+       "in": {
+        "at": "@L17.multiplies+0.99",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 92.4,
+        "dur": "slow"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            435.8,
+            2.0,
+            -124.3
+           ],
+           [
+            471.6,
+            -30.6,
+            -138.7
+           ]
+          ],
+          "speed": 16,
+          "spread": 1.4
+         }
+        }
+       ],
+       "why": "one branch of the cognitive-power fan"
+      },
+      {
+       "type": "label3d",
+       "id": "c-phys",
+       "at": [
+        352.8,
+        30.0,
+        -125.9
+       ],
+       "dy": 0,
+       "tier": "cold",
+       "text": "physical power",
+       "in": {
+        "at": "@L17.physical",
+        "dur": "std",
+        "preset": "rise"
+       },
+       "out": {
+        "at": 91.0,
+        "dur": "std"
+       },
+       "why": "names the cold fan when the narration does; it stays on, smaller in meaning than the amber fan beside it"
+      },
+      {
+       "type": "label3d",
+       "id": "c-cog",
+       "at": [
+        438.6,
+        30.0,
+        -124.1
+       ],
+       "dy": 0,
+       "tier": "amber",
+       "text": "cognitive power",
+       "in": {
+        "at": "@L17.cognitive",
+        "dur": "std",
+        "preset": "rise"
+       },
+       "out": {
+        "at": 91.4,
+        "dur": "std"
+       },
+       "why": "names the amber fan when the narration does"
+      },
+      {
+       "type": "line3d",
+       "id": "trail",
+       "points": [
+        [
+         400,
+         22.6,
+         -110
+        ],
+        [
+         394,
+         14,
+         -140
+        ],
+        [
+         388,
+         8,
+         -165
+        ],
+        [
+         383,
+         4.5,
+         -182
+        ],
+        [
+         380,
+         3.9,
+         -192
+        ]
+       ],
+       "color": "rgba(255,207,122,0.9)",
+       "width": 8,
+       "glow": 18,
+       "tracks": {
+        "draw": [
+         [
+          "@L18.motion",
+          0
+         ],
+         [
+          "@L18.back",
+          1,
+          "inoutquint"
+         ]
+        ],
+        "opacity": [
+         [
+          96.5,
+          1
+         ],
+         [
+          96.9,
+          0
+         ]
+        ]
+       },
+       "why": "'the trail leads back': an amber thread runs from the month cube down into the dark city and in through one lit window (review r4, blocker 7)"
+      },
+      {
+       "type": "swarm",
+       "id": "trail-tokens",
+       "count": 140,
+       "asset": "token",
+       "size": 0.5,
+       "seed": 61,
+       "streak": 1.2,
+       "streakMin": 0.4,
+       "in": {
+        "at": "@L18.trail",
+        "dur": "std",
+        "preset": "fade"
+       },
+       "out": {
+        "at": 96.7,
+        "dur": "quick"
+       },
+       "formations": [
+        {
+         "at": 0,
+         "shape": {
+          "kind": "stream",
+          "points": [
+           [
+            400,
+            22.6,
+            -110
+           ],
+           [
+            394,
+            14,
+            -140
+           ],
+           [
+            388,
+            8,
+            -165
+           ],
+           [
+            383,
+            4.5,
+            -182
+           ],
+           [
+            380,
+            3.9,
+            -192
+           ]
+          ],
+          "speed": 18,
+          "spread": 0.6
+         }
+        }
+       ],
+       "why": "secondary layer: tokens run back along the thread toward where they began"
+      },
+      {
+       "type": "panel",
+       "id": "win-room",
+       "asset": "win_room",
+       "size": [
+        840,
+        702
+       ],
+       "at": [
+        380,
+        3.82,
+        -193
+       ],
+       "width": 11.4,
+       "noFog": true,
+       "zBias": 0,
+       "in": {
+        "at": 94.4,
+        "dur": "std",
+        "preset": "fade"
+       },
+       "why": "the lit room behind the glass, 3 units behind the facade: as the camera pushes in, the frame and mullions slide past faster than the room (real parallax)"
+      },
+      {
+       "type": "panel",
+       "id": "win-facade",
+       "asset": "win_facade",
+       "size": [
+        2880,
+        1620
+       ],
+       "at": [
+        380,
+        4,
+        -190
+       ],
+       "width": 60,
+       "noFog": true,
+       "in": {
+        "at": 94.4,
+        "dur": "std",
+        "preset": "fade"
+       },
+       "why": "one office front in the dark city, 2017: its edges melt into the night so it reads as a building, not a card; the glass is cut out so the camera can pass through it"
       }
      ],
      "why": "the same 3D space and city as chapter one; the river path runs left to right past each job panel"
@@ -1607,252 +3003,7 @@
      ]
     }
    ],
-   "why": "the river journey in the same sky as chapter one: the month cube opens into the river and the camera follows it downstream"
-  },
-  {
-   "type": "group",
-   "id": "u2-city",
-   "time": [
-    74.4,
-    96.9
-   ],
-   "in": {
-    "at": 74.5,
-    "dur": 0.9,
-    "preset": "fade"
-   },
-   "anchor": [
-    1017,
-    787
-   ],
-   "tracks": {
-    "scale": [
-     [
-      74.5,
-      1.0
-     ],
-     [
-      96.9,
-      1.13,
-      "sine"
-     ]
-    ]
-   },
-   "why": "the city from above, the same night: the camera has tilted down to it. A slow push for the whole thesis. Plates from tools/blender/u2_city.py: base, the street network's light, the industrial district's light.",
-   "children": [
-    {
-     "type": "image",
-     "id": "city-base",
-     "asset": "city_base",
-     "box": [
-      -480,
-      -270,
-      2880,
-      1620
-     ]
-    },
-    {
-     "type": "image",
-     "id": "city-net",
-     "asset": "city_net",
-     "box": [
-      -480,
-      -270,
-      2880,
-      1620
-     ],
-     "blend": "lighter",
-     "tracks": {
-      "opacity": [
-       [
-        74.5,
-        0.2
-       ],
-       [
-        "@L15.processing",
-        0.35
-       ],
-       [
-        "@L15.scale",
-        1.0,
-        "inoutquint"
-       ],
-       [
-        82.6,
-        1.0
-       ],
-       [
-        "@L17.industrialization",
-        0.25,
-        "inoutquint"
-       ],
-       [
-        "@L17.cognitive-0.2",
-        0.25
-       ],
-       [
-        "@L17.cognitive+0.8",
-        1.0,
-        "inoutquint"
-       ],
-       [
-        92.4,
-        1.0
-       ],
-       [
-        "@L18.paper",
-        0.0,
-        "inoutquint"
-       ]
-      ],
-      "brightness": [
-       [
-        74.5,
-        1.0
-       ],
-       [
-        "@L17.cognitive",
-        1.0
-       ],
-       [
-        "@L17.cognitive+1.2",
-        1.35,
-        "inoutquint"
-       ]
-      ]
-     },
-     "why": "the token network: every street lit amber, brightest on 'cognitive power'; on 'the trail leads back' it goes dark: before the token network existed"
-    },
-    {
-     "type": "image",
-     "id": "city-ind",
-     "asset": "city_ind",
-     "box": [
-      -480,
-      -270,
-      2880,
-      1620
-     ],
-     "blend": "lighter",
-     "tracks": {
-      "opacity": [
-       [
-        74.5,
-        0
-       ],
-       [
-        "@L17.physical-0.3",
-        0
-       ],
-       [
-        "@L17.physical+0.5",
-        1.0,
-        "inoutquint"
-       ],
-       [
-        "@L17.cognitive-0.2",
-        1.0
-       ],
-       [
-        "@L17.cognitive+0.8",
-        0.35,
-        "inoutquint"
-       ]
-      ],
-      "brightness": [
-       [
-        74.5,
-        1.6
-       ]
-      ]
-     },
-     "why": "the industrial district lights cold blue on 'physical power'"
-    },
-    {
-     "type": "text",
-     "id": "c-phys",
-     "tier": "cold",
-     "at": [
-      1017,
-      540
-     ],
-     "text": "physical power",
-     "in": {
-      "at": "@L17.physical",
-      "dur": "std",
-      "preset": "rise"
-     },
-     "out": {
-      "at": "@L17.cognitive-0.3",
-      "dur": "quick"
-     }
-    },
-    {
-     "type": "text",
-     "id": "c-cog",
-     "tier": "amber",
-     "at": [
-      460,
-      300
-     ],
-     "text": "cognitive power",
-     "in": {
-      "at": "@L17.cognitive",
-      "dur": "std",
-      "preset": "rise"
-     },
-     "out": {
-      "at": 91.4,
-      "dur": "std"
-     }
-    }
-   ],
-   "out": {
-    "at": 95.4,
-    "dur": "std"
-   }
-  },
-  {
-   "type": "scrim",
-   "id": "l15-scrim",
-   "box": [
-    260,
-    860,
-    1400,
-    200
-   ],
-   "feather": 50,
-   "fill": "rgba(6,8,14,0.62)",
-   "time": [
-    74.6,
-    81.2
-   ],
-   "in": {
-    "at": "@L15:start-0.1",
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": 80.3,
-    "dur": "std"
-   },
-   "why": "the lit street grid behind the caption is busy; a soft dark pool keeps the caption at reading contrast without a box"
-  },
-  {
-   "type": "text",
-   "id": "l15-cap",
-   "tier": "must",
-   "at": [
-    960,
-    925
-   ],
-   "wrap": 1600,
-   "text": "humanity, with its machines, processing language at this scale",
-   "sync": "L15",
-   "out": {
-    "at": 80.3,
-    "dur": "std"
-   }
+   "why": "the river journey in the same sky as chapter one: the month cube opens into the river and the camera follows it downstream It now runs on to the window at 96.9 s: the river, the month cube over the city, the two fans of power and the thread back to 2017 are one continuous camera in one place (review r4, blockers 4, 5 and 7)."
   },
   {
    "type": "gradient",

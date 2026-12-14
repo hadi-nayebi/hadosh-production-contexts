@@ -10,7 +10,7 @@ Codex and Muse branch. Only Claude Code commits here.
   every node carries its `why`.
 - `tools/qa/preflight.py` and `tools/qa/text_check.py` must pass before a render.
 - The review gate (`reviews/*-gate.md`) must pass before anything is offered to Hadi for review.
-- Keep the narration in Hadi's recorded or cloned voice. Transcript changes stay within 20% net (currently 19.4%, listed in `cues.json`).
+- Keep the narration in Hadi's recorded or cloned voice. Transcript changes stay within 20% net (currently 19.2%, net +66 of 343 published words, listed in `cues.json`).
 - On-screen text never claims the model "learns": the series defines learning later, for the harness.
 
 ## Branch-to-branch conversation

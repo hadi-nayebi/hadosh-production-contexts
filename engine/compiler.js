@@ -199,6 +199,13 @@ const Q = (() => {
       if (n.in && t < n.in.at && n.in.hideBefore !== false) return;
       if (n.out && t > n.out.at + (n.out.dur ?? 0.6) + 0.001 && n.out.hideAfter !== false) return;
       const tr = n.tracks || {};
+      // mblur: horizontal motion blur in px (a whip pan): the node is drawn up to 16 times across the smear, each softened so the copies merge
+      const mb = tr.mblur ? sample(tr.mblur, t, 0) : 0;
+      if (mb > 1 && !n._mbPass) { const N = Math.min(16, Math.max(4, Math.ceil(mb/24))), a = 1 - Math.pow(0.03, 1/N); n._mbPass = true;
+        const soft = mb/N*0.35; const f0 = ctx.filter;
+        for (let k = 0; k < N; k++) { ctx.save(); ctx.translate(-mb/2 + mb*k/(N-1), 0); if (soft > 0.5) ctx.filter = `blur(${soft.toFixed(1)}px)`; this.node(ctx, n, t, parentAlpha*a); ctx.restore(); }
+        ctx.filter = f0;
+        n._mbPass = false; return; }
       const g = k => sample(tr[k], t, n[k]);
       const L = this.life(n, t);
       const opacity = sample(tr.opacity, t, n.opacity ?? 1) * parentAlpha * L.op;
@@ -534,8 +541,13 @@ const Q = (() => {
         if (rotA) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(rotA); ctx.drawImage(img, -px/2 - pad, -h/2 - pad, px + 2*pad, h + 2*pad); ctx.restore(); }
         else ctx.drawImage(img, sx - px/2 - pad, sy - h/2 - pad, px + 2*pad, h + 2*pad);
         if (words && px >= (e.wordMin || 34) && !lvl) { const w = words[i % words.length]; const fsz = px*(e.wordScale || 0.3);
-          ctx.font = `600 ${fsz}px ${e.family || 'sans-serif'}`; ctx.textAlign = 'center'; ctx.fillStyle = e.wordColor || '#2a1606';
-          const mw = ctx.measureText(w).width; const sc = Math.min(1, px*0.84/mw); ctx.save(); ctx.translate(sx, sy + fsz*0.34*sc); ctx.scale(sc, sc); ctx.fillText(w, 0, 0); ctx.restore(); ctx.textAlign = 'left'; }
+          ctx.font = `600 ${fsz}px ${e.family || 'sans-serif'}`; ctx.fillStyle = e.wordColor || '#2a1606';
+          const mw = ctx.measureText(w).width; const sc = Math.min(1, px*0.84/mw);
+          // words read only inside title-safe: they fade in over the last 60 px of the safe box and are logged for the text QA
+          const S = film.safe || [96, 54, 1824, 1026]; const hw = mw*sc/2, hh = fsz*sc*0.6;
+          const margin = Math.min(sx - hw - S[0], S[2] - (sx + hw), sy - hh - S[1], S[3] - (sy + hh)); const wa = clamp(margin/60)*clamp((px - (e.wordMin || 34))/((e.wordMin || 34)*0.08));
+          if (wa > 0) { ctx.save(); ctx.globalAlpha *= wa; ctx.textAlign = 'left'; ctx.translate(sx - hw, sy + fsz*0.34*sc); ctx.scale(sc, sc); ctx.fillText(w, 0, 0);
+            film.logText(ctx, {id: e.id, tier: e.wordTier || null}, w, fsz, 0, 0, mw); ctx.restore(); } }
       }});
     }
   };

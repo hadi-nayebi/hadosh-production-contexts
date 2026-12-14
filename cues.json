@@ -1,7 +1,7 @@
 {
  "about": "The cue sheet: every voice line, where it is placed (a chain of gaps, each with a reason), and its word timings (seconds from the start of its clip). The compiler places the clips and resolves every @time in the film from this file.",
  "transcript": {
-  "published_words": 345,
+  "published_words": 343,
   "changes": [
    {
     "line": "L01",
@@ -13,21 +13,21 @@
    {
     "line": "L13",
     "kind": "re-spoken",
-    "words": 1,
+    "words": 0,
     "text": "read (/red/)",
     "why": "Hadi r2 note P7: past tense"
    },
    {
     "line": "L23",
     "kind": "removed",
-    "words": 1,
+    "words": -1,
     "text": "a",
     "why": "grammar slip in the published take"
    },
    {
     "line": "N02",
     "kind": "added",
-    "words": 15,
+    "words": 17,
     "text": "A token is a small piece of text: a short word, or part of a longer one.",
     "why": "W014: the film never said what a token is"
    },
@@ -76,14 +76,14 @@
    {
     "line": "N30",
     "kind": "added",
-    "words": 17,
+    "words": 16,
     "text": "The team tested it on translation, English into German and French, and it set new records.",
     "why": "W-ed4: the arc set up translation as the holy grail (L19) and never paid it off; this is the proof the idea worked (Vaswani et al. 2017, WMT 2014 En-De and En-Fr state of the art)"
    }
   ],
-  "share": "net expansion 67 / 345 = 19.4% (limit 20%); film narration 410 words",
-  "net_added_words": 67,
-  "film_words": 410,
+  "share": "net expansion 66 / 343 = 19.2% (limit 20%); film narration 409 words. Counted Dec 14 as tokens containing a letter or digit (so '…”' is not a word); 343 = the master recording's 345 words less the 3-word lead-in plus the stray 'a', which round 1 had already edited into its cue sheet. The change table sums to the same 66.",
+  "net_added_words": 66,
+  "film_words": 409,
   "length": {
    "limit_s": 180,
    "why": "Hadi, Dec 13 20:45 ET: the video may run up to 3 minutes; the extra time goes to pauses and visual storytelling, not words"

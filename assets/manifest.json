@@ -19,6 +19,96 @@
    "sha256": "28571133747ab6c6846b9c481064590bb3fc00ba86e3906141258df03989ace1",
    "bytes": 480514
   },
+  "assets/audio/sfx/block_tw.wav": {
+   "id": "block_tw",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "4e810564da63a08c1cb3ad492c0906a14f8b002818d773e318af79d3588a8322",
+   "bytes": 314922
+  },
+  "assets/audio/sfx/cascade_m2.wav": {
+   "id": "cascade_m2",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "270442084623ae4b9cc7015288829d717cf2cb4d6c215dd7f867ad168aacc9de",
+   "bytes": 200554
+  },
+  "assets/audio/sfx/counter_l01.wav": {
+   "id": "counter_l01",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "c0b1f756537b000e1f6b3f3215c4f58c7eeff42210b86e5443bf5c6bf6145466",
+   "bytes": 176654
+  },
+  "assets/audio/sfx/counter_year.wav": {
+   "id": "counter_year",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "87ed182412cb6ee249db2df0020672cfcf4196a3b8e85dfff76c02f3fe79a2a6",
+   "bytes": 113276
+  },
+  "assets/audio/sfx/flap_l19.wav": {
+   "id": "flap_l19",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "eb20732c9e7b86f7b7514fb1b2aa6224f4e84620bc89f4bd08533d94222bdec9",
+   "bytes": 352172
+  },
+  "assets/audio/sfx/flap_n30.wav": {
+   "id": "flap_n30",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "1844ee2f9d78ac44c4df5f66bea349168c9df69b6fd35fc8470b42872c5ad7eb",
+   "bytes": 364842
+  },
+  "assets/audio/sfx/paper_l20.wav": {
+   "id": "paper_l20",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "9048e0dd8b4df919f897fb9fe1cf9ebebc1327733f1b7d6963d94faab064e032",
+   "bytes": 150764
+  },
+  "assets/audio/sfx/paper_l22.wav": {
+   "id": "paper_l22",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "7420bd3cea0d7bc236654660597f9290bfc4155feb3d8fc2975d5959d7d524dd",
+   "bytes": 86444
+  },
+  "assets/audio/sfx/score_tail.wav": {
+   "id": "score_tail",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "6ac008bbd31d4e15531c7041087e0bb5407e07863835db9269138e4ecd37dc20",
+   "bytes": 323564
+  },
+  "assets/audio/sfx/tile_n02.wav": {
+   "id": "tile_n02",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "7654346eefaa07e8e0ac5b3026fd24feeca3dd1f6ae46be75718b5946cb6be6b",
+   "bytes": 46124
+  },
+  "assets/audio/sfx/type_l19.wav": {
+   "id": "type_l19",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "a20b3792d1cfd3d70d16263fbe8137976c3d4dbc9f0f47a095460b5941c04a69",
+   "bytes": 124844
+  },
+  "assets/audio/sfx/whoosh_pull.wav": {
+   "id": "whoosh_pull",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "1ec79652b814047608ecaa93433bedd3fde8761d61e4e4b98133b83b13a434dd",
+   "bytes": 124844
+  },
+  "assets/audio/sfx/whoosh_push.wav": {
+   "id": "whoosh_push",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "21902253839cfad450d2ecd0d2b2e6b5e3c3b2f02f287f98b0cddceb9540a65e",
+   "bytes": 144044
+  },
+  "assets/audio/sfx/whoosh_whip.wav": {
+   "id": "whoosh_whip",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "3c75f4be83f21c69ccbc7d8ce2a90de08da5f67241ad00d643d26b3b5ae69c5f",
+   "bytes": 48044
+  },
+  "assets/audio/sfx/whoosh_whip_b.wav": {
+   "id": "whoosh_whip_b",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
+   "sha256": "cbe93c41eca9edb6c0ccc6df2d9618118e047ae72ee3af90488eb0fba4e7cf73",
+   "bytes": 48044
+  },
   "assets/fonts/IBMPlexMono-Medium.ttf": {
    "id": "font:Plex Mono 500",
    "why": "type (IBM Plex, OFL 1.1)",
@@ -97,24 +187,6 @@
    "sha256": "42d6b053165a50208c0c7cb0695ccbd22c3b72afbbb69cb7d3d226b12d078d21",
    "bytes": 4576
   },
-  "assets/u2/city_base.webp": {
-   "id": "city_base",
-   "why": "the same city from above at night, with the month cube (tools/blender/u2_city.py)",
-   "sha256": "7c0762e566eceb712bf95646370be80d4e9cfd84d0b873183f675bf57e2a14ec",
-   "bytes": 538528
-  },
-  "assets/u2/city_ind.webp": {
-   "id": "city_ind",
-   "why": "emission pass: the old industrial district lit cold blue",
-   "sha256": "19f20ad8613f7fdb61a77702a9d0d22d73cf9f6c6a0dd82656f704b14070680d",
-   "bytes": 31798
-  },
-  "assets/u2/city_net.webp": {
-   "id": "city_net",
-   "why": "emission pass: the amber token network along every street",
-   "sha256": "06ea554052f3be24cd1b624e838b6146e236245aad9e7fe1831a621a6ee9e707",
-   "bytes": 544654
-  },
   "assets/u3/cards.webp": {
    "id": "desk_cards",
    "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)",
@@ -175,11 +247,17 @@
    "sha256": "8e63ebec0505e62328981cbc8777e655f0d7920289ad9e36e71039f1d588f913",
    "bytes": 62844
   },
-  "assets/u3/win.webp": {
-   "id": "window",
-   "why": "the desk's window seen from outside, the way back out to today's city",
-   "sha256": "4b0b63f6c8ac863db9b41f4ada8e8b4ac4d188d8750f8177af17920babb92424",
-   "bytes": 24182
+  "assets/u3/win_facade.webp": {
+   "id": "win_facade",
+   "why": "the 2017 office front with the glass cut out (tools/assets/window_layers.py from the Blender plate win.webp); the camera passes through it at 96.9 s and back out of it at 152.4 s",
+   "sha256": "9c7cbb0173eb83b99f707ffac3dedf651b3f22bd41d4e0397b82aa00535cc109",
+   "bytes": 26172
+  },
+  "assets/u3/win_room.webp": {
+   "id": "win_room",
+   "why": "the lit room behind that glass (same source), placed behind the facade for parallax",
+   "sha256": "f2a40c0cd19c13cdd58f7081df9e903bb77df3e7067db965d642225024bd1437",
+   "bytes": 6756
   },
   "assets/voice/L01.wav": {
    "id": "L01",

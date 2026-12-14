@@ -4,7 +4,7 @@
  "chapter": "Origin",
  "time": [
   92.2,
-  154.4
+  153.4
  ],
  "place": "2017: one lit window in a night-time office block, and the desk behind it where the paper was written. Every shot is a camera angle on that one desk (tools/blender/u3_desk.py).",
  "why": "the film travels back from 2026's city to the small desk where it started; the desk set gives the origin story one concrete place and a sense of scale against the sky chapters",
@@ -14,7 +14,7 @@
    "id": "l18-year",
    "tier": "number",
    "at": [
-    1540,
+    380,
     250
    ],
    "format": {
@@ -39,7 +39,7 @@
    },
    "time": [
     92.2,
-    96.4
+    97.0
    ],
    "in": {
     "at": 92.5,
@@ -47,58 +47,10 @@
     "preset": "rise"
    },
    "out": {
-    "at": 95.7,
+    "at": 96.45,
     "dur": "quick"
    },
-   "why": "'the trail leads back': the year rolls back from 2026 to 2017 while the city's token network goes dark beneath it; it sits right of the month cube, never on it"
-  },
-  {
-   "type": "group",
-   "id": "u3-win",
-   "time": [
-    95.2,
-    97.4
-   ],
-   "in": {
-    "at": 95.3,
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": 96.7,
-    "dur": "std"
-   },
-   "anchor": [
-    960,
-    556
-   ],
-   "tracks": {
-    "scale": [
-     [
-      95.3,
-      1.0
-     ],
-     [
-      96.9,
-      3.6,
-      "inquint"
-     ]
-    ]
-   },
-   "why": "push-through: one lit window in 2017, the camera travels into it (the window is the shared element into the desk)",
-   "children": [
-    {
-     "type": "image",
-     "id": "win",
-     "asset": "window",
-     "box": [
-      -480,
-      -270,
-      2880,
-      1620
-     ]
-    }
-   ]
+   "why": "'the trail leads back': the year rolls back from 2026 to 2017 while the camera follows the amber thread down into the city; 2017 holds for 1.1 s before the camera passes through the window; it sits top left, clear of the cube and of the thread, which runs top right"
   },
   {
    "type": "group",
@@ -108,13 +60,13 @@
     102.0
    ],
    "in": {
-    "at": 96.6,
+    "at": 96.7,
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": 101.3,
-    "dur": "std"
+    "at": 101.45,
+    "dur": 0.06
    },
    "anchor": [
     950,
@@ -146,6 +98,32 @@
       97.3,
       0,
       "quint"
+     ]
+    ],
+    "x": [
+     [
+      101.15,
+      0
+     ],
+     [
+      101.49,
+      -1400,
+      "in"
+     ]
+    ],
+    "mblur": [
+     [
+      101.15,
+      0
+     ],
+     [
+      101.32,
+      260,
+      "in"
+     ],
+     [
+      101.49,
+      420
      ]
     ]
    },
@@ -305,7 +283,7 @@
      ]
     }
    ],
-   "why": "the desk by the window in 2017: the paper is the first thing seen inside, its title set as it is spoken"
+   "why": "the desk by the window in 2017: the paper is the first thing seen inside, its title set as it is spoken; leaves on a whip pan at 101.15 s"
   },
   {
    "type": "group",
@@ -315,13 +293,13 @@
     106.8
    ],
    "in": {
-    "at": 101.1,
-    "dur": "std",
+    "at": 101.27,
+    "dur": 0.06,
     "preset": "fade"
    },
    "out": {
-    "at": 105.9,
-    "dur": "std"
+    "at": 106.5,
+    "dur": 0.06
    },
    "anchor": [
     960,
@@ -338,9 +316,57 @@
       1.05,
       "sine"
      ]
+    ],
+    "x": [
+     [
+      101.27,
+      1400
+     ],
+     [
+      101.65,
+      0,
+      "outquint"
+     ],
+     [
+      106.2,
+      0
+     ],
+     [
+      106.54,
+      -1400,
+      "in"
+     ]
+    ],
+    "mblur": [
+     [
+      101.27,
+      420
+     ],
+     [
+      101.45,
+      200
+     ],
+     [
+      101.65,
+      0,
+      "outquint"
+     ],
+     [
+      106.2,
+      0
+     ],
+     [
+      106.37,
+      260,
+      "in"
+     ],
+     [
+      106.54,
+      420
+     ]
     ]
    },
-   "why": "the same desk seen from the front: two cards, English on the left, the other language on the right. In 2017 the right card cannot settle: translation was still unsolved ('a holy grail').",
+   "why": "the same desk seen from the front: two cards, English on the left, the other language on the right. In 2017 the right card cannot settle: translation was still unsolved ('a holy grail').; arrives on a whip pan along the same desk at 101.15 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5); leaves on a whip pan at 106.20 s",
    "children": [
     {
      "type": "image",
@@ -587,13 +613,13 @@
     112.0
    ],
    "in": {
-    "at": 105.9,
-    "dur": "std",
+    "at": 106.32,
+    "dur": 0.06,
     "preset": "fade"
    },
    "out": {
-    "at": 111.4,
-    "dur": "std"
+    "at": 111.65,
+    "dur": 0.06
    },
    "anchor": [
     960,
@@ -610,9 +636,57 @@
       1.0,
       "sine"
      ]
+    ],
+    "x": [
+     [
+      106.32,
+      1400
+     ],
+     [
+      106.7,
+      0,
+      "outquint"
+     ],
+     [
+      111.35,
+      0
+     ],
+     [
+      111.69,
+      -1400,
+      "in"
+     ]
+    ],
+    "mblur": [
+     [
+      106.32,
+      420
+     ],
+     [
+      106.5,
+      200
+     ],
+     [
+      106.7,
+      0,
+      "outquint"
+     ],
+     [
+      111.35,
+      0
+     ],
+     [
+      111.52,
+      260,
+      "in"
+     ],
+     [
+      111.69,
+      420
+     ]
     ]
    },
-   "why": "top-down on the desk: predicting the next word, shown on the most predictable phrase in English",
+   "why": "top-down on the desk: predicting the next word, shown on the most predictable phrase in English; arrives on a whip pan along the same desk at 106.20 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5); leaves on a whip pan at 111.35 s",
    "children": [
     {
      "type": "image",
@@ -777,15 +851,15 @@
     116.6
    ],
    "in": {
-    "at": 111.3,
-    "dur": "std",
+    "at": 111.47,
+    "dur": 0.06,
     "preset": "fade"
    },
    "out": {
-    "at": 115.9,
-    "dur": "std"
+    "at": 115.95,
+    "dur": 0.06
    },
-   "why": "'built a new architecture': the same desk, a layered tower assembling level by level on its beats; a slow push keeps the shot alive between the layer beats (no still stretch)",
+   "why": "'built a new architecture': the same desk, a layered tower assembling level by level on its beats; a slow push keeps the shot alive between the layer beats (no still stretch); arrives on a whip pan along the same desk at 111.35 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5); leaves on a whip pan at 115.65 s",
    "children": [
     {
      "type": "image",
@@ -927,6 +1001,54 @@
       1.045,
       "sine"
      ]
+    ],
+    "x": [
+     [
+      111.47,
+      1400
+     ],
+     [
+      111.85,
+      0,
+      "outquint"
+     ],
+     [
+      115.65,
+      0
+     ],
+     [
+      115.99,
+      -1400,
+      "in"
+     ]
+    ],
+    "mblur": [
+     [
+      111.47,
+      420
+     ],
+     [
+      111.65,
+      200
+     ],
+     [
+      111.85,
+      0,
+      "outquint"
+     ],
+     [
+      115.65,
+      0
+     ],
+     [
+      115.82,
+      260,
+      "in"
+     ],
+     [
+      115.99,
+      420
+     ]
     ]
    }
   },
@@ -938,13 +1060,13 @@
     132.4
    ],
    "in": {
-    "at": 115.6,
-    "dur": "std",
+    "at": 115.77,
+    "dur": 0.06,
     "preset": "fade"
    },
    "out": {
-    "at": 131.5,
-    "dur": "std"
+    "at": 131.75,
+    "dur": 0.06
    },
    "anchor": [
     960,
@@ -953,12 +1075,12 @@
    "tracks": {
     "scale": [
      [
-      115.6,
+      115.77,
       1.0
      ],
      [
       122.8,
-      1.03,
+      1.035,
       "sine"
      ],
      [
@@ -967,12 +1089,62 @@
       "inoutquint"
      ],
      [
-      132.4,
-      1.08
+      131.45,
+      1.11,
+      "sine"
+     ]
+    ],
+    "x": [
+     [
+      115.77,
+      1400
+     ],
+     [
+      116.15,
+      0,
+      "outquint"
+     ],
+     [
+      131.45,
+      -80,
+      "sine"
+     ],
+     [
+      131.79,
+      -1480,
+      "in"
+     ]
+    ],
+    "mblur": [
+     [
+      115.77,
+      420
+     ],
+     [
+      115.95,
+      200
+     ],
+     [
+      116.15,
+      0,
+      "outquint"
+     ],
+     [
+      131.45,
+      0
+     ],
+     [
+      131.62,
+      260,
+      "in"
+     ],
+     [
+      131.79,
+      420
      ]
     ]
    },
-   "why": "attention made visible: arcs from the blank to the earlier words, their weight is their thickness; one word changes and the answer changes with it",
+   "why": "attention made visible: arcs from the blank to the earlier words, their weight is their thickness; one word changes and the answer changes with it; arrives on a whip pan along the same desk at 115.65 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5); leaves on a whip pan at 131.45 s; the camera keeps trucking slowly left and pushing in through the whole attention beat, so no stretch is a still frame",
    "children": [
     {
      "type": "image",
@@ -1255,17 +1427,17 @@
    "type": "group",
    "id": "u3-cards30",
    "time": [
-    131.5,
+    131.45,
     140.4
    ],
    "in": {
-    "at": 131.6,
-    "dur": "std",
+    "at": 131.57,
+    "dur": 0.06,
     "preset": "fade"
    },
    "out": {
-    "at": 138.6,
-    "dur": "std"
+    "at": 139.2,
+    "dur": 0.06
    },
    "anchor": [
     960,
@@ -1282,9 +1454,57 @@
       1.0,
       "sine"
      ]
+    ],
+    "x": [
+     [
+      131.57,
+      1400
+     ],
+     [
+      131.95,
+      0,
+      "outquint"
+     ],
+     [
+      138.9,
+      0
+     ],
+     [
+      139.24,
+      -1400,
+      "in"
+     ]
+    ],
+    "mblur": [
+     [
+      131.57,
+      420
+     ],
+     [
+      131.75,
+      200
+     ],
+     [
+      131.95,
+      0,
+      "outquint"
+     ],
+     [
+      138.9,
+      0
+     ],
+     [
+      139.07,
+      260,
+      "in"
+     ],
+     [
+      139.24,
+      420
+     ]
     ]
    },
-   "why": "the same desk seen from the front: two cards, English on the left, the other language on the right. In 2017 the same card settles: correct German, then correct French.",
+   "why": "the same desk seen from the front: two cards, English on the left, the other language on the right. In 2017 the same card settles: correct German, then correct French.; arrives on a whip pan along the same desk at 131.45 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5); leaves on a whip pan at 138.90 s",
    "children": [
     {
      "type": "image",
@@ -1553,12 +1773,12 @@
    "type": "group",
    "id": "u3-tower23",
    "time": [
-    139.3,
+    138.9,
     153.2
    ],
    "in": {
-    "at": 139.4,
-    "dur": "std",
+    "at": 139.02,
+    "dur": 0.06,
     "preset": "fade"
    },
    "out": {
@@ -1803,7 +2023,12 @@
       "at": "@N32.the#2-0.1",
       "dur": "std",
       "preset": "rise"
-     }
+     },
+     "out": {
+      "at": 151.95,
+      "dur": "quick"
+     },
+     "why": "leaves before the scene hands over to the window, so no words are double-exposed"
     },
     {
      "type": "text",
@@ -1844,7 +2069,12 @@
         "inoutquint"
        ]
       ]
-     }
+     },
+     "out": {
+      "at": 151.95,
+      "dur": "quick"
+     },
+     "why": "leaves before the scene hands over to the window, so no words are double-exposed"
     },
     {
      "type": "text",
@@ -1862,7 +2092,12 @@
       "at": "@N32.stands",
       "dur": "std",
       "preset": "rise"
-     }
+     },
+     "out": {
+      "at": 151.95,
+      "dur": "quick"
+     },
+     "why": "leaves before the scene hands over to the window, so no words are double-exposed"
     },
     {
      "type": "text",
@@ -1881,58 +2116,42 @@
       "dur": "std",
       "preset": "rise"
      },
-     "why": "GPT stands for Generative Pre-trained Transformer (OpenAI, 2018)"
+     "why": "GPT stands for Generative Pre-trained Transformer (OpenAI, 2018); leaves before the scene hands over to the window, so no words are double-exposed",
+     "out": {
+      "at": 151.95,
+      "dur": "quick"
+     }
     }
    ],
-   "why": "the finished layer stack on the desk: the Transformer is named, text pours in, and the T of ChatGPT is traced back to it"
-  },
-  {
-   "type": "group",
-   "id": "u3-winout",
-   "time": [
-    152.1,
-    154.4
-   ],
-   "in": {
-    "at": 152.2,
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": 153.5,
-    "dur": "std"
-   },
-   "anchor": [
-    960,
-    556
-   ],
+   "why": "the finished layer stack on the desk: the Transformer is named, text pours in, and the T of ChatGPT is traced back to it; arrives on a whip pan along the same desk at 138.90 s: one camera moving right along one desk, not a dissolve between scenes (review r4, blocker 5)",
    "tracks": {
-    "scale": [
+    "x": [
      [
-      152.2,
-      3.4
+      139.02,
+      1400
      ],
      [
-      154.2,
-      1.0,
+      139.4,
+      0,
+      "outquint"
+     ]
+    ],
+    "mblur": [
+     [
+      139.02,
+      420
+     ],
+     [
+      139.2,
+      200
+     ],
+     [
+      139.4,
+      0,
       "outquint"
      ]
     ]
-   },
-   "why": "back out through the same window into today's sky: the push-through of b13 reversed",
-   "children": [
-    {
-     "type": "image",
-     "id": "win-out",
-     "asset": "window",
-     "box": [
-      -480,
-      -270,
-      2880,
-      1620
-     ]
-    }
-   ]
+   }
   }
  ]
 }

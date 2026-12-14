@@ -3,12 +3,12 @@
  "id": "u4",
  "chapter": "The series",
  "time": [
-  153.2,
+  152.1,
   177.0
  ],
  "in": {
-  "at": 153.3,
-  "dur": 0.9,
+  "at": 152.15,
+  "dur": 0.6,
   "preset": "fade"
  },
  "out": {
@@ -53,12 +53,21 @@
     "fov": 40,
     "pos": [
      [
-      153.3,
+      152.15,
       [
-       -66,
-       23,
-       36
+       -100,
+       17.85,
+       -1.5
       ]
+     ],
+     [
+      153.7,
+      [
+       -100,
+       19.2,
+       30
+      ],
+      "inoutquint"
      ],
      [
       155.6,
@@ -154,12 +163,21 @@
     ],
     "target": [
      [
-      153.3,
+      152.15,
       [
-       -26,
-       22.5,
-       0
+       -100,
+       17.85,
+       -20
       ]
+     ],
+     [
+      153.7,
+      [
+       -97,
+       19.5,
+       -20
+      ],
+      "inoutquint"
      ],
      [
       155.6,
@@ -248,7 +266,7 @@
       ]
      ]
     ],
-    "why": "establish the path; arrive at the first ability as it is named; travel to the last as it is named; pull back for the whole span; then push into the one token, framed exactly as the first shot"
+    "why": "pull straight back out of the 2017 window (the facade slides past the lens, the room holds), then swing right into today's sky to establish the path; arrive at the first ability as it is named; travel to the last as it is named; pull back for the whole span; then push into the one token, framed exactly as the first shot"
    },
    "fog": {
     "near": 90,
@@ -258,8 +276,12 @@
    "focus": {
     "dist": [
      [
-      153.3,
-      90
+      152.15,
+      11
+     ],
+     [
+      153.7,
+      40
      ],
      [
       158.3,
@@ -284,7 +306,11 @@
     ],
     "aperture": [
      [
-      153.3,
+      152.15,
+      3
+     ],
+     [
+      153.7,
       2
      ],
      [
@@ -405,11 +431,11 @@
      "tracks": {
       "draw": [
        [
-        153.6,
+        153.8,
         0
        ],
        [
-        155.2,
+        155.6,
         1,
         "inoutquint"
        ]
@@ -441,11 +467,11 @@
        0
       ],
       [
-       155.0,
+       154.0,
        0
       ],
       [
-       156.6,
+       155.5,
        1,
        "quint"
       ]
@@ -509,7 +535,7 @@
        }
       }
      ],
-     "why": "tokens keep flowing along it: the work of chapter two continues. They join only once the path has drawn, so the line always leads."
+     "why": "tokens keep flowing along it: the work of chapter two continues. They join only once the path has drawn, so the line always leads.; it fills the sky as the path draws, so the swing out of the window lands on a living frame"
     },
     {
      "type": "swarm",
@@ -1107,6 +1133,114 @@
       "at": 171.3,
       "dur": "std"
      }
+    },
+    {
+     "type": "panel",
+     "id": "win-room4",
+     "asset": "win_room",
+     "size": [
+      840,
+      702
+     ],
+     "at": [
+      -100,
+      17.82,
+      -13
+     ],
+     "width": 11.4,
+     "noFog": true,
+     "out": {
+      "at": 155.6,
+      "dur": "std"
+     },
+     "why": "the same lit room the camera entered at 96.9 s; the film leaves it the way it came in"
+    },
+    {
+     "type": "panel",
+     "id": "win-facade4",
+     "asset": "win_facade",
+     "size": [
+      2880,
+      1620
+     ],
+     "at": [
+      -100,
+      18,
+      -10
+     ],
+     "width": 60,
+     "noFog": true,
+     "out": {
+      "at": 155.6,
+      "dur": "std"
+     },
+     "why": "the 2017 office front at the left end of the path, where the series starts; it slides out of frame as the camera swings into today's sky"
+    },
+    {
+     "type": "label3d",
+     "id": "ab1-name",
+     "at": [
+      -28,
+      21,
+      0
+     ],
+     "dy": 110,
+     "tier": "source",
+     "text": "writing",
+     "in": {
+      "at": 163.2,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     },
+     "why": "names the middle stage so the path reads as one ability growing into the next, not as more of the same tiles (review r4, blocker 8); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
+    },
+    {
+     "type": "label3d",
+     "id": "ab2-name",
+     "at": [
+      0,
+      24,
+      0
+     ],
+     "dy": 110,
+     "tier": "source",
+     "text": "conversation",
+     "in": {
+      "at": 163.45,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     },
+     "why": "names the middle stage so the path reads as one ability growing into the next, not as more of the same tiles (review r4, blocker 8); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
+    },
+    {
+     "type": "label3d",
+     "id": "ab3-name",
+     "at": [
+      28,
+      27,
+      0
+     ],
+     "dy": 110,
+     "tier": "source",
+     "text": "using tools",
+     "in": {
+      "at": 163.7,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 171.3,
+      "dur": "std"
+     },
+     "why": "names the middle stage so the path reads as one ability growing into the next, not as more of the same tiles (review r4, blocker 8); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
     }
    ],
    "why": "the same sky again, the path of the series drawn through it; the camera visits the first and newest ability and returns to the single token"
@@ -1192,13 +1326,13 @@
     960,
     290
    ],
-   "text": "tokens processed every month",
+   "text": "tokens processed every month by Google",
    "in": {
     "at": 174.1,
     "dur": "slow",
     "preset": "rise"
    },
-   "why": "the opening's own words, back where they started (ring structure)"
+   "why": "the opening's own words, back where they started (ring structure); names Google so the end card never reads as a world total"
   },
   {
    "type": "text",

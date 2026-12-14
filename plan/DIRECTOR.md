@@ -17,8 +17,9 @@ traces it back to one 2017 paper, and ends on the road this series will walk.
   a 2017 desk behind one lit window (U3), reached by pushing through that window and left by pulling back out.
 - **Motion identity:** `video.json` `style.motion`: quint-out entrances, eased exits, in-out moves; 0.4 / 0.7 /
   1.4 s; one entrance (rise with a short blur).
-- **Type:** IBM Plex Sans and Mono, tiers in `style.type`, each with its size reason. Readable text is never under
-  63 px at any frame (measured, `reviews/r4-text.md`).
+- **Type:** IBM Plex Sans and Mono, tiers in `style.type`, each with its size reason. Must-read text is never under
+  63 px, secondary text (sources, small ink) never under 48 px and titles never under 80 px, at any frame
+  (measured, `reviews/r4-text.md`).
 
 ## Arc (chapters in `video.json` `units`, beats b01–b20 in `video.json` `beats`)
 1. **Scale (U1, 0–47 s).** One token; what a token is (the sentence builds tile by tile); the month cube rises in
@@ -37,7 +38,7 @@ traces it back to one 2017 paper, and ends on the road this series will walk.
    "understand, use, live through"; everything converges to one token, and the opening number returns.
 
 ## Script
-The published narration, edited within the 20% allowance (net +67 of 345 words, 19.4%; `cues.json`
+The published narration, edited within the 20% allowance (net +66 of 343 published words, 19.2%; `cues.json`
 `transcript` lists each change and its reason). Length 176.97 s, inside Hadi's 3-minute limit; the extra time is
 pauses and picture, not words (`video.json` `length`).
 

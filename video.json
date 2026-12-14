@@ -337,18 +337,6 @@
    "src": "assets/world/skyline.webp",
    "why": "the place: the night city seen low across its roofs (tools/blender/horizon.py); the far plane of every sky shot"
   },
-  "city_base": {
-   "src": "assets/u2/city_base.webp",
-   "why": "the same city from above at night, with the month cube (tools/blender/u2_city.py)"
-  },
-  "city_net": {
-   "src": "assets/u2/city_net.webp",
-   "why": "emission pass: the amber token network along every street"
-  },
-  "city_ind": {
-   "src": "assets/u2/city_ind.webp",
-   "why": "emission pass: the old industrial district lit cold blue"
-  },
   "desk_paper": {
    "src": "assets/u3/paper.webp",
    "why": "the place of the 2017 paper: a desk by a night window, one page under the lamp (tools/blender/u3_desk.py)"
@@ -385,10 +373,6 @@
    "src": "assets/u3/tower6.webp",
    "why": "the layer stack on the desk, built one layer at a time"
   },
-  "window": {
-   "src": "assets/u3/win.webp",
-   "why": "the desk's window seen from outside, the way back out to today's city"
-  },
   "keys": {
    "kind": "audio",
    "src": "assets/audio/score/keys.flac",
@@ -411,6 +395,89 @@
   "desk_cards": {
    "src": "assets/u3/cards.webp",
    "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)"
+  },
+  "win_facade": {
+   "src": "assets/u3/win_facade.webp",
+   "why": "the 2017 office front with the glass cut out (tools/assets/window_layers.py from the Blender plate win.webp); the camera passes through it at 96.9 s and back out of it at 152.4 s"
+  },
+  "win_room": {
+   "src": "assets/u3/win_room.webp",
+   "why": "the lit room behind that glass (same source), placed behind the facade for parallax"
+  },
+  "block_tw": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/block_tw.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "cascade_m2": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/cascade_m2.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "counter_l01": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/counter_l01.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "counter_year": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/counter_year.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "flap_l19": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/flap_l19.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "flap_n30": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/flap_n30.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "paper_l20": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/paper_l20.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "paper_l22": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/paper_l22.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "score_tail": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/score_tail.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "tile_n02": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/tile_n02.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "type_l19": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/type_l19.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "whoosh_pull": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/whoosh_pull.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "whoosh_push": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/whoosh_push.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "whoosh_whip": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/whoosh_whip.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
+  },
+  "whoosh_whip_b": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/whoosh_whip_b.wav",
+   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
   }
  },
  "beats": [
@@ -770,6 +837,158 @@
     "fade": 0.12,
     "under_voice_db": 12,
     "why": "'Let me say that again': the score itself plays backwards for one second in the gap, heard as a rewind, made from the film's own music (no synthesized effect). It runs 0.94 s, starting 0.32 s after 'volume' and ending 0.33 s before 'Let me', so it sits wholly in the gap (explainer-audio-mix: gap effects keep 0.3 s from speech and stay 10 dB or more under the voice)."
+   },
+   {
+    "name": "counter_l01",
+    "asset": "counter_l01",
+    "at": 2.13,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "the counter's own ticks: one mechanical tick each time the displayed number steps (47 steps on its log track from 1 to 3.2 quadrillion), so the climb is heard as well as seen; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "tile_n02",
+    "asset": "tile_n02",
+    "at": 12.07,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "two word tiles set down as 'tokenization' splits into 'token' + 'ization', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "cascade_m2",
+    "asset": "cascade_m2",
+    "at": 77.02,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "a month of tokens stacking into the cube: hundreds of small tile taps spread over the build's 1.7 s stagger, starting as the first tiles land (humanity + 1.6 s); 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "counter_year",
+    "asset": "counter_year",
+    "at": 94.21,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "the year counter rolling back from 2026 to 2017: one tick per year, at the times its inoutquint track crosses each year; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whoosh_push",
+    "asset": "whoosh_push",
+    "at": 95.05,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "air past the camera as it pushes through the window into 2017; the peak sits where the camera move is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_101.15",
+    "asset": "whoosh_whip",
+    "at": 101.15,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "motion-blurred whip pan between desk setups at 101.15: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "type_l19",
+    "asset": "type_l19",
+    "at": 102.17,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "typewriter strikes for 'I tied my boat at the dock.' at the typewriter node's own 30 characters a second, softer on spaces; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "flap_l19",
+    "asset": "flap_l19",
+    "at": 103.0,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "the split-flap boards scrambling while 'translate language' is said: one click per flipping cell at the boards' own steps and 12 ms stagger; stops as the boards leave; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_106.20",
+    "asset": "whoosh_whip_b",
+    "at": 106.2,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "motion-blurred whip pan between desk setups at 106.20: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "paper_l20",
+    "asset": "paper_l20",
+    "at": 106.63,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "paper tiles laid on the desk for 'Once upon a ?', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_111.35",
+    "asset": "whoosh_whip",
+    "at": 111.35,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "motion-blurred whip pan between desk setups at 111.35: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "block_tw",
+    "asset": "block_tw",
+    "at": 111.81,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "the tower building block by block on L21's words (start, google, built, new, architecture, around), heavier as it grows; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_115.65",
+    "asset": "whoosh_whip_b",
+    "at": 115.65,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "motion-blurred whip pan between desk setups at 115.65: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "paper_l22",
+    "asset": "paper_l22",
+    "at": 116.1,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "paper tiles laid for 'I tied my boat at the ?', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_131.50",
+    "asset": "whoosh_whip",
+    "at": 131.5,
+    "fade": 0.08,
+    "under_voice_db": 12,
+    "why": "motion-blurred whip pan between desk setups at 131.50: air past a fast-moving panel, peak where the outgoing panel is fastest; 12 dB under the voice (in a gap, 0.3 s or more from speech)"
+   },
+   {
+    "name": "flap_n30",
+    "asset": "flap_n30",
+    "at": 133.7,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "the boards scrambling into German and French on N30, at their own steps and 15 ms stagger; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_138.90",
+    "asset": "whoosh_whip_b",
+    "at": 138.9,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "motion-blurred whip pan between desk setups at 138.90: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whoosh_pull",
+    "asset": "whoosh_pull",
+    "at": 152.05,
+    "fade": 0.08,
+    "under_voice_db": 12,
+    "why": "air past the camera as it pulls back out through the window into the city, in the gap before L24; 12 dB under the voice (in a gap, 0.3 s or more from speech)"
+   },
+   {
+    "name": "score_tail",
+    "asset": "score_tail",
+    "at": 173.6,
+    "fade": 0.08,
+    "under_voice_db": 22,
+    "why": "the score's last chord (keys + pad, source 148.0-148.9) sustained by overlapping grains and faded out with the picture, so the end card is not silent; 22 dB under the voice: measured in the r4 sound pass, 16 dB put the held chord about 7 dB above the score's own final chord (172.5-173.5 s); 22 dB matches it, so the chord carries on rather than swells"
    }
   ],
   "master": {

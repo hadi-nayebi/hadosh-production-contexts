@@ -1462,8 +1462,17 @@
         1
        ],
        [
-        44.37,
+        "@N10.same",
         1
+       ],
+       [
+        "@N10.passing+0.3",
+        0.28,
+        "inoutquint"
+       ],
+       [
+        44.37,
+        0.28
        ],
        [
         45.4,
@@ -1472,18 +1481,18 @@
        ]
       ]
      },
-     "why": "'more than ten times that whole estimate': ten copies of the cream cube in a row, then flattened into ten slabs that fill Google's month; then the same words circulate through it again and again",
+     "why": "'more than ten times that whole estimate': ten copies of the cream cube in a row, then flattened into ten slabs that fill Google's month; then the same words circulate through it again and again; dims to a soft background stream while the word tiles pass, so no tile covers a word",
      "streakMin": 1.2
     },
     {
      "type": "swarm",
      "id": "word-loop",
-     "count": 26,
+     "count": 14,
      "asset": "papertile",
-     "size": 3.0,
+     "size": 4.4,
      "seed": 12,
-     "wordMin": 40,
-     "wordScale": 0.34,
+     "wordMin": 150,
+     "wordScale": 0.42,
      "family": "Plex Sans",
      "words": [
       "the",
@@ -1502,7 +1511,7 @@
       "was"
      ],
      "in": {
-      "at": "@N10.passing+0.3",
+      "at": "@N10.same",
       "dur": "std",
       "preset": "fade"
      },
@@ -1568,7 +1577,7 @@
        }
       }
      ],
-     "why": "close to the camera, the passing tiles carry the most common English words: the same words, passing through again and again"
+     "why": "close to the camera, the passing tiles carry the most common English words: the same words, passing through again and again; fewer, larger tiles so each word reads at 63 px or more, and words show only inside title-safe"
     },
     {
      "type": "label3d",
@@ -1714,7 +1723,7 @@
      ],
      "dy": 96,
      "tier": "amber",
-     "text": "more than 10 × all public text, every month",
+     "text": "more than 10 × that estimate, every month",
      "in": {
       "at": "@N10.ten",
       "dur": "std",
@@ -1723,7 +1732,8 @@
      "out": {
       "at": "@N10.estimate+0.3",
       "dur": "quick"
-     }
+     },
+     "why": "says what the narration says (\"more than ten times that whole estimate\"); the figure compared is the usable-text estimate, never all public text"
     },
     {
      "type": "label3d",
@@ -1735,7 +1745,7 @@
      ],
      "dy": 72,
      "tier": "source",
-     "text": "all public text",
+     "text": "usable public text (estimate)",
      "in": {
       "at": "@L04.estimated",
       "dur": "std",
@@ -1745,7 +1755,7 @@
       "at": 34.2,
       "dur": "quick"
      },
-     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe)"
+     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe); it names the Epoch AI figure exactly: an estimate of the usable stock, not all public text"
     }
    ],
    "why": "one continuous 3D night sky over the model city for the whole chapter, so every quantity is the same tile seen at one scale and the camera can travel without a cut"
