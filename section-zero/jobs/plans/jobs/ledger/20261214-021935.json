@@ -1,0 +1,185 @@
+[
+ {
+  "job_id": "CTX-CLK-B032",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-CLK-B032.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-CLK-B032.md": [
+    0,
+    1252
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B032 clock: cut 196.500-207.733 speech 196.94-207.30 film 209.135-220.368 offset +12.635 both edges",
+  "enqueued_at": 1797232592.5849574
+ },
+ {
+  "job_id": "CTX-CLK-B034",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "context/reports/CTX-CLK-B034.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B034.md": [
+    36738,
+    39561
+   ],
+   "CTX-CLK-B034.md": [
+    0,
+    757
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B034 clock: fresh -35/-40dB scan, film offsets, neighbours",
+  "enqueued_at": 1797232593.0808783
+ },
+ {
+  "job_id": "CTX-CLK-B030",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/reports/CTX-CLK-B030.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B030.md": [
+    27902,
+    31343
+   ],
+   "CTX-CLK-B030.md": [
+    0,
+    1388
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B030 clock: cut 186.100-193.733 speech 186.59-192.35 ours 195.945-206.368 offset +9.845/+12.635, approved-clock gap opened",
+  "enqueued_at": 1797232600.3986948
+ },
+ {
+  "job_id": "AUDIO-GATE-REDO-0015",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31990.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW-LEARN-0213-2 review 31990 ok5, 33258 ok5/partial1 test46/46, 29052 ok4 visual_gate99 all effective yes",
+  "enqueued_at": 1797232627.7791638
+ },
+ {
+  "job_id": "ATOM-B042-2-X",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/32077.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "LEARN-0213 wake reviews 32077/32157/32197/32404 eff-yes ok4/wrong1; lessons L-712-714 stamp",
+  "enqueued_at": 1797232645.3120956
+ },
+ {
+  "job_id": "CTX-CLK-B033",
+  "author": "ravi",
+  "files": [
+   "context/B033.md",
+   "context/reports/CTX-CLK-B033.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B033.md": [
+    26717,
+    29255
+   ],
+   "CTX-CLK-B033.md": [
+    0,
+    1456
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B033 clock: cut 208.46-215.83 -35/-40dB, film v97 228.649-238.516, offsets +20.916/+21.32-21.39, gaps closed",
+  "enqueued_at": 1797232662.3326864
+ },
+ {
+  "job_id": "GATE-FETCH-COMPLETE-0013",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/31809.md",
+   "jobs/ctx/32444.md",
+   "jobs/ctx/33124.md",
+   "jobs/ctx/33338.md",
+   "jobs/ctx/33378.md",
+   "jobs/ctx/33778.md",
+   "jobs/ctx/34192.md"
+  ],
+  "lines_added": 157,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review rev0213 eff-no unwired gate redo34192",
+  "enqueued_at": 1797232666.1045783
+ },
+ {
+  "job_id": "SYNC-MERGE-0219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18812.md",
+   "jobs/ctx/19273.md",
+   "jobs/ctx/30799.md",
+   "jobs/ctx/33825.md",
+   "jobs/ctx/34065.md",
+   "jobs/ctx/8384.md",
+   "jobs/ctx/8695.md",
+   "jobs/ctx/8752.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 36,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0219",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 33,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
