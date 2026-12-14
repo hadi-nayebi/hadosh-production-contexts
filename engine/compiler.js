@@ -199,13 +199,21 @@ const Q = (() => {
       if (n.in && t < n.in.at && n.in.hideBefore !== false) return;
       if (n.out && t > n.out.at + (n.out.dur ?? 0.6) + 0.001 && n.out.hideAfter !== false) return;
       const tr = n.tracks || {};
-      // mblur: horizontal motion blur in px (a whip pan): the node is drawn up to 16 times across the smear, each softened so the copies merge
+      // mblur: horizontal motion blur in px (a whip pan). The node is drawn once into a layer; the layer is averaged over
+      // N positions across the smear (a box shutter) and the average is softened once, so the cost does not grow with the node
       const mb = tr.mblur ? sample(tr.mblur, t, 0) : 0;
-      if (mb > 1 && !n._mbPass) { const N = Math.min(16, Math.max(4, Math.ceil(mb/24))), a = 1 - Math.pow(0.03, 1/N); n._mbPass = true;
-        const soft = mb/N*0.35; const f0 = ctx.filter;
-        for (let k = 0; k < N; k++) { ctx.save(); ctx.translate(-mb/2 + mb*k/(N-1), 0); if (soft > 0.5) ctx.filter = `blur(${soft.toFixed(1)}px)`; this.node(ctx, n, t, parentAlpha*a); ctx.restore(); }
-        ctx.filter = f0;
-        n._mbPass = false; return; }
+      if (mb > 1 && !n._mbPass) { const N = Math.min(24, Math.max(4, Math.ceil(mb/12))); const W = ctx.canvas.width, H = ctx.canvas.height;
+        const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+        if (!this._mbL || this._mbL.width !== W || this._mbL.height !== H) { this._mbL = mk(); this._mbA = mk(); }
+        const L = this._mbL.getContext('2d'), Acc = this._mbA.getContext('2d'); const m = ctx.getTransform();
+        L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, W, H); L.setTransform(m); L.filter = 'none'; L.globalAlpha = 1; L.globalCompositeOperation = 'source-over';
+        n._mbPass = true; try { this.node(L, n, t, parentAlpha); } finally { n._mbPass = false; }
+        Acc.setTransform(1, 0, 0, 1, 0, 0); Acc.clearRect(0, 0, W, H); Acc.globalCompositeOperation = 'lighter'; Acc.globalAlpha = 1/N;
+        for (let k = 0; k < N; k++) { const s0 = -mb/2 + mb*k/(N-1); Acc.drawImage(this._mbL, m.a*s0, m.b*s0); }
+        Acc.globalCompositeOperation = 'source-over'; Acc.globalAlpha = 1;
+        const soft = Math.hypot(m.a, m.b)*mb/N*0.5; const f0 = ctx.filter;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; if (soft > 0.5) ctx.filter = (f0 && f0 !== 'none' ? f0 + ' ' : '') + `blur(${soft.toFixed(1)}px)`;
+        ctx.drawImage(this._mbA, 0, 0); ctx.restore(); return; }
       const g = k => sample(tr[k], t, n[k]);
       const L = this.life(n, t);
       const opacity = sample(tr.opacity, t, n.opacity ?? 1) * parentAlpha * L.op;
