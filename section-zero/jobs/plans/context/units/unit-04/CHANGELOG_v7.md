@@ -25,3 +25,7 @@ Base: v6 (sha 3343fb42…, 97.5, fresh v14 18/18). Builder: build_pdf_u04_v7.py 
 5. desc_v7: P8 'houseboa' sentence removed; changed panels carry "TARGET: tag placement corrected; film fix row 30025".
 6. Score: comic 0.9 → 1.0 (both deductions closed with measurements). Fresh item read from fresh_status_v7.json
    (different fresh worker, changed panels + page 1 + narration).
+7. Fresh checks v15–v17 (three different workers) found and the builder fixed: P7 green coracle ray caught by the teal
+   recolour (mask now teal-only); P8/P9 coracle ray teal in the stamped art vs green frame (recoloured to frame green,
+   median (37,111,61) vs (38,114,64)); page-1 header collisions and box padding; page titles cut at the right edge
+   (headers truncate with '…', titles wrap); subtitle/consolidation contradicting the open fresh item; P11 'left to right'.

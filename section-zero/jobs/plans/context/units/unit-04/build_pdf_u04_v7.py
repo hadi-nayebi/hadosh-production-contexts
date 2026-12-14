@@ -45,7 +45,7 @@ def header(d, t):
     d.text((mar, 36), h, font=fnt(40, True), fill=GREY)
 # page 1: status
 pg, d = newp(); header(d, 'status')
-d.rounded_rectangle([mar, 110, W - mar, 540], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
+d.rounded_rectangle([mar, 110, W - mar, 556], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
 d.text((mar + 60, 140), f"Consolidated: {score:g}%", font=fnt(150, True), fill=INK)
 d.text((mar + 60, 340), f"{C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
@@ -56,7 +56,7 @@ d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_r
 d.text((bx0, 315), 'CLOCK: live v97 (12f52f4b), mixed mode · + beat-local offsets', font=fnt(36, True), fill=RED)
 d.text((bx0, 360), 'STAMPED by Hadi 02:46 (v4) · v7 consolidation', font=fnt(36, True), fill=RED)
 d.text((bx0, 405), ('NARRATION GATE PASS' if NARR_OK else 'NARRATION GATE FAIL (capped 79)') + f": panel descriptions {NARR_R.get('panels_described', '?')}/{NARR_R.get('panels', '?')} + VISUAL STORY", font=fnt(28, True), fill=(30, 110, 50) if NARR_OK else RED)
-y = 570; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
+y = 585; d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
 for k, it in enumerate(C['items']):
     cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78; m = mark(it['done'])
     d.text((cx, cy), m, font=fnt(56, True), fill=(30, 130, 50) if m == '✓' else ((190, 130, 20) if m == '◐' else RED))

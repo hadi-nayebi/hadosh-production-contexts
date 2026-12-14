@@ -1,0 +1,10 @@
+# RAVI_MISTAKES.md — my own orchestration mistakes, root causes, deterministic gates
+Hadi 2026-12-13 22:57: side chats (Reviews first) audit my orchestration/supervision and remind me with recommendations; every repeated mistake gets its root cause fixed so it can't happen again — not another apology.
+Rule: a mistake class seen twice = a code gate with a planted test. "I'll be careful" is not a fix. Status: OPEN (no gate) / GATED (gate + test) / VERIFIED (auditor saw 0 recurrences for 24 h).
+
+| id | class (seen) | tonight's instances | root cause | deterministic gate | status |
+|---|---|---|---|---|---|
+| M-01 | Quoting a PDF score from a worker's/TLDR claim (U04 v7 "real-99" 22:24; U2 v4 "real 99" earlier; U5 v6 "100%" 22:16) | 3+ | scores read from worker text, not from consolidation + fresh_status files | `pdfscore.py <unit>` = only source (consolidation × fresh status, cap 79 rules); trend_dash + TLDR + main replies read it; gate refuses "99" when fresh_status ≠ PASS | OPEN |
+| M-02 | Review-backlog number from different denominators (159 / 173 grep / 175 chart / 167) | 4 | each tool counted its own way (grep body vs front matter vs target_file subset) | strategy.py backlog_rows = ONE source → plans/hq/NUMBERS.json; every report reads NUMBERS.json; numbers_gate refuses a backlog not equal to NUMBERS.json | OPEN |
+| M-03 | Calling a fix done before its real check (pusher stamp-loss "fixed" 22:20, front matter still lost; ESC-first patched in dispatcher view, not the overflow view the cron reads) | 2 | test covered one path/one view, not the path actually used | a fix row's check must exercise the consumer's actual entry point (the exact command the cron runs / the merge of front matter AND body); claim_gate refuses done without that command's output | OPEN |
+| M-04 | Promising a live push / deadline that no lane owned (23:00 push on unclaimed 30552) | 2 | deadline said in chat before checking the row was claimed | before any time promise to Hadi, check row claimed_by + deadline; liaison/TLDR flag unclaimed-with-deadline <30 min as fault | OPEN |

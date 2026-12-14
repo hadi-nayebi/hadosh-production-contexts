@@ -21,7 +21,7 @@
    "label": "Fresh panel check (v7 balloons + panels)",
    "weight": 14,
    "done": 0.0,
-   "evidence": "read at build from fresh_status_v7.json (different fresh worker: changed panels P7-P11/P13-P17, page 1, narration)"
+   "evidence": "fresh_status_v7.json v16 (different fresh worker 22:57 EST): page 1, P7 green ray vs frame, P8 houseboat whole, narration 18/18 — PASS; read at build"
   },
   {
    "id": "description",
@@ -42,7 +42,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 1.0,
-   "evidence": "Visual layer stamped by Hadi (v4 02:46). v7 closes both v6 deductions by code (fix_tags_v7.py, never hand-drawn): (1) 'houseboa' → 'houseboat' on P8–P11, P13–P17: the houseboat plate moved 62 px screen-left (gap 25 px to the cutter plate, 3 px clear of the photo card), its hidden right end restored from the same plate where unobstructed (P7 cream / P12 active), uncovered background rebuilt from the tray rim; changed pixels only inside x 175–456, y 475–532; tag contrast 7.0–17.7:1 (evidence_v7/tag_contrast_v7.json). (2) P7–P9 long arrows: stroke median blue 54 vs frame 73 measured → recoloured to frame teal (P8 [29,72,54]→[29,72,69], frame [28,72,73]). Before/after: evidence_v7/p08_before_after.png, p13_before_after.png."
+   "evidence": "Visual layer stamped by Hadi (v4 02:46). v7 closes both v6 deductions by code (fix_tags_v7.py, never hand-drawn): (1) 'houseboa' → 'houseboat' on P8–P11, P13–P17: the houseboat plate moved 62 px screen-left (gap 25 px to the cutter plate, 3 px clear of the photo card), its hidden right end restored from the same plate where unobstructed (P7 cream / P12 active), uncovered background rebuilt from the tray rim; changed pixels only inside x 175–456, y 475–532; tag contrast 7.0–17.7:1 (evidence_v7/tag_contrast_v7.json). (2) P7–P9 long arrows: stroke median blue 54 vs frame 73 measured → recoloured to frame teal (P8 [29,72,54]→[29,72,69], frame [28,72,73]). Before/after: evidence_v7/p08_before_after.png, p13_before_after.png. (3) P8/P9 short ray to 'coracle' was teal in the stamped art, green in the frame (fresh_check_v17) → recoloured by code to frame green (median [37,111,61] vs frame [38,114,64])."
   },
   {
    "id": "visuals",

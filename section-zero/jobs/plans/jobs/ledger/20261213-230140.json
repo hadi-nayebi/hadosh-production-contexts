@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "TLDR-1853-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25009-R.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no, redo 25009-R",
+  "enqueued_at": 1797220792.843649
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT86-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25129-R.md",
+   "jobs/ctx/25129.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 25129 effective no ok3 wrong2, redo 25129-R",
+  "enqueued_at": 1797220837.018281
+ },
+ {
+  "job_id": "TLDR-1912-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25302.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 25302 effective yes ok5/wrong0 gaps_closed31 verified",
+  "enqueued_at": 1797220855.9399707
+ },
+ {
+  "job_id": "SYNC-MERGE-2301",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD1953-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2003-1213.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2301",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/CHANGELOG_v7.md",
+   "context/units/unit-04/build_pdf_u04_v7.py",
+   "context/units/unit-04/consolidation_v7.json",
+   "context/units/unit-04/fresh_status_v7.json",
+   "context/units/unit-05/VISUAL_NARRATION_v6c.md",
+   "context/units/unit-05/build_pdf_u05_v6c.py",
+   "context/units/unit-05/consolidation_v6c.json",
+   "context/units/unit-05/desc_v6c.json",
+   "context/units/unit-05/v6cwork/compose_v6c.py",
+   "context/units/unit-05/v6cwork/data_u05_v6.json",
+   "context/units/unit-05/v6cwork/fit_p120.json",
+   "context/units/unit-05/v6cwork/make_shots_v6c.py",
+   "context/units/unit-05/v6cwork/render/p107.proj.json",
+   "context/units/unit-05/v6cwork/render/p114.proj.json",
+   "context/units/unit-05/v6cwork/render/p1141.proj.json",
+   "context/units/unit-05/v6cwork/render/p1142.proj.json",
+   "context/units/unit-05/v6cwork/render/p1143.proj.json",
+   "context/units/unit-05/v6cwork/render/p1144.proj.json",
+   "context/units/unit-05/v6cwork/render/p120.proj.json",
+   "context/units/unit-05/v6cwork/render/p1210.proj.json",
+   "context/units/unit-05/v6cwork/render/p1211.proj.json",
+   "context/units/unit-05/v6cwork/render/p123.proj.json",
+   "context/units/unit-05/v6cwork/render/p191.proj.json",
+   "context/units/unit-05/v6cwork/scene_u05_v6c.py",
+   "context/units/unit-05/v6cwork/shots_u05_v6c.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 3977,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "CHANGELOG_v7.md": [
+    2656,
+    3137
+   ],
+   "VISUAL_NARRATION_v6c.md": [
+    0,
+    26679
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 27 drifted text files"
+ }
+]
