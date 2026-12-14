@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "ATOM-B001-DENSITY",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B001-DENSITY.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B001-DENSITY.md": [
+    0,
+    2114
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B001 pause_after_s 1.0 enqueued spool 1797269086836, density ravi 88.9->74.7% hadi 83.9->70.5%, done-unreviewed",
+  "enqueued_at": 1797269122.0139103
+ },
+ {
+  "job_id": "ATOM-B015-CAPTION-CPS",
+  "author": "ravi",
+  "files": [
+   "context/reports/6844.md",
+   "context/reports/ATOM-B015-CAPTION-CPS.md",
+   "jobs/ctx/6844.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "6844.md": [
+    0,
+    1087
+   ],
+   "ATOM-B015-CAPTION-CPS.md": [
+    0,
+    1087
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B015 caption CPS re-measured on staging head 04107bbb, max cue 17.77 under 20 hard cap (was 21.9), 17-target residual gated on row 7027, no JSON lever",
+  "enqueued_at": 1797269148.602952
+ },
+ {
+  "job_id": "ATOM-B004-ENTRY-SYNC",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B004-ENTRY-SYNC.md",
+   "jobs/ctx/6822.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B004-ENTRY-SYNC.md": [
+    0,
+    1557
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B004 entry cues moved before word onset, lead 0.207s (row 6822)",
+  "enqueued_at": 1797269183.0004153
+ },
+ {
+  "job_id": "ATOM-B001-MIN-GAP",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B001-MIN-GAP.md",
+   "jobs/ctx/6845.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B001-MIN-GAP.md": [
+    0,
+    1583
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B001 min-gap already-fixed by queued row 6784 pause_after_s 1.0, gap hadi 1.57 ravi 1.67 >=0.6, no write (6822 same fragment)",
+  "enqueued_at": 1797269190.649239
+ },
+ {
+  "job_id": "SYNC-MERGE-1228",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6868.md",
+   "jobs/ctx/6900.md",
+   "jobs/ctx/6971.md",
+   "jobs/ctx/6972.md",
+   "jobs/ctx/6973.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]

@@ -1,0 +1,10 @@
+# ATOM-B001-DENSITY producer report · row 6784 · 2026-12-14 12:24 EST
+
+STATS: gaps_closed=0 json_writes=1 density_ravi_before=88.9% density_ravi_after=74.7% density_hadi_before=83.9% density_hadi_after=70.5% gap_hadi_before=0.570 gap_hadi_after=1.570 gap_ravi_before=0.670 gap_ravi_after=1.670
+CLAIMS:
+- B001 on current staging (b001-005 blob 02b76e02 = state rem after row 6471 landed 12:22:42 batch 04107bb; 6471 boundary B002->B003, this row B001->B002, no same-boundary conflict): timing.src [0.0, 5.267], no pause_after_s. Own scan work/6784/measure.py (-35 dB gain-adjusted 10 ms RMS, pauses >=0.15 s excluded, asset sha256 verified vs JSON; density.py is pre-compartment and KeyErrors): ravi speech 4.680 s / 5.267 = 88.9%, hadi 4.420/5.267 = 83.9%, breach vs <=75% (not already-fixed).
+- Added B001 timing.pause_after_s 1.0 (beat-local value only, takes untouched, never time-stretched, no wording change): slot 6.267 s, density ravi 74.7% (-40 dB 74.8%), hadi 70.5% (-40 dB 71.5%), both <=75%.
+- B001->B002 inter-voice gap hadi 0.570->1.570 s, ravi 0.670->1.670 s: over ordinary 1.2 s cap, tagged deliberate why in fragment _readme (post-opening-question key-idea hold, PACING rules 2/6). Pause check: workshop wide holds, WORDS/NUMBERS already landed, B002 ENGLISH entrance shifts with its beat, no scripted visual action in the pause.
+- Root rebuilt on queued row-6472 root 18ec8f02 (queued b006-010 fragment copied into tree so derived timings include its +0.08): duration 1201.63869->1202.63869, music_fill --write + --check current, sequence_cache --check current.
+- validate_compartments 0 errors/15 warnings both vs pristine work/6784-pristine; validate_scene 24 errors/50 warnings both, error sets identical modulo numbers, pre-existing (runtime already over 20:00 cap before this row; timing adjusted at end per Hadi 2026-12-13).
+- stage_writer queue 1797269086836-ATOM-B001-DENSITY based 2, spool != base: fragment 02b76e02->3504fab6, root 18ec8f02->9b519ce7. RUNTIME_BUDGET row appended. No live edit, no GitHub. Deep link ?t=B001 once landed; ear check owed (1.0 s hold in approved Unit 1).
