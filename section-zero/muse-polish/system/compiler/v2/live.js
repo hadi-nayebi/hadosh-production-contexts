@@ -156,9 +156,12 @@
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
-  // captions for the review overlay: the beat narration shared out over that beat's voice clips by word length,
-  // grouped by subtitle convention (<=2 lines of <=42 chars, break at sentence ends / pauses). Same rule as
-  // capture/review.py's fallback when no word timings exist; uses spec.words[beat] = [{word,t,end}] when present.
+  // captions for the review overlay, grouped by subtitle convention (<=2 lines of <=42 chars, break at
+  // sentence ends / pauses). Word timings, in order: legacy spec.words[beat] = [{word,t,end}]; else the
+  // beat compartment's words = [{word,onset_s}] (beat-local, so film time = beat start + onset_s, end =
+  // next onset, last word ends at the voice clip / beat end); else the narration shared out over that
+  // beat's voice clips by word length. Same rule as capture/review.py build_captions(). A partial word
+  // table (count != narration tokens) falls back, so no caption text is dropped.
   function captions(spec) {
     const beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b), wt = spec.words || {};
     const voice = (spec.audio || []).filter(c => String(c.id || '').startsWith('voice'));
@@ -168,6 +171,17 @@
       const text = (((bt.written || {}).narration) || '').split(/\s+/).filter(Boolean);
       let spans = voice.filter(c => bt.start <= (c.time[0] + c.time[1]) / 2 && (c.time[0] + c.time[1]) / 2 < bt.end).map(c => c.time);
       if (!spans.length) spans = [[bt.start, bt.end]];
+      const bw = (Array.isArray(bt.words) ? bt.words : []).filter(w => w && w.word && typeof w.onset_s === 'number')
+        .slice().sort((p, q) => p.onset_s - q.onset_s);
+      if (bw.length && bw.length === text.length) {
+        const lastEnd = Math.min(spans[spans.length - 1][1], bt.end);
+        bw.forEach((w, i) => {
+          const s = bt.start + w.onset_s;
+          const e = i + 1 < bw.length ? bt.start + bw[i + 1].onset_s : Math.max(s, lastEnd);
+          words.push([w.word, s, e]);
+        });
+        continue;
+      }
       const total = spans.reduce((s, [a, b]) => s + b - a, 0), chars = text.reduce((s, w) => s + w.length + 1, 0) || 1;
       const at = u => { for (const [s, e] of spans) { if (u <= e - s) return s + u; u -= e - s; } return spans[spans.length - 1][1]; };
       let acc = 0;

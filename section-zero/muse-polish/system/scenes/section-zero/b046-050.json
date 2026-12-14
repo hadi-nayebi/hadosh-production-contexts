@@ -5,7 +5,8 @@
   "UPDF-APPLY-U04-B046 (row 11181, 2026-12-13): stamped P16 picture - home houseboat held on tray, three teal axes (size/history/speed, row 11171 B045 tips) meeting at right angles at its corner (800,645) staggered in on 'purpose a direction', bracket opens fourth slot '[ size, history, speed, ? ]' orange '?' on 'fourth number' (coords_ink_q.png over held b045-coords); local window 304.163-307.650 = screen 311.896-315.383, nodes fade at beat end.",
   "UPDF-APPLY-U04-B047 (row 11191, 2026-12-13): B047 skeleton caption removed, stamped P17 picture - home houseboat + three teal axes + right-angle marks held from B046 at corner (800,645), bracket back to [ size, history, speed ] (held b045-coords), three dashed orange trial arrows lean between the axes on 'Where could its arrow go?' and fade on 'perpendicular to all three'; local window 307.650-313.224 = screen 315.383-320.957.",
   "UPDF-APPLY-U04-B048 (row 11201, 2026-12-13): stamped P18 picture - one spline camera move on the P18 plate (computer-table.jpg) from tray-close right along the table to the cream retro computer (exact P18 composition +1.9 s), then push into its dark screen until it fills the frame (computer-void + pale dot to centre), hinge into Unit 5; local window 313.224-317.263 = screen 320.957-324.997; skeleton caption removed.",
-  "LAYER-B047-4 (row 3160, 2026-12-14): B047 pulse layer declared in the compartment - visual.pulses word-anchored (direction -> trial arrows, all three -> three held axes, peak onset-20ms, >=0.5 s apart; arrow/perpendicular cues are the trial arrivals and corner draw themselves, room has no single object, so pulse none for those three). Declaration only on staging, AUDIO-BASE-100 pending, no signal node, timing or picture change; wire word-anchored signals at final audio lock after re-measuring onsets."
+  "LAYER-B047-4 (row 3160, 2026-12-14): B047 pulse layer declared in the compartment - visual.pulses word-anchored (direction -> trial arrows, all three -> three held axes, peak onset-20ms, >=0.5 s apart; arrow/perpendicular cues are the trial arrivals and corner draw themselves, room has no single object, so pulse none for those three). Declaration only on staging, AUDIO-BASE-100 pending, no signal node, timing or picture change; wire word-anchored signals at final audio lock after re-measuring onsets.",
+  "ATOM-B049-2-X (row 32524, 2026-12-14): B049 space/background compartment node b049-void (shared computer-void asset, beat-local [@B049,0] to beat_end incl. hold, static, caption above, no dot node in B049); skel-black shrunk to B049.1-B050 so no skeleton black intersects B049."
  ],
  "beats": [
   {
@@ -435,6 +436,31 @@
       "why": "skeleton caption card on black (placeholder)"
      }
     ],
+    "nodes": [
+     {
+      "id": "b049-void",
+      "type": "image",
+      "asset": "computer-void",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       [
+        "@B049",
+        0
+       ],
+       [
+        "@B049",
+        "beat_end"
+       ]
+      ],
+      "why": "ATOM-B049-2-X: B049 space/background = inside-computer dark 3D void whole beat incl. hold, static, no opacity/scale keys, caption above it; single-frame switch to the darker void base at beat start, never a fade from B048's brighter void; the void dot belongs to B048's entry hold and is not rebuilt in B049; void base plate Computer-void-start.png with centre dot inpainted out (shared computer-void asset).",
+      "src": "plans/context/B049.md:94 + plans/context/B049.md:118 + plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:48"
+     }
+    ],
     "camera": {
      "track": [
       {
@@ -537,7 +563,7 @@
  "nodes": {
   "film": [
    {
-    "id": "skel-black-b049-050",
+    "id": "skel-black-b049.1-050",
     "type": "image",
     "asset": "skel-black",
     "box": [
@@ -547,10 +573,10 @@
      720
     ],
     "time": [
-     317.263255,
+     326.158088,
      335.296921
     ],
-    "why": "LAYER-B048-1 2026-12-12 13:48: second half of the split skel-black-b046-050, from B048 end (film 314.814771) to the old end, so B049-B050 keep exactly the skeleton black they had (node time = film - 2.133333)."
+    "why": "LAYER-B048-1 2026-12-12 13:48: second half of the split skel-black-b046-050, from B048 end (film 314.814771) to the old end, so B049-B050 keep exactly the skeleton black they had (node time = film - 2.133333). ATOM-B049-2-X 2026-12-14: start moved to B049.1 start (node 326.158088) so no skeleton black intersects B049, whose background is now the b049-void compartment node; B049.1-B050 black unchanged."
    },
    {
     "id": "b050-void",

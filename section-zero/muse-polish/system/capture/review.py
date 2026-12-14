@@ -255,6 +255,19 @@ def build_captions(spec, beats, a, b, words_file):
             words += [(w['word'], w['t'], w['end']) for w in wt[bt['id']]]; continue
         text = ((bt.get('written') or {}).get('narration') or '').split()
         spans = [c['time'] for c in voice if bt['start'] <= (c['time'][0] + c['time'][1]) / 2 < bt['end']] or [[bt['start'], bt['end']]]
+        # beat compartment words [{word,onset_s}] (beat-local: film time = beat start + onset_s, end =
+        # next onset, last word ends at the voice clip / beat end); same rule as live.js captions().
+        # A partial word table (count != narration tokens) falls back, so no caption text is dropped.
+        bw = sorted((w for w in bt.get('words') or []
+                     if isinstance(w, dict) and w.get('word') and isinstance(w.get('onset_s'), (int, float))),
+                    key=lambda w: w['onset_s'])
+        if bw and len(bw) == len(text):
+            last_end = min(spans[-1][1], bt['end'])
+            for i, w in enumerate(bw):
+                s = bt['start'] + w['onset_s']
+                e = bt['start'] + bw[i + 1]['onset_s'] if i + 1 < len(bw) else max(s, last_end)
+                words.append((w['word'], s, e))
+            continue
         total = sum(e - s for s, e in spans); chars = sum(len(w) + 1 for w in text) or 1; acc = 0
         for w in text:   # share each voice span out by word length (fallback when no word timings)
             u0, u1 = acc / chars * total, (acc + len(w) + 1) / chars * total; acc += len(w) + 1
