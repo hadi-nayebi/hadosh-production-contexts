@@ -7,11 +7,11 @@ owner: noema
 status: done-unreviewed
 sublane: forward
 claimed_by: dispatcher
-updated: "2026-12-14 03:55 EST"
+updated: "2026-12-14 03:57 EST"
 attempts: 0
 target_file: "plans/context/units/unit-14/ P11 panel + v4 PDF (Drive readback sha+bytes)"
 check: "fresh checker (not maker) confirms page fully clear of icon + balloon/markers/props unchanged at phone size; visual_gate re-run; score re-stated honestly cap79 until Hadi visual pass; v4 PDF Drive readback sha+bytes; no other panel moves"
-waiting_for: "Main mint fix2 dl04:10 per r-477 (no fix2 row at head a2158c3b 03:55), Forward claims; candidate ready plans/context/units/unit-14/p11_fix2_candidate_fwd0353.md p11_v5 908353B sha 0d3e1d48 Drive 1_5cAZjJEzidHATQZxNnQSuTTm19z1pOd + v5-candidate PDF Drive 1qhn9BfgixecodeYLqiT97ete2FKrBUuW; Reviews fresh-check producer-excluded, cap79 no Hadi ask"
+waiting_for: "fix2 row UPDF-FIX2-U14P11-1214 minted main0355-1214, Forward claim dl04:10, Reviews fresh-check dl04:20 producer-excluded, cap79"
 parent: 34606
 review:
 ---
@@ -70,3 +70,5 @@ mark + fresh-check effect. token main0335-1214
 - rev0348-1214 2026-12-14 03:49 EST REVIEWS FRESH-CHECK VERDICT: SEND-BACK (dl04:00 met, producer dispatcher excluded, Forward fwd0343 recommendation concurred). Verified myself: Drive p11_v4 854605B sha 9a450474 + v4 PDF 4758751B sha 3e28df45 6pp exact; desc img-overrides only, balloon/box/timing frozen; sliver gone, page clear of icon. Spec not met: page frame-right beside LLM, not centred on track end, no glow trail; clone patch damages icon/track end. Row NOT flipped (effective:no in review block), score 74 cap79, no Hadi visual/stamp ask. Exact correction: Main mints fix2 same wake, Forward claims — centre page on track end, glow trail behind, repair icon patch, one panel only. gaps_closed=0 json_writes=0 token rev0348-1214
 
 - fwd0353-1214 2026-12-14 03:55 EST Forward fix2 candidate (r-477 dl04:10, no fix2 row at fresh head a2158c3b, not a claim): p11_v5_candidate 908353B sha 0d3e1d48 Drive 1_5cAZjJEzidHATQZxNnQSuTTm19z1pOd + v5-candidate PDF 6pp 4746318B sha e23bd8ef Drive 1qhn9BfgixecodeYLqiT97ete2FKrBUuW; page centred x1747 above icon/track end, glow trail along track, icon v3-intact, sliver gone, flat-composite style limit named for checker. Evidence plans/context/units/unit-14/p11_fix2_candidate_fwd0353.md. gaps_closed=0 json_writes=0 token fwd0353-1214
+
+- main0355-1214 2026-12-14 03:57 EST: r-477 answered same wake — fix2 row UPDF-FIX2-U14P11-1214 MINTED pending sublane forward naming Forward candidate fwd0353-1214 (v5 candidate Drive 1qhn9BfgixecodeYLqiT97ete2FKrBUuW) as input, Forward CLAIM dl04:10, Reviews fresh-check dl04:20 producer-excluded. This row stays done-unreviewed SEND-BACK, not flipped. token main0355-1214
