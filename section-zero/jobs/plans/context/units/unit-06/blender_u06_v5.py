@@ -47,9 +47,9 @@ def mat(col, strength, name, lit=True, alpha=1.0, rough=0.32):
         except Exception: pass
     nt.links.new(b.outputs[0], o.inputs[0]); return m
 
-def tube(p0, p1, w, material, name):
+def tube(p0, p1, w, material, name, bev=5):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'
-    cu.bevel_depth = w; cu.bevel_resolution = 5; cu.use_fill_caps = True
+    cu.bevel_depth = w; cu.bevel_resolution = bev; cu.use_fill_caps = True
     sp = cu.splines.new('POLY'); sp.points.add(1)
     sp.points[0].co = (*p0, 1); sp.points[1].co = (*p1, 1)
     ob = bpy.data.objects.new(name, cu); ob.data.materials.append(material)
@@ -83,7 +83,7 @@ if g:
                 dist = ((Vector(p0) + Vector(p1)) / 2 - Vector(g.get('centre', [0, 0, 0]))).length
                 f = max(0.0, 1 - dist / R)
                 if f <= 0.02: continue
-                tube(p0, p1, gw, mat(gc, 0.55 * f * f, 'grid', lit=False), 'grid')
+                tube(p0, p1, gw, mat(gc, 0.55 * f * f, 'grid', lit=False), 'grid', bev=1)
 
 for i, a in enumerate(spec['arrows']):  # STRAIGHT from origin (53609)
     material = mat(a['col'], 0.33 * a.get('alpha', 1.0), f"m{i}")
@@ -110,7 +110,7 @@ for j, x in enumerate(spec.get('extra', [])):
 for j, wset in enumerate(spec.get('wire', [])):  # wire-diagram boats (C8)
     material = mat(wset.get('col', [150, 220, 235]), 0.5, f"wire{j}")
     for p0, p1 in wset['lines']:
-        tube(tuple(p0), tuple(p1), wset.get('w', 0.008), material, f"wire{j}")
+        tube(tuple(p0), tuple(p1), wset.get('w', 0.008), material, f"wire{j}", bev=2)
     tips[wset.get('name', f'wire{j}')] = wset.get('label_at', wset['lines'][0][0])
 
 for j, b in enumerate(spec.get('boxes', [])):
@@ -163,7 +163,7 @@ light('fill', cl + (rt * 0.9 - up * 0.3) * D * 0.7, 160 * (D / 7) ** 2, 4.0, (0.
 bpy.context.view_layer.update()
 sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear()
 rl = nt.nodes.new('CompositorNodeRLayers'); gl = nt.nodes.new('CompositorNodeGlare')
-gl.glare_type = 'FOG_GLOW'; gl.quality = 'HIGH'; gl.size = 7; gl.threshold = 0.9; gl.mix = 0.0
+gl.glare_type = 'FOG_GLOW'; gl.quality = 'MEDIUM'; gl.size = 7; gl.threshold = 0.9; gl.mix = 0.0
 cp = nt.nodes.new('CompositorNodeComposite')
 nt.links.new(rl.outputs['Image'], gl.inputs['Image']); nt.links.new(gl.outputs['Image'], cp.inputs['Image'])
 sc.render.filepath = OUT; sc.render.image_settings.file_format = 'PNG'

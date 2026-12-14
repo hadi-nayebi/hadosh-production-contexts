@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "CONVERGE-1505-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B009.md",
+   "context/B056.md",
+   "context/B057.md",
+   "context/B059.md",
+   "jobs/ctx/54296.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B009.md": [
+    43089,
+    43716
+   ],
+   "B056.md": [
+    229453,
+    229958
+   ],
+   "B057.md": [
+    103763,
+    104544
+   ],
+   "B059.md": [
+    130472,
+    131138
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge r-616..r-622/t-122 governing rows B009 B021 B049 B056 B057 B059 + L-821..L-825 + hub",
+  "enqueued_at": 1797279221.6839035
+ },
+ {
+  "job_id": "SYNC-MERGE-1517",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20555.md",
+   "jobs/ctx/53329.md",
+   "jobs/ctx/53369.md",
+   "jobs/ctx/53969.md",
+   "jobs/ctx/54009.md",
+   "jobs/ctx/54176.md",
+   "jobs/ctx/54216.md",
+   "jobs/ctx/MANIFESTO-1500-1214.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1517",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/blender_u06_v5.py",
+   "context/units/unit-06/panels_v5.py",
+   "context/units/unit-06/panels_v5/spec_p01.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 276,
+  "lines_removed": 498,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
