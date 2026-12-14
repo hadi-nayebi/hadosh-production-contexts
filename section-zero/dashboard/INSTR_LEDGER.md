@@ -87,3 +87,5 @@
 - 2026-12-14 08:44 EST improved: status-segment/adoption gate test_v154 planted (trailing100% vs mid-line, ### OPEN, ADOPT vs REJECT) · signal: requests done_unmoved=[] after REQUESTS move + operating==adopted next 3 collects · Check: 09:44 EST · verified: v153 live-film-time kept (film_changed 08:37 B005 head, snapshot775)
 
 - 2026-12-14 09:41 EST improved: adoption-clause + dup-fm gate test_v155 planted (REJECT-first, stale-duplicate-last) · signal: operating=ELEVATED adopted=hq-ack + duplicate_fm_dangerous_count falls next 3 collects · Check: 10:44 EST · verified: v154 status-segment kept (requests done_unmoved=[R-CHART-CORRECT] snapshot787), operating adoption now ELEVATED (v154 parser missed REJECT-first form)
+
+- 2026-12-14 10:41 EST improved: stale-face gate test_v156 planted (ESC row-fm dl + redo guard, delta split, desc-ahead) · signal: esc dl==row fm and desc_ahead=[U07] next 3 collects · Check: 11:41 EST · verified: v155 adoption kept ELEVATED backlog7, dup-dangerous 16->8 flag0944 check10:45

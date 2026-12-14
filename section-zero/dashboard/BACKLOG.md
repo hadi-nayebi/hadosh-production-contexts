@@ -1,3 +1,12 @@
+## 2026-12-14 10:41 batch (hourly improve, collector v156, snapshot799)
+- [x] ESC dl froze at STRATEGY t (48252 re-dated 11:10 beside dl10:40 face) -> v156 row-fm dl, redo-parent guard, due<=30 count
+- [x] plan-ready delta+20 mixed noncanonical19+drop1 (history108/canonical88) -> v156 split face, history107 now
+- [x] U07 desc_v5 09:30 invisible beside PDF v4 chip -> v156 desc_ahead chip 'desc v5 in progress'
+- [x] workers 4/4 beside STATUS busy3/agents1 unlabelled on face -> v156 mismatch face_label
+- [x] Noema unverified buried in verdict + UPDF blank scores U07/U09/U10/U14 -> v156 face_label + 'no score' stage_label
+- [ ] Page verify 412: inspect started 10:41, TRENDS/BEATS labels + overflow owed
+- [ ] REF stale 13/14, U07 REF ok0/13 — Context REF refresh row owed if still stale next run
+
 - [x] 2026-12-14 06:44 collector v152 five problems: (1) plan-ready history119 beside film96 unlabelled face -> face_label universe delta+23; (2) shared pack4 beside approved5 (06:31) -> pack_gap/face_label, fresh collect pack5/5 unit-05.pdf; (3) ESC unclaimed7 due<=30m invisible in strategy band -> esc_face_label+claimable; (4) tree film units15 all 0 beats beside context14 -> units_face_label; (5) lessons missing L-744..749 stamp L-743 -> Applied rows + stamp L-749, missing[]. test_v152 PASS snapshot751 pushed. OPEN: page shows new face_labels + owed TRENDS/BEATS wording, flags0644 checks07:15/07:30.
 - [ ] 2026-12-14 05:42 inspect v151 390px overflow0 FILM verified; page owed: TRENDS strategy fin/rev + pending definition labels (67 vs 85/h, 27 vs 11), EST on staged-read/backlog/next-check/since, BEATS '10 locked-not-approved (14/14 transcripts locked)', VISUAL UNITS live definition, expanded TRENDS 412 capture.
 - [x] 2026-12-14 05:40 collector v151 five problems: (1) stretch live_known from capped60 ids -> U6-U14 0/false beside known195 -> ids_all full set; (2) stretch() ignored unit-NN.json frags + point beats excluded -> live=false U3-U14 beside frags19/19 -> unit_frags + point counts; (3) beats_not_build_done capped40/103 no count -> count/shown/note; (4) red_why omitted staged14.8s shorter than live -> named, flag0540-1; (5) lessons stamp L-736 lag7 missing[] -> stamp L-743. test_v151 PASS snapshot738 pushed. OPEN: inspect verify, flags0540 checks06:25/06:30, flag0530-1 check06:30 root40811 done-unreviewed05:35.

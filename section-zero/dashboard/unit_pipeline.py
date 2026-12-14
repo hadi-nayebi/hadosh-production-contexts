@@ -201,6 +201,7 @@ def build(plans_dir, beats_panel=None, live_frags=None):
         elif _chip:
             updf["row_pct"] = updf.get("pct"); updf["score"] = None; updf["pct"] = None
             updf["pct_label"] = f"no PDF score in chip — no bar (row state {updf.get('stage')}, row_pct {updf.get('row_pct')})"
+            if "no score" not in updf.get("stage_label",""): updf["stage_label"] = updf.get("stage_label","") + " · no score"  # v156 U07/U09/U10/U14 blank score beside PDF vN
         if ref.get("ref_rows") is not None and meta.get("beats") and ref["ref_rows"] != len(meta["beats"]):
             ref["ref_rows_note"] = ("REF rows %d vs unit beats %d — hinge part counted in REF (see REF.md line 1), not an extra beat" % (ref["ref_rows"], len(meta["beats"])))
         rows.append({
