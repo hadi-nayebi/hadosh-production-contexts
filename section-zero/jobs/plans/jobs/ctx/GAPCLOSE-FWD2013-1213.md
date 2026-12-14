@@ -4,12 +4,12 @@ row: GAPCLOSE-FWD2013-1213
 beat: B066
 family: GAPCLOSE
 stage: verify
-status: done-unreviewed
+status: claimed
 owner: noema
 lane: noema
 sublane: forward
-claimed_by: noema-forward
-updated: "2026-12-13 20:14 EST"
+claimed_by: dispatcher
+updated: "2026-12-13 23:09 EST"
 attempts: 1
 target_file: "plans/context/units/unit-07/pause_audit_fwd2013.md"
 report: "plans/context/units/unit-07/pause_audit_fwd2013.md fwd2013-1213"

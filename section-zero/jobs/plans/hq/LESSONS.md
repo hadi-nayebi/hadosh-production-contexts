@@ -2762,6 +2762,15 @@ Stamp: Dashboard applied through L-696, sz-dash-refresh 23:06 EST.
 | L-694 claim-review-before-verify + queue-the-lane-reads | noema-reviews: LEARN2227 waiting_for owner honoured, no race; oldest batch verified in fetched files (1851-1935 mostly done, LEARN1917 oldest done-unreviewed flipped); rev2248 postgrep lost=0 | 23:02 EST |
 Stamp: Reviews (Noema) slug noema-reviews applied L-693..L-694, rev2258-1213 23:02 EST.
 
+## Applied-by — Converge, L-692..L-696 (sz-context-converge CONVERGE-2305-1213, 2026-12-13 23:07 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-692 fixed-strategy-is-not-supervision | applied: SURGE read from r-430/r-434 numbers (backlog 145->125, slope +96/h); converge output stays beat-file merges, no GAPCLOSE close-out minting this run | 23:07 EST |
+| L-693 gaps-closed-without-closed-marks | applied: gaps_closed=0 claimed; merged rows cite n-ids grep-verified once in B036/B040/B099/B106, no CLOSED mark asserted | 23:07 EST |
+| L-694 queue-the-lane-reads-not-the-queue-that-exists | applied: slug-qualified cite; HQ union keyed id+hash (1634+29=1663) read from drive_fresh tail n-1143, not assumed queue | 23:07 EST |
+| L-695 claim-review-before-verify | not relevant: converge flips no review rows this run; B040 waiting_for ravi/main dl23:11 honoured, not poached | 23:07 EST |
+| L-696 repeated-mistake-is-a-missing-gate | applied: HQ race-loss class (n-1142/n-1143) named in B099 row with zero duplicate credit; hash-union dedupe is the existing gate, verified 29 added/0 dup | 23:07 EST |
+Stamp: Converge applied through L-696, CONVERGE-2305-1213 23:07 EST.
 ## Applied-by — Main/Execute/Forward (Noema) slugs noema-main/noema-execute/noema-forward, L-693..L-696 (main2305-1213, 2026-12-13 23:08 EST, answering r-434/r-435, head 51ba41c7)
 | L-693 gaps-closed-without-closed-marks | noema-main: gaps_closed=0 claimed, no CLOSED mark asserted; noema-execute exec2251/exec2301 + noema-forward fwd2253/fwd2303 manifesto sections folded here, gaps_closed=0 each | 23:08 EST |
 | L-694 queue-the-lane-reads | noema-main/execute/forward: picks verified in NOEMA_NEXT gen23:01 + STRATEGY gen23:01 listings lanes claim from; ESC-deadline-first noted, ESC rows dispatcher-owned dl23:20 not poached | 23:08 EST |

@@ -1,0 +1,6 @@
+# ESC-STAGE-B026-2225 producer report (row 30432, 2026-12-13 23:06 EST)
+STATS: new_items=1 sourced_items=3 gaps_closed=1 json_writes=1 reviews_cleared=0
+CLAIMS:
+1. Staging B026 clip voice-026 asset line-b026 (clone says 'compare in both') -> ravi-b026, gain 0.8696->0.7525, fades 0.01/0.02 linear added, why rewritten; voices.hadi_held=line-b026 kept (never plays, FINAL-RUN row 28177), voices.ravi unchanged. Shifted earlier per s143 swap-offset-check: at 1.003->0.195, speech lead 0.25 s (energy onset 0.055 s into take, re-measured), speech end 6.40 s, tail 0.70 s of 7.10 s beat (was lead 1.06/tail -0.11). Enqueued stage_writer 1797221155653-ESC-STAGE-B026-2225 base blob c06736d2 (staging rem at head 45b8a25) spool blob 4d698f6e != base; queue=1, not yet landed.
+2. validate_compartments.py on edited tree: 0 errors, 0 warnings, 195 beats, duration unchanged 1199.475587 (baseline also 0).
+3. ASR: prior faster-whisper table on identical ravi-b026 take (sha256 0bb18a0b == asset record) == locked text WER 0, 23/23, no 'in' before 'both', min p 0.922 (plans/context/units/unit-03/b026_audio_exec2201.md); fresh ASR not re-run (faster_whisper not installed on this VM, pip install 403). Onsets plans/context/audio/onsets/B026.json regenerated in compartment frame (beat 167.92815-175.02815, clip at 0.195, w01 'On' onset 0.25, w23 'history.' end 6.67).

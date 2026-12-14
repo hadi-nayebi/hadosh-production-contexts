@@ -1,0 +1,194 @@
+[
+ {
+  "job_id": "MANIFESTO-2300-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2300-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "jobs/ctx/MANIFESTO-2300-1213.md",
+   "manifesto/20261213-23.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "MANIFESTO-2300-1213.md": [
+    0,
+    455
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 23:00",
+  "enqueued_at": 1797221082.040613
+ },
+ {
+  "job_id": "GAPCLOSE-REV1728-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1728-1213-R.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "dispatcher fresh review ok1/wrong2 effective no; 1548 regressed+rev1858 fix, FWD1723 reversed, MAIN1725 stands; flip done, mint -R pending",
+  "enqueued_at": 1797221140.239682
+ },
+ {
+  "job_id": "GAPCLOSE-MAIN2005-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-MAIN2005-1213.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "REVIEW done effective yes: grep main2005-1213 manifesto-21=3 row=2 pre-block",
+  "enqueued_at": 1797221148.819015
+ },
+ {
+  "job_id": "CTXREV-1953-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25716.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong1",
+  "enqueued_at": 1797221152.9448843
+ },
+ {
+  "job_id": "UPDF-99-U04-V7",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-99-U04-V7.md",
+   "context/units/unit-04/build_pdf_u04_v7.py",
+   "context/units/unit-04/build_v7.log",
+   "jobs/ctx/UPDF-99-U04-V7.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "UPDF-99-U04-V7.md": [
+    0,
+    459
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U04 v7 real 99: P7 green ray, page1 header, truthful subtitle, fresh v16 PASS",
+  "enqueued_at": 1797221161.9280908
+ },
+ {
+  "job_id": "ESC-STAGE-B026-2225",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B026.json",
+   "context/reports/ESC-STAGE-B026-2225.md",
+   "jobs/ctx/30432.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 53,
+  "beat_bytes": {
+   "ESC-STAGE-B026-2225.md": [
+    0,
+    1359
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B026 clone->ravi-b026 staged enqueue 1797221155653, at 1.003->0.195 lead 0.25, validator 0, onsets regenerated; row done-unreviewed",
+  "enqueued_at": 1797221180.8144112
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-230640.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0ded921 ledger (1 jobs)",
+  "enqueued_at": 1797221200.3273041
+ },
+ {
+  "job_id": "UPDF-VERIFY-U03-FRAMES-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27937.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797221207.4230042
+ },
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28845.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797221209.4165392
+ },
+ {
+  "job_id": "SYNC-MERGE-2307",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26257.md",
+   "jobs/ctx/30472.md",
+   "jobs/ctx/GAPCLOSE-FWD2013-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2007-1213.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2307",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/v6cwork/render/p123.proj.json",
+   "hq/ORCH_AUDIT.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

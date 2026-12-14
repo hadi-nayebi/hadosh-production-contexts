@@ -50,7 +50,7 @@ d.text((mar + 60, 140), f"Consolidated: {score:g}%", font=fnt(150, True), fill=I
 d.text((mar + 60, 340), f"{C['eta_final_est']}", font=fnt(50, True), fill=(120, 80, 10))
 d.text((mar + 60, 425), C['cover_note'], font=fnt(36, True), fill=(30, 110, 50))
 d.text((mar + 60, 468), ('80% GATE PASS — every panel has a visual · 2x2, each image once' if GATE_OK else f'80% GATE FAIL (capped 79): {GATE["fails"]}'), font=fnt(30, True), fill=(30, 60, 150) if GATE_OK else RED)
-d.text((mar + 60, 503), 'PANELS v7 by code: houseboat tag whole; P7 coracle ray green, P7-P9 arrows teal', font=fnt(27, True), fill=(30, 60, 150))
+d.text((mar + 60, 503), 'PANELS v7 by code: houseboat tag whole; P7-P9 coracle ray green, fans teal', font=fnt(27, True), fill=(30, 60, 150))
 bx0, bx1 = mar + 1900, W - mar - 60
 d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210)); d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
 d.text((bx0, 315), 'CLOCK: live v97 (12f52f4b), mixed mode · + beat-local offsets', font=fnt(36, True), fill=RED)

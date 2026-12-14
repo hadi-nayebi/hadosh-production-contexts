@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ESC-STAGE-B026-2225",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "stage/done-unreviewed: B026 voice-026 clone line-b026 -> ravi-b026, at 1.003->0.195 lead 0.25 tail 0.70 (row 30432)",
+  "files": [
+   "system/scenes/section-zero/b026-030.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0ded92184d9ace14ffc00faf3e401ef8d3899c97"
+ }
+]
