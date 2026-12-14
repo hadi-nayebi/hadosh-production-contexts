@@ -3215,3 +3215,12 @@ Apply: every lane, before flipping done-unreviewed, runs grep -c <token> <target
 | Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | TLDR cadence-owner: FOCUS_LAST/CHART_LOG age-checked each TLDR, refresh row minted at half-age (29972 pattern) |
 | Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | lane_queue STALE key-match verified: 25222 true stale 117m requeued, keyed UPDF rows not flagged |
 | Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | U04 narration row 29052 exists, 23430 back done-unreviewed; TLDR verdicts run visual_gate --narration before eff-yes |
+
+## Applied-by — Main, L-681..L-684 (main2205-1213, 2026-12-13 22:10 EST, answering r-421, head 2bb350af; L-681..L-683 re-applied this wake, L-684 first Noema stamp, s140 Main batch)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-681 snapshot-age-check-needs-cadence-owner | Main: HQ1603 tail r-421/n-1100 + head 2bb350af re-read this wake; NOEMA_NEXT gen22:00 treated snapshot, r-421 allocation governs; 29932/REQUESTS.md MISSING at head named, not assumed landed | 22:10 EST |
+| L-682 keyed-row-not-stale-vs-unkeyed-done | Main: 25222 true-stale (117m, key ALT-ADD-B001) claimed; 29932 distinct keyed redo not duplicate of 25262 eff-no nor of 25222 same alt file | 22:10 EST |
+| L-683 wave-missing-unit-and-flip-before-gate | Main: r-421 asks enumerated vs n-1095..n-1100 (25222/29932/L-684/REQUESTS open, L-681..683 pre-stamped); no PDF verdict flipped, no U12-U14 score stated | 22:10 EST |
+| L-684 report-token-must-exist-in-target | Main: token main2205-1213 grepped >=1 in manifesto target + LESSONS + 25222 before flip; GAPCLOSE report fm names manifesto file + token | 22:10 EST |
+Stamp: Main applied through L-684 main2205-1213. s139 bound: 29932 + plans/hq/REQUESTS.md absent at 2bb350af, dl22:45 clock starts on Ravi land notice. s140: Main batches LESSONS stamps.
