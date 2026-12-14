@@ -295,12 +295,12 @@
   },
   "ravi-b047": {
    "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
-   "sha256": "82e38adcf195d44da20998957c1277d21152067f4a9ee72276b6ed7b9f243b13",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B047: \"Where could its arrow go? There's no direction left in this room that's perpendicular to all three.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.771 syl/s); new take tts speed 88, not time-stretched, pace 5.076 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 5.200708,
+   "sha256": "aa1a4db0926f9a84d9fe4a75b78b0e3012c028ebe86236bc9f4d7152e7c35754",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B047: \"Where could its arrow go? There's no direction left in this room that's perpendicular to all three.\". ESC-AUD-PACE-B047-1430 retake 2026-12-14: live take measured 4.686 syl/s speech-only, below band 4.8-5.4; new take tts speed 105, not time-stretched, pace 5.219 syl/s speech-only (pace_counter.py, 24 syl / 4.599 speech-s), ASR base.en+small.en word-exact, LUFS -20.64 matched to prior staging take. One-for-one swap when the final clone take exists.",
+   "dur_s": 5.308333,
    "speech_s": [
-    0.26,
-    4.93
+    0.085,
+    5.17
    ]
   },
   "ravi-b048": {
@@ -416,7 +416,7 @@
     "id": "voice-b047",
     "asset": "ravi-b047",
     "gain": 0.891,
-    "why": "B047 line, Ravi placeholder (audio layer retake): locked wording, pace 5.076 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "why": "B047 line, Ravi placeholder (audio layer retake): locked wording, pace 5.219 syl/s speech-only (ESC-AUD-PACE-B047-1430), never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b047",
