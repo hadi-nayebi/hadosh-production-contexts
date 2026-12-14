@@ -1106,6 +1106,28 @@ def _review_skip_reason(d, who, now):
     if frozen is not None:
         return f'frozen beat B{frozen:03d} (Hadi B041-B048 freeze, never flip/review)'
     return ''
+def flip_guard(d, who, now=None):
+    """GATE-REVIEW-CLAIM-ENFORCE-0843 (row 47437, learn0917-1214): why who may
+    NOT flip row d, or '' if the flip may proceed. Claim was enforced only
+    inside jobcommit: 08:43 claim-review handed 43211 live-claimed by
+    noema-execute, 08:47 a flip landed on 43531 under reviews' live claim.
+    Any flip path (jobcommit or direct-token) must run flip-check first."""
+    if review_claim_live(d, now) and (d.get('review_claimed_by') or '').lower() != who.lower():
+        return (f"flip refused: review claim live: {d.get('review_claimed_by')} at "
+                f"{d.get('review_claimed_at')} (ttl {REVIEW_CLAIM_TTL}m), holder flips")
+    return ''
+def prepare_guard(d, who, now=None):
+    """Claim-stamp BEFORE prepare (r-543 adopted n-1406 into row 47437):
+    stale-head aborts are zero-credit but recurring because lanes prepare
+    flip bytes against a head that moves. Preparing a flip without your own
+    live in-tree claim stamp is refused: stamp review_claimed_by first
+    (claim-review), then prepare, then flip-check at commit."""
+    r = flip_guard(d, who, now)
+    if r: return r
+    if not (review_claim_live(d, now) and (d.get('review_claimed_by') or '').lower() == who.lower()):
+        return (f"prepare refused: no live claim stamp for {who} on this row; "
+                f"claim-stamp in-tree before preparing flip bytes")
+    return ''
 def claim_review_detailed(who, n=1, now=None, dry_run=False):
     """(got_paths, skipped[(label, reason)], backlog_total). skipped covers
     every done-unreviewed row not handed out when fewer than n were claimed,
@@ -1207,6 +1229,37 @@ def test_review_claim():
                 shutil.rmtree(tmp3)
         finally:
             shutil.rmtree(tmp2)
+            # GATE-REVIEW-CLAIM-ENFORCE-0843 planted (row 47437): 43211 case
+            # live other claim is skipped by claim-review AND flip-refused;
+            # 43531 case flip under other live claim refused, holder passes;
+            # claim-stamp-before-prepare: no own stamp refused, holder passes.
+            tmp4 = tempfile.mkdtemp(); CTX = tmp4; _ROWS_CACHE.clear()
+            try:
+                now4 = _now_est(); stamp4 = now4.strftime('%Y-%m-%d %H:%M') + ' EST'
+                open(os.path.join(tmp4, '940.md'), 'w').write(
+                    '---\nid: HELD-43211\nrow: 940\nlane: teamwork\nowner: teamwork\nclaimed_by: teamwork\n'
+                    'beat: B049\nstatus: done-unreviewed\ncreated: "2026-12-13 08:00 EST"\n'
+                    f'review_claimed_by: "noema-execute"\nreview_claimed_at: "{stamp4}"\n'
+                    'target_file: "x/h.md"\n---\nbody\n')
+                open(os.path.join(tmp4, '941.md'), 'w').write(
+                    '---\nid: FREE-ROW\nrow: 941\nlane: teamwork\nowner: teamwork\nclaimed_by: teamwork\n'
+                    'beat: B049\nstatus: done-unreviewed\ncreated: "2026-12-13 09:00 EST"\n'
+                    'target_file: "x/f.md"\n---\nbody\n')
+                got4, skipped4, _ = claim_review_detailed('reviews', 2, dry_run=True)
+                held = [d for d in rows() if str(d.get('row')) == '940'][0]
+                free = [d for d in rows() if str(d.get('row')) == '941'][0]
+                ok_gate = (len(got4) == 1 and got4[0].endswith('941.md')
+                           and any('review claim live: noema-execute' in r for _, r in skipped4)
+                           and 'flip refused' in flip_guard(held, 'dashboard')
+                           and flip_guard(held, 'noema-execute') == ''
+                           and flip_guard(free, 'reviews') == ''
+                           and 'prepare refused' in prepare_guard(free, 'reviews')
+                           and 'refused' in prepare_guard(held, 'reviews')
+                           and prepare_guard(held, 'noema-execute') == '')
+                print('CLAIM-ENFORCE-0843', 'PASS' if ok_gate else 'FAIL', got4, skipped4)
+                ok = ok and ok_gate
+            finally:
+                shutil.rmtree(tmp4)
         print('REVIEW-CLAIM TEST', 'PASS' if ok else 'FAIL', a, b, rest); return ok
     finally:
         CTX = old; _ROWS_CACHE.clear(); shutil.rmtree(tmp)
@@ -1215,6 +1268,18 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit(2)
     if a[0] == '--test-review-claim': sys.exit(0 if test_review_claim() else 1)
+    if a[0] in ('flip-check', 'prepare-check'):
+        if len(a) < 3: print(f'usage: lane_queue.py {a[0]} <who> <row> [row...]', file=sys.stderr); sys.exit(2)
+        who = a[1]; guard = flip_guard if a[0] == 'flip-check' else prepare_guard
+        by_row = {str(d.get('row')): d for d in rows()}
+        bad = 0
+        for rn in a[2:]:
+            d = by_row.get(rn)
+            if d is None: print(f'# {a[0]} {rn}: REFUSED row not found'); bad += 1; continue
+            r = guard(d, who)
+            print(f'# {a[0]} {rn} {d.get("id","?")}: ' + (r or 'OK'))
+            bad += bool(r)
+        sys.exit(4 if bad else 0)
     if a[0] == 'claim-review':
         if len(a) < 2: print('usage: lane_queue.py claim-review <who> [--n K] [--dry-run]', file=sys.stderr); sys.exit(2)
         who = a[1]; k = int(a[a.index('--n') + 1]) if '--n' in a else 1
