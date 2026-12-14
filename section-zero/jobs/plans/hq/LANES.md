@@ -25,8 +25,8 @@
 ## PDF APPROVAL PRIORITY (Hadi 2026-12-13 18:03)
 "Only Unit 1 is 100%. When am I going to approve these PDFs so the rest of the jobs feed on this context?" → the PDF layer runs at the same priority as the JSON layer, never behind it.
 Order of claim inside the context lane (and for any spare capacity): the unit NEAREST Hadi approval first, in story order:
-1. U2 → U3 → U4 (visuals stamped; 99% consolidation, then Hadi's 1%) — one unit shown to Hadi as soon as it is a real 99%, never batched.
-2. U7 (79.25, all panels real) → U5 / U6 (visual rebuild to real 3D) → U9 → U8 → U10/U11.
+1. U1–U4 APPROVED (U4 v7 2026-12-14 03:44; its release rows 35917–37997 come first in the context/reviews lanes). Next: U5 (v6f checked, waiting on Hadi's visual stamp) — one unit shown to Hadi as soon as it is a real 99%, never batched.
+2. U5 → U7 (all panels real) → U6 (visual rebuild to real 3D) → U9 → U8 → U10/U11.
 3. U12–U14 (Noema).
 An approved PDF immediately releases its APPLY/VERIFY rows (held behind JSON-COMPARTMENTS for JSON writes, but REF/beat-file/context alignment runs at once).
 

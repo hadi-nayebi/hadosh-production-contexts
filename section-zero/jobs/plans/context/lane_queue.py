@@ -303,6 +303,9 @@ def main99_units():
                     units |= {u.zfill(2) for u in re.findall(r'\bU(\d{1,2})\b', line.split(':', 1)[0])}
     except OSError:
         pass
+    # U04-RELEASE-0344: an APPROVED unit is never a main-chat 99% unit; the stale U04 line hid its 44
+    # release rows from Context. Approval file on disk wins over the prose list.
+    units = {u for u in units if not glob.glob(os.path.join(CTX, '..', '..', 'context', 'units', f'unit-{u}-APPROVED-v*.pdf'))}
     _M99[ALLOC] = units
     return units
 def main99_skip(d):

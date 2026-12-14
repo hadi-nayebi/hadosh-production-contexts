@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "ESC-LESSONS-ROTATE-0350",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LESSONS-ROTATE-0350.md",
+   "hq/LESSONS_ARCHIVE_20261214-0354.md"
+  ],
+  "lines_added": 264,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-LESSONS-ROTATE-0350.md": [
+    0,
+    768
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "rotate LESSONS.md 285960B->255020B, 31 oldest sections verbatim to LESSONS_ARCHIVE_20261214-0354.md, ids preserved, stamp-batch budget kept in head",
+  "enqueued_at": 1797238509.0768144
+ },
+ {
+  "job_id": "ALARM-CLOSE-8-0315",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/35321.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row35321 recheck 03:56: 2245-1/2245-2 still faulting, 2144-1 unacked aged out of 6h window; escalated dispatcher-esc-alarm-terminal-0353-1214 to dashboard (all 3 superseded) dl04:15; released pending, check not met",
+  "enqueued_at": 1797238648.3110437
+ },
+ {
+  "job_id": "GAPCLOSE-REV2128-1213-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV2128-1213-R.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review effective yes ok3/wrong0: 19473 pending consistent eff-no, grep rev2128-1213-R 1/4",
+  "enqueued_at": 1797238654.3290305
+ },
+ {
+  "job_id": "SYNC-MERGE-0359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35670.md",
+   "jobs/ctx/35750.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0359",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-04/APPLY_WAVE.md",
+   "context/units/unit-04/APPROVED.md",
+   "hq/ALLOCATION.md",
+   "hq/FOCUS.md",
+   "hq/LANES.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    0,
+    9929
+   ],
+   "APPROVED.md": [
+    1015,
+    1459
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

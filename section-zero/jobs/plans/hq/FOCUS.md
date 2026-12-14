@@ -2,14 +2,14 @@
 
 Set by Hadi. Main chat (Ravi) rewrites this file the same turn Hadi shifts the work. Every TLDR reads it FIRST, and leads with why this report matters for the current work. When the workflow changes, the report and the chart change with it; nothing here is permanent.
 
-Last set: 2026-12-13 22:07 EST (Hadi 22:06: 4 main areas + F5 side quests) (F1/F5 updates below); areas set 19:59 EST (Hadi: "your TLDR should always be focusing and bringing the reason why this is a good TLDR for the current work… the chart also needs to be more aligned with current focus").
+Last set: 2026-12-14 03:56 EST (F1: Unit 4 approved, U04-RELEASE-0344); before that 2026-12-13 22:07 EST (Hadi 22:06: 4 main areas + F5 side quests) (F1/F5 updates below); areas set 19:59 EST (Hadi: "your TLDR should always be focusing and bringing the reason why this is a good TLDR for the current work… the chart also needs to be more aligned with current focus").
 
 ## Areas, in priority order
 
 Exactly FIVE areas (Hadi 22:06): F1–F4 = main extended focus, F5 = side quests. Chart = five panels in this order.
 
 ### F1 — PDF layer: storyboards for all 14 units
-Why now: approved unit PDFs are the reference every beat file, context row and JSON value must match. Approved at 100%: U1 (v9, 2026-12-12), U3 (v5, 21:27), U2 (v5 "twice", 21:48). Order: U4 (v7: houseboa tag + visual narration; Hadi wants to approve it when ready, 21:43) → U5 v6 (Hadi rejected v5 visuals 21:41; feedback unit-05/HADI_FEEDBACK_20261213-2141.md incl. phantom-origin split 21:52, transcript unchanged) → U7 → U6 → U9 → U8 → U10/U11 → U12–U14. NEW RULE (Hadi 21:41/21:48): every panel in every unit PDF carries a written visual description beside it + a Visual Storytelling section (plans/context/units/VISUAL_NARRATION_STANDARD.md); no PDF ≥80 without them; approved U1/U2/U3 get appendices.
+Why now: approved unit PDFs are the reference every beat file, context row and JSON value must match. Approved at 100%: U1 (v9, 2026-12-12), U3 (v5, 21:27), U2 (v5 "twice", 21:48), U4 (v7, 2026-12-14 03:44; release rows 35917–37997, unit-04/APPLY_WAVE.md). Order: U5 v6f next (checked, held 79 until Hadi stamps visuals; feedback unit-05/HADI_FEEDBACK_20261213-2141.md incl. phantom-origin split, transcript unchanged) → U7 → U6 → U9 → U8 → U10/U11 → U12–U14. Measure the U4 release too: APPLY/ANCHOR/VERIFY rows done of 44. NEW RULE (Hadi 21:41/21:48): every panel in every unit PDF carries a written visual description beside it + a Visual Storytelling section (plans/context/units/VISUAL_NARRATION_STANDARD.md); no PDF ≥80 without them; approved U1/U2/U3 get appendices.
 Measure per unit: newest version, score (capped 79 until clear real-3D visuals), fresh check confirmed/total, state (approved / real-99 awaiting Hadi / ≥80 shown / held <80), who owns it now. Headline: units approved, units at real 99, units shown, change since last TLDR.
 Sources: plans/context/units/unit-NN/ (consolidation*.json, fresh_check*.md, *storyboard-v*.pdf), ~/workspace/your_files/section-zero/unit-*-storyboard-*.pdf, row files for UPDF-* rows.
 
