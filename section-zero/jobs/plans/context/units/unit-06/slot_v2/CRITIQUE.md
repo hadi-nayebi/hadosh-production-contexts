@@ -20,5 +20,11 @@ Bar: every frame ≥ 8/10, scored by someone other than the maker against the re
 - frame_3_landed.png: score 5/10. Correct payline, but "time aboard" two small lines and the old words sit in the row above, so it reads as a one-step scroll, not a new pick.
 - Verdict: not done; Hadi should not see iteration 4.
 
-## Iteration 5 (current files) — status
-Not yet independently re-scored. See final report for the latest state.
+## Iteration 5 independent review (reviewer-subagent-e71dd89e)
+- frame_1_rest.png: score 6/10. Reels/story work, spoiler gone. Cabinet all chrome + black, no award glass / belly glass / colour like refs 1 and 4; top/door are empty grille boxes; lever thin with no visible boss.
+- frame_2_spin.png: score 5/10. Blur still stepped "barcode"; lever pose reads as swung sideways, not pulled.
+- frame_3_landed.png: score 6/10. Fresh pick reads correctly; "time aboard" clipped into the right pointer; carrying/time aboard smaller than price.
+- Verdict: not done.
+
+## Iteration 6 changes (producer)
+Lit fluted award glass (warm) in the header, deep-red fluted belly glass in the door (one non-chrome accent like refs 1/4), red emissive payline pointers, chunky chrome lever boss on the side so the pivot shows in silhouette, lever pull 48° → 60°, motion blur shutter 1.0 with 7 motion steps (draft shows continuous streaks instead of copies), "time aboard" stacked on two lines inside the reel face, per-reel width caps (0.86 / 0.86 / 0.76), machine x 2.18, scale 1.27.

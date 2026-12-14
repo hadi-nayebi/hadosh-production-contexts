@@ -58,6 +58,26 @@ def glass_mat():
     nt.links.new(mix.outputs[0], out.inputs['Surface'])
     return m
 
+
+def fluted(name, col, ecol, strength, rough=0.08, bands=55.0):
+    """iter6: fluted (ribbed) backlit glass like vintage award/belly glass, not a flat colour card."""
+    m = principled(name, col, rough=rough, coat=1.0, emit=strength, ecol=ecol)
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs['Scale'].default_value = bands
+    wv.inputs['Distortion'].default_value = 0.0
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = strength * 0.35; mr.inputs['To Max'].default_value = strength
+    gz = nt.nodes.new('ShaderNodeMapRange'); gz.inputs['From Min'].default_value = -0.5; gz.inputs['From Max'].default_value = 0.5
+    gz.inputs['To Min'].default_value = 1.0; gz.inputs['To Max'].default_value = 0.45
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+    nt.links.new(tc.outputs['Generated'], wv.inputs['Vector'])
+    nt.links.new(wv.outputs['Fac'], mr.inputs['Value'])
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector']); nt.links.new(sep.outputs['Z'], gz.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], mul.inputs[0]); nt.links.new(gz.outputs['Result'], mul.inputs[1])
+    nt.links.new(mul.outputs[0], b.inputs['Emission Strength'])
+    return m
+
 CHROME = principled('chrome', (0.92, 0.93, 0.95), rough=0.06, metal=1.0)
 SATIN = brushed('satin', (0.78, 0.79, 0.82), rough=0.22)
 BODY = principled('body', (0.40, 0.41, 0.44), rough=0.30, metal=1.0, coat=0.6)   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
@@ -69,6 +89,10 @@ REELRIM = principled('reelrim', (0.07, 0.072, 0.08), rough=0.35, metal=0.6)
 WORD = principled('word', (0.95, 0.95, 0.95), rough=0.3, emit=0.9, ecol=(1, 1, 1))
 KNOB = principled('knob', (0.015, 0.015, 0.018), rough=0.12, coat=1.0, spec=0.7)
 GLASS = glass_mat()
+# iter6 (reviewer e71dd89e): one non-chrome accent like refs 1/4: lit award glass on top, deep red belly glass, red payline pointers
+AWARD = fluted('awardglass', (0.05, 0.04, 0.03), (1.0, 0.60, 0.28), 1.5, bands=70.0)
+BELLY = fluted('bellyglass', (0.035, 0.004, 0.006), (0.75, 0.04, 0.035), 0.55, bands=45.0)
+REDPTR = principled('redptr', (0.6, 0.02, 0.02), rough=0.2, emit=4.0, ecol=(1.0, 0.05, 0.03))
 
 def link(o, m):
     o.data.materials.clear(); o.data.materials.append(m)
@@ -226,24 +250,24 @@ gl = bpy.context.object; gl.scale = (WIN_W, WIN_H, 1); link(gl, GLASS); gl.paren
 for s in (-1, 1):
     bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.035, depth=0.02, location=(s * (WIN_W / 2 - 0.035), FY + 0.03, WIN_Z),
                                     rotation=(math.pi / 2, 0, math.radians(90 if s < 0 else -90)))
-    p = bpy.context.object; link(p, CHROME); p.parent = M; p.rotation_euler = (math.pi / 2, math.radians(-90 * s), 0)
+    p = bpy.context.object; link(p, REDPTR); p.parent = M; p.rotation_euler = (math.pi / 2, math.radians(-90 * s), 0)
 
 # header: recessed dark-glass panel with chrome frame + ribs
-box('hdrPanel', (0, FY - 0.005, 1.84), (W - 0.22, 0.02, 0.22), GRAPH, bev=0.01, parent=M)
+box('hdrPanel', (0, FY - 0.005, 1.84), (W - 0.22, 0.02, 0.22), AWARD, bev=0.01, parent=M)
 hb = box('hdrFrame', (0, FY - 0.02, 1.84), (W - 0.16, 0.04, 0.28), CHROME, bev=0.015, parent=M)
 hc = box('hdrCut', (0, FY - 0.02, 1.84), (W - 0.24, 0.3, 0.20), CAV); boolean_diff(hb, hc)
-for i in range(4):
+for i in range(0):
     seg_cyl('hrib', (-(W - 0.32) / 2, FY - 0.012, 1.785 + i * 0.036), ((W - 0.32) / 2, FY - 0.012, 1.785 + i * 0.036), 0.007, SATIN, 16, parent=M)
 # ribbed chrome band under the window
 for i in range(6):
     z = 0.84 + i * 0.026
     seg_cyl('rib', (-W / 2 + 0.04, FY - 0.012, z), (W / 2 - 0.04, FY - 0.012, z), 0.011, CHROME, 20, parent=M)
 # lower door: lighter grey inset with chrome frame
-box('door', (0, FY - 0.012, 0.50), (W - 0.26, 0.03, 0.50), BODY_LT, bev=0.02, parent=M)
+box('door', (0, FY - 0.012, 0.50), (W - 0.26, 0.03, 0.50), BELLY, bev=0.02, parent=M)
 df = box('doorFrame', (0, FY - 0.02, 0.50), (W - 0.18, 0.04, 0.58), CHROME, bev=0.015, parent=M)
 dc = box('doorCut', (0, FY - 0.02, 0.50), (W - 0.26, 0.3, 0.50), CAV); boolean_diff(df, dc)
 # vent grille in the door (recessed dark slots, like ref1)
-for i in range(9):
+for i in range(0):
     box('slot', (0, FY - 0.03, 0.37 + i * 0.033), (W - 0.42, 0.012, 0.012), CAV, bev=0.004, parent=M)
 # coin tray
 tray = box('tray', (0, FY - 0.07, 0.19), (0.62, 0.16, 0.08), CHROME, bev=0.03, seg=5, parent=M)
@@ -272,12 +296,12 @@ for i in range(3):
     for k, wtxt in enumerate(WORDS[i]):
         phi = k * STEP
         bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d' % (i, k)
-        t.data.body = wtxt; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
-        t.data.size = 0.112; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
+        t.data.body = wtxt.replace(' ', '\n'); t.data.space_line = 0.78; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
+        t.data.size = 0.112 if ' ' not in wtxt else 0.098; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
         t.data.resolution_u = 6
         bpy.context.view_layer.update()
         wdt = t.dimensions.x
-        cap = RWID * (0.92 if ' ' in wtxt else 0.74)
+        cap = RWID * (0.86 if i < 2 else 0.76)
         if wdt > cap:
             t.data.size *= cap / wdt
         link(t, WORD); t.parent = piv
@@ -299,9 +323,10 @@ for s in (-1, 1):
 # ---------------- lever (right side face) ----------------
 HUBZ = 1.26
 box('leverPlate', (W / 2 + 0.012, 0.0, HUBZ), (0.025, 0.30, 0.34), CHROME, bev=0.012, parent=M)
-cylx('hub', (W / 2 + 0.06, 0.0, HUBZ), 0.11, 0.08, CHROME, 64, parent=M)
-cylx('hubCap', (W / 2 + 0.105, 0.0, HUBZ), 0.07, 0.03, SATIN, 64, parent=M)
-LP = empty('leverPivot', (W / 2 + 0.115, 0.0, HUBZ), parent=M)
+box('leverBoss', (W / 2 + 0.08, -0.04, HUBZ), (0.14, 0.40, 0.30), CHROME, bev=0.04, seg=5, parent=M)  # chunky side housing, visible in silhouette
+cylx('hub', (W / 2 + 0.18, 0.0, HUBZ), 0.12, 0.08, CHROME, 64, parent=M)
+cylx('hubCap', (W / 2 + 0.225, 0.0, HUBZ), 0.075, 0.03, SATIN, 64, parent=M)
+LP = empty('leverPivot', (W / 2 + 0.235, 0.0, HUBZ), parent=M)
 seg_cyl('crank', (0, 0, 0), (0.07, 0, 0), 0.03, CHROME, 24, parent=LP)
 seg_cyl('arm', (0.07, 0, 0), (0.07, 0.0, 0.86), 0.024, CHROME, 32, parent=LP)
 seg_cyl('collar', (0.07, 0, 0.80), (0.07, 0, 0.86), 0.034, CHROME, 32, parent=LP)
@@ -309,9 +334,9 @@ sphere('knob', (0.07, 0.0, 0.94), 0.085, KNOB, parent=LP)
 LP.rotation_euler = (math.radians(-6), 0, 0)  # rest: slightly back
 
 # place machine: right third, front turned toward camera
-M.location = (2.12, 0.65, -0.58)
+M.location = (2.18, 0.65, -0.52)
 M.rotation_euler = (0, 0, math.radians(-10))
-M.scale = (1.34, 1.34, 1.34); print("MSCALE", M.scale[:], "KEY")
+M.scale = (1.27, 1.27, 1.27); print("MSCALE", M.scale[:], "KEY")
 
 # ---------------- lights ----------------
 def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None):
@@ -336,7 +361,7 @@ cam.data.dof.use_dof = False
 sc.render.fps = 24; sc.frame_start = 1; sc.frame_end = 72
 def key_lever(f, deg):
     LP.rotation_euler = (math.radians(deg), 0, 0); LP.keyframe_insert('rotation_euler', index=0, frame=f)
-key_lever(1, -6); key_lever(6, -6); key_lever(12, 48); key_lever(22, 48); key_lever(32, -6)
+key_lever(1, -6); key_lever(6, -6); key_lever(12, 60); key_lever(22, 60); key_lever(32, -6)
 a_rest = REST_IDX * STEP
 for i, piv in enumerate(reels):
     stop = 44 + i * 8
@@ -366,9 +391,9 @@ cy.max_bounces = 8; cy.glossy_bounces = 5; cy.diffuse_bounces = 3; cy.transmissi
 cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_indirect = 6
 sc.render.resolution_x, sc.render.resolution_y = RW, RH; sc.render.resolution_percentage = 100
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.6
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 1.0
 for _o in bpy.data.objects:
-    _o.cycles.motion_steps = 4   # curved (not chord) rotation blur on reels/lever
+    _o.cycles.motion_steps = 7   # curved (not chord) rotation blur on reels/lever
 for o in sc.objects:
     try: o.cycles.motion_steps = 4
     except Exception: pass

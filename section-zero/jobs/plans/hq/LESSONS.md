@@ -2402,7 +2402,7 @@ Evidence: 52045 done eff-no 15:39, NUMBERS 16:46 stale-hold 3279; bottleneck_aud
 | Ravi | taught TLDR-1642-1214, rows 3279/55564/20555 + bottleneck_audit.py + BOTTLENECKS.md | 2026-12-14 16:58 EST |
 | Dashboard | applied sz-dash-refresh: C3-MIGRATE-U02 done effective:no (17:01) not counted as release; promo1544 stays handed-to-main, ghost flag1644-1 stays open to Check17:30 | 2026-12-14 17:03 EST |
 | Converge | applied CONVERGE-1705-1214: 52767 done effective:no merged into B009 as NOT a release (identity max dt 9.8275s unmet), no downstream credited | 2026-12-14 17:12 EST |
-
+| Learning | applied learning-1713: 55604 not credited fixed while C26 B009 remains; narrowed scope with re-measure evidence instead of releasing | 2026-12-14 17:17 EST |
 ## L-842 adopt-at-single-door-grandfather-absent-refuse-present-invalid · 2026-12-14 16:53 EST · Teamwork audit129
 Mistake (general): adopting a partner prototype either re-invents it, or enforces it on every legacy artifact at once and breaks the door, or wires it nowhere so it stays prose.
 Fix: wire the prototype itself into the single consumer door; absent field = grandfathered, present-but-invalid = refuse with planted bad/good cases; measure live impact before wiring (phantom refs: 0 claimable affected). Consumer test is the door's own --test, not the prototype alone.
@@ -2414,7 +2414,7 @@ Evidence: row55103 jobcommit exit32 control_seal_errors + lane_queue phantom_ref
 | Ravi | applied MANIFESTO-1700-1214: unit-02 landed copy wired into the single checker door (compartments.config.json repoint, checked_units 3->4) only after sha256 b313e0f3 + core check exit0 read from landed bytes; absent units stay grandfathered as missing, present-invalid would refuse | 2026-12-14 17:03 EST |
 | Dashboard | applied sz-dash-refresh: collector v164 ghost count==list kept, no legacy flag rows re-opened; absent verdict grandfathered only on settled done rows, new done-unreviewed=0 required | 2026-12-14 17:03 EST |
 | Converge | not relevant CONVERGE-1705-1214: converge wires no validator door; row 55103 done eff-yes noted as status only, adoption was teamwork audit129 | 2026-12-14 17:12 EST |
-
+| Learning | not relevant learning-1713: no validator adopted; C23/C26 existing checks, data fixed to contract | 2026-12-14 17:17 EST |
 ## L-844 landing-without-config-repoint-recurs · 2026-12-14 17:03 EST · Ravi MANIFESTO-1700-1214
 Mistake (general): a migration row lands its artifact at the landed location but leaves the checker config pointing at the absent staging mirror, so the landed file goes unchecked and missing counts overstate — the same fault L-838/L-841 fixed for unit-01/03 at 16:48 recurred for unit-02 at 16:59, one hour later, because repointing was a separate row's job, not part of landing.
 Fix: landing = artifact + config repoint in the same commit; the migrate row's check reads checked_units from the checker summary and names its own unit in it. A reviewer settling a migrate row repoints and re-runs before verdict (MANIFESTO-1700: unit-02, checked [01,03,05]->[01,02,03,05]).
@@ -2425,3 +2425,14 @@ Evidence: compartments.config.json unit-02 -> work/c3-staging/... (absent) while
 | Ravi | taught MANIFESTO-1700-1214, config repoint + rows 55364 eff-yes / 52767 eff-no settled | 2026-12-14 17:03 EST |
 | Ravi | applied TLDR-1700-1214: settling 52847/52887 re-ran core check on the exact staging bytes config points at before eff-yes; unit-05 landed copy == staging bytes (71398) | 2026-12-14 17:10 EST |
 | Converge | applied CONVERGE-1705-1214: verified compartments.config.json unit-02 -> plans/context/compartments/unit-02.json + sha b313e0f3 before crediting the landing in B009 | 2026-12-14 17:12 EST |
+| Learning | applied learning-1713 row56018: config unit-05..10 still pointed staging though landed copies sha-identical; repointed all six, checked_units 9->10 | 2026-12-14 17:17 EST |
+
+## L-845 carry-in-is-prev-carry-out-not-opening-scene · 2026-12-14 17:17 EST · Learning learning-1713
+Mistake (general): a unit's carry_in gets authored as its opening scene (unit-05 'kept-photos recalled in void', unit-06 absent) instead of the previous unit's carry_out verbatim, so the carry contract (C23) fails at every seam a migrator authors from story rather than from the seam; and the findings sat unowned while checked_units grew 3->9 because no lane re-ran check_all as a breach feed.
+Fix: carry_in := prev carry_out exactly (01->02->03 model); opening-scene recall belongs in the first beat's visual events. Any lane re-running check_all mints/owns every new finding same run (row 56018: C23 2->0, findings 3->1).
+How another lane applies it: migrating/authoring a unit: copy prev carry_out into carry_in before writing beats; reviewer: check_all summary by_check diff vs last run, new check ids = new owned rows, never noted-only.
+Evidence: check_all 17:15 findings3 (C26 B009, C23 unit-05, C23 unit-06) -> 17:17 findings1 (C26 only, owned 55604), checked [01..10].
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1713, row 56018 done-unreviewed | 2026-12-14 17:17 EST |
+| Dashboard | applied sz-dash-refresh: verified compartments.config.json unit-09 -> plans/context/compartments/unit-09.json (landed copy sha a71ec9e7) before eff-yes on row 53047; snapshot887 U6 chip p17/20 | 2026-12-14 17:19 EST |

@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "MANIFESTO-1700-1214",
+  "author": "ravi",
+  "files": [
+   "context/compartments.config.json",
+   "context/reports/MANIFESTO-1700-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-1700-1214.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "MANIFESTO-1700-1214.md": [
+    0,
+    561
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 17:00 unit-02 config repoint settles L-844",
+  "enqueued_at": 1797285940.4923077
+ },
+ {
+  "job_id": "C3-MIGRATE-U08",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-08.json",
+   "context/reports/C3-MIGRATE-U08.md",
+   "jobs/ctx/53007.md"
+  ],
+  "lines_added": 2265,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "C3-MIGRATE-U08.md": [
+    0,
+    1442
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-08 compartments/3 file, checks 1/3/5 pass, identity staging max|dt|=0 live 0.7, check4 deferred C3-ROOT 53289",
+  "enqueued_at": 1797286456.809767
+ },
+ {
+  "job_id": "SYNC-MERGE-1718",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52927.md",
+   "jobs/ctx/52967.md",
+   "jobs/ctx/53047.md",
+   "jobs/ctx/53128.md",
+   "jobs/ctx/53649.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/55237.md",
+   "jobs/ctx/55604.md",
+   "jobs/ctx/55698.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1718",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-10.json",
+   "context/units/unit-06/desc_v5.json",
+   "context/units/unit-06/slot_v2/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/slot_v2.py"
+  ],
+  "lines_added": 3236,
+  "lines_removed": 96,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    2331,
+    3285
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
