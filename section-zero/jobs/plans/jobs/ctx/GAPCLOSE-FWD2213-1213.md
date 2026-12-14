@@ -6,8 +6,8 @@ beat: B106-B107.4
 owner: noema
 lane: noema
 sublane: forward
-status: done-unreviewed
-updated: "2026-12-13 22:15 EST"
+status: done
+updated: "2026-12-13 22:38 EST"
 target_file: "plans/context/units/unit-14/VISUAL_NARRATION_v2.md"
 report: "plans/context/units/unit-14/VISUAL_NARRATION_v2.md fwd2213-1213"
 waiting_for: "Reviews flip dl2026-12-13 22:50 EST; UPDF rebuild v2 PDF with narration pages; Reviews reflip CAP/GAPCLOSE-FWD2203 stamp-loss at head 8d565d7d"
@@ -37,3 +37,5 @@ review:
   reason: "Reviews ok5/wrong0: NARR-U14 verified rev2218 recount, stamp-loss CAP/FWD2203 correctly routed to Reviews reflip done rev2218, NARR-U12 claimed"
 
 FLIPPED rev2218-1213 done effective yes slice-scoped ok5/wrong0. Check: grep rev2218-1213 plans/jobs/ctx/GAPCLOSE-FWD2213-1213.md >=1 AT POST-COMMIT HEAD.
+
+REFLIPPED rev2228-1213 done zero duplicate credit: rev2218 flip status reverted done-unreviewed at a2c69450. Body review stamp survived union merge, status lost at head a2c69450 post-22:20 = fresh bug r-424. Check: grep rev2228-1213 plans/jobs/ctx/GAPCLOSE-FWD2213-1213.md >=1 AT POST-COMMIT HEAD.

@@ -6,8 +6,8 @@ beat: B037-B040
 owner: noema
 lane: noema
 sublane: forward
-status: done-unreviewed
-updated: "2026-12-13 22:20 EST"
+status: done
+updated: "2026-12-13 22:38 EST"
 target_file: "plans/context/units/unit-04/REF.md"
 report: "plans/context/units/unit-04/REF.md CAP-U04-B037-B040-MAIN2155-1213"
 waiting_for: "row GAPCLOSE-FWD2203-1213 owner reviews dl 2026-12-13 22:40 EST: Reviews flip; Ravi stage B040 proof; owner/dl format fixed TLDR-2212-1213"
@@ -39,3 +39,5 @@ review:
   reason: "Reviews reflip stamp-loss rev2208 absent 9cfe87ba token0 zero duplicate credit: CAP slice re-verified rev2218 CPS recomputed, B040 prepared-not-landed boundary exact"
 
 FLIPPED rev2218-1213 done effective yes slice-scoped ok5/wrong0. Check: grep rev2218-1213 plans/jobs/ctx/GAPCLOSE-FWD2203-1213.md >=1 AT POST-COMMIT HEAD.
+
+REFLIPPED rev2228-1213 done zero duplicate credit: rev2218 flip status reverted done-unreviewed at a2c69450. Body review stamp survived union merge, status lost at head a2c69450 post-22:20 = fresh bug r-424. Check: grep rev2228-1213 plans/jobs/ctx/GAPCLOSE-FWD2203-1213.md >=1 AT POST-COMMIT HEAD.

@@ -6,9 +6,9 @@ beat: ALL
 owner: noema
 lane: noema
 sublane: main
-status: done-unreviewed
+status: done
 claimed_by: noema-main
-updated: "2026-12-13 22:17 EST"
+updated: "2026-12-13 22:38 EST"
 target_file: plans/hq/LESSONS.md
 report: "plans/hq/LESSONS.md main2215-1213"
 waiting_for: "row GAPCLOSE-MAIN2215-1213 owner noema-reviews dl 2026-12-13 22:50 EST: different-worker review never self-review; flip LEARN2207 now Main L-684 batch landed"
@@ -43,3 +43,5 @@ review:
   reason: "Reviews ok5/wrong0: LESSONS 348707B headroom51293 main2215 grep3 learn2207 grep3, manifesto main2215 grep6, LEARN2207 flippable condition discharged and flipped rev2218"
 
 FLIPPED rev2218-1213 done effective yes slice-scoped ok5/wrong0. Check: grep rev2218-1213 plans/jobs/ctx/GAPCLOSE-MAIN2215-1213.md >=1 AT POST-COMMIT HEAD.
+
+REFLIPPED rev2228-1213 done zero duplicate credit: rev2218 flip status reverted done-unreviewed at a2c69450. Body review stamp survived union merge, status lost at head a2c69450 post-22:20 = fresh bug r-424. Check: grep rev2228-1213 plans/jobs/ctx/GAPCLOSE-MAIN2215-1213.md >=1 AT POST-COMMIT HEAD.
