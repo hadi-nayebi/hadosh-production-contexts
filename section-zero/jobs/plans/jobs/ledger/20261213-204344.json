@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "TLDR-1957-1213",
+  "author": "ravi",
+  "files": [
+   "context/B095.3.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/25900.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B095.3.md": [
+    13900,
+    11906
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "61 stale fm gaps_open fixed --fix-fm 0 STALE, B095.3 dup gap block removed, 12493 duplicate, 22536 eff-yes, 11161/12314 re-owned, shared REVIEWS index, L-659",
+  "enqueued_at": 1797210588.3466473
+ },
+ {
+  "job_id": "SYNC-MERGE-2043",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/19353.md",
+   "jobs/ctx/19393.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2043",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "context/units/unit-06/panels_v4/spec_p18.json",
+   "context/units/unit-06/panels_v4/spec_p19.json",
+   "context/units/unit-06/panels_v4/spec_p20.json",
+   "context/units/unit-06/panels_v4/tips_p09.json",
+   "context/units/unit-06/panels_v4/tips_p18.json",
+   "context/units/unit-06/panels_v4/tips_p19.json",
+   "context/units/unit-08/panels_v2.json",
+   "context/units/unit-08/panels_v2.py",
+   "context/units/unit-08/panels_v2/p03.json",
+   "context/units/unit-08/panels_v2/p17.json"
+  ],
+  "lines_added": 1236,
+  "lines_removed": 96,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

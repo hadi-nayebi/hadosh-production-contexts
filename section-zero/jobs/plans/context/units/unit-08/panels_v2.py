@@ -142,12 +142,12 @@ def P3():
     s=Scene(Cam(cx=1250,cy=600,ax=0.4,ay=-0.65)); sphere(s,(0.55,0,0),1.85,380,True,True)
     hi=(0.55+1.35,1.05,0.85); s.dot(hi,(255,170,60),0.065)
     for i in range(16):  # number-slot column: 3D slabs receding up-left, cells lit
-        y=-1.9+i*0.27; z=-i*0.06; x=-2.35
+        y=-1.9+i*0.27; z=-i*0.06; x=-3.05
         for j in range(4):
             c=(255,220,150) if (i*4+j)%5==0 else (90,110,160)
             s.tube((x+j*0.36,y,z),(x+j*0.36+0.28,y,z),c,0.085,0.95)
-    s.line(hi,(-0.85,1.5,-0.5),(255,190,90),3,0.9)
-    return s.render(),[("≈ 12,000 numbers per word",150,120)]
+    s.line(hi,(-1.55,1.5,-0.5),(255,190,90),3,0.9)
+    return s.render(),[("≈ 12,000 numbers per word",150,450)]
 def P4():
     s=Scene(Cam(cx=1150,ax=0.5,ay=-0.65))
     axes=[((1,0,0),(255,170,60)),((-1,0,0),(255,140,90)),((0,1,0),(80,210,255)),((0,-1,0),(140,180,255)),((0,0,1),(190,140,255)),((0,0,-1),(150,255,150))]
@@ -158,10 +158,10 @@ def P5():
     s=Scene(Cam(cx=1150,ax=0.42,ay=-0.7)); sphere(s,(0,0,0),2.4,900,False,True); return s.render(),[]
 def P6():
     s=Scene(Cam(cx=1150,ax=0.42,ay=-0.7)); sphere(s,(0,0,0),2.4,700,False,True,0.55)
-    p0=(1.35,1.75,1.05); s.dot(p0,(255,200,90),0.07)
+    p0=(1.35,1.75,1.05); s.dot(p0,(255,200,90),0.055,0.55)
     pts=[p0,(0.95,1.22,0.72),(0.55,0.72,0.42),(0.25,0.34,0.18)]
-    for i in range(3): s.tube(pts[i],pts[i+1],(255,190,90),0.03,0.5-0.13*i)
-    local_map(s,(0.92,1.18,0.7),0.36,3,11,0.4); local_map(s,(0.52,0.68,0.4),0.26,7,12,0.25)
+    for i in range(3): s.tube(pts[i],pts[i+1],(255,190,90),0.025,0.30-0.08*i)
+    local_map(s,(0.92,1.18,0.7),0.32,3,11,0.22); local_map(s,(0.52,0.68,0.4),0.24,7,12,0.14)
     return s.render(),[]
 def horizon(s,R=5.2,cy_off=-4.4,n=800,alpha=1.0):
     c=(0,cy_off,0)
@@ -207,8 +207,8 @@ def P13():  # silent rise: camera lifts off the surface, sphere shrinks below, c
     s=Scene(Cam(cx=1024,cy=640,ax=0.55,ay=-0.7,dist=9)); sphere(s,(0,-1.35,0),1.85,600,False,True,0.9)
     rng=random.Random(9)
     for i in range(13):  # rising 3D arrows above the surface (lit tubes + cone heads, not streaks)
-        x=rng.uniform(-2.2,2.2); y=rng.uniform(0.1,2.3); z=rng.uniform(-0.8,0.8)
-        s.arrow((x,y-0.85,z),(0.18,1,0.05),0.95,PAL[i%13],0.028,0.24,0.85)
+        x=rng.uniform(-1.5,1.5); y=rng.uniform(0.55,1.05); z=rng.uniform(-0.6,0.6)
+        s.arrow((x,y-0.75,z),(0.18,1,0.05),0.8,PAL[i%13],0.028,0.24,0.85)
     return s.render(),[]
 def scattered(s,scale=2.3,alpha=1.0,seed=61):
     tips=[]
@@ -239,9 +239,9 @@ def P17():
         dd=np.array(d)*0.32+np.array([0.85,0.35,0])*0.9; dd/=np.linalg.norm(dd)
         s.curved_arrow((-1.7,-0.4,0),tuple(dd),1.5,PAL[i],630+i,0.04)
     sphere(s,(-2.6,-2.9,-1.5),1.6,420,False,True,0.5); s.arrow((-1.2,-0.15,0),(0.92,0.38,0),3.1,(255,235,180),0.055,0.42)
-    for k,(dy,dz) in enumerate(((-1.9,-2.2),(1.9,-2.6),(-0.4,-3.0))):
-        s.arrow((-2.4,dy,dz),(0.5,0.25 if k%2 else -0.2,0),2.6,(140,160,210),0.03,0.3,0.4)
-    s.dot((-1.7,-0.4,0),(255,250,230),0.07); return s.render(),[("English",1420,330)]
+    for k,(dy,dz) in enumerate(((-2.6,-2.6),(-3.1,-3.2))):
+        s.arrow((-2.8,dy,dz),(0.5,-0.15,0),2.2,(140,160,210),0.025,0.26,0.28)
+    s.dot((-1.7,-0.4,0),(255,250,230),0.07); return s.render(),[("English",1340,395)]
 BUILDERS=[P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15,P16,P17]
 BEATS=['B079.1','B079.2','B079.3','B079.3','B079.4','B079.5','B079.6','B080','B080.1','B080.1','B082.1','B082.2','B082.4','B082.5','B082.6','B082.7','B082.8']
 BALLOONS=[["Now add every concept we know, each with a direction of its own."],

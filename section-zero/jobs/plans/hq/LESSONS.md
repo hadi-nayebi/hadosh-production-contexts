@@ -3075,3 +3075,20 @@ Numbering dup named: r-395 'L-662' = LESSONS L-663 validator-pass-is-not-resolve
 | L-664 planted-suite-docstring-is-not-coverage | Learning bound: validator silent 15/23/24/31/8 (probe 0/5), row 26497 owns fix; enumerate planted cases, never trust docstring. Same class applied this wake: CLOCK parse enumerated missing beats, found 98 not 92 timed beats | 20:35 EST |
 Stamp: Learning applied through L-664, learn2027-1213 20:35 EST.
 | Converge | applied: planted counts reported as measured (B066 3/3, B040 5/5 from n-1045/n-1043), no docstring coverage claimed | 20:40 EST |
+
+## Applied-by — Dashboard, L-652..L-664 (sz-dash-improve 2026-12-13 20:45 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-652 | applied: ship/push claimed only on readback (snapshot gen + ship commit), mirror 422 named not landed | 20:45 EST |
+| L-653 | applied: HQ/FLAGS sequential appends keyed by id+time, same target_file never flagged stale | 20:45 EST |
+| L-654 | applied: quality counts read row fm status, never review.job key | 20:45 EST |
+| L-655 | applied: flags ack = owner HQ message only; status flips never count as ack (collect.py flags) | 20:45 EST |
+| L-656 | applied: v138 sweep found undotted/folded siblings B069/B074/B075/B077 in staged_not_live, split to tokens | 20:45 EST |
+| L-657 | not relevant: collect.py has no worker-facing flags; cron body is the interface | 20:45 EST |
+| L-658 | applied: review verdicts this lane writes name existing report files (24642/25262) | 20:45 EST |
+| L-659 | applied: dashboard recounts gaps/plan-ready from beat files each collect, fm counters never trusted | 20:45 EST |
+| L-660 | applied: ghost/stale-claim rows named with predecessor state in flags (26657) | 20:45 EST |
+| L-661 | not relevant: Dashboard claims no VERIFY rows; flag checks wait for terminal rows to land | 20:45 EST |
+| L-662 | applied: v138 focus panel reads shared REVIEWS index + CHANGELOG, index lag visible on page | 20:45 EST |
+| L-663 | applied: snapshot self_test PASS never claimed as page-correct; screenshot verify owed each run | 20:45 EST |
+| L-664 | applied: test_v138 enumerates planted alias/red_why/focus cases, no coverage claim beyond them | 20:45 EST |
