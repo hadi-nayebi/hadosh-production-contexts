@@ -35,13 +35,41 @@ identical to base (spool==base claimed as a change); fragment-structure
 change (adding/removing unit-*/skeleton fragment, or editing the root
 include list) without "structure_decision": "<ALLOCATION entry id>".
 
+LOAD GATE (ESC-B005-WAV-LIVE / RAVI_MISTAKES M-18, 2026-12-14): the live
+film did not load 07:40-08:29 EST because word-anchored pulses went live
+while live player.js had no word-anchor resolver, and no validator loads
+the player. Every non-empty manifest must now name "load_tree": the local
+`section-zero/muse-polish/system` directory exactly as live will be after
+the change (live files + the changed files). The gate checks each changed
+system/ file is present in load_tree with identical bytes, then runs
+plans/context/scene_load.js (node: the player's own resolveIncludes +
+resolveSequence + Scene constructor) on load_tree/compiler/v2/player.js +
+load_tree/scenes/section-zero-b001-035.final.json. Load error -> REFUSED.
+
 Usage: live_promote.py check <manifest.json> | --selftest
 """
-import hashlib, json, os, re, sys, tempfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 FRAGMENT = re.compile(r"(unit-\d+|b\d{3}-\d{3})\.json$")
 ROOT = "section-zero-b001-035.final.json"
 SHA = re.compile(r"^[0-9a-f]{7,40}$")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCENE_LOAD = os.path.join(HERE, "scene_load.js")
+SYS_PREFIX = "section-zero/muse-polish/system/"
+
+def load_test(tree):
+    """Run the player's scene load on a local system/ tree. Returns (ok, line)."""
+    player = os.path.join(tree, "compiler/v2/player.js")
+    scene = os.path.join(tree, "scenes", ROOT)
+    for f in (player, scene):
+        if not os.path.isfile(f): return False, f"load_tree missing {f}"
+    try:
+        r = subprocess.run(["node", SCENE_LOAD, player, scene], capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        return False, f"scene_load could not run: {e}"
+    first = (r.stdout.strip().splitlines() or [r.stderr.strip()[:200]])[0]
+    return r.returncode == 0 and first.startswith("OK"), first
 
 def gsha(data): return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
@@ -72,6 +100,28 @@ def check(m):
                 errs.append(f"{p}: spool==base, no-op claimed as change")
         elif f.get("new_blob_sha") and f["new_blob_sha"] == f.get("base_blob_sha"):
             errs.append(f"{p}: new==base, no-op claimed as change")
+    files = m.get("files", [])
+    if files and not errs:
+        tree = m.get("load_tree")
+        if not tree or not os.path.isdir(tree):
+            errs.append("missing load_tree (local system/ dir as live will be after the change); player load test is mandatory")
+        else:
+            for f in files:
+                p = f.get("path", "")
+                if not p.startswith(SYS_PREFIX): continue
+                tf = os.path.join(tree, p[len(SYS_PREFIX):])
+                if not os.path.isfile(tf):
+                    errs.append(f"{p}: not in load_tree"); continue
+                td = open(tf, "rb").read()
+                if f.get("local_file") and os.path.isfile(f["local_file"]):
+                    if td != open(f["local_file"], "rb").read():
+                        errs.append(f"{p}: load_tree copy differs from local_file (tested tree is not the pushed tree)")
+                elif f.get("new_blob_sha") and gsha(td) != f["new_blob_sha"]:
+                    errs.append(f"{p}: load_tree copy != new_blob_sha")
+            if not errs:
+                ok, line = load_test(tree)
+                if not ok: errs.append("player scene load FAILED: " + line)
+                else: m["_load_line"] = line
     return errs
 
 def run(m):
@@ -81,6 +131,7 @@ def run(m):
     n = len(m.get("files", []))
     print(f"PASS {m['change_id']}: curated live commit allowed for main, "
           f"{n} file(s) on base {m['base_live_sha']}, full-tree validated; "
+          f"player load: {m.get('_load_line', 'n/a (no-op)')}; "
           f"no merge/rebase/cherry-pick")
     return 0
 
@@ -89,9 +140,20 @@ def selftest():
     cases = [("noop passes", dict(base), 0)]
     with tempfile.NamedTemporaryFile("wb", delete=False) as fh:
         fh.write(b"new tool content\n"); tmp = fh.name
-    good = dict(base, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
+    fx = os.environ.get("SCENE_LOAD_FIXTURE", os.path.expanduser(
+        "~/workspace/section-zero/polish/work/ag46314-live/system"))
+    have_fx = os.path.isfile(os.path.join(fx, "scenes", ROOT))
+    T = tempfile.mkdtemp(prefix="lp_load_")
+    if have_fx:
+        os.makedirs(os.path.join(T, "compiler/v2")); os.makedirs(os.path.join(T, "scenes"))
+        shutil.copy(os.path.join(fx, "compiler/v2/player.js"), os.path.join(T, "compiler/v2/player.js"))
+        shutil.copy(os.path.join(fx, "scenes", ROOT), os.path.join(T, "scenes", ROOT))
+        shutil.copytree(os.path.join(fx, "scenes/section-zero"), os.path.join(T, "scenes/section-zero"))
+    good = dict(base, load_tree=T, files=[{"path": "section-zero/muse-polish/tools/music_fill.py",
                               "base_blob_sha": "a" * 40, "local_file": tmp}])
-    cases.append(("curated tool file passes", good, 0))
+    if have_fx:
+        cases.append(("curated tool file + current live tree loads -> passes", good, 0))
+        cases.append(("no load_tree -> refused", dict(good, load_tree=None), 2))
     bad = [
         ("no base_live_sha", dict(base, base_live_sha="")),
         ("not full-tree validated", dict(base, full_tree_validated=False)),
@@ -107,6 +169,21 @@ def selftest():
             "path": "section-zero/muse-polish/../secret", "base_blob_sha": "a" * 40}])),
     ]
     cases += [(name, m, 2) for name, m in bad]
+    if have_fx:
+        # planted: unresolved word-anchor cue (pulse points at a word id not in its beat table)
+        B = tempfile.mkdtemp(prefix="lp_bad_"); shutil.rmtree(B); shutil.copytree(T, B)
+        frag = os.path.join(B, "scenes/section-zero/b036-040.json")
+        txt = open(frag).read()
+        assert '"word_id": "B038.w12"' in txt, "fixture changed: B038.w12 anchor missing"
+        open(frag, "w").write(txt.replace('"word_id": "B038.w12"', '"word_id": "B038.w99"'))
+        cases.append(("planted unresolved word-anchor cue -> refused", dict(good, load_tree=B), 2))
+        old = os.path.expanduser("~/workspace/section-zero/polish/work/ag46274-live/system/compiler/v2/player.js")
+        if os.path.isfile(old) and gsha(open(old, "rb").read()).startswith("0f3aff83"):
+            C = tempfile.mkdtemp(prefix="lp_old_"); shutil.rmtree(C); shutil.copytree(T, C)
+            shutil.copy(old, os.path.join(C, "compiler/v2/player.js"))
+            cases.append(("planted 07:40 state: player without word-anchor resolver -> refused", dict(good, load_tree=C), 2))
+    else:
+        print("WARN: no scene_load fixture tree at", fx, "- load cases skipped (set SCENE_LOAD_FIXTURE)")
     ok = True
     for name, m, want in cases:
         got = 2 if check(m) else 0

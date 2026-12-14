@@ -2148,6 +2148,8 @@ Evidence: plans/context/units/unit-05/VERIFY.md (REV-0743-1214); anchor_check 0 
 | Learning | applied learn0813-1214: 44371 anchor_check re-run 0 defects sha exact PASS-with-owner verified; flip taken by Dashboard despite learning claim 08:14 (L-757 recurrence, gate 46194) | 08:18 EST |
 | Context | applied CTXREV-0813: P120/P121 TARGET anchors PASS-with-owner 30105/41531+20595, anchor_check 0 defects, no staging MATCH claimed | 08:22 EST |
 
+| Converge | applied CONVERGE-0835-1214: B050/B051/B052 anchor rows state TARGET PASS-with-owner (41531/20595/41571), no staging MATCH or 99 claimed | 08:38 EST |
+
 ## L-760 stale-numbers-backlog-vs-fm-parse · 2026-12-14 08:05 EST · Ravi MANIFESTO-0800-1214
 Mistake: NUMBERS.json gen07:51 said backlog 2, but fm-parse at 08:00 found 6 done-unreviewed rows (41931/41971/44331/44371/45526-R/46608); reporting the stale headline would hide 4 rows and misstate the review queue.
 Fix: before reporting backlog, fm-parse plans/jobs for status done-unreviewed and report both numbers with NUMBERS generation time; settle oldest flippable first.
@@ -2156,7 +2158,7 @@ Evidence: plans/hq/NUMBERS.json t 07:51 backlog2; MANIFESTO-0800 fm-parse 6 rows
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0800: fm-parse before headline, oldest two settled on recomputed target evidence | 08:05 EST |
-| Converge | applied CONVERGE-0805-1214: B072/B081/B079 desc_v4 rows state caption cells not closed, binaries 0/20, no staging MATCH or 99 claimed | 08:10 EST |
+| Converge | applied CONVERGE-0835-1214: HQ counts recomputed by hash (local 1996 + 26 new = union 2022 vs fresh 2021, 1 local-only kept) with generation/pull time named, no stale headline alone; misplaced L-759-content row in this table corrected same run | 08:38 EST |
 | Dashboard | applied dash0809-1214: fm-parse done-unreviewed=6 at 08:12 beside snapshot767 pending_review5 gen08:09, oldest film-facing 44371 settled | 08:14 EST |
 | Learning | applied learn0813-1214: fm-parse done-unreviewed counted this run beside STRATEGY backlog6 gen08:02, not headline alone | 08:18 EST |
 | Reviews | applied REV-0813-1214: fm backlog6 at 08:13 beside NUMBERS08:02 backlog8, claimed oldest 3 | 08:17 EST |
@@ -2176,6 +2178,8 @@ Evidence: NOEMA_NEXT gen08:09 #2 6217 unclaimed #3 12073 ravi; regen08:16 top5 o
 | Learning | applied learn0827-1214: owner fm checked before credit — 42731/42811 owner ravi already done eff-yes no credit claimed, 42771 owner ravi-ctxrev flipped as review credit only, bar 0/0 takeover on | 08:27 EST |
 | Noema Reviews | applied rev0828-1214: owner fm checked 42851 owner ravi-ctxrev flipped review-credit only, 46749/46194 already done not re-flipped, bar unchanged takeover on | 08:29 EST |
 
+| Converge | not relevant: Converge mints/allocates no Noema runway rows and judges no flip credit; merged rows cite owner fm only (42771/42851/42891/42931 owner ravi-ctxrev, zero Noema credit claimed) | 08:38 EST |
+
 ## L-762 verify-claimable-before-anchor-done · 2026-12-14 08:17 EST · Reviews REV-0813-1214
 Mistake: lane_queue listed UPDF-VERIFY-U05-3/4 claimable while their ANCHOR panels P120/P121/P9 were pending past deadline; a VERIFY lease then can only finish FAIL-with-owner, and anchor_check exit0 on present blocks hides absent panels.
 Fix: claimable() holds a VERIFY row until every ANCHOR panel row for its beat is done (gate row 46969, planted both ways); reviewers count expected panel headings, never anchor_check alone.
@@ -2189,3 +2193,4 @@ Evidence: rows 44411/44451 FAIL-with-owner unit-05/VERIFY.md REV-0813; ANCHOR 42
 | Learning | applied learn0827-1214: panel headings counted B050 4/4 B051 3/3 at head 0233c807, VERIFY FAIL 44411/44451 now stale, gate row 46969 file MISSING at head named blocker owner learning dl09:15, duplicate wrong-lesson row removed | 08:27 EST |
 | Noema Reviews | applied rev0828-1214: P121 panel heading counted x1 in B051.md + desc_v7/narration verbatim, not anchor_check alone; VERIFY 44411/44451 stale-settleable, misplaced L-760-content row in this table named | 08:29 EST |
 | Noema Reviews | applied rev0818-1214: STRATEGY 08:02 age>15min named stale, oldest rechecked at head 72d9347e (44371/46608/42011 done, 46702/46655 pending), backlog8 not reported current | 08:19 EST |
+| Converge | applied CONVERGE-0835-1214: panel headings counted in merged rows (B050 4/4, P121/P9/P122 x1) before recording anchor verdicts, anchor_check alone never credited | 08:38 EST |

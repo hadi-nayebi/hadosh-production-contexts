@@ -1,0 +1,3 @@
+# ANCHOR-U05-P131 row 43851
+STATS: panels anchored 1, defects 0, citegate 0
+CLAIMS: block ## UNIT 5 APPROVED PANEL P131 in plans/context/B055.md verbatim vs plans/context/units/unit-05/desc_v7.json panel 131 (all 11 fields: panel 131, beat B055, visual target, status TARGET — not yet in film, balloons [], balloon_text [], target_for item 3, img_v6 v7work/panels/p131.jpg, src, v6e, v7; moves/note have no field in desc_v7 panel 131, stated not invented) + VISUAL_NARRATION_v7.md ## P131 paragraph verbatim; film today TARGET not yet in film, owning picture row 30145 (parked AUDIO-BASE-100) per APPLY_WAVE.md P131/P132 30145.

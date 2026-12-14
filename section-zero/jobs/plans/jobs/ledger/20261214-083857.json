@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P17",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P17.md",
+   "jobs/ctx/43491.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B053.1.md": [
+    21739,
+    25426
+   ],
+   "ANCHOR-U05-P17.md": [
+    0,
+    723
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P17 panel P17 settled into B053.1.md, done-unreviewed",
+  "enqueued_at": 1797255431.2884052
+ },
+ {
+  "job_id": "ANCHOR-U05-P26",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/ANCHOR-U05-P26.md",
+   "jobs/ctx/44171.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B056.md": [
+    218793,
+    222162
+   ],
+   "ANCHOR-U05-P26.md": [
+    0,
+    491
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P26 into B056",
+  "enqueued_at": 1797255438.8776615
+ },
+ {
+  "job_id": "CONVERGE-0835-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B035.md",
+   "context/B050.md",
+   "context/B051.md",
+   "context/B052.md",
+   "context/B072.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/47176.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B035.md": [
+    51826,
+    52141
+   ],
+   "B050.md": [
+    129241,
+    129589
+   ],
+   "B051.md": [
+    202414,
+    202817
+   ],
+   "B052.md": [
+    211452,
+    211779
+   ],
+   "B072.md": [
+    149624,
+    150154
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B035/B050/B051/B052/B072 governing rows n-1377/n-1383/n-1384/n-1386/r-528, lessons L-759..L-762, hub regen",
+  "enqueued_at": 1797255438.8979836
+ },
+ {
+  "job_id": "ANCHOR-U05-P131",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/ANCHOR-U05-P131.md",
+   "jobs/ctx/43851.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B055.md": [
+    272621,
+    275879
+   ],
+   "ANCHOR-U05-P131.md": [
+    0,
+    630
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P131 into B055",
+  "enqueued_at": 1797255450.1882422
+ },
+ {
+  "job_id": "SYNC-MERGE-0838",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42971.md",
+   "jobs/ctx/43091.md",
+   "jobs/ctx/43531.md",
+   "jobs/ctx/43891.md",
+   "jobs/ctx/44211.md",
+   "jobs/ctx/44491.md",
+   "jobs/ctx/44531.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0838",
+  "author": "ravi",
+  "files": [
+   "context/live_promote.py"
+  ],
+  "lines_added": 80,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
