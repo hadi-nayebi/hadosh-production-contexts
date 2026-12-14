@@ -1,0 +1,985 @@
+{
+ "schema": "visual-compartments/1",
+ "units": [
+  {
+   "id": "unit-04",
+   "visual": {
+    "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md",
+    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+    "material": "solid3d",
+    "legacy_picture": true,
+    "palette": {
+     "tray": "celadon ceramic",
+     "grid": "teal-blue wireframe",
+     "plates": "cream",
+     "pair": "dark green / light green",
+     "foot-ring": "orange",
+     "trial-lines": "dashed orange",
+     "computer": "cream retro, dark screen"
+    },
+    "camera_rig": {
+     "default_move": "hold",
+     "ease": "smooth"
+    },
+    "assets": {
+     "b036-world": {
+      "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+      "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044"
+     }
+    },
+    "carry_in": [
+     {
+      "node": "tray-plane",
+      "state": {
+       "visible": true,
+       "pose": "low tray Size/History axes TARGET P31"
+      }
+     },
+     {
+      "node": "houseboat-3d",
+      "state": {
+       "visible": true,
+       "pose": "lower-left TARGET"
+      }
+     },
+     {
+      "node": "speedboat-3d",
+      "state": {
+       "visible": true,
+       "pose": "lower-right teal TARGET"
+      }
+     },
+     {
+      "node": "readout-chip-62",
+      "state": {
+       "visible": true,
+       "pose": "under houseboat [6, 2] TARGET"
+      }
+     }
+    ],
+    "carry": [
+     {
+      "node": "tray-world",
+      "from": "B037",
+      "until": "B048",
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P18"
+     }
+    ],
+    "carry_out": [
+     {
+      "node": "retro-computer-screen",
+      "state": {
+       "visible": true,
+       "pose": "screen fills frame, one tiny pale dot, hinge into Unit 5"
+      }
+     },
+     {
+      "node": "keepsake-card-13ray",
+      "state": {
+       "visible": false,
+       "pose": "left frame B042; second photo computer rebuilds Unit 5"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "B037",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4 #B037",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low table-height view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "a reference speed",
+       "move": "hold",
+       "why": "grid is reference; above/below read off boats",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "celadon tray, floating teal wireframe grid high over tray, vertical speed axis centre",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+       },
+       {
+        "id": "speedboat-above",
+        "role": "element",
+        "time": [
+         0.25,
+         5.68
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "speedboat above grid, readout [6, 2, 3], guide line to axis",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+       },
+       {
+        "id": "houseboat-below",
+        "role": "element",
+        "time": [
+         0.25,
+         5.68
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "slower houseboat just below grid, guide line to axis",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+       },
+       {
+        "id": "speed-label",
+        "role": "element",
+        "time": [
+         0.25,
+         5.68
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "handwritten SPEED up-arrow beside vertical axis",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3"
+       },
+       {
+        "id": "speedboat-climb-start",
+        "role": "motion",
+        "time": [
+         4.7,
+         5.69
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "speedboat starts climbing toward top edge ~1s before named",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P4"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B038",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6 #B038",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the speedboat rises, mark stays",
+       "move": "hold",
+       "why": "speed changes, size/history untouched; stillness is proof",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tray, floating grid, axis",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5"
+       },
+       {
+        "id": "drop-line-foot-ring",
+        "role": "element",
+        "time": [
+         0.25,
+         8.64
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "dashed orange drop line to small orange foot ring on tray floor, its mark",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5"
+       },
+       {
+        "id": "houseboat-wait",
+        "role": "element",
+        "time": [
+         0.0,
+         8.64
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "houseboat waits mid-air at axis",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5"
+       },
+       {
+        "id": "speedboat-rise",
+        "role": "motion",
+        "time": [
+         0.25,
+         1.59
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "speedboat finishes climb to top of frame on Watch the speedboat rise",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
+        "pulse": {
+         "at": 0.25,
+         "word": "B038.w01",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "still-hold",
+        "role": "motion",
+        "time": [
+         1.89,
+         8.65
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "long hold, no pulse on mark/stays put; ring fades late",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P6",
+        "exit": {
+         "kind": "fade"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B039",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7 #B039",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the speed map flower",
+       "move": "hold",
+       "why": "every vessel gets speed number; fan stood up in 3D",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "boats and grid cleared, tray below",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7"
+       },
+       {
+        "id": "arrow-flower-twelve",
+        "role": "motion",
+        "time": [
+         0.25,
+         4.11
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "flower grows ray by ray from one point: speedboat runabout hovercraft yacht trireme longship galleon carrack kayak canoe coracle houseboat cream plates; cutter still to come",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B040",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8 #B040",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "keep a picture",
+       "move": "hold",
+       "why": "second keepsake photo computer rebuilds in Unit 5",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "13-ray map, cutter plate right of houseboat, both whole TARGET row 30025",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8"
+       },
+       {
+        "id": "snapshot-flash",
+        "role": "motion",
+        "time": [
+         0.25,
+         2.97
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "flash on picture, cream-bordered snapshot fills frame then shrinks lower-right keepsake card",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+        "pulse": {
+         "at": 0.25,
+         "word": "B040.w03",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B041",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9 #B041",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the silent search",
+       "move": "hold",
+       "why": "viewer searches; nothing points answer out",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "13-ray flower, keepsake card lower right, plates cream equal TARGET row 30025",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9"
+       },
+       {
+        "id": "search-hold",
+        "role": "motion",
+        "time": [
+         0.0,
+         2.44
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "everything holds, deliberate silent pause after question",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B042",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10 #B042",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the pair answers",
+       "move": "hold",
+       "why": "houseboat and cutter almost same way",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "flower, other eleven rays dim",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10"
+       },
+       {
+        "id": "keepsake-leave",
+        "role": "motion",
+        "time": [
+         0.0,
+         0.8
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "keepsake card leaves first in focus ease",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "pair-lit",
+        "role": "motion",
+        "time": [
+         0.3,
+         2.05
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "houseboat and cutter rays dark green, light-green active plates TARGET row 30025",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10"
+       },
+       {
+        "id": "tip-rings",
+        "role": "motion",
+        "time": [
+         0.8,
+         2.06
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "ring pulses at each tip as name spoken, houseboat then cutter",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+        "pulse": {
+         "at": 0.8,
+         "word": "B042.w03",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B043",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12 #B043",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11-P12",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "cutter on the coast",
+       "move": "hold",
+       "why": "close in size history speed, toys and arrows",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "selected pair lit above, tray front rim",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11"
+       },
+       {
+        "id": "toys-rest-leaders",
+        "role": "element",
+        "time": [
+         2.06,
+         6.35
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "toys side by side almost same length, dashed leaders to plates, arrows near-parallel tips glow on close",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P12",
+        "pulse": {
+         "at": 2.06,
+         "word": "B043.w07",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "cutter-patrol",
+        "role": "motion",
+        "time": [
+         0.0,
+         1.56
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "white-blue ceramic toy patrol cutter glides front rim, pale wake, houseboat beside",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P11"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B044",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13 #B044",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "a home the map cannot hold",
+       "move": "hold",
+       "why": "purpose visible in picture, absent on map",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pair arrows above stay exactly, plain cutter beside",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+       },
+       {
+        "id": "houseboat-home",
+        "role": "element",
+        "time": [
+         0.0,
+         4.61
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "warm lit portholes, potted plant, chimney smoke, washing line",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+       },
+       {
+        "id": "arrows-refuse",
+        "role": "motion",
+        "time": [
+         0.0,
+         4.62
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "arrows refusing to move asks where purpose shows up",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P13"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B045",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15 #B045",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14-P15",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "three ways to move",
+       "move": "hold",
+       "why": "each move changes one number only",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "houseboat tray centre, bracket [ size, history, speed ] under plates TARGET row 30025",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14"
+       },
+       {
+        "id": "size-ghost",
+        "role": "motion",
+        "time": [
+         0.0,
+         1.6
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "handwritten Size arrow right, ghost boat slides along it",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14"
+       },
+       {
+        "id": "history-ghost",
+        "role": "motion",
+        "time": [
+         1.7,
+         3.26
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "handwritten History arrow back, ghost slides along it",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P14"
+       },
+       {
+        "id": "lift-speed",
+        "role": "motion",
+        "time": [
+         3.68,
+         5.14
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "on Lift it houseboat rises straight up, dashed drop line to ring+ghost, SPEED up-arrow",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P15",
+        "pulse": {
+         "at": 3.68,
+         "word": "B045.w13",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B046",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16 #B046",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the fourth number",
+       "move": "hold",
+       "why": "purpose needs a fourth slot",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "houseboat corner on tray TARGET row 30025",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16"
+       },
+       {
+        "id": "fourth-slot",
+        "role": "element",
+        "time": [
+         2.2,
+         3.71
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "bracket [ size, history, speed, ? ] orange question mark on fourth number",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
+        "pulse": {
+         "at": 2.2,
+         "word": "B046.w11",
+         "kind": "TARGET"
+        }
+       },
+       {
+        "id": "three-axes-corner",
+        "role": "motion",
+        "time": [
+         0.0,
+         3.71
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "three teal axes at right angles from houseboat corner",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B047",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17 #B047",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked low view"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "no direction left",
+       "move": "hold",
+       "why": "trial directions all fall back into room",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "same layout, bracket back to three names TARGET row 30025",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+       },
+       {
+        "id": "right-angle-mark",
+        "role": "element",
+        "time": [
+         0.25,
+         6.1
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "one small right-angle mark at houseboat corner",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+       },
+       {
+        "id": "trial-lines",
+        "role": "motion",
+        "time": [
+         0.25,
+         6.11
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; fade on perpendicular PROPOSED not panel",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B048",
+     "visual": {
+      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 #B048",
+      "legacy_picture": true,
+      "background": {
+       "asset": "b036-world",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy workshop world 3D; plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18"
+      },
+      "camera": {
+       "move": "push",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "leave tray, track right along table, push into screen"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "step inside the computer",
+       "move": "push",
+       "why": "room has no direction left; hinge to Unit 5",
+       "src": "plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "tray-world",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tray and flower left behind, galleon/carrack plates drift out upper left",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18"
+       },
+       {
+        "id": "retro-computer",
+        "role": "element",
+        "time": [
+         0.25,
+         3.9
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "small cream retro computer, dark screen one tiny pale dot",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18"
+       },
+       {
+        "id": "screen-push",
+        "role": "motion",
+        "time": [
+         1.5,
+         3.91
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "push in until screen fills frame, Unit 5 opens on same move",
+        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
+        "pulse": {
+         "at": 0.25,
+         "word": "B048.w01",
+         "kind": "TARGET"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
