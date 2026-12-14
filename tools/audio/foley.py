@@ -249,6 +249,43 @@ def main():
     ev = sorted(r.beta(1.6, 2.2, 420) * 1.7)
     made['cascade_m2'] = place(ev, lambda r_: tile(r_) * r_.uniform(.15, .5), np.random.default_rng(11))
 
+
+    # ---- review 4: sound for the jobs (46-74 s), the city (75-92 s) and the closing path (U4) ----
+    # the search typed on the laptop: 'how far away is the moon?' at the typewriter node's own 28 cps from L09 'search'
+    text = 'how far away is the moon?'
+    r = np.random.default_rng(52)
+    buf = np.zeros(int((len(text) / 28 + .4) * SR))
+    for i, ch in enumerate(text):
+        k_ = key(r, soft=ch == ' ') * r.uniform(.7, .95)
+        i0 = max(0, int((i / 28 + r.normal(0, .004)) * SR)); buf[i0:i0 + len(k_)] += k_[:len(buf) - i0]
+    made['type_l09'] = buf
+    # the departures board: one flap per cell that changes, at the flap node's own 18 ms stagger, on both steps
+    t1 = W['L13.read'] - .35
+    a, b = 'Where is the station?', '\u00bfD\u00f3nde est\u00e1 la estaci\u00f3n?'
+    ev, gn = [], []; r = np.random.default_rng(63)
+    for i in range(max(len(a), len(b))):
+        if (a[i] if i < len(a) else ' ') != ' ': ev.append(i * .018); gn.append(r.uniform(.55, 1))
+        if (a[i] if i < len(a) else ' ') != (b[i] if i < len(b) else ' '): ev.append(t1 - 63.1 + i * .018); gn.append(r.uniform(.55, 1))
+    made['flap_pt'] = place(ev, lambda r_: flap_click(r_), rng('flap_pt'), gains=gn)
+    # physical power: an electric surge as the cold ribbons leave the stacks (mains buzz, odd harmonics, with crackle)
+    r = np.random.default_rng(85); n = int(1.5 * SR); t = np.arange(n) / SR
+    buzz = sum((1 / k) * np.sin(2 * np.pi * 100 * k * t + r.uniform(0, 6.28)) for k in (1, 2, 3, 5, 7, 9, 11))
+    crack = np.zeros(n)
+    for c in r.uniform(.05, 1.1, 40):
+        i0 = int(c * SR); m = int(.004 * SR); crack[i0:i0 + m] += r.normal(0, 1, m) * np.exp(-np.arange(m) / (.0012 * SR))
+    env_ = np.clip(t / .35, 0, 1) ** 1.5 * np.clip((1.5 - t) / 1.0, 0, 1) ** 1.3
+    made['surge_phys'] = (hp(buzz, 80) * .6 + hp(crack, 1500) * .5) * env_
+    # cognitive power: the whole city's network lighting street by street, heard as tokens landing all over the city
+    r = np.random.default_rng(8917)
+    ev = sorted(r.beta(1.3, 2.0, 360) * .8)
+    made['cascade_cog'] = place(ev, lambda r_: tile(r_) * r_.uniform(.15, .45), np.random.default_rng(12))
+    # U4: each ability cluster assembling on the path (ab0..ab4: 27..343 tokens, from 155.9 s, 0.32 s apart, 1 s + 0.35 s stagger)
+    r = np.random.default_rng(1559); ev, gn = [], []
+    for k_, cnt in enumerate((27, 64, 125, 216, 343)):
+        m = min(cnt, 24 + 16 * k_)
+        for x in r.beta(1.6, 2.2, m) * 1.35: ev.append(.32 * k_ + x); gn.append(r.uniform(.15, .45) * (.7 + .08 * k_))
+    made['cascade_u4'] = place(ev, lambda r_: tile(r_), np.random.default_rng(13), gains=gn)
+
     made['score_tail'] = score_tail(np.random.default_rng(173))
 
     for k, v in made.items():

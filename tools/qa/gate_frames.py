@@ -60,9 +60,16 @@ if ims:
     S.save(os.path.join(out, 'seams.jpg'), quality=88)
 
 # 4. frozen stretches: the mean absolute change between consecutive frames (192x108 grey, 0-255) per frame.
-#    Moving shots measure 0.3-3; a camera at the flat end of a long ease measures under 0.05, which reads as frozen.
-#    Any run under FROZEN for HOLD s or more is listed; the film's first frames and its end card are the intended holds.
-FROZEN, HOLD = 0.05, 0.5
+#    Moving shots measure 0.3-3. FROZEN is 0.25/255 (review 4: 0.05 was stricter than ffmpeg freezedetect at -60 dB and
+#    missed real holds). Any run under FROZEN for HOLD s or more is listed. A run is intended only if it lies inside a hold
+#    that video.json lists under "holds" with its reason (the opening and the end card are listed there too).
+FROZEN, HOLD = 0.25, 0.5
+import json
+HOLDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../video.json'))).get('holds', [])
+def intended(a_, b_):
+    for h in HOLDS:
+        if a_ >= h['at'][0] - 0.2 and b_ <= h['at'][1] + 0.2: return 'intended: ' + h['why']
+    return 'UNINTENDED'
 import numpy as np
 W, H = 192, 108
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', mp4, '-vf', f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
@@ -78,7 +85,7 @@ for i, v in enumerate(dd + [99.0]):
     if v < FROZEN and st is None: st = i
     if v >= FROZEN and st is not None:
         a_, b_ = (st+1)/30, (i+1)/30
-        if b_-a_ >= HOLD: holds.append((a_, b_, 'intended: opening' if a_ < 0.5 else 'intended: end card' if b_ > len(dd)/30-1.6 else 'UNINTENDED'))
+        if b_-a_ >= HOLD: holds.append((a_, b_, intended(a_, b_)))
         st = None
 with open(os.path.join(out, 'frozen.txt'), 'w') as f:
     f.write(f'Runs of {HOLD} s or more where consecutive frames change by under {FROZEN} (mean abs, 192x108 grey, 0-255); moving shots measure 0.3-3:\n')

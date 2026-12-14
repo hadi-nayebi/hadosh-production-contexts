@@ -204,13 +204,13 @@
         "sine"
        ],
        [
-        92.2,
+        92.1,
         [
-         428.04,
-         56.04,
-         -38.34
+         392.0,
+         41.6,
+         -50.63
         ],
-        "sine"
+        "inoutquint"
        ],
        [
         93.6,
@@ -219,7 +219,7 @@
          40,
          -52
         ],
-        "inoutquint"
+        "sine"
        ],
        [
         95.4,
@@ -363,13 +363,30 @@
         "sine"
        ],
        [
-        76.4,
+        75.45,
+        [
+         438.03,
+         22.59,
+         -108.99
+        ],
+        "sine"
+       ],
+       [
+        75.95,
         [
          392,
          20,
          -100
         ],
         "inoutquint"
+       ],
+       [
+        76.4,
+        [
+         392,
+         20,
+         -100
+        ]
        ],
        [
         91.6,
@@ -380,13 +397,13 @@
         ]
        ],
        [
-        92.2,
+        92.1,
         [
-         397.12,
-         20,
-         -102.99
+         399.71,
+         29.0,
+         -109.3
         ],
-        "sine"
+        "inoutquint"
        ],
        [
         93.6,
@@ -395,7 +412,7 @@
          30,
          -110
         ],
-        "inoutquint"
+        "sine"
        ],
        [
         95.4,
@@ -418,8 +435,9 @@
       ],
       "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away. From 73 s it follows the token stream into the month cube that forms over the city (L15), circles it slowly through \"think about it\", cranes up and back on \"industrialization\" to see the city under the two fans of power (L17), turns back to the cube on \"what set this in motion\", then follows the amber thread past the cube and down into the dark city beyond it and through one lit window (L18): a true push-through, the facade passing the lens while the room behind it holds. It ends centred on the lit window 6 units off the facade at 96.7 s, as 'attention' is spoken: the opening (7.92 units) just overfills the frame (7.77 at that distance), so the frame is all room, and the room plate there is drawn at exactly the size the desk chapter opens on; the cut is invisible.",
       "why_75_92": "75-92 s: the camera rises over the city and then makes one slow push straight down its own axis toward T (1.25x closer by 91.6 s): the city plate (tools/blender/u2_city.py) is rendered from the 76.4 s position, so a push along the same axis keeps the plate and the 3D tokens in register; the frame holds the industrial district (left) and the hanging month cube (right) together for both fans (review 2, blocker 5); the target drifts 5.9 units to the right of T by 91.6 s, a pan of 4.7 degrees: a pure turn of the camera moves every depth alike, so the plate stays in register, and it leaves room right of the cube for 'cognitive power' inside title-safe",
-      "why_92_94": "91.6-92.2 s: the camera holds still while the city plate and its light layers fade, because the plate is a picture taken from this exact camera and would slide out of register the moment the camera translated; the fans retract by 91.6 s so no stream hangs in the air when the camera cranes down to the skyline at 92.2-93.6 s (review 3 pre-check: at 93.1-93.6 s the plate ghosted out of register and the amber streams dangled over the skyline)",
-      "why_jobs": "49-66 s (review 3 blocker 1): the camera finds each job where it stands on the river and holds while it is read: the laptop 52.3-55.6 (23.5 units, the answer typed by 54.2), a crane up and back on 'billions' to the wall of searches, a dive to the tablet for 'a voice becomes text' (58.6-59.75), a truck right past it to the lease for 'a long document, a summary' (60.4-62.55, highlights from 60.25, summary landed by 61.48), and on to the board for 'one language ... another' (63.15-65.85). Nothing fades in or out: objects enter and leave the frame by the camera's moves"
+      "why_92_94": "91.6-92.1 s (review 4 blocker 3): a whip pan right and down from the city to the hanging cube, 33 degrees in 0.5 s with motion blur; the city plates leave at the peak of the blur (91.78-91.92 s), so the shot changes inside a camera move instead of dissolving; the camera settles the last tenth of the move by 93.6 s. The fans have drained by 91.6 s",
+      "why_jobs": "49-66 s (review 3 blocker 1): the camera finds each job where it stands on the river and holds while it is read: the laptop 52.3-55.6 (23.5 units, the answer typed by 54.2), a crane up and back on 'billions' to the wall of searches, a dive to the tablet for 'a voice becomes text' (58.6-59.75), a truck right past it to the lease for 'a long document, a summary' (60.4-62.55, highlights from 60.25, summary landed by 61.48), and on to the board for 'one language ... another' (63.15-65.85). Nothing fades in or out: objects enter and leave the frame by the camera's moves",
+      "why_75": "75.45-75.95 s (review 4 blocker 3): the camera finishes its climb looking out over the far city, then whips left and down onto the cube's site with motion blur (35 degrees in 0.5 s); the night city plate arrives at the peak of the blur, so the near city is found by a camera move, not a dissolve"
      },
      "fog": {
       "near": 90,
@@ -576,7 +594,7 @@
       {
        "type": "panel",
        "id": "city-base",
-       "asset": "city_base",
+       "asset": "city_base_night",
        "size": [
         2880,
         1620
@@ -597,26 +615,27 @@
        "tracks": {
         "opacity": [
          [
-          75.3,
+          75.62,
           0
          ],
          [
-          76.3,
+          75.8,
           1,
           "inoutquint"
          ],
          [
-          91.6,
+          91.78,
           1
          ],
          [
-          92.2,
+          91.92,
           0,
           "inoutquint"
          ]
         ]
        },
-       "why": "b11: the same night city, now from above (tools/blender/u2_city.py, base pass), rendered from this unit's own camera at 76.4 s and placed at its target T at the width of the frame there (2 x 100 x tan 20 deg x 16/9 = 129.412), so it fills the frame exactly; zBias -900 draws it after the far skyline and before every token. It fades in as the camera ends its rise and fades out as the camera leaves for 2017"
+       "why": "b11: the same night city, now from above (tools/blender/u2_city.py, base pass), rendered from this unit's own camera at 76.4 s and placed at its target T at the width of the frame there (2 x 100 x tan 20 deg x 16/9 = 129.412), so it fills the frame exactly; zBias -900 draws it after the far skyline and before every token. It fades in as the camera ends its rise and fades out as the camera leaves for 2017",
+       "why_grade": "review 4 blocker 3: the night grade (city_base_night) sinks the grey roofs so the city is dark between its lit windows; the plate appears only inside the whip pan at 75.45-75.95 s and leaves inside the whip at 91.6-92.1 s, at the peak of the motion blur, so no city dissolves into another while the eye can see it"
       },
       {
        "type": "panel",
@@ -647,12 +666,12 @@
          ],
          [
           76.9,
-          0.85,
+          0.5,
           "outquint"
          ],
          [
           89.0,
-          0.85
+          0.5
          ],
          [
           89.8,
@@ -660,18 +679,19 @@
           "inoutquint"
          ],
          [
-          91.4,
+          91.78,
           1
          ],
          [
-          92.1,
+          91.92,
           0,
           "inoutquint"
          ]
         ]
        },
        "why": "b11 'humanity, with its machines': the amber token network lights the streets nearest the hanging cube first (ring 1 of 3, tools/assets/city_layers.py); at 85% until 'cognitive power', then full: the network brightens across the whole city (b12)",
-       "blend": "lighter"
+       "blend": "lighter",
+       "why_level": "0.5 until 'cognitive' (review 4: the network at 0.85 made the whole city read as a circuit board); it rises to 1 with city-cog"
       },
       {
        "type": "panel",
@@ -702,12 +722,12 @@
          ],
          [
           77.4,
-          0.85,
+          0.5,
           "outquint"
          ],
          [
           89.1,
-          0.85
+          0.5
          ],
          [
           89.9,
@@ -715,18 +735,19 @@
           "inoutquint"
          ],
          [
-          91.4,
+          91.78,
           1
          ],
          [
-          92.1,
+          91.92,
           0,
           "inoutquint"
          ]
         ]
        },
        "why": "ring 2 of the network, half a second later: the light spreads street by street ('is now processing language')",
-       "blend": "lighter"
+       "blend": "lighter",
+       "why_level": "0.5 until 'cognitive' (review 4: the network at 0.85 made the whole city read as a circuit board); it rises to 1 with city-cog"
       },
       {
        "type": "panel",
@@ -757,12 +778,12 @@
          ],
          [
           77.9,
-          0.85,
+          0.5,
           "outquint"
          ],
          [
           89.2,
-          0.85
+          0.5
          ],
          [
           90.0,
@@ -770,18 +791,19 @@
           "inoutquint"
          ],
          [
-          91.4,
+          91.78,
           1
          ],
          [
-          92.1,
+          91.92,
           0,
           "inoutquint"
          ]
         ]
        },
        "why": "ring 3, the far city, reached by 77.9 s, before 'at this scale'",
-       "blend": "lighter"
+       "blend": "lighter",
+       "why_level": "0.5 until 'cognitive' (review 4: the network at 0.85 made the whole city read as a circuit board); it rises to 1 with city-cog"
       },
       {
        "type": "panel",
@@ -812,24 +834,24 @@
          ],
          [
           78.7,
-          0.55,
+          0.5,
           "inoutquint"
          ],
          [
           89.17,
-          0.55
+          0.5
          ],
          [
           89.9,
-          0.75,
+          0.8,
           "inoutquint"
          ],
          [
-          91.4,
-          0.75
+          91.78,
+          0.8
          ],
          [
-          92.1,
+          91.92,
           0,
           "inoutquint"
          ]
@@ -871,11 +893,11 @@
           "inoutquint"
          ],
          [
-          91.4,
+          91.78,
           1
          ],
          [
-          92.1,
+          91.92,
           0,
           "inoutquint"
          ]
@@ -887,7 +909,7 @@
       {
        "type": "panel",
        "id": "city-cog",
-       "asset": "city_net",
+       "asset": "city_net_hot",
        "size": [
         2880,
         1620
@@ -914,21 +936,22 @@
          ],
          [
           "@L17.cognitive+0.6",
-          0.75,
+          1,
           "inoutquint"
          ],
          [
-          91.4,
-          0.75
+          91.78,
+          1
          ],
          [
-          92.1,
+          91.92,
           0,
           "inoutquint"
          ]
         ]
        },
-       "why": "review 3 blocker 3, 'cognitive power': the whole amber network is added once more on the word, over 0.6 s: with net1-3 going from 0.85 to 1, the network's light goes from 0.85 to 1.75 of its layer, a step of more than 100 percent (the review asked for at least 60)"
+       "why": "review 3 blocker 3, 'cognitive power': the whole amber network is added once more on the word, over 0.6 s: with net1-3 going from 0.85 to 1, the network's light goes from 0.85 to 1.75 of its layer, a step of more than 100 percent (the review asked for at least 60)",
+       "why_gain": "review 4 blocker 3: measured on the composited layers (city region, below the horizon): the city is 65% brighter after 'cognitive' than before it, and every part of the city with streets gains (tools/assets/city_grade.py)"
       },
       {
        "type": "swarm",
@@ -1050,7 +1073,7 @@
        "type": "swarm",
        "id": "jobs-search",
        "count": 40,
-       "asset": "card_search",
+       "asset": "obj_laptop",
        "size": 3.0,
        "seed": 51,
        "streak": 0,
@@ -1134,13 +1157,14 @@
        "out": {
         "at": 74.9,
         "dur": "slow"
-       }
+       },
+       "why_asset": "review 4 blocker 4: the river carries the same Blender-rendered objects the camera stops at (laptop, tablet, lease, departures board), not flat vector icons with tiny text"
       },
       {
        "type": "swarm",
        "id": "jobs-voice",
        "count": 40,
-       "asset": "card_voice",
+       "asset": "obj_tablet",
        "size": 3.0,
        "seed": 52,
        "jitter": {
@@ -1223,13 +1247,14 @@
        "out": {
         "at": 74.9,
         "dur": "slow"
-       }
+       },
+       "why_asset": "review 4 blocker 4: the river carries the same Blender-rendered objects the camera stops at (laptop, tablet, lease, departures board), not flat vector icons with tiny text"
       },
       {
        "type": "swarm",
        "id": "jobs-doc",
        "count": 40,
-       "asset": "card_doc",
+       "asset": "obj_lease",
        "size": 3.0,
        "seed": 53,
        "jitter": {
@@ -1312,13 +1337,14 @@
        "out": {
         "at": 74.9,
         "dur": "slow"
-       }
+       },
+       "why_asset": "review 4 blocker 4: the river carries the same Blender-rendered objects the camera stops at (laptop, tablet, lease, departures board), not flat vector icons with tiny text"
       },
       {
        "type": "swarm",
        "id": "jobs-translate",
        "count": 40,
-       "asset": "card_translate",
+       "asset": "obj_board",
        "size": 3.0,
        "seed": 54,
        "jitter": {
@@ -1401,7 +1427,8 @@
        "out": {
         "at": 74.9,
         "dur": "slow"
-       }
+       },
+       "why_asset": "review 4 blocker 4: the river carries the same Blender-rendered objects the camera stops at (laptop, tablet, lease, departures board), not flat vector icons with tiny text"
       },
       {
        "type": "panel",
@@ -1456,14 +1483,15 @@
           150
          ],
          "start": "@L09.search",
-         "cps": 20,
+         "cps": 28,
          "text": "how far away is the moon?",
          "caretColor": "#8a6a3a",
          "caretUntil": "@L09.back",
          "style": {
           "size": 84
          },
-         "readUntil": 55.6
+         "readUntil": 55.6,
+         "why_order": "review 4: the query finishes typing (28 characters a second, done by 53.06 s) before the answer starts at 53.29 s"
         },
         {
          "type": "typewriter",
@@ -1474,7 +1502,7 @@
           337
          ],
          "wrap": 1240,
-         "start": "@L09.back",
+         "start": "@L09.back+0.15",
          "cps": 48,
          "caret": false,
          "text": "The Moon is about 384,400 km from Earth, on average.",
@@ -1546,7 +1574,6 @@
        "type": "swarm",
        "id": "search-field",
        "count": 700,
-       "asset": "card_search",
        "size": 3.4,
        "seed": 61,
        "in": {
@@ -1592,7 +1619,46 @@
          }
         }
        ],
-       "why": "'billions of searches': the one search becomes a wall of them, appearing faster and faster"
+       "why": "'billions of searches': the one search becomes a wall of them, appearing faster and faster",
+       "assets": [
+        "search_00",
+        "search_01",
+        "search_02",
+        "search_03",
+        "search_04",
+        "search_05",
+        "search_06",
+        "search_07",
+        "search_08",
+        "search_09",
+        "search_10",
+        "search_11",
+        "search_12",
+        "search_13",
+        "search_14",
+        "search_15",
+        "search_16",
+        "search_17",
+        "search_18",
+        "search_19",
+        "search_20",
+        "search_21",
+        "search_22",
+        "search_23",
+        "search_24",
+        "search_25",
+        "search_26",
+        "search_27",
+        "search_28",
+        "search_29",
+        "search_30",
+        "search_31",
+        "search_32",
+        "search_33",
+        "search_34",
+        "search_35"
+       ],
+       "why_assets": "review 4 blocker 4: 36 different searches, spread at random over the wall, so 'billions of searches' shows many questions and not one card copied"
       },
       {
        "type": "panel",
@@ -1822,20 +1888,20 @@
           "weight": 600
          },
          "time": [
-          60.78,
-          61.28
+          61.35,
+          61.698
          ],
          "tracks": {
           "at": [
            [
-            60.78,
+            61.35,
             [
              260,
              200
             ]
            ],
            [
-            61.28,
+            61.7,
             [
              70,
              640
@@ -1845,17 +1911,18 @@
           ],
           "size": [
            [
-            60.78,
+            61.35,
             15
            ],
            [
-            61.28,
+            61.7,
             74
            ],
            "inoutquint"
           ]
          },
-         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)"
+         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)",
+         "why_order": "review 4 blocker 1: the three terms fly one after another, the lowest first, so no flight passes a line that has already landed and no two are in the air at full size together (60 days' notice 60.75-61.10, rent 61.05-61.40, lease 61.35-61.70)"
         },
         {
          "type": "rect",
@@ -1870,13 +1937,13 @@
          "blend": "multiply",
          "radius": 6,
          "time": [
-          61.28,
+          61.7,
           1000000000.0
          ],
          "tracks": {
           "box": [
            [
-            61.28,
+            61.7,
             [
              64,
              582,
@@ -1885,7 +1952,7 @@
             ]
            ],
            [
-            61.58,
+            62.0,
             [
              64,
              582,
@@ -1913,7 +1980,7 @@
           "weight": 600
          },
          "time": [
-          61.28,
+          61.7,
           1000000000.0
          ],
          "readUntil": 62.55
@@ -1929,20 +1996,20 @@
           "weight": 600
          },
          "time": [
-          60.88,
-          61.38
+          61.05,
+          61.398
          ],
          "tracks": {
           "at": [
            [
-            60.88,
+            61.05,
             [
              424,
              255
             ]
            ],
            [
-            61.38,
+            61.4,
             [
              70,
              725
@@ -1952,17 +2019,18 @@
           ],
           "size": [
            [
-            60.88,
+            61.05,
             15
            ],
            [
-            61.38,
+            61.4,
             74
            ],
            "inoutquint"
           ]
          },
-         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)"
+         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)",
+         "why_order": "review 4 blocker 1: the three terms fly one after another, the lowest first, so no flight passes a line that has already landed and no two are in the air at full size together (60 days' notice 60.75-61.10, rent 61.05-61.40, lease 61.35-61.70)"
         },
         {
          "type": "rect",
@@ -1977,13 +2045,13 @@
          "blend": "multiply",
          "radius": 6,
          "time": [
-          61.38,
+          61.4,
           1000000000.0
          ],
          "tracks": {
           "box": [
            [
-            61.38,
+            61.4,
             [
              64,
              667,
@@ -1992,7 +2060,7 @@
             ]
            ],
            [
-            61.68,
+            61.7,
             [
              64,
              667,
@@ -2020,7 +2088,7 @@
           "weight": 600
          },
          "time": [
-          61.38,
+          61.4,
           1000000000.0
          ],
          "readUntil": 62.55
@@ -2036,20 +2104,20 @@
           "weight": 600
          },
          "time": [
-          60.98,
-          61.48
+          60.75,
+          61.098
          ],
          "tracks": {
           "at": [
            [
-            60.98,
+            60.75,
             [
              60,
              443
             ]
            ],
            [
-            61.48,
+            61.1,
             [
              70,
              810
@@ -2059,17 +2127,18 @@
           ],
           "size": [
            [
-            60.98,
+            60.75,
             15
            ],
            [
-            61.48,
+            61.1,
             74
            ],
            "inoutquint"
           ]
          },
-         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)"
+         "why": "the highlighted clause lifts off the print and grows into its summary line (texture while it travels; the readable line takes over where it lands)",
+         "why_order": "review 4 blocker 1: the three terms fly one after another, the lowest first, so no flight passes a line that has already landed and no two are in the air at full size together (60 days' notice 60.75-61.10, rent 61.05-61.40, lease 61.35-61.70)"
         },
         {
          "type": "rect",
@@ -2084,13 +2153,13 @@
          "blend": "multiply",
          "radius": 6,
          "time": [
-          61.48,
+          61.1,
           1000000000.0
          ],
          "tracks": {
           "box": [
            [
-            61.48,
+            61.1,
             [
              64,
              752,
@@ -2099,7 +2168,7 @@
             ]
            ],
            [
-            61.779999999999994,
+            61.4,
             [
              64,
              752,
@@ -2127,7 +2196,7 @@
           "weight": 600
          },
          "time": [
-          61.48,
+          61.1,
           1000000000.0
          ],
          "readUntil": 62.55
@@ -2477,7 +2546,7 @@
       {
        "type": "swarm",
        "id": "phys-1",
-       "count": 240,
+       "count": 420,
        "asset": "electron",
        "size": 0.8,
        "seed": 80,
@@ -2499,48 +2568,68 @@
             -93.7
            ],
            [
-            369.22,
-            26.8,
-            -93.1
+            369.28,
+            26.67,
+            -93.06
            ],
            [
-            367.04,
-            26.09,
-            -92.5
+            367.17,
+            26.58,
+            -92.42
            ],
            [
-            364.86,
-            24.71,
-            -91.9
+            365.05,
+            26.33,
+            -91.78
            ],
            [
-            362.72,
-            22.93,
-            -91.31
+            362.93,
+            25.92,
+            -91.13
            ],
            [
-            360.63,
-            21.0,
-            -90.74
+            360.82,
+            25.35,
+            -90.49
            ],
            [
-            358.62,
-            19.19,
-            -90.19
+            358.7,
+            24.62,
+            -89.85
            ],
            [
-            356.71,
-            17.74,
-            -89.66
+            356.58,
+            23.74,
+            -89.21
            ],
            [
-            354.91,
+            354.47,
+            22.69,
+            -88.57
+           ],
+           [
+            352.35,
+            21.49,
+            -87.92
+           ],
+           [
+            350.23,
+            20.13,
+            -87.28
+           ],
+           [
+            348.12,
+            18.61,
+            -86.64
+           ],
+           [
+            346.0,
             16.93,
-            -89.17
+            -86.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             84.89,
@@ -2566,14 +2655,15 @@
          }
         }
        ],
-       "why": "physical power, multiplied: twelve cold streams rise from the power station's stacks and arc out over the city around the district (same count, size and reach as the amber fan; review 2, blocker 5)",
+       "why": "physical power, multiplied: six cold ribbons rise from the power station's stacks and run out to six districts across the city (same count, size and reach as the amber fan; review 2, blocker 5)",
        "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "phys-2",
-       "count": 240,
+       "count": 420,
        "asset": "electron",
        "size": 0.8,
        "seed": 81,
@@ -2595,48 +2685,68 @@
             -93.7
            ],
            [
-            372.24,
-            26.8,
-            -94.85
+            368.78,
+            26.84,
+            -94.89
            ],
            [
-            373.09,
-            26.09,
-            -96.0
+            366.17,
+            26.89,
+            -96.08
            ],
            [
-            373.94,
-            24.71,
-            -97.14
+            363.55,
+            26.74,
+            -97.28
            ],
            [
-            374.77,
-            22.93,
-            -98.27
+            360.93,
+            26.41,
+            -98.47
            ],
            [
-            375.58,
-            21.0,
-            -99.37
+            358.32,
+            25.89,
+            -99.66
            ],
            [
-            376.36,
-            19.19,
-            -100.43
+            355.7,
+            25.18,
+            -100.85
            ],
            [
-            377.1,
-            17.74,
-            -101.44
+            353.08,
+            24.28,
+            -102.04
            ],
            [
-            377.8,
+            350.47,
+            23.19,
+            -103.23
+           ],
+           [
+            347.85,
+            21.91,
+            -104.42
+           ],
+           [
+            345.23,
+            20.44,
+            -105.62
+           ],
+           [
+            342.62,
+            18.78,
+            -106.81
+           ],
+           [
+            340.0,
             16.93,
-            -102.39
+            -108.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             84.95,
@@ -2664,12 +2774,13 @@
        ],
        "why": "one branch of the physical-power fan",
        "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "phys-3",
-       "count": 240,
+       "count": 420,
        "asset": "electron",
        "size": 0.8,
        "seed": 82,
@@ -2691,48 +2802,68 @@
             -93.7
            ],
            [
-            372.99,
-            26.8,
-            -94.33
+            369.62,
+            27.0,
+            -96.73
            ],
            [
-            374.58,
-            26.09,
-            -94.96
+            367.83,
+            27.18,
+            -99.75
            ],
            [
-            376.17,
-            24.71,
-            -95.59
+            366.05,
+            27.14,
+            -102.78
            ],
            [
-            377.73,
-            22.93,
-            -96.21
+            364.27,
+            26.89,
+            -105.8
            ],
            [
-            379.25,
-            21.0,
-            -96.82
+            362.48,
+            26.41,
+            -108.83
            ],
            [
-            380.72,
-            19.19,
-            -97.4
+            360.7,
+            25.71,
+            -111.85
            ],
            [
-            382.12,
-            17.74,
-            -97.96
+            358.92,
+            24.8,
+            -114.88
            ],
            [
-            383.43,
+            357.13,
+            23.66,
+            -117.9
+           ],
+           [
+            355.35,
+            22.31,
+            -120.92
+           ],
+           [
+            353.57,
+            20.74,
+            -123.95
+           ],
+           [
+            351.78,
+            18.94,
+            -126.97
+           ],
+           [
+            350.0,
             16.93,
-            -98.48
+            -130.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             85.01,
@@ -2760,12 +2891,13 @@
        ],
        "why": "one branch of the physical-power fan",
        "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "phys-4",
-       "count": 240,
+       "count": 420,
        "asset": "electron",
        "size": 0.8,
        "seed": 83,
@@ -2787,48 +2919,68 @@
             -93.7
            ],
            [
-            373.65,
-            26.8,
-            -93.59
+            370.95,
+            27.22,
+            -98.06
            ],
            [
-            375.92,
-            26.09,
-            -93.47
+            370.5,
+            27.59,
+            -102.42
            ],
            [
-            378.17,
-            24.71,
-            -93.36
+            370.05,
+            27.69,
+            -106.78
            ],
            [
-            380.39,
-            22.93,
-            -93.24
+            369.6,
+            27.54,
+            -111.13
            ],
            [
-            382.55,
-            21.0,
-            -93.13
+            369.15,
+            27.12,
+            -115.49
            ],
            [
-            384.64,
-            19.19,
-            -93.03
+            368.7,
+            26.45,
+            -119.85
            ],
            [
-            386.63,
-            17.74,
-            -92.92
+            368.25,
+            25.51,
+            -124.21
            ],
            [
-            388.49,
+            367.8,
+            24.31,
+            -128.57
+           ],
+           [
+            367.35,
+            22.86,
+            -132.93
+           ],
+           [
+            366.9,
+            21.14,
+            -137.28
+           ],
+           [
+            366.45,
+            19.17,
+            -141.64
+           ],
+           [
+            366.0,
             16.93,
-            -92.83
+            -146.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             85.07,
@@ -2856,12 +3008,13 @@
        ],
        "why": "one branch of the physical-power fan",
        "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "phys-5",
-       "count": 240,
+       "count": 420,
        "asset": "electron",
        "size": 0.8,
        "seed": 84,
@@ -2883,48 +3036,68 @@
             -93.7
            ],
            [
-            373.9,
-            26.8,
-            -92.73
+            368.45,
+            27.18,
+            -96.73
            ],
            [
-            376.4,
-            26.09,
-            -91.75
+            365.5,
+            27.52,
+            -99.75
            ],
            [
-            378.89,
-            24.71,
-            -90.78
+            362.55,
+            27.59,
+            -102.78
            ],
            [
-            381.35,
-            22.93,
-            -89.82
+            359.6,
+            27.42,
+            -105.8
            ],
            [
-            383.74,
-            21.0,
-            -88.88
+            356.65,
+            26.99,
+            -108.83
            ],
            [
-            386.05,
-            19.19,
-            -87.98
+            353.7,
+            26.31,
+            -111.85
            ],
            [
-            388.24,
-            17.74,
-            -87.13
+            350.75,
+            25.38,
+            -114.88
            ],
            [
-            390.3,
+            347.8,
+            24.2,
+            -117.9
+           ],
+           [
+            344.85,
+            22.76,
+            -120.92
+           ],
+           [
+            341.9,
+            21.07,
+            -123.95
+           ],
+           [
+            338.95,
+            19.13,
+            -126.97
+           ],
+           [
+            336.0,
             16.93,
-            -86.32
+            -130.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             85.13,
@@ -2952,12 +3125,13 @@
        ],
        "why": "one branch of the physical-power fan",
        "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "phys-6",
-       "count": 240,
+       "count": 420,
        "asset": "electron",
        "size": 0.8,
        "seed": 85,
@@ -2979,48 +3153,68 @@
             -93.7
            ],
            [
-            375.49,
-            26.8,
-            -90.81
+            367.95,
+            26.99,
+            -93.81
            ],
            [
-            379.6,
-            26.09,
-            -87.91
+            364.5,
+            27.15,
+            -93.92
            ],
            [
-            383.69,
-            24.71,
-            -85.03
+            361.05,
+            27.11,
+            -94.03
            ],
            [
-            387.71,
-            22.93,
-            -82.19
+            357.6,
+            26.84,
+            -94.13
            ],
            [
-            391.64,
-            21.0,
-            -79.42
+            354.15,
+            26.36,
+            -94.24
            ],
            [
-            395.42,
-            19.19,
-            -76.75
+            350.7,
+            25.66,
+            -94.35
            ],
            [
-            399.02,
-            17.74,
-            -74.21
+            347.25,
+            24.75,
+            -94.46
            ],
            [
-            402.4,
+            343.8,
+            23.62,
+            -94.57
+           ],
+           [
+            340.35,
+            22.27,
+            -94.67
+           ],
+           [
+            336.9,
+            20.71,
+            -94.78
+           ],
+           [
+            333.45,
+            18.93,
+            -94.89
+           ],
+           [
+            330.0,
             16.93,
-            -71.83
+            -95.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             85.19,
@@ -3048,588 +3242,13 @@
        ],
        "why": "one branch of the physical-power fan",
        "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "phys-7",
-       "count": 240,
-       "asset": "electron",
-       "size": 0.8,
-       "seed": 86,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.35,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            371.4,
-            26.6,
-            -93.7
-           ],
-           [
-            373.38,
-            26.8,
-            -90.49
-           ],
-           [
-            375.38,
-            26.09,
-            -87.27
-           ],
-           [
-            377.36,
-            24.71,
-            -84.06
-           ],
-           [
-            379.31,
-            22.93,
-            -80.91
-           ],
-           [
-            381.21,
-            21.0,
-            -77.83
-           ],
-           [
-            383.05,
-            19.19,
-            -74.87
-           ],
-           [
-            384.79,
-            17.74,
-            -72.05
-           ],
-           [
-            386.43,
-            16.93,
-            -69.4
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            85.25,
-            0
-           ],
-           [
-            86.15,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.6,
-            0
-           ],
-           [
-            91.3,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the physical-power fan",
-       "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "phys-8",
-       "count": 240,
-       "asset": "electron",
-       "size": 0.8,
-       "seed": 87,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.35,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            371.4,
-            26.6,
-            -93.7
-           ],
-           [
-            372.64,
-            26.8,
-            -89.3
-           ],
-           [
-            373.89,
-            26.09,
-            -84.89
-           ],
-           [
-            375.13,
-            24.71,
-            -80.5
-           ],
-           [
-            376.36,
-            22.93,
-            -76.17
-           ],
-           [
-            377.55,
-            21.0,
-            -71.96
-           ],
-           [
-            378.7,
-            19.19,
-            -67.9
-           ],
-           [
-            379.79,
-            17.74,
-            -64.03
-           ],
-           [
-            380.82,
-            16.93,
-            -60.4
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            85.31,
-            0
-           ],
-           [
-            86.21,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.6,
-            0
-           ],
-           [
-            91.3,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the physical-power fan",
-       "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "phys-9",
-       "count": 240,
-       "asset": "electron",
-       "size": 0.8,
-       "seed": 88,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.35,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            371.4,
-            26.6,
-            -93.7
-           ],
-           [
-            371.23,
-            26.8,
-            -90.46
-           ],
-           [
-            371.05,
-            26.09,
-            -87.22
-           ],
-           [
-            370.88,
-            24.71,
-            -83.98
-           ],
-           [
-            370.71,
-            22.93,
-            -80.8
-           ],
-           [
-            370.54,
-            21.0,
-            -77.7
-           ],
-           [
-            370.38,
-            19.19,
-            -74.71
-           ],
-           [
-            370.22,
-            17.74,
-            -71.86
-           ],
-           [
-            370.08,
-            16.93,
-            -69.19
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            85.37,
-            0
-           ],
-           [
-            86.27,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.6,
-            0
-           ],
-           [
-            91.3,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the physical-power fan",
-       "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "phys-10",
-       "count": 240,
-       "asset": "electron",
-       "size": 0.8,
-       "seed": 89,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.35,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            371.4,
-            26.6,
-            -93.7
-           ],
-           [
-            370.49,
-            26.8,
-            -90.82
-           ],
-           [
-            369.57,
-            26.09,
-            -87.93
-           ],
-           [
-            368.66,
-            24.71,
-            -85.05
-           ],
-           [
-            367.76,
-            22.93,
-            -82.21
-           ],
-           [
-            366.89,
-            21.0,
-            -79.45
-           ],
-           [
-            366.04,
-            19.19,
-            -76.78
-           ],
-           [
-            365.24,
-            17.74,
-            -74.25
-           ],
-           [
-            364.49,
-            16.93,
-            -71.87
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            85.43,
-            0
-           ],
-           [
-            86.33,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.6,
-            0
-           ],
-           [
-            91.3,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the physical-power fan",
-       "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "phys-11",
-       "count": 240,
-       "asset": "electron",
-       "size": 0.8,
-       "seed": 90,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.35,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            371.4,
-            26.6,
-            -93.7
-           ],
-           [
-            369.77,
-            26.8,
-            -91.35
-           ],
-           [
-            368.13,
-            26.09,
-            -88.98
-           ],
-           [
-            366.5,
-            24.71,
-            -86.63
-           ],
-           [
-            364.89,
-            22.93,
-            -84.32
-           ],
-           [
-            363.32,
-            21.0,
-            -82.06
-           ],
-           [
-            361.81,
-            19.19,
-            -79.88
-           ],
-           [
-            360.38,
-            17.74,
-            -77.81
-           ],
-           [
-            359.03,
-            16.93,
-            -75.87
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            85.49,
-            0
-           ],
-           [
-            86.39,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.6,
-            0
-           ],
-           [
-            91.3,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the physical-power fan",
-       "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "phys-12",
-       "count": 240,
-       "asset": "electron",
-       "size": 0.8,
-       "seed": 91,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.35,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            371.4,
-            26.6,
-            -93.7
-           ],
-           [
-            368.69,
-            26.8,
-            -92.14
-           ],
-           [
-            365.97,
-            26.09,
-            -90.58
-           ],
-           [
-            363.26,
-            24.71,
-            -89.02
-           ],
-           [
-            360.59,
-            22.93,
-            -87.49
-           ],
-           [
-            357.99,
-            21.0,
-            -85.99
-           ],
-           [
-            355.48,
-            19.19,
-            -84.55
-           ],
-           [
-            353.1,
-            17.74,
-            -83.18
-           ],
-           [
-            350.86,
-            16.93,
-            -81.89
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            85.55,
-            0
-           ],
-           [
-            86.45,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.6,
-            0
-           ],
-           [
-            91.3,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the physical-power fan",
-       "streakColor": "rgba(140,180,255,0.6)",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "cog-1",
-       "count": 240,
+       "count": 420,
        "asset": "token",
        "size": 0.7,
        "seed": 120,
@@ -3651,48 +3270,68 @@
             -110.0
            ],
            [
-            402.46,
-            23.31,
-            -111.72
+            402.0,
+            23.1,
+            -108.5
            ],
            [
-            404.92,
-            23.24,
-            -113.45
+            404.0,
+            23.4,
+            -107.0
            ],
            [
-            407.38,
-            22.58,
-            -115.16
+            406.0,
+            23.53,
+            -105.5
            ],
            [
-            409.79,
-            21.52,
-            -116.86
+            408.0,
+            23.49,
+            -104.0
            ],
            [
-            412.15,
-            20.25,
-            -118.51
+            410.0,
+            23.27,
+            -102.5
            ],
            [
-            414.42,
-            18.94,
-            -120.1
+            412.0,
+            22.88,
+            -101.0
            ],
            [
-            416.58,
-            17.77,
-            -121.61
+            414.0,
+            22.32,
+            -99.5
            ],
            [
-            418.61,
+            416.0,
+            21.59,
+            -98.0
+           ],
+           [
+            418.0,
+            20.68,
+            -96.5
+           ],
+           [
+            420.0,
+            19.6,
+            -95.0
+           ],
+           [
+            422.0,
+            18.35,
+            -93.5
+           ],
+           [
+            424.0,
             16.93,
-            -123.03
+            -92.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             87.97,
@@ -3718,13 +3357,14 @@
          }
         }
        ],
-       "why": "cognitive power, multiplied: the month cube pours out over the city in twelve arcs of the same size as the physical fan; the difference is shown by the network brightening across the whole city on 'cognitive'",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why": "cognitive power, multiplied: the month cube pours out over the city in six ribbons of the same size as the physical fan; the difference is shown by the network brightening across the whole city on 'cognitive'",
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "cog-2",
-       "count": 240,
+       "count": 420,
        "asset": "token",
        "size": 0.7,
        "seed": 121,
@@ -3746,48 +3386,68 @@
             -110.0
            ],
            [
-            402.79,
-            23.31,
-            -111.3
+            403.0,
+            23.23,
+            -110.17
            ],
            [
-            405.58,
-            23.24,
-            -112.6
+            406.0,
+            23.64,
+            -110.33
            ],
            [
-            408.37,
-            22.58,
-            -113.9
+            409.0,
+            23.85,
+            -110.5
            ],
            [
-            411.1,
-            21.52,
-            -115.17
+            412.0,
+            23.86,
+            -110.67
            ],
            [
-            413.78,
-            20.25,
-            -116.42
+            415.0,
+            23.68,
+            -110.83
            ],
            [
-            416.35,
-            18.94,
-            -117.62
+            418.0,
+            23.3,
+            -111.0
            ],
            [
-            418.8,
-            17.77,
-            -118.77
+            421.0,
+            22.73,
+            -111.17
            ],
            [
-            421.1,
+            424.0,
+            21.96,
+            -111.33
+           ],
+           [
+            427.0,
+            21.0,
+            -111.5
+           ],
+           [
+            430.0,
+            19.84,
+            -111.67
+           ],
+           [
+            433.0,
+            18.48,
+            -111.83
+           ],
+           [
+            436.0,
             16.93,
-            -119.84
+            -112.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             88.05,
@@ -3814,12 +3474,13 @@
         }
        ],
        "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "cog-3",
-       "count": 240,
+       "count": 420,
        "asset": "token",
        "size": 0.7,
        "seed": 122,
@@ -3841,48 +3502,68 @@
             -110.0
            ],
            [
-            404.43,
-            23.31,
-            -110.74
+            402.33,
+            23.28,
+            -112.17
            ],
            [
-            408.87,
-            23.24,
-            -111.48
+            404.67,
+            23.72,
+            -114.33
            ],
            [
-            413.29,
-            22.58,
-            -112.22
+            407.0,
+            23.96,
+            -116.5
            ],
            [
-            417.65,
-            21.52,
-            -112.95
+            409.33,
+            24.0,
+            -118.67
            ],
            [
-            421.89,
-            20.25,
-            -113.66
+            411.67,
+            23.83,
+            -120.83
            ],
            [
-            425.98,
-            18.94,
-            -114.35
+            414.0,
+            23.45,
+            -123.0
            ],
            [
-            429.87,
-            17.77,
-            -115.0
+            416.33,
+            22.88,
+            -125.17
            ],
            [
-            433.53,
+            418.67,
+            22.1,
+            -127.33
+           ],
+           [
+            421.0,
+            21.11,
+            -129.5
+           ],
+           [
+            423.33,
+            19.92,
+            -131.67
+           ],
+           [
+            425.67,
+            18.53,
+            -133.83
+           ],
+           [
+            428.0,
             16.93,
-            -115.61
+            -136.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             88.13,
@@ -3909,12 +3590,13 @@
         }
        ],
        "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "cog-4",
-       "count": 240,
+       "count": 420,
        "asset": "token",
        "size": 0.7,
        "seed": 123,
@@ -3936,48 +3618,68 @@
             -110.0
            ],
            [
-            403.07,
-            23.31,
-            -109.97
+            400.67,
+            23.33,
+            -113.33
            ],
            [
-            406.16,
-            23.24,
-            -109.95
+            401.33,
+            23.82,
+            -116.67
            ],
            [
-            409.23,
-            22.58,
-            -109.92
+            402.0,
+            24.1,
+            -120.0
            ],
            [
-            412.25,
-            21.52,
-            -109.89
+            402.67,
+            24.16,
+            -123.33
            ],
            [
-            415.2,
-            20.25,
-            -109.87
+            403.33,
+            24.0,
+            -126.67
            ],
            [
-            418.04,
-            18.94,
-            -109.84
+            404.0,
+            23.64,
+            -130.0
            ],
            [
-            420.74,
-            17.77,
-            -109.82
+            404.67,
+            23.05,
+            -133.33
            ],
            [
-            423.28,
+            405.33,
+            22.26,
+            -136.67
+           ],
+           [
+            406.0,
+            21.25,
+            -140.0
+           ],
+           [
+            406.67,
+            20.02,
+            -143.33
+           ],
+           [
+            407.33,
+            18.58,
+            -146.67
+           ],
+           [
+            408.0,
             16.93,
-            -109.8
+            -150.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             88.21,
@@ -4004,12 +3706,13 @@
         }
        ],
        "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "cog-5",
-       "count": 240,
+       "count": 420,
        "asset": "token",
        "size": 0.7,
        "seed": 124,
@@ -4031,48 +3734,68 @@
             -110.0
            ],
            [
-            404.3,
-            23.31,
-            -108.73
+            399.0,
+            23.15,
+            -112.5
            ],
            [
-            408.62,
-            23.24,
-            -107.45
+            398.0,
+            23.49,
+            -115.0
            ],
            [
-            412.92,
-            22.58,
-            -106.17
+            397.0,
+            23.65,
+            -117.5
            ],
            [
-            417.16,
-            21.52,
-            -104.92
+            396.0,
+            23.63,
+            -120.0
            ],
            [
-            421.28,
-            20.25,
-            -103.7
+            395.0,
+            23.43,
+            -122.5
            ],
            [
-            425.26,
-            18.94,
-            -102.52
+            394.0,
+            23.04,
+            -125.0
            ],
            [
-            429.05,
-            17.77,
-            -101.39
+            393.0,
+            22.48,
+            -127.5
            ],
            [
-            432.6,
+            392.0,
+            21.73,
+            -130.0
+           ],
+           [
+            391.0,
+            20.8,
+            -132.5
+           ],
+           [
+            390.0,
+            19.69,
+            -135.0
+           ],
+           [
+            389.0,
+            18.4,
+            -137.5
+           ],
+           [
+            388.0,
             16.93,
-            -100.34
+            -140.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             88.29,
@@ -4099,12 +3822,13 @@
         }
        ],
        "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "swarm",
        "id": "cog-6",
-       "count": 240,
+       "count": 420,
        "asset": "token",
        "size": 0.7,
        "seed": 125,
@@ -4126,48 +3850,68 @@
             -110.0
            ],
            [
-            402.75,
-            23.31,
-            -108.63
+            403.83,
+            23.52,
+            -111.5
            ],
            [
-            405.51,
-            23.24,
-            -107.25
+            407.67,
+            24.16,
+            -113.0
            ],
            [
-            408.26,
-            22.58,
-            -105.88
+            411.5,
+            24.55,
+            -114.5
            ],
            [
-            410.96,
-            21.52,
-            -104.53
+            415.33,
+            24.69,
+            -116.0
            ],
            [
-            413.6,
-            20.25,
-            -103.22
+            419.17,
+            24.59,
+            -117.5
            ],
            [
-            416.15,
-            18.94,
-            -101.95
+            423.0,
+            24.24,
+            -119.0
            ],
            [
-            418.57,
-            17.77,
-            -100.74
+            426.83,
+            23.64,
+            -120.5
            ],
            [
-            420.84,
+            430.67,
+            22.79,
+            -122.0
+           ],
+           [
+            434.5,
+            21.7,
+            -123.5
+           ],
+           [
+            438.33,
+            20.36,
+            -125.0
+           ],
+           [
+            442.17,
+            18.77,
+            -126.5
+           ],
+           [
+            446.0,
             16.93,
-            -99.61
+            -128.0
            ]
           ],
           "speed": 20,
-          "spread": 0.35,
+          "spread": 0.5,
           "reach": [
            [
             88.37,
@@ -4194,577 +3938,8 @@
         }
        ],
        "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "cog-7",
-       "count": 240,
-       "asset": "token",
-       "size": 0.7,
-       "seed": 126,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.65,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            400.0,
-            22.63,
-            -110.0
-           ],
-           [
-            403.33,
-            23.31,
-            -107.0
-           ],
-           [
-            406.68,
-            23.24,
-            -103.98
-           ],
-           [
-            410.01,
-            22.58,
-            -100.98
-           ],
-           [
-            413.3,
-            21.52,
-            -98.03
-           ],
-           [
-            416.49,
-            20.25,
-            -95.15
-           ],
-           [
-            419.58,
-            18.94,
-            -92.37
-           ],
-           [
-            422.51,
-            17.77,
-            -89.73
-           ],
-           [
-            425.27,
-            16.93,
-            -87.25
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            88.45,
-            0
-           ],
-           [
-            89.35,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.9,
-            0
-           ],
-           [
-            91.6,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "cog-8",
-       "count": 240,
-       "asset": "token",
-       "size": 0.7,
-       "seed": 127,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.65,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            400.0,
-            22.63,
-            -110.0
-           ],
-           [
-            401.89,
-            23.31,
-            -107.58
-           ],
-           [
-            403.79,
-            23.24,
-            -105.15
-           ],
-           [
-            405.68,
-            22.58,
-            -102.73
-           ],
-           [
-            407.54,
-            21.52,
-            -100.34
-           ],
-           [
-            409.36,
-            20.25,
-            -98.02
-           ],
-           [
-            411.11,
-            18.94,
-            -95.78
-           ],
-           [
-            412.77,
-            17.77,
-            -93.65
-           ],
-           [
-            414.33,
-            16.93,
-            -91.65
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            88.53,
-            0
-           ],
-           [
-            89.43,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.9,
-            0
-           ],
-           [
-            91.6,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "cog-9",
-       "count": 240,
-       "asset": "token",
-       "size": 0.7,
-       "seed": 128,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.65,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            400.0,
-            22.63,
-            -110.0
-           ],
-           [
-            401.68,
-            23.31,
-            -105.84
-           ],
-           [
-            403.37,
-            23.24,
-            -101.66
-           ],
-           [
-            405.05,
-            22.58,
-            -97.51
-           ],
-           [
-            406.7,
-            21.52,
-            -93.41
-           ],
-           [
-            408.32,
-            20.25,
-            -89.42
-           ],
-           [
-            409.87,
-            18.94,
-            -85.57
-           ],
-           [
-            411.35,
-            17.77,
-            -81.91
-           ],
-           [
-            412.74,
-            16.93,
-            -78.48
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            88.61,
-            0
-           ],
-           [
-            89.51,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.9,
-            0
-           ],
-           [
-            91.6,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "cog-10",
-       "count": 240,
-       "asset": "token",
-       "size": 0.7,
-       "seed": 129,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.65,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            400.0,
-            22.63,
-            -110.0
-           ],
-           [
-            400.57,
-            23.31,
-            -107.21
-           ],
-           [
-            401.14,
-            23.24,
-            -104.41
-           ],
-           [
-            401.71,
-            22.58,
-            -101.62
-           ],
-           [
-            402.27,
-            21.52,
-            -98.87
-           ],
-           [
-            402.81,
-            20.25,
-            -96.19
-           ],
-           [
-            403.33,
-            18.94,
-            -93.61
-           ],
-           [
-            403.83,
-            17.77,
-            -91.15
-           ],
-           [
-            404.3,
-            16.93,
-            -88.84
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            88.69,
-            0
-           ],
-           [
-            89.59,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.9,
-            0
-           ],
-           [
-            91.6,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "cog-11",
-       "count": 240,
-       "asset": "token",
-       "size": 0.7,
-       "seed": 130,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.65,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            400.0,
-            22.63,
-            -110.0
-           ],
-           [
-            399.98,
-            23.31,
-            -107.45
-           ],
-           [
-            399.96,
-            23.24,
-            -104.88
-           ],
-           [
-            399.93,
-            22.58,
-            -102.34
-           ],
-           [
-            399.91,
-            21.52,
-            -99.83
-           ],
-           [
-            399.89,
-            20.25,
-            -97.38
-           ],
-           [
-            399.87,
-            18.94,
-            -95.02
-           ],
-           [
-            399.85,
-            17.77,
-            -92.78
-           ],
-           [
-            399.83,
-            16.93,
-            -90.67
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            88.77,
-            0
-           ],
-           [
-            89.67,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.9,
-            0
-           ],
-           [
-            91.6,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
-      },
-      {
-       "type": "swarm",
-       "id": "cog-12",
-       "count": 240,
-       "asset": "token",
-       "size": 0.7,
-       "seed": 131,
-       "streak": 2.4,
-       "streakMin": 0.3,
-       "out": {
-        "at": 91.65,
-        "dur": 0.01
-       },
-       "formations": [
-        {
-         "at": 0,
-         "shape": {
-          "kind": "stream",
-          "points": [
-           [
-            400.0,
-            22.63,
-            -110.0
-           ],
-           [
-            399.56,
-            23.31,
-            -108.4
-           ],
-           [
-            399.11,
-            23.24,
-            -106.8
-           ],
-           [
-            398.67,
-            22.58,
-            -105.2
-           ],
-           [
-            398.23,
-            21.52,
-            -103.63
-           ],
-           [
-            397.81,
-            20.25,
-            -102.09
-           ],
-           [
-            397.4,
-            18.94,
-            -100.62
-           ],
-           [
-            397.01,
-            17.77,
-            -99.21
-           ],
-           [
-            396.64,
-            16.93,
-            -97.89
-           ]
-          ],
-          "speed": 20,
-          "spread": 0.35,
-          "reach": [
-           [
-            88.85,
-            0
-           ],
-           [
-            89.75,
-            1,
-            "outquint"
-           ]
-          ],
-          "tail": [
-           [
-            90.9,
-            0
-           ],
-           [
-            91.6,
-            1,
-            "inquint"
-           ]
-          ]
-         }
-        }
-       ],
-       "why": "one branch of the cognitive-power fan",
-       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades"
+       "why_flow": "review 3 blocker 3: a directed flow, not a spray: a narrow stream (0.35 units wide) of small streaking tokens on a smooth arc, that grows out from its source over 0.9 s (reach) and drains away from it at the end (tail); nothing fades",
+       "why_ribbon": "review 4 blocker 3: six long, low ribbons from the source to six districts away from the camera (apex 1 unit plus 7% of the span, low enough to pass under the labels), not twelve short arcs round the source, which read as a dome; every ribbon lands inside the frame"
       },
       {
        "type": "label3d",
@@ -4774,7 +3949,7 @@
         26.6,
         -93.7
        ],
-       "dy": -120,
+       "dy": -270,
        "tier": "cold",
        "text": "physical power",
        "in": {
@@ -4786,7 +3961,18 @@
         "at": 90.6,
         "dur": "std"
        },
-       "why": "names the cold fan above the power station's stacks when the narration does"
+       "why": "names the cold fan above the power station's stacks when the narration does",
+       "backing": {
+        "fill": "rgba(6,8,14,0.72)",
+        "pad": [
+         44,
+         26
+        ],
+        "feather": 30
+       },
+       "why_backing": "review 4: a feathered dark quiet zone behind the label, so it never sits on the busy street lines",
+       "dx": 0,
+       "why_place": "above the ribbons, over the dark far city on its own quiet zone: the cold ribbons run up and away from the stacks and stay under it"
       },
       {
        "type": "label3d",
@@ -4809,7 +3995,16 @@
         "dur": "std"
        },
        "why": "names the amber fan beside the cube when the narration does",
-       "dx": 310
+       "dx": 370,
+       "backing": {
+        "fill": "rgba(6,8,14,0.72)",
+        "pad": [
+         44,
+         26
+        ],
+        "feather": 30
+       },
+       "why_backing": "review 4: a feathered dark quiet zone behind the label, so it never sits on the busy street lines"
       },
       {
        "type": "line3d",
@@ -4997,7 +4192,40 @@
        "why_reveal": "review 3 blocker 5: no fade of its own. The building is in the scene from 91.4 s, drawn behind the opaque city plates (zBias -950 below their -900; the three window layers keep their order by depth), so the city lifting away at 91.6-92.2 s uncovers the building that was always there, and the camera then flies to it"
       }
      ],
-     "why": "the same 3D space and city as chapter one; the river path runs left to right past each job panel"
+     "why": "the same 3D space and city as chapter one; the river path runs left to right past each job panel",
+     "tracks": {
+      "mblur": [
+       [
+        75.45,
+        0
+       ],
+       [
+        75.7,
+        320,
+        "in"
+       ],
+       [
+        75.95,
+        0,
+        "out"
+       ],
+       [
+        91.6,
+        0
+       ],
+       [
+        91.85,
+        320,
+        "in"
+       ],
+       [
+        92.1,
+        0,
+        "out"
+       ]
+      ]
+     },
+     "why_mblur": "whip blur for the two whip pans (75.45-75.95 and 91.6-92.1 s): 320 px at the peak, about twice the frame-to-frame travel of the pan, so each whip reads as one fast move"
     },
     {
      "type": "text",

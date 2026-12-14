@@ -185,84 +185,266 @@
       "dur": "slow",
       "preset": "fade"
      },
-     "why": "lines of print: texture, not meant to be read",
+     "why": "review 4 blocker 4: the body is the paper's real abstract, set in print (the opening three sentences of arXiv 1706.03762, verbatim), not grey bars; at 19 px it is texture, the page's print, not text to read",
      "children": [
       {
-       "type": "rect",
-       "box": [
-        720,
-        590,
-        455,
-        10
+       "type": "text",
+       "id": "l18-abs-h",
+       "texture": true,
+       "at": [
+        950,
+        600
        ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
+       "text": "Abstract",
+       "style": {
+        "family": "Plex Sans",
+        "weight": 600,
+        "size": 22,
+        "color": "rgba(28,20,11,0.85)",
+        "align": "center"
+       }
       },
       {
-       "type": "rect",
-       "box": [
-        720,
-        628,
-        430,
-        10
+       "type": "text",
+       "id": "l18-abs",
+       "texture": true,
+       "at": [
+        716,
+        640
        ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
-      },
-      {
-       "type": "rect",
-       "box": [
-        720,
-        666,
-        470,
-        10
+       "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+       "wrap": 468,
+       "style": {
+        "family": "Plex Sans",
+        "weight": 500,
+        "size": 19,
+        "color": "rgba(40,28,14,0.8)",
+        "align": "left",
+        "lineHeight": 1.42
+       },
+       "words": [
+        {
+         "text": "The",
+         "t": -1000000000.0
+        },
+        {
+         "text": "dominant",
+         "t": -1000000000.0
+        },
+        {
+         "text": "sequence",
+         "t": -1000000000.0
+        },
+        {
+         "text": "transduction",
+         "t": -1000000000.0
+        },
+        {
+         "text": "models",
+         "t": -1000000000.0
+        },
+        {
+         "text": "are",
+         "t": -1000000000.0
+        },
+        {
+         "text": "based",
+         "t": -1000000000.0
+        },
+        {
+         "text": "on",
+         "t": -1000000000.0
+        },
+        {
+         "text": "complex",
+         "t": -1000000000.0
+        },
+        {
+         "text": "recurrent",
+         "t": -1000000000.0
+        },
+        {
+         "text": "or",
+         "t": -1000000000.0
+        },
+        {
+         "text": "convolutional",
+         "t": -1000000000.0
+        },
+        {
+         "text": "neural",
+         "t": -1000000000.0
+        },
+        {
+         "text": "networks",
+         "t": -1000000000.0
+        },
+        {
+         "text": "that",
+         "t": -1000000000.0
+        },
+        {
+         "text": "include",
+         "t": -1000000000.0
+        },
+        {
+         "text": "an",
+         "t": -1000000000.0
+        },
+        {
+         "text": "encoder",
+         "t": -1000000000.0
+        },
+        {
+         "text": "and",
+         "t": -1000000000.0
+        },
+        {
+         "text": "a",
+         "t": -1000000000.0
+        },
+        {
+         "text": "decoder.",
+         "t": -1000000000.0
+        },
+        {
+         "text": "The",
+         "t": -1000000000.0
+        },
+        {
+         "text": "best",
+         "t": -1000000000.0
+        },
+        {
+         "text": "performing",
+         "t": -1000000000.0
+        },
+        {
+         "text": "models",
+         "t": -1000000000.0
+        },
+        {
+         "text": "also",
+         "t": -1000000000.0
+        },
+        {
+         "text": "connect",
+         "t": -1000000000.0
+        },
+        {
+         "text": "the",
+         "t": -1000000000.0
+        },
+        {
+         "text": "encoder",
+         "t": -1000000000.0
+        },
+        {
+         "text": "and",
+         "t": -1000000000.0
+        },
+        {
+         "text": "decoder",
+         "t": -1000000000.0
+        },
+        {
+         "text": "through",
+         "t": -1000000000.0
+        },
+        {
+         "text": "an",
+         "t": -1000000000.0
+        },
+        {
+         "text": "attention",
+         "t": -1000000000.0
+        },
+        {
+         "text": "mechanism.",
+         "t": -1000000000.0
+        },
+        {
+         "text": "We",
+         "t": -1000000000.0
+        },
+        {
+         "text": "propose",
+         "t": -1000000000.0
+        },
+        {
+         "text": "a",
+         "t": -1000000000.0
+        },
+        {
+         "text": "new",
+         "t": -1000000000.0
+        },
+        {
+         "text": "simple",
+         "t": -1000000000.0
+        },
+        {
+         "text": "network",
+         "t": -1000000000.0
+        },
+        {
+         "text": "architecture,",
+         "t": -1000000000.0
+        },
+        {
+         "text": "the",
+         "t": -1000000000.0
+        },
+        {
+         "text": "Transformer,",
+         "t": -1000000000.0
+        },
+        {
+         "text": "based",
+         "t": -1000000000.0
+        },
+        {
+         "text": "solely",
+         "t": -1000000000.0
+        },
+        {
+         "text": "on",
+         "t": -1000000000.0
+        },
+        {
+         "text": "attention",
+         "t": -1000000000.0
+        },
+        {
+         "text": "mechanisms,",
+         "t": -1000000000.0
+        },
+        {
+         "text": "dispensing",
+         "t": -1000000000.0
+        },
+        {
+         "text": "with",
+         "t": -1000000000.0
+        },
+        {
+         "text": "recurrence",
+         "t": -1000000000.0
+        },
+        {
+         "text": "and",
+         "t": -1000000000.0
+        },
+        {
+         "text": "convolutions",
+         "t": -1000000000.0
+        },
+        {
+         "text": "entirely.",
+         "t": -1000000000.0
+        }
        ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
-      },
-      {
-       "type": "rect",
-       "box": [
-        720,
-        704,
-        445,
-        10
-       ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
-      },
-      {
-       "type": "rect",
-       "box": [
-        720,
-        742,
-        410,
-        10
-       ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
-      },
-      {
-       "type": "rect",
-       "box": [
-        720,
-        780,
-        462,
-        10
-       ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
-      },
-      {
-       "type": "rect",
-       "box": [
-        720,
-        818,
-        300,
-        10
-       ],
-       "fill": "rgba(40,28,14,0.42)",
-       "radius": 5
+       "why_words": "split into words so the block wraps at 468 px like a printed column"
       }
      ]
     }

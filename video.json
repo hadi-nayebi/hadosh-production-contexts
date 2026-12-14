@@ -526,6 +526,199 @@
   "city_net": {
    "src": "assets/u2/city_net.webp",
    "why": "the whole amber token network over the city in one layer (tools/assets/city_layers.py), added on 'cognitive' for the step in brightness"
+  },
+  "city_base_night": {
+   "src": "assets/u2/city_base_night.webp",
+   "why": "b11/b12 night grade of city_base (tools/assets/city_grade.py): mid-grey roofs sunk with a gamma 2.0 curve, lit windows kept, so the city reads as a city at night and not as a grey grid"
+  },
+  "city_net_hot": {
+   "src": "assets/u2/city_net_hot.webp",
+   "why": "the whole token network 3x brighter with a soft knee (tools/assets/city_grade.py), for \"cognitive\": every street lights at once"
+  },
+  "search_00": {
+   "src": "assets/sprites/search_00.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_01": {
+   "src": "assets/sprites/search_01.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_02": {
+   "src": "assets/sprites/search_02.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_03": {
+   "src": "assets/sprites/search_03.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_04": {
+   "src": "assets/sprites/search_04.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_05": {
+   "src": "assets/sprites/search_05.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_06": {
+   "src": "assets/sprites/search_06.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_07": {
+   "src": "assets/sprites/search_07.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_08": {
+   "src": "assets/sprites/search_08.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_09": {
+   "src": "assets/sprites/search_09.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_10": {
+   "src": "assets/sprites/search_10.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_11": {
+   "src": "assets/sprites/search_11.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_12": {
+   "src": "assets/sprites/search_12.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_13": {
+   "src": "assets/sprites/search_13.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_14": {
+   "src": "assets/sprites/search_14.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_15": {
+   "src": "assets/sprites/search_15.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_16": {
+   "src": "assets/sprites/search_16.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_17": {
+   "src": "assets/sprites/search_17.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_18": {
+   "src": "assets/sprites/search_18.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_19": {
+   "src": "assets/sprites/search_19.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_20": {
+   "src": "assets/sprites/search_20.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_21": {
+   "src": "assets/sprites/search_21.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_22": {
+   "src": "assets/sprites/search_22.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_23": {
+   "src": "assets/sprites/search_23.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_24": {
+   "src": "assets/sprites/search_24.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_25": {
+   "src": "assets/sprites/search_25.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_26": {
+   "src": "assets/sprites/search_26.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_27": {
+   "src": "assets/sprites/search_27.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_28": {
+   "src": "assets/sprites/search_28.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_29": {
+   "src": "assets/sprites/search_29.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_30": {
+   "src": "assets/sprites/search_30.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_31": {
+   "src": "assets/sprites/search_31.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_32": {
+   "src": "assets/sprites/search_32.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_33": {
+   "src": "assets/sprites/search_33.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_34": {
+   "src": "assets/sprites/search_34.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "search_35": {
+   "src": "assets/sprites/search_35.png",
+   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
+  },
+  "obj_laptop": {
+   "src": "assets/sprites/obj_laptop.webp",
+   "why": "the Blender-rendered laptop of its job, at river size (384 px, downsampled from assets/u2/laptop.webp), so the river carries the real objects and not flat icons"
+  },
+  "obj_tablet": {
+   "src": "assets/sprites/obj_tablet.webp",
+   "why": "the Blender-rendered tablet of its job, at river size (384 px, downsampled from assets/u2/tablet.webp), so the river carries the real objects and not flat icons"
+  },
+  "obj_board": {
+   "src": "assets/sprites/obj_board.webp",
+   "why": "the Blender-rendered board of its job, at river size (384 px, downsampled from assets/u2/board.webp), so the river carries the real objects and not flat icons"
+  },
+  "obj_lease": {
+   "src": "assets/sprites/obj_lease.webp",
+   "why": "the Blender-rendered lease of its job, at river size (384 px, downsampled from assets/u2/paper.webp), so the river carries the real objects and not flat icons"
+  },
+  "type_l09": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/type_l09.wav",
+   "why": "typewriter keys for the search typed on the laptop at the typewriter node's own 28 characters a second (tools/audio/foley.py)"
+  },
+  "flap_pt": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/flap_pt.wav",
+   "why": "the departures board flapping, one click per changing cell at the flap node's 18 ms stagger, on both of its steps (tools/audio/foley.py)"
+  },
+  "surge_phys": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/surge_phys.wav",
+   "why": "an electric surge, mains buzz with crackle, as the cold ribbons leave the power station (tools/audio/foley.py)"
+  },
+  "cascade_cog": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/cascade_cog.wav",
+   "why": "tokens landing all over the city as the network lights on 'cognitive' (tools/audio/foley.py)"
+  },
+  "cascade_u4": {
+   "kind": "audio",
+   "src": "assets/audio/sfx/cascade_u4.wav",
+   "why": "the five ability clusters assembling one after another on the path (tools/audio/foley.py)"
   }
  },
  "beats": [
@@ -903,12 +1096,60 @@
     "why": "two word tiles set down as 'tokenization' splits into 'token' + 'ization', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
    },
    {
+    "name": "type_l09",
+    "asset": "type_l09",
+    "at": "@L09.search",
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "review 4: the query is heard being typed, key by key at the typewriter's own 28 characters a second; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "flap_pt",
+    "asset": "flap_pt",
+    "at": 63.1,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "review 4: the departures board clatters as its flaps turn, first to the English line and then to the Spanish one, one click per changing cell; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_75.45",
+    "asset": "whoosh_whip",
+    "at": 75.45,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "the whip pan down onto the city at 75.45-75.95 s; peak where the pan is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
     "name": "cascade_m2",
     "asset": "cascade_m2",
     "at": 77.02,
     "fade": 0.004,
     "under_voice_db": 20,
     "why": "a month of tokens stacking into the cube: hundreds of small tile taps spread over the build's 1.7 s stagger, starting as the first tiles land (humanity + 1.6 s); 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "surge_phys",
+    "asset": "surge_phys",
+    "at": 84.89,
+    "fade": 0.02,
+    "under_voice_db": 20,
+    "why": "review 4: 'physical power' is heard as electricity, a buzzing surge with crackle as the cold ribbons grow out of the stacks; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "cascade_cog",
+    "asset": "cascade_cog",
+    "at": "@L17.cognitive",
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "review 4: 'cognitive power' is heard as the film's own token sound, hundreds of small tile taps spread over the 0.6 s in which every street lights; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
+    "name": "whip_91.60",
+    "asset": "whoosh_whip_b",
+    "at": 91.6,
+    "fade": 0.08,
+    "under_voice_db": 20,
+    "why": "the whip pan from the city to the cube at 91.6-92.1 s; it ends 0.17 s before L18, so it is held at 20 dB under the voice"
    },
    {
     "name": "counter_year",
@@ -1031,6 +1272,14 @@
     "why": "air past the camera as it pulls back out through the window into the city, in the gap before L24; 12 dB under the voice (in a gap, 0.3 s or more from speech)"
    },
    {
+    "name": "cascade_u4",
+    "asset": "cascade_u4",
+    "at": 155.9,
+    "fade": 0.004,
+    "under_voice_db": 20,
+    "why": "review 4: each ability cluster is heard assembling on the path, more taps as the clusters grow; 20 dB under the voice (within 0.3 s of speech, so background level)"
+   },
+   {
     "name": "score_tail",
     "asset": "score_tail",
     "at": 173.6,
@@ -1043,5 +1292,21 @@
    "lufs": -14,
    "true_peak": -1
   }
- }
+ },
+ "holds": [
+  {
+   "at": [
+    0,
+    0.6
+   ],
+   "why": "opening: the film starts on the still token before the counter moves"
+  },
+  {
+   "at": [
+    175.3,
+    177.0
+   ],
+   "why": "end card: the closing card holds while the score's last chord fades"
+  }
+ ]
 }

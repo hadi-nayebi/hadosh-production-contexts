@@ -236,11 +236,11 @@ const Q = (() => {
     }
     // QA: every readable text records its effective size and box (in frame pixels)
     logText(ctx, n, text, size, x, y, w) {
-      if (!this.qa || n.texture) return; const m = ctx.getTransform(); const k = Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));   // the smaller axis, so type on a foreshortened face counts at its narrow side
+      if (!this.qa) return; const m = ctx.getTransform(); const k = Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));   // the smaller axis, so type on a foreshortened face counts at its narrow side
       const p = (px, py) => [m.a*px + m.c*py + m.e, m.b*px + m.d*py + m.f];
       const P = [p(x, y - size*0.78), p(x + w, y - size*0.78), p(x, y + size*0.22), p(x + w, y + size*0.22)];   // all four corners: a skewed word's box is their bounds
       const X = P.map(q => q[0]), Y = P.map(q => q[1]); const x0 = Math.min(...X), y0 = Math.min(...Y);
-      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0, y0, Math.max(...X)-x0, Math.max(...Y)-y0], quad: (m.b || m.c) ? [P[0], P[1], P[3], P[2]] : undefined, smear: this._smear || 0, after: (n.readUntil !== undefined && this._now > (typeof n.readUntil === "number" ? n.readUntil : this.cues.time(n.readUntil))) || undefined});   // after: past its declared read window, riding out with its object   // smear: px of whip-pan motion blur on screen
+      this.qa.push({id: n.id || null, tier: n.tier || null, text, texture: n.texture || undefined, px: size*k, alpha: ctx.globalAlpha, box: [x0, y0, Math.max(...X)-x0, Math.max(...Y)-y0], quad: (m.b || m.c) ? [P[0], P[1], P[3], P[2]] : undefined, smear: this._smear || 0, after: (n.readUntil !== undefined && this._now > (typeof n.readUntil === "number" ? n.readUntil : this.cues.time(n.readUntil))) || undefined});   // after: past its declared read window, riding out with its object   // smear: px of whip-pan motion blur on screen
     }
   }
 
@@ -274,6 +274,13 @@ const Q = (() => {
       lw += (lines[lines.length-1].length ? space : 0) + widths[i]; lines[lines.length-1].push(i); });
     const lh = (st.lineHeight || 1.2)*size; const align = st.align || 'left';
     const at = g('at'); const dur = st.reveal ?? 0.4, rise = (st.rise ?? 0.25)*size;
+    // backing: a feathered dark quiet zone behind the whole text block, so type over a busy picture keeps its ground
+    // (JSON: "backing": {"fill": "rgba(6,8,14,0.7)", "pad": [x, y], "feather": px}); it reveals with the first word
+    if (n.backing) { const B = n.backing; const pad = B.pad || [0.5*size, 0.35*size]; const lw0 = Math.max(...lines.map(li => li.reduce((a,i)=>a+widths[i],0) + space*(li.length-1)));
+      const x0 = at[0] - (align==='center' ? lw0/2 : align==='right' ? lw0 : 0) - pad[0]; const y0 = at[1] - 0.8*size - pad[1];
+      const k0 = E.quint(clamp((t - Math.min(...words.map(w => w.t)))/dur)); ctx.save(); ctx.globalAlpha = alpha*k0;
+      ctx.filter = `blur(${B.feather ?? 0.45*size}px)`; ctx.fillStyle = B.fill || 'rgba(6,8,14,0.7)';
+      ctx.fillRect(x0, y0, lw0 + 2*pad[0], 1.0*size + (lines.length-1)*lh + 2*pad[1]); ctx.restore(); }
     lines.forEach((li, r) => {
       const total = li.reduce((a,i)=>a+widths[i],0) + space*(li.length-1);
       let x = at[0] - (align==='center' ? total/2 : align==='right' ? total : 0); const y = at[1] + r*lh;
@@ -528,7 +535,7 @@ const Q = (() => {
   ents.swarm = function(e, t, cam, items, alpha, ctx) {
     const N = e.count; const F = e.formations; const seed = e.seed || 1; const size = sample(e.size, t, 1);
     const show = sample(e.show, t, 1); const jit = e.jitter || {amp: 0, freq: 0.5};
-    const imgId = e.asset; const words = e.words; const film = this;
+    const imgId = e.asset; const words = e.words; const film = this;   // e.assets: a list of sprites, spread over the agents (variety, not copies)
     let k = 0; while (k+1 < F.length && t >= F[k+1].at) k++;
     const rankCache = e._rank || (e._rank = {});
     const pos = (tt, i) => {
@@ -562,7 +569,7 @@ const Q = (() => {
         if (film.qa && film.qa._words && ctx.globalAlpha > 0.31) { const tb = [sx - px/2, sy - px/2, px, px];
           for (const wb of film.qa._words) { const b = wb.box; const ox = Math.min(tb[0]+tb[2], b[0]+b[2]) - Math.max(tb[0], b[0]), oy = Math.min(tb[1]+tb[3], b[1]+b[3]) - Math.max(tb[1], b[1]);
             if (ox > 8 && oy > 8) film.qa.push({id: e.id, cross: wb.id + ':' + wb.text, text: '', tier: 'cross', px: 999, alpha: 1, box: tb}); } }
-        const img = film.blurred(imgId, lvl); const pad = img._pad ? img._pad*px : 0; const h = px*(img.height - (img._pad? 2*img._pad*128 : 0))/(img.width - (img._pad ? 2*img._pad*128 : 0));
+        const img = film.blurred(e.assets ? e.assets[Math.floor(rnd(i+51, seed)*e.assets.length) % e.assets.length] : imgId, lvl); const pad = img._pad ? img._pad*px : 0; const h = px*(img.height - (img._pad? 2*img._pad*128 : 0))/(img.width - (img._pad ? 2*img._pad*128 : 0));
         if (rotA) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(rotA); ctx.drawImage(img, -px/2 - pad, -h/2 - pad, px + 2*pad, h + 2*pad); ctx.restore(); }
         else ctx.drawImage(img, sx - px/2 - pad, sy - h/2 - pad, px + 2*pad, h + 2*pad);
         if (words && px >= (e.wordMin || 34) && !lvl) { const w = words[i % words.length]; const fsz = px*(e.wordScale || 0.3);

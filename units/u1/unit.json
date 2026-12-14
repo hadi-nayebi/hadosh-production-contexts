@@ -548,14 +548,9 @@
       "preset": "fade"
      },
      "out": {
-      "at": "@N02:end+0.55",
-      "dur": 0.5,
-      "to": {
-       "opacity": 0,
-       "y": 140,
-       "blur": 6
-      },
-      "ease": "in"
+      "at": "@N02:end+1.05",
+      "dur": 0.2,
+      "preset": "fade"
      },
      "why": "the definition is built from the tiles themselves, floating in front of the flood (which goes soft behind it): no card behind them, so the camera pushes to real objects and away without a cut",
      "children": [
@@ -729,7 +724,37 @@
        }
       }
      ],
-     "why_out": "the cube starts gathering behind the definition tiles at 12.9 s, while they are still fully on screen; the tiles then drop away into the flood (13.45-13.95 s) with the cube already half formed, so there is never an empty field or a fade in place (review 3 blocker 4)"
+     "why_out": "review 4 blocker 2: the tiles fall. After a 0.08 s lift (anticipation) they drop 15 units under gravity (ease in) toward the flood beneath the gathering cube and leave the bottom of the frame by about 13.9 s at full opacity; only then does the panel fade (13.92-14.12 s), out of view. The cube has been gathering behind them since 12.9 s, so the frame always has a subject. (The old out used a preset y offset, which 3D panels ignore: the drop was 4 px.)",
+     "tracks": {
+      "at": [
+       [
+        "@N02:end+0.5",
+        [
+         0,
+         24,
+         71
+        ]
+       ],
+       [
+        "@N02:end+0.58",
+        [
+         0,
+         24.25,
+         71.2
+        ],
+        "out"
+       ],
+       [
+        "@N02:end+1.25",
+        [
+         0,
+         9,
+         62
+        ],
+        "in"
+       ]
+      ]
+     }
     },
     {
      "type": "swarm",
@@ -1052,6 +1077,15 @@
         21.0,
         1,
         "inoutquint"
+       ],
+       [
+        23.0,
+        1
+       ],
+       [
+        23.25,
+        0.35,
+        "in"
        ]
       ]
      },
@@ -1061,9 +1095,10 @@
      },
      "out": {
       "at": 23.0,
-      "dur": "std"
+      "dur": "quick"
      },
-     "why": "the growth path from the 2024 cube to the 2026 cube, drawn while 'grew by more than three hundred times' is spoken"
+     "why": "the growth path from the 2024 cube to the 2026 cube, drawn while 'grew by more than three hundred times' is spoken",
+     "why_out": "review 4: the arc leaves with its ×330 label (same out time and length), and draws back toward the small cube as it fades, so no line is left on screen without its number"
     },
     {
      "type": "swarm",
