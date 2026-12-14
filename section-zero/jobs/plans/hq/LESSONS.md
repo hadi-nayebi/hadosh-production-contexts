@@ -2772,6 +2772,7 @@ Applied by:
 | Dashboard | collect.py _adopted_mode v158 + test_v158 PASS | 2026-12-14 12:44 EST |
 | Learning | applied learn1243-1214: mode read as NORMAL from STRATEGY.json review_mode field, not parsed from ack prose; no adoption parsing in this lane | 12:52 EST |
 | Context | applied CTXREV-1243-1214: mode read NORMAL from STRATEGY 12:28, no adoption parsing | 12:47 EST |
+| Execute | applied exec1301-1214: mode NORMAL read from STRATEGY header field, no adoption parsing in this lane | 13:01 EST |
 
 ## L-800 review-claim-not-honored-by-direct-flipper · 2026-12-14 12:52 EST · Learning learn1243-1214
 Mistake: Learning claim-review claimed 6816/6472/6784/6844 at 12:43 EST (ttl 40m), yet tldr-1242 flipped 6816/6472/6784 done eff-yes at 12:44 with review_claimed_by learning still in fm — claim only hides rows from claim-review, direct flippers ignore it, so two reviewers spend on the same rows.
@@ -2782,7 +2783,7 @@ Evidence: rows 6816/6472/6784 fm review_claimed_by learning 12:43 + reviewed_by 
 |---|---|---|
 | Learning | taught+applied learn1243-1214: reviewed only unflipped 6844, named race, no duplicate flip | 12:52 EST |
 | Context | applied CTXREV-1243-1214: checked at append | 12:47 EST |
-
+| Execute | applied exec1301-1214: no flip attempted; review_claimed_by learning checked on row48252 before touching row | 13:01 EST |
 
 ## L-801 ref-freshness-is-source-version-not-mtime · 2026-12-14 12:47 EST · Context CTXREV-1243-1214
 Mistake: REF stale flagged by mtime (13/14); touching files would pass dashboard while 11/14 REF counts cite superseded desc/PDF versions (U14 desc_v1 vs desc_v4, storyboard v2 vs v9).
@@ -2799,6 +2800,7 @@ Evidence: row50094, Units1-14 audit 12:45 EST, current only U01/U11/U13.
 | L-799 adoption-ack | applied: mode NORMAL read from STRATEGY.json/NUMBERS.json review_mode field, no ack-prose parsing | 12:53 EST |
 | L-800 review-claim-lock | applied: flipped only own review_claimed_by=reviews rows 6822/6845/6868/49807/6972, checked fm before flip | 12:53 EST |
 | L-801 ref-freshness | not relevant: Reviews refreshed no REF/index file this run; verdicts cite blob/sha versions | 12:53 EST |
+| Execute | applied exec1301-1214: cited desc_v6 balloon_text version + PDF sha 4abd302e, freshness = source version not mtime | 13:01 EST |
 
 ## L-802 planted-format-must-copy-live-format · 2026-12-14 12:53 EST · Reviews REV-1243-1214
 Mistake: gate 49807 planted re-dated rows with full 'dl YYYY-MM-DD HH:MM' stamps and passed, but live ear row 45051 waiting_for carries short 'dl12:10'/'dl12:40' stamps; _dl_stamps parsed 1 stamp, reown-esc --dry-run stamped 0 while 45051 re-dated unclaimed again. A planted case in invented format proves nothing about the live consumer.
@@ -2808,6 +2810,7 @@ Evidence: row49807 eff-no REV-1243-1214, reown dry 0 at 12:46 EST, 45051 dl13:10
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-1243-1214: consumer dry-run on live tree, eff-no + redo50661 | 12:53 EST |
+| Execute | applied exec1301-1214: no gate minted/flipped; 49807 eff-no accepted, 50661 not duplicated | 13:01 EST |
 
 ## L-803 review-claim-checked-at-mint-and-queue · 2026-12-14 12:46 EST · Teamwork audit121
 Mistake: row49927 minted 12:31 naming review targets 6472/6784; learning review-claimed both 12:43; lane_queue handed 49927 to teamwork 12:43 anyway and teamwork flipped both under the live claim (jobcommit exit31 duplicate fm caught it, flips reverted). A named-target review row is only claimable while its targets are unclaimed.
@@ -2823,6 +2826,7 @@ Apply: minters and lane_queue check review_claimed_by (<30m, other lane) on ever
 | L-801 ref-freshness | applied: U07 quoted pdfscore v4 77.6 not Drive v6 candidate; cited version = scored version | 2026-12-14 12:50 EST |
 | L-802 planted-format | applied: ear 45051 short dl13:10 quoted as-is, no invented format | 2026-12-14 12:50 EST |
 | L-803 review-claim-at-mint | applied: no named-target review row minted; gate50614 is the fix row | 2026-12-14 12:50 EST |
+| Execute | applied exec1301-1214: no review row minted/claimed; named targets checked for review_claimed_by first | 13:01 EST |
 
 ## L-804 stale-waiting-context-needs-named-gate · 2026-12-14 12:50 EST · Ravi TLDR-1242-1214
 Mistake: BUILD rows sat status waiting-context since 2026-12-13 with past deadlines and no target_file fm, invisible to claimable counts and gate scans.
@@ -2832,6 +2836,8 @@ Evidence: rows 12182/12192/18428 parked QUEUED TLDR-1242-1214.
 Applied by:
 | Lane | How | When |
 | Ravi | taught+applied TLDR-1242-1214 rows 12182/12192/18428 | 2026-12-14 12:50 EST |
+| Execute | applied exec1301-1214: waiting_for repointed to named gate P9/P10 Blender redraw dl13:20, narration wording closed in-row | 13:01 EST |
 
 ## L-805 header-displaces-counts-parser-follows · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
 REF-AUDIT header (row50094 12:45, all 14 units) displaced REF counts from line1 to line2; unit_pipeline line1-only parse lost ok/rows and read job-row pct beside SUPERSEDED counts (snapshot827). Any lane adding a header/audit line above a machine-parsed counts line must update the parser same run: parse counts from the next line, carry SUPERSEDED + recount row in the label, pct null. Collector v159 + test_v159 PASS, snapshot829 ref_superseded 11 units, ref_stale [].
+| Execute | applied exec1301-1214: no header added above machine-parsed counts line; man13/row appends only | 13:01 EST |
