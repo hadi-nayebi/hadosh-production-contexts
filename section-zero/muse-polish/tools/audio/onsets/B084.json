@@ -1,0 +1,80 @@
+{
+ "beat": "B084",
+ "beat_start_film_s": 684.93715,
+ "beat_end_film_s": 688.904858,
+ "locked_text": "Barco. Same idea, same direction, in Spanish.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b084",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b084",
+     "src": "assets/audio/voice/placeholder-ravi/B084_ravi.wav",
+     "clip_start_film_s": 685.18715,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.226,
+     "words": [
+      {
+       "id": "B084.w01",
+       "w": "Barco,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": -0.226,
+       "p": 0.539
+      },
+      {
+       "id": "B084.w02",
+       "w": "same",
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.774,
+       "p": 0.922
+      },
+      {
+       "id": "B084.w03",
+       "w": "idea,",
+       "onset_beat_local_s": 1.47,
+       "end_beat_local_s": 1.85,
+       "asr_onset_take_s": 0.994,
+       "p": 0.992
+      },
+      {
+       "id": "B084.w04",
+       "w": "same",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.41,
+       "asr_onset_take_s": 1.814,
+       "p": 0.994
+      },
+      {
+       "id": "B084.w05",
+       "w": "direction,",
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 2.67,
+       "asr_onset_take_s": 1.934,
+       "p": 0.998
+      },
+      {
+       "id": "B084.w06",
+       "w": "in",
+       "onset_beat_local_s": 3.29,
+       "end_beat_local_s": 3.37,
+       "asr_onset_take_s": 2.814,
+       "p": 0.967
+      },
+      {
+       "id": "B084.w07",
+       "w": "Spanish.",
+       "onset_beat_local_s": 3.37,
+       "end_beat_local_s": 3.63,
+       "asr_onset_take_s": 2.894,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

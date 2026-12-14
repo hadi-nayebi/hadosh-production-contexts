@@ -1,0 +1,168 @@
+{
+ "beat": "B057",
+ "beat_start_film_s": 441.438107,
+ "beat_end_film_s": 447.166732,
+ "locked_text": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b057",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b057",
+     "src": "assets/audio/voice/placeholder-ravi/B057_ravi.wav",
+     "clip_start_film_s": 441.688107,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.45,
+     "words": [
+      {
+       "id": "B057.w01",
+       "w": "Our",
+       "onset_beat_local_s": 0.39,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": -0.31,
+       "p": 0.657
+      },
+      {
+       "id": "B057.w02",
+       "w": "workshop",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.19,
+       "asr_onset_take_s": 0.21,
+       "p": 0.949
+      },
+      {
+       "id": "B057.w03",
+       "w": "map",
+       "onset_beat_local_s": 1.19,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.49,
+       "p": 0.994
+      },
+      {
+       "id": "B057.w04",
+       "w": "had",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.73,
+       "asr_onset_take_s": 0.79,
+       "p": 0.983
+      },
+      {
+       "id": "B057.w05",
+       "w": "a",
+       "onset_beat_local_s": 1.73,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.03,
+       "p": 0.994
+      },
+      {
+       "id": "B057.w06",
+       "w": "limit.",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.03,
+       "asr_onset_take_s": 1.11,
+       "p": 0.998
+      },
+      {
+       "id": "B057.w07",
+       "w": "The",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.45,
+       "asr_onset_take_s": 1.73,
+       "p": 0.979
+      },
+      {
+       "id": "B057.w08",
+       "w": "houseboat",
+       "onset_beat_local_s": 2.45,
+       "end_beat_local_s": 2.95,
+       "asr_onset_take_s": 1.75,
+       "p": 0.935
+      },
+      {
+       "id": "B057.w09",
+       "w": "and",
+       "onset_beat_local_s": 2.95,
+       "end_beat_local_s": 3.15,
+       "asr_onset_take_s": 2.25,
+       "p": 0.987
+      },
+      {
+       "id": "B057.w10",
+       "w": "the",
+       "onset_beat_local_s": 3.15,
+       "end_beat_local_s": 3.23,
+       "asr_onset_take_s": 2.45,
+       "p": 0.985
+      },
+      {
+       "id": "B057.w11",
+       "w": "cutter",
+       "onset_beat_local_s": 3.23,
+       "end_beat_local_s": 3.41,
+       "asr_onset_take_s": 2.53,
+       "p": 0.904
+      },
+      {
+       "id": "B057.w12",
+       "w": "came",
+       "onset_beat_local_s": 3.41,
+       "end_beat_local_s": 3.75,
+       "asr_onset_take_s": 2.71,
+       "p": 0.987
+      },
+      {
+       "id": "B057.w13",
+       "w": "close",
+       "onset_beat_local_s": 3.75,
+       "end_beat_local_s": 4.05,
+       "asr_onset_take_s": 3.05,
+       "p": 0.992
+      },
+      {
+       "id": "B057.w14",
+       "w": "on",
+       "onset_beat_local_s": 4.05,
+       "end_beat_local_s": 4.27,
+       "asr_onset_take_s": 3.35,
+       "p": 0.985
+      },
+      {
+       "id": "B057.w15",
+       "w": "size,",
+       "onset_beat_local_s": 4.27,
+       "end_beat_local_s": 4.57,
+       "asr_onset_take_s": 3.57,
+       "p": 0.986
+      },
+      {
+       "id": "B057.w16",
+       "w": "age,",
+       "onset_beat_local_s": 5.05,
+       "end_beat_local_s": 5.15,
+       "asr_onset_take_s": 4.35,
+       "p": 0.998
+      },
+      {
+       "id": "B057.w17",
+       "w": "and",
+       "onset_beat_local_s": 5.23,
+       "end_beat_local_s": 5.33,
+       "asr_onset_take_s": 4.53,
+       "p": 0.996
+      },
+      {
+       "id": "B057.w18",
+       "w": "speed.",
+       "onset_beat_local_s": 5.33,
+       "end_beat_local_s": 5.59,
+       "asr_onset_take_s": 4.63,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

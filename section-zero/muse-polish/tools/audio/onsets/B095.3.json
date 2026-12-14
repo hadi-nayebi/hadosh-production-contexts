@@ -1,0 +1,120 @@
+{
+ "beat": "B095.3",
+ "beat_start_film_s": 886.449608,
+ "beat_end_film_s": 890.829941,
+ "locked_text": "That's how a dictionary works. Every word is explained with other words.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b095.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b095.3",
+     "src": "assets/audio/voice/placeholder-ravi/B095.3_ravi.wav",
+     "clip_start_film_s": 886.699608,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.306,
+     "words": [
+      {
+       "id": "B095.3.w01",
+       "w": "That's",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.306,
+       "p": 0.997
+      },
+      {
+       "id": "B095.3.w02",
+       "w": "how",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 0.95,
+       "asr_onset_take_s": 0.254,
+       "p": 0.999
+      },
+      {
+       "id": "B095.3.w03",
+       "w": "a",
+       "onset_beat_local_s": 0.95,
+       "end_beat_local_s": 1.07,
+       "asr_onset_take_s": 0.394,
+       "p": 0.998
+      },
+      {
+       "id": "B095.3.w04",
+       "w": "dictionary",
+       "onset_beat_local_s": 1.07,
+       "end_beat_local_s": 1.31,
+       "asr_onset_take_s": 0.514,
+       "p": 0.99
+      },
+      {
+       "id": "B095.3.w05",
+       "w": "works.",
+       "onset_beat_local_s": 1.31,
+       "end_beat_local_s": 1.91,
+       "asr_onset_take_s": 0.754,
+       "p": 1.0
+      },
+      {
+       "id": "B095.3.w06",
+       "w": "Every",
+       "onset_beat_local_s": 1.91,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.354,
+       "p": 0.454
+      },
+      {
+       "id": "B095.3.w07",
+       "w": "word",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.714,
+       "p": 0.996
+      },
+      {
+       "id": "B095.3.w08",
+       "w": "is",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.054,
+       "p": 0.992
+      },
+      {
+       "id": "B095.3.w09",
+       "w": "explained",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.29,
+       "asr_onset_take_s": 2.294,
+       "p": 0.987
+      },
+      {
+       "id": "B095.3.w10",
+       "w": "with",
+       "onset_beat_local_s": 3.29,
+       "end_beat_local_s": 3.69,
+       "asr_onset_take_s": 2.734,
+       "p": 0.992
+      },
+      {
+       "id": "B095.3.w11",
+       "w": "other",
+       "onset_beat_local_s": 3.69,
+       "end_beat_local_s": 4.03,
+       "asr_onset_take_s": 3.134,
+       "p": 0.99
+      },
+      {
+       "id": "B095.3.w12",
+       "w": "words.",
+       "onset_beat_local_s": 4.03,
+       "end_beat_local_s": 4.33,
+       "asr_onset_take_s": 3.474,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

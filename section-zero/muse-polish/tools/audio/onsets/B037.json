@@ -1,0 +1,190 @@
+{
+ "beat": "B037",
+ "beat_start_film_s": 272.00315,
+ "beat_end_film_s": 278.08615,
+ "locked_text": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b037",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b037",
+     "src": "assets/audio/voice/placeholder-ravi/B037_ravi.wav",
+     "clip_start_film_s": 272.253575,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.384,
+     "words": [
+      {
+       "id": "B037.w01",
+       "w": "Let",
+       "onset_beat_local_s": 0.325,
+       "end_beat_local_s": 0.805,
+       "asr_onset_take_s": -0.309,
+       "p": 0.976
+      },
+      {
+       "id": "B037.w02",
+       "w": "this",
+       "onset_beat_local_s": 0.805,
+       "end_beat_local_s": 0.985,
+       "asr_onset_take_s": 0.171,
+       "p": 0.989
+      },
+      {
+       "id": "B037.w03",
+       "w": "grid",
+       "onset_beat_local_s": 0.985,
+       "end_beat_local_s": 1.205,
+       "asr_onset_take_s": 0.351,
+       "p": 0.995
+      },
+      {
+       "id": "B037.w04",
+       "w": "mark",
+       "onset_beat_local_s": 1.205,
+       "end_beat_local_s": 1.605,
+       "asr_onset_take_s": 0.571,
+       "p": 0.989
+      },
+      {
+       "id": "B037.w05",
+       "w": "a",
+       "onset_beat_local_s": 1.605,
+       "end_beat_local_s": 1.825,
+       "asr_onset_take_s": 0.971,
+       "p": 0.994
+      },
+      {
+       "id": "B037.w06",
+       "w": "reference",
+       "onset_beat_local_s": 1.825,
+       "end_beat_local_s": 2.065,
+       "asr_onset_take_s": 1.191,
+       "p": 0.991
+      },
+      {
+       "id": "B037.w07",
+       "w": "speed.",
+       "onset_beat_local_s": 2.065,
+       "end_beat_local_s": 2.425,
+       "asr_onset_take_s": 1.431,
+       "p": 0.999
+      },
+      {
+       "id": "B037.w08",
+       "w": "The",
+       "onset_beat_local_s": 2.805,
+       "end_beat_local_s": 2.905,
+       "asr_onset_take_s": 2.171,
+       "p": 0.992
+      },
+      {
+       "id": "B037.w09",
+       "w": "speedboat",
+       "onset_beat_local_s": 2.905,
+       "end_beat_local_s": 3.425,
+       "asr_onset_take_s": 2.271,
+       "p": 0.982
+      },
+      {
+       "id": "B037.w10",
+       "w": "points",
+       "onset_beat_local_s": 3.425,
+       "end_beat_local_s": 3.645,
+       "asr_onset_take_s": 2.791,
+       "p": 0.993
+      },
+      {
+       "id": "B037.w11",
+       "w": "above",
+       "onset_beat_local_s": 3.645,
+       "end_beat_local_s": 3.965,
+       "asr_onset_take_s": 3.011,
+       "p": 0.999
+      },
+      {
+       "id": "B037.w12",
+       "w": "it,",
+       "onset_beat_local_s": 3.965,
+       "end_beat_local_s": 4.165,
+       "asr_onset_take_s": 3.331,
+       "p": 0.996
+      },
+      {
+       "id": "B037.w13",
+       "w": "the",
+       "onset_beat_local_s": 4.385,
+       "end_beat_local_s": 4.585,
+       "asr_onset_take_s": 3.751,
+       "p": 0.985
+      },
+      {
+       "id": "B037.w14",
+       "w": "slower",
+       "onset_beat_local_s": 4.585,
+       "end_beat_local_s": 4.865,
+       "asr_onset_take_s": 3.951,
+       "p": 0.992
+      },
+      {
+       "id": "B037.w15",
+       "w": "houseboat",
+       "onset_beat_local_s": 4.865,
+       "end_beat_local_s": 5.345,
+       "asr_onset_take_s": 4.231,
+       "p": 0.98
+      },
+      {
+       "id": "B037.w16",
+       "w": "points",
+       "onset_beat_local_s": 5.345,
+       "end_beat_local_s": 5.645,
+       "asr_onset_take_s": 4.711,
+       "p": 0.988
+      },
+      {
+       "id": "B037.w17",
+       "w": "below.",
+       "onset_beat_local_s": 5.645,
+       "end_beat_local_s": 6.045,
+       "asr_onset_take_s": 5.011,
+       "p": 0.999
+      },
+      {
+       "id": "B037.w18",
+       "w": "below.",
+       "onset_beat_local_s": 6.045,
+       "end_beat_local_s": 6.105,
+       "asr_onset_take_s": 5.411,
+       "p": 0.031
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 2 pulse firing(s) on B037 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B037.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-speedboat-b037": {
+    "word_id": "B037.w09",
+    "word": "speedboat",
+    "word_onset_s": 2.53,
+    "peak_beat_local_s": 2.5979,
+    "offset_s": 0.0679
+   },
+   "pulse-houseboat-b037": {
+    "word_id": "B037.w15",
+    "word": "houseboat",
+    "word_onset_s": 4.49,
+    "peak_beat_local_s": 4.598,
+    "offset_s": 0.108
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

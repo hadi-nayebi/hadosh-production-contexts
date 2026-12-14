@@ -1,0 +1,88 @@
+{
+ "beat": "B106.5",
+ "beat_start_film_s": 1188.34588,
+ "beat_end_film_s": 1191.354088,
+ "locked_text": "That's how meaning survives the trip into numbers.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b106.5",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b106.5",
+     "src": "assets/audio/voice/placeholder-ravi/B106.5_ravi.wav",
+     "clip_start_film_s": 1188.59588,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.268,
+     "words": [
+      {
+       "id": "B106.5.w01",
+       "w": "That's",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.268,
+       "p": 0.992
+      },
+      {
+       "id": "B106.5.w02",
+       "w": "how",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.252,
+       "p": 0.999
+      },
+      {
+       "id": "B106.5.w03",
+       "w": "meaning",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.372,
+       "p": 0.939
+      },
+      {
+       "id": "B106.5.w04",
+       "w": "survives",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 0.692,
+       "p": 0.998
+      },
+      {
+       "id": "B106.5.w05",
+       "w": "the",
+       "onset_beat_local_s": 1.67,
+       "end_beat_local_s": 2.05,
+       "asr_onset_take_s": 1.152,
+       "p": 0.993
+      },
+      {
+       "id": "B106.5.w06",
+       "w": "trip",
+       "onset_beat_local_s": 2.05,
+       "end_beat_local_s": 2.25,
+       "asr_onset_take_s": 1.532,
+       "p": 0.992
+      },
+      {
+       "id": "B106.5.w07",
+       "w": "into",
+       "onset_beat_local_s": 2.25,
+       "end_beat_local_s": 2.55,
+       "asr_onset_take_s": 1.732,
+       "p": 0.992
+      },
+      {
+       "id": "B106.5.w08",
+       "w": "numbers.",
+       "onset_beat_local_s": 2.55,
+       "end_beat_local_s": 2.87,
+       "asr_onset_take_s": 2.032,
+       "p": 0.938
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

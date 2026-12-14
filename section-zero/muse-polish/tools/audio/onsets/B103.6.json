@@ -1,0 +1,216 @@
+{
+ "beat": "B103.6",
+ "beat_start_film_s": 1080.247277,
+ "beat_end_film_s": 1088.150069,
+ "locked_text": "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b103.6",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b103.6",
+     "src": "assets/audio/voice/placeholder-ravi/B103.6_ravi.wav",
+     "clip_start_film_s": 1080.497277,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.214,
+     "words": [
+      {
+       "id": "B103.6.w01",
+       "w": "The",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.59,
+       "asr_onset_take_s": -0.214,
+       "p": 0.992
+      },
+      {
+       "id": "B103.6.w02",
+       "w": "area",
+       "onset_beat_local_s": 0.59,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.126,
+       "p": 0.998
+      },
+      {
+       "id": "B103.6.w03",
+       "w": "Get",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.586,
+       "p": 0.14
+      },
+      {
+       "id": "B103.6.w04",
+       "w": "around",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.23,
+       "asr_onset_take_s": 0.586,
+       "p": 0.974
+      },
+      {
+       "id": "B103.6.w05",
+       "w": "the",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.766,
+       "p": 0.976
+      },
+      {
+       "id": "B103.6.w06",
+       "w": "point,",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.61,
+       "asr_onset_take_s": 0.906,
+       "p": 0.99
+      },
+      {
+       "id": "B103.6.w07",
+       "w": "keep",
+       "onset_beat_local_s": 1.79,
+       "end_beat_local_s": 1.89,
+       "asr_onset_take_s": 1.326,
+       "p": 0.918
+      },
+      {
+       "id": "B103.6.w08",
+       "w": "shrinking,",
+       "onset_beat_local_s": 1.89,
+       "end_beat_local_s": 2.21,
+       "asr_onset_take_s": 1.426,
+       "p": 0.973
+      },
+      {
+       "id": "B103.6.w09",
+       "w": "but",
+       "onset_beat_local_s": 2.67,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 2.206,
+       "p": 0.994
+      },
+      {
+       "id": "B103.6.w10",
+       "w": "it",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 2.99,
+       "asr_onset_take_s": 2.306,
+       "p": 0.977
+      },
+      {
+       "id": "B103.6.w11",
+       "w": "never",
+       "onset_beat_local_s": 2.99,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 2.526,
+       "p": 0.996
+      },
+      {
+       "id": "B103.6.w12",
+       "w": "narrows",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.73,
+       "asr_onset_take_s": 2.746,
+       "p": 0.984
+      },
+      {
+       "id": "B103.6.w13",
+       "w": "to",
+       "onset_beat_local_s": 3.73,
+       "end_beat_local_s": 3.83,
+       "asr_onset_take_s": 3.266,
+       "p": 0.982
+      },
+      {
+       "id": "B103.6.w14",
+       "w": "just",
+       "onset_beat_local_s": 3.83,
+       "end_beat_local_s": 4.01,
+       "asr_onset_take_s": 3.366,
+       "p": 0.966
+      },
+      {
+       "id": "B103.6.w15",
+       "w": "one",
+       "onset_beat_local_s": 4.01,
+       "end_beat_local_s": 4.25,
+       "asr_onset_take_s": 3.546,
+       "p": 0.986
+      },
+      {
+       "id": "B103.6.w16",
+       "w": "word,",
+       "onset_beat_local_s": 4.25,
+       "end_beat_local_s": 4.57,
+       "asr_onset_take_s": 3.786,
+       "p": 0.999
+      },
+      {
+       "id": "B103.6.w17",
+       "w": "fields,",
+       "onset_beat_local_s": 4.89,
+       "end_beat_local_s": 5.13,
+       "asr_onset_take_s": 4.426,
+       "p": 0.875
+      },
+      {
+       "id": "B103.6.w18",
+       "w": "town,",
+       "onset_beat_local_s": 5.37,
+       "end_beat_local_s": 5.51,
+       "asr_onset_take_s": 4.906,
+       "p": 0.978
+      },
+      {
+       "id": "B103.6.w19",
+       "w": "village,",
+       "onset_beat_local_s": 5.87,
+       "end_beat_local_s": 5.95,
+       "asr_onset_take_s": 5.406,
+       "p": 0.991
+      },
+      {
+       "id": "B103.6.w20",
+       "w": "a",
+       "onset_beat_local_s": 6.43,
+       "end_beat_local_s": 6.61,
+       "asr_onset_take_s": 5.966,
+       "p": 0.948
+      },
+      {
+       "id": "B103.6.w21",
+       "w": "few",
+       "onset_beat_local_s": 6.61,
+       "end_beat_local_s": 6.77,
+       "asr_onset_take_s": 6.146,
+       "p": 0.999
+      },
+      {
+       "id": "B103.6.w22",
+       "w": "always",
+       "onset_beat_local_s": 6.77,
+       "end_beat_local_s": 7.17,
+       "asr_onset_take_s": 6.306,
+       "p": 0.986
+      },
+      {
+       "id": "B103.6.w23",
+       "w": "sit",
+       "onset_beat_local_s": 7.17,
+       "end_beat_local_s": 7.47,
+       "asr_onset_take_s": 6.706,
+       "p": 0.912
+      },
+      {
+       "id": "B103.6.w24",
+       "w": "nearby.",
+       "onset_beat_local_s": 7.47,
+       "end_beat_local_s": 7.63,
+       "asr_onset_take_s": 7.006,
+       "p": 0.992
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

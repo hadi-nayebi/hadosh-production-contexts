@@ -1,0 +1,199 @@
+{
+ "beat": "B024",
+ "beat_start_film_s": 155.02615,
+ "beat_end_film_s": 160.92615,
+ "locked_text": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-024",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b024",
+     "src": "assets/voice/lines/placeholder-ravi/B024_what-about-a-yacht.wav",
+     "clip_start_film_s": 155.11115,
+     "beat_local_clip_start_s": 0.085,
+     "source_start_s": 0,
+     "onset_shift_s": 0.384,
+     "words": [
+      {
+       "id": "B024.w01",
+       "w": "What",
+       "onset_beat_local_s": 0.148,
+       "end_beat_local_s": 0.628,
+       "asr_onset_take_s": -0.321,
+       "p": 0.933
+      },
+      {
+       "id": "B024.w02",
+       "w": "about",
+       "onset_beat_local_s": 0.628,
+       "end_beat_local_s": 0.768,
+       "asr_onset_take_s": 0.159,
+       "p": 0.999
+      },
+      {
+       "id": "B024.w03",
+       "w": "a",
+       "onset_beat_local_s": 0.768,
+       "end_beat_local_s": 0.908,
+       "asr_onset_take_s": 0.299,
+       "p": 0.996
+      },
+      {
+       "id": "B024.w04",
+       "w": "yacht,",
+       "onset_beat_local_s": 0.908,
+       "end_beat_local_s": 1.168,
+       "asr_onset_take_s": 0.439,
+       "p": 0.864
+      },
+      {
+       "id": "B024.w05",
+       "w": "picture",
+       "onset_beat_local_s": 1.548,
+       "end_beat_local_s": 1.668,
+       "asr_onset_take_s": 1.079,
+       "p": 0.878
+      },
+      {
+       "id": "B024.w06",
+       "w": "one",
+       "onset_beat_local_s": 1.668,
+       "end_beat_local_s": 1.948,
+       "asr_onset_take_s": 1.199,
+       "p": 0.964
+      },
+      {
+       "id": "B024.w07",
+       "w": "with",
+       "onset_beat_local_s": 1.948,
+       "end_beat_local_s": 2.108,
+       "asr_onset_take_s": 1.479,
+       "p": 0.965
+      },
+      {
+       "id": "B024.w08",
+       "w": "a",
+       "onset_beat_local_s": 2.108,
+       "end_beat_local_s": 2.228,
+       "asr_onset_take_s": 1.639,
+       "p": 0.978
+      },
+      {
+       "id": "B024.w09",
+       "w": "modern",
+       "onset_beat_local_s": 2.228,
+       "end_beat_local_s": 2.508,
+       "asr_onset_take_s": 1.759,
+       "p": 0.998
+      },
+      {
+       "id": "B024.w10",
+       "w": "design,",
+       "onset_beat_local_s": 2.508,
+       "end_beat_local_s": 2.888,
+       "asr_onset_take_s": 2.039,
+       "p": 0.998
+      },
+      {
+       "id": "B024.w11",
+       "w": "about",
+       "onset_beat_local_s": 3.248,
+       "end_beat_local_s": 3.368,
+       "asr_onset_take_s": 2.779,
+       "p": 0.995
+      },
+      {
+       "id": "B024.w12",
+       "w": "as",
+       "onset_beat_local_s": 3.368,
+       "end_beat_local_s": 3.468,
+       "asr_onset_take_s": 2.899,
+       "p": 0.999
+      },
+      {
+       "id": "B024.w13",
+       "w": "big",
+       "onset_beat_local_s": 3.468,
+       "end_beat_local_s": 3.628,
+       "asr_onset_take_s": 2.999,
+       "p": 0.998
+      },
+      {
+       "id": "B024.w14",
+       "w": "as",
+       "onset_beat_local_s": 3.628,
+       "end_beat_local_s": 3.768,
+       "asr_onset_take_s": 3.159,
+       "p": 0.997
+      },
+      {
+       "id": "B024.w15",
+       "w": "the",
+       "onset_beat_local_s": 3.768,
+       "end_beat_local_s": 3.868,
+       "asr_onset_take_s": 3.299,
+       "p": 0.985
+      },
+      {
+       "id": "B024.w16",
+       "w": "galleon?",
+       "onset_beat_local_s": 3.868,
+       "end_beat_local_s": 4.308,
+       "asr_onset_take_s": 3.399,
+       "p": 0.949
+      },
+      {
+       "id": "B024.w17",
+       "w": "Where",
+       "onset_beat_local_s": 4.588,
+       "end_beat_local_s": 4.868,
+       "asr_onset_take_s": 4.119,
+       "p": 0.991
+      },
+      {
+       "id": "B024.w18",
+       "w": "would",
+       "onset_beat_local_s": 4.868,
+       "end_beat_local_s": 4.988,
+       "asr_onset_take_s": 4.399,
+       "p": 0.996
+      },
+      {
+       "id": "B024.w19",
+       "w": "it",
+       "onset_beat_local_s": 4.988,
+       "end_beat_local_s": 5.068,
+       "asr_onset_take_s": 4.519,
+       "p": 0.999
+      },
+      {
+       "id": "B024.w20",
+       "w": "go?",
+       "onset_beat_local_s": 5.068,
+       "end_beat_local_s": 5.248,
+       "asr_onset_take_s": 4.599,
+       "p": 1.0
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B024 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B024.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-galleon-b024": {
+    "word_id": "B024.w16",
+    "word": "galleon.",
+    "word_onset_s": 3.735,
+    "peak_beat_local_s": 3.824,
+    "offset_s": 0.089
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

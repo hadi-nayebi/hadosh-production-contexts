@@ -1,0 +1,144 @@
+{
+ "beat": "B100.3",
+ "beat_start_film_s": 992.465213,
+ "beat_end_film_s": 997.224338,
+ "locked_text": "Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b100.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b100.3",
+     "src": "assets/audio/voice/placeholder-ravi/B100.3_ravi.wav",
+     "clip_start_film_s": 992.715213,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.373,
+     "words": [
+      {
+       "id": "B100.3.w01",
+       "w": "Not",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.73,
+       "asr_onset_take_s": -0.373,
+       "p": 0.931
+      },
+      {
+       "id": "B100.3.w02",
+       "w": "every",
+       "onset_beat_local_s": 0.73,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.107,
+       "p": 0.991
+      },
+      {
+       "id": "B100.3.w03",
+       "w": "word",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.13,
+       "asr_onset_take_s": 0.267,
+       "p": 0.999
+      },
+      {
+       "id": "B100.3.w04",
+       "w": "lends",
+       "onset_beat_local_s": 1.13,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.507,
+       "p": 0.992
+      },
+      {
+       "id": "B100.3.w05",
+       "w": "the",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.707,
+       "p": 0.992
+      },
+      {
+       "id": "B100.3.w06",
+       "w": "same",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 0.867,
+       "p": 0.996
+      },
+      {
+       "id": "B100.3.w07",
+       "w": "amount.",
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 1.87,
+       "asr_onset_take_s": 1.027,
+       "p": 0.995
+      },
+      {
+       "id": "B100.3.w08",
+       "w": "River",
+       "onset_beat_local_s": 2.21,
+       "end_beat_local_s": 2.43,
+       "asr_onset_take_s": 1.587,
+       "p": 0.628
+      },
+      {
+       "id": "B100.3.w09",
+       "w": "lends",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.73,
+       "asr_onset_take_s": 1.807,
+       "p": 0.986
+      },
+      {
+       "id": "B100.3.w10",
+       "w": "a",
+       "onset_beat_local_s": 2.73,
+       "end_beat_local_s": 2.89,
+       "asr_onset_take_s": 2.107,
+       "p": 0.995
+      },
+      {
+       "id": "B100.3.w11",
+       "w": "lot.",
+       "onset_beat_local_s": 2.89,
+       "end_beat_local_s": 3.09,
+       "asr_onset_take_s": 2.267,
+       "p": 0.998
+      },
+      {
+       "id": "B100.3.w12",
+       "w": "The",
+       "onset_beat_local_s": 3.69,
+       "end_beat_local_s": 3.69,
+       "asr_onset_take_s": 3.067,
+       "p": 0.678
+      },
+      {
+       "id": "B100.3.w13",
+       "w": "lends",
+       "onset_beat_local_s": 3.69,
+       "end_beat_local_s": 4.07,
+       "asr_onset_take_s": 3.067,
+       "p": 0.834
+      },
+      {
+       "id": "B100.3.w14",
+       "w": "almost",
+       "onset_beat_local_s": 4.07,
+       "end_beat_local_s": 4.55,
+       "asr_onset_take_s": 3.447,
+       "p": 0.983
+      },
+      {
+       "id": "B100.3.w15",
+       "w": "nothing.",
+       "onset_beat_local_s": 4.55,
+       "end_beat_local_s": 4.89,
+       "asr_onset_take_s": 3.927,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

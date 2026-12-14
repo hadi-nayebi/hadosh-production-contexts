@@ -1,0 +1,96 @@
+{
+ "beat": "B091.2",
+ "beat_start_film_s": 796.731856,
+ "beat_end_film_s": 801.016523,
+ "locked_text": "Boatness, houseness: different words, the same kind of idea.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b091.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b091.2",
+     "src": "assets/audio/voice/placeholder-ravi/B091.2_ravi.wav",
+     "clip_start_film_s": 796.981856,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.103,
+     "words": [
+      {
+       "id": "B091.2.w01",
+       "w": "Boatness,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.103,
+       "p": 0.555
+      },
+      {
+       "id": "B091.2.w02",
+       "w": "houseness,",
+       "onset_beat_local_s": 1.29,
+       "end_beat_local_s": 1.57,
+       "asr_onset_take_s": 0.937,
+       "p": 0.588
+      },
+      {
+       "id": "B091.2.w03",
+       "w": "different",
+       "onset_beat_local_s": 2.01,
+       "end_beat_local_s": 2.23,
+       "asr_onset_take_s": 1.657,
+       "p": 0.943
+      },
+      {
+       "id": "B091.2.w04",
+       "w": "words,",
+       "onset_beat_local_s": 2.23,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.877,
+       "p": 0.99
+      },
+      {
+       "id": "B091.2.w05",
+       "w": "the",
+       "onset_beat_local_s": 2.97,
+       "end_beat_local_s": 3.05,
+       "asr_onset_take_s": 2.617,
+       "p": 0.933
+      },
+      {
+       "id": "B091.2.w06",
+       "w": "same",
+       "onset_beat_local_s": 3.05,
+       "end_beat_local_s": 3.45,
+       "asr_onset_take_s": 2.697,
+       "p": 0.991
+      },
+      {
+       "id": "B091.2.w07",
+       "w": "kind",
+       "onset_beat_local_s": 3.45,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 3.097,
+       "p": 0.981
+      },
+      {
+       "id": "B091.2.w08",
+       "w": "of",
+       "onset_beat_local_s": 3.67,
+       "end_beat_local_s": 3.79,
+       "asr_onset_take_s": 3.317,
+       "p": 0.998
+      },
+      {
+       "id": "B091.2.w09",
+       "w": "idea.",
+       "onset_beat_local_s": 3.79,
+       "end_beat_local_s": 4.05,
+       "asr_onset_take_s": 3.437,
+       "p": 0.991
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

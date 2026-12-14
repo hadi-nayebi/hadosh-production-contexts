@@ -1,0 +1,216 @@
+{
+ "beat": "B073",
+ "beat_start_film_s": 552.678774,
+ "beat_end_film_s": 561.571982,
+ "locked_text": "The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b073",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b073",
+     "src": "assets/audio/voice/placeholder-ravi/B073_ravi.wav",
+     "clip_start_film_s": 552.928774,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.005,
+     "words": [
+      {
+       "id": "B073.w01",
+       "w": "The",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.35,
+       "asr_onset_take_s": -0.005,
+       "p": 0.973
+      },
+      {
+       "id": "B073.w02",
+       "w": "boat",
+       "onset_beat_local_s": 0.35,
+       "end_beat_local_s": 0.53,
+       "asr_onset_take_s": 0.095,
+       "p": 0.91
+      },
+      {
+       "id": "B073.w03",
+       "w": "map",
+       "onset_beat_local_s": 0.53,
+       "end_beat_local_s": 0.75,
+       "asr_onset_take_s": 0.275,
+       "p": 0.988
+      },
+      {
+       "id": "B073.w04",
+       "w": "left",
+       "onset_beat_local_s": 0.75,
+       "end_beat_local_s": 1.15,
+       "asr_onset_take_s": 0.495,
+       "p": 0.914
+      },
+      {
+       "id": "B073.w05",
+       "w": "steps",
+       "onset_beat_local_s": 1.15,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.895,
+       "p": 0.972
+      },
+      {
+       "id": "B073.w06",
+       "w": "too.",
+       "onset_beat_local_s": 1.53,
+       "end_beat_local_s": 1.85,
+       "asr_onset_take_s": 1.275,
+       "p": 0.574
+      },
+      {
+       "id": "B073.w07",
+       "w": "The",
+       "onset_beat_local_s": 2.33,
+       "end_beat_local_s": 2.39,
+       "asr_onset_take_s": 2.075,
+       "p": 0.977
+      },
+      {
+       "id": "B073.w08",
+       "w": "houseboats",
+       "onset_beat_local_s": 2.39,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.135,
+       "p": 0.716
+      },
+      {
+       "id": "B073.w09",
+       "w": "step",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 2.595,
+       "p": 0.83
+      },
+      {
+       "id": "B073.w10",
+       "w": "pointed",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 2.955,
+       "p": 0.958
+      },
+      {
+       "id": "B073.w11",
+       "w": "toward",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.79,
+       "asr_onset_take_s": 3.275,
+       "p": 0.957
+      },
+      {
+       "id": "B073.w12",
+       "w": "house,",
+       "onset_beat_local_s": 3.79,
+       "end_beat_local_s": 4.07,
+       "asr_onset_take_s": 3.535,
+       "p": 0.919
+      },
+      {
+       "id": "B073.w13",
+       "w": "the",
+       "onset_beat_local_s": 4.69,
+       "end_beat_local_s": 4.75,
+       "asr_onset_take_s": 4.435,
+       "p": 0.986
+      },
+      {
+       "id": "B073.w14",
+       "w": "cutters",
+       "onset_beat_local_s": 4.75,
+       "end_beat_local_s": 5.19,
+       "asr_onset_take_s": 4.495,
+       "p": 0.958
+      },
+      {
+       "id": "B073.w15",
+       "w": "points",
+       "onset_beat_local_s": 5.19,
+       "end_beat_local_s": 5.43,
+       "asr_onset_take_s": 4.935,
+       "p": 0.862
+      },
+      {
+       "id": "B073.w16",
+       "w": "toward",
+       "onset_beat_local_s": 5.43,
+       "end_beat_local_s": 5.77,
+       "asr_onset_take_s": 5.175,
+       "p": 0.966
+      },
+      {
+       "id": "B073.w17",
+       "w": "patrol,",
+       "onset_beat_local_s": 5.77,
+       "end_beat_local_s": 6.09,
+       "asr_onset_take_s": 5.515,
+       "p": 0.996
+      },
+      {
+       "id": "B073.w18",
+       "w": "and",
+       "onset_beat_local_s": 6.55,
+       "end_beat_local_s": 6.79,
+       "asr_onset_take_s": 6.295,
+       "p": 0.992
+      },
+      {
+       "id": "B073.w19",
+       "w": "the",
+       "onset_beat_local_s": 6.79,
+       "end_beat_local_s": 6.95,
+       "asr_onset_take_s": 6.535,
+       "p": 0.981
+      },
+      {
+       "id": "B073.w20",
+       "w": "others",
+       "onset_beat_local_s": 6.95,
+       "end_beat_local_s": 7.09,
+       "asr_onset_take_s": 6.695,
+       "p": 0.988
+      },
+      {
+       "id": "B073.w21",
+       "w": "towards",
+       "onset_beat_local_s": 7.09,
+       "end_beat_local_s": 7.33,
+       "asr_onset_take_s": 6.835,
+       "p": 0.684
+      },
+      {
+       "id": "B073.w22",
+       "w": "sport",
+       "onset_beat_local_s": 7.33,
+       "end_beat_local_s": 7.77,
+       "asr_onset_take_s": 7.075,
+       "p": 0.977
+      },
+      {
+       "id": "B073.w23",
+       "w": "and",
+       "onset_beat_local_s": 7.77,
+       "end_beat_local_s": 8.05,
+       "asr_onset_take_s": 7.515,
+       "p": 0.993
+      },
+      {
+       "id": "B073.w24",
+       "w": "transport.",
+       "onset_beat_local_s": 8.05,
+       "end_beat_local_s": 8.53,
+       "asr_onset_take_s": 7.795,
+       "p": 0.938
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "beat": "B083.1",
+ "beat_start_film_s": 680.597567,
+ "beat_end_film_s": 684.93715,
+ "locked_text": "The idea stays the same. Only the language it travels through changes.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b083.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b083.1",
+     "src": "assets/audio/voice/placeholder-ravi/B083.1_ravi.wav",
+     "clip_start_film_s": 680.847567,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.319,
+     "words": [
+      {
+       "id": "B083.1.w01",
+       "w": "The",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.67,
+       "asr_onset_take_s": -0.319,
+       "p": 0.986
+      },
+      {
+       "id": "B083.1.w02",
+       "w": "idea",
+       "onset_beat_local_s": 0.67,
+       "end_beat_local_s": 0.89,
+       "asr_onset_take_s": 0.101,
+       "p": 0.994
+      },
+      {
+       "id": "B083.1.w03",
+       "w": "stays",
+       "onset_beat_local_s": 0.89,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.321,
+       "p": 0.994
+      },
+      {
+       "id": "B083.1.w04",
+       "w": "the",
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.681,
+       "p": 0.999
+      },
+      {
+       "id": "B083.1.w05",
+       "w": "same,",
+       "onset_beat_local_s": 1.47,
+       "end_beat_local_s": 1.71,
+       "asr_onset_take_s": 0.901,
+       "p": 1.0
+      },
+      {
+       "id": "B083.1.w06",
+       "w": "only",
+       "onset_beat_local_s": 1.99,
+       "end_beat_local_s": 2.25,
+       "asr_onset_take_s": 1.421,
+       "p": 0.997
+      },
+      {
+       "id": "B083.1.w07",
+       "w": "the",
+       "onset_beat_local_s": 2.25,
+       "end_beat_local_s": 2.49,
+       "asr_onset_take_s": 1.681,
+       "p": 0.998
+      },
+      {
+       "id": "B083.1.w08",
+       "w": "language",
+       "onset_beat_local_s": 2.49,
+       "end_beat_local_s": 3.09,
+       "asr_onset_take_s": 1.921,
+       "p": 0.979
+      },
+      {
+       "id": "B083.1.w09",
+       "w": "it",
+       "onset_beat_local_s": 3.09,
+       "end_beat_local_s": 3.29,
+       "asr_onset_take_s": 2.521,
+       "p": 0.726
+      },
+      {
+       "id": "B083.1.w10",
+       "w": "travels",
+       "onset_beat_local_s": 3.29,
+       "end_beat_local_s": 3.57,
+       "asr_onset_take_s": 2.721,
+       "p": 0.998
+      },
+      {
+       "id": "B083.1.w11",
+       "w": "through",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 3.85,
+       "asr_onset_take_s": 3.001,
+       "p": 0.998
+      },
+      {
+       "id": "B083.1.w12",
+       "w": "changes.",
+       "onset_beat_local_s": 3.85,
+       "end_beat_local_s": 4.15,
+       "asr_onset_take_s": 3.281,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "beat": "B086.3",
+ "beat_start_film_s": 711.111482,
+ "beat_end_film_s": 727.422065,
+ "locked_text": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b086.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b086.3",
+     "src": "assets/audio/voice/placeholder-ravi/B086.3_ravi.wav",
+     "clip_start_film_s": 711.361482,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.462,
+     "words": [
+      {
+       "id": "B086.3.w01",
+       "w": "Each",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": -0.462,
+       "p": 0.987
+      },
+      {
+       "id": "B086.3.w02",
+       "w": "pair",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.07,
+       "asr_onset_take_s": 0.138,
+       "p": 0.997
+      },
+      {
+       "id": "B086.3.w03",
+       "w": "is",
+       "onset_beat_local_s": 1.07,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 0.358,
+       "p": 0.998
+      },
+      {
+       "id": "B086.3.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.698,
+       "p": 0.997
+      },
+      {
+       "id": "B086.3.w05",
+       "w": "small",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 1.93,
+       "asr_onset_take_s": 0.878,
+       "p": 0.994
+      },
+      {
+       "id": "B086.3.w06",
+       "w": "equation",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.51,
+       "asr_onset_take_s": 1.218,
+       "p": 0.997
+      },
+      {
+       "id": "B086.3.w07",
+       "w": "the",
+       "onset_beat_local_s": 2.51,
+       "end_beat_local_s": 2.83,
+       "asr_onset_take_s": 1.798,
+       "p": 0.879
+      },
+      {
+       "id": "B086.3.w08",
+       "w": "directions",
+       "onset_beat_local_s": 2.83,
+       "end_beat_local_s": 3.17,
+       "asr_onset_take_s": 2.118,
+       "p": 0.994
+      },
+      {
+       "id": "B086.3.w09",
+       "w": "have",
+       "onset_beat_local_s": 3.17,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 2.458,
+       "p": 0.997
+      },
+      {
+       "id": "B086.3.w10",
+       "w": "to",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 2.818,
+       "p": 0.999
+      },
+      {
+       "id": "B086.3.w11",
+       "w": "satisfy,",
+       "onset_beat_local_s": 3.67,
+       "end_beat_local_s": 4.09,
+       "asr_onset_take_s": 2.958,
+       "p": 0.998
+      },
+      {
+       "id": "B086.3.w12",
+       "w": "Like",
+       "onset_beat_local_s": 4.09,
+       "end_beat_local_s": 4.53,
+       "asr_onset_take_s": 3.378,
+       "p": 0.542
+      },
+      {
+       "id": "B086.3.w13",
+       "w": "in",
+       "onset_beat_local_s": 4.53,
+       "end_beat_local_s": 4.87,
+       "asr_onset_take_s": 3.818,
+       "p": 0.646
+      },
+      {
+       "id": "B086.3.w14",
+       "w": "algebra,",
+       "onset_beat_local_s": 4.87,
+       "end_beat_local_s": 5.05,
+       "asr_onset_take_s": 4.158,
+       "p": 0.876
+      },
+      {
+       "id": "B086.3.w15",
+       "w": "one",
+       "onset_beat_local_s": 5.47,
+       "end_beat_local_s": 5.77,
+       "asr_onset_take_s": 4.758,
+       "p": 0.968
+      },
+      {
+       "id": "B086.3.w16",
+       "w": "equation",
+       "onset_beat_local_s": 5.77,
+       "end_beat_local_s": 6.13,
+       "asr_onset_take_s": 5.058,
+       "p": 0.995
+      },
+      {
+       "id": "B086.3.w17",
+       "w": "can't",
+       "onset_beat_local_s": 6.13,
+       "end_beat_local_s": 6.67,
+       "asr_onset_take_s": 5.418,
+       "p": 0.986
+      },
+      {
+       "id": "B086.3.w18",
+       "w": "pin",
+       "onset_beat_local_s": 6.67,
+       "end_beat_local_s": 6.87,
+       "asr_onset_take_s": 5.958,
+       "p": 0.996
+      },
+      {
+       "id": "B086.3.w19",
+       "w": "the",
+       "onset_beat_local_s": 6.87,
+       "end_beat_local_s": 7.05,
+       "asr_onset_take_s": 6.158,
+       "p": 0.994
+      },
+      {
+       "id": "B086.3.w20",
+       "w": "unknowns",
+       "onset_beat_local_s": 7.05,
+       "end_beat_local_s": 7.53,
+       "asr_onset_take_s": 6.338,
+       "p": 0.984
+      },
+      {
+       "id": "B086.3.w21",
+       "w": "down,",
+       "onset_beat_local_s": 7.53,
+       "end_beat_local_s": 7.69,
+       "asr_onset_take_s": 6.818,
+       "p": 0.998
+      },
+      {
+       "id": "B086.3.w22",
+       "w": "millions",
+       "onset_beat_local_s": 8.15,
+       "end_beat_local_s": 8.61,
+       "asr_onset_take_s": 7.438,
+       "p": 0.991
+      },
+      {
+       "id": "B086.3.w23",
+       "w": "can.",
+       "onset_beat_local_s": 8.61,
+       "end_beat_local_s": 9.05,
+       "asr_onset_take_s": 7.898,
+       "p": 0.995
+      },
+      {
+       "id": "B086.3.w24",
+       "w": "Training",
+       "onset_beat_local_s": 9.63,
+       "end_beat_local_s": 9.87,
+       "asr_onset_take_s": 8.918,
+       "p": 0.987
+      },
+      {
+       "id": "B086.3.w25",
+       "w": "is",
+       "onset_beat_local_s": 9.87,
+       "end_beat_local_s": 10.17,
+       "asr_onset_take_s": 9.158,
+       "p": 0.998
+      },
+      {
+       "id": "B086.3.w26",
+       "w": "that",
+       "onset_beat_local_s": 10.17,
+       "end_beat_local_s": 10.41,
+       "asr_onset_take_s": 9.458,
+       "p": 0.966
+      },
+      {
+       "id": "B086.3.w27",
+       "w": "solving,",
+       "onset_beat_local_s": 10.41,
+       "end_beat_local_s": 10.87,
+       "asr_onset_take_s": 9.698,
+       "p": 0.864
+      },
+      {
+       "id": "B086.3.w28",
+       "w": "and",
+       "onset_beat_local_s": 11.29,
+       "end_beat_local_s": 11.35,
+       "asr_onset_take_s": 10.578,
+       "p": 0.994
+      },
+      {
+       "id": "B086.3.w29",
+       "w": "because",
+       "onset_beat_local_s": 11.35,
+       "end_beat_local_s": 11.85,
+       "asr_onset_take_s": 10.638,
+       "p": 0.96
+      },
+      {
+       "id": "B086.3.w30",
+       "w": "languages",
+       "onset_beat_local_s": 11.85,
+       "end_beat_local_s": 12.27,
+       "asr_onset_take_s": 11.138,
+       "p": 0.571
+      },
+      {
+       "id": "B086.3.w31",
+       "w": "lean",
+       "onset_beat_local_s": 12.27,
+       "end_beat_local_s": 12.53,
+       "asr_onset_take_s": 11.558,
+       "p": 0.968
+      },
+      {
+       "id": "B086.3.w32",
+       "w": "so",
+       "onset_beat_local_s": 12.53,
+       "end_beat_local_s": 12.91,
+       "asr_onset_take_s": 11.818,
+       "p": 0.971
+      },
+      {
+       "id": "B086.3.w33",
+       "w": "alike,",
+       "onset_beat_local_s": 12.91,
+       "end_beat_local_s": 13.13,
+       "asr_onset_take_s": 12.198,
+       "p": 0.968
+      },
+      {
+       "id": "B086.3.w34",
+       "w": "each",
+       "onset_beat_local_s": 13.73,
+       "end_beat_local_s": 13.95,
+       "asr_onset_take_s": 13.018,
+       "p": 0.998
+      },
+      {
+       "id": "B086.3.w35",
+       "w": "pair",
+       "onset_beat_local_s": 13.95,
+       "end_beat_local_s": 14.27,
+       "asr_onset_take_s": 13.238,
+       "p": 0.998
+      },
+      {
+       "id": "B086.3.w36",
+       "w": "tightens",
+       "onset_beat_local_s": 14.27,
+       "end_beat_local_s": 14.85,
+       "asr_onset_take_s": 13.558,
+       "p": 0.842
+      },
+      {
+       "id": "B086.3.w37",
+       "w": "many",
+       "onset_beat_local_s": 14.85,
+       "end_beat_local_s": 15.21,
+       "asr_onset_take_s": 14.138,
+       "p": 0.996
+      },
+      {
+       "id": "B086.3.w38",
+       "w": "directions",
+       "onset_beat_local_s": 15.21,
+       "end_beat_local_s": 15.81,
+       "asr_onset_take_s": 14.498,
+       "p": 0.993
+      },
+      {
+       "id": "B086.3.w39",
+       "w": "at",
+       "onset_beat_local_s": 15.81,
+       "end_beat_local_s": 16.07,
+       "asr_onset_take_s": 15.098,
+       "p": 0.993
+      },
+      {
+       "id": "B086.3.w40",
+       "w": "once.",
+       "onset_beat_local_s": 16.07,
+       "end_beat_local_s": 16.29,
+       "asr_onset_take_s": 15.358,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

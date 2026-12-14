@@ -1,0 +1,152 @@
+{
+ "beat": "B095.4",
+ "beat_start_film_s": 890.829941,
+ "beat_end_film_s": 896.842233,
+ "locked_text": "And every definition is one more equation: these directions, added up, should land on that word.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b095.4",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b095.4",
+     "src": "assets/audio/voice/placeholder-ravi/B095.4_ravi.wav",
+     "clip_start_film_s": 891.079941,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.274,
+     "words": [
+      {
+       "id": "B095.4.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.59,
+       "asr_onset_take_s": -0.274,
+       "p": 0.975
+      },
+      {
+       "id": "B095.4.w02",
+       "w": "every",
+       "onset_beat_local_s": 0.59,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.066,
+       "p": 0.995
+      },
+      {
+       "id": "B095.4.w03",
+       "w": "definition",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.23,
+       "asr_onset_take_s": 0.406,
+       "p": 0.999
+      },
+      {
+       "id": "B095.4.w04",
+       "w": "is",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.706,
+       "p": 0.998
+      },
+      {
+       "id": "B095.4.w05",
+       "w": "one",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 1.93,
+       "asr_onset_take_s": 1.066,
+       "p": 0.997
+      },
+      {
+       "id": "B095.4.w06",
+       "w": "more",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.15,
+       "asr_onset_take_s": 1.406,
+       "p": 0.999
+      },
+      {
+       "id": "B095.4.w07",
+       "w": "equation.",
+       "onset_beat_local_s": 2.15,
+       "end_beat_local_s": 2.41,
+       "asr_onset_take_s": 1.626,
+       "p": 0.999
+      },
+      {
+       "id": "B095.4.w08",
+       "w": "These",
+       "onset_beat_local_s": 2.41,
+       "end_beat_local_s": 3.11,
+       "asr_onset_take_s": 1.886,
+       "p": 0.161
+      },
+      {
+       "id": "B095.4.w09",
+       "w": "directions",
+       "onset_beat_local_s": 3.11,
+       "end_beat_local_s": 3.55,
+       "asr_onset_take_s": 2.586,
+       "p": 0.983
+      },
+      {
+       "id": "B095.4.w10",
+       "w": "added",
+       "onset_beat_local_s": 3.55,
+       "end_beat_local_s": 4.19,
+       "asr_onset_take_s": 3.026,
+       "p": 0.605
+      },
+      {
+       "id": "B095.4.w11",
+       "w": "up",
+       "onset_beat_local_s": 4.19,
+       "end_beat_local_s": 4.45,
+       "asr_onset_take_s": 3.666,
+       "p": 0.996
+      },
+      {
+       "id": "B095.4.w12",
+       "w": "should",
+       "onset_beat_local_s": 4.45,
+       "end_beat_local_s": 4.79,
+       "asr_onset_take_s": 3.926,
+       "p": 0.971
+      },
+      {
+       "id": "B095.4.w13",
+       "w": "land",
+       "onset_beat_local_s": 4.79,
+       "end_beat_local_s": 5.19,
+       "asr_onset_take_s": 4.266,
+       "p": 0.994
+      },
+      {
+       "id": "B095.4.w14",
+       "w": "on",
+       "onset_beat_local_s": 5.19,
+       "end_beat_local_s": 5.39,
+       "asr_onset_take_s": 4.666,
+       "p": 0.997
+      },
+      {
+       "id": "B095.4.w15",
+       "w": "that",
+       "onset_beat_local_s": 5.39,
+       "end_beat_local_s": 5.63,
+       "asr_onset_take_s": 4.866,
+       "p": 0.989
+      },
+      {
+       "id": "B095.4.w16",
+       "w": "word.",
+       "onset_beat_local_s": 5.63,
+       "end_beat_local_s": 5.95,
+       "asr_onset_take_s": 5.106,
+       "p": 0.992
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

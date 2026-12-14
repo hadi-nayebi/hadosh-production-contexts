@@ -1,0 +1,168 @@
+{
+ "beat": "B097",
+ "beat_start_film_s": 910.197567,
+ "beat_end_film_s": 916.043234,
+ "locked_text": "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b097",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b097",
+     "src": "assets/audio/voice/placeholder-ravi/B097_ravi.wav",
+     "clip_start_film_s": 910.447567,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.256,
+     "words": [
+      {
+       "id": "B097.w01",
+       "w": "Sentences",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": -0.256,
+       "p": 0.883
+      },
+      {
+       "id": "B097.w02",
+       "w": "add",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.364,
+       "p": 0.987
+      },
+      {
+       "id": "B097.w03",
+       "w": "up",
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 0.744,
+       "p": 0.996
+      },
+      {
+       "id": "B097.w04",
+       "w": "the",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.904,
+       "p": 0.997
+      },
+      {
+       "id": "B097.w05",
+       "w": "same",
+       "onset_beat_local_s": 1.53,
+       "end_beat_local_s": 1.71,
+       "asr_onset_take_s": 1.024,
+       "p": 0.999
+      },
+      {
+       "id": "B097.w06",
+       "w": "way.",
+       "onset_beat_local_s": 1.71,
+       "end_beat_local_s": 1.97,
+       "asr_onset_take_s": 1.204,
+       "p": 0.999
+      },
+      {
+       "id": "B097.w07",
+       "w": "The",
+       "onset_beat_local_s": 2.45,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.944,
+       "p": 0.986
+      },
+      {
+       "id": "B097.w08",
+       "w": "boat",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.104,
+       "p": 0.995
+      },
+      {
+       "id": "B097.w09",
+       "w": "crossed",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.19,
+       "asr_onset_take_s": 2.344,
+       "p": 0.857
+      },
+      {
+       "id": "B097.w10",
+       "w": "the",
+       "onset_beat_local_s": 3.19,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 2.684,
+       "p": 0.998
+      },
+      {
+       "id": "B097.w11",
+       "w": "lake",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.69,
+       "asr_onset_take_s": 3.024,
+       "p": 0.996
+      },
+      {
+       "id": "B097.w12",
+       "w": "before",
+       "onset_beat_local_s": 3.69,
+       "end_beat_local_s": 3.99,
+       "asr_onset_take_s": 3.184,
+       "p": 0.995
+      },
+      {
+       "id": "B097.w13",
+       "w": "dawn",
+       "onset_beat_local_s": 3.99,
+       "end_beat_local_s": 4.23,
+       "asr_onset_take_s": 3.484,
+       "p": 0.994
+      },
+      {
+       "id": "B097.w14",
+       "w": "to",
+       "onset_beat_local_s": 4.23,
+       "end_beat_local_s": 4.75,
+       "asr_onset_take_s": 3.724,
+       "p": 0.933
+      },
+      {
+       "id": "B097.w15",
+       "w": "bring",
+       "onset_beat_local_s": 4.75,
+       "end_beat_local_s": 5.11,
+       "asr_onset_take_s": 4.244,
+       "p": 0.989
+      },
+      {
+       "id": "B097.w16",
+       "w": "the",
+       "onset_beat_local_s": 5.11,
+       "end_beat_local_s": 5.31,
+       "asr_onset_take_s": 4.604,
+       "p": 0.996
+      },
+      {
+       "id": "B097.w17",
+       "w": "keeper",
+       "onset_beat_local_s": 5.31,
+       "end_beat_local_s": 5.55,
+       "asr_onset_take_s": 4.804,
+       "p": 0.927
+      },
+      {
+       "id": "B097.w18",
+       "w": "home.",
+       "onset_beat_local_s": 5.55,
+       "end_beat_local_s": 5.83,
+       "asr_onset_take_s": 5.044,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

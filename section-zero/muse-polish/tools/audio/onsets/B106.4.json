@@ -1,0 +1,216 @@
+{
+ "beat": "B106.4",
+ "beat_start_film_s": 1180.142755,
+ "beat_end_film_s": 1188.34588,
+ "locked_text": "So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b106.4",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b106.4",
+     "src": "assets/audio/voice/placeholder-ravi/B106.4_ravi.wav",
+     "clip_start_film_s": 1180.392755,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.27,
+     "words": [
+      {
+       "id": "B106.4.w01",
+       "w": "So",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.67,
+       "asr_onset_take_s": -0.27,
+       "p": 0.944
+      },
+      {
+       "id": "B106.4.w02",
+       "w": "a",
+       "onset_beat_local_s": 0.67,
+       "end_beat_local_s": 0.97,
+       "asr_onset_take_s": 0.15,
+       "p": 0.489
+      },
+      {
+       "id": "B106.4.w03",
+       "w": "language",
+       "onset_beat_local_s": 0.97,
+       "end_beat_local_s": 1.19,
+       "asr_onset_take_s": 0.45,
+       "p": 0.997
+      },
+      {
+       "id": "B106.4.w04",
+       "w": "model",
+       "onset_beat_local_s": 1.19,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.67,
+       "p": 1.0
+      },
+      {
+       "id": "B106.4.w05",
+       "w": "doesn't",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 2.03,
+       "asr_onset_take_s": 1.07,
+       "p": 0.998
+      },
+      {
+       "id": "B106.4.w06",
+       "w": "give",
+       "onset_beat_local_s": 2.03,
+       "end_beat_local_s": 2.21,
+       "asr_onset_take_s": 1.51,
+       "p": 0.998
+      },
+      {
+       "id": "B106.4.w07",
+       "w": "a",
+       "onset_beat_local_s": 2.21,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.69,
+       "p": 0.994
+      },
+      {
+       "id": "B106.4.w08",
+       "w": "word",
+       "onset_beat_local_s": 2.31,
+       "end_beat_local_s": 2.55,
+       "asr_onset_take_s": 1.79,
+       "p": 0.996
+      },
+      {
+       "id": "B106.4.w09",
+       "w": "one",
+       "onset_beat_local_s": 2.55,
+       "end_beat_local_s": 2.95,
+       "asr_onset_take_s": 2.03,
+       "p": 0.973
+      },
+      {
+       "id": "B106.4.w10",
+       "w": "number.",
+       "onset_beat_local_s": 2.95,
+       "end_beat_local_s": 3.37,
+       "asr_onset_take_s": 2.43,
+       "p": 0.993
+      },
+      {
+       "id": "B106.4.w11",
+       "w": "It",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 3.85,
+       "asr_onset_take_s": 3.25,
+       "p": 0.996
+      },
+      {
+       "id": "B106.4.w12",
+       "w": "gives",
+       "onset_beat_local_s": 3.85,
+       "end_beat_local_s": 4.15,
+       "asr_onset_take_s": 3.33,
+       "p": 0.995
+      },
+      {
+       "id": "B106.4.w13",
+       "w": "it",
+       "onset_beat_local_s": 4.15,
+       "end_beat_local_s": 4.35,
+       "asr_onset_take_s": 3.63,
+       "p": 0.994
+      },
+      {
+       "id": "B106.4.w14",
+       "w": "a",
+       "onset_beat_local_s": 4.35,
+       "end_beat_local_s": 4.43,
+       "asr_onset_take_s": 3.83,
+       "p": 0.986
+      },
+      {
+       "id": "B106.4.w15",
+       "w": "direction,",
+       "onset_beat_local_s": 4.43,
+       "end_beat_local_s": 4.85,
+       "asr_onset_take_s": 3.91,
+       "p": 0.993
+      },
+      {
+       "id": "B106.4.w16",
+       "w": "and",
+       "onset_beat_local_s": 5.35,
+       "end_beat_local_s": 5.43,
+       "asr_onset_take_s": 4.83,
+       "p": 0.997
+      },
+      {
+       "id": "B106.4.w17",
+       "w": "lets",
+       "onset_beat_local_s": 5.43,
+       "end_beat_local_s": 5.77,
+       "asr_onset_take_s": 4.91,
+       "p": 0.924
+      },
+      {
+       "id": "B106.4.w18",
+       "w": "the",
+       "onset_beat_local_s": 5.77,
+       "end_beat_local_s": 5.97,
+       "asr_onset_take_s": 5.25,
+       "p": 0.997
+      },
+      {
+       "id": "B106.4.w19",
+       "w": "words",
+       "onset_beat_local_s": 5.97,
+       "end_beat_local_s": 6.17,
+       "asr_onset_take_s": 5.45,
+       "p": 0.995
+      },
+      {
+       "id": "B106.4.w20",
+       "w": "before",
+       "onset_beat_local_s": 6.17,
+       "end_beat_local_s": 6.59,
+       "asr_onset_take_s": 5.65,
+       "p": 0.965
+      },
+      {
+       "id": "B106.4.w21",
+       "w": "it",
+       "onset_beat_local_s": 6.59,
+       "end_beat_local_s": 6.89,
+       "asr_onset_take_s": 6.07,
+       "p": 0.998
+      },
+      {
+       "id": "B106.4.w22",
+       "w": "adjust",
+       "onset_beat_local_s": 6.89,
+       "end_beat_local_s": 7.09,
+       "asr_onset_take_s": 6.37,
+       "p": 0.952
+      },
+      {
+       "id": "B106.4.w23",
+       "w": "that",
+       "onset_beat_local_s": 7.09,
+       "end_beat_local_s": 7.69,
+       "asr_onset_take_s": 6.57,
+       "p": 0.982
+      },
+      {
+       "id": "B106.4.w24",
+       "w": "direction.",
+       "onset_beat_local_s": 7.69,
+       "end_beat_local_s": 8.19,
+       "asr_onset_take_s": 7.17,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

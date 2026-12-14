@@ -1,0 +1,144 @@
+{
+ "beat": "B088.2",
+ "beat_start_film_s": 829.901024,
+ "beat_end_film_s": 835.109566,
+ "locked_text": "We can only picture three dimensions at a time. To show more, we move the origin.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b088.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b088.2",
+     "src": "assets/audio/voice/placeholder-ravi/B088.2_ravi.wav",
+     "clip_start_film_s": 830.151024,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.587,
+     "words": [
+      {
+       "id": "B088.2.w01",
+       "w": "can",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": -0.587,
+       "p": 0.98
+      },
+      {
+       "id": "B088.2.w02",
+       "w": "only",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.15,
+       "asr_onset_take_s": 0.213,
+       "p": 0.997
+      },
+      {
+       "id": "B088.2.w03",
+       "w": "picture",
+       "onset_beat_local_s": 1.15,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.313,
+       "p": 0.994
+      },
+      {
+       "id": "B088.2.w04",
+       "w": "three",
+       "onset_beat_local_s": 1.47,
+       "end_beat_local_s": 1.87,
+       "asr_onset_take_s": 0.633,
+       "p": 0.849
+      },
+      {
+       "id": "B088.2.w05",
+       "w": "dimensions",
+       "onset_beat_local_s": 1.87,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.033,
+       "p": 0.996
+      },
+      {
+       "id": "B088.2.w06",
+       "w": "at",
+       "onset_beat_local_s": 2.31,
+       "end_beat_local_s": 2.65,
+       "asr_onset_take_s": 1.473,
+       "p": 0.998
+      },
+      {
+       "id": "B088.2.w07",
+       "w": "a",
+       "onset_beat_local_s": 2.65,
+       "end_beat_local_s": 2.69,
+       "asr_onset_take_s": 1.813,
+       "p": 0.995
+      },
+      {
+       "id": "B088.2.w08",
+       "w": "time.",
+       "onset_beat_local_s": 2.69,
+       "end_beat_local_s": 2.99,
+       "asr_onset_take_s": 1.853,
+       "p": 0.999
+      },
+      {
+       "id": "B088.2.w09",
+       "w": "To",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.61,
+       "asr_onset_take_s": 2.693,
+       "p": 0.991
+      },
+      {
+       "id": "B088.2.w10",
+       "w": "show",
+       "onset_beat_local_s": 3.61,
+       "end_beat_local_s": 3.91,
+       "asr_onset_take_s": 2.773,
+       "p": 0.998
+      },
+      {
+       "id": "B088.2.w11",
+       "w": "more,",
+       "onset_beat_local_s": 3.91,
+       "end_beat_local_s": 4.15,
+       "asr_onset_take_s": 3.073,
+       "p": 0.998
+      },
+      {
+       "id": "B088.2.w12",
+       "w": "we",
+       "onset_beat_local_s": 4.57,
+       "end_beat_local_s": 4.63,
+       "asr_onset_take_s": 3.733,
+       "p": 0.996
+      },
+      {
+       "id": "B088.2.w13",
+       "w": "move",
+       "onset_beat_local_s": 4.63,
+       "end_beat_local_s": 4.91,
+       "asr_onset_take_s": 3.793,
+       "p": 0.989
+      },
+      {
+       "id": "B088.2.w14",
+       "w": "the",
+       "onset_beat_local_s": 4.91,
+       "end_beat_local_s": 5.15,
+       "asr_onset_take_s": 4.073,
+       "p": 0.996
+      },
+      {
+       "id": "B088.2.w15",
+       "w": "origin.",
+       "onset_beat_local_s": 5.15,
+       "end_beat_local_s": 5.33,
+       "asr_onset_take_s": 4.313,
+       "p": 0.995
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

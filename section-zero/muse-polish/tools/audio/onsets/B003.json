@@ -1,0 +1,306 @@
+{
+ "beat": "B003",
+ "beat_start_film_s": 9.367,
+ "beat_end_film_s": 14.1,
+ "locked_text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-03",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b003",
+     "src": "assets/audio/voice/placeholder-ravi/B003_ravi.wav",
+     "clip_start_film_s": 9.3666,
+     "beat_local_clip_start_s": -0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.262,
+     "words": [
+      {
+       "id": "B003.w01",
+       "w": "Turn",
+       "onset_beat_local_s": 0.073,
+       "end_beat_local_s": 0.473,
+       "asr_onset_take_s": -0.188,
+       "p": 0.977
+      },
+      {
+       "id": "B003.w02",
+       "w": "each",
+       "onset_beat_local_s": 0.473,
+       "end_beat_local_s": 0.833,
+       "asr_onset_take_s": 0.212,
+       "p": 0.999
+      },
+      {
+       "id": "B003.w03",
+       "w": "word",
+       "onset_beat_local_s": 0.833,
+       "end_beat_local_s": 1.113,
+       "asr_onset_take_s": 0.572,
+       "p": 0.998
+      },
+      {
+       "id": "B003.w04",
+       "w": "into",
+       "onset_beat_local_s": 1.113,
+       "end_beat_local_s": 1.353,
+       "asr_onset_take_s": 0.852,
+       "p": 0.996
+      },
+      {
+       "id": "B003.w05",
+       "w": "numbers",
+       "onset_beat_local_s": 1.353,
+       "end_beat_local_s": 1.733,
+       "asr_onset_take_s": 1.092,
+       "p": 0.998
+      },
+      {
+       "id": "B003.w06",
+       "w": "in",
+       "onset_beat_local_s": 1.733,
+       "end_beat_local_s": 2.113,
+       "asr_onset_take_s": 1.472,
+       "p": 0.959
+      },
+      {
+       "id": "B003.w07",
+       "w": "such",
+       "onset_beat_local_s": 2.113,
+       "end_beat_local_s": 2.453,
+       "asr_onset_take_s": 1.852,
+       "p": 0.994
+      },
+      {
+       "id": "B003.w08",
+       "w": "a",
+       "onset_beat_local_s": 2.453,
+       "end_beat_local_s": 2.573,
+       "asr_onset_take_s": 2.192,
+       "p": 0.991
+      },
+      {
+       "id": "B003.w09",
+       "w": "way",
+       "onset_beat_local_s": 2.573,
+       "end_beat_local_s": 2.713,
+       "asr_onset_take_s": 2.312,
+       "p": 1.0
+      },
+      {
+       "id": "B003.w10",
+       "w": "that",
+       "onset_beat_local_s": 2.713,
+       "end_beat_local_s": 2.873,
+       "asr_onset_take_s": 2.452,
+       "p": 0.977
+      },
+      {
+       "id": "B003.w11",
+       "w": "a",
+       "onset_beat_local_s": 2.873,
+       "end_beat_local_s": 3.093,
+       "asr_onset_take_s": 2.612,
+       "p": 0.993
+      },
+      {
+       "id": "B003.w12",
+       "w": "computer",
+       "onset_beat_local_s": 3.093,
+       "end_beat_local_s": 3.413,
+       "asr_onset_take_s": 2.832,
+       "p": 0.999
+      },
+      {
+       "id": "B003.w13",
+       "w": "could",
+       "onset_beat_local_s": 3.413,
+       "end_beat_local_s": 3.653,
+       "asr_onset_take_s": 3.152,
+       "p": 0.963
+      },
+      {
+       "id": "B003.w14",
+       "w": "understand",
+       "onset_beat_local_s": 3.653,
+       "end_beat_local_s": 3.933,
+       "asr_onset_take_s": 3.392,
+       "p": 0.999
+      },
+      {
+       "id": "B003.w15",
+       "w": "what",
+       "onset_beat_local_s": 3.933,
+       "end_beat_local_s": 4.353,
+       "asr_onset_take_s": 3.672,
+       "p": 0.999
+      },
+      {
+       "id": "B003.w16",
+       "w": "they",
+       "onset_beat_local_s": 4.353,
+       "end_beat_local_s": 4.493,
+       "asr_onset_take_s": 4.092,
+       "p": 0.999
+      },
+      {
+       "id": "B003.w17",
+       "w": "mean.",
+       "onset_beat_local_s": 4.493,
+       "end_beat_local_s": 4.733,
+       "asr_onset_take_s": 4.232,
+       "p": 0.999
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "voice-03",
+     "src": "assets/opening/assets/voice-03.wav",
+     "clip_start_film_s": 9.3666,
+     "beat_local_clip_start_s": -0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.131,
+     "words": [
+      {
+       "id": "B003.w01",
+       "w": "Turn",
+       "onset_beat_local_s": 0.036,
+       "end_beat_local_s": 0.256,
+       "asr_onset_take_s": -0.095,
+       "p": 0.98
+      },
+      {
+       "id": "B003.w02",
+       "w": "each",
+       "onset_beat_local_s": 0.256,
+       "end_beat_local_s": 0.516,
+       "asr_onset_take_s": 0.125,
+       "p": 0.997
+      },
+      {
+       "id": "B003.w03",
+       "w": "word",
+       "onset_beat_local_s": 0.516,
+       "end_beat_local_s": 0.816,
+       "asr_onset_take_s": 0.385,
+       "p": 0.997
+      },
+      {
+       "id": "B003.w04",
+       "w": "into",
+       "onset_beat_local_s": 0.816,
+       "end_beat_local_s": 0.956,
+       "asr_onset_take_s": 0.685,
+       "p": 0.991
+      },
+      {
+       "id": "B003.w05",
+       "w": "numbers",
+       "onset_beat_local_s": 0.956,
+       "end_beat_local_s": 1.396,
+       "asr_onset_take_s": 0.825,
+       "p": 0.995
+      },
+      {
+       "id": "B003.w06",
+       "w": "in",
+       "onset_beat_local_s": 1.396,
+       "end_beat_local_s": 1.696,
+       "asr_onset_take_s": 1.265,
+       "p": 0.984
+      },
+      {
+       "id": "B003.w07",
+       "w": "such",
+       "onset_beat_local_s": 1.696,
+       "end_beat_local_s": 1.896,
+       "asr_onset_take_s": 1.565,
+       "p": 0.997
+      },
+      {
+       "id": "B003.w08",
+       "w": "a",
+       "onset_beat_local_s": 1.896,
+       "end_beat_local_s": 2.076,
+       "asr_onset_take_s": 1.765,
+       "p": 0.994
+      },
+      {
+       "id": "B003.w09",
+       "w": "way",
+       "onset_beat_local_s": 2.076,
+       "end_beat_local_s": 2.296,
+       "asr_onset_take_s": 1.945,
+       "p": 1.0
+      },
+      {
+       "id": "B003.w10",
+       "w": "that",
+       "onset_beat_local_s": 2.296,
+       "end_beat_local_s": 2.756,
+       "asr_onset_take_s": 2.165,
+       "p": 0.96
+      },
+      {
+       "id": "B003.w11",
+       "w": "a",
+       "onset_beat_local_s": 2.756,
+       "end_beat_local_s": 2.816,
+       "asr_onset_take_s": 2.625,
+       "p": 0.996
+      },
+      {
+       "id": "B003.w12",
+       "w": "computer",
+       "onset_beat_local_s": 2.816,
+       "end_beat_local_s": 3.176,
+       "asr_onset_take_s": 2.685,
+       "p": 0.998
+      },
+      {
+       "id": "B003.w13",
+       "w": "could",
+       "onset_beat_local_s": 3.176,
+       "end_beat_local_s": 3.456,
+       "asr_onset_take_s": 3.045,
+       "p": 0.984
+      },
+      {
+       "id": "B003.w14",
+       "w": "understand",
+       "onset_beat_local_s": 3.456,
+       "end_beat_local_s": 3.776,
+       "asr_onset_take_s": 3.325,
+       "p": 0.995
+      },
+      {
+       "id": "B003.w15",
+       "w": "what",
+       "onset_beat_local_s": 3.776,
+       "end_beat_local_s": 4.336,
+       "asr_onset_take_s": 3.645,
+       "p": 0.998
+      },
+      {
+       "id": "B003.w16",
+       "w": "they",
+       "onset_beat_local_s": 4.336,
+       "end_beat_local_s": 4.476,
+       "asr_onset_take_s": 4.205,
+       "p": 0.999
+      },
+      {
+       "id": "B003.w17",
+       "w": "mean.",
+       "onset_beat_local_s": 4.476,
+       "end_beat_local_s": 4.756,
+       "asr_onset_take_s": 4.345,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

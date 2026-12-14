@@ -386,6 +386,62 @@ def _silent_tail():
         shutil.rmtree(t, ignore_errors=True)
 _silent_tail()
 
+
+# VC-WIRE-VALIDATOR (rows 51565/53369): planted visual cases (compartments/3) + tree wiring.
+# src resolution corpus: plans/context checkout on the machine running staging validation.
+os.environ.setdefault('VC_CONTEXT_ROOT', '/home/hatch/workspace/section-zero/polish/plans/context')
+import validate_visual_compartments as VVC
+_e, _w = VVC.validate(VVC.good_doc(), stds=VVC.TEST_STDS, take_root='/nonexistent')
+results.append((not _e, 'visual good sample passes', str(_e[:2])))
+for _name, _doc, _kw in VVC.PLANTS:
+    _e, _w = VVC.validate(_doc, stds=VVC.TEST_STDS, take_root='/nonexistent', **_kw)
+    results.append((bool(_e), 'visual plant REFUSED: ' + _name, 'validator accepted it'))
+
+
+def _plant_visual_skeleton(d):
+    """Live-format opt-in: unit.visual + a full beat.visual compartment on every unit-05 beat."""
+    d['units'][0]['visual'] = {'src': 'plans/context/units/unit-05/CHOREOGRAPHY_v7.md',
+                               'material': 'wire', 'carry': [], 'carry_in': [], 'carry_out': [],
+                               'assets': {'computer-void': {'path': 'assets/computer/void.png',
+                                                            'sha256': 'afc5c7a8'}}}
+    for _b in d['beats']:
+        _b['visual'] = {'src': 'unit-05 PDF v7 ' + _b['id'],
+                        'background': {'asset': 'computer-void', 'src': 'LAYER1_BACKGROUND.md unit 5'},
+                        'layers': []}
+
+
+def _visual_case(name, mutate, expect):
+    def fn(d):
+        _plant_visual_skeleton(d)
+        mutate(d)
+    case(name, U5, fn, expect)
+
+
+_visual_case('visual tree plant: absolute film time in a layer',
+             lambda d: beat(d, 'B050')['visual'].update(layers=[
+                 {'id': 'arrow-set-boats', 'role': 'element', 'asset': 'computer-void',
+                  'time': [346.3, 352.0], 'src': 'x'}]),
+             'outside the beat')
+_visual_case('visual tree plant: missing src on a layer',
+             lambda d: beat(d, 'B050')['visual'].update(layers=[
+                 {'id': 'arrow-set-boats', 'role': 'element', 'asset': 'computer-void',
+                  'time': [0.0, 1.0]}]),
+             'no src')
+_visual_case('visual tree plant: "carry" layer not declared in unit carry',
+             lambda d: beat(d, 'B049')['visual'].update(layers=[
+                 {'id': 'arrow-set-boats', 'role': 'element', 'asset': 'computer-void',
+                  'time': [0.0, 'carry'], 'src': 'x'}]),
+             'not declared in unit.visual.carry')
+_t = fresh()
+try:
+    edit(_t, U5, _plant_visual_skeleton)
+    _errs, _warns, _info = VC.check(os.path.join(_t, ROOT_REL))
+    results.append((not _errs and _info.get('visual_units_checked') == ['unit-05'],
+                    'visual good skeleton planted in tree passes, unit-05 checked',
+                    f'errs {_errs[:2]} info {_info}'))
+finally:
+    shutil.rmtree(_t, ignore_errors=True)
+
 for ok, name, note in results:
     print(('PASS' if ok else 'FAIL'), name, note if not ok else '')
 print(f'{sum(1 for r in results if r[0])}/{len(results)} planted/positive cases pass')

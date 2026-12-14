@@ -1,0 +1,200 @@
+{
+ "beat": "B068",
+ "beat_start_film_s": 525.045523,
+ "beat_end_film_s": 531.56444,
+ "locked_text": "Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b068",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b068",
+     "src": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
+     "clip_start_film_s": 525.295523,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.356,
+     "words": [
+      {
+       "id": "B068.w01",
+       "w": "Give",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.73,
+       "asr_onset_take_s": -0.356,
+       "p": 0.353
+      },
+      {
+       "id": "B068.w02",
+       "w": "each",
+       "onset_beat_local_s": 0.73,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": 0.124,
+       "p": 0.248
+      },
+      {
+       "id": "B068.w03",
+       "w": "home",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.264,
+       "p": 0.477
+      },
+      {
+       "id": "B068.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.23,
+       "asr_onset_take_s": 0.444,
+       "p": 0.989
+      },
+      {
+       "id": "B068.w05",
+       "w": "third",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.624,
+       "p": 0.967
+      },
+      {
+       "id": "B068.w06",
+       "w": "number,",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 0.884,
+       "p": 0.975
+      },
+      {
+       "id": "B068.w07",
+       "w": "what",
+       "onset_beat_local_s": 2.01,
+       "end_beat_local_s": 2.17,
+       "asr_onset_take_s": 1.404,
+       "p": 0.982
+      },
+      {
+       "id": "B068.w08",
+       "w": "it's",
+       "onset_beat_local_s": 2.17,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.564,
+       "p": 0.969
+      },
+      {
+       "id": "B068.w09",
+       "w": "built",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.49,
+       "asr_onset_take_s": 1.684,
+       "p": 0.995
+      },
+      {
+       "id": "B068.w10",
+       "w": "from.",
+       "onset_beat_local_s": 2.49,
+       "end_beat_local_s": 2.73,
+       "asr_onset_take_s": 1.884,
+       "p": 0.993
+      },
+      {
+       "id": "B068.w11",
+       "w": "Wood,",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.41,
+       "asr_onset_take_s": 2.644,
+       "p": 0.971
+      },
+      {
+       "id": "B068.w12",
+       "w": "brick,",
+       "onset_beat_local_s": 3.55,
+       "end_beat_local_s": 3.69,
+       "asr_onset_take_s": 2.944,
+       "p": 0.997
+      },
+      {
+       "id": "B068.w13",
+       "w": "or",
+       "onset_beat_local_s": 3.69,
+       "end_beat_local_s": 3.99,
+       "asr_onset_take_s": 3.084,
+       "p": 0.986
+      },
+      {
+       "id": "B068.w14",
+       "w": "stone",
+       "onset_beat_local_s": 3.99,
+       "end_beat_local_s": 4.31,
+       "asr_onset_take_s": 3.384,
+       "p": 0.998
+      },
+      {
+       "id": "B068.w15",
+       "w": "changes",
+       "onset_beat_local_s": 4.31,
+       "end_beat_local_s": 4.77,
+       "asr_onset_take_s": 3.704,
+       "p": 0.901
+      },
+      {
+       "id": "B068.w16",
+       "w": "its",
+       "onset_beat_local_s": 4.77,
+       "end_beat_local_s": 5.05,
+       "asr_onset_take_s": 4.164,
+       "p": 0.873
+      },
+      {
+       "id": "B068.w17",
+       "w": "price",
+       "onset_beat_local_s": 5.05,
+       "end_beat_local_s": 5.31,
+       "asr_onset_take_s": 4.444,
+       "p": 0.997
+      },
+      {
+       "id": "B068.w18",
+       "w": "and",
+       "onset_beat_local_s": 5.31,
+       "end_beat_local_s": 5.73,
+       "asr_onset_take_s": 4.704,
+       "p": 0.673
+      },
+      {
+       "id": "B068.w19",
+       "w": "how",
+       "onset_beat_local_s": 5.73,
+       "end_beat_local_s": 5.97,
+       "asr_onset_take_s": 5.124,
+       "p": 0.992
+      },
+      {
+       "id": "B068.w20",
+       "w": "long",
+       "onset_beat_local_s": 5.97,
+       "end_beat_local_s": 6.11,
+       "asr_onset_take_s": 5.364,
+       "p": 0.998
+      },
+      {
+       "id": "B068.w21",
+       "w": "it",
+       "onset_beat_local_s": 6.11,
+       "end_beat_local_s": 6.23,
+       "asr_onset_take_s": 5.504,
+       "p": 0.998
+      },
+      {
+       "id": "B068.w22",
+       "w": "lasts.",
+       "onset_beat_local_s": 6.23,
+       "end_beat_local_s": 6.43,
+       "asr_onset_take_s": 5.624,
+       "p": 0.995
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "beat": "B002",
+ "beat_start_film_s": 5.267,
+ "beat_end_film_s": 9.367,
+ "locked_text": "Suppose I gave you every word in English, and asked you to do one thing.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-02",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b002",
+     "src": "assets/audio/voice/placeholder-ravi/B002_ravi.wav",
+     "clip_start_film_s": 5.3,
+     "beat_local_clip_start_s": 0.033,
+     "source_start_s": 0,
+     "onset_shift_s": 0.072,
+     "words": [
+      {
+       "id": "B002.w01",
+       "w": "Suppose",
+       "onset_beat_local_s": 0.105,
+       "end_beat_local_s": 0.285,
+       "asr_onset_take_s": 0.0,
+       "p": 0.913
+      },
+      {
+       "id": "B002.w02",
+       "w": "I",
+       "onset_beat_local_s": 0.285,
+       "end_beat_local_s": 0.505,
+       "asr_onset_take_s": 0.18,
+       "p": 0.984
+      },
+      {
+       "id": "B002.w03",
+       "w": "gave",
+       "onset_beat_local_s": 0.505,
+       "end_beat_local_s": 0.665,
+       "asr_onset_take_s": 0.4,
+       "p": 0.946
+      },
+      {
+       "id": "B002.w04",
+       "w": "you",
+       "onset_beat_local_s": 0.665,
+       "end_beat_local_s": 0.865,
+       "asr_onset_take_s": 0.56,
+       "p": 0.997
+      },
+      {
+       "id": "B002.w05",
+       "w": "every",
+       "onset_beat_local_s": 0.865,
+       "end_beat_local_s": 1.225,
+       "asr_onset_take_s": 0.76,
+       "p": 0.967
+      },
+      {
+       "id": "B002.w06",
+       "w": "word",
+       "onset_beat_local_s": 1.225,
+       "end_beat_local_s": 1.605,
+       "asr_onset_take_s": 1.12,
+       "p": 0.998
+      },
+      {
+       "id": "B002.w07",
+       "w": "in",
+       "onset_beat_local_s": 1.605,
+       "end_beat_local_s": 1.745,
+       "asr_onset_take_s": 1.5,
+       "p": 0.996
+      },
+      {
+       "id": "B002.w08",
+       "w": "English",
+       "onset_beat_local_s": 1.745,
+       "end_beat_local_s": 1.985,
+       "asr_onset_take_s": 1.64,
+       "p": 0.995
+      },
+      {
+       "id": "B002.w09",
+       "w": "and",
+       "onset_beat_local_s": 1.985,
+       "end_beat_local_s": 2.445,
+       "asr_onset_take_s": 1.88,
+       "p": 0.887
+      },
+      {
+       "id": "B002.w10",
+       "w": "asked",
+       "onset_beat_local_s": 2.445,
+       "end_beat_local_s": 2.905,
+       "asr_onset_take_s": 2.34,
+       "p": 0.937
+      },
+      {
+       "id": "B002.w11",
+       "w": "you",
+       "onset_beat_local_s": 2.905,
+       "end_beat_local_s": 3.065,
+       "asr_onset_take_s": 2.8,
+       "p": 0.997
+      },
+      {
+       "id": "B002.w12",
+       "w": "to",
+       "onset_beat_local_s": 3.065,
+       "end_beat_local_s": 3.145,
+       "asr_onset_take_s": 2.96,
+       "p": 0.994
+      },
+      {
+       "id": "B002.w13",
+       "w": "do",
+       "onset_beat_local_s": 3.145,
+       "end_beat_local_s": 3.245,
+       "asr_onset_take_s": 3.04,
+       "p": 0.998
+      },
+      {
+       "id": "B002.w14",
+       "w": "one",
+       "onset_beat_local_s": 3.245,
+       "end_beat_local_s": 3.465,
+       "asr_onset_take_s": 3.14,
+       "p": 0.98
+      },
+      {
+       "id": "B002.w15",
+       "w": "thing.",
+       "onset_beat_local_s": 3.465,
+       "end_beat_local_s": 3.765,
+       "asr_onset_take_s": 3.36,
+       "p": 0.999
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "voice-02",
+     "src": "assets/opening/assets/voice-02.wav",
+     "clip_start_film_s": 5.3,
+     "beat_local_clip_start_s": 0.033,
+     "source_start_s": 0,
+     "onset_shift_s": 0.055,
+     "words": [
+      {
+       "id": "B002.w01",
+       "w": "Suppose",
+       "onset_beat_local_s": 0.088,
+       "end_beat_local_s": 0.228,
+       "asr_onset_take_s": 0.0,
+       "p": 0.784
+      },
+      {
+       "id": "B002.w02",
+       "w": "I",
+       "onset_beat_local_s": 0.228,
+       "end_beat_local_s": 0.568,
+       "asr_onset_take_s": 0.14,
+       "p": 0.976
+      },
+      {
+       "id": "B002.w03",
+       "w": "gave",
+       "onset_beat_local_s": 0.568,
+       "end_beat_local_s": 0.708,
+       "asr_onset_take_s": 0.48,
+       "p": 0.965
+      },
+      {
+       "id": "B002.w04",
+       "w": "you",
+       "onset_beat_local_s": 0.708,
+       "end_beat_local_s": 0.888,
+       "asr_onset_take_s": 0.62,
+       "p": 0.997
+      },
+      {
+       "id": "B002.w05",
+       "w": "every",
+       "onset_beat_local_s": 0.888,
+       "end_beat_local_s": 1.108,
+       "asr_onset_take_s": 0.8,
+       "p": 0.991
+      },
+      {
+       "id": "B002.w06",
+       "w": "word",
+       "onset_beat_local_s": 1.108,
+       "end_beat_local_s": 1.488,
+       "asr_onset_take_s": 1.02,
+       "p": 0.999
+      },
+      {
+       "id": "B002.w07",
+       "w": "in",
+       "onset_beat_local_s": 1.488,
+       "end_beat_local_s": 1.608,
+       "asr_onset_take_s": 1.4,
+       "p": 0.997
+      },
+      {
+       "id": "B002.w08",
+       "w": "English",
+       "onset_beat_local_s": 1.608,
+       "end_beat_local_s": 1.888,
+       "asr_onset_take_s": 1.52,
+       "p": 0.995
+      },
+      {
+       "id": "B002.w09",
+       "w": "and",
+       "onset_beat_local_s": 1.888,
+       "end_beat_local_s": 2.468,
+       "asr_onset_take_s": 1.8,
+       "p": 0.876
+      },
+      {
+       "id": "B002.w10",
+       "w": "asked",
+       "onset_beat_local_s": 2.468,
+       "end_beat_local_s": 2.648,
+       "asr_onset_take_s": 2.38,
+       "p": 0.878
+      },
+      {
+       "id": "B002.w11",
+       "w": "you",
+       "onset_beat_local_s": 2.648,
+       "end_beat_local_s": 2.868,
+       "asr_onset_take_s": 2.56,
+       "p": 0.996
+      },
+      {
+       "id": "B002.w12",
+       "w": "to",
+       "onset_beat_local_s": 2.868,
+       "end_beat_local_s": 2.988,
+       "asr_onset_take_s": 2.78,
+       "p": 0.994
+      },
+      {
+       "id": "B002.w13",
+       "w": "do",
+       "onset_beat_local_s": 2.988,
+       "end_beat_local_s": 3.108,
+       "asr_onset_take_s": 2.9,
+       "p": 0.998
+      },
+      {
+       "id": "B002.w14",
+       "w": "one",
+       "onset_beat_local_s": 3.108,
+       "end_beat_local_s": 3.308,
+       "asr_onset_take_s": 3.02,
+       "p": 0.981
+      },
+      {
+       "id": "B002.w15",
+       "w": "thing.",
+       "onset_beat_local_s": 3.308,
+       "end_beat_local_s": 3.628,
+       "asr_onset_take_s": 3.22,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

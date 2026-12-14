@@ -1,0 +1,104 @@
+{
+ "beat": "B097.2",
+ "beat_start_film_s": 918.370026,
+ "beat_end_film_s": 922.007193,
+ "locked_text": "Sentence by sentence, the direction carries more of the story.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b097.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b097.2",
+     "src": "assets/audio/voice/placeholder-ravi/B097.2_ravi.wav",
+     "clip_start_film_s": 918.620026,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.257,
+     "words": [
+      {
+       "id": "B097.2.w01",
+       "w": "Sentence",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": -0.257,
+       "p": 0.962
+      },
+      {
+       "id": "B097.2.w02",
+       "w": "by",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 0.99,
+       "asr_onset_take_s": 0.343,
+       "p": 0.947
+      },
+      {
+       "id": "B097.2.w03",
+       "w": "sentence,",
+       "onset_beat_local_s": 0.99,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.483,
+       "p": 0.989
+      },
+      {
+       "id": "B097.2.w04",
+       "w": "the",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 1.73,
+       "asr_onset_take_s": 1.083,
+       "p": 0.996
+      },
+      {
+       "id": "B097.2.w05",
+       "w": "direction",
+       "onset_beat_local_s": 1.73,
+       "end_beat_local_s": 2.11,
+       "asr_onset_take_s": 1.223,
+       "p": 0.992
+      },
+      {
+       "id": "B097.2.w06",
+       "w": "carries",
+       "onset_beat_local_s": 2.11,
+       "end_beat_local_s": 2.71,
+       "asr_onset_take_s": 1.603,
+       "p": 0.975
+      },
+      {
+       "id": "B097.2.w07",
+       "w": "more",
+       "onset_beat_local_s": 2.71,
+       "end_beat_local_s": 2.97,
+       "asr_onset_take_s": 2.203,
+       "p": 0.999
+      },
+      {
+       "id": "B097.2.w08",
+       "w": "of",
+       "onset_beat_local_s": 2.97,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.463,
+       "p": 0.995
+      },
+      {
+       "id": "B097.2.w09",
+       "w": "the",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.35,
+       "asr_onset_take_s": 2.743,
+       "p": 0.998
+      },
+      {
+       "id": "B097.2.w10",
+       "w": "story.",
+       "onset_beat_local_s": 3.35,
+       "end_beat_local_s": 3.59,
+       "asr_onset_take_s": 2.843,
+       "p": 0.996
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

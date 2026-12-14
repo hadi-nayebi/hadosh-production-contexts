@@ -1,0 +1,96 @@
+{
+ "beat": "B096.1",
+ "beat_start_film_s": 906.445775,
+ "beat_end_film_s": 910.197567,
+ "locked_text": "Same vessel, same water. Now we're describing a container.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b096.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b096.1",
+     "src": "assets/audio/voice/placeholder-ravi/B096.1_ravi.wav",
+     "clip_start_film_s": 906.695775,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.377,
+     "words": [
+      {
+       "id": "B096.1.w01",
+       "w": "Same",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": -0.377,
+       "p": 0.92
+      },
+      {
+       "id": "B096.1.w02",
+       "w": "vessel,",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.11,
+       "asr_onset_take_s": 0.223,
+       "p": 0.994
+      },
+      {
+       "id": "B096.1.w03",
+       "w": "same",
+       "onset_beat_local_s": 1.51,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 0.883,
+       "p": 0.995
+      },
+      {
+       "id": "B096.1.w04",
+       "w": "water,",
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 1.99,
+       "asr_onset_take_s": 1.023,
+       "p": 0.998
+      },
+      {
+       "id": "B096.1.w05",
+       "w": "now",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.663,
+       "p": 0.938
+      },
+      {
+       "id": "B096.1.w06",
+       "w": "we're",
+       "onset_beat_local_s": 2.59,
+       "end_beat_local_s": 2.83,
+       "asr_onset_take_s": 1.963,
+       "p": 0.952
+      },
+      {
+       "id": "B096.1.w07",
+       "w": "describing",
+       "onset_beat_local_s": 2.83,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.203,
+       "p": 0.998
+      },
+      {
+       "id": "B096.1.w08",
+       "w": "a",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.43,
+       "asr_onset_take_s": 2.623,
+       "p": 0.997
+      },
+      {
+       "id": "B096.1.w09",
+       "w": "container.",
+       "onset_beat_local_s": 3.43,
+       "end_beat_local_s": 3.75,
+       "asr_onset_take_s": 2.803,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

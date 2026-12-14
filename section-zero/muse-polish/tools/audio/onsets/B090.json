@@ -1,0 +1,152 @@
+{
+ "beat": "B090",
+ "beat_start_film_s": 779.96794,
+ "beat_end_film_s": 784.500523,
+ "locked_text": "So what does ness mean on its own? To find out, we follow boat home.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b090",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b090",
+     "src": "assets/audio/voice/placeholder-ravi/B090_ravi.wav",
+     "clip_start_film_s": 780.21794,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.2,
+     "words": [
+      {
+       "id": "B090.w01",
+       "w": "So",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.55,
+       "asr_onset_take_s": -0.2,
+       "p": 0.969
+      },
+      {
+       "id": "B090.w02",
+       "w": "what",
+       "onset_beat_local_s": 0.55,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": 0.1,
+       "p": 0.674
+      },
+      {
+       "id": "B090.w03",
+       "w": "does",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 0.99,
+       "asr_onset_take_s": 0.42,
+       "p": 0.998
+      },
+      {
+       "id": "B090.w04",
+       "w": "Ness",
+       "onset_beat_local_s": 0.99,
+       "end_beat_local_s": 1.29,
+       "asr_onset_take_s": 0.54,
+       "p": 0.079
+      },
+      {
+       "id": "B090.w05",
+       "w": "mean",
+       "onset_beat_local_s": 1.29,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 0.84,
+       "p": 0.996
+      },
+      {
+       "id": "B090.w06",
+       "w": "on",
+       "onset_beat_local_s": 1.67,
+       "end_beat_local_s": 1.95,
+       "asr_onset_take_s": 1.22,
+       "p": 0.971
+      },
+      {
+       "id": "B090.w07",
+       "w": "its",
+       "onset_beat_local_s": 1.95,
+       "end_beat_local_s": 2.05,
+       "asr_onset_take_s": 1.5,
+       "p": 0.956
+      },
+      {
+       "id": "B090.w08",
+       "w": "own?",
+       "onset_beat_local_s": 2.05,
+       "end_beat_local_s": 2.21,
+       "asr_onset_take_s": 1.6,
+       "p": 1.0
+      },
+      {
+       "id": "B090.w09",
+       "w": "To",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.75,
+       "asr_onset_take_s": 2.16,
+       "p": 0.996
+      },
+      {
+       "id": "B090.w10",
+       "w": "find",
+       "onset_beat_local_s": 2.75,
+       "end_beat_local_s": 2.91,
+       "asr_onset_take_s": 2.3,
+       "p": 0.997
+      },
+      {
+       "id": "B090.w11",
+       "w": "out,",
+       "onset_beat_local_s": 2.91,
+       "end_beat_local_s": 3.09,
+       "asr_onset_take_s": 2.46,
+       "p": 0.997
+      },
+      {
+       "id": "B090.w12",
+       "w": "we",
+       "onset_beat_local_s": 3.29,
+       "end_beat_local_s": 3.45,
+       "asr_onset_take_s": 2.84,
+       "p": 0.998
+      },
+      {
+       "id": "B090.w13",
+       "w": "follow",
+       "onset_beat_local_s": 3.45,
+       "end_beat_local_s": 3.81,
+       "asr_onset_take_s": 3.0,
+       "p": 0.937
+      },
+      {
+       "id": "B090.w14",
+       "w": "boat",
+       "onset_beat_local_s": 3.81,
+       "end_beat_local_s": 4.07,
+       "asr_onset_take_s": 3.36,
+       "p": 0.685
+      },
+      {
+       "id": "B090.w15",
+       "w": "home.",
+       "onset_beat_local_s": 4.07,
+       "end_beat_local_s": 4.37,
+       "asr_onset_take_s": 3.62,
+       "p": 0.378
+      },
+      {
+       "id": "B090.w16",
+       "w": "Home.",
+       "onset_beat_local_s": 4.37,
+       "end_beat_local_s": 4.55,
+       "asr_onset_take_s": 3.92,
+       "p": 0.023
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "beat": "B088.3",
+ "beat_start_film_s": 835.109566,
+ "beat_end_film_s": 842.904149,
+ "locked_text": "Besides the one origin every direction shares, we place phantom origins along the way, like the ones we used for boats and houses.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b088.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b088.3",
+     "src": "assets/audio/voice/placeholder-ravi/B088.3_ravi.wav",
+     "clip_start_film_s": 835.359566,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.11,
+     "words": [
+      {
+       "id": "B088.3.w01",
+       "w": "Besides",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.53,
+       "asr_onset_take_s": -0.11,
+       "p": 0.983
+      },
+      {
+       "id": "B088.3.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.53,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": 0.17,
+       "p": 0.983
+      },
+      {
+       "id": "B088.3.w03",
+       "w": "one",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.51,
+       "p": 0.941
+      },
+      {
+       "id": "B088.3.w04",
+       "w": "origin",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.85,
+       "p": 0.923
+      },
+      {
+       "id": "B088.3.w05",
+       "w": "every",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 1.97,
+       "asr_onset_take_s": 1.23,
+       "p": 0.975
+      },
+      {
+       "id": "B088.3.w06",
+       "w": "direction",
+       "onset_beat_local_s": 1.97,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.61,
+       "p": 0.995
+      },
+      {
+       "id": "B088.3.w07",
+       "w": "shares,",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 1.93,
+       "p": 0.986
+      },
+      {
+       "id": "B088.3.w08",
+       "w": "we",
+       "onset_beat_local_s": 3.31,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.95,
+       "p": 0.997
+      },
+      {
+       "id": "B088.3.w09",
+       "w": "place",
+       "onset_beat_local_s": 3.33,
+       "end_beat_local_s": 3.57,
+       "asr_onset_take_s": 2.97,
+       "p": 0.982
+      },
+      {
+       "id": "B088.3.w10",
+       "w": "phantom",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.21,
+       "p": 0.929
+      },
+      {
+       "id": "B088.3.w11",
+       "w": "origins",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.45,
+       "asr_onset_take_s": 3.59,
+       "p": 0.993
+      },
+      {
+       "id": "B088.3.w12",
+       "w": "along",
+       "onset_beat_local_s": 4.45,
+       "end_beat_local_s": 4.89,
+       "asr_onset_take_s": 4.09,
+       "p": 0.995
+      },
+      {
+       "id": "B088.3.w13",
+       "w": "the",
+       "onset_beat_local_s": 4.89,
+       "end_beat_local_s": 5.09,
+       "asr_onset_take_s": 4.53,
+       "p": 0.998
+      },
+      {
+       "id": "B088.3.w14",
+       "w": "way,",
+       "onset_beat_local_s": 5.09,
+       "end_beat_local_s": 5.29,
+       "asr_onset_take_s": 4.73,
+       "p": 1.0
+      },
+      {
+       "id": "B088.3.w15",
+       "w": "like",
+       "onset_beat_local_s": 5.61,
+       "end_beat_local_s": 5.79,
+       "asr_onset_take_s": 5.25,
+       "p": 0.995
+      },
+      {
+       "id": "B088.3.w16",
+       "w": "the",
+       "onset_beat_local_s": 5.79,
+       "end_beat_local_s": 5.93,
+       "asr_onset_take_s": 5.43,
+       "p": 0.992
+      },
+      {
+       "id": "B088.3.w17",
+       "w": "ones",
+       "onset_beat_local_s": 5.93,
+       "end_beat_local_s": 6.07,
+       "asr_onset_take_s": 5.57,
+       "p": 0.991
+      },
+      {
+       "id": "B088.3.w18",
+       "w": "we",
+       "onset_beat_local_s": 6.07,
+       "end_beat_local_s": 6.23,
+       "asr_onset_take_s": 5.71,
+       "p": 0.976
+      },
+      {
+       "id": "B088.3.w19",
+       "w": "used",
+       "onset_beat_local_s": 6.23,
+       "end_beat_local_s": 6.33,
+       "asr_onset_take_s": 5.87,
+       "p": 0.954
+      },
+      {
+       "id": "B088.3.w20",
+       "w": "for",
+       "onset_beat_local_s": 6.33,
+       "end_beat_local_s": 6.51,
+       "asr_onset_take_s": 5.97,
+       "p": 0.997
+      },
+      {
+       "id": "B088.3.w21",
+       "w": "boats",
+       "onset_beat_local_s": 6.51,
+       "end_beat_local_s": 6.79,
+       "asr_onset_take_s": 6.15,
+       "p": 0.991
+      },
+      {
+       "id": "B088.3.w22",
+       "w": "and",
+       "onset_beat_local_s": 6.79,
+       "end_beat_local_s": 7.13,
+       "asr_onset_take_s": 6.43,
+       "p": 0.992
+      },
+      {
+       "id": "B088.3.w23",
+       "w": "houses.",
+       "onset_beat_local_s": 7.13,
+       "end_beat_local_s": 7.43,
+       "asr_onset_take_s": 6.77,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

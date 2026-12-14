@@ -1,0 +1,64 @@
+{
+ "beat": "B091",
+ "beat_start_film_s": 789.954981,
+ "beat_end_film_s": 791.990606,
+ "locked_text": "A boat is an invention.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b091",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b091",
+     "src": "assets/audio/voice/placeholder-ravi/B091_ravi.wav",
+     "clip_start_film_s": 790.204981,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.072,
+     "words": [
+      {
+       "id": "B091.w01",
+       "w": "A",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.37,
+       "asr_onset_take_s": -0.072,
+       "p": 0.972
+      },
+      {
+       "id": "B091.w02",
+       "w": "boat",
+       "onset_beat_local_s": 0.37,
+       "end_beat_local_s": 0.61,
+       "asr_onset_take_s": 0.048,
+       "p": 0.639
+      },
+      {
+       "id": "B091.w03",
+       "w": "is",
+       "onset_beat_local_s": 0.61,
+       "end_beat_local_s": 1.11,
+       "asr_onset_take_s": 0.288,
+       "p": 0.998
+      },
+      {
+       "id": "B091.w04",
+       "w": "an",
+       "onset_beat_local_s": 1.11,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": 0.788,
+       "p": 0.996
+      },
+      {
+       "id": "B091.w05",
+       "w": "invention.",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 1.088,
+       "p": 0.991
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

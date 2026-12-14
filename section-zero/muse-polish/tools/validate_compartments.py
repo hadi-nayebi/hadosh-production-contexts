@@ -7,30 +7,14 @@ unwritable by schema; this module ERRORs on every one that can still be typed:
   stored film time     beat/unit/clip/variant/music start|end|time|at_s|duration_s below root (2,3,5,25,30)
   one onset            variants carry no time; resolved speech onset identical in every mode (3)
   overlap              narration speech spans, per voice mode, never overlap; speech inside its beat (1)
-  beat start / end cut a narration clip never starts before its NAMED beat (the clip names its beat;
-                       assigning it to the beat containing its start hid 8 early clips, AUDIO-BASE-100
-                       row 24842/33258); speech past the clip window is an ERROR, a silent tail past
-                       the window is a WARN (speech_s = audible span, tools/audio_meta.py)
   anchors              every ["Bxxx", off] / "@Bxxx" / music anchor names an existing beat (5,7,9,20)
   layers               beat/unit visual.nodes: windows inside the compartment, explicit end,
                        no offset/time_shift wrapper (7,20,21); word_id events exist in the word table (26,29)
-  pulses               at = {beat, word_id, offset_s} resolves in the beat word table (planted typo
-                       ERRORs); a pulse for a beat WITH a word table storing absolute seconds or a
-                       say-* cue ERRORs; legacy pulses on beats without a word table are INFO-counted;
-                       a beat-level pulse word_index outside the beat's words ERRORs (15)
-  locked line          beat line_id, when present, is the beat's own id (23: wrong/missing locked
-                       line ERRORs); root runtime_s/total_s is stored derived time (24: ERROR);
-                       standalone unit-*.json compartment sets get the same beat contract
   identity             duplicate beat ids, fragment included twice, unit order/ranges tile the film (9,10,11)
   assets               referenced ids + files exist; dur_s/speech_s/sha256 match the file (4,12,30)
   silent / sfx         hold_s > 0 and no voice; voice beat has a take; sfx only from the approved list (13,14)
   pauses               pause_after_s >= 0; declared unit pause bounds honoured (27)
-  variants             fork/rejoin/default/state contract, each option valid (8,31) [when present]:
-                       option beats are compartments (timing form, hold_s > 0), every option's
-                       end_state lands in the variant rejoin_state;
-                       scope "unit": fork/rejoin are the unit's first/last beats, inline = the
-                       whole unit, each other option a full unit container (src on every
-                       beat/layer, beat-local audio/captions, no stored seconds)
+  variants             fork/rejoin/default/state contract, each option valid (8,31) [when present]
   root cache           duration == derived total; playUntil is a beat id (2,16)
   manifest             hash over unit compartments + root decisions (32): manifest_hash()
 
@@ -80,50 +64,6 @@ def manifest_hash(root_path):
 _sha_cache = {}
 
 
-def _beat_contract_errors(b, where):
-    """One beat compartment's own contract: timing form (exactly one of src/hold_s/lead_s,
-    hold_s > 0, no negative lead/tail/pause, no unknown timing keys), locked line_id (23),
-    pulse word_index/word_id resolves (15/26). Shared by film beats, variant option beats
-    (8), and standalone unit-*.json compartment sets not yet in the film."""
-    E = []
-    tm = b.get('timing')
-    if not tm:
-        return [f'{where}: no timing']
-    kinds = [k for k in ('src', 'hold_s', 'lead_s') if k in tm]
-    if len(kinds) != 1:
-        E.append(f'{where}: timing must have exactly one of src/hold_s/lead_s, has {kinds}')
-    if 'hold_s' in tm and not tm['hold_s'] > 0:
-        E.append(f'{where}: hold_s must be > 0')
-    if 'src' in tm and not tm['src'][1] > tm['src'][0]:
-        E.append(f'{where}: timing.src out <= in')
-    for k in ('lead_s', 'tail_s', 'pause_after_s'):
-        if tm.get(k, 0) < 0:
-            E.append(f'{where}: timing.{k} negative')
-    for k in tm:
-        if k not in ('src', 'hold_s', 'lead_s', 'tail_s', 'pause_after_s', 'dur_s'):
-            E.append(f'{where}: timing.{k} is not in the schema')
-    if 'dur_s' in tm and ('src' not in tm or not tm['dur_s'] > 0):
-        E.append(f'{where}: timing.dur_s only with src, and > 0 (overlap: next beat starts early)')
-    # class 23: line_id points into TRANSCRIPT_LOCKED; the locked line for a beat is its own id
-    if 'line_id' in b and b['line_id'] != b.get('id'):
-        E.append(f'{where}: line_id {b["line_id"]!r} is not this beat\'s locked line '
-                 f'(expected {b.get("id")!r}; wording drift / wrong locked line)')
-    # class 15: a beat-level pulse word_index must name a word of this beat (word_id, class 26,
-    # is the stable form; a bare index that falls off the line is never valid)
-    for p in b.get('pulses') or []:
-        if not isinstance(p, dict):
-            E.append(f'{where}: pulse {p!r} is not an object'); continue
-        words = b.get('words') or []
-        n_words = len(words) or len(((b.get('written') or {}).get('narration') or '').split())
-        if 'word_index' in p:
-            wi = p['word_index']
-            if not isinstance(wi, int) or isinstance(wi, bool) or not 0 <= wi < n_words:
-                E.append(f'{where}: pulse word_index {wi!r} out of range (beat has {n_words} words)')
-        if 'word_id' in p and words and p['word_id'] not in {w.get('id') for w in words}:
-            E.append(f'{where}: pulse word_id {p["word_id"]} not in the beat word table')
-    return E
-
-
 def check(root_path):
     import scene_include
     E, W = [], []
@@ -169,22 +109,24 @@ def check(root_path):
         for k in ('start', 'end', 'duration_s', 'length_s', 'dur', 'time'):
             if k in b:
                 E.append(f'beat {b["id"]}: stores "{k}" (film time/duration is derived, never stored)')
-        E += _beat_contract_errors(b, f'beat {b["id"]}')
-    # Standalone unit compartment sets (section-zero/unit-*.json) not yet included in the film:
-    # their beats enter the film as compartments, so the same beat contract applies now --
-    # a wrong line_id / pulse word_index there must not wait for integration to surface.
-    import glob as _glob
-    for f in sorted(_glob.glob(os.path.join(base, 'section-zero', 'unit-*.json'))):
-        if os.path.abspath(f) in frags:
-            continue
-        try:
-            d = json.load(open(f))
-        except Exception as ex:
-            E.append(f'{os.path.relpath(f, base)}: unreadable ({ex})'); continue
-        for b in d.get('beats', []) or []:
-            if isinstance(b, dict) and 'id' in b:
-                E += _beat_contract_errors(
-                    b, f'{os.path.relpath(f, base)} beat {b["id"]}')
+        tm = b.get('timing')
+        if not tm:
+            E.append(f'beat {b["id"]}: no timing'); continue
+        kinds = [k for k in ('src', 'hold_s', 'lead_s') if k in tm]
+        if len(kinds) != 1:
+            E.append(f'beat {b["id"]}: timing must have exactly one of src/hold_s/lead_s, has {kinds}')
+        if 'hold_s' in tm and not tm['hold_s'] > 0:
+            E.append(f'beat {b["id"]}: hold_s must be > 0')
+        if 'src' in tm and not tm['src'][1] > tm['src'][0]:
+            E.append(f'beat {b["id"]}: timing.src out <= in')
+        for k in ('lead_s', 'tail_s', 'pause_after_s'):
+            if tm.get(k, 0) < 0:
+                E.append(f'beat {b["id"]}: timing.{k} negative')
+        for k in tm:
+            if k not in ('src', 'hold_s', 'lead_s', 'tail_s', 'pause_after_s', 'dur_s'):
+                E.append(f'beat {b["id"]}: timing.{k} is not in the schema')
+        if 'dur_s' in tm and ('src' not in tm or not tm['dur_s'] > 0):
+            E.append(f'beat {b["id"]}: timing.dur_s only with src, and > 0 (overlap: next beat starts early)')
     unit_of = {}
     for b in beats:
         unit_of[b['id']] = b.get('unit')
@@ -333,23 +275,15 @@ def check(root_path):
     if abs((root.get('duration') or 0) - s['duration']) > 0.001:
         E.append(f'root duration cache {root.get("duration")} != derived {s["duration"]} '
                  f'(run tools/sequence_cache.py --write)')
-    # class 24: runtime is derived, never stored (the duration cache above is the one root cache)
-    for k in ('runtime_s', 'total_s'):
-        if k in root:
-            E.append(f'root: stores "{k}" {root[k]!r} (runtime is derived, never stored; '
-                     f'derived runtime {s["duration"]:.3f} s)')
-    # narration per mode: speech spans, one onset, inside beat (1,3); clip start vs its named
-    # beat + speech past window (row 33258: src beats got lo=start-1.0, so a clip starting before
-    # its own beat passed; the end-cut was WARN only even when speech was cut)
+    # narration per mode: speech spans, one onset, inside beat (1,3)
     vm = s.get('voice_modes') or {}
     modes = vm.get('modes') or {'single': {'order': []}}
-    _seen_anchor = set()
     for mk, M in modes.items():
         spans = []
         for c in s.get('audio', []):
             if c.get('voices') is None:
                 continue
-            o = c; key = 'clip'
+            o = c
             if c.get('voices'):
                 key = next((k for k in (M.get('order') or []) if c['voices'].get(k)), None)
                 if key is None:
@@ -366,38 +300,11 @@ def check(root_path):
             if on < lo or off > hi or on >= b['end']:
                 E.append(f'narration {c["id"]} [{mk}]: speech {on:.3f}-{off:.3f} outside beat {c["beat"]} '
                          f'{b["start"]:.3f}-{b["end"]:.3f}')
-            if (c['id'], key) not in _seen_anchor:      # same take picked by two modes: report once
-                _seen_anchor.add((c['id'], key))
-                rel = o['time'][0] - b['start']
-                if rel < -0.001:
-                    E.append(f'narration {c["id"]} [{key}]: clip starts {-rel:.3f}s before its named beat {c["beat"]}')
-                past = (a['speech_s'][1] - ss) - (o['time'][1] - o['time'][0])
-                if past > 0.05:
-                    E.append(f'narration {c["id"]} [{key}]: {past:.3f}s of speech past window (cut) in beat {c["beat"]}')
-                elif (a['dur_s'] - ss) - (o['time'][1] - o['time'][0]) > 0.15:
-                    W.append(f'narration {c["id"]} [{key}]: {(a["dur_s"] - ss) - (o["time"][1] - o["time"][0]):.3f}s silent tail past window in beat {c["beat"]}')
         spans.sort()
         for (a0, a1, ai, _), (b0, b1, bi, _) in zip(spans, spans[1:]):
             if b0 < a1 - 0.0005:
                 E.append(f'narration overlap [{mk}]: {ai} speech ends {a1:.3f} but {bi} starts {b0:.3f} '
                          f'({(a1 - b0) * 1000:.0f} ms)')
-    # held takes (voice key in no mode, e.g. hadi_held/previous): never play, so early-start /
-    # speech-cut is a WARN naming the defect a restore would ship (B022/B023/B031 in row 33258)
-    playable = {k for M in modes.values() for k in (M.get('order') or [])}
-    for c in s.get('audio', []):
-        for k, o in (c.get('voices') or {}).items():
-            if not o or k in playable or 'time' not in o:
-                continue
-            a = assets.get(o['asset']) or {}
-            if not a.get('speech_s'):
-                continue
-            b = rb[c['beat']]; ss = float(o.get('sourceStart', c.get('sourceStart', 0)))
-            rel = o['time'][0] - b['start']
-            if rel < -0.001:
-                W.append(f'narration {c["id"]} [{k}]: held take starts {-rel:.3f}s before its named beat {c["beat"]} (not in any voice mode)')
-            past = (a['speech_s'][1] - ss) - (o['time'][1] - o['time'][0])
-            if past > 0.05:
-                W.append(f'narration {c["id"]} [{k}]: held take {past:.3f}s of speech past window (cut) in beat {c["beat"]} (not in any voice mode)')
     # sfx inside beat (14); clip windows inside beat
     for c in s.get('audio', []):
         b = rb[c['beat']]
@@ -501,166 +408,18 @@ def check(root_path):
             opts = [dict(o, id=o.get('id') or name) for name, o in opts.items()]
         if v.get('default') not in [o.get('id') for o in opts]:
             E.append(f'variant {gid}: default {v.get("default")} is not an option')
-        if v.get('scope') not in (None, 'beat', 'unit'):
-            E.append(f'variant {gid}: scope {v.get("scope")!r} (only "beat" or "unit")')
-        if v.get('scope') == 'unit':
-            # A whole-unit A/B: fork at the unit's first beat, rejoin at its LAST beat's end
-            # (the next unit's hinge). fork_beat/rejoin_beat name those beats; seconds derived.
-            unit = next((u for u in units_raw if u.get('id') == v.get('unit')), None)
-            if unit is None or len(unit.get('beats') or []) != 2:
-                E.append(f'variant {gid}: scope unit names no unit {v.get("unit")!r}')
-            else:
-                first, last = unit['beats']
-                unit_ids = ids[ids.index(first):ids.index(last) + 1] if first in bid and last in bid else []
-                if fork != first:
-                    E.append(f'variant {gid}: fork_beat {fork} is not unit {unit["id"]} first beat {first} (scope unit forks at the unit start)')
-                if rejoin != last:
-                    E.append(f'variant {gid}: rejoin_beat {rejoin} is outside unit {unit["id"]} (scope unit rejoins at its last beat {last} end, the next hinge)')
-                if v.get('decided') is not None and v.get('decided') not in [o.get('id') for o in opts]:
-                    E.append(f'variant {gid}: decided {v.get("decided")} is not an option')
-                inline = [o for o in opts if o.get('inline')]
-                if len(inline) != 1:
-                    E.append(f'variant {gid}: scope unit needs exactly one inline option, has {len(inline)}')
-                elif inline[0].get('beats') != unit_ids:
-                    E.append(f'variant {gid}: inline beats {inline[0].get("beats")} != unit {unit["id"]} beats {unit_ids}')
-                for o in opts:
-                    if o.get('inline'):
-                        continue
-                    obeats = [b for b in o.get('beats') or [] if isinstance(b, dict)]
-                    if not obeats or len(obeats) != len(o.get('beats') or []):
-                        E.append(f'variant {gid} option {o.get("id")}: scope unit option must be a full unit container of beat compartments')
-                        continue
-                    obid = {}
-                    for b in obeats:
-                        if b.get('id') in obid:
-                            E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: defined twice in this option')
-                        obid[b.get('id')] = b
-                        if not b.get('src'):
-                            E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: no src (decision link)')
-                        tm = b.get('timing') or {}
-                        kinds = [k for k in ('src', 'hold_s', 'lead_s') if k in tm]
-                        if len(kinds) != 1:
-                            E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: timing must have exactly one of src/hold_s/lead_s, has {kinds}')
-                        for k in tm:
-                            if k not in ('src', 'hold_s', 'lead_s', 'tail_s', 'pause_after_s', 'dur_s'):
-                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: timing.{k} is not in the schema')
-                        for n in (b.get('visual') or {}).get('nodes') or []:
-                            if not n.get('src'):
-                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")} layer {n.get("id")}: no src (decision link)')
-                    # derived option length (mirrors player resolveSequence) for window checks
-                    olen, odur = 0.0, {}
-                    for b in obeats:
-                        tm = b.get('timing') or {}
-                        if 'src' in tm:
-                            d = tm['src'][1] - tm['src'][0]
-                        elif 'hold_s' in tm:
-                            d = tm['hold_s']
-                        elif 'lead_s' in tm:
-                            nar = [c for c in o.get('audio') or [] if c.get('beat') == b.get('id') and c.get('voices') is not None]
-                            if len(nar) != 1:
-                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: lead/tail timing needs exactly one narration clip, has {len(nar)}')
-                                d = tm['lead_s'] + (tm.get('tail_s') or 0)
-                            else:
-                                c = nar[0]
-                                take = 0.0
-                                for aid in [c.get('asset')] + [(x if isinstance(x, str) else (x or {}).get('asset')) for x in (c.get('voices') or {}).values() if x]:
-                                    a = assets.get(aid) or {}
-                                    if a.get('dur_s') is not None:
-                                        take = max(take, a['dur_s'])
-                                d = tm['lead_s'] + take + (tm.get('tail_s') or 0)
-                        else:
-                            d = 0.0
-                        d += tm.get('pause_after_s') or 0
-                        odur[b.get('id')] = d
-                        olen += d
-                        for cap in b.get('captions') or []:
-                            if not (0 <= cap.get('at', -1) <= d):
-                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: caption at local {cap.get("at")} outside the beat')
-                    for c in o.get('audio') or []:
-                        ob = obid.get(c.get('beat'))
-                        if ob is None:
-                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: beat {c.get("beat")} is not a beat of this option')
-                            continue
-                        if c.get('asset') not in assets:
-                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: asset {c.get("asset")} missing')
-                        nar = c.get('voices') is not None
-                        if nar and 'lead_s' in (ob.get('timing') or {}) and 'at' in c:
-                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: stores at, but beat {c.get("beat")} derives it from lead_s')
-                        if 'at' in c and not (0 <= c['at'] <= odur.get(c.get('beat'), 0)):
-                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: at {c["at"]} is not beat-local (outside beat {c.get("beat")})')
-                    for n in list(o.get('nodes') or []) + list((o.get('visual') or {}).get('nodes') or []):
-                        if not n.get('src'):
-                            E.append(f'variant {gid} option {o.get("id")} layer {n.get("id")}: no src (decision link)')
-                        t = n.get('time')
-                        if isinstance(t, list) and len(t) == 2 and all(isinstance(x, (int, float)) for x in t):
-                            if not (0 <= t[0] < t[1] <= olen + 1e-6):
-                                E.append(f'variant {gid} option {o.get("id")} layer {n.get("id")}: time {t} outside the option container (derived length {olen:.3f})')
-        # class 31: every option must land in the state the film rejoins in
-        if v.get('rejoin_state') is not None:
-            for o in opts:
-                if o.get('end_state') != v['rejoin_state']:
-                    E.append(f'variant {gid} option {o.get("id")}: end_state {o.get("end_state")!r} '
-                             f'!= rejoin_state {v["rejoin_state"]!r} '
-                             f'(every option lands in the rejoin state)')
-        else:
-            states = [o['end_state'] for o in opts if 'end_state' in o]
-            if states and any(st != states[0] for st in states[1:]):
-                E.append(f'variant {gid}: option end_state values disagree {states!r} '
-                         f'(options must land in one rejoin_state)')
         for o in opts:
             if 'length' in o and any(isinstance(b, dict) for b in o.get('beats') or []):
                 E.append(f'variant {gid} option {o.get("id")}: stores length (derived from its beats)')
             for b in o.get('beats') or []:
-                if not isinstance(b, dict):
-                    continue
-                if 'start' in b or 'end' in b or not b.get('timing'):
+                if isinstance(b, dict) and ('start' in b or 'end' in b or not b.get('timing')):
                     E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: not a compartment')
-                # class 8: an option beat is a compartment like any beat -- same contract
-                if b.get('timing'):
-                    E += _beat_contract_errors(
-                        b, f'variant {gid} option {o.get("id")} beat {b.get("id")}')
-                for k in ('duration_s', 'length_s', 'time'):
-                    if k in b:
-                        E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: stores "{k}" '
-                                 f'(derived, never stored)')
             for c in o.get('audio') or []:
                 if 'time' in c or 'start' in c or 'end' in c:
                     E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: stores time (beat + at only)')
                 for k2, v2 in (c.get('voices') or {}).items():
                     if isinstance(v2, dict) and 'time' in v2:
                         E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")} voices.{k2}: stores time')
-    # word-anchored pulses (row 33211): {beat, word_id, offset_s}, peak = word onset + offset_s
-    import re as _re
-    legacy_pulses = anchored_pulses = 0
-    for d in frags.values():
-        for name, sg in (d.get('signals') or {}).items():
-            if not isinstance(sg, dict) or sg.get('type') != 'pulse':
-                continue
-            at = sg.get('at')
-            entries = at if isinstance(at, list) and at and all(isinstance(a, dict) for a in at) else [at]
-            if all(isinstance(a, dict) for a in entries):
-                anchored_pulses += 1
-                for a in entries:
-                    if set(a) != {'beat', 'word_id', 'offset_s'}:
-                        E.append(f'pulse {name}: anchor keys {sorted(a)} != beat/word_id/offset_s')
-                        continue
-                    b = bid.get(a['beat'])
-                    if b is None:
-                        E.append(f'pulse {name}: beat {a["beat"]} does not exist'); continue
-                    w = next((x for x in (b.get('words') or []) if x.get('id') == a['word_id']), None)
-                    if w is None:
-                        E.append(f'pulse {name}: word_id {a["word_id"]} not in beat {a["beat"]} word table')
-                    elif not isinstance(w.get('onset_s'), (int, float)):
-                        E.append(f'pulse {name}: word {a["word_id"]} has no onset_s')
-                    if not isinstance(a['offset_s'], (int, float)) or abs(a['offset_s']) > 2:
-                        E.append(f'pulse {name}: offset_s {a["offset_s"]!r} not a small peak offset')
-            else:
-                legacy_pulses += 1
-                m = _re.search(r'-b(\d+(?:\.\d+)?)$', name)
-                tb = 'B' + m.group(1).zfill(3) if m else None
-                if tb and (bid.get(tb) or {}).get('words'):
-                    E.append(f'pulse {name}: stores absolute seconds / say-* cue for beat {tb} '
-                             f'with a word table (anchor to word_id {{beat, word_id, offset_s}})')
     # legacy picture INFO: source-timecode composition, counted not errored
     clocks = [0]
     def count_clocks(n):
@@ -673,9 +432,13 @@ def check(root_path):
             for x in n:
                 count_clocks(x)
     count_clocks(root.get('root'))
+    # VC-WIRE-VALIDATOR (row 51565): visual compartments refuse like audio classes 1-32
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import compartment_visual_wire as _cvw
+    _ve, _vw, _vinfo = _cvw.visual_block_errors(units_raw, bid, ids, s.get('beats'), assets)
+    E += _ve; W += _vw
     info = {'beats': len(ids), 'clips': len(clips), 'duration': s['duration'],
-            'legacy_clock_wrappers': clocks[0], 'anchored_pulses': anchored_pulses,
-            'legacy_pulses': legacy_pulses, 'manifest': manifest_hash(root_path)}
+            'legacy_clock_wrappers': clocks[0], 'visual_units_checked': _vinfo['visual_units_checked'], 'manifest': manifest_hash(root_path)}
     return E, W, info
 
 

@@ -1,0 +1,88 @@
+{
+ "beat": "B107.4",
+ "beat_start_film_s": 1211.640338,
+ "beat_end_film_s": 1214.90588,
+ "locked_text": "And the picture you developed here comes with us.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b107.4",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b107.4",
+     "src": "assets/audio/voice/placeholder-ravi/B107.4_ravi.wav",
+     "clip_start_film_s": 1211.890338,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.739,
+     "words": [
+      {
+       "id": "B107.4.w01",
+       "w": "the",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 1.41,
+       "asr_onset_take_s": -0.739,
+       "p": 0.946
+      },
+      {
+       "id": "B107.4.w02",
+       "w": "picture",
+       "onset_beat_local_s": 1.41,
+       "end_beat_local_s": 1.69,
+       "asr_onset_take_s": 0.421,
+       "p": 0.997
+      },
+      {
+       "id": "B107.4.w03",
+       "w": "you",
+       "onset_beat_local_s": 1.69,
+       "end_beat_local_s": 1.89,
+       "asr_onset_take_s": 0.701,
+       "p": 0.991
+      },
+      {
+       "id": "B107.4.w04",
+       "w": "developed",
+       "onset_beat_local_s": 1.89,
+       "end_beat_local_s": 2.19,
+       "asr_onset_take_s": 0.901,
+       "p": 0.987
+      },
+      {
+       "id": "B107.4.w05",
+       "w": "here",
+       "onset_beat_local_s": 2.19,
+       "end_beat_local_s": 2.57,
+       "asr_onset_take_s": 1.201,
+       "p": 0.996
+      },
+      {
+       "id": "B107.4.w06",
+       "w": "comes",
+       "onset_beat_local_s": 2.57,
+       "end_beat_local_s": 3.03,
+       "asr_onset_take_s": 1.581,
+       "p": 0.95
+      },
+      {
+       "id": "B107.4.w07",
+       "w": "with",
+       "onset_beat_local_s": 3.03,
+       "end_beat_local_s": 3.41,
+       "asr_onset_take_s": 2.041,
+       "p": 0.998
+      },
+      {
+       "id": "B107.4.w08",
+       "w": "us.",
+       "onset_beat_local_s": 3.41,
+       "end_beat_local_s": 3.61,
+       "asr_onset_take_s": 2.421,
+       "p": 0.997
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

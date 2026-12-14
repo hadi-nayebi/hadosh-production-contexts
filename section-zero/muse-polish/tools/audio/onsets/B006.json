@@ -1,0 +1,194 @@
+{
+ "beat": "B006",
+ "beat_start_film_s": 20.3,
+ "beat_end_film_s": 23.9,
+ "locked_text": "Before the answer appears, try to find the next move.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-006",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b006",
+     "src": "assets/audio/voice/placeholder-ravi/B006_ravi.wav",
+     "clip_start_film_s": 20.17,
+     "beat_local_clip_start_s": -0.13,
+     "source_start_s": 0,
+     "onset_shift_s": 0.279,
+     "words": [
+      {
+       "id": "B006.w01",
+       "w": "Before",
+       "onset_beat_local_s": 0.099,
+       "end_beat_local_s": 0.579,
+       "asr_onset_take_s": -0.05,
+       "p": 0.982
+      },
+      {
+       "id": "B006.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.579,
+       "end_beat_local_s": 0.799,
+       "asr_onset_take_s": 0.43,
+       "p": 0.996
+      },
+      {
+       "id": "B006.w03",
+       "w": "answer",
+       "onset_beat_local_s": 0.799,
+       "end_beat_local_s": 0.979,
+       "asr_onset_take_s": 0.65,
+       "p": 0.998
+      },
+      {
+       "id": "B006.w04",
+       "w": "appears,",
+       "onset_beat_local_s": 0.979,
+       "end_beat_local_s": 1.279,
+       "asr_onset_take_s": 0.83,
+       "p": 0.996
+      },
+      {
+       "id": "B006.w05",
+       "w": "try",
+       "onset_beat_local_s": 1.359,
+       "end_beat_local_s": 1.839,
+       "asr_onset_take_s": 1.21,
+       "p": 0.997
+      },
+      {
+       "id": "B006.w06",
+       "w": "to",
+       "onset_beat_local_s": 1.839,
+       "end_beat_local_s": 1.979,
+       "asr_onset_take_s": 1.69,
+       "p": 0.997
+      },
+      {
+       "id": "B006.w07",
+       "w": "find",
+       "onset_beat_local_s": 1.979,
+       "end_beat_local_s": 2.179,
+       "asr_onset_take_s": 1.83,
+       "p": 0.999
+      },
+      {
+       "id": "B006.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.179,
+       "end_beat_local_s": 2.399,
+       "asr_onset_take_s": 2.03,
+       "p": 0.997
+      },
+      {
+       "id": "B006.w09",
+       "w": "next",
+       "onset_beat_local_s": 2.399,
+       "end_beat_local_s": 2.739,
+       "asr_onset_take_s": 2.25,
+       "p": 0.956
+      },
+      {
+       "id": "B006.w10",
+       "w": "move.",
+       "onset_beat_local_s": 2.739,
+       "end_beat_local_s": 2.999,
+       "asr_onset_take_s": 2.59,
+       "p": 0.997
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "line-b006",
+     "src": "assets/voice/lines/B006_find-the-next-move.wav",
+     "clip_start_film_s": 20.17,
+     "beat_local_clip_start_s": -0.13,
+     "source_start_s": 0,
+     "onset_shift_s": 0.328,
+     "words": [
+      {
+       "id": "B006.w01",
+       "w": "Before",
+       "onset_beat_local_s": 0.078,
+       "end_beat_local_s": 0.598,
+       "asr_onset_take_s": -0.12,
+       "p": 0.939
+      },
+      {
+       "id": "B006.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.598,
+       "end_beat_local_s": 0.838,
+       "asr_onset_take_s": 0.4,
+       "p": 0.992
+      },
+      {
+       "id": "B006.w03",
+       "w": "answer",
+       "onset_beat_local_s": 0.838,
+       "end_beat_local_s": 1.038,
+       "asr_onset_take_s": 0.64,
+       "p": 0.999
+      },
+      {
+       "id": "B006.w04",
+       "w": "appears,",
+       "onset_beat_local_s": 1.038,
+       "end_beat_local_s": 1.478,
+       "asr_onset_take_s": 0.84,
+       "p": 0.994
+      },
+      {
+       "id": "B006.w05",
+       "w": "try",
+       "onset_beat_local_s": 1.598,
+       "end_beat_local_s": 2.278,
+       "asr_onset_take_s": 1.4,
+       "p": 0.994
+      },
+      {
+       "id": "B006.w06",
+       "w": "to",
+       "onset_beat_local_s": 2.278,
+       "end_beat_local_s": 2.458,
+       "asr_onset_take_s": 2.08,
+       "p": 0.999
+      },
+      {
+       "id": "B006.w07",
+       "w": "find",
+       "onset_beat_local_s": 2.458,
+       "end_beat_local_s": 2.698,
+       "asr_onset_take_s": 2.26,
+       "p": 0.998
+      },
+      {
+       "id": "B006.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.698,
+       "end_beat_local_s": 2.858,
+       "asr_onset_take_s": 2.5,
+       "p": 0.998
+      },
+      {
+       "id": "B006.w09",
+       "w": "next",
+       "onset_beat_local_s": 2.858,
+       "end_beat_local_s": 3.038,
+       "asr_onset_take_s": 2.66,
+       "p": 0.999
+      },
+      {
+       "id": "B006.w10",
+       "w": "move.",
+       "onset_beat_local_s": 3.038,
+       "end_beat_local_s": 3.398,
+       "asr_onset_take_s": 2.84,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

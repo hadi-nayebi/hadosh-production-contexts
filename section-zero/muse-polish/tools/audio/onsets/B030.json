@@ -1,0 +1,303 @@
+{
+ "beat": "B030",
+ "beat_start_film_s": 204.22615,
+ "beat_end_film_s": 214.64915,
+ "locked_text": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "take-30",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b030",
+     "src": "assets/voice/lines/placeholder-ravi/B030_alike-v3.wav",
+     "clip_start_film_s": 204.71345,
+     "beat_local_clip_start_s": 0.487,
+     "source_start_s": 0,
+     "onset_shift_s": 0.461,
+     "words": [
+      {
+       "id": "B030.w01",
+       "w": "With",
+       "onset_beat_local_s": 0.542,
+       "end_beat_local_s": 1.062,
+       "asr_onset_take_s": -0.406,
+       "p": 0.379
+      },
+      {
+       "id": "B030.w02",
+       "w": "one",
+       "onset_beat_local_s": 1.062,
+       "end_beat_local_s": 1.302,
+       "asr_onset_take_s": 0.114,
+       "p": 0.957
+      },
+      {
+       "id": "B030.w03",
+       "w": "number,",
+       "onset_beat_local_s": 1.302,
+       "end_beat_local_s": 1.542,
+       "asr_onset_take_s": 0.354,
+       "p": 0.994
+      },
+      {
+       "id": "B030.w04",
+       "w": "we",
+       "onset_beat_local_s": 1.802,
+       "end_beat_local_s": 1.862,
+       "asr_onset_take_s": 0.854,
+       "p": 0.996
+      },
+      {
+       "id": "B030.w05",
+       "w": "could",
+       "onset_beat_local_s": 1.862,
+       "end_beat_local_s": 1.962,
+       "asr_onset_take_s": 0.914,
+       "p": 0.608
+      },
+      {
+       "id": "B030.w06",
+       "w": "only",
+       "onset_beat_local_s": 1.962,
+       "end_beat_local_s": 2.062,
+       "asr_onset_take_s": 1.014,
+       "p": 0.996
+      },
+      {
+       "id": "B030.w07",
+       "w": "say",
+       "onset_beat_local_s": 2.062,
+       "end_beat_local_s": 2.282,
+       "asr_onset_take_s": 1.114,
+       "p": 0.995
+      },
+      {
+       "id": "B030.w08",
+       "w": "bigger",
+       "onset_beat_local_s": 2.282,
+       "end_beat_local_s": 2.642,
+       "asr_onset_take_s": 1.334,
+       "p": 0.741
+      },
+      {
+       "id": "B030.w09",
+       "w": "or",
+       "onset_beat_local_s": 2.642,
+       "end_beat_local_s": 3.022,
+       "asr_onset_take_s": 1.694,
+       "p": 0.981
+      },
+      {
+       "id": "B030.w10",
+       "w": "smaller.",
+       "onset_beat_local_s": 3.022,
+       "end_beat_local_s": 3.362,
+       "asr_onset_take_s": 2.074,
+       "p": 0.998
+      },
+      {
+       "id": "B030.w11",
+       "w": "With",
+       "onset_beat_local_s": 4.002,
+       "end_beat_local_s": 4.042,
+       "asr_onset_take_s": 3.054,
+       "p": 0.993
+      },
+      {
+       "id": "B030.w12",
+       "w": "a",
+       "onset_beat_local_s": 4.042,
+       "end_beat_local_s": 4.122,
+       "asr_onset_take_s": 3.094,
+       "p": 0.975
+      },
+      {
+       "id": "B030.w13",
+       "w": "direction,",
+       "onset_beat_local_s": 4.122,
+       "end_beat_local_s": 4.462,
+       "asr_onset_take_s": 3.174,
+       "p": 0.972
+      },
+      {
+       "id": "B030.w14",
+       "w": "we",
+       "onset_beat_local_s": 4.822,
+       "end_beat_local_s": 4.942,
+       "asr_onset_take_s": 3.874,
+       "p": 0.993
+      },
+      {
+       "id": "B030.w15",
+       "w": "can",
+       "onset_beat_local_s": 4.942,
+       "end_beat_local_s": 5.062,
+       "asr_onset_take_s": 3.994,
+       "p": 0.989
+      },
+      {
+       "id": "B030.w16",
+       "w": "see",
+       "onset_beat_local_s": 5.062,
+       "end_beat_local_s": 5.222,
+       "asr_onset_take_s": 4.114,
+       "p": 0.997
+      },
+      {
+       "id": "B030.w17",
+       "w": "that",
+       "onset_beat_local_s": 5.222,
+       "end_beat_local_s": 5.422,
+       "asr_onset_take_s": 4.274,
+       "p": 0.962
+      },
+      {
+       "id": "B030.w18",
+       "w": "the",
+       "onset_beat_local_s": 5.422,
+       "end_beat_local_s": 5.602,
+       "asr_onset_take_s": 4.474,
+       "p": 0.986
+      },
+      {
+       "id": "B030.w19",
+       "w": "canoe",
+       "onset_beat_local_s": 5.602,
+       "end_beat_local_s": 5.762,
+       "asr_onset_take_s": 4.654,
+       "p": 0.981
+      },
+      {
+       "id": "B030.w20",
+       "w": "and",
+       "onset_beat_local_s": 5.762,
+       "end_beat_local_s": 6.062,
+       "asr_onset_take_s": 4.814,
+       "p": 0.994
+      },
+      {
+       "id": "B030.w21",
+       "w": "kayak",
+       "onset_beat_local_s": 6.062,
+       "end_beat_local_s": 6.442,
+       "asr_onset_take_s": 5.114,
+       "p": 0.988
+      },
+      {
+       "id": "B030.w22",
+       "w": "are",
+       "onset_beat_local_s": 6.442,
+       "end_beat_local_s": 6.582,
+       "asr_onset_take_s": 5.494,
+       "p": 0.996
+      },
+      {
+       "id": "B030.w23",
+       "w": "alike",
+       "onset_beat_local_s": 6.582,
+       "end_beat_local_s": 6.762,
+       "asr_onset_take_s": 5.634,
+       "p": 0.989
+      },
+      {
+       "id": "B030.w24",
+       "w": "in",
+       "onset_beat_local_s": 6.762,
+       "end_beat_local_s": 6.982,
+       "asr_onset_take_s": 5.814,
+       "p": 0.992
+      },
+      {
+       "id": "B030.w25",
+       "w": "more",
+       "onset_beat_local_s": 6.982,
+       "end_beat_local_s": 7.202,
+       "asr_onset_take_s": 6.034,
+       "p": 0.996
+      },
+      {
+       "id": "B030.w26",
+       "w": "than",
+       "onset_beat_local_s": 7.202,
+       "end_beat_local_s": 7.382,
+       "asr_onset_take_s": 6.254,
+       "p": 0.998
+      },
+      {
+       "id": "B030.w27",
+       "w": "one",
+       "onset_beat_local_s": 7.382,
+       "end_beat_local_s": 7.602,
+       "asr_onset_take_s": 6.434,
+       "p": 0.993
+      },
+      {
+       "id": "B030.w28",
+       "w": "way,",
+       "onset_beat_local_s": 7.602,
+       "end_beat_local_s": 7.862,
+       "asr_onset_take_s": 6.654,
+       "p": 0.995
+      },
+      {
+       "id": "B030.w29",
+       "w": "in",
+       "onset_beat_local_s": 8.122,
+       "end_beat_local_s": 8.202,
+       "asr_onset_take_s": 7.174,
+       "p": 0.996
+      },
+      {
+       "id": "B030.w30",
+       "w": "size",
+       "onset_beat_local_s": 8.202,
+       "end_beat_local_s": 8.482,
+       "asr_onset_take_s": 7.254,
+       "p": 0.999
+      },
+      {
+       "id": "B030.w31",
+       "w": "and",
+       "onset_beat_local_s": 8.482,
+       "end_beat_local_s": 8.982,
+       "asr_onset_take_s": 7.534,
+       "p": 0.971
+      },
+      {
+       "id": "B030.w32",
+       "w": "in",
+       "onset_beat_local_s": 8.982,
+       "end_beat_local_s": 9.102,
+       "asr_onset_take_s": 8.034,
+       "p": 0.957
+      },
+      {
+       "id": "B030.w33",
+       "w": "history.",
+       "onset_beat_local_s": 9.102,
+       "end_beat_local_s": 9.442,
+       "asr_onset_take_s": 8.154,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B030 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B030.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "p054c-pulse-pair": {
+    "word_id": "B030.w21",
+    "word": "kayak",
+    "word_onset_s": 5.607,
+    "peak_beat_local_s": 5.6193,
+    "offset_s": 0.0123
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "beat": "B088.7",
+ "beat_start_film_s": 860.050066,
+ "beat_end_film_s": 864.232024,
+ "locked_text": "And inside a language model, this concept space is a token space.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b088.7",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b088.7",
+     "src": "assets/audio/voice/placeholder-ravi/B088.7_ravi.wav",
+     "clip_start_film_s": 860.300066,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.014,
+     "words": [
+      {
+       "id": "B088.7.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.47,
+       "asr_onset_take_s": -0.014,
+       "p": 0.934
+      },
+      {
+       "id": "B088.7.w02",
+       "w": "inside",
+       "onset_beat_local_s": 0.47,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": 0.206,
+       "p": 0.973
+      },
+      {
+       "id": "B088.7.w03",
+       "w": "a",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.97,
+       "asr_onset_take_s": 0.506,
+       "p": 0.991
+      },
+      {
+       "id": "B088.7.w04",
+       "w": "language",
+       "onset_beat_local_s": 0.97,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.706,
+       "p": 0.984
+      },
+      {
+       "id": "B088.7.w05",
+       "w": "model,",
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.906,
+       "p": 0.999
+      },
+      {
+       "id": "B088.7.w06",
+       "w": "this",
+       "onset_beat_local_s": 1.79,
+       "end_beat_local_s": 1.91,
+       "asr_onset_take_s": 1.526,
+       "p": 0.998
+      },
+      {
+       "id": "B088.7.w07",
+       "w": "concept",
+       "onset_beat_local_s": 1.91,
+       "end_beat_local_s": 2.27,
+       "asr_onset_take_s": 1.646,
+       "p": 0.987
+      },
+      {
+       "id": "B088.7.w08",
+       "w": "space",
+       "onset_beat_local_s": 2.27,
+       "end_beat_local_s": 2.75,
+       "asr_onset_take_s": 2.006,
+       "p": 0.994
+      },
+      {
+       "id": "B088.7.w09",
+       "w": "is",
+       "onset_beat_local_s": 2.75,
+       "end_beat_local_s": 3.05,
+       "asr_onset_take_s": 2.486,
+       "p": 0.998
+      },
+      {
+       "id": "B088.7.w10",
+       "w": "a",
+       "onset_beat_local_s": 3.05,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.786,
+       "p": 0.994
+      },
+      {
+       "id": "B088.7.w11",
+       "w": "token",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.49,
+       "asr_onset_take_s": 2.986,
+       "p": 0.992
+      },
+      {
+       "id": "B088.7.w12",
+       "w": "space.",
+       "onset_beat_local_s": 3.49,
+       "end_beat_local_s": 3.79,
+       "asr_onset_take_s": 3.226,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

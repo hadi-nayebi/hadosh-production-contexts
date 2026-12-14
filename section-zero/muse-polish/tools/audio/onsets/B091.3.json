@@ -1,0 +1,80 @@
+{
+ "beat": "B091.3",
+ "beat_start_film_s": 801.016523,
+ "beat_end_film_s": 803.896981,
+ "locked_text": "And every invention starts as an idea.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b091.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b091.3",
+     "src": "assets/audio/voice/placeholder-ravi/B091.3_ravi.wav",
+     "clip_start_film_s": 801.266523,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.086,
+     "words": [
+      {
+       "id": "B091.3.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.51,
+       "asr_onset_take_s": -0.086,
+       "p": 0.927
+      },
+      {
+       "id": "B091.3.w02",
+       "w": "every",
+       "onset_beat_local_s": 0.51,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.174,
+       "p": 0.948
+      },
+      {
+       "id": "B091.3.w03",
+       "w": "invention",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.594,
+       "p": 0.994
+      },
+      {
+       "id": "B091.3.w04",
+       "w": "starts",
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.69,
+       "asr_onset_take_s": 0.914,
+       "p": 0.997
+      },
+      {
+       "id": "B091.3.w05",
+       "w": "as",
+       "onset_beat_local_s": 1.69,
+       "end_beat_local_s": 2.07,
+       "asr_onset_take_s": 1.354,
+       "p": 0.995
+      },
+      {
+       "id": "B091.3.w06",
+       "w": "an",
+       "onset_beat_local_s": 2.07,
+       "end_beat_local_s": 2.31,
+       "asr_onset_take_s": 1.734,
+       "p": 0.997
+      },
+      {
+       "id": "B091.3.w07",
+       "w": "idea.",
+       "onset_beat_local_s": 2.31,
+       "end_beat_local_s": 2.59,
+       "asr_onset_take_s": 1.974,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

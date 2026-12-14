@@ -1,0 +1,98 @@
+{
+ "beat": "B004",
+ "beat_start_film_s": 14.1,
+ "beat_end_film_s": 16.267,
+ "locked_text": "Where would you begin?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-04",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b004",
+     "src": "assets/audio/voice/placeholder-ravi/B004_ravi.wav",
+     "clip_start_film_s": 14.5666,
+     "beat_local_clip_start_s": 0.467,
+     "source_start_s": 0,
+     "onset_shift_s": 0.317,
+     "words": [
+      {
+       "id": "B004.w01",
+       "w": "Where",
+       "onset_beat_local_s": 0.543,
+       "end_beat_local_s": 1.023,
+       "asr_onset_take_s": -0.24,
+       "p": 0.865
+      },
+      {
+       "id": "B004.w02",
+       "w": "would",
+       "onset_beat_local_s": 1.023,
+       "end_beat_local_s": 1.163,
+       "asr_onset_take_s": 0.24,
+       "p": 0.995
+      },
+      {
+       "id": "B004.w03",
+       "w": "you",
+       "onset_beat_local_s": 1.163,
+       "end_beat_local_s": 1.283,
+       "asr_onset_take_s": 0.38,
+       "p": 0.999
+      },
+      {
+       "id": "B004.w04",
+       "w": "begin?",
+       "onset_beat_local_s": 1.283,
+       "end_beat_local_s": 1.583,
+       "asr_onset_take_s": 0.5,
+       "p": 0.998
+      }
+     ]
+    },
+    "hadi": {
+     "asset": "voice-04",
+     "src": "assets/opening/assets/voice-04.wav",
+     "clip_start_film_s": 14.5666,
+     "beat_local_clip_start_s": 0.467,
+     "source_start_s": 0,
+     "onset_shift_s": 0.362,
+     "words": [
+      {
+       "id": "B004.w01",
+       "w": "Where",
+       "onset_beat_local_s": 0.508,
+       "end_beat_local_s": 1.028,
+       "asr_onset_take_s": -0.32,
+       "p": 0.76
+      },
+      {
+       "id": "B004.w02",
+       "w": "would",
+       "onset_beat_local_s": 1.028,
+       "end_beat_local_s": 1.188,
+       "asr_onset_take_s": 0.2,
+       "p": 0.993
+      },
+      {
+       "id": "B004.w03",
+       "w": "you",
+       "onset_beat_local_s": 1.188,
+       "end_beat_local_s": 1.288,
+       "asr_onset_take_s": 0.36,
+       "p": 0.999
+      },
+      {
+       "id": "B004.w04",
+       "w": "begin?",
+       "onset_beat_local_s": 1.288,
+       "end_beat_local_s": 1.608,
+       "asr_onset_take_s": 0.46,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

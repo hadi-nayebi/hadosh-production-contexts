@@ -1,0 +1,104 @@
+{
+ "beat": "B072",
+ "beat_start_film_s": 566.17419,
+ "beat_end_film_s": 569.502648,
+ "locked_text": "From here, boats and houses trace back to one origin.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b072",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b072",
+     "src": "assets/audio/voice/placeholder-ravi/B072_ravi.wav",
+     "clip_start_film_s": 566.42419,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.053,
+     "words": [
+      {
+       "id": "B072.w01",
+       "w": "From",
+       "onset_beat_local_s": 0.298,
+       "end_beat_local_s": 0.458,
+       "asr_onset_take_s": -0.005,
+       "p": 0.928
+      },
+      {
+       "id": "B072.w02",
+       "w": "here,",
+       "onset_beat_local_s": 0.458,
+       "end_beat_local_s": 0.698,
+       "asr_onset_take_s": 0.155,
+       "p": 0.998
+      },
+      {
+       "id": "B072.w03",
+       "w": "boats",
+       "onset_beat_local_s": 0.838,
+       "end_beat_local_s": 1.118,
+       "asr_onset_take_s": 0.535,
+       "p": 0.99
+      },
+      {
+       "id": "B072.w04",
+       "w": "and",
+       "onset_beat_local_s": 1.118,
+       "end_beat_local_s": 1.338,
+       "asr_onset_take_s": 0.815,
+       "p": 0.992
+      },
+      {
+       "id": "B072.w05",
+       "w": "houses",
+       "onset_beat_local_s": 1.338,
+       "end_beat_local_s": 1.538,
+       "asr_onset_take_s": 1.035,
+       "p": 0.998
+      },
+      {
+       "id": "B072.w06",
+       "w": "trace",
+       "onset_beat_local_s": 1.538,
+       "end_beat_local_s": 1.978,
+       "asr_onset_take_s": 1.235,
+       "p": 0.992
+      },
+      {
+       "id": "B072.w07",
+       "w": "back",
+       "onset_beat_local_s": 1.978,
+       "end_beat_local_s": 2.238,
+       "asr_onset_take_s": 1.675,
+       "p": 0.999
+      },
+      {
+       "id": "B072.w08",
+       "w": "to",
+       "onset_beat_local_s": 2.238,
+       "end_beat_local_s": 2.398,
+       "asr_onset_take_s": 1.935,
+       "p": 0.998
+      },
+      {
+       "id": "B072.w09",
+       "w": "one",
+       "onset_beat_local_s": 2.398,
+       "end_beat_local_s": 2.678,
+       "asr_onset_take_s": 2.095,
+       "p": 0.968
+      },
+      {
+       "id": "B072.w10",
+       "w": "origin.",
+       "onset_beat_local_s": 2.678,
+       "end_beat_local_s": 2.998,
+       "asr_onset_take_s": 2.375,
+       "p": 0.985
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

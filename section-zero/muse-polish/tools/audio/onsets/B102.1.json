@@ -1,0 +1,168 @@
+{
+ "beat": "B102.1",
+ "beat_start_film_s": 1034.480005,
+ "beat_end_film_s": 1040.538005,
+ "locked_text": "Luckily, there's one kind we have plenty of, and it's simple. Hide the next word, and guess it.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b102.1",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b102.1",
+     "src": "assets/audio/voice/placeholder-ravi/B102.1_ravi.wav",
+     "clip_start_film_s": 1034.730005,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.39,
+     "words": [
+      {
+       "id": "B102.1.w01",
+       "w": "Luckily",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": -0.39,
+       "p": 0.986
+      },
+      {
+       "id": "B102.1.w02",
+       "w": "there's",
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.23,
+       "p": 0.618
+      },
+      {
+       "id": "B102.1.w03",
+       "w": "one",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 0.73,
+       "p": 0.994
+      },
+      {
+       "id": "B102.1.w04",
+       "w": "kind",
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 1.97,
+       "asr_onset_take_s": 1.01,
+       "p": 0.997
+      },
+      {
+       "id": "B102.1.w05",
+       "w": "we",
+       "onset_beat_local_s": 1.97,
+       "end_beat_local_s": 2.17,
+       "asr_onset_take_s": 1.33,
+       "p": 0.994
+      },
+      {
+       "id": "B102.1.w06",
+       "w": "have",
+       "onset_beat_local_s": 2.17,
+       "end_beat_local_s": 2.35,
+       "asr_onset_take_s": 1.53,
+       "p": 0.998
+      },
+      {
+       "id": "B102.1.w07",
+       "w": "plenty",
+       "onset_beat_local_s": 2.35,
+       "end_beat_local_s": 2.69,
+       "asr_onset_take_s": 1.71,
+       "p": 0.998
+      },
+      {
+       "id": "B102.1.w08",
+       "w": "of",
+       "onset_beat_local_s": 2.69,
+       "end_beat_local_s": 3.03,
+       "asr_onset_take_s": 2.05,
+       "p": 0.995
+      },
+      {
+       "id": "B102.1.w09",
+       "w": "and",
+       "onset_beat_local_s": 3.03,
+       "end_beat_local_s": 3.25,
+       "asr_onset_take_s": 2.39,
+       "p": 0.599
+      },
+      {
+       "id": "B102.1.w10",
+       "w": "it's",
+       "onset_beat_local_s": 3.25,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 2.61,
+       "p": 0.992
+      },
+      {
+       "id": "B102.1.w11",
+       "w": "simple.",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.83,
+       "asr_onset_take_s": 2.89,
+       "p": 0.997
+      },
+      {
+       "id": "B102.1.w12",
+       "w": "Hide",
+       "onset_beat_local_s": 4.57,
+       "end_beat_local_s": 4.57,
+       "asr_onset_take_s": 3.93,
+       "p": 0.946
+      },
+      {
+       "id": "B102.1.w13",
+       "w": "the",
+       "onset_beat_local_s": 4.57,
+       "end_beat_local_s": 4.77,
+       "asr_onset_take_s": 3.93,
+       "p": 0.998
+      },
+      {
+       "id": "B102.1.w14",
+       "w": "next",
+       "onset_beat_local_s": 4.77,
+       "end_beat_local_s": 4.91,
+       "asr_onset_take_s": 4.13,
+       "p": 0.999
+      },
+      {
+       "id": "B102.1.w15",
+       "w": "word",
+       "onset_beat_local_s": 4.91,
+       "end_beat_local_s": 5.19,
+       "asr_onset_take_s": 4.27,
+       "p": 0.999
+      },
+      {
+       "id": "B102.1.w16",
+       "w": "and",
+       "onset_beat_local_s": 5.19,
+       "end_beat_local_s": 5.67,
+       "asr_onset_take_s": 4.55,
+       "p": 0.883
+      },
+      {
+       "id": "B102.1.w17",
+       "w": "guess",
+       "onset_beat_local_s": 5.67,
+       "end_beat_local_s": 6.07,
+       "asr_onset_take_s": 5.03,
+       "p": 0.993
+      },
+      {
+       "id": "B102.1.w18",
+       "w": "it.",
+       "onset_beat_local_s": 6.07,
+       "end_beat_local_s": 6.25,
+       "asr_onset_take_s": 5.43,
+       "p": 0.991
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

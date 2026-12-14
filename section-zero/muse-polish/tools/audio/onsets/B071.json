@@ -1,0 +1,160 @@
+{
+ "beat": "B071",
+ "beat_start_film_s": 538.11594,
+ "beat_end_film_s": 543.995107,
+ "locked_text": "Pulling back from the house local space, the arrows draw together into the shared direction for house.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b071",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b071",
+     "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
+     "clip_start_film_s": 538.36594,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.316,
+     "words": [
+      {
+       "id": "B071.w01",
+       "w": "Pulling",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.316,
+       "p": 0.703
+      },
+      {
+       "id": "B071.w02",
+       "w": "back",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.95,
+       "asr_onset_take_s": 0.204,
+       "p": 0.996
+      },
+      {
+       "id": "B071.w03",
+       "w": "from",
+       "onset_beat_local_s": 0.95,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.384,
+       "p": 0.99
+      },
+      {
+       "id": "B071.w04",
+       "w": "the",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.39,
+       "asr_onset_take_s": 0.644,
+       "p": 0.993
+      },
+      {
+       "id": "B071.w05",
+       "w": "house",
+       "onset_beat_local_s": 1.39,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 0.824,
+       "p": 0.937
+      },
+      {
+       "id": "B071.w06",
+       "w": "local",
+       "onset_beat_local_s": 1.67,
+       "end_beat_local_s": 1.95,
+       "asr_onset_take_s": 1.104,
+       "p": 0.918
+      },
+      {
+       "id": "B071.w07",
+       "w": "space,",
+       "onset_beat_local_s": 1.95,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.384,
+       "p": 0.998
+      },
+      {
+       "id": "B071.w08",
+       "w": "the",
+       "onset_beat_local_s": 2.81,
+       "end_beat_local_s": 2.87,
+       "asr_onset_take_s": 2.244,
+       "p": 0.991
+      },
+      {
+       "id": "B071.w09",
+       "w": "arrows",
+       "onset_beat_local_s": 2.87,
+       "end_beat_local_s": 3.31,
+       "asr_onset_take_s": 2.304,
+       "p": 0.988
+      },
+      {
+       "id": "B071.w10",
+       "w": "draw",
+       "onset_beat_local_s": 3.31,
+       "end_beat_local_s": 3.61,
+       "asr_onset_take_s": 2.744,
+       "p": 0.977
+      },
+      {
+       "id": "B071.w11",
+       "w": "together",
+       "onset_beat_local_s": 3.61,
+       "end_beat_local_s": 4.09,
+       "asr_onset_take_s": 3.044,
+       "p": 0.997
+      },
+      {
+       "id": "B071.w12",
+       "w": "into",
+       "onset_beat_local_s": 4.09,
+       "end_beat_local_s": 4.45,
+       "asr_onset_take_s": 3.524,
+       "p": 0.979
+      },
+      {
+       "id": "B071.w13",
+       "w": "the",
+       "onset_beat_local_s": 4.45,
+       "end_beat_local_s": 4.65,
+       "asr_onset_take_s": 3.884,
+       "p": 0.989
+      },
+      {
+       "id": "B071.w14",
+       "w": "shared",
+       "onset_beat_local_s": 4.65,
+       "end_beat_local_s": 4.99,
+       "asr_onset_take_s": 4.084,
+       "p": 0.987
+      },
+      {
+       "id": "B071.w15",
+       "w": "direction",
+       "onset_beat_local_s": 4.99,
+       "end_beat_local_s": 5.35,
+       "asr_onset_take_s": 4.424,
+       "p": 0.992
+      },
+      {
+       "id": "B071.w16",
+       "w": "for",
+       "onset_beat_local_s": 5.35,
+       "end_beat_local_s": 5.61,
+       "asr_onset_take_s": 4.784,
+       "p": 0.994
+      },
+      {
+       "id": "B071.w17",
+       "w": "house.",
+       "onset_beat_local_s": 5.61,
+       "end_beat_local_s": 5.81,
+       "asr_onset_take_s": 5.044,
+       "p": 0.96
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

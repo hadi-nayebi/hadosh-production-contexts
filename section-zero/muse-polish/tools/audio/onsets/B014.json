@@ -1,0 +1,215 @@
+{
+ "beat": "B014",
+ "beat_start_film_s": 66.812,
+ "beat_end_film_s": 74.945,
+ "locked_text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-14",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b014",
+     "src": "assets/voice/lines/placeholder-ravi/voice-14.wav",
+     "clip_start_film_s": 66.945,
+     "beat_local_clip_start_s": 0.133,
+     "source_start_s": 0,
+     "onset_shift_s": 0.27,
+     "words": [
+      {
+       "id": "B014.w01",
+       "w": "Watch",
+       "onset_beat_local_s": 0.188,
+       "end_beat_local_s": 0.668,
+       "asr_onset_take_s": -0.215,
+       "p": 0.987
+      },
+      {
+       "id": "B014.w02",
+       "w": "what",
+       "onset_beat_local_s": 0.668,
+       "end_beat_local_s": 0.888,
+       "asr_onset_take_s": 0.265,
+       "p": 0.997
+      },
+      {
+       "id": "B014.w03",
+       "w": "happens",
+       "onset_beat_local_s": 0.888,
+       "end_beat_local_s": 1.108,
+       "asr_onset_take_s": 0.485,
+       "p": 1.0
+      },
+      {
+       "id": "B014.w04",
+       "w": "if",
+       "onset_beat_local_s": 1.108,
+       "end_beat_local_s": 1.328,
+       "asr_onset_take_s": 0.705,
+       "p": 0.996
+      },
+      {
+       "id": "B014.w05",
+       "w": "we",
+       "onset_beat_local_s": 1.328,
+       "end_beat_local_s": 1.448,
+       "asr_onset_take_s": 0.925,
+       "p": 0.999
+      },
+      {
+       "id": "B014.w06",
+       "w": "trade",
+       "onset_beat_local_s": 1.448,
+       "end_beat_local_s": 1.648,
+       "asr_onset_take_s": 1.045,
+       "p": 0.994
+      },
+      {
+       "id": "B014.w07",
+       "w": "two",
+       "onset_beat_local_s": 1.648,
+       "end_beat_local_s": 2.048,
+       "asr_onset_take_s": 1.245,
+       "p": 0.981
+      },
+      {
+       "id": "B014.w08",
+       "w": "labels.",
+       "onset_beat_local_s": 2.048,
+       "end_beat_local_s": 2.348,
+       "asr_onset_take_s": 1.645,
+       "p": 0.996
+      },
+      {
+       "id": "B014.w09",
+       "w": "Now",
+       "onset_beat_local_s": 2.848,
+       "end_beat_local_s": 2.968,
+       "asr_onset_take_s": 2.445,
+       "p": 0.995
+      },
+      {
+       "id": "B014.w10",
+       "w": "a",
+       "onset_beat_local_s": 2.968,
+       "end_beat_local_s": 3.268,
+       "asr_onset_take_s": 2.565,
+       "p": 0.523
+      },
+      {
+       "id": "B014.w11",
+       "w": "canoe",
+       "onset_beat_local_s": 3.268,
+       "end_beat_local_s": 3.448,
+       "asr_onset_take_s": 2.865,
+       "p": 0.993
+      },
+      {
+       "id": "B014.w12",
+       "w": "is",
+       "onset_beat_local_s": 3.448,
+       "end_beat_local_s": 3.888,
+       "asr_onset_take_s": 3.045,
+       "p": 0.999
+      },
+      {
+       "id": "B014.w13",
+       "w": "twice",
+       "onset_beat_local_s": 3.888,
+       "end_beat_local_s": 4.168,
+       "asr_onset_take_s": 3.485,
+       "p": 0.997
+      },
+      {
+       "id": "B014.w14",
+       "w": "a",
+       "onset_beat_local_s": 4.168,
+       "end_beat_local_s": 4.488,
+       "asr_onset_take_s": 3.765,
+       "p": 0.997
+      },
+      {
+       "id": "B014.w15",
+       "w": "yacht.",
+       "onset_beat_local_s": 4.488,
+       "end_beat_local_s": 4.688,
+       "asr_onset_take_s": 4.085,
+       "p": 0.998
+      },
+      {
+       "id": "B014.w16",
+       "w": "Did",
+       "onset_beat_local_s": 5.008,
+       "end_beat_local_s": 5.368,
+       "asr_onset_take_s": 4.605,
+       "p": 0.85
+      },
+      {
+       "id": "B014.w17",
+       "w": "we",
+       "onset_beat_local_s": 5.368,
+       "end_beat_local_s": 5.488,
+       "asr_onset_take_s": 4.965,
+       "p": 0.997
+      },
+      {
+       "id": "B014.w18",
+       "w": "just",
+       "onset_beat_local_s": 5.488,
+       "end_beat_local_s": 5.628,
+       "asr_onset_take_s": 5.085,
+       "p": 0.956
+      },
+      {
+       "id": "B014.w19",
+       "w": "discover",
+       "onset_beat_local_s": 5.628,
+       "end_beat_local_s": 6.128,
+       "asr_onset_take_s": 5.225,
+       "p": 0.977
+      },
+      {
+       "id": "B014.w20",
+       "w": "something",
+       "onset_beat_local_s": 6.128,
+       "end_beat_local_s": 6.468,
+       "asr_onset_take_s": 5.725,
+       "p": 0.988
+      },
+      {
+       "id": "B014.w21",
+       "w": "about",
+       "onset_beat_local_s": 6.468,
+       "end_beat_local_s": 6.768,
+       "asr_onset_take_s": 6.065,
+       "p": 0.994
+      },
+      {
+       "id": "B014.w22",
+       "w": "canoes?",
+       "onset_beat_local_s": 6.768,
+       "end_beat_local_s": 7.108,
+       "asr_onset_take_s": 6.365,
+       "p": 0.827
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B014 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B014.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-canoe-b014": {
+    "word_id": "B014.w22",
+    "word": "canoes?",
+    "word_onset_s": 6.593,
+    "peak_beat_local_s": 6.7607,
+    "offset_s": 0.1677
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

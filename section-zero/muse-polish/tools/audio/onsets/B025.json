@@ -1,0 +1,247 @@
+{
+ "beat": "B025",
+ "beat_start_film_s": 160.46115,
+ "beat_end_film_s": 167.92815,
+ "locked_text": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+ "method": "Regenerated 2026-12-13 row 30392 ESC-STAGE-B025-2215: faster-whisper small.en word timestamps on the staged ravi-b025 take alone; onset_beat_local_s = clip at (0.385, beat compartment) + ASR word onset + onset_shift_s anchoring first word to first sample above -35 dBFS (0.055 s). Beat window = compartment timing.src. ASR == locked text WER 0 (26/26, incl. leading 'And'). Corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-025",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b025",
+     "src": "assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav",
+     "clip_start_film_s": 160.84615,
+     "beat_local_clip_start_s": 0.385,
+     "source_start_s": 0,
+     "onset_shift_s": 0.055,
+     "words": [
+      {
+       "id": "B025.w01",
+       "w": "And",
+       "onset_beat_local_s": 0.44,
+       "end_beat_local_s": 0.7,
+       "asr_onset_take_s": 0.0,
+       "p": 0.816
+      },
+      {
+       "id": "B025.w02",
+       "w": "where",
+       "onset_beat_local_s": 0.7,
+       "end_beat_local_s": 1.06,
+       "asr_onset_take_s": 0.26,
+       "p": 0.926
+      },
+      {
+       "id": "B025.w03",
+       "w": "would",
+       "onset_beat_local_s": 1.06,
+       "end_beat_local_s": 1.18,
+       "asr_onset_take_s": 0.62,
+       "p": 0.993
+      },
+      {
+       "id": "B025.w04",
+       "w": "you",
+       "onset_beat_local_s": 1.18,
+       "end_beat_local_s": 1.3,
+       "asr_onset_take_s": 0.74,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w05",
+       "w": "put",
+       "onset_beat_local_s": 1.3,
+       "end_beat_local_s": 1.42,
+       "asr_onset_take_s": 0.86,
+       "p": 0.998
+      },
+      {
+       "id": "B025.w06",
+       "w": "a",
+       "onset_beat_local_s": 1.42,
+       "end_beat_local_s": 1.58,
+       "asr_onset_take_s": 0.98,
+       "p": 0.992
+      },
+      {
+       "id": "B025.w07",
+       "w": "runabout?",
+       "onset_beat_local_s": 1.58,
+       "end_beat_local_s": 2.1,
+       "asr_onset_take_s": 1.14,
+       "p": 0.933
+      },
+      {
+       "id": "B025.w08",
+       "w": "It's",
+       "onset_beat_local_s": 2.38,
+       "end_beat_local_s": 2.52,
+       "asr_onset_take_s": 1.94,
+       "p": 0.988
+      },
+      {
+       "id": "B025.w09",
+       "w": "a",
+       "onset_beat_local_s": 2.52,
+       "end_beat_local_s": 2.66,
+       "asr_onset_take_s": 2.08,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w10",
+       "w": "small",
+       "onset_beat_local_s": 2.66,
+       "end_beat_local_s": 3.0,
+       "asr_onset_take_s": 2.22,
+       "p": 0.995
+      },
+      {
+       "id": "B025.w11",
+       "w": "motorboat,",
+       "onset_beat_local_s": 3.0,
+       "end_beat_local_s": 3.54,
+       "asr_onset_take_s": 2.56,
+       "p": 0.831
+      },
+      {
+       "id": "B025.w12",
+       "w": "so",
+       "onset_beat_local_s": 3.82,
+       "end_beat_local_s": 3.84,
+       "asr_onset_take_s": 3.38,
+       "p": 0.991
+      },
+      {
+       "id": "B025.w13",
+       "w": "it",
+       "onset_beat_local_s": 3.84,
+       "end_beat_local_s": 4.14,
+       "asr_onset_take_s": 3.4,
+       "p": 0.983
+      },
+      {
+       "id": "B025.w14",
+       "w": "belongs",
+       "onset_beat_local_s": 4.14,
+       "end_beat_local_s": 4.36,
+       "asr_onset_take_s": 3.7,
+       "p": 0.995
+      },
+      {
+       "id": "B025.w15",
+       "w": "on",
+       "onset_beat_local_s": 4.36,
+       "end_beat_local_s": 4.56,
+       "asr_onset_take_s": 3.92,
+       "p": 0.994
+      },
+      {
+       "id": "B025.w16",
+       "w": "the",
+       "onset_beat_local_s": 4.56,
+       "end_beat_local_s": 4.66,
+       "asr_onset_take_s": 4.12,
+       "p": 0.999
+      },
+      {
+       "id": "B025.w17",
+       "w": "modern",
+       "onset_beat_local_s": 4.66,
+       "end_beat_local_s": 4.94,
+       "asr_onset_take_s": 4.22,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w18",
+       "w": "side",
+       "onset_beat_local_s": 4.94,
+       "end_beat_local_s": 5.32,
+       "asr_onset_take_s": 4.5,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w19",
+       "w": "with",
+       "onset_beat_local_s": 5.32,
+       "end_beat_local_s": 5.54,
+       "asr_onset_take_s": 4.88,
+       "p": 0.83
+      },
+      {
+       "id": "B025.w20",
+       "w": "the",
+       "onset_beat_local_s": 5.54,
+       "end_beat_local_s": 5.66,
+       "asr_onset_take_s": 5.1,
+       "p": 0.964
+      },
+      {
+       "id": "B025.w21",
+       "w": "yacht",
+       "onset_beat_local_s": 5.66,
+       "end_beat_local_s": 5.94,
+       "asr_onset_take_s": 5.22,
+       "p": 0.986
+      },
+      {
+       "id": "B025.w22",
+       "w": "over",
+       "onset_beat_local_s": 5.94,
+       "end_beat_local_s": 6.42,
+       "asr_onset_take_s": 5.5,
+       "p": 0.897
+      },
+      {
+       "id": "B025.w23",
+       "w": "toward",
+       "onset_beat_local_s": 6.42,
+       "end_beat_local_s": 6.6,
+       "asr_onset_take_s": 5.98,
+       "p": 0.925
+      },
+      {
+       "id": "B025.w24",
+       "w": "the",
+       "onset_beat_local_s": 6.6,
+       "end_beat_local_s": 6.8,
+       "asr_onset_take_s": 6.16,
+       "p": 0.997
+      },
+      {
+       "id": "B025.w25",
+       "w": "smaller",
+       "onset_beat_local_s": 6.8,
+       "end_beat_local_s": 7.16,
+       "asr_onset_take_s": 6.36,
+       "p": 0.999
+      },
+      {
+       "id": "B025.w26",
+       "w": "boats.",
+       "onset_beat_local_s": 7.16,
+       "end_beat_local_s": 7.42,
+       "asr_onset_take_s": 6.72,
+       "p": 0.993
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B025 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B025.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-yacht-b025": {
+    "word_id": "B025.w21",
+    "word": "yacht,",
+    "word_onset_s": 5.515,
+    "peak_beat_local_s": 5.5708,
+    "offset_s": 0.0558
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

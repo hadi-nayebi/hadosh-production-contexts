@@ -1,0 +1,160 @@
+{
+ "beat": "B082.5",
+ "beat_start_film_s": 658.805734,
+ "beat_end_film_s": 663.723942,
+ "locked_text": "Look back at a few of these concepts. Up close, each seems to point its own way.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b082.5",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b082.5",
+     "src": "assets/audio/voice/placeholder-ravi/B082.5_ravi.wav",
+     "clip_start_film_s": 659.055734,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.19,
+     "words": [
+      {
+       "id": "B082.5.w01",
+       "w": "Look",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.55,
+       "asr_onset_take_s": -0.19,
+       "p": 0.98
+      },
+      {
+       "id": "B082.5.w02",
+       "w": "back",
+       "onset_beat_local_s": 0.55,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": 0.11,
+       "p": 0.991
+      },
+      {
+       "id": "B082.5.w03",
+       "w": "at",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.97,
+       "asr_onset_take_s": 0.33,
+       "p": 0.994
+      },
+      {
+       "id": "B082.5.w04",
+       "w": "a",
+       "onset_beat_local_s": 0.97,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.53,
+       "p": 0.997
+      },
+      {
+       "id": "B082.5.w05",
+       "w": "few",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.27,
+       "asr_onset_take_s": 0.61,
+       "p": 0.999
+      },
+      {
+       "id": "B082.5.w06",
+       "w": "of",
+       "onset_beat_local_s": 1.27,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.83,
+       "p": 0.997
+      },
+      {
+       "id": "B082.5.w07",
+       "w": "these",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.47,
+       "asr_onset_take_s": 0.93,
+       "p": 0.999
+      },
+      {
+       "id": "B082.5.w08",
+       "w": "concepts.",
+       "onset_beat_local_s": 1.47,
+       "end_beat_local_s": 1.79,
+       "asr_onset_take_s": 1.03,
+       "p": 0.999
+      },
+      {
+       "id": "B082.5.w09",
+       "w": "Up",
+       "onset_beat_local_s": 2.49,
+       "end_beat_local_s": 2.53,
+       "asr_onset_take_s": 2.05,
+       "p": 0.977
+      },
+      {
+       "id": "B082.5.w10",
+       "w": "close,",
+       "onset_beat_local_s": 2.53,
+       "end_beat_local_s": 2.81,
+       "asr_onset_take_s": 2.09,
+       "p": 0.993
+      },
+      {
+       "id": "B082.5.w11",
+       "w": "each",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.43,
+       "asr_onset_take_s": 2.77,
+       "p": 0.999
+      },
+      {
+       "id": "B082.5.w12",
+       "w": "seems",
+       "onset_beat_local_s": 3.43,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 2.99,
+       "p": 0.997
+      },
+      {
+       "id": "B082.5.w13",
+       "w": "to",
+       "onset_beat_local_s": 3.67,
+       "end_beat_local_s": 3.87,
+       "asr_onset_take_s": 3.23,
+       "p": 0.998
+      },
+      {
+       "id": "B082.5.w14",
+       "w": "point",
+       "onset_beat_local_s": 3.87,
+       "end_beat_local_s": 4.19,
+       "asr_onset_take_s": 3.43,
+       "p": 0.988
+      },
+      {
+       "id": "B082.5.w15",
+       "w": "its",
+       "onset_beat_local_s": 4.19,
+       "end_beat_local_s": 4.41,
+       "asr_onset_take_s": 3.75,
+       "p": 0.973
+      },
+      {
+       "id": "B082.5.w16",
+       "w": "own",
+       "onset_beat_local_s": 4.41,
+       "end_beat_local_s": 4.59,
+       "asr_onset_take_s": 3.97,
+       "p": 0.997
+      },
+      {
+       "id": "B082.5.w17",
+       "w": "way.",
+       "onset_beat_local_s": 4.59,
+       "end_beat_local_s": 4.83,
+       "asr_onset_take_s": 4.15,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

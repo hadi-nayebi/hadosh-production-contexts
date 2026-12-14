@@ -1,0 +1,136 @@
+{
+ "beat": "B082.2",
+ "beat_start_film_s": 650.782692,
+ "beat_end_film_s": 656.805734,
+ "locked_text": "Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b082.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b082.2",
+     "src": "assets/audio/voice/placeholder-ravi/B082.2_ravi.wav",
+     "clip_start_film_s": 651.032692,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.083,
+     "words": [
+      {
+       "id": "B082.2.w01",
+       "w": "Other",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.43,
+       "asr_onset_take_s": -0.083,
+       "p": 0.709
+      },
+      {
+       "id": "B082.2.w02",
+       "w": "steps",
+       "onset_beat_local_s": 0.43,
+       "end_beat_local_s": 0.63,
+       "asr_onset_take_s": 0.097,
+       "p": 0.994
+      },
+      {
+       "id": "B082.2.w03",
+       "w": "repeat",
+       "onset_beat_local_s": 0.63,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.297,
+       "p": 0.973
+      },
+      {
+       "id": "B082.2.w04",
+       "w": "too.",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.597,
+       "p": 0.694
+      },
+      {
+       "id": "B082.2.w05",
+       "w": "Boat",
+       "onset_beat_local_s": 1.73,
+       "end_beat_local_s": 1.75,
+       "asr_onset_take_s": 1.397,
+       "p": 0.84
+      },
+      {
+       "id": "B082.2.w06",
+       "w": "to",
+       "onset_beat_local_s": 1.75,
+       "end_beat_local_s": 1.99,
+       "asr_onset_take_s": 1.417,
+       "p": 0.983
+      },
+      {
+       "id": "B082.2.w07",
+       "w": "boats,",
+       "onset_beat_local_s": 1.99,
+       "end_beat_local_s": 2.17,
+       "asr_onset_take_s": 1.657,
+       "p": 0.97
+      },
+      {
+       "id": "B082.2.w08",
+       "w": "house",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 2.83,
+       "asr_onset_take_s": 2.437,
+       "p": 0.707
+      },
+      {
+       "id": "B082.2.w09",
+       "w": "to",
+       "onset_beat_local_s": 2.83,
+       "end_beat_local_s": 3.15,
+       "asr_onset_take_s": 2.497,
+       "p": 0.995
+      },
+      {
+       "id": "B082.2.w10",
+       "w": "houses,",
+       "onset_beat_local_s": 3.15,
+       "end_beat_local_s": 3.45,
+       "asr_onset_take_s": 2.817,
+       "p": 0.994
+      },
+      {
+       "id": "B082.2.w11",
+       "w": "one",
+       "onset_beat_local_s": 4.07,
+       "end_beat_local_s": 4.23,
+       "asr_onset_take_s": 3.737,
+       "p": 0.937
+      },
+      {
+       "id": "B082.2.w12",
+       "w": "direction",
+       "onset_beat_local_s": 4.23,
+       "end_beat_local_s": 4.55,
+       "asr_onset_take_s": 3.897,
+       "p": 0.998
+      },
+      {
+       "id": "B082.2.w13",
+       "w": "toward",
+       "onset_beat_local_s": 4.55,
+       "end_beat_local_s": 5.07,
+       "asr_onset_take_s": 4.217,
+       "p": 0.633
+      },
+      {
+       "id": "B082.2.w14",
+       "w": "plurality.",
+       "onset_beat_local_s": 5.07,
+       "end_beat_local_s": 5.65,
+       "asr_onset_take_s": 4.737,
+       "p": 0.962
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "beat": "B017",
+ "beat_start_film_s": 97.7818,
+ "beat_end_film_s": 104.8818,
+ "locked_text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-17",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b017",
+     "src": "assets/voice/lines/placeholder-ravi/voice-17.wav",
+     "clip_start_film_s": 97.815467,
+     "beat_local_clip_start_s": 0.034,
+     "source_start_s": 0,
+     "onset_shift_s": 0.117,
+     "words": [
+      {
+       "id": "B017.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.096,
+       "end_beat_local_s": 0.396,
+       "asr_onset_take_s": -0.055,
+       "p": 0.97
+      },
+      {
+       "id": "B017.w02",
+       "w": "a",
+       "onset_beat_local_s": 0.396,
+       "end_beat_local_s": 0.576,
+       "asr_onset_take_s": 0.245,
+       "p": 0.978
+      },
+      {
+       "id": "B017.w03",
+       "w": "galleon",
+       "onset_beat_local_s": 0.576,
+       "end_beat_local_s": 1.076,
+       "asr_onset_take_s": 0.425,
+       "p": 0.938
+      },
+      {
+       "id": "B017.w04",
+       "w": "also",
+       "onset_beat_local_s": 1.076,
+       "end_beat_local_s": 1.316,
+       "asr_onset_take_s": 0.925,
+       "p": 0.994
+      },
+      {
+       "id": "B017.w05",
+       "w": "brings",
+       "onset_beat_local_s": 1.316,
+       "end_beat_local_s": 1.596,
+       "asr_onset_take_s": 1.165,
+       "p": 0.997
+      },
+      {
+       "id": "B017.w06",
+       "w": "to",
+       "onset_beat_local_s": 1.596,
+       "end_beat_local_s": 1.736,
+       "asr_onset_take_s": 1.445,
+       "p": 0.998
+      },
+      {
+       "id": "B017.w07",
+       "w": "mind",
+       "onset_beat_local_s": 1.736,
+       "end_beat_local_s": 1.896,
+       "asr_onset_take_s": 1.585,
+       "p": 1.0
+      },
+      {
+       "id": "B017.w08",
+       "w": "an",
+       "onset_beat_local_s": 1.896,
+       "end_beat_local_s": 2.036,
+       "asr_onset_take_s": 1.745,
+       "p": 0.949
+      },
+      {
+       "id": "B017.w09",
+       "w": "earlier",
+       "onset_beat_local_s": 2.036,
+       "end_beat_local_s": 2.396,
+       "asr_onset_take_s": 1.885,
+       "p": 0.999
+      },
+      {
+       "id": "B017.w10",
+       "w": "era.",
+       "onset_beat_local_s": 2.396,
+       "end_beat_local_s": 2.736,
+       "asr_onset_take_s": 2.245,
+       "p": 0.968
+      },
+      {
+       "id": "B017.w11",
+       "w": "Where",
+       "onset_beat_local_s": 3.336,
+       "end_beat_local_s": 3.396,
+       "asr_onset_take_s": 3.185,
+       "p": 0.95
+      },
+      {
+       "id": "B017.w12",
+       "w": "on",
+       "onset_beat_local_s": 3.396,
+       "end_beat_local_s": 3.596,
+       "asr_onset_take_s": 3.245,
+       "p": 0.996
+      },
+      {
+       "id": "B017.w13",
+       "w": "this",
+       "onset_beat_local_s": 3.596,
+       "end_beat_local_s": 3.716,
+       "asr_onset_take_s": 3.445,
+       "p": 0.996
+      },
+      {
+       "id": "B017.w14",
+       "w": "size",
+       "onset_beat_local_s": 3.716,
+       "end_beat_local_s": 3.996,
+       "asr_onset_take_s": 3.565,
+       "p": 0.826
+      },
+      {
+       "id": "B017.w15",
+       "w": "line",
+       "onset_beat_local_s": 3.996,
+       "end_beat_local_s": 4.296,
+       "asr_onset_take_s": 3.845,
+       "p": 0.978
+      },
+      {
+       "id": "B017.w16",
+       "w": "could",
+       "onset_beat_local_s": 4.296,
+       "end_beat_local_s": 4.516,
+       "asr_onset_take_s": 4.145,
+       "p": 0.989
+      },
+      {
+       "id": "B017.w17",
+       "w": "you",
+       "onset_beat_local_s": 4.516,
+       "end_beat_local_s": 4.636,
+       "asr_onset_take_s": 4.365,
+       "p": 0.999
+      },
+      {
+       "id": "B017.w18",
+       "w": "move",
+       "onset_beat_local_s": 4.636,
+       "end_beat_local_s": 4.916,
+       "asr_onset_take_s": 4.485,
+       "p": 0.998
+      },
+      {
+       "id": "B017.w19",
+       "w": "it",
+       "onset_beat_local_s": 4.916,
+       "end_beat_local_s": 5.016,
+       "asr_onset_take_s": 4.765,
+       "p": 0.999
+      },
+      {
+       "id": "B017.w20",
+       "w": "to",
+       "onset_beat_local_s": 5.016,
+       "end_beat_local_s": 5.156,
+       "asr_onset_take_s": 4.865,
+       "p": 0.998
+      },
+      {
+       "id": "B017.w21",
+       "w": "show",
+       "onset_beat_local_s": 5.156,
+       "end_beat_local_s": 5.316,
+       "asr_onset_take_s": 5.005,
+       "p": 0.999
+      },
+      {
+       "id": "B017.w22",
+       "w": "that?",
+       "onset_beat_local_s": 5.316,
+       "end_beat_local_s": 5.576,
+       "asr_onset_take_s": 5.165,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B017 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B017.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-guide-b017": {
+    "word_id": "B017.w14",
+    "word": "size",
+    "word_onset_s": 3.714,
+    "peak_beat_local_s": 3.8601,
+    "offset_s": 0.1461
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

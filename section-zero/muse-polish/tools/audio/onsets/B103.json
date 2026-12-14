@@ -1,0 +1,128 @@
+{
+ "beat": "B103",
+ "beat_start_film_s": 1052.637401,
+ "beat_end_film_s": 1058.887193,
+ "locked_text": "Take the river again. The river rose over its bank, and flooded the\u2026",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b103",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b103",
+     "src": "assets/audio/voice/placeholder-ravi/B103_ravi.wav",
+     "clip_start_film_s": 1052.887401,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.419,
+     "words": [
+      {
+       "id": "B103.w01",
+       "w": "Take",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.419,
+       "p": 0.907
+      },
+      {
+       "id": "B103.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.101,
+       "p": 0.991
+      },
+      {
+       "id": "B103.w03",
+       "w": "river",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.19,
+       "asr_onset_take_s": 0.261,
+       "p": 0.931
+      },
+      {
+       "id": "B103.w04",
+       "w": "again.",
+       "onset_beat_local_s": 1.19,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.521,
+       "p": 0.991
+      },
+      {
+       "id": "B103.w05",
+       "w": "The",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.01,
+       "asr_onset_take_s": 1.261,
+       "p": 0.976
+      },
+      {
+       "id": "B103.w06",
+       "w": "river",
+       "onset_beat_local_s": 2.01,
+       "end_beat_local_s": 2.47,
+       "asr_onset_take_s": 1.341,
+       "p": 0.998
+      },
+      {
+       "id": "B103.w07",
+       "w": "rose",
+       "onset_beat_local_s": 2.47,
+       "end_beat_local_s": 2.73,
+       "asr_onset_take_s": 1.801,
+       "p": 0.98
+      },
+      {
+       "id": "B103.w08",
+       "w": "over",
+       "onset_beat_local_s": 2.73,
+       "end_beat_local_s": 3.19,
+       "asr_onset_take_s": 2.061,
+       "p": 0.998
+      },
+      {
+       "id": "B103.w09",
+       "w": "its",
+       "onset_beat_local_s": 3.19,
+       "end_beat_local_s": 3.29,
+       "asr_onset_take_s": 2.521,
+       "p": 0.969
+      },
+      {
+       "id": "B103.w10",
+       "w": "bank",
+       "onset_beat_local_s": 3.29,
+       "end_beat_local_s": 3.51,
+       "asr_onset_take_s": 2.621,
+       "p": 0.99
+      },
+      {
+       "id": "B103.w11",
+       "w": "and",
+       "onset_beat_local_s": 3.51,
+       "end_beat_local_s": 3.99,
+       "asr_onset_take_s": 2.841,
+       "p": 0.876
+      },
+      {
+       "id": "B103.w12",
+       "w": "flooded",
+       "onset_beat_local_s": 3.99,
+       "end_beat_local_s": 4.47,
+       "asr_onset_take_s": 3.321,
+       "p": 0.993
+      },
+      {
+       "id": "B103.w13",
+       "w": "the...",
+       "onset_beat_local_s": 4.47,
+       "end_beat_local_s": 5.45,
+       "asr_onset_take_s": 3.801,
+       "p": 0.622
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

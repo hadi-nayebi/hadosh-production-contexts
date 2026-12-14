@@ -1,0 +1,176 @@
+{
+ "beat": "B101.2",
+ "beat_start_film_s": 1022.058296,
+ "beat_end_film_s": 1026.993838,
+ "locked_text": "But how much should each word lend, and to which? That's a whole new set of knobs to set.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b101.2",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b101.2",
+     "src": "assets/audio/voice/placeholder-ravi/B101.2_ravi.wav",
+     "clip_start_film_s": 1022.308296,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.202,
+     "words": [
+      {
+       "id": "B101.2.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.59,
+       "asr_onset_take_s": -0.202,
+       "p": 0.98
+      },
+      {
+       "id": "B101.2.w02",
+       "w": "how",
+       "onset_beat_local_s": 0.59,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.138,
+       "p": 0.937
+      },
+      {
+       "id": "B101.2.w03",
+       "w": "much",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.458,
+       "p": 0.998
+      },
+      {
+       "id": "B101.2.w04",
+       "w": "should",
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.23,
+       "asr_onset_take_s": 0.598,
+       "p": 0.955
+      },
+      {
+       "id": "B101.2.w05",
+       "w": "each",
+       "onset_beat_local_s": 1.23,
+       "end_beat_local_s": 1.55,
+       "asr_onset_take_s": 0.778,
+       "p": 0.997
+      },
+      {
+       "id": "B101.2.w06",
+       "w": "word",
+       "onset_beat_local_s": 1.55,
+       "end_beat_local_s": 1.81,
+       "asr_onset_take_s": 1.098,
+       "p": 0.998
+      },
+      {
+       "id": "B101.2.w07",
+       "w": "lend,",
+       "onset_beat_local_s": 1.81,
+       "end_beat_local_s": 2.13,
+       "asr_onset_take_s": 1.358,
+       "p": 0.982
+      },
+      {
+       "id": "B101.2.w08",
+       "w": "and",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.47,
+       "asr_onset_take_s": 1.978,
+       "p": 0.994
+      },
+      {
+       "id": "B101.2.w09",
+       "w": "to",
+       "onset_beat_local_s": 2.47,
+       "end_beat_local_s": 2.71,
+       "asr_onset_take_s": 2.018,
+       "p": 0.981
+      },
+      {
+       "id": "B101.2.w10",
+       "w": "which?",
+       "onset_beat_local_s": 2.71,
+       "end_beat_local_s": 2.91,
+       "asr_onset_take_s": 2.258,
+       "p": 0.998
+      },
+      {
+       "id": "B101.2.w11",
+       "w": "That's",
+       "onset_beat_local_s": 3.41,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 2.958,
+       "p": 0.974
+      },
+      {
+       "id": "B101.2.w12",
+       "w": "a",
+       "onset_beat_local_s": 3.53,
+       "end_beat_local_s": 3.59,
+       "asr_onset_take_s": 3.078,
+       "p": 0.991
+      },
+      {
+       "id": "B101.2.w13",
+       "w": "whole",
+       "onset_beat_local_s": 3.59,
+       "end_beat_local_s": 3.79,
+       "asr_onset_take_s": 3.138,
+       "p": 0.999
+      },
+      {
+       "id": "B101.2.w14",
+       "w": "new",
+       "onset_beat_local_s": 3.79,
+       "end_beat_local_s": 4.01,
+       "asr_onset_take_s": 3.338,
+       "p": 0.995
+      },
+      {
+       "id": "B101.2.w15",
+       "w": "set",
+       "onset_beat_local_s": 4.01,
+       "end_beat_local_s": 4.19,
+       "asr_onset_take_s": 3.558,
+       "p": 0.992
+      },
+      {
+       "id": "B101.2.w16",
+       "w": "of",
+       "onset_beat_local_s": 4.19,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.738,
+       "p": 0.997
+      },
+      {
+       "id": "B101.2.w17",
+       "w": "knobs",
+       "onset_beat_local_s": 4.29,
+       "end_beat_local_s": 4.57,
+       "asr_onset_take_s": 3.838,
+       "p": 0.987
+      },
+      {
+       "id": "B101.2.w18",
+       "w": "to",
+       "onset_beat_local_s": 4.57,
+       "end_beat_local_s": 4.71,
+       "asr_onset_take_s": 4.118,
+       "p": 0.983
+      },
+      {
+       "id": "B101.2.w19",
+       "w": "set.",
+       "onset_beat_local_s": 4.71,
+       "end_beat_local_s": 4.89,
+       "asr_onset_take_s": 4.258,
+       "p": 0.714
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

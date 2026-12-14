@@ -1,0 +1,184 @@
+{
+ "beat": "B059",
+ "beat_start_film_s": 454.239607,
+ "beat_end_film_s": 460.967086,
+ "locked_text": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b059",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b059",
+     "src": "assets/audio/voice/placeholder-ravi/B059_ravi.wav",
+     "clip_start_film_s": 454.489607,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.125,
+     "words": [
+      {
+       "id": "B059.w01",
+       "w": "We",
+       "onset_beat_local_s": 0.467,
+       "end_beat_local_s": 0.707,
+       "asr_onset_take_s": 0.092,
+       "p": 0.947
+      },
+      {
+       "id": "B059.w02",
+       "w": "could",
+       "onset_beat_local_s": 0.707,
+       "end_beat_local_s": 0.947,
+       "asr_onset_take_s": 0.332,
+       "p": 0.991
+      },
+      {
+       "id": "B059.w03",
+       "w": "describe",
+       "onset_beat_local_s": 0.947,
+       "end_beat_local_s": 1.187,
+       "asr_onset_take_s": 0.572,
+       "p": 0.997
+      },
+      {
+       "id": "B059.w04",
+       "w": "these",
+       "onset_beat_local_s": 1.187,
+       "end_beat_local_s": 1.487,
+       "asr_onset_take_s": 0.812,
+       "p": 0.989
+      },
+      {
+       "id": "B059.w05",
+       "w": "boats",
+       "onset_beat_local_s": 1.487,
+       "end_beat_local_s": 1.667,
+       "asr_onset_take_s": 1.112,
+       "p": 0.997
+      },
+      {
+       "id": "B059.w06",
+       "w": "with",
+       "onset_beat_local_s": 1.667,
+       "end_beat_local_s": 1.887,
+       "asr_onset_take_s": 1.292,
+       "p": 0.992
+      },
+      {
+       "id": "B059.w07",
+       "w": "many",
+       "onset_beat_local_s": 1.887,
+       "end_beat_local_s": 2.227,
+       "asr_onset_take_s": 1.512,
+       "p": 0.985
+      },
+      {
+       "id": "B059.w08",
+       "w": "more",
+       "onset_beat_local_s": 2.227,
+       "end_beat_local_s": 2.507,
+       "asr_onset_take_s": 1.852,
+       "p": 0.982
+      },
+      {
+       "id": "B059.w09",
+       "w": "properties.",
+       "onset_beat_local_s": 2.507,
+       "end_beat_local_s": 2.787,
+       "asr_onset_take_s": 2.132,
+       "p": 0.999
+      },
+      {
+       "id": "B059.w10",
+       "w": "We",
+       "onset_beat_local_s": 3.307,
+       "end_beat_local_s": 3.407,
+       "asr_onset_take_s": 2.932,
+       "p": 0.993
+      },
+      {
+       "id": "B059.w11",
+       "w": "chose",
+       "onset_beat_local_s": 3.407,
+       "end_beat_local_s": 3.567,
+       "asr_onset_take_s": 3.032,
+       "p": 0.982
+      },
+      {
+       "id": "B059.w12",
+       "w": "three",
+       "onset_beat_local_s": 3.567,
+       "end_beat_local_s": 3.887,
+       "asr_onset_take_s": 3.192,
+       "p": 0.852
+      },
+      {
+       "id": "B059.w13",
+       "w": "because",
+       "onset_beat_local_s": 3.887,
+       "end_beat_local_s": 4.267,
+       "asr_onset_take_s": 3.512,
+       "p": 0.692
+      },
+      {
+       "id": "B059.w14",
+       "w": "we",
+       "onset_beat_local_s": 4.267,
+       "end_beat_local_s": 4.587,
+       "asr_onset_take_s": 3.892,
+       "p": 0.995
+      },
+      {
+       "id": "B059.w15",
+       "w": "can",
+       "onset_beat_local_s": 4.587,
+       "end_beat_local_s": 4.687,
+       "asr_onset_take_s": 4.212,
+       "p": 0.978
+      },
+      {
+       "id": "B059.w16",
+       "w": "picture",
+       "onset_beat_local_s": 4.687,
+       "end_beat_local_s": 4.907,
+       "asr_onset_take_s": 4.312,
+       "p": 0.996
+      },
+      {
+       "id": "B059.w17",
+       "w": "three",
+       "onset_beat_local_s": 4.907,
+       "end_beat_local_s": 5.287,
+       "asr_onset_take_s": 4.532,
+       "p": 0.968
+      },
+      {
+       "id": "B059.w18",
+       "w": "dimensions",
+       "onset_beat_local_s": 5.287,
+       "end_beat_local_s": 5.687,
+       "asr_onset_take_s": 4.912,
+       "p": 0.992
+      },
+      {
+       "id": "B059.w19",
+       "w": "at",
+       "onset_beat_local_s": 5.687,
+       "end_beat_local_s": 6.027,
+       "asr_onset_take_s": 5.312,
+       "p": 0.995
+      },
+      {
+       "id": "B059.w20",
+       "w": "once.",
+       "onset_beat_local_s": 6.027,
+       "end_beat_local_s": 6.247,
+       "asr_onset_take_s": 5.652,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

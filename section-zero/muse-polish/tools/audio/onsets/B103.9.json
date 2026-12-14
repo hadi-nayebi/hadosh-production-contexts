@@ -1,0 +1,112 @@
+{
+ "beat": "B103.9",
+ "beat_start_film_s": 1107.44336,
+ "beat_end_film_s": 1110.78661,
+ "locked_text": "It's a bias, baked in from the text it learned from.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b103.9",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b103.9",
+     "src": "assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
+     "clip_start_film_s": 1107.69336,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.052,
+     "words": [
+      {
+       "id": "B103.9.w01",
+       "w": "It's",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.43,
+       "asr_onset_take_s": -0.052,
+       "p": 0.995
+      },
+      {
+       "id": "B103.9.w02",
+       "w": "a",
+       "onset_beat_local_s": 0.43,
+       "end_beat_local_s": 0.51,
+       "asr_onset_take_s": 0.128,
+       "p": 0.992
+      },
+      {
+       "id": "B103.9.w03",
+       "w": "bias",
+       "onset_beat_local_s": 0.51,
+       "end_beat_local_s": 0.91,
+       "asr_onset_take_s": 0.208,
+       "p": 0.989
+      },
+      {
+       "id": "B103.9.w04",
+       "w": "baked",
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 0.608,
+       "p": 0.732
+      },
+      {
+       "id": "B103.9.w05",
+       "w": "in",
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 1.77,
+       "asr_onset_take_s": 1.188,
+       "p": 0.982
+      },
+      {
+       "id": "B103.9.w06",
+       "w": "from",
+       "onset_beat_local_s": 1.77,
+       "end_beat_local_s": 1.93,
+       "asr_onset_take_s": 1.468,
+       "p": 0.996
+      },
+      {
+       "id": "B103.9.w07",
+       "w": "the",
+       "onset_beat_local_s": 1.93,
+       "end_beat_local_s": 2.11,
+       "asr_onset_take_s": 1.628,
+       "p": 0.998
+      },
+      {
+       "id": "B103.9.w08",
+       "w": "text",
+       "onset_beat_local_s": 2.11,
+       "end_beat_local_s": 2.43,
+       "asr_onset_take_s": 1.808,
+       "p": 0.997
+      },
+      {
+       "id": "B103.9.w09",
+       "w": "it",
+       "onset_beat_local_s": 2.43,
+       "end_beat_local_s": 2.63,
+       "asr_onset_take_s": 2.128,
+       "p": 0.988
+      },
+      {
+       "id": "B103.9.w10",
+       "w": "learned",
+       "onset_beat_local_s": 2.63,
+       "end_beat_local_s": 2.81,
+       "asr_onset_take_s": 2.328,
+       "p": 0.991
+      },
+      {
+       "id": "B103.9.w11",
+       "w": "from.",
+       "onset_beat_local_s": 2.81,
+       "end_beat_local_s": 3.11,
+       "asr_onset_take_s": 2.508,
+       "p": 0.998
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "beat": "B081",
+ "beat_start_film_s": 573.57169,
+ "beat_end_film_s": 581.704857,
+ "locked_text": "Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b081",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b081",
+     "src": "assets/audio/voice/placeholder-ravi/B081_ravi.wav",
+     "clip_start_film_s": 573.82169,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.388,
+     "words": [
+      {
+       "id": "B081.w01",
+       "w": "Now,",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.73,
+       "asr_onset_take_s": -0.388,
+       "p": 0.883
+      },
+      {
+       "id": "B081.w02",
+       "w": "the",
+       "onset_beat_local_s": 0.83,
+       "end_beat_local_s": 0.93,
+       "asr_onset_take_s": 0.192,
+       "p": 0.996
+      },
+      {
+       "id": "B081.w03",
+       "w": "directions",
+       "onset_beat_local_s": 0.93,
+       "end_beat_local_s": 1.13,
+       "asr_onset_take_s": 0.292,
+       "p": 0.825
+      },
+      {
+       "id": "B081.w04",
+       "w": "regroup.",
+       "onset_beat_local_s": 1.13,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 0.492,
+       "p": 0.99
+      },
+      {
+       "id": "B081.w05",
+       "w": "Wood",
+       "onset_beat_local_s": 1.97,
+       "end_beat_local_s": 2.09,
+       "asr_onset_take_s": 1.332,
+       "p": 0.989
+      },
+      {
+       "id": "B081.w06",
+       "w": "and",
+       "onset_beat_local_s": 2.09,
+       "end_beat_local_s": 2.29,
+       "asr_onset_take_s": 1.452,
+       "p": 0.99
+      },
+      {
+       "id": "B081.w07",
+       "w": "stone",
+       "onset_beat_local_s": 2.29,
+       "end_beat_local_s": 2.51,
+       "asr_onset_take_s": 1.652,
+       "p": 0.991
+      },
+      {
+       "id": "B081.w08",
+       "w": "come",
+       "onset_beat_local_s": 2.51,
+       "end_beat_local_s": 2.77,
+       "asr_onset_take_s": 1.872,
+       "p": 0.997
+      },
+      {
+       "id": "B081.w09",
+       "w": "from",
+       "onset_beat_local_s": 2.77,
+       "end_beat_local_s": 2.95,
+       "asr_onset_take_s": 2.132,
+       "p": 0.998
+      },
+      {
+       "id": "B081.w10",
+       "w": "nature.",
+       "onset_beat_local_s": 2.95,
+       "end_beat_local_s": 3.17,
+       "asr_onset_take_s": 2.312,
+       "p": 0.998
+      },
+      {
+       "id": "B081.w11",
+       "w": "Boats,",
+       "onset_beat_local_s": 3.65,
+       "end_beat_local_s": 3.87,
+       "asr_onset_take_s": 3.012,
+       "p": 0.901
+      },
+      {
+       "id": "B081.w12",
+       "w": "houses,",
+       "onset_beat_local_s": 3.99,
+       "end_beat_local_s": 4.09,
+       "asr_onset_take_s": 3.352,
+       "p": 0.992
+      },
+      {
+       "id": "B081.w13",
+       "w": "and",
+       "onset_beat_local_s": 4.09,
+       "end_beat_local_s": 4.47,
+       "asr_onset_take_s": 3.452,
+       "p": 0.997
+      },
+      {
+       "id": "B081.w14",
+       "w": "bricks",
+       "onset_beat_local_s": 4.47,
+       "end_beat_local_s": 4.65,
+       "asr_onset_take_s": 3.832,
+       "p": 0.993
+      },
+      {
+       "id": "B081.w15",
+       "w": "are",
+       "onset_beat_local_s": 4.65,
+       "end_beat_local_s": 4.89,
+       "asr_onset_take_s": 4.012,
+       "p": 0.986
+      },
+      {
+       "id": "B081.w16",
+       "w": "things",
+       "onset_beat_local_s": 4.89,
+       "end_beat_local_s": 5.15,
+       "asr_onset_take_s": 4.252,
+       "p": 0.991
+      },
+      {
+       "id": "B081.w17",
+       "w": "people",
+       "onset_beat_local_s": 5.15,
+       "end_beat_local_s": 5.39,
+       "asr_onset_take_s": 4.512,
+       "p": 0.995
+      },
+      {
+       "id": "B081.w18",
+       "w": "make.",
+       "onset_beat_local_s": 5.39,
+       "end_beat_local_s": 5.63,
+       "asr_onset_take_s": 4.752,
+       "p": 0.998
+      },
+      {
+       "id": "B081.w19",
+       "w": "Size,",
+       "onset_beat_local_s": 6.15,
+       "end_beat_local_s": 6.21,
+       "asr_onset_take_s": 5.512,
+       "p": 0.98
+      },
+      {
+       "id": "B081.w20",
+       "w": "age,",
+       "onset_beat_local_s": 6.63,
+       "end_beat_local_s": 6.65,
+       "asr_onset_take_s": 5.992,
+       "p": 0.996
+      },
+      {
+       "id": "B081.w21",
+       "w": "and",
+       "onset_beat_local_s": 6.81,
+       "end_beat_local_s": 6.87,
+       "asr_onset_take_s": 6.172,
+       "p": 0.996
+      },
+      {
+       "id": "B081.w22",
+       "w": "speed",
+       "onset_beat_local_s": 6.87,
+       "end_beat_local_s": 7.13,
+       "asr_onset_take_s": 6.232,
+       "p": 0.999
+      },
+      {
+       "id": "B081.w23",
+       "w": "are",
+       "onset_beat_local_s": 7.13,
+       "end_beat_local_s": 7.39,
+       "asr_onset_take_s": 6.492,
+       "p": 0.997
+      },
+      {
+       "id": "B081.w24",
+       "w": "how",
+       "onset_beat_local_s": 7.39,
+       "end_beat_local_s": 7.65,
+       "asr_onset_take_s": 6.752,
+       "p": 0.995
+      },
+      {
+       "id": "B081.w25",
+       "w": "we",
+       "onset_beat_local_s": 7.65,
+       "end_beat_local_s": 7.77,
+       "asr_onset_take_s": 7.012,
+       "p": 0.998
+      },
+      {
+       "id": "B081.w26",
+       "w": "describe",
+       "onset_beat_local_s": 7.77,
+       "end_beat_local_s": 7.99,
+       "asr_onset_take_s": 7.132,
+       "p": 0.994
+      },
+      {
+       "id": "B081.w27",
+       "w": "them.",
+       "onset_beat_local_s": 7.99,
+       "end_beat_local_s": 8.29,
+       "asr_onset_take_s": 7.352,
+       "p": 0.99
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

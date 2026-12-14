@@ -1,0 +1,224 @@
+{
+ "beat": "B060",
+ "beat_start_film_s": 464.663794,
+ "beat_end_film_s": 473.412981,
+ "locked_text": "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b060",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b060",
+     "src": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
+     "clip_start_film_s": 464.913794,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.397,
+     "words": [
+      {
+       "id": "B060.w01",
+       "w": "Try",
+       "onset_beat_local_s": 0.297,
+       "end_beat_local_s": 0.817,
+       "asr_onset_take_s": -0.35,
+       "p": 0.886
+      },
+      {
+       "id": "B060.w02",
+       "w": "price,",
+       "onset_beat_local_s": 0.817,
+       "end_beat_local_s": 1.237,
+       "asr_onset_take_s": 0.17,
+       "p": 0.858
+      },
+      {
+       "id": "B060.w03",
+       "w": "how",
+       "onset_beat_local_s": 1.357,
+       "end_beat_local_s": 1.937,
+       "asr_onset_take_s": 0.71,
+       "p": 0.988
+      },
+      {
+       "id": "B060.w04",
+       "w": "much",
+       "onset_beat_local_s": 1.937,
+       "end_beat_local_s": 2.057,
+       "asr_onset_take_s": 1.29,
+       "p": 0.999
+      },
+      {
+       "id": "B060.w05",
+       "w": "a",
+       "onset_beat_local_s": 2.057,
+       "end_beat_local_s": 2.157,
+       "asr_onset_take_s": 1.41,
+       "p": 0.993
+      },
+      {
+       "id": "B060.w06",
+       "w": "boat",
+       "onset_beat_local_s": 2.157,
+       "end_beat_local_s": 2.297,
+       "asr_onset_take_s": 1.51,
+       "p": 0.999
+      },
+      {
+       "id": "B060.w07",
+       "w": "can",
+       "onset_beat_local_s": 2.297,
+       "end_beat_local_s": 2.477,
+       "asr_onset_take_s": 1.65,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w08",
+       "w": "carry,",
+       "onset_beat_local_s": 2.477,
+       "end_beat_local_s": 2.797,
+       "asr_onset_take_s": 1.83,
+       "p": 0.999
+      },
+      {
+       "id": "B060.w09",
+       "w": "and",
+       "onset_beat_local_s": 3.157,
+       "end_beat_local_s": 3.277,
+       "asr_onset_take_s": 2.51,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w10",
+       "w": "the",
+       "onset_beat_local_s": 3.277,
+       "end_beat_local_s": 3.477,
+       "asr_onset_take_s": 2.63,
+       "p": 0.987
+      },
+      {
+       "id": "B060.w11",
+       "w": "time",
+       "onset_beat_local_s": 3.477,
+       "end_beat_local_s": 3.717,
+       "asr_onset_take_s": 2.83,
+       "p": 0.998
+      },
+      {
+       "id": "B060.w12",
+       "w": "people",
+       "onset_beat_local_s": 3.717,
+       "end_beat_local_s": 3.937,
+       "asr_onset_take_s": 3.07,
+       "p": 0.993
+      },
+      {
+       "id": "B060.w13",
+       "w": "spend",
+       "onset_beat_local_s": 3.937,
+       "end_beat_local_s": 4.237,
+       "asr_onset_take_s": 3.29,
+       "p": 0.993
+      },
+      {
+       "id": "B060.w14",
+       "w": "on",
+       "onset_beat_local_s": 4.237,
+       "end_beat_local_s": 4.417,
+       "asr_onset_take_s": 3.59,
+       "p": 0.945
+      },
+      {
+       "id": "B060.w15",
+       "w": "board.",
+       "onset_beat_local_s": 4.417,
+       "end_beat_local_s": 4.637,
+       "asr_onset_take_s": 3.77,
+       "p": 0.977
+      },
+      {
+       "id": "B060.w16",
+       "w": "Together,",
+       "onset_beat_local_s": 5.217,
+       "end_beat_local_s": 5.397,
+       "asr_onset_take_s": 4.57,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w17",
+       "w": "they",
+       "onset_beat_local_s": 5.797,
+       "end_beat_local_s": 5.837,
+       "asr_onset_take_s": 5.15,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w18",
+       "w": "turn",
+       "onset_beat_local_s": 5.837,
+       "end_beat_local_s": 6.037,
+       "asr_onset_take_s": 5.19,
+       "p": 0.897
+      },
+      {
+       "id": "B060.w19",
+       "w": "boats",
+       "onset_beat_local_s": 6.037,
+       "end_beat_local_s": 6.277,
+       "asr_onset_take_s": 5.39,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w20",
+       "w": "with",
+       "onset_beat_local_s": 6.277,
+       "end_beat_local_s": 6.517,
+       "asr_onset_take_s": 5.63,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w21",
+       "w": "similar",
+       "onset_beat_local_s": 6.517,
+       "end_beat_local_s": 6.897,
+       "asr_onset_take_s": 5.87,
+       "p": 0.999
+      },
+      {
+       "id": "B060.w22",
+       "w": "uses",
+       "onset_beat_local_s": 6.897,
+       "end_beat_local_s": 7.257,
+       "asr_onset_take_s": 6.25,
+       "p": 0.997
+      },
+      {
+       "id": "B060.w23",
+       "w": "toward",
+       "onset_beat_local_s": 7.257,
+       "end_beat_local_s": 7.597,
+       "asr_onset_take_s": 6.61,
+       "p": 0.519
+      },
+      {
+       "id": "B060.w24",
+       "w": "similar",
+       "onset_beat_local_s": 7.597,
+       "end_beat_local_s": 8.057,
+       "asr_onset_take_s": 6.95,
+       "p": 0.994
+      },
+      {
+       "id": "B060.w25",
+       "w": "directions.",
+       "onset_beat_local_s": 8.057,
+       "end_beat_local_s": 8.617,
+       "asr_onset_take_s": 7.41,
+       "p": 0.995
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

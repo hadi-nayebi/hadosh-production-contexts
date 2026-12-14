@@ -1,0 +1,102 @@
+{
+ "beat": "B042",
+ "beat_start_film_s": 299.272128,
+ "beat_end_film_s": 301.936962,
+ "locked_text": "Look at the houseboat and the cutter.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b042",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b042",
+     "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+     "clip_start_film_s": 299.272128,
+     "beat_local_clip_start_s": 0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.342,
+     "words": [
+      {
+       "id": "B042.w01",
+       "w": "Look",
+       "onset_beat_local_s": 0.0,
+       "end_beat_local_s": 0.52,
+       "asr_onset_take_s": -0.342,
+       "p": 0.977
+      },
+      {
+       "id": "B042.w02",
+       "w": "at",
+       "onset_beat_local_s": 0.52,
+       "end_beat_local_s": 0.64,
+       "asr_onset_take_s": 0.178,
+       "p": 0.997
+      },
+      {
+       "id": "B042.w03",
+       "w": "the",
+       "onset_beat_local_s": 0.64,
+       "end_beat_local_s": 0.78,
+       "asr_onset_take_s": 0.298,
+       "p": 0.997
+      },
+      {
+       "id": "B042.w04",
+       "w": "houseboat",
+       "onset_beat_local_s": 0.78,
+       "end_beat_local_s": 1.44,
+       "asr_onset_take_s": 0.438,
+       "p": 0.911
+      },
+      {
+       "id": "B042.w05",
+       "w": "and",
+       "onset_beat_local_s": 1.44,
+       "end_beat_local_s": 1.94,
+       "asr_onset_take_s": 1.098,
+       "p": 0.982
+      },
+      {
+       "id": "B042.w06",
+       "w": "the",
+       "onset_beat_local_s": 1.94,
+       "end_beat_local_s": 2.16,
+       "asr_onset_take_s": 1.598,
+       "p": 0.995
+      },
+      {
+       "id": "B042.w07",
+       "w": "cutter.",
+       "onset_beat_local_s": 2.16,
+       "end_beat_local_s": 2.4,
+       "asr_onset_take_s": 1.818,
+       "p": 0.929
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 2 pulse firing(s) on B042 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B042.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-houseboat-b042": {
+    "word_id": "B042.w04",
+    "word": "houseboat",
+    "word_onset_s": 0.46,
+    "peak_beat_local_s": 0.605013,
+    "offset_s": 0.145013
+   },
+   "pulse-cutter-b042": {
+    "word_id": "B042.w07",
+    "word": "cutter.",
+    "word_onset_s": 1.74,
+    "peak_beat_local_s": 1.805013,
+    "offset_s": 0.065013
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

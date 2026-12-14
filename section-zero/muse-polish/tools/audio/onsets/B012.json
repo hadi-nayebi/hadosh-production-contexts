@@ -1,0 +1,183 @@
+{
+ "beat": "B012",
+ "beat_start_film_s": 54.278,
+ "beat_end_film_s": 59.512,
+ "locked_text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-12",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b012",
+     "src": "assets/voice/lines/placeholder-ravi/voice-12.wav",
+     "clip_start_film_s": 54.178333,
+     "beat_local_clip_start_s": -0.1,
+     "source_start_s": 0,
+     "onset_shift_s": 0.273,
+     "words": [
+      {
+       "id": "B012.w01",
+       "w": "But",
+       "onset_beat_local_s": 0.083,
+       "end_beat_local_s": 0.503,
+       "asr_onset_take_s": -0.091,
+       "p": 0.935
+      },
+      {
+       "id": "B012.w02",
+       "w": "suppose",
+       "onset_beat_local_s": 0.503,
+       "end_beat_local_s": 0.883,
+       "asr_onset_take_s": 0.329,
+       "p": 0.651
+      },
+      {
+       "id": "B012.w03",
+       "w": "you",
+       "onset_beat_local_s": 0.883,
+       "end_beat_local_s": 1.103,
+       "asr_onset_take_s": 0.709,
+       "p": 0.994
+      },
+      {
+       "id": "B012.w04",
+       "w": "only",
+       "onset_beat_local_s": 1.103,
+       "end_beat_local_s": 1.343,
+       "asr_onset_take_s": 0.929,
+       "p": 0.991
+      },
+      {
+       "id": "B012.w05",
+       "w": "had",
+       "onset_beat_local_s": 1.343,
+       "end_beat_local_s": 1.663,
+       "asr_onset_take_s": 1.169,
+       "p": 0.964
+      },
+      {
+       "id": "B012.w06",
+       "w": "the",
+       "onset_beat_local_s": 1.663,
+       "end_beat_local_s": 1.763,
+       "asr_onset_take_s": 1.489,
+       "p": 0.998
+      },
+      {
+       "id": "B012.w07",
+       "w": "numbers.",
+       "onset_beat_local_s": 1.763,
+       "end_beat_local_s": 1.983,
+       "asr_onset_take_s": 1.589,
+       "p": 0.995
+      },
+      {
+       "id": "B012.w08",
+       "w": "What",
+       "onset_beat_local_s": 2.603,
+       "end_beat_local_s": 2.723,
+       "asr_onset_take_s": 2.429,
+       "p": 0.995
+      },
+      {
+       "id": "B012.w09",
+       "w": "could",
+       "onset_beat_local_s": 2.723,
+       "end_beat_local_s": 2.863,
+       "asr_onset_take_s": 2.549,
+       "p": 0.985
+      },
+      {
+       "id": "B012.w10",
+       "w": "they",
+       "onset_beat_local_s": 2.863,
+       "end_beat_local_s": 2.983,
+       "asr_onset_take_s": 2.689,
+       "p": 0.995
+      },
+      {
+       "id": "B012.w11",
+       "w": "tell",
+       "onset_beat_local_s": 2.983,
+       "end_beat_local_s": 3.223,
+       "asr_onset_take_s": 2.809,
+       "p": 0.999
+      },
+      {
+       "id": "B012.w12",
+       "w": "you",
+       "onset_beat_local_s": 3.223,
+       "end_beat_local_s": 3.363,
+       "asr_onset_take_s": 3.049,
+       "p": 0.999
+      },
+      {
+       "id": "B012.w13",
+       "w": "about",
+       "onset_beat_local_s": 3.363,
+       "end_beat_local_s": 3.523,
+       "asr_onset_take_s": 3.189,
+       "p": 0.997
+      },
+      {
+       "id": "B012.w14",
+       "w": "the",
+       "onset_beat_local_s": 3.523,
+       "end_beat_local_s": 3.663,
+       "asr_onset_take_s": 3.349,
+       "p": 0.997
+      },
+      {
+       "id": "B012.w15",
+       "w": "meanings",
+       "onset_beat_local_s": 3.663,
+       "end_beat_local_s": 4.043,
+       "asr_onset_take_s": 3.489,
+       "p": 0.994
+      },
+      {
+       "id": "B012.w16",
+       "w": "of",
+       "onset_beat_local_s": 4.043,
+       "end_beat_local_s": 4.323,
+       "asr_onset_take_s": 3.869,
+       "p": 0.998
+      },
+      {
+       "id": "B012.w17",
+       "w": "the",
+       "onset_beat_local_s": 4.323,
+       "end_beat_local_s": 4.423,
+       "asr_onset_take_s": 4.149,
+       "p": 0.997
+      },
+      {
+       "id": "B012.w18",
+       "w": "words?",
+       "onset_beat_local_s": 4.423,
+       "end_beat_local_s": 4.643,
+       "asr_onset_take_s": 4.249,
+       "p": 0.99
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B012 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B012.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-2-b012": {
+    "word_id": "B012.w07",
+    "word": "numbers.",
+    "word_onset_s": 1.46,
+    "peak_beat_local_s": 1.485,
+    "offset_s": 0.025
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "beat": "B087",
+ "beat_start_film_s": 755.000482,
+ "beat_end_film_s": 759.000482,
+ "locked_text": null,
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": []
+}

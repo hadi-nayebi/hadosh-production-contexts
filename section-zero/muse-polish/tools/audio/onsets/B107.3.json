@@ -1,0 +1,144 @@
+{
+ "beat": "B107.3",
+ "beat_start_film_s": 1207.056171,
+ "beat_end_film_s": 1211.640338,
+ "locked_text": "That journey starts in Chapter One. Subscribe and follow along, so you don't miss it.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b107.3",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b107.3",
+     "src": "assets/audio/voice/placeholder-ravi/B107.3_ravi.wav",
+     "clip_start_film_s": 1207.306171,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": -0.014,
+     "words": [
+      {
+       "id": "B107.3.w01",
+       "w": "That",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.33,
+       "asr_onset_take_s": 0.014,
+       "p": 0.968
+      },
+      {
+       "id": "B107.3.w02",
+       "w": "journey",
+       "onset_beat_local_s": 0.33,
+       "end_beat_local_s": 0.53,
+       "asr_onset_take_s": 0.094,
+       "p": 0.982
+      },
+      {
+       "id": "B107.3.w03",
+       "w": "starts",
+       "onset_beat_local_s": 0.53,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": 0.294,
+       "p": 0.996
+      },
+      {
+       "id": "B107.3.w04",
+       "w": "in",
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.15,
+       "asr_onset_take_s": 0.614,
+       "p": 0.996
+      },
+      {
+       "id": "B107.3.w05",
+       "w": "chapter",
+       "onset_beat_local_s": 1.15,
+       "end_beat_local_s": 1.37,
+       "asr_onset_take_s": 0.914,
+       "p": 0.588
+      },
+      {
+       "id": "B107.3.w06",
+       "w": "1.",
+       "onset_beat_local_s": 1.37,
+       "end_beat_local_s": 1.83,
+       "asr_onset_take_s": 1.134,
+       "p": 0.665
+      },
+      {
+       "id": "B107.3.w07",
+       "w": "Subscribe",
+       "onset_beat_local_s": 2.21,
+       "end_beat_local_s": 2.39,
+       "asr_onset_take_s": 1.974,
+       "p": 0.987
+      },
+      {
+       "id": "B107.3.w08",
+       "w": "and",
+       "onset_beat_local_s": 2.39,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.154,
+       "p": 0.938
+      },
+      {
+       "id": "B107.3.w09",
+       "w": "follow",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.15,
+       "asr_onset_take_s": 2.614,
+       "p": 0.997
+      },
+      {
+       "id": "B107.3.w10",
+       "w": "along",
+       "onset_beat_local_s": 3.15,
+       "end_beat_local_s": 3.47,
+       "asr_onset_take_s": 2.914,
+       "p": 0.998
+      },
+      {
+       "id": "B107.3.w11",
+       "w": "so",
+       "onset_beat_local_s": 3.47,
+       "end_beat_local_s": 3.75,
+       "asr_onset_take_s": 3.234,
+       "p": 0.779
+      },
+      {
+       "id": "B107.3.w12",
+       "w": "you",
+       "onset_beat_local_s": 3.75,
+       "end_beat_local_s": 3.95,
+       "asr_onset_take_s": 3.514,
+       "p": 0.991
+      },
+      {
+       "id": "B107.3.w13",
+       "w": "don't",
+       "onset_beat_local_s": 3.95,
+       "end_beat_local_s": 4.09,
+       "asr_onset_take_s": 3.714,
+       "p": 0.997
+      },
+      {
+       "id": "B107.3.w14",
+       "w": "miss",
+       "onset_beat_local_s": 4.09,
+       "end_beat_local_s": 4.25,
+       "asr_onset_take_s": 3.854,
+       "p": 1.0
+      },
+      {
+       "id": "B107.3.w15",
+       "w": "it.",
+       "onset_beat_local_s": 4.25,
+       "end_beat_local_s": 4.37,
+       "asr_onset_take_s": 4.014,
+       "p": 0.982
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

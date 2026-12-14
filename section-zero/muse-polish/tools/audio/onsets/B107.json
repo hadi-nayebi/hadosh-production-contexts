@@ -1,0 +1,136 @@
+{
+ "beat": "B107",
+ "beat_start_film_s": 1191.354088,
+ "beat_end_film_s": 1196.444171,
+ "locked_text": "That design was the birth of transformers, the language models behind today's chatbots.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b107",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b107",
+     "src": "assets/audio/voice/placeholder-ravi/B107_ravi.wav",
+     "clip_start_film_s": 1191.604088,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.399,
+     "words": [
+      {
+       "id": "B107.w01",
+       "w": "That",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.77,
+       "asr_onset_take_s": -0.399,
+       "p": 0.989
+      },
+      {
+       "id": "B107.w02",
+       "w": "design",
+       "onset_beat_local_s": 0.77,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.121,
+       "p": 0.999
+      },
+      {
+       "id": "B107.w03",
+       "w": "was",
+       "onset_beat_local_s": 1.01,
+       "end_beat_local_s": 1.33,
+       "asr_onset_take_s": 0.361,
+       "p": 0.999
+      },
+      {
+       "id": "B107.w04",
+       "w": "the",
+       "onset_beat_local_s": 1.33,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 0.681,
+       "p": 0.998
+      },
+      {
+       "id": "B107.w05",
+       "w": "birth",
+       "onset_beat_local_s": 1.53,
+       "end_beat_local_s": 1.87,
+       "asr_onset_take_s": 0.881,
+       "p": 0.988
+      },
+      {
+       "id": "B107.w06",
+       "w": "of",
+       "onset_beat_local_s": 1.87,
+       "end_beat_local_s": 2.13,
+       "asr_onset_take_s": 1.221,
+       "p": 0.999
+      },
+      {
+       "id": "B107.w07",
+       "w": "transformers,",
+       "onset_beat_local_s": 2.13,
+       "end_beat_local_s": 2.99,
+       "asr_onset_take_s": 1.481,
+       "p": 0.762
+      },
+      {
+       "id": "B107.w08",
+       "w": "the",
+       "onset_beat_local_s": 3.09,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 2.441,
+       "p": 0.996
+      },
+      {
+       "id": "B107.w09",
+       "w": "language",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.57,
+       "asr_onset_take_s": 2.561,
+       "p": 0.999
+      },
+      {
+       "id": "B107.w10",
+       "w": "models",
+       "onset_beat_local_s": 3.57,
+       "end_beat_local_s": 3.81,
+       "asr_onset_take_s": 2.921,
+       "p": 0.995
+      },
+      {
+       "id": "B107.w11",
+       "w": "behind",
+       "onset_beat_local_s": 3.81,
+       "end_beat_local_s": 4.25,
+       "asr_onset_take_s": 3.161,
+       "p": 0.964
+      },
+      {
+       "id": "B107.w12",
+       "w": "today's",
+       "onset_beat_local_s": 4.25,
+       "end_beat_local_s": 4.67,
+       "asr_onset_take_s": 3.601,
+       "p": 0.988
+      },
+      {
+       "id": "B107.w13",
+       "w": "chatbots.",
+       "onset_beat_local_s": 4.67,
+       "end_beat_local_s": 5.05,
+       "asr_onset_take_s": 4.021,
+       "p": 0.977
+      },
+      {
+       "id": "B107.w14",
+       "w": "And",
+       "onset_beat_local_s": 5.05,
+       "end_beat_local_s": 6.05,
+       "asr_onset_take_s": 4.401,
+       "p": 0.415
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

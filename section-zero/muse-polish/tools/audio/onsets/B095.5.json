@@ -1,0 +1,160 @@
+{
+ "beat": "B095.5",
+ "beat_start_film_s": 896.842233,
+ "beat_end_film_s": 903.508275,
+ "locked_text": "Millions of them, from every dictionary and every page ever written. Training solves them all at once.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b095.5",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b095.5",
+     "src": "assets/audio/voice/placeholder-ravi/B095.5_ravi.wav",
+     "clip_start_film_s": 897.092233,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.329,
+     "words": [
+      {
+       "id": "B095.5.w01",
+       "w": "Millions",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.329,
+       "p": 0.988
+      },
+      {
+       "id": "B095.5.w02",
+       "w": "of",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 1.21,
+       "asr_onset_take_s": 0.231,
+       "p": 0.993
+      },
+      {
+       "id": "B095.5.w03",
+       "w": "them",
+       "onset_beat_local_s": 1.21,
+       "end_beat_local_s": 1.35,
+       "asr_onset_take_s": 0.631,
+       "p": 0.998
+      },
+      {
+       "id": "B095.5.w04",
+       "w": "from",
+       "onset_beat_local_s": 1.35,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.771,
+       "p": 0.382
+      },
+      {
+       "id": "B095.5.w05",
+       "w": "every",
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 2.03,
+       "asr_onset_take_s": 1.011,
+       "p": 0.978
+      },
+      {
+       "id": "B095.5.w06",
+       "w": "dictionary",
+       "onset_beat_local_s": 2.03,
+       "end_beat_local_s": 2.47,
+       "asr_onset_take_s": 1.451,
+       "p": 0.992
+      },
+      {
+       "id": "B095.5.w07",
+       "w": "and",
+       "onset_beat_local_s": 2.47,
+       "end_beat_local_s": 3.01,
+       "asr_onset_take_s": 1.891,
+       "p": 0.831
+      },
+      {
+       "id": "B095.5.w08",
+       "w": "every",
+       "onset_beat_local_s": 3.01,
+       "end_beat_local_s": 3.43,
+       "asr_onset_take_s": 2.431,
+       "p": 0.986
+      },
+      {
+       "id": "B095.5.w09",
+       "w": "page",
+       "onset_beat_local_s": 3.43,
+       "end_beat_local_s": 3.77,
+       "asr_onset_take_s": 2.851,
+       "p": 1.0
+      },
+      {
+       "id": "B095.5.w10",
+       "w": "ever",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.191,
+       "p": 0.006
+      },
+      {
+       "id": "B095.5.w11",
+       "w": "written.",
+       "onset_beat_local_s": 4.29,
+       "end_beat_local_s": 4.55,
+       "asr_onset_take_s": 3.711,
+       "p": 0.985
+      },
+      {
+       "id": "B095.5.w12",
+       "w": "Training",
+       "onset_beat_local_s": 5.07,
+       "end_beat_local_s": 5.37,
+       "asr_onset_take_s": 4.491,
+       "p": 0.95
+      },
+      {
+       "id": "B095.5.w13",
+       "w": "solves",
+       "onset_beat_local_s": 5.37,
+       "end_beat_local_s": 5.69,
+       "asr_onset_take_s": 4.791,
+       "p": 0.997
+      },
+      {
+       "id": "B095.5.w14",
+       "w": "them",
+       "onset_beat_local_s": 5.69,
+       "end_beat_local_s": 5.97,
+       "asr_onset_take_s": 5.111,
+       "p": 0.998
+      },
+      {
+       "id": "B095.5.w15",
+       "w": "all",
+       "onset_beat_local_s": 5.97,
+       "end_beat_local_s": 6.27,
+       "asr_onset_take_s": 5.391,
+       "p": 0.996
+      },
+      {
+       "id": "B095.5.w16",
+       "w": "at",
+       "onset_beat_local_s": 6.27,
+       "end_beat_local_s": 6.43,
+       "asr_onset_take_s": 5.691,
+       "p": 0.999
+      },
+      {
+       "id": "B095.5.w17",
+       "w": "once.",
+       "onset_beat_local_s": 6.43,
+       "end_beat_local_s": 6.61,
+       "asr_onset_take_s": 5.851,
+       "p": 1.0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

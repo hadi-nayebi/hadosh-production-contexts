@@ -1,0 +1,111 @@
+{
+ "beat": "B041",
+ "beat_start_film_s": 296.47915,
+ "beat_end_film_s": 299.272128,
+ "locked_text": "Which two arrows still point almost the same way?",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b041",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b041",
+     "src": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",
+     "clip_start_film_s": 296.47915,
+     "beat_local_clip_start_s": 0.0,
+     "source_start_s": 0,
+     "onset_shift_s": 0.302,
+     "words": [
+      {
+       "id": "B041.w01",
+       "w": "Which",
+       "onset_beat_local_s": 0.0,
+       "end_beat_local_s": 0.46,
+       "asr_onset_take_s": -0.302,
+       "p": 0.838
+      },
+      {
+       "id": "B041.w02",
+       "w": "two",
+       "onset_beat_local_s": 0.46,
+       "end_beat_local_s": 0.76,
+       "asr_onset_take_s": 0.158,
+       "p": 0.936
+      },
+      {
+       "id": "B041.w03",
+       "w": "arrows",
+       "onset_beat_local_s": 0.76,
+       "end_beat_local_s": 1.06,
+       "asr_onset_take_s": 0.458,
+       "p": 0.992
+      },
+      {
+       "id": "B041.w04",
+       "w": "still",
+       "onset_beat_local_s": 1.06,
+       "end_beat_local_s": 1.42,
+       "asr_onset_take_s": 0.758,
+       "p": 0.982
+      },
+      {
+       "id": "B041.w05",
+       "w": "point",
+       "onset_beat_local_s": 1.42,
+       "end_beat_local_s": 1.72,
+       "asr_onset_take_s": 1.118,
+       "p": 0.988
+      },
+      {
+       "id": "B041.w06",
+       "w": "almost",
+       "onset_beat_local_s": 1.72,
+       "end_beat_local_s": 2.14,
+       "asr_onset_take_s": 1.418,
+       "p": 0.986
+      },
+      {
+       "id": "B041.w07",
+       "w": "the",
+       "onset_beat_local_s": 2.14,
+       "end_beat_local_s": 2.4,
+       "asr_onset_take_s": 1.838,
+       "p": 0.998
+      },
+      {
+       "id": "B041.w08",
+       "w": "same",
+       "onset_beat_local_s": 2.4,
+       "end_beat_local_s": 2.58,
+       "asr_onset_take_s": 2.098,
+       "p": 0.999
+      },
+      {
+       "id": "B041.w09",
+       "w": "way?",
+       "onset_beat_local_s": 2.58,
+       "end_beat_local_s": 2.76,
+       "asr_onset_take_s": 2.278,
+       "p": 0.983
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B041 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B041.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-arrows-b041": {
+    "word_id": "B041.w03",
+    "word": "arrows",
+    "word_onset_s": 0.4,
+    "peak_beat_local_s": 0.5125,
+    "offset_s": 0.1125
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
+}

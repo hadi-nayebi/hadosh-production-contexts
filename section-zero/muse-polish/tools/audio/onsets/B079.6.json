@@ -1,0 +1,184 @@
+{
+ "beat": "B079.6",
+ "beat_start_film_s": 629.867775,
+ "beat_end_film_s": 635.984692,
+ "locked_text": "Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.",
+ "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "clips": [
+  {
+   "clip": "voice-b079.6",
+   "voices": {
+    "ravi": {
+     "asset": "ravi-b079.6",
+     "src": "assets/audio/voice/placeholder-ravi/B079.6_ravi.wav",
+     "clip_start_film_s": 630.117775,
+     "beat_local_clip_start_s": 0.25,
+     "source_start_s": 0,
+     "onset_shift_s": 0.396,
+     "words": [
+      {
+       "id": "B079.6.w01",
+       "w": "Seeing",
+       "onset_beat_local_s": 0.25,
+       "end_beat_local_s": 0.81,
+       "asr_onset_take_s": -0.396,
+       "p": 0.976
+      },
+      {
+       "id": "B079.6.w02",
+       "w": "inside",
+       "onset_beat_local_s": 0.81,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.164,
+       "p": 0.954
+      },
+      {
+       "id": "B079.6.w03",
+       "w": "takes",
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.63,
+       "asr_onset_take_s": 0.524,
+       "p": 0.975
+      },
+      {
+       "id": "B079.6.w04",
+       "w": "a",
+       "onset_beat_local_s": 1.63,
+       "end_beat_local_s": 1.77,
+       "asr_onset_take_s": 0.984,
+       "p": 0.996
+      },
+      {
+       "id": "B079.6.w05",
+       "w": "new",
+       "onset_beat_local_s": 1.77,
+       "end_beat_local_s": 1.99,
+       "asr_onset_take_s": 1.124,
+       "p": 0.993
+      },
+      {
+       "id": "B079.6.w06",
+       "w": "way",
+       "onset_beat_local_s": 1.99,
+       "end_beat_local_s": 2.25,
+       "asr_onset_take_s": 1.344,
+       "p": 0.998
+      },
+      {
+       "id": "B079.6.w07",
+       "w": "of",
+       "onset_beat_local_s": 2.25,
+       "end_beat_local_s": 2.37,
+       "asr_onset_take_s": 1.604,
+       "p": 0.998
+      },
+      {
+       "id": "B079.6.w08",
+       "w": "looking,",
+       "onset_beat_local_s": 2.37,
+       "end_beat_local_s": 2.61,
+       "asr_onset_take_s": 1.724,
+       "p": 0.999
+      },
+      {
+       "id": "B079.6.w09",
+       "w": "and",
+       "onset_beat_local_s": 2.97,
+       "end_beat_local_s": 3.21,
+       "asr_onset_take_s": 2.324,
+       "p": 0.996
+      },
+      {
+       "id": "B079.6.w10",
+       "w": "we'll",
+       "onset_beat_local_s": 3.21,
+       "end_beat_local_s": 3.49,
+       "asr_onset_take_s": 2.564,
+       "p": 0.921
+      },
+      {
+       "id": "B079.6.w11",
+       "w": "build",
+       "onset_beat_local_s": 3.49,
+       "end_beat_local_s": 3.67,
+       "asr_onset_take_s": 2.844,
+       "p": 0.998
+      },
+      {
+       "id": "B079.6.w12",
+       "w": "it",
+       "onset_beat_local_s": 3.67,
+       "end_beat_local_s": 3.77,
+       "asr_onset_take_s": 3.024,
+       "p": 0.997
+      },
+      {
+       "id": "B079.6.w13",
+       "w": "later.",
+       "onset_beat_local_s": 3.77,
+       "end_beat_local_s": 4.01,
+       "asr_onset_take_s": 3.124,
+       "p": 0.997
+      },
+      {
+       "id": "B079.6.w14",
+       "w": "For",
+       "onset_beat_local_s": 4.47,
+       "end_beat_local_s": 4.57,
+       "asr_onset_take_s": 3.824,
+       "p": 0.986
+      },
+      {
+       "id": "B079.6.w15",
+       "w": "now,",
+       "onset_beat_local_s": 4.57,
+       "end_beat_local_s": 4.75,
+       "asr_onset_take_s": 3.924,
+       "p": 0.999
+      },
+      {
+       "id": "B079.6.w16",
+       "w": "let's",
+       "onset_beat_local_s": 5.01,
+       "end_beat_local_s": 5.27,
+       "asr_onset_take_s": 4.364,
+       "p": 0.996
+      },
+      {
+       "id": "B079.6.w17",
+       "w": "stay",
+       "onset_beat_local_s": 5.27,
+       "end_beat_local_s": 5.61,
+       "asr_onset_take_s": 4.624,
+       "p": 0.991
+      },
+      {
+       "id": "B079.6.w18",
+       "w": "on",
+       "onset_beat_local_s": 5.61,
+       "end_beat_local_s": 5.75,
+       "asr_onset_take_s": 4.964,
+       "p": 0.998
+      },
+      {
+       "id": "B079.6.w19",
+       "w": "the",
+       "onset_beat_local_s": 5.75,
+       "end_beat_local_s": 5.85,
+       "asr_onset_take_s": 5.104,
+       "p": 0.996
+      },
+      {
+       "id": "B079.6.w20",
+       "w": "surface.",
+       "onset_beat_local_s": 5.85,
+       "end_beat_local_s": 6.11,
+       "asr_onset_take_s": 5.204,
+       "p": 0.999
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
