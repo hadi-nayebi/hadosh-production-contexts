@@ -1,136 +1,169 @@
 {
- "t": "2026-12-14 02:49",
- "backlog": 24,
- "backlog_with_target": 24,
- "oldest_h": 0.6,
- "finished_1h": 101,
+ "t": "2026-12-14 03:28",
+ "backlog": 26,
+ "backlog_with_target": 26,
+ "oldest_h": 0.4,
+ "finished_1h": 103,
  "reviewed_1h": 77,
  "claimable": {
-  "context": 26,
+  "context": 1,
   "learning": 0,
   "reviews": 6,
-  "noema": 264,
-  "teamwork": 2,
+  "noema": 223,
+  "teamwork": 1,
   "dispatcher": 2
  },
  "esc_overdue": 0,
- "esc_unclaimed": [],
+ "esc_unclaimed": [
+  {
+   "row": "30752",
+   "id": "UPDF-VERIFY-U03-FRAMES-3-R",
+   "lane": "noema",
+   "dl": "03:40",
+   "mins": 12
+  },
+  {
+   "row": "19273",
+   "id": "AUDIO-U07-PAUSE",
+   "lane": "main",
+   "dl": "03:50",
+   "mins": 22
+  },
+  {
+   "row": "30352",
+   "id": "MAIN-OWED-2213",
+   "lane": "main",
+   "dl": "03:50",
+   "mins": 22
+  },
+  {
+   "row": "33985",
+   "id": "ESC-B099-INTEGRATE-0200",
+   "lane": "main",
+   "dl": "03:50",
+   "mins": 22
+  }
+ ],
  "oldest10": [
   {
-   "row": "4045",
-   "id": "N-255-R",
-   "lane": "context",
-   "updated": "2026-12-14 02:16 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "1906",
-   "id": "CTX-CLK-B033",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:16 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "25129-R",
-   "id": "TEAMWORK-AUDIT86-1213-R",
-   "lane": "teamwork",
-   "updated": "2026-12-14 02:16 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "1907",
-   "id": "CTX-CLK-B034",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:16 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "1903",
-   "id": "CTX-CLK-B030",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:16 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "1905",
-   "id": "CTX-CLK-B032",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:17 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": "34232",
-   "id": "TLDR-0212-1214",
-   "lane": "main",
-   "updated": "2026-12-14 02:17",
-   "age_h": 0.5
-  },
-  {
-   "row": "8384",
-   "id": "DASH-COLLECT-TIMEOUT-1822",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:22 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": "8695",
-   "id": "DASH-TREND-SPAWNS-AUTO-1844",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:23 EST",
+   "row": "14190",
+   "id": "TX-B047-R",
+   "lane": "noema",
+   "updated": "2026-12-14 03:05 EST",
    "age_h": 0.4
   },
   {
-   "row": "24202",
-   "id": "STORAGE-ARCHIVE-LIST",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:29 EST",
+   "row": "13168",
+   "id": "ASSET-U04-TRAY-AXES",
+   "lane": "noema",
+   "updated": "2026-12-14 03:06 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "14110",
+   "id": "TX-B045-R",
+   "lane": "noema",
+   "updated": "2026-12-14 03:07 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "5003",
+   "id": "CTX-GAP-B041-camera",
+   "lane": "context",
+   "updated": "2026-12-14 03:09 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "14150",
+   "id": "TX-B046-R",
+   "lane": "noema",
+   "updated": "2026-12-14 03:10 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "5013",
+   "id": "CTX-GAP-B047-camera",
+   "lane": "context",
+   "updated": "2026-12-14 03:10 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "5005",
+   "id": "CTX-GAP-B042-camera",
+   "lane": "context",
+   "updated": "2026-12-14 03:11 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "5008",
+   "id": "CTX-GAP-B043-camera",
+   "lane": "context",
+   "updated": "2026-12-14 03:11 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "5014",
+   "id": "CTX-GAP-B048-camera",
+   "lane": "context",
+   "updated": "2026-12-14 03:11 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "5006",
+   "id": "CTX-GAP-B042-space",
+   "lane": "context",
+   "updated": "2026-12-14 03:13 EST",
    "age_h": 0.3
   }
  ],
  "review_eligible": {
-  "context": 21,
-  "learning": 21,
-  "reviews": 23,
-  "noema": 23,
-  "teamwork": 21,
-  "dispatcher": 7
+  "context": 2,
+  "learning": 9,
+  "reviews": 9,
+  "noema": 9,
+  "teamwork": 9,
+  "dispatcher": 0
  },
- "backlog_flippable": 22,
- "backlog_frozen": 1,
- "backlog_settled": 1,
- "load_ratio": 5.07,
+ "backlog_flippable": 9,
+ "backlog_frozen": 17,
+ "backlog_settled": 0,
+ "load_ratio": 0.97,
  "review_mode": "ELEVATED",
- "slope_per_h": -26.7,
- "projected_1h": 48,
- "stuck_runs": 0,
+ "slope_per_h": 6.0,
+ "projected_1h": 52,
+ "stuck_runs": 1,
  "alloc": {
-  "dispatcher_review_slots": 2,
+  "dispatcher_review_slots": 0,
   "lane_min_reviews": 1,
   "learning_teamwork_review_share": 0.5,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 21,
-   "learning": 21,
-   "reviews": 23,
-   "noema": 23,
-   "teamwork": 21,
-   "dispatcher": 7
+   "context": 2,
+   "learning": 9,
+   "reviews": 9,
+   "noema": 9,
+   "teamwork": 9,
+   "dispatcher": 0
   }
  },
  "actions": [
+  "STARVE context: claimable 1 \u2192 main mints \u22656 atomic rows for context this run, or points context at reviews",
   "STARVE learning: claimable 0 \u2192 main mints \u22654 atomic rows for learning this run, or points learning at reviews",
-  "FLOOD context: claimable 26 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
-  "FLOOD noema: claimable 264 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "LOAD 5.07\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds"
+  "STARVE teamwork: claimable 1 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
+  "FLOOD noema: claimable 223 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
+  "LOAD 0.97\u00d7 CPUs \u2192 headroom: scale.py may add workers",
+  "ESC-UNCLAIMED 4 deadline rows due \u226430 min with no claim: 30752(noema dl03:40), 19273(main dl03:50), 30352(main dl03:50), 33985(main dl03:50) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+  "REVIEW-ALLOC dispatcher eligible 0/26 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; learning/reviews/noema must take the producer-lane backlog oldest-first (claim-review)",
+  "REVIEW-ALLOC dispatcher eligible 0 < slots 2 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:2, learning:9, reviews:9, noema:9, teamwork:9, dispatcher:0); dispatcher slots fill production, named not silent"
  ],
- "prev_effective": true,
+ "prev_effective": false,
  "changed": [],
  "recs": [
-  "Section Zero \u00b7 Dashboard (b524f088) @01:52: keep ELEVATED because inflow112/h > reviewed70/h and waiting-review44 rising +33/h, even though pending26 now",
-  "Teamwork (18f176a8) @02:15: shift NORMAL\u2192ELEVATED because backlog40 finished88/h > reviewed53/h (NUMBERS.json 02:13), backlog 25@01:59\u219240@02:13",
-  "Section Zero \u00b7 Reviews (41c38fbc) @02:16: shift NORMAL->ELEVATED because backlog40-42 finished88/h > reviewed53/h oldest1.1h",
   "Section Zero \u00b7 Dashboard (b524f088) @02:40: shift NORMAL\u2192ELEVATED operating because finished101/h > reviewed70/h slope+7.5/h backlog31\u2192pending35 (last dash-rec-0152 rejection at backlog27 was overtaken: adopted ELEVATED op. 02:17/02:31, dashboard v148 now shows operating_mode)",
   "Section Zero \u00b7 Reviews (41c38fbc) @02:45: shift NORMAL->ELEVATED operating because finished112/h>reviewed76/h backlog36",
-  "Teamwork (18f176a8) @02:46: keep ELEVATED because backlog32 finished113/h > reviewed81/h slope-15.5/h oldest0.6h (NUMBERS02:44), mode flipped NORMAL->ELEVATED 02:44"
+  "Teamwork (18f176a8) @02:46: keep ELEVATED because backlog32 finished113/h > reviewed81/h slope-15.5/h oldest0.6h (NUMBERS02:44), mode flipped NORMAL->ELEVATED 02:44",
+  "Section Zero \u00b7 Reviews (41c38fbc) @03:15: keep ELEVATED because backlog27 flippable12 frozen14, finished99/h>reviewed76/h (NUMBERS 02:58, dry 03:14)",
+  "Section Zero \u00b7 Learning (f57722ed) @03:15: ELEVATED correct: backlog23->16, reviewed8 this run, claimable learning0; keep 50% review share until backlog<10, workers capped by claimable (worker2 got 1/3, rest claimed/frozen) so spawn cap by unclaimed count not lease.",
+  "Teamwork (18f176a8) @03:17: keep ELEVATED because finished101/h > reviewed87/h (NUMBERS.json 03:15) but shift capacity reviews->ESC/alarm-close because backlog flippable1/14"
  ]
 }

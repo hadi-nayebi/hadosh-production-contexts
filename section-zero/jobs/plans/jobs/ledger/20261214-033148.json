@@ -1,0 +1,201 @@
+[
+ {
+  "job_id": "TLDR-0259-1214",
+  "author": "ravi",
+  "files": [
+   "context/B003.md",
+   "context/B010.md",
+   "context/B020.md",
+   "context/reports/TLDR-0259-1214.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 292,
+  "lines_removed": 219,
+  "beat_bytes": {
+   "B003.md": [
+    50911,
+    51045
+   ],
+   "B010.md": [
+    38423,
+    38596
+   ],
+   "B020.md": [
+    40008,
+    40877
+   ],
+   "TLDR-0259-1214.md": [
+    0,
+    337
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close B003/B010/B020 gaps, re-own 31642/12073",
+  "enqueued_at": 1797235257.7909071
+ },
+ {
+  "job_id": "ESC-GH-STAMP-GATE-0310-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-GH-STAMP-GATE-0310-R.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-GH-STAMP-GATE-0310-R.md": [
+    0,
+    914
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "35241 check: Noema Drive HQ n-1199 selftest ALL PASS cited, flipped done-unreviewed",
+  "enqueued_at": 1797236885.3044856
+ },
+ {
+  "job_id": "CTX-DOC-ALL-AGENTS",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B017.md",
+   "context/B018.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B035.md",
+   "context/reports/CTX-DOC-ALL-AGENTS.md",
+   "jobs/ctx/35448.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B001.md": [
+    46840,
+    47638
+   ],
+   "B002.md": [
+    51963,
+    52829
+   ],
+   "B017.md": [
+    38563,
+    39247
+   ],
+   "B018.md": [
+    39988,
+    40672
+   ],
+   "B019.md": [
+    43616,
+    44300
+   ],
+   "B035.md": [
+    45852,
+    46540
+   ],
+   "CTX-DOC-ALL-AGENTS.md": [
+    0,
+    1378
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "DOC/H rows in 7 beat files + follow-up 35448",
+  "enqueued_at": 1797236951.3272882
+ },
+ {
+  "job_id": "CTX-AUD-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "context/reports/CTX-AUD-B024.md",
+   "jobs/ctx/1569.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B024.md": [
+    31854,
+    35624
+   ],
+   "CTX-AUD-B024.md": [
+    0,
+    1352
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B024 AUDIO table: cut speech/pauses/pace/pulse, 1 gap opened",
+  "enqueued_at": 1797237024.6586473
+ },
+ {
+  "job_id": "CTX-AUD-B026",
+  "author": "ravi",
+  "files": [
+   "context/B026.md",
+   "context/reports/CTX-AUD-B026.md",
+   "jobs/ctx/1571.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B026.md": [
+    36778,
+    39721
+   ],
+   "CTX-AUD-B026.md": [
+    0,
+    1456
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "AUD B026 audio+pulse table, pace in band, 1 gap opened",
+  "enqueued_at": 1797237029.6101089
+ },
+ {
+  "job_id": "SYNC-MERGE-0331",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14110.md",
+   "jobs/ctx/14190.md",
+   "jobs/ctx/1573.md",
+   "jobs/ctx/1575.md",
+   "jobs/ctx/1577.md",
+   "jobs/ctx/1578.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/GAPCLOSE-MAIN2115-1213-R.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 39,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0331",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 50,
+  "lines_removed": 50,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

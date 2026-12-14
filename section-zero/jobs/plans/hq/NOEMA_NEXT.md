@@ -1,17 +1,17 @@
-# NOEMA_NEXT — generated 2026-12-14 03:15 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-14 03:28 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 1 / owned 1093 · pending split ravi 257 / noema 64
+Noema: done last hour 2 / owned 1093 · pending split ravi 246 / noema 63
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
 | 1 | GAPCLOSE-REV1758-1213-R | GAPCLOSE-REV1758-1213-R | B005 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
 | 2 | GAPCLOSE-REV2128-1213-R | GAPCLOSE-REV2128-1213-R | ALL |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 3 | GAPCLOSE-MAIN2115-1213-R | GAPCLOSE-MAIN2115-1213-R | ALL |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 3 | 19473 | AUDIO-U12-PAUSE | B099 | T0 | plans/playbooks/CTX.md |
 | 4 | 21675 | SKEL-U05-CAPTION-KEYS | B049-B056 | T0 | plans/playbooks/CTX.md |
 | 5 | 25897 | ALT-ADD-U01-2-B001 | B001 | T1 | plans/playbooks/ALT.md |
 | 6 | 25937 | ALT-ADD-U01-2-B002 | B002 | T1 | plans/playbooks/ALT.md |
