@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "XCHK-STALE-2130",
+  "author": "ravi",
+  "files": [
+   "context/reports/XCHK-STALE-2130.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "XCHK-STALE-2130.md": [
+    0,
+    347
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit91 xchk agree4/6 LOG fresh, liaison acked, L-681",
+  "enqueued_at": 1797216488.5332346
+ },
+ {
+  "job_id": "GHOST-SETTLE-2030",
+  "author": "ravi",
+  "files": [
+   "context/reports/GHOST-SETTLE-2030.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GHOST-SETTLE-2030.md": [
+    0,
+    897
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "GHOST-SETTLE-2030 row26657: 25222 requeued-pending, 12750 done-unreviewed, 8484 parked waiting-boundary, 21888 claimed-live dl22:10; 24482 superseded citing 26657",
+  "enqueued_at": 1797217685.7324743
+ },
+ {
+  "job_id": "LAYER-U05-HADI2141-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30065.md",
+   "jobs/ctx/30105.md",
+   "jobs/ctx/30145.md",
+   "jobs/ctx/30185.md",
+   "jobs/ctx/30225.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Mint LAYER U05 film rows 30065/30105/30145/30185/30225 (Hadi 21:41 items 1-5; lane noema, waiting_for AUDIO-BASE-100, src v6 PDF + feedback)",
+  "enqueued_at": 1797217749.6677551
+ },
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-U05-FLAGS-V5.md",
+   "context/reports/UPDF-U05-V6-HADI2141.md",
+   "context/units/unit-05/fresh_check_storyboard_v6.md",
+   "context/units/unit-05/v6work/gate_v6.txt",
+   "jobs/ctx/28845.md",
+   "jobs/ctx/28885.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "UPDF-U05-FLAGS-V5.md": [
+    0,
+    695
+   ],
+   "UPDF-U05-V6-HADI2141.md": [
+    0,
+    1138
+   ],
+   "fresh_check_storyboard_v6.md": [
+    0,
+    3233
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 5 v6 storyboard: FLAGS_V5 (16 flags), 15 TARGET panels for Hadi 21:41 items 1-5 (21:52 phantom origin), VISUAL_NARRATION_v6 per-panel blocks, score 79 capped, gate PASS; rows 28885+28845 done-unreviewed",
+  "enqueued_at": 1797217768.1830912
+ },
+ {
+  "job_id": "UPDF-NARR-U03",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-NARR-U03.md",
+   "context/units/unit-03/VISUAL_NARRATION_v5.md",
+   "context/units/unit-03/fresh_check_v5_narration.md",
+   "jobs/ctx/28805.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "UPDF-NARR-U03.md": [
+    0,
+    2084
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    22772,
+    23000
+   ],
+   "fresh_check_v5_narration.md": [
+    0,
+    11006
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 3 visual narration appendix to approved v5 (row 28805): VISUAL_NARRATION_v5.md + build script + fresh check 0 OFF + producer report; gate exit 0; appendix PDF sha256 077c9081 in your_files",
+  "enqueued_at": 1797217777.6635392
+ },
+ {
+  "job_id": "SYNC-MERGE-2211",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12750.md",
+   "jobs/ctx/24602.md",
+   "jobs/ctx/26617.md",
+   "jobs/ctx/26897.md",
+   "jobs/ctx/28565.md",
+   "jobs/ctx/CAP-U04-B037-B040-MAIN2155-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2151-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2201-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2143-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2203-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2145-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2205-1213.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 217,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2211",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-04/VISUAL_NARRATION_v7.md",
+   "context/units/unit-04/build_pdf_u04_v7.py",
+   "context/units/unit-04/desc_v7.json",
+   "context/units/unit-04/evidence_v7/tag_contrast_v7.json",
+   "hq/FOCUS.md",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 2932,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v7.md": [
+    0,
+    15329
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
