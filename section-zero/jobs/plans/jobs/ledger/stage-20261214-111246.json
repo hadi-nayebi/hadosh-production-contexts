@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B097a-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B097a-4 B097.1 word-tied pulses lantern/shore",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "011c310521d6f98ff6d86f7c51e6761fc876e87c"
+ }
+]

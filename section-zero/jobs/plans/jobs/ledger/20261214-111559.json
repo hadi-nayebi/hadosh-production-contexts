@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-111246.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 011c310 ledger (1 jobs)",
+  "enqueued_at": 1797264766.611102
+ },
+ {
+  "job_id": "MANIFESTO-1100-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-1100-1214.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1113-1214 MANIFESTO-1100-1214",
+  "enqueued_at": 1797264886.4421945
+ },
+ {
+  "job_id": "LAYER-B097-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3573.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1113-1214 LAYER-B097-3",
+  "enqueued_at": 1797264890.850903
+ },
+ {
+  "job_id": "LAYER-B097-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3574.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1113-1214 LAYER-B097-4",
+  "enqueued_at": 1797264891.837724
+ },
+ {
+  "job_id": "LAYER-B097a-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3578.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1113-1214 LAYER-B097a-2",
+  "enqueued_at": 1797264892.7743208
+ },
+ {
+  "job_id": "LAYER-B097a-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3579.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review REV-1113-1214 LAYER-B097a-3",
+  "enqueued_at": 1797264893.6010606
+ },
+ {
+  "job_id": "GATE-ELIGIBLE-DENOM-1113",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49093.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review REV-1113-1214 GATE-ELIGIBLE-DENOM-1113",
+  "enqueued_at": 1797264894.8037944
+ },
+ {
+  "job_id": "SYNC-MERGE-1115",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3133.md",
+   "jobs/ctx/3134.md",
+   "jobs/ctx/3135.md",
+   "jobs/ctx/3136.md",
+   "jobs/ctx/3368.md",
+   "jobs/ctx/3369.md",
+   "jobs/ctx/3572.md",
+   "jobs/ctx/3580.md",
+   "jobs/ctx/3601.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/48466.md",
+   "jobs/ctx/48813.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 15 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1115",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 249,
+  "lines_removed": 238,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
