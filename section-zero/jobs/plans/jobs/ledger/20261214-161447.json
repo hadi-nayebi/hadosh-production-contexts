@@ -1,0 +1,218 @@
+[
+ {
+  "job_id": "CTXREV-1543-1214",
+  "author": "ravi",
+  "files": [
+   "context/B107.2.md",
+   "context/reports/CTXREV-1543-1214.md",
+   "jobs/ctx/54616.md",
+   "jobs/ctx/54696.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B107.2.md": [
+    9113,
+    9519
+   ],
+   "CTXREV-1543-1214.md": [
+    0,
+    776
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: REF recounts U11/U13/U14 + 50494 settle L-830 + L-832"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797282237.643374
+ },
+ {
+  "job_id": "UPDF-VERIFY-U03-ANCHORS",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "context/B024.md",
+   "context/B026.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/B029.md",
+   "context/B030.md",
+   "context/B032.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B023.md": [
+    37441,
+    38284
+   ],
+   "B024.md": [
+    36561,
+    37490
+   ],
+   "B026.md": [
+    42986,
+    43967
+   ],
+   "B027.md": [
+    36369,
+    37531
+   ],
+   "B028.md": [
+    38581,
+    38708
+   ],
+   "B029.md": [
+    36725,
+    36852
+   ],
+   "B030.md": [
+    35630,
+    35757
+   ],
+   "B032.md": [
+    46419,
+    46546
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1543-1214 anchors corrected 17/17",
+  "enqueued_at": 1797282273.0717595
+ },
+ {
+  "job_id": "MANIFESTO-1600-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1600-1214.md",
+   "jobs/ctx/54696.md",
+   "jobs/ctx/MANIFESTO-1600-1214.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-1600-1214.md": [
+    0,
+    538
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797282327.4530473
+ },
+ {
+  "job_id": "ATOM-B049-2-V",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54816.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review REV-1543-1214 ATOM-B049-2-V",
+  "enqueued_at": 1797282228.5718987
+ },
+ {
+  "job_id": "REVIEW-AUDIO-BASE-20",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-AUDIO-BASE-20.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-AUDIO-BASE-20.md": [
+    0,
+    1131
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-1543-1214 REVIEW-AUDIO-BASE-20",
+  "enqueued_at": 1797282243.7673745
+ },
+ {
+  "job_id": "GATE-FUTURE-UPDATED-1607",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54863.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint future-updated gate",
+  "enqueued_at": 1797282611.9435384
+ },
+ {
+  "job_id": "CONVERGE-1605-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B022.md",
+   "jobs/ctx/54856.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B001.md": [
+    56380,
+    57308
+   ],
+   "B022.md": [
+    40023,
+    41023
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 54416 gen-audio done eff-yes into B001/B022, lessons L-830..L-836, hub regen",
+  "enqueued_at": 1797282634.1712031
+ },
+ {
+  "job_id": "GATE-CHANNEL-PROOF-1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54903.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint channel-proof gate dl17:10",
+  "enqueued_at": 1797282660.4536934
+ },
+ {
+  "job_id": "SWEEP-1614",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p07.json",
+   "context/units/unit-06/panels_v5/spec_p08.json",
+   "context/units/unit-06/panels_v5/tips_p06.json",
+   "context/units/unit-06/panels_v5/tips_p07.json",
+   "context/units/unit-06/slot_v2/slot_v2.py"
+  ],
+  "lines_added": 923,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

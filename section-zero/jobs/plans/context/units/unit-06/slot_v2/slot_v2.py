@@ -272,13 +272,13 @@ for i in range(3):
     for k, wtxt in enumerate(WORDS[i]):
         phi = k * STEP
         bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d' % (i, k)
-        t.data.body = wtxt; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
-        t.data.size = 0.092; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
+        t.data.body = wtxt.replace(' ', '\n'); t.data.space_line = 0.85; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
+        t.data.size = 0.112 if ' ' not in wtxt else 0.084; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
         t.data.resolution_u = 6
         bpy.context.view_layer.update()
         wdt = t.dimensions.x
-        if wdt > RWID * 0.86:
-            t.data.size *= RWID * 0.86 / wdt
+        if wdt > RWID * 0.74:
+            t.data.size *= RWID * 0.74 / wdt
         link(t, WORD); t.parent = piv
         n = Vector((0, -math.cos(phi), math.sin(phi))); tv = Vector((0, math.sin(phi), math.cos(phi)))
         mtx = Matrix((Vector((1, 0, 0)), tv, n)).transposed().to_4x4()
@@ -308,9 +308,9 @@ sphere('knob', (0.07, 0.0, 0.94), 0.085, KNOB, parent=LP)
 LP.rotation_euler = (math.radians(-6), 0, 0)  # rest: slightly back
 
 # place machine: right third, front turned toward camera
-M.location = (2.05, 0.65, -0.25)
+M.location = (2.05, 0.65, -0.70)
 M.rotation_euler = (0, 0, math.radians(-10))
-M.scale = (1.17, 1.17, 1.17); print("MSCALE", M.scale[:], "KEY")
+M.scale = (1.45, 1.45, 1.45); print("MSCALE", M.scale[:], "KEY")
 
 # ---------------- lights ----------------
 def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None):

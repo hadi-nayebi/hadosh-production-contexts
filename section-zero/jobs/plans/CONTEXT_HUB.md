@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 15:58 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 16:08 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7377** files — done 5043 · to review 3 · running 1 · claimed 7 · pending 153 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 294 · pending-redo 1 · redo 3 · retired 5 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
+- Jobs: **7380** files — done 5047 · to review 1 · running 1 · claimed 8 · pending 153 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 294 · pending-redo 1 · redo 3 · retired 5 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,7 +85,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | VC-CHOREO-U01 (15:05) |
+| 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | ESC-MANIFESTO16-1545 (15:42) |
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | REVIEW-CUE-EXTRAS-1442 (16:02) |
 | 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | ESC-GENAUDIO-U01U03-1535 (16:02) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | ESC-AUD-PACE-B047-1430 (15:04) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 16:07 ONSET-SUSPECT-GATE-1543 (ALL, done)
+- 16:07 CTXREV-1543-1214 (ALL, done)
+- 16:04 MANIFESTO-1600-1214 (ALL, done-unreviewed)
 - 16:02 REVIEW-CUE-EXTRAS-1442 (B016, done)
 - 16:02 ESC-GENAUDIO-U01U03-1535 (B022, done)
 - 16:02 REF-RECOUNT-U11-1543 (U11, done)
+- 16:01 REF-RECOUNT-U14-1243 (U14, done)
+- 16:01 REF-RECOUNT-U13-1543 (U13, done)
 - 15:59 HQ-ALWAYS-ON-1550 (HQ, done)
 - 15:59 ONSET-SUSPECT-SCALE-1448 (ALL, done)
-- 15:53 REF-RECOUNT-U14-1243 (U14, done-unreviewed)
-- 15:53 REF-RECOUNT-U10-1243 (U10, done)
-- 15:53 REF-RECOUNT-U13-1543 (U13, done-unreviewed)
-- 15:53 ONSET-SUSPECT-GATE-1543 (ALL, done)
-- 15:53 CTXREV-1543-1214 (ALL, done-unreviewed)
 
 ## Cross-project
 
