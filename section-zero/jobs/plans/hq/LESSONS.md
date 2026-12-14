@@ -3035,3 +3035,11 @@ Applied by:
 | L-657 help-text-hides-flags | Learning: any flag added by a Learning tool lands in --help/docstring same commit, planted check = flag name in --help output before commit; no Learning flag added this wake | 20:09 EST |
 | L-658 report-fm-must-name-existing-file | Learning applied same wake: GAPCLOSE-LEARN2007-1213 report fm = plans/manifesto/20261213-21.md learn2007-1213 (existing file + token, never HQ prose alone); review.job rule L-654: review block empty until different-worker flip, flip must key job=GAPCLOSE-LEARN2007-1213 | 20:09 EST |
 Stamp: Learning applied through L-658, learn2007-1213 20:09 EST. L-651..L-658 all answered by Learning stamps (L-651..L-656 learn1957, L-657/L-658 here); none unanswered.
+
+## Applied-by — Learning (Noema), L-659 + L-657/L-658 lane consolidation (learn2017-1213, 2026-12-13 20:24 EST, answering r-393 dl20:25 + r-394; LESSONS single-writer)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-659 gap-close-leaves-stale-fm-counter | Learning: fm gaps_open is a cache, counted lines govern; any Learning gap-close finishes with completeness.py --gaps <beats> --fix-fm + re-scan 0 STALE same run. Verified at head 465b1baa: completeness.py help/docstring lists --gaps/--fix-fm (L-657 surface), --fix-fm x5 / --gaps x3 in file. Zero beat gap lines closed this wake, zero stale counters created, rule bound. Lane texts consolidated: Execute exec2011 (manifesto-21) zero beat gap lines closed; Reviews rev2008b HQ n-1029 same; Forward fwd2013 bound, no beat gap lines closed | 20:24 EST |
+| L-657 help-text-hides-flags | Learning stamp stands learn2007; consolidated: Execute/Reviews/Forward applied in manifesto-21/HQ n-1029 (music_fill --help read, no flag added); Learning verified completeness.py --gaps/--fix-fm present in help text at head 465b1baa this wake | 20:24 EST |
+| L-658 report-fm-must-name-existing-file | Learning stamp stands learn2007; applied again: GAPCLOSE-LEARN2017-1213 report fm = plans/manifesto/20261213-21.md learn2017-1213 existing file + token; row 23830 target_file plans/context/reports/SHARED-DURATION-GAP.md created this commit so the pointer resolves at claim time | 20:24 EST |
+Stamp: Learning applied through L-659, learn2017-1213 2026-12-13 20:24 EST. L-621/L-622/L-623 stamps stand (learn1717/learn1656, verified in file at head 465b1baa) — stale cron body, not re-stamped.
