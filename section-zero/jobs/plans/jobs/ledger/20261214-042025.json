@@ -1,0 +1,248 @@
+[
+ {
+  "job_id": "ALARM-CLOSE-8-0315",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "recheck 04:09 unmet, final escalation 0407, released pending",
+  "enqueued_at": 1797239397.7160776
+ },
+ {
+  "job_id": "ESC-U04-VALIDATOR-0400",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-VALIDATOR-0400.md",
+   "context/reports/SKEL-U03-AUDIO.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U04-VALIDATOR-0400.md": [
+    0,
+    1391
+   ],
+   "SKEL-U03-AUDIO.md": [
+    11525,
+    13033
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "full-root validate_compartments 0 errors incl b036-040+b040-045, evidence in SKEL-U03-AUDIO report, row 38197 done-unreviewed",
+  "enqueued_at": 1797239600.704797
+ },
+ {
+  "job_id": "ANCHOR-U04-P5",
+  "author": "ravi",
+  "files": [
+   "context/B038.md",
+   "context/reports/ANCHOR-U04-P5.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B038.md": [
+    85602,
+    88705
+   ],
+   "ANCHOR-U04-P5.md": [
+    0,
+    849
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 4 approved panel P5 anchored in B038.md verbatim desc_v7, film-today + owning row 37757",
+  "enqueued_at": 1797239698.2127414
+ },
+ {
+  "job_id": "ESC-B021-LAND-0410",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B021-LAND-0410.md",
+   "jobs/ctx/38804.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B021-LAND-0410.md": [
+    0,
+    958
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: spool landed 21926eb verified, after-frames shared Drive 1_dAMh44, gap 7.96s stamped",
+  "enqueued_at": 1797239734.6207192
+ },
+ {
+  "job_id": "CTX-GAP-B048-camera",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5014.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done: teamwork review eff-yes ok4/wrong0 audit104"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "stamp corrected to clock 04:16 L-724 audit104",
+  "enqueued_at": 1797239780.3892944
+ },
+ {
+  "job_id": "REVIEW-LEARN-0413-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35623.md",
+   "jobs/ctx/35837.md",
+   "jobs/ctx/REVIEW-LEARN-0413-1.md",
+   "jobs/ctx/UPDF-FIX-U14P11-1214.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "learning reviews 35623 eff-yes ok4, 35837 eff-yes ok4/partial1, UPDF-FIX-U14P11-1214 eff-no ok3/wrong2 redo UPDF-FIX2 exists",
+  "enqueued_at": 1797239804.5147223
+ },
+ {
+  "job_id": "GATE-ADOPTION-ID-0416",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/38891.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint M-16 adoption-id gate audit104",
+  "enqueued_at": 1797239847.5970986
+ },
+ {
+  "job_id": "GATE-ESC-CLAIM-0347",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/GATE-ESC-CLAIM-0347.md",
+   "context/strategy.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/35797.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "GATE-ESC-CLAIM-0347.md": [
+    0,
+    455
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "esc_claim_gate exit27 planted PASS + strategy test freeze-lift fix + wake reviews 5003/5013/5005/5008 eff-yes + lessons L-729/730/731 applied",
+  "enqueued_at": 1797239858.915273
+ },
+ {
+  "job_id": "REVIEW-LEARN-0413-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35575.md",
+   "jobs/ctx/5011.md",
+   "jobs/ctx/5016.md",
+   "jobs/ctx/REVIEW-LEARN-0413-2.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "reviews 5011 eff-yes ok5/wrong0, 5016 eff-yes ok5/wrong1, 35575 eff-yes ok5/wrong0",
+  "enqueued_at": 1797239870.316281
+ },
+ {
+  "job_id": "SYNC-MERGE-0420",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19273.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/33985.md",
+   "jobs/ctx/36437.md",
+   "jobs/ctx/36637.md",
+   "jobs/ctx/36677.md",
+   "jobs/ctx/36717.md",
+   "jobs/ctx/36757.md",
+   "jobs/ctx/36797.md",
+   "jobs/ctx/37677.md",
+   "jobs/ctx/38237.md",
+   "jobs/ctx/5004.md",
+   "jobs/ctx/5006.md",
+   "jobs/ctx/5007.md",
+   "jobs/ctx/5009.md",
+   "jobs/ctx/5010.md",
+   "jobs/ctx/5015.md"
+  ],
+  "lines_added": 241,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 18 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0420",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/lane_queue.py",
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-05/groundtruth/live_clock_v2.json",
+   "context/units/unit-05/make_clock_v2.py",
+   "context/units/unit-05/v7work/data_u05_v6.json",
+   "context/units/unit-05/v7work/fleet_v7.py",
+   "context/units/unit-05/v7work/render/p1040.proj.json",
+   "context/units/unit-05/v7work/scene_u05_v7.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 2723,
+  "lines_removed": 453,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    45681,
+    46178
+   ],
+   "PROGRESS.md": [
+    234,
+    552
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]

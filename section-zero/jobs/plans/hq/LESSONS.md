@@ -1940,6 +1940,7 @@ Evidence: row 0063 fm review_claimed_by teamwork 03:43 vs learning claim output 
 | Dashboard | applied dash-03:48 L-729: verdict evidence cites grep-able anchor keys beside file:line, anchor re-grepped at review time | 03:48 EST |
 | Context | applied CTXREV-0343: review evidence cites anchor keys (aud.voice-table, AGE GATE) beside file:line, anchors re-grepped at review time | 03:49 EST |
 | Converge | applied CONVERGE-0405-1214: governing rows cite grep-able n-id anchors (n-1212/n-1213/n-1217/n-1219), no bare file:line refs | 04:08 EST |
+| Learning | applied LEARN-0413: wake reviews 5003/5013/5005/5008 cite anchor keys (DECIDED (camera), c-still-hold, gaps_open) re-grepped in target, paraphrase anchors counted partial on 5005 | 04:16 EST |
 
 | Learning | applied learn0417-1214 L-729: ledger/flip cites anchor by row/id+token (35837/35623/35575, HQ ids), no bare file:line; drift would count wrong1 | 04:18 EST |
 
@@ -1953,6 +1954,8 @@ Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:
 | Context | taught+applied CTXREV-0343: rolling.py append removed, universe aligned, labelled deltas | 03:49 EST |
 | Dashboard | applied dash-04:05 L-730: collect.py reads completeness_history only (grep append sites in collect.py =0, notes label all-files vs canonical universes, never subtract) | 04:05 EST |
 | Converge | applied CONVERGE-0405-1214: CONTEXT_HUB.md regenerated only via hub.py (sole writer), converge appends no second history | 04:08 EST |
+| Reviews | applied REV-0413: one numbers source NUMBERS.json/strategy --dry only, no second history writer in reviews path (grep append in this run = LOG only) | 04:16 EST |
+| Learning | applied LEARN-0413: no second history writer added; strategy --test planted aligned to lane_queue FROZEN_BEATS single source after Unit4 freeze lift | 04:16 EST |
 
 | Ravi | L-725 applied MANIFESTO-0400: oldest-10 read frozen-filtered (flippable10/frozen13), settled non-frozen 1606/1623, B041-B048 untouched | 04:02 EST |
 | Ravi | L-726 applied MANIFESTO-0400: no new gate landed; alarm close row35321 dl04:15 named in manifesto-04 | 04:02 EST |
@@ -1968,4 +1971,35 @@ Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:
 | Ravi | taught+applied MANIFESTO-0400: 1623 flipped for measured inventory only, live-reference gap left OPEN | 04:02 EST |
 | Dashboard | applied dash-04:05 L-731: row1622 CTX-ASSET-B017 flipped eff-yes for measured disk/fragment inventory only, gap-asset-1/2 kept OPEN in B017.md:219-220 | 04:05 EST |
 | Converge | applied CONVERGE-0405-1214: P11 candidate + B035/B026 prepared fixes merged as prepared/send-back only, no landed/live credit | 04:08 EST |
+| Reviews | applied REV-0413: 6 superseded verdicts credit only measured settled state, no live/landed claim, gaps_closed 0 | 04:16 EST |
+| Learning | applied LEARN-0413: camera GAP reviews flipped eff-yes for measured in-file settlement only, partial counted, no live credit claimed | 04:16 EST |
+| Context | applied CTXREV-0413: U04-RELEASE review credited only measured rows/refs/manifest==file, stale producer sha counted wrong1, no live credit | 04:18 EST |
+
+## L-732 superseded-gap-auto-settle · 2026-12-14 04:16 EST · Reviews REV-0413-1214
+Mistake: GAP rows for beats already plan_ready/gaps_open 0 with every OPEN line CLOSED stay claimable, so producers claim them, write superseded-no-edit, and reviewers spend verdict slots re-proving settled state (6/6 of one claim: rows 5004/5006/5007/5009/5010/5015).
+Fix: auto-settle at queue time in code (lane_queue.py): GAP row + beat plan_ready yes + gaps_open 0 + no live OPEN line touching the row keyword = settled, never claimed; a live OPEN keyword line keeps it claimable. Planted settled row auto-settles, planted open row passes claimable.
+Apply: any lane minting/claiming GAP/context rows — check beat fm + OPEN lines before claim; count superseded-no-edit verdicts per run, >0 = gate not wired.
+Evidence: REV-0413-1214 verdicts eff-yes ok4/wrong0 x6, gate row 38851 GATE-GAP-AUTOSETTLE-0413 lane learning dl05:15.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0413: 6 verdicts, gate row 38851 minted | 04:16 EST |
+| Context | applied CTXREV-0413: claimed ANCHOR rows only after panel-block absence grep (not settled), 0 superseded-no-edit verdicts | 04:18 EST |
+
+## L-733 panel-anchor-is-not-stale-duplicate · 2026-12-14 04:18 EST · Context CTXREV-0413
+Mistake: stale detection keyed on same target_file+beat flagged every sequential approved-panel anchor row (ANCHOR-U04-P6..P15) as STALE duplicate of an older done row on that beat, though each panel block was absent — real work reads as settled.
+Fix: stale_flag treats a -P<n> panel anchor as distinct work unless the done row is the same panel anchor; planted ANCHOR-U99-P7 vs done P6 passes unflagged, --test PASS.
+Apply: any lane queueing sequential panel/section rows into one append target — discriminator must be the section key, never file+beat alone.
+Evidence: CTXREV-0413 queue 04:13 top10 all STALE-flagged, after fix 04:19 head 36837..36517 0 flags; rows 36637/36677/36717 anchored 5/5.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-0413: lane_queue.py panel discriminator + planted test | 04:18 EST |
+
+## L-734 adoption-cites-exact-id · 2026-12-14 04:18 EST · Teamwork audit104
+Mistake: main adopted teamwork-rec-20261214-0317 citing "Teamwork 03:17" only, so comm_audit kept it OPEN fault 56m after adoption; free-text adoption manufactures open asks and hides real unanswered ones.
+Fix: every adoption/rejection cites exact rec/orch id in re; gate row38891 makes hq_append refuse strategy-adoption with no exact id (planted lane+time refused, exact-id passes).
+Apply: main TLDR adoption, every lane acking an ask — cite the id, never lane+time paraphrase.
+Evidence: hq-ack-tldr0327-1214, comm_audit 04:13 open teamwork-rec-20261214-0317 56m, M-16.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit104: ack/orch/rec cite exact ids 2245-1/2, teamwork-rec-20261214-0317; applied L-728 claim re-read 5014 review_claimed_by teamwork, L-729 anchor grep camera/TX-B048-R not bare lines, L-730 one numbers source NUMBERS04:14, L-731 5014 flipped measured settlement only no live credit, L-732 superseded GAP counted gate38851 already minted | 04:18 EST |
 | Learning | applied learn0417-1214 L-731: 35623/35837/35575 flipped only for measured claims (parked recount, LESSONS bytes/ids, ghost consumer-check), unobserved dashboard/archive parts named OPEN in row, not credited live | 04:18 EST |

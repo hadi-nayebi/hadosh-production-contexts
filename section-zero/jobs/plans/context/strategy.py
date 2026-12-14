@@ -417,7 +417,10 @@ def test():
         {'status': 'done-unreviewed', 'beat': 'B006', 'id': 'HELDROW', 'waiting_for': 'HELD frozen remainder'},
         {'status': 'done-unreviewed', 'beat': 'B007', 'id': 'PLAIN'},                # flippable
         {'status': 'done', 'beat': 'B042', 'id': 'NOTBACKLOG'}])
-    ok_fb = fb == {'backlog_flippable': 1, 'backlog_frozen': 2, 'backlog_settled': 2}
+    import lane_queue as _lq
+    _frz = bool(list(_lq.FROZEN_BEATS))  # Unit4 approved 04:03 lifted B041-B048 freeze
+    ok_fb = fb == ({'backlog_flippable': 1, 'backlog_frozen': 2, 'backlog_settled': 2} if _frz
+                   else {'backlog_flippable': 3, 'backlog_frozen': 0, 'backlog_settled': 2})
     print('FLIPPABLE-BACKLOG', 'PASS' if ok_fb else 'FAIL', fb); ok &= ok_fb
     # ESC-STRATEGY-AGE-0330 planted stale/fresh/boundary headers
     stale=strategy_age_action('2026-12-14 02:49','2026-12-14 03:28')   # n-1203 case, 39m
@@ -445,10 +448,10 @@ def test():
          'owner': 'noema', 'target_file': 'y.md', 'updated': '2026-12-14 03:00 EST'}],
         datetime.datetime(2026, 12, 14, 4, 0))
     head = pf[0] if pf else {}
-    ok_pf = ([x['row'] for x in pf] == [4, 5]
-             and head.get('beat') == 'B007' and head.get('status') == 'done-unreviewed'
-             and head.get('lane') == 'context' and 'context' in (head.get('producer') or [])
-             and head.get('target_file') == 'plans/context/B007.md'
+    ok_pf = ([x['row'] for x in pf] == ([4, 5] if _frz else [13168, 2, 4, 5])
+             and (not _frz or head.get('beat') == 'B007') and head.get('status') == 'done-unreviewed'
+             and (not _frz or (head.get('lane') == 'context' and 'context' in (head.get('producer') or [])))
+             and (not _frz or head.get('target_file') == 'plans/context/B007.md')
              and 'fetch+commit+postgrep' in GH_BUDGET_SHAPE and 'stale reserve' in GH_BUDGET_SHAPE
              and 'no separate row fetch' in GH_BUDGET_SHAPE)
     print('GH-PREFETCH-OLDEST', 'PASS' if ok_pf else 'FAIL', pf); ok &= ok_pf

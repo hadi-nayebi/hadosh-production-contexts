@@ -412,9 +412,45 @@ def test_atom_src_cite():
     print('ATOM-SRC-CITE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
+def esc_claim_gate(text, now=None):
+    """GATE-ESC-CLAIM-0347 (row 35797, M-04 recurrence >=6): an ESC row
+    re-dated again and again with nobody claiming it (19273/30352/33985
+    dl 02:30->03:00->03:20->03:50, claimed_by empty throughout) because
+    strategy.py only flagged ESC-UNCLAIMED. Claim-or-reown in code: a
+    pending ESC*/GATE-ESC* row whose deadline is <=15 min away (or past)
+    with claimed_by empty refuses the commit -- stamping a new deadline
+    on it is refused until claimed_by names who owns it. Claimed rows,
+    far-deadline rows and non-ESC rows pass. Returns refusal str or ''."""
+    rid = fmval(text, 'id')
+    if not (rid.startswith('ESC-') or rid.startswith('GATE-ESC-')): return ''
+    if fmval(text, 'status') != 'pending': return ''
+    if fmval(text, 'claimed_by').strip(' "'): return ''
+    m = re.search(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', fmval(text, 'deadline'))
+    if not m: return ''
+    dl = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+    now = now or datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    if (dl - now).total_seconds() > 15 * 60: return ''
+    return (f'{rid} deadline {m.group(1)} EST within 15m/past with claimed_by empty: '
+            'claim it (claimed_by: <lane>) before re-dating -- flag != claim (M-04)')
+
+def test_esc_claim_gate():
+    now = datetime.datetime(2026, 12, 14, 4, 30)
+    bad = '---\nid: ESC-X-1\nstatus: pending\ndeadline: "2026-12-14 04:40 EST"\n---\n'
+    claimed = bad.replace('status: pending', 'status: pending\nclaimed_by: dispatcher')
+    far = bad.replace('04:40', '06:40')
+    past = bad.replace('04:40', '04:10')
+    nonesc = bad.replace('ESC-X-1', 'FIX-X-1')
+    ok = bool(esc_claim_gate(bad, now)) and bool(esc_claim_gate(past, now)) \
+        and not esc_claim_gate(claimed, now) and not esc_claim_gate(far, now) \
+        and not esc_claim_gate(nonesc, now)
+    print('ESC-CLAIM-GATE planted bad/past refused, claimed/far/nonesc pass:', 'PASS' if ok else 'FAIL')
+    return ok
+
 def main(argv):
     if argv == ['--test-atom-src-cite']:
         return 0 if test_atom_src_cite() else 1
+    if argv == ['--test-esc-claim']:
+        return 0 if test_esc_claim_gate() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -686,6 +722,13 @@ def main(argv):
             if _st:
                 print(f'jobcommit: REFUSED {job_id} - {_f} own Check fails: {"; ".join(_st)}; align stamp token/check, then commit again')
                 return 25
+    # ESC-CLAIM GATE (GATE-ESC-CLAIM-0347 row35797): see esc_claim_gate.
+    for _f in files:
+        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            _ec = esc_claim_gate(open(_f, errors='ignore').read())
+            if _ec:
+                print(f'jobcommit: REFUSED {job_id} - {_ec}; then commit again')
+                return 27
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

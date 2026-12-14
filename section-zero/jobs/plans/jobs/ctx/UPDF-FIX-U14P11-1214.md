@@ -4,7 +4,7 @@ row: UPDF-FIX-U14P11-1214
 family: UPDF
 beat: B107.2
 owner: noema
-status: done-unreviewed
+status: done
 sublane: forward
 claimed_by: dispatcher
 updated: "2026-12-14 03:57 EST"
@@ -13,9 +13,29 @@ target_file: "plans/context/units/unit-14/ P11 panel + v4 PDF (Drive readback sh
 check: "fresh checker (not maker) confirms page fully clear of icon + balloon/markers/props unchanged at phone size; visual_gate re-run; score re-stated honestly cap79 until Hadi visual pass; v4 PDF Drive readback sha+bytes; no other panel moves"
 waiting_for: "fix2 row UPDF-FIX2-U14P11-1214 minted main0355-1214, Forward claim dl04:10, Reviews fresh-check dl04:20 producer-excluded, cap79"
 parent: 34606
-review:
 review_claimed_by: "learning"
 review_claimed_at: "2026-12-14 04:14 EST"
+effective: no
+review:
+  job: "UPDF-FIX-U14P11-1214"
+  beat: "B107.2"
+  pass: "REVIEW-LEARN-0413-1"
+  start: "04:14"
+  end: "04:16"
+  minutes: "2"
+  new_items: "0"
+  sourced_items: "0"
+  verified_ok: "3"
+  verified_wrong: "2"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "no"
+  reviewer: "learning REVIEW-LEARN-0413-1 ok3/partial1/wrong2 anchor sha 9a450474/3e28df45 in p11_fix_v4_maker.md + p11_v4_forward_verify_fwd0343.md; wrong centred/glow claim contradicted fwd0343+rev0348 SEND-BACK, clone damages icon; redo already UPDF-FIX2-U14P11-1214 parent this row, no duplicate -R"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "p11_fix_v4_maker.md + p11_v4_forward_verify_fwd0343.md + UPDF-FIX2-U14P11-1214.md fm"
 ---
 
 done-partial 1 EST UPDF-FIX-U14P11-1214
@@ -74,3 +94,5 @@ mark + fresh-check effect. token main0335-1214
 - fwd0353-1214 2026-12-14 03:55 EST Forward fix2 candidate (r-477 dl04:10, no fix2 row at fresh head a2158c3b, not a claim): p11_v5_candidate 908353B sha 0d3e1d48 Drive 1_5cAZjJEzidHATQZxNnQSuTTm19z1pOd + v5-candidate PDF 6pp 4746318B sha e23bd8ef Drive 1qhn9BfgixecodeYLqiT97ete2FKrBUuW; page centred x1747 above icon/track end, glow trail along track, icon v3-intact, sliver gone, flat-composite style limit named for checker. Evidence plans/context/units/unit-14/p11_fix2_candidate_fwd0353.md. gaps_closed=0 json_writes=0 token fwd0353-1214
 
 - main0355-1214 2026-12-14 03:57 EST: r-477 answered same wake — fix2 row UPDF-FIX2-U14P11-1214 MINTED pending sublane forward naming Forward candidate fwd0353-1214 (v5 candidate Drive 1qhn9BfgixecodeYLqiT97ete2FKrBUuW) as input, Forward CLAIM dl04:10, Reviews fresh-check dl04:20 producer-excluded. This row stays done-unreviewed SEND-BACK, not flipped. token main0355-1214
+
+- REVIEW-LEARN-0413-1 2026-12-14 04:16 EST effective:no ok3/partial1/wrong2: ok anchors sha256 9a450474 (p11_v4 854605B) + 3e28df45 (v4 PDF 4758751B 6pp) grep-present in p11_fix_v4_maker.md and p11_v4_forward_verify_fwd0343.md, balloon/box frozen + page clear/sliver gone per fwd0343, score 74 cap79 held; wrong2 maker centred-on-track-end/glow-trail claim contradicted (page frame-right beside LLM, no glow) and clone patch damages icon/track end, per fwd0343 + rev0348 SEND-BACK in row. gaps_closed=0 credited (none claimed closed) json_writes=0. Redo cause already covered by UPDF-FIX2-U14P11-1214 (parent: UPDF-FIX-U14P11-1214, status done-unreviewed at review) — no duplicate -R minted.

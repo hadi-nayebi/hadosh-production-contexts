@@ -1,114 +1,219 @@
 {
- "t": "2026-12-14 03:58",
+ "t": "2026-12-14 04:14",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 23,
- "backlog_flippable": 10,
- "backlog_frozen": 13,
+ "backlog": 25,
+ "backlog_flippable": 25,
+ "backlog_frozen": 0,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.8,
- "finished_1h": 93,
- "reviewed_1h": 70,
- "slope_per_h": -6.0,
+ "oldest_h": 1.1,
+ "finished_1h": 74,
+ "reviewed_1h": 54,
+ "slope_per_h": -27.1,
  "review_mode": "ELEVATED",
  "claimable": {
-  "context": 33,
+  "context": 31,
   "learning": 1,
   "reviews": 5,
-  "noema": 213,
+  "noema": 249,
   "teamwork": 1,
-  "dispatcher": 2
+  "dispatcher": 3
  },
  "review_eligible": {
   "context": 8,
-  "learning": 10,
-  "reviews": 10,
-  "noema": 6,
-  "teamwork": 10,
-  "dispatcher": 1
+  "learning": 12,
+  "reviews": 11,
+  "noema": 11,
+  "teamwork": 12,
+  "dispatcher": 4
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
-  {
-   "row": "31642",
-   "id": "GAPCLOSE-EXEC2121-1213-R",
-   "lane": "noema",
-   "dl": "04:10",
-   "mins": 12
-  },
-  {
-   "row": "18859",
-   "id": "SKEL-U03-AUDIO",
-   "lane": "noema",
-   "dl": "04:10",
-   "mins": 12
-  },
   {
    "row": "19273",
    "id": "AUDIO-U07-PAUSE",
    "lane": "main",
    "dl": "04:15",
-   "mins": 17
+   "mins": 0
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "04:15",
-   "mins": 17
+   "mins": 0
   },
   {
    "row": "33985",
    "id": "ESC-B099-INTEGRATE-0200",
    "lane": "main",
    "dl": "04:15",
-   "mins": 17
-  },
-  {
-   "row": "30712",
-   "id": "UPDF-VERIFY-U03-FRAMES-2-R",
-   "lane": "noema",
-   "dl": "04:20",
-   "mins": 22
+   "mins": 0
   }
  ],
  "oldest10": [
   {
-   "row": "1606",
-   "id": "CTX-ASSET-B001",
-   "lane": "noema",
-   "beat": "B001",
+   "row": "5014",
+   "id": "CTX-GAP-B048-camera",
+   "lane": "context",
+   "beat": "B048",
    "status": "done-unreviewed",
-   "family": "ASSET",
+   "family": "GAP",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
+    "context",
     "dispatcher",
-    "noema",
     "ravi"
    ],
-   "target_file": "plans/context/B001.md",
-   "updated": "2026-12-14 03:37 EST",
-   "age_h": 0.4
+   "target_file": "plans/context/B048.md",
+   "updated": "2026-12-14 03:11 EST",
+   "age_h": 1.1
   },
   {
-   "row": "1623",
-   "id": "CTX-ASSET-B018",
-   "lane": "noema",
-   "beat": "B018",
+   "row": "5006",
+   "id": "CTX-GAP-B042-space",
+   "lane": "context",
+   "beat": "B042",
    "status": "done-unreviewed",
-   "family": "ASSET",
+   "family": "GAP",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
+    "context",
     "dispatcher",
-    "noema",
     "ravi"
    ],
-   "target_file": "plans/context/B018.md",
-   "updated": "2026-12-14 03:39 EST",
-   "age_h": 0.3
+   "target_file": "plans/context/B042.md",
+   "updated": "2026-12-14 03:13 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "5015",
+   "id": "CTX-GAP-B048-space",
+   "lane": "context",
+   "beat": "B048",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B048.md",
+   "updated": "2026-12-14 03:13 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "5009",
+   "id": "CTX-GAP-B044-camera",
+   "lane": "context",
+   "beat": "B044",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B044.md",
+   "updated": "2026-12-14 03:14 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "5004",
+   "id": "CTX-GAP-B041-space",
+   "lane": "context",
+   "beat": "B041",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B041.md",
+   "updated": "2026-12-14 03:14 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "5007",
+   "id": "CTX-GAP-B042-text",
+   "lane": "context",
+   "beat": "B042",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B042.md",
+   "updated": "2026-12-14 03:16 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "5010",
+   "id": "CTX-GAP-B044-space",
+   "lane": "context",
+   "beat": "B044",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B044.md",
+   "updated": "2026-12-14 03:16 EST",
+   "age_h": 1.0
+  },
+  {
+   "row": "5011",
+   "id": "CTX-GAP-B044-text",
+   "lane": "context",
+   "beat": "B044",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B044.md",
+   "updated": "2026-12-14 03:19 EST",
+   "age_h": 0.9
+  },
+  {
+   "row": "5016",
+   "id": "CTX-GAP-B048-text",
+   "lane": "context",
+   "beat": "B048",
+   "status": "done-unreviewed",
+   "family": "GAP",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B048.md",
+   "updated": "2026-12-14 03:19 EST",
+   "age_h": 0.9
   },
   {
    "row": "35575",
@@ -124,130 +229,10 @@
    ],
    "target_file": "plans/jobs/ctx/31642.md + 18859.md + 29892.md + 30712.md",
    "updated": "2026-12-14 03:39 EST",
-   "age_h": 0.3
-  },
-  {
-   "row": "1622",
-   "id": "CTX-ASSET-B017",
-   "lane": "noema",
-   "beat": "B017",
-   "status": "done-unreviewed",
-   "family": "ASSET",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "plans/context/B017.md",
-   "updated": "2026-12-14 03:41 EST",
-   "age_h": 0.3
-  },
-  {
-   "row": "29892",
-   "id": "UPDF-VERIFY-U03-FRAMES-1-R",
-   "lane": "dispatcher",
-   "beat": "B021",
-   "status": "done-unreviewed",
-   "family": "LAYER",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "staging b021-025 fragment via stage_writer.py (B021 tray boats/labels visibility)",
-   "updated": "2026-12-14 03:48 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "35750",
-   "id": "CTXREV-0343-1214",
-   "lane": null,
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "CTXREV",
-   "owner": "ravi",
-   "claimed_by": null,
-   "producer": [
-    "context",
-    "ravi"
-   ],
-   "target_file": "plans/context/rolling.py",
-   "updated": "2026-12-14 03:48 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "UPDF-FIX-U14P11-1214",
-   "id": "UPDF-FIX-U14P11-1214",
-   "lane": null,
-   "beat": "B107.2",
-   "status": "done-unreviewed",
-   "family": "UPDF",
-   "owner": "noema",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "context",
-    "dispatcher",
-    "noema"
-   ],
-   "target_file": "plans/context/units/unit-14/ P11 panel + v4 PDF (Drive readback sha+bytes)",
-   "updated": "2026-12-14 03:49 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "35710",
-   "id": "ESC-GH-PREFETCH-0340",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/strategy.py (STRATEGY oldest/flippable prefetch) + lane brief GH budget shape",
-   "updated": "2026-12-14 03:53 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "35623",
-   "id": "AUDIO-PENDING-PARK-0344",
-   "lane": "dispatcher",
-   "beat": "B036",
-   "status": "done-unreviewed",
-   "family": "FIX",
-   "owner": "dispatcher",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher"
-   ],
-   "target_file": "plans/jobs/ctx pending rows waiting_for AUDIO-BASE-100",
-   "updated": "2026-12-14 03:54 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "35837",
-   "id": "ESC-LESSONS-ROTATE-0350",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/hq/LESSONS.md",
-   "updated": "2026-12-14 03:54 EST",
-   "age_h": 0.1
+   "age_h": 0.6
   }
  ],
- "load_ratio": 2.86,
+ "load_ratio": 1.66,
  "pdf": {
   "U01": {
    "ver": "v9",
@@ -341,7 +326,7 @@
    "fresh": "none"
   },
   "U14": {
-   "ver": "v4",
+   "ver": "v5",
    "raw": 66.0,
    "score": 66.0,
    "label": "held≤79",

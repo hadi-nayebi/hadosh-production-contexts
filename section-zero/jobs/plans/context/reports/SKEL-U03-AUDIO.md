@@ -160,3 +160,25 @@ whenever beat times/duration change, regenerate `music.edits` with
 tools/music_fill.py --write in the same staging commit (root `music.plan.rule`;
 validator fails on stale edits) — never hand-edit edits, never invent score.
 Music-gap verdict for 18859: CLOSED by named asset+anchor above.
+
+## Validator on full root — ESC-U04-VALIDATOR-0400 row 38197 (2026-12-14 04:12 EST, dl04:30)
+Ran (not synthetic single-fragment root): in work/38037-render,
+`python3 tools/validate_compartments.py system/scenes/section-zero-b001-035.final.json`
+→ exit 0, `COMPARTMENTS 0 errors, 15 warnings`;
+INFO {'beats': 195, 'clips': 195, 'duration': 1200.782607,
+'legacy_clock_wrappers': 6, 'anchored_pulses': 30, 'legacy_pulses': 0,
+'manifest': '68c4fb17ca8070b117a5e0992245973e3f0e299d61a7becf21beb818e07cfa15'}.
+All 15 warnings are outside U04 (B006/B032 silent tails; held takes
+B022/B023/B026/B031) — none in B036-B045, and no "beat B040 does not exist".
+Root includes both fragments: b036-040.json 311501B beats [B036..B039],
+b040-045.json 43228B beats [B040..B045] (parsed from the same tree).
+Blob check vs stage state.json (head e85f4e4c, mtime 04:08 EST, queue empty):
+b036-040 4034a89b, b040-045 83fb1ed6, tools/validate_compartments.py
+0925d7c4 — all three identical to current staging rem. Caveat for the
+reviewer: the local root file blob 8ba17396 differs from staging rem
+932c2cdc (root changed on staging after this local copy; no local copy of
+932c2cdc exists and workers make no GitHub calls), so the 0-error run is
+full-root with current fragments+validator, root one blob behind staging.
+18859 label DECIDED (liaison-0400): SKEL-U03 id is a wrong label, beats are
+U04; music anchor closed 35041. Remaining for 18859: different-worker
+review, then Execute flip. gaps_closed=0 json_writes=0.
