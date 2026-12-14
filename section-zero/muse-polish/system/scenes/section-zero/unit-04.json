@@ -225,12 +225,12 @@
  "assets": {
   "ravi-b040": {
    "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
-   "sha256": "0fb85974a86e1e2500ae05f65560af2d1c7da58ecfce1dd5d601238232bae5db",
+   "sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
    "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let's keep a picture of this pattern, too.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 6.559 syl/s); new take tts speed 78, not time-stretched, pace 5.002 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 2.03625,
+   "dur_s": 2.218917,
    "speech_s": [
-    0.07,
-    1.99
+    0.0,
+    2.21
    ]
   },
   "ravi-b041": {

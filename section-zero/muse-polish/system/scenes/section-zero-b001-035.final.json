@@ -35,7 +35,7 @@
   1280,
   720
  ],
- "duration": 1199.819254,
+ "duration": 1199.475587,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -15806,19 +15806,19 @@
     ],
     "at": [
      "B049",
-     0.250012
+     0.250045
     ],
     "cue": {
      "out_from": [
       "B048",
-      0.278737
+      0.09607
      ],
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
     },
     "seam": 0.087,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (325.247 s; B049 beat start 324.997); outgoing bar 49 fades from its downbeat 321.236 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (325.429 s; B049 beat start 325.179); outgoing bar 49 fades from its downbeat 321.236 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
@@ -15827,7 +15827,7 @@
     ],
     "at": [
      "B068",
-     1.818728
+     1.818761
     ],
     "xfade_beats": 2,
     "seam": 0.22,
@@ -15840,19 +15840,19 @@
     ],
     "at": [
      "B078",
-     0.460703
+     0.460736
     ],
     "cue": {
      "out_from": [
       "B075.1",
-      4.119369
+      4.119402
      ],
      "in_s": 0.01,
      "clip": "voice-b078",
      "onset_s": 0.210708
     },
     "seam": 0.282,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (558.952 s; B078 beat start 558.491); outgoing bar 46 fades from its downbeat 554.680 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (559.134 s; B078 beat start 558.674); outgoing bar 46 fades from its downbeat 554.862 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
@@ -15861,7 +15861,7 @@
     ],
     "at": [
      "B079.5",
-     5.356876
+     5.113159
     ],
     "xfade_beats": 1,
     "seam": 0.637,
@@ -15874,19 +15874,19 @@
     ],
     "at": [
      "B087.1",
-     0.249969
+     0.250011
     ],
     "cue": {
      "out_from": [
       "B087",
-      2.039069
+      1.582811
      ],
      "in_s": 0.01,
      "clip": "voice-b087.1",
      "onset_s": 0.0
     },
     "seam": 0.017,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (748.239 s; B087.1 beat start 747.989); outgoing bar 66 fades from its downbeat 746.028 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (748.878 s; B087.1 beat start 748.628); outgoing bar 66 fades from its downbeat 746.211 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
    },
    {
     "bars": [
@@ -15895,7 +15895,7 @@
     ],
     "at": [
      "B088.6",
-     4.213127
+     4.674419
     ],
     "xfade_beats": 1,
     "seam": 0.644,
@@ -15908,19 +15908,19 @@
     ],
     "at": [
      "B095.1",
-     0.24996
+     0.249952
     ],
     "cue": {
      "out_from": [
       "B095",
-      0.75666
+      1.217952
      ],
      "in_s": 0.01,
      "clip": "voice-b095.1",
      "onset_s": 0.0
     },
     "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (861.154 s; B095.1 beat start 860.904); outgoing bar 44 fades from its downbeat 857.661 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (861.332 s; B095.1 beat start 861.082); outgoing bar 44 fades from its downbeat 858.300 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
    },
    {
     "bars": [
@@ -15929,7 +15929,7 @@
     ],
     "at": [
      "B098.3",
-     3.130842
+     3.130834
     ],
     "xfade_beats": 1,
     "seam": 0.415,
@@ -15939,7 +15939,7 @@
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "note": "derived: end = last beat end; closing downbeat = last edit at + its bars (tools/music_fill.py)"
+   "note": "derived: end = last beat end; closing downbeat = last edit anchor + its bars"
   }
  },
  "spaces": {

@@ -153,7 +153,8 @@
     "src": [
      785.720105,
      790.004772
-    ]
+    ],
+    "dur_s": 3.823417
    },
    "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B091.2"
   },
@@ -459,12 +460,12 @@
   },
   "ravi-b091.2": {
    "src": "assets/audio/voice/placeholder-ravi/B091.2_ravi.wav",
-   "sha256": "c9098e1fc770f2b3ccff8aae7e7b1470ac38a81fc30b7bff25e053792162e802",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.2: \"Boatness, houseness: different words, the same kind of idea.\" 3.834667 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 112, not time-stretched, 16 syl pace 4.978 syl/s speech-only, ASR word-for-word except 'boatness, houseness' split as 'boat-ness, house-ness' (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 3.834667,
+   "sha256": "41579f31ec30bb2231350d1798a5f030308821c0b295818f5a3c0a58caf38560",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B091.2: \"Boatness, houseness: different words, the same kind of idea.\" 3.373417 s. AUDIO-PACE-LATE (row 24682): retake of locked wording, tts speed 122, not time-stretched, 15 hand/dictionary syl pace 5.081 syl/s speech-only (-35 dB d=0.05), was 4.667 out of 4.8-5.4 band, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.373417,
    "speech_s": [
     0.0,
-    3.83
+    3.37
    ]
   },
   "skel-cap-b091.2": {
@@ -565,8 +566,8 @@
    {
     "id": "voice-b091.2",
     "asset": "ravi-b091.2",
-    "gain": 0.875,
-    "why": "B091.2 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 112, 16 syl pace 4.978 syl/s speech-only (-35 dB d=0.05), ASR word-for-word except 'boatness, houseness' split as 'boat-ness, house-ness', never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 0.864,
+    "why": "B091.2 line, Ravi placeholder AUDIO-PACE-LATE (row 24682): locked wording, tts speed 122, 15 hand/dictionary syl pace 5.081 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain 0.864 = -23.0 LUFS adj (measured -21.73 LUFS, TP -2.45 dBTP, cap -1; AUDIO-LOUDNESS rule row 24762).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b091.2",

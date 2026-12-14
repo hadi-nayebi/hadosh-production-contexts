@@ -38,7 +38,8 @@
     "src": [
      287.040484,
      289.976484
-    ]
+    ],
+    "dur_s": 3.118667
    },
    "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040"
   },
@@ -1536,12 +1537,12 @@
   },
   "ravi-b040": {
    "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
-   "sha256": "0fb85974a86e1e2500ae05f65560af2d1c7da58ecfce1dd5d601238232bae5db",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B040 2026-12-11: new take speed 124, words == final_script B040 exactly, not time-stretched; pace 4.91 syl/s, -20.1 LUFS; replaces J0084 clone-matched take at 7.02 syl/s). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 2.03625,
+   "sha256": "9b15da6a57444021e6f0aeb3fe7e1cd696fac6ec7ee810f935bbc4820ed541e5",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let’s keep a picture of this pattern, too.\" 2.218917 s. AUDIO-PACE-LATE (row 24682): retake of locked wording, tts speed 110, not time-stretched, 10 hand/dictionary syl pace 5.068 syl/s speech-only (-35 dB d=0.05), was 5.963 out of 4.8-5.4 band, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 2.218917,
    "speech_s": [
-    0.07,
-    1.99
+    0.0,
+    2.21
    ]
   },
   "ravi-b041": {
@@ -1620,8 +1621,8 @@
    {
     "id": "voice-b040",
     "asset": "ravi-b040",
-    "gain": 0.7203,
-    "why": "B040 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "gain": 0.929,
+    "why": "B040 line, Ravi placeholder AUDIO-PACE-LATE (row 24682): locked wording, tts speed 110, 10 hand/dictionary syl pace 5.068 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain 0.929 = -23.0 LUFS adj (measured -22.36 LUFS, TP -2.73 dBTP, cap -1; AUDIO-LOUDNESS rule row 24762).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b040",

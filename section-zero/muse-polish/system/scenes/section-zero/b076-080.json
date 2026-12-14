@@ -258,7 +258,8 @@
     "src": [
      605.217691,
      610.070524
-    ]
+    ],
+    "dur_s": 5.096583
    },
    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B079.4"
   },
@@ -318,7 +319,8 @@
     "src": [
      618.856024,
      624.972941
-    ]
+    ],
+    "dur_s": 6.329458
    },
    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B079.6"
   },
@@ -855,12 +857,12 @@
   },
   "ravi-b079.4": {
    "src": "assets/audio/voice/placeholder-ravi/B079.4_ravi.wav",
-   "sha256": "912f1e93ed6e9a5ffe5862de1f507cb095e67243ce744fc520c2a7ef23afece4",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B079.4: \"From out here, each arrow shows up as a single point, where it reaches the surface.\" 4.402833 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 121, not time-stretched, 19 syl pace 5.224 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 4.402833,
+   "sha256": "ffa47b197b9a8f5ac0136c88f8f0c133bedd7a6be1e8b3757488f567b85b7df7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B079.4: \"From out here, each arrow shows up as a single point, where it reaches the surface.\" 4.646583 s. AUDIO-PACE-LATE (row 24682): retake of locked wording, tts speed 112, not time-stretched, 20 hand/dictionary syl pace 5.131 syl/s speech-only (-35 dB d=0.05), was 5.499 out of 4.8-5.4 band, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.646583,
    "speech_s": [
     0.0,
-    4.4
+    4.64
    ]
   },
   "skel-cap-b079.4": {
@@ -885,12 +887,12 @@
   },
   "ravi-b079.6": {
    "src": "assets/audio/voice/placeholder-ravi/B079.6_ravi.wav",
-   "sha256": "515f10e673cb821a19314985fc8799c622b645463fc3a6399a1637fc4a407443",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B079.6: \"Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.\" 5.666917 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 118, not time-stretched, 23 syl pace 5.105 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 5.666917,
+   "sha256": "adf6bae7b60137fed0c23fb51bf28d5d3f29944babefcd8d8441f31133ca9b56",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B079.6: \"Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.\" 5.879458 s. AUDIO-PACE-LATE (row 24682): retake of locked wording, tts speed 108, not time-stretched, 25 hand/dictionary syl pace 4.996 syl/s speech-only (-35 dB d=0.05), was 5.549 out of 4.8-5.4 band, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
+   "dur_s": 5.879458,
    "speech_s": [
     0.0,
-    5.66
+    5.87
    ]
   },
   "skel-cap-b079.6": {
@@ -1025,8 +1027,8 @@
    {
     "id": "voice-b079.4",
     "asset": "ravi-b079.4",
-    "gain": 1.0605,
-    "why": "B079.4 line, Ravi placeholder TX-U08-LOCK (row 11021): locked Unit 8 wording (plans/context/units/unit-08/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 02:18), tts speed 121, 19 syl pace 5.224 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 1.272,
+    "why": "B079.4 line, Ravi placeholder AUDIO-PACE-LATE (row 24682): locked wording, tts speed 112, 20 hand/dictionary syl pace 5.131 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain 1.272 = -23.0 LUFS adj (measured -25.09 LUFS, TP -5.15 dBTP, cap -1; AUDIO-LOUDNESS rule row 24762).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b079.4",
@@ -1051,8 +1053,8 @@
    {
     "id": "voice-b079.6",
     "asset": "ravi-b079.6",
-    "gain": 0.8128,
-    "why": "B079.6 line, Ravi placeholder TX-U08-LOCK (row 11021): locked Unit 8 wording (plans/context/units/unit-08/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 02:18), tts speed 118, 23 syl pace 5.105 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 0.8241,
+    "why": "B079.6 line, Ravi placeholder AUDIO-PACE-LATE (row 24682): locked wording, tts speed 108, 25 hand/dictionary syl pace 4.996 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match, never clone, never time-stretched. Gain 0.8241 = -23.0 LUFS adj (measured -21.32 LUFS, TP -1.99 dBTP, cap -1; AUDIO-LOUDNESS rule row 24762).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b079.6",
