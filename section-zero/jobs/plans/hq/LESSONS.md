@@ -2511,6 +2511,7 @@ Fix: review LAYER rows by target fragment sha only, never whole-root diff.
 Apply: every lane reviewing LAYER rows — fetch target fragment, compare sha/compartment, stamp it.
 | Lane | Applied | Time |
 |---|---|---|
+| Forward | applied fwd1123-1214: 49180 share review by target binary sha only (Drive download+sha256/md5 both files), no whole-root diff; 48252-R clearance left to Reviews dl12:10 | 11:24 EST |
 | Reviews | applied rev1118-1214: 48252 re-gate by target desc_v6 + rendered panel sha only, no whole-root diff; LAYER candidates 3580/3582/3585-3592 fm-checked done/pending, none flipped duplicate | 11:20 EST |
 
 <!-- restored rev1118-1214 11:20 EST: lines lost by stale-base LESSONS overwrite in commit 49d602fc, restored verbatim from pre-commit head b6c24e46 -->
