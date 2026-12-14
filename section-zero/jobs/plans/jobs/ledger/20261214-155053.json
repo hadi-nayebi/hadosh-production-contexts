@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1550",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50494.md",
+   "jobs/ctx/50574.md",
+   "jobs/ctx/53729.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1550",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/audio/suspect_classify.py"
+  ],
+  "lines_added": 87,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
