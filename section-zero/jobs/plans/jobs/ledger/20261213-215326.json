@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT90-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT90-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/27017.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT90-1213.md": [
+    0,
+    576
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit90: ack liaison-2035/2045 dash-2052-4/2046-2 comm11->7, xchk4/5, 26817 eff-no, dispatcher stall escalated main dl21:45, L-674",
+  "enqueued_at": 1797214737.694895
+ },
+ {
+  "job_id": "UALT-U03-B032-CONTRAST",
+  "author": "ravi",
+  "files": [
+   "context/reports/UALT-U03-B032-CONTRAST.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UALT-U03-B032-CONTRAST.md": [
+    0,
+    1493
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "UALT-U03-B032-CONTRAST appendix + alt c/d panels from approved P22 frame, default A unchanged",
+  "enqueued_at": 1797216455.5362158
+ },
+ {
+  "job_id": "SYNC-MERGE-2153",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19473.md",
+   "jobs/ctx/19560.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/27177.md",
+   "jobs/ctx/FIX-DISPATCHER-CYCLE-WAIT-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2137-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2135-1213.md"
+  ],
+  "lines_added": 149,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2153",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/lane_queue.py",
+   "context/units/narr_pages.py",
+   "context/units/unit-02/APPROVED.md",
+   "context/units/unit-02/VISUAL_NARRATION_v5.md",
+   "context/units/unit-07/VISUAL_NARRATION_v4.md"
+  ],
+  "lines_added": 289,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    36825,
+    37265
+   ],
+   "APPROVED.md": [
+    0,
+    1195
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    0,
+    19209
+   ],
+   "VISUAL_NARRATION_v4.md": [
+    0,
+    11296
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

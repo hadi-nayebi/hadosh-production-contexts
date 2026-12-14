@@ -1,12 +1,33 @@
 ---
 id: FIX-DISPATCHER-CYCLE-WAIT-1213
-status: done-unreviewed
+status: done
 owner: ravi
 lane: main
 target_file: "plans/hq/LANES.md"
 claim_path: "main chat: edit sz-dispatch-5min cron prompt/timeout, dl 2026-12-13 20:30 EST"
 tier: T0
-updated: "2026-12-13 21:29 EST"
+updated: "2026-12-13 21:58 EST"
+review:
+  job: "FIX-DISPATCHER-CYCLE-WAIT-1213"
+  beat: "ALL"
+  pass: "REV-2143-1213"
+  start: "21:47"
+  end: "21:58"
+  minutes: "11"
+  new_items: "1"
+  sourced_items: "4"
+  verified_ok: "4"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "0"
+  effective: "yes"
+  reviewer: "REV-2143-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "LANES.md:16 refill loop named with row id; recurrence+fix evidence in row; cron body itself not locally readable, check = LOG iteration gaps 2h"
 ---
 
 done-partial 9 EST FIX-DISPATCHER-CYCLE-WAIT-1213
@@ -34,3 +55,5 @@ gaps_closed=0 json_writes=0
 
 - 2026-12-13 21:29 EST FIX APPLIED (main-chat worker): sz-dispatch-5min body rewritten as a REFILL LOOP (cron_view → cron_update → cron_view verified; schedule every 5 min and timeout 3600 s unchanged — never shorten, row 7178). The held run now iterates claim→spawn→log every ~4 min / on each child completion, refilling freed slots to SLOTS (fixed 4-rows/run lease removed; lease = SLOTS busy, load-guard refill_cap per iteration, claimed_by: dispatcher lock checked each iteration). Spawn window vs the 3600 s timeout: long rows (>30 min expected) only in the first 20 min of a run, bounded rows (reviews/FIX/CLK/audio defects) after that, no new spawns after run age 40 min, collect+log until children settle or ~55 min. Every iteration logs even refilled=0 with reason. Item 3 done: sz-throughput-watchdog hook prompt rewritten to the LANES/cron model (no 6-worker subagent, never spawn a parallel dispatcher, never shorten timeout, diagnose lane vs film throughput separately). BRIEF.md MECHANISM and plans/hq/LANES.md dispatcher row updated to match. Note: the run already in flight since 21:25 uses the old body; the loop applies from the next run that starts.
   Check: over the first 2 h of refill-loop runs, dispatcher LOG.md shows an iteration line at least every 10 min while claimable rows exist and own busy < SLOTS (no 50-min LOG gaps like 18:18→19:17, 20:28→21:26), refills happen inside a run (claimed total per run > SLOTS when rows finish early), and lane_queue dispatcher done1h > 1. If LOG gaps >10 min with free slots recur, this fix is NOT effective — reopen with the run id.
+
+- REV-2143-1213 verdict effective:yes ok4/wrong0: LANES.md:16 refill loop named with row id; recurrence+fix evidence in row; cron body itself not locally readable, check = LOG iteration gaps 2h

@@ -179,7 +179,12 @@ def stale_flag(d, all_rows):
                 if dv and dv == ov:
                     return f"STALE? verifies {dv} already done by {o.get('id')}"
             elif (d.get('beat') or '') == (o.get('beat') or ''):
-                return f"STALE? target already done by {o.get('id')}"
+                # CTXREV-2143: a keyed row (key: anchor-B021) is new work on a
+                # beat file an older unkeyed/different-key row already touched
+                # (UPDF-APPLY-U03-1..8 flagged stale, unit_pdf grep=0). Stale
+                # only when keys match (both absent counts as match).
+                if (d.get('key') or '').strip() == (o.get('key') or '').strip():
+                    return f"STALE? target already done by {o.get('id')}"
     return ''
 
 def held(d):
@@ -374,6 +379,9 @@ def test():
     w('21', 'id: VERIFY-DONE-1\nfamily: UPDF-VERIFY\nstatus: done\nbeat: B001\nverifies: APPLY-1\ntarget_file: "VERIFY.md"')
     w('22', 'id: VERIFY-NEXT-2\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B006\nverifies: APPLY-2\ntarget_file: "VERIFY.md"')
     w('23', 'id: VERIFY-DUP-1\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\nverifies: APPLY-1\ntarget_file: "VERIFY.md"')
+    w('32', 'id: ANCHOR-KEYED-1\nfamily: UPDF-APPLY\nlane: context\nstatus: pending\nbeat: B001\nkey: anchor-B001-v2\ntarget_file: "VERIFY.md"')
+    w('33', 'id: ANCHOR-DUP-1\nfamily: UPDF-APPLY\nlane: context\nstatus: pending\nbeat: B001\nkey: anchor-B001\ntarget_file: "VERIFY.md"')
+    w('34', 'id: ANCHOR-DONE-1\nfamily: UPDF-APPLY\nstatus: done\nbeat: B001\nkey: anchor-B001\ntarget_file: "VERIFY.md"')
     # CTXREV-2020 planted: VERIFY before its APPLY lands is held, after is claimable
     w('24', 'id: APPLY-PEND-1\nrow: 24\nfamily: UPDF-APPLY\nstatus: parked\nwaiting_for: FINAL-RUN\ntarget_file: "a"')
     w('25', 'id: VERIFY-EARLY-1\nfamily: UPDF-VERIFY\nlane: context\nstatus: pending\nbeat: B007\nverifies: APPLY-PEND-1\ntarget_file: "VERIFY.md"')
@@ -387,7 +395,8 @@ def test():
                       and not verifies_unlanded(by_id['VERIFY-READY-1'], by_id))
     print('VERIFY-GATE', 'PASS' if ok_verify_gate else 'FAIL', cq2)
     ok_stale = ('STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
-                and stale_flag(by_id['VERIFY-NEXT-2'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-1'], allr))
+                and stale_flag(by_id['VERIFY-NEXT-2'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-1'], allr)
+                and 'STALE?' in stale_flag(by_id['ANCHOR-DUP-1'], allr) and stale_flag(by_id['ANCHOR-KEYED-1'], allr) == '')
     c = [d['id'] for d in claimable('context')]
     c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']

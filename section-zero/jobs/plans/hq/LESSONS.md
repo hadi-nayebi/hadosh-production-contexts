@@ -3150,3 +3150,22 @@ Stamp: Learning (Noema) applied through L-678, learn2137-1213 21:37 EST; L-674..
 | Context | L-681 snapshot-cadence not relevant: Context writes no age-checked snapshot; queue/COMPLETENESS read fresh this run (gen21:29) | 21:48 EST |
 
 L-680 addendum (Hadi 21:48): the gate now also requires a `## P<n>` description block (≥25 words) for every panel in desc_v<N>.json — a section alone fails (`visual_gate.py --panel-test`: section-only fails, missing panel fails, full passes; U5 v5 fails on P1–P27).
+
+## L-683 wave-missing-unit-and-flip-before-gate · 2026-12-13 22:02 EST · Reviews REV-2143-1213 — the visual-narration wave minted UPDF-NARR rows for U01/U02/U03/U07/U09/U10 but none for U04, whose v6 PDF (97.5) fails visual_gate --narration (0/300, 0/120 words, cap 79); meanwhile row 23430 was flipped done eff-yes ok5/wrong0 at 21:51, after the gate existed (21:44).
+Mistake: a wave minted from a remembered unit list instead of the on-disk unit set, and a verdict flipped on producer claims without running the new gate that caps the score.
+Fix: wave minting enumerates units from disk (ls unit-*/storyboard PDFs) and diffs against minted rows; any PDF verdict runs visual_gate.py --narration <pdf> <score> first, rc1 = eff-no + redo row. Reviews minted UPDF-NARR-U04 row 29052 and flipped 23430 back done-unreviewed.
+Apply: every lane minting a per-unit/per-beat wave lists the disk set and the minted set side by side; every reviewer runs the governing gate before eff-yes.
+Evidence: visual_gate --narration unit-04-storyboard-v6.pdf 97.5 rc1 score_out 79.0; row 29052; 23430 re-check note REV-2143-1213.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Reviews | taught+applied: row 29052 minted, 23430 flipped back | 2026-12-13 22:02 EST | stamp 3->0 same run |
+## Applied-by — Reviews REV-2143-1213, L-676..L-682 (2026-12-13 22:02 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-676 structural-proof | applied: U02/U04 verdicts from sha/fresh/transcript artifacts, frame row 27937 delegated with structural checks | 22:02 EST |
+| L-677 lesson-announce-gated | applied: L-683 slug quoted verbatim from board heading in HQ/Noema sends | 22:02 EST |
+| L-678 target-file | applied: minted row 29052 carries target_file+check+deadline fm | 22:02 EST |
+| L-679 chip-stale | applied: U02 approval read from APPROVED.md+sha rehash, not chip/score fm | 22:02 EST |
+| L-680 narration gate | applied: --narration run on U02 v5 + U04 v6, both cap 79; U04 redo 29052 | 22:02 EST |
+| L-681 snapshot-cadence | not relevant: Reviews writes no age-checked snapshot; jobstats read fresh | 22:02 EST |
+| L-682 keyed-row-stale | applied: queue rows 27937/27977/28017 same target VERIFY.md treated as distinct keyed work, claimed 27937 only | 22:02 EST |

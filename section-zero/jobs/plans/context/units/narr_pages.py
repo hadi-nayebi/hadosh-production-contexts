@@ -7,7 +7,7 @@ with pdfseparate and re-joined with pdfunite; nothing is re-lettered or re-rende
                pages 2..N = base pages unchanged; then the narration rendered as text pages.
   appendix: narr_pages.py appendix <approved.pdf> <out.pdf> <VISUAL_NARRATION.md> "<header>" "<cover line>"
             -> cover page + narration pages only; the approved PDF itself is not touched (approval unchanged).
-Narration md: '# ' = section (VISUAL STORY / WHY IT WORKS), '## ' = beat heading, '- ' bullets, '**' stripped.
+Narration md: '# ' = section (VISUAL STORY / WHY IT WORKS), '## ' = beat heading, '## P<n> — beat time' or '### P<n>' = per-panel block rendered as thumbnail (env NARR_IMG='.../p{n:02d}.jpg') + description beside it (Hadi 21:48), '- ' bullets, '**' stripped.
 """
 import sys, os, subprocess, tempfile, textwrap, glob, hashlib
 from PIL import Image, ImageDraw, ImageFont
@@ -18,53 +18,66 @@ INK, GREY, GREEN, AMBER = (25, 25, 25), (105, 105, 105), (30, 110, 50), (150, 95
 MAR, TOP, GUT = 150, 170, 120
 COLW = (W - 2 * MAR - GUT) // 2
 
+IMG = os.environ.get('NARR_IMG', '')   # e.g. /path/out/lettered/p{n:02d}.jpg -> thumbnail beside each '## P<n>' block
+import re
 def parse(md):
-    out = []
+    """-> list of blocks: ('h1'|'h2'|'p'|'li'|'note', text) or ('panel', n, title, [paragraph lines])"""
+    out, cur = [], None
     for raw in open(md, encoding='utf-8').read().splitlines():
         s = raw.rstrip().replace('**', '').replace('`', '')
+        m = re.match(r'^#{2,4}\s*P(\d+)\b(.*)$', s)
+        if m: cur = ['panel', int(m.group(1)), ('P' + m.group(1) + m.group(2)).strip(), []]; out.append(cur); continue
+        if s.startswith('#'): cur = None
+        if cur is not None:
+            if s.strip(): cur[3].append(s.strip())
+            continue
         if not s.strip(): out.append(('gap', '')); continue
         if s.startswith('# '): out.append(('h1', s[2:].strip()))
-        elif s.startswith('## '): out.append(('h2', s[3:].strip()))
-        elif s.startswith('### '): out.append(('h2', s[4:].strip()))
+        elif re.match(r'^#{2,4} ', s): out.append(('h2', s.lstrip('#').strip()))
         elif s.lstrip().startswith('- '): out.append(('li', s.lstrip()[2:]))
         elif s.startswith('>'): out.append(('note', s.lstrip('> ')))
         else: out.append(('p', s))
     return out
 
-STY = {'h1': (64, True, INK, 30), 'h2': (42, True, AMBER, 34), 'p': (37, False, INK, 52), 'li': (37, False, INK, 52), 'note': (32, False, GREY, 52)}
+STY = {'h1': (64, True, INK, 90), 'h2': (44, True, AMBER, 60), 'p': (38, False, INK, 54), 'li': (38, False, INK, 54), 'note': (32, False, GREY, 46)}
+def wrap(s, f, width):
+    avg = f.getlength('abcdefghijklmnopqrstuvwxyz ') / 27
+    return textwrap.wrap(s, max(20, int(width / avg))) or ['']
 def text_pages(md, header):
-    items = parse(md); pages = []
+    pages = []; full = W - 2 * MAR; BOT = HH - 100
     def newpage():
         pg = Image.new('RGB', (W, HH), 'white'); d = ImageDraw.Draw(pg)
         d.text((MAR, 50), f'{header} · narration p{len(pages) + 1}', font=fnt(40, True), fill=GREY)
-        pages.append(pg); return d
-    d = newpage(); col, y = 0, TOP
-    def place(lines, size, bold, colr, lh, before=0, indent=0, bullet=False):
-        nonlocal d, col, y
-        need = before + len(lines) * lh
-        if y + need > HH - 110:
-            if col == 0: col, y = 1, TOP
-            else: d = newpage(); col, y = 0, TOP
-            before = 0
-        y += before; x = MAR + col * (COLW + GUT)
+        pages.append(pg); return pg, d
+    pg, d = newpage(); y = TOP
+    for it in parse(md):
+        kind = it[0]
+        if kind == 'gap': y += 14; continue
+        if kind == 'panel':
+            _, n, title, paras = it
+            tw_, th_ = 1150, round(1150 * 9 / 16); tx = MAR + tw_ + 60; txw = full - tw_ - 60
+            ft, fb = fnt(36), fnt(40, True)
+            lines = []
+            for ptxt in paras: lines += wrap(ptxt, ft, txw) + ['']
+            h = max(th_, 60 + len(lines) * 48) + 50
+            if y + h > BOT: pg, d = newpage(); y = TOP
+            ip = IMG.format(n=n) if IMG else ''
+            if ip and os.path.exists(ip):
+                pg.paste(Image.open(ip).convert('RGB').resize((tw_, th_), Image.LANCZOS), (MAR, y)); d.rectangle([MAR, y, MAR + tw_, y + th_], outline=INK, width=5)
+            else:
+                d.rectangle([MAR, y, MAR + tw_, y + th_], outline=GREY, width=3); d.text((MAR + 30, y + 30), f'P{n} (see panel page)', font=fnt(40), fill=GREY)
+            d.text((tx, y), title, font=fb, fill=AMBER); yy = y + 60
+            for l in lines: d.text((tx, yy), l, font=ft, fill=INK); yy += 48
+            y += h; continue
+        size, bold, colr, lh = STY[kind]; f = fnt(size, bold)
+        lines = wrap(it[1], f, full - (40 if kind == 'li' else 0))
+        if kind == 'h1' and y > TOP + 300: pg, d = newpage(); y = TOP
+        if kind in ('h1', 'h2') and y + len(lines) * lh + 400 > BOT: pg, d = newpage(); y = TOP
+        if kind == 'h2': y += 20
         for i, l in enumerate(lines):
-            if y + lh > HH - 110:
-                if col == 0: col, y = 1, TOP
-                else: d = newpage(); col, y = 0, TOP
-                x = MAR + col * (COLW + GUT)
-            d.text((x + indent + (0 if i == 0 or not bullet else 34), y), (('• ' if bullet and i == 0 else '') + l), font=fnt(size, bold), fill=colr); y += lh
-    for kind, s in items:
-        if kind == 'gap': y += 16; continue
-        size, bold, colr, extra = STY[kind]
-        f = fnt(size, bold); avg = f.getlength('abcdefghijklmnopqrstuvwxyz ') / 27
-        wrapw = max(20, int((COLW - (40 if kind == 'li' else 0)) / avg))
-        lines = textwrap.wrap(s, wrapw) or ['']
-        if kind == 'h1':
-            if y > TOP + 200 or col == 1:  # each section starts a fresh page
-                d = newpage(); col, y = 0, TOP
-            place(lines, size, bold, colr, size + 26, 0); d.line([MAR + col * (COLW + GUT), y + 4, MAR + col * (COLW + GUT) + COLW, y + 4], fill=AMBER, width=5); y += 30
-        elif kind == 'h2': place(lines, size, bold, colr, size + 14, 26)
-        else: place(lines, size, bold, colr, extra, 0, 0, kind == 'li')
+            if y + lh > BOT: pg, d = newpage(); y = TOP
+            d.text((MAR + (40 if kind == 'li' and i else 0), y), ('• ' if kind == 'li' and i == 0 else '') + l, font=f, fill=colr); y += lh
+        if kind == 'h1': d.line([MAR, y - 10, W - MAR, y - 10], fill=AMBER, width=5); y += 20
     return pages
 
 def save_pdf(imgs, path):
