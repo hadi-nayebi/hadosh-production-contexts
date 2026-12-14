@@ -2695,3 +2695,4 @@ Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104
 Mistake: frozen/not-released row 2400 (B041, do-not-claim) listed ESC-UNCLAIMED at 10:05/11:01/12:15 with action claim-or-re-lane — opposite of its waiting_for; every lane reading STRATEGY was told to claim a frozen row.
 Fix: strategy.py frozen_deadlines() split (GATE-ESC-FROZEN-PROOF-1213 row49760): frozen proof rows report ESC-FROZEN-PROOF, main owes proof/release decision by dl, nobody claims; planted 2400-vs-45051 both ways, --test PASS.
 Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PROOF is main's decision deadline. Teamwork applied L-792/L-793/L-794, L-790/L-791/L-795 not relevant (no pace/gap rows this run).
+| Learning | applied learn1217-1214: claimed no ESC row this wake; STRATEGY 11:58 age-gate (>15m) dead list not acted on, r-582 postgrep ask taken instead; frozen B041-B048 untouched | 12:18 EST |
