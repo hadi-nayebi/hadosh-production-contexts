@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "LAYER-B083-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B083-4 B083 pulses declaration (English/boat word-anchored, beat-local)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c69a7372cd7dc31b0b8ada794ddf2729e04396d1"
+ },
+ {
+  "job_id": "LAYER-B078-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B078-3/done-unreviewed: B078 camera declaration, 0 moves inherited pose hold",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c69a7372cd7dc31b0b8ada794ddf2729e04396d1"
+ },
+ {
+  "job_id": "LAYER-B084-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B084-2 row 3404: B084 visual.main_assets declaration (Spanish chart/barco, declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c69a7372cd7dc31b0b8ada794ddf2729e04396d1"
+ },
+ {
+  "job_id": "LAYER-B078-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B078-4 B078 pulses declaration size/age/speed arrival pulses beat-local peaks onset-20ms",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c69a7372cd7dc31b0b8ada794ddf2729e04396d1"
+ },
+ {
+  "job_id": "LAYER-B086b-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B086b-2 B086.2 main_assets declaration only, gated AUDIO-BASE-100",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c69a7372cd7dc31b0b8ada794ddf2729e04396d1"
+ },
+ {
+  "job_id": "LAYER-B084-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B084-3 B084 camera declaration settle-spanish-chart-hold, declaration only AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c69a7372cd7dc31b0b8ada794ddf2729e04396d1"
+ }
+]

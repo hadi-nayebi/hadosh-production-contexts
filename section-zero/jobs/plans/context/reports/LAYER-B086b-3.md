@@ -1,0 +1,11 @@
+# LAYER-B086b-3 (row 3429) — B086.2 camera layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Gate: plan_ready(B086.2)=True (COMPLETENESS.json 2026-12-14 09:57 per_beat score 100, gaps_open 0, needed_missing []); AUDIO-BASE-100 still pending (exact blockers per 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON) and background layer LAYER-B086b-1 row 3427 review-failed/not built, so no camera node/keys placed — declaration only, never fake.
+- Finding: B086.2 compartment is skeleton caption on black plus row 3428 main_assets declaration. Locked Unit 9 sequence: B086.1 wide reveal, B086.2 sentence pairs stream between directions, B086.3 directions wobble/settle tighter (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-14).
+- Change (declaration only): B086.2 visual.camera {at ["@B086.2",0], hold, status declaration-only-owed, gate named, move/keys with status} in system/scenes/section-zero/b086b-087.json, plus _readme entry. Move: hold B086.1 wide-reveal framing whole beat, no zoom/pan/cut, pair stream is the motion, exit framing unchanged into B086.3. Keys: entry inherited (no numeric keys invented, background owed 3427), no move during stream, exit unchanged, donor panel shift/scale = composition not camera (locked wide framing outranks pre-lock donor), smoothness contract for any future move. Sourced unit-09 TRANSCRIPT_LOCKED.md:12-14, plans/context/b086-090.style.md camera row/rule 4, plans/context/B086.2.md EVENTS/picture/std.motion.move. No node/timing/picture byte changed, no absolute film second added.
+- Landing: stage_writer enqueue 1797260425243-LAYER-B086b-3, spool blob dcc942864ea81f9994cfbe50038ccd8473a6f1c4 != base 835adcb9bbd7a9cce93f6c1f035b11e34b367009 (--base-from work/3429-pristine, root work/3429-root copied from work/3428-root; base = 3428 spool exactly).
+- Verify: validate_compartments 0 errors/15 warnings (195 beats) before and after; validate_scene --no-smooth SUMMARY 24 errors/49 warnings pre-existing before and after, grep B086 = 0. Diff = camera declaration + readme only.
+- Still: 390px still not rendered (declaration only, picture identity by construction; visual proof owed at review/landing). Deep link ?t=B086.2.

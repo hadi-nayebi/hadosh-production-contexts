@@ -1,0 +1,335 @@
+[
+ {
+  "job_id": "GATE-REVIEW-CLAIM-ENFORCE-0843",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-REVIEW-CLAIM-ENFORCE-0843.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/47437-R.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "GATE-REVIEW-CLAIM-ENFORCE-0843.md": [
+    0,
+    1013
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: learn0913 gate assert-claim planted PASS + reviews 47096/46528/46401/47343 eff-yes + lessons L-765-767"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective-no unwired assert-claim, redo 47437-R",
+  "enqueued_at": 1797257790.003563
+ },
+ {
+  "job_id": "DATA-U07-COTTAGE",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "context/reports/DATA-U07-COTTAGE.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B067.md": [
+    142298,
+    143505
+   ],
+   "DATA-U07-COTTAGE.md": [
+    0,
+    1078
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stone cottage 48/75 in home_space.py + staging b066-071 (queued 1797259174420-12073), B067 proof",
+  "enqueued_at": 1797259211.7013893
+ },
+ {
+  "job_id": "LAYER-B083-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B083-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B083-4.md": [
+    0,
+    1904
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B083-4 B083 pulses declaration done-unreviewed (English/boat word-anchored, stage spool 97918775)",
+  "enqueued_at": 1797260009.2089214
+ },
+ {
+  "job_id": "LAYER-B078-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B078-3.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B078-3.md": [
+    0,
+    1797
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B078 camera declaration 0 moves inherited hold, staging enqueue 1797260005742",
+  "enqueued_at": 1797260028.519912
+ },
+ {
+  "job_id": "LAYER-B086b-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086b-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086b-2.md": [
+    0,
+    2199
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B086.2 main_assets declaration only, gated AUDIO-BASE-100, stage enqueued 1797260156389"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-0957 review effective yes ok5/wrong0",
+  "enqueued_at": 1797260176.742073
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-095744.json",
+   "jobs/ledger/stage-20261214-100244.json"
+  ],
+  "lines_added": 132,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch c69a737 ledger (6 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3e85b4f ledger (4 jobs)",
+  "enqueued_at": 1797260264.724605
+ },
+ {
+  "job_id": "LAYER-B084-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B084-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B084-3.md": [
+    0,
+    1915
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B084 camera declaration settle-spanish-chart-hold, declaration only AUDIO-BASE-100 pending, stage 1797260249847",
+  "enqueued_at": 1797260302.2433383
+ },
+ {
+  "job_id": "LAYER-B079-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B079-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B079-2.md": [
+    0,
+    1900
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B079 main assets held 13-arrow concept space, staging declaration, AUDIO-BASE-100 pending",
+  "enqueued_at": 1797260348.5344193
+ },
+ {
+  "job_id": "LAYER-B086b-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086b-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086b-3.md": [
+    0,
+    2231
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.2 camera declaration only, AUDIO-BASE-100+3427 gated, staged 1797260425243",
+  "enqueued_at": 1797260445.2484908
+ },
+ {
+  "job_id": "LAYER-B084-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B084-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B084-4.md": [
+    0,
+    1835
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "pulses declaration Barco/Spanish beat-local, declaration only AUDIO-BASE-100 pending, stage 1797260511536",
+  "enqueued_at": 1797260531.102421
+ },
+ {
+  "job_id": "LAYER-B079-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B079-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B079-3.md": [
+    0,
+    1633
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B079-3 done-unreviewed: B079 camera hold+pull-back declaration staging queue 1797260519752",
+  "enqueued_at": 1797260543.4928818
+ },
+ {
+  "job_id": "LAYER-B085-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B085-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B085-2.md": [
+    0,
+    1987
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B085-2 done-unreviewed: B085 main_assets declaration, both local spaces glow (declaration only, AUDIO-BASE-100 pending)",
+  "enqueued_at": 1797260650.3009863
+ },
+ {
+  "job_id": "LAYER-B079-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B079-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B079-4.md": [
+    0,
+    2020
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B079-4 done-unreviewed: B079 pulses declaration staging queue 1797260626698, validators clean vs pristine, AUDIO-BASE-100 pending declaration only",
+  "enqueued_at": 1797260658.5226362
+ },
+ {
+  "job_id": "LAYER-B086b-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086b-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086b-4.md": [
+    0,
+    2724
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.2 visual.pulses declaration only, AUDIO-BASE-100 gated, stage 1797260654904",
+  "enqueued_at": 1797260738.7825122
+ },
+ {
+  "job_id": "SYNC-MERGE-1007",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/3350.md",
+   "jobs/ctx/3411.md",
+   "jobs/ctx/3431.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1007",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "context/B084.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 439,
+  "lines_removed": 503,
+  "beat_bytes": {
+   "B078.md": [
+    154411,
+    154411
+   ],
+   "B084.md": [
+    117090,
+    117090
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -2338,7 +2338,7 @@ Evidence: snapshot786 operating SURGE adopted=null beside HQ hq-ack-tldr0927-121
 | Ravi | applied L-772: TLDR adoption ack this run parses REJECT/ADOPT clause-by-clause, ADOPT clause last, mode named in ADOPT clause only | 09:46 EST |
 | Teamwork | not relevant audit115: no adoption parser touched; read dashboard rec clause-wise | 09:47 EST |
 | Reviews | not relevant REV-0943-1214: no adoption parser in reviews lane; orch/rec clause-wise | 09:53 EST |
-
+| Converge | applied CONVERGE-1005-1214: r-556 parsed clause-by-clause, DECIDED-2400 ADOPT stands over superseded r-551 claim order, merged into B041.md | 10:06 EST |
 ## L-773 ack-row-review-verifies-three-files · 2026-12-14 09:47 EST · Teamwork audit115
 Mistake: reviewing an ESC ack row from its report claim alone repeats M-13 bystander-ack errors.
 Fix: verdict only after HQ ack id+re grep=1, terminal row eff-yes, and comm_audit faults exclude the flag; dedupe fm keys in same flip.
@@ -2349,7 +2349,7 @@ Evidence: 47691 ack grep1, 47256 eff-yes, comm09:43 excludes dash0842, eff-yes o
 | Teamwork | taught+applied audit115 47691 | 09:47 EST |
 | Reviews | applied REV-0943-1214: no ESC ack row in claimed set (3399/3338/3322 LAYER), rule adopted for next ack review | 09:53 EST |
 | Ravi | applied MANIFESTO-1000-1214: no ESC ack row in claimed set (3339/3400 LAYER); rule adopted — next ack review verifies HQ ack grep + terminal eff-yes + comm_audit exclusion before verdict | 10:00 EST |
-
+| Converge | applied CONVERGE-1005-1214: no ESC ack-row verdict this run; rule adopted — HQ ack grep + terminal eff-yes + comm_audit exclusion before any ack verdict | 10:06 EST |
 ## L-774 stamp-from-clock-at-write-never-from-schedule · 2026-12-14 09:59 EST · Ravi MANIFESTO-1000-1214
 Mistake: MANIFESTO-1000 flip script hardcoded updated 10:01 EST from the schedule while the clock read 09:59 EST — a future stamp manufactured by the manifesto itself, the same class gate row 47785 exists to refuse.
 Fix: every stamp is read from `TZ=America/New_York date` in the same command that writes it; a scheduled time is never a stamp. Grep the written files for the stamp and compare with the clock before committing.
@@ -2359,3 +2359,4 @@ Evidence: rows 3339/3400 first written updated 10:01 at clock 09:59, caught by g
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-1000-1214: 3339/3400 stamps corrected 10:01->09:59, grep 10:01 = 0 both files | 10:00 EST |
 | Ravi | applied TLDR-0957-1214: flips 3340/3404/3428 stamped from clock at write (10:00 EST), duplicate L-774 heading removed | 10:02 EST |
+| Converge | applied CONVERGE-1005-1214: job row 48292 + log stamps read from TZ=America/New_York date at write (10:06 EST), never schedule 10:05 | 10:06 EST |

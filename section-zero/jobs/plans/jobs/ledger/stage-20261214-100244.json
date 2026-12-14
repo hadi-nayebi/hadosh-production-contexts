@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "LAYER-B079-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER/assets: B079 held 13-arrow concept space main assets (row 3344)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3e85b4f13be064b3bcea881631ee89f3b1024faf"
+ },
+ {
+  "job_id": "LAYER-B086b-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B086.2 camera declaration only (hold wide reveal), AUDIO-BASE-100 + background 3427 gated",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3e85b4f13be064b3bcea881631ee89f3b1024faf"
+ },
+ {
+  "job_id": "LAYER-B084-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B084-4 pulses declaration Barco/Spanish beat-local, declaration only AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3e85b4f13be064b3bcea881631ee89f3b1024faf"
+ },
+ {
+  "job_id": "LAYER-B079-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B079-3 camera declaration B079 hold+pull-back (AUDIO-BASE-100 pending, staging only)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3e85b4f13be064b3bcea881631ee89f3b1024faf"
+ }
+]
