@@ -989,3 +989,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46480B unchanged. L-737 taught stamp L-737, applied L-735/L-736/L-734.
 - Fix check audit104: 2245 closed EFFECTIVE (dash-close 04:42, faults8->6); gate38891 claimed EFFECTIVE (learning 04:48); ESC past-dl0 NOT (35321 past dl04:15, main dl04:45 pending).
 - Check: 35321 claimed/retired + past-dl ESC=0 by05:15; gate40331 claimed dl05:45; dash-flag-0344-1 acked by dispatcher by05:15.
+
+## Audit 106 · 2026-12-14 05:20 EST
+- 🔨 26817-R TEAMWORK-AUDIT89-1213-R flipped done-unreviewed (12314 review-failed claimed dispatcher 00:32, HQ grep teamwork-audit89-dispatcher-2047=3); queue claimed0/finished1/left0, claim-review EMPTY 11 skipped all live-claimed/frozen 05:13. ELEVATED backlog9 NUMBERS05:00 slope-21.3 fin77 rev68.
+- Lane table 05:13: context16/52 learning4/6 reviews18/1 noema214/4 teamwork1/0 dispatcher4/21 main13/9 claimable/done1h. Reviews claimable18>3x lease but done1h1 and 6 oldest review-claimed live 05:13; noema FLOOD, teamwork STARVE pointed at reviews (unfillable).
+- Comms open7 faults4 oldest dash-flag-20261214-0344-1 92m dispatcher; one-way teamwork/reviews/dashboard->main, teamwork->noema. Cause M-13 recurrence: addressee dispatcher unacked 0344+0433, row35321 re-owned dl05:30 claimed. Ack/routing citing both ids to dispatcher/dashboard.
+- Noema Drive1847 n-1257 fresh, r-494 answering n-1253..1256, json0 takeover on.
+- BRIEF 46480B unchanged. L-743 taught, applied L-740/741/742 stamp L-743.
+- Fix check audit105: 35321 claimed EFFECTIVE (claimed dispatcher dl05:30 upd05:03), past-dl ESC NOT (STRATEGY05:00 esc_overdue3), gate40331 claimed EFFECTIVE (done-unreviewed 05:15), dash0344 ack NOT (fault92m).
+- Check: dash0344/0433 acked-or-sender-closed + faults<4 by06:00; 40331 verdict by06:00; ESC overdue0 by05:45.

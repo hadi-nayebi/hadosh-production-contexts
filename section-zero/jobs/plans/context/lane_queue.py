@@ -274,6 +274,17 @@ def gap_auto_settled(d, beat_text=None):
     return True
 
 
+def esc_autoclaimable(d, now=None):
+    """GATE-ESC-AUTOCLAIM-0443: pending ESC*/GATE-ESC* within 15m of
+    deadline (or past) with claimed_by empty is dispatcher-claimable
+    regardless of its lane, so it cannot reach deadline unclaimed while
+    its own lane is busy. Read path only surfaces it; the claim stamp
+    (claimed_by: dispatcher-auto) is applied by the claiming writer."""
+    i=(d.get('id') or '').upper()
+    if not (i.startswith('ESC-') or i.startswith('GATE-ESC')): return False
+    if d.get('status')!='pending' or str(d.get('claimed_by') or '').strip(): return False
+    dl=deadline_of(d)
+    if dl is None: return False
 def esc_autoclaim_due(d, now=None):
     """GATE-ESC-AUTOCLAIM-0443 (row 40291, learn0507-1214): an ESC*/GATE-ESC*
     pending row within 15m of deadline (or past) with claimed_by empty is
@@ -306,6 +317,8 @@ def claimable(lane):
     for d in allr:
         if d.get('status') != 'pending' or held(d) or not d.get('target_file'):
             continue
+        if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaimable(d)):
+            continue  # GATE-ESC-AUTOCLAIM-0443: near/past-dl unclaimed ESC surfaces to dispatcher overflow
         if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaim_due(d)):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
         if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
@@ -613,6 +626,14 @@ def test():
                    and not gap_auto_settled({'family':'GAP','id':'CTX-GAP-B099-space','beat':'B099'}))
     print('GAP-AUTOSETTLE', 'PASS' if ok_autosettle else 'FAIL', cq4)
     BEATS=oldB
+    # GATE-ESC-AUTOCLAIM-0443 planted: near-dl unclaimed ESC (main lane) dispatcher-claimable; claimed/far untouched
+    _now=_now_est(); _ts=lambda m: (_now+datetime.timedelta(minutes=m)).strftime('%Y-%m-%d %H:%M')
+    w('50', f'id: ESC-AUTO-DUE\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{_ts(10)} EST"')
+    w('51', f'id: ESC-AUTO-CLAIMED\nfamily: FIX\nlane: main\nstatus: pending\nclaimed_by: main\ntarget_file: "x"\ndeadline: "{_ts(10)} EST"')
+    w('52', f'id: ESC-AUTO-FAR\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{_ts(60)} EST"')
+    _ROWS_CACHE.clear(); _dq=[d['id'] for d in claimable('dispatcher')]
+    ok_auto=('ESC-AUTO-DUE' in _dq and 'ESC-AUTO-CLAIMED' not in _dq and 'ESC-AUTO-FAR' not in _dq)
+    print('ESC-AUTOCLAIM', 'PASS' if ok_auto else 'FAIL', [x for x in _dq if x.startswith('ESC-AUTO')]); ok &= ok_auto
     _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
     CTX = old; shutil.rmtree(tmp)
     ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
@@ -629,6 +650,27 @@ def test():
     ok &= layer_of({'family':'FIX','id':'x'})=='process'
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     ok &= test_overflow_deadline()
+    _h0 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 0, 'context')
+    _h2 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 2, 'context')
+    ok_unfillable = ('UNFILLABLE' in _h0 and 'spends' not in _h0 and 'spends >=1 slots' in _h2)
+    print('STRATEGY-UNFILLABLE', 'PASS' if ok_unfillable else 'FAIL', _h0)
+    ok &= ok_unfillable
+    print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
+
+
+def strategy_header(mode, tstamp, mn, share, claimable_by_lane, lane):
+    """CTXREV-0513-1214: never order a review slot the lane cannot fill.
+    claimable_by_lane==0 (all backlog producer-lane / review-claimed /
+    frozen) -> header says UNFILLABLE + production allowed, not 'spends
+    >=N slots' beside claimable 0 (L-738 counted it; order still lied)."""
+    if claimable_by_lane == 0:
+        return (f"# STRATEGY {mode} ({tstamp}, plans/hq/STRATEGY.md): review slot "
+                f"UNFILLABLE by {lane} this run (claimable by {lane}: 0) — "
+                f"claim-review to prove it, then production rows fill the lease; "
+                f"backlog rows route to lanes that did not produce them")
+    return (f"# STRATEGY {mode} ({tstamp}, plans/hq/STRATEGY.md): this run spends "
+            + (f"{int(share*100)}% of its lease" if share else f">={mn} slots")
+            + " on the REVIEW BACKLOG below, oldest first, rows you did not produce (independent verdict in the row)")
     ok &= test_esc_autoclaim()
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
@@ -660,7 +702,7 @@ def test_overflow_deadline():
     command (L-694): a pending non-ESC deadline row re-owned in waiting_for
     (fm deadline stale-past, waiting_for dl future <=30m) and a pending
     lane:main ESC-* row due <=30m both lead `lane_queue.py overflow` ahead
-    of PDF/dispatcher rows, the main one named unclaimable with its lane;
+    of PDF/dispatcher rows, the main one dispatcher-claimable (GATE-ESC-AUTOCLAIM-0443);
     a row re-owned to >30m out does NOT lead."""
     import tempfile, shutil, subprocess
     global CTX, ALLOC
@@ -671,7 +713,7 @@ def test_overflow_deadline():
     def w(n, fm): open(os.path.join(tmp, n + '.md'), 'w').write('---\n' + fm + '\n---\nbody\n')
     # non-ESC, dispatcher lane, fm stale-past, re-owned dl +10m -> due, dl = +10m (max wins)
     w('901', f'id: DASH-DUE-1\nrow: 901\nfamily: DASH\nlane: dispatcher\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-180)} EST"\nwaiting_for: "row 901 owner dispatcher dl {ts(10)} EST: re-owned"')
-    # ESC laned main, due +15m -> named unclaimable, never absent
+    # ESC laned main, due +15m -> GATE-ESC-AUTOCLAIM-0443: dispatcher-claimable, never absent
     w('902', f'id: ESC-MAIN-DUE-1\nrow: 902\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "y"\nwaiting_for: "row 902 owner main dl {ts(15)} EST: owed"')
     # re-owned to +120m: fm past must not make it due
     w('903', f'id: TX-REOWNED-FAR\nrow: 903\nfamily: TX\nlane: dispatcher\nstatus: pending\ntarget_file: "z"\ndeadline: "{ts(-60)} EST"\nwaiting_for: "row 903 owner dispatcher dl {ts(120)} EST: re-owned far"')
@@ -682,6 +724,7 @@ def test_overflow_deadline():
     by_id = {d['id']: d for d in q}
     ok = (ids[:2] == ['DASH-DUE-1', 'ESC-MAIN-DUE-1']
           and ids.index('ESC-MAIN-DUE-1') < ids.index('UPDF-FIX-U11-PLAIN') < ids.index('FIX-PLAIN-1')
+          and 'claimable-by-dispatcher' in by_id['ESC-MAIN-DUE-1']['_overflow_note']  # GATE-ESC-AUTOCLAIM-0443 supersedes unclaimable note
           and 'claimable-by-dispatcher' in by_id['ESC-MAIN-DUE-1']['_overflow_note']  # GATE-ESC-AUTOCLAIM-0443
           and 'claimable-by-dispatcher' in by_id['DASH-DUE-1']['_overflow_note']
           and by_id['DASH-DUE-1']['_dl'].strftime('%H:%M') == ts(10)[11:]
@@ -695,7 +738,7 @@ def test_overflow_deadline():
            for k in ('DASH-DUE-1', 'ESC-MAIN-DUE-1', 'UPDF-FIX-U11-PLAIN', 'FIX-PLAIN-1')}
     ok_cli = (r.returncode == 0 and 0 <= pos['DASH-DUE-1'] < pos['ESC-MAIN-DUE-1']
               < pos['UPDF-FIX-U11-PLAIN'] < pos['FIX-PLAIN-1']
-              and 'ESC-MAIN-DUE-1' in r.stdout)
+              and 'ESC-MAIN-DUE-1' in r.stdout and 'claimable-by-dispatcher' in r.stdout)
     print('OVERFLOW-DEADLINE', 'PASS' if ok else 'FAIL', ids)
     print('OVERFLOW-DEADLINE-CLI', 'PASS' if ok_cli else 'FAIL', pos, r.stdout.strip().splitlines()[:3])
     CTX, ALLOC = old, oldA; _ROWS_CACHE.clear(); _M99.clear(); shutil.rmtree(tmp)
@@ -996,8 +1039,8 @@ if __name__ == '__main__':
     A = ST.get('alloc', {}); mn = A.get('lane_min_reviews', 0)
     share = A.get('learning_teamwork_review_share', 0) if lane in ('learning', 'teamwork') else (1.0 if lane == 'reviews' else 0)
     if mn or share or lane == 'reviews':
-        print(f"# STRATEGY {ST.get('review_mode')} ({ST.get('t','?')}, plans/hq/STRATEGY.md): this run spends " + (f"{int(share*100)}% of its lease" if share else f">={mn} slots") + f" on the REVIEW BACKLOG below, oldest first, rows you did not produce (independent verdict in the row)")
         _now = _now_est(); _cb = sum(1 for d in rb if not _review_skip_reason(d, lane, _now))
+        print(strategy_header(ST.get('review_mode'), ST.get('t','?'), mn, share, _cb, lane))
         print(f"# REVIEW BACKLOG (done-unreviewed, oldest first, unclaimed): {len(rb)} (claimable by {lane}: {_cb}) — claim before reviewing: lane_queue.py claim-review {lane} --n <K> (LANE-EFFECT-2319); being reviewed now: {len(review_backlog(True)) - len(rb)}")
         for d in rb[:n]:
             print(f"{os.path.basename(d['_path'])[:-3]:>8}  RV  {d.get('id','?'):40} owner {d.get('owner','?'):8} → {d.get('target_file','')[:50]}")

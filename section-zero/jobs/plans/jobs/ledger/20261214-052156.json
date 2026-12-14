@@ -1,0 +1,307 @@
+[
+ {
+  "job_id": "ESC-G4-LAND-0430",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40011.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0513 review verdict eff-yes",
+  "enqueued_at": 1797243393.922191
+ },
+ {
+  "job_id": "ESC-FM-UNDATED-0440",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40211.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0513 review verdict eff-yes",
+  "enqueued_at": 1797243394.755715
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U04-1.md",
+   "context/units/unit-04/VERIFY.md",
+   "jobs/ctx/37157.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U04-1.md": [
+    0,
+    543
+   ],
+   "VERIFY.md": [
+    0,
+    1818
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "VERIFY anchor PASS 6/6 picture PASS-with-owner",
+  "enqueued_at": 1797243416.0086513
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U04-2.md",
+   "context/units/unit-04/VERIFY.md",
+   "jobs/ctx/37197.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U04-2.md": [
+    0,
+    543
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "VERIFY anchor PASS 6/6 picture PASS-with-owner",
+  "enqueued_at": 1797243418.2883043
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U04-3.md",
+   "context/units/unit-04/VERIFY.md",
+   "jobs/ctx/37237.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-VERIFY-U04-3.md": [
+    0,
+    543
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "VERIFY anchor PASS 6/6 picture PASS-with-owner",
+  "enqueued_at": 1797243420.6784174
+ },
+ {
+  "job_id": "ANCHOR-U04-P16",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37037.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0513 review verdict eff-yes",
+  "enqueued_at": 1797243434.917477
+ },
+ {
+  "job_id": "CTXREV-0513-1214",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/CTX_RUN.md",
+   "context/units/unit-06/CHOREOGRAPHY_INTENT.md",
+   "context/units/unit-08/CHOREOGRAPHY_INTENT.md",
+   "context/units/unit-09/CHOREOGRAPHY_INTENT.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/39091.md",
+   "jobs/ctx/39171.md",
+   "jobs/ctx/39211.md",
+   "jobs/ctx/40651.md"
+  ],
+  "lines_added": 218,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B063.md": [
+    122861,
+    127185
+   ],
+   "CTX_RUN.md": [
+    46683,
+    47632
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    12175
+   ]
+  },
+  "steps": [
+   "?/done: U06/U09/U08 choreography intent 19/17/18 core + strategy UNFILLABLE header L-742"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "HQ report+lesson L-742",
+  "enqueued_at": 1797243434.913055
+ },
+ {
+  "job_id": "ANCHOR-U04-P4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36557.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0513 review verdict eff-yes",
+  "enqueued_at": 1797243436.5856345
+ },
+ {
+  "job_id": "ANCHOR-U04-P17",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37077.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0513 review verdict eff-yes",
+  "enqueued_at": 1797243438.3028133
+ },
+ {
+  "job_id": "G4-CHOREO-U04",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U04.md",
+   "context/units/unit-04/CHOREOGRAPHY_INTENT.md",
+   "shared/approved_units/README.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U04.md": [
+    0,
+    1520
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    8818
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 4 Visual Choreography & Intent appendix (80% core cited to approved v7 panels + 20% freedom) + public README line; approved PDF bytes unchanged",
+  "enqueued_at": 1797243356.2257457
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-051825.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 97df283 ledger (1 jobs)",
+  "enqueued_at": 1797243505.2204921
+ },
+ {
+  "job_id": "ESC-U04-CLEAN-LAND-0450",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-CLEAN-LAND-0450.md",
+   "jobs/ctx/40411.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-U04-CLEAN-LAND-0450.md": [
+    0,
+    1717
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "landed clean unit-04.pdf via gh.py Git Data API head 43e6a82e blob d48f5def, MANIFEST/CHANGELOG match, sharedpack exit 0; done-unreviewed, Forward privacy re-check next",
+  "enqueued_at": 1797243527.3115811
+ },
+ {
+  "job_id": "SYNC-MERGE-0521",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19273.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/26817-R.md",
+   "jobs/ctx/37117.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/38931.md",
+   "jobs/ctx/39251.md",
+   "jobs/ctx/39331.md",
+   "jobs/ctx/39371.md",
+   "jobs/ctx/39491.md",
+   "jobs/ctx/39531.md",
+   "jobs/ctx/40051.md",
+   "jobs/ctx/40291.md",
+   "jobs/ctx/40331.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 47,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0521",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/hq_append.py",
+   "context/lane_queue.py",
+   "context/units/unit-07/CHOREOGRAPHY_INTENT.md",
+   "context/units/unit-10/CHOREOGRAPHY_INTENT.md",
+   "context/units/unit-11/CHOREOGRAPHY_INTENT.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 836,
+  "lines_removed": 704,
+  "beat_bytes": {
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    10826
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
