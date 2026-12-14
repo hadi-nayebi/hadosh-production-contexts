@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-025825.json"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 604492b ledger (1 jobs)",
+  "enqueued_at": 1797235105.779364
+ },
+ {
+  "job_id": "TLDR-0246-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-0246-1214.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok3 wrong0 gaps ESC lessons verified",
+  "enqueued_at": 1797235146.7133424
+ },
+ {
+  "job_id": "TLDR-0259-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-0259-1214.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5/wrong0 dispatcher fresh",
+  "enqueued_at": 1797235243.8380291
+ },
+ {
+  "job_id": "SYNC-MERGE-0301",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/1903.md",
+   "jobs/ctx/1907.md",
+   "jobs/ctx/26497.md",
+   "jobs/ctx/31642.md",
+   "jobs/ctx/34479.md",
+   "jobs/ctx/34606.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0301",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 38,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
