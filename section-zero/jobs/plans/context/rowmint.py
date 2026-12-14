@@ -4,7 +4,7 @@ Local max is stale: Noema/Teamwork mints land minutes later and overwrite
 rows minted at max+1 (7074-7077 overwritten 14:48). Mint at max+BUFFER,
 O_EXCL, readback-verify own id. Usage:
   rowmint.py <ID> <FAMILY> <BEAT> <OWNER> [STATUS] [--dir DIR] [--buffer N]
-             [--row N] [--head-dir DIR]
+             [--row N] [--head-dir DIR] [--target FILE]
   rowmint.py --test
 Prints the row number. Exit 6 if readback id != requested (overwrite race),
 7 duplicate id, 8 malformed id, 9 explicit --row already exists (locally or
@@ -41,7 +41,7 @@ def _taken(dirs):
 
 
 def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=40,
-         row=None, head_dir=None):
+         row=None, head_dir=None, target=None):
     # L-441: point-beat dot in job id (STD-B068.1) refused by jobcommit ID gate
     # after work done; refuse at mint, hyphenate point, beat id stays in source.
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]*", id_):
@@ -92,8 +92,10 @@ def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=40,
             n += 1
             while n in taken:
                 n += 1
+    # CTXREV-1013-1214: target_file named at mint (CTX_RUN rule), never body-only.
+    tgt = f'target_file: "{target}"\n' if target else ""
     body = (f"---\nid: {id_}\nrow: {n}\nfamily: {fam}\nbeat: {beat}\n"
-            f"owner: {owner}\nstatus: {status}\nupdated: \"{now}\"\n---\n# {id_}\n")
+            f"owner: {owner}\nstatus: {status}\n{tgt}updated: \"{now}\"\n---\n# {id_}\n")
     os.write(fd, body.encode()); os.close(fd)
     if f"id: {id_}" not in open(p).read():
         print(f"REFUSED row {n} overwritten during mint", file=sys.stderr); sys.exit(6)
@@ -141,6 +143,12 @@ def _test():
                             "--dir", local, "--head-dir", head],
                            capture_output=True, text=True)
         check("fresh-head-duplicate-id-refused", r.returncode == 7, f"exit={r.returncode}")
+        r = subprocess.run([sys.executable, me, "NEW-ROW-4", "CTXREV", "ALL", "ravi",
+                            "--dir", local, "--head-dir", head, "--target", "plans/context/B001.md"],
+                           capture_output=True, text=True)
+        minted = open(os.path.join(local, r.stdout.strip() + ".md")).read() if r.returncode == 0 else ""
+        check("target-file-at-mint", 'target_file: "plans/context/B001.md"' in minted,
+              f"exit={r.returncode}")
     print("rowmint --test:", "PASS" if ok else "FAIL")
     return ok
 
@@ -151,13 +159,14 @@ if __name__ == "__main__":
         sys.exit(0 if _test() else 1)
     if not a or a[0] in ("--help", "-h") or len(a) < 4:
         print(__doc__); sys.exit(0 if a and a[0] in ("--help", "-h") else 2)
-    d = None; buffer = 40; row = None; head_dir = None
-    for flag in ("--dir", "--buffer", "--row", "--head-dir"):
+    d = None; buffer = 40; row = None; head_dir = None; target = None
+    for flag in ("--dir", "--buffer", "--row", "--head-dir", "--target"):
         if flag in a:
             i = a.index(flag); val = a[i + 1]; del a[i:i + 2]
             if flag == "--dir": d = val
             elif flag == "--buffer": buffer = int(val)
             elif flag == "--row": row = int(val)
+            elif flag == "--target": target = val
             else: head_dir = val
     print(mint(a[0], a[1], a[2], a[3], a[4] if len(a) > 4 else "claimed", d, buffer,
-               row=row, head_dir=head_dir))
+               row=row, head_dir=head_dir, target=target))

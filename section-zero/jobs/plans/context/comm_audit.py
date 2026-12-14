@@ -170,16 +170,17 @@ def validate_alarm_esc_row(row):
     return ''
 
 
-def alarm_escalations(faults, age_min=90):
-    """GATE-ALARM-AGE-0520 + GATE-COMM-ALARM-AUTOCLAIM-0744 (M-13): an alarm ask
-    unanswered >30m to a named lane auto-mints a laned ESC row spec for the
-    ADDRESSEE, stamped claimed_by=addressee lane + status claimed at mint (other
-    faults keep >90m; broadcast faults emit none; acked alarms never reach faults,
+def alarm_escalations(faults, age_min=30):
+    """GATE-ALARM-AGE-0520 + GATE-COMM-ALARM-AUTOCLAIM-0744 + GATE-COMM-AUTOMINT-0915
+    (47738, M-13 recurrence): ANY fault unanswered >30m to a named lane
+    auto-mints a laned ESC row spec for the ADDRESSEE, stamped
+    claimed_by=addressee lane + status claimed at mint (broadcast faults emit
+    none; acked alarms never reach faults,
     so they mint nothing). Caller mints via rowmint from this spec; audit stays
     read-only. Every spec passes validate_alarm_esc_row or it is not emitted."""
     out = []
     for o in faults:
-        thresh = 30 if o.get('kind') == 'alarm' else age_min
+        thresh = age_min  # 47738: any named-lane fault >30m, not alarm-only
         if o['age'] > thresh and o['to'] not in ('all', '?', ''):
             slug = re.sub(r'[^A-Za-z0-9]+', '-', o['id']).strip('-').upper()
             spec = dict(id=f'ESC-ALARM-{slug}', family='ESC', lane=o['to'], owner=o['to'],
@@ -223,10 +224,12 @@ def selftest():
           and 'orch-1' not in ids and 'dash-3' in ids and 'dash-4' not in ids and 'adopt-1' not in ids
           and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids
           and 'lia-1' not in ids and 'self-1' in ids)
-    # GATE-ALARM-AGE-0520 planted: 91m named-lane fault mints, 89m passes, broadcast never mints
-    esc = alarm_escalations([dict(id='dash-9', frm='dashboard', to='dispatcher', age=91),
-                             dict(id='dash-10', frm='dashboard', to='dispatcher', age=89),
-                             dict(id='dash-11', frm='dashboard', to='all', age=200)])
+    # GATE-COMM-AUTOMINT-0915 (47738) planted: 31m named-lane fault (any kind)
+    # mints claimed_by addressee, 29m passes, broadcast never mints; acked
+    # alarm below mints nothing (never reaches faults).
+    esc = alarm_escalations([dict(id='dash-9', frm='dashboard', to='dispatcher', age=31, kind='flag'),
+                             dict(id='dash-10', frm='dashboard', to='dispatcher', age=29, kind='flag'),
+                             dict(id='dash-11', frm='dashboard', to='all', age=200, kind='flag')])
     ok = ok and [e['id'] for e in esc] == ['ESC-ALARM-DASH-9'] and esc[0]['lane'] == 'dispatcher'
     # GATE-COMM-ALARM-AUTOCLAIM-0744 planted: alarm >30m to dispatcher auto-mints ESC
     # stamped claimed_by=dispatcher; acked alarm mints nothing; unclaimed past-dl

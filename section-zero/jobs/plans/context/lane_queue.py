@@ -63,7 +63,21 @@ def parse(path):
     for line in fm.splitlines():
         m = re.match(r'^([A-Za-z_]+):\s*(.*)$', line)
         if m:
-            d[m.group(1)] = m.group(2).strip().strip('"')
+            k, v = m.group(1), m.group(2).strip().strip('"')
+            if k in d:
+                d.setdefault('_dup_keys', [])
+                if k not in d['_dup_keys']: d['_dup_keys'].append(k)
+                # GATE-DUP-FM-STRATEGY-0947 (48079): duplicate updated keeps
+                # the FRESHEST stamp either order; stale-last manufactured
+                # oldest14.2h/SURGE (rows 3303/3304/3119/3213/3262).
+                if k == 'updated':
+                    def _ts(x):
+                        mm = re.search(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', x or '')
+                        return mm.group(1) + ' ' + mm.group(2) if mm else ''
+                    if _ts(v) <= _ts(d[k]): continue
+                elif k != 'updated':
+                    continue  # first wins for other dup keys (jobcommit refuses)
+            d[k] = v
     d['_path'] = path
     return d
 
@@ -676,8 +690,12 @@ def test():
     oldA = ALLOC; ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
     open(ALLOC, 'w').write('# x\n## MAIN-CHAT 99% WORKERS (test)\n- U03: main worker\n## NEXT\n- U02: not this section\n')
     w('20', 'id: UPDF-DESC-U03-OLD\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-03/desc_v1.json"\ntier: T0')
+    w('60', 'id: DUPFM-STALE-LAST\nfamily: FIX\nstatus: done\ntarget_file: "x"\nupdated: "2026-12-14 09:38 EST"\nupdated: "2026-12-13 19:30 EST"')
+    w('61', 'id: DUPFM-STALE-FIRST\nfamily: FIX\nstatus: done\ntarget_file: "x"\nupdated: "2026-12-13 19:30 EST"\nupdated: "2026-12-14 09:38 EST"')
     allr = list(rows())
     by_id = {d['id']: d for d in allr}
+    _dup_ok = by_id['DUPFM-STALE-LAST']['updated'].startswith('2026-12-14 09:38') and by_id['DUPFM-STALE-FIRST']['updated'].startswith('2026-12-14 09:38') and by_id['DUPFM-STALE-LAST'].get('_dup_keys') == ['updated']
+    print('DUP-FM-FRESHEST', 'PASS' if _dup_ok else 'FAIL', by_id['DUPFM-STALE-LAST'].get('updated'), by_id['DUPFM-STALE-FIRST'].get('updated'))
     cq = [d['id'] for d in claimable('context')]
     ok_m99 = (main99_units() == {'03'} and 'UPDF-DESC-U03-OLD' not in cq
               and 'UPDF-DESC-U03-OLD' not in [d['id'] for d in overflow()] and 'UPDF-MATCH-PRIO' in cq)
@@ -720,7 +738,7 @@ def test():
     c = [d['id'] for d in claimable('context')]
     c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
-    ok &= ok_prio and ok_m99
+    ok &= ok_prio and ok_m99 and _dup_ok
     ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-13', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
     ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
     ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family

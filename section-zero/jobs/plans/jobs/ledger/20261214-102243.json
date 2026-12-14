@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "CTXREV-0913-1214",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-0913-1214.md",
+   "context/reports/ESC-ALARM-DASH-0644-0846.md",
+   "hq/HQ.json",
+   "jobs/ctx/47597.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    52628,
+    53148
+   ],
+   "CTXREV-0913-1214.md": [
+    0,
+    936
+   ],
+   "ESC-ALARM-DASH-0644-0846.md": [
+    0,
+    363
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 47477 per-field absent 9 panels anchor_check 0 + 47390 dash0644 ack + anchor_check literal gate L-769"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok7/wrong0 anchor_check exit0 plan-ready 108/217",
+  "enqueued_at": 1797258018.4254467
+ },
+ {
+  "job_id": "SYNC-MERGE-1022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25182.md",
+   "jobs/ctx/47785.md",
+   "jobs/ctx/47832.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1022",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/comm_audit.py",
+   "context/lane_queue.py",
+   "context/rowmint.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 326,
+  "lines_removed": 353,
+  "beat_bytes": {
+   "B079.md": [
+    128098,
+    128098
+   ],
+   "B085.md": [
+    125485,
+    125485
+   ],
+   "B086.md": [
+    116456,
+    116456
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
