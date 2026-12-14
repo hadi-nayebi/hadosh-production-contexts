@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "ESC-U12-ASSETS-0210",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0210 mint U12 assets row 34065 dispatcher dl02:40 parent21888 + ALLOC-0210",
+  "enqueued_at": 1797232230.4584198
+ },
+ {
+  "job_id": "TLDR-0157-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33945.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 33945 TLDR-0157-1214 effective yes ok3 wrong1: 31722 selftest9, 30799 gate planted, 20308 dl02:40 verified",
+  "enqueued_at": 1797233177.5380669
+ },
+ {
+  "job_id": "ESC-B021-INPUTS-0220",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B021-INPUTS-0220.md",
+   "context/units/unit-03/B021_INPUTS_DRIVE.md",
+   "hq/HQ.json",
+   "jobs/ctx/34272.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-B021-INPUTS-0220.md": [
+    0,
+    1160
+   ],
+   "B021_INPUTS_DRIVE.md": [
+    0,
+    2303
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: Drive inputs for Execute 29892 + manifest + HQ",
+  "enqueued_at": 1797233221.0832822
+ },
+ {
+  "job_id": "SYNC-MERGE-0228",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14443-R.md",
+   "jobs/ctx/24202.md",
+   "jobs/ctx/26497.md",
+   "jobs/ctx/GAPCLOSE-REV1728-1213-R.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
