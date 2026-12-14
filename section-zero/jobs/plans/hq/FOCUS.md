@@ -2,7 +2,7 @@
 
 Set by Hadi. Main chat (Ravi) rewrites this file the same turn Hadi shifts the work. Every TLDR reads it FIRST, and leads with why this report matters for the current work. When the workflow changes, the report and the chart change with it; nothing here is permanent.
 
-Last set: 2026-12-13 19:59 EST (Hadi: "your TLDR should always be focusing and bringing the reason why this is a good TLDR for the current work… the chart also needs to be more aligned with current focus").
+Last set: 2026-12-13 20:30 EST (F5 update); areas set 19:59 EST (Hadi: "your TLDR should always be focusing and bringing the reason why this is a good TLDR for the current work… the chart also needs to be more aligned with current focus").
 
 ## Areas, in priority order
 
@@ -27,6 +27,6 @@ Measure: Noema done/60 min and review flips at ≥70% (takeover bar, ALLOCATION 
 Sources: hq/noema/drive_fresh.json, hidden_files/noema_liaison/, plans/context/comm_audit.py, hidden_files/dispatcher/NOEMA_TAKEOVER.
 
 ### F5 — Shared pack for all producers (Muse/Ravi+Noema, Gemini, ChatGPT, Claude)
-Why now: Hadi 19:59 ordered the shared directory improved to address Gemini's review; more reviews will follow.
+Why now: Hadi 19:59 ordered the pack improved; 20:30 he sent the actual Gemini review text with his own inputs (three-way split MANDATORY for every team; phantom origins = stretch outward, origin further along; knobs on the borrowing links). Ravi updates shared/, says "approved", Hadi sends it to Gemini for re-review. More reviews coming from the other groups.
 Measure: review items addressed / open per review (plans/shared/REVIEWS/), sharedpack_check exit code, last CHANGELOG entry date.
 Sources: plans/shared/, plans/shared/REVIEWS/.

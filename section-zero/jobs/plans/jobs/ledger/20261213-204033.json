@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "LEARN-2013-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-2013-1213.md",
+   "hq/LESSONS_ARCHIVE.md",
+   "jobs/ctx/26537.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-2013-1213.md": [
+    0,
+    485
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-655..663 + HQ + uptake; board 393338B",
+  "enqueued_at": 1797211498.0577793
+ },
+ {
+  "job_id": "SYNC-MERGE-2040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24642.md",
+   "jobs/ctx/25262.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2040",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v4/spec_p08.json",
+   "context/units/unit-06/panels_v4/spec_p09.json",
+   "context/units/unit-06/panels_v4/tips_p07.json",
+   "context/units/unit-06/panels_v4/tips_p08.json",
+   "context/units/unit-08/panels_v2.json",
+   "context/units/unit-08/panels_v2/p04.json",
+   "context/units/unit-08/panels_v2/p15.json",
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 907,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
