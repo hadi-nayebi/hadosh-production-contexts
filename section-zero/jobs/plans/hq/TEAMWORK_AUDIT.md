@@ -1025,3 +1025,9 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B unchanged. L-751 taught stamp L-751, L-750 applied, L-749 not relevant.
 - Fix check audit108: faults<5 EFFECTIVE (4), 40691/41131 verdicts eff-yes EFFECTIVE, 0344 acked NOT (192m, row45900 dl07:30).
 - Check: 0344 acked/sender-closed by07:30; 45853 verdict; faults<=3 + esc_overdue0 by07:30.
+
+## Audit 110 · 2026-12-14 07:24 EST
+- 🔨 45526 done-unreviewed (snapshot07:19 done60=1 rev0 takeover on, branch_sync EOFError blocker), HQ acks dash0344-1+liaison-0640; queue claimed1/finished1/left0, claim-review 0/10 live-claimed unfillable. ELEVATED backlog12 slope+16 fin61 rev49 NUMBERS07:09.
+- Lanes claimable/done1h: context56/12 learning4/4 reviews3/12 noema197/13 teamwork1/1 dispatcher2/15 main9/5. No idle-with-queue lane; context+noema FLOOD.
+- Noema Drive1948 n-1333 json0 takeover on. BRIEF 46917B. L-753 taught stamp L-753.
+- Check: faults<=1 + 34787 claimed by07:45; 45900 acked by07:30; branch_sync ok by08:00.

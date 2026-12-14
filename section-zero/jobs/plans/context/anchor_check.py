@@ -23,8 +23,23 @@ def main():
             if absent and "absent in desc" not in block: defects.append(f"{bf} P{pn}: absent fields {absent} not named")
             nm=re.search(rf"^## P{pn}\b.*?(?=^## P\d+|\Z)",vn,re.M|re.S)
             if not nm or nm.group(0).strip() not in block: defects.append(f"{bf} P{pn}: narration paragraph not verbatim")
-            if "film today:" not in block: defects.append(f"{bf} P{pn}: no film-today line")
+            ft=re.search(r"film today:.*",block)
+            if not ft: defects.append(f"{bf} P{pn}: no film-today line")
+            elif not re.search(r"\b\d{4,6}\b",ft.group(0)): defects.append(f"{bf} P{pn}: film-today names no owning row number (CTXREV-0713)")
     for d in defects: print("DEFECT",d)
     print(f"anchor_check: {len(defects)} defects")
     return 1 if defects else 0
-if __name__=="__main__": sys.exit(main())
+def _test():
+    import tempfile,os
+    d=tempfile.mkdtemp()
+    pathlib.Path(d,"desc.json").write_text(json.dumps({"panels":[{"panel":1,"beat":"B001","status":"TARGET","balloons":[]}]}))
+    pathlib.Path(d,"narr.md").write_text("## P1 x\nhello\n")
+    bad=pathlib.Path(d,"B001.md"); bad.write_text("## UNIT 5 APPROVED PANEL P1\n- beat: B001\n- status: TARGET\n- absent in desc: balloons, moves, note\n- film today: not yet in film, owner TBD\n## P1 x\nhello\n")
+    sys.argv=["anchor_check","unit-05",d+"/desc.json",d+"/narr.md",str(bad)]
+    assert main()==1, "planted no-owning-row must fail"
+    bad.write_text(bad.read_text().replace("owner TBD","owning row 30105"))
+    assert main()==0, "owning row named must pass"
+    print("anchor_check --test PASS (planted no-owning-row exit1, named exit0)")
+if __name__=="__main__":
+    if len(sys.argv)>1 and sys.argv[1]=="--test": _test()
+    else: sys.exit(main())

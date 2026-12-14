@@ -1,0 +1,191 @@
+[
+ {
+  "job_id": "ESC-U03-FRAME-RENDER-0630",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B027.md": [
+    35164,
+    35639
+   ]
+  },
+  "steps": [
+   "?/done: TLDR-0656 review/stamp: verified from target artifacts, B001 counted_gaps=0"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0630 minted answering n-1302..n-1305",
+  "enqueued_at": 1797247962.724283
+ },
+ {
+  "job_id": "ESC-U04-FRAME-EVIDENCE-0630",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/45439.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0630 minted answering n-1302..n-1305",
+  "enqueued_at": 1797247963.4920497
+ },
+ {
+  "job_id": "ESC-HQ-STALE-TAIL-0630",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0630 minted answering n-1302..n-1305",
+  "enqueued_at": 1797247964.3282182
+ },
+ {
+  "job_id": "ESC-ROWS-LAND-0640",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ROWS-LAND-0640.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/45439.md",
+   "jobs/ctx/45686.md",
+   "jobs/ctx/45980.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-ROWS-LAND-0640.md": [
+    0,
+    1100
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed exact blocker 06:32 non-FF requeue; release 45399/45439/45479/42331/45980+ALLOC-0630/0640/0650 bytes to gitq",
+  "enqueued_at": 1797249773.3307755
+ },
+ {
+  "job_id": "ANCHOR-U05-P4",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P4.md",
+   "jobs/ctx/42491.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ANCHOR-U05-P4.md": [
+    0,
+    476
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P4 panel P4 settled into B049.md verbatim desc_v7+narration, film-today owning rows named, citegate 0",
+  "enqueued_at": 1797250382.8809004
+ },
+ {
+  "job_id": "ESC-STORAGE-ARCHIVE-0610",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STORAGE-ARCHIVE-0610.md",
+   "jobs/ctx/44971.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-STORAGE-ARCHIVE-0610.md": [
+    0,
+    1383
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ESC-STORAGE-ARCHIVE-0610 done-unreviewed: manifest-first Drive archive 1.31G, df freed 1.22G",
+  "enqueued_at": 1797250539.829228
+ },
+ {
+  "job_id": "ESC-U04-FRAME-BINARY-0650",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-FRAME-BINARY-0650.md",
+   "jobs/ctx/45980.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U04-FRAME-BINARY-0650.md": [
+    0,
+    922
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "esc45980-0711 frame41371 12 binaries delivered Drive stage_assets/FRAME41371-U04 1viiHsYo08CCEe_OuvR85FiBdpdUf0dG9 sha+md5 verified, VERIFY delivery section",
+  "enqueued_at": 1797250668.3151188
+ },
+ {
+  "job_id": "SYNC-MERGE-0727",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34787.md",
+   "jobs/ctx/35321.md",
+   "jobs/ctx/37317-R.md",
+   "jobs/ctx/39611.md",
+   "jobs/ctx/41091.md",
+   "jobs/ctx/41771.md",
+   "jobs/ctx/41811.md",
+   "jobs/ctx/42531.md",
+   "jobs/ctx/42571.md",
+   "jobs/ctx/42611.md",
+   "jobs/ctx/44771.md",
+   "jobs/ctx/45526.md",
+   "jobs/ctx/45646.md",
+   "jobs/ctx/45766.md",
+   "jobs/ctx/45806.md",
+   "jobs/ctx/45853.md",
+   "jobs/ctx/TLDR-0557-1214-R.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0727",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/anchor_check.py",
+   "hq/RAVI_MISTAKES.md",
+   "hq/REQUESTS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 135,
+  "lines_removed": 119,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
