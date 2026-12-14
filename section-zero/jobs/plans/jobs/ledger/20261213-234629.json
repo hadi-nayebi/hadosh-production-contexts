@@ -1,0 +1,202 @@
+[
+ {
+  "job_id": "TLDR-2142-1213",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/28965.md",
+   "jobs/ctx/GAPCLOSE-MAIN2145-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2138-1213.md",
+   "jobs/ctx/TLDR-2142-1213.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "learning reviews 28965 REV2138 MAIN2145 TLDR2142 eff-yes ok4/partial1; L-697/698 applied",
+  "enqueued_at": 1797223447.1196868
+ },
+ {
+  "job_id": "REVIEW-LEARN-2343-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3302.md",
+   "jobs/ctx/GAPCLOSE-REV1928-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1958-1213.md",
+   "jobs/ctx/REVIEW-LEARN-2343-1.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "SURGE review 3302 eff-no (redo 16971 exists), GAPCLOSE-REV1928/REV1958 eff-yes",
+  "enqueued_at": 1797223450.1213152
+ },
+ {
+  "job_id": "ESC-HQAPPEND-GATE-2310",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-HQAPPEND-GATE-2310.md",
+   "jobs/ctx/31206.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-HQAPPEND-GATE-2310.md": [
+    0,
+    1360
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: drive_send.py merge-reject gate (count/prev-tail fingerprint, fresh re-pull before upload, retry once, exit3 never overwrite, readback count+1) + planted selftest PASS",
+  "enqueued_at": 1797223457.7606277
+ },
+ {
+  "job_id": "AUDIO-DEFECT-CLAIM-2030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26617.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797223506.719083
+ },
+ {
+  "job_id": "GAPCLOSE-REV2148-1213",
+  "author": "ravi",
+  "files": [
+   "context/B014.md",
+   "context/B015.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/9005.md",
+   "jobs/ctx/9039.md",
+   "jobs/ctx/GAPCLOSE-EXEC2151-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2155-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2148-1213-R.md",
+   "jobs/ctx/GAPCLOSE-REV2148-1213.md",
+   "jobs/ctx/GATE-REVIEW-CLAIM-2343.md"
+  ],
+  "lines_added": 200,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B014.md": [
+    43041,
+    43207
+   ],
+   "B015.md": [
+    37314,
+    37480
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-2343-1213 6 verdicts eff-no REV2148/23430 L-700",
+  "enqueued_at": 1797223513.3455296
+ },
+ {
+  "job_id": "GAPCLOSE-REV2038-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV2038-1213.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "dispatcher review ok5/wrong1 effective yes",
+  "enqueued_at": 1797223547.3104932
+ },
+ {
+  "job_id": "GAPCLOSE-EXEC2051-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-EXEC2051-1213.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:yes ok5/wrong2 B083 pause re-measured",
+  "enqueued_at": 1797223553.9036202
+ },
+ {
+  "job_id": "GAPCLOSE-EXEC2031-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-EXEC2031-1213.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok5/wrong1 effective yes done",
+  "enqueued_at": 1797223569.5495198
+ },
+ {
+  "job_id": "SYNC-MERGE-2346",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/27497.md",
+   "jobs/ctx/27537.md",
+   "jobs/ctx/28097.md",
+   "jobs/ctx/30512.md",
+   "jobs/ctx/GAPCLOSE-REV2008-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2018-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2028-1213.md"
+  ],
+  "lines_added": 136,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2346",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-12/v3work/RENDER_A.md",
+   "context/units/unit-12/v3work/render/p12.proj.json"
+  ],
+  "lines_added": 47,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    39077,
+    39730
+   ],
+   "RENDER_A.md": [
+    0,
+    2631
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
