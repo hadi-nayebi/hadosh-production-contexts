@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "ESC-PUSHER-40611-0520",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-PUSHER-40611-0520.md",
+   "jobs/ctx/40771.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-PUSHER-40611-0520.md": [
+    0,
+    1348
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: 40611+ALLOC-0510/0520 landed sz-jobs head bc23cc4bed6a, blob-verified local remote_map/cache, lag cause + queue depth in row",
+  "enqueued_at": 1797244250.8620632
+ },
+ {
+  "job_id": "SYNC-MERGE-0535",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25977.md",
+   "jobs/ctx/37277.md",
+   "jobs/ctx/37317.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0535",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 434,
+  "lines_removed": 492,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
