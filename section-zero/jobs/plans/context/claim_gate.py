@@ -102,16 +102,33 @@ def gate_json_slot(next_md, claimed_order, json_writes=0):
     if r not in (claimed_order or []):
         return [f"json-slot: reserved JSON row {r} not claimed this cycle (json_writes={json_writes})"]
     return []
-def gate_status_log(log_text):
+def _status_future(sh,sm,now_hm=None):
+    """Row 40811: STATUS at=10:28 written 05:28 EST (UTC VM clock) passed the
+    format gate. Refuse a stamp >2m ahead of America/New_York now (wrap-aware:
+    >12h 'ahead' is yesterday's stale stamp, gate_status_age's job)."""
+    if now_hm:
+        nh,nm=[int(x) for x in now_hm.split(':')]
+    else:
+        d=_now_est(); nh,nm=d.hour,d.minute
+    ahead=(sh*60+sm)-(nh*60+nm)
+    if 2<ahead<=720:
+        return f"STATUS at={sh:02d}:{sm:02d} is {ahead}m ahead of America/New_York {nh:02d}:{nm:02d} (UTC stamp, row 40811; write via clock.py cycle)"
+    return None
+
+def gate_status_log(log_text, now_hm=None):
     """Audit40/row8774: STATUS prose rule failed 19 cycles (last key=value 18:13,
     cycles 19:45/20:12 wrote 'STATUS: resumed...' prose). Refuse unless the newest
-    dispatcher cycle line is followed by 'STATUS slots=<n> busy=<n> at=<HH:MM>'."""
+    dispatcher cycle line is followed by 'STATUS slots=<n> busy=<n> at=<HH:MM>'.
+    Row 40811: also refuse a future (UTC) at= stamp."""
     lines=[l for l in (log_text or '').splitlines() if l.strip()]
     cyc=[i for i,l in enumerate(lines) if re.match(r'^-? ?\d\d:\d\d (dispatcher|watchdog[^|]*dispatcher)',l)]
     if not cyc: return ["status-log: no dispatcher cycle line"]
     tail=lines[cyc[-1]:]
-    if any(re.search(r'\bSTATUS slots=\d+ busy=\d+ at=\d\d:\d\d\b',l) for l in tail): return []
-    return [f"status-log REFUSED: newest cycle '{tail[0][:40]}' has no STATUS slots=/busy=/at= line after it"]
+    ms=[m for l in tail for m in [re.search(r'\bSTATUS slots=\d+ busy=\d+ at=(\d\d):(\d\d)\b',l)] if m]
+    if not ms:
+        return [f"status-log REFUSED: newest cycle '{tail[0][:40]}' has no STATUS slots=/busy=/at= line after it"]
+    fut=_status_future(int(ms[-1].group(1)),int(ms[-1].group(2)),now_hm)
+    return [f"status-log REFUSED: {fut}"] if fut else []
 
 def gate_status_age(log_text, now_hm=None, max_age=15):
     """Audit59/row9856 repeat: STATUS format gate passed while writer stalled
@@ -129,6 +146,8 @@ def gate_status_age(log_text, now_hm=None, max_age=15):
     else:
         import datetime; d=_now_est(); nh,nm=d.hour,d.minute
     sh,sm=[int(x) for x in ms[-1]]
+    fut=_status_future(sh,sm,now_hm)
+    if fut: return [f"status-age REFUSED: {fut}"]
     age=(nh*60+nm)-(sh*60+sm)
     if age<0: age+=1440
     return [f"status-age REFUSED: newest STATUS at={sh:02d}:{sm:02d} age {age}m >{max_age} (writer stalled, row 9856)"] if age>max_age else []
@@ -718,6 +737,10 @@ if __name__=="__main__":
     e19b=gate_status_age("- 06:19 STATUS slots=4 busy=4\n","06:25")
     e19c=gate_status_age("- 05:49 STATUS slots=4 busy=4\n","06:25")
     print("status-age prefix fresh:", "PASS" if not e19b else f"FAIL {e19b}", "| prefix stale:", "FAIL as required" if e19c else "PASS BUG", e19c)
+    e19d=gate_status_log("- 05:28 dispatcher cron: x\nSTATUS slots=4 busy=1 at=10:28\n","05:28")  # row 40811 planted UTC
+    e19e=gate_status_log("- 05:28 dispatcher cron: x\nSTATUS slots=4 busy=1 at=05:28\n","05:28")
+    e19f=gate_status_age("STATUS slots=4 busy=1 at=10:28\n","05:28")
+    print("status-log UTC planted:", "FAIL as required" if e19d else "PASS BUG", e19d, "| NY good:", "PASS" if not e19e else f"FAIL {e19e}", "| status-age UTC planted:", "FAIL as required" if e19f else "PASS BUG", e19f)
     with _tf.TemporaryDirectory() as _td:
         os.makedirs(_td+"/jobs/ctx")
         def _row(n,st,owner="ravi",up="2026-12-13 05:00"):

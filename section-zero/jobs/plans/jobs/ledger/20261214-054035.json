@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0530",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-CAPTION-APPLY-0530.md",
+   "jobs/ctx/40851.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U04-CAPTION-APPLY-0530.md": [
+    0,
+    1307
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0530 ALLOC-0530 + rows 40851/40891/40931 + re-own 39971/40611 answering n-1263..n-1268"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B037-B039 caption keys stage-enqueued spool 1797244494412, B040 already exact, validators 0, frozen B041-B048 hash unchanged",
+  "enqueued_at": 1797244300.7169883
+ },
+ {
+  "job_id": "DASH-UTC-STATUS-0530",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/clock.py",
+   "context/reports/DASH-UTC-STATUS-0530.md",
+   "jobs/ctx/40811.md"
+  ],
+  "lines_added": 141,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "DASH-UTC-STATUS-0530.md": [
+    0,
+    1947
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row40811 STATUS writer NY clock.py cycle + future-STATUS gate",
+  "enqueued_at": 1797244554.334381
+ },
+ {
+  "job_id": "SYNC-MERGE-0540",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39371.md",
+   "jobs/ctx/39411.md",
+   "jobs/ctx/40171.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
