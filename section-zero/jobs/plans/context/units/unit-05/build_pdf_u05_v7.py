@@ -104,7 +104,7 @@ for s in range(0, len(D['panels']), 2):
         y0 = 130 + k * (IH + 90); n = p['panel']; tgt = p.get('visual') == 'target'
         im = Image.open(os.path.join(H, p['img_v6'])).convert('RGB').resize((IW, IH), Image.LANCZOS); pg.paste(im, (150, y0))
         d.rectangle([150, y0, 150 + IW, y0 + IH], outline=BLUE if tgt else INK, width=14 if tgt else 7)
-        cap = f"P{n} · {p['beat']}" + (f" · TARGET — not yet in film ({p.get('target_for')})" if tgt else f" · v5 panel · frame {p.get('frame_t', 0):.1f} s")
+        cap = f"P{n} · {p['beat']}" + (f" · TARGET — not yet in film ({p.get('target_for')})" if tgt else f" · v5 panel · staging ref frame {p.get('frame_t', 0):.1f} s (staging clock)")
         if BAN13.search(cap): raise ValueError('banned 13/thirteen in panel label: %r' % cap)   # v6e guard
         d.text((150, y0 + IH + 14), cap, font=fnt(36, True), fill=BLUE if tgt else GREY)
         t, body = blocks.get(n, ('', '(missing description)'))

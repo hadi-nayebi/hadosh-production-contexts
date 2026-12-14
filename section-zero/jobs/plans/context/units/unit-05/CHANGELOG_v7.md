@@ -14,3 +14,8 @@ Page by page
 
 Checks: build refuses a drawn count digit or road/highway/transformer (selftest 7 bad refused / 7 good passed); every balloon == locked text; max 2 balloons; visual_gate panel check 53/53 visuals, 0 duplicates; visual_gate --narration PASS 53/53; independent cross-check vs Noema's desc_noema_v1.json done 1.0 (NOEMA_XCHECK_U05_v7.md, on the candidate whose only difference is the page-1 score/checklist line); fresh check on the exact final bytes → fresh_status_v7.json.
 Not in v7: film build of the TARGET panels (LAYER rows, wait AUDIO-BASE-100 by design); audio-lane note: B048 retake file not found locally by sha.
+
+Fix round 1 (fresh check round 1 on e946386e: 51/53 CONFIRMED, 2 OFF; findings kept as fresh_check_v7_round1.md):
+- P131 caption now quotes the line actually spoken during the wire stream ("Here in concept space, it stands for what these boats share"), not the average line.
+- P120 foot caption raised clear of the blue frame (frames 468×260 so nothing touches).
+- Storyboard labels on v5 panels now say "staging ref frame … (staging clock)"; choreography page no longer calls them current-film frames (note from the same check).

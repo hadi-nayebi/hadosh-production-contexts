@@ -56,7 +56,7 @@ Producers may also make minor, objectively helpful refinements, provided the 80%
 
 ## HOW TO READ THIS PDF
 
-- **v5 panels** are real current-film frames (staging), with transcript-only balloons.
+- **v5 panels** are staging reference frames (matched re-renders on the staging clock, not live frames), with transcript-only balloons.
 - **Blue TARGET panels** are the picture the film must reach. They are rendered in Blender from the unit's data and have no balloons.
 - Every panel has a written visual narration beside it.
 - Times are beat-local, on the live clock (CLOCK_TABLE_v2.md).

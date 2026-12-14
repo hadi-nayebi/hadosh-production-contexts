@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "ESC-FROZEN-QUEUE-0430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-FROZEN-QUEUE-0430.md",
+   "jobs/ctx/39891.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-FROZEN-QUEUE-0430.md": [
+    0,
+    1004
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-freeze non-release B041-B048, admit only 53 APPLY_WAVE release rows",
+  "enqueued_at": 1797241757.720119
+ },
+ {
+  "job_id": "ESC-B049-BASE-0430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B049-BASE-0430.md",
+   "context/reports/SKEL-U05-CAPTION-KEYS.md",
+   "jobs/ctx/39851.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B049-BASE-0430.md": [
+    0,
+    846
+   ],
+   "SKEL-U05-CAPTION-KEYS.md": [
+    2070,
+    3347
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B049 caption stage_writer enqueue 1797241781087 spool 108df1a8 != base 47669f89, validators 0 errors",
+  "enqueued_at": 1797241811.5412443
+ },
+ {
+  "job_id": "ESC-G4-LAND-0430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-G4-LAND-0430.md",
+   "jobs/ctx/40011.md",
+   "shared/REVIEWS/GEMINI_V4_20261214.md"
+  ],
+  "lines_added": 196,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-G4-LAND-0430.md": [
+    0,
+    1023
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "land GEMINI_V4_20261214.md 16393B was local-only; ITEMS 5123B landed 8e25dd7 head 7d1ca43; sharedpack exit0",
+  "enqueued_at": 1797241844.6933706
+ },
+ {
+  "job_id": "TLDR-0442-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "lessons L-737/L-738 applied, NOEMA_NEXT, HQ adoption",
+  "enqueued_at": 1797241904.534639
+ },
+ {
+  "job_id": "SYNC-MERGE-0452",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18859.md",
+   "jobs/ctx/35877.md",
+   "jobs/ctx/38284.md",
+   "jobs/ctx/39731.md",
+   "jobs/ctx/40051.md",
+   "jobs/ctx/40211.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0452",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/CHANGELOG_v7.md",
+   "context/units/unit-05/CHOREOGRAPHY_v7.md",
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-05/build_pdf_u05_v7.py",
+   "context/units/unit-05/desc_v7.json",
+   "context/units/unit-05/v7work/compose_v7.py"
+  ],
+  "lines_added": 19,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "CHANGELOG_v7.md": [
+    2741,
+    3275
+   ],
+   "CHOREOGRAPHY_v7.md": [
+    6258,
+    6307
+   ],
+   "PROGRESS.md": [
+    1806,
+    2020
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

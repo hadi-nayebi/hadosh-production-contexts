@@ -38,3 +38,21 @@ eac15c36 (verified GH2, 3 paths missing); staging tree not on Noema VM.
 Dispatcher dl 2026-12-14 04:40 EST: land base Drive+sha, or
 stage_writer-apply this payload and return validator output / exact
 blocker. token exec0421-1214
+
+## Applied ESC-B049-BASE-0430 row 39851 (dispatcher, 2026-12-14 04:49 EST)
+
+- Pristine base found on Ravi VM matching current staging: b046-050.json
+  60370 bytes, sha256 76b33182b323997854f3cbdc3f1c6df093c8d97b9b4ba2bea82026cba4108a95,
+  git blob 47669f89f8334375288816b5cf5ed4fba23b449f = stage state rem for
+  system/scenes/section-zero/b046-050.json at head b53bd4f6 (04:23 EST).
+- Diff confined to B049 written.caption (137 chars, exact locked line above);
+  new file 60526 bytes sha256 03445c1f82a75f80beba239b4726e7af999d6870c50cf1b575dc79987b3f7a71.
+  B046/B047/B048 subtree sha256 (canonical JSON, first16) identical before/after:
+  a25c464e52d9e3c7 / 6056e394e94cef34 / 052fd66279f5aed9. B049 67388ca4c13221cd -> 1992031df8539906.
+- Validators on assembled root: validate_compartments 0 errors 0 warnings
+  (195 beats); validate_scene --no-smooth 0 errors 48 warnings (full run
+  crashes in scene_motion smooth check, pre-existing, unrelated to caption key).
+- stage_writer enqueue 1797241781087-ESC-B049-BASE-0430, spool blob
+  108df1a864fef275afdec212acd8779bebd3c5eb != base 47669f89f8334375288816b5cf5ed4fba23b449f,
+  queue=1 at enqueue; staging only, never live. json_writes=1 (enqueued).
+  Parent 21675 flip still needs landed proof + different-worker review.

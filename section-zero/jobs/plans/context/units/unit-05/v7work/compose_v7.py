@@ -142,7 +142,7 @@ def p131_132():
     base = C.load(os.path.join(U, 'v6work', 'render', 'p109.png')); im = base.copy()
     for i, x in enumerate([90 + i * 92 for i in range(13)]):
         s = C.wire(NAMES[i], h=58); im.paste(s, (int(x - s.width / 2), 64), s)
-    C.note(im, 'B055 "This middle arrow is their average": one wire diagram per boat arrow streams right→left across the top while the whole shaft holds', 676)
+    C.note(im, 'B055 "Here in concept space, it stands for what these boats share": one wire diagram per boat arrow streams right→left across the top while the shaft holds', 676)
     banner(im); im.save(os.path.join(OUT, 'p131.jpg'), quality=92)
     pj = json.load(open(os.path.join(U, 'v6work', 'render', 'p109.proj.json'))); im = base.copy(); d = ImageDraw.Draw(im)
     for x, n in [(640, NAMES[-1]), (440, NAMES[-2]), (240, NAMES[-3])]:
@@ -154,7 +154,13 @@ def p131_132():
     C.note(im, '"We\'ll call it boatness.": the word lands top-centre as the LAST wire boat (yacht) passes it; its leader drops to the average arrow', 676)
     banner(im); im.save(os.path.join(OUT, 'p132.jpg'), quality=92)
 
-ALL = {'recolour': recolour, 'p104': p104, 'p108': p108, 'p122': p122, 'p124': p124, 'p126': p126, 'p134': p134, 'p135': p135, 'p131_132': p131_132}
+def p120():
+    """v7: the v6e P120 composition unchanged except its foot caption raised clear of the frame (fresh check v7 OFF)."""
+    import inspect
+    src = inspect.getsource(C.p120).replace('(20, HH - 28)', '(20, HH - 36)').replace('fw, fh = 492, 274', 'fw, fh = 468, 260')
+    g = dict(vars(C)); exec(src, g); g['OUT'] = OUT; g['p120']()
+
+ALL = {'p120': p120, 'recolour': recolour, 'p104': p104, 'p108': p108, 'p122': p122, 'p124': p124, 'p126': p126, 'p134': p134, 'p135': p135, 'p131_132': p131_132}
 if __name__ == '__main__':
     w = sys.argv[1:] or ['all']
     for n, fn in ALL.items():
