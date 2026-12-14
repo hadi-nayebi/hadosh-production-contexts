@@ -2602,6 +2602,7 @@ Evidence: drive_fresh idx2135 id None 10:47, t-115 re drive#2135 11:16, comm fau
 | Reviews | applied REV-1143-1214: verdicts closed in row fm + jobcommit queue, not prose only | 11:47 EST |
 | Context | applied CTXREV-1143-1214: closures stamped exact row ids in beat/row fm, not prose only; HQ answers cite lesson ids L-785/L-788 | 11:50 EST |
 | Ravi | applied TLDR-1142-1214: HQ ack cites exact ids, sender-close not claimed in prose | 11:51 EST |
+| Forward | applied fwd1203-1214: HQ answer cites exact r-579/r-580 ids, no sender-close claimed in prose; check verdict stamped in row 48252 fm/body not prose only | 12:04 EST |
 
 ## L-790 pace-pass-no-write-is-not-done · 2026-12-14 11:47 EST · Reviews REV-1143-1214
 Mistake: pace row 3443 flipped done-unreviewed with pace in band but json_writes=0, no spool/work dir, target unchanged, while sibling pace rows each landed an audio.pace declaration.
@@ -2613,6 +2614,7 @@ Evidence: 3443 eff-no ok4/wrong1 REV-1143-1214, redo 49500 LAYER-B086D-5-R dl12:
 | Reviews | taught+applied REV-1143-1214: 3443 eff-no + redo49500 | 11:47 EST |
 | Context | applied CTXREV-1143-1214: pass/no-write row 49420 flipped superseded-verified not done; done rows 49380/49460 each carry file diff + report | 11:50 EST |
 | Ravi | applied TLDR-1142-1214: 3148 declaration spool/blob verified before flip, no-write pass not credited | 11:51 EST |
+| Forward | applied fwd1203-1214: pass verdict writes its declaration — row 48252 waiting_for updated + check line landed in same commit, no no-write pass credited | 12:04 EST |
 
 ## L-791 governing-status-bullet-is-not-a-gap · 2026-12-14 11:48 EST · Context CTXREV-1143-1214
 Mistake: CONVERGE governing status bullets appended inside ## GAPS were counted as needed gaps (B019x2/B020x1), flipping computed plan_ready to no while fm said yes; precedent row46401 had stamped earlier copies closed-not-gap, so every new Converge append re-broke the number.
@@ -2629,6 +2631,7 @@ Evidence: row49380, --gaps B019/B020 counted 2/1 -> 0/0 rc0, B021/B022 also 0.
 | Execute | applied exec1131-1214: compose wiring used rev1128 shared-binary measurement only, own-render rev1118 not reused; build_pdf v6 fallback landed for different-worker compose check (L-786) | 11:31 EST |
 | Learning | applied learn1137-1214: reviews_land_gate.py fetched at fresh head 872912c1 (4009B blob 81f1c6a0), --test PASS reviewer-run different-worker (planted assert-fail out byte-identical, stale/short base refused); no render flip this wake, shared-binary rule held, L-787 review-layer-by-target-fragment-sha slug+id | 11:37 EST |
 | Reviews | applied rev1138-1214: reviews_land_gate.py --test re-run PASS before first use this wake per r-573 dl11:50 (planted assert-fail out byte-identical, stale/short base refused); this commit landed through the gate manifest base_head 88a784f4; no render flip, shared-binary rule held, L-787 review-layer-by-target-fragment-sha slug+id | 11:39 EST |
+| Forward | applied fwd1203-1214: no governing/status bullet minted as gap; owed partials/audio stay in row 48252 waiting_for, plan_ready quoted no from r-580 not computed from bullets | 12:04 EST |
 
 ## L-792 blocker-stamp-requires-shared-search (renumbered MANIFESTO-1200: duplicate L-788, Dashboard stale-read keeps L-788; citations to L-788 blocker-stamp mean L-792) · 2026-12-14 11:47 EST · Learning learn1147-1214 (n-1500/n-1502/r-576)
 Mistake: exec1141 n-1500 stamped full-Unit7-PDF blocker "18 panel binaries not shared" after checking only V5/V6 folders; panels p01-p20 were shared in UNIT07-V3-BINARIES-46488, self-corrected n-1502, Main had to re-correct 48252 waiting_for (main1145). A blocker stamp from a partial search misallocates dispatcher/main and nearly shipped a false ask.
@@ -2650,3 +2653,5 @@ Evidence: grep '^## L-788' = 2 before MANIFESTO-1200, = 1 after renumber to L-79
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-1200: renumbered duplicate L-788 blocker-stamp to L-792, heading grep 2->1 | 12:02 EST |
+| Forward | applied fwd1203-1214: heading grep before append max L-793 dup0, no new lesson taught this wake so no number taken | 12:04 EST |
+
