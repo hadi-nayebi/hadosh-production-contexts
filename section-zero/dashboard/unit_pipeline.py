@@ -173,6 +173,17 @@ def build(plans_dir, beats_panel=None, live_frags=None):
         if ref.get("ref_stale") and ref.get("pct") is not None:
             ref["ref_pct_stale"] = ref["pct"]; ref["pct"] = None
             ref["pct_label"] = f"REF stale {ref.get('ref_age_min')}m — last pct {ref['ref_pct_stale']} at {ref.get('ref_at')}, not current; no bar"
+        # v157: REF ok0/13 rows read as zero work beside cells ok63/78
+        # (U07 arrow column missing13); stale REF stage read current.
+        _cm = re.search(r"cells ok(\d+)(?:/mismatch\d+)?(?:/missing\d+)? of (\d+)", ref_line1 or "")
+        if _cm:
+            ref["ref_cells_ok"], ref["ref_cells_total"] = int(_cm.group(1)), int(_cm.group(2))
+        if ref.get("ref_stale"):
+            ref["stage_label"] = f"REF stale {ref.get('ref_age_min')}m · last {ref.get('stage')}"
+        elif _cm and ref.get("ref_ok") == 0:
+            ref["stage_label"] = f"{ref.get('stage')} · cells ok{_cm.group(1)}/{_cm.group(2)}"
+        else:
+            ref["stage_label"] = ref.get("stage")
         updf = _stage(per[n]["UPDF"])
         chips = [c for c in meta.get("chips", []) if "PDF" in c]
         if chips:
@@ -202,6 +213,10 @@ def build(plans_dir, beats_panel=None, live_frags=None):
             updf["row_pct"] = updf.get("pct"); updf["score"] = None; updf["pct"] = None
             updf["pct_label"] = f"no PDF score in chip — no bar (row state {updf.get('stage')}, row_pct {updf.get('row_pct')})"
             if "no score" not in updf.get("stage_label",""): updf["stage_label"] = updf.get("stage_label","") + " · no score"  # v156 U07/U09/U10/U14 blank score beside PDF vN
+        _desc = [c for c in meta.get("chips", []) if c.startswith("desc v")]
+        if _desc:  # v157 U07 desc v6 work invisible in UNIT PIPELINE cell (PDF v4 only)
+            updf["desc_ahead_chip"] = _desc[0]
+            updf["stage_label"] = updf.get("stage_label", "") + " · " + _desc[0].split(" — ")[0]
         if ref.get("ref_rows") is not None and meta.get("beats") and ref["ref_rows"] != len(meta["beats"]):
             ref["ref_rows_note"] = ("REF rows %d vs unit beats %d — hinge part counted in REF (see REF.md line 1), not an extra beat" % (ref["ref_rows"], len(meta["beats"])))
         rows.append({

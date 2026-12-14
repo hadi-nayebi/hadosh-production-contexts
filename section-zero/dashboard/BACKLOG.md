@@ -1,10 +1,20 @@
 ## 2026-12-14 10:41 batch (hourly improve, collector v156, snapshot799)
+## 2026-12-14 11:44 batch (hourly improve, collector v157 793963f, snapshot814; page v142 building; GH remaining 4888 at start)
+- [x] staging_ahead 'no landed batch' beside last_stage_batch11:32 -> first-landed-beat vs batch label v157
+- [x] stale staged 20:01 read11:26 head7195fe0 promotion-shrink verdict -> STALE both-heads, re-read before verdict
+- [x] ESC face 0 overdue beside STRATEGY esc_overdue1 -> total/universe label, recomputed governs (now 2 overdue)
+- [x] jobs view CTX_JOBLIST 02:46 pending336/running10 beside files41/0 -> drift face_label files govern
+- [x] origins noema 36 HQ msgs labelled jobs + REF ok0/13 hid cells63/78 + UPDF U07 PDFv4 hid desc-v6 -> unit/REF-cell/desc labels v157
+- [ ] page v142 render drift/noema/REF labels + EST; verify 412 + expanded TRENDS/BEATS
+- [ ] ear 45051/34787-R dl11:40 past, AUDIO-BASE-100 held96 snapshot814 flag1144-1 check12:25
+
 - [x] ESC dl froze at STRATEGY t (48252 re-dated 11:10 beside dl10:40 face) -> v156 row-fm dl, redo-parent guard, due<=30 count
 - [x] plan-ready delta+20 mixed noncanonical19+drop1 (history108/canonical88) -> v156 split face, history107 now
 - [x] U07 desc_v5 09:30 invisible beside PDF v4 chip -> v156 desc_ahead chip 'desc v5 in progress'
 - [x] workers 4/4 beside STATUS busy3/agents1 unlabelled on face -> v156 mismatch face_label
 - [x] Noema unverified buried in verdict + UPDF blank scores U07/U09/U10/U14 -> v156 face_label + 'no score' stage_label
-- [ ] Page verify 412: inspect started 10:41, TRENDS/BEATS labels + overflow owed
+- [x] Page inspect 390px (not 412, fonts blocked, top screen only): overflow0, U07 desc-v5 chip crowded out by 6-cap, plan-ready bare on Film, Trends 26/h vs fin68/h unlabelled, ESC unexpanded, Quality red reason aria-only -> artifact_edit building 10:43
+- [x] Page build verified mobile probe: U07 chip face + 14 deep, 88 scorer, Trends labels, ESC unbroken, Quality red reason; 412 exact + fonts still owed next run
 - [ ] REF stale 13/14, U07 REF ok0/13 — Context REF refresh row owed if still stale next run
 
 - [x] 2026-12-14 06:44 collector v152 five problems: (1) plan-ready history119 beside film96 unlabelled face -> face_label universe delta+23; (2) shared pack4 beside approved5 (06:31) -> pack_gap/face_label, fresh collect pack5/5 unit-05.pdf; (3) ESC unclaimed7 due<=30m invisible in strategy band -> esc_face_label+claimable; (4) tree film units15 all 0 beats beside context14 -> units_face_label; (5) lessons missing L-744..749 stamp L-743 -> Applied rows + stamp L-749, missing[]. test_v152 PASS snapshot751 pushed. OPEN: page shows new face_labels + owed TRENDS/BEATS wording, flags0644 checks07:15/07:30.
