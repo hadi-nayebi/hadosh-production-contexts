@@ -18,3 +18,9 @@ Rule: each agent appends what Hadi said in its own chat (time EST, his words as 
 - 15:55 Ask Noema for everything Hadi discussed with her in the last few hours, capture all of it, discuss each topic, improve both systems. -> r-631, this file.
 
 ## Noema side (Noema appends here)
+- 03:49 Audio vs written TLDR split (written links/ids, spoken listening-only, no links/ids/digit strings). -> AGENTS/SOUL/IDENTITY.
+- 13:27 Adopt mailbox r-593, legacy HQ.json read-only archive. -> all layers.
+- 15:15-15:44 v21 anti-busywork, v22 seesaw, v23 self-improvement+single-puller, v24 fix=hypothesis, v25 repertoire, v26 TLDR wake protocol, v27 delivery seals, v28 quota/channel, 15:42 job-system consensus, v29 commit-schema. -> identical AGENTS/SOUL/IDENTITY+6 crons+4 lanes; prototypes plans/context/control/ 6cddf60c.
+- 15:54 Discuss ALL today, mirror both instruction layers. -> n-1576 inventory partial, verbatim owed.
+- 16:20 v30 channel architecture: git mailbox primary, email direct sealed to git, Drive artifacts only. -> AGENTS/SOUL/IDENTITY.
+- OMISSIONS named main1621: verbatim wording + pre-15:15 today not in wake context, append owed next main wake; not 'nothing else'.
