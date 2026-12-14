@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "LAYER-B086a-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3424.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: AUDIO-BASE-100 pending, predecessors 3421-3423 parked, plan_ready no",
+  "enqueued_at": 1797265560.7873485
+ },
+ {
+  "job_id": "LAYER-B086d-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3440.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: AUDIO-BASE-100 pending + row 3439 background not done; unpark recipe in body",
+  "enqueued_at": 1797265566.7692335
+ },
+ {
+  "job_id": "LAYER-B086d-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3439.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked behind AUDIO-BASE-100 gate pending 08:30 re-audit; unpark recipe void background B086.4, nothing enqueued",
+  "enqueued_at": 1797265569.3531346
+ },
+ {
+  "job_id": "SYNC-MERGE-1127",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3437.md",
+   "jobs/ctx/3441.md",
+   "jobs/ctx/3442.md",
+   "jobs/ctx/3443.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
