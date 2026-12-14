@@ -1,0 +1,326 @@
+[
+ {
+  "job_id": "SKEL-U04-CAPTION-KEYS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20308.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR ruling joins release B037-B040 only, re-own noema dl05:40",
+  "enqueued_at": 1797243465.663658
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT89-1213-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT89-1213-R.md",
+   "jobs/ctx/40691.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT89-1213-R.md": [
+    0,
+    339
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit106 close stale redo 26817-R terminal evidence",
+  "enqueued_at": 1797243483.978386
+ },
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0450",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0450 mint dispatcher caption apply dl05:10 parent40051 ALLOC-0450",
+  "enqueued_at": 1797241933.3790863
+ },
+ {
+  "job_id": "ESC-GH-ERRPRINT-0510",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/40411.md",
+   "jobs/ctx/40611.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0510 mint gh errprint + reown 40411 dl05:30 + ALLOC-0510",
+  "enqueued_at": 1797243079.5747125
+ },
+ {
+  "job_id": "G4-CHOREO-U07",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U07.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U07.md": [
+    0,
+    1344
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 7 Visual Choreography & Intent 80/20 section",
+  "enqueued_at": 1797243380.8989766
+ },
+ {
+  "job_id": "G4-CHOREO-U11",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U11.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U11.md": [
+    0,
+    920
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-11 CHOREOGRAPHY_INTENT.md Visual Choreography 80/20 B095-B098.3",
+  "enqueued_at": 1797243563.881525
+ },
+ {
+  "job_id": "G4-CHOREO-U10",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U10.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U10.md": [
+    0,
+    1630
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 10 Visual Choreography & Intent section (80/20) for next PDF build",
+  "enqueued_at": 1797243576.712676
+ },
+ {
+  "job_id": "AUDIO-U07-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U07-PAUSE.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U07-PAUSE.md": [
+    0,
+    2669
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B066 already live since 7e15b25d verified head 5c36e22d joins 0.798875/0.799333 validators music PASS compartments 0 structural ear/ASR measured human ear owed main0515-1214",
+  "enqueued_at": 1797243600.8563888
+ },
+ {
+  "job_id": "ESC-B035-RENDER-0400",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B035-RENDER-0400.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B035-RENDER-0400.md": [
+    0,
+    1389
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "esc38037c done-unreviewed: root clock pairs + b031-035 landed staging 97df283, P29 1.909 P30 0.607 proof, 30752 untouched",
+  "enqueued_at": 1797243672.6295857
+ },
+ {
+  "job_id": "G4-CHOREO-DETAIL-U11",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-DETAIL-U11.md",
+   "context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md"
+  ],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-DETAIL-U11.md": [
+    0,
+    1200
+   ],
+   "CHOREOGRAPHY_DETAIL_G4.md": [
+    0,
+    14444
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 11 choreography detail: 16 beats camera/assets/motion, word-sphere phrases, combined spheres, context window, panel list",
+  "enqueued_at": 1797243705.9915726
+ },
+ {
+  "job_id": "G4-CHOREO-DETAIL-U10",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-DETAIL-U10.md",
+   "context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md",
+   "jobs/ctx/39491.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "G4-CHOREO-DETAIL-U10.md": [
+    0,
+    1620
+   ],
+   "CHOREOGRAPHY_DETAIL_G4.md": [
+    0,
+    17594
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 10 beat-by-beat choreography detail (25 beats, panel list + P26 word-sphere)",
+  "enqueued_at": 1797243748.458478
+ },
+ {
+  "job_id": "GATE-REC-DEDUPE-0447",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40331-R.md",
+   "jobs/ctx/40331.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "review-failed",
+  "what": "REVIEW effective:no ok2/wrong3 --test exit1 duplicate def wrong-supersedes passes; redo 40331-R pending",
+  "enqueued_at": 1797243794.137054
+ },
+ {
+  "job_id": "G4-CHOREO-U12",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U12.md",
+   "context/units/unit-12/CHOREOGRAPHY_INTENT.md",
+   "jobs/ctx/39371.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "G4-CHOREO-U12.md": [
+    0,
+    1182
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    10879
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 12 choreography intent 80/20 section B099-B102.3",
+  "enqueued_at": 1797243794.5516248
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37157.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 37157 effective yes",
+  "enqueued_at": 1797243804.8363132
+ },
+ {
+  "job_id": "G4-CHOREO-U01",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U01.md",
+   "context/units/unit-01/CHOREOGRAPHY_INTENT.md",
+   "jobs/ctx/38931.md",
+   "shared/approved_units/README.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "G4-CHOREO-U01.md": [
+    0,
+    2244
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    7248
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 1 Visual Choreography & Intent appendix (80% core cited to approved v9 pp.2-5 P1-P14, 20% freedom) + public-safe line in shared approved_units README; approved PDF sha unchanged",
+  "enqueued_at": 1797243839.2539952
+ },
+ {
+  "job_id": "SYNC-MERGE-0527",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37197.md",
+   "jobs/ctx/37237.md",
+   "jobs/ctx/39091.md",
+   "jobs/ctx/39171.md",
+   "jobs/ctx/39211.md",
+   "jobs/ctx/39411.md",
+   "jobs/ctx/39451.md",
+   "jobs/ctx/39571.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ }
+]
