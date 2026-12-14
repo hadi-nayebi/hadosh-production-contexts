@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "DASH-NOEMA-OVERFLOW-1632",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55190.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: dashboard 1632",
+  "enqueued_at": 1797284363.0507264
+ },
+ {
+  "job_id": "DASH-REF-JOBLIST-1632",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55237.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: dashboard 1632",
+  "enqueued_at": 1797284369.0418217
+ },
+ {
+  "job_id": "SYNC-MERGE-1640",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53729.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1641",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/panels_v5/spec_p14.json",
+   "context/units/unit-06/panels_v5/tips_p13.json",
+   "hq/team_ravi/converge-20261214-1635__converge__1635.md"
+  ],
+  "lines_added": 339,
+  "lines_removed": 51,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
