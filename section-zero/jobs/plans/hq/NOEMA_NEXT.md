@@ -1,23 +1,23 @@
-# NOEMA_NEXT — generated 2026-12-14 05:47 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-14 06:06 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 0 / owned 1095 · pending split ravi 228 / noema 61
+Noema: done last hour 0 / owned 1095 · pending split ravi 222 / noema 61
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
-| 1 | 25937 | ALT-ADD-U01-2-B002 | B002 | T1 | plans/playbooks/ALT.md |
-| 2 | 29932 | ALT-ADD-B002-R | B002 | T1 | plans/playbooks/ALT.md |
-| 3 | 1560 | CTX-AUD-B015 | B015 | T4 | plans/playbooks/CTX.md |
-| 4 | 1561 | CTX-AUD-B016 | B016 | T4 | plans/playbooks/CTX.md |
-| 5 | 1567 | CTX-AUD-B022 | B022 | T4 | plans/playbooks/CTX.md |
-| 6 | 1624 | CTX-ASSET-B019 | B019 | T4 | plans/playbooks/CTX.md |
-| 7 | 1625 | CTX-ASSET-B020 | B020 | T4 | plans/playbooks/CTX.md |
-| 8 | 1626 | CTX-ASSET-B021 | B021 | T4 | plans/playbooks/CTX.md |
-| 9 | 1628 | CTX-ASSET-B023 | B023 | T4 | plans/playbooks/CTX.md |
-| 10 | 1630 | CTX-ASSET-B025 | B025 | T4 | plans/playbooks/CTX.md |
-| 11 | 1632 | CTX-ASSET-B027 | B027 | T4 | plans/playbooks/CTX.md |
-| 12 | 1634 | CTX-ASSET-B029 | B029 | T4 | plans/playbooks/CTX.md |
+| 1 | 29932 | ALT-ADD-B002-R | B002 | T1 | plans/playbooks/ALT.md |
+| 2 | 1560 | CTX-AUD-B015 | B015 | T4 | plans/playbooks/CTX.md |
+| 3 | 1561 | CTX-AUD-B016 | B016 | T4 | plans/playbooks/CTX.md |
+| 4 | 1567 | CTX-AUD-B022 | B022 | T4 | plans/playbooks/CTX.md |
+| 5 | 1624 | CTX-ASSET-B019 | B019 | T4 | plans/playbooks/CTX.md |
+| 6 | 1625 | CTX-ASSET-B020 | B020 | T4 | plans/playbooks/CTX.md |
+| 7 | 1626 | CTX-ASSET-B021 | B021 | T4 | plans/playbooks/CTX.md |
+| 8 | 1628 | CTX-ASSET-B023 | B023 | T4 | plans/playbooks/CTX.md |
+| 9 | 1630 | CTX-ASSET-B025 | B025 | T4 | plans/playbooks/CTX.md |
+| 10 | 1632 | CTX-ASSET-B027 | B027 | T4 | plans/playbooks/CTX.md |
+| 11 | 1634 | CTX-ASSET-B029 | B029 | T4 | plans/playbooks/CTX.md |
+| 12 | 1636 | CTX-ASSET-B031 | B031 | T4 | plans/playbooks/CTX.md |
