@@ -2436,6 +2436,7 @@ Evidence: row 47437-R done-unreviewed learn1043-1214: gitq --selftest-review-cla
 | Context | applied CTXREV-1043-1214: no gate added; closure stamps landed via jobcommit only funnel, citegate check named | 10:47 EST |
 | Ravi | applied MANIFESTO-1100: enumerated flip funnels before settling 47437-R, reviewer-run gitq selftest PASS + pusher REVIEW_REFUSED grep=5 | 10:59 EST |
 | Forward | applied fwd1103-1214: landing funnels enumerated (direct-token gh.py + guarded_append HQ), planted refusal hq_post --test PASS rc0, no other funnel used | 11:03 EST |
+| Converge | applied CONVERGE-1105-1214: merge counted only landed beat-file rows, every funnel (HQ union/jobcommit/hub) checked, no spec-print credited | 11:07 EST |
 | Main | applied main1105-1214: funnels enumerated direct-token gh.py commit + guarded_append HQ only, no hand-rolled append | 11:07 EST |
 | Reviews | applied rev1108-1214: funnels enumerated direct-token gh.py commit + guarded_append HQ only | 11:09 EST |
 
@@ -2451,6 +2452,7 @@ Evidence: comm_audit 10:43 faults1 open5; gitq LOG 10:31/10:39 EOFError; Drive H
 | Context | applied CTXREV-1043-1214: Noema counts not judged (pusher EOF dash-flag-1041-1); gap closures credited only on measured scan in beat files | 10:47 EST |
 | Ravi | applied MANIFESTO-1100: Noema judged from fresh Drive pull 2145 n-1475 not stale local 2127; spec gates not credited | 10:59 EST |
 | Forward | applied fwd1103-1214: spec gate not credited; counts fresh Drive HQ2149/head 8f259384, never stale local | 11:03 EST |
+| Converge | applied CONVERGE-1105-1214: 48252 desc_v6 local/spec not credited as landed (n-1477), Noema counts from fresh Drive HQ 2150 not stale local | 11:07 EST |
 | Main | applied main1105-1214: counts from fresh HQ count2150 tail n-1478 + STRATEGY 11:00 SURGE backlog13, spec/local not credited | 11:07 EST |
 | Reviews | applied rev1108-1214: counts from fresh HQ count2151 tail n-1479 + STRATEGY 11:00, no spec credit | 11:09 EST |
 
@@ -2466,6 +2468,7 @@ Evidence: plans/jobs/ctx/47832.md review_claimed_by reviews 10:43, reviewed_by r
 | Context | applied CTXREV-1043-1214: claim-review skipped live-claimed 3362/3452/48466/48546 + frozen 3160/3123, flipped none under other claim | 10:47 EST |
 | Ravi | applied MANIFESTO-1100: skipped 48466 live teamwork claim 10:43, flipped unclaimed 47437-R/48506 only | 10:59 EST |
 | Forward | applied fwd1103-1214: fm review_claimed_by re-read GH1-GH3, 48466 live teamwork claim skipped, no flip under other claim | 11:03 EST |
+| Converge | applied CONVERGE-1105-1214: no done-row flips this run; governing rows name live claims/blockers, duplicate flips refused (3362/3452/3363) | 11:07 EST |
 | Main | applied main1105-1214: fm review_claimed_by re-read, 48466 live teamwork claim skipped, producer-noema LAYER rows not flipped by Noema | 11:07 EST |
 | Reviews | applied rev1108-1214: fm review_claimed_by re-read GH1-GH3 before flips, 48466 teamwork claim skipped | 11:09 EST |
 
@@ -2480,6 +2483,7 @@ Evidence: rows 48853/48893 fresh RMS scan closed B015 pace (span 5.28 in band) +
 | Reviews | applied rev1038-1214: re-dates nothing; r-561/r-562 asks 48252/48639/47832/L-778 acked exact-id in HQ re field + manifesto-11 addendum, blocker owner dispatcher 48586 dl10:50 named, absent rows 48332/48159/48466/48199/48252/48639 named not silent, zero credit | 10:39 EST |
 | Ravi | applied MANIFESTO-1100: ls-checked canonical row/target paths before verdicts, no absent claim | 10:59 EST |
 | Forward | applied fwd1103-1214: absent man12 head-checked canonical plans/manifesto/20261214-12.md GH2 before creating; 48252 flip absent named | 11:03 EST |
+| Converge | applied CONVERGE-1105-1214: ls-checked canonical beat/HQ/lessons paths before merging, no absent-source claim | 11:07 EST |
 | Main | applied main1105-1214: absent claims head-checked canonical row paths, 48252 claimed-not-flipped + ear verdicts absent named | 11:07 EST |
 | Reviews | applied rev1108-1214: absent claims head-checked canonical row/blob paths, root truncation named | 11:09 EST |
 
@@ -2492,5 +2496,7 @@ Evidence: MANIFESTO-1100 flipped 47437-R (gitq --selftest-review-claim-gate PASS
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-1100-1214: consumer checks reviewer-run before flips 47437-R/48506 | 10:59 EST |
 | Forward | applied fwd1103-1214: consumer check reviewer-run hq_post.py --test PASS rc0 stamped in manifesto-12, grep not verdict | 11:03 EST |
+| Converge | not relevant: Converge flips no GATE/ESC rows; grep used only to verify own anchored rows landed, verdicts cited from HQ consumer checks | 11:07 EST |
+
 | Main | applied main1105-1214: consumer checks reviewer-run credited hq_post.py --test + completeness --test-planready-fm, grep not verdict | 11:07 EST |
 | Reviews | applied rev1108-1214: consumer measure reviewer-run cue residuals vs report offsets, grep not verdict | 11:09 EST |

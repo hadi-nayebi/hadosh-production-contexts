@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "LAYER-B097-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B097-4 B097 word-tied pulses declaration (Sentences/add/boat/lake/keeper, dawn/home suppressed spacing), staging only AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b750a4d80536e74217288d0696e831b30d069fc0"
+ },
+ {
+  "job_id": "LAYER-B045-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B045-3 B045 camera hold declared",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b750a4d80536e74217288d0696e831b30d069fc0"
+ },
+ {
+  "job_id": "LAYER-B097a-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B097.1 main assets second sentence joins, total turns (row 3578)",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b750a4d80536e74217288d0696e831b30d069fc0"
+ },
+ {
+  "job_id": "LAYER-B045-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B045-4 B045 pulses declared (it none, size/history/speed axis lighting), staging only AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b750a4d80536e74217288d0696e831b30d069fc0"
+ },
+ {
+  "job_id": "LAYER-B097a-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B097.1 camera hold at identity (row 3579)",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b750a4d80536e74217288d0696e831b30d069fc0"
+ }
+]

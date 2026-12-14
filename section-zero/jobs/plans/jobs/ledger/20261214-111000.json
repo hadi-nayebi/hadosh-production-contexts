@@ -1,0 +1,145 @@
+[
+ {
+  "job_id": "CONVERGE-1105-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B016.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B072.md",
+   "context/B081.md",
+   "context/B087.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/49013.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B016.md": [
+    43820,
+    44338
+   ],
+   "B019.md": [
+    48245,
+    48700
+   ],
+   "B020.md": [
+    44880,
+    45473
+   ],
+   "B072.md": [
+    152121,
+    152759
+   ],
+   "B081.md": [
+    131164,
+    131409
+   ],
+   "B087.md": [
+    144597,
+    144842
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge cue-at-head B016/B019/B020, B072 48252 not-landed, B081/B087 eff-yes; lessons L-779-783; hub regen",
+  "enqueued_at": 1797264391.259393
+ },
+ {
+  "job_id": "GATE-PUSHER-EOF-1045",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-PUSHER-EOF-1045.md",
+   "jobs/ctx/48813.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GATE-PUSHER-EOF-1045.md": [
+    0,
+    1963
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "sync/done-unreviewed: pusher snap EOF root-caused (seeded truncated-tar splice) + refuse-with-retry-backoff gate, planted tests pass",
+  "enqueued_at": 1797264443.7581892
+ },
+ {
+  "job_id": "LAYER-B045-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B045-4.md",
+   "jobs/ctx/3148.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER-B045-4.md": [
+    0,
+    2577
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B045 pulses declared staging-only, enqueue 1797264433804 spool 0e6c238a!=base fe3ca020",
+  "enqueued_at": 1797264447.8053446
+ },
+ {
+  "job_id": "LAYER-B097a-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B097a-3.md",
+   "jobs/ctx/3579.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B097a-3.md": [
+    0,
+    1761
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B097.1 camera hold at identity, staging enqueued 1797264445735",
+  "enqueued_at": 1797264461.6470954
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-110747.json"
+  ],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b750a4d ledger (5 jobs)",
+  "enqueued_at": 1797264467.1907914
+ },
+ {
+  "job_id": "SYNC-MERGE-1109",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3364.md",
+   "jobs/ctx/3560.md",
+   "jobs/ctx/3580.md",
+   "jobs/ctx/3584.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
