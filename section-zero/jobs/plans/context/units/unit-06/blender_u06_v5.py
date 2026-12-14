@@ -142,9 +142,9 @@ if spec.get('marker', True):  # ghosted local-origin marker (C2): translucent wa
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.075, location=at)
     h = bpy.context.active_object
     h.data.materials.append(mat((255, 226, 150), 1.6, 'marker-core', lit=False))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=at)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=at)
     s = bpy.context.active_object
-    s.data.materials.append(mat((255, 214, 140), 0.35, 'marker-shell', alpha=0.28))
+    s.data.materials.append(mat((255, 214, 140), 0.35, 'marker-shell', alpha=0.18))
 
 cam = bpy.data.cameras.new('cam'); cam.lens = spec['cam'].get('lens', 42)
 co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co

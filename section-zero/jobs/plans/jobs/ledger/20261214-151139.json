@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "FILM-U02-B020-B021-DIFF-P24-P26",
+  "author": "ravi",
+  "files": [
+   "context/B021.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B021.md": [
+    42818,
+    43360
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797278798.9530303
+ },
+ {
+  "job_id": "REF-RECOUNT-U09-1243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54256.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no ok5/wrong1 stale round-1 OFF, redo 54256",
+  "enqueued_at": 1797278873.6642714
+ },
+ {
+  "job_id": "SYNC-MERGE-1510",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37837.md",
+   "jobs/ctx/50534.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1511",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/blender_u06_v5.py",
+   "context/units/unit-06/check_v5.py",
+   "context/units/unit-06/panels_v5.py",
+   "context/units/unit-06/panels_v5/spec_p01.json",
+   "context/units/unit-06/panels_v5/tips_p13.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 167,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

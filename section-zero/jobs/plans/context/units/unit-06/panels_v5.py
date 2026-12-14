@@ -37,7 +37,7 @@ def vec(ang, y=0.0, toward=0.0):
     r = math.radians(ang)
     return [math.cos(r), y - toward, math.sin(r)]
 
-def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, scale=1.0):
+def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, scale=0.86):
     A = []
     axdir = {'speed': (90, 0.0), 'size': (-28, 0.25), 'history': (-155, -0.2),
              'age': (-155, -0.2), 'price': (90, 0.0), 'carrying': (-28, 0.25),
@@ -52,12 +52,12 @@ def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, s
                       alpha=1.25 if name in lit else dim))
     # carried average + boatness (C3): warm-white, toward camera-right, never fades out
     A.append(dict(name='boatness', dir=vec(52, 0, toward=0.62), len=1.62 * scale,
-                  col=list(WARM), w=0.042, head=0.22, alpha=1.1))
+                  col=list(WARM), w=0.036, head=0.18, alpha=1.1))
     return A
 
 def spec(arrows, cam_loc=(2.6, -6.4, 1.7), look=(0, 0, 0.1), **kw):
     s = dict(arrows=arrows, cam=dict(loc=list(cam_loc), look=list(look), lens=42),
-             samples=16, grid=dict(radius=3.4, step=0.4, col=list(GRID),
+             samples=16, grid=dict(radius=3.4, step=0.5, col=list(GRID),
                                    w=PAL['grid']['radius']), marker=True, view='local')
     s.update(kw); return s
 
@@ -111,7 +111,7 @@ def bundles(pulse=(), cruise=False, dim=0.8):
     for gname, (ang, col, members) in groups.items():
         for i, m in enumerate(members):
             a = ang + (i - (len(members) - 1) / 2) * 8
-            A.append(dict(name=m, dir=vec(a, (i % 2 - .5) * .35), len=2.15 + 0.18 * (i % 3),
+            A.append(dict(name=m, dir=vec(a, (i % 2 - .5) * .35), len=1.78 + 0.15 * (i % 3),
                           col=col, w=PAL['concept_radius'], head=0.19,
                           alpha=1.35 if gname in pulse else dim))
     A.append(dict(name='boatness', dir=vec(-95, 0, toward=0.55), len=1.35, col=list(WARM),
@@ -137,12 +137,12 @@ for n, axes in ((8, ('speed', 'size', 'age')),
     PANELS[n] = spec(fan(lit=('houseboat', 'cutter'), dim=0.55, axes=axes, scale=0.88),
                      cam_loc=(0.7, -7.8, 1.5), look=(0.75, 0, 0.25),
                      boxes=b, cylinders=c, extra=e, spheres=sp)
-PANELS[10] = spec(bundles(), cam_loc=(2.2, -6.9, 1.4))
-PANELS[11] = spec(bundles(pulse=('Transport',)), cam_loc=(2.2, -6.9, 1.4))
-PANELS[12] = spec(bundles(pulse=('Sport', 'Patrol'), cruise=True), cam_loc=(2.2, -6.9, 1.4))
-PANELS[13] = spec(bundles(pulse=('Staying aboard',), cruise=True), cam_loc=(2.2, -6.9, 1.4),
-                  wire=[wire_boat(1.95, -0.5, 1.72, 0.62, 'cruise'),
-                        wire_boat(3.05, -0.5, 1.72, 0.55, 'houseboat')])
+PANELS[10] = spec(bundles(), cam_loc=(2.4, -7.9, 1.6))
+PANELS[11] = spec(bundles(pulse=('Transport',)), cam_loc=(2.4, -7.9, 1.6))
+PANELS[12] = spec(bundles(pulse=('Sport', 'Patrol'), cruise=True), cam_loc=(2.4, -7.9, 1.6))
+PANELS[13] = spec(bundles(pulse=('Staying aboard',), cruise=True), cam_loc=(2.4, -7.9, 1.6),
+                  wire=[wire_boat(1.55, -0.5, 1.30, 0.50, 'cruise'),
+                        wire_boat(2.55, -0.5, 1.30, 0.45, 'houseboat')])
 # P14 B062: bundle + boatness average + dashed step to houseboat tip (two yellows)
 A = bundles(cruise=True, dim=0.55)
 A = [a for a in A if a['name'] != 'boatness']
@@ -175,7 +175,7 @@ def far_arrows(house_len=0.0, step_at=None, dim=0.6):
                   w=0.034, head=0.2, alpha=1.15, **{'from': ORG}))
     return A
 far_cam = dict(cam_loc=(0.4, -8.6, 1.1), look=(0.1, 0, 0.15))
-far_grid = dict(grid=dict(radius=3.4, step=0.4, col=list(GRID), w=PAL['grid']['radius'],
+far_grid = dict(grid=dict(radius=3.4, step=0.5, col=list(GRID), w=PAL['grid']['radius'],
                           centre=ORG), marker_at=ORG)
 # dashed step copy sliding back (P15) / grown copy (P16): step direction up-right
 step_dir = vec(38, 0); sn = math.sqrt(sum(v * v for v in step_dir))
@@ -203,7 +203,7 @@ for n, spread, camd in ((19, 0.14, -8.8), (20, 0.30, -7.0)):
     A.append(dict(name='house', dir=[0.55, 0, 1.0], len=4.5, col=list(WARM), w=0.055,
                   head=0.28, alpha=1.25, **{'from': org}))
     PANELS[n] = spec(A, cam_loc=(0.2, camd, 0.9), look=(0.1, 0, 0.3),
-                     grid=dict(radius=3.4, step=0.4, col=list(GRID),
+                     grid=dict(radius=3.4, step=0.5, col=list(GRID),
                                w=PAL['grid']['radius'], centre=org), marker_at=org)
 
 def tag(d, cx, cy, text, lit=True, size=21):
@@ -233,10 +233,10 @@ def axis_labels(d, tips, names, relabel=False):
         x, y = tips['ax_' + n]
         if n == 'history' and relabel:  # C6: visible relabel on the spoken word
             tag(d, x - 58, y + 6, 'history', lit=False, size=21)
-            label(d, (x + 2, y + 6), '→', size=30, col=(255, 220, 130))
+            label(d, (x + 2, y + 6), '>', size=30, col=(255, 220, 130))
             tag(d, x + 52, y + 6, 'age', lit=True, size=24)
         else:
-            tag(d, x + (46 if n in ('size', 'carrying') else -46 if n != 'speed' and n != 'price' else 52),
+            tag(d, x + (46 if n in ('size', 'carrying') else -58),
                 y + (0 if n not in ('speed', 'price') else 4), n, lit=True, size=22)
 
 def composite(n, img, tips):
@@ -286,7 +286,7 @@ def composite(n, img, tips):
             pts = [tips[m] for m in members if m in tips] or [tips['houseboat']]
             gx = sum(p[0] for p in pts) / len(pts); gy = sum(p[1] for p in pts) / len(pts)
             ox, oy = tips['_origin']; dx, dy = gx - ox, gy - oy; L = max(1, math.hypot(dx, dy))
-            label(d, (gx + dx / L * 105, gy + dy / L * 62), gname, size=30, col=tuple(col))
+            label(d, (min(max(gx + dx / L * 92, 90), 1190), min(max(gy + dy / L * 54, 34), 686)), gname, size=29, col=tuple(col))
         if n in (10, 11):
             tag(d, tips['houseboat'][0] + 40, tips['houseboat'][1] - 34, 'houseboat', size=23)
             tag(d, tips['cutter'][0] - 30, tips['cutter'][1] - 40, 'cutter', size=23)
