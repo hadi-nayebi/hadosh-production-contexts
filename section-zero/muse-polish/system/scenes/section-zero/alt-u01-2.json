@@ -1,0 +1,536 @@
+{
+ "_readme": [
+  "A/B variants for Unit 1 (alt-u01-2, row 8444 UALT-U01-2 question-first cold open; Hadi 2026-12-11 21:29/22:23 A/B forks, 2026-12-12 18:26 ALT openings, default keeps playing). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default, approved Unit 1 B001-B008); B is a complete unit container on its own local clock (0 = fork B001, rejoin B009): cold-open question B001 (hold 4.46), tightened task line B002 (hold 3.50, Ravi take owed row 25937 - never parallel, caption card only until it lands), then approved B003-B008 lines/takes 1.407 s sooner, caption cards on black (workshop-reveal design row 25897 not yet drawn). Staged row 40891 from variants.proposed.json, beat compartments (no stored fork/rejoin/length seconds)."
+ ],
+ "variants": {
+  "alt-u01-2": {
+   "why": "Unit 1 question-first cold open: A = approved v9 opening; B = the question itself in the first second (How does a language model turn words into numbers without losing their meaning?), tightened B002, task card sooner (REASON.md information-gap/question-hook + ARC-1). Hadi picks in the video; default plays until then.",
+   "job": "ALT-ADD-U01-2-B001",
+   "fork_beat": "B001",
+   "rejoin_beat": "B009",
+   "default": "a",
+   "decided": null,
+   "sequence": false,
+   "src": "row 8444 UALT-U01-2; plans/context/units/unit-01/alt-2/REASON.md; hadi-chat 2026-12-12 18:26 UNIT1-APPROVED ALT openings; rows 25897/40891",
+   "options": [
+    {
+     "id": "a",
+     "label": "A · approved v9 (default)",
+     "inline": true,
+     "beats": [
+      "B001",
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "B006",
+      "B007",
+      "B008"
+     ],
+     "why": "The current film: approved Unit 1, never silently replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · question first (cold open, task card sooner)",
+     "picture": "own",
+     "why": "B001 new line + Ravi take pace 5.10 in band 4.8-5.4, window-fit 0.10+3.99<4.46, ASR WER 0; B002 new line, take owed row 25937 (caption only until then); B003-B008 unchanged, 1.407 s sooner.",
+     "src": "rows 25897/40891; plans/context/units/unit-01/alt-2/REASON.md",
+     "beats": [
+      {
+       "id": "B001",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "How does a language model turn words into numbers without losing their meaning?"
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b001",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 4.46
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B002",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "Suppose I gave you every word in English, and asked for one thing."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b002",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 3.5
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B003",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "Turn each word into numbers in such a way that a computer could understand what they mean."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b003",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 4.733
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B004",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "Where would you begin?"
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b004",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 2.167
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B005",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "At a few points, we will stop just where that idea runs into trouble."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b005",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 4.033
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B006",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "Before the answer appears, try to find the next move."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b006",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 3.6
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B007",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b007",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 9.578
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      },
+      {
+       "id": "B008",
+       "unit": "U01",
+       "arc": "ARC-1",
+       "written": {
+        "narration": "And the picture you develop here will be one of our tools throughout the rest of the series."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-u01-2-b-black",
+          "why": "caption/black skeleton layer for this beat"
+         },
+         {
+          "layer": "alt-u01-2-b-cap-b008",
+          "why": "caption/black skeleton layer for this beat"
+         }
+        ]
+       },
+       "timing": {
+        "hold_s": 5.1
+       },
+       "src": "plans/context/units/unit-01/alt-2/variants.proposed.json (row 8444); B001/B002 new lines, B003-B008 approved Unit 1 lines; staged row 40891"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-u01-2-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        37.171
+       ],
+       "why": "own picture: black under the caption cards (skeleton layer); workshop-reveal design (near-dark workshop, lamp/room reveal up under \"language model\", fully up before \"words\"; WORDS lands on \"words\", NUMBERS on \"numbers\", row 25897) is a design note in why, not yet drawn assets",
+       "src": "row 40891 ESC-ALT-B001-APPLY-0530; row 25897 design"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b001",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b001-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0.0,
+        4.46
+       ],
+       "why": "caption card: How does a language model turn words into numbers without losing their meaning?",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b002",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b002-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        4.46,
+        7.96
+       ],
+       "why": "caption card: Suppose I gave you every word in English, and asked for one thing.",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b003",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b003-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        7.96,
+        12.693
+       ],
+       "why": "caption card: Turn each word into numbers in such a way that a computer could understand what they mean.",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b004",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b004-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        12.693,
+        14.86
+       ],
+       "why": "caption card: Where would you begin?",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b005",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b005-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        14.86,
+        18.893
+       ],
+       "why": "caption card: At a few points, we will stop just where that idea runs into trouble.",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b006",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b006-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        18.893,
+        22.493
+       ],
+       "why": "caption card: Before the answer appears, try to find the next move.",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b007",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b007-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        22.493,
+        32.071
+       ],
+       "why": "caption card: Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+       "src": "row 40891 caption timing (beat window)"
+      },
+      {
+       "id": "alt-u01-2-b-cap-b008",
+       "type": "image",
+       "asset": "alt-u01-2-b-cap-b008-img",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        32.071,
+        37.171
+       ],
+       "why": "caption card: And the picture you develop here will be one of our tools throughout the rest of the series.",
+       "src": "row 40891 caption timing (beat window)"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-u01-2-b001-b",
+       "asset": "alt-u01-2-b001-ravi",
+       "gain": 0.891,
+       "why": "question-first cold open; speech at beat-local 0.10, ends 4.09 inside B001 hold 4.46; pace 5.10 in band; ASR WER 0",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-u01-2-b001-ravi",
+        "previous": null
+       },
+       "beat": "B001",
+       "at": 0.1
+      },
+      {
+       "id": "voice-alt-u01-2-b003",
+       "asset": "voice-03",
+       "gain": 0.756,
+       "why": "unchanged approved Unit 1 take, onset shifted -1.407 (B001/B002 holds shorter, task card sooner)",
+       "voices": {
+        "hadi": "voice-03",
+        "ravi": "ravi-b003",
+        "previous": null
+       },
+       "beat": "B003",
+       "at": 7.9596
+      },
+      {
+       "id": "voice-alt-u01-2-b004",
+       "asset": "voice-04",
+       "gain": 0.7194,
+       "why": "unchanged approved Unit 1 take, onset shifted -1.407 (B001/B002 holds shorter, task card sooner)",
+       "voices": {
+        "hadi": "voice-04",
+        "ravi": "ravi-b004",
+        "previous": null
+       },
+       "beat": "B004",
+       "at": 13.1596
+      },
+      {
+       "id": "voice-alt-u01-2-b005",
+       "asset": "voice-05",
+       "gain": 0.7422,
+       "why": "unchanged approved Unit 1 take, onset shifted -1.407 (B001/B002 holds shorter, task card sooner)",
+       "voices": {
+        "hadi": "voice-05",
+        "ravi": "ravi-b005",
+        "previous": null
+       },
+       "beat": "B005",
+       "at": 15.2596
+      },
+      {
+       "id": "voice-alt-u01-2-b006",
+       "asset": "line-b006",
+       "gain": 0.7943,
+       "why": "unchanged approved Unit 1 take, onset shifted -1.407 (B001/B002 holds shorter, task card sooner)",
+       "voices": {
+        "hadi": "line-b006",
+        "ravi": "ravi-b006",
+        "previous": null
+       },
+       "beat": "B006",
+       "at": 18.763
+      },
+      {
+       "id": "voice-alt-u01-2-b007",
+       "asset": "ravi-b007",
+       "gain": 0.7551,
+       "why": "unchanged approved Unit 1 take, onset shifted -1.407 (B001/B002 holds shorter, task card sooner)",
+       "voices": {
+        "hadi": null,
+        "ravi": "ravi-b007",
+        "previous": "voice-07-take"
+       },
+       "beat": "B007",
+       "at": 22.158
+      },
+      {
+       "id": "voice-alt-u01-2-b008",
+       "asset": "voice-08",
+       "gain": 0.749,
+       "why": "unchanged approved Unit 1 take, onset shifted -1.407 (B001/B002 holds shorter, task card sooner)",
+       "voices": {
+        "hadi": "voice-08",
+        "ravi": "ravi-b008",
+        "previous": null
+       },
+       "beat": "B008",
+       "at": 32.1713
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-u01-2-b-cap-b001-img": {
+   "src": "assets/alt/captions-u01-2/B001-b2.png",
+   "sha256": "e240b45b3603d4c4dc6f036bc35dc3bebe8fab6ebcc08528785f1bab19c13148",
+   "note": "A/B option caption card on black, header 'B001 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: How does a language model turn words into numbers without losing their meaning?"
+  },
+  "alt-u01-2-b-cap-b002-img": {
+   "src": "assets/alt/captions-u01-2/B002-b2.png",
+   "sha256": "221a014a15842911597147df954e075ca684b51955529c843e71221a8c8acb92",
+   "note": "A/B option caption card on black, header 'B002 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: Suppose I gave you every word in English, and asked for one thing."
+  },
+  "alt-u01-2-b-cap-b003-img": {
+   "src": "assets/alt/captions-u01-2/B003-b2.png",
+   "sha256": "302eb4f282fa260f33cd85656b5059f197c4a3b7e372fb609370b61c59a6a4b3",
+   "note": "A/B option caption card on black, header 'B003 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: Turn each word into numbers in such a way that a computer could understand what they mean."
+  },
+  "alt-u01-2-b-cap-b004-img": {
+   "src": "assets/alt/captions-u01-2/B004-b2.png",
+   "sha256": "e1619bfefbe7034b48aac8cf08b7c89ac8321579a0bd4dfad35115114671d13d",
+   "note": "A/B option caption card on black, header 'B004 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: Where would you begin?"
+  },
+  "alt-u01-2-b-cap-b005-img": {
+   "src": "assets/alt/captions-u01-2/B005-b2.png",
+   "sha256": "9c6106043793305faf159f1e9bd4c717cf3874f8620a92e4ea0438d6177ef742",
+   "note": "A/B option caption card on black, header 'B005 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: At a few points, we will stop just where that idea runs into trouble."
+  },
+  "alt-u01-2-b-cap-b006-img": {
+   "src": "assets/alt/captions-u01-2/B006-b2.png",
+   "sha256": "a761276b6ce19277489fb5234135f6dd9d9c275b977baf671b1381bf6d26bb27",
+   "note": "A/B option caption card on black, header 'B006 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: Before the answer appears, try to find the next move."
+  },
+  "alt-u01-2-b-cap-b007-img": {
+   "src": "assets/alt/captions-u01-2/B007-b2.png",
+   "sha256": "50eb06133dd8426dc3c7e5021d5f30d45134e918f5d94401158d87ca5390a636",
+   "note": "A/B option caption card on black, header 'B007 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+  },
+  "alt-u01-2-b-cap-b008-img": {
+   "src": "assets/alt/captions-u01-2/B008-b2.png",
+   "sha256": "5960c1e41b43fdc27751eb564c75bafdcb54ac80d5621ae478a3efc85870677b",
+   "note": "A/B option caption card on black, header 'B008 · version B (alt-2)' (skeleton placeholder; final render has no burned captions); text: And the picture you develop here will be one of our tools throughout the rest of the series."
+  },
+  "alt-u01-2-b001-ravi": {
+   "src": "assets/audio/voice/alt/alt-u01-2-b001-ravi.wav",
+   "sha256": "0b1a568077d3053658659a5572061f843f6e79279dc6d5d3876e467171c59302",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 120, words exactly as option B001 narration, never clone, not time-stretched; 20 syll / 3.991 s speech at -35 dBFS = 5.10 syll/s, band 4.8-5.4; 48 kHz mono 24-bit; ASR faster-whisper-small.en WER 0.0 exact row 40891). Regenerated row 40891: row 25897 take 194156B sha256 c58b7226 (speed150 pace5.06) absent on Ravi VM. Clone swap only if Hadi approves wording at final run.",
+   "dur_s": 4.14,
+   "speech_s": [
+    0.07,
+    3.991
+   ]
+  }
+ }
+}
