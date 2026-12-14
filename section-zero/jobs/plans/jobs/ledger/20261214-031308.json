@@ -1,0 +1,224 @@
+[
+ {
+  "job_id": "TX-B045-R",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/TX-B045-R.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B045.md": [
+    69451,
+    70841
+   ],
+   "TX-B045-R.md": [
+    0,
+    562
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX verdict KEEP locked B045 wording, pace by take",
+  "enqueued_at": 1797235645.3046522
+ },
+ {
+  "job_id": "TX-B046-R",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/reports/TX-B046-R.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B046.md": [
+    58275,
+    60477
+   ],
+   "TX-B046-R.md": [
+    0,
+    1354
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX verdict KEEP written into B046.md (locked line, picture, pace 5.07 in band, outside src) + producer report",
+  "enqueued_at": 1797235757.5428956
+ },
+ {
+  "job_id": "CTX-GAP-B047-camera",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "context/reports/CTX-GAP-B047-camera.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B047.md": [
+    52290,
+    52850
+   ],
+   "CTX-GAP-B047-camera.md": [
+    0,
+    926
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B047 DECIDED camera fixed inherited pose",
+  "enqueued_at": 1797235806.30283
+ },
+ {
+  "job_id": "TX-B035-BRIDGE-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B035-BRIDGE-R.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TX-B035-BRIDGE-R.md": [
+    1857,
+    2574
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ident4 final-base identity measured-pass + ear/music-join measured, no re-staging",
+  "enqueued_at": 1797235807.9318597
+ },
+ {
+  "job_id": "CTX-GAP-B041-camera",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B041-camera.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-GAP-B041-camera.md": [
+    0,
+    797
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "superseded: B041 camera already settled (B041.md:123,145,147,285), no OPEN camera line, gaps_open 0",
+  "enqueued_at": 1797235822.9277265
+ },
+ {
+  "job_id": "MANIFESTO-0300-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-0300-1214-R.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW eff-no ok6/wrong1 token grep0 in target, redo -R minted; rows1907/1903 offsets, L-723, L-715..722, r-466, voice verified",
+  "enqueued_at": 1797235846.7351255
+ },
+ {
+  "job_id": "ESC-GH-STAMP-GATE-0310",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-GH-STAMP-GATE-0310.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/35201.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-GH-STAMP-GATE-0310.md": [
+    0,
+    870
+   ]
+  },
+  "steps": [
+   "?/pending: liaison ALLOC-0310 answering n-1191..n-1195, mint gh.py future-stamp gate row 35201 dl03:40"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "future-stamp gate in shared gh.py commit helper, planted selftest PASS; gh.py outside plans listed in row",
+  "enqueued_at": 1797235853.0900834
+ },
+ {
+  "job_id": "CTX-GAP-B042-camera",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B042-camera.md",
+   "jobs/ctx/5005.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-GAP-B042-camera.md": [
+    0,
+    757
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 5005 superseded: B042 camera already settled fixed, no OPEN camera line (B042.md:25,61,147-148)",
+  "enqueued_at": 1797235913.013646
+ },
+ {
+  "job_id": "CTX-GAP-B048-camera",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B048-camera.md",
+   "jobs/ctx/5014.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-GAP-B048-camera.md": [
+    0,
+    796
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 5014 done-unreviewed superseded: B048 camera settled, no OPEN camera line",
+  "enqueued_at": 1797235916.4408803
+ },
+ {
+  "job_id": "CTX-GAP-B043-camera",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/reports/CTX-GAP-B043-camera.md",
+   "jobs/ctx/5008.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B043.md": [
+    79067,
+    79700
+   ],
+   "CTX-GAP-B043-camera.md": [
+    0,
+    711
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B043 camera settled static/fixed, superseded, DECIDED line in STATE",
+  "enqueued_at": 1797235967.1413476
+ }
+]
