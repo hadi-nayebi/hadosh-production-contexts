@@ -1440,9 +1440,13 @@
       }
     }
     const mus = spec.music || {};
-    for (const e of mus.edits || []) if (Array.isArray(e.at)) {
-      e._at_anchor = e.at; e.at = R6(index[e.at[0]].start + e.at[1]);
+    const anchorS = a => R6(index[a[0]].start + a[1]);
+    for (const e of mus.edits || []) {
+      if (Array.isArray(e.at)) { e._at_anchor = e.at; e.at = anchorS(e.at); }
+      if (e.cue && Array.isArray(e.cue.out_from)) { e.cue._out_from_anchor = e.cue.out_from; e.cue.out_from = anchorS(e.cue.out_from); }
     }
+    if (mus.gainKeys) mus.gainKeys = mus.gainKeys.map(([t, g]) => [Array.isArray(t) ? anchorS(t) : t, g]);
+    if (mus.fadeOut && Array.isArray(mus.fadeOut.at)) mus.fadeOut.at = anchorS(mus.fadeOut.at);
     for (const a of (mus.plan || {}).anchors || []) if (Array.isArray(a.at))
       a._at_s = R6(index[a.at[0]].start + a.at[1]);
     const anchors = (v, zero) => {

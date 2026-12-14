@@ -151,10 +151,21 @@ def resolve(spec):
     seqd['_beats'] = seq
     spec['sequence'] = seqd
     mus = spec.get('music') or {}
+    def _anchor_s(a):
+        return round(index[a[0]]['start'] + float(a[1]), 6)
     for e in mus.get('edits', []):
         if isinstance(e.get('at'), list):
             e['_at_anchor'] = e['at']
-            e['at'] = round(index[e['at'][0]]['start'] + float(e['at'][1]), 6)
+            e['at'] = _anchor_s(e['at'])
+        cue = e.get('cue') or {}
+        if isinstance(cue.get('out_from'), list):
+            cue['_out_from_anchor'] = cue['out_from']
+            cue['out_from'] = _anchor_s(cue['out_from'])
+    if mus.get('gainKeys'):
+        mus['gainKeys'] = [[_anchor_s(t) if isinstance(t, list) else t, g] for t, g in mus['gainKeys']]
+    fo = mus.get('fadeOut') or {}
+    if isinstance(fo.get('at'), list):
+        fo['at'] = _anchor_s(fo['at'])
     for a in (mus.get('plan') or {}).get('anchors', []):
         if isinstance(a.get('at'), list):
             a['_at_s'] = round(index[a['at'][0]]['start'] + float(a['at'][1]), 6)

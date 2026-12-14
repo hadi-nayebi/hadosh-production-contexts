@@ -202,6 +202,16 @@ def check(root_path):
             E.append(f'music.edits[{i}].at {at!r}: must be a beat anchor ["Bxxx", offset], never seconds')
         elif at[0] not in bid:
             E.append(f'music.edits[{i}].at: beat {at[0]} does not exist')
+        cue = e.get('cue') or {}
+        if isinstance(cue.get('out_from'), (int, float)):
+            E.append(f'music.edits[{i}].cue.out_from: film seconds (anchor to a beat)')
+        elif isinstance(cue.get('out_from'), list) and cue['out_from'][0] not in bid:
+            E.append(f'music.edits[{i}].cue.out_from: beat {cue["out_from"][0]} does not exist')
+    for t, _g in mus.get('gainKeys') or []:
+        if isinstance(t, (int, float)):
+            E.append('music.gainKeys: film seconds (anchor each key to a beat)'); break
+        if isinstance(t, list) and t[0] not in bid:
+            E.append(f'music.gainKeys: beat {t[0]} does not exist'); break
     for a in (mus.get('plan') or {}).get('anchors', []):
         if 'at_s' in a:
             E.append(f'music anchor bar {a.get("bar")}: at_s is film seconds (anchor to a beat)')

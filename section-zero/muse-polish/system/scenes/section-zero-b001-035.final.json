@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 1214.90588,
+ "duration": 1215.5649,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -14259,17 +14259,39 @@
     {
      "beat": "B078",
      "bar": 45,
-     "why": "AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+     "why": "AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections. | ESC-LIVE-B066-PROMO row31682: CUE edit (as staging): B066 pause fix shifts B078 +0.659 s, so no grid downbeat lies near the B078 onset (snapped downbeat would be +1.686 s); bar 45's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there.",
+     "cue": {
+      "clip": "voice-b078",
+      "onset_s": 0.210708,
+      "onset_asset": "ravi-b078",
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05 on assets/audio/voice/placeholder-ravi/B078_ravi.wav: speech from file t=0.210708 s; same take live and staging (sha256 629a1362...); re-measure if the clip's take changes (e.g. hadi clone)"
+     }
     },
     {
      "beat": "B087.1",
      "bar": 9,
-     "why": "AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+     "why": "AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections.",
+     "cue": {
+      "clip": "voice-b087.1",
+      "onset_s": 0.0,
+      "onset_asset": "ravi-b087.1",
+      "tail_join": true,
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05: speech from file t=0.000 (no lead silence), as staging; re-measure if the clip's take changes (e.g. hadi clone)",
+      "tail_join_why": "ESC-LIVE-B066-PROMO row31682: section anchor downstream of the B078 cue grid restart; without its own cue it inherits the shifted grid (err +1.5 s). tail_join as staging: counts the bars the outgoing plays through its fade."
+     }
     },
     {
      "beat": "B095.1",
      "bar": 45,
-     "why": "AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+     "why": "AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections.",
+     "cue": {
+      "clip": "voice-b095.1",
+      "onset_s": 0.0,
+      "onset_asset": "ravi-b095.1",
+      "tail_join": true,
+      "measured": "ffmpeg silencedetect noise=-35dB d=0.05: speech from file t=0.000 (no lead silence), as staging; re-measure if the clip's take changes (e.g. hadi clone)",
+      "tail_join_why": "ESC-LIVE-B066-PROMO row31682: section anchor downstream of the B078 cue grid restart; without its own cue it inherits the shifted grid (err +1.5 s). tail_join as staging: counts the bars the outgoing plays through its fade."
+     }
     },
     {
      "beat": "B103",
@@ -14282,6 +14304,11 @@
      "why": "AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
     }
    ],
+   "cue": {
+    "min_fade_beats": 1.0,
+    "in_s": 0.01,
+    "why": "cue edit: outgoing equal-power fade from the last own downbeat >= 1 beat before the cue; incoming 10 ms quarter-sine fade-in centred on its downbeat (no click, attack kept)."
+   },
    "ending": {
     "bars": [
      69,
@@ -14361,11 +14388,11 @@
    {
     "bars": [
      49,
-     54
+     55
     ],
     "at": [
      "B076",
-     3.144393
+     2.485373
     ],
     "xfade_beats": 1,
     "seam": 0.789,
@@ -14377,12 +14404,20 @@
      60
     ],
     "at": [
-     "B072",
-     2.14381
+     "B078",
+     0.460732
     ],
-    "xfade_beats": 2,
-    "seam": 0.154,
-    "why": "anchor: bar 45 on B078 (569.503 s, downbeat -1.185 s) - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+    "cue": {
+     "out_from": [
+      "B072",
+      1.48479
+     ],
+     "in_s": 0.01,
+     "clip": "voice-b078",
+     "onset_s": 0.210708
+    },
+    "seam": -0.159,
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (570.622 s; B078 beat start 570.162); outgoing bar 55 fades from its downbeat 568.318 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections. | ESC-LIVE-B066-PROMO row31682: CUE edit (as staging): B066 pause fix shifts B078 +0.659 s, so no grid downbeat lies near the B078 onset (snapped downbeat would be +1.686 s); bar 45's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
@@ -14391,7 +14426,7 @@
     ],
     "at": [
      "B079.5",
-     3.711525
+     5.356905
     ],
     "xfade_beats": 1,
     "seam": 0.637,
@@ -14403,25 +14438,54 @@
      36
     ],
     "at": [
-     "B087",
-     3.923418
+     "B087.1",
+     0.249998
     ],
-    "xfade_beats": 2,
+    "cue": {
+     "out_from": [
+      "B087",
+      2.039098
+     ],
+     "in_s": 0.01,
+     "clip": "voice-b087.1",
+     "onset_s": 0.0
+    },
     "seam": 0.017,
-    "why": "anchor: bar 9 on B087.1 (759.000 s, downbeat -0.077 s) - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (759.910 s; B087.1 beat start 759.660); outgoing bar 66 fades from its downbeat 757.699 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
    },
    {
     "bars": [
      41,
-     68
+     44
     ],
     "at": [
      "B088.6",
-     3.886576
+     4.213156
     ],
     "xfade_beats": 1,
     "seam": 0.644,
     "why": "fill: loop seam 0.64 (bar 36 -> 41)"
+   },
+   {
+    "bars": [
+     45,
+     68
+    ],
+    "at": [
+     "B095.1",
+     0.249989
+    ],
+    "cue": {
+     "out_from": [
+      "B095",
+      0.756689
+     ],
+     "in_s": 0.01,
+     "clip": "voice-b095.1",
+     "onset_s": 0.0
+    },
+    "seam": 1.0,
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (872.825 s; B095.1 beat start 872.575); outgoing bar 44 fades from its downbeat 869.331 to 0 at the cue - AUDIO LAYER 2026-12-13: unit opener starts a score section (same section anchors as staging: B049 bar 9, B078 bar 45, B087.1 bar 9, B095.1 bar 45), so the long film repeats the score in whole sections."
    },
    {
     "bars": [
@@ -14430,7 +14494,7 @@
     ],
     "at": [
      "B099",
-     5.186399
+     5.476479
     ],
     "xfade_beats": 1,
     "seam": 0.648,
@@ -14443,11 +14507,11 @@
     ],
     "at": [
      "B102.3",
-     4.859591
+     5.149771
     ],
     "xfade_beats": 2,
     "seam": 0.417,
-    "why": "anchor: bar 13 on B103 (1052.637 s, downbeat -0.745 s) - AUDIO LAYER 2026-12-13: Unit 13 opener starts a score section; bar 13 chosen so the joins into B103 (seam 0.42) and B106 bar 58 (0.15) are the cleanest available and the outro runs continuous."
+    "why": "anchor: bar 13 on B103 (1053.296 s, downbeat -0.455 s) - AUDIO LAYER 2026-12-13: Unit 13 opener starts a score section; bar 13 chosen so the joins into B103 (seam 0.42) and B106 bar 58 (0.15) are the cleanest available and the outro runs continuous."
    },
    {
     "bars": [
@@ -14455,18 +14519,18 @@
      74
     ],
     "at": [
-     "B104.6",
-     6.002916
+     "B106",
+     0.079013
     ],
     "xfade_beats": 2,
     "seam": 0.147,
-    "why": "anchor: bar 58 on B106 (1157.996 s, downbeat -0.211 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
+    "why": "anchor: bar 58 on B106 (1158.655 s, downbeat +0.079 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "note": "derived: end = last beat end; closing downbeat = last edit at + its bars (tools/music_fill.py)"
+   "note": "derived: end = last beat end; closing downbeat = last edit anchor + its bars"
   }
  },
  "spaces": {
