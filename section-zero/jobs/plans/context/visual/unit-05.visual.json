@@ -33,6 +33,12 @@
             "from": "B049",
             "until": "B056",
             "src": "CHOREOGRAPHY_v7 persist: same arrow set B049-B056"
+          },
+          {
+            "node": "wire-boat-stream",
+            "from": "B055",
+            "until": "B056",
+            "src": "CHOREOGRAPHY_v7 persist: wire-boat stream and average carry B055 into B056 and leave together"
           }
         ],
         "carry_out": [
@@ -109,6 +115,9 @@
                 "entry": {
                   "kind": "extract"
                 },
+                "exit": {
+                  "kind": "carry"
+                },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049"
               }
@@ -153,6 +162,9 @@
                 ],
                 "entry": {
                   "kind": "extract"
+                },
+                "exit": {
+                  "kind": "carry"
                 },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1"
@@ -200,6 +212,9 @@
                   "carry"
                 ],
                 "entry": {
+                  "kind": "carry"
+                },
+                "exit": {
                   "kind": "carry"
                 },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
@@ -250,6 +265,9 @@
                 "entry": {
                   "kind": "carry"
                 },
+                "exit": {
+                  "kind": "carry"
+                },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051"
               }
@@ -296,6 +314,9 @@
                   "carry"
                 ],
                 "entry": {
+                  "kind": "carry"
+                },
+                "exit": {
                   "kind": "carry"
                 },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
@@ -346,6 +367,9 @@
                 "entry": {
                   "kind": "carry"
                 },
+                "exit": {
+                  "kind": "carry"
+                },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1"
               }
@@ -392,6 +416,9 @@
                   "carry"
                 ],
                 "entry": {
+                  "kind": "carry"
+                },
+                "exit": {
                   "kind": "carry"
                 },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
@@ -442,6 +469,9 @@
                 "entry": {
                   "kind": "carry"
                 },
+                "exit": {
+                  "kind": "carry"
+                },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1"
               }
@@ -488,6 +518,9 @@
                   "carry"
                 ],
                 "entry": {
+                  "kind": "carry"
+                },
+                "exit": {
                   "kind": "carry"
                 },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
@@ -538,8 +571,27 @@
                 "entry": {
                   "kind": "carry"
                 },
+                "exit": {
+                  "kind": "carry"
+                },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055"
+              },
+              {
+                "id": "wire-boat-stream",
+                "role": "motion",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "slide"
+                },
+                "exit": {
+                  "kind": "carry"
+                },
+                "why": "wire boats stream across the top while the shaft holds; last boat lands the word boatness",
+                "src": "unit-05 PDF v7 P131, P132 + CHOREOGRAPHY_v7 B055"
               }
             ]
           }
@@ -586,8 +638,27 @@
                 "entry": {
                   "kind": "carry"
                 },
+                "exit": {
+                  "kind": "cut"
+                },
                 "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
                 "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056"
+              },
+              {
+                "id": "wire-boat-stream",
+                "role": "motion",
+                "time": [
+                  0.0,
+                  8.0
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "exit": {
+                  "kind": "cut"
+                },
+                "why": "stream and average carried from B055 leave together in B056",
+                "src": "CHOREOGRAPHY_v7 persist B055-B056"
               }
             ]
           }
