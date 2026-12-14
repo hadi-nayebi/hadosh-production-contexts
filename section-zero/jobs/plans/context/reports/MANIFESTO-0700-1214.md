@@ -1,0 +1,3 @@
+# MANIFESTO-0700-1214 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=2 lessons_taught=1
+CLAIMS: rows TLDR-0557-1214-R + 42491 ANCHOR-U05-P4 settled done eff-yes ok5/ok4+partial1 wrong0 (B001 counted_gaps=0 re-run exit0, 25897/25977 fm done eff-yes; B049.md:1130 P4 balloons/status/note/moves verbatim vs desc_v7 recomputed, narration verbatim, owning rows 41451/20595/44771); L-753 taught stamp L-753 HQ lesson-L753 present once; manifesto plans/manifesto/20261214-07.md Noema sections verbatim + Ravi; backlog12 NUMBERS07:09 fin61 rev49 slope+16 ELEVATED; Noema Drive HQ1945 n-1330, r-517 sent+verified count1952 dl07:55; SOUL Checked 07:00 worker-stamped via edit tool grep=1; gate AUDIO-BASE-100 json0 Units1-5 approved.

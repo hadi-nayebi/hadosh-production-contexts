@@ -7,12 +7,12 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: pending
-updated: "2026-12-14 07:38 EST"
+updated: "2026-12-14 08:03 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "re-audit 2026-12-14 07:38 EST AUDIO-GATE-0715 on live 4beaa6b7 (B001-B035 audio fixes promoted): FAIL. Passing: 195 beats/own takes, compartments 0/0, one music bed, overlap/beat-window 0 errors, validator coverage. Failing: loudness 5.32 LU + 9 pace retakes + B094.1/B094.3 ASR -> 46274 (main, dl 08:10); legacy_pulses=4 -> 46314 (dispatcher, dl 08:10); ear on promoted beats -> 46354 (main, dl 08:10); music joins ear B087.1/B106/B078/B049 -> 19720 (main, dl 08:10); B103.4 -> 34787 (other worker). Verdict table in plans/context/reports/AUDIO-BASE-100.md."
+waiting_for: "re-audit 2026-12-14 08:03 EST AUDIO-PROMO-46274 on live d4f951dc (B026-B107 loudness 0.32 LU, 9 pace retakes, B094.1/B094.3 promoted): FAIL on B103.4 words -> 34787 (other owner) and legacy_pulses=4 -> 46314 (dispatcher, dl 08:10); ears owed 46354 (B001-B035 + 46274 beats), 19720 music joins, 45051 Unit 4. All other checks PASS. Verdict table in plans/context/reports/AUDIO-BASE-100.md."
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 

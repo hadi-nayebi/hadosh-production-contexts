@@ -4,7 +4,8 @@
 GITQ-1837 (Hadi 18:36, GitHub quota ran out 18:33): this script NO LONGER CALLS GITHUB. It runs the
 local helper rewrites and ENQUEUES the step in context/gitq/QUEUE.jsonl; the single serialized
 pusher (context/pusher.py, ~60 s cycles, budget-capped) makes the real commit under this job id.
-Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim lock), 4 = duplicate id.
+Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim lock), 4 = duplicate id,
+29 = binary/non-UTF8 --files refused (pusher would silently skip it; row 46020). --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 
@@ -500,7 +501,81 @@ def test_esc_claim_gate():
     print('ESC-CLAIM-GATE planted bad/past refused, claimed/far/nonesc pass:', 'PASS' if ok else 'FAIL')
     return ok
 
+def binary_offenders(paths):
+    """BINARY-QUEUE GATE (GATE-BINARY-QUEUE-0643, row 46020): pusher.py
+    silently skips non-UTF8 files at push (data.decode() except
+    UnicodeDecodeError: continue, plan_batch + batch builder), but
+    jobcommit QUEUED counted them -- rows queued png/jpg evidence paths
+    that never land on muse/sz-jobs (false landed claim). Refuse at
+    enqueue instead: any --files entry (directories expanded the way
+    gitq.enqueue expands them, .pyc excluded there) whose bytes are
+    non-UTF8 or contain a NUL byte. Returns [(path, reason)]."""
+    out = []
+    for p in paths:
+        if os.path.isdir(p):
+            cands = [os.path.join(d, x) for d, _, fs in os.walk(p)
+                     for x in sorted(fs) if not x.endswith('.pyc')]
+        else:
+            cands = [p]
+        for f in cands:
+            if not os.path.isfile(f):
+                continue
+            data = open(f, 'rb').read()
+            try:
+                data.decode('utf-8')
+            except UnicodeDecodeError as e:
+                out.append((f, f'non-UTF8 at byte {e.start}'))
+                continue
+            if b'\x00' in data:
+                out.append((f, 'NUL byte (binary)'))
+    return out
+
+def refuse_binary(job_id, paths):
+    """Print the BINARY-QUEUE refusal naming the pusher non-UTF8 skip;
+    True when refused."""
+    bad = binary_offenders(paths)
+    for f, why in bad:
+        rel = os.path.relpath(f, L) if f.startswith(os.path.realpath(L)) else f
+        print(f'jobcommit: REFUSED {job_id} - binary/non-UTF8 --files entry {rel} ({why}): '
+              'pusher.py silently skips non-UTF8 files at push (decode() except: continue), '
+              'so it would never land on muse/sz-jobs while QUEUED counted it; deliver binary '
+              'evidence via Drive/shared pack and cite its link/hash in a text file, remove it '
+              'from --files, then commit again')
+    return bool(bad)
+
+def test_binary_queue_gate():
+    """Planted: binary png refused at enqueue (helper + main wiring,
+    exit 29 before any job lookup), UTF-8 text passes the gate."""
+    with tempfile.TemporaryDirectory() as d:
+        png = os.path.join(d, 'planted.png')
+        open(png, 'wb').write(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\xff\xd8\xff\xe0')
+        txt = os.path.join(d, 'planted.md')
+        open(txt, 'w', encoding='utf-8').write('# planted text — café ✅\n')
+        bad, good = binary_offenders([png]), binary_offenders([txt])
+        print('planted binary png:', 'REFUSED' if bad else 'PASSED-BAD', bad)
+        print('planted text md:', 'PASS' if not good else 'REFUSED-BAD', good)
+        print('planted dir holding png:', 'REFUSED' if binary_offenders([d]) else 'PASSED-BAD')
+        rc_bad = main(['PLANTED-BINARY-TEST', 'planted', '--files', png])
+        print('planted binary png via main --files: exit', rc_bad, '(want 29)')
+        rc_txt = main(['PLANTED-BINARY-TEST', 'planted', '--files', txt])
+        print('planted text md via main --files: exit', rc_txt,
+              '(want != 29; 1 = no such job, gate passed)')
+        ok = bool(bad) and not good and bool(binary_offenders([d])) \
+            and rc_bad == 29 and rc_txt != 29
+    print('BINARY-QUEUE-GATE-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
 def main(argv):
+    if argv == ['--test']:
+        # Self-contained planted tests only; --test-atom-src-cite reads
+        # live beat files, so it stays its own flag.
+        ok = test_binary_queue_gate()
+        ok = test_body_claim_future_stamp() and ok
+        ok = test_esc_claim_gate() and ok
+        print('jobcommit --test', 'PASS' if ok else 'FAIL')
+        return 0 if ok else 1
+    if argv == ['--test-binary-queue']:
+        return 0 if test_binary_queue_gate() else 1
     if argv == ['--test-atom-src-cite']:
         return 0 if test_atom_src_cite() else 1
     if argv == ['--test-body-future-stamp']:
@@ -524,6 +599,10 @@ def main(argv):
         if argv[i] == '--with-beats': job_only = False; i += 1; continue
         if argv[i] == '--dry-run': dry_run = True; i += 1; continue
         i += 1
+    # BINARY-QUEUE GATE (row 46020): refuse binary --files before any
+    # claim/normalize/held-locally side effect; --job-only drops --files.
+    if extra and job_only is not True and refuse_binary(job_id, extra):
+        return 29
     hits = find_jobs(job_id)
     if not hits: print(f'jobcommit: no job file with id {job_id}'); return 1
     if len(hits) > 1:
@@ -792,6 +871,10 @@ def main(argv):
             if _bc:
                 print(f'jobcommit: REFUSED {job_id} - {_f} body claim stamp "{_bc}" is >2m ahead of America/New_York now; stamp from the NY clock at write (L-745), then commit again')
                 return 28
+    # BINARY-QUEUE GATE at enqueue (row 46020): whole commit set, so a
+    # binary held in <row>.files before this gate also refuses here.
+    if refuse_binary(job_id, files):
+        return 29
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)
