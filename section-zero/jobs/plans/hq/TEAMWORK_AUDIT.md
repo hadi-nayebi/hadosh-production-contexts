@@ -1140,3 +1140,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47204B unchanged. L-822 taught stamp L-822, L-820/L-821 applied.
 - Fix check audit124: faults=0 NOT (6, ack-parse M-13), FROZEN decided EFFECTIVE (done eff-yes14:38), 49593 EFFECTIVE (done-unreviewed live cac05d6c14:36), gate52607 claimed learning dl15:20.
 - Check: comm faults<=3 + 51048 claimed by14:50 + 52560 verdict + 52607 verdict by15:20.
+
+## Audit126 2026-12-14 15:19 EST
+- 🔨 54056 DASH-TEAMWORK-REVIEW-1446 settled duplicate eff-no (49593 already eff-yes TLDR-1442, readback cue grep4/4 extras old) + 53649 UPDF-U06-V5-GRID re-laned context->dispatcher (builder 53008 dispatcher, ESC dl15:30). queue claimed1/finished1/left1 (54136 extras dl16:30).
+- Lanes claimable/done1h 15:14: context7/13 learning3/8 reviews6/2 noema73/12 teamwork2/2 dispatcher29/9 main12/12. No lane claimable>3x lease with 0 finished; noema FLOOD, reviews done1h2 vs claimable6.
+- Comms open8 faults4 r-613..r-616 main->noema; Noema Drive2307 r-623 n-1574 last 13:49, 51048 done eff-yes15:03 json_writes1 takeover on (r-623 bar reviewed>=5 unmet).
+- NUMBERS15:12 backlog4 fin55 rev51 slope-16 NORMAL oldest0.4 load9.14 esc_unclaimed53329/53609/53649 dl15:30 (53329+53609 claimed by15:20, 53649 re-laned). numbers_gate r-623 backlog11 = NUMBERS15:01 at send, not a fault.
+- BRIEF 47204B unchanged. L-827 taught stamp L-827, L-823..L-826 applied.
+- Fix check audit125: faults<=3 NOT (4, new r-613..616 set), 51048 claimed EFFECTIVE, 52560 verdict EFFECTIVE (done eff-yes14:59), 52607 verdict EFFECTIVE (done eff-yes15:04).
+- Check: comm faults<=2 or n-reply r-613..r-616 by16:00; 53649 claimed/re-dated by15:30; 54136 extras verdict by16:30.

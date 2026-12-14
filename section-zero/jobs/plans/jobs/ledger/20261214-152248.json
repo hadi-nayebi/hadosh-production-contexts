@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "LAYER-B067-2R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B067-2R.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B067-2R.md": [
+    0,
+    893
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 52045 done-unreviewed: dashed ? stub 3D line queued 1797279526787",
+  "enqueued_at": 1797279615.2776473
+ },
+ {
+  "job_id": "SYNC-MERGE-1522",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53609.md",
+   "jobs/ctx/54009.md",
+   "jobs/ctx/54256.md",
+   "jobs/ctx/54336.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1522",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/lane_queue.py",
+   "context/units/unit-06/panels_v5/spec_p02.json",
+   "context/units/unit-10/REF.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "REF.md": [
+    13529,
+    14089
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

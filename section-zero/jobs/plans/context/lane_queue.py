@@ -231,6 +231,21 @@ def stale_flag(d, all_rows):
                     return f"STALE? target already done by {o.get('id')}"
     return ''
 
+def target_claimed_flag(d, all_rows):
+    # CTXREV-1513-1214: component rows sharing one artifact (U6 v5
+    # 53609/53649/53729 under claimed parent 53008 rendering all panels)
+    # read as fresh claimable work; claiming one starts a duplicate render.
+    # Flag pending rows whose target_file+beat is already claimed/running
+    # by another row: verify/spec-check only, never a second producer.
+    if d.get('status') != 'pending' or not d.get('target_file'):
+        return ''
+    for o in all_rows:
+        if o is d or o.get('status') not in ('claimed', 'running'):
+            continue
+        if o.get('target_file') == d['target_file'] and (o.get('beat') or '') == (d.get('beat') or '') and o.get('id') != d.get('id'):
+            return f"TARGET-CLAIMED by {o.get('id')} row {os.path.basename(o.get('_path',''))[:-3]}: verify only, no duplicate producer"
+    return ''
+
 def held(d):
     w = (d.get('waiting_for') or '') + ' ' + (d.get('status') or '')
     return any(k in w for k in HOLD_KEYS) or d.get('status') in ('parked', 'waiting', 'waiting-context')
@@ -859,10 +874,17 @@ def test():
     w('44', 'id: VERIFY-REDO-1-R\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\nredo_of: VERIFY-DONE-1\ncause: "eff-no not rendered"\ntarget_file: "VERIFY.md"')
     w('45', 'id: VERIFY-REDO-2-R\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\ncause: "eff-no"\ntarget_file: "VERIFY.md"')
     w('46', 'id: VERIFY-DUP-2\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\ntarget_file: "VERIFY.md"')
+    w('47', 'id: COMP-PARENT-1\nfamily: UPDF\nlane: context\nstatus: claimed\nbeat: B057\ntarget_file: "unit-99.pdf"')
+    w('48', 'id: COMP-CHILD-1\nfamily: UPDF\nlane: context\nstatus: pending\nbeat: B057\ntarget_file: "unit-99.pdf"')
+    w('49', 'id: COMP-OTHER-1\nfamily: UPDF\nlane: context\nstatus: pending\nbeat: B058\ntarget_file: "unit-99.pdf"')
     _ROWS_CACHE.clear(); allr = list(rows()); by_id = {d['id']: d for d in allr}
+    ok_tc = ('TARGET-CLAIMED by COMP-PARENT-1' in target_claimed_flag(by_id['COMP-CHILD-1'], allr)
+             and target_claimed_flag(by_id['COMP-OTHER-1'], allr) == ''
+             and target_claimed_flag(by_id['COMP-PARENT-1'], allr) == '')
+    print('TARGET-CLAIMED', 'PASS' if ok_tc else 'FAIL')
     ok_redo_stale = (stale_flag(by_id['VERIFY-REDO-1-R'], allr) == '' and stale_flag(by_id['VERIFY-REDO-2-R'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-2'], allr))
     print('STALE-REDO-EXEMPT', 'PASS' if ok_redo_stale else 'FAIL')
-    ok_stale = (ok_redo_stale and 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
+    ok_stale = (ok_tc and ok_redo_stale and 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
                 and stale_flag(by_id['VERIFY-NEXT-2'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-1'], allr)
                 and 'STALE?' in stale_flag(by_id['ANCHOR-DUP-1'], allr) and stale_flag(by_id['ANCHOR-KEYED-1'], allr) == '' and stale_flag(by_id['ANCHOR-U99-P7'], allr) == '')
     c = [d['id'] for d in claimable('context')]
@@ -1604,7 +1626,7 @@ if __name__ == '__main__':
     for d, age in stale_claims():
         if lane_of(d) == lane: print(f"# STALE-CLAIM {os.path.basename(d['_path'])[:-3]} {d.get('id','?')} claimed {age}m no update — requeue or finish")
     for d in q[:n]:
-        sf = stale_flag(d, allr)
+        sf = stale_flag(d, allr) or target_claimed_flag(d, allr)
         print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}" + (f"  [{sf}]" if sf else ""))
     rb = review_backlog()
     try:
