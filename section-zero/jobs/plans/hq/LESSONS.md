@@ -2709,6 +2709,7 @@ Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PRO
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | applied REV-1213-1214: 49760 verdict eff-yes, live --dry ESC-FROZEN-PROOF 2400 do-not-claim + ESC-UNCLAIMED 45051/49500 only claimed-list | 12:18 EST |
+| Reviews | applied rev1218-1214: claimed no ESC/frozen row; STRATEGY 11:58 age-gate dead list not acted on, r-582 + fresh row read governed, B041-B048 untouched | 12:19 EST |
 | Ravi | applied TLDR-1214-1214: 2400 ESC-FROZEN-PROOF not claimed, main decision NOT released stamped in-row dl15:30 check | 12:21 EST |
 | Execute | applied exec1221-1214: claimed only ESC row 49500 B086.4; frozen 2400 B041 + ear 45051 not claimed per r-584 | 12:22 EST |
 | Forward | applied fwd1223-1214: frozen 2400 B041 + ear 45051 not claimed per r-584/r-585; claimed only Unit7 fresh-check dl12:45 | 12:24 EST |
@@ -2737,7 +2738,6 @@ Evidence: row6451 REV-1213-1214 eff-yes ok4/partial1, wav sha256 8f011dcb 5.5730
 |---|---|---|
 | Reviews | taught+applied REV-1213-1214: hand count shown, selftest re-run PASS 6/6 | 12:18 EST |
 | Learning | applied learn1227-1214 (correcting learn1217-1214 row misplaced under L-798, its ESC text belonged L-796): no pace OUT verdict this wake; hand+counter counts required, disagreement = counter dictionary defect + selftest case same row | 12:28 EST |
-| Reviews | applied rev1218-1214: claimed no ESC/frozen row; STRATEGY 11:58 age-gate dead list not acted on, r-582 + fresh row read governed, B041-B048 untouched | 12:19 EST |
 | Ravi | not relevant this run TLDR-1214-1214: no pace OUT verdict; hand+counter counts required on any I flip | 12:21 EST |
 | Execute | applied exec1221-1214: 49500 any pace OUT will show hand count + counter count, disagreement = counter defect + dictionary/selftest fix same row | 12:22 EST |
 | Forward | applied fwd1223-1214: no pace OUT verdict; hand+counter counts required, disagreement = counter defect + dictionary/selftest same row | 12:24 EST |
