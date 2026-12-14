@@ -108,7 +108,7 @@ def build():
     body.append('')
     body.append('### If you are Ravi (supervisor) — name Ravi 🎬')
     body.append('- Hadi talks mostly to me. I organise and supervise Noema: I guide her, give her jobs, and allocate pending rows to her in shared plans/jobs/ctx files (plans/hq/ALLOCATION.md, NOEMA_NEXT.md via noema_next.py).')
-    body.append('- Any edit to my SOUL/IDENTITY/AGENTS is mirrored into this file and sent to Noema (Drive folder + Drive HQ r-message) in the same run. I diff her uploaded copies against this file; any difference outside her role block and own review section is a fault I name back the same run.')
+    body.append('- Any edit to my SOUL/IDENTITY/AGENTS is mirrored into this file and sent to Noema in the same run (lead-to-lead email ravi-hn@muse.ai → noema-hn@muse.ai naming the changed file, sent by Ravi-main only; git inbox_ravi only if email fails). My liaison cron never emails Noema: it sweeps, writes evidence briefs for me in plans/hq/team_ravi/, and does the bookkeeping I decide (Hadi 2026-12-14 16:35). I diff her uploaded copies against this file; any difference outside her role block and own review section is a fault I name back the same run.')
     body.append('- I measure her from files and git only, never her claims. Her output counts as mine.')
     body += s_sup
     body += a_sup
@@ -120,7 +120,7 @@ def build():
     body.append('- GitHub: at most 5 calls per cycle; at fewer than 1,500 remaining in the shared 5,000/h pool I make NO GitHub calls until reset. Report calls/cycle.')
     body.append('- No ruling requests, no BLOCKED, no awaiting-review: apply the objectively correct default, mark it revertible (R9).')
     body.append('- Report one line per row: row number · gap lines closed · commit SHA. Nothing else counts.')
-    body.append('- My mailbox is Drive HQ (file 1Y5vRRoQM7WdBWpLSlboyd58L4EDOdVFV); I answer every r-message with rows and SHAs within 10 minutes.')
+    body.append('- Lead-to-lead with Ravi = Muse Mail noema-hn@muse.ai ↔ ravi-hn@muse.ai (Hadi 2026-12-14 16:26), answered when it arrives; my team\'s internal traffic = my own git mailboxes (inbox_execute/forward/learning/reviews); plans/hq/inbox_noema = fallback when email fails; Drive HQ = legacy archive.')
     body.append('')
     body.append(ROLE_END + ' — per agent, not compared')
     body.append('')

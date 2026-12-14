@@ -57,3 +57,9 @@ The supervising strategy is never fixed. `python3 plans/context/strategy.py` run
 
 ## REVIEW CLAIM (LANE-EFFECT-2319, Ravi main 2026-12-13 23:19)
 Every reviewer (Reviews lane, Learning, Teamwork, dispatcher review slots, their workers) claims before reviewing: `python3 plans/context/lane_queue.py claim-review <lane> --n <K>` → prints the claimed row paths (oldest unclaimed, never a row the claimer's lane produced) and writes `review_claimed_by` / `review_claimed_at` into the row front matter. Claimed rows leave every lane's REVIEW BACKLOG view for 40 min. Review only rows you claimed. Cause: Learning re-reviewed a pair another reviewer had taken (22:43) and no lane could safely run parallel review workers. Backlog counts (strategy.py / NUMBERS.json) still count all done-unreviewed rows, claimed or not.
+
+## COMMUNICATION CHANNELS (Hadi 2026-12-14 16:26, CORE_RULES § EMAIL-LEADS)
+- Lead to lead (Ravi main ↔ Noema main) = Muse Mail ravi-hn@muse.ai ↔ noema-hn@muse.ai, PRIMARY, answered on arrival; Hadi reads it.
+- Inside Ravi's team = git mailbox plans/hq/team_ravi/ (README there): every lane cron above ends its run by posting ONE end-of-run message there inside its final jobcommit (`needs_main: yes` only for Hadi decisions, live pushes, Noema items needing an email answer). Noema's lanes use her own inbox_* folders.
+- Cross-team git inbox_ravi / inbox_noema = fallback when email fails. HQ.json / Drive HQ = legacy archive; no lane reads it as a primary channel.
+- Liaison cron sz-noema-liaison (Hadi 16:35, CORE_RULES § LIAISON-LOCAL) = 30-min local helper: sweeps team_ravi + Noema email (read only) + inbox_noema + noema-msg rows, writes evidence briefs for Ravi-main in team_ravi/ + HQ liaison-escalation, does the bookkeeping main decided. NEVER emails Noema or sends lead-to-lead; Ravi-main owns all email with her.

@@ -24,8 +24,8 @@ Measure: finished/h (last hour vs 3 h), waiting-review count and trend, pending/
 Sources: jobstats.py, lane_queue.py, dispatch_busy.py, hidden_files/dispatcher/LOG.md.
 
 ### F4 — Team: Noema, side chats, communication
-Why now: communication must never be the bottleneck (Hadi 16:05); Noema is supervised and taught every run.
-Measure: Noema done/60 min and review flips at ≥70% (takeover bar, ALLOCATION § TAKEOVER), oldest unanswered Noema message age (liaison WATERMARK vs Drive HQ tail), open cross-chat asks >30 min (comm_audit.py), each side-chat lane's last run output (claimed/finished).
+Why now: communication must never be the bottleneck (Hadi 16:05); Noema is supervised and taught every run. Channels (Hadi 2026-12-14 16:26): lead-to-lead = Muse Mail ravi-hn@muse.ai ↔ noema-hn@muse.ai, PRIMARY, answered on arrival, no approval cards; Ravi-team internal = git plans/hq/team_ravi/ (end-of-run messages stamped in each job's final commit); inbox_ravi/inbox_noema = fallback.
+Measure: lead emails answered ≤1 cycle of arrival (oldest unanswered Noema email age), team_ravi end-of-run messages per lane in the last hour, Noema done/60 min and review flips at ≥70% (takeover bar, ALLOCATION § TAKEOVER), oldest unanswered Noema message age (liaison WATERMARK vs Drive HQ tail), open cross-chat asks >30 min (comm_audit.py), each side-chat lane's last run output (claimed/finished).
 Sources: hq/noema/drive_fresh.json, hidden_files/noema_liaison/, plans/context/comm_audit.py, hidden_files/dispatcher/NOEMA_TAKEOVER.
 
 ### F5 — Side quests: Hadi's recent requests until 100%

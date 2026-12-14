@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "EMAIL-LEADS-1635",
+  "author": "ravi",
+  "files": [
+   "hq/CORE_RULES.md",
+   "hq/FOCUS.md",
+   "hq/LANES.md",
+   "hq/REQUESTS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/build_shared_instructions.py",
+   "hq/mailbox_tools/team_post.py",
+   "hq/team_ravi/README.md",
+   "hq/team_ravi/main-20261214-1633__main__1633.md",
+   "jobs/ctx/55143.md"
+  ],
+  "lines_added": 152,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Hadi 16:26 EMAIL-LEADS: team_ravi mailbox + team_post.py, CORE_RULES/LANES/SHARED_INSTRUCTIONS/REQUESTS/FOCUS",
+  "enqueued_at": 1797284103.9421518
+ },
+ {
+  "job_id": "SYNC-MERGE-1637",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51885.md",
+   "jobs/ctx/53449.md",
+   "jobs/ctx/53649.md",
+   "jobs/ctx/53729.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1637",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
