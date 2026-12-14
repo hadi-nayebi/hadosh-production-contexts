@@ -60,3 +60,12 @@ Re-checker: Ravi subagent d7a045de (not the checker 139be2ff, not the fixer a0fe
 | WHY IT WORKS | CONFIRMED | "arrive all round the origin, many colours mixed together" matches P6/P8. Note only: the wireframe boats first appear in Unit 5 (unit-05 desc_v1–v3: "pale cyan wireframe boats"). Unit 4's wireframe is the floating grid, not a boat, so "Unit 5" would be more exact than "Units 4–5". |
 
 OFF: 2
+
+## Fix round 2 — 2026-12-13 ~22:55 EST
+Fixer: Ravi subagent d5f313ac (not the checker 139be2ff, not the re-checker d7a045de). Verified on panels_v3 p06/p08 at full size with a 10×10 grid overlay (centre lines marked): both origins sit at x≈50%, y≈53%, i.e. frame centre. unit-05 desc_v1/v2 "pale cyan wireframe boats" vs unit-04 desc_v1–v4 "floating teal-blue wireframe" (the grid) confirm Unit 5 as first wireframe boats.
+| Item | OFF → fix |
+|---|---|
+| P6 | "The star sits right of centre" → "The star sits at the centre of the frame". |
+| P8 | "from one origin, left of centre" → "from one origin at the centre of the frame". |
+| WHY IT WORKS (note) | "first met in Units 4–5" → "first met in Unit 5". |
+Rebuilt with narr_pages.py rebuild (base unit-09-storyboard-v3.pdf, NARR_IMG panels_v3, NARR_P1_HEADER "Section Zero · Unit 9 · Language space · v4 · status", change line "v4 (fix 2): narration p12-20 corrected after re-check 2 · panels unchanged"). unit-09-storyboard-v4.pdf 20 pp, sha256 d80e2cd5619eafaa781a35ea17ff36dc0d24e727cfca708410e53cc3f33c0b08; your_files copy identical. visual_gate --narration 91 → exit 0, pass True, score_out 91, 15/15, VISUAL STORY 1204, WHY 249. A fresh re-check (round 3) is still needed for 0 OFF.

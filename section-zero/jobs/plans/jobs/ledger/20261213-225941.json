@@ -1,0 +1,186 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31046.md",
+   "jobs/ctx/31086.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2250 liaison n-1124..n-1130 s151 rows 31046/31086 ESC re-owned dl23:20",
+  "enqueued_at": 1797220431.6471763
+ },
+ {
+  "job_id": "UPDF-NARR-U09",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/fresh_check_v4_narration.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v4_narration.md": [
+    7264,
+    8533
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix round 2: P6/P8 origin at frame centre, WHY wireframe boats first in Unit 5; PDF rebuilt d80e2cd5, gate 91 exit 0",
+  "enqueued_at": 1797220525.1275136
+ },
+ {
+  "job_id": "ESC-STAGE-B025-2215",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B025.json",
+   "context/reports/ESC-STAGE-B025-2215.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 110,
+  "beat_bytes": {
+   "ESC-STAGE-B025-2215.md": [
+    0,
+    833
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B025 staging voice asset clone->ravi-b025 enqueued 1797220472324 (base 655e7c11 spool 097bcf1c), validator 0, ASR WER 0, onsets B025 regenerated; row 30392 done-unreviewed",
+  "enqueued_at": 1797220533.5322902
+ },
+ {
+  "job_id": "UPDF-NARR-U03",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/fresh_check_v5_narration.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v5_narration.md": [
+    18259,
+    20399
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix round 2: P7/B024 yacht on size line, P9a/B025 yacht drop, P29 stamped staging image + straight-up slide, WHY c.1600 timing; appendix rebuilt 7350a8fc, gate 100 exit 0, approved PDF untouched",
+  "enqueued_at": 1797220535.135328
+ },
+ {
+  "job_id": "UPDF-NARR-U07",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/fresh_check_v4_narration.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v4_narration.md": [
+    8511,
+    9136
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes (re-check round 2 0 OFF); P16 Thirteen->13, PDF rebuilt 3d6576e4, gate 79 exit 0",
+  "enqueued_at": 1797220570.1184149
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-225640.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 45b8a25 ledger (1 jobs)",
+  "enqueued_at": 1797220600.1791399
+ },
+ {
+  "job_id": "GAPCLOSE-REV1858-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1858-1213.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW PASS ok4/partial1/wrong0 effective:yes rev1858-1213 grep 2/3/1/1/1",
+  "enqueued_at": 1797220625.953004
+ },
+ {
+  "job_id": "GAPCLOSE-REV1908-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1908-1213.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review PASS ok5/wrong0 effective yes",
+  "enqueued_at": 1797220628.338705
+ },
+ {
+  "job_id": "SYNC-MERGE-2259",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25009.md",
+   "jobs/ctx/25129.md",
+   "jobs/ctx/25302.md",
+   "jobs/ctx/GAPCLOSE-REV1918-1213.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2259",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/fix_tags_v7.py",
+   "context/units/unit-04/fresh_check_v17.md",
+   "context/units/unit-05/fresh_check_v6_independent.md"
+  ],
+  "lines_added": 133,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v17.md": [
+    0,
+    5222
+   ],
+   "fresh_check_v6_independent.md": [
+    17685,
+    25285
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

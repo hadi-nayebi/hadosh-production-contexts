@@ -73,3 +73,6 @@ Re-checker: Ravi subagent d7a045de (not the checker 139be2ff, not the fixer a0fe
 OFF: 0
 
 Extra observation (outside the re-check scope, not counted above): P16 opens "Thirteen straight 3D arrows…". The Unit 7 brief does not ban the word, but this re-check's banned-word list does ("thirteen"), and every other mention in the file uses the digits "13". To clear it, write "13 straight 3D arrows".
+
+## Fix round 2 — 2026-12-13 ~22:55 EST
+Fixer: Ravi subagent d5f313ac. Applied the re-check's extra observation: P16 "Thirteen straight 3D arrows" → "13 straight 3D arrows" (md grep -i thirteen = 0). One-word, no picture claim changed; round-2 verdict 0 OFF stands. Rebuilt narr_pages.py rebuild (base unit-07-storyboard-v3.pdf, NARR_IMG out/lettered, NARR_P1_HEADER "Section Zero · Unit 7 · v4 · status", change line "v4 (fix 2) …"), 27 pp, sha256 3d6576e472cd6060dcff38520311b75f390352aed0e31eb98266d03cd0832f7a; your_files copy identical. visual_gate --narration 79 → exit 0, 20/20, VISUAL STORY 1738, WHY 330.

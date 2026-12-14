@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ESC-STAGE-B025-2215",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B025 voice asset clone line-b025 -> ravi-b025 (gain 0.7236, fades), clone held hadi_held FINAL-RUN; validator 0, ASR WER 0 (row 30392)",
+  "files": [
+   "system/scenes/section-zero/b021-025.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45b8a25d4f5482312944197345a9b8a646c74650"
+ }
+]

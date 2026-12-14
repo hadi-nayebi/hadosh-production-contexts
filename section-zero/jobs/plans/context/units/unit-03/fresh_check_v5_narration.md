@@ -113,3 +113,14 @@ Checker: Ravi subagent d7a045de. I am not the narration author, and I did not wr
 | WHY IT WORKS | OFF | Wrong-beat sequencing: "The 'c. 1600' tag … leaves once the axis itself carries the idea." The tag dissolves during the B021 tilt (gone in P3), two beats BEFORE the history axis is drawn in B023 (P6). Between P3 and P6 neither the tag nor the axis carries history. Fix: "it dissolves during the tilt, and two beats later the vertical axis takes over its job". The rest is supported by the panels. |
 
 OFF: 5
+
+## Fix round 2 — 2026-12-13 ~22:55 EST
+Fixer: Ravi subagent d5f313ac (not the checker). Verified on panels_v5 with a 10×10 grid overlay: P7/P8 yacht pin on the size line, hull above it beside "Size"; P9a yacht hull fully below the line, about one grid row lower than P8; P26 vs P29 speedboat tag left-right position identical, P29 tag raised to just under the centre dot; P2 shows "c. 1600", P3 does not, P5 no axis, P6 axis + "Longer history". panels_v5/p29.jpg is byte-identical to panels_v2b/p29.jpg and panels_v4/p29.jpg (cmp).
+| Item | OFF → fix |
+|---|---|
+| P7 | "just under the size line" → "its pin on the size line and its hull just above the line beside \"Size\"". |
+| B024 | same correction: "its pin sitting on the size line with the hull just above it beside \"Size\"". |
+| P9a | "galleon and yacht hold at the right" → galleon holds top-right, yacht has dropped about one grid row since P8, hull now entirely below the size line. B025 paragraph also names the drop. |
+| P29 | Now says the picture is the older stamped staging image (panels_v2b = panels_v4), not a live v97 frame at 257.67 s; live freezes from 255.97 s (frozen frame = P30); tag moved straight up from its P26 home to just under the centre dot. "Frame 257.67 s" → "Stamped time 257.67 s". B034–B035 "slides up-right" → "slides straight up toward the centre dot". |
+| WHY IT WORKS | "leaves once the axis itself carries the idea" → "dissolves during the B021 tilt (gone by P3), and two beats later, in B023 (P6), the vertical history axis takes over its job". |
+Rebuilt with unit-03/build_appendix_u03_v5.py → unit-03-APPROVED-v5-narration-appendix.pdf, 15 pp, sha256 7350a8fcb14a87c5384787394c30d5b1ba4adfa4d1665063d720d83ccc19dff3; your_files copy identical. Approved PDF untouched: unit-03-APPROVED-v5.pdf sha256 550d38bd…eef721 before and after. visual_gate --narration unit-03-APPROVED-v5.pdf 100 → exit 0 (pass True, score_out 100, 29/29, VISUAL STORY 1645, WHY 468); same on the appendix PDF → exit 0. Pages 4 and 11 (P7–P9a, P27–P30) viewed after render: no overflow. A fresh re-check (round 2) is still needed for 0 OFF.

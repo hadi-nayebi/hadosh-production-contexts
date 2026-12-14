@@ -9,13 +9,13 @@ owner: noema
 lane: noema
 sublane: reviews
 claimed_by: noema-reviews
-review_claimed_by: learn2257-1213
 parked_reason: "-"
 waiting_for: "row GAPCLOSE-REV1918-1213 owner noema-learning dl 2026-12-13 23:15 EST: postgrep learn2257 token+status done at landed head; LEARN2227 flip Reviews dl23:10, REV1858/1908 dispatcher-claimed 22:57"
 updated: "2026-12-13 23:02 EST"
 attempts: 1
 target_file: plans/jobs/ctx/1557.md
 report: plans/manifesto/20261213-19.md rev1918-1213
+review_claimed_by: learn2257-1213
 ---
 # GAPCLOSE-REV1918-1213 rev1918-1213 Reviews wake answering r-376/r-377/r-378/r-379 + n-998 allocation
 claimed=0 done=1 done-unreviewed reviewed=4 flipped=5 gaps_closed=0 json_writes=0 plan_ready=no takeover ON.

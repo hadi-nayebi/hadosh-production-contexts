@@ -110,3 +110,24 @@ for n in (7, 8, 9):
     o = a.copy(); o[y0:y1, x0:x1] = A * (1 - w) + T * w
     Image.fromarray(o.round().astype(np.uint8)).save(os.path.join(out, f'p{n:02d}.png'))
     nb = strokes(o[y0:y1, x0:x1]); print(f'P{n} arrows: panel median {np.median(sa,0).tolist()} -> {np.median(o[y0:y1, x0:x1][nb],0).tolist()} (frame {np.median(sf,0).tolist()})')
+
+# ---- fresh_check_v17: on P8/P9 the short green ray down to 'coracle' is teal in the stamped art (frame: green,
+# x 480-491, y ~298-441; panels_v5 had 0 green pixels there already). Recolour by code: stroke pixels of the panel that
+# lie on the frame's green-ray mask (dilated 2 px) take the frame's green statistics (mean/std transfer, soft mask).
+def green(a):
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    return (g > 95) & (g > r + 45) & (b < 0.65 * g) & (r < 90)
+for n in (8, 9):
+    pth = os.path.join(out, f'p{n:02d}.png')
+    a = np.asarray(Image.open(pth).convert('RGB')).astype(float)
+    f = np.asarray(Image.open(os.path.join(GT, f'p{n:02d}.jpg')).convert('RGB').resize((a.shape[1], a.shape[0]))).astype(float)
+    gm = green(f)
+    gmd = np.asarray(Image.fromarray((gm * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    st = gmd & (g > r + 20) & (r < 130) & (g < 200)
+    sa, sf = a[st], f[gm]
+    T = np.clip((a - sa.mean(0)) / (sa.std(0) + 1e-6) * sf.std(0) + sf.mean(0), 0, 255)
+    w = np.asarray(Image.fromarray((st * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))).astype(float)[..., None] / 255
+    o = a * (1 - w) + T * w
+    Image.fromarray(o.round().astype(np.uint8)).save(pth)
+    print(f'P{n} coracle ray: {int(st.sum())} px -> median {np.median(o[st], 0).round().tolist()} (frame green {np.median(sf, 0).tolist()}); green px now {int(green(o).sum())}')
