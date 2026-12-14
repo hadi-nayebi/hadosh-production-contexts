@@ -270,7 +270,7 @@
       24.4,
       [
        2.5,
-       24.6,
+       23.6,
        0
       ],
       "inoutquint"
@@ -279,7 +279,7 @@
       35.9,
       [
        2.5,
-       24.6,
+       23.6,
        0
       ]
      ],
@@ -327,7 +327,7 @@
       "inoutquint"
      ]
     ],
-    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read.",
+    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe.",
     "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them"
    },
    "fog": {
@@ -589,7 +589,8 @@
          "at": "@N02.text"
         }
        ],
-       "why": "the sentence assembles tile by tile as it is spoken: each tile here is one word; each tile is at least 28 px wider than its word on both sides and 120 px tall, so every word sits fully on its tile (measured contrast needs the tile behind the whole word)"
+       "why": "the sentence assembles tile by tile as it is spoken: each tile here is one word; each tile is at least 28 px wider than its word on both sides and 120 px tall, so every word sits fully on its tile (measured contrast needs the tile behind the whole word) Brightness 1.3 lifts the lit tile to the palette amber so the dark word measures above 4.5:1 on the delivered MP4 (reviews/r4-contrast.md).",
+       "brightness": 1.3
       },
       {
        "type": "tiles",
@@ -610,7 +611,9 @@
          "w": 200,
          "at": "@N02.short"
         }
-       ]
+       ],
+       "brightness": 1.3,
+       "why": " Brightness 1.3 lifts the lit tile to the palette amber so the dark word measures above 4.5:1 on the delivered MP4 (reviews/r4-contrast.md)."
       },
       {
        "type": "text",
@@ -651,7 +654,9 @@
         "at": "@N02.longer+0.1",
         "dur": 0.15,
         "preset": "fade"
-       }
+       },
+       "brightness": 1.3,
+       "why": " Brightness 1.3 lifts the lit tile to the palette amber so the dark word measures above 4.5:1 on the delivered MP4 (reviews/r4-contrast.md)."
       },
       {
        "type": "tiles",
@@ -679,7 +684,8 @@
          "at": "@N02.longer+0.2"
         }
        ],
-       "why": "a longer word splits into pieces; the split shown is illustrative (real splits depend on the tokenizer)"
+       "why": "a longer word splits into pieces; the split shown is illustrative (real splits depend on the tokenizer) Brightness 1.3 lifts the lit tile to the palette amber so the dark word measures above 4.5:1 on the delivered MP4 (reviews/r4-contrast.md).",
+       "brightness": 1.3
       },
       {
        "type": "text",
@@ -1584,10 +1590,11 @@
       "at": 23.0,
       "dur": "quick"
      },
-     "dx": -70,
+     "dx": -95,
      "style": {
       "align": "right"
-     }
+     },
+     "why": "right-aligned left of the 2024 cube, with a clear gap so the figure never touches the cube"
     },
     {
      "type": "label3d",
@@ -1609,10 +1616,11 @@
       "at": 23.0,
       "dur": "quick"
      },
-     "dx": -70,
+     "dx": -95,
      "style": {
       "align": "right"
-     }
+     },
+     "why": "right-aligned left of the 2024 cube, with a clear gap so the figure never touches the cube"
     },
     {
      "type": "label3d",
@@ -1682,7 +1690,7 @@
       14.63,
       7.37
      ],
-     "dy": 46,
+     "dy": 72,
      "tier": "source",
      "text": "Google, one month",
      "in": {
@@ -1693,7 +1701,8 @@
      "out": {
       "at": 34.2,
       "dur": "quick"
-     }
+     },
+     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe)"
     },
     {
      "type": "label3d",
@@ -1724,7 +1733,7 @@
       14.63,
       6.35
      ],
-     "dy": 46,
+     "dy": 72,
      "tier": "source",
      "text": "all public text",
      "in": {
@@ -1735,7 +1744,8 @@
      "out": {
       "at": 34.2,
       "dur": "quick"
-     }
+     },
+     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe)"
     }
    ],
    "why": "one continuous 3D night sky over the model city for the whole chapter, so every quantity is the same tile seen at one scale and the camera can travel without a cut"

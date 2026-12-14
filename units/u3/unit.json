@@ -809,10 +809,11 @@
       1188
      ],
      "in": {
-      "at": "@L21.team",
+      "at": "@L21:start",
       "dur": 0.16,
       "preset": "fade"
-     }
+     },
+     "why": "The first layer lands on \"so\", so the desk is never empty once the line starts."
     },
     {
      "type": "image",
@@ -900,14 +901,15 @@
      "tier": "must",
      "at": [
       960,
-      118
+      140
      ],
      "text": "a new architecture, built around attention",
      "in": {
       "at": "@L21.new",
       "dur": "std",
       "preset": "rise"
-     }
+     },
+     "why": " Set 22 px lower so it stays inside title-safe while the slow push scales the group to 1.045."
     }
    ],
    "anchor": [
