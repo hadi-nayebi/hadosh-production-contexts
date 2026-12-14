@@ -4,7 +4,8 @@
   "TX-U05-LOCK (row 9946, 2026-12-13): Unit 5 LOCKED transcript (Hadi 2026-12-12 22:25, plans/context/units/unit-05/TRANSCRIPT_LOCKED.md) applied to this fragment: locked wording, Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made, beats retimed; everything after B056 shifted +51.14879 s (time_insert.py at 380.600026).",
   "UPDF-APPLY-U04-B046 (row 11181, 2026-12-13): stamped P16 picture - home houseboat held on tray, three teal axes (size/history/speed, row 11171 B045 tips) meeting at right angles at its corner (800,645) staggered in on 'purpose a direction', bracket opens fourth slot '[ size, history, speed, ? ]' orange '?' on 'fourth number' (coords_ink_q.png over held b045-coords); local window 304.163-307.650 = screen 311.896-315.383, nodes fade at beat end.",
   "UPDF-APPLY-U04-B047 (row 11191, 2026-12-13): B047 skeleton caption removed, stamped P17 picture - home houseboat + three teal axes + right-angle marks held from B046 at corner (800,645), bracket back to [ size, history, speed ] (held b045-coords), three dashed orange trial arrows lean between the axes on 'Where could its arrow go?' and fade on 'perpendicular to all three'; local window 307.650-313.224 = screen 315.383-320.957.",
-  "UPDF-APPLY-U04-B048 (row 11201, 2026-12-13): stamped P18 picture - one spline camera move on the P18 plate (computer-table.jpg) from tray-close right along the table to the cream retro computer (exact P18 composition +1.9 s), then push into its dark screen until it fills the frame (computer-void + pale dot to centre), hinge into Unit 5; local window 313.224-317.263 = screen 320.957-324.997; skeleton caption removed."
+  "UPDF-APPLY-U04-B048 (row 11201, 2026-12-13): stamped P18 picture - one spline camera move on the P18 plate (computer-table.jpg) from tray-close right along the table to the cream retro computer (exact P18 composition +1.9 s), then push into its dark screen until it fills the frame (computer-void + pale dot to centre), hinge into Unit 5; local window 313.224-317.263 = screen 320.957-324.997; skeleton caption removed.",
+  "LAYER-B047-4 (row 3160, 2026-12-14): B047 pulse layer declared in the compartment - visual.pulses word-anchored (direction -> trial arrows, all three -> three held axes, peak onset-20ms, >=0.5 s apart; arrow/perpendicular cues are the trial arrivals and corner draw themselves, room has no single object, so pulse none for those three). Declaration only on staging, AUDIO-BASE-100 pending, no signal node, timing or picture change; wire word-anchored signals at final audio lock after re-measuring onsets."
  ],
  "beats": [
   {
@@ -150,8 +151,49 @@
        ],
        "pose": "inherited",
        "hold": true,
-       "why": "ATOM-B047-1-X: camera static for all of B047, one static pose key, pose inherited unchanged at B047 entry, hold/no interpolation and no camera-move key inside B047; flower/bracket held, camera still, '?' stays, B048 turn starts only after B047",
-       "src": "plans/context/B047.md:24 (plan cite; static/camera-still line :31, no-camera-move line :34) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20"
+       "why": "LAYER-B047-3 camera layer verified 2026-12-14: camera fixed for all of B047 (no pan/tilt/zoom/dolly, no new pose; B048 turn starts only after B047), one static inherited pose key at beat entry with hold, never broken into parts; AUDIO-BASE-100 still pending (Hadi ears owed) so staging only, no live promotion. ATOM-B047-1-X: camera static for all of B047, one static pose key, pose inherited unchanged at B047 entry, hold/no interpolation and no camera-move key inside B047; flower/bracket held, camera still, '?' stays, B048 turn starts only after B047",
+       "src": "plans/context/B047.md STATE DECIDED camera (fixed, inherited settled flower pose held static) + plans/context/b046-050.style.md rules 1-2 (B046-B047 camera fixed; B048 only camera move) + approved Unit 4 PDF P17 same camera/layout as P16 (plans/context/units/unit-04/APPROVED.md) + plans/context/B047.md:24 (static/camera-still line :31, no-camera-move line :34) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B047-4 (row 3160) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once; brighten/scale amount 0.10 attack 0.15 release 0.20. Word-anchored only ({beat B047, word_id, offset_s -0.02}): no peak second is stored, because plans/context/audio/onsets/B047.json was measured on a longer beat window than this compartment now holds, so onsets must be re-measured on the locked take at final audio lock and any entry then <0.5 s from a neighbouring cue dropped or merged. Declaration only on staging: AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row. No absolute film second stored; camera, layers, timing and picture unchanged.",
+     "src": "plans/context/B047.md UNIT anchor + approved Unit 4 PDF panel P17 (plans/context/units/unit-04/APPROVED.md; trial arrows, three teal axes + right-angle mark, bracket [ size, history, speed ]) + plans/context/B047.md aud.pulse_sync/handoff.in.question-mark-unpulsed (corner draw on 'perpendicular', no pulse on the undecided slot) + plans/context/b046-050.style.md rules 1-2 (B046-B047 nothing moves except bracket edge and corner axes, camera fixed) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20 (locked B047 wording) + plans/context/audio/onsets/B047.json (word ids only; onsets superseded, re-measure at audio lock)",
+     "mentions": [
+      {
+       "mention": "arrow",
+       "target": "b047-trial-1 + b047-trial-2 + b047-trial-3",
+       "word_id": "B047.w04",
+       "pulse": "none",
+       "why": "the three dashed orange trial arrows arriving staggered on 'Where could its arrow go?' ARE that mention's cue (P17 trial directions for a fourth arrow); a separate pulse would stack a second cue on the arrivals"
+      },
+      {
+       "mention": "direction",
+       "target": "b047-trial-1 + b047-trial-2 + b047-trial-3",
+       "word_id": "B047.w08",
+       "offset_s": -0.02,
+       "why": "'no direction left': the already-visible trial directions are what is being judged and found wanting, so they pulse once as a set on 'direction', before they fade on 'perpendicular to all three'"
+      },
+      {
+       "mention": "room",
+       "target": "b036-world",
+       "word_id": "B047.w12",
+       "pulse": "none",
+       "why": "'in this room' names the whole held room/tray frame, no single on-screen object; the static held picture is the point (camera fixed, style rule 1), so no room pulse"
+      },
+      {
+       "mention": "perpendicular",
+       "target": "b047-corner + b047-right-angles",
+       "word_id": "B047.w14",
+       "pulse": "none",
+       "why": "the corner axis strokes drawing from 'perpendicular'-0.16 with the right-angle marks, and the trial arrows fading, ARE that mention's cue; a pulse peak at onset-20ms would sit 0.14 s from the draw start, under the >=0.5 s rule, so no second cue stacks on the draw"
+      },
+      {
+       "mention": "all three",
+       "target": "b047-axis-size + b047-axis-history + b047-axis-speed",
+       "word_id": "B047.w17",
+       "offset_s": -0.02,
+       "why": "'perpendicular to all three': the three held teal axes pulse once together as the set a fourth direction would have to be perpendicular to, peak 20 ms before 'three'; verify >=0.5 s from the corner-draw cue on the locked take, else drop"
       }
      ]
     }

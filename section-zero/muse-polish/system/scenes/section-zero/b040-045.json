@@ -11,7 +11,9 @@
   "LAYER-B040-2 (row 3116, 2026-12-14): B040 main-asset layer verified placed and declared in the compartment - flash-b040 + print-b040 (nodes in b036-040.json, never edited here) over the LAYER-B040-1 space, shutter the sole SFX; approved Unit 4 PDF panel P8 governs (cream-bordered snapshot of the 13-ray map fills frame on 'picture', shrinks lower-right, settles as keepsake card; cutter plate arrives beside houseboat plate, tag fix row 30025). Declaration/source record only, no node/timing/picture change; owed picture fixes stay with their own rows (r2-D6 two cards, r2-A1 snapshot remake, 30025 tag).",
   "LAYER-B040-3 (row 3117, 2026-12-14): B040 camera layer declared in the compartment - visual.camera one held pose key at [@B040, 0], pose inherited from the settled B036-B039 low oblique tray view, hold/no interpolation, no camera-move key inside B040 (cut framing identical 264.6/266.5, flower(824) still; plans/context/B040.md style.camera_unit checked, camera fixed from B032, approved Unit 4 PDF panel P8), matching the B043/B047/B049 camera-hold form. Declaration only, no node/timing/picture change; B041 inherits the same pose.",
   "LAYER-B040-4 (row 3118, 2026-12-14): B040 pulse layer declared in the compartment - visual.pulses records both spoken mentions with pulse none: 'picture' cue is the flash+shutter itself (r2-D2, pulse-picture-b040 must not be re-added), 'pattern' is carried by the full-frame print shrink over the map (a map pulse would be hidden/competing). No signal, node, timing or picture change; never b036-040.json.",
-  "LAYER-B040-5 (row 3119, 2026-12-14): B040 pace layer declared in the compartment - audio.pace records the Ravi take at 5.068 syl/s speech-only (10 syl, 1.973 s, -35 dB), inside the 4.8-5.4 band, so no re-take and no timing/pause/picture change; never b036-040.json."
+  "LAYER-B040-5 (row 3119, 2026-12-14): B040 pace layer declared in the compartment - audio.pace records the Ravi take at 5.068 syl/s speech-only (10 syl, 1.973 s, -35 dB), inside the 4.8-5.4 band, so no re-take and no timing/pause/picture change; never b036-040.json.",
+  "LAYER-B041-1 (row 3121, 2026-12-14): B041 background/space layer declared in the compartment - visual.layers now b036-world, b039-map-halo, b039-map, print-b040, matching B040 (row 3115): shared tray/room space + cream ray halos hold under the settled flower through the search question, camera fixed, nothing points the answer out (approved Unit 4 PDF panel P9). Declaration only, no node/timing/picture change; never b036-040.json. AUDIO-BASE-100 still pending (ears owed), staging only.",
+  "LAYER-B041-2 (row 3122, 2026-12-14): B041 main-asset layer verified placed and declared in the compartment - b039-map (settled 13-ray flower, 13 cream equal plates incl. houseboat/cutter, no selection yet) + print-b040 (single keepsake card lower right, held through the search silence), nodes in b036-040.json never edited here, over the LAYER-B041-1 space; approved Unit 4 PDF panel P9 governs. Declaration/source record only, no node/timing/picture change; owed picture fixes stay with their own rows (30025 tag placement, r2-D6 second card), both parked behind AUDIO-BASE-100 (ears owed), staging only."
  ],
  "beats": [
   {
@@ -166,12 +168,20 @@
    "visual": {
     "layers": [
      {
+      "layer": "b036-world",
+      "why": "LAYER-B041-1 (row 3121) background/space: the shared tray/room 3D space holds through B041 under the settled 13-ray flower, camera fixed, no skeleton black and no search motion (approved Unit 4 PDF panel P9; plans/context/B041.md style.map_camera_b041 + style.motion_b041; plans/context/b041-045.style.md:6); AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
+     },
+     {
+      "layer": "b039-map-halo",
+      "why": "LAYER-B041-1 (row 3121): cream halos (248,231,198) under the 13 ink rays (39,83,91) hold through B041, all plates cream and equal, no selection dim or pair-green yet (that is B042; approved Unit 4 PDF panel P9; plans/context/B041.md style.ray_ink_halo_b041 + style.plate_unselected_b041 + style.selection_dim_not_yet_b041)"
+     },
+     {
       "layer": "b039-map",
-      "why": "EXEC-B041 J1-J3 (PLN-B041 D1/D3/D8, ARC-4): settled 13-ray flower + fixed camera + 13 Regular plates held still through the search question; no sweep, dim, rings or camera move (cut pure still 267.66-270.24); boat pictures opacity 0 since B039 so name tags stay (Hadi no-duplicate-words)"
+      "why": "LAYER-B041-2 (row 3122) main asset: settled 13-ray flower held still through the search question - 13 ink rays from one origin, 13 cream name plates all equal (houseboat and cutter plates present and unselected, no pair-green, dim, rings, sweep or camera move; that selection is B042), boat pictures opacity 0 so name tags stay (Hadi no-duplicate-words). Node b039-map in b036-040.json (never edited here), continuous through B041; verified 58 prims = 13 arrows + 13 chips + leaders/tipdots. Approved Unit 4 PDF panel P9 governs (plans/context/B041.md UNIT anchor + style.plate_unselected_b041/style.selection_dim_not_yet_b041/style.motion_b041; plans/context/b041-045.style.md:6-7). Owed, not claimed here: houseboat/cutter tag placement correction is row 30025 FILM-U04-TAGS-V7, parked AUDIO-BASE-100. AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
      },
      {
       "layer": "print-b040",
-      "why": "EXEC-B041 J3 (PLN-B041 D8): keepsake card held opaque through B041 + silence, depart belongs to B042; second 2D radial card still owed (A2 partial, r2-D6 from EXEC-B040)"
+      "why": "LAYER-B041-2 (row 3122) main asset: single keepsake card (cream-bordered snapshot of the 13-ray map) held opaque at lower right through B041 and the deliberate search silence; depart belongs to B042. Node print-b040 in b036-040.json (never edited here), continuous through B041. Approved Unit 4 PDF panel P9 governs (plans/context/B041.md UNIT anchor). Owed, not claimed here: second 2D radial card (A2 partial, r2-D6 from EXEC-B040). AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787) so staging only, no live promotion"
      }
     ]
    },
