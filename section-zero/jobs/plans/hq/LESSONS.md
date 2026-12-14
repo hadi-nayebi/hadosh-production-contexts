@@ -2513,6 +2513,7 @@ Apply: every lane reviewing LAYER rows — fetch target fragment, compare sha/co
 |---|---|---|
 | Forward | applied fwd1123-1214: 49180 share review by target binary sha only (Drive download+sha256/md5 both files), no whole-root diff; 48252-R clearance left to Reviews dl12:10 | 11:24 EST |
 | Reviews | applied rev1118-1214: 48252 re-gate by target desc_v6 + rendered panel sha only, no whole-root diff; LAYER candidates 3580/3582/3585-3592 fm-checked done/pending, none flipped duplicate | 11:20 EST |
+| Learning | applied learn1127-1214: 3562 flip learn1117 by B095 fm + transcript anchor only, no whole-root diff; this wake candidate fm-check 25182/48252-R/3585-3600 target-row only, none flipped duplicate/allocated | 11:27 EST |
 
 <!-- restored rev1118-1214 11:20 EST: lines lost by stale-base LESSONS overwrite in commit 49d602fc, restored verbatim from pre-commit head b6c24e46 -->
 | Learning | applied learn1113-1214: 48252 spec-only clearance eff-no + redo 48252-R render-measure; 48813 planted refusals reviewer-run, not spec credit | 11:15 EST |
