@@ -98,9 +98,9 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
                 for yy in range(8, ih - h - 8, 8):
                     if best and yy >= best[1]: break
                     for xx in range(8, iw - w - 8, 8):
-                        if not free(max(0, xx - pad - 14), max(0, yy - pad - 14), min(iw - 1, xx + w + pad + 14), min(ih - 1, yy + h + pad + 14)): continue  # fresh v11: + scallop overshoot  # fresh check v4: >=5 px clearance from frame content
+                        if not free(max(0, xx - pad), max(0, yy - pad), min(iw - 1, xx + w + pad), min(ih - 1, yy + h + pad)): continue  # fresh check v4: >=5 px clearance from frame content
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
-                        _m = (pad + 14) / iw; _mh = (pad + 14) / ih  # fresh v11: drawn scallops reach ~14 px past the layout box, so keep-outs are tested against the drawn outline
+                        _m = 14 / iw; _mh = 14 / ih  # fresh v11: drawn scallops reach ~14 px past the layout box, so keep-outs are tested against the drawn outline
                         if any(Lt.overlap((fb[0] - _m, fb[1] - _mh, fb[2] + _m, fb[3] + _mh), k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if bi == 0 and any(Lt.overlap(fb, k) for k in COMIC.get('ban1', [])): continue  # v4: per-panel zone balloon 1 may not use (reading order: first half on the left)
@@ -144,7 +144,7 @@ def panel_at(pg, d, p, x, yv):
     COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p["panel"] in (12, 13, 14, 16) else [])  # P17: authored split, balloon 1 may sit top-right (order 1 top-right, 2 below passed fresh_check_v9);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
     COMIC['new'] = p.get('visual') == 'new'  # restored v6 fix (fresh_check_v9: was swallowed by the comment)
     OUT = None  # v6b (fresh_check_v9 P17): stamped art has no clear spot for the authored 2nd sentence at the 42 px floor (measured: widest free column 288 px vs 303 px balloon), so it breaks the frame and sits BELOW the panel, never on the art
-    if p['panel'] == 17: OUT = p['balloons'][1]; p = dict(p, balloons=[p['balloons'][0]], words=len(p['balloons'][0].split()))
+    if p['panel'] in (13, 17): OUT = p['balloons'][1]  # P13 too (fresh v11: no room for both balloons clear of the plaques); p = dict(p, balloons=[p['balloons'][0]], words=len(p['balloons'][0].split()))
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20 and p['panel'] != 17: tries.append([' '.join(p['balloons'])])
     if len(p['balloons']) == 2 and p['panel'] != 17:  # v6: other split points (P17 keeps its authored sentence split, fresh_check_v9) of the same words, so a left-to-right / top-to-bottom order can be found (P17)

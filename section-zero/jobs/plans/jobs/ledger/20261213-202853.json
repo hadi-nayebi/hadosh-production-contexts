@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "UALT-U01-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/UALT-U01-3.md",
+   "jobs/ctx/25977.md",
+   "jobs/ctx/26017.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UALT-U01-3.md": [
+    0,
+    2053
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 8454 alt-3 opening camera move: REASON + ALT-3 PDF + compartment variants + ALT-ADD rows 25977/26017, done-unreviewed",
+  "enqueued_at": 1797210692.7121072
+ },
+ {
+  "job_id": "SYNC-MERGE-2028",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11161.md",
+   "jobs/ctx/11642.md",
+   "jobs/ctx/21835.md",
+   "jobs/ctx/8534.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2028",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
