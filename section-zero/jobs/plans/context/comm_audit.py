@@ -150,20 +150,30 @@ def audit(msgs, now, max_age, window_h=6):
         by_src[m['src']].append(m)
     open_asks = []
     for src, ms in by_src.items():
+        # audit127: cited_text/body-lower precomputed once per message, and asks
+        # older than the reporting window skipped (they can never enter
+        # recent_open/faults). Before: cited_text(later) recomputed for every
+        # (ask, later) pair over 4495 msgs / 4.5M body chars -> >110 s timeout,
+        # so the channel audit itself went silent. Output semantics unchanged.
+        cited = [cited_text(m) for m in ms]
+        body_lower = [m['body'].lower() for m in ms]
         for k, m in enumerate(ms):
             if not is_ask(m) or not m['at']:
+                continue
+            if (now - m['at']).total_seconds() > window_h * 3600:
                 continue
             if m.get('status') in ('acked', 'closed', 'done'):
                 continue  # audit87: receiver ack via status flip is a real ack; citation-only counting kept acked alarms open 300m
             idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
-            for later in ms[k + 1:]:
+            for j in range(k + 1, len(ms)):
+                later = ms[j]
                 if sender_supersede_close(m, later):  # 52607/L-819, see helper
                     answered = later['id']
                     break
                 # audit119: sender terminal close in prose ('sender-closing my own drive#2135')
                 # counts like flag-close; t-115 discussion citing drive#2135 was skipped, fault repeated.
-                sender_close = 'sender-clos' in later['body'].lower()
+                sender_close = 'sender-clos' in body_lower[j]
                 if later['frm'] == m['frm'] and later['kind'] not in ('flag-close', 'flag-terminal',
                                                                       'strategy-adoption') and not sender_close and m['frm'] != m['to']:
                     continue  # sender's own terminal close of its alarm counts (dash-terminal-0017)
@@ -177,7 +187,7 @@ def audit(msgs, now, max_age, window_h=6):
                     # its addressee lane; a bystander ack citing the id (teamwork acking a
                     # dashboard->dispatcher alarm) must not hide the addressee's silence.
                     continue
-                if idpat.search(cited_text(later)):
+                if idpat.search(cited[j]):
                     answered = later['id']
                     break
             if not answered:

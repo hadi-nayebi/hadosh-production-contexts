@@ -3,7 +3,7 @@
  "beat_start_film_s": 460.967086,
  "beat_end_film_s": 464.663794,
  "locked_text": "So let's choose a different three.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
  "clips": [
   {
    "clip": "voice-b059.1",
@@ -14,55 +14,55 @@
      "clip_start_film_s": 461.217086,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.509,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B059.1.w01",
        "w": "So",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.85,
-       "asr_onset_take_s": -0.509,
-       "p": 0.954
+       "end_beat_local_s": 0.75,
+       "asr_onset_take_s": 0.0,
+       "p": 0.802
       },
       {
        "id": "B059.1.w02",
        "w": "let's",
-       "onset_beat_local_s": 0.85,
-       "end_beat_local_s": 1.39,
-       "asr_onset_take_s": 0.091,
-       "p": 0.882
+       "onset_beat_local_s": 0.75,
+       "end_beat_local_s": 1.03,
+       "asr_onset_take_s": 0.5,
+       "p": 0.905
       },
       {
        "id": "B059.1.w03",
        "w": "choose",
-       "onset_beat_local_s": 1.39,
-       "end_beat_local_s": 1.59,
-       "asr_onset_take_s": 0.631,
-       "p": 0.996
+       "onset_beat_local_s": 1.03,
+       "end_beat_local_s": 1.31,
+       "asr_onset_take_s": 0.78,
+       "p": 0.993
       },
       {
        "id": "B059.1.w04",
        "w": "a",
-       "onset_beat_local_s": 1.59,
-       "end_beat_local_s": 1.81,
-       "asr_onset_take_s": 0.831,
-       "p": 0.992
+       "onset_beat_local_s": 1.31,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 1.06,
+       "p": 0.971
       },
       {
        "id": "B059.1.w05",
        "w": "different",
-       "onset_beat_local_s": 1.81,
-       "end_beat_local_s": 2.13,
-       "asr_onset_take_s": 1.051,
-       "p": 0.987
+       "onset_beat_local_s": 1.59,
+       "end_beat_local_s": 1.67,
+       "asr_onset_take_s": 1.34,
+       "p": 0.991
       },
       {
        "id": "B059.1.w06",
        "w": "three.",
-       "onset_beat_local_s": 2.13,
-       "end_beat_local_s": 2.39,
-       "asr_onset_take_s": 1.371,
-       "p": 0.888
+       "onset_beat_local_s": 1.67,
+       "end_beat_local_s": 1.91,
+       "asr_onset_take_s": 1.42,
+       "p": 0.656
       }
      ]
     }

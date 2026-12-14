@@ -193,3 +193,25 @@ player load OK duration 1209.917045 pulses 17. Pushed one file, root blob
 e6c5ece2 and reviewed cue values live; closing-cut/screen-step still old
 values. The 6 extras stay on staging pending row 53769
 ESC-CUE-EXTRAS-REVIEW-1437 (reviews, dl 2026-12-14 16:30 EST).
+
+## REVIEW-CUE-EXTRAS-1442 verdict 2026-12-14 15:51 EST (row 54136, teamwork) — 6/6 eff-yes on staging, no live push
+
+Same cue-vs-ASR method as above (ASR_WORDS_LIVE.json; baselines B019 -3.53,
+B020 -2.43; film-equiv = cue - baseline; offset = film-equiv - anchor word).
+Staging values from plans/stage_inbox/FIX-B016-B020-CUE-DRIFT-V99 root cue table;
+live still carries the old values (49593 readback), port owed by main.
+
+| cue | live -> staging | shift | anchor | old offset | new offset | verdict |
+|---|---|---|---|---|---|---|
+| recap-size | 108.093333 -> 114.097133 | +6.004 | "one" (one property) 117.59 B019 | -5.967 | +0.037 | eff-yes |
+| recap-cut | 118.237133 -> 120.514483 | +2.277 | "We" 123.03 B020 open (shared cut instant) | -2.363 | -0.086 | eff-yes |
+| closing-start | 118.237133 -> 120.514483 | +2.277 | "We" 123.03 B020 | -2.363 | -0.086 | eff-yes |
+| closing-cut | 120.466667 -> 128.747817 | +8.281 | "You" 132.06 B021, cut in the pause after B020 speech ends ~130.1 | -9.163 | -0.882 | eff-yes |
+| screen-diagram | 21.789789 -> 22.36 | +0.570 | screen swap 22.36 (unit-01 VERIFY row 7173 PASS) | -0.570 | 0.000 | eff-yes |
+| screen-step | 22.349533 -> 22.92 | +0.570 | "next" 22.87 B006, dot key 22.916 = +0.046 in-word (7173) | -0.570 | 0.000 vs screen | eff-yes |
+
+Shifts match the known voice moves exactly (+6.004 B019, +2.277 = the
+closing-meaning group residual, +8.281 B020, +0.570 one-clock screen offset),
+so no double-move and no residual drift. Extras are cleared for main to port
+with the next curated live push; this row pushes nothing. token teamwork127-1551
+consumer-check: grep -c 'REVIEW-CUE-EXTRAS-1442' plans/context/reports/REVIEW-B016-B021-SYNC-V99.md -> 1

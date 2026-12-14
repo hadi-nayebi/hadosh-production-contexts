@@ -12,7 +12,8 @@ Usage:
   python3 plans/context/visual_audio_block.py B049 [B050 ...]          # JSON blocks to stdout
   python3 plans/context/visual_audio_block.py --unit unit-05            # all beats of a unit
   python3 plans/context/visual_audio_block.py --write-unit <unit.json>  # regenerate words in place
-  python3 plans/context/visual_audio_block.py --check-all               # every onset beat: bounds+monotonic
+  python3 plans/context/visual_audio_block.py --check-all               # every onset beat: bounds+monotonic+suspect (exit 1 on any)
+  python3 plans/context/visual_audio_block.py --selftest                # planted suspect/bounds/clean exit-code cases
 
 Word-time fit (C3-ONSET-DRIFT 52727, Hadi 2026-12-14 13:56/14:12): the onset tables carry a
 per-take CONSTANT shift anchoring the first word to the first energy; pushed onto every word it
@@ -22,7 +23,8 @@ fit offset+scale -- first onset -> 0, last onset -> take_dur - median word durat
 word's stored end is an inflated guess, e.g. B063 +1.66 s, so it is not an anchor; last t1 =
 take_dur). Tables already inside the take are unchanged (scale 1). The fit is recorded in
 words.fit so a consumer can see the distortion; scale < 0.90 = suspect take/table, named by
---check-all, never silently trusted.
+--check-all AND failing it (exit 1, like a bounds violation; ONSET-SUSPECT-GATE-1543: a printed
+suspect list with exit 0 gave consumers no failing signal), never silently trusted.
 Env: VC_TAKE_ROOT (assets root, default work/ag46314-live/system/scenes),
      VC_UNIT_DIR (unit compartments, default <take root>/section-zero)
 """
@@ -93,13 +95,14 @@ def block(bid, timing):
     return out
 
 
-def check_all():
+def check_all(onsets=ONSETS, block_fn=None):
     import glob
+    block_fn = block_fn or block
     bad, fitted, suspect, n = [], [], [], 0
-    for p in sorted(glob.glob(os.path.join(ONSETS, '*.json'))):
+    for p in sorted(glob.glob(os.path.join(onsets, '*.json'))):
         bid = os.path.basename(p)[:-5]
         try:
-            b = block(bid, {})
+            b = block_fn(bid, {})
         except Exception as e:  # noqa: BLE001 - named, not hidden
             bad.append(f"{bid}: {e}"); continue
         if 'words' not in b:
@@ -117,7 +120,41 @@ def check_all():
             prev = it['t0']
     print(f"check-all: {n} voiced beats, fitted {len(fitted)}, suspect scale<0.90: {len(suspect)} {suspect}")
     print(f"bounds/monotonic violations: {len(bad)} {bad[:10]}")
-    return 1 if bad else 0
+    return 1 if bad or suspect else 0
+
+
+def selftest():
+    """Planted exit-code cases for check_all (ONSET-SUSPECT-GATE-1543): suspect>0 must fail
+    even with clean bounds; suspect=0 + bounds clean passes; bounds violation still fails."""
+    import contextlib
+    import io
+    import tempfile
+
+    def planted(scale, items, dur=2.0):
+        return {"take_dur_s": dur, "words": {"fit": {"scale": scale}, "items": items}}
+
+    clean = [{"id": "w01", "w": "a", "t0": 0.1, "t1": 0.5},
+             {"id": "w02", "w": "b", "t0": 0.6, "t1": 1.9}]
+    cases = [
+        ("suspect scale=0.85, bounds clean -> exit 1", planted(0.85, clean), 1),
+        ("suspect=0 (scale 1.0), bounds clean -> exit 0", planted(1.0, clean), 0),
+        ("fitted scale=0.95 (not suspect), bounds clean -> exit 0", planted(0.95, clean), 0),
+        ("suspect=0, bounds violation t1>dur -> exit 1",
+         planted(1.0, [{"id": "w01", "w": "a", "t0": 0.1, "t1": 2.5}]), 1),
+    ]
+    ok = True
+    for name, blk, want in cases:
+        with tempfile.TemporaryDirectory() as td:
+            open(os.path.join(td, 'B999.json'), 'w').write('{}')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                got = check_all(onsets=td, block_fn=lambda bid, timing, blk=blk: blk)
+        print(f"{'PASSED ' if got == want else 'FAILED '} {name}: got exit {got}")
+        for line in buf.getvalue().splitlines():
+            print(f"    {line}")
+        ok &= got == want
+    print(f"{'OK' if ok else 'FAIL'}: check-all fails on suspect>0 and on bounds, passes clean")
+    return 0 if ok else 1
 
 
 def write_unit(path):
@@ -139,6 +176,8 @@ def write_unit(path):
 def main(argv):
     if argv and argv[0] == '--check-all':
         sys.exit(check_all())
+    elif argv and argv[0] == '--selftest':
+        sys.exit(selftest())
     elif argv and argv[0] == '--write-unit':
         write_unit(argv[1]); return
     elif argv and argv[0] == '--unit':

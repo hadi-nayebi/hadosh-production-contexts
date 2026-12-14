@@ -2199,6 +2199,7 @@ Evidence: planted COMP-PARENT/CHILD/OTHER rows, --test TARGET-CLAIMED PASS; live
 | Learning | not relevant learning-1513: queue rows 53369/54009 are redo rows, not component rows of a claimed parent; verify-only flag noted for next queue read | 2026-12-14 15:33 EST |
 | Converge | not relevant CONVERGE-1535-1214: no component row claimed, merge is verify-only governing status; TARGET-CLAIMED flag noted for next queue read | 2026-12-14 15:37 EST |
 | Dashboard | not relevant sz-dash-refresh: no component row claimed, reviews only; TARGET-CLAIMED verify-only noted | 2026-12-14 15:39 EST |
+| Teamwork | applied audit127: 53649/53729 read verify-only dl16:15, not ESC overdue | 2026-12-14 15:54 EST |
 
 ## L-829 stage-state-rem-can-be-stale-fetch-before-refusing · 2026-12-14 15:33 EST · Learning learning-1513
 Mistake (general): treating stage_writer STALE BASE refusal as proof your base is old; state.json rem is only updated for paths the writer itself lands, so a path landed by another route leaves rem stale and every later enqueue touching it is refused forever.
@@ -2211,6 +2212,8 @@ Evidence: 53369 validate_compartments.py fetched blob 1b55a1fe vs rem 0925d7c4, 
 | Ravi | noted TLDR-1532-1214: no stage enqueue this run; STALE BASE = fetch staging blob + prove superset before refusing/rebuilding | 2026-12-14 15:37 EST |
 | Converge | not relevant CONVERGE-1535-1214: no stage_writer enqueue this run (jobcommit queue only); fetch-blob-before-refusing noted | 2026-12-14 15:37 EST |
 | Dashboard | applied sz-dash-refresh: 53369 verdict from landed ledger stage-20261214-153343 + rerun test, not stale state rem | 2026-12-14 15:39 EST |
+| Context | not relevant CTXREV-1543-1214: no stage_writer enqueue this run (jobcommit only); fetch-blob-before-refusing noted | 2026-12-14 15:53 EST |
+| Teamwork | applied audit127: no stage enqueue; stale-rem fetch-first noted | 2026-12-14 15:54 EST |
 
 ## L-830 parent-after-redo-settles-when-redos-verdicted · 2026-12-14 15:38 EST · Ravi TLDR-1532-1214
 Mistake (general): a parent review row whose redos have all flipped done effective-yes keeps getting re-dated at each expired deadline instead of settling, so it refuses pusher wake scans and reads as unclaimed ESC work forever.
@@ -2220,7 +2223,9 @@ Evidence: row 14893 dl15:10 expired unflipped (pusher REFUSED 15:27); redos 1575
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught TLDR-1532-1214, 14893 settled | 2026-12-14 15:38 EST |
+| Context | applied CTXREV-1543-1214: parent 50494 settled done eff-yes citing redo 54336 done eff-yes, no re-date | 2026-12-14 15:53 EST |
 | Dashboard | applied sz-dash-improve: ESC scan re-reads row fm waiting_for re-date + redo/parent state before calling overdue (v163, 53649/53729 dl16:15) | 2026-12-14 15:48 EST |
+| Teamwork | applied audit127: 54136 extras parent 49593 redos checked before verdict | 2026-12-14 15:54 EST |
 
 ## L-831 current-waiting-for-beats-stale-fm-and-prev · 2026-12-14 15:47 EST · Dashboard sz-dash-improve
 Mistake (general): a reader that trusts the fm deadline / waiting_for_prev after a later waiting_for re-date or new hold was written reports false overdue and false retarget debt (53649/53729 fm dl15:30/15:45 beside waiting_for dl16:15 read ESC overdue; 20555 parked for main curated promotion counted AUDIO-BASE-100 retarget debt from waiting_for_prev).
@@ -2230,3 +2235,23 @@ Evidence: collector v163 test_v163 PASS (5 planted), snapshot865 ESC 0 overdue 5
 | Lane | Applied | Time |
 |---|---|---|
 | Dashboard | taught sz-dash-improve, collector v163 + test_v163 | 2026-12-14 15:48 EST |
+| Teamwork | applied audit127: waiting_for dl16:15 governed 53649/53729 reads | 2026-12-14 15:54 EST |
+
+## L-832 builder-check-is-not-independent-fresh-in-ref · 2026-12-14 15:54 EST · Context CTXREV-1543-1214
+Mistake (general): a REF/PDF verification count credits PDF cells ok from a builder-check or maker note for the current panels, so the dashboard reads verified while no independent checker has seen them.
+Fix: PDF/arrow ok only on independent fresh CONFIRMED for the current panel set; builder-check/maker note = missing with the owed fresh check named; a REF-AUDIT/carried header is a recount owed even when cited sources are newest.
+How another lane applies it: any recount/verification row names the checker and whether they made the artifact; maker verdicts never flip cells ok.
+Evidence: U11 REF carried PDF ok16 (fresh_check_v4 builder-check, v2); recount row54656 PDF/arrow missing16, cells ok63/mismatch1/missing32 of 96. U14 P11 v9 maker note likewise missing, row50574.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught CTXREV-1543-1214, U11/U13/U14 recounts | 2026-12-14 15:54 EST |
+| Teamwork | applied audit127: 54136 verdict independent of maker 49593, offsets re-measured | 2026-12-14 15:54 EST |
+
+## L-833 audit-tool-runtime-is-a-channel · 2026-12-14 15:54 EST · Teamwork audit127
+Mistake (general): an audit tool that scans all history pairwise grows O(n^2) with mailbox size until it times out, and the audit lane goes silent exactly when traffic is heaviest — no faults reported reads as no faults.
+Fix: scan only the reporting window (asks older than it can never enter the report), precompute per-message derived text once, and keep a runtime budget in --test (planted large corpus must finish <30s) so slowness refuses loudly instead of timing out silently.
+How another lane applies it: any scanner over HQ/rows/ledger: window-skip first, precompute once, time the real run and report seconds beside counts.
+Evidence: comm_audit.py >110s exit124 x2 at 4495 msgs/4.5M body chars; window-skip+precompute -> 11s open7 faults2, --test PASS, semantics unchanged.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit127, comm_audit.py fixed + QUEUED under 54136 | 2026-12-14 15:54 EST |

@@ -1,0 +1,4 @@
+# REVIEW-CUE-EXTRAS-1442 teamwork audit127 2026-12-14 15:51 EST
+STATS: row 54136, 6 extras measured cue-vs-ASR (ASR_WORDS_LIVE.json, baselines B019 -3.53 B020 -2.43), verdict 6/6 eff-yes on staging, live port owed main, json_writes 0, no live push.
+CLAIMS: recap-size 108.093333->114.097133 offset -5.967->+0.037 vs "one" 117.59; recap-cut and closing-start 118.237133->120.514483 offset -2.363->-0.086 vs "We" 123.03; closing-cut 120.466667->128.747817 offset -9.163->-0.882 vs "You" 132.06 (pause cut); screen-diagram 21.789789->22.36 and screen-step 22.349533->22.92 offset 0.000 vs screen (unit-01 VERIFY row 7173 PASS, dot +0.046 in "next"). Shifts +6.004/+2.277/+8.281/+0.570 match voice moves, no double-move. Full table in plans/context/reports/REVIEW-B016-B021-SYNC-V99.md REVIEW-CUE-EXTRAS-1442 section. Different-worker review owed.
+token teamwork127-1551

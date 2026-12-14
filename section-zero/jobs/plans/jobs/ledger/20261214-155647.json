@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "CTXREV-1513-1214",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1513-1214.md",
+   "context/reports/REF-RECOUNT-U09-1243-R.md",
+   "context/reports/REF-RECOUNT-U10-50494-R.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/54376.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    59685,
+    61368
+   ],
+   "CTXREV-1513-1214.md": [
+    0,
+    364
+   ],
+   "REF-RECOUNT-U09-1243-R.md": [
+    0,
+    295
+   ],
+   "REF-RECOUNT-U10-50494-R.md": [
+    0,
+    307
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CTXREV-1513: REF U09 ok71/72 + U10 ok147/150 recounts, U6 53609 verify-only, lane_queue TARGET-CLAIMED flag L-828",
+  "enqueued_at": 1797279852.8737223
+ },
+ {
+  "job_id": "REVIEW-CUE-EXTRAS-1442",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/REVIEW-B016-B021-SYNC-V99.md",
+   "context/reports/REVIEW-CUE-EXTRAS-1442.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-B016-B021-SYNC-V99.md": [
+    12801,
+    14505
+   ],
+   "REVIEW-CUE-EXTRAS-1442.md": [
+    0,
+    867
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "teamwork audit127: 6/6 cue extras eff-yes verdict, offsets measured; comm_audit window-skip fix",
+  "enqueued_at": 1797281569.5758379
+ },
+ {
+  "job_id": "HQ-ALWAYS-ON-1550",
+  "author": "ravi",
+  "files": [
+   "context/reports/HQ-ALWAYS-ON-1550.md",
+   "hq/CORE_RULES.md",
+   "hq/inbox_noema/README.md",
+   "hq/inbox_ravi/README.md",
+   "jobs/ctx/54776.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "HQ-ALWAYS-ON-1550.md": [
+    0,
+    969
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Drive quota fix (cache+reuse+flock), git fallback inboxes, hadi-discussion channel",
+  "enqueued_at": 1797281579.175494
+ },
+ {
+  "job_id": "SYNC-MERGE-1556",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50494.md",
+   "jobs/ctx/53729.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1556",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B040.json",
+   "context/audio/onsets/B041.json",
+   "context/audio/onsets/B046.json",
+   "context/audio/onsets/B053.json",
+   "context/audio/onsets/B059.1.json",
+   "context/audio/onsets/B078.json",
+   "context/audio/regen_onsets_pertake.py",
+   "context/units/unit-11/REF.md",
+   "context/units/unit-13/REF.md",
+   "context/visual_audio_block.py",
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1158,
+  "lines_removed": 908,
+  "beat_bytes": {
+   "REF.md": [
+    18302,
+    10504
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
