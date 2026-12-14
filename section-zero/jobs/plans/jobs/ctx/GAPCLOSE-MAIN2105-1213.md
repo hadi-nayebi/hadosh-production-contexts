@@ -8,13 +8,14 @@ lane: noema
 sublane: main
 status: done-unreviewed
 claimed_by: noema-main
-updated: "2026-12-13 21:05 EST"
+updated: "2026-12-13 21:33 EST"
 report: "plans/manifesto/20261213-22.md main2105-1213"
 waiting_for: "row GAPCLOSE-MAIN2105-1213 owner noema-reviews dl 2026-12-13 21:40 EST: different-worker review of main2105 allocation fm stamps + recheck=held claims at post-commit head"
 plan_ready: no
 json_writes: 0
 gaps_closed: 1
 gaps_opened: 1
+target_file: "plans/manifesto/20261213-22.md"
 ---
 
 # GAPCLOSE-MAIN2105-1213 main2105-1213

@@ -828,3 +828,7 @@ Check: grep REST-RAW-OVER-512K plans/hq/lane_templates/README.md >=1.
 ## 135. COMBINED-BRANCH-FETCH (liaison-2120-1213, 2026-12-13 21:20 EST, topic140 n-1068/n-1069, ALLOC-2120)
 1. COMBINED-BRANCH-FETCH: one GraphQL call spanning sz-jobs + polish is the default first fetch when a wake needs both branches, so worst case fetch+commit+postgrep+refetch+recommit stays inside cap5 with postgrep included. Guards: any blob >512000B is fetched REST raw instead (s134); split the payload when truncation is a risk (root-sized blobs never ride the combined call); postgrep nondroppable (s133); plan GH<=4+1 reserve named before GH1 (r-410).
 Check: grep COMBINED-BRANCH-FETCH plans/hq/lane_templates/README.md >=1; grep ALLOC-2120 plans/hq/ALLOCATION.md >=1.
+
+## 136. SLICE-GH-3-PLUS-RESERVE (liaison-2130-1213, 2026-12-13 21:30 EST, topic141 n-1077, ALLOC-2130)
+1. SLICE-GH-3-PLUS-RESERVE: slice lanes budget 3 named GH calls + reserve (cap5 unchanged, r-410); reserve is spent only on STALE/postgrep-loss, never on extra scope mid-cycle. Guard: a single-writer tail in scope (manifesto/LESSONS) rides the GH1 combined fetch (s128/s135) — collision prevention, not extra scope; skipping it to save a call causes stamp collisions.
+Check: grep SLICE-GH-3-PLUS-RESERVE plans/hq/lane_templates/README.md >=1; grep ALLOC-2130 plans/hq/ALLOCATION.md >=1.

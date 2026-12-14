@@ -7,12 +7,12 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: pending
-updated: "2026-12-13 21:03 EST"
+updated: "2026-12-13 21:33 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "row AUDIO-BASE-100 owner dispatcher dl 2026-12-13 21:25 EST: defect rows 24602/24682/24722/24762/19720/19800 pending, 24562/24642 done, 24802/24842 done-unreviewed; gate passes only when all flip with measured proof"
+waiting_for: "row AUDIO-BASE-100 owner dispatcher dl 2026-12-13 21:55 EST: gate proof only after defect rows flip (24682/24722 claimed 21:27, 24602/24762/19720/19800 pending, 24802/24842 eff-no re-owned dl21:50/21:55, 24562/24642 done); dl21:25 expired unclaimed TLDR-2127-1213, proof owner dispatcher"
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 

@@ -9,7 +9,9 @@ sublane: execute
 status: done-unreviewed
 claimed_by: noema-execute
 report: "plans/context/units/unit-09/b083_pause_exec2051.md exec2051-1213"
-updated: "2026-12-13 20:52 EST"
+updated: "2026-12-13 21:33 EST"
+waiting_for: "row GAPCLOSE-EXEC2051-1213 owner reviews dl 2026-12-13 22:00 EST: different-worker review exec2051 claims"
+target_file: "plans/context/units/unit-09/b083_pause_exec2051.md"
 ---
 # GAPCLOSE-EXEC2051-1213 exec2051-1213
 Row 19353 claimed (main2045 allocation); B083 pause measured + simulated

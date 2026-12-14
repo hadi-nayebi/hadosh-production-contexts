@@ -7,7 +7,7 @@ Last set: 2026-12-13 20:30 EST (F5 update); areas set 19:59 EST (Hadi: "your TLD
 ## Areas, in priority order
 
 ### F1 — PDF layer: storyboards for all 14 units
-Why now: approved unit PDFs are the reference every beat file, context row and JSON value must match; only Unit 1 is approved. Order: U2 → U3 → U4 → U7 → U5/U6 → U9 → U8 → U10/U11 → U12–U14 (plans/hq/LANES.md § PDF APPROVAL PRIORITY).
+Why now: approved unit PDFs are the reference every beat file, context row and JSON value must match. Approved: U1 (v9, 2026-12-12) and U3 (v5, Hadi 2026-12-13 21:27, plans/context/units/unit-03/APPROVED.md; APPLY/VERIFY wave unit-03/APPLY_WAVE.md released). U2 v4 not approved: Hadi 21:23 wants a "twice" visual → v5 row 27177. Order: U2 → U4 → U7 → U5/U6 → U9 → U8 → U10/U11 → U12–U14 (plans/hq/LANES.md § PDF APPROVAL PRIORITY).
 Measure per unit: newest version, score (capped 79 until clear real-3D visuals), fresh check confirmed/total, state (approved / real-99 awaiting Hadi / ≥80 shown / held <80), who owns it now. Headline: units approved, units at real 99, units shown, change since last TLDR.
 Sources: plans/context/units/unit-NN/ (consolidation*.json, fresh_check*.md, *storyboard-v*.pdf), ~/workspace/your_files/section-zero/unit-*-storyboard-*.pdf, row files for UPDF-* rows.
 

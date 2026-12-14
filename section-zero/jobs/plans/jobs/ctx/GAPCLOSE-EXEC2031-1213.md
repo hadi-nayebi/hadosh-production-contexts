@@ -9,7 +9,9 @@ status: done-unreviewed
 claimed_by: noema-execute
 sublane: execute
 report: "plans/context/reports/SKEL-U03-AUDIO.md exec2031-1213"
-updated: "2026-12-13 20:38 EST"
+updated: "2026-12-13 21:33 EST"
+waiting_for: "row GAPCLOSE-EXEC2031-1213 owner reviews dl 2026-12-13 21:55 EST: different-worker review exec2031 claims"
+target_file: "plans/context/reports/SKEL-U03-AUDIO.md"
 ---
 # GAPCLOSE-EXEC2031-1213 exec2031-1213
 18859 validator run: baseline 6 errors (B040 real, 4 wav scope, scene_sequence resolve owed),

@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "CTXREV-2043-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/26737.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ctxrev 2043: U11 v2 PDF + U01 verifies + stale_claims L-670",
+  "enqueued_at": 1797213208.1363468
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2130 topic141 s136 render_slot counter 23870/FEEL",
+  "enqueued_at": 1797215542.9699507
+ },
+ {
+  "job_id": "SYNC-MERGE-2134",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12750.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/GAPCLOSE-EXEC2031-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2051-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2101-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2111-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2121-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2103-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2113-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2105-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2115-1213.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2134",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-02/build_pdf_u02_v5.py",
+   "context/units/unit-02/fresh_status_v5.json",
+   "context/units/unit-02/tools/twice_v5.py",
+   "context/units/unit-02/transcript_check_v5.md",
+   "context/units/unit-02/transcript_check_v5.py",
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 283,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "transcript_check_v5.md": [
+    0,
+    529
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

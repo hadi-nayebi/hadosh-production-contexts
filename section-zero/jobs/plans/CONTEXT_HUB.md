@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-13 21:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-13 21:30 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **216** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **6534** files — done 3900 · to review 86 · claimed 8 · pending 423 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 140 · ineffective 1 · machine-checked 16 · no-change 1 · parked 243 · pending-redo 1 · redo 3 · review-failed 92 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 59 · waiting-boundary 3 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **6554** files — done 3913 · to review 101 · running 1 · claimed 10 · pending 412 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 140 · ineffective 1 · machine-checked 16 · no-change 1 · parked 243 · pending-redo 1 · redo 3 · review-failed 92 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 59 · waiting-boundary 3 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **113 / 216** beats · average completeness 55.2%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,21 +85,21 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 0 | MANIFESTO-2100-1213 (21:06) |
-| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | NS-AB-VARIANT-TEST (20:22) |
+| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 0 | UPDF-VERIFY-U01-6 (21:23) |
+| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | UPDF-U02-TWICE-V5 (21:28) |
 | 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | UPDF-99-U03-1600 (21:03) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | AUDIO-WORDING-B036-B038 (20:52) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | AUDIO-PACE-LATE (21:27) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-REV1718-1213 (20:05) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | REVIEW-N-CLOSURES-0103 (16:52) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | UPDF-MATCH-U06 (21:03) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | UPDF-MATCH-U06 (21:03) |
-| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | CONVERGE-2105-1213 (21:07) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | CTX-C-B064 (21:27) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | CTX-C-B066 (21:27) |
+| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | CTX-C-B082a (21:19) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | CTX-HAND-B082d>B083 (11:44) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | AUDIO-U09-PAUSE (20:52) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | AUDIO-U10-PAUSE (21:16) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | UPDF-MATCH-U10V1 (11:16) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | UPDF-FIX-U12V2 (20:53) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | UPDF-FIX-U12V2 (21:27) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | UPDF-FIX-U14V1 (20:24) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | LANDING-OWED-0059 (18:22) |
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 21:07 CONVERGE-2105-1213 (B079.1, done)
-- 21:06 MANIFESTO-2100-1213 (B001, done-unreviewed)
-- 21:03 UPDF-VERIFY-U01-13 (B007, done)
-- 21:03 UPDF-FIX-U08-3D (B079.1, done)
-- 21:03 UPDF-MATCH-U06 (B057-B065 (incl B059.1), done-unreviewed)
-- 21:03 UPDF-99-U03-1600 (B022-B035.1, done)
-- 21:03 TLDR-2057-1213 (, done-unreviewed)
-- 21:00 GAPCLOSE-LEARN2037-1213 (ALL, done)
-- 21:00 GAPCLOSE-FWD2043-1213 (B066, done)
-- 21:00 GAPCLOSE-LEARN2047-1213 (ALL, done)
+- 21:29 FIX-DISPATCHER-CYCLE-WAIT-1213 (, done-unreviewed)
+- 21:28 GAPCLOSE-REV2118-1213 (ALL, done-unreviewed)
+- 21:27 CTX-C-B064 (B064, done)
+- 21:27 CTX-C-B066 (B066, done)
+- 21:27 GAPCLOSE-FWD2123-1213 (B066, done-unreviewed)
+- 21:27 GAPCLOSE-MAIN2125-1213 (ALL, done-unreviewed)
+- 21:25 CTXREV-2113-1213 (ALL, done)
+- 21:24 AUDIO-U12-PAUSE (B099, done-unreviewed)
+- 21:24 GAPCLOSE-EXEC2121-1213 (, done-unreviewed)
+- 21:23 UPDF-VERIFY-U01-6 (B007-B009, done)
 
 ## Cross-project
 
