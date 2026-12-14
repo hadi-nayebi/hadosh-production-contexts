@@ -1,0 +1,9 @@
+# GATE-SRC-CITE-0143 — atom src file:line cites must resolve (REV-0143)
+STATS: gate in plans/context/jobcommit.py (atom_src_cite_errors, exit 26); triggers on any commit carrying plans/plan/atoms/*.md and on done/done-unreviewed PLAN-ATOM-family / ATOM-* row enqueue (atom = plan/atoms/<id>.md), before gitq.enqueue.
+CLAIMS: every file.md:line cite in the atom resolves under plans/; missing file, out-of-range line, or blank cited line refuses; claim keywords = segment after the cite (to ; / sentence end, ≤200 chars) + quoted claim on the line, stopwords removed, ≥2 keywords required to judge, cited line must share ≥1 (exact or 5-char stem) or refuse. Bare cites with <2 claim keywords get blank/range check only; ambiguous bare basenames (style.md, TRANSCRIPT_LOCKED.md) skipped, never guessed. Real ATOM-B047-1 and ATOM-B048-1 pass ([] errors). Scoped to the committed atom only: a scan of all atoms found 92/233 cites already drifted, so an all-atoms gate would block unrelated rows — those need their own re-point rows.
+consumer-check: python3 plans/context/jobcommit.py --test-atom-src-cite
+planted drifted B047.md:24: REFUSED ["plans/context/B047.md:24 cited line shares no keyword with claim ['bottom-left', 'bracket', 'camera', 'picture', 'static', 'still']: '- Not built. Live video ends at B039...'"]
+planted blank   B048.md:21: REFUSED ['plans/context/B048.md:21 cited line is blank']
+planted good    B047.md:31+B048.md:28+transcript:20: PASS []
+ATOM-SRC-CITE-TEST PASS
+Consumer enqueue proof (scratch PLAN-ATOM-test row ATOM-B999-1, deleted after, nothing enqueued): drifted atom -> jobcommit REFUSED exit 26 'atom src cite drift in ATOM-B999-1.md: plans/context/B047.md:24 cited line shares no keyword...'; same row with B047.md:31 -> passed src gate, stopped at report gate exit 9.

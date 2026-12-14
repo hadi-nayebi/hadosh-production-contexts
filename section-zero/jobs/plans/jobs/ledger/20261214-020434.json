@@ -1,0 +1,184 @@
+[
+ {
+  "job_id": "ATOM-B082d-1",
+  "author": "ravi",
+  "files": [
+   "context/B082.4.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B082.4.md": [
+    114216,
+    114215
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797231674.3161783
+ },
+ {
+  "job_id": "ATOM-B042-1",
+  "author": "ravi",
+  "files": [
+   "plan/atoms/ATOM-B042-1.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797231675.4930224
+ },
+ {
+  "job_id": "AUDIO-U08-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-U08-PAUSE.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-U08-PAUSE.md": [
+    0,
+    1560
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B079.1 pause_after_s 0.35+0.35 entry/exit 0.80s enqueued staging 1797231657489, validate_compartments 0 errors, done-unreviewed",
+  "enqueued_at": 1797231682.484767
+ },
+ {
+  "job_id": "ORCH-AUDIT-2257-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ORCH-AUDIT-2257-R.md",
+   "context/reports/ORCH-AUDIT-2257.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ORCH-AUDIT-2257-R.md": [
+    0,
+    1062
+   ],
+   "ORCH-AUDIT-2257.md": [
+    6234,
+    8507
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-check: TLDR mirror output exists, ESC past 14->2 survivors owned, numbers_gate PASS",
+  "enqueued_at": 1797231690.6877565
+ },
+ {
+  "job_id": "GATE-REVIEW-CLAIM-2343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GATE-REVIEW-CLAIM-2343.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: claim-review refuses unknown reviewer exit2, reviews dry-run exit0, --test-review-claim PASS",
+  "enqueued_at": 1797231771.9124935
+ },
+ {
+  "job_id": "REV-FIX-2343",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-FIX-2343.md",
+   "jobs/ctx/10360.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REV-FIX-2343.md": [
+    0,
+    902
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "row 10360 superseded: U4 v2 target replaced by v7 real-99 f9f8d28d; U5 desc_v1 keepout superseded by v6f 260bd1fb fresh PASS; no rebuild",
+  "enqueued_at": 1797231784.8414705
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-020325.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 87e421a ledger (1 jobs)",
+  "enqueued_at": 1797231805.8177645
+ },
+ {
+  "job_id": "ATOM-B095-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3678.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797231821.300673
+ },
+ {
+  "job_id": "GATE-SRC-CITE-0143",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/GATE-SRC-CITE-0143.md",
+   "jobs/ctx/33825.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "GATE-SRC-CITE-0143.md": [
+    0,
+    1811
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "atom src cite gate exit26: PLAN-ATOM enqueue refuses blank/drifted file:line cites, planted test passes",
+  "enqueued_at": 1797231841.1439672
+ },
+ {
+  "job_id": "SYNC-MERGE-0204",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33658.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

@@ -336,7 +336,85 @@ def stamp_token_missing(text, base=None):
     return out
 
 
+
+_ATOM_STOP = set('the and for with from that this src source cites cite cited line lines locked plans plan context checked via also into over under then than when what where which while each other same only just per beat atom row rows file files unit panel above below there their they them layer layers why transcript absolute film second compartment anywhere duplicate evidence exists already anchor anchors beat-local cross-beat offset'.split())
+def _atom_kw(s):
+    s = re.sub(r'[\w./-]+\.md:\d+(?:-\d+)?', ' ', s)
+    kw = {w for w in re.findall(r'[a-z][a-z-]{3,}', s.lower()) if w not in _ATOM_STOP}
+    kw |= set(re.findall(r'\bb\d{3}(?:\.\d+)?\b', s.lower()))
+    return kw
+def _resolve_cite(path):
+    """Resolve an atom src cite path under plans/. Returns (path, ambiguous)."""
+    if path.startswith('plans/'):
+        c = os.path.join(os.path.dirname(L.rstrip('/')), path)
+        return (c if os.path.exists(c) else None), False
+    if '/' in path:
+        for c in (L + path, L + 'context/' + path, L + 'plan/' + path):
+            if os.path.exists(c): return c, False
+        return None, False
+    for c in (L + 'context/' + path, L + path, L + 'plan/atoms/' + path):
+        if os.path.exists(c): return c, False
+    hits = glob.glob(L + 'context/**/' + path, recursive=True)
+    if len(hits) == 1: return hits[0], False
+    return None, len(hits) > 1
+def atom_src_cite_errors(atom_path, text=None):
+    """ATOM-SRC-CITE GATE (GATE-SRC-CITE-0143, REV-0143): cite drift x2 in one
+    claim (ATOM-B047-1 src B047.md:24 now a not-built line, static at :31;
+    ATOM-B048-1 src B048.md:21 blank, cut timing at :28). Every file.md:line
+    cite in a plan atom must resolve to a non-blank line sharing a keyword
+    with the claim segment after the cite (or a quoted claim on the line);
+    bare cites with <2 claim keywords get the blank/range check only, and
+    ambiguous bare basenames (style.md, TRANSCRIPT_LOCKED.md) are skipped
+    rather than guessed. Returns refusal strings."""
+    text = open(atom_path, errors='ignore').read() if text is None else text
+    logical = []
+    for ln in text.splitlines():
+        if ln.startswith('  ') and logical: logical[-1] += ' ' + ln.strip()
+        else: logical.append(ln)
+    errs = []
+    for ln in logical:
+        quoted = ' '.join(re.findall(r'"([^"]{4,})"', ln))
+        for m in re.finditer(r'([\w./-]+\.md):(\d+)(?:-(\d+))?', ln):
+            path, a = m.group(1), int(m.group(2))
+            b = int(m.group(3) or a)
+            rp, amb = _resolve_cite(path)
+            if amb: continue
+            if not rp:
+                errs.append(f'{m.group(0)} cited file does not exist'); continue
+            lines = open(rp, errors='ignore').read().splitlines()
+            if a < 1 or a > len(lines):
+                errs.append(f'{m.group(0)} line out of range ({path} has {len(lines)} lines)'); continue
+            cited = '\n'.join(lines[a-1:b])
+            if not cited.strip():
+                errs.append(f'{m.group(0)} cited line is blank'); continue
+            seg = re.split(r'[\w./-]+\.md:\d+', ln[m.end():])[0]
+            seg = seg.split(';')[0].split('. ')[0][:200]
+            kw = _atom_kw(seg) | _atom_kw(quoted)
+            if len(kw) < 2: continue
+            ck = _atom_kw(cited)
+            if not any(x == y or (len(x) >= 5 and len(y) >= 5 and x[:5] == y[:5])
+                       for x in kw for y in ck):
+                errs.append(f'{m.group(0)} cited line shares no keyword with claim '
+                            f'{sorted(kw)[:6]}: {cited.strip()[:70]!r}')
+    return errs
+def test_atom_src_cite():
+    """Planted drifted/blank cites refused, good cites pass (REV-0143 cases)."""
+    drifted = "- Source: plans/context/B047.md:24 \u2014 static picture, camera still, bracket bottom-left\n"
+    blank = "- Source: plans/context/B048.md:21 cut timing + camera onset measured\n"
+    good = ("- Source: plans/context/B047.md:31 \u2014 static picture, camera still, bracket bottom-left\n"
+            "- Source: plans/context/B048.md:28 cut timing + camera onset measured\n"
+            "- Transcript src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20 (locked B047 line)\n")
+    d, bl, g = (atom_src_cite_errors('planted.md', x) for x in (drifted, blank, good))
+    print('planted drifted B047.md:24:', 'REFUSED' if d else 'PASSED-BAD', d)
+    print('planted blank   B048.md:21:', 'REFUSED' if bl else 'PASSED-BAD', bl)
+    print('planted good    B047.md:31+B048.md:28+transcript:20:', 'PASS' if not g else 'REFUSED-BAD', g)
+    ok = bool(d) and bool(bl) and not g
+    print('ATOM-SRC-CITE-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
 def main(argv):
+    if argv == ['--test-atom-src-cite']:
+        return 0 if test_atom_src_cite() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -402,6 +480,26 @@ def main(argv):
     _fid = fmval(jt, 'id') or ''
     if not re.match(r'^[A-Z0-9][A-Za-z0-9-]*$', _fid) or _fid != job_id:
         print(f'jobcommit: REFUSED {job_id} - front-matter id {_fid!r} malformed or != job id; fix plans/jobs/ctx row id first'); return 6
+    # ATOM-SRC-CITE GATE (GATE-SRC-CITE-0143): a PLAN-ATOM row enqueue (or any
+    # commit carrying a plan atom) refuses when the atom's src file:line cites
+    # drifted to a blank or keyword-unrelated line. See atom_src_cite_errors.
+    _atoms = [f for f in files if re.search(r'/plan/atoms/[^/]+\.md$', f)]
+    _fam = fmval(jt, 'family')
+    if status in ('done', 'done-unreviewed') and (_fam.startswith('PLAN-ATOM') or job_id.startswith('ATOM-')):
+        _ap = L + f'plan/atoms/{job_id}.md'
+        if os.path.exists(_ap) and _ap not in _atoms: _atoms.append(_ap)
+    for _f in files:
+        if re.search(r'jobs/ctx/\d+\.md$', _f):
+            _rt = open(_f, errors='ignore').read(4000)
+            if fmval(_rt, 'status') in ('done', 'done-unreviewed') and fmval(_rt, 'family').startswith('PLAN-ATOM'):
+                _ap = L + f"plan/atoms/{fmval(_rt, 'id')}.md"
+                if os.path.exists(_ap) and _ap not in _atoms: _atoms.append(_ap)
+    for _ap in sorted(set(_atoms)):
+        _errs = atom_src_cite_errors(_ap)
+        if _errs:
+            for _e in _errs: print(f'jobcommit: REFUSED {job_id} - atom src cite drift in {os.path.basename(_ap)}: {_e}')
+            print('jobcommit: re-point the cite at the line carrying the claim (or fix the claim), then commit again')
+            return 26
     # CITE GATE (Hadi 2026-12-12 14:06: improve the checks, not more written rules). New invented
     # src: src/ cites, closures citing missing files, or sibling-only closures refuse the commit.
     cg = subprocess.run([sys.executable, os.path.join(L, 'context/citegate.py')] + [f for f in files if f.endswith('.md')],

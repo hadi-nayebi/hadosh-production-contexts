@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "AUDIO-U08-PAUSE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "audio/done-unreviewed: B079.1 entry/exit silence 0.45->0.80s via B079+B079.1 timing.pause_after_s=0.35 (equiv lead0.6/tail0.55), duration 1200.782607->1201.482607, validate_compartments 0 errors",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "87e421abe72d09fe2251666a24d7b1a2d4dc3303"
+ }
+]
