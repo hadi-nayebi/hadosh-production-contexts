@@ -1,0 +1,297 @@
+[
+ {
+  "job_id": "CTXREV-1313-1214",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/reports/CTXREV-1313-1214.md",
+   "context/reports/REF-RECOUNT-U02-1243.md",
+   "context/reports/REF-RECOUNT-U03-1243.md",
+   "context/reports/REF-RECOUNT-U04-1243.md",
+   "jobs/ctx/50955.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B016.md": [
+    44786,
+    45229
+   ],
+   "CTXREV-1313-1214.md": [
+    0,
+    617
+   ],
+   "REF-RECOUNT-U02-1243.md": [
+    0,
+    607
+   ],
+   "REF-RECOUNT-U03-1243.md": [
+    0,
+    609
+   ],
+   "REF-RECOUNT-U04-1243.md": [
+    0,
+    607
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF recount U02/U03/U04 rows50174/50214/50254 + audio words-only fix + lessons L802-809",
+  "enqueued_at": 1797272770.8832052
+ },
+ {
+  "job_id": "AUDIO-BASE-100",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/EAR-FINAL.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/REQUESTS.md",
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/20475.md",
+   "jobs/ctx/20555.md",
+   "jobs/ctx/20595.md",
+   "jobs/ctx/3380.md",
+   "jobs/ctx/3381.md",
+   "jobs/ctx/3382.md",
+   "jobs/ctx/3393.md",
+   "jobs/ctx/3394.md",
+   "jobs/ctx/3423.md",
+   "jobs/ctx/3424.md",
+   "jobs/ctx/3445.md",
+   "jobs/ctx/3584.md",
+   "jobs/ctx/3586.md",
+   "jobs/ctx/3601.md",
+   "jobs/ctx/3602.md",
+   "jobs/ctx/3603.md",
+   "jobs/ctx/3604.md",
+   "jobs/ctx/3607.md",
+   "jobs/ctx/3608.md",
+   "jobs/ctx/3609.md",
+   "jobs/ctx/3610.md",
+   "jobs/ctx/51805.md",
+   "jobs/ctx/9221.md"
+  ],
+  "lines_added": 187,
+  "lines_removed": 67,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    46795,
+    48622
+   ],
+   "EAR-FINAL.md": [
+    0,
+    1597
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "AUDIO-NOT-GATE (Hadi 13:04/13:13): AUDIO-BASE-100 done/not a gate (machine re-audit 13:08-13:20 PASS compartments 0 err, loudness 0.73 LU/-1.00 dBTP, pulses 17/0; ASR/pace -> row 51805), 86 rows unparked (LAYER-BG 20555 U4/20595 U5 first), 40 kept on real inputs, ear rows 34787-R/46354/19720 parked FINAL-RUN + EAR-FINAL.md, blocking wording removed, L-809, R-EAR-NOT-GATE, Noema r-599",
+  "enqueued_at": 1797272828.4031281
+ },
+ {
+  "job_id": "TLDR-1312-1214",
+  "author": "ravi",
+  "files": [
+   "context/bottleneck_audit.py",
+   "context/reports/TLDR-1312-1214.md",
+   "jobs/ctx/3380.md",
+   "jobs/ctx/3381.md",
+   "jobs/ctx/3382.md",
+   "jobs/ctx/3393.md",
+   "jobs/ctx/3394.md",
+   "jobs/ctx/3424.md",
+   "jobs/ctx/3445.md",
+   "jobs/ctx/3602.md",
+   "jobs/ctx/3603.md",
+   "jobs/ctx/3604.md",
+   "jobs/ctx/3610.md",
+   "jobs/ctx/TLDR-1312-1214.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TLDR-1312-1214.md": [
+    0,
+    457
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "31 fake-gate rows released + audit dropped-note fix",
+  "enqueued_at": 1797272364.4806452
+ },
+ {
+  "job_id": "ATOM-B049-2-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B049-2-X.md",
+   "jobs/ctx/51845.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B049-2-X.md": [
+    0,
+    1675
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B049 void background compartment node enqueued to staging, skel-black shrunk, VERIFY row 51845 minted",
+  "enqueued_at": 1797272686.2735713
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-15-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-15-R.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-15-R.md": [
+    0,
+    1900
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "captions read beat.words (live.js+review.py), enqueued staging 1797272738087",
+  "enqueued_at": 1797272771.9114752
+ },
+ {
+  "job_id": "LAYER-B1073-PIC-1513",
+  "author": "ravi",
+  "files": [
+   "context/B107.3.md",
+   "jobs/ctx/20435.md",
+   "jobs/ctx/HADI-PDF-STAMP.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B107.3.md": [
+    3253,
+    5266
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "park behind HADI-PDF-STAMP (Unit14 unstamped, mint gate row L-614); B107.3 picture spec context evidence",
+  "enqueued_at": 1797272826.1078544
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-132741.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch febc978 ledger (2 jobs)",
+  "enqueued_at": 1797272861.8786902
+ },
+ {
+  "job_id": "BOTTLENECK-LIST-1309",
+  "author": "ravi",
+  "files": [
+   "context/bottleneck_audit.py",
+   "context/reports/BOTTLENECK-LIST-1309.md",
+   "hq/BOTTLENECKS.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/REQUESTS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/20435.md",
+   "jobs/ctx/3165.md",
+   "jobs/ctx/3249.md",
+   "jobs/ctx/3279.md",
+   "jobs/ctx/3380.md",
+   "jobs/ctx/3381.md",
+   "jobs/ctx/3382.md",
+   "jobs/ctx/3393.md",
+   "jobs/ctx/3394.md",
+   "jobs/ctx/3423.md",
+   "jobs/ctx/3424.md",
+   "jobs/ctx/3445.md",
+   "jobs/ctx/3584.md",
+   "jobs/ctx/3586.md",
+   "jobs/ctx/3601.md",
+   "jobs/ctx/3602.md",
+   "jobs/ctx/3603.md",
+   "jobs/ctx/3604.md",
+   "jobs/ctx/3607.md",
+   "jobs/ctx/3608.md",
+   "jobs/ctx/3609.md",
+   "jobs/ctx/3610.md",
+   "jobs/ctx/51725.md",
+   "jobs/ctx/51765.md",
+   "jobs/ctx/51925.md"
+  ],
+  "lines_added": 344,
+  "lines_removed": 350,
+  "beat_bytes": {
+   "BOTTLENECK-LIST-1309.md": [
+    0,
+    1223
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "bottleneck_audit.py (SOURCE/STRUCTURAL/ATOMIC + depends_on, selftest 14 PASS) + BOTTLENECKS.md + strategy.py bottleneck lines/blocks (--test PASS); 33 released, 6 dead holds settled, 43 depends_on named, ESC 51725/51765; L-813, M-22 GATED, R-BOTTLENECK-LIST; faults 0",
+  "enqueued_at": 1797272967.510953
+ },
+ {
+  "job_id": "SYNC-MERGE-1332",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3164.md",
+   "jobs/ctx/50614.md",
+   "jobs/ctx/50755.md",
+   "jobs/ctx/6057.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1333",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/VISUAL_COMPARTMENTS.md",
+   "context/validate_visual_compartments.py"
+  ],
+  "lines_added": 655,
+  "lines_removed": 32,
+  "beat_bytes": {
+   "VISUAL_COMPARTMENTS.md": [
+    0,
+    13755
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

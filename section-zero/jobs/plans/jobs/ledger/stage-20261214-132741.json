@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "ATOM-B049-2-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B049 void background compartment node, skel-black shrunk to B049.1-050",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "febc978d8053d2ef4954b7d5f506f43880fc72b4"
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-15-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "UPDF-APPLY-U01-15-R/done-unreviewed: captions read beat.words (live.js + review.py)",
+  "files": [
+   "system/compiler/v2/live.js",
+   "system/capture/review.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "febc978d8053d2ef4954b7d5f506f43880fc72b4"
+ }
+]

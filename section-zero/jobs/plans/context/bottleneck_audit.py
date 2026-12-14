@@ -68,7 +68,7 @@ KEY_RULES = [  # (key, regex over hold text) — order matters only for readabil
     ('CAMERA-DECISION', r'decision on where'),
 ]
 LITERAL_KEYS = ('HADI-PDF-STAMP', 'HADI-UNIT-BOUNDARY', 'PLAN-READY', 'PICTURE-NODES', 'CAMERA-DECISION', 'STAGING-BLOB', 'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-ATOMIC')
-GATE_ROWS = {'AUDIO-BASE-100', 'FINAL-RUN', 'RETIRED-BEAT', 'JSON-COMPARTMENTS'}
+GATE_ROWS = {'HADI-PDF-STAMP', 'AUDIO-BASE-100', 'FINAL-RUN', 'RETIRED-BEAT', 'JSON-COMPARTMENTS'}
 ROW_RE = re.compile(r'\b(?:rows?|predecessors?|row:?)\s*(\d{3,5}(?:-R\d?)?)', re.I)
 
 
@@ -298,7 +298,10 @@ def apply_release(res, ctx=CTX, stamp=''):
         p = os.path.join(ctx, r['row'] + '.md')
         t = open(p).read()
         fm, body = t.split('---', 2)[1], t.split('---', 2)[2]
-        line = f"\n- BOTTLENECK-AUDIT {stamp}: {r['blocker']} is ATOMIC (Hadi 2026-12-14 13:04/13:09/13:13: one job touching only itself, never holds other rows) -> {r['action']}\n"
+        why = ('hold names no consumed input in depends_on (Hadi 2026-12-14 13:16: dependencies define holds, never order) — if this row really consumes a missing input, re-park it with depends_on naming it'
+               if r['blocker'] in ('ORDER-ONLY', 'ATOMIC-DEP') else
+               f"{r['blocker']} is ATOMIC (Hadi 2026-12-14 13:04/13:09/13:13: one job touching only itself, never holds other rows)")
+        line = f"\n- BOTTLENECK-AUDIT {stamp}: {why} -> {r['action']}\n"
         if r['itself']:
             fm = re.sub(r'^status:.*$', 'status: parked', fm, flags=re.M)
             new_w = 'FINAL-RUN: deferred to final run per Hadi 2026-12-14 13:04/13:09 (A/B pick / ear / clone = one atomic end job; default keeps playing)'

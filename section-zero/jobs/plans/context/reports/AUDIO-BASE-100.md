@@ -628,3 +628,18 @@ Staging: same swap enqueued via stage_writer queue 1797255951687-AUDIO-B103-4-EA
 root duration 1201.482607 -> 1200.95869, music 10 edits anchors err 0.0 min seam 0.415;
 validate_compartments 0 errors / 15 held-take warnings on synced staging tree).
 Gate: B103.4 words no longer block; human ear ?t=B103.4 + staging landing readback still owed.
+
+## Re-audit 2026-12-14 13:08–13:20 EST — machine-only, NOT A GATE (Hadi 13:04 + 13:13)
+
+Tree: work/ag46314-live (= live after 1922d0af; B005_ravi.wav sha 52830ced…, B103.4_ravi.wav sha cc3cde74…), root system/scenes/section-zero-b001-035.final.json + fragments.
+
+| Check | Result | Verdict |
+|---|---|---|
+| validate_compartments.py (live tools/) | 0 errors, 0 warnings; 195 beats, 195 clips; film 1209.917045 s | PASS |
+| validate_compartments.py (staging tools_stg/) | 0 errors, 14 warnings (silent tails past window B032/B006; held takes early at B022/B023/B031, in no voice mode); anchored pulses 17, legacy 0 | PASS |
+| Loudness (loud.py on 208 takes / 193 clips) | gain-adjusted LUFS -23.73 (B103.4 ravi) .. -23.00, median -23.00, spread 0.73 LU; peak max -1.00 dBTP | PASS (≤3 LU, ≤-1 dBTP) |
+| Takes/files/duration, ASR words == locked, pace 4.8–5.4 | machine_check.py started 13:12 (ffmpeg PCM decode, base.en + small.en confirm); not finished at 13:20 | moved to ordinary row 51805 ESC-AUD-MACHINE-ASR-PACE-1320 (dispatcher, dl 13:50); each defect found = its own ESC fix row, holds nothing |
+
+Gate state: plans/jobs/ctx/AUDIO-BASE-100.md status done, effective yes, waiting_for removed, not_a_gate (Hadi 13:04/13:13). Structural part (compartment schema live, all 195 beat windows exist with length) is what visuals consume; it passes.
+Ear (Hadi): rows 45051, 34787-R, 46354, 19720 parked FINAL-RUN (no deadline, no escalation); beat list plans/context/reports/EAR-FINAL.md.
+Unpark 13:15–13:17: 86 rows pending (incl. LAYER-BG 20555 Unit 4, 20595 Unit 5; ATOM/LAYER/TX rows); 40 kept parked on their real other input only (predecessor rows, plan_ready gaps, Units 6–14 visual stamp, schema row 39651, pristine copy) with the AUDIO-BASE-100 part replaced. List: work/ab100-1304/unpark_result.json.
