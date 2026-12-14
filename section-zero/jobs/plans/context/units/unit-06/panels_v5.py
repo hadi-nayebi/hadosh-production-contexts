@@ -57,7 +57,7 @@ def fan(lit=(), dim=0.55, axes=('speed', 'size', 'history'), pulse_axes=False, s
 
 def spec(arrows, cam_loc=(2.6, -6.4, 1.7), look=(0, 0, 0.1), **kw):
     s = dict(arrows=arrows, cam=dict(loc=list(cam_loc), look=list(look), lens=42),
-             samples=6, grid=dict(radius=3.4, step=0.5, col=list(GRID),
+             samples=4, grid=dict(radius=3.4, step=0.5, col=list(GRID),
                                    w=PAL['grid']['radius']), marker=True, view='local')
     s.update(kw); return s
 

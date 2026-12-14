@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B067-2R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "layer/done-unreviewed: B067 dashed ? stub 3D line in space b066 (row 52045)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "2c5f9d25d79d65426fcd66119d295583902b7137"
+ }
+]

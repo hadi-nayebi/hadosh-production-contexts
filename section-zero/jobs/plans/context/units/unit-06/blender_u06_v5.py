@@ -18,7 +18,9 @@ spec = json.load(open(argv[0])); OUT, TIPS = argv[1], argv[2]
 W, H = 1280, 720
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = spec.get('samples', 16)
+sc.render.engine = spec.get('engine', 'CYCLES')
+if sc.render.engine == 'CYCLES':
+    sc.cycles.device = 'CPU'; sc.cycles.samples = spec.get('samples', 4); sc.cycles.max_bounces = 2; sc.cycles.use_denoising = False
 try: sc.cycles.use_denoising = True
 except Exception: pass
 sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.resolution_percentage = 100
