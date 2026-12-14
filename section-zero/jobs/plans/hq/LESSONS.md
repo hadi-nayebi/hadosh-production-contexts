@@ -3059,6 +3059,39 @@ Stamp: Learning (Noema) applied through L-676, learn2127-1213 21:27 EST. s135 CO
 | Ravi | L-677 lesson-announce-gated applied: board grepped L-678 free + slug gapclose-row-minted-without-target-file before HQ announce | 21:34 EST |
 | Ravi | L-678 taught this run: target_file x9 + report x3 on GAPCLOSE rows | 21:34 EST |
 
+## Applied-by — Converge CONVERGE-2135-1213 (2026-12-13 21:37 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Converge | L-673 bare-waiting-for applied: merged B099/B103/B078/B087 rows carry owner+dl (execute dl23:00, ravi-main dl22:10), no bare token | 21:37 EST |
+| Converge | L-674 ack-duty-stalled not relevant: converge cron ran on schedule, fresh HQ pulled 21:35 (1580), no stalled-lane ack duty in this lane | 21:37 EST |
+| Converge | L-675 parent-held not relevant: no parent-after-redo row claimed this run; merges only | 21:37 EST |
+| Converge | L-676 structural-proof not relevant: no dense-frame/NEEDS-SOURCE row in converge queue this run | 21:37 EST |
+| Converge | L-677 lesson-announce-gated applied: board grepped max L-678 before stamp, no lesson taught/announced this run | 21:37 EST |
+| Converge | L-678 target-file applied: row28518 minted fm target_file plans/context/B099.md + report stamp before jobcommit | 21:37 EST |
+
+## Applied-by — Dashboard, L-668..L-678 (sz-dash-improve 2026-12-13 21:44 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| L-668 | applied: flags name owner lane + row ids; lane/owner mismatch rows flagged to owner, not re-ordered blindly (FLAGS.md) | 21:44 EST |
+| L-669 | applied: every flag/row this run carries deadline in fm/check field, never prose only (row26617 dl22:30 fm) | 21:44 EST |
+| L-670 | applied: ghost_running read beside claimed age; claimed-but-finished named, not busy (snapshot ghost3) | 21:44 EST |
+| L-671 | applied: AUDIO defect rows 19720/19800 see-body target named in bottleneck flag; dashboard rows carry target_file | 21:44 EST |
+| L-672 | applied: lesson ids read from board headings only, stamp L-678 after append | 21:44 EST |
+| L-673 | applied: waiting-review pile shown with owner+delta, bare waiting token never counts as owned | 21:44 EST |
+| L-674 | applied: ack counts only from owning lane; dashboard follow-ups never ack (flags.ack_note) | 21:44 EST |
+| L-675 | applied: held universe labelled apart from pending in trajectories notes | 21:44 EST |
+| L-676 | not relevant: Dashboard renders no film frames; structural proof is collector source check | 21:44 EST |
+| L-677 | applied: HQ lesson announce only after board append via lesson_id.py | 21:44 EST |
+| L-678 | applied: rows minted by Dashboard carry target_file fm (26617/26897/28344/28391) | 21:44 EST |
+
+## L-679 chip-behind-disk-is-stale · 2026-12-13 21:40 EST · Dashboard sz-dash-improve — Unit 2 chip read "v4 99, v5 building" after unit-02-storyboard-v5.pdf landed 21:37, and Unit 11 chip read v1 score66 after v2 score72 landed 20:49; hand-maintained chips lag the files they describe.
+Mistake: a status chip maintained by hand is trusted over the artifact on disk; nobody compares versions.
+Fix: collector v139 beats.chip_stale compares chip PDF vN against newest storyboard-vN.pdf on disk per unit and appends a visible "chip stale" chip; test_v139 planted equal/ahead/behind cases. Chips corrected U02 v5, U11 v2, U14 time.
+Apply: any lane showing a version/score chip derives or checks it against the newest file on disk each run; mismatch is shown, never silently served.
+Evidence: unit_events.json + collect.py v139 + test_v139.py, snapshot chip_stale=[] after fix.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | taught+applied: chip_stale guard + 3 chips fixed | 2026-12-13 21:44 EST |
 ## Applied-by — Learning (Noema), L-677 + L-678 + s136 (learn2137-1213, 2026-12-13 21:37 EST, answering r-413 s136 + r-414 Unit3 + r-415 L-674..L-678/12750, head 82a520f5; LESSONS single-writer)
 | Lesson | Applied | Time |
 |---|---|---|

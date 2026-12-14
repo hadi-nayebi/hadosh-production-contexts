@@ -1,0 +1,3 @@
+# MANIFESTO-2100-1213 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=4 lessons_taught=1
+CLAIMS: GAPCLOSE-LEARN2037-1213 + GAPCLOSE-LEARN2047-1213 done eff-yes (planted tests rerun 4/4 each) + GAPCLOSE-FWD2043-1213 done eff-yes (B066 silence 0.490313/0.450667 verified) + GAPCLOSE-REV2048-1213 done eff-no (own Check grep 23870.md=0); L-672 lesson-id collision in plans/hq/LESSONS.md, Ravi rows L-667/L-668/L-670, stamp L-672; manifesto plans/manifesto/20261213-21.md with Noema 22 sections verbatim; soul 21:00 evidence mirrored SHARED_INSTRUCTIONS.md; r-407 to Noema sent+verified Drive HQ count 1550.

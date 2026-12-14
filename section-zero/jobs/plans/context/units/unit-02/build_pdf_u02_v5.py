@@ -113,7 +113,12 @@ collage_u02.PAGES = [   # big panel placed so reading order stays P-order (big l
                      ('B019-B021 · one aspect of meaning', [22, 23, 24, 25, 26], 22)]
 _tag, _short = collage_u02.C1.tag, collage_u02.short_tag
 _n = lambda n: '6–7' if n == 6 else (f'{n} NEW VISUAL' if 8 <= n <= 14 else n)   # v5: new token panels labelled in their strip
-collage_u02.C1.tag = lambda im, n, *a, **k: _tag(im, _n(n), *a, **k)
+def _tag_fit(im, n, fnt_, keep, p=None, avoid=()):   # v5 fresh check: long NEW VISUAL strips ran off the panel edge -> compact strip
+    if p is not None:
+        t = f"P{n} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s · frame {p['frame_t']:.2f} s"
+        if ImageDraw.Draw(im).textlength(t, font=fnt_(30, True)) + 60 > im.size[0]: raise SystemExit('strip too wide')
+    return _tag(im, n, fnt_, keep, p, avoid)
+collage_u02.C1.tag = lambda im, n, *a, **k: _tag_fit(im, _n(n), *a, **k)
 collage_u02.short_tag = lambda im, n, *a, **k: _short(im, _n(n), *a, **k)
 pages += collage_u02.pages(P, fr, newp, header, fnt, LOG, Lt)   # v3: ONE set of comic images (Unit 1 v9 layout), no 2x2 repeat
 pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 160)

@@ -1,0 +1,178 @@
+[
+ {
+  "job_id": "MANIFESTO-2100-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2100-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-2100-1213.md",
+   "manifesto/20261213-21.md"
+  ],
+  "lines_added": 137,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "MANIFESTO-2100-1213.md": [
+    0,
+    611
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 21:00",
+  "enqueued_at": 1797213996.5130255
+ },
+ {
+  "job_id": "UNIT03-APPROVED-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27217.md",
+   "jobs/ctx/27257.md",
+   "jobs/ctx/27297.md",
+   "jobs/ctx/27337.md",
+   "jobs/ctx/27377.md",
+   "jobs/ctx/27417.md",
+   "jobs/ctx/27457.md",
+   "jobs/ctx/27497.md",
+   "jobs/ctx/27537.md",
+   "jobs/ctx/27577.md",
+   "jobs/ctx/27617.md",
+   "jobs/ctx/27657.md",
+   "jobs/ctx/27697.md",
+   "jobs/ctx/27737.md",
+   "jobs/ctx/27777.md",
+   "jobs/ctx/27817.md",
+   "jobs/ctx/27857.md",
+   "jobs/ctx/27897.md",
+   "jobs/ctx/27937.md",
+   "jobs/ctx/27977.md",
+   "jobs/ctx/28017.md",
+   "jobs/ctx/28057.md",
+   "jobs/ctx/28097.md",
+   "jobs/ctx/28137.md",
+   "jobs/ctx/28177.md",
+   "jobs/ctx/28217.md",
+   "jobs/ctx/28257.md",
+   "jobs/ctx/28297.md",
+   "jobs/ctx/28478.md"
+  ],
+  "lines_added": 821,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit 3 v5 approved 100% (Hadi 21:27): APPLY/VERIFY wave + 28 laned rows 27217-28297, FOCUS F1",
+  "enqueued_at": 1797215669.574248
+ },
+ {
+  "job_id": "REV-BACKLOG-2130",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28344.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 21:33",
+  "enqueued_at": 1797215698.2597191
+ },
+ {
+  "job_id": "XCHK-STALE-2130",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28391.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 21:33",
+  "enqueued_at": 1797215699.2884161
+ },
+ {
+  "job_id": "FUTURE-UPDATED-U03",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28438.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review/terminal: sz-dash-refresh 21:33",
+  "enqueued_at": 1797215701.7413304
+ },
+ {
+  "job_id": "AUDIO-U12-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/B099.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B099.md": [
+    81902,
+    82367
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797215767.3533647
+ },
+ {
+  "job_id": "UPDF-U02-TWICE-V5",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-U02-TWICE-V5.md",
+   "context/units/unit-02/build_pdf_u02_v5.py",
+   "context/units/unit-02/fresh_check_v5.md",
+   "context/units/unit-02/fresh_status_v5.json",
+   "jobs/ctx/27177.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-U02-TWICE-V5.md": [
+    0,
+    2037
+   ],
+   "fresh_check_v5.md": [
+    0,
+    3414
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 2 v5: quoted twice token NEW VISUAL P8-P14, fresh 7/7, score 97.6",
+  "enqueued_at": 1797215980.5701182
+ },
+ {
+  "job_id": "SYNC-MERGE-2140",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19560.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/GAPCLOSE-EXEC2121-1213.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 78,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
