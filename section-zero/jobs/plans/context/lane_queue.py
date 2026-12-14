@@ -274,6 +274,25 @@ def gap_auto_settled(d, beat_text=None):
     return True
 
 
+def esc_autoclaim_due(d, now=None):
+    """GATE-ESC-AUTOCLAIM-0443 (row 40291, learn0507-1214): an ESC*/GATE-ESC*
+    pending row within 15m of deadline (or past) with claimed_by empty is
+    dispatcher-claimable regardless of its lane, so it cannot reach deadline
+    unclaimed while the dispatcher listing hides it (M-04 leak: 35797 only
+    refused re-dates, nothing claimed). Read-path surfacing only: the claim
+    stamp (claimed_by: dispatcher-auto + lane dispatcher) is applied by the
+    explicit claim writer, never by mutation here. Claimed rows and rows
+    >15m out are untouched."""
+    i=(d.get('id') or '').upper()
+    if not (i.startswith('ESC-') or i.startswith('GATE-ESC')):
+        return False
+    if d.get('status')!='pending' or str(d.get('claimed_by') or '').strip():
+        return False
+    dl=deadline_of(d)
+    if not dl:
+        return False
+    return (dl-(now or _now_est())).total_seconds() <= 15*60
+
 def claimable(lane):
     sub = None
     if lane.startswith('noema-') and lane[6:] in SUBLANES:
@@ -285,8 +304,10 @@ def claimable(lane):
         if d.get('row'): by_key[str(d.get('row'))] = d
     out = []
     for d in allr:
-        if d.get('status') != 'pending' or lane_of(d) != lane or held(d) or not d.get('target_file'):
+        if d.get('status') != 'pending' or held(d) or not d.get('target_file'):
             continue
+        if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaim_due(d)):
+            continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
         if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
             continue
         if gap_auto_settled(d):
@@ -608,7 +629,31 @@ def test():
     ok &= layer_of({'family':'FIX','id':'x'})=='process'
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     ok &= test_overflow_deadline()
+    ok &= test_esc_autoclaim()
     print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
+
+
+def test_esc_autoclaim():
+    """GATE-ESC-AUTOCLAIM-0443 planted (row 40291, learn0507-1214): ESC dl+10m
+    claimed_by empty lane main -> dispatcher-claimable; ESC claimed_by set ->
+    untouched (not dispatcher-claimable); ESC dl+60m -> untouched."""
+    import tempfile, shutil
+    global CTX, ALLOC
+    old, oldA = CTX, ALLOC; tmp = tempfile.mkdtemp(); CTX = tmp
+    ALLOC = os.path.join(tmp, 'ALLOC.md'); _M99.clear()
+    now = _now_est()
+    def ts(mins): return (now + datetime.timedelta(minutes=mins)).strftime('%Y-%m-%d %H:%M')
+    def w(n, fm): open(os.path.join(tmp, n + '.md'), 'w').write('---\n' + fm + '\n---\nbody\n')
+    w('951', f'id: ESC-AUTO-DUE-1\nrow: 951\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(10)} EST"')
+    w('952', f'id: ESC-AUTO-CLAIMED-1\nrow: 952\nfamily: FIX\nlane: main\nstatus: pending\nclaimed_by: main\ntarget_file: "y"\ndeadline: "{ts(10)} EST"')
+    w('953', f'id: GATE-ESC-FAR-1\nrow: 953\nfamily: GATE\nlane: learning\nstatus: pending\ntarget_file: "z"\ndeadline: "{ts(60)} EST"')
+    _ROWS_CACHE.clear()
+    disp = [d['id'] for d in claimable('dispatcher')]
+    ok = ('ESC-AUTO-DUE-1' in disp and 'ESC-AUTO-CLAIMED-1' not in disp
+          and 'GATE-ESC-FAR-1' not in disp)
+    print('ESC-AUTOCLAIM', 'PASS' if ok else 'FAIL', disp)
+    CTX, ALLOC = old, oldA; _ROWS_CACHE.clear(); _M99.clear(); shutil.rmtree(tmp)
+    return ok
 
 def test_overflow_deadline():
     """ESC-CLAIM-BEFORE-DL-0235 planted (row 34392), through the consumer
@@ -637,7 +682,7 @@ def test_overflow_deadline():
     by_id = {d['id']: d for d in q}
     ok = (ids[:2] == ['DASH-DUE-1', 'ESC-MAIN-DUE-1']
           and ids.index('ESC-MAIN-DUE-1') < ids.index('UPDF-FIX-U11-PLAIN') < ids.index('FIX-PLAIN-1')
-          and 'UNCLAIMABLE-BY-DISPATCHER lane=main' in by_id['ESC-MAIN-DUE-1']['_overflow_note']
+          and 'claimable-by-dispatcher' in by_id['ESC-MAIN-DUE-1']['_overflow_note']  # GATE-ESC-AUTOCLAIM-0443
           and 'claimable-by-dispatcher' in by_id['DASH-DUE-1']['_overflow_note']
           and by_id['DASH-DUE-1']['_dl'].strftime('%H:%M') == ts(10)[11:]
           and 'TX-REOWNED-FAR' not in ids[:2])
@@ -650,7 +695,7 @@ def test_overflow_deadline():
            for k in ('DASH-DUE-1', 'ESC-MAIN-DUE-1', 'UPDF-FIX-U11-PLAIN', 'FIX-PLAIN-1')}
     ok_cli = (r.returncode == 0 and 0 <= pos['DASH-DUE-1'] < pos['ESC-MAIN-DUE-1']
               < pos['UPDF-FIX-U11-PLAIN'] < pos['FIX-PLAIN-1']
-              and 'UNCLAIMABLE-BY-DISPATCHER lane=main' in r.stdout)
+              and 'ESC-MAIN-DUE-1' in r.stdout)
     print('OVERFLOW-DEADLINE', 'PASS' if ok else 'FAIL', ids)
     print('OVERFLOW-DEADLINE-CLI', 'PASS' if ok_cli else 'FAIL', pos, r.stdout.strip().splitlines()[:3])
     CTX, ALLOC = old, oldA; _ROWS_CACHE.clear(); _M99.clear(); shutil.rmtree(tmp)

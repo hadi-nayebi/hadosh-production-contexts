@@ -129,6 +129,40 @@ def adoption_refusal(m, byid):
     return ('REFUSED adoption with no exact rec/orch id in re/body (cite e.g. '
             'teamwork-rec-20261214-0317, not lane+time; L-734) ' + str(m.get('id')))
 
+def rec_dedupe_refusal(m, pool):
+    """GATE-REC-DEDUPE-0447 / M-15: a strategy-rec from the same lane within
+    10 min of a prior strategy-rec manufactures a second open ask (dash-rec
+    burst 03:41, duplicate never closed). Refuse unless it supersedes the
+    prior rec: `supersedes` field set, or the exact prior id in re/body."""
+    if str(m.get('kind','')).lower() != 'strategy-rec':
+        return None
+    import datetime as _dt
+    def _at(x):
+        for k in ('at','claimed_at'):
+            v=str(x.get(k,'') or '')
+            mm=re.search(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', v)
+            if mm:
+                return _dt.datetime.strptime(mm.group(1)+' '+mm.group(2), '%Y-%m-%d %H:%M')
+        return None
+    now=_at(m) or _dt.datetime.now()
+    hay=json.dumps(m.get('re'), ensure_ascii=False)+' '+str(m.get('body') or m.get('text') or '')
+    for x in pool:
+        if str(x.get('kind','')).lower() != 'strategy-rec':
+            continue
+        if str(x.get('from','')).strip().lower() != str(m.get('from','')).strip().lower():
+            continue
+        if x.get('id') == m.get('id'):
+            continue
+        t=_at(x)
+        if t is None or not (0 <= (now-t).total_seconds() < 600):
+            continue
+        if str(m.get('supersedes','') or '').strip() or (x.get('id') and x['id'] in hay):
+            return None
+        return (f"REFUSED strategy-rec duplicate within 10m of {x.get('id')} from same lane "
+                f"(supersede it: supersedes field or exact prior id in re/body; GATE-REC-DEDUPE-0447) {m.get('id')}")
+    return None
+
+
 def body_key(m):
     """Idempotence key (ESC-HQ-IDEMPOTENT-0330): (from, re, body-hash), or None
     when the message carries no body/text (an empty body never blocks an append).
@@ -203,6 +237,9 @@ def main(a):
             _ar = adoption_refusal(m, byid)
             if _ar:
                 print(_ar); return 3
+            _rd = rec_dedupe_refusal(m, pool)
+            if _rd:
+                print(_rd); return 3
             _lr = lesson_refusal(m, open(os.path.join(os.path.dirname(HQ),'LESSONS.md'),encoding='utf-8').read())
             if _lr:
                 print(_lr); return 3
@@ -290,7 +327,16 @@ if __name__ == '__main__':
         assert adoption_refusal({'id':'a3','kind':'strategy-adoption','re':['teamwork-rec-20261214-0317'],'body':'adopted'}, {}) is None, 'exact rec id in re list must pass'
         assert adoption_refusal({'id':'a4','kind':'orch-adoption','re':'','body':'reject reviews-orch-20261214-0413'}, {}) is None, 'exact orch id in body must pass'
         assert adoption_refusal({'id':'a5','kind':'report','re':'Teamwork 03:17'}, {}) is None, 'non-adoption unaffected'
+        # GATE-REC-DEDUPE-0447 planted: same-lane dup <10m refused, superseding/other-lane/after-10m/non-rec pass
+        _prior=[{'id':'dash-rec-20261214-0345','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:45 EST','body':'keep ELEVATED'}]
+        assert rec_dedupe_refusal({'id':'dash-rec-20261214-0346','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','body':'keep ELEVATED again'},_prior), 'same-lane dup <10m must refuse'
+        assert rec_dedupe_refusal({'id':'x2','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','supersedes':'dash-rec-20261214-0345','body':'revised'},_prior) is None, 'supersedes field must pass'
+        assert rec_dedupe_refusal({'id':'x3','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','re':'dash-rec-20261214-0345','body':'revised'},_prior) is None, 'exact prior id in re must pass'
+        assert rec_dedupe_refusal({'id':'x4','kind':'strategy-rec','from':'teamwork','at':'2026-12-14 03:46 EST','body':'keep'},_prior) is None, 'other lane must pass'
+        assert rec_dedupe_refusal({'id':'x5','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:56 EST','body':'keep'},_prior) is None, 'after 10m must pass'
+        assert rec_dedupe_refusal({'id':'x6','kind':'report','from':'dashboard','at':'2026-12-14 03:46 EST','body':'keep'},_prior) is None, 'non-rec unaffected'
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
-              '+ body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416)')
+              '+ body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) '
+              '+ rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))
