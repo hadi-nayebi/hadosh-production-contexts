@@ -519,6 +519,25 @@ def _set_fm(path, fields):
         lines.pop()
     lines += [f'{k}: "{v}"' for k, v in fields.items()]
     open(path, 'w').write('---' + '\n'.join(lines) + '\n---' + body)
+FROZEN_BEATS = range(41, 49)  # Hadi freeze B041-B048 (2026-12-12): no lane flips/reviews these
+def _frozen_beat(d):
+    """Beat number in the frozen range named by beat:/id:, or None.
+    Ranges count: beat B037-B048 touches frozen beats, so it is skipped whole.
+    learn0237-1214: claim-review had NO frozen check, so the oldest-first
+    backlog (STRATEGY02:13 oldest-10 = 8 frozen B042-B048 rows) would hand a
+    frozen row to the first reviewer who ran it; every lane was skipping by
+    hand in prose instead (learn0207/0217/0227, rev0218, main0235)."""
+    for field in (d.get('beat') or '', d.get('id') or ''):
+        nums = [int(x) for x in re.findall(r'B0*(\d{1,3})(?:\.\d+)?', field.upper())]
+        if len(nums) >= 2 and '-' in field:
+            lo, hi = min(nums), max(nums)
+            hit = [n for n in FROZEN_BEATS if lo <= n <= hi]
+            if hit:
+                return hit[0]
+        for n in nums:
+            if n in FROZEN_BEATS:
+                return n
+    return None
 def _review_skip_reason(d, who, now):
     """Why claim-review cannot hand row d to who, or '' if it can.
     GATE-CLAIMREVIEW-EMPTY-0043 (2026-12-14): dispatcher LOG 00:35-00:39
@@ -534,8 +553,11 @@ def _review_skip_reason(d, who, now):
     if who.lower() in _producer_lane(d):
         return (f"producer-lane {who.lower()} (lane={lane_of(d)} owner={d.get('owner', '?')} "
                 f"claimed_by={d.get('claimed_by', '-')})")
-    if who.lower() == 'learning' and 'learn' in (d.get('id') or '').lower():
+    if who.lower() in ('learning', 'noema-learning') and 'learn' in (d.get('id') or '').lower():
         return 'learning own-id row'
+    frozen = _frozen_beat(d)
+    if frozen is not None:
+        return f'frozen beat B{frozen:03d} (Hadi B041-B048 freeze, never flip/review)'
     return ''
 def claim_review_detailed(who, n=1, now=None, dry_run=False):
     """(got_paths, skipped[(label, reason)], backlog_total). skipped covers
@@ -605,6 +627,25 @@ def test_review_claim():
             print('CLAIMREVIEW-BADWHO', 'PASS' if ok_bad else 'FAIL', bad.returncode)
             ok = ok and ok_bad
             ok = ok and ok_empty and ok_oldest
+            # learn0237-1214 planted: frozen B042 oldest + learning own-id must
+            # both skip for noema-learning; oldest eligible non-frozen wins.
+            tmp3 = tempfile.mkdtemp(); CTX = tmp3; _ROWS_CACHE.clear()
+            try:
+                for name, fm in [
+                    ('930.md', 'id: ATOM-B042-2-X\nrow: 930\nlane: dispatcher\nowner: ravi\nclaimed_by: dispatcher\nbeat: B042\nstatus: done-unreviewed\ncreated: "2026-12-13 08:00 EST"\ntarget_file: "x/f.md"\n'),
+                    ('931.md', 'id: LEARN-GATE-1\nrow: 931\nlane: learning\nowner: ravi\nclaimed_by: ravi\nbeat: ALL\nstatus: done-unreviewed\ncreated: "2026-12-13 08:30 EST"\ntarget_file: "x/l.md"\n'),
+                    ('932.md', 'id: OK-ROW\nrow: 932\nlane: teamwork\nowner: teamwork\nclaimed_by: teamwork\nbeat: B049\nstatus: done-unreviewed\ncreated: "2026-12-13 09:00 EST"\ntarget_file: "x/ok.md"\n'),
+                    ('933.md', 'id: RANGE-ROW\nrow: 933\nlane: noema\nowner: noema\nclaimed_by: noema-forward\nbeat: B037-B048\nstatus: done-unreviewed\ncreated: "2026-12-13 07:00 EST"\ntarget_file: "x/r.md"\n')]:
+                    open(os.path.join(tmp3, name), 'w').write('---\n' + fm + '---\nbody\n')
+                got3, skipped3, total3 = claim_review_detailed('noema-learning', 4, dry_run=True)
+                reasons3 = ' | '.join(r for _, r in skipped3)
+                ok_frozen = (len(got3) == 1 and got3[0].endswith('932.md')
+                             and 'frozen beat B042' in reasons3 and 'frozen beat B041' in reasons3
+                             and 'learning own-id' in reasons3)
+                print('CLAIMREVIEW-FROZEN', 'PASS' if ok_frozen else 'FAIL', got3, skipped3)
+                ok = ok and ok_frozen
+            finally:
+                shutil.rmtree(tmp3)
         finally:
             shutil.rmtree(tmp2)
         print('REVIEW-CLAIM TEST', 'PASS' if ok else 'FAIL', a, b, rest); return ok
