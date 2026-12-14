@@ -424,12 +424,12 @@
   },
   "ravi-b103.4": {
    "src": "assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
-   "sha256": "bed006fe94af1db79dc18140a89cdc8d5765cbe5a0a31df38a8033f3cad81547",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B103.4: \"Like every arrow, the guess shows up as a single point, where it reaches the surface.\" 5.190417 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 104), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row except B103.4 guess heard as gas in ASR, ear check owed. One-for-one swap when the final clone take exists.",
-   "dur_s": 5.190417,
+   "sha256": "cc3cde74a26a7dd04cab0ab2d86e17aaced492dba780af13cf7b8534873e4fef",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B103.4: \"Like every arrow, the guess shows up as a single point, where it reaches the surface.\" 4.641625 s. Row 34787 ear/ASR swap 2026-12-14: candidate k_caps_comma116 (row 19800, caps+comma TTS phrasing, locked words unchanged, not time-stretched, 21 syl pace 5.252 syl/s speech-only) passes faster-whisper base.en AND small.en word-exact \"the guess shows\"; previous take heard \"gas\" (live both models, staging base.en). Gain peak-capped: -23.85 LUFS / TP -1.12, gain 1.014 (+0.12 dB) = adj -23.73 LUFS, adj TP -1.00 (AUDIO-LOUDNESS -23.0 target, TP cap -1; peak-capped precedent B086.4). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.641625,
    "speech_s": [
     0.0,
-    5.19
+    4.64
    ]
   },
   "ravi-b103.5": {
@@ -606,8 +606,8 @@
    {
     "id": "voice-b103.4",
     "asset": "ravi-b103.4",
-    "gain": 0.9806,
-    "why": "B103.4 line, Ravi placeholder (audio layer): locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), pace in 4.851-5.339 (row 12560) syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 1.014,
+    "why": "B103.4 line, Ravi placeholder: locked unit-13 wording (plans/context/units/unit-13/TRANSCRIPT_LOCKED.md), row 34787 swap to k_caps_comma116 candidate (row 19800): ASR base.en+small.en word-exact \"guess\" (previous take \"gas\"), pace 5.252 syl/s, never clone, never time-stretched. Gain 1.014 peak-capped (adj -23.73 LUFS, adj TP -1.00; AUDIO-LOUDNESS rule).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b103.4",

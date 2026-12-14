@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 1210.465837,
+ "duration": 1209.917045,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -14516,15 +14516,28 @@
    {
     "bars": [
      58,
-     74
+     67
     ],
     "at": [
      "B106",
-     0.505043
+     1.053835
     ],
     "xfade_beats": 2,
     "seam": 0.147,
-    "why": "anchor: bar 58 on B106 (1153.201 s, downbeat +0.505 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
+    "why": "anchor: bar 58 on B106 (1152.652 s, downbeat +1.054 s) - AUDIO LAYER 2026-12-13: Unit 14 opener; bar 58 runs 58-68 straight into the score outro 69-74 so the film closes on the score own ending with no join."
+   },
+   {
+    "bars": [
+     69,
+     74
+    ],
+    "at": [
+     "B107",
+     2.992614
+    ],
+    "xfade_beats": 2,
+    "seam": 0.031,
+    "why": "anchor: bar 69 on (end) (1209.917 s, downbeat -20.914 s) - AUDIO LAYER 2026-12-13: the film runs through the last audio-layer unit; the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
