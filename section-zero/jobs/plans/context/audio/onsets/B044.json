@@ -1,9 +1,9 @@
 {
  "beat": "B044",
- "beat_start_film_s": 308.704087,
- "beat_end_film_s": 313.999858,
+ "beat_start_film_s": 300.963484,
+ "beat_end_film_s": 305.921984,
  "locked_text": "But the houseboat was designed to be a home. Where does that purpose show up?",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next head e85f4e4, blob-verified vs stage state.json rem; TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, staging fragment audio_runs) + ASR word onset. beat_start/end_film_s = legacy timing.src window. Regenerated row 37677 AUDIO-U04-LOCKED-WORDS 2026-12-14; ASR small.en also WER 0.",
  "clips": [
   {
    "clip": "voice-b044",
@@ -11,130 +11,130 @@
     "ravi": {
      "asset": "ravi-b044",
      "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
-     "clip_start_film_s": 308.704087,
+     "sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
      "beat_local_clip_start_s": 0.0,
      "source_start_s": 0,
-     "onset_shift_s": 0.101,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B044.w01",
        "w": "But",
        "onset_beat_local_s": 0.0,
-       "end_beat_local_s": 0.3,
-       "asr_onset_take_s": -0.101,
-       "p": 0.95
+       "end_beat_local_s": 0.16,
+       "asr_onset_take_s": 0.0,
+       "p": 0.806
       },
       {
        "id": "B044.w02",
        "w": "the",
-       "onset_beat_local_s": 0.3,
-       "end_beat_local_s": 0.62,
-       "asr_onset_take_s": 0.199,
-       "p": 0.91
+       "onset_beat_local_s": 0.16,
+       "end_beat_local_s": 0.46,
+       "asr_onset_take_s": 0.16,
+       "p": 0.943
       },
       {
        "id": "B044.w03",
        "w": "houseboat",
-       "onset_beat_local_s": 0.62,
-       "end_beat_local_s": 1.06,
-       "asr_onset_take_s": 0.519,
-       "p": 0.886
+       "onset_beat_local_s": 0.46,
+       "end_beat_local_s": 0.86,
+       "asr_onset_take_s": 0.46,
+       "p": 0.828
       },
       {
        "id": "B044.w04",
        "w": "was",
-       "onset_beat_local_s": 1.06,
-       "end_beat_local_s": 1.28,
-       "asr_onset_take_s": 0.959,
+       "onset_beat_local_s": 0.86,
+       "end_beat_local_s": 1.06,
+       "asr_onset_take_s": 0.86,
        "p": 0.998
       },
       {
        "id": "B044.w05",
        "w": "designed",
-       "onset_beat_local_s": 1.28,
-       "end_beat_local_s": 1.82,
-       "asr_onset_take_s": 1.179,
-       "p": 0.996
+       "onset_beat_local_s": 1.06,
+       "end_beat_local_s": 1.46,
+       "asr_onset_take_s": 1.06,
+       "p": 0.998
       },
       {
        "id": "B044.w06",
        "w": "to",
-       "onset_beat_local_s": 1.82,
-       "end_beat_local_s": 2.12,
-       "asr_onset_take_s": 1.719,
-       "p": 0.998
+       "onset_beat_local_s": 1.46,
+       "end_beat_local_s": 1.78,
+       "asr_onset_take_s": 1.46,
+       "p": 0.999
       },
       {
        "id": "B044.w07",
        "w": "be",
-       "onset_beat_local_s": 2.12,
-       "end_beat_local_s": 2.24,
-       "asr_onset_take_s": 2.019,
+       "onset_beat_local_s": 1.78,
+       "end_beat_local_s": 1.9,
+       "asr_onset_take_s": 1.78,
        "p": 0.999
       },
       {
        "id": "B044.w08",
        "w": "a",
-       "onset_beat_local_s": 2.24,
-       "end_beat_local_s": 2.34,
-       "asr_onset_take_s": 2.139,
-       "p": 0.855
+       "onset_beat_local_s": 1.9,
+       "end_beat_local_s": 2.0,
+       "asr_onset_take_s": 1.9,
+       "p": 0.988
       },
       {
        "id": "B044.w09",
        "w": "home.",
-       "onset_beat_local_s": 2.34,
-       "end_beat_local_s": 2.56,
-       "asr_onset_take_s": 2.239,
-       "p": 0.997
+       "onset_beat_local_s": 2.0,
+       "end_beat_local_s": 2.28,
+       "asr_onset_take_s": 2.0,
+       "p": 0.999
       },
       {
        "id": "B044.w10",
        "w": "Where",
-       "onset_beat_local_s": 3.14,
-       "end_beat_local_s": 3.48,
-       "asr_onset_take_s": 3.039,
-       "p": 0.991
+       "onset_beat_local_s": 2.7,
+       "end_beat_local_s": 2.94,
+       "asr_onset_take_s": 2.7,
+       "p": 0.996
       },
       {
        "id": "B044.w11",
        "w": "does",
-       "onset_beat_local_s": 3.48,
-       "end_beat_local_s": 3.6,
-       "asr_onset_take_s": 3.379,
-       "p": 0.996
+       "onset_beat_local_s": 2.94,
+       "end_beat_local_s": 3.08,
+       "asr_onset_take_s": 2.94,
+       "p": 0.998
       },
       {
        "id": "B044.w12",
        "w": "that",
-       "onset_beat_local_s": 3.6,
-       "end_beat_local_s": 3.78,
-       "asr_onset_take_s": 3.499,
-       "p": 0.995
+       "onset_beat_local_s": 3.08,
+       "end_beat_local_s": 3.36,
+       "asr_onset_take_s": 3.08,
+       "p": 0.998
       },
       {
        "id": "B044.w13",
        "w": "purpose",
-       "onset_beat_local_s": 3.78,
-       "end_beat_local_s": 4.14,
-       "asr_onset_take_s": 3.679,
-       "p": 0.992
+       "onset_beat_local_s": 3.36,
+       "end_beat_local_s": 3.68,
+       "asr_onset_take_s": 3.36,
+       "p": 0.996
       },
       {
        "id": "B044.w14",
        "w": "show",
-       "onset_beat_local_s": 4.14,
-       "end_beat_local_s": 4.54,
-       "asr_onset_take_s": 4.039,
-       "p": 0.995
+       "onset_beat_local_s": 3.68,
+       "end_beat_local_s": 4.02,
+       "asr_onset_take_s": 3.68,
+       "p": 0.997
       },
       {
        "id": "B044.w15",
        "w": "up?",
-       "onset_beat_local_s": 4.54,
-       "end_beat_local_s": 4.72,
-       "asr_onset_take_s": 4.439,
-       "p": 0.993
+       "onset_beat_local_s": 4.02,
+       "end_beat_local_s": 4.2,
+       "asr_onset_take_s": 4.02,
+       "p": 0.998
       }
      ]
     }

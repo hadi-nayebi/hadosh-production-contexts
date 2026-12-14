@@ -3,7 +3,7 @@
  "beat_start_film_s": 264.05115,
  "beat_end_film_s": 269.78815,
  "locked_text": "You guessed it again. We need a third number, pointing straight up from the tray.",
- "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next eafe871, TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, b036-040.json audio_runs) + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. beat_start/end_film_s = legacy timing.src window. Regenerated row 24562 2026-12-13; ASR small.en also word-exact.",
+ "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next head e85f4e4, blob-verified vs stage state.json rem; TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, staging fragment audio_runs) + ASR word onset. beat_start/end_film_s = legacy timing.src window. Regenerated row 37677 AUDIO-U04-LOCKED-WORDS 2026-12-14; ASR small.en also WER 0.",
  "clips": [
   {
    "clip": "voice-b036",
@@ -22,7 +22,7 @@
        "onset_beat_local_s": 0.098,
        "end_beat_local_s": 0.258,
        "asr_onset_take_s": 0.0,
-       "p": 0.367
+       "p": 0.342
       },
       {
        "id": "B036.w02",
@@ -46,7 +46,7 @@
        "onset_beat_local_s": 0.678,
        "end_beat_local_s": 0.898,
        "asr_onset_take_s": 0.58,
-       "p": 0.974
+       "p": 0.972
       },
       {
        "id": "B036.w05",
@@ -78,23 +78,23 @@
        "onset_beat_local_s": 1.738,
        "end_beat_local_s": 2.018,
        "asr_onset_take_s": 1.64,
-       "p": 0.978
+       "p": 0.977
       },
       {
        "id": "B036.w09",
        "w": "number",
        "onset_beat_local_s": 2.018,
-       "end_beat_local_s": 2.418,
+       "end_beat_local_s": 2.398,
        "asr_onset_take_s": 1.92,
-       "p": 0.994
+       "p": 0.995
       },
       {
        "id": "B036.w10",
        "w": "pointing",
-       "onset_beat_local_s": 2.418,
+       "onset_beat_local_s": 2.398,
        "end_beat_local_s": 2.858,
-       "asr_onset_take_s": 2.32,
-       "p": 0.606
+       "asr_onset_take_s": 2.3,
+       "p": 0.62
       },
       {
        "id": "B036.w11",
@@ -102,7 +102,7 @@
        "onset_beat_local_s": 2.858,
        "end_beat_local_s": 3.418,
        "asr_onset_take_s": 2.76,
-       "p": 0.997
+       "p": 0.998
       },
       {
        "id": "B036.w12",
@@ -110,7 +110,7 @@
        "onset_beat_local_s": 3.418,
        "end_beat_local_s": 3.678,
        "asr_onset_take_s": 3.32,
-       "p": 0.993
+       "p": 0.994
       },
       {
        "id": "B036.w13",
@@ -134,7 +134,7 @@
        "onset_beat_local_s": 4.018,
        "end_beat_local_s": 4.178,
        "asr_onset_take_s": 3.92,
-       "p": 0.884
+       "p": 0.865
       }
      ]
     }

@@ -3,7 +3,7 @@
  "beat_start_film_s": 275.87115,
  "beat_end_film_s": 282.020484,
  "locked_text": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.",
- "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next eafe871, TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, b036-040.json audio_runs) + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. beat_start/end_film_s = legacy timing.src window. Regenerated row 24562 2026-12-13; ASR small.en also word-exact.",
+ "method": "faster-whisper base.en word timestamps (beam 5) on the STAGING take (sz-next head e85f4e4, blob-verified vs stage state.json rem; TX-U04-LOCK row 9551 retake of locked wording); onset_beat_local_s = clip at (beat-local, staging fragment audio_runs) + ASR word onset. beat_start/end_film_s = legacy timing.src window. Regenerated row 37677 AUDIO-U04-LOCKED-WORDS 2026-12-14; ASR small.en also WER 0.",
  "clips": [
   {
    "clip": "voice-b038",
@@ -22,7 +22,7 @@
        "onset_beat_local_s": 0.25,
        "end_beat_local_s": 0.43,
        "asr_onset_take_s": 0.0,
-       "p": 0.904
+       "p": 0.905
       },
       {
        "id": "B038.w02",
@@ -38,7 +38,7 @@
        "onset_beat_local_s": 0.59,
        "end_beat_local_s": 1.07,
        "asr_onset_take_s": 0.34,
-       "p": 0.89
+       "p": 0.902
       },
       {
        "id": "B038.w04",
@@ -54,22 +54,22 @@
        "onset_beat_local_s": 1.73,
        "end_beat_local_s": 1.77,
        "asr_onset_take_s": 1.48,
-       "p": 0.799
+       "p": 0.776
       },
       {
        "id": "B038.w06",
        "w": "mark",
        "onset_beat_local_s": 1.77,
-       "end_beat_local_s": 2.03,
+       "end_beat_local_s": 2.01,
        "asr_onset_take_s": 1.52,
        "p": 0.986
       },
       {
        "id": "B038.w07",
        "w": "on",
-       "onset_beat_local_s": 2.03,
+       "onset_beat_local_s": 2.01,
        "end_beat_local_s": 2.21,
-       "asr_onset_take_s": 1.78,
+       "asr_onset_take_s": 1.76,
        "p": 0.996
       },
       {
@@ -102,7 +102,7 @@
        "onset_beat_local_s": 2.79,
        "end_beat_local_s": 3.03,
        "asr_onset_take_s": 2.54,
-       "p": 0.977
+       "p": 0.983
       },
       {
        "id": "B038.w12",
@@ -150,7 +150,7 @@
        "onset_beat_local_s": 5.27,
        "end_beat_local_s": 5.57,
        "asr_onset_take_s": 5.02,
-       "p": 0.994
+       "p": 0.995
       },
       {
        "id": "B038.w18",
@@ -164,104 +164,5 @@
     }
    }
   }
- ],
- "pulse_anchor": {
-  "status": "ANCHORED row 33211 AUDIO-PULSE-ANCHOR-REDO: all 7 B038 pulses in staging b036-040.json store at={beat,word_id,offset_s} (peak=word onset+offset_s), say-*-b038 cues removed, beat B038 words[18] table added; resolved at identical to old say-cue at (diff 0.0 s x7); validate_scene 0 errors anchored_pulses=7 legacy_pulses=23; planted B038.w99 typo ERRORs in validate_compartments + both resolvers; test_compartments 45/45",
-  "locked_words": 18,
-  "spoken_words": 18,
-  "pulses": {
-   "pulse-speedboat-b038": {
-    "word_id": "B038.w03",
-    "word": "speedboat",
-    "peak_beat_local_s": 0.565,
-    "word_onset_beat_local_s": 0.59,
-    "peak_minus_onset_s": -0.025,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w03",
-     "offset_s": -0.024825
-    }
-   },
-   "pulse-mark-b038": {
-    "word_id": "B038.w06",
-    "word": "mark",
-    "peak_beat_local_s": 1.873,
-    "word_onset_beat_local_s": 1.77,
-    "peak_minus_onset_s": 0.103,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w06",
-     "offset_s": 0.102675
-    }
-   },
-   "pulse-speed-b038": {
-    "word_id": "B038.w12",
-    "word": "Speed",
-    "peak_beat_local_s": 3.468,
-    "word_onset_beat_local_s": 3.49,
-    "peak_minus_onset_s": -0.022,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w12",
-     "offset_s": -0.022325
-    }
-   },
-   "pulse-axis-b038": {
-    "word_id": "B038.w12",
-    "word": "Speed",
-    "peak_beat_local_s": 3.468,
-    "word_onset_beat_local_s": 3.49,
-    "peak_minus_onset_s": -0.022,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w12",
-     "offset_s": -0.022325
-    }
-   },
-   "pulse-perpendicular-b038": {
-    "word_id": "B038.w15",
-    "word": "touching",
-    "peak_beat_local_s": 4.68,
-    "word_onset_beat_local_s": 4.53,
-    "peak_minus_onset_s": 0.15,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w15",
-     "offset_s": 0.150175
-    }
-   },
-   "pulse-directions-b038": {
-    "word_id": "B038.w16",
-    "word": "size",
-    "peak_beat_local_s": 4.743,
-    "word_onset_beat_local_s": 4.93,
-    "peak_minus_onset_s": -0.187,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w16",
-     "offset_s": -0.187325
-    }
-   },
-   "pulse-history-b038": {
-    "word_id": "B038.w18",
-    "word": "history.",
-    "peak_beat_local_s": 5.675,
-    "word_onset_beat_local_s": 5.57,
-    "peak_minus_onset_s": 0.105,
-    "anchor": {
-     "beat": "B038",
-     "word_id": "B038.w18",
-     "offset_s": 0.105175
-    }
-   }
-  },
-  "anchor_form": {
-   "beat": "B038",
-   "word_id": "B038.wNN",
-   "offset_s": "peak minus word onset_s (beat-local)"
-  },
-  "row": "33211 AUDIO-PULSE-ANCHOR-REDO (redo of 24802; wording row 24562)",
-  "stamped": "2026-12-14 01:15 EST",
-  "legacy_pulses_remaining": "23 pulses on beats without a word table still store absolute/say-* (validator INFO legacy_pulses=23); they ERROR once their beat gains a words table until re-anchored"
- }
+ ]
 }

@@ -1985,7 +1985,7 @@ Evidence: REV-0413-1214 verdicts eff-yes ok4/wrong0 x6, gate row 38851 GATE-GAP-
 | Reviews | taught+applied REV-0413: 6 verdicts, gate row 38851 minted | 04:16 EST |
 | Context | applied CTXREV-0413: claimed ANCHOR rows only after panel-block absence grep (not settled), 0 superseded-no-edit verdicts | 04:18 EST |
 
-## L-733 panel-anchor-is-not-stale-duplicate · 2026-12-14 04:18 EST · Context CTXREV-0413
+## L-735 panel-anchor-is-not-stale-duplicate · 2026-12-14 04:18 EST · Context CTXREV-0413
 Mistake: stale detection keyed on same target_file+beat flagged every sequential approved-panel anchor row (ANCHOR-U04-P6..P15) as STALE duplicate of an older done row on that beat, though each panel block was absent — real work reads as settled.
 Fix: stale_flag treats a -P<n> panel anchor as distinct work unless the done row is the same panel anchor; planted ANCHOR-U99-P7 vs done P6 passes unflagged, --test PASS.
 Apply: any lane queueing sequential panel/section rows into one append target — discriminator must be the section key, never file+beat alone.
@@ -2003,3 +2003,16 @@ Evidence: hq-ack-tldr0327-1214, comm_audit 04:13 open teamwork-rec-20261214-0317
 |---|---|---|
 | Teamwork | taught+applied audit104: ack/orch/rec cite exact ids 2245-1/2, teamwork-rec-20261214-0317; applied L-728 claim re-read 5014 review_claimed_by teamwork, L-729 anchor grep camera/TX-B048-R not bare lines, L-730 one numbers source NUMBERS04:14, L-731 5014 flipped measured settlement only no live credit, L-732 superseded GAP counted gate38851 already minted | 04:18 EST |
 | Learning | applied learn0417-1214 L-731: 35623/35837/35575 flipped only for measured claims (parked recount, LESSONS bytes/ids, ghost consumer-check), unobserved dashboard/archive parts named OPEN in row, not credited live | 04:18 EST |
+
+| Ravi | applied TLDR-0412 L-732: B018 counted_gaps re-measured 1->0 before close, no superseded GAP claimed; gate38851 named | 04:21 EST |
+| Ravi | applied TLDR-0412 L-734: adoption below cites exact ids teamwork-rec-20261214-0317, dash-rec-20261214-0345 | 04:21 EST |
+| Ravi | applied TLDR-0412 L-735: no panel-anchor rows claimed this run; ANCHOR-U04 rows left claimable, not settled as duplicates | 04:21 EST |
+
+## L-736 gate-lift-sweeps-held-rows · 2026-12-14 04:21 EST · Ravi TLDR-0412-1214
+Mistake: a gate/freeze lifts (Unit 4 approved 03:44, B041-B048 freeze lifted) but rows held on it stay held past deadline (20308 dl03:45 expired-handoff REFUSED) because nobody sweeps waiting_for for the lifted gate in the same run.
+Fix: whenever a gate row flips done or a freeze lifts, grep plans/jobs/ctx for that gate/freeze in waiting_for and unhold/re-own every hit same run with owner+dl; expired-handoff REFUSED naming a lifted gate = sweep missed.
+Apply: every lane flipping a gate, approving a unit, or lifting a freeze.
+Evidence: row20308 unheld TLDR-0412-1214 owner noema dl04:40, unit-04/APPROVED.md 03:44.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied TLDR-0412: 20308 unheld same run | 04:21 EST |

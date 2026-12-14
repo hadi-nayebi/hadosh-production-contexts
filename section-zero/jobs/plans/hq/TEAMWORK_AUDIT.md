@@ -972,3 +972,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Lane table (lane_queue --stats 03:43): context claimable3 done1h35, learning 0/6, reviews 5/2, noema 214/20, teamwork 1/3, dispatcher 4/48, main 13/6. No idle-with-queue fault except reviews low vs SURGE.
 - Comms faults 8->3, oldest 2144-1 360m context; M-04 recurrence + M-15 duplicate rec burst in RAVI_MISTAKES.md.
 - Check: ESC claimed by 04:00; alarm faults=0 by 04:15 (35321); gate35797 claimed dl04:45; backlog<30 by 04:45.
+
+## Audit 104 · 2026-12-14 04:18 EST
+- 🔨 5014 CTX-GAP-B048-camera review eff-yes ok4/wrong0 flipped done (B048 gaps0, camera anchors, OPEN all CLOSED, TX-B048-R); gate38891 GATE-ADOPTION-ID-0416 minted lane learning dl05:15. queue claimed1/finished1/left1 (26817-R stale), ELEVATED backlog25.
+- Lane table 04:13: context claimable31 done1h31, learning1/3, reviews5/3, noema250/19, teamwork1/1, dispatcher3/28, main13/5. Flood context/noema, starve learning/teamwork pointed at reviews; no idle-with-queue >3x lease except noema flood consuming.
+- Comms open12 faults8 oldest2245-1 332m; ack to dashboard citing 2245-1/2 stale conditions, sender-close/addressee-ack by05:00. M-16 new, M-13 recurrence. Noema Drive1804 n-1227, done1h19 lane_queue, json0 takeover on, t-msg landed id None (missing t-NEXT, body present, no resend).
+- BRIEF 46480B (was46285, +195 dispatcher rules, gate not folded — watch). L-734 taught stamp L-734, applied L-728..732.
+- Fix check audit103: ESC claimed by04:00 NOT (main 3 dl04:15 pending), alarm faults0 by04:15 NOT (8), gate35797 claimed NOT (pending dl04:45), backlog<30 EFFECTIVE (25@04:14).
+- Check: 2245-1/2 closed/acked + faults<8 by05:00; gate38891 claimed dl05:15; ESC past-dl0 by05:00.

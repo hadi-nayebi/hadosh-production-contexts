@@ -1,0 +1,193 @@
+[
+ {
+  "job_id": "GATE-GAP-AUTOSETTLE-0413",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-GAP-B041-space.md",
+   "context/reports/REVIEW-CTX-GAP-B042-space.md",
+   "context/reports/REVIEW-CTX-GAP-B042-text.md",
+   "context/reports/REVIEW-CTX-GAP-B044-camera.md",
+   "context/reports/REVIEW-CTX-GAP-B044-space.md",
+   "context/reports/REVIEW-CTX-GAP-B048-space.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/38851.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-GAP-B041-space.md": [
+    0,
+    465
+   ],
+   "REVIEW-CTX-GAP-B042-space.md": [
+    0,
+    451
+   ],
+   "REVIEW-CTX-GAP-B042-text.md": [
+    0,
+    440
+   ],
+   "REVIEW-CTX-GAP-B044-camera.md": [
+    0,
+    520
+   ],
+   "REVIEW-CTX-GAP-B044-space.md": [
+    0,
+    435
+   ],
+   "REVIEW-CTX-GAP-B048-space.md": [
+    0,
+    425
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-0413 reviews 5004-5015 + L-732 + orch",
+  "enqueued_at": 1797239903.5117278
+ },
+ {
+  "job_id": "ESC-B026-RENDER-0410",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B026-RENDER-0410.md",
+   "jobs/ctx/38764.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B026-RENDER-0410.md": [
+    0,
+    1340
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0410 mint 38764/38804 dispatcher dl04:40 + ALLOC-0410 answering n-1217..n-1223"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: Drive a57ac1ef verified, rebased on current c3cda54b (nodes identical), stage_writer queued 1797240056197 spool!=base; render P10 1.351 P11 1.376 P18 1.477 P19 1.959 FAIL other-fragment blockers in row",
+  "enqueued_at": 1797239486.954213
+ },
+ {
+  "job_id": "AUDIO-U04-LOCKED-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B036.json",
+   "context/audio/onsets/B038.json",
+   "context/audio/onsets/B044.json",
+   "context/reports/AUDIO-U04-LOCKED-WORDS.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 183,
+  "beat_bytes": {
+   "AUDIO-U04-LOCKED-WORDS.md": [
+    0,
+    1278
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "staging ASR WER0 B036/B038/B044 both models, validator 0, onsets regenerated; no retake/enqueue (spool=base)",
+  "enqueued_at": 1797239946.8027477
+ },
+ {
+  "job_id": "TLDR-0412-1214",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "jobs/ctx/TLDR-0412-1214.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B018.md": [
+    46374,
+    46803
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B018 gap closed, 20308 unheld, ESC settled",
+  "enqueued_at": 1797239959.7136776
+ },
+ {
+  "job_id": "GATE-ADOPTION-ID-0416",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audit104 L-734 renumbered, audit records",
+  "enqueued_at": 1797240022.3891633
+ },
+ {
+  "job_id": "ESC-U04-CLEAN-0420",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39731.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0420 rulings: 39731 clean rebuild dl04:50, 35877 repointed, ALLOC-0420 freeze+privacy rulings answering n-1224..n-1228",
+  "enqueued_at": 1797240102.1114807
+ },
+ {
+  "job_id": "SYNC-MERGE-0422",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35877.md",
+   "jobs/ctx/36837.md",
+   "jobs/ctx/UPDF-FIX2-U14P11-1214.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0423",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/CHOREOGRAPHY_v7.md",
+   "context/units/unit-05/CLOCK_TABLE_v2.md",
+   "context/units/unit-05/v7work/make_shots_v7.py",
+   "context/units/unit-05/v7work/render/p1081.proj.json",
+   "context/units/unit-05/v7work/render/p1221.proj.json",
+   "context/units/unit-05/v7work/shots_u05_v7.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 1814,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "CHOREOGRAPHY_v7.md": [
+    0,
+    4733
+   ],
+   "CLOCK_TABLE_v2.md": [
+    0,
+    2276
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
