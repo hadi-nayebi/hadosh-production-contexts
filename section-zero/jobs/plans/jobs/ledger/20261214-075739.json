@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "LEARN-0713",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-STALE-REDO-0643.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "GATE-STALE-REDO-0643.md": [
+    0,
+    564
+   ]
+  },
+  "steps": [
+   "observe/done: learn0713 reviews TLDR-0557-1214-R/45766/37317-R eff-yes + gate45806 stale-redo exemption planted PASS + lessons L-750..752 applied, duplicate L-753 renumbered L-754"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "learn0713 lessons L-753/754 applied + HQ report learning-20261214-0713",
+  "enqueued_at": 1797251159.591594
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U05-1.md",
+   "jobs/ctx/41771.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "UPDF-APPLY-U05-1.md": [
+    0,
+    2281
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B049 to approved Unit5 v7, 123 superseded stamps, done-unreviewed",
+  "enqueued_at": 1797252546.7332535
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-3",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/UPDF-APPLY-U05-3.md",
+   "jobs/ctx/41851.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "B050.md": [
+    114217,
+    125346
+   ],
+   "UPDF-APPLY-U05-3.md": [
+    0,
+    709
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B050 to approved Unit5 v7, stamp 45 contradicting governing lines superseded",
+  "enqueued_at": 1797252788.0529728
+ },
+ {
+  "job_id": "SYNC-MERGE-0757",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41931.md",
+   "jobs/ctx/42051.md",
+   "jobs/ctx/42091.md",
+   "jobs/ctx/45192.md",
+   "jobs/ctx/45239.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0757",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

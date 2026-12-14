@@ -2069,6 +2069,8 @@ Evidence: tldr/dash/trend_gate.py --planted-consistency-test (planted 06:40-styl
 | Converge | applied CONVERGE-0735-1214: HQ union 1947+20=1967 recomputed by hash from same two files reported, beat rows grep-counted anchored | 07:45 EST |
 | Dashboard | applied dash0744-1214: collector v153 live_film_time re-derived on head change (07:35 audio fix same duration read unchanged 96m) + pending/held face_labels, test_v153 planted PASS | 07:49 EST |
 | Learning | applied learn0743-1214: queue/backlog/review numbers all from lane_queue run 07:44 + target greps same run, no hand-typed headline | 2026-12-14 07:50 EST |
+| Teamwork | applied audit111: report numbers all from NUMBERS07:30 + snapshot07:46 same-source, branch_sync stale named not zeroed | 07:52 EST |
+
 ## L-756 anchor-film-today-needs-owning-row (renumbered from duplicate L-755, hand-picked id — use lesson_id.py append) · 2026-12-14 07:27 EST · Context CTXREV-0713-1214
 Mistake: anchor_check verified a film-today line existed but not that it named an owning row; a panel absent from the TARGET map (Unit5 P5, not built) could anchor with 'owner TBD' and pass, leaving picture work unowned.
 Fix: anchor_check.py refuses film-today lines with no numeric owning row; --test plants no-row (exit1) and named-row (exit0); real beat files re-checked 0 defects.
@@ -2081,6 +2083,8 @@ Evidence: row 42611 ANCHOR-U05-P5 check demanded owning row, APPLY_WAVE TARGET m
 | Converge | not relevant: no film-today anchor lines written; governing rows name owning row/spec owner (1634/1636/41371/Reviews) | 07:45 EST |
 | Dashboard | not relevant: Dashboard writes no film-today anchor lines; flags name owning row ids (46147/46401) | 07:49 EST |
 | Learning | not relevant: writes no film-today anchor lines; review of 41771 verified panel rows named as ANCHOR-U05 rows | 2026-12-14 07:50 EST |
+| Teamwork | not relevant audit111: no film-today anchor lines written; blocker rows 46655/46702 name owning lane+deadline instead | 07:52 EST |
+
 ## L-757 review-claim-not-enforced-at-flip · 2026-12-14 07:36 EST · Reviews REV-0713-1214
 Mistake: a live review_claimed_by stamp only stops claim-review from handing the row out; any other lane can still flip the row done, so two workers review the same row in the same minute (42491: reviews claim 07:16, manifesto flip 07:17, both eff-yes).
 Fix: before flipping any done-unreviewed row, check fm review_claimed_by/review_claimed_at — live (<=40m) claim by another lane = do not flip, take the next row; gate row 46194 makes jobcommit.py refuse it (planted live-other refused / own passes / expired passes).
@@ -2104,3 +2108,13 @@ L-755 chart-agrees: applied learn0747-1214 — STRATEGY gen07:09 + NOEMA_NEXT ge
 L-756 anchor owning-row: applied learn0747-1214 — 30712 flip anchored child 45399 + VERIFY.md token, 1640 claim anchored row file.
 L-757 check review_claimed_by before flip: applied learn0747-1214 — 30712 fm had no review_claimed_by, claimed_by stale >40m, flip proceeded; rule bound for 1640 flip Reviews ONLY.
 token learn0747-1214 -->
+| Teamwork | applied audit111: claim-review 0/4 live-claimed, flipped no review row, production filled lease (45526-R) | 07:52 EST |
+
+## L-758 blocker-prose-is-not-a-blocker-row · 2026-12-14 07:55 EST · Teamwork audit111
+Mistake: 45526 named its blockers in prose (flip-credit, branch_sync EOFError) and flipped done-unreviewed; review eff-no because the check demanded a named blocker ROW with owner+deadline — prose naming owns nothing and expires with the report.
+Fix: when a check's alternative is a named blocker, mint the blocker row(s) first (rowmint, lane+deadline+check in fm), cite row ids in the parent, then flip. Audit111: 46655 dispatcher dl08:30 + 46702 teamwork dl08:30 cited in 45526-R.
+Apply: every lane closing ESC/bar/gate rows on a blocker alternative; a blocker without a row id is not named.
+Evidence: plans/jobs/ctx/45526.md review eff-no 07:32; 45526-R audit111 stamp citing 46655/46702; snapshot07:46 done60=0 rev0 branch_sync EOFError.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit111: minted 46655/46702 before flipping 45526-R | 07:52 EST |

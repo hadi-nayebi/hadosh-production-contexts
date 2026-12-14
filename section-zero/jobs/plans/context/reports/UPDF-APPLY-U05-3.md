@@ -1,0 +1,3 @@
+# UPDF-APPLY-U05-3 report
+STATS: gaps_closed=0 json_writes=0 superseded_stamps=45
+CLAIMS: plans/context/B050.md anchored to plans/context/units/unit-05-APPROVED-v7.pdf sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d (unit_pdf line pre-existed at B050.md:17, anchored grep = 1, sha recomputed match, not duplicated); locked line verbatim "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it." from plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:50 at B050.md:16; 45 governing lines contradicting panels P6/P108/P7/P120 stamped superseded by unit_pdf (unit-05/APPROVED.md); citegate exit 0; row 41851 flipped done-unreviewed.
