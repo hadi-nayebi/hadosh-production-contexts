@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "DASH-NOEMA-OVERFLOW-1632",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-NOEMA-OVERFLOW-1632.md",
+   "jobs/ctx/56138.md",
+   "jobs/ctx/56225.md",
+   "jobs/ctx/56479.md"
+  ],
+  "lines_added": 119,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-NOEMA-OVERFLOW-1632.md": [
+    0,
+    571
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: audit130 overflow re-lane 41451/41491/41531/41571 dispatcher, 55190 done-unreviewed, L-846, gate56225, orch/rec1719"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review batch REV-1743-1214 eff-no redo56479",
+  "enqueued_at": 1797286935.5167582
+ },
+ {
+  "job_id": "SYNC-MERGE-1813",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41691.md",
+   "jobs/ctx/41731.md",
+   "jobs/ctx/53289.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1813",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/converge-20261214-1808__converge__1808.md",
+   "hq/team_ravi/storage-20261214-1810__storage__1810.md",
+   "hq/team_ravi/tldr-20261214-1809-2__tldr__1809.md",
+   "hq/team_ravi/tldr-20261214-1809__tldr__1809.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
