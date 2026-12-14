@@ -1,0 +1,174 @@
+[
+ {
+  "job_id": "ANCHOR-U05-P110",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P110.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B053.1.md": [
+    19907,
+    21739
+   ],
+   "ANCHOR-U05-P110.md": [
+    0,
+    588
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P110 into B053.1.md",
+  "enqueued_at": 1797255149.6930234
+ },
+ {
+  "job_id": "ANCHOR-U05-P126",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/ANCHOR-U05-P126.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B054.md": [
+    217235,
+    219049
+   ],
+   "ANCHOR-U05-P126.md": [
+    0,
+    559
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor approved Unit 5 panel P126 into B054.md verbatim from desc_v7 + VISUAL_NARRATION_v7, film today names 41651, citegate 0",
+  "enqueued_at": 1797255149.867361
+ },
+ {
+  "job_id": "ANCHOR-U05-P21",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/ANCHOR-U05-P21.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B055.md": [
+    270926,
+    272621
+   ],
+   "ANCHOR-U05-P21.md": [
+    0,
+    428
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P21 into B055",
+  "enqueued_at": 1797255156.7518566
+ },
+ {
+  "job_id": "LAND-TOKEN-IN-TREE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24109.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review row 24109 effective yes ok5/wrong0 token-in-tree grep=3",
+  "enqueued_at": 1797255226.7457762
+ },
+ {
+  "job_id": "ANCHOR-U05-P20",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/ANCHOR-U05-P20.md",
+   "jobs/ctx/43731.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ANCHOR-U05-P20.md": [
+    0,
+    487
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P20 done-unreviewed: P20 approved panel anchored in B054.md",
+  "enqueued_at": 1797255248.9482377
+ },
+ {
+  "job_id": "ANCHOR-U05-P111",
+  "author": "ravi",
+  "files": [
+   "context/B053.1.md",
+   "context/reports/ANCHOR-U05-P111.md",
+   "jobs/ctx/43451.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ANCHOR-U05-P111.md": [
+    0,
+    588
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P111 into B053.1",
+  "enqueued_at": 1797255269.1883705
+ },
+ {
+  "job_id": "ANCHOR-U05-P134",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/ANCHOR-U05-P134.md",
+   "jobs/ctx/43811.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ANCHOR-U05-P134.md": [
+    0,
+    586
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P134 anchor into B055.md verbatim desc_v7+narration, film-today 41691, citegate 0",
+  "enqueued_at": 1797255275.3327787
+ },
+ {
+  "job_id": "SYNC-MERGE-0835",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24056.md",
+   "jobs/ctx/42891.md",
+   "jobs/ctx/42931.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 46,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
