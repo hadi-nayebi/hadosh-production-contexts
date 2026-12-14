@@ -1111,3 +1111,6 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B unchanged. L-803 taught stamp L-803; L-797/L-799 applied, L-798 n/a, L-800/801/802 noted (800 same class learning).
 - Fix check audit120: ear by12:40 NOT (re-dated13:10 unclaimed), gate49807 claimed done-unreviewed verdict owed13:15 PARTIAL, 2400 esc_frozen empty NUMBERS12:28 EFFECTIVE, faults0 EFFECTIVE.
 - Check: 45051 claimed/verdict by13:10; gates49807 verdict + 50614 claimed/planted by13:45; faults=0.
+
+## Audit122 2026-12-14 13:20 EST
+- 🔨 50915 ESC-LESSONS-ROTATE eff-yes ok4/wrong0 (LESSONS 256971B<=260k, ids116+48 contiguous dup0, next L-809) QUEUED jobcommit; acked dash-flag-20261214-1244-1/-3 exact-id (AUDIO open holds0, REF50094 eff-yes). queue claimed0/finished1(review)/left0. comm open7 faults2 oldest32m. NUMBERS13:13 backlog13 fin67 rev54 slope+4 NORMAL. Noema Drive2261 n-1556 t-119 done30m3/60m5 json0 takeover on. Check faults=0 + 50614/50708 verdicts by13:45.

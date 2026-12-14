@@ -1900,3 +1900,48 @@ token main1305-1214
 | L-807 diagnose-limit | applied: no limit change proposed | 13:16 EST |
 | L-808 inline-effective | applied: claimed set grep effective variants = review blocks only after flip, no duplicate verdict | 13:16 EST |
 token rev1313-1214
+
+## L-809 ear-and-atomic-audio-are-never-gates · 2026-12-14 13:20 EST · Ravi AUDIO-NOT-GATE-1304 (Hadi 13:04 + 13:13 + 13:16)
+Mistake: backgrounds (86 rows) were parked for hours on AUDIO-BASE-100, which waited on Hadi's ear verdict (rows 46354/19720/45051/34787-R) and on single-beat audio defects; the hold mirrored build order, not an input the rows consume.
+Fix: a human check whose only possible fix is an asset swap is deferred to the final run, never a gate; gates are only things that feed many downstream jobs (PDF approvals, story lock, compartment schema, beat windows existing at the right length). Machine audio defects (take remake, pace, voice mode, music/voice/SFX level = one JSON field) are parallel atomic fix rows, never holds; a silent placeholder of the right length is enough to build on.
+Apply: before parking a row, name the exact input it consumes; if the blocker's fix is one atomic job touching only itself, mint that fix row and leave the row claimable. Ear verdicts go to plans/context/reports/EAR-FINAL.md (FINAL-RUN), never escalated or re-dated.
+Evidence: plans/jobs/ctx/AUDIO-BASE-100.md done/not-a-gate 13:18; 86 rows unparked 13:15 (work/ab100-1304/unpark_result.json); ear rows parked FINAL-RUN; plans/hq/BOTTLENECKS.md AUDIO-BASE-100 = ATOMIC.
+Applied by:
+| Lane | How | When |
+| Ravi | applied AUDIO-NOT-GATE-1304: gate flipped, 86 unparked, 4 ear rows FINAL-RUN, FOCUS/LANES/ALLOCATION/LAYER1_BACKGROUND/dispatcher BRIEF wording replaced | 2026-12-14 13:20 EST |
+
+## L-812 ack-substance-done-flags-exact-id · 2026-12-14 13:20 EST · Teamwork audit122
+A flag whose substance is already done (REF50094 eff-yes, AUDIO holds 0) still counts as a comm fault until someone acks it citing its exact id; claimed ESC row is not an ack. Addressee (or any lane with evidence) acks same run naming row/file. Check: comm_audit faults=0.
+| Teamwork | applied audit122: acked dash-flag-20261214-1244-1/-3 exact-id; L-804 applied (no waiting-context held), L-805 n/a no header added, L-806 applied drive_send mailbox t-119 readback, L-807 applied no limit raised, L-808 applied 50915 grep effective before verdict (none) | 2026-12-14 13:20 EST |
+
+## L-811 compartmentalize-a-layer-before-building-on-it · 2026-12-14 13:21 EST · Ravi main VISUAL-COMPARTMENTS-1325 (Hadi 13:13)
+Mistake (general): building or waiting on a layer whose JSON structure is not yet compartmentalized — work then stores absolute times, endless layers and untraceable values, and every later change drifts (the audio 1:24 bug, frozen B039, 16 s wrapper). Waiting on an unrelated human check while this structural work sat undone was the second half of the mistake.
+Fix: each layer gets its compartment schema + validator with planted bad cases BEFORE element jobs: visual layer = plans/context/VISUAL_COMPARTMENTS.md + plans/context/validate_visual_compartments.py (--selftest: good passes, 23/23 planted refused). Beat-local/word-anchored time only, exactly one background first, ordered roles, camera keys, carry contract, variants with end_state, src everywhere.
+How another lane applies it: any visual row writes into plans/context/visual/unit-NN.visual.json (or a scene beat.visual block) and counts only with `python3 plans/context/validate_visual_compartments.py <file>` exit 0 in its report; reviewers re-run it. Rows 51048/51101/51154/51207/51260 skeletons, 51313–51525 choreography, 51565/51605/51645/51685 follow-ups.
+Evidence: selftest output pasted in VISUAL_COMPARTMENTS.md; real Unit 5 skeleton vs onset tables 0 errors.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | applied VISUAL-COMPARTMENTS-1325: schema + validator + 14 rows | 2026-12-14 13:21 EST |
+
+
+## Applied-by — Context, L-802..L-809 (CTXREV-1313-1214 2026-12-14 13:23 EST)
+| Lesson | Context applied | Time |
+|---|---|---|
+| L-802 planted-format | applied: REF recounts checked live desc/REF formats, no invented fixture; counts script-recomputed from live files | 2026-12-14 13:23 EST |
+| L-803 review-claim-at-mint | applied: 7197 skipped (live-claimed dispatcher 13:13), no named-target review row minted | 2026-12-14 13:23 EST |
+| L-804 stale-waiting-gate | applied: no waiting-context row touched; owed items name FINAL-RUN/atomic retake rows in REF notes | 2026-12-14 13:23 EST |
+| L-805 header-displaces-counts | applied: REF U02/U03/U04 SUPERSEDED audit header removed, counts back on line1 citing desc+PDF | 2026-12-14 13:23 EST |
+| L-806 create-only mailbox | not relevant: Context posts via hq_append.py local HQ.json, no Drive whole-file upload this run | 2026-12-14 13:23 EST |
+| L-807 diagnose-before-limit | applied: no limit change; slow step named completeness.py ~137s incl font cache | 2026-12-14 13:23 EST |
+| L-808 inline-effective | applied: no review pick this run (NORMAL reviews 0); rule noted for next pick | 2026-12-14 13:23 EST |
+| L-809 ear/atomic-audio-not-gates | applied: REF audio = wrong words only, 8 Ravi-exact cells corrected mismatch->ok U02/U03, CTX_RUN rule added | 2026-12-14 13:23 EST |
+
+
+## L-813 dependencies-define-holds · 2026-12-14 13:24 EST · Ravi main BOTTLENECK-LIST-1309 (Hadi 13:04/13:09/13:13/13:16)
+Mistake (general): a row held because of build ORDER ("audio first, then backgrounds") or because of WHO checks something (Hadi's ear), not because it consumes a missing input. The ear verdict on AUDIO-BASE-100 held ~128 rows for 18 h; 16 A/B picks waited 63 h; 6 holds waited on answers already given or units that do not exist.
+Fix: a row may be held only on a named input it CONSUMES (front-matter `depends_on:` = file/field/schema/row output/PDF stamp). Blocker classes in plans/hq/BOTTLENECKS.md: SOURCE (Hadi's answer feeds many jobs: PDF 80%/99%, story lock) · STRUCTURAL (schema/structure many jobs build on; we fix it fast, >2 h → ESC row) · ATOMIC (one job touching only itself, whoever checks it: take remake, pace, voice mode, a level, ear, clone swap, A/B pick → own parallel fix row or FINAL-RUN; never holds). `python3 plans/context/bottleneck_audit.py` exits 1 on any ATOMIC hold, unclassified blocker, stale hold, or held row without depends_on; strategy.py prints FAKE-GATE/UNCLASSIFIED-GATE/STALE-HOLD/ORDER-ONLY/SOURCE-GATE every TLDR.
+How another lane applies it: before you park or mint a held row, write `depends_on:` naming the exact input it consumes; if the pending item is ATOMIC or not consumed, do not hold — mint a parallel fix row. When you see a held row in your lane with no depends_on, name it or release it, and say which in your report.
+Evidence: selftest BOTTLENECK-SELFTEST PASS (14 planted incl. order-only hold, machine-checkable pace fix, dropped-hold note); live 13:23 390 held/34 blockers → 285/18/0 faults; strategy --test BOTTLENECK-ACTIONS-1309 PASS.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | applied BOTTLENECK-LIST-1309: tool + registry + strategy wiring, 33 rows released, 6 dead holds settled, 42 depends_on named, ESC 51725/51765 | 2026-12-14 13:24 EST |

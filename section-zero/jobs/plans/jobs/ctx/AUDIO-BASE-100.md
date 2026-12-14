@@ -16,7 +16,7 @@ tier: T0
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
-pending 7 EST AUDIO-BASE-100
+done 8 EST AUDIO-BASE-100
 
 # AUDIO-BASE-100 — audio base layer machine checks (NO LONGER A GATE since 2026-12-14 13:15)
 Minted MANIFESTO-1600: 11 LAYER-BG rows wait on AUDIO-BASE-100 (plans/context/LAYER1_BACKGROUND.md:6,47) but no such row existed in plans/jobs/ctx/ — gate with no owner. Hadi 2026-12-13 15:49: no visual layer until audio base verified 100% perfect.

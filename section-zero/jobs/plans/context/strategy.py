@@ -288,6 +288,53 @@ def review_eligible(allr, now=None):
     # surface, never silently publish a different eligible count.
     return review_eligible_by_lane(allr, now=now)
 
+def bottlenecks_summary(res=None):
+    """BOTTLENECK-LIST-1309 (Hadi 2026-12-14 13:09/13:13/13:16): the TLDR investigates bottlenecks every run.
+    Compact view of bottleneck_audit.audit() for STRATEGY.json/NUMBERS.json + action lines."""
+    try:
+        if res is None:
+            import bottleneck_audit as ba
+            res = ba.audit()
+        bl = res.get('blockers', [])
+        def brief(b): return {'blocker': b['blocker'], 'class': b['class'], 'fanout': b['fanout'], 'transitive': b.get('transitive'),
+                              'owner': b.get('owner'), 'age_h': b.get('age_h'), 'rows': b['rows'][:12]}
+        dep = res.get('dep_faults', [])
+        return {'generated_at': res.get('generated_at'), 'held_rows': res.get('held_rows'), 'blockers': len(bl), 'faults': res.get('faults'),
+                'fake_gates': [brief(b) for b in bl if b.get('fault') == 'FAKE-GATE'],
+                'unclassified': [brief(b) for b in bl if b.get('fault') == 'UNCLASSIFIED'],
+                'stale_holds': [brief(b) for b in bl if b.get('fault') == 'STALE-HOLD'],
+                'order_only': [x['row'] for x in dep if x['fault'] == 'ORDER-ONLY'][:20],
+                'atomic_dep': [x['row'] for x in dep if x['fault'] == 'ATOMIC-DEP'][:20],
+                'source_gates': [brief(b) for b in sorted((b for b in bl if b['class'] == 'SOURCE'), key=lambda b: -b['transitive'])][:3],
+                'structural_over_2h': [brief(b) for b in bl if b['class'] == 'STRUCTURAL' and (b.get('age_h') or 0) > 2],
+                'tool': 'python3 plans/context/bottleneck_audit.py (exit 1 = fault; --release applies)', 'registry': 'plans/hq/BOTTLENECKS.md'}
+    except Exception as e:
+        return {'error': f'{type(e).__name__}: {e}'}
+
+
+def bottleneck_actions(bn):
+    acts = []
+    if not bn:
+        return acts
+    if bn.get('error'):
+        return [f"BOTTLENECK-AUDIT-ERROR {bn['error']} → fix plans/context/bottleneck_audit.py this run"]
+    for b in bn.get('fake_gates', []):
+        acts.append(f"FAKE-GATE {b['blocker']} holds {b['fanout']} rows → release (python3 plans/context/bottleneck_audit.py --release; ATOMIC never holds, gets its own parallel fix row) rows {' '.join(b['rows'])}")
+    for b in bn.get('unclassified', []):
+        acts.append(f"UNCLASSIFIED-GATE {b['blocker']} {b['fanout']} rows → classify in BOTTLENECKS.md (rows {' '.join(b['rows'])})")
+    for b in bn.get('stale_holds', []):
+        acts.append(f"STALE-HOLD {b['blocker']} gate done, {b['fanout']} rows still held → release (rows {' '.join(b['rows'])})")
+    if bn.get('order_only'):
+        acts.append(f"ORDER-ONLY {len(bn['order_only'])} held rows name no consumed input (depends_on) → release or name it (Hadi 13:16): {' '.join(bn['order_only'])}")
+    if bn.get('atomic_dep'):
+        acts.append(f"ATOMIC-DEP {len(bn['atomic_dep'])} rows depend only on an ATOMIC item → release: {' '.join(bn['atomic_dep'])}")
+    for b in bn.get('source_gates', []):
+        acts.append(f"SOURCE-GATE {b['blocker']} fan-out {b['fanout']} owner {b['owner']} age {b['age_h']}h → push to Hadi (80%/99%)")
+    for b in bn.get('structural_over_2h', []):
+        acts.append(f"STRUCTURAL-OLD {b['blocker']} fan-out {b['fanout']} age {b['age_h']}h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open")
+    return acts
+
+
 def measure():
     import lane_queue as lq
     now = datetime.datetime.now()
@@ -308,7 +355,8 @@ def measure():
     except Exception: load5 = 0.0
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'generated_at': now.strftime('%Y-%m-%d %H:%M EST'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
             'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'esc_frozen_proof': esc_frozen, 'oldest10': oldest_done_unreviewed(allr, now),
-            'review_eligible': review_eligible_by_lane(allr, now=now), **flippable_backlog(allr), 'load_ratio': round(load5 / CPUS, 2)}
+            'review_eligible': review_eligible_by_lane(allr, now=now), **flippable_backlog(allr), 'load_ratio': round(load5 / CPUS, 2),
+            'bottlenecks': bottlenecks_summary()}
 
 def decide(m, hist):
     prev = hist[-1] if hist else {}
@@ -354,6 +402,7 @@ def decide(m, hist):
         if prev_mode == 'NORMAL': effective = m['backlog'] <= max(40, prev.get('backlog', 0))
         else: effective = m['backlog'] < prev.get('backlog', 0)
     changed = [f'initial strategy: review {mode}'] if not prev else [f'review mode {prev_mode} → {mode}'] if mode != prev_mode else []
+    acts += bottleneck_actions(m.get('bottlenecks'))
     # ESC-STALE-ALLOC-1240: TLDR allocation asks carry the same stamp as
     # oldest10/ESC entries (generated_at + flipped/landed-since at generation).
     gen = m.get('generated_at') or ((m.get('t') + ' EST') if m.get('t') else '')
@@ -399,6 +448,9 @@ def write(s):
           '', f"## Other problems → actions (allocation asks generated_at {s.get('generated_at')}, flipped_since/landed_since False at generation — re-check row status/updated vs state_at_generation before acting, ESC-STALE-ALLOC-1240)"] + [f"- {x} [generated_at {s.get('generated_at')} flipped_since=False landed_since=False]" for x in (s['actions'] or ['none'])] + \
          ['', '## oldest-10 done-unreviewed, flippable only — frozen B041-B048 + settled/held excluded, row fm prefetched (lanes take top-down, no separate row fetch; ESC-STRATEGY-OLDEST-2250 + ESC-GH-PREFETCH-0340)'] + \
          ([f"- row {x.get('row')} {x.get('id')} beat {x.get('beat')} status {x.get('status')} lane {x.get('lane')} producer {','.join(x.get('producer') or [])} target {x.get('target_file')} age {x.get('age_h')}h updated {x.get('updated')} generated_at {x.get('generated_at')} flipped_since={x.get('flipped_since')} landed_since={x.get('landed_since')} state_at_generation {x.get('state_at_generation')}" for x in (s.get('oldest10') or [])] or ['- none']) + \
+         ['', '## Bottlenecks (bottleneck_audit.py, registry plans/hq/BOTTLENECKS.md; Hadi 13:16: dependencies define holds, never order)'] + \
+         [f"- held {(s.get('bottlenecks') or {}).get('held_rows')} · blockers {(s.get('bottlenecks') or {}).get('blockers')} · faults {(s.get('bottlenecks') or {}).get('faults')}"] + \
+         [f"- SOURCE {b['blocker']} fan-out {b['fanout']} owner {b['owner']} age {b['age_h']}h" for b in (s.get('bottlenecks') or {}).get('source_gates', [])] + \
          ['', '## Changed this run'] + [f'- {x}' for x in (s['changed'] or [f"mode {s['review_mode']} kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why"])] + \
          ['', '## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason'] + [f'- {x}' for x in (s.get('recs') or ['none received — a lane missing its rec is a fault the TLDR names'])] + \
          ['', 'Bands: NORMAL <40 · ELEVATED >40 or projected >60 or oldest >2 h or backlog>=35 with finished/h>reviewed/h (GATE-STRATEGY-INFLOW-0213) · SURGE >90 or projected >120 or oldest >4 h. Down only below 30 / 70 with slope ≤0 and flow ≤0. Held 3 runs still worsening → one step up.']
@@ -420,7 +472,8 @@ def write_numbers(s):
          'backlog': s['backlog'], 'backlog_flippable': s.get('backlog_flippable'), 'backlog_frozen': s.get('backlog_frozen'), 'backlog_settled': s.get('backlog_settled'), 'backlog_rule': 'ALL rows status done-unreviewed (front matter)',
          'oldest_h': s['oldest_h'], 'finished_1h': s['finished_1h'], 'reviewed_1h': s['reviewed_1h'],
          'slope_per_h': s['slope_per_h'], 'review_mode': s['review_mode'], 'claimable': s['claimable'],
-         'review_eligible': s.get('review_eligible', {}), 'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'esc_frozen_proof': s.get('esc_frozen_proof', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
+         'review_eligible': s.get('review_eligible', {}), 'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'esc_frozen_proof': s.get('esc_frozen_proof', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf,
+         'bottlenecks': s.get('bottlenecks', {})}
     json.dump(n, open(os.path.join(HQ, 'NUMBERS.json'), 'w'), indent=1, ensure_ascii=False)
 
 def history():
@@ -643,6 +696,16 @@ def test():
         ok &= ok_denom
     finally:
         _lq3.CTX = _old_ctx; _lq3._ROWS_CACHE.clear()
+    # BOTTLENECK-LIST-1309 planted: an ATOMIC gate holding rows and an unclassified gate must print action lines
+    _bn = bottlenecks_summary({'generated_at': 'x', 'held_rows': 3, 'faults': 2, 'dep_faults': [],
+                               'blockers': [{'blocker': 'HADI-EAR', 'class': 'ATOMIC', 'fanout': 2, 'transitive': 2, 'owner': 'hadi', 'age_h': 3.0, 'rows': ['1', '2'], 'fault': 'FAKE-GATE'},
+                                            {'blocker': 'MYSTERY', 'class': 'UNCLASSIFIED', 'fanout': 1, 'transitive': 1, 'owner': '?', 'age_h': 1.0, 'rows': ['3'], 'fault': 'UNCLASSIFIED'},
+                                            {'blocker': 'HADI-PDF-STAMP', 'class': 'SOURCE', 'fanout': 9, 'transitive': 9, 'owner': 'hadi', 'age_h': 5.0, 'rows': ['4'], 'fault': None}]})
+    _ba = bottleneck_actions(_bn)
+    ok_bn = (any(a.startswith('FAKE-GATE HADI-EAR holds 2 rows → release') for a in _ba) and
+             any(a.startswith('UNCLASSIFIED-GATE MYSTERY 1 rows → classify in BOTTLENECKS.md') for a in _ba) and
+             any(a.startswith('SOURCE-GATE HADI-PDF-STAMP fan-out 9 owner hadi age 5.0h') for a in _ba))
+    print('BOTTLENECK-ACTIONS-1309', 'PASS' if ok_bn else 'FAIL', len(_ba)); ok &= ok_bn
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':

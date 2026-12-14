@@ -51,11 +51,12 @@ OTHER_WORKER = {'45051', '34787', '34787-R', '46354', '19720', 'AUDIO-BASE-100'}
 
 KEY_RULES = [  # (key, regex over hold text) — order matters only for readability
     ('AUDIO-BASE-100', r'AUDIO-BASE-100'),
+    ('AUDIO-BASE-100', r'\baudio gate\b'),
     ('JSON-COMPARTMENTS', r'JSON-COMPARTMENTS(?! gate is done)'),
     ('FINAL-RUN', r'FINAL-RUN|no clone voice until'),
     ('RETIRED-BEAT', r'RETIRED-BEAT'),
     ('PIPELINE_V2', r'^PIPELINE_V2$'),
-    ('HADI-PDF-STAMP', r'visual stamp|approved PDF|Hadi (visual )?stamp|PDF stamped|unit PDF stamp'),
+    ('HADI-PDF-STAMP', r'visual stamp|approved PDF|approved unit-?\d+ PDF|Hadi (visual )?stamp|PDF stamped|unit PDF stamp'),
     ('HADI-UNIT-BOUNDARY', r'boundary'),
     ('HADI-AB-PICK', r'ALT-SELECT|Hadi picks|\bA/B pick'),
     ('HADI-EAR', r'\bears?\b(?! *=)|human ear|ear check|ear verdict|intonation'),
@@ -63,9 +64,10 @@ KEY_RULES = [  # (key, regex over hold text) — order matters only for readabil
     ('PLAN-READY', r'plan_ready|plan-ready'),
     ('FROZEN-B041-B048', r'\bfrozen\b'),
     ('PICTURE-NODES', r'PICTURE-NODES|picture nodes|picture layer landing'),
-    ('STAGING-BLOB', r'pristine staging|stage_writer _landed'),
+    ('STAGING-BLOB', r'pristine (staging|root)|stage_writer _landed'),
     ('CAMERA-DECISION', r'decision on where'),
 ]
+LITERAL_KEYS = ('HADI-PDF-STAMP', 'HADI-UNIT-BOUNDARY', 'PLAN-READY', 'PICTURE-NODES', 'CAMERA-DECISION', 'STAGING-BLOB', 'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-ATOMIC')
 GATE_ROWS = {'AUDIO-BASE-100', 'FINAL-RUN', 'RETIRED-BEAT', 'JSON-COMPARTMENTS'}
 ROW_RE = re.compile(r'\b(?:rows?|predecessors?|row:?)\s*(\d{3,5}(?:-R\d?)?)', re.I)
 
@@ -91,7 +93,11 @@ def parse(path):
 
 
 def hold_text(d):
-    w = d.get('waiting_for') or d.get('hold') or d.get('parked_reason') or d.get('waiting_for_prev') or ''
+    # waiting_for_prev is history, never a live hold (13:18: 20555/20595 pending were read as held)
+    w = d.get('waiting_for') or d.get('hold') or d.get('parked_reason') or ''
+    s = d.get('status') or ''
+    if not w and (s.startswith('waiting') or s.startswith('blocked') or s == 'parked'):
+        w = ' '.join(x for x in (d.get('after', ''), d.get('deadline', '') if 'gate' in d.get('deadline', '') else '') if x)
     if not w and d.get('status') == 'waiting-hadi':
         w = d.get('id', '') + ' ' + d['_body'][:300]
     return w
@@ -99,15 +105,20 @@ def hold_text(d):
 
 def keys_of(d):
     w = hold_text(d)
+    # TLDR-1312: a dropped-hold note is not a hold ('atomic HADI-EAR dropped per ...')
+    w = re.sub(r'\([^)]*\b(dropped|not a gate|cleared)\b[^)]*\)', '', w, flags=re.I)
     me = d['_file']
     ks = set()
     for k, rx in KEY_RULES:
         if re.search(rx, w, re.I if k != 'PIPELINE_V2' else 0):
             ks.add(k)
+    for lit in LITERAL_KEYS:  # a key written by name ('held by HADI-PDF-STAMP') is that key
+        if re.search(r'(?<![A-Z0-9-])' + re.escape(lit) + r'(?![A-Z0-9-])', w):
+            ks.add(lit)
     if d.get('id', '').upper().startswith('ALT-SELECT'):
         ks.add('HADI-AB-PICK')
     if 'FINAL-RUN' in ks:  # a deferrable item parked at FINAL-RUN is at its legitimate home, not a gate
-        ks -= {'HADI-EAR', 'HADI-AB-PICK'}
+        ks -= {'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-BASE-100', 'AUDIO-ATOMIC'}
     for r in ROW_RE.findall(w):
         if r.lstrip('0') != me.lstrip('0') and r not in ks:
             ks.add('row:' + r)
@@ -220,15 +231,39 @@ def audit(ctx=CTX, reg_path=REG):
             continue
         for f in b['rows']:
             d, ks, w = held[f]
-            other = [k for k in ks if k != b['blocker'] and classify(k, reg) not in ('ATOMIC',)]
+            stale = {x['blocker'] for x in blockers if x['fault'] == 'STALE-HOLD'}
+            other = [k for k in ks if k != b['blocker'] and classify(k, reg) not in ('ATOMIC',) and k not in stale]
             itself = bool(re.search(r'ALT-SELECT|EAR|CLONE', d.get('id', ''), re.I))
-            mine = f not in OTHER_WORKER and 'AUDIO-BASE-100' not in ks
+            ab_done = str((rows.get('AUDIO-BASE-100') or {}).get('status', '')).startswith('done')
+            mine = f not in OTHER_WORKER and ('AUDIO-BASE-100' not in ks or ab_done)  # its worker finished once the gate row is done
             release.append({'row': f, 'id': d.get('id'), 'blocker': b['blocker'],
                             'action': 'park FINAL-RUN (the deferrable item itself)' if itself else
                                       ('drop hold, still held by ' + ','.join(sorted(other)) if other else 'release -> pending'),
                             'other_holds': sorted(other), 'itself': itself, 'apply_here': mine})
-    faults = [b for b in blockers if b['fault']]
-    return {'generated_at': now.strftime('%Y-%m-%d %H:%M EST'), 'held_rows': len(held), 'blockers': blockers,
+    # Hadi 13:16: DEPENDENCIES define holds, never build/definition order. A held row must name the
+    # input it consumes in front-matter `depends_on:`; none -> ORDER-ONLY fault; an ATOMIC input -> ATOMIC-DEP.
+    dep_faults = []
+    for f, (d, ks, w) in held.items():
+        cls = {classify(k, reg) for k in ks}
+        if cls <= {'END', 'RETIRED'}:
+            continue  # parked at its legitimate home or superseded: not a hold on anything live
+        dep = (d.get('depends_on') or '').strip()
+        if not dep:
+            dep_faults.append({'row': f, 'id': d.get('id'), 'fault': 'ORDER-ONLY', 'keys': sorted(ks)})
+            continue
+        dks, _ = keys_of({'waiting_for': dep, '_file': f, 'id': '', '_body': ''})
+        dcls = {classify(k, reg) for k in dks}
+        if dks and dcls <= {'ATOMIC'}:
+            dep_faults.append({'row': f, 'id': d.get('id'), 'fault': 'ATOMIC-DEP', 'keys': sorted(dks)})
+    for r in dep_faults:
+        if any(x['row'] == r['row'] for x in release):
+            continue
+        d, ks, w = held[r['row']]
+        release.append({'row': r['row'], 'id': r['id'], 'blocker': r['fault'],
+                        'action': 'release -> pending (hold names no consumed input)', 'other_holds': [],
+                        'itself': False, 'apply_here': r['row'] not in OTHER_WORKER and ('AUDIO-BASE-100' not in ks or str((rows.get('AUDIO-BASE-100') or {}).get('status', '')).startswith('done'))})
+    faults = [b for b in blockers if b['fault']] + dep_faults
+    return {'dep_faults': dep_faults, 'generated_at': now.strftime('%Y-%m-%d %H:%M EST'), 'held_rows': len(held), 'blockers': blockers,
             'faults': len(faults), 'release': release, 'registry_size': len(reg)}
 
 
@@ -282,6 +317,44 @@ def apply_release(res, ctx=CTX, stamp=''):
     return done
 
 
+DEP_TEXT = {'HADI-PDF-STAMP': 'unit PDF visual stamp/approval (panels this row draws from)',
+            'HADI-UNIT-BOUNDARY': 'unit boundary decision (which beats this row covers)',
+            'JSON-COMPARTMENTS': 'compartment schema (beat-local fields this row writes)',
+            'PLAN-READY': 'closed gap lines in the beat plan this row builds from',
+            'PICTURE-NODES': 'picture nodes this row layers on', 'CAMERA-DECISION': 'camera-key location decision',
+            'FROZEN-B041-B048': 'main release of the B041-B048 freeze'}
+
+
+def backfill(res, ctx=CTX, reg_path=REG, stamp=''):
+    """One-time migration (13:16): name the consumed input for rows whose holds are real (SOURCE/STRUCTURAL)."""
+    reg = registry(reg_path); done = []
+    for r in res['dep_faults']:
+        if r['fault'] != 'ORDER-ONLY':
+            continue
+        parts = []
+        for k in r['keys']:
+            c = classify(k, reg)
+            if c not in ('SOURCE', 'STRUCTURAL'):
+                continue
+            if k.startswith('row:'):
+                g = parse(os.path.join(ctx, k[4:] + '.md')) or parse(os.path.join(ctx, k[4:].zfill(4) + '.md')) or {}
+                if str(g.get('status', '')).startswith('done'):
+                    continue  # stale predecessor: not a consumed missing input
+                parts.append(f"row {k[4:]} output ({g.get('target_file') or g.get('id') or '?'})")
+            else:
+                parts.append(f"{k}: {DEP_TEXT.get(k, k)}")
+        if not parts:
+            continue
+        p = os.path.join(ctx, r['row'] + '.md'); t = open(p).read()
+        fm, body = t.split('---', 2)[1], t.split('---', 2)[2]
+        dep = '; '.join(parts).replace('"', "'")
+        fm = fm.rstrip('\n') + f'\ndepends_on: "{dep}"\n'
+        open(p, 'w').write('---' + fm + '---' + body.rstrip('\n') +
+                           f"\n\n- BOTTLENECK-AUDIT {stamp}: depends_on named from its hold (Hadi 13:16 dependencies-not-order): {dep}\n")
+        done.append(r['row'])
+    return done
+
+
 def selftest():
     import tempfile, shutil
     tmp = tempfile.mkdtemp()
@@ -292,27 +365,37 @@ def selftest():
     def w(n, fm):
         open(os.path.join(ctx, n + '.md'), 'w').write('---\nid: R' + n + '\nrow: ' + n + '\nupdated: "2026-12-14 10:00 EST"\n' + fm + '\n---\nbody\n')
     w('9001', 'status: parked\nwaiting_for: "human ear check on B040 by Hadi"')          # held on ear -> FAKE-GATE
-    w('9002', 'status: parked\nwaiting_for: "Hadi visual stamp on unit-09 PDF"')         # PDF stamp -> ok SOURCE
-    w('9003', 'status: parked\nwaiting_for: "MYSTERY-GATE-Q passes"')                    # unclassified -> fault
+    w('9002', 'status: parked\nwaiting_for: "Hadi visual stamp on unit-09 PDF"\ndepends_on: "unit-09 PDF panels P1-P4"')         # PDF stamp -> ok SOURCE
+    w('9003', 'status: parked\nwaiting_for: "MYSTERY-GATE-Q passes"\ndepends_on: "mystery schema file"')                    # unclassified -> fault
     w('9004', 'id2: x\nstatus: waiting-hadi')                                            # ALT-SELECT
     open(os.path.join(ctx, '9004.md'), 'w').write('---\nid: ALT-SELECT-B999\nrow: 9004\nstatus: waiting-hadi\nupdated: "2026-12-14 10:00"\n---\nHadi picks A or B\n')
-    w('9005', 'status: parked\nwaiting_for: "row 9002 lands + Hadi visual stamp"')      # transitive through 9002? (row dep)
+    w('9005', 'status: parked\nwaiting_for: "row 9002 lands + Hadi visual stamp"\ndepends_on: "row 9002 output panels"')      # transitive through 9002? (row dep)
     w('9006', 'status: pending\nwaiting_for: "row 9006 owner reviews dl 2026-12-14 13:30 EST"')  # ownership note -> not held
     w('9007', 'status: parked\nwaiting_for: "FINAL-RUN"')                                 # END ok
-    w('9008', 'status: parked\nwaiting_for: "B040 pace retake lands (machine check)"')     # Hadi 13:13: machine-checkable but ATOMIC -> fault
+    w('9008', 'status: parked\nwaiting_for: "B040 pace retake lands (machine check)"')
+    w('9012', 'status: parked\nwaiting_for: "held by row 9002 (atomic HADI-EAR dropped per Hadi)"\ndepends_on: "row 9002 output"')  # dropped note != hold     # Hadi 13:13: machine-checkable but ATOMIC -> fault
+    w('9009', 'status: parked\nwaiting_for: "row 9002 lands first (build order)"\ndepends_on: ""')   # 13:16 order-only hold -> fault
+    w('9010', 'status: parked\nwaiting_for: "Hadi visual stamp on unit-09"\ndepends_on: "HADI-PDF-STAMP unit-09 panels P1-P4"')  # named input -> ok
+    w('9011', 'status: parked\nwaiting_for: "Hadi visual stamp on unit-09"\ndepends_on: "final ear-approved take of B040"')    # ATOMIC input -> fault
     ok = True
     res = audit(ctx, reg)
     by = {b['blocker']: b for b in res['blockers']}
     t1 = by.get('HADI-EAR', {}).get('fault') == 'FAKE-GATE'
-    t2 = by.get('HADI-PDF-STAMP', {}).get('fault') is None and by['HADI-PDF-STAMP']['class'] == 'SOURCE' and by['HADI-PDF-STAMP']['fanout'] == 2
+    t2 = by.get('HADI-PDF-STAMP', {}).get('fault') is None and by['HADI-PDF-STAMP']['class'] == 'SOURCE' and by['HADI-PDF-STAMP']['fanout'] == 4
     t3 = any(b['class'] == 'UNCLASSIFIED' and '9003' in b['rows'] for b in res['blockers'])
     t4 = by.get('HADI-AB-PICK', {}).get('fault') == 'FAKE-GATE'
     t5 = not any('9006' in b['rows'] for b in res['blockers'])
     t6 = by.get('FINAL-RUN', {}).get('fault') is None
-    t7 = by.get('row:9002', {}).get('fanout') == 1
+    t7 = by.get('row:9002', {}).get('fanout') == 3
+    t7d = by.get('HADI-EAR', {}).get('fanout') == 1  # TLDR-1312: dropped-hold note is not a hold
     t7b = by.get('AUDIO-ATOMIC', {}).get('fault') == 'FAKE-GATE'
+    t7c = '9009' not in by.get('HADI-EAR', {}).get('rows', [])
+    df = {x['row']: x['fault'] for x in res['dep_faults']}
+    t7c = df.get('9009') == 'ORDER-ONLY' and '9010' not in df and df.get('9011') == 'ATOMIC-DEP'
     for name, v in [('ear-held->FAKE-GATE', t1), ('pdf-stamp->SOURCE ok', t2), ('unclassified->fault', t3),
-                    ('ab-pick->FAKE-GATE', t4), ('ownership-note not held', t5), ('FINAL-RUN END ok', t6), ('row dep fanout', t7), ('machine-checkable pace fix->ATOMIC FAKE-GATE (13:13)', t7b)]:
+                    ('ab-pick->FAKE-GATE', t4), ('ownership-note not held', t5), ('FINAL-RUN END ok', t6), ('row dep fanout', t7), ('machine-checkable pace fix->ATOMIC FAKE-GATE (13:13)', t7b),
+              ('order-only hold->ORDER-ONLY, named input ok, ATOMIC input->ATOMIC-DEP (13:16)', t7c),
+              ('dropped-hold note not counted as a hold', t7d)]:
         print(('PASS ' if v else 'FAIL ') + name); ok &= bool(v)
     # release: 9001 -> pending (not itself), 9004 -> parked FINAL-RUN (itself)
     rel = apply_release(res, ctx, '2026-12-14 13:30 EST')
@@ -334,6 +417,11 @@ if __name__ == '__main__':
     if '--selftest' in sys.argv:
         selftest()
     res = audit()
+    if '--backfill' in sys.argv:
+        stamp = now_ny().strftime('%Y-%m-%d %H:%M EST')
+        res['backfilled'] = backfill(res, stamp=stamp)
+        print('  backfilled depends_on:', len(res['backfilled']), ' '.join(res['backfilled']))
+        res = audit()
     if '--release' in sys.argv:
         stamp = now_ny().strftime('%Y-%m-%d %H:%M EST')
         res['released'] = apply_release(res, stamp=stamp)
@@ -345,6 +433,10 @@ if __name__ == '__main__':
     else:
         print(f"🚧 bottlenecks {res['generated_at']}: held rows {res['held_rows']} · blockers {len(res['blockers'])} · faults {res['faults']}")
         print(table(res))
+        dfc = {}
+        for x in res['dep_faults']:
+            dfc[x['fault']] = dfc.get(x['fault'], 0) + 1
+        print('  dependency faults (Hadi 13:16, depends_on):', dfc or 'none')
         for r in res['release']:
             print(f"  release {r['row']} {r['id']} ({r['blocker']}): {r['action']}" + ('' if r['apply_here'] else ' [AUDIO-BASE-100 worker owns]'))
         if res.get('released'):
