@@ -29,6 +29,10 @@
     "camera-shutter": {
      "path": "assets/audio/sfx/camera-shutter.wav",
      "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff"
+    },
+    "screen-dot": {
+     "path": "system/scenes/assets/unit-04/screen-dot.png",
+     "sha256": "4dd870ac9743a326865c68fc4e50b2e237eb37175abd37443b2aaae4789e58e7"
     }
    },
    "carry_in": [
@@ -2510,10 +2514,34 @@
        "entry": {
         "kind": "carry"
        },
-       "why": "one pale dot centred on the dark screen, fill #F7F0D8 on screen #101418 = 16.2:1 contrast (>= 4.5:1 floor, FEEL_AND_PACING legibility); diameter >=28 px on 1280x720 master at +0.25 s = 9.0 px on a 412 px-wide phone, growing monotonically with the push-in to >=50 px master (16.1 px phone) at the P18 moment 334.01 s, never shrinking or dimming; centre stays above the subtitle band (screen centre y=360 of 720 when it fills the frame)",
+       "why": "one pale dot centred on the dark screen: asset screen-dot (disc fill #F7F0D8) in box [615,335,50,50] on the 1280x720 master = 50 px diameter, 16.1 px on a 412 px-wide phone, centre (640,360) above the subtitle band; screen #101418, contrast 16.2:1 (>= 4.5:1 floor, FEEL_AND_PACING legibility); at the P18 moment 334.01 s the screen fills the frame and the dot reads at phone size; push-in continuous into B049, no cut/reset/dimming (screen-push carry, camera key 3.91)",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/shared/FEEL_AND_PACING.md legibility floor",
        "exit": {
         "kind": "carry"
+       },
+       "asset": "screen-dot",
+       "box": [
+        615,
+        335,
+        50,
+        50
+       ],
+       "geometry": {
+        "shape": "disc",
+        "centre_master_px": [
+         640,
+         360
+        ],
+        "diameter_master_px": 50,
+        "diameter_phone_412px": 16.1,
+        "fill": "#F7F0D8",
+        "screen_fill": "#101418",
+        "contrast_ratio": 16.2,
+        "contrast_floor": 4.5,
+        "master": [
+         1280,
+         720
+        ]
        }
       },
       {
