@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "ESC-ALT3-B002-APPLY-0550",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALT3-B002-APPLY-0550.md",
+   "jobs/ctx/41211.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALT3-B002-APPLY-0550.md": [
+    0,
+    2001
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "alt-u01-3 B002 Ravi take staged via stage_writer 1797246538587, pace5.21 ASR WER0 validator0, extends landed 41011",
+  "enqueued_at": 1797246737.1517763
+ },
+ {
+  "job_id": "CONVERGE-0605-1214",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B035.md",
+   "context/B044.md",
+   "jobs/ctx/41411.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B001.md": [
+    53076,
+    53676
+   ],
+   "B035.md": [
+    47660,
+    48069
+   ],
+   "B044.md": [
+    97140,
+    97237
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge Noema HQ governing rows B001/B035/B039/B044, lessons L-744..L-746, hub regen",
+  "enqueued_at": 1797246742.617544
+ },
+ {
+  "job_id": "ESC-BRANCHSYNC-0550",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-BRANCHSYNC-0550.md",
+   "context/reports/SHARED-DURATION-GAP.md",
+   "jobs/ctx/41251.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-BRANCHSYNC-0550.md": [
+    0,
+    1538
+   ],
+   "SHARED-DURATION-GAP.md": [
+    6057,
+    9015
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "branch_sync clean: SHARED-DURATION-GAP union merge + snapshot download-retry, conflicts0 snap ok 06:09",
+  "enqueued_at": 1797246745.8459413
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-061326.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 46c3ea7 ledger (1 jobs)",
+  "enqueued_at": 1797246806.2247264
+ },
+ {
+  "job_id": "ESC-ALT2-B002-APPLY-0610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44811.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0610 answering n-1287..n-1291: mint 44811/44851/44891/44931/44971 dispatcher dl06:40, settle 41331 duplicate eff-no, 41371 frame row stands, 25937 repointed, ALLOC-0610",
+  "enqueued_at": 1797246834.594428
+ },
+ {
+  "job_id": "SYNC-MERGE-0615",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25937.md",
+   "jobs/ctx/25977.md",
+   "jobs/ctx/29932.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/37717.md",
+   "jobs/ctx/41331.md",
+   "jobs/ctx/MANIFESTO-0600-1214.md",
+   "jobs/ctx/TLDR-0557-1214.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ }
+]

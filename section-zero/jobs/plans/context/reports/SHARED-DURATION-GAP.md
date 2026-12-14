@@ -67,3 +67,53 @@ Reconciliation: locked film already sits at the ~20 min working size (20.25 min)
 Gap -> row: pause_after absent 0/195 + median 0.458 -> AUDIO-BASE-100 gate / per-unit pause audits 19273 (U07, Forward) + 19313/19353/19393/19433/19473/19560/19600 (U08-U14); 5 cut gaps under floor -> no-row, re-measure on locked takes; B108/B109 + 9 other no-clock beats -> no-row, ending/new material pending Hadi/Ravi; validator silent classes (r-397) -> row 26497.
 Does-not-prove: locked duration 20.25 min != pause quality (median gap under floor); cut speech 526.00 s != locked speech (98 vs 195 beats).
 Row 23830 stays done-unreviewed for different-worker review (Reviews); Learning does not flip own row.
+
+## Ravi locked-tree table (union-merged ESC-BRANCHSYNC-0550, 2026-12-14)
+Conflict owner: dispatcher/Ravi side. Local Ravi version (20:22 EST) and branch Noema version (20:24/20:35 EST, above) both changed with base unknown, so branchsync skipped this file every cycle (conflicts 1). Union merge below keeps both tables verbatim; nothing dropped.
+
+# SHARED-DURATION-GAP — duration/gap evidence (2026-12-13 20:22 EST, row 23830)
+
+Hadi 2026-12-13 15:18/19:59: timing adjusted at the end, 20:00 is not a hard
+limit, pause quality wins. No trim proposed here. Tree measured:
+work/compartments/wt resolved via scene_include (195 beats, 15 units).
+
+## Duration
+- Film duration (derived, root cache): 1214.906 s = 20:14.9. Over the old
+  20:00 by 14.9 s — informational only (class 24), not a defect.
+- pause_after_s: 0 nonzero of 195 beats in this tree — pauses currently live
+  in beat lead/tail/hold and take lengths, not as pause values. Shared-pack
+  producers must not read pause_after_s=0 as "no pauses".
+- Speech (asset speech_s spans, 193 voice clips): 1071.48 s, density 88.2%
+  of film seconds (PACING rule 7 band <=75% — breach, but density here counts
+  sub-beat line clips; re-measure on waveform before acting).
+
+## Speech gaps (speech end -> next speech start, 192 gaps)
+- median 0.458 s, mean 0.746 s; in PACING 0.6-1.2 s band: 31/192 (16.1%);
+  <0.6 s: 136; >1.2 s: 25; >2.0 s: 13; negative (narration overlap): 0.
+  (SFX shutter overlaps are approved, classes 1/14 unaffected.)
+- Largest: b094.1->b095.1 4.494, b086.6->b087.1 4.452, b082.6->b082.8 3.458,
+  b085->b086 3.452, b049->b050 2.955, voice-15->16 2.718, b091.4->b094 2.459,
+  b082.2->b082.5 2.453, b094.3->b088 2.452, voice-20->021 2.410 (seconds).
+  Several sit at unit boundaries (deliberate holds, PACING rules 2/3) but
+  none is tagged deliberate in JSON (rule 6) in this tree.
+- Smallest: 0.225 (voice-006->07), 0.310, 0.323, 0.377, 0.387 — rushed joins.
+
+## Unit spans (s, beats)
+U01 38.58/8, U02 93.28/12, U03 106.66/13, U04 54.27/7, unit-04 41.90/9,
+unit-05 106.75/11, unit-06 69.76/10, unit-07 78.82/13, unit-08 85.99/15,
+unit-09 79.00/12, unit-10 112.92/25, unit-11 83.49/16, unit-12 101.23/16,
+unit-13 105.36/17, unit-14 56.91/11. Sum = 1214.91 (tiles).
+
+## Gap -> row mapping
+- >1.2 s untagged holds + <0.6 s rushed joins + density: AUDIO-BASE-100 gate
+  (plans/jobs/ctx/AUDIO-BASE-100.md) already owns audio-base defects; no new
+  row per gap (would duplicate the gate). Tagging deliberate holds is part
+  of that gate's pause-values work.
+- pause_after_s all zero vs "pauses are JSON values": same gate; explicitly
+  no-row here, reason: gate row exists and backgrounds/audio fixes are held
+  behind it.
+- Duration 20:14.9: no-row, reason: Hadi 15:18 timing adjusted at the end.
+
+<!-- learn2017-1213 TLDR-2027-1213 stamp token: GAPCLOSE-LEARN2017-1213 check grep -->
+
+<!-- learn2027-1213 stamp token restored REV-2043-1213: GAPCLOSE-LEARN2027-1213 check grep -->
