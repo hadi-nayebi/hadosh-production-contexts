@@ -3,7 +3,7 @@
  "beat_start_film_s": 827.094899,
  "beat_end_film_s": 829.901024,
  "locked_text": "Every step of that ride was boat's direction.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
  "clips": [
   {
    "clip": "voice-b088.1",
@@ -14,71 +14,71 @@
      "clip_start_film_s": 827.344899,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.657,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B088.1.w01",
        "w": "Every",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.97,
-       "asr_onset_take_s": -0.657,
-       "p": 0.992
+       "end_beat_local_s": 0.69,
+       "asr_onset_take_s": 0.0,
+       "p": 0.436
       },
       {
        "id": "B088.1.w02",
        "w": "step",
-       "onset_beat_local_s": 0.97,
-       "end_beat_local_s": 1.41,
-       "asr_onset_take_s": 0.063,
-       "p": 0.999
+       "onset_beat_local_s": 0.69,
+       "end_beat_local_s": 0.87,
+       "asr_onset_take_s": 0.44,
+       "p": 0.996
       },
       {
        "id": "B088.1.w03",
        "w": "of",
-       "onset_beat_local_s": 1.41,
-       "end_beat_local_s": 1.53,
-       "asr_onset_take_s": 0.503,
-       "p": 0.997
+       "onset_beat_local_s": 0.87,
+       "end_beat_local_s": 1.05,
+       "asr_onset_take_s": 0.62,
+       "p": 0.992
       },
       {
        "id": "B088.1.w04",
        "w": "that",
-       "onset_beat_local_s": 1.53,
-       "end_beat_local_s": 1.71,
-       "asr_onset_take_s": 0.623,
-       "p": 0.983
+       "onset_beat_local_s": 1.05,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.8,
+       "p": 0.986
       },
       {
        "id": "B088.1.w05",
        "w": "ride",
-       "onset_beat_local_s": 1.71,
-       "end_beat_local_s": 1.91,
-       "asr_onset_take_s": 0.803,
-       "p": 0.997
+       "onset_beat_local_s": 1.25,
+       "end_beat_local_s": 1.49,
+       "asr_onset_take_s": 1.0,
+       "p": 0.996
       },
       {
        "id": "B088.1.w06",
        "w": "was",
-       "onset_beat_local_s": 1.91,
-       "end_beat_local_s": 2.23,
-       "asr_onset_take_s": 1.003,
-       "p": 0.999
+       "onset_beat_local_s": 1.49,
+       "end_beat_local_s": 2.01,
+       "asr_onset_take_s": 1.24,
+       "p": 0.968
       },
       {
        "id": "B088.1.w07",
        "w": "boat's",
-       "onset_beat_local_s": 2.23,
-       "end_beat_local_s": 2.85,
-       "asr_onset_take_s": 1.323,
-       "p": 0.851
+       "onset_beat_local_s": 2.01,
+       "end_beat_local_s": 2.33,
+       "asr_onset_take_s": 1.76,
+       "p": 0.736
       },
       {
        "id": "B088.1.w08",
        "w": "direction.",
-       "onset_beat_local_s": 2.85,
-       "end_beat_local_s": 3.07,
-       "asr_onset_take_s": 1.943,
-       "p": 0.979
+       "onset_beat_local_s": 2.33,
+       "end_beat_local_s": 2.53,
+       "asr_onset_take_s": 2.08,
+       "p": 0.992
       }
      ]
     }

@@ -3,7 +3,7 @@
  "beat_start_film_s": 810.486398,
  "beat_end_film_s": 815.529565,
  "locked_text": "Take away the words, and what's left is ness itself: the quality of being.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
  "clips": [
   {
    "clip": "voice-b094",
@@ -14,127 +14,119 @@
      "clip_start_film_s": 810.736398,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.493,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B094.w01",
        "w": "Take",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.81,
-       "asr_onset_take_s": -0.493,
-       "p": 0.98
+       "end_beat_local_s": 0.49,
+       "asr_onset_take_s": 0.0,
+       "p": 0.37
       },
       {
        "id": "B094.w02",
        "w": "away",
-       "onset_beat_local_s": 0.81,
-       "end_beat_local_s": 0.99,
-       "asr_onset_take_s": 0.067,
-       "p": 0.998
+       "onset_beat_local_s": 0.49,
+       "end_beat_local_s": 0.61,
+       "asr_onset_take_s": 0.24,
+       "p": 0.994
       },
       {
        "id": "B094.w03",
        "w": "the",
-       "onset_beat_local_s": 0.99,
-       "end_beat_local_s": 1.13,
-       "asr_onset_take_s": 0.247,
-       "p": 0.997
+       "onset_beat_local_s": 0.61,
+       "end_beat_local_s": 0.85,
+       "asr_onset_take_s": 0.36,
+       "p": 0.993
       },
       {
        "id": "B094.w04",
        "w": "words,",
-       "onset_beat_local_s": 1.13,
-       "end_beat_local_s": 1.37,
-       "asr_onset_take_s": 0.387,
+       "onset_beat_local_s": 0.85,
+       "end_beat_local_s": 1.17,
+       "asr_onset_take_s": 0.6,
        "p": 0.996
       },
       {
        "id": "B094.w05",
        "w": "and",
-       "onset_beat_local_s": 1.39,
-       "end_beat_local_s": 1.79,
-       "asr_onset_take_s": 0.647,
-       "p": 0.992
+       "onset_beat_local_s": 1.17,
+       "end_beat_local_s": 1.65,
+       "asr_onset_take_s": 0.92,
+       "p": 0.608
       },
       {
        "id": "B094.w06",
        "w": "what's",
-       "onset_beat_local_s": 1.79,
-       "end_beat_local_s": 2.21,
-       "asr_onset_take_s": 1.047,
-       "p": 0.985
+       "onset_beat_local_s": 1.65,
+       "end_beat_local_s": 1.91,
+       "asr_onset_take_s": 1.4,
+       "p": 0.97
       },
       {
        "id": "B094.w07",
        "w": "left",
-       "onset_beat_local_s": 2.21,
-       "end_beat_local_s": 2.37,
-       "asr_onset_take_s": 1.467,
+       "onset_beat_local_s": 1.91,
+       "end_beat_local_s": 2.07,
+       "asr_onset_take_s": 1.66,
        "p": 0.999
       },
       {
        "id": "B094.w08",
        "w": "is",
-       "onset_beat_local_s": 2.37,
-       "end_beat_local_s": 2.65,
-       "asr_onset_take_s": 1.627,
-       "p": 0.996
+       "onset_beat_local_s": 2.07,
+       "end_beat_local_s": 2.53,
+       "asr_onset_take_s": 1.82,
+       "p": 0.998
       },
       {
        "id": "B094.w09",
        "w": "ness",
-       "onset_beat_local_s": 2.65,
-       "end_beat_local_s": 3.19,
-       "asr_onset_take_s": 1.907,
-       "p": 0.513
+       "onset_beat_local_s": 2.53,
+       "end_beat_local_s": 2.85,
+       "asr_onset_take_s": 2.28,
+       "p": 0.235
       },
       {
        "id": "B094.w10",
-       "w": "itself,",
-       "onset_beat_local_s": 3.19,
-       "end_beat_local_s": 3.63,
-       "asr_onset_take_s": 2.447,
-       "p": 0.979
+       "w": "itself:",
+       "onset_beat_local_s": 2.85,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.6,
+       "p": 0.998
       },
       {
        "id": "B094.w11",
        "w": "the",
-       "onset_beat_local_s": 3.93,
-       "end_beat_local_s": 4.03,
-       "asr_onset_take_s": 3.187,
-       "p": 0.996
+       "onset_beat_local_s": 3.81,
+       "end_beat_local_s": 3.91,
+       "asr_onset_take_s": 3.56,
+       "p": 0.993
       },
       {
        "id": "B094.w12",
        "w": "quality",
-       "onset_beat_local_s": 4.03,
-       "end_beat_local_s": 4.47,
-       "asr_onset_take_s": 3.287,
-       "p": 0.976
+       "onset_beat_local_s": 3.91,
+       "end_beat_local_s": 4.29,
+       "asr_onset_take_s": 3.66,
+       "p": 0.991
       },
       {
        "id": "B094.w13",
        "w": "of",
-       "onset_beat_local_s": 4.47,
-       "end_beat_local_s": 4.87,
-       "asr_onset_take_s": 3.727,
-       "p": 0.999
+       "onset_beat_local_s": 4.29,
+       "end_beat_local_s": 4.71,
+       "asr_onset_take_s": 4.04,
+       "p": 0.995
       },
       {
        "id": "B094.w14",
        "w": "being.",
-       "onset_beat_local_s": 4.87,
-       "end_beat_local_s": 5.21,
-       "asr_onset_take_s": 4.127,
-       "p": 0.988
-      },
-      {
-       "id": "B094.w15",
-       "w": "We",
-       "onset_beat_local_s": 5.21,
-       "end_beat_local_s": 6.25,
-       "asr_onset_take_s": 4.467,
-       "p": 0.52
+       "onset_beat_local_s": 4.71,
+       "end_beat_local_s": 4.81,
+       "asr_onset_take_s": 4.46,
+       "p": 0.937
       }
      ]
     }

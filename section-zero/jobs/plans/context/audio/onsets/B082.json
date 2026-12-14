@@ -3,7 +3,7 @@
  "beat_start_film_s": 581.704857,
  "beat_end_film_s": 585.474399,
  "locked_text": "Patrol, sport, and transport gather too. They're things people do.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
  "clips": [
   {
    "clip": "voice-b082",
@@ -14,87 +14,87 @@
      "clip_start_film_s": 581.954857,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.648,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B082.w01",
        "w": "Patrol,",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.97,
-       "asr_onset_take_s": -0.648,
-       "p": 0.86
+       "end_beat_local_s": 0.65,
+       "asr_onset_take_s": 0.0,
+       "p": 0.294
       },
       {
        "id": "B082.w02",
        "w": "sport,",
-       "onset_beat_local_s": 1.39,
-       "end_beat_local_s": 1.57,
-       "asr_onset_take_s": 0.492,
-       "p": 0.967
+       "onset_beat_local_s": 0.91,
+       "end_beat_local_s": 1.25,
+       "asr_onset_take_s": 0.66,
+       "p": 0.865
       },
       {
        "id": "B082.w03",
        "w": "and",
-       "onset_beat_local_s": 1.89,
-       "end_beat_local_s": 1.93,
-       "asr_onset_take_s": 0.992,
-       "p": 0.996
+       "onset_beat_local_s": 1.53,
+       "end_beat_local_s": 1.53,
+       "asr_onset_take_s": 1.28,
+       "p": 0.994
       },
       {
        "id": "B082.w04",
        "w": "transport",
-       "onset_beat_local_s": 1.93,
-       "end_beat_local_s": 2.31,
-       "asr_onset_take_s": 1.032,
-       "p": 0.988
+       "onset_beat_local_s": 1.53,
+       "end_beat_local_s": 1.91,
+       "asr_onset_take_s": 1.28,
+       "p": 0.994
       },
       {
        "id": "B082.w05",
        "w": "gather",
-       "onset_beat_local_s": 2.31,
-       "end_beat_local_s": 2.61,
-       "asr_onset_take_s": 1.412,
-       "p": 0.884
+       "onset_beat_local_s": 1.91,
+       "end_beat_local_s": 2.13,
+       "asr_onset_take_s": 1.66,
+       "p": 0.798
       },
       {
        "id": "B082.w06",
        "w": "too.",
-       "onset_beat_local_s": 2.61,
-       "end_beat_local_s": 2.89,
-       "asr_onset_take_s": 1.712,
-       "p": 0.227
+       "onset_beat_local_s": 2.13,
+       "end_beat_local_s": 2.57,
+       "asr_onset_take_s": 1.88,
+       "p": 0.344
       },
       {
        "id": "B082.w07",
        "w": "They're",
-       "onset_beat_local_s": 3.39,
-       "end_beat_local_s": 3.43,
-       "asr_onset_take_s": 2.492,
-       "p": 0.863
+       "onset_beat_local_s": 2.81,
+       "end_beat_local_s": 2.91,
+       "asr_onset_take_s": 2.56,
+       "p": 0.779
       },
       {
        "id": "B082.w08",
        "w": "things",
-       "onset_beat_local_s": 3.43,
-       "end_beat_local_s": 3.57,
-       "asr_onset_take_s": 2.532,
-       "p": 0.991
+       "onset_beat_local_s": 2.91,
+       "end_beat_local_s": 3.11,
+       "asr_onset_take_s": 2.66,
+       "p": 0.986
       },
       {
        "id": "B082.w09",
        "w": "people",
-       "onset_beat_local_s": 3.57,
-       "end_beat_local_s": 3.87,
-       "asr_onset_take_s": 2.672,
-       "p": 0.995
+       "onset_beat_local_s": 3.11,
+       "end_beat_local_s": 3.33,
+       "asr_onset_take_s": 2.86,
+       "p": 0.994
       },
       {
        "id": "B082.w10",
        "w": "do.",
-       "onset_beat_local_s": 3.87,
-       "end_beat_local_s": 4.13,
-       "asr_onset_take_s": 2.972,
-       "p": 0.999
+       "onset_beat_local_s": 3.33,
+       "end_beat_local_s": 3.53,
+       "asr_onset_take_s": 3.08,
+       "p": 0.997
       }
      ]
     }

@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "HQ-ALWAYS-ON-1550",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md",
+   "jobs/ctx/54776.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "shared Hadi rulings log, r-631 inventory ask",
+  "enqueued_at": 1797281835.972047
+ },
+ {
+  "job_id": "SYNC-MERGE-1559",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/22249.md",
+   "jobs/ctx/27897.md",
+   "jobs/ctx/51845.md",
+   "jobs/ctx/52687.md",
+   "jobs/ctx/54096.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1559",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B079.1.json",
+   "context/audio/onsets/B082.json",
+   "context/audio/onsets/B086.1.json",
+   "context/audio/onsets/B088.1.json",
+   "context/audio/onsets/B091.2.json",
+   "context/audio/onsets/B091.4.json",
+   "context/audio/onsets/B094.json",
+   "context/audio/onsets/B098.2.json",
+   "context/audio/onsets/B103.1.json",
+   "context/audio/onsets/B103.5.json",
+   "context/audio/onsets/B103.json",
+   "context/audio/onsets/B104.5.json",
+   "context/audio/onsets/B107.2.json",
+   "context/audio/onsets/B107.4.json",
+   "context/audio/onsets/B107.json",
+   "context/units/unit-06/panels_v5/spec_p04.json",
+   "context/units/unit-06/panels_v5/tips_p03.json",
+   "context/visual/samples/unit-01.c3-genaudio.json",
+   "context/visual/samples/unit-03.c3-genaudio.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 7273,
+  "lines_removed": 647,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

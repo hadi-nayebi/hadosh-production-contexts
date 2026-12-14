@@ -3,7 +3,7 @@
  "beat_start_film_s": 1077.351444,
  "beat_end_film_s": 1080.247277,
  "locked_text": "Look closer.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
  "clips": [
   {
    "clip": "voice-b103.5",
@@ -14,23 +14,23 @@
      "clip_start_film_s": 1077.601444,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.457,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B103.5.w01",
        "w": "Look",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.87,
-       "asr_onset_take_s": -0.457,
-       "p": 0.925
+       "end_beat_local_s": 0.67,
+       "asr_onset_take_s": 0.0,
+       "p": 0.809
       },
       {
        "id": "B103.5.w02",
        "w": "closer.",
-       "onset_beat_local_s": 0.87,
-       "end_beat_local_s": 1.39,
-       "asr_onset_take_s": 0.163,
-       "p": 0.994
+       "onset_beat_local_s": 0.67,
+       "end_beat_local_s": 1.01,
+       "asr_onset_take_s": 0.42,
+       "p": 0.979
       }
      ]
     }

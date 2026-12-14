@@ -3,7 +3,7 @@
  "beat_start_film_s": 803.896981,
  "beat_end_film_s": 808.486398,
  "locked_text": "Ideas can be new, useful, clever. Newness, usefulness, cleverness.",
- "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+ "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
  "clips": [
   {
    "clip": "voice-b091.4",
@@ -14,79 +14,79 @@
      "clip_start_film_s": 804.146981,
      "beat_local_clip_start_s": 0.25,
      "source_start_s": 0,
-     "onset_shift_s": 0.478,
+     "onset_shift_s": 0.0,
      "words": [
       {
        "id": "B091.4.w01",
        "w": "Ideas",
        "onset_beat_local_s": 0.25,
-       "end_beat_local_s": 0.85,
-       "asr_onset_take_s": -0.478,
-       "p": 0.989
+       "end_beat_local_s": 0.59,
+       "asr_onset_take_s": 0.0,
+       "p": 0.556
       },
       {
        "id": "B091.4.w02",
        "w": "can",
-       "onset_beat_local_s": 0.85,
-       "end_beat_local_s": 1.17,
-       "asr_onset_take_s": 0.122,
-       "p": 0.999
+       "onset_beat_local_s": 0.59,
+       "end_beat_local_s": 0.83,
+       "asr_onset_take_s": 0.34,
+       "p": 0.992
       },
       {
        "id": "B091.4.w03",
        "w": "be",
-       "onset_beat_local_s": 1.17,
-       "end_beat_local_s": 1.33,
-       "asr_onset_take_s": 0.442,
-       "p": 1.0
+       "onset_beat_local_s": 0.83,
+       "end_beat_local_s": 1.13,
+       "asr_onset_take_s": 0.58,
+       "p": 0.998
       },
       {
        "id": "B091.4.w04",
        "w": "new,",
-       "onset_beat_local_s": 1.33,
-       "end_beat_local_s": 1.63,
-       "asr_onset_take_s": 0.602,
-       "p": 0.933
+       "onset_beat_local_s": 1.13,
+       "end_beat_local_s": 1.59,
+       "asr_onset_take_s": 0.88,
+       "p": 0.926
       },
       {
        "id": "B091.4.w05",
        "w": "useful,",
-       "onset_beat_local_s": 2.25,
-       "end_beat_local_s": 2.25,
-       "asr_onset_take_s": 1.522,
-       "p": 0.997
+       "onset_beat_local_s": 1.75,
+       "end_beat_local_s": 2.07,
+       "asr_onset_take_s": 1.5,
+       "p": 0.996
       },
       {
        "id": "B091.4.w06",
-       "w": "clever,",
-       "onset_beat_local_s": 2.69,
-       "end_beat_local_s": 2.69,
-       "asr_onset_take_s": 1.962,
-       "p": 0.984
+       "w": "clever.",
+       "onset_beat_local_s": 2.61,
+       "end_beat_local_s": 2.67,
+       "asr_onset_take_s": 2.36,
+       "p": 0.993
       },
       {
        "id": "B091.4.w07",
-       "w": "newness,",
-       "onset_beat_local_s": 3.33,
-       "end_beat_local_s": 3.55,
-       "asr_onset_take_s": 2.602,
-       "p": 0.942
+       "w": "Newness,",
+       "onset_beat_local_s": 2.91,
+       "end_beat_local_s": 3.41,
+       "asr_onset_take_s": 2.66,
+       "p": 0.896
       },
       {
        "id": "B091.4.w08",
        "w": "usefulness,",
-       "onset_beat_local_s": 4.07,
-       "end_beat_local_s": 4.07,
-       "asr_onset_take_s": 3.342,
-       "p": 0.996
+       "onset_beat_local_s": 3.97,
+       "end_beat_local_s": 3.97,
+       "asr_onset_take_s": 3.72,
+       "p": 0.99
       },
       {
        "id": "B091.4.w09",
        "w": "cleverness.",
-       "onset_beat_local_s": 4.47,
-       "end_beat_local_s": 4.75,
-       "asr_onset_take_s": 3.742,
-       "p": 0.957
+       "onset_beat_local_s": 4.09,
+       "end_beat_local_s": 4.35,
+       "asr_onset_take_s": 3.84,
+       "p": 0.928
       }
      ]
     }
