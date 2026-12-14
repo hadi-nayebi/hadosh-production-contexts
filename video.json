@@ -939,16 +939,16 @@
     "asset": "whoosh_whip_b",
     "at": 115.65,
     "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "motion-blurred whip pan between desk setups at 115.65: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
+    "under_voice_db": 25,
+    "why": "motion-blurred whip pan between desk setups at 115.65: air past a fast-moving panel, peak where the outgoing panel is fastest; 25 dB under the voice: the whip and the first tiles overlap at the start of L22, and at 20 dB each their sum measured 15.4 dB under the voice in the r4 sound pass; 23 dB each still measured 18.4; 25 dB each keeps the sum at 20 dB or more"
    },
    {
     "name": "paper_l22",
     "asset": "paper_l22",
     "at": 116.1,
     "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "paper tiles laid for 'I tied my boat at the ?', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
+    "under_voice_db": 25,
+    "why": "paper tiles laid for 'I tied my boat at the ?', on the tiles' own landing times; 25 dB under the voice: the whip and the first tiles overlap at the start of L22, and at 20 dB each their sum measured 15.4 dB under the voice in the r4 sound pass; 23 dB each still measured 18.4; 25 dB each keeps the sum at 20 dB or more"
    },
    {
     "name": "whip_131.50",

@@ -6,10 +6,10 @@ A new cut of the published Quadrillion explainer, built as a system rather than 
 |---|---|---|
 | Compiler (video-agnostic) | `engine/compiler.js`, `engine/audio.js`, `engine/index.html` | Draws and mixes any film described in JSON: 2D nodes (text, typewriter, split-flap, counter, tiles, bars, arcs, waveform, images, gradients), a 3D space with a camera (swarms, panels, 3D labels, lines), word-anchored time, and the sound mix. It knows nothing about this film. |
 | Decisions (video-specific) | `video.json`, `units/u1..u4/unit.json`, `cues.json` | Every word, timing, position, camera key, style token, beat and mix decision, each with its `why`. Times are written as words of the narration (`@L17.cognitive+0.2`), so moving a pause moves everything after it. |
-| Assets (video-specific) | `assets/`, listed in `assets/manifest.json` | Blender plates and sprites, fonts, the voice clips, the score stems. Each file has its sha256 and its reason. |
+| Assets (video-specific) | `assets/`, listed in `assets/manifest.json` | Blender plates and sprites, fonts, the voice clips, the score stems, and the foley (`assets/audio/sfx`, made by `tools/audio/foley.py` from physical models and timed from the unit JSON). Each file has its sha256 and its reason. |
 
 Every change is a JSON field or an asset. Nothing is generated: the JSON is written by hand and is the only
-place a decision lives. Tools only make assets (`tools/blender`, `tools/sprites`, `tools/voice`) or measure (`tools/qa`).
+place a decision lives. Tools only make assets (`tools/blender`, `tools/sprites`, `tools/voice`, `tools/audio`, `tools/assets`) or measure (`tools/qa`).
 
 ## Watch it in a browser
 ```
@@ -24,9 +24,10 @@ python3 tools/qa/preflight.py                                      # must pass: 
 node tools/render.mjs --quiet --qa qa/text.json --every 0.25       # log every readable text at every quarter second
 python3 tools/qa/text_check.py qa/text.json --out reviews/r4-text.md   # size, title-safe, overlaps
 node tools/render.mjs --sound renders/mix.wav                      # the mix and its loudness report
-node tools/render.mjs --out renders/quadrillion-claude-scale.mp4   # the film (about an hour on 4 CPU cores)
+node tools/render.mjs --out renders/quadrillion-claude-scale.mp4   # the film (about 35 minutes on 4 CPU cores)
 python3 tools/qa/contrast.py renders/quadrillion-claude-scale.mp4 --out reviews/r4-contrast.md
 python3 tools/qa/gate_frames.py renders/quadrillion-claude-scale.mp4 reviews/r4-evidence
+python3 tools/qa/audio_report.py renders/quadrillion-claude-scale.mp4 --out reviews/r4-audio.md   # loudness on the MP4, separation per line, frame and effect
 ```
 
 ## Read first

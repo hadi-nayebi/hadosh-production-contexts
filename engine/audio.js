@@ -123,11 +123,19 @@ const QAudio = (() => {
       if (e.reverse) x.reverse();
       if (e.rate && e.rate !== 1) { const n = Math.floor(x.length/e.rate); const y = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i*e.rate, k = Math.floor(p), f = p-k; y[i] = (x[k]||0)*(1-f) + (x[k+1]||0)*f; } x = y; }
       const fade = Math.round((e.fade||0.08)*SR); for (let i = 0; i < fade && i < x.length; i++) { x[i] *= i/fade; x[x.length-1-i] *= i/fade; }
-      const peak = Math.max(...shortDb(x, SR)); const g = db(vRef - e.under_voice_db - peak); const i0 = Math.round(e.at*SR);
+      // level: the effect's loudest short-term level sits under_voice_db under the voice reference, and, where it overlaps
+      // voiced frames, also under_voice_db under the voice in those same frames (the 20 dB rule is local, not average)
+      const es0 = shortDb(x, SR), peak = Math.max(...es0); let local = Infinity; const jj = Math.floor(e.at*100);
+      for (let k = 0; k < es0.length; k++) { const j = jj + k; if (j >= vs.length) break; if (gate[j] && vs[j] > -40 && es0[k] > peak - 40) local = Math.min(local, vs[j] - es0[k]); }
+      const g = db(Math.min(vRef - e.under_voice_db - peak, local - e.under_voice_db)); const i0 = Math.round(e.at*SR);
       for (let i = 0; i < x.length && i0+i < N; i++) fx[i0+i] += x[i]*g;
       const t0 = e.at, t1 = e.at + x.length/SR; let near = 99;
       for (const id of cues.order) for (const w of cues.lines[id].words) near = Math.min(near, Math.max(0, w.s - t1, t0 - w.e));
-      report.effects.push({name: e.name, at: t0, end: t1, under_voice_db: e.under_voice_db, nearest_word_s: +near.toFixed(2)}); }
+      // local separation: the effect's own short-term level against the voice's in the same 10 ms frames (voiced frames only),
+      // so a soft word under a loud effect shows here even when the voice reference passes
+      const es = shortDb(x.map(v => v*g), SR); let lowSep = 99; const j0 = Math.floor(t0*100);
+      for (let k = 0; k < es.length; k++) { const j = j0 + k; if (j >= vs.length) break; if (gate[j] && vs[j] > -40 && es[k] > Math.max(...es) - 40) lowSep = Math.min(lowSep, vs[j] - es[k]); }
+      report.effects.push({name: e.name, at: t0, end: t1, under_voice_db: e.under_voice_db, nearest_word_s: +near.toFixed(2), lowest_local_sep_db: lowSep === 99 ? null : +lowSep.toFixed(1)}); }
     // ---- sum, loudness, true peak ----
     const mix = new Float32Array(N); for (let i = 0; i < N; i++) mix[i] = voice[i] + music[i] + fx[i];
     const I0 = lufs(mix, SR, 2); const gain = db(A.master.lufs - I0); for (let i = 0; i < N; i++) mix[i] *= gain;
@@ -136,10 +144,10 @@ const QAudio = (() => {
     report.lufs = +lufs(mix, SR, 2).toFixed(2); report.true_peak = +truePeak(mix).toFixed(2);
     // separation table measured on the final stems (each scaled by the master gain)
     const msF = shortDb(music, SR), fsF = shortDb(fx, SR);
-    report.lines = cues.order.filter(id => cues.lines[id].start < film.duration).map(id => { const L = cues.lines[id]; let a = 0, b = 0, c = 0, n = 0, lo = 99; const seps = [];
-      for (let j = Math.floor(L.start*100); j <= Math.ceil(L.end*100) && j < vs.length; j++) if (gate[j] && vs[j] > -40) { a += vs[j]; b += msF[j]; c += fsF[j]; n++; lo = Math.min(lo, vs[j]-msF[j]); seps.push(vs[j]-msF[j]); }
+    report.lines = cues.order.filter(id => cues.lines[id].start < film.duration).map(id => { const L = cues.lines[id]; let a = 0, b = 0, c = 0, n = 0, lo = 99, lf = 99; const seps = [];
+      for (let j = Math.floor(L.start*100); j <= Math.ceil(L.end*100) && j < vs.length; j++) if (gate[j] && vs[j] > -40) { a += vs[j]; b += msF[j]; c += fsF[j]; n++; lo = Math.min(lo, vs[j]-msF[j]); if (fsF[j] > -90) lf = Math.min(lf, vs[j]-fsF[j]); seps.push(vs[j]-msF[j]); }
       seps.sort((x, y) => x - y);
-      return {id, voice_db: +(a/n).toFixed(1), voice_minus_music: +((a-b)/n).toFixed(1), music_p10: +seps[Math.floor(seps.length*0.1)].toFixed(1), lowest_frame: +lo.toFixed(1), voice_minus_effects: +((a-c)/n).toFixed(1)}; });
+      return {id, voice_db: +(a/n).toFixed(1), voice_minus_music: +((a-b)/n).toFixed(1), music_p10: +seps[Math.floor(seps.length*0.1)].toFixed(1), lowest_frame: +lo.toFixed(1), voice_minus_effects: +((a-c)/n).toFixed(1), effects_lowest_frame: lf === 99 ? null : +lf.toFixed(1)}; });
     return {SR, data: mix, report};
   }
   return { compile, lufs, truePeak, decode };
