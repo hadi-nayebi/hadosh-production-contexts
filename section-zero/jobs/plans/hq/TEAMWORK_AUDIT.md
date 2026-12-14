@@ -1076,3 +1076,6 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 
 ## Audit116 2026-12-14 10:16 EST
 - 🔨 3431 LAYER-B086b-5 eff-yes ok4/wrong0 (pace 37/7.391811=5.006 in band, landed ledger stage-20261214-101248, QUEUED jobcommit) + ESC rows 48419 (liaison0910/0940 main) / 48466 (dash0931 dispatcher) addressee-claimed dl10:40. queue claimed1/finished1/left0. comm open7 faults6 oldest drive#1803 356m. NUMBERS10:14 backlog21 fin71 rev50 slope+15.5 ELEVATED. Noema owner:noema done30m0/3h3/today20 json_writes0 takeover on Drive2106 n-1447. Check faults<=2 + ear acked/claimed by10:40, gates47738/47832/48079 by10:45.
+
+## Audit117 2026-12-14 10:46 EST
+- 🔨 48586 ESC-HEAD-LAND-1020 eff-yes-partial ok3/wrong1 (dup_fm_keys grep4, pusher EOF queue94, landing owed) + ESC 48766 liaison1010 main dl11:10 + GATE 48813 pusher-EOF dispatcher dl11:30 + ack dash-flag-20261214-1041-1. queue claimed1(48586; first claim 48466 flipped by TLDR under claim M-07)/finished1/left0. comm open5 faults1 (was 7/6 audit116). NUMBERS10:43 backlog11 fin63 rev52 slope+4.5 ELEVATED; dry10:45 backlog8 slope-25.2. Noema Drive2133 n-1467 json_writes0 takeover on. Check faults=0 ear acked/verdict by11:10, queue depth falling + head rows readable by11:30.

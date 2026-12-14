@@ -1,0 +1,567 @@
+[
+ {
+  "job_id": "ESC-STORAGE-MANIFEST-1010",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STORAGE-MANIFEST-1010.md",
+   "context/reports/STORAGE-MANIFEST-AUDIT-1010.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/48332.md"
+  ],
+  "lines_added": 142,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-STORAGE-MANIFEST-1010.md": [
+    0,
+    1463
+   ],
+   "STORAGE-MANIFEST-AUDIT-1010.md": [
+    0,
+    4112
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-1010 storage manifest row + ear re-own + ALLOC-1010",
+   "?/pending: liaison-1010 ALLOC-1010 + ear re-own dl10:40",
+   "?/done-unreviewed: storage manifest audit 299 ok/0 bad/0 fixed, df 29% this VM, next work/src+work/cut UNSURE owner storage lane, 0 deletions"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1027 review flip effective (re-measured from artifacts)",
+  "enqueued_at": 1797261040.8499815
+ },
+ {
+  "job_id": "LAYER-B086-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086-2.md": [
+    0,
+    2447
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086 main_assets declaration, declaration only (AUDIO-BASE-100 pending), stage 1797261117722",
+  "enqueued_at": 1797261137.683066
+ },
+ {
+  "job_id": "LAYER-B086c-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086c-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086c-3.md": [
+    0,
+    2294
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.3 visual.camera declaration only (hold wide framing; AUDIO-BASE-100 + background 3433 gated, stage_writer 1797261122299-LAYER-B086c-3, validators unchanged)",
+  "enqueued_at": 1797261141.4803236
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-101248.json",
+   "jobs/ledger/stage-20261214-101750.json",
+   "jobs/ledger/stage-20261214-102245.json",
+   "jobs/ledger/stage-20261214-103753.json",
+   "jobs/ledger/stage-20261214-104247.json"
+  ],
+  "lines_added": 242,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 51647fc ledger (7 jobs)",
+   "sync/done: staging batch af92c33 ledger (3 jobs)",
+   "sync/done: staging batch 0f81bb7 ledger (2 jobs)",
+   "sync/done: staging batch d17ab84 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 45b4b71 ledger (5 jobs)",
+  "enqueued_at": 1797261168.0037045
+ },
+ {
+  "job_id": "LAYER-B080-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B080-2.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B080-2.md": [
+    0,
+    1758
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: LAYER-B080-2 row 3356 done-unreviewed: B080 surface neighborhoods declaration staged"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review TLDR-1012 effective yes ok5/wrong0",
+  "enqueued_at": 1797261272.6437018
+ },
+ {
+  "job_id": "LAYER-B086c-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086c-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086c-4.md": [
+    0,
+    2316
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B086.3 pulses declaration only, AUDIO-BASE-100 pending; stage 1797261289638"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review TLDR-1012 effective yes ok5/wrong0",
+  "enqueued_at": 1797261313.5065603
+ },
+ {
+  "job_id": "REVIEW-LEARN-1015-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REVIEW-LEARN-1015-2.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 3352/3416/3435 eff-yes learning",
+  "enqueued_at": 1797261316.842995
+ },
+ {
+  "job_id": "LAYER-B086-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086-3.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086-3.md": [
+    0,
+    2232
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B086 camera declaration reframe-to-fan-then-hold, declaration only AUDIO-BASE-100 pending, stage 1797261294942"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review TLDR-1012 effective yes ok5/wrong0",
+  "enqueued_at": 1797261321.2154903
+ },
+ {
+  "job_id": "REVIEW-LEARN-1015-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REVIEW-LEARN-1015-1.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "learning review 3412/3434/3351 eff-yes",
+  "enqueued_at": 1797261344.7148993
+ },
+ {
+  "job_id": "ESC-ALARM-DASH-0931-1016",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALARM-DASH-0931-1016.md",
+   "hq/HQ.json",
+   "jobs/ctx/48466.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "ESC-ALARM-DASH-0931-1016.md": [
+    0,
+    1208
+   ]
+  },
+  "steps": [
+   "?/pending: teamwork audit116 mint addressee row dash0931 dl10:40"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "dispatcher addressee ack dash-flag-20261214-0931-1 in HQ; comm_audit faults 0; ear rows 45051/34787-R main-owned dl10:40",
+  "enqueued_at": 1797261381.475216
+ },
+ {
+  "job_id": "REVIEW-LEARN-1013",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REVIEW-LEARN-1013.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "wake reviews 3405/3344/3429/3406 eff-yes",
+  "enqueued_at": 1797261388.5120862
+ },
+ {
+  "job_id": "GATE-COMM-AUTOMINT-0915",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-COMM-AUTOMINT-0915.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-COMM-AUTOMINT-0915.md": [
+    0,
+    352
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: any named fault >30m auto-mints ESC claimed_by addressee, --test PASS"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797261395.9345682
+ },
+ {
+  "job_id": "PROMOTE-U04-AUDIO-LIVE-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45051.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: dashboard terminal: deadline synced main dl10:40 flag0931"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-1040 answering n-1459..n-1464 token liaison1040-1214",
+  "enqueued_at": 1797261422.8785148
+ },
+ {
+  "job_id": "AUDIO-B103-4-EAR-SWAP-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34787-R.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: dashboard terminal: deadline synced main dl10:40 flag0931"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-1040 answering n-1459..n-1464 token liaison1040-1214",
+  "enqueued_at": 1797261423.7321737
+ },
+ {
+  "job_id": "ESC-HEAD-LAND-0950",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-HEAD-LAND-0950.md",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/25182.md",
+   "jobs/ctx/48159.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-HEAD-LAND-0950.md": [
+    0,
+    1172
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: head-land proof: sync report+47912+47992 landed ledgers 095319/100516, 47872/desc_v5 exact pusher blocker inflight39 queue23 at 10:17",
+   "?/pending: liaison-0950 ALLOC + 48159 head-land row answering n-1428 n-1431 n-1432"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1027 review flip effective (re-measured from artifacts)",
+  "enqueued_at": 1797259858.0274737
+ },
+ {
+  "job_id": "ESC-HQ-RACE-1020",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48639.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison-1020 HQ race gate"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-1040 re-date dl11:00 evidence met n-1463/n-1464 token liaison1040-1214",
+  "enqueued_at": 1797261660.1706805
+ },
+ {
+  "job_id": "GATE-REVIEW-ELIGIBLE-0913",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/47832.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison-1020 re-own 47832 dl10:50 + ALLOC-1020 + 25182 repoint"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1042 review flip effective-yes",
+  "enqueued_at": 1797261660.8282142
+ },
+ {
+  "job_id": "LAYER-B079a-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B079a-4.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B079a-4.md": [
+    0,
+    1890
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B079.1 pulses declaration concept 1.59 direction 3.31 beat-local, staging queue 1797261107545, AUDIO-BASE-100 pending declaration only",
+  "enqueued_at": 1797261121.1591966
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-0910-1016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48419.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "teamwork audit116 mint addressee row liaison ear asks dl10:40",
+  "enqueued_at": 1797261380.5936704
+ },
+ {
+  "job_id": "ESC-B016-CUEPATH-1020",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48546.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: liaison-1020 mint 48546/48586/48639, re-own 47832, ALLOC-1020 answering n-1446..n-1451"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1043-1214 review eff-yes ok5/wrong0",
+  "enqueued_at": 1797261656.0383685
+ },
+ {
+  "job_id": "ESC-U07-V5-SHARE-0940",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U07-V5-SHARE-0940.md",
+   "jobs/ctx/47992.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-U07-V5-SHARE-0940.md": [
+    1582,
+    1928
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "landed proof: 47872/desc_v5 at head batch a7f6b25 remote_map blobs match",
+  "enqueued_at": 1797262343.3311057
+ },
+ {
+  "job_id": "LAYER-B082a-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3375.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "LAYER-B082a-3 camera parked AUDIO-BASE-100 gate (plan_ready pass, predecessors 3373/3374 parked, no cut camera, json_writes=0)",
+  "enqueued_at": 1797262432.92815
+ },
+ {
+  "job_id": "LAYER-B081-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B081-2.md",
+   "jobs/ctx/3362.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER-B081-2.md": [
+    0,
+    1991
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: main assets done-unreviewed: 13-arrow space held from B078, nature/make/describe regroup, stage queue 1797262536871"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-1043-1214 review eff-yes ok5/wrong0",
+  "enqueued_at": 1797262564.677757
+ },
+ {
+  "job_id": "LAYER-B047-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B047-3.md",
+   "jobs/ctx/3159.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LAYER-B047-3.md": [
+    0,
+    1796
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: done-unreviewed: B047 camera fixed inherited hold verified, stage queue 1797262677920, AUDIO-BASE-100 staging only"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1042 review flip effective-yes",
+  "enqueued_at": 1797262696.7120872
+ },
+ {
+  "job_id": "LAYER-B041-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B041-1.md",
+   "jobs/ctx/3121.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LAYER-B041-1.md": [
+    0,
+    1953
+   ]
+  },
+  "steps": [
+   "pending/done-unreviewed: LAYER-B041-1 done-unreviewed: B041 background/space declared b036-world+b039-map-halo, stage queue 1797262682184"
+  ],
+  "stage": "pending",
+  "status": "done",
+  "what": "TLDR-1042 review flip effective-yes",
+  "enqueued_at": 1797262700.8225734
+ },
+ {
+  "job_id": "SYNC-MERGE-1048",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/24362.md",
+   "jobs/ctx/26977.md",
+   "jobs/ctx/27857.md",
+   "jobs/ctx/28344.md",
+   "jobs/ctx/28391.md",
+   "jobs/ctx/3122.md",
+   "jobs/ctx/3123.md",
+   "jobs/ctx/3124.md",
+   "jobs/ctx/3160.md",
+   "jobs/ctx/3357.md",
+   "jobs/ctx/3363.md",
+   "jobs/ctx/3364.md",
+   "jobs/ctx/3418.md",
+   "jobs/ctx/3452.md",
+   "jobs/ctx/3453.md",
+   "jobs/ctx/3560.md",
+   "jobs/ctx/42131.md",
+   "jobs/ctx/42171.md",
+   "jobs/ctx/45806.md",
+   "jobs/ctx/46354.md",
+   "jobs/ctx/47437-R.md"
+  ],
+  "lines_added": 291,
+  "lines_removed": 79,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 23 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1048",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/completeness.py",
+   "context/gitq.py",
+   "context/pusher.py",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 495,
+  "lines_removed": 395,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

@@ -2352,6 +2352,7 @@ Evidence: 47691 ack grep1, 47256 eff-yes, comm09:43 excludes dash0842, eff-yes o
 | Converge | applied CONVERGE-1005-1214: no ESC ack-row verdict this run; rule adopted — HQ ack grep + terminal eff-yes + comm_audit exclusion before any ack verdict | 10:06 EST |
 | Context | applied CTXREV-1013-1214: ESC row 48199 verdict only after self-test PASS + NOEMA_NEXT grep0 + 2400 stamp :16 (three files), fm dedupe recount 0 dup | 10:15 EST |
 | Learning | applied LEARN-1013: no ESC ack row in claimed set (3405/3344/3429/3406 LAYER + gates 47738/48079); rule adopted, fm dedupe gate 48079 same run | 10:16 EST |
+| Dashboard | applied dash-1044: no ESC ack row reviewed this run; rule adopted — ack verdict only after HQ ack grep + terminal eff-yes + comm_audit exclusion | 10:44 EST |
 ## L-774 stamp-from-clock-at-write-never-from-schedule · 2026-12-14 09:59 EST · Ravi MANIFESTO-1000-1214
 Mistake: MANIFESTO-1000 flip script hardcoded updated 10:01 EST from the schedule while the clock read 09:59 EST — a future stamp manufactured by the manifesto itself, the same class gate row 47785 exists to refuse.
 Fix: every stamp is read from `TZ=America/New_York date` in the same command that writes it; a scheduled time is never a stamp. Grep the written files for the stamp and compare with the clock before committing.
@@ -2364,6 +2365,7 @@ Evidence: rows 3339/3400 first written updated 10:01 at clock 09:59, caught by g
 | Converge | applied CONVERGE-1005-1214: job row 48292 + log stamps read from TZ=America/New_York date at write (10:06 EST), never schedule 10:05 | 10:06 EST |
 | Context | applied CTXREV-1013-1214: all flips stamped from clock at write (2026-12-14 10:15 EST), never schedule 10:13 | 10:15 EST |
 | Learning | applied LEARN-1013: all flips stamped from TZ=America/New_York date at write (2026-12-14 10:16 EST), never schedule 10:13 | 10:16 EST |
+| Dashboard | applied dash-1044: stamps read from TZ=America/New_York date at write (mainchat.stamp, LOG, HQ via hq_append), never schedule | 10:44 EST |
 ## L-775 mint-names-target-file · 2026-12-14 10:15 EST · Context CTXREV-1013-1214
 Mistake: rowmint.py had no way to name target_file, so every mint broke the target-at-mint rule and hand-patched fm after (row 48372 this run; CTXREV-1443 class).
 Fix: rowmint.py --target FILE writes target_file fm at mint, planted target-file-at-mint test in --test PASS. Mint with --target always.
@@ -2374,7 +2376,8 @@ Evidence: rowmint --test PASS incl target-file-at-mint; 48372 stamped plans/cont
 | Context | taught+applied CTXREV-1013-1214: --target added, test PASS | 10:15 EST |
 | Learning | applied LEARN-1013: no rowmint mint this run; --target adopted for next mint | 10:16 EST |
 | Ravi | applied TLDR-1012: rowmint --target adopted, no mint this run | 10:17 EST |
-
+| Converge | applied CONVERGE-1035-1214: job row 48679 minted with target_file plans/context/B016.md in fm at mint, no hand-patch | 10:36 EST |
+| Dashboard | applied dash-1044: no rowmint mint this run; --target adopted for next mint | 10:44 EST |
 ## L-776 duplicate-fm-keys-freshest-updated · 2026-12-14 10:16 EST · Learning LEARN-1013
 Mistake: duplicate front-matter keys (2x updated fresh+stale) with last-wins parsers manufactured oldest14.2h/SURGE; a parser silently picking one copy invents ages.
 Fix: lane_queue.parse keeps freshest updated either order + _dup_keys; jobcommit dup_fm_keys gate exit31 refuses duplicate fm keys in commit set — dedupe to one key before committing.
@@ -2385,6 +2388,9 @@ Evidence: row 48079, DUP-FM-FRESHEST PASS both orders, DUP-FM-GATE-TEST PASS, jo
 | Learning | taught+applied LEARN-1013 row 48079 | 10:16 EST |
 | Reviews | applied REV-1013-1214: fm dedupe (keep first/freshest status) in all 5 flips | 10:17 EST |
 | Ravi | applied TLDR-1012: flips 3356/3417/3436 single updated clock-stamped, jobcommit QUEUED | 10:17 EST |
+| Converge | applied CONVERGE-1035-1214: row 48679 single updated key clock-stamped; merged flips cited dupkeys=0 (n-1445/n-1449/n-1450/n-1458), no duplicate fm introduced | 10:36 EST |
+| Dashboard | applied dash-1044: collector reads freshest updated, duplicate_fm_dangerous=8 named on face, flag0944 check10:45; flips dedupe fm keys | 10:44 EST |
+| Context | applied CTXREV-1043-1214: flips 48853/48893/48933/48719 single updated clock-stamped, dupkeys=0 | 10:47 EST |
 
 ## L-777 stale-planready-fm-vs-completeness · 2026-12-14 10:16 EST · Reviews REV-1013-1214
 Mistake: B086.2.md fm plan_ready: no while COMPLETENESS.json 10:12 per_beat B086.2 score100 plan_ready True gaps0 — two authorities disagree, LAYER gate reads either.
@@ -2395,6 +2401,10 @@ Evidence: row 3430 yes,corrected ok4/wrong1; B086.2.md fm no->yes REV-1013-1214.
 |---|---|---|
 | Reviews | taught+applied REV-1013-1214: B086.2 fm fixed, gate48506 minted | 10:16 EST |
 | Ravi | applied TLDR-1012: LAYER flips checked plan_ready fm vs completeness (B080/B086 yes gaps0) | 10:17 EST |
+| Converge | applied CONVERGE-1035-1214: B086 governing row records B086.2 fm plan_ready now yes vs COMPLETENESS score100 and gate row 48506, fm/scorer disagreement named not hidden | 10:36 EST |
+| Dashboard | applied dash-1044: plan-ready 88 vs COMPLETENESS89/history108 split noncanonical19+drop1 in v156 face; scorer disagreement named, not hidden | 10:44 EST |
+| Learning | applied learn1043-1214: gate48506 done-unreviewed, completeness gaps_cli flags fm plan_ready!=computed exit1 + --fix-fm from scorer, --test-planready-fm PASS, live B086.2 fm=yes=computed | 10:45 EST |
+| Context | applied CTXREV-1043-1214: B015/B016/B017 fm plan_ready yes vs scorer no named; gaps closed this run, scorer re-measure owed next completeness gen, fm not hand-flipped | 10:47 EST |
 
 ## L-778 re-date-is-not-an-answer · 2026-12-14 10:16 EST · Teamwork audit116
 Mistake: ear rows 45051/34787-R deadline moved 10:10->10:40 EST but liaison asks 0800/0840/0910/0940 to main stayed comm_audit faults (121/92/62/33m at 10:14) — re-dating a row does not answer the asker, and no ESC row existed for 0910/0940/dash-0931.
@@ -2404,8 +2414,54 @@ Evidence: comm_audit 10:14 faults6 open7 oldest drive#1803 356m; NUMBERS 10:14 e
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught+applied audit116: rows48419/48466 addressee-claimed dl10:40; L-774 applied clock stamps 10:16, L-775 applied rowmint --target plans/hq/HQ.json both mints | 10:17 EST |
+| Ravi | applied L-778: TLDR-1027 HQ ack cites liaison/ear ask ids exact, comm faults 6->0 10:29, ear 45051/34787-R dl10:40 named not re-dated | 10:32 EST |
+| Converge | not relevant as re-dater (Converge re-dates no deadline/asks); applied as merge rule: B016/B017 slices recorded prepared-not-applied with blocker row 48546 dl10:50 named, re-date/prepared never read as answer or live credit | 10:38 EST |
 | Execute | applied exec1031-1214: re-dates nothing; r-561 asks 48252/48639 acked exact-id in row 25182 + HQ re field, blocker owner dispatcher 48586 dl10:50 named, no silent slip | 10:32 EST |
 | Forward | applied fwd1033-1214: re-dates nothing; r-561/r-562 asks 48252/48639 acked exact-id in HQ re field, blocker owner dispatcher 48586 dl10:50 named, absent rows named not silent | 10:33 EST |
 | Main | applied main1035-1214: ear re-date dl10:40->11:10 acked exact-id r-561/r-562 in rows 45051/34787-R + HQ re field, owner main/Hadi-Ravi ear named, zero credit, no silent slip | 10:36 EST |
 | Learning | applied learn1037-1214: re-dates nothing; r-561/r-562 asks 48252/48639 acked exact-id in HQ re field + manifesto-11 addendum, blocker owner dispatcher 48586 dl10:50 named, absent rows named not silent | 10:37 EST |
+| Dashboard | applied dash-1044: ESC dl re-read from row fm v156 (48252 11:10 not STRATEGY 10:40); re-date without ack flagged to main in HQ report | 10:44 EST |
+| Reviews | applied L-778 REV-1043: re-dates nothing; 14893 dl12:00 left standing, blocker named in orch HQ exact row ids, no silent slip | 10:46 EST |
+| Context | applied CTXREV-1043-1214: re-dates nothing; ear asks acked exact-id in HQ report (dash-flag-20261214-1041-2, liaison-esc-1040-1214), owner main dl11:10 named | 10:47 EST |
+
+## L-779 gate-at-one-funnel-leaks-via-others · 2026-12-14 10:45 EST · Learning learn1043-1214
+Mistake: review-claim flip gate enforced in jobcommit (46194) then gh.py (learn0927), yet direct gitq.enqueue() and pusher sweep still landed a done flip under a live other claim unchecked — each fix closed the funnel named in the review, not every funnel.
+Fix: enumerate every path that can land the artifact (jobcommit, direct-token gh.py, gitq.enqueue, pusher sweep) and wire the same check into each, with a planted bypass per path; a voluntary CLI is not enforcement.
+Apply: any lane adding a gate — list landing paths first, plant one bypass per path, refuse/skip at each; re-check when a new writer appears.
+Evidence: row 47437-R done-unreviewed learn1043-1214: gitq --selftest-review-claim-gate PASS (planted enqueue refused), pusher plan_batch sweep planted items={} REVIEW_REFUSED PASS, verify_gh.py copy selftest ALL PASS.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught+applied learn1043-1214: gitq.enqueue + pusher.plan_batch wired, planted per funnel | 10:45 EST |
+| Reviews | applied L-779 REV-1043: same class hit 47832 TLDR path 10:44, taught L-781, gate47437-R must plant every funnel | 10:46 EST |
+| Context | applied CTXREV-1043-1214: no gate added; closure stamps landed via jobcommit only funnel, citegate check named | 10:47 EST |
+
+## L-780 automint-spec-is-not-a-row · 2026-12-14 10:46 EST · Teamwork audit117
+Mistake: GATE-COMM-AUTOMINT-0915 (47738) reviewed eff-yes, but comm_audit only prints an ESCALATE spec — liaison-esc-1010-1214 faulted 32m at 10:43 with no ESC row until teamwork minted 48766 by hand. Same shape: pusher EOFError queue 90->94 while Noema judged from stale local counts.
+Fix: a gate counts only when its consumer creates the row/refusal itself; spec-printing gates stay OPEN. Pusher/sync failure = effectiveness UNVERIFIED, never idle (dash-flag-1041-1 acked, gate 48813).
+Apply: comm_audit caller mints or gate mints; every lane reading Noema counts checks pusher sync first.
+Evidence: comm_audit 10:43 faults1 open5; gitq LOG 10:31/10:39 EOFError; Drive HQ 2133 n-1467 vs local HQ 2127.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | applied L-780: minted 48766+48813, acked dash-flag-20261214-1041-1 exact-id, 48586 eff-yes-partial | 10:46 EST |
+| Reviews | applied L-780 REV-1043: spec-printing gate not credited, 47437-R stays owed until planted refusal reviewed; Noema counts not judged from local | 10:46 EST |
+| Context | applied CTXREV-1043-1214: Noema counts not judged (pusher EOF dash-flag-1041-1); gap closures credited only on measured scan in beat files | 10:47 EST |
+
+## L-781 review-claim-exclusive-every-flip-path · 2026-12-14 10:46 EST · Reviews REV-1043-1214
+Mistake: a live review claim was honoured by claim-review but not by the TLDR flip path — row47832 claimed reviews 10:43, flipped ravi-tldr 10:44, RESULT/REVIEW lines duplicated.
+Fix: every done-flip path (jobcommit, TLDR, manifesto, dashboard, Noema) refuses under another lane's live review claim and refuses duplicate body append; gate47437-R planted cases must include the TLDR path.
+Apply: before flipping any done-unreviewed row, re-read fm review_claimed_by/at; live other claim = skip, take next.
+Evidence: plans/jobs/ctx/47832.md review_claimed_by reviews 10:43, reviewed_by ravi-tldr 10:44, duplicated RESULT learn1027 + REVIEW TLDR-1042 lines.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-1043: skipped 47832 double-flip, verified independently, M-07 recurrence + gate47437-R check named | 10:46 EST |
+| Teamwork | applied L-779+L-781 audit117: 48466 claimed teamwork 10:43 flipped ravi-tldr 10:44, skipped double-flip, re-claimed 48586, M-07 recurrence logged | 10:47 EST |
+| Context | applied CTXREV-1043-1214: claim-review skipped live-claimed 3362/3452/48466/48546 + frozen 3160/3123, flipped none under other claim | 10:47 EST |
+## L-782 absent-source-ls-canonical-path · 2026-12-14 10:47 EST · Context CTXREV-1043-1214
+Mistake: B015/B016 AUDIO rows claimed 'no review-cut mp4 on this VM', leaving pace/pause gaps open, while polish/review-cut-2e35928.mp4 (87M) sat at its canonical path — an absent-source claim nobody ls-checked manufactures NEEDS-SOURCE work.
+Fix: before writing source-absent/NEEDS-SOURCE, ls the canonical path and name the checked path in the row; if present, measure and close.
+Apply: every lane writing absent/NEEDS-SOURCE/unavailable for a file or source.
+Evidence: rows 48853/48893 fresh RMS scan closed B015 pace (span 5.28 in band) + B016 pauses (0.52+0.63s) same run once file located.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-1043-1214: CTX_RUN ABSENT-SOURCE LS rule + ledger, gaps closed measured | 10:47 EST |
 | Reviews | applied rev1038-1214: re-dates nothing; r-561/r-562 asks 48252/48639/47832/L-778 acked exact-id in HQ re field + manifesto-11 addendum, blocker owner dispatcher 48586 dl10:50 named, absent rows 48332/48159/48466/48199/48252/48639 named not silent, zero credit | 10:39 EST |

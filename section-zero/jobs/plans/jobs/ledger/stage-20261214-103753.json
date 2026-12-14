@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "LAYER-B081-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B081-2 main assets - 13-arrow concept space held from B078, nature/make/describe families regroup in spoken order",
+  "files": [
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/assets/computer/labels/void-family-nature.png",
+   "system/scenes/assets/computer/labels/void-family-make.png",
+   "system/scenes/assets/computer/labels/void-family-describe.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d17ab845dd0f0e91b4a685c76274b9efea0a73b3"
+ }
+]

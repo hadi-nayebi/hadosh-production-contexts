@@ -419,6 +419,7 @@ def parse_msg(m):
 
 
 FUTURE_REFUSED = []  # row 10618: job files skipped by plan_batch's future-stamp gate this cycle
+REVIEW_REFUSED = []  # row 47437-R: done flips skipped by plan_batch's review-claim gate this cycle
 
 
 def plan_batch(groups, sweep, rem):
@@ -430,7 +431,7 @@ def plan_batch(groups, sweep, rem):
     enqueued) is re-checked here and skipped, never landed; the rest of the
     batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
-    FUTURE_REFUSED.clear()
+    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
@@ -445,6 +446,11 @@ def plan_batch(groups, sweep, rem):
             if not os.path.exists(p): continue
             if gitq.future_updated_offenders([rel]):
                 FUTURE_REFUSED.append(rel); continue
+            # 47437-R: a direct edit / sweep must not land a status:done
+            # flip under another lane's live review claim (43531 shape);
+            # flipper identity = this batch job id + fm reviewed_by.
+            if gitq.review_claim_flip_offenders([rel], (job_id,)):
+                REVIEW_REFUSED.append(rel); continue
             data = open(p, 'rb').read(); rp = PRE + rel
             if rem.get(rp) == blob_sha(data): continue
             try: txt = data.decode()
@@ -593,6 +599,9 @@ def cycle(dry=False):
         if FUTURE_REFUSED:
             notes.append('future-stamp gate refused (row 10618, fix stamp + re-enqueue): '
                          + ', '.join(sorted(set(FUTURE_REFUSED))))
+        if REVIEW_REFUSED:
+            notes.append('review-claim gate refused (row 47437-R, claim holder flips or wait 40m): '
+                         + ', '.join(sorted(set(REVIEW_REFUSED))))
         if not items:
             notes.append('nothing changed vs branch')
         else:

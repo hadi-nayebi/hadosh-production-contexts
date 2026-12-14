@@ -1,0 +1,11 @@
+# LAYER-B086-3 (row 3417) — B086 camera layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Gate: plan_ready(B086)=yes (plans/context/B086.md fm gaps_open 0). AUDIO-BASE-100 still pending — exact blockers: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON (AUDIO-BASE-100.md 08:30 re-audit) — and direction/arrow/wireframe-boat geometry owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2), so no camera node/key placed; declaration only, as siblings 3398-3400/3404-3406/3410-3412/3416.
+- Camera from locked Unit 9 (plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12; CHOREOGRAPHY_INTENT.md:15-17; VISUAL_NARRATION_v4.md:39-41): one gentle smoothstep re-frame from the silent B085.1 pull-back end into a fan rising from the origin at bottom centre (boat/barco already lit middle, bateau right, Boot/ghayegh far left, fune pink, all in frame before the list), then hold still while bateau/Boot/fune/ghayegh light one at a time as named (beat-local onsets 4.87/5.61/6.33/6.93, plans/context/audio/onsets/B086.json; no per-word chase/pan). No wide reveal/tags drop — that is B086.1. Pre-lock cut zoom-out 2.05->1 to settled 12-chart map (plans/context/B086.md:37-41) superseded, not copied.
+- Change (declaration only): B086 visual.camera at [@B086,0] hold false, move reframe-to-fan-then-hold, easing smoothstep settle then none, beat-fraction keys 0/0.25/0.6/0.85/1.0, status owed-geometry-and-audio-gate, in system/scenes/section-zero/b083-086a.json, plus _readme entry. No node/timing/picture byte changed, no absolute film second added.
+- Landing: stage_writer enqueue 1797261294942-LAYER-B086-3, spool blob ade3878133fd050e41a601e27e500ca5d93ff594 != base 20c5ab59f09e32625f98a82088eed69cd8325d1f (--base-from work/3417-pristine, root work/3417-root copied from work/3416-root incl. 3416 declaration; base = 3416 spool).
+- Verify: validate_compartments 0 errors/15 warnings (195 beats) before and after; validate_scene --no-smooth SUMMARY 24 errors/50 warnings pre-existing before and after, grep B086 = 0. Diff = camera declaration + readme only (53 diff lines).
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B086.

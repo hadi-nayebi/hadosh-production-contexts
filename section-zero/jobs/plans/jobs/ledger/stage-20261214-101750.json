@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B080-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B080-2 B080 surface neighborhoods declaration (AUDIO-BASE-100 pending, staging only)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "af92c33d86ee044e5e3e35891f27becc5cd18f03"
+ },
+ {
+  "job_id": "LAYER-B086c-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B086.3 pulses declaration only, AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "af92c33d86ee044e5e3e35891f27becc5cd18f03"
+ },
+ {
+  "job_id": "LAYER-B086-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B086-3 B086 visual.camera declaration reframe-to-fan-then-hold (declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "af92c33d86ee044e5e3e35891f27becc5cd18f03"
+ }
+]

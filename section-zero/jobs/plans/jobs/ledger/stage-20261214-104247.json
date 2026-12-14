@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "LAYER-B047-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B047-3 B047 camera fixed inherited hold verified, AUDIO-BASE-100 blocker named, staging only",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45b4b7105909c3c8c0ef4eece0c3bdfd0ad49ddb"
+ },
+ {
+  "job_id": "LAYER-B041-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B041-1 B041 background/space declared (b036-world+b039-map-halo under settled flower, Unit4 P9); staging only, AUDIO-BASE-100 pending",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45b4b7105909c3c8c0ef4eece0c3bdfd0ad49ddb"
+ },
+ {
+  "job_id": "LAYER-B041-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B041-2 B041 main assets declared (b039-map 13-ray flower/plates + print-b040 keepsake), AUDIO-BASE-100 pending staging only",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45b4b7105909c3c8c0ef4eece0c3bdfd0ad49ddb"
+ },
+ {
+  "job_id": "LAYER-B047-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B047-4 B047 pulses declaration word-anchored (direction/all-three), AUDIO-BASE-100 blocker named, staging only",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45b4b7105909c3c8c0ef4eece0c3bdfd0ad49ddb"
+ },
+ {
+  "job_id": "LAYER-B087-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B087-2 B087 main assets declared (English local space 13 directions, boatness lit), AUDIO-BASE-100 pending staging only",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "45b4b7105909c3c8c0ef4eece0c3bdfd0ad49ddb"
+ }
+]

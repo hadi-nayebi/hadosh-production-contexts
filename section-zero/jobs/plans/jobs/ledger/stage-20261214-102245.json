@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B080-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B080-3: B080 camera descent declaration (staging, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0f81bb784d62ce9de6ee6dcd4ad7614e6d387571"
+ },
+ {
+  "job_id": "LAYER-B086-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B086-4 B086 visual.pulses declaration (bateau/Boot/fune/ghayegh peaks 4.85/5.59/6.31/6.91 beat-local, declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0f81bb784d62ce9de6ee6dcd4ad7614e6d387571"
+ }
+]

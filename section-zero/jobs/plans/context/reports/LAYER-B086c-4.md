@@ -1,0 +1,11 @@
+# LAYER-B086c-4 (row 3436) — B086.3 pulses layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=7
+
+## CLAIMS
+- Dependency: layer 4 (pulses) for B086.3, staging file system/scenes/section-zero/b086b-087.json. Built on the newest mirror incl row 3435 (work/3436-pristine from 3435-root, base blob c1cdc2aa6c69418c77d674c2aa900efdef5106f1 = 3435 spool exactly), the current copy per the stage_writer base guard.
+- Gate: AUDIO-BASE-100 PENDING (08:30 re-audit exact blockers: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed; no visual layer until audio base 100%, Hadi 2026-12-13 15:49) and LAYER-B086c-1 background row 3433 pending / main_assets row 3434 declaration. Pulses therefore declaration only, never faked; skeleton caption on black stays, nothing on screen to pulse.
+- Change (declaration only): B086.3 visual.pulses {at ["@B086.3",0], hold, status declaration-only-owed, gate/rule/why/src, 7 word-anchored picks: pair w02 -> bright pair, directions w08 -> shared direction tips, unknowns w20 -> wobbling arrows, millions w22 -> faint-pair quantity, languages w30 -> fans/tips, pair w35 -> bright pair again, directions w38 -> settled set; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; no_pulse equation/algebra/training/solving/tightens} sourced plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 + plans/context/B086.3.md pulses/std.sync.pulse + plans/context/b086-090.style.md light/glow+emphasis + plans/context/audio/onsets/B086.3.json word ids, plus a _readme entry. No node, timing, pause or picture byte changed; no absolute film second added; semantic diff = declaration + readme only (removing both restores pristine exactly).
+- Landing: stage_writer enqueue 1797261289638-LAYER-B086c-4, system/scenes/section-zero/b086b-087.json spool blob 40f97a964a2f0edf2b3e3bb77c171415d197d221 != base c1cdc2aa6c69418c77d674c2aa900efdef5106f1 (--base-from work/3436-pristine).
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, manifest hash only diff); validate_scene --no-smooth SUMMARY 24 errors/49 warnings pre-existing before and after, sorted lines identical except manifest INFO, grep B086 = 0.
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B086.3.

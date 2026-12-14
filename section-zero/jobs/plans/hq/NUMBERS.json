@@ -1,168 +1,79 @@
 {
- "t": "2026-12-14 10:28",
+ "t": "2026-12-14 10:43",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 7,
- "backlog_flippable": 7,
- "backlog_frozen": 0,
+ "backlog": 11,
+ "backlog_flippable": 6,
+ "backlog_frozen": 5,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.2,
- "finished_1h": 68,
- "reviewed_1h": 61,
- "slope_per_h": -2.0,
+ "oldest_h": 0.4,
+ "finished_1h": 63,
+ "reviewed_1h": 52,
+ "slope_per_h": 4.5,
  "review_mode": "ELEVATED",
  "claimable": {
   "context": 0,
-  "learning": 4,
+  "learning": 3,
   "reviews": 1,
-  "noema": 141,
+  "noema": 137,
   "teamwork": 0,
-  "dispatcher": 4
+  "dispatcher": 0
  },
  "review_eligible": {
-  "context": 7,
+  "context": 6,
   "learning": 5,
-  "reviews": 7,
-  "noema": 5,
-  "teamwork": 7,
+  "reviews": 6,
+  "noema": 3,
+  "teamwork": 6,
   "dispatcher": 1
  },
- "esc_overdue": 0,
+ "esc_overdue": 1,
  "esc_unclaimed": [
   {
    "row": "2400",
    "id": "CTX-C-B041-TILT",
    "lane": "context",
    "dl": "10:30",
-   "mins": 1
-  },
-  {
-   "row": "45051",
-   "id": "PROMOTE-U04-AUDIO-LIVE-R",
-   "lane": "main",
-   "dl": "10:40",
-   "mins": 11
-  },
-  {
-   "row": "34787-R",
-   "id": "AUDIO-B103-4-EAR-SWAP-R",
-   "lane": "main",
-   "dl": "10:40",
-   "mins": 11
-  },
-  {
-   "row": "48252",
-   "id": "ESC-U07-P15-POLISH-1000",
-   "lane": "noema",
-   "dl": "10:40",
-   "mins": 11
-  },
-  {
-   "row": "48639",
-   "id": "ESC-HQ-RACE-1020",
-   "lane": "noema",
-   "dl": "10:40",
-   "mins": 11
-  },
-  {
-   "row": "47832",
-   "id": "GATE-REVIEW-ELIGIBLE-0913",
-   "lane": "learning",
-   "dl": "10:50",
-   "mins": 21
+   "mins": -14
   },
   {
    "row": "47437-R",
    "id": "GATE-REVIEW-CLAIM-ENFORCE-0843-R",
    "lane": "learning",
    "dl": "10:50",
-   "mins": 21
+   "mins": 6
   },
   {
-   "row": "48546",
-   "id": "ESC-B016-CUEPATH-1020",
-   "lane": "dispatcher",
-   "dl": "10:50",
-   "mins": 21
+   "row": "48639",
+   "id": "ESC-HQ-RACE-1020",
+   "lane": "noema",
+   "dl": "11:00",
+   "mins": 16
   },
   {
-   "row": "48586",
-   "id": "ESC-HEAD-LAND-1020",
-   "lane": "dispatcher",
-   "dl": "10:50",
-   "mins": 21
+   "row": "45051",
+   "id": "PROMOTE-U04-AUDIO-LIVE-R",
+   "lane": "main",
+   "dl": "11:10",
+   "mins": 26
+  },
+  {
+   "row": "34787-R",
+   "id": "AUDIO-B103-4-EAR-SWAP-R",
+   "lane": "main",
+   "dl": "11:10",
+   "mins": 26
+  },
+  {
+   "row": "48252",
+   "id": "ESC-U07-P15-POLISH-1000",
+   "lane": "noema",
+   "dl": "11:10",
+   "mins": 26
   }
  ],
  "oldest10": [
-  {
-   "row": "48079",
-   "id": "GATE-DUP-FM-STRATEGY-0947",
-   "lane": "learning",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "GATE",
-   "owner": "learning",
-   "claimed_by": "learning",
-   "producer": [
-    "learning"
-   ],
-   "target_file": "plans/context/strategy.py + plans/context/jobcommit.py",
-   "updated": "2026-12-14 10:16 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "48332",
-   "id": "ESC-STORAGE-MANIFEST-1010",
-   "lane": "dispatcher",
-   "beat": "B001",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/reports/STORAGE-MANIFEST-AUDIT-1010.md",
-   "updated": "2026-12-14 10:16 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "48159",
-   "id": "ESC-HEAD-LAND-0950",
-   "lane": "dispatcher",
-   "beat": "B016",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/reports/REVIEW-B016-B021-SYNC-V99.md + plans/jobs/ctx/47912.md + plans/jobs/ctx/47872.md + plans/jobs/ctx/47992.md at muse/sz-jobs head",
-   "updated": "2026-12-14 10:17 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "3418",
-   "id": "LAYER-B086-4",
-   "lane": "noema",
-   "beat": "B086",
-   "status": "done-unreviewed",
-   "family": "LAYER-pulses",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b083-086a.json (muse/sz-next, B086 compartment)",
-   "updated": "2026-12-14 10:18 EST",
-   "age_h": 0.2
-  },
   {
    "row": "48466",
    "id": "ESC-ALARM-DASH-0931-1016",
@@ -177,13 +88,82 @@
    ],
    "target_file": "plans/hq/HQ.json",
    "updated": "2026-12-14 10:19 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "47832",
+   "id": "GATE-REVIEW-ELIGIBLE-0913",
+   "lane": "learning",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "GATE",
+   "owner": "learning",
+   "claimed_by": "learning",
+   "producer": [
+    "learning"
+   ],
+   "target_file": "plans/context/strategy.py",
+   "updated": "2026-12-14 10:28 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "48546",
+   "id": "ESC-B016-CUEPATH-1020",
+   "lane": "dispatcher",
+   "beat": "B016",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/jobs/ctx/25182.md",
+   "updated": "2026-12-14 10:34 EST",
    "age_h": 0.2
   },
   {
-   "row": "3357",
-   "id": "LAYER-B080-3",
+   "row": "3362",
+   "id": "LAYER-B081-2",
    "lane": "noema",
-   "beat": "B080",
+   "beat": "B081",
+   "status": "done-unreviewed",
+   "family": "LAYER-assets",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "noema",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B081 compartment)",
+   "updated": "2026-12-14 10:35 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "3452",
+   "id": "LAYER-B087-2",
+   "lane": "noema",
+   "beat": "B087",
+   "status": "done-unreviewed",
+   "family": "LAYER-assets",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "noema",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b086b-087.json (muse/sz-next, B087 compartment)",
+   "updated": "2026-12-14 10:41 EST",
+   "age_h": 0.0
+  },
+  {
+   "row": "3363",
+   "id": "LAYER-B081-3",
+   "lane": "noema",
+   "beat": "B081",
    "status": "done-unreviewed",
    "family": "LAYER-camera",
    "owner": "ravi",
@@ -193,29 +173,12 @@
     "noema",
     "ravi"
    ],
-   "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B080 compartment)",
-   "updated": "2026-12-14 10:20 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "47785",
-   "id": "GATE-FUTURE-STAMP-0913",
-   "lane": "dispatcher",
-   "beat": "B054",
-   "status": "done-unreviewed",
-   "family": "GATE",
-   "owner": "learning",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "learning"
-   ],
-   "target_file": "plans/context/jobcommit.py",
-   "updated": "2026-12-14 10:20 EST",
-   "age_h": 0.1
+   "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B081 compartment)",
+   "updated": "2026-12-14 10:43 EST",
+   "age_h": 0.0
   }
  ],
- "load_ratio": 0.63,
+ "load_ratio": 1.72,
  "pdf": {
   "U01": {
    "ver": "v9",

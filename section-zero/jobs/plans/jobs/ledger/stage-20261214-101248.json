@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "LAYER-B086b-5",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B086.2 audio.pace in-band declaration 5.006 syl/s (AUDIO-BASE-100 pending, no retake)",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ },
+ {
+  "job_id": "LAYER-B085-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B085-4 B085 pulses declaration (translation w05 peak beat-local 1.09, both spaces glow/arc; declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ },
+ {
+  "job_id": "LAYER-B079a-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER/done-unreviewed: B079.1 camera pull-back into slow satellite orbit declaration (row 3351)",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ },
+ {
+  "job_id": "LAYER-B086c-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B086.3 visual.main_assets declaration only (AUDIO-BASE-100 pending, no node placed)",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ },
+ {
+  "job_id": "LAYER-B079a-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B079a-4 B079.1 pulses declaration concept peak 1.59 direction peak 3.31 beat-local, AUDIO-BASE-100 pending staging only",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ },
+ {
+  "job_id": "LAYER-B086-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B086-2 B086 main_assets declaration (bateau/Boot/fune/ghayegh tips light as named, declaration only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ },
+ {
+  "job_id": "LAYER-B086c-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER/done-unreviewed: B086.3 visual.camera declaration only (hold wide framing, AUDIO-BASE-100 gated)",
+  "files": [
+   "system/scenes/section-zero/b086b-087.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "51647fcb67e7ffeffd2c1f819d4063077681a7cf"
+ }
+]

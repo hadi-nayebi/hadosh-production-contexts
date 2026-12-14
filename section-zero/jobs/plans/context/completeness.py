@@ -4,7 +4,8 @@
   completeness.py            -> ~/workspace/your_files/section-zero/context-completeness-<HHMM>.png + context/COMPLETENESS.json
   completeness.py --json     -> also print the JSON summary
   completeness.py --json --no-png --no-hub -> summary only, no PNG/hub (CTXREV-1517)
-  completeness.py --gaps B013 B014 [--fix-fm] -> counted gap lines per beat, exit1 on stale fm/owner/duplicate; --fix-fm rewrites fm gaps_open to counted (CTXREV-1743/1813)
+  completeness.py --gaps B013 B014 [--fix-fm] -> counted gap lines per beat, exit1 on stale fm gaps_open/plan_ready/owner/duplicate; --fix-fm rewrites fm gaps_open+plan_ready to computed (CTXREV-1743/1813, GATE-PLANREADY-FM-1013 row 48506)
+  completeness.py --test-planready-fm -> planted stale/matching fm plan_ready test (row 48506)
 
 SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (every number computed here at run time):
   Beat files = plans/context/B*.md (BLOCKERS.md excluded). Sections = '## NAME ...' headings;
@@ -903,6 +904,43 @@ def draw(S, beats, now):
     return out
 
 
+def planready_fm_mismatch(fm_value, computed):
+    """GATE-PLANREADY-FM-1013 (row 48506, learn1043-1214): beat fm
+    plan_ready is a hand/stale copy of the computed value (B086.2 fm no
+    vs score100 plan_ready True, REV-1013-1214 row 3430) and picking
+    from it mis-targets work. Returns refusal str or '': fm yes/no must
+    equal computed; missing/unparseable fm is also a mismatch (beat_fm.py
+    writes it from this scorer, never hand-flip without scorer cite)."""
+    v = str(fm_value or '').strip().lower()
+    want = 'yes' if computed else 'no'
+    if v == want:
+        return ''
+    return (f'fm plan_ready={v or "missing"} STALE vs computed {want} '
+            f'(completeness.py score_beat) -- run --gaps <beat> --fix-fm '
+            f'or beat_fm.py, never hand-flip (row 48506)')
+
+def test_planready_fm():
+    """Planted: stale fm both directions + missing refused, matching
+    passes; live B086.2 fm vs computed reported (the row's example)."""
+    cases = [('no', True, True), ('yes', False, True), ('', True, True),
+             ('yes', True, False), ('no', False, False)]
+    ok = True
+    for fm, comp, want_bad in cases:
+        bad = bool(planready_fm_mismatch(fm, comp))
+        print(f'planted fm={fm or "missing"} computed={"yes" if comp else "no"}: '
+              f'{"REFUSED" if bad else "PASS"} want={"REFUSED" if want_bad else "PASS"}')
+        ok = ok and bad == want_bad
+    try:
+        live_fm = frontmatter(open(resolve('B086.2')).read()).get('plan_ready', '')
+        live_comp = score_beat('B086.2')['plan_ready']
+        print(f'live B086.2 fm={live_fm} computed={"yes" if live_comp else "no"} '
+              f'mismatch={planready_fm_mismatch(live_fm, live_comp) or "none"}')
+    except Exception as e:
+        print('live B086.2 check skipped:', e)
+    print('PLANREADY-FM-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
+
 def gaps_cli(beats, fix_fm=False):
     """CTXREV-1743: counted open gap lines per beat, for work-picking.
     Front-matter gaps_open is a stale hand counter (B010 fm=2 vs counted 7,
@@ -926,6 +964,25 @@ def gaps_cli(beats, fix_fm=False):
                 fm = str(len(gaps))
         if flag and 'FIXED' not in flag:
             bad += 1
+        # GATE-PLANREADY-FM-1013 (row 48506): fm plan_ready vs computed.
+        text = open(p).read()  # gaps_open --fix-fm above may have rewritten it
+        pr_bad = planready_fm_mismatch(frontmatter(text).get('plan_ready', ''),
+                                       score_beat(p)['plan_ready'])
+        if pr_bad and fix_fm and text.startswith('---'):
+            want = 'yes' if score_beat(p)['plan_ready'] else 'no'
+            head, rest = text.split('---', 2)[1], text.split('---', 2)[2]
+            if re.search(r'(?m)^plan_ready:.*$', head):
+                head2 = re.sub(r'(?m)^plan_ready:.*$', 'plan_ready: %s' % want, head, count=1)
+            else:
+                head2 = head.rstrip('\n') + '\nplan_ready: %s\n' % want
+            open(p, 'w').write('---' + head2 + '---' + rest)
+            text = open(p).read(); gaps = open_gap_lines(text)
+            pr_bad = planready_fm_mismatch(frontmatter(text).get('plan_ready', ''),
+                                           score_beat(p)['plan_ready'])
+            flag += ' PLANREADY-FIXED->%s' % want
+        if pr_bad:
+            bad += 1
+            flag += '  <-- ' + pr_bad
         print('%s counted_gaps=%d%s' % (os.path.basename(p)[:-3], len(gaps), flag))
         lines = text.splitlines()
         for g in gaps:
@@ -960,6 +1017,8 @@ def gaps_cli(beats, fix_fm=False):
 if __name__ == '__main__':
     if any(a in sys.argv[1:] for a in ('-h', '--help')):
         print(__doc__)
+    elif '--test-planready-fm' in sys.argv[1:]:
+        sys.exit(0 if test_planready_fm() else 1)
     elif '--gaps' in sys.argv[1:]:
         sys.exit(gaps_cli([a for a in sys.argv[1:] if a not in ('--gaps', '--fix-fm')],
                           fix_fm='--fix-fm' in sys.argv[1:]))

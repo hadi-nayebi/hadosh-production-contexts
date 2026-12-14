@@ -76,6 +76,63 @@ def future_updated_offenders(rels, now=None):
     return out
 
 
+_REVIEW_CLAIM_ALIASES = [
+    {'learning', 'learn'}, {'reviews', 'review', 'rev'}, {'context', 'ctx'},
+    {'teamwork'}, {'dispatcher', 'disp'}, {'dashboard', 'dash'}, {'manifesto'},
+    {'execute', 'exec'}, {'forward', 'fwd'}, {'main'},
+]
+def _fmval(text, key):
+    m = re.search(r'(?m)^' + key + r':\s*"?([^"\n]*)"?\s*$', text)
+    return m.group(1).strip() if m else ''
+def _identity_tokens(s):
+    return set(re.findall(r'[a-z]+', (s or '').lower())) - {'ravi', 'noema'}
+def _expand_aliases(tokens):
+    out = set(tokens)
+    for group in _REVIEW_CLAIM_ALIASES:
+        if tokens & group: out |= group
+    return out
+def review_claim_flip_text(text, flipper_ids=(), now=None):
+    """GATE-REVIEW-CLAIM-ENFORCE-0843-R (row 47437-R, learn1043-1214):
+    jobcommit (46194) and gh.py (learn0927) refuse a status:done flip
+    under another lane's live (<=40m) review_claimed_by, but a direct
+    gitq.enqueue() call or a pusher sweep landing a direct edit bypassed
+    both. This is the shared check both of those paths now call.
+    Flipper identity = fm reviewed_by/reviewer + flipper_ids (job id),
+    lane-alias tokens; own-claim, expired/unparseable claim and
+    done-unreviewed producer flips pass. Returns refusal str or ''."""
+    if _fmval(text, 'status') != 'done': return ''
+    claim_by = _fmval(text, 'review_claimed_by')
+    if not claim_by: return ''
+    m = re.search(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', _fmval(text, 'review_claimed_at'))
+    if not m: return ''
+    try: at = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+    except ValueError: return ''
+    now = now or datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    if (now - at).total_seconds() > 40 * 60: return ''
+    flipper_tokens = set()
+    for ident in (_fmval(text, 'reviewed_by'), _fmval(text, 'reviewer')) + tuple(flipper_ids):
+        flipper_tokens |= _identity_tokens(ident)
+    if _expand_aliases(_identity_tokens(claim_by)) & _expand_aliases(flipper_tokens):
+        return ''
+    rid = _fmval(text, 'id') or '?'
+    return (f'{rid} status done flip refused: review claim live by {claim_by} at '
+            f'{m.group(1)} EST (<=40m) and flipper identity does not match it '
+            f'-- let {claim_by} flip it, wait out the 40m claim, or stamp '
+            f'reviewed_by: {claim_by} if the claim is yours (47437-R)')
+def review_claim_flip_offenders(rels, flipper_ids=(), now=None):
+    """[(rel, refusal)] for jobs/ctx/*.md in rels flipped done under a
+    live other review claim. enqueue() and pusher.plan_batch() call this."""
+    out = []
+    for r in rels:
+        if not re.match(r'jobs/ctx/[^/]+\.md$', r):
+            continue
+        try: text = open(L + r, errors='ignore').read(4000)
+        except OSError: continue
+        why = review_claim_flip_text(text, flipper_ids, now)
+        if why: out.append((r, why))
+    return out
+
+
 def enqueue(job_id, msg, author, files):
     # FIX-0158 (Context): a directory path in a queued entry crashed the pusher
     # (IsADirectoryError 01:55, all commits stalled). Expand directories to their files.
@@ -97,6 +154,10 @@ def enqueue(job_id, msg, author, files):
                          + ' >2 min ahead of America/New_York now '
                          + datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
                          + '; stamp from the clock at write, never an estimated end')
+    _rc = review_claim_flip_offenders(e['files'], (job_id,))
+    if _rc:
+        raise ValueError('review-claim flip gate (row 47437-R): refusing to enqueue '
+                         + '; '.join(why for _r, why in _rc))
     e['key'] = _key(job_id, msg, e['files'])
     recent = QD + 'RECENT.keys'
     with locked():
@@ -206,8 +267,43 @@ def selftest_future_gate():
     return ok
 
 
+def selftest_review_claim_gate():
+    """Planted (47437-R): direct enqueue() of a status:done flip under a
+    live other review claim is refused (43531 bypass shape); holder flip
+    and producer done-unreviewed pass the offender check. Scratch removed,
+    nothing queued (refusal happens before queue write; pass cases use the
+    offender check only, never enqueue)."""
+    now = datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    live = now.strftime('%Y-%m-%d %H:%M')
+    scratch = L + 'jobs/ctx/ZZ-REVIEW-CLAIM-TEST.md'
+    def row(status, flipper):
+        return ('---\nid: ZZ-REVIEW-CLAIM-TEST\nstatus: ' + status +
+                '\nreview_claimed_by: "reviews"\nreview_claimed_at: "' + live +
+                ' EST"\nreviewed_by: ' + flipper + '\n---\nplanted\n')
+    ok = True
+    try:
+        open(scratch, 'w').write(row('done', 'dashboard'))
+        try:
+            enqueue('DASH-TEST-1043', 'done: planted bypass', 'ravi', [scratch])
+            print('FAIL planted other-claim flip was enqueued'); ok = False
+        except ValueError as ex:
+            print(f'planted bypass refused at enqueue: {ex}')
+        open(scratch, 'w').write(row('done', 'reviews'))
+        holder = review_claim_flip_offenders(['jobs/ctx/ZZ-REVIEW-CLAIM-TEST.md'], ('REV-1043-1214',))
+        print('holder flip offenders:', holder); ok = ok and holder == []
+        open(scratch, 'w').write(row('done-unreviewed', 'dashboard'))
+        prod = review_claim_flip_offenders(['jobs/ctx/ZZ-REVIEW-CLAIM-TEST.md'], ('DASH-TEST-1043',))
+        print('producer done-unreviewed offenders:', prod); ok = ok and prod == []
+    finally:
+        if os.path.exists(scratch): os.remove(scratch)
+    print('review-claim-gate selftest:', 'PASS' if ok else 'FAIL')
+    return ok
+
+
 if __name__ == '__main__':
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == '--selftest-review-claim-gate':
+        sys.exit(0 if selftest_review_claim_gate() else 1)
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest-future-gate':
         sys.exit(0 if selftest_future_gate() else 1)
     print(f'gitq depth {depth()}')
