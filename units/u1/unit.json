@@ -128,7 +128,7 @@
      [
       24.4,
       [
-       3,
+       10,
        22,
        42
       ],
@@ -137,7 +137,7 @@
      [
       35.9,
       [
-       3.6,
+       10.6,
        22.2,
        41
       ],
@@ -269,7 +269,7 @@
      [
       24.4,
       [
-       2.5,
+       4.7,
        23.6,
        0
       ],
@@ -278,7 +278,7 @@
      [
       35.9,
       [
-       2.5,
+       4.7,
        23.6,
        0
       ]
@@ -327,7 +327,7 @@
       "inoutquint"
      ]
     ],
-    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe.",
+    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe. For the public-text comparison the small cube sits 2 units in front of the flood cube's centre and the camera stands at x 10 looking at x 4.7: solved so that the drawn silhouettes compare at 0.45 in width and height (true side ratio 669/1474 = 0.454), because perspective otherwise shows the near cube's side face and inflates it.",
     "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them"
    },
    "fog": {
@@ -862,7 +862,8 @@
          22,
          0
         ],
-        "shell": true
+        "shell": true,
+        "inset": 0.62
        }
       },
       {
@@ -916,7 +917,8 @@
       }
      ],
      "why": "one token becomes 3.2 quadrillion: copies appear across the sky as the camera pulls back from the first one, then they condense into Google's month as one cube of the same tiles (2648 tiles stand for 3.2e15 at true side 1474 m), then the cube opens into the river of chapter 2",
-     "streakMin": 1.2
+     "streakMin": 1.2,
+     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face"
     },
     {
      "type": "swarm",
@@ -969,7 +971,8 @@
          -12,
          15.7,
          3
-        ]
+        ],
+        "inset": 0.42
        }
       }
      ],
@@ -978,7 +981,8 @@
      "out": {
       "at": 44.6,
       "dur": "std"
-     }
+     },
+     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face"
     },
     {
      "type": "line3d",
@@ -1069,7 +1073,7 @@
        "origin": [
         13.5,
         18,
-        3
+        2.0
        ],
        "arc": 4,
        "shape": {
@@ -1087,8 +1091,9 @@
         "center": [
          13.5,
          17.98,
-         3
-        ]
+         2.0
+        ],
+        "inset": 0.78
        }
       },
       {
@@ -1120,7 +1125,7 @@
        "origin": [
         13.5,
         18,
-        3
+        2.0
        ],
        "ease": "quint",
        "shape": {
@@ -1138,8 +1143,9 @@
         "center": [
          13.5,
          17.98,
-         3
-        ]
+         2.0
+        ],
+        "inset": 0.78
        }
       }
      ],
@@ -1164,7 +1170,8 @@
      "out": {
       "at": 44.6,
       "dur": "std"
-     }
+     },
+     "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face"
     },
     {
      "type": "swarm",
@@ -1197,54 +1204,55 @@
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ],
          [
           13.5,
           17.98,
-          3
+          2.0
          ]
-        ]
+        ],
+        "inset": 0.78
        }
       },
       {
@@ -1317,7 +1325,8 @@
           4,
           18
          ]
-        ]
+        ],
+        "inset": 0.78
        }
       },
       {
@@ -1741,7 +1750,7 @@
      "at": [
       13.5,
       14.63,
-      6.35
+      5.345
      ],
      "dy": 72,
      "tier": "source",

@@ -480,7 +480,12 @@ const Q = (() => {
     const f = (d - cum[i-1])/((cum[i]-cum[i-1])||1); const a = pts[i-1], b = pts[i];
     return [[a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f], nrm(sub(b,a)), L];
   }
+  // inset: the lattice is shrunk by one tile so the drawn outer edge (tile centres plus half a tile each side) equals the stated side
+  const insetCache = new WeakMap();
+  function insetShape(s) { let d = insetCache.get(s); if (d) return d; d = Object.assign({}, s); delete d.inset;
+    if (d.side) d.side = s.side - s.inset; if (Array.isArray(d.size)) d.size = s.size.map(v => v - s.inset); insetCache.set(s, d); return d; }
   function shapeAt(shape, i, N, t, seed) {
+    if (shape.inset) shape = insetShape(shape);
     const r1 = rnd(i, seed), r2 = rnd(i+101, seed), r3 = rnd(i+202, seed);
     const yaw = (sample(shape.yaw, t, 0))*Math.PI/180;
     const rot = (p, c) => { if (!yaw) return p; const dx = p[0]-c[0], dz = p[2]-c[2]; return [c[0] + dx*Math.cos(yaw) - dz*Math.sin(yaw), p[1], c[2] + dx*Math.sin(yaw) + dz*Math.cos(yaw)]; };
