@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0050 liaison: no new n after n-1144, r-445 dl01:00 standing, ghosts 18859/21888 released dl01:30",
+  "enqueued_at": 1797227418.2188585
+ },
+ {
+  "job_id": "ATOM-B073-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B073-2.md",
+   "jobs/ctx/32604.md",
+   "jobs/ctx/3661.md",
+   "plan/atoms/ATOM-B073-2.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B073-2.md": [
+    0,
+    1120
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B073 labels house/patrol/sport/transport beat-local; EXEC row 32604 held AUDIO-BASE-100",
+  "enqueued_at": 1797227517.046835
+ },
+ {
+  "job_id": "ATOM-B072-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B072-2.md",
+   "jobs/ctx/32644.md",
+   "jobs/ctx/3659.md",
+   "plan/atoms/ATOM-B072-2.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B072-2.md": [
+    0,
+    1203
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B072 space plan: house-room fading to shared void, EXEC row 32644 parked AUDIO-BASE-100",
+  "enqueued_at": 1797227518.9602296
+ },
+ {
+  "job_id": "ATOM-B071-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B071-1.md",
+   "jobs/ctx/32724.md",
+   "jobs/ctx/3657.md",
+   "plan/atoms/ATOM-B071-1.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B071-1.md": [
+    0,
+    989
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B071 space: void background under caption, EXEC 32724 parked AUDIO-BASE-100",
+  "enqueued_at": 1797227520.7605302
+ },
+ {
+  "job_id": "ATOM-B075a-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B075a-1.md",
+   "jobs/ctx/32684.md",
+   "jobs/ctx/3663.md",
+   "plan/atoms/ATOM-B075a-1.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B075a-1.md": [
+    0,
+    1225
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B075.1 space: inherited void plan + EXEC row 32684 held AUDIO-BASE-100",
+  "enqueued_at": 1797227523.8691497
+ }
+]
