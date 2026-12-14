@@ -474,14 +474,89 @@ def test():
 # dispatcher slots reviewed them, so the pile grew 83 -> 156 in 2 h. reviews (and learning when
 # its own queue is empty) now get the backlog oldest-first: claim = write an independent verdict
 # (effective yes/no + evidence) into the row's review block; producer never reviews own row.
-def review_backlog():
+def review_backlog(include_claimed=False):
     out = [d for d in rows() if d.get('status') == 'done-unreviewed' and d.get('target_file')]
+    if not include_claimed:
+        out = [d for d in out if not review_claim_live(d)]
     out.sort(key=age_key)
     return out
+
+# LANE-EFFECT-2319 (Ravi main 2026-12-13 23:19): Learning (22:43 'duplicate review same oldest
+# pair'), the dispatcher's SURGE review slots and Reviews all read the same oldest-first backlog
+# with no claim marker, so two reviewers took the same rows and a lane could not safely spawn
+# parallel review workers. A reviewer now CLAIMS rows first: `lane_queue.py claim-review <who> --n K`
+# writes review_claimed_by/review_claimed_at into each row's front matter (oldest unclaimed,
+# never a row the claimer's lane produced) and prints the row paths; claimed rows leave every
+# lane's REVIEW BACKLOG view for REVIEW_CLAIM_TTL minutes (then they return if still unreviewed).
+REVIEW_CLAIM_TTL = 40
+def _now_est():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    except Exception:
+        return datetime.datetime.now()
+def review_claim_live(d, now=None):
+    at = (d.get('review_claimed_at') or '').replace(' EST', '').strip()
+    if not at:
+        return False
+    try:
+        t = datetime.datetime.strptime(at[:16], '%Y-%m-%d %H:%M')
+    except ValueError:
+        return False
+    return ((now or _now_est()) - t).total_seconds() < REVIEW_CLAIM_TTL * 60
+def _producer_lane(d):
+    o = (d.get('owner') or '').lower(); c = (d.get('claimed_by') or '').lower()
+    return {lane_of(d), o.replace('ravi-ctxrev', 'context').replace('ravi-reviews', 'reviews'), c}
+def _set_fm(path, fields):
+    t = open(path, errors='ignore').read()
+    head, fm, body = t.split('---', 2)
+    lines = [l for l in fm.split('\n') if not any(l.startswith(k + ':') for k in fields)]
+    while lines and lines[-1] == '':
+        lines.pop()
+    lines += [f'{k}: "{v}"' for k, v in fields.items()]
+    open(path, 'w').write('---' + '\n'.join(lines) + '\n---' + body)
+def claim_review(who, n=1, now=None):
+    now = now or _now_est()
+    stamp = now.strftime('%Y-%m-%d %H:%M') + ' EST'
+    got = []
+    for d in review_backlog():
+        if len(got) >= n:
+            break
+        if who.lower() in _producer_lane(d) or (who.lower() == 'learning' and 'learn' in (d.get('id') or '').lower()):
+            continue  # producer never reviews own lane's row
+        _set_fm(d['_path'], {'review_claimed_by': who, 'review_claimed_at': stamp})
+        d['review_claimed_by'] = who; d['review_claimed_at'] = stamp
+        got.append(d['_path'])
+    return got
+def test_review_claim():
+    import tempfile, shutil
+    global CTX
+    old = CTX; tmp = tempfile.mkdtemp(); CTX = tmp; _ROWS_CACHE.clear()
+    try:
+        for i, (own, lane) in enumerate([('noema', 'noema'), ('ravi', 'learning'), ('ravi', 'context'), ('noema', 'noema')]):
+            open(os.path.join(tmp, f'{900+i}.md'), 'w').write(f'---\nid: T-{i}\nrow: {900+i}\nlane: {lane}\nowner: {own}\nstatus: done-unreviewed\ncreated: "2026-12-13 1{i}:00 EST"\ntarget_file: "x/{i}.md"\n---\nbody {i}\n')
+        a = claim_review('learning', 2); _ROWS_CACHE.clear()
+        b = claim_review('dispatcher', 2); _ROWS_CACHE.clear()
+        rest = [os.path.basename(d['_path']) for d in review_backlog()]
+        ok = (len(a) == 2 and len(b) == 2 and not set(a) & set(b)       # no double claim
+              and not any(p.endswith('901.md') for p in a)               # learning skips own lane row
+              and rest == []                                             # claimed rows leave the view
+              and open(os.path.join(tmp, '900.md')).read().endswith('body 0\n'))  # body intact
+        later = _now_est() + datetime.timedelta(minutes=REVIEW_CLAIM_TTL + 1); _ROWS_CACHE.clear()
+        ok = ok and all(not review_claim_live(d, later) for d in rows())   # TTL expires
+        print('REVIEW-CLAIM TEST', 'PASS' if ok else 'FAIL', a, b, rest); return ok
+    finally:
+        CTX = old; _ROWS_CACHE.clear(); shutil.rmtree(tmp)
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit(2)
+    if a[0] == '--test-review-claim': sys.exit(0 if test_review_claim() else 1)
+    if a[0] == 'claim-review':
+        who = a[1]; k = int(a[a.index('--n') + 1]) if '--n' in a else 1
+        got = claim_review(who, k)
+        for pth in got: print(pth)
+        print(f'# claimed {len(got)} review rows for {who} (ttl {REVIEW_CLAIM_TTL}m)'); sys.exit(0)
     if a[0] == '--test': test()
     if a[0] == '--stats':
         S = stats()
@@ -522,6 +597,6 @@ if __name__ == '__main__':
     share = A.get('learning_teamwork_review_share', 0) if lane in ('learning', 'teamwork') else (1.0 if lane == 'reviews' else 0)
     if mn or share or lane == 'reviews':
         print(f"# STRATEGY {ST.get('review_mode')} ({ST.get('t','?')}, plans/hq/STRATEGY.md): this run spends " + (f"{int(share*100)}% of its lease" if share else f">={mn} slots") + f" on the REVIEW BACKLOG below, oldest first, rows you did not produce (independent verdict in the row)")
-        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first): {len(rb)}")
+        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first, unclaimed): {len(rb)} — claim before reviewing: lane_queue.py claim-review {lane} --n <K> (LANE-EFFECT-2319); being reviewed now: {len(review_backlog(True)) - len(rb)}")
         for d in rb[:n]:
             print(f"{os.path.basename(d['_path'])[:-3]:>8}  RV  {d.get('id','?'):40} owner {d.get('owner','?'):8} → {d.get('target_file','')[:50]}")

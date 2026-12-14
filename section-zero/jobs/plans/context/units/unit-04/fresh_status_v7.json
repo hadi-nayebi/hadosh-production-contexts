@@ -1,11 +1,8 @@
 {
- "version": "v17",
- "sha256_checked": "eda4d670d27a2aab2313ae06ffe556a73a898f6a61f07f991814b6b665ac5c54",
- "done": 0.0,
- "off": [
-  "page-1 PANELS line touches box border (fixed by builder: box +16 px, pending re-check)",
-  "P8/P9 coracle ray teal vs frame green (fixed by builder: recoloured to frame green, pending re-check)"
- ],
- "evidence": "fresh_check_v17.md FAIL (22:56 EST). A foreign write at 22:57 EST (version v16, sha 9877f229\u2026, not a build of this worker, done 1.0) contradicted v16's own FAIL verdict in fresh_check_v16.md and was reverted; copy kept in work/u4v7/fresh_status_foreign_2257.json.",
- "checked_at": "2026-12-13 22:56 EST"
+ "version": "v18",
+ "sha256_checked": "202c9c79c5e6005dce43e3b475c8ed6f73c7d6675db5b05c831355a02a0733bd",
+ "done": 1.0,
+ "off": [],
+ "evidence": "fresh_check_v18.md PASS: p1 PANELS line clears gold border by 10 px at 300 dpi (rows 508-536 vs 547); P8/P9 coracle ray green (37,112,62)/(36,112,62) vs frame (38,114,64), 0 stray green, teal fans (29,72,71); plates whole on 9 panels; 0 edge ink 29 pages; transcript 0 mismatches; narration gate 18/18 pass. Crops work/u4v7/fresh4/.",
+ "checked_at": "2026-12-13 23:17 EST"
 }

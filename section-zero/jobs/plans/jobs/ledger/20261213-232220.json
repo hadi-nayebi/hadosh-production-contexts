@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "CTXREV-2313-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-2313-1213.md",
+   "jobs/ctx/31246.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-2313-1213.md": [
+    0,
+    289
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U14 narration PDF rebuilt + 2 SURGE reviews",
+  "enqueued_at": 1797221821.3193102
+ },
+ {
+  "job_id": "SYNC-MERGE-2322",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30512.md",
+   "jobs/ctx/30552.md",
+   "jobs/ctx/30592.md",
+   "jobs/ctx/30632.md",
+   "jobs/ctx/30839.md",
+   "jobs/ctx/31046.md",
+   "jobs/ctx/31086.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2322",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-04/fresh_check_v18.md",
+   "context/units/unit-04/fresh_status_v7.json",
+   "context/units/unit-05/v6ework/compose_v6e.py",
+   "context/units/unit-05/v6ework/fit_p120.json"
+  ],
+  "lines_added": 590,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "fresh_check_v18.md": [
+    0,
+    5529
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
