@@ -1,0 +1,148 @@
+[
+ {
+  "job_id": "LEARN-0143",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-REVIEW-ALLOC-0113.md",
+   "context/strategy.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/33618.md",
+   "jobs/ctx/x-LEARN-0143.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "GATE-REVIEW-ALLOC-0113.md": [
+    0,
+    801
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "learning wake reviews 3639/3640/3641/3645 eff-yes + gate 33618 strategy eligible-alloc + lessons L-709..711",
+  "enqueued_at": 1797230970.225112
+ },
+ {
+  "job_id": "TLDR-0148-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/FUTURE-UPDATED-U03.md",
+   "context/reports/TLDR-0148-1214.md",
+   "context/reports/UPDF-NARR-U04.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/33905.md"
+  ],
+  "lines_added": 226,
+  "lines_removed": 290,
+  "beat_bytes": {
+   "FUTURE-UPDATED-U03.md": [
+    0,
+    348
+   ],
+   "TLDR-0148-1214.md": [
+    0,
+    344
+   ],
+   "UPDF-NARR-U04.md": [
+    0,
+    343
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "29052+28438 flipped from artifacts, 31990/33258 re-owned dl02:20, L-712/L-713 applied, HQ adoption ack",
+  "enqueued_at": 1797231215.1441789
+ },
+ {
+  "job_id": "TLDR-0157-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/FUTURE-STAMP-TLDR2212.md",
+   "context/reports/TLDR-0157-1214.md",
+   "jobs/ctx/33945.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FUTURE-STAMP-TLDR2212.md": [
+    0,
+    256
+   ],
+   "TLDR-0157-1214.md": [
+    0,
+    289
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "31722 reviewed eff-yes, 30799 gate verified, 20308 re-owned dl02:40",
+  "enqueued_at": 1797231530.8861673
+ },
+ {
+  "job_id": "ATOM-B048-3-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B048-3-V.md",
+   "jobs/ctx/33538.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B048-3-V.md": [
+    0,
+    857
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify PASS bounded: validators 0 errors, bracket fade keys exact, one strip",
+  "enqueued_at": 1797231621.7232711
+ },
+ {
+  "job_id": "SYNC-MERGE-0201",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/19313.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/3632.md",
+   "jobs/ctx/3670.md",
+   "jobs/ctx/3676.md",
+   "jobs/ctx/3677.md",
+   "jobs/ctx/ORCH-AUDIT-2257-R.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 37,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0201",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 24,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

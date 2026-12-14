@@ -167,8 +167,6 @@ def measure():
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
             'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'oldest10': oldest_done_unreviewed(allr, now),
             'review_eligible': review_eligible_by_lane(allr), 'load_ratio': round(load5 / CPUS, 2)}
-            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'review_eligible': review_eligible(allr, now), 'oldest10': oldest_done_unreviewed(allr, now),
-            'load_ratio': round(load5 / CPUS, 2)}
 
 def decide(m, hist):
     prev = hist[-1] if hist else {}

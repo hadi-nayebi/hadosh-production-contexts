@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 01:49 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 01:58 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **216** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **6808** files — done 4241 · to review 26 · running 1 · claimed 6 · pending 398 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 140 · ineffective 1 · machine-checked 16 · no-change 1 · parked 255 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 61 · waiting-apply 1 · waiting-boundary 3 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **6810** files — done 4252 · to review 25 · claimed 7 · pending 389 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 141 · ineffective 1 · machine-checked 16 · no-change 1 · parked 255 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 61 · waiting-apply 1 · waiting-boundary 3 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **113 / 216** beats · average completeness 55.2%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,21 +85,21 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 0 | UALT-ABUNIT-1 (01:16) |
-| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | UPDF-APPLY-U02-5-R (01:16) |
-| 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | 27737 (01:00) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | ATOM-B046-1 (01:47) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | ATOM-B049-1-V (01:48) |
+| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 0 | FUTURE-STAMP-TLDR2212 (01:58) |
+| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | AUDIO-VALIDATOR-BEATSTART-REDO (01:53) |
+| 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | UPDF-VERIFY-U03-FRAMES-1-R (01:53) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | SKEL-U03-AUDIO (02:02) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | ATOM-B049-1-V (01:53) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | ATOM-B053-1 (01:47) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | ATOM-B056-1-V-R (01:05) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | ESC-LIVE-PROMO-DIVERGE (01:48) |
-| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | ATOM-B081-2 (01:48) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082d-1 (00:57) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | ATOM-B088-1 (00:59) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | ATOM-B094a-1 (00:59) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | ESC-LIVE-PROMO-DIVERGE (01:58) |
+| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | AUDIO-U08-PAUSE (01:53) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082d-1 (01:58) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | ATOM-B088-1 (02:02) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | ATOM-B094a-1 (02:02) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | GAPCLOSE-EXEC2121-1213-R (01:47) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | UPDF-FIX-U12V2 (02:02) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | DESC-U14-V2-FWD2243-1213 (00:27) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | UPDF-U14-NARR-FWD2233-1213 (00:20) |
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 01:49 LEARN-0143 (-, done)
-- 01:49 GATE-REVIEW-ALLOC-0113 (-, done-unreviewed)
-- 01:48 ATOM-B080-1 (B080, done)
-- 01:48 ATOM-B081-2 (B081, done)
-- 01:48 TLDR-TIMEOUT-0120 (ALL, done-unreviewed)
-- 01:48 ATOM-B075a-1 (B075.1, done)
-- 01:48 GAPCLOSE-CTXREV0143-1214 (B068.1, done)
-- 01:47 ATOM-B044-3 (B044, done)
-- 01:47 ATOM-B044-4 (B044, done)
-- 01:47 ATOM-B044-5 (B044, done)
+- 02:02 ATOM-B088-1 (B088, done)
+- 02:02 ATOM-B094a-1 (B094.1, done)
+- 02:02 GATE-REVIEW-ALLOC-0113 (-, done)
+- 01:58 ATOM-B082d-1 (B082.4, done)
+- 01:58 FUTURE-STAMP-TLDR2212 (B001, done-unreviewed)
+- 01:58 ESC-LIVE-PROMO-DIVERGE (B066, done)
+- 01:58 TLDR-0157-1214 (ALL, done-unreviewed)
+- 01:57 ATOM-B042-1 (B042, done)
+- 01:57 ATOM-B048-1-V (B048, done-unreviewed)
+- 01:57 ATOM-B047-1-V (B047, done-unreviewed)
 
 ## Cross-project
 

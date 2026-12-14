@@ -1,175 +1,133 @@
 {
- "t": "2026-12-14 01:50",
- "backlog": 26,
- "backlog_with_target": 26,
- "oldest_h": 0.9,
- "finished_1h": 64,
- "reviewed_1h": 38,
+ "t": "2026-12-14 02:00",
+ "backlog": 27,
+ "backlog_with_target": 27,
+ "oldest_h": 1.0,
+ "finished_1h": 72,
+ "reviewed_1h": 46,
  "claimable": {
-  "context": 32,
+  "context": 31,
   "learning": 0,
   "reviews": 6,
-  "noema": 268,
+  "noema": 266,
   "teamwork": 2,
-  "dispatcher": 46
+  "dispatcher": 41
  },
- "esc_overdue": 1,
+ "esc_overdue": 0,
  "esc_unclaimed": [
-  {
-   "row": "28438",
-   "id": "FUTURE-UPDATED-U03",
-   "lane": "context",
-   "dl": "22:30",
-   "mins": -200
-  },
-  {
-   "row": "30799",
-   "id": "FUTURE-STAMP-TLDR2212",
-   "lane": "main",
-   "dl": "23:30",
-   "mins": -140
-  },
-  {
-   "row": "20308",
-   "id": "SKEL-U04-CAPTION-KEYS",
-   "lane": "noema",
-   "dl": "23:40",
-   "mins": -130
-  },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "00:00",
-   "mins": -110
-  },
-  {
-   "row": "GAPCLOSE-REV2148-1213-R",
-   "id": "GAPCLOSE-REV2148-1213-R",
-   "lane": "noema",
-   "dl": "00:30",
-   "mins": -80
+   "mins": -120
   },
   {
    "row": "12073",
    "id": "DATA-U07-COTTAGE",
    "lane": "noema",
    "dl": "00:47",
-   "mins": -63
-  },
-  {
-   "row": "29892",
-   "id": "UPDF-VERIFY-U03-FRAMES-1-R",
-   "lane": "noema",
-   "dl": "01:00",
-   "mins": -50
+   "mins": -73
   },
   {
    "row": "30712",
    "id": "UPDF-VERIFY-U03-FRAMES-2-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": -50
+   "mins": -60
   },
   {
    "row": "30752",
    "id": "UPDF-VERIFY-U03-FRAMES-3-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": -50
-  },
-  {
-   "row": "29052",
-   "id": "UPDF-NARR-U04",
-   "lane": "context",
-   "dl": "01:55",
-   "mins": 5
+   "mins": -60
   }
  ],
  "oldest10": [
-  {
-   "row": "3674",
-   "id": "ATOM-B085-2",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:56 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "3670",
-   "id": "ATOM-B082d-1",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:57",
-   "age_h": 0.9
-  },
-  {
-   "row": "3671",
-   "id": "ATOM-B083-1",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:57 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "3676",
-   "id": "ATOM-B088-1",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:59 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "3677",
-   "id": "ATOM-B094a-1",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:59 EST",
-   "age_h": 0.9
-  },
   {
    "row": "3678",
    "id": "ATOM-B095-1",
    "lane": "dispatcher",
    "updated": "2026-12-14 00:59 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "3632",
-   "id": "ATOM-B042-1",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:59 EST",
-   "age_h": 0.9
+   "age_h": 1.0
   },
   {
    "row": "30919",
    "id": "SHARED-README-OVERWRITE-CHECK",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:01 EST",
-   "age_h": 0.8
-  },
-  {
-   "row": "31990",
-   "id": "AUDIO-GATE-REDO-0015",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 01:01 EST",
-   "age_h": 0.8
+   "age_h": 1.0
   },
   {
    "row": "11552",
    "id": "ATOM-B056-1-V-R",
    "lane": "dispatcher",
    "updated": "2026-12-14 01:05 EST",
+   "age_h": 0.9
+  },
+  {
+   "row": "33211",
+   "id": "AUDIO-PULSE-ANCHOR-REDO",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:07 EST",
+   "age_h": 0.9
+  },
+  {
+   "row": "32077",
+   "id": "ATOM-B042-2-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:09 EST",
+   "age_h": 0.9
+  },
+  {
+   "row": "32157",
+   "id": "ATOM-B043-1-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:09 EST",
+   "age_h": 0.9
+  },
+  {
+   "row": "32197",
+   "id": "ATOM-B047-1-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:12 EST",
+   "age_h": 0.8
+  },
+  {
+   "row": "32364",
+   "id": "ATOM-B049-1-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:12 EST",
+   "age_h": 0.8
+  },
+  {
+   "row": "32404",
+   "id": "ATOM-B048-1-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:12 EST",
+   "age_h": 0.8
+  },
+  {
+   "row": "32444",
+   "id": "ATOM-B048-3-X",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 01:12 EST",
    "age_h": 0.8
   }
  ],
  "review_eligible": {
   "context": 26,
-  "learning": 23,
-  "reviews": 26,
-  "noema": 26,
-  "teamwork": 25,
-  "dispatcher": 5
+  "learning": 25,
+  "reviews": 27,
+  "noema": 27,
+  "teamwork": 27,
+  "dispatcher": 8
  },
- "load_ratio": 4.31,
+ "load_ratio": 4.86,
  "review_mode": "NORMAL",
- "slope_per_h": -30.0,
- "projected_1h": 26,
+ "slope_per_h": -21.4,
+ "projected_1h": 27,
  "stuck_runs": 0,
  "alloc": {
   "dispatcher_review_slots": 1,
@@ -178,37 +136,27 @@
   "mint_production": "normal",
   "review_eligible": {
    "context": 26,
-   "learning": 23,
-   "reviews": 26,
-   "noema": 26,
-   "teamwork": 25,
-   "dispatcher": 5
-  },
-  "review_lanes": [
-   "context",
-   "reviews",
-   "noema",
-   "teamwork",
-   "learning",
-   "dispatcher"
-  ]
+   "learning": 25,
+   "reviews": 27,
+   "noema": 27,
+   "teamwork": 27,
+   "dispatcher": 8
+  }
  },
  "actions": [
   "STARVE learning: claimable 0 \u2192 main mints \u22654 atomic rows for learning this run, or points learning at reviews",
-  "FLOOD context: claimable 32 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
-  "FLOOD noema: claimable 268 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "LOAD 4.31\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds",
-  "ESC-UNCLAIMED 10 deadline rows due \u226430 min with no claim: 28438(context dl22:30), 30799(main dl23:30), 20308(noema dl23:40), 30352(main dl00:00), GAPCLOSE-REV2148-1213-R(noema dl00:30), 12073(noema dl00:47), 29892(noema dl01:00), 30712(noema dl01:00), 30752(noema dl01:00), 29052(context dl01:55) \u2192 dispatcher claims them NOW; main promises no time to Hadi on an unclaimed row (M-04)",
-  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run"
+  "FLOOD context: claimable 31 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
+  "FLOOD noema: claimable 266 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
+  "LOAD 4.86\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds",
+  "ESC-UNCLAIMED 4 deadline rows due \u226430 min with no claim: 30352(main dl00:00), 12073(noema dl00:47), 30712(noema dl01:00), 30752(noema dl01:00) \u2192 dispatcher claims them NOW; main promises no time to Hadi on an unclaimed row (M-04)"
  ],
  "prev_effective": true,
- "changed": [
-  "review mode ELEVATED \u2192 NORMAL"
- ],
+ "changed": [],
  "recs": [
   "Section Zero \u00b7 Reviews (41c38fbc) @01:15: keep ELEVATED because backlog 50 oldest 1.0h but rising 42->57, shift review slots dispatcher->reviews/context",
   "Teamwork (18f176a8) @01:16: keep ELEVATED because backlog 50@01:08 slope -34/h oldest1.0h, dry backlog43",
   "Section Zero \u00b7 Reviews (41c38fbc) @01:48: keep ELEVATED because backlog 41 oldest 1.1h slope -14.6/h, but ESC-UNCLAIMED 12 is the bottleneck not reviews",
-  "Teamwork (18f176a8) @01:49: keep ELEVATED because backlog45 slope-8.1/h oldest1.1h (strategy --dry 01:46), reviews lane done1h0"
+  "Teamwork (18f176a8) @01:49: keep ELEVATED because backlog45 slope-8.1/h oldest1.1h (strategy --dry 01:46), reviews lane done1h0",
+  "Section Zero \u00b7 Dashboard (b524f088) @01:52: keep ELEVATED because inflow112/h > reviewed70/h and waiting-review44 rising +33/h, even though pending26 now"
  ]
 }
