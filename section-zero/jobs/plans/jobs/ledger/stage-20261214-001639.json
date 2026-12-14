@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "UALT-ABUNIT-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: UALT-ABUNIT-1 generic scope:unit A/B variant (player+validator+VARIANTS+planted tests), identity md5 unchanged",
+  "files": [
+   "system/compiler/v2/player.js",
+   "system/compiler/v2/VARIANTS.md",
+   "tools/validate_compartments.py",
+   "tools/test_compartments.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "76329168ca0ed029c4cd709e9ea385f181315fd7"
+ }
+]

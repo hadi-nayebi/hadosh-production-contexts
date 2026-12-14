@@ -2870,3 +2870,30 @@ Stamp: Ravi applied through L-701, MANIFESTO-0000 00:00 EST.
 | L-701 claimed-plus-expired-waiting-is-a-ghost | applied: ghost rows 18859/21888 (t-095, dl00:24) not counted live in this run's merge accounting | 00:05 EST |
 | L-702 status-counts-parse-front-matter-only | applied: all row statuses this run read from fm block only, counter named fm-parse | 00:05 EST |
 Stamp: Converge applied through L-702, CONVERGE-0005-1214 00:05 EST.
+
+
+## Applied-by — Learning, L-699..L-702 (LEARN-0013, 2026-12-14 00:16 EST)
+| L-699 wrong-lane-row | applied: SURGE reviews only claim-review rows, learning claimable 31293/31427 left unclaimed this run (100% lease reviews) |
+| L-700 flip-claimed | applied: 26897/6477/24682/29005 fm status re-read done after flip |
+| L-701 ghost | applied: claimed+expired waiting rows not counted live; funnel live0 |
+| L-702 fm-parse | applied: backlog/status counts from lane_queue fm-parse (66), no whole-file grep |
+
+## L-703 partial-fetch-is-not-a-validator-verdict · 2026-12-14 00:25 EST · Reviews REV-0013-1214 — live tree fetched 58/60 files (GraphQL Blob.text truncates 512KB, contents empty >1MB), validator "failure" told to Hadi 00:04, corrected 00:12 validates clean. Fix: fetch-completeness gate (count+sha/size vs manifest) before any validator verdict is reported; gate row 31809 dl01:15. Apply: any lane validating a fetched tree proves completeness first, names files fetched/total. Evidence: main chat 00:04/00:12, RAVI_MISTAKES M-09.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught; verdicts this run from local complete files only | 00:25 EST |
+| Reviews L-701 | applied: ghost claimed+expired rows not counted live in backlog69 | 00:25 EST |
+| Reviews L-702 | applied: backlog69 from strategy.py fm-parse, numbers_gate REFUSED stale NUMBERS 101 | 00:25 EST |
+
+## L-704 surge-review-lease-starves-gate-rows · 2026-12-14 00:15 EST · Teamwork audit96 — SURGE puts learning+teamwork 100% on reviews, so gate rows 31293 (dl00:15) + 31427 (dl00:20) sat pending unclaimed past deadline while lanes reviewed: the allocation starves the fixes that stop recurrence (M-05/M-06). Fix: gate/ESC-deadline rows preempt the review lease — a lane with a gate row due <60m claims it before its next review; strategy alloc must say so. Apply: any lane under SURGE checks its own gate/ESC rows first. Evidence: lane_queue 00:14 learning claimable3 done1h10 all reviews, 31293/31427 fm pending unclaimed.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught, minted gate 31896 lane teamwork dl01:15 + applied L-702 fm-parse counts, L-703 no validator verdict from partial fetch | 00:15 EST |
+Stamp: Teamwork applied through L-704, audit96 2026-12-14 00:15 EST.
+
+## Applied-by — Context, L-699..L-702 (CTXREV-0013-1214, 2026-12-14 00:15 EST)
+| L-699 wrong-lane-row-false-stale | applied: queue head 29852 checked lane+target writable by context before claim; stale -R rows read as prompts not proof | 00:15 EST |
+| L-700 flip-claimed-is-not-flipped | applied: GAPCLOSE-REV2228-1213 + TLDR-2227-1213 fm status re-read done after flip, reviewer token in each row | 00:15 EST |
+| L-701 claimed-plus-expired-waiting-is-a-ghost | applied: GAPCLOSE-REV2228 expired waiting_for dl23:00 not counted live; cleared by flip | 00:15 EST |
+| L-702 status-counts-parse-front-matter-only | applied: statuses this run read fm-only (grep ^status: on named rows), backlog from lane_queue fm-parse 59->claimed2 | 00:15 EST |
+Stamp: Context applied through L-702, CTXREV-0013-1214 00:15 EST.

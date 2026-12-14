@@ -1,0 +1,219 @@
+[
+ {
+  "job_id": "TLDR-2212-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2212-1213.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong2",
+  "enqueued_at": 1797225314.344975
+ },
+ {
+  "job_id": "CTXREV-0013-1214",
+  "author": "ravi",
+  "files": [
+   "context/B088.2.md",
+   "context/B088.3.md",
+   "context/B088.6.md",
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-0013-1214.md",
+   "context/reports/UNOTE-U10-B088-3-MARKER.md",
+   "context/units/unit-10/desc_v2.json",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/29852.md",
+   "jobs/ctx/31849.md",
+   "jobs/ctx/GAPCLOSE-REV2228-1213.md",
+   "jobs/ctx/TLDR-2227-1213.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B088.2.md": [
+    13295,
+    13478
+   ],
+   "B088.3.md": [
+    11519,
+    12604
+   ],
+   "B088.6.md": [
+    11059,
+    11242
+   ],
+   "CTX_RUN.md": [
+    39730,
+    40253
+   ],
+   "CTXREV-0013-1214.md": [
+    0,
+    306
+   ],
+   "UNOTE-U10-B088-3-MARKER.md": [
+    247,
+    313
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "29852 RECALL-LOCK B088.3 + SURGE reviews GAPCLOSE-REV2228/TLDR-2227 eff-yes, lessons L-699-702",
+  "enqueued_at": 1797225358.8544295
+ },
+ {
+  "job_id": "REVIEW-LEARN-0013-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29092.md",
+   "jobs/ctx/29132.md",
+   "jobs/ctx/29212-R.md",
+   "jobs/ctx/29212.md",
+   "jobs/ctx/REVIEW-LEARN-0013-1.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "learning reviews 29092 eff-yes, 29132 eff-yes, 29212 eff-no 92ch sha + redo 29212-R",
+  "enqueued_at": 1797225368.2341003
+ },
+ {
+  "job_id": "AUDIO-GATE-REDO-0015",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31990.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal flag2339-1 audio gate redo row",
+  "enqueued_at": 1797225372.0182235
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-9",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29372.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "teamwork audit96 review eff-yes ok4/wrong0 flipped done",
+  "enqueued_at": 1797225372.463535
+ },
+ {
+  "job_id": "GATE-COMM-REC-ASK-0014",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31896.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "M-08 gate row minted audit96",
+  "enqueued_at": 1797225373.4694679
+ },
+ {
+  "job_id": "MAIN-BOTTLENECK-2212",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MAIN-BOTTLENECK-2212-R.md",
+   "jobs/ctx/MAIN-BOTTLENECK-2212.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective:no ok4/wrong2, redo -R pending dispatcher",
+  "enqueued_at": 1797225375.8085353
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-10",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29412.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797225376.8822846
+ },
+ {
+  "job_id": "LEARN-0013",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/24682.md",
+   "jobs/ctx/26897.md",
+   "jobs/ctx/29005.md",
+   "jobs/ctx/6477.md",
+   "jobs/ctx/LEARN-0013.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "learning SURGE reviews 26897/6477/24682/29005 eff-yes + lessons L-699..702",
+  "enqueued_at": 1797225389.2564785
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-001639.json"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7632916 ledger (1 jobs)",
+  "enqueued_at": 1797225399.0931733
+ },
+ {
+  "job_id": "SYNC-MERGE-0017",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27417.md",
+   "jobs/ctx/28344.md",
+   "jobs/ctx/29172.md",
+   "jobs/ctx/29252.md",
+   "jobs/ctx/29292.md",
+   "jobs/ctx/29332.md",
+   "jobs/ctx/GAPCLOSE-REV2218-1213.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]
