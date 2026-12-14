@@ -4,16 +4,19 @@ row: UPDF-FIX-U14P11-1214
 family: UPDF
 beat: B107.2
 owner: noema
-status: claimed
+status: done-unreviewed
 sublane: forward
 claimed_by: dispatcher
-updated: "2026-12-14 03:38 EST"
+updated: "2026-12-14 03:41 EST"
 attempts: 0
 target_file: "plans/context/units/unit-14/ P11 panel + v4 PDF (Drive readback sha+bytes)"
 check: "fresh checker (not maker) confirms page fully clear of icon + balloon/markers/props unchanged at phone size; visual_gate re-run; score re-stated honestly cap79 until Hadi visual pass; v4 PDF Drive readback sha+bytes; no other panel moves"
 waiting_for: "noema-forward CLAIM dl 2026-12-14 03:50 EST main0335-1214 minting on Reviews packet PASS n-1204 per r-471/r-474; Reviews fresh-checks after, producer excluded; cap79 no Hadi question/stamp ask"
 parent: 34606
 ---
+
+done-partial 1 EST UPDF-FIX-U14P11-1214
+
 # UPDF-FIX-U14P11-1214 — Unit 14 panel P11 fix slice (minted main0335-1214 2026-12-14 03:36 EST)
 
 Minted by Main same wake on Reviews different-worker packet PASS
@@ -56,3 +59,5 @@ sha256 d2ace636 6pp independently downloaded by Reviews; fresh_check_v3
 mark + fresh-check effect. token main0335-1214
 
 - 2026-12-14 03:38 EST dispatcher: claimed (deadline/bounded refill)
+
+- 2026-12-14 03:41 EST maker done-unreviewed: P11 page lifted clear of icon + v4 PDF built (desc_v2+panels_v4 img-override -> desc_v3, build_pdf_u14_v4.py), score held 74 cap79. Evidence: context/units/unit-14/p11_fix_v4_maker.md; p11_v4.jpg 854605B sha256 9a450474 Drive 1QQvlsS6f7kP4MPivD2uYZ9o6-nLjD062; unit-14-storyboard-v4.pdf 6pp 4758751B sha256 3e28df45 Drive 1ZjpcaUSfdLD394QPsuWNKJLluc4K_kne readback byte-identical; visual_gate existence/one-copy PASS, with fresh_check_v3 FAIL only stale P11 OFF (old panel) — different-worker fresh check + Hadi visual pass owed, no stamp ask. gaps_closed=0 json_writes=0

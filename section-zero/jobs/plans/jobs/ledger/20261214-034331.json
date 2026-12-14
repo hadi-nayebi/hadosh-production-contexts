@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "AUDIO-PENDING-PARK-0344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35623.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint: park 17 pending rows held behind AUDIO-BASE-100 (dashboard v149)",
+  "enqueued_at": 1797237634.488762
+ },
+ {
+  "job_id": "CTX-SCORER-ONE-WRITER-0344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35670.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint: one scorer writer/universe, completeness oscillating 55.0/49.3",
+  "enqueued_at": 1797237635.3239262
+ },
+ {
+  "job_id": "ESC-GH-PREFETCH-0340",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/35710.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0340 adopt n-1207 GH prefetch gate + ALLOC-0340 answering n-1205..n-1208",
+  "enqueued_at": 1797237671.0532615
+ },
+ {
+  "job_id": "UPDF-FIX-U14P11-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U14P11-1214.md",
+   "context/units/unit-14/build_pdf_u14_v4.py",
+   "context/units/unit-14/desc_v3.json",
+   "context/units/unit-14/p11_fix_v4_maker.md",
+   "jobs/ctx/UPDF-FIX-U14P11-1214.md"
+  ],
+  "lines_added": 644,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-FIX-U14P11-1214.md": [
+    0,
+    1027
+   ],
+   "p11_fix_v4_maker.md": [
+    0,
+    1717
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P11 page lifted clear of icon, v4 PDF 74 cap79 Drive readback verified",
+  "enqueued_at": 1797237734.0990279
+ }
+]

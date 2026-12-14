@@ -1,0 +1,8 @@
+# Unit 14 P11 fix v4 — maker note (UPDF-FIX-U14P11-1214, 2026-12-14 03:41 EST)
+Maker != checker: different-worker fresh check still owed; cap79, score held 74.
+- Inputs verified: p11_fix_slice_prep_fwd0323.md; v3 PDF Drive 1Kq9aAvEHKif1P2kMPgL2pnypqi-pjdW7 5078884B sha256 d2ace636a12733383b1e1ad3ab3157a32745e6ff7916013f0d1ccaf0e34fbf17 on download; all 13 v3 assembly panels sha-prefix matched v3_fixes3_fwd1953.md manifest (v3 panels from Drive IDs there, v2-carried from panels_v2/).
+- P11 fix: p11_v4.jpg 854605B sha256 9a450474a26edaa69d30a4a698e85f2f7d8c6c74d071711c3cfea87a88313dbc Drive 1QQvlsS6f7kP4MPivD2uYZ9o6-nLjD062 parent 1pKevf8UeqeWjwMUWhBIU_y39hEl4sZ-F. White page lifted fully clear above speech-window icon, centred over timeline/track end, gold glow trail behind back along track; sliver behind/right of icon erased (desk cloned). Frozen: balloon verbatim/box [0.03,0.035,0.636,0.144] tags [], 4 unlabelled markers, LLM/WORDS/1,2,3, icon, t 52.03-55.16. Maker phone-size (640px) + PDF page-4 pixels viewed.
+- Build: build_pdf_u14_v4.py = desc_v2.json + panels_v4/ img-override map -> desc_v3.json (v2 builder not used as-is, per warning). No other panel moves: other 12 sha = v3 manifest.
+- visual_gate re-run: existence/one-copy PASS (13/13); with fresh_check_v3_fwd2003.md FAIL only P11 OFF — that verdict is for old p11_v3, stale for p11_v4; fresh checker must re-verdict before any PASS/score rise. Score re-stated 74 cap79 until Hadi visual pass.
+- v4 PDF: unit-14-storyboard-v4.pdf 6pp 4758751B sha256 3e28df45145dc6514996d1b95bc560cefc56adb39da280f2e32ab749a2fdf5e2 Drive 1ZjpcaUSfdLD394QPsuWNKJLluc4K_kne; Drive readback download byte-identical sha+bytes.
+gaps_closed=0 json_writes=0
