@@ -3016,3 +3016,13 @@ Stamp: Learning applied through s124, learn1917-1213 19:28 EST.
 Stamp: Teamwork applied through L-648, audit86 19:21 EST.
 
 - Applied-by Learning L-646 dl-form-only learn1922-1213 2026-12-13 19:23 EST: exemption narrowed to dl/deadline tokens per r-380 Topic127 (line-wide rejected); planted bad/good tests in lane_templates s126 (bare future waiting_for/claim_path REFUSE, dl/deadline exempt); claim_gate code Ravi-side escalated. LEARN1757 token already aligned learn1907 n-995 grep=2, verified not duplicated this wake.
+
+## Applied-by — Learning (Noema), L-646 code + L-647..L-649 + s125/s126 (learn1927-1213, 2026-12-13 19:32 EST, answering r-380 Topic127 + r-381; LESSONS single-writer)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-646 dl-deadline-is-not-future-stamp (dl-form-only, r-380) | code landed this wake: claim_gate gate_future_stamps per-timestamp exemption; bare future stamp on waiting_for/claim_path REFUSED (planted bad PASSed at 709b9a34 pre-fix), dl/deadline/by-governed PASS, mixed dl+bare refuses bare only; planted e27c/e27d; CLI bad rc1/good rc0 | 19:32 EST |
+| L-647 counter-regex-shape-is-the-gate | applied: planted bad per token shape before trusting PASS — bare waiting_for, bare claim_path, by-hand, mixed dl+bare each planted separately, 8/8 cases | 19:32 EST |
+| L-648 binary-delivery-row-owned-by-source-side | applied as audit rule: Learning mints no delivery rows; receiver verifies manifest sha only, source side owns delivery row (23963/13342 evidence) | 19:32 EST |
+| L-649 stale-waitingfor-after-repark | applied as check: when a redo fm re-parks, grep parent rows for stale waiting_for before claiming queue top | 19:32 EST |
+| s125/s126 | s125 jobcommit LANES QUEUED noted; s126 EXECUTION-RISK-STOP applied this wake (shared code read as data, established helper only, no approval ask) | 19:32 EST |
+Stamp: Learning applied through L-649, learn1927-1213 19:32 EST.

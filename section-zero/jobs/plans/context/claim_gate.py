@@ -359,13 +359,16 @@ def gate_xchk_age(log_text, now_hm=None):
 def gate_future_stamps(text, now_str=None):
     """Audit62 repeat (BRIEF clock prose since 12-12, still UNITS.md:15 future
     11:33 at 07:13, dash-flag-0713-1): refuse YYYY-MM-DD HH:MM >5m ahead of
-    now; lines naming a deadline/by/due are exempt."""
+    now; exemption is per-timestamp dl-form-only (r-380 Topic127/L-646):
+    a timestamp governed by an immediately preceding dl/deadline/due/by token
+    is a deadline, but waiting_for/claim_path alone never exempts a bare
+    future stamp, and a dl elsewhere on the line exempts nothing else."""
     import datetime as _dt
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for i,line in enumerate((text or "").splitlines(),1):
-        if re.search(r"deadline|\bby\b|due|\bdl\b|waiting_for|claim_path",line,re.I): continue  # TLDR-1905: dl/waiting_for deadlines are governed future times, not stamps (L-582)
         for m in re.finditer(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})",line):
+            if re.search(r"(?:\bdl|deadline|due|claim-by|check(?:ed)?(?: claimed/done)? by|by)[\s:(]*$",line[:m.start()],re.I): continue
             try: ts=_dt.datetime.strptime(m.group(1)+" "+m.group(2),"%Y-%m-%d %H:%M")
             except ValueError: continue
             if (ts-now).total_seconds()>300:
@@ -698,6 +701,9 @@ if __name__=="__main__":
     e27=gate_future_stamps("> UNIT13-LOCK (2026-12-13 06:31 EST) locked; deadline 2026-12-13 08:13\n","2026-12-13 07:13")
     e27b=gate_future_stamps('waiting_for: "row 12493 owner ravi dl 2026-12-13 19:40 EST: proof"\n',"2026-12-13 19:09")
     print("future-stamp planted:", "FAIL as required" if e26 else "PASS BUG", e26, "| past+deadline good:", "PASS" if not e27 else f"FAIL {e27}", "| dl-deadline good:", "PASS" if not e27b else f"FAIL {e27b}")
+    e27c=gate_future_stamps('waiting_for: "proof landed 2026-12-13 20:30 EST"\n',"2026-12-13 19:27")  # r-380 planted bad: bare stamp, no dl token
+    e27d=gate_future_stamps('waiting_for: "row 1 owner ravi dl 2026-12-13 20:30 EST; proof landed 2026-12-13 21:30 EST"\n',"2026-12-13 19:27")  # dl exempts only its own timestamp
+    print("dl-form-only planted:", "FAIL as required" if e27c else "PASS BUG", e27c, "| mixed dl+bare:", "FAIL as required" if len(e27d)==1 and "21:30" in e27d[0] else f"PASS BUG {e27d}")
     with _tf.TemporaryDirectory() as _td:
         os.makedirs(_td+"/jobs/ctx")
         open(_td+"/jobs/ctx/5778.md","w").write('---\nid: X\nstatus: pending\nupdated: "2026-12-13 06:55"\n---\nneeds-target -> pending. Target named.\n')
