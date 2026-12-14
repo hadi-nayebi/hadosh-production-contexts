@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-125741.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b7b3f19 ledger (1 jobs)",
+  "enqueued_at": 1797271061.4563234
+ },
+ {
+  "job_id": "ESC-STALE-ALLOC-1240",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STALE-ALLOC-1240.md",
+   "context/strategy.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 563,
+  "lines_removed": 142,
+  "beat_bytes": {
+   "ESC-STALE-ALLOC-1240.md": [
+    0,
+    1672
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stale-allocation stamp: oldest10/ESC/allocation_asks generated_at+flipped_since/landed_since+state_at_generation, annotate_stale_allocations re-check, planted test PASS",
+  "enqueued_at": 1797271159.3861845
+ },
+ {
+  "job_id": "ATOM-B033-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B033-CAPTION-TIME.md",
+   "jobs/ctx/6996.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B033-CAPTION-TIME.md": [
+    0,
+    1992
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "already-fixed: 3 cues 2.397/1.433/4.560s in 0.83-7s band, json_writes=0",
+  "enqueued_at": 1797271182.3074439
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-11",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-11.md",
+   "jobs/ctx/7188.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-11.md": [
+    0,
+    1685
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B007 narration_source -> Ravi placeholder B007_ravi.wav (Hadi revert 2026-12-11 02:35), enqueued 1797271185682 spool 22dded00 != base c4c4ff60, json_writes=1",
+  "enqueued_at": 1797271216.2943435
+ },
+ {
+  "job_id": "SYNC-MERGE-1301",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10001.md",
+   "jobs/ctx/12033.md",
+   "jobs/ctx/13175.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/5168.md",
+   "jobs/ctx/5185.md",
+   "jobs/ctx/8751.md",
+   "jobs/ctx/9936.md",
+   "jobs/ctx/9998.md",
+   "manifesto/20261214-13.md"
+  ],
+  "lines_added": 107,
+  "lines_removed": 58,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1301",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 21,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

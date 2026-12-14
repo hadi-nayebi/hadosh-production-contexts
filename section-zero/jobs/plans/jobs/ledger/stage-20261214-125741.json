@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-U07-3D",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: b066 space clock film->node keys + sector label offsets, player stills checked 390px (row 12033)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b7b3f19f5a75d1cca32030ec3453502bd5d4e042"
+ }
+]

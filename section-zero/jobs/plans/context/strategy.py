@@ -57,6 +57,53 @@ GH_BUDGET_SHAPE = ("GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH c
     "target_file, frozen B041-B048 excluded — no separate row fetch, no verify-branch), "
     "(2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one "
     "retry; the old 5-call shape left none.")
+# ESC-STALE-ALLOC-1240 (row 50047, n-1534, recurrence x3): allocation asks
+# (oldest10 / ESC-UNCLAIMED / TLDR actions) raced the rows they named —
+# r-587 Unit7 already met, STRATEGY oldest 6450/6471 already flipped,
+# r-582 3593. DECIDED stamp-at-generation over a tighter age gate (age
+# still races): every entry carries generated_at + the row status/updated
+# read at generation + flipped_since/landed_since (False at generation);
+# a consumer re-checks with annotate_stale_allocations() against fresh
+# rows before claiming, so staleness is visible, not discovered by acting.
+STALE_ALLOC_RULE = ("STALE-ALLOCATION STAMP (ESC-STALE-ALLOC-1240): every oldest10 / "
+    "ESC-UNCLAIMED entry and TLDR allocation ask carries generated_at plus "
+    "flipped_since/landed_since and state_at_generation (row status@updated read "
+    "at generation, both False then). Before claiming/acting, re-read the row: "
+    "status or updated differing from state_at_generation = flipped-since (skip / "
+    "re-run strategy.py); status done or effective/settled present = landed-since. "
+    "annotate_stale_allocations(entries, fresh_rows) computes both.")
+def _stamp_entry(entry, now):
+    entry['generated_at'] = now.strftime('%Y-%m-%d %H:%M EST')
+    entry['flipped_since'] = False
+    entry['landed_since'] = False
+    entry['state_at_generation'] = f"{entry.get('status')}@{entry.get('updated') or ''}"
+    return entry
+def annotate_stale_allocations(entries, fresh_rows, exclude_flipped=False):
+    """Re-check a stamped snapshot against fresh row dicts (ESC-STALE-ALLOC-1240).
+    flipped_since: fresh status/updated differs from state_at_generation
+    (or row missing); landed_since: fresh status done or effective/verdict/
+    settled present. Returns copies; exclude_flipped drops flipped entries."""
+    fresh = {str(d.get('row')): d for d in fresh_rows}
+    out = []
+    for e in entries or []:
+        e = dict(e); d = fresh.get(str(e.get('row')))
+        if d is None:
+            e['flipped_since'] = True; e['landed_since'] = False
+            e['current_status'] = None; e['current_updated'] = None
+            e['stale_reason'] = 'row missing at re-check'
+        else:
+            e['current_status'] = d.get('status')
+            e['current_updated'] = str(d.get('updated') or '')
+            e['flipped_since'] = (d.get('status') != e.get('status')
+                or (bool(e.get('updated')) and e['current_updated'] != str(e.get('updated'))))
+            e['landed_since'] = (d.get('status') == 'done' or any(
+                str(d.get(k) or '').strip() for k in ('effective', 'verdict', 'settled')))
+            if e['flipped_since']:
+                e['stale_reason'] = (f"flipped-since {e.get('generated_at')}: "
+                    f"{e.get('state_at_generation')} -> {e['current_status']}@{e['current_updated']}")
+        if exclude_flipped and e['flipped_since']: continue
+        out.append(e)
+    return out
 def strategy_age_action(header_t, now):
     """header_t/now: 'YYYY-MM-DD HH:MM' strings or datetimes. >15m -> do-not-audit."""
     import datetime as _dt
@@ -171,7 +218,7 @@ def oldest_done_unreviewed(allr, now, n=10):
     for d in backlog_rows(allr):
         if _unflippable(d): continue
         t = parse_t(d.get('updated'))
-        out.append({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'),
+        out.append(_stamp_entry({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'),
                     'beat': d.get('beat'), 'status': d.get('status'),
                     'family': d.get('family'), 'owner': d.get('owner'),
                     'claimed_by': d.get('claimed_by'),
@@ -179,7 +226,7 @@ def oldest_done_unreviewed(allr, now, n=10):
                     'target_file': d.get('target_file'),
                     'updated': str(d.get('updated') or ''),
                     'age_h': round((now - t).total_seconds() / 3600, 1) if t else None,
-                    '_t': t})
+                    '_t': t}, now))  # ESC-STALE-ALLOC-1240 stamp
     out.sort(key=lambda x: (x['_t'] is None, x['_t'] or now))
     for x in out[:n]: x.pop('_t', None)
     return out[:n]
@@ -211,8 +258,10 @@ def _deadline_rows(allr, now, window_min, frozen):
         if _frozen_proof(d) != frozen: continue
         dl = deadline_of(d)
         if dl and (dl - now).total_seconds() <= window_min * 60:
-            out.append({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'), 'dl': dl.strftime('%H:%M'),
-                        'mins': round((dl - now).total_seconds() / 60)})
+            out.append(_stamp_entry({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'), 'dl': dl.strftime('%H:%M'),
+                        'status': d.get('status'), 'updated': str(d.get('updated') or ''),
+                        'claimed_by': d.get('claimed_by'),
+                        'mins': round((dl - now).total_seconds() / 60)}, now))  # ESC-STALE-ALLOC-1240
     return sorted(out, key=lambda x: x['mins'])
 
 def unclaimed_deadlines(allr, now, window_min=30):
@@ -259,7 +308,7 @@ def measure():
     esc_unclaimed = unclaimed_deadlines(allr, now); esc_frozen = frozen_deadlines(allr, now)
     try: load5 = float(open('/proc/loadavg').read().split()[1])
     except Exception: load5 = 0.0
-    return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
+    return {'t': now.strftime('%Y-%m-%d %H:%M'), 'generated_at': now.strftime('%Y-%m-%d %H:%M EST'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
             'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'esc_frozen_proof': esc_frozen, 'oldest10': oldest_done_unreviewed(allr, now),
             'review_eligible': review_eligible_by_lane(allr), **flippable_backlog(allr), 'load_ratio': round(load5 / CPUS, 2)}
 
@@ -303,8 +352,14 @@ def decide(m, hist):
         if prev_mode == 'NORMAL': effective = m['backlog'] <= max(40, prev.get('backlog', 0))
         else: effective = m['backlog'] < prev.get('backlog', 0)
     changed = [f'initial strategy: review {mode}'] if not prev else [f'review mode {prev_mode} → {mode}'] if mode != prev_mode else []
-    return {**m, 'review_mode': mode, 'slope_per_h': slope, 'projected_1h': proj, 'stuck_runs': stuck if mode == prev_mode else 0,
-            'alloc': alloc, 'actions': acts, 'prev_effective': effective, 'changed': changed}
+    # ESC-STALE-ALLOC-1240: TLDR allocation asks carry the same stamp as
+    # oldest10/ESC entries (generated_at + flipped/landed-since at generation).
+    gen = m.get('generated_at') or ((m.get('t') + ' EST') if m.get('t') else '')
+    asks = [{'ask': a, 'generated_at': gen, 'flipped_since': False, 'landed_since': False,
+             'state_at_generation': f"backlog={m.get('backlog')} esc_unclaimed={[x.get('row') for x in (m.get('esc_unclaimed') or [])]} oldest10={[x.get('row') for x in (m.get('oldest10') or [])]}"}
+            for a in acts]
+    return {**m, 'generated_at': gen, 'review_mode': mode, 'slope_per_h': slope, 'projected_1h': proj, 'stuck_runs': stuck if mode == prev_mode else 0,
+            'alloc': alloc, 'actions': acts, 'allocation_asks': asks, 'prev_effective': effective, 'changed': changed}
 
 def recs(hours=1.0):
     # side-chat strategy recommendations (Hadi 22:30): HQ.json kind 'strategy-rec' from Dashboard/Reviews/Teamwork
@@ -326,9 +381,10 @@ def recs(hours=1.0):
 def write(s):
     s['age_rule']=STRATEGY_AGE_RULE
     s['gh_budget_shape']=GH_BUDGET_SHAPE
+    s['stale_alloc_rule']=STALE_ALLOC_RULE
     json.dump(s, open(os.path.join(HQ, 'STRATEGY.json'), 'w'), indent=1)
     a = s['alloc']
-    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '', '> '+STRATEGY_AGE_RULE, '', '> '+GH_BUDGET_SHAPE, '',
+    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '', '> '+STRATEGY_AGE_RULE, '', '> '+GH_BUDGET_SHAPE, '', '> '+STALE_ALLOC_RULE, '',
           f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']} (ALL done-unreviewed rows, one denominator; {s.get('backlog_with_target', '?')} of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h",
           f"- flippable backlog {s.get('backlog_flippable', '?')} of {s['backlog']} total (frozen B041-B048 {s.get('backlog_frozen', '?')} + settled/held {s.get('backlog_settled', '?')} cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)",
           f"- dispatcher: {a['dispatcher_review_slots']} of 4 slots on oldest reviews",
@@ -338,9 +394,9 @@ def write(s):
           f"- learning + teamwork: {int(a['learning_teamwork_review_share']*100)}% of their lease on reviews",
           f"- production minting: {a['mint_production']}",
           f"- previous decision effective: {s['prev_effective']}" + (f" · held {s['stuck_runs']} runs without improving" if s['stuck_runs'] else ''),
-          '', '## Other problems → actions'] + [f'- {x}' for x in (s['actions'] or ['none'])] + \
+          '', f"## Other problems → actions (allocation asks generated_at {s.get('generated_at')}, flipped_since/landed_since False at generation — re-check row status/updated vs state_at_generation before acting, ESC-STALE-ALLOC-1240)"] + [f"- {x} [generated_at {s.get('generated_at')} flipped_since=False landed_since=False]" for x in (s['actions'] or ['none'])] + \
          ['', '## oldest-10 done-unreviewed, flippable only — frozen B041-B048 + settled/held excluded, row fm prefetched (lanes take top-down, no separate row fetch; ESC-STRATEGY-OLDEST-2250 + ESC-GH-PREFETCH-0340)'] + \
-         ([f"- row {x.get('row')} {x.get('id')} beat {x.get('beat')} status {x.get('status')} lane {x.get('lane')} producer {','.join(x.get('producer') or [])} target {x.get('target_file')} age {x.get('age_h')}h updated {x.get('updated')}" for x in (s.get('oldest10') or [])] or ['- none']) + \
+         ([f"- row {x.get('row')} {x.get('id')} beat {x.get('beat')} status {x.get('status')} lane {x.get('lane')} producer {','.join(x.get('producer') or [])} target {x.get('target_file')} age {x.get('age_h')}h updated {x.get('updated')} generated_at {x.get('generated_at')} flipped_since={x.get('flipped_since')} landed_since={x.get('landed_since')} state_at_generation {x.get('state_at_generation')}" for x in (s.get('oldest10') or [])] or ['- none']) + \
          ['', '## Changed this run'] + [f'- {x}' for x in (s['changed'] or [f"mode {s['review_mode']} kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why"])] + \
          ['', '## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason'] + [f'- {x}' for x in (s.get('recs') or ['none received — a lane missing its rec is a fault the TLDR names'])] + \
          ['', 'Bands: NORMAL <40 · ELEVATED >40 or projected >60 or oldest >2 h or backlog>=35 with finished/h>reviewed/h (GATE-STRATEGY-INFLOW-0213) · SURGE >90 or projected >120 or oldest >4 h. Down only below 30 / 70 with slope ≤0 and flow ≤0. Held 3 runs still worsening → one step up.']
@@ -356,7 +412,9 @@ def write_numbers(s):
         pdf = {f"U{r['unit']:02d}": {k: r[k] for k in ('ver', 'raw', 'score', 'label', 'fresh')} for r in pdfscore.all_units()}
     except Exception as e:
         pdf = {'error': str(e)}
-    n = {'t': s['t'], 'tz': 'America/New_York', 'source': 'strategy.py measure() + pdfscore.py',
+    n = {'t': s['t'], 'generated_at': s.get('generated_at'), 'stale_alloc_rule': STALE_ALLOC_RULE,
+         'allocation_asks': s.get('allocation_asks', []),
+         'tz': 'America/New_York', 'source': 'strategy.py measure() + pdfscore.py',
          'backlog': s['backlog'], 'backlog_flippable': s.get('backlog_flippable'), 'backlog_frozen': s.get('backlog_frozen'), 'backlog_settled': s.get('backlog_settled'), 'backlog_rule': 'ALL rows status done-unreviewed (front matter)',
          'oldest_h': s['oldest_h'], 'finished_1h': s['finished_1h'], 'reviewed_1h': s['reviewed_1h'],
          'slope_per_h': s['slope_per_h'], 'review_mode': s['review_mode'], 'claimable': s['claimable'],
@@ -507,6 +565,46 @@ def test():
              and 'fetch+commit+postgrep' in GH_BUDGET_SHAPE and 'stale reserve' in GH_BUDGET_SHAPE
              and 'no separate row fetch' in GH_BUDGET_SHAPE)
     print('GH-PREFETCH-OLDEST', 'PASS' if ok_pf else 'FAIL', pf); ok &= ok_pf
+    # ESC-STALE-ALLOC-1240 planted: snapshot stamped at generation; a row
+    # flipped AFTER the snapshot (6450/6471 class) is marked flipped-since
+    # (+landed-since when done) on re-check and droppable; unchanged row
+    # stays clean; ESC ask claimed since is flipped, not landed.
+    snap_t = datetime.datetime(2026, 12, 14, 12, 40)
+    snap = oldest_done_unreviewed([
+        {'row': 6450, 'id': 'FLIPPED-AFTER', 'beat': 'B007', 'status': 'done-unreviewed',
+         'lane': 'context', 'target_file': 'x.md', 'updated': '2026-12-14 10:00 EST'},
+        {'row': 6451, 'id': 'UNCHANGED', 'beat': 'B008', 'status': 'done-unreviewed',
+         'lane': 'context', 'target_file': 'y.md', 'updated': '2026-12-14 10:05 EST'}], snap_t)
+    esc_snap = unclaimed_deadlines([
+        {'row': 3593, 'id': 'ESC-ASK', 'lane': 'dispatcher', 'status': 'pending',
+         'deadline': '2026-12-14 12:50 EST', 'updated': '2026-12-14 12:30 EST'}], snap_t)
+    fresh = [{'row': 6450, 'status': 'done', 'updated': '2026-12-14 12:45 EST', 'effective': 'yes'},
+             {'row': 6451, 'status': 'done-unreviewed', 'updated': '2026-12-14 10:05 EST'},
+             {'row': 3593, 'status': 'claimed', 'claimed_by': 'dispatcher', 'updated': '2026-12-14 12:46 EST'}]
+    ann = annotate_stale_allocations(snap, fresh)
+    ann_esc = annotate_stale_allocations(esc_snap, fresh)
+    kept = annotate_stale_allocations(snap, fresh, exclude_flipped=True)
+    d_ask = decide({'t': '2026-12-14 12:40', 'generated_at': '2026-12-14 12:40 EST',
+                    'backlog': 5, 'oldest_h': 1.0, 'finished_1h': 10, 'reviewed_1h': 0,
+                    'claimable': {l: 5 for l in LEASE}, 'esc_overdue': 1,
+                    'esc_unclaimed': esc_snap, 'oldest10': snap, 'load_ratio': 1.0,
+                    'review_eligible': {l: 5 for l in LEASE}}, [])
+    ok_stale = (all(x.get('generated_at') == '2026-12-14 12:40 EST'
+                    and x.get('flipped_since') is False and x.get('landed_since') is False
+                    and x.get('state_at_generation') == f"{x['status']}@{x['updated']}"
+                    for x in snap + esc_snap)
+                and ann[0]['flipped_since'] is True and ann[0]['landed_since'] is True
+                and 'flipped-since' in ann[0].get('stale_reason', '')
+                and ann[1]['flipped_since'] is False and ann[1]['landed_since'] is False
+                and [x['row'] for x in kept] == [6451]
+                and ann_esc[0]['flipped_since'] is True and ann_esc[0]['landed_since'] is False
+                and d_ask['allocation_asks'] and all(
+                    a['generated_at'] == '2026-12-14 12:40 EST'
+                    and a['flipped_since'] is False and a['landed_since'] is False
+                    and '6450' in a['state_at_generation'] for a in d_ask['allocation_asks'])
+                and 'flipped_since/landed_since' in STALE_ALLOC_RULE)
+    print('STALE-ALLOC-1240', 'PASS' if ok_stale else 'FAIL', ann, ann_esc, d_ask['allocation_asks'])
+    ok &= ok_stale
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
