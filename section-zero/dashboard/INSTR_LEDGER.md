@@ -97,3 +97,9 @@
 - 2026-12-14 13:58 EST improved: current-gate planted test_v160 (held-by X, Y dropped) · signal: retarget_debt=0 + HADI-PDF-STAMP held named next 3 collects · Check: 14:58 EST · verified: v158 adoption kept (NORMAL adopted snapshot841), v159 REF kept
 
 - 2026-12-14 14:45 EST improved: staged-shorter reason gate test_v162 planted (gap matches row52433 report -> truncation named; gap moved/no report -> generic; stale wins) · signal: snapshot853 red_why B043/B046/B047 + strategy different-count + lessons_missing=[] next collect · Check: 15:45 EST · verified: v161 read-now kept (snapshot853 branch_sync future=false), v160 gate attribution kept (HADI-PDF-STAMP22 retarget0)
+
+- 2026-12-14 15:52 EST improved: current-waiting_for-governs gate test_v163 planted (waiting_for dl re-date, prev-history, oldest-backlog) · signal: ESC overdue=0 dl16:15 + flags1544 open + lessons_missing=[] in snapshot868 · Check: 16:52 EST · verified: v162 staged-shorter kept (red_why truncation/stale-read on page inspect), v161 read-now kept
+
+- 2026-12-14 16:44 EST improved: count==list gate test_v164 planted (ghost count, tree zero-counts, swarm labels) · signal: snapshot879 ghost5=list, tree unavailable, lessons_missing=[] · Check: 17:44 EST · verified: v163 waiting_for-governs kept (ESC overdue0, 53649 dl17:15 pending), stamp L-839
+
+- 2026-12-14 17:44 EST improved: operating-note/branch-clean gate test_v165 planted (NORMAL+ELEVATED flow vs SURGE held, ok+conflicts not clean) · signal: snapshot892 operating_note flow wording + branch_sync.clean=false + lessons stamp lag0 next 3 collects · Check: 18:44 EST · verified: v164 count==list kept (ghost8=list snapshot892), stamp L-839->L-847

@@ -1,3 +1,27 @@
+- [ ] page: render workers ghost5 face_label (inspect16:46 ghost absent, Pipeline 6 no-worker vs ghost5 reconcile) + desktop ESC span wrap
+## 2026-12-14 17:44 batch (hourly improve, collector v165, snapshot892)
+- [x] operating_note NORMAL+ELEVATED described as held SURGE step-up -> flow note fin40>rev30 slope15.4, test_v165 planted
+- [x] tree units_note/units_empty 15 empty placeholders beside face not-empty -> counts unavailable, empty0
+- [x] ghost_detail no ages (8 ghosts, stale2 hidden) -> age_min+stale_gt90, ghost_stale2/fresh6
+- [x] branch_sync ok=true conflicts2 read clean -> clean=false label not-clean
+- [x] lessons stamp L-839 lag8 owed0 -> stamp L-847; row55818 duplicate owner fm deduped dangerous1->0
+- [ ] page render workers ghost face (inspect16:46 ghost absent) + exact 412 capture; flags1744-1/2/3 checks18:10/18:15; ghost8 row56352 dl18:32
+## 2026-12-14 16:44 batch (hourly improve, collector v164, snapshot879)
+- [x] ghost_running 4 beside 5 ghost_jobs names -> count=len(list)=5, workers face names ghost5, test_v164 planted
+- [x] tree film units 15 '0 with beats, 15 empty placeholders' beside live195 -> per-unit beat counts unavailable in root compartments, not empty
+- [x] ESC/DESC/UPDF-DESC swarms 'label owed' -> labelled in SWARMS
+- [x] lessons stamp L-831 lag8 owed0 -> stamp L-839, dashboard_missing=[]
+- [ ] ghost5 U6 v5 stale-claimed rows (53008/53689 dl15:30) flag1644-1 check17:30; promo1544 check16:45 live unchanged127m
+- [ ] exact 412x915 capture (inspect pending) + STRATEGY stale18m at collect (16:20 source)
+## 2026-12-14 15:44 batch (hourly improve, collector v163, snapshot865/868)
+- [x] ESC false overdue 53649/53729 fm dl15:30/15:45 beside waiting_for re-date dl16:15 -> waiting_for governs, ESC 0 overdue, test_v163 planted
+- [x] oldest done-unreviewed called 'settled since' -> still-in-backlog label (52045)
+- [x] 20555 counted AUDIO-BASE-100 retarget debt from waiting_for_prev beside current main-promotion hold -> current waiting_for prose = prev is history, red_why debt gone
+- [x] branch_sync ok=true conflicts1 read clean -> conflicts named in verdict
+- [x] drift face running1 beside counts running6 (claimed excluded) -> running+claimed label
+- [x] lessons L-826..L-830 Dashboard rows, taught L-831, stamp L-831; flags1544-1/2/3 + promo1544 routed
+- [ ] exact 412x915 capture + BEATS expanded (inspect390 overflow0, desktop ESC spans clipped 27/8/24px — page wrap fix owed)
+- [ ] 54416 dl15:50 unclaimed flag1544-1 check16:20; CTX_JOBLIST stale784m flag1544-3
 ## 2026-12-14 14:45 batch (hourly improve, collector v162, snapshot853)
 - [x] staged-shorter bare shrink verdict -> skeleton-vs-compartment + B043/B046/B047 truncation row52433, gap-guarded test_v162
 - [x] gates note stale AUDIO-BASE-100 example -> top gate named in red_why (HADI-PDF-STAMP22)
