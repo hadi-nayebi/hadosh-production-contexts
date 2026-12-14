@@ -1,0 +1,598 @@
+{
+  "schema": "visual-compartments/1",
+  "units": [
+    {
+      "id": "unit-05",
+      "visual": {
+        "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md",
+        "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+        "material": "wire",
+        "camera_rig": {
+          "lens_mm": 35,
+          "default_move": "push",
+          "ease": "smooth"
+        },
+        "assets": {
+          "computer-void": {
+            "path": "assets/computer/void.png",
+            "sha256": "afc5c7a8"
+          }
+        },
+        "carry_in": [
+          {
+            "node": "kept-photos",
+            "state": {
+              "visible": true,
+              "pose": "two kept workshop pictures recalled in void"
+            }
+          }
+        ],
+        "carry": [
+          {
+            "node": "arrow-set-boats",
+            "from": "B049",
+            "until": "B056",
+            "src": "CHOREOGRAPHY_v7 persist: same arrow set B049-B056"
+          }
+        ],
+        "carry_out": [
+          {
+            "node": "boatness-tag",
+            "state": {
+              "visible": true
+            }
+          },
+          {
+            "node": "marker",
+            "state": {
+              "visible": true
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "id": "boatness-tag",
+            "time": [
+              [
+                "@B055",
+                0.0
+              ],
+              [
+                "@B056",
+                8.0
+              ]
+            ],
+            "src": "unit-05 PDF v7 P134"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "B049",
+          "visual": {
+            "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "push",
+              "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "top-down"
+                },
+                {
+                  "at": {
+                    "word": "B049.w03",
+                    "off": -0.02
+                  },
+                  "pose": "low-oblique"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "first kept print comes close in the void",
+              "move": "push",
+              "why": "print recalled, arrows about to lift",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "extract"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B049.1",
+          "visual": {
+            "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "push",
+              "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "low-oblique"
+                },
+                {
+                  "at": 2.0,
+                  "pose": "low-oblique"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "arrows lift out of the first print",
+              "move": "push",
+              "why": "background drops away, arrows remain",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "extract"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B050",
+          "visual": {
+            "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "speed-print viewpoint"
+                },
+                {
+                  "at": {
+                    "word": "B050.w03",
+                    "off": -0.02
+                  },
+                  "pose": "low side"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "speed print same treatment, rise and sink",
+              "move": "hold",
+              "why": "no flip: camera preset to print viewpoint",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B051",
+          "visual": {
+            "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "orbit",
+              "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "low side"
+                },
+                {
+                  "at": {
+                    "word": "B051.w03",
+                    "off": -0.02
+                  },
+                  "pose": "three-quarter"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "orbit to three-quarter view of the arrow set",
+              "move": "orbit",
+              "why": "differences seen close before pull-back",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B052",
+          "visual": {
+            "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "orbit",
+              "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "three-quarter"
+                },
+                {
+                  "at": {
+                    "word": "B052.w03",
+                    "off": -0.02
+                  },
+                  "pose": "head-on, easing off-axis"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "swing back head-on; fourth direction past workshop frame",
+              "move": "orbit",
+              "why": "in here there is room",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B052.1",
+          "visual": {
+            "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "pull",
+              "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "tips close"
+                },
+                {
+                  "at": {
+                    "word": "B052.1.w03",
+                    "off": -0.02
+                  },
+                  "pose": "along shafts to far origin"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "push on tips then pull back along shafts",
+              "move": "pull",
+              "why": "origin is far away",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B053",
+          "visual": {
+            "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "pull",
+              "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "near"
+                },
+                {
+                  "at": {
+                    "word": "B053.w03",
+                    "off": -0.02
+                  },
+                  "pose": "far side, tip spread under 5%"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "pull far out to the side, push back in",
+              "move": "pull",
+              "why": "parallel shafts converge to far origin",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P105, P106 + CHOREOGRAPHY_v7 B053"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B053.1",
+          "visual": {
+            "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "far side"
+                },
+                {
+                  "at": {
+                    "word": "B053.1.w03",
+                    "off": -0.02
+                  },
+                  "pose": "far side"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "local-origin marker appears on far side shot",
+              "move": "hold",
+              "why": "phantom origin separates and glides",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P110-P113 + CHOREOGRAPHY_v7 B053.1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B054",
+          "visual": {
+            "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "hold",
+              "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "tips with first print ghost"
+                },
+                {
+                  "at": {
+                    "word": "B054.w03",
+                    "off": -0.02
+                  },
+                  "pose": "far side, origin left"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "tips, then same far side shot",
+              "move": "hold",
+              "why": "shared direction lights up",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B055",
+          "visual": {
+            "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "push",
+              "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "far side hold"
+                },
+                {
+                  "at": {
+                    "word": "B055.w03",
+                    "off": -0.02
+                  },
+                  "pose": "tips keepsake"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "average grows, wire boats stream, boatness lands",
+              "move": "push",
+              "why": "shared part named boatness",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  "carry"
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P134, P131, P132, P135 + CHOREOGRAPHY_v7 B055"
+              }
+            ]
+          }
+        },
+        {
+          "id": "B056",
+          "visual": {
+            "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
+            "background": {
+              "asset": "computer-void",
+              "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+            },
+            "camera": {
+              "move": "orbit",
+              "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
+              "keys": [
+                {
+                  "at": 0.0,
+                  "pose": "off-axis at marker"
+                },
+                {
+                  "at": {
+                    "word": "B056.w03",
+                    "off": -0.02
+                  },
+                  "pose": "settling toward axis"
+                }
+              ]
+            },
+            "choreography": {
+              "idea": "marker returns, speed print pattern comes back",
+              "move": "orbit",
+              "why": "reveal closes, tag persists",
+              "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
+            },
+            "layers": [
+              {
+                "id": "arrow-set-boats",
+                "role": "element",
+                "time": [
+                  0.0,
+                  8.0
+                ],
+                "entry": {
+                  "kind": "carry"
+                },
+                "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
+                "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
