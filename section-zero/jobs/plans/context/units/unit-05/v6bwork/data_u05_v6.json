@@ -1,0 +1,218 @@
+{
+ "_readme": "Unit 5 v4 seeded data. size/history = photo tip px relative to origin (603,343) /180 (y up = longer history). speed = assigned (fast designs up, slow/old down), x0.9. cutter has no printed tag on the photo (13th arrow, film b052 tip-cutter); its photo px is the unlabelled dot near hovercraft. Colours = film b052/b056 palette.",
+ "scale": 1.5,
+ "words": [
+  {
+   "name": "kayak",
+   "size": -1.294,
+   "history": 0.511,
+   "speed": -0.18000000000000002,
+   "col": "#fe93af",
+   "photo_px": [
+    370,
+    251
+   ],
+   "film_word": "runabout",
+   "film_px": [
+    -201.44,
+    142.91
+   ]
+  },
+  {
+   "name": "canoe",
+   "size": -1.017,
+   "history": 0.506,
+   "speed": -0.405,
+   "col": "#7febe7",
+   "photo_px": [
+    420,
+    252
+   ],
+   "film_word": "speedboat",
+   "film_px": [
+    -23.85,
+    172.64
+   ]
+  },
+  {
+   "name": "coracle",
+   "size": -1.517,
+   "history": 0.822,
+   "speed": -0.7200000000000001,
+   "col": "#dfe0e9",
+   "photo_px": [
+    330,
+    195
+   ],
+   "film_word": "hovercraft",
+   "film_px": [
+    62.09,
+    141.1
+   ]
+  },
+  {
+   "name": "longship",
+   "size": 0.233,
+   "history": 0.85,
+   "speed": 0.225,
+   "col": "#bfacff",
+   "photo_px": [
+    645,
+    190
+   ],
+   "film_word": "kayak",
+   "film_px": [
+    -71.92,
+    -38.16
+   ]
+  },
+  {
+   "name": "trireme",
+   "size": 0.539,
+   "history": 0.917,
+   "speed": 0.135,
+   "col": "#9dbfff",
+   "photo_px": [
+    700,
+    178
+   ],
+   "film_word": "longship",
+   "film_px": [
+    192.56,
+    23.42
+   ]
+  },
+  {
+   "name": "carrack",
+   "size": 1.039,
+   "history": 1.017,
+   "speed": -0.315,
+   "col": "#fbbb6f",
+   "photo_px": [
+    790,
+    160
+   ],
+   "film_word": "galleon",
+   "film_px": [
+    314.5,
+    -41.63
+   ]
+  },
+  {
+   "name": "galleon",
+   "size": 1.206,
+   "history": 0.728,
+   "speed": -0.225,
+   "col": "#ffec93",
+   "photo_px": [
+    820,
+    212
+   ],
+   "film_word": "carrack",
+   "film_px": [
+    349.42,
+    -84.21
+   ]
+  },
+  {
+   "name": "yacht",
+   "size": 1.372,
+   "history": -0.261,
+   "speed": 0.405,
+   "col": "#d0e88e",
+   "photo_px": [
+    850,
+    390
+   ],
+   "film_word": "cutter",
+   "film_px": [
+    -5.15,
+    -200.93
+   ]
+  },
+  {
+   "name": "hovercraft",
+   "size": 1.261,
+   "history": -0.594,
+   "speed": 0.81,
+   "col": "#ffb38c",
+   "photo_px": [
+    830,
+    450
+   ],
+   "film_word": "houseboat",
+   "film_px": [
+    -12.37,
+    -205.53
+   ]
+  },
+  {
+   "name": "houseboat",
+   "size": 0.511,
+   "history": -0.456,
+   "speed": -0.855,
+   "col": "#84ebc1",
+   "photo_px": [
+    695,
+    425
+   ],
+   "film_word": "canoe",
+   "film_px": [
+    -38.53,
+    -84.41
+   ]
+  },
+  {
+   "name": "speedboat",
+   "size": 0.4,
+   "history": -0.439,
+   "speed": 0.9,
+   "col": "#7ce5ff",
+   "photo_px": [
+    675,
+    422
+   ],
+   "film_word": "yacht",
+   "film_px": [
+    140.12,
+    33.39
+   ]
+  },
+  {
+   "name": "cutter",
+   "size": 0.872,
+   "history": -0.706,
+   "speed": 0.315,
+   "col": "#e1b6eb",
+   "photo_px": [
+    760,
+    470
+   ],
+   "film_word": "trireme",
+   "film_px": [
+    271.98,
+    59.44
+   ]
+  },
+  {
+   "name": "runabout",
+   "size": -1.156,
+   "history": -0.217,
+   "speed": 0.675,
+   "col": "#daf18f",
+   "photo_px": [
+    395,
+    382
+   ],
+   "film_word": "coracle",
+   "film_px": [
+    -47.93,
+    -111.4
+   ],
+   "col_v4": "#ffc676"
+  }
+ ],
+ "_readme_v5": "v5 (2026-12-13, UPDF-MATCH-U05 follow-up; decision: ground truth = the current film). P12-P27 use the FILM's held-frame arrangement (staging sz-next system/scenes/section-zero/b051-055.json spaces.b052.points tip-* , head-on camera f=1000 eye distance 1000, 1 unit = 1 px), so nothing jumps at 'Look closer'. Each v4 word keeps its v4 colour and takes the film tip of the film arrow with the SAME colour (v4 colours were already the film b052 palette, permuted). v4 had two oranges (carrack #fbbb6f, runabout #ffc676 = film galleon fill/stroke) and no film-coracle lime: runabout takes the film coracle tip and the film coracle colour #daf18f in P12-P27 (col_v4 kept). film_px = (x right, z up) px; speed (v4) stays as the along-axis offset.",
+ "film_k": 0.0085,
+ "film_cam_D": 10.46
+}

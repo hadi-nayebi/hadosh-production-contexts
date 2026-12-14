@@ -1,0 +1,249 @@
+[
+ {
+  "job_id": "CTXREV-2213-1213",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "context/B024.md",
+   "context/B025.md",
+   "context/lane_queue.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/30265.md"
+  ],
+  "lines_added": 107,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B023.md": [
+    32544,
+    34014
+   ],
+   "B024.md": [
+    29206,
+    30845
+   ],
+   "B025.md": [
+    30532,
+    32732
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "queue 3/3: B023-B025 anchored approved Unit3 v5; lane_queue APPLY priority L-688",
+  "enqueued_at": 1797218517.314053
+ },
+ {
+  "job_id": "FIXR-SRCSRC-0800",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "context/B086.2.md",
+   "context/B092.1.md",
+   "context/reports/FIXR-SRCSRC-0800.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B085.md": [
+    124475,
+    124487
+   ],
+   "B086.2.md": [
+    88350,
+    88359
+   ],
+   "B092.1.md": [
+    99301,
+    99405
+   ],
+   "FIXR-SRCSRC-0800.md": [
+    0,
+    1459
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "src-colon-src class in B*.md 6 lines -> 0: B092.1 numbered-prefix cites to plans/context/B092.1.md remapped lines, B085/B086.2 meta swept; citegate extended to numbered-prefix + bare cite forms, planted scratch refused exit5",
+  "enqueued_at": 1797218601.0269823
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-5",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/reports/UPDF-APPLY-U02-5.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B013.md": [
+    36157,
+    38089
+   ],
+   "UPDF-APPLY-U02-5.md": [
+    0,
+    1307
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B013 to approved Unit 2 v5 PDF: storyboard P8-P9 verbatim, twice token TARGET, 2 superseded stamps, citegate 0",
+  "enqueued_at": 1797218717.3508677
+ },
+ {
+  "job_id": "FUTURE-STAMP-TLDR2212",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30799.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint: future-stamp root-cause row dl23:30",
+  "enqueued_at": 1797218721.1197522
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-3",
+  "author": "ravi",
+  "files": [
+   "context/B011.md",
+   "context/reports/UPDF-APPLY-U02-3.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B011.md": [
+    36720,
+    37846
+   ],
+   "UPDF-APPLY-U02-3.md": [
+    0,
+    1205
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B011 to approved Unit 2 v5 PDF P5 storyboard, stamp 3 contradicting governing lines",
+  "enqueued_at": 1797218724.2138114
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-4",
+  "author": "ravi",
+  "files": [
+   "context/B012.md",
+   "context/reports/UPDF-APPLY-U02-4.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B012.md": [
+    37262,
+    38755
+   ],
+   "UPDF-APPLY-U02-4.md": [
+    0,
+    1178
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B012 to approved Unit 2 v5 PDF: unit_pdf sha line, P6 storyboard verbatim from desc_v5, 7 superseded stamps, citegate 0",
+  "enqueued_at": 1797218725.941083
+ },
+ {
+  "job_id": "UPDF-FIX-U13-PANELS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12750.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797218754.7095106
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-222657.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b1d2f3a ledger (1 jobs)",
+  "enqueued_at": 1797218817.2273703
+ },
+ {
+  "job_id": "SYNC-MERGE-2227",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24722.md",
+   "jobs/ctx/29252.md",
+   "jobs/ctx/29292.md",
+   "jobs/ctx/GAPCLOSE-REV2158-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2208-1213.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2227",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/fresh_check_v9_narration.md",
+   "context/units/unit-03/VERIFY.md",
+   "context/units/unit-05/v6bwork/data_u05_v6.json",
+   "context/units/unit-05/v6bwork/render/p114.proj.json",
+   "context/units/unit-05/v6bwork/render/p120.proj.json",
+   "context/units/unit-05/v6bwork/scene_u05_v6b.py",
+   "context/units/unit-07/fresh_check_v4_narration.md",
+   "context/units/unit-09/fresh_check_v4_narration.md",
+   "context/units/unit-10/fresh_check_v3_narration.md",
+   "hq/LANES.md",
+   "hq/REQUESTS.md"
+  ],
+  "lines_added": 664,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "fresh_check_v9_narration.md": [
+    3567,
+    3577
+   ],
+   "VERIFY.md": [
+    4013,
+    8866
+   ],
+   "fresh_check_v4_narration.md": [
+    0,
+    3951
+   ],
+   "fresh_check_v3_narration.md": [
+    0,
+    4649
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

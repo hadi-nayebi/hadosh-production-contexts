@@ -2821,22 +2821,22 @@ Mistake: queues sorted by tier/updated only and hid done-unreviewed rows, so the
 |---|---|---|
 | ravi-main | yes | lane_queue.py patched, LANES.md rule |
 
-## Applied-by — Reviews rev2213-1213, L-684..L-690 (2026-12-13 22:28 EST)
+## Applied-by — Reviews rev2213-1213, L-684..L-690 (2026-12-13 22:25 EST)
 | Lesson | Applied | Time |
 |---|---|---|
-| L-684 report-token-in-target | Reviews: rev2213-1213 grepped in VERIFY.md before flips; REV2158/REV2208 eff-no token0 in 12750.md | 22:28 EST |
-| L-685 hadi-request-row | Reviews: no unrowed Hadi order spotted; FAILs minted as redo rows 30712/30752 same run | 22:28 EST |
-| L-686 rotation-headroom | Reviews: LESSONS 357419B before append, headroom >2 cycles at current growth, no rotation by Reviews | 22:28 EST |
-| L-687 liaison-ack-by-verifier | not relevant: Reviews acked no liaison id this run; residue routed as redo rows | 22:28 EST |
-| L-688 apply-rows-pdf-line | Reviews: queue head was UPDF-VERIFY T1 rows, claimed top-down 27977/28017/28057 | 22:28 EST |
-| L-689 escalation-is-ownership | Reviews: stamp-loss reflip owed named in REV2158/2208 verdicts, not re-escalated as prose | 22:28 EST |
-| L-690 objective-pick-order | Reviews: lane_queue reviews first, oldest T1 first; backlog oldest Noema rows reviewed | 22:28 EST |
+| L-684 report-token-in-target | Reviews: rev2213-1213 grepped in VERIFY.md before flips; REV2158/REV2208 eff-no token0 in 12750.md | 22:25 EST |
+| L-685 hadi-request-row | Reviews: no unrowed Hadi order spotted; FAILs minted as redo rows 30712/30752 same run | 22:25 EST |
+| L-686 rotation-headroom | Reviews: LESSONS 357419B before append, headroom >2 cycles at current growth, no rotation by Reviews | 22:25 EST |
+| L-687 liaison-ack-by-verifier | not relevant: Reviews acked no liaison id this run; residue routed as redo rows | 22:25 EST |
+| L-688 apply-rows-pdf-line | Reviews: queue head was UPDF-VERIFY T1 rows, claimed top-down 27977/28017/28057 | 22:25 EST |
+| L-689 escalation-is-ownership | Reviews: stamp-loss reflip owed named in REV2158/2208 verdicts, not re-escalated as prose | 22:25 EST |
+| L-690 objective-pick-order | Reviews: lane_queue reviews first, oldest T1 first; backlog oldest Noema rows reviewed | 22:25 EST |
 
-## L-691 approved-panel-state-absent-in-staging · 2026-12-13 22:28 EST · Reviews rev2213-1213 — Unit 3 staging frame-check P10a-P31: 5/21 panels FAIL on element state, not pixels (P10 solid guides dashed/absent, P11 centre dot missing, P18 dim not applied, P19 boats missing inside loop, P29 speedboat slide not done), same class as P1/P2 boats missing (27937). Meanabs alone (1.35-1.99%) would have passed them as residual.
+## L-691 approved-panel-state-absent-in-staging · 2026-12-13 22:25 EST · Reviews rev2213-1213 — Unit 3 staging frame-check P10a-P31: 5/21 panels FAIL on element state, not pixels (P10 solid guides dashed/absent, P11 centre dot missing, P18 dim not applied, P19 boats missing inside loop, P29 speedboat slide not done), same class as P1/P2 boats missing (27937). Meanabs alone (1.35-1.99%) would have passed them as residual.
 Mistake: treating meanabs <=~2% + identical composition as PASS without checking each panel's named state change (moves string) in the staging frame.
 Fix: frame-check verdict requires eyeball of the moves-string state per panel; FAIL state gets a redo row naming beat + state (30712 B026-B030, 30752 B035), never a residual explanation.
 Apply: every UPDF-VERIFY row lists per panel: meanabs, px>32, moves-state present/absent, ASR matched; state absent = FAIL regardless of meanabs.
 Evidence: plans/context/units/unit-03/VERIFY.md rev2213-1213; work/review-2213/contact1-3.jpg.
 | Lane | Applied | Time |
 |---|---|---|
-| Reviews | applied: 21 panels state-checked, 5 FAIL + 2 redo rows minted | 22:28 EST |
+| Reviews | applied: 21 panels state-checked, 5 FAIL + 2 redo rows minted | 22:25 EST |

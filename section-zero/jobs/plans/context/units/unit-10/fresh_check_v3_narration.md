@@ -1,0 +1,48 @@
+# Fresh check — Unit 10 visual narration v3 (row 28725, UPDF-NARR-U10)
+
+Independent checker: Ravi subagent 139be2ff (not the author 5fd866b5). 2026-12-13 ~22:40 EST.
+Sources: VISUAL_NARRATION_v3.md, panels_v2/p01–p25.jpg (viewed as 2×2 contact sheets at 1020 px per panel), desc_v2.json (brief names desc_v2; no desc_v3), appendix_v2.json, TRANSCRIPT_LOCKED.md, unit-10-storyboard-v3.pdf (SHA b27c7f8d…1fa2 matches brief; your_files copy identical).
+Checks: clock flagged ESTIMATED in header — yes. All P blocks TARGET — yes. Words "road", "thirteen", "transformer" — none (grep). "50 directions on screen" counter at P22 — yes, bottom right of panel. Times match desc_v2 for all 25.
+
+## Panels
+
+| P<n> | Verdict | note |
+|---|---|---|
+| P1 | CONFIRMED | Origin centre; green "wood" top, blue "size" left, pink "sport" below, gold "houseness" right, thick white "boatness" lower right; no balloon. |
+| P2 | CONFIRMED | Big white boatness centre-right, tag under cone, balloon lower right; dimmed families at edges. |
+| P3 | CONFIRMED | Boatness from origin at left to upper right; balloons top left and middle right. |
+| P4 | CONFIRMED | Gold boat down-right, teal ness at its tip, white boatness closing the triangle; three tags at tips. |
+| P5 | CONFIRMED | Gold "boat" cube left, teal "ness" cube right, white plus, faint directions behind. (Quadrillions line appears only as a speech balloon, no label.) |
+| P6 | CONFIRMED | Teal ness at boat tip lower right, perpendicular; route curving to upper left; two balloons top. |
+| P7 | CONFIRMED | Gold core in thin gold ring left of centre on the white line; branches beyond. Note: the visible bends are at the nodes right of the halo. |
+| P8 | CONFIRMED | Ring nearly edge-on, "inventions" tag, white boat line to the right, gold siblings all round. |
+| P9 | OFF | Left/right error: the white house direction rises up and to the RIGHT from the origin (origin x≈33%, house tip x≈57%), not "up-left". Houseness/boatness teal arrows, tags and right-side balloons correct. |
+| P10 | CONFIRMED | Boatness top left, houseness lower left, combined teal "ness" at origin on right. |
+| P11 | CONFIRMED | "ideas" halo at centre, white line through it, thin families at right. |
+| P12 | CONFIRMED | Ring at left, three white directions tagged newness/usefulness/cleverness with tiny teal arrows. |
+| P13 | CONFIRMED | Big teal arrow at left node, smaller teal at right node; no balloon. |
+| P14 | CONFIRMED | Low view, tall teal columns from frame bottom, "ness" tag, gold/brown stems behind. |
+| P15 | CONFIRMED | Parallel teal arrows at nodes, leftmost tagged "ness". Note: second balloon is lower right rather than "middle right". |
+| P16 | CONFIRMED | Highlighted white path left edge → upper right tip, teal and gold neighbours; no balloon. |
+| P17 | CONFIRMED | Route lit from centre node (left) to "boat" (right); green, pink, purple families dim. |
+| P18 | CONFIRMED | Boat direction lit end to end, others dimmed. |
+| P19 | CONFIRMED | "center" tag, bright origin, white beads along stems. |
+| P20 | CONFIRMED | Glowing phantom origins at nodes, tags nature / ideas / inventions. |
+| P21 | OFF | "Each leaves tangent to the incoming stem and bends away near the origin": the seven cream directions (count confirmed) are drawn as straight arrows radiating from the node; no bend visible. "Seen from above" also not verifiable. |
+| P22 | CONFIRMED | Nine glowing origins counted; counter box bottom right "50 / directions on screen". |
+| P23 | CONFIRMED | Boat path lit centre (left) → "boat" (right) with dashed straight line beside it. |
+| P24 | CONFIRMED | "token space" tag top right; teal ness arrows highlighted in the gold family upper right. |
+| P25 | CONFIRMED | Full token-space tree with phantom origins round the centre; hand-off balloon. |
+
+## Section paragraphs
+
+| Section | Verdict | note |
+|---|---|---|
+| Header (sources, ESTIMATED clock, colours) | CONFIRMED | Family colours match panels; clock flagged ESTIMATED. |
+| Beat intro lines | CONFIRMED | Windows match desc_v2 (beat order follows desc: B094.3 before B094.2). |
+| WHY IT WORKS | CONFIRMED | Vector triangle + token blocks (P4/P5), teal arrow added at each halo (P9–P13), skyscraper (P14), path re-lit (P17/P23), counter (P22), dashed straight line (P23), token space with ness re-lit (P24) — all shown. |
+
+## Rendered PDF
+25 pages; narration pp15–25. Rendered at 88 dpi and checked visually: P1–P25 each sit right of their own thumbnail (the P9 thumbnail also shows the house rising up-right), WHY IT WORKS on p25, no overflow. Pages are full-page rasters (no selectable text layer).
+
+OFF: 2

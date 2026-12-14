@@ -31,6 +31,6 @@ Sources used: VISUAL_NARRATION_v9.md, comic_test/asp_v9/p01–p14.jpg (viewed at
 | WHY IT WORKS | OFF | "land facing each other" (same impression as P2) and "the table clears completely" (book, CRT, jar, bowl, cloth remain). Cues 2.30/2.93/7.00/10.40, fork on "runs into trouble", lamp+sign with "language", Google after spoken, single push onto tray — all supported. |
 
 ## Rendered PDF
-9 pages A4 landscape. pp2–8: every P-block sits directly right of its own thumbnail (P1–P14 checked visually in order; beat headers above the right pair), text readable, no overflow; p9 WHY IT WORKS readable. Automated image-match check: see PDF note in parent report.
+9 pages A4 landscape. pp2–8: every P-block sits directly right of its own thumbnail (P1–P14 checked visually in order; beat headers above the right pair), text readable, no overflow; p9 WHY IT WORKS readable. Pages are full-page rasters (no text layer), so the check was visual.
 
 OFF: 5

@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "AUDIO-PACE-LATE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "AUDIO-PACE-LATE/done-unreviewed: 9 Ravi retakes pace in 4.8-5.4 band, gains -23 LUFS adj (row 24682)",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B040_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B079.4_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B079.6_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B091.2_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B102.3_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B104_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B107.1_ravi.wav",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b1d2f3a88167dedd9c5aa15ca7384a5f58eb9f66"
+ }
+]

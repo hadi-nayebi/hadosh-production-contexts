@@ -19,7 +19,7 @@ noema-reviews|noema-learning filters lane:noema rows by explicit `sublane:` or f
 fallback, so her four chats do not race the head row. New lane:noema rows carry sublane:.
 Compound lane (learning+reviews) = primary lane first token, never family fallback.
 """
-import glob, os, re, sys, datetime
+import glob, os, re, sys, datetime, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 CTX = os.path.join(HERE, '..', 'jobs', 'ctx')
 LANES = ['context', 'learning', 'reviews', 'noema', 'teamwork', 'dispatcher', 'main']
@@ -246,7 +246,7 @@ def claimable(lane):
         if lane == 'context' and main99_skip(d):
             continue
         out.append(d)
-    out.sort(key=lambda d: pdf_priority_key(d, lane))
+    out.sort(key=lambda d: priority_key(d, lane))
     return out
 
 # PDF-PRIORITY-1803 (Hadi 2026-12-13 18:03, LANES.md § PDF APPROVAL PRIORITY): the PDF
@@ -302,6 +302,33 @@ def main99_units():
 def main99_skip(d):
     u = unit_of(d)
     return bool(u) and u in main99_units() and (is_pdf_row(d) or 'units/unit-' in (d.get('target_file') or ''))
+
+# PRIORITY-2222 (Hadi 2026-12-13 22:20: "pick up jobs based on their age and seniority and
+# importance … reviews waiting the longest cleared first; use whatever is objectively best").
+# Objective order for every lane's claimable rows:
+#   1. importance = how many other open rows wait on this one (unblocks the most first);
+#   2. PDF-approval order (Hadi 18:03) before T0 (foundational layer) before the rest by tier;
+#   3. age = oldest first (created:, else updated:), so nothing starves.
+# The review backlog (done-unreviewed) is listed oldest-first in EVERY lane's output; while it
+# holds >40 rows each lane run spends >=1 of its lease on the oldest rows it did not produce.
+_BLOCKS = {}
+def blocks_count(d):
+    if _BLOCKS.get('__ctx__') != (CTX, id(_ROWS_CACHE.get(CTX))):
+        _BLOCKS.clear(); _BLOCKS['__ctx__'] = (CTX, id(_ROWS_CACHE.get(CTX)))
+        for o in rows():
+            if o.get('status') in ('done', 'done-unreviewed', 'retired', 'duplicate'):
+                continue
+            for ref in re.findall(r'[A-Za-z0-9][A-Za-z0-9_.-]+', o.get('waiting_for') or ''):
+                _BLOCKS[ref] = _BLOCKS.get(ref, 0) + 1
+    return max(_BLOCKS.get(str(d.get('id') or ''), 0), _BLOCKS.get(str(d.get('row') or ''), 0))
+def age_key(d):
+    return str(d.get('created') or d.get('updated') or '9999')
+def priority_key(d, lane):
+    tier = TIER_ORDER.get(d.get('tier', 'T4'), 5)
+    pk = pdf_priority_key(d, lane)
+    cls = 0 if pk[0] == 0 else (1 if tier == 0 else 2)  # PDF approval order stays ahead (PDF-PRIORITY-1803), then T0
+    esc = 0 if (d.get('id') or '').upper().startswith('ESC-') else 1  # ESC-FIRST (<=30 min deadlines) stays on top
+    return (esc, -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
 
 def overflow():
     """Spare-capacity picks (dispatcher overflow): claimable context-lane unit PDF rows in
@@ -445,7 +472,7 @@ def test():
 # (effective yes/no + evidence) into the row's review block; producer never reviews own row.
 def review_backlog():
     out = [d for d in rows() if d.get('status') == 'done-unreviewed' and d.get('target_file')]
-    out.sort(key=lambda d: d.get('updated', ''))
+    out.sort(key=age_key)
     return out
 
 if __name__ == '__main__':
@@ -476,14 +503,21 @@ if __name__ == '__main__':
         sys.exit(0)
     if lane not in LANES and not (lane.startswith('noema-') and lane[6:] in SUBLANES): print('unknown lane', lane, LANES, SUBLANES); sys.exit(2)
     q = claimable(lane); allr = list(rows())
-    print(f"# lane {lane}: {len(q)} claimable (showing {min(n, len(q))})")
+    print(f"# lane {lane}: {len(q)} claimable (showing {min(n, len(q))}) — order: ESC deadlines, unblocks-most, PDF-approval, T0, tier, OLDEST first (PRIORITY-2222)")
     for d, age in stale_claims():
         if lane_of(d) == lane: print(f"# STALE-CLAIM {os.path.basename(d['_path'])[:-3]} {d.get('id','?')} claimed {age}m no update — requeue or finish")
     for d in q[:n]:
         sf = stale_flag(d, allr)
         print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}" + (f"  [{sf}]" if sf else ""))
-    if lane == 'reviews' or (lane == 'learning' and not q):
-        rb = review_backlog()
-        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first): {len(rb)} — after own rows, review {min(n, len(rb))} (verdict in row; never your own row)")
+    rb = review_backlog()
+    try:
+        ST = json.load(open(os.path.join(HERE, '..', 'hq', 'STRATEGY.json')))
+    except Exception:
+        ST = {'review_mode': 'ELEVATED' if len(rb) > 40 else 'NORMAL', 'alloc': {'lane_min_reviews': 1 if len(rb) > 40 else 0, 'learning_teamwork_review_share': 0.5}}
+    A = ST.get('alloc', {}); mn = A.get('lane_min_reviews', 0)
+    share = A.get('learning_teamwork_review_share', 0) if lane in ('learning', 'teamwork') else (1.0 if lane == 'reviews' else 0)
+    if mn or share or lane == 'reviews':
+        print(f"# STRATEGY {ST.get('review_mode')} ({ST.get('t','?')}, plans/hq/STRATEGY.md): this run spends " + (f"{int(share*100)}% of its lease" if share else f">={mn} slots") + f" on the REVIEW BACKLOG below, oldest first, rows you did not produce (independent verdict in the row)")
+        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first): {len(rb)}")
         for d in rb[:n]:
             print(f"{os.path.basename(d['_path'])[:-3]:>8}  RV  {d.get('id','?'):40} owner {d.get('owner','?'):8} → {d.get('target_file','')[:50]}")
