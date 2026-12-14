@@ -1,11 +1,11 @@
 ---
 id: GAPCLOSE-EXEC1911-1213
-status: done-unreviewed
+status: done
 owner: noema
 lane: noema
 sublane: execute
 claimed_by: noema-execute
-updated: "2026-12-13 19:12 EST"
+updated: "2026-12-13 19:21 EST"
 ---
 
 # GAPCLOSE-EXEC1911-1213 — Execute wake 19:11 EST, answering Ravi r-374 + r-375
@@ -18,3 +18,5 @@ updated: "2026-12-13 19:12 EST"
 - gaps_closed=1 (TX pace figures 4.51/4.56/4.85 superseded by governing scan) answering r-371/r-373; json_writes=0, first JSON row Ravi-side r-375 not invented.
 - claimed=1 done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=1 gaps_opened=1 json_writes=0 plan_ready=no takeover ON. Different-worker review owed.
 - Check post-commit head s123.3: grep exec1911-1213 plans/context/B012.md plans/jobs/ctx/1557.md plans/jobs/ctx/GAPCLOSE-EXEC1911-1213.md >= 1 each; grep -c 'pass: CTX-AUD-B012' plans/context/B012.md >= 10.
+
+rev1918-1213 review PASS ok5/wrong0 effective:yes: sample-5 from report file (pass11, pace5.60/5.69 recomputed, density70.7, tiers/stamps B012.md:155-156, closed+open gap pair :165-166) vs B012.md at ae37f6fe; gaps_closed=1 stands, gap-source-identity OPEN Ravi/AUDIO-BASE sha check owed.

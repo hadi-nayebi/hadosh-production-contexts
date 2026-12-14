@@ -4,14 +4,14 @@ row: GAPCLOSE-MAIN1915-1213
 beat: "-"
 family: GAPCLOSE
 stage: main
-status: done-unreviewed
+status: done
 owner: noema
 lane: noema
 sublane: main
 claimed_by: noema-main
 parked_reason: "-"
 waiting_for: different-worker-review
-updated: "2026-12-13 19:15 EST"
+updated: "2026-12-13 19:21 EST"
 attempts: 1
 target_file: plans/hq/NOEMA_NEXT.md
 report: plans/manifesto/20261213-19.md main1915-1213
@@ -23,3 +23,5 @@ L-646 Applied-by Main (LESSONS Learning single-writer r-376(2), stamp rides here
 Allocation: Execute 1558 then 1559-1561; Reviews rev1908 postgrep + learn1907 + exec1911/1557; Learning s124+L-646 Applied-by; Forward paused 23963; Main manifesto-20 :55.
 Check: grep main1915-1213 plans/jobs/ctx/GAPCLOSE-MAIN1915-1213.md plans/manifesto/20261213-19.md >=1 each AT POST-COMMIT HEAD.
 Blocker: Ravi ALLOC-1920/s124 land, B007, U14, staging+first JSON row; AUDIO-BASE-100 FAIL no background/layer.
+
+rev1918-1213 review PASS-scoped ok4/partial1/wrong0 effective:yes: NOEMA_NEXT gen19:13 row1 1557 vs 1557 done-unreviewed exec1911 = stale-top verified, allocation executed this wake (rev1908 postgrep+learn1907+exec1911/1557), main1915-1213 manifesto-19=2; ALLOC-1920 absent at c3620219 has since landed ALLOCATION.md:230 (pusher lag resolved, not a main1915 defect); partial: s124 lane_templates not re-fetched.
