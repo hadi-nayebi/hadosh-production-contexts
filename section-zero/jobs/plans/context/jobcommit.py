@@ -230,8 +230,10 @@ def future_updated_gate(text, now=None):
     updated 00:20 at 00:16 collect (10373-10377, 10424) - workers typing an
     estimated end time; 12th future-stamp flag class in FLAGS.md, each prior
     one closed when the clock caught up. The commit path refuses a job file
-    whose updated: is >2 min ahead of America/New_York now (minute-precision
-    rounding stays legal); stamp from the clock at write, never estimate."""
+    whose updated: minute is ahead of America/New_York now. GATE-FUTURE-
+    ROUNDUP-1248 (row 50755): the old >120s tolerance legalised rounding up
+    to the next 5m whenever that was +1/+2m (snapshot827 future_updated6);
+    any future minute refuses, current minute passes; never round up."""
     # GATE-FUTURE-STAMP-0913 (row 47785): single-quoted and T-separator
     # stamps (updated: '2026-12-14T09:16 EST') matched nothing here and
     # rode past every fm gate; claim_gate.py already allowed [ T].
@@ -241,7 +243,7 @@ def future_updated_gate(text, now=None):
     try: stamp = datetime.datetime.strptime(stamp_s, '%Y-%m-%d %H:%M')
     except ValueError: return None
     now = now or datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
-    return stamp_s if (stamp - now).total_seconds() > 120 else None
+    return stamp_s if stamp > now.replace(second=0, microsecond=0) else None
 
 
 def stale_version_field(path, text):
@@ -321,7 +323,7 @@ def future_body_stamp(text):
         m=re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b',ln)
         if m:
             t=now.replace(hour=int(m.group(1)),minute=int(m.group(2)),second=0,microsecond=0)
-            if (t-now).total_seconds()>300: return ln.strip()[:60]
+            if t>now.replace(second=0,microsecond=0): return ln.strip()[:60]  # row50755: any future minute
     return None
 
 def body_claim_future_stamp(text, now=None):
@@ -352,14 +354,14 @@ def body_claim_future_stamp(text, now=None):
                 stamp = _dt.datetime.strptime(dm.group(1) + ' ' + dm.group(2), '%Y-%m-%d %H:%M')
             except ValueError:
                 continue
-            if (stamp - now).total_seconds() > 120:
+            if stamp > now.replace(second=0, microsecond=0):
                 return ln.strip()[:80]
         # AUDIO-GATE-0715: a dated stamp was already judged above; the bare loop
         # re-read its HH:MM as TODAY (old '2026-12-13 18:47 EST' refused at 07:40).
         ln2 = re.sub(r'\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}', '', ln2)
         for dm in re.finditer(r'(?<!\d)(\d{2}):(\d{2})\s*EST\b', ln2):
             stamp = now.replace(hour=int(dm.group(1)), minute=int(dm.group(2)), second=0, microsecond=0)
-            if (stamp - now).total_seconds() > 120:
+            if stamp > now.replace(second=0, microsecond=0):
                 return ln.strip()[:80]
     return None
 
@@ -395,7 +397,7 @@ def future_stamp_refusal(job_id, jt, files, now=None):
     now_s = (now or datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)).strftime('%Y-%m-%d %H:%M')
     _fut = future_updated_gate(jt, now)
     if _fut:
-        return 16, (f'jobcommit: REFUSED {job_id} - updated "{_fut}" is >2m ahead of '
+        return 16, (f'jobcommit: REFUSED {job_id} - updated "{_fut}" is a future minute vs '
                     f'America/New_York now {now_s} on the claim/flip write path; restamp from the '
                     'clock at write (python3 plans/context/clock.py touch <rowfile>), never an '
                     'estimated end, then commit again')
@@ -405,7 +407,7 @@ def future_stamp_refusal(job_id, jt, files, now=None):
         _t = open(_f, errors='ignore').read()
         _fut = future_updated_gate(_t, now)
         if _fut:
-            return 16, (f'jobcommit: REFUSED {job_id} - {_f} updated "{_fut}" is >2m ahead of '
+            return 16, (f'jobcommit: REFUSED {job_id} - {_f} updated "{_fut}" is a future minute vs '
                         f'America/New_York now {now_s} on the claim/flip write path; restamp that '
                         'row from the clock at write, then commit again')
         _bc = body_claim_future_stamp(_t, now)
@@ -420,7 +422,7 @@ def test_claim_future_stamp_gate():
     updated +10m refused exit16 by main() before held-locally (no .files
     written); clean fm + body claimed stamp +10m refused exit28; good
     claimed row held locally exit0; T-separator/single-quote fm stamps
-    caught by future_updated_gate; +1m rounding passes. Temp tree only,
+    caught by future_updated_gate; +1m/+4m round-up refused (row 50755). Temp tree only,
     globals restored, zero GitHub/queue calls."""
     global L, LOG
     now = datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
@@ -429,8 +431,9 @@ def test_claim_future_stamp_gate():
     unit_ok = (future_updated_gate(f'updated: "{fut} EST"', now) == fut
                and future_updated_gate(f"updated: '{fut.replace(' ', 'T')} EST'", now) == fut
                and future_updated_gate(f'updated: "{good_s} EST"', now) is None
-               and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M'), now) is None)
-    print('planted fm future/T-quote/good/+1m unit:', 'PASS' if unit_ok else 'FAIL')
+               and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M'), now) is not None
+               and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=4)).strftime('%Y-%m-%d %H:%M'), now) is not None)
+    print('planted fm future/T-quote/good/+1m-refused/+4m-refused unit (row50755):', 'PASS' if unit_ok else 'FAIL')
     results = {}
     with tempfile.TemporaryDirectory() as d:
         ctx = os.path.join(d, 'jobs', 'ctx'); os.makedirs(ctx)
@@ -1071,7 +1074,7 @@ def main(argv):
         if re.search(r'jobs/ctx/[^/]+\.md$', _f):
             _bc = body_claim_future_stamp(open(_f, errors='ignore').read())
             if _bc:
-                print(f'jobcommit: REFUSED {job_id} - {_f} body claim stamp "{_bc}" is >2m ahead of America/New_York now; stamp from the NY clock at write (L-745), then commit again')
+                print(f'jobcommit: REFUSED {job_id} - {_f} body claim stamp "{_bc}" is a future minute vs America/New_York now; stamp from the NY clock at write (L-745), then commit again')
                 return 28
     # REVIEW-CLAIM FLIP GATE (GATE-REVIEW-CLAIM-FLIP-0713 row46194): see
     # review_claim_flip_gate. Scan every ctx row in the commit set (batch

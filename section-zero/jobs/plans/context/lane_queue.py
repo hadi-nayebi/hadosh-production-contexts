@@ -1262,17 +1262,19 @@ def _set_fm(path, fields):
     # FIND(a) recurrence dash1212-1214: direct fm writers bypass jobcommit's
     # future-updated gate (rows 3358/3433/3593/3605/3611/49553/6268 stamped
     # 12:16/12:20 at 12:13 collect). Any _set_fm write restamps a future
-    # updated: (>2m ahead of New York now) to now, unless caller sets it.
-    if 'updated' not in fields:
-        m = re.search(r'^updated:\s*["\']?(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', fm, re.M)
-        if m:
-            try:
-                upd = datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y-%m-%d %H:%M')
-                now = _now_est()
-                if (upd - now).total_seconds() > 120:
-                    fields = dict(fields, updated=now.strftime('%Y-%m-%d %H:%M') + ' EST')
-            except ValueError:
-                pass
+    # updated: to now. GATE-FUTURE-ROUNDUP-1248 (row 50755): the >120s
+    # tolerance legalised rounding up +1/+2m to the next 5m (snapshot827
+    # future_updated6); ANY future minute restamps, incl. caller-set updated.
+    _src = str(fields['updated']) if 'updated' in fields else fm
+    m = re.search(r'(?:^updated:\s*)?["\']?(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', _src, re.M)
+    if m:
+        try:
+            upd = datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y-%m-%d %H:%M')
+            now = _now_est()
+            if upd > now.replace(second=0, microsecond=0):
+                fields = dict(fields, updated=now.strftime('%Y-%m-%d %H:%M') + ' EST')
+        except ValueError:
+            pass
     lines = [l for l in fm.split('\n') if not any(l.startswith(k + ':') for k in fields)]
     while lines and lines[-1] == '':
         lines.pop()
@@ -1442,7 +1444,15 @@ def test_review_claim():
             _set_fm(os.path.join(tmp2, '922.md'), {'review_claimed_by': 'dashboard'})
             _t922 = open(os.path.join(tmp2, '922.md')).read()
             ok_fut = fut not in _t922 and 'review_claimed_by: "dashboard"' in _t922
-            print('SETFM-FUTURE-UPDATED', 'PASS' if ok_fut else 'FAIL', _t922.splitlines()[4] if ok_fut else _t922)
+            for _dm in (4, 1):  # row50755 planted round-up +4m/+1m restamped
+                _f = (_now_est() + datetime.timedelta(minutes=_dm)).strftime('%Y-%m-%d %H:%M')
+                open(os.path.join(tmp2, '923.md'), 'w').write(
+                    f'---\nid: FUT-RND\nrow: 923\nstatus: done\nupdated: "{_f} EST"\n---\nbody\n')
+                _set_fm(os.path.join(tmp2, '923.md'), {'review_claimed_by': 'dashboard'})
+                ok_fut = ok_fut and _f not in open(os.path.join(tmp2, '923.md')).read()
+                _set_fm(os.path.join(tmp2, '923.md'), {'updated': _f + ' EST'})
+                ok_fut = ok_fut and _f not in open(os.path.join(tmp2, '923.md')).read()
+            print('SETFM-FUTURE-UPDATED+ROUNDUP4/1(row50755)', 'PASS' if ok_fut else 'FAIL', _t922.splitlines()[4] if ok_fut else _t922)
             ok = ok and ok_fut
             import subprocess
             bad = subprocess.run([sys.executable, os.path.abspath(__file__), 'claim-review', '--help'], capture_output=True, text=True)
