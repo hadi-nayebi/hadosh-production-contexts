@@ -289,6 +289,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b097-sentence-adds",
+      "why": "main assets: sentence word-spheres in two grouped lines, tip-to-tail chain, one combined sentence sphere (LAYER-B097-2 row 3572); staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion"
+     },
+     {
       "layer": "skel-cap-b097",
       "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
@@ -1912,6 +1916,972 @@
      838.606483
     ],
     "why": "skeleton caption card B096.1 = locked Unit 11 words (TX-U11-LOCK row 11822)"
+   },
+   {
+    "id": "b097-sentence-adds",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     838.606483,
+     844.45215
+    ],
+    "beat_local": {
+     "beat": "B097",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    },
+    "why": "LAYER-B097-2 row 3572 main assets: the locked sentence as one grouped line of word-spheres (The boat crossed the lake before dawn, to bring the keeper home.), each sphere holding its word's one direction arrow, the arrows added tip to tail into one combined sentence sphere - identical adding mechanism to the B095.1-B096.1 phrase, bigger piece. Lake aqua, dawn gold, keeper/home mint mark the families that light on the map as their words are spoken (map witness itself is the B095 exploded-token-space layer; no second map drawn here). Settled end state only: widening camera is LAYER-B097-3, pulses LAYER-B097-4. Node-clock time = fragment group clock (skel-cap-b097 window), not a film second; beat-local anchor in beat_local. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion from this row. Background caveat: b097-void from LAYER-B097-1 row 3571 was removed from this fragment by TX-U11-LOCK (skeleton black under the sentence), void restoration owed to the background layer, not faked here. Unit 11 PDF not yet approved: rework if Hadi's approval changes the sentence panel.",
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16",
+    "data": {
+     "words": [
+      {
+       "word": "The",
+       "at": [
+        140,
+        150
+       ],
+       "sphere": [
+        140,
+        212
+       ],
+       "r": 27,
+       "col": "#999B78",
+       "arrow_deg": -20
+      },
+      {
+       "word": "boat",
+       "at": [
+        310,
+        150
+       ],
+       "sphere": [
+        310,
+        212
+       ],
+       "r": 27,
+       "col": "#F5D9A0",
+       "arrow_deg": -35
+      },
+      {
+       "word": "crossed",
+       "at": [
+        510,
+        150
+       ],
+       "sphere": [
+        510,
+        212
+       ],
+       "r": 27,
+       "col": "#E5EAE1",
+       "arrow_deg": -10
+      },
+      {
+       "word": "the",
+       "at": [
+        710,
+        150
+       ],
+       "sphere": [
+        710,
+        212
+       ],
+       "r": 27,
+       "col": "#999B78",
+       "arrow_deg": 15
+      },
+      {
+       "word": "lake",
+       "at": [
+        890,
+        150
+       ],
+       "sphere": [
+        890,
+        212
+       ],
+       "r": 27,
+       "col": "#92CCE4",
+       "arrow_deg": -25
+      },
+      {
+       "word": "before",
+       "at": [
+        160,
+        330
+       ],
+       "sphere": [
+        160,
+        392
+       ],
+       "r": 27,
+       "col": "#E5EAE1",
+       "arrow_deg": 20
+      },
+      {
+       "word": "dawn,",
+       "at": [
+        360,
+        330
+       ],
+       "sphere": [
+        360,
+        392
+       ],
+       "r": 27,
+       "col": "#F5D9A0",
+       "arrow_deg": -45
+      },
+      {
+       "word": "to",
+       "at": [
+        530,
+        330
+       ],
+       "sphere": [
+        530,
+        392
+       ],
+       "r": 27,
+       "col": "#999B78",
+       "arrow_deg": 0
+      },
+      {
+       "word": "bring",
+       "at": [
+        680,
+        330
+       ],
+       "sphere": [
+        680,
+        392
+       ],
+       "r": 27,
+       "col": "#E5EAE1",
+       "arrow_deg": -15
+      },
+      {
+       "word": "the",
+       "at": [
+        860,
+        330
+       ],
+       "sphere": [
+        860,
+        392
+       ],
+       "r": 27,
+       "col": "#999B78",
+       "arrow_deg": 25
+      },
+      {
+       "word": "keeper",
+       "at": [
+        1020,
+        330
+       ],
+       "sphere": [
+        1020,
+        392
+       ],
+       "r": 27,
+       "col": "#BEE6B2",
+       "arrow_deg": -30
+      },
+      {
+       "word": "home.",
+       "at": [
+        1180,
+        330
+       ],
+       "sphere": [
+        1180,
+        392
+       ],
+       "r": 27,
+       "col": "#BEE6B2",
+       "arrow_deg": -55
+      }
+     ],
+     "chain": {
+      "start": [
+       100,
+       605
+      ],
+      "points": [
+       [
+        100,
+        605
+       ],
+       [
+        147.6,
+        589.5
+       ],
+       [
+        197.4,
+        585.2
+       ],
+       [
+        246.9,
+        592.2
+       ],
+       [
+        295.8,
+        581.8
+       ],
+       [
+        345.0,
+        590.4
+       ],
+       [
+        391.4,
+        571.7
+       ],
+       [
+        441.4,
+        571.7
+       ],
+       [
+        490.9,
+        564.7
+       ],
+       [
+        539.8,
+        575.1
+       ],
+       [
+        588.1,
+        562.2
+       ],
+       [
+        632.2,
+        538.7
+       ],
+       [
+        681.5,
+        530.0
+       ]
+      ],
+      "count": 12
+     },
+     "combined_sphere": {
+      "at": [
+       1030,
+       545
+      ],
+      "r": 92,
+      "col": "#92CCE4",
+      "arrow_deg": -32,
+      "label": "one sentence"
+     },
+     "families_lit": [
+      "lake (aqua)",
+      "dawn (gold)",
+      "keeper/home (mint)"
+     ]
+    },
+    "children": [
+     {
+      "id": "b097-word-the-140",
+      "type": "text",
+      "text": "The",
+      "box": [
+       70,
+       108,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#999B78"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'The' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-the-140",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 113.0 212.0 A 27 27 0 1 0 167.0 212.0 A 27 27 0 1 0 113.0 212.0 Z M 124.3 217.7 L 149.1 208.7 M 151.9 216.3 L 159.8 204.8 L 146.4 201.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#999B78",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#999B78"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'The' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-boat-310",
+      "type": "text",
+      "text": "boat",
+      "box": [
+       240,
+       108,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#F5D9A0"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'boat' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-boat-310",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 283.0 212.0 A 27 27 0 1 0 337.0 212.0 A 27 27 0 1 0 283.0 212.0 Z M 296.3 221.6 L 318.0 206.4 M 322.6 213.1 L 327.3 199.9 L 313.3 199.8 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F5D9A0",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F5D9A0"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'boat' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-crossed-510",
+      "type": "text",
+      "text": "crossed",
+      "box": [
+       440,
+       108,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#E5EAE1"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'crossed' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-crossed-510",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 483.0 212.0 A 27 27 0 1 0 537.0 212.0 A 27 27 0 1 0 483.0 212.0 Z M 493.5 214.9 L 519.6 210.3 M 521.0 218.3 L 530.7 208.3 L 518.2 202.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E5EAE1",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E5EAE1"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'crossed' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-the-710",
+      "type": "text",
+      "text": "the",
+      "box": [
+       640,
+       108,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#999B78"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'the' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-the-710",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 683.0 212.0 A 27 27 0 1 0 737.0 212.0 A 27 27 0 1 0 683.0 212.0 Z M 693.8 207.7 L 719.4 214.5 M 717.3 222.3 L 730.3 217.5 L 721.5 206.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#999B78",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#999B78"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'the' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-lake-890",
+      "type": "text",
+      "text": "lake",
+      "box": [
+       820,
+       108,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#92CCE4"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'lake' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-lake-890",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 863.0 212.0 A 27 27 0 1 0 917.0 212.0 A 27 27 0 1 0 863.0 212.0 Z M 874.8 219.1 L 898.8 207.9 M 902.2 215.2 L 909.1 203.1 L 895.4 200.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#92CCE4",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#92CCE4"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'lake' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-before-160",
+      "type": "text",
+      "text": "before",
+      "box": [
+       90,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#E5EAE1"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'before' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-before-160",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 133.0 392.0 A 27 27 0 1 0 187.0 392.0 A 27 27 0 1 0 133.0 392.0 Z M 144.3 386.3 L 169.1 395.3 M 166.4 402.9 L 179.8 399.2 L 171.9 387.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E5EAE1",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E5EAE1"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'before' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-dawn-360",
+      "type": "text",
+      "text": "dawn,",
+      "box": [
+       290,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#F5D9A0"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'dawn,' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-dawn-360",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 333.0 392.0 A 27 27 0 1 0 387.0 392.0 A 27 27 0 1 0 333.0 392.0 Z M 348.2 403.8 L 366.9 385.1 M 372.6 390.9 L 374.9 377.1 L 361.1 379.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F5D9A0",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F5D9A0"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'dawn,' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-to-530",
+      "type": "text",
+      "text": "to",
+      "box": [
+       460,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#999B78"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'to' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-to-530",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 503.0 392.0 A 27 27 0 1 0 557.0 392.0 A 27 27 0 1 0 503.0 392.0 Z M 513.3 392.0 L 539.7 392.0 M 539.7 400.1 L 551.1 392.0 L 539.7 383.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#999B78",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#999B78"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'to' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-bring-680",
+      "type": "text",
+      "text": "bring",
+      "box": [
+       610,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#E5EAE1"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'bring' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-bring-680",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 653.0 392.0 A 27 27 0 1 0 707.0 392.0 A 27 27 0 1 0 653.0 392.0 Z M 663.8 396.3 L 689.4 389.5 M 691.5 397.3 L 700.3 386.5 L 687.3 381.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E5EAE1",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E5EAE1"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'bring' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-the-860",
+      "type": "text",
+      "text": "the",
+      "box": [
+       790,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#999B78"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'the' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-the-860",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 833.0 392.0 A 27 27 0 1 0 887.0 392.0 A 27 27 0 1 0 833.0 392.0 Z M 844.8 384.9 L 868.8 396.1 M 865.4 403.4 L 879.1 400.9 L 872.2 388.8 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#999B78",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#999B78"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'the' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-keeper-1020",
+      "type": "text",
+      "text": "keeper",
+      "box": [
+       950,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#BEE6B2"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'keeper' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-keeper-1020",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 993.0 392.0 A 27 27 0 1 0 1047.0 392.0 A 27 27 0 1 0 993.0 392.0 Z M 1005.5 400.4 L 1028.4 387.1 M 1032.5 394.2 L 1038.2 381.5 L 1024.4 380.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#BEE6B2",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#BEE6B2"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'keeper' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-word-home-1180",
+      "type": "text",
+      "text": "home.",
+      "box": [
+       1110,
+       288,
+       140,
+       44
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 36,
+       "align": "center",
+       "color": "#BEE6B2"
+      },
+      "why": "LAYER-B097-2 row 3572: sentence word 'home.' in the grouped sentence line, its word-sphere directly beneath (same symbol as the phrase row)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sphere-home-1180",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 1153.0 392.0 A 27 27 0 1 0 1207.0 392.0 A 27 27 0 1 0 1153.0 392.0 Z M 1170.4 405.7 L 1185.6 384.0 M 1192.2 388.7 L 1192.1 374.7 L 1178.9 379.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 7,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#BEE6B2",
+         "width": 4.5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#BEE6B2"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: word-sphere under 'home.' - small sphere containing its one direction arrow, identical look to every word-sphere in the unit",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-tip-to-tail-chain",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 100.0 605.0 L 133.3 594.2 M 135.8 601.8 L 147.6 589.5 L 130.8 586.6 Z M 147.6 589.5 L 182.4 586.5 M 183.1 594.5 L 197.4 585.2 L 181.7 578.5 Z M 197.4 585.2 L 232.0 590.1 M 230.9 598.0 L 246.9 592.2 L 233.1 582.1 Z M 246.9 592.2 L 281.1 584.9 M 282.8 592.7 L 295.8 581.8 L 279.4 577.0 Z M 295.8 581.8 L 330.3 587.8 M 328.9 595.7 L 345.0 590.4 L 331.6 580.0 Z M 345.0 590.4 L 377.5 577.3 M 380.5 584.7 L 391.4 571.7 L 374.5 569.9 Z M 391.4 571.7 L 426.4 571.7 M 426.4 579.7 L 441.4 571.7 L 426.4 563.7 Z M 441.4 571.7 L 476.0 566.8 M 477.2 574.8 L 490.9 564.7 L 474.9 558.9 Z M 490.9 564.7 L 525.1 572.0 M 523.5 579.8 L 539.8 575.1 L 526.8 564.2 Z M 539.8 575.1 L 573.6 566.1 M 575.7 573.8 L 588.1 562.2 L 571.5 558.4 Z M 588.1 562.2 L 619.0 545.8 M 622.8 552.8 L 632.2 538.7 L 615.2 538.7 Z M 632.2 538.7 L 666.7 532.7 M 668.1 540.5 L 681.5 530.0 L 665.3 524.8 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#E5EAE1",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#E5EAE1"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: the sentence words' arrows added tip to tail, exactly the phrase mechanism at sentence scale; no claim that a plain sum carries word order",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sentence-sphere",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 938.0 545.0 A 92 92 0 1 0 1122.0 545.0 A 92 92 0 1 0 938.0 545.0 Z M 981.6 575.2 L 1058.1 527.4 M 1072.7 550.9 L 1090.9 507.0 L 1043.5 504.0 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 11,
+         "opacity": 0.35,
+         "blur": 2,
+         "cap": "butt"
+        },
+        {
+         "color": "#92CCE4",
+         "width": 8,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#92CCE4"
+       }
+      },
+      "why": "LAYER-B097-2 row 3572: one combined sentence sphere holding the total direction - bigger piece, identical symbol; B097.1's second sentence joins this total",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     },
+     {
+      "id": "b097-sentence-label",
+      "type": "text",
+      "text": "one sentence",
+      "box": [
+       920,
+       645,
+       220,
+       40
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 32,
+       "align": "center",
+       "color": "#92CCE4"
+      },
+      "why": "LAYER-B097-2 row 3572: label naming the combined sphere with the spoken word 'Sentences', <=3 words, under the sphere not covering it",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:16"
+     }
+    ]
    },
    {
     "id": "skel-cap-b097",
