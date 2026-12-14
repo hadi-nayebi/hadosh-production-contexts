@@ -7,6 +7,7 @@ with pdfseparate and re-joined with pdfunite; nothing is re-lettered or re-rende
                pages 2..N = base pages unchanged; then the narration rendered as text pages.
   appendix: narr_pages.py appendix <approved.pdf> <out.pdf> <VISUAL_NARRATION.md> "<header>" "<cover line>"
             -> cover page + narration pages only; the approved PDF itself is not touched (approval unchanged).
+Optional env NARR_P1_HEADER='<text>' repaints page 1's top-left header strip (e.g. bumped version), NARR_P1_HEADER_PX font px (default 46).
 Narration md: '# ' = section (VISUAL STORY / WHY IT WORKS), '## ' = beat heading, '## P<n> — beat time' or '### P<n>' = per-panel block rendered as thumbnail (env NARR_IMG='.../p{n:02d}.jpg') + description beside it (Hadi 21:48), '- ' bullets, '**' stripped.
 """
 import sys, os, subprocess, tempfile, textwrap, glob, hashlib
@@ -88,6 +89,10 @@ def rebuild(base, out, md, header, change):
     subprocess.run(['pdftoppm', '-r', '300', '-f', '1', '-l', '1', '-png', base, os.path.join(t, 'p1')], check=True)
     p1 = Image.open(sorted(glob.glob(os.path.join(t, 'p1*.png')))[0]).convert('RGB').resize((W, HH))
     d = ImageDraw.Draw(p1); f = fnt(34, True); tw = d.textlength(change, font=f)
+    hdr = os.environ.get('NARR_P1_HEADER', '')   # optional: repaint the base page-1 top-left header (e.g. new version number)
+    if hdr:
+        d.rectangle([110, 28, 1900, 104], fill='white')
+        d.text((118, 38), hdr, font=fnt(int(os.environ.get('NARR_P1_HEADER_PX', '46')), True), fill=GREY)
     x0 = W - 120 - tw - 40
     d.rounded_rectangle([x0, 22, W - 120, 92], 18, fill=(226, 242, 228), outline=GREEN, width=4)
     d.text((x0 + 20, 38), change, font=f, fill=GREEN)

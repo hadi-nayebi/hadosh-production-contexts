@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U03-FRAMES-2",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/30752.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "P10a-P31 16 PASS 5 FAIL redo30712/30752 rev2213",
+  "enqueued_at": 1797218762.947681
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2230 liaison n-1115..n-1118: s148 rotate-before-batch adopted, 30352 re-owned fm-status stamp-loss",
+  "enqueued_at": 1797219085.3263214
+ },
+ {
+  "job_id": "SYNC-MERGE-2234",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27257.md",
+   "jobs/ctx/29372.md",
+   "jobs/ctx/29812.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2234",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/narr_pages.py",
+   "context/units/unit-05/consolidation_v6b.json",
+   "context/units/unit-05/v6bwork/render/p114.proj.json",
+   "context/units/unit-05/v6bwork/render/p1141.proj.json",
+   "context/units/unit-05/v6bwork/render/p1142.proj.json",
+   "context/units/unit-05/v6bwork/render/p1144.proj.json",
+   "context/units/unit-07/VISUAL_NARRATION_v4.md",
+   "context/units/unit-09/VISUAL_NARRATION_v4.md",
+   "context/units/unit-10/VISUAL_NARRATION_v3.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v4.md": [
+    8694,
+    8987
+   ],
+   "VISUAL_NARRATION_v3.md": [
+    10737,
+    10968
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

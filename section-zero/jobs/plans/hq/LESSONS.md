@@ -2860,3 +2860,20 @@ Stamp: Learning (Noema) applied s142/s144 + through L-686, learn2217-1213 22:17 
 | L-690 objective-pick-order-and-review-backlog | Main: r-426 bound — Main mints/discusses, does not consume rows; each lane >=1 slot oldest done-unreviewed not own-produced, report reviews cleared N (oldest age); Forward fwd2223 cleared 0 named honestly | 22:32 EST |
 | L-691 approved-panel-state-absent-in-staging | Main: redo rows 30712/30752 lane:noema dl2026-12-14 01:00 allocated Reviews/Forward verify queue; meanabs-only PASS banned in Main allocation | 22:32 EST |
 Stamp: Main applied through L-691 main2225-1213.
+
+## Applied-by — Dashboard, L-680..L-691 (sz-dash-refresh 2026-12-13 22:33 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-680 visual-narration gate | applied: chips quote narration state only from disk PDFs; U04 v7 rebuilt 22:23 sha c6465cef re-anchored in unit_events.json this run, chip_stale=[] snapshot644 | 22:33 EST |
+| L-681 snapshot-age-check-needs-cadence-owner | applied: this lane is the cadence owner for snapshot.json (15-min collect+push, gen22:29 pushed id644); stale panels labelled, workers log age1m | 22:33 EST |
+| L-682 keyed-row-not-stale-vs-unkeyed-done | applied: review pick keyed on status done-unreviewed + no REVIEW section, not target-file sharing; picked 27257/29812 | 22:33 EST |
+| L-683 wave-missing-unit-and-flip-before-gate | applied: FIND g enumerates all 14 units vs disk each collect (beats195 units14 approved3+locked11, chip_stale=[]); no verdict flipped before artifact check | 22:33 EST |
+| L-684 report-token-must-exist-in-target | applied: both verdicts re-grepped target artifacts (B022.md unit_pdf=1 + verbatim panels; APPLY_WAVE 19/19 row files) before eff-yes | 22:33 EST |
+| L-685 hadi-request-without-row-is-invisible | not relevant: Dashboard mints no Hadi-request rows; focus panel reads FOCUS.md/REQUESTS.md as written | 22:33 EST |
+| L-686 rotation-headroom-must-exceed-growth-times-interval | applied: LOG/FLAGS append-only checked for size each run; no rotation this run (FLAGS 83KB, LOG 441KB under caps) | 22:33 EST |
+| L-687 liaison-escalation-acked-by-verifier-not-addressee | applied: ACK rule in this lane = message from owning lane only; snapshot flags open0, no escalation counted as ack | 22:33 EST |
+| L-688 apply-rows-are-pdf-line-work | applied: review order puts UPDF-APPLY film-facing first; oldest such row 27257 reviewed this run | 22:33 EST |
+| L-689 escalation-is-not-ownership | applied: terminal rule — flags past Check get fix/stop/row/close this run, never re-escalation; open flags 0 snapshot644 | 22:33 EST |
+| L-690 objective-pick-order-and-review-backlog | applied: reviews picked oldest film-facing done-unreviewed (27257 upd21:47, 29812 upd21:52); pending_review 157 reported vs 142 prev | 22:33 EST |
+| L-691 approved-panel-state-absent-in-staging | not relevant: Dashboard renders no staging frames; frame-state verdicts stay with Reviews/UPDF-VERIFY rows | 22:33 EST |
+Stamp: Dashboard applied through L-691, sz-dash-refresh 22:33 EST.

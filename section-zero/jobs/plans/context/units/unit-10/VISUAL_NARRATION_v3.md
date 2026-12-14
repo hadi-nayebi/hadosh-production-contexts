@@ -37,7 +37,7 @@ TARGET. The ride, about 4 s. From beside the boat line the camera travels along 
 TARGET. The camera arrives at halo 1. The inventions phantom origin glows inside its thin ring, seen nearly edge-on, and is tagged "inventions". The white boat line leaves to the right and bends into it, joining the shared stem. Gold sibling invention directions curve out all round it in 3D, a ball rather than a fan.
 
 ## P9 — B091.1 31.8–35.8 s
-TARGET. On "So is a house" a white house direction rises up-left out of the same glowing origin, from another side, with its own tiny teal arrow tagged "houseness". The boat line runs out to the right with its teal arrow tagged "boatness". Both teal arrows point the same way. Two balloons sit at the right.
+TARGET. On "So is a house" a white house direction, tagged "house", rises up and to the right out of the same glowing origin, above the boat line, with its own tiny teal arrow tagged "houseness" at its tip. The boat line runs out to the right with its teal arrow tagged "boatness". Both teal arrows point the same way. Two balloons sit at the right.
 
 ## P10 — B091.2 36.4–39.3 s
 TARGET. The view turns so the two tips sit at the left: boatness at the top and houseness lower, each with its teal arrow. On "the same kind of idea" one combined teal "ness" arrow stands at the inventions origin on the right, pointing the same way as both.
@@ -77,7 +77,7 @@ TARGET. On "we move the origin" the global origin, tagged "center", glows bright
 TARGET. The beads settle as phantom origins: small glowing spheres at every node where the arrows bend, on the boat path and beyond, tagged "nature", "ideas" and "inventions". This recalls the boat and house local spaces the viewer already saw. The marker look should match Unit 5's local-origin marker (row 29852).
 
 ## P21 — B088.4 80.1–84.8 s
-TARGET. The camera closes on one phantom origin, tagged "inventions", seen from above. On "spreads its family apart" its seven bright cream directions open all round it in a 3D ball. Each leaves tangent to the incoming stem and bends away near the origin, so small differences become easy to see.
+TARGET. The camera closes on one phantom origin, tagged "inventions", centred in frame. On "spreads its family apart" its seven bright cream directions open all round it in a 3D ball. In the panel all seven are straight arrows radiating from the node, spread wide apart (upper left, up, upper right, left, lower left, lower right), with the thinner brown, purple and green family stems branching behind and below, so small differences become easy to see. None of them is drawn bending.
 
 ## P22 — B088.5 85.4–89.5 s
 TARGET. The camera pulls to a full view with every direction lit, with nine glowing origins across the tree. On "Count the directions" an on-screen counter box at the bottom right reads "50 directions on screen", the 50 leaf directions drawn in this picture.

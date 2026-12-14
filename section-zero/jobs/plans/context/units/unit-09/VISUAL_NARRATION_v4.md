@@ -8,7 +8,7 @@
 Opens where Unit 8 ended, with the English direction tagged.
 
 ## P1 — B083 0.25–4.39 s
-TARGET. The camera settles in English local space. The thick gold English tube arrow runs from the white shared origin at the lower left up to its local cluster of short coloured arrows, centre frame. On "boat" the pale-yellow boat arrow lifts out of that cluster and points straight up. The tag "boat" and a small wireframe boat sit at its tip. The balloon sits top left in empty void.
+TARGET. The camera settles in English local space. The thick gold English tube arrow runs from the white shared origin at the bottom of frame, centre-left, up and to the right to its local cluster of short coloured arrows, right of centre in the upper half of the frame. On "boat" the pale-yellow boat arrow lifts out of that cluster and points straight up. The tag "boat" and a small wireframe boat sit at its tip. The balloon sits top left in empty void.
 
 ## B083.1 · 4.84–8.73 s · the carry
 The narration fills the travel. The move is about 2 s per half, faster than the Unit 7 house move.
@@ -32,7 +32,7 @@ TARGET. A hold, framed wide. The two local spaces sit at the tips of their lit t
 ## B085.1 · 14.97–17.97 s · silent pull-back (picture only, never narrated)
 
 ## P6 — B085.1 14.97–17.97 s
-TARGET. In a silent pull-back of about 3 s, both local clusters fade into single averaged points at their tips. New language directions fade in around the origin in teal, lilac, pink and green, and short sparks of dots scatter round the tips where words pop: barco (orange) at the left, bateau (teal) at the right, fune (pink) at the lower left, boat at the top. The directions settle into loose families. There is no balloon.
+TARGET. In a silent pull-back of about 3 s, both local clusters fade into single averaged points at their tips. New language directions fade in around the origin in teal, lilac, pink and green, and short sparks of dots scatter round the tips where words pop: barco (orange) at the left, bateau (teal) at the right, fune (pink) at the lower left, boat at the top. The star sits right of centre; its directions in teal, blue, lilac, pink, green, orange and yellow are interleaved all round the origin, with no colour grouped together. There is no balloon.
 
 ## B086 · 18.22–25.02 s · the same idea in every language
 
@@ -42,7 +42,7 @@ TARGET. The camera re-frames to a fan rising from the origin at the bottom centr
 ## B086.1 · 25.47–26.50 s · language space
 
 ## P8 — B086.1 25.47–26.50 s
-TARGET. A wide reveal: the camera pulls far back until dozens of coloured language directions burst from one central origin in a full 3D star, grouped loosely in families by colour. All tags drop away. The naming line "This is language space" lands on the whole picture.
+TARGET. A wide reveal: the camera pulls far back until about thirty coloured language directions burst from one origin, left of centre, in a full 3D star, their colours interleaved all round it with no grouping. All tags drop away. The naming line "This is language space" lands on the whole picture.
 
 ## B086.2 · 26.95–34.91 s · learned from translations
 
@@ -65,7 +65,7 @@ TARGET. On "chatbots" a faint blue chat-bubble outline appears at the lower left
 ## B086.5 · 60.28–66.43 s · the 2017 paper
 
 ## P13 — B086.5 60.28–66.43 s
-TARGET. A brief card enters at the centre: a bent golden paper slab with real thickness, lit in strips, code-lettered "Attention Is All You Need" and "Google · 2017". Behind it the gold and orange directions and their dotted translation arc stay visible, since the paper was first tested on translation. The card leaves within the beat. The word "transformer" is not shown.
+TARGET. A brief card enters at the centre: a bent golden paper slab with real thickness, lit in strips, code-lettered "Attention Is All You Need" and "Google · 2017". Behind it the gold and orange directions and their dotted translation arc stay visible, since the paper was first tested on translation. The card leaves within the beat. Only the paper's title and "Google · 2017" are lettered on it.
 
 ## B086.6 · 66.88–78.80 s · more relationships, then back to English
 
@@ -77,4 +77,4 @@ TARGET. On "Back in English" the camera pushes forward along the gold English di
 
 # WHY IT WORKS
 
-The words say translation keeps the idea and changes the language. The picture shows how. The idea is a direction you can carry: down one language's shaft, through the shared origin, and out along another. Because the narration fills the 4-second carry, the viewer watches "only the language changes" happen while hearing it. The boat is the same yellow arrow with the same wireframe boat from the very first units, so recognition does the work. Nobody needs to be told it is "the same idea". The dotted arc between boat and barco gives "trip" a shape, and it comes back in P12 inside the calculator and behind the paper card in P13: one visual motif for translation all the way through. The silent pull-back is a reveal the narration deliberately leaves out. The viewer sees new languages arrive and cluster by family before any word names "language space", so the naming line lands on something they already discovered. The equations passage turns an abstract claim, that many equations pin unknowns, into a visible change: wobbling ghost directions snap crisp as threads pull taut. That carries the algebra the sentence only mentions. Chat bubble giving way to calculator replaces the viewer's existing picture of a language model with the unit's new one, right as the words make the same switch. The final push back into English is both the payoff, the boat home where it started, and the setup for the next unit's calculations.
+The words say translation keeps the idea and changes the language. The picture shows how. The idea is a direction you can carry: down one language's shaft, through the shared origin, and out along another. Because the narration fills the 4-second carry, the viewer watches "only the language changes" happen while hearing it. The boat is the same yellow arrow with the same wireframe boat the viewer first met in Units 4–5, so recognition does the work. Nobody needs to be told it is "the same idea". The dotted arc between boat and barco gives "trip" a shape, and it comes back in P12 inside the calculator and behind the paper card in P13: one visual motif for translation all the way through. The silent pull-back is a reveal the narration deliberately leaves out. The viewer sees new languages arrive all round the origin, many colours mixed together, before any word names "language space", so the naming line lands on something they already discovered. The equations passage turns an abstract claim, that many equations pin unknowns, into a visible change: wobbling ghost directions snap crisp as threads pull taut. That carries the algebra the sentence only mentions. Chat bubble giving way to calculator replaces the viewer's existing picture of a language model with the unit's new one, right as the words make the same switch. The final push back into English is both the payoff, the boat home where it started, and the setup for the next unit's calculations.
