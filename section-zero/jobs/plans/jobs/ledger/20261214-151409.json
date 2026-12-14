@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "TLDR-1505-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54216.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "37837 re-laned main (live promotion loop)",
+  "enqueued_at": 1797279053.9617996
+ },
+ {
+  "job_id": "REF-RECOUNT-U10-1243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50494.md",
+   "jobs/ctx/54336.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REVIEW effective no P9/P21 fresh recheck OFF0 redo 54336",
+  "enqueued_at": 1797279091.54911
+ },
+ {
+  "job_id": "SYNC-MERGE-1513",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50534.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1514",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p02.json",
+   "context/units/unit-06/panels_v5/tips_p01.json",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 79,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
