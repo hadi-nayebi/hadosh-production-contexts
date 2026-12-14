@@ -2118,3 +2118,13 @@ Evidence: plans/jobs/ctx/45526.md review eff-no 07:32; 45526-R audit111 stamp ci
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught+applied audit111: minted 46655/46702 before flipping 45526-R | 07:52 EST |
+| Reviews | applied REV-0743-1214: verify rows cite owning row ids 41451/30105/20595, no prose-only blocker | 08:02 EST |
+
+## L-759 verify-target-panels-pass-with-owner-not-match · 2026-12-14 08:03 EST · Reviews REV-0743-1214
+Mistake: a VERIFY row for an approved unit whose panels are TARGET/skeleton/not-built in desc can be closed as if staging frames matched, or stalled waiting for visuals held behind AUDIO-BASE-100; both are wrong — the first fakes film evidence, the second blocks anchor verification that can finish now.
+Fix: anchor-check verbatim (anchor_check.py exit 0, unit_pdf x1, sha recomputed) and write PASS-with-owner per beat naming the parked owning row from the beat film-today line + APPLY_WAVE.md; explicitly state no staging MATCH claimed. REV-0743: B049/B049.1 VERIFY.md rows 44331/44371, owners 41451/30105/20595.
+Apply: every lane verifying approved-unit panels before their visual layer lands; MATCH only with a rendered staging frame viewed against the panel.
+Evidence: plans/context/units/unit-05/VERIFY.md (REV-0743-1214); anchor_check 0 defects 2026-12-14 07:57 EST; rows 44331/44371 done-unreviewed.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0743-1214: B049/B049.1 PASS-with-owner, no MATCH claimed | 08:02 EST |

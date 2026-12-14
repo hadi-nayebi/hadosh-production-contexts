@@ -1,436 +1,421 @@
 {
- "t": "2026-12-14 07:51",
- "backlog": 2,
- "backlog_with_target": 2,
+ "t": "2026-12-14 08:02",
+ "backlog": 8,
+ "backlog_with_target": 8,
  "oldest_h": 0.2,
- "finished_1h": 37,
- "reviewed_1h": 35,
+ "finished_1h": 47,
+ "reviewed_1h": 39,
  "claimable": {
-  "context": 46,
+  "context": 43,
   "learning": 3,
-  "reviews": 4,
-  "noema": 195,
+  "reviews": 5,
+  "noema": 193,
   "teamwork": 1,
-  "dispatcher": 5
+  "dispatcher": 6
  },
  "esc_overdue": 1,
  "esc_unclaimed": [
-  {
-   "row": "42011",
-   "id": "UPDF-APPLY-U05-7",
-   "lane": "context",
-   "dl": "07:30",
-   "mins": -21
-  },
-  {
-   "row": "42051",
-   "id": "UPDF-APPLY-U05-8",
-   "lane": "context",
-   "dl": "07:30",
-   "mins": -21
-  },
-  {
-   "row": "42091",
-   "id": "UPDF-APPLY-U05-9",
-   "lane": "context",
-   "dl": "07:30",
-   "mins": -21
-  },
   {
    "row": "42131",
    "id": "UPDF-APPLY-U05-10",
    "lane": "context",
    "dl": "07:30",
-   "mins": -21
+   "mins": -33
   },
   {
    "row": "42171",
    "id": "UPDF-APPLY-U05-11",
    "lane": "context",
    "dl": "07:30",
-   "mins": -21
+   "mins": -33
   },
   {
    "row": "45900",
    "id": "ESC-ALARM-DASH-0344-0652",
    "lane": "dispatcher",
    "dl": "07:30",
-   "mins": -21
+   "mins": -33
   },
   {
    "row": "34787",
    "id": "AUDIO-B103-4-EAR-SWAP",
    "lane": "main",
    "dl": "07:50",
-   "mins": -1
+   "mins": -13
   },
   {
    "row": "42731",
    "id": "ANCHOR-U05-P7",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "42771",
    "id": "ANCHOR-U05-P120",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "42811",
    "id": "ANCHOR-U05-P8",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "42851",
    "id": "ANCHOR-U05-P121",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "42891",
    "id": "ANCHOR-U05-P9",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "42931",
    "id": "ANCHOR-U05-P122",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "42971",
    "id": "ANCHOR-U05-P10",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43011",
    "id": "ANCHOR-U05-P124",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43051",
    "id": "ANCHOR-U05-P11",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43091",
    "id": "ANCHOR-U05-P12",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43131",
    "id": "ANCHOR-U05-P13",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43171",
    "id": "ANCHOR-U05-P123",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43211",
    "id": "ANCHOR-U05-P14",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43251",
    "id": "ANCHOR-U05-P105",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43291",
    "id": "ANCHOR-U05-P15",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43331",
    "id": "ANCHOR-U05-P106",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43371",
    "id": "ANCHOR-U05-P16",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43411",
    "id": "ANCHOR-U05-P110",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43451",
    "id": "ANCHOR-U05-P111",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43491",
    "id": "ANCHOR-U05-P17",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43531",
    "id": "ANCHOR-U05-P112",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43571",
    "id": "ANCHOR-U05-P18",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43611",
    "id": "ANCHOR-U05-P113",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43651",
    "id": "ANCHOR-U05-P19",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43691",
    "id": "ANCHOR-U05-P126",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43731",
    "id": "ANCHOR-U05-P20",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43771",
    "id": "ANCHOR-U05-P21",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43811",
    "id": "ANCHOR-U05-P134",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43851",
    "id": "ANCHOR-U05-P131",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43891",
    "id": "ANCHOR-U05-P22",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43931",
    "id": "ANCHOR-U05-P132",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "43971",
    "id": "ANCHOR-U05-P23",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44011",
    "id": "ANCHOR-U05-P24",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44051",
    "id": "ANCHOR-U05-P133",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44091",
    "id": "ANCHOR-U05-P25",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44131",
    "id": "ANCHOR-U05-P135",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44171",
    "id": "ANCHOR-U05-P26",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44211",
    "id": "ANCHOR-U05-P114",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44251",
    "id": "ANCHOR-U05-P27",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "44291",
    "id": "ANCHOR-U05-P141",
    "lane": "context",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "45051",
    "id": "PROMOTE-U04-AUDIO-LIVE-R",
    "lane": "dispatcher",
    "dl": "08:00",
-   "mins": 9
+   "mins": -3
   },
   {
    "row": "19720",
    "id": "AUDIO-MUSIC",
    "lane": "main",
    "dl": "08:10",
-   "mins": 19
-  },
-  {
-   "row": "39611",
-   "id": "G4-MOCKUP-STUDY",
-   "lane": "learning",
-   "dl": "08:10",
-   "mins": 19
-  },
-  {
-   "row": "46274",
-   "id": "AUDIO-PROMOTE-B026-B107-LIVE",
-   "lane": "main",
-   "dl": "08:10",
-   "mins": 19
+   "mins": 7
   },
   {
    "row": "46314",
    "id": "AUDIO-PULSE-LEGACY-4-LIVE",
    "lane": "dispatcher",
    "dl": "08:10",
-   "mins": 19
+   "mins": 7
   },
   {
    "row": "46354",
    "id": "AUDIO-EAR-B001-B035-LIVE",
    "lane": "main",
    "dl": "08:10",
-   "mins": 19
+   "mins": 7
   },
   {
    "row": "46488",
    "id": "ESC-U07-BINARIES-0740",
    "lane": "dispatcher",
    "dl": "08:10",
-   "mins": 19
+   "mins": 7
   },
   {
    "row": "46528",
    "id": "ESC-VISUAL-STD-LAND-0740",
    "lane": "dispatcher",
    "dl": "08:10",
-   "mins": 19
+   "mins": 7
   },
   {
    "row": "46194",
    "id": "GATE-REVIEW-CLAIM-FLIP-0713",
    "lane": "learning",
    "dl": "08:15",
-   "mins": 24
+   "mins": 12
+  },
+  {
+   "row": "46147",
+   "id": "DASH-ESC-REOWN-0711",
+   "lane": "dispatcher",
+   "dl": "08:30",
+   "mins": 27
+  },
+  {
+   "row": "46655",
+   "id": "ESC-BRANCHSYNC-EOF-0744",
+   "lane": "dispatcher",
+   "dl": "08:30",
+   "mins": 27
+  },
+  {
+   "row": "46702",
+   "id": "ESC-NOEMA-FLIPCREDIT-0744",
+   "lane": "teamwork",
+   "dl": "08:30",
+   "mins": 27
   }
  ],
  "oldest10": [
   {
-   "row": "45145",
-   "id": "UPDF-VERIFY-U02-FRAMES-2-R",
-   "lane": "reviews",
-   "beat": "B013-B015",
+   "row": "45526-R",
+   "id": "DASH-NOEMA-BAR-0633-R",
+   "lane": "teamwork",
+   "beat": "ALL",
    "status": "done-unreviewed",
-   "family": "UPDF-VERIFY",
-   "owner": "ravi-reviews",
-   "claimed_by": "ravi-reviews",
+   "family": "ESC",
+   "owner": "teamwork",
+   "claimed_by": null,
    "producer": [
-    "ravi-reviews",
-    "reviews"
+    "teamwork"
    ],
-   "target_file": "plans/context/units/unit-02/VERIFY.md",
-   "updated": "2026-12-14 07:42 EST",
+   "target_file": "plans/hq/NOEMA_NEXT.md + goal hidden_files/dispatcher/NOEMA_TAKEOVER",
+   "updated": "2026-12-14 07:52 EST",
    "age_h": 0.2
   },
   {
-   "row": "41851",
-   "id": "UPDF-APPLY-U05-3",
+   "row": "41971",
+   "id": "UPDF-APPLY-U05-6",
    "lane": "context",
-   "beat": "B050",
+   "beat": "B052.1",
    "status": "done-unreviewed",
    "family": "UPDF-APPLY",
    "owner": "ravi",
@@ -440,58 +425,140 @@
     "dispatcher",
     "ravi"
    ],
+   "target_file": "plans/context/B052.1.md",
+   "updated": "2026-12-14 07:54 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "41931",
+   "id": "UPDF-APPLY-U05-5",
+   "lane": "context",
+   "beat": "B052",
+   "status": "done-unreviewed",
+   "family": "UPDF-APPLY",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B052.md",
+   "updated": "2026-12-14 07:55 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "46608",
+   "id": "CTXREV-0743-1214",
+   "lane": "context",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "CTXREV",
+   "owner": "ravi",
+   "claimed_by": null,
+   "producer": [
+    "context",
+    "ravi"
+   ],
    "target_file": "plans/context/B050.md",
-   "updated": "2026-12-14 07:49 EST",
+   "updated": "2026-12-14 07:55 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "44331",
+   "id": "UPDF-VERIFY-U05-1",
+   "lane": "reviews",
+   "beat": "B049",
+   "status": "done-unreviewed",
+   "family": "UPDF-VERIFY",
+   "owner": "ravi-reviews",
+   "claimed_by": null,
+   "producer": [
+    "reviews"
+   ],
+   "target_file": "plans/context/units/unit-05/VERIFY.md",
+   "updated": "2026-12-14 07:57 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "44371",
+   "id": "UPDF-VERIFY-U05-2",
+   "lane": "reviews",
+   "beat": "B049.1",
+   "status": "done-unreviewed",
+   "family": "UPDF-VERIFY",
+   "owner": "ravi-reviews",
+   "claimed_by": null,
+   "producer": [
+    "reviews"
+   ],
+   "target_file": "plans/context/units/unit-05/VERIFY.md",
+   "updated": "2026-12-14 07:57 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "42011",
+   "id": "UPDF-APPLY-U05-7",
+   "lane": "context",
+   "beat": "B053",
+   "status": "done-unreviewed",
+   "family": "UPDF-APPLY",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B053.md",
+   "updated": "2026-12-14 08:01 EST",
    "age_h": 0.0
   }
  ],
  "review_eligible": {
-  "context": 0,
-  "learning": 1,
-  "reviews": 1,
-  "noema": 1,
-  "teamwork": 1,
-  "dispatcher": 0
+  "context": 3,
+  "learning": 7,
+  "reviews": 5,
+  "noema": 7,
+  "teamwork": 6,
+  "dispatcher": 4
  },
- "backlog_flippable": 2,
- "backlog_frozen": 0,
+ "backlog_flippable": 7,
+ "backlog_frozen": 1,
  "backlog_settled": 0,
- "load_ratio": 2.11,
+ "load_ratio": 3.46,
  "review_mode": "ELEVATED",
- "slope_per_h": -14.3,
- "projected_1h": 4,
- "stuck_runs": 0,
+ "slope_per_h": 5.6,
+ "projected_1h": 16,
+ "stuck_runs": 1,
  "alloc": {
-  "dispatcher_review_slots": 0,
+  "dispatcher_review_slots": 2,
   "lane_min_reviews": 1,
   "learning_teamwork_review_share": 0.5,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 0,
-   "learning": 1,
-   "reviews": 1,
-   "noema": 1,
-   "teamwork": 1,
-   "dispatcher": 0
+   "context": 3,
+   "learning": 7,
+   "reviews": 5,
+   "noema": 7,
+   "teamwork": 6,
+   "dispatcher": 4
   }
  },
  "actions": [
   "STARVE teamwork: claimable 1 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
-  "FLOOD context: claimable 46 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
-  "FLOOD noema: claimable 195 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "ESC-UNCLAIMED 56 deadline rows due \u226430 min with no claim: 42011(context dl07:30), 42051(context dl07:30), 42091(context dl07:30), 42131(context dl07:30), 42171(context dl07:30), 45900(dispatcher dl07:30), 34787(main dl07:50), 42731(context dl08:00), 42771(context dl08:00), 42811(context dl08:00) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
-  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run",
-  "REVIEW-ALLOC dispatcher eligible 0/2 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; learning/reviews/noema must take the producer-lane backlog oldest-first (claim-review)",
-  "REVIEW-ALLOC dispatcher eligible 0 < slots 2 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/learning/teamwork/noema must take producer-lane backlog (eligible context:0, learning:1, reviews:1, noema:1, teamwork:1, dispatcher:0); dispatcher slots fill production, named not silent"
+  "FLOOD context: claimable 43 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
+  "FLOOD noema: claimable 193 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
+  "LOAD 3.46\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds",
+  "ESC-UNCLAIMED 54 deadline rows due \u226430 min with no claim: 42131(context dl07:30), 42171(context dl07:30), 45900(dispatcher dl07:30), 34787(main dl07:50), 42731(context dl08:00), 42771(context dl08:00), 42811(context dl08:00), 42851(context dl08:00), 42891(context dl08:00), 42931(context dl08:00) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run"
  ],
- "prev_effective": true,
+ "prev_effective": false,
  "changed": [],
  "recs": [
-  "Section Zero \u00b7 Dashboard (b524f088) @06:53: keep ELEVATED because backlog4 oldest0.2h slope0 fin63/h>rev59/h (snapshot754 trajectories.strategy) but ESC unclaimed7 due<=30m and claimable noema206/context61 vs teamwork1. Evidence: backlog4 fin63 rev59 (snapshot754); claimable context6",
-  "Section Zero \u00b7 Reviews (41c38fbc) @06:54: keep ELEVATED because backlog7 NUMBERS06:51 oldest0.1h but fin62>rev55 and dry backlog10 at 06:54",
-  "Teamwork (18f176a8) @06:54: keep ELEVATED because backlog4 oldest0.3h slope0 fin63>rev59 (NUMBERS06:39)",
   "Teamwork (18f176a8) @07:23: shift ELEVATED operating\u2192SURGE reviews because backlog12 slope+16/h fin61>rev49 oldest0.8h (NUMBERS07:09), prev_effective false x2",
-  "Section Zero \u00b7 Reviews (41c38fbc) @07:38: shift ELEVATED->SURGE operating because backlog12 slope+13/h fin61>rev49 ESC-unclaimed18"
+  "Section Zero \u00b7 Reviews (41c38fbc) @07:38: shift ELEVATED->SURGE operating because backlog12 slope+13/h fin61>rev49 ESC-unclaimed18",
+  "Teamwork (18f176a8) @07:56: keep ELEVATED because backlog5 slope-3.1 fin49>rev44 oldest0.6h (NUMBERS07:30); main rejected SURGE 07:44 on same numbers, accepted"
  ],
  "age_rule": "AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) \u2014 re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.",
  "gh_budget_shape": "GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls \u2014 (1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/target_file, frozen B041-B048 excluded \u2014 no separate row fetch, no verify-branch), (2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one retry; the old 5-call shape left none."

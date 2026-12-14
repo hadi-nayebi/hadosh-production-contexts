@@ -1,0 +1,165 @@
+[
+ {
+  "job_id": "CONVERGE-0735-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B029.md",
+   "context/B031.md",
+   "context/B072.md",
+   "context/B079.md",
+   "context/B081.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/46568.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B029.md": [
+    35489,
+    35952
+   ],
+   "B031.md": [
+    32482,
+    32938
+   ],
+   "B072.md": [
+    148080,
+    148783
+   ],
+   "B079.md": [
+    127268,
+    127725
+   ],
+   "B081.md": [
+    130276,
+    130727
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1333/n-1336/n-1338/n-1341 governing rows B029 B031 B072 B081 B079 B044, lessons L-753..757, hub regen",
+  "enqueued_at": 1797252487.4052818
+ },
+ {
+  "job_id": "CTXREV-0743-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P108.md",
+   "context/reports/ANCHOR-U05-P6.md",
+   "context/reports/CTXREV-0743-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/46608.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P108.md": [
+    0,
+    400
+   ],
+   "ANCHOR-U05-P6.md": [
+    0,
+    398
+   ],
+   "CTXREV-0743-1214.md": [
+    0,
+    401
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor U05 P6/P108 B050, review 45145 eff-yes, anchor_check usage guard",
+  "enqueued_at": 1797252959.8736556
+ },
+ {
+  "job_id": "ANCHOR-U05-P103",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 420,
+  "lines_removed": 281,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0712-1214 lessons L-753..L-757 applied + NOEMA_NEXT regen",
+  "enqueued_at": 1797253012.36438
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-1",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review learn0743 eff-yes B049 anchor verified + lessons L-755..757",
+  "enqueued_at": 1797253050.6830735
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-5",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/reports/UPDF-APPLY-U05-5.md"
+  ],
+  "lines_added": 261,
+  "lines_removed": 235,
+  "beat_bytes": {
+   "B052.md": [
+    153545,
+    203963
+   ],
+   "UPDF-APPLY-U05-5.md": [
+    0,
+    2160
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B052 to approved Unit5 v7 panels P122/P10/P124/P11, 221 superseded stamps",
+  "enqueued_at": 1797253069.4607477
+ },
+ {
+  "job_id": "SYNC-MERGE-0805",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42051.md",
+   "jobs/ctx/46020.md",
+   "jobs/ctx/46274.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0805",
+  "author": "ravi",
+  "files": [
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

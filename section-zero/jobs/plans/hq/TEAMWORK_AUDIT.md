@@ -1031,3 +1031,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Lanes claimable/done1h: context56/12 learning4/4 reviews3/12 noema197/13 teamwork1/1 dispatcher2/15 main9/5. No idle-with-queue lane; context+noema FLOOD.
 - Noema Drive1948 n-1333 json0 takeover on. BRIEF 46917B. L-753 taught stamp L-753.
 - Check: faults<=1 + 34787 claimed by07:45; 45900 acked by07:30; branch_sync ok by08:00.
+
+## Audit 111 · 2026-12-14 07:52 EST
+- 🔨 45526-R done-unreviewed citing blocker rows 46655 (branch_sync EOFError, dispatcher dl08:30) + 46702 (flip-credit, teamwork dl08:30); gate46749 GATE-COMM-ALARM-AUTOCLAIM minted learning dl08:45. queue claimed1/finished1/left0, claim-review 0/4 live-claimed unfillable. ELEVATED backlog5 NUMBERS07:30 slope-3.1 fin49 rev44; main rejected SURGE 07:44, rec keep ELEVATED.
+- Lanes claimable/done1h 07:44: context50/13 learning4/4 reviews2/6 noema195/9 teamwork1/2 dispatcher3/10 main11/4. No idle-with-queue; context+noema FLOOD.
+- Comms open3 faults3 oldest dash0344-1 244m dispatcher (row45900 past dl07:30 unclaimed), drive1803 207m, dash0644-1 60m acked citing COMPLETENESS07:21 plan_ready108/217. M-13 recurrence, gate46749.
+- Noema Drive1986 n-1362 fresh, t-108 sent (drive_send verify false-fail retry duplicated t-109, counted once), n-1361 answered t-108 claimed 1640; snapshot07:46 done60=0 rev0 takeover on branch_sync EOFError07:27.
+- BRIEF 46917B rules20 unchanged. L-758 taught stamp L-758, applied L-755/756/757.
+- Fix check audit110: faults<=1 NOT (3), 34787 claimed NOT/EFFECTIVE re-dated dl07:50 main ack07:44, 45900 acked NOT past dl, branch_sync ok NOT (EOFError07:27, row46655).
+- Check: 0344 acked/sender-closed + faults<=1 by08:30; 46655 branch_sync ok + 46702 flip-credit aligned by08:30; gate46749 claimed dl08:45.
