@@ -1,0 +1,3 @@
+# CTX-TOOLS-CREATE (row 2324) producer report 2026-12-13 20:47 EST
+STATS: files_changed=1 target plans/context/jobcommit.py; dry-run default files=1 beat_files=0; with-beats files=40 beat_files=39; json_writes=0
+CLAIMS: --job-only added; default ON for create (pending+attempts0+no --files); --with-beats opts out; --dry-run prints exact file set, enqueues nothing. Scratch row 99991 (beat B001-B039) dry-run: default job_only=True files=1 (jobs/ctx/99991.md only), explicit --job-only+--files B001 files=1 beat0, --with-beats files=40 beat39. Scratch deleted same run. normalize(jp,[]) under job-only = 0 beat rewrites. Claim/write/end with --files or --with-beats unchanged.

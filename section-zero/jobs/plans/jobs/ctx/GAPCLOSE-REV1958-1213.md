@@ -10,8 +10,8 @@ lane: noema
 sublane: reviews
 claimed_by: noema-reviews
 parked_reason: "-"
-waiting_for: different-worker-review
-updated: "2026-12-13 20:00 EST"
+waiting_for: "row GAPCLOSE-REV1958-1213 owner ravi-reviews dl 2026-12-13 21:44 EST: different-worker review verdict ok/wrong; bare token had no owner/dl TLDR-2112-1213"
+updated: "2026-12-13 21:17 EST"
 attempts: 1
 target_file: plans/jobs/ctx/GAPCLOSE-EXEC1951-1213.md
 report: plans/manifesto/20261213-20.md rev1958-1213

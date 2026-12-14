@@ -9,7 +9,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
 
 Each cycle:
   1. GET /rate_limit (free). core.remaining < 800 -> pause until reset. Own spend capped at
-     HOUR_CAP=160 calls per rolling hour (state file; budget <=150/h, FIX-2235). On any
+     HOUR_CAP=320 calls per rolling hour (state file; FIX-2235, raised 2026-12-13 21:13). On any
      403/429 the cycle stops at once.
   2. Read the branch once: ref + commit + ONE recursive tree  (3 calls) -> remote blob sha per path.
   3. Take every queued entry; ALL jobs land as ONE batch commit per 3-min cycle (FIX-2235),
@@ -46,7 +46,7 @@ LOGMD = HID + 'LOG.md'
 STATE = HID + 'state.json'
 CACHE = HID + 'cache/'          # blob-sha -> content we pushed/read (for +A -D line counts, beat-bytes)
 STOP = HID + 'STOP'             # touch to pause the pusher (saved stop state)
-HOUR_CAP = 160                  # FIX-2235: one commit per cycle, budget pusher <=150/h
+HOUR_CAP = 320                  # FIX-2235 raised 2026-12-13 21:13 (Ravi): queue 22 while GitHub remaining ~4734/5000; sync pulls + batches shared the 160 cap and starved landings ~15 min. Still under the <=500/h Ravi-side budget.
 REGIME_START = 1797047310       # 22:48:30 EST reset: calls before the batch regime do not count against the new cap
 FLOOR = 800
 NOEMA_PULL_FLOOR = 1500         # NOEMA-ROW-SYNC-0108: extra row/beat pull-down only above this

@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "CTX-TOOLS-CREATE",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-TOOLS-CREATE.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CTX-TOOLS-CREATE.md": [
+    0,
+    677
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "learning-2043 --job-only default-create + dry-run files1/beat0 L-665",
+  "enqueued_at": 1797212886.4635634
+ },
+ {
+  "job_id": "TLDR-2057-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2057-1213.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/TLDR-2057-1213.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "TLDR-2057-1213.md": [
+    0,
+    333
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U03 23390 eff-yes, stale claims flipped, target fixed, dl re-owned, L-671",
+  "enqueued_at": 1797213848.6354427
+ },
+ {
+  "job_id": "SYNC-MERGE-2116",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/25262.md",
+   "jobs/ctx/25857.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md",
+   "jobs/ctx/7177.md",
+   "jobs/ctx/7179.md",
+   "jobs/ctx/7208.md",
+   "jobs/ctx/8971.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/GAPCLOSE-FWD2053-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1917-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2057-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2045-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2055-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1918-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1928-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1958-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2008-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2018-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2028-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2038-1213.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 48,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 23 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2116",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/fresh_check_v9.md",
+   "context/units/unit-04/fresh_status.json"
+  ],
+  "lines_added": 67,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "fresh_check_v9.md": [
+    35646,
+    41731
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

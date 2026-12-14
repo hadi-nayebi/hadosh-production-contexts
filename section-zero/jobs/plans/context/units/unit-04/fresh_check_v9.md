@@ -261,3 +261,55 @@
   - "What changed" and "What's left to 99%" now fit: their box spans y 1087–2389 and x 118–1714, and the text runs y ≤ 2307, x 159–1523.
   - The "What changed" claim that keep-outs are "tested against the drawn balloon outline" is true of the code, but the cutter plaque, the pale carrack shaft and the captions were not keep-outs, so 4 panels are still under 6.
   - The fresh checklist item shows 11/14. With this check it would be 14/18 = 0.778 × 14 = 10.9.
+
+## Fresh check v13 (rebuild 20cad9ee)
+
+Independent fresh worker, 2026-12-13 21:13 EST. PDF sha256 20cad9ee69d0923dd00fbb1ce169758d9048231982b094778d3274bdab5d0828 (verified). Method: `pdfimages -j` page JPEGs (3508×2480); every panel cut at page geometry (pw 1606, ph 903, x 118 / 1783, y 213 / 1269, page-5 row 2 y 1459) and compared with panels_v5/pNN.jpg resized to 1606×903. Balloon masks come from the lettered-vs-art diff; clearance = Euclidean distance from the drawn balloon outline to the nearest sharp art edge (Sobel on art, T 320 / 120), then confirmed on crops of at most 600 px. Native = page × 0.797. Blurred, out-of-focus room background (window, wall, vase/brushes, stool, table back edge) is treated as still setting (LETTERING_STANDARD: "still background"). Sharp props, including the tray rim, count as content (task rule + LETTERING_STANDARD "never over props").
+
+- **Art unchanged:** 18/18. Outside the balloon areas (boxes +24 px, frame band 14 px excluded), the mean |diff| is 2.7–3.4. The 99.9th percentile is ≤ 23, and at most 3 px per panel exceed 40. That is JPEG noise only.
+- **Words:** `python3 transcript_check_u04.py` reports "13 beats, drawn panels 18, mismatches 0". Spot crops of P12 b2, P13 L/R, P16 b2 and P17 b2 read exactly as balloons_drawn_v6.json.
+- **≤ 2 balloons, reading order:** all panels ok. P12 and P16 read top → lower. P14 reads left → right. P13 has both balloons below the panel, read L → R. P17 has b1 top-right in the panel and b2 below it.
+
+### v12 failures re-checked
+| Item | v12 | v13 measurement | Result |
+|---|---|---|---|
+| P12 b2 vs cutter plaque | 4.8 | b2 moved to x 1138–1602, y 490–660. The plaque's right edge is about x 1084, so the gap is about 54 page px (about 43 native). Nearest content is the carrack plaque bottom, 19.9 native | fixed |
+| P13 outside balloons vs caption | 1.6 / 5.6 | caption ink is y 1138–1166 (main text ≤ 1161, descenders ≤ 1166) and balloon crests start at y 1177. Left balloon: 10 pg clean = **8.0**. Right: 15 pg = **12.0**. Ink ends at 1378 / 1314, and the next panel (P15) frame is at 1459, so both balloons clearly belong to P13 | fixed |
+| P16 b2 vs pale carrack arrow | covered | b2 is now x 1306–1602, y 338–686. The pale shaft ends at the carrack plaque (left of x ≈ 1100), so it is not covered. b2 vs carrack plaque 20.8, b1 vs galleon plaque 17.5, b2 vs tray rim 41.6 | fixed |
+| P17 b2 vs caption | 5.6 | crests at y 1177 vs caption ≤ 1166: 15 pg clean = **12.0**. Balloon ink ends at 1442 and the timeline heading starts at 1458 (15 pg). Scallops reach x 1737, while P18 starts at x 1783 | fixed |
+
+### Per-panel verdicts
+| Panel | Verdict | Min clearance (native) | Notes |
+|---|---|---|---|
+| P1 B036 | CONFIRMED | tray 52.5 | sits on the table back edge (setting) |
+| P2 B036 | CONFIRMED | > 200 | over the window |
+| P3 B037 | CONFIRMED | 42.2 | speedboat below |
+| P4 B037 | CONFIRMED | 25.3 | speedboat drop line |
+| P5 B038 | CONFIRMED | 58.8 | orange drop line |
+| P6 B038 | CONFIRMED | 39.1 | right end over the blurred vase (setting) |
+| P7 B039 | **OFF** | **negative (covers the tray front rim)** | balloon x 3–1465, y 730–899 sits on the sharp green tray rim: 27,328 rim-green px under its box. Allowed only by `free_below 0.825` |
+| P8 B040 | **OFF** | **negative (tray rim)** | x 3–972, y 730–899; 9,579 rim px |
+| P9 B041 | **OFF** | **negative (tray rim)** | x 3–1177, y 730–899; 14,161 rim px |
+| P10 B042 | **OFF** | **negative (tray rim)** | x 3–904, y 730–899; 15,035 rim px. Cutter drop line itself clear |
+| P11 B043 | CONFIRMED | 21.4 | trireme plaque. Over the blurred vase (setting) |
+| P12 B043 | CONFIRMED | 19.9 | b1 30.3, b2 carrack plaque 19.9, cutter plaque ~43 |
+| P13 B044 | CONFIRMED | 8.0 | outside balloons vs caption: L 8.0, R 12.0 |
+| P14 B045 | CONFIRMED | 12.0 | b1 runabout/kayak 12.0 / 16.7, b2 carrack 18.3. b2 sits over the blurred vase (setting) |
+| P15 B045 | CONFIRMED | 20.7 | trireme plaque |
+| P16 B046 | CONFIRMED | 17.5 | b1 galleon plaque 17.5, b2 carrack plaque 20.8, pale arrow clear |
+| P17 B047 | CONFIRMED | 7.2 | b1 trireme plaque 7.2 (border x 1209, outline x 1219). b2 caption 12.0 |
+| P18 B048 | CONFIRMED | 20.7 | galleon tag |
+
+### Result: 14/18 CONFIRMED. OFF: P7, P8, P9, P10 (tray rim)
+- All four v12 OFFs are fixed (P12, P13, P16, P17).
+- **New OFF reason:** the task's content list names the tray rim, so this check reads the rule strictly. v10–v12 accepted these four as "over the tray front (setting)". Their art did not change; the verdict changes only because the rim now counts as a prop. If the tray front is ruled setting, 18/18 would pass.
+- **Exact keep-out** (panel-normalised, padded 8 page px): **P7, P8, P9, P10: [0.000, 0.700, 0.980, 1.000]**. This is the tray's front rim band, from the left corner to the right end of the rim.
+- **Code fix (build_pdf_u04_v6.py / desc_v6.json):**
+  - drop `free_below: 0.825` on P7–P10, or add the keep-out above.
+  - No on-art spot remains for 7–15 words: the right background column is about 0.18 pw wide (cf. P17). So send them below the panel: `OUTP = {7: 'both', 8: 'both', 9: 'both', 10: 'both', 13: 'both', 17: 'b2'}`.
+  - For a single sentence on a bottom-row panel (P7/P8, page 3 y 2172), lay out one line: `Lo = Lt.layout(t, 0.9 * pw, 44)` when `len(OUT) == 1 and the panel is in the bottom row`. Otherwise four 0.34-pw lines reach past y 2480. With `oy = yv + ph + 74` that gives crest 2246 and bottom about 2357.
+  - P9/P10 are page-4 top row, and `ex = 190` already applies there.
+- **Page 1:**
+  - "Consolidated: 94%" with its bar is readable. The "80% GATE (actual visuals, Hadi 00:23): PASS …" line is readable but crowded between STAMPED and PANELS. The PANELS line's descender ("panels_v5") touches the box's bottom border at y 513 (cosmetic).
+  - The "What changed" and "What's left to 99%" text sits inside its box: box x 118–1714, y 1085–2390; text x 159–1523, y 1123–2307; 0 ink outside.
+  - "What changed" says the tray rim is a keep-out. P7–P10 contradict that.

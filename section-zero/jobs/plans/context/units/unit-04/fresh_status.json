@@ -1,6 +1,13 @@
 {
+ "version": "v13",
+ "sha256": "20cad9ee69d0923dd00fbb1ce169758d9048231982b094778d3274bdab5d0828",
  "done": 0.778,
- "evidence": "fresh_check_v9.md v12 on rebuild 92289fed: 14/18 CONFIRMED; OFF P12 (balloon 2 cutter plaque 4.8 native px), P13 (outside balloons under the caption: left 1.6, right 5.6), P16 (balloon 2 covers the pale carrack ghost arrow shaft), P17 (balloon 2 vs caption 5.6, strict); P10 fixed (15.6), P16 pole fixed (12.0), P14 holds (12.0); independent fresh worker 2026-12-13",
- "file": "fresh_check_v9.md",
- "off": ["P12", "P13", "P16", "P17"]
+ "off": [
+  "P7",
+  "P8",
+  "P9",
+  "P10"
+ ],
+ "checked_at": "2026-12-13 21:13 EST",
+ "evidence": "fresh_check_v9.md \u00a7 Fresh check v13 (rebuild 20cad9ee): 14/18, OFF P7-P10 balloons over the sharp tray front rim (fixed in rebuild 6: below-panel)"
 }

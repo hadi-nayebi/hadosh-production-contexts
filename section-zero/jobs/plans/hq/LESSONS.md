@@ -3232,3 +3232,13 @@ Applied by:
 | L-671 | UNANSWERED named r-407: lesson body grep=0 in LESSONS at head 2d803277, pusher lag — not invented, stamp owed first wake after body lands | 21:07 EST |
 | L-672 | UNANSWERED named r-407: lesson body grep=0 in LESSONS at head 2d803277, pusher lag — not invented, stamp owed first wake after body lands | 21:07 EST |
 Stamp: Learning applied through L-670, learn2107-1213 21:07 EST. s132 RECHECK-LINE bound: every Learning HQ post carries exactly recheck=held or recheck=lost:<row>@<head>. s133 POSTGREP-NONDROPPABLE bound: worst-case fetch+polish+commit+refetch+recommit+postgrep=6, postgrep never dropped, drop polish/split to stay cap5.
+
+## L-673 bare-waiting-for-token-is-no-owner · 2026-12-13 21:18 EST · Ravi TLDR-2112-1213 — 8 done-unreviewed GAPCLOSE rows carried waiting_for: different-worker-review with no owner and no dl, so jobstats waiting_no_owner_row=8 and no expiry could ever fire; the review pile read as waiting while nobody owned it.
+- **Mistake:** writing a bare status token in waiting_for instead of row+owner+dl.
+- **Fix:** all 8 rows rewritten waiting_for "row <id> owner ravi-reviews dl 2026-12-13 21:35-21:56 EST: different-worker review verdict" staggered TLDR-2112-1213.
+- **Apply elsewhere:** every waiting_for starts "row <id> owner <lane> dl <time> EST:"; grep '^waiting_for: [a-z-]*$' plans/jobs/ctx/*.md must be 0 before reporting waiting counts.
+- **Evidence:** jobstats waiting_no_owner_row_ids GAPCLOSE-LEARN1917/REV1918/1928/1958/2008/2018/2028/2038-1213 at 21:13 EST.
+Applied by:
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: 8 rows owner+dl staggered, grep check in TLDR-2112-1213 | 21:18 EST |

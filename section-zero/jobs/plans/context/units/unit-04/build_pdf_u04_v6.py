@@ -137,7 +137,8 @@ def place_zones(img, balloons, keepout, frame_path, area_max=0.20, free_below=No
     log.append(f'area {area:.0%}, keep-outs + frame content clear')
     return log
 LETTERED, BOXES, COMIC, DRAWN, OUTBOX = {}, {}, {}, {}, {}
-OUTP = {13: 'both', 17: 'b2'}  # balloons that break the frame (drawn below the panel)
+OUTP = {7: 'both', 8: 'both', 9: 'both', 10: 'both', 13: 'both', 17: 'b2'}  # fresh v13: P7-P10 single lines covered the sharp tray front rim (free_below let them); no free spot on the art, so they sit below the panel
+OUTW = {7: 0.9, 8: 0.9, 9: 0.9, 10: 0.9}  # one-line width for single below-panel sentences (P7/P8 are a bottom row)  # balloons that break the frame (drawn below the panel)
 GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.get('occ_frame', p['panel']):02d}.jpg")
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
@@ -166,7 +167,7 @@ def panel_at(pg, d, p, x, yv):
     if OUT:
         DRAWN[p['panel']]['outside_panel'] = []
         for j, t in enumerate(OUT):
-            Lo = Lt.layout(t, (0.34 if len(OUT) == 1 else 0.44) * pw, 44)
+            Lo = Lt.layout(t, OUTW.get(p['panel'], 0.34 if len(OUT) == 1 else 0.44) * pw, 44)
             ox = x + pw - int(Lo['w']) if (len(OUT) == 1 or j == 1) else x; oy = yv + ph + 74  # fresh v12: >= 8 page px below the caption
             Lt.draw(pg, Lo, ox, oy); bx = (ox, oy, ox + int(Lo['w']), oy + int(Lo['h']))
             OUTBOX[p['panel']] = bx if p['panel'] not in OUTBOX else (min(OUTBOX[p['panel']][0], bx[0]), oy, max(OUTBOX[p['panel']][2], bx[2]), max(OUTBOX[p['panel']][3], bx[3]))
