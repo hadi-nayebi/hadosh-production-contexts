@@ -1,0 +1,185 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT92",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT92.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/30312.md",
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT92.md": [
+    0,
+    652
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "teamwork audit92 liaison-2130/2140 acked, row30352 lane:main, 28391 eff-yes, L-687",
+  "enqueued_at": 1797218376.2178974
+ },
+ {
+  "job_id": "TLDR-2212-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2212-1213.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TLDR2212 29972 verified expired re-owned stale requeued",
+  "enqueued_at": 1797218483.8204672
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/30632.md",
+   "jobs/ctx/30672.md",
+   "jobs/ctx/30839.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-2220 liaison n-1105..n-1112 s145 s146 ESC rows 30632 30672"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2220 addendum s147 ESC row30839 n-1113",
+  "enqueued_at": 1797218572.5099916
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-2",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/reports/UPDF-APPLY-U02-2.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B010.md": [
+    34144,
+    35244
+   ],
+   "UPDF-APPLY-U02-2.md": [
+    0,
+    991
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B010 to approved Unit 2 v5 PDF (P4 storyboard verbatim, 3 superseded stamps)",
+  "enqueued_at": 1797218574.2530892
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-1",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/reports/UPDF-APPLY-U02-1.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B009.md": [
+    38263,
+    40219
+   ],
+   "UPDF-APPLY-U02-1.md": [
+    0,
+    1445
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B009 to approved Unit 2 v5 PDF: unit_pdf+sha, storyboard P1-P3 verbatim desc_v5, 5 superseded stamps; checks grep=1 sha match panel equality citegate 0",
+  "enqueued_at": 1797218589.5214007
+ },
+ {
+  "job_id": "AUDIO-PACE-LATE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-PACE-LATE.md",
+   "jobs/ctx/24682.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    18234,
+    19329
+   ],
+   "AUDIO-PACE-LATE.md": [
+    0,
+    1698
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "landed enqueued 1797218552113: 9 retakes pace in band, validators 0 errors, done-unreviewed",
+  "enqueued_at": 1797218632.945188
+ },
+ {
+  "job_id": "SYNC-MERGE-2225",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12750.md",
+   "jobs/ctx/24722.md",
+   "jobs/ctx/27977.md",
+   "jobs/ctx/28017.md",
+   "jobs/ctx/28057.md",
+   "jobs/ctx/29132.md",
+   "jobs/ctx/29172.md",
+   "jobs/ctx/29212.md",
+   "jobs/ctx/29252.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/6477.md",
+   "jobs/ctx/GAPCLOSE-REV2158-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2208-1213.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2225",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/citegate.py",
+   "context/units/unit-05/v6bwork/fit_p120.json",
+   "context/units/unit-05/v6bwork/fit_p120.py"
+  ],
+  "lines_added": 284,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    37265,
+    37760
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

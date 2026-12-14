@@ -281,3 +281,19 @@ Master gain_db 4.8 unchanged: duration-weighted voice-energy shift
 -0.06 dB (mixed) / -0.08 dB (ravi-only), inside its 0.1 dB resolution;
 noted in root master.why. validate_scene.py --no-smooth on the enqueue tree:
 exit 0, 0 errors, 48 warnings, 195 beats. Gate re-audit after promotion.
+
+## Row 24682 AUDIO-PACE-LATE — LANDED (enqueued) 2026-12-13 22:22 EST
+alt-b094.1 blocker cleared on staging (head 991b8ce incl. AUDIO-B005-TRUNC +
+AUDIO-LOUDNESS landed). Rebased the 9 prepared Ravi retakes onto current
+staging in work/24682b-root (base verified = staging rem 15/15, pristine
+work/24682b-pristine), beat-local timing.dur_s preserving post-file gap,
+audio_meta/sequence_cache/music_fill re-run, duration 1199.819 -> 1199.476.
+Pace re-measured fresh with pace_counter.py, all in 4.8-5.4 band:
+B040 5.07, B079.4 5.13, B079.6 5.00, B091.2 5.08, B102.3 4.94, B103.2 5.22,
+B103.9 4.94, B104 5.12, B107.1 5.22 (B103.7 5.37 in band, no retake; other
+borderline confirmed in at 21:42 table above). Retake gains re-set to the
+AUDIO-LOUDNESS rule (-23.0 LUFS adj, TP cap -1; measured adj -23.00 all 9,
+adj TP <= -2.60). Validators: compartments 0 errors/0 warnings;
+validate_scene --no-smooth exit 0, 0 errors/47 warnings, 195 beats.
+Enqueued stage_writer AUDIO-PACE-LATE queue 1797218552113, 15 files based
+15, spool sha != base sha 15/15, spool == root 15/15. json_writes=6 enqueued.

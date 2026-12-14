@@ -6,7 +6,9 @@ the same cite defects regrew after 6+ written rules (L-176, L-182, L-199, L-232,
 L-272, L-278). A written rule did not hold; this check refuses the commit instead.
 
 Refuses a file when it contains:
-  1. a real invented-prefix cite `src: src/<path>` (not inside backticks);
+  1. a real invented-prefix cite `src: src/<path>` (not inside backticks), incl.
+     numbered variants `src2/<path>` and bare `src: src` (FIXR-SRCSRC-0800 row 6477:
+     src2/ cites in B092.1.md slipped the src/ regex);
   2. a '✅ CLOSED by <id> (<src>)' stamp whose cited files do not exist anywhere
      we keep sources (basename lookup) - L-249;
   3. a CLOSED stamp whose only cited files are beat files (sibling-only / own file) - L-256/L-266;
@@ -23,7 +25,7 @@ import os, re, sys, glob
 
 HOME = os.path.expanduser('~')
 ROOTS = [HOME + '/workspace/section-zero', HOME + '/workspace/goals/section-zero-polish-through-language-space']
-SRCSRC = re.compile(r'(?<![\w/`.\-])src/[A-Za-z0-9_]')  # REV-2143: any bare src/<file> cite, incl. ', src/CLOCK.md' 2nd cites
+SRCSRC = re.compile(r'(?<![\w/`.\-])src\d*/[A-Za-z0-9_]|(?<![\w/`.\-])src:[ \t]*src\d*(?=[ \t]+(?:cite\b|[A-Za-z0-9_.\-/]+\.md\b))')  # REV-2143: any bare src/<file> cite, incl. ', src/CLOCK.md' 2nd cites; row 6477: numbered src2/ + bare 'src: src cite …' (meta 'src:src class' exempt)
 STAMP = re.compile(r'✅\s*CLOSED by\s+\S+\s*\((.*)\)')
 FILETOK = re.compile(r'([A-Za-z0-9_][A-Za-z0-9_.\-/]*\.(?:md|py|json|mp4|txt|csv|js|blend|wav|mp3|png|jpg|yaml|yml|html))')
 BEAT = re.compile(r'^B\d{3}(?:\.\d+)?[a-z]?\.md$')  # BEAT-IDS-2308: B094.10.md point ids
