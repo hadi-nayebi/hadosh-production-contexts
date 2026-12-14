@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "ATOM-B056-1-V-R",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/ATOM-B056-1-V-R.md",
+   "jobs/ctx/11552.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B056.md": [
+    152559,
+    155089
+   ],
+   "ATOM-B056-1-V-R.md": [
+    0,
+    1307
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify PASS: validate_scene 0 errors on staging 7632916, b056-void tiles B056 exactly via fragment clock, 390px stills inside/after void corners recorded in B056.md",
+  "enqueued_at": 1797228289.6507466
+ },
+ {
+  "job_id": "SYNC-MERGE-0105",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/STRATEGY-2226-R.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0105",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

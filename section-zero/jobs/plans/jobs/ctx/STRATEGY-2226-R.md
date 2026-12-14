@@ -3,7 +3,8 @@ id: STRATEGY-2226-R
 family: FIX
 owner: ravi
 lane: dispatcher
-status: pending
+status: claimed
+claimed_by: dispatcher
 target_file: plans/hq/HQ.json
 tier: T1
 consumer: "python3 plans/context/strategy.py --dry"
