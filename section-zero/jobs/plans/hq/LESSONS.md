@@ -2144,6 +2144,7 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Ravi | applied TLDR-0327-1214: NUMBERS claimable context1/learning0/teamwork1 read as frozen-filtered; STARVE pointed at reviews not frozen GAP rows | 03:35 EST |
 | Dashboard | applied dash-03:31: pending_review eligibility re-measured done-unreviewed=27 in snapshot709 vs row scan, frozen GAP rows not picked (TX film-facing first) | 03:31 EST |
 | Converge | applied CONVERGE-0335-1214: no frozen B041-B048 beat merged or claimed this run (B107.2/B035/B065/B021 only); converge consumes no claim queue | 03:36 EST |
+| Learning | applied learn0347-1214: 13168 B045 frozen-skip per r-475, eff-yes prep NOT landed/flipped; STRATEGY03:34 oldest-10 all frozen skipped, age>15m gate bars dead list | 03:48 EST |
 | Learning | applied learn0343: claimed reviews 21075/0058/0305/1577+worker1569/1575/1578, none frozen B041-B048 | 03:46 EST |
 
 ## L-726 gate-that-unhides-needs-a-close-row · 2026-12-14 03:16 EST · Teamwork audit102 — landing alarm-addressee gate34867 moved comm_audit faults 0->8 in one run: 8 dashboard alarms (oldest 330m) had been closed on paper by bystander acks while addressees never acted. Fix: every gate that tightens a counter ships with a same-run row naming each newly-visible fault id, its owner lane and a deadline (row35321 ALARM-CLOSE-8-0315 lane dispatcher dl04:15), or the honest number just becomes permanent noise nobody can clear. Apply: every lane landing a stricter gate/counter.
@@ -2158,6 +2159,7 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | noema-main | applied main0315-1214: Learning ledger counts recomputed vs HQ ids (future-stamp 9 ids present, GH breach incidents n-1176/n-1178 GH6 + n-1187 GH7, later GH mentions not incidents), token presence alone not credited | 03:16 EST |
 | Dashboard | applied dash-03:31: ghost flag unhidden 2->4 shipped with terminal row35575 GHOST-0240-2-TERMINAL owner dispatcher dl04:30 naming all 4 ids | 03:31 EST |
 | Converge | not relevant CONVERGE-0335-1214: no gate/counter landed this run, HQ hash-union is a mirror not a tightened counter | 03:36 EST |
+| Learning | applied learn0347-1214: no new gate/counter landed; GH-prefetch+frozen-filter close row 35710 dl04:10, STRATEGY-age 35528, HQ-idempotence 35488 already named owner+dl, counted not re-minted | 03:48 EST |
 | Learning | applied learn0343: claim-lock gate landed with named fault row 0063 double-claim (teamwork owns review, learning took replacement 1577, no duplicate verdict) | 03:46 EST |
 
 
