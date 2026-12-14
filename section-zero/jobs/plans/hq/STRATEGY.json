@@ -1,34 +1,48 @@
 {
- "t": "2026-12-14 12:59",
- "generated_at": "2026-12-14 12:59 EST",
- "backlog": 7,
- "backlog_with_target": 7,
- "oldest_h": 0.3,
- "finished_1h": 56,
- "reviewed_1h": 49,
+ "t": "2026-12-14 13:13",
+ "generated_at": "2026-12-14 13:13 EST",
+ "backlog": 13,
+ "backlog_with_target": 13,
+ "oldest_h": 0.5,
+ "finished_1h": 67,
+ "reviewed_1h": 54,
  "claimable": {
-  "context": 11,
-  "learning": 4,
+  "context": 12,
+  "learning": 3,
   "reviews": 1,
-  "noema": 19,
+  "noema": 9,
   "teamwork": 0,
-  "dispatcher": 0
+  "dispatcher": 1
  },
  "esc_overdue": 1,
  "esc_unclaimed": [
   {
-   "row": "45051",
-   "id": "PROMOTE-U04-AUDIO-LIVE-R",
-   "lane": "main",
-   "dl": "13:10",
+   "row": "50708",
+   "id": "GATE-ELIGIBLE-DENOM-1243",
+   "lane": "learning",
+   "dl": "13:40",
    "status": "pending",
-   "updated": "2026-12-14 12:41 EST",
+   "updated": "2026-12-14 12:46",
    "claimed_by": null,
-   "mins": 11,
-   "generated_at": "2026-12-14 12:59 EST",
+   "mins": 27,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 12:41 EST"
+   "state_at_generation": "pending@2026-12-14 12:46"
+  },
+  {
+   "row": "50915",
+   "id": "ESC-LESSONS-ROTATE-1310",
+   "lane": "dispatcher",
+   "dl": "13:40",
+   "status": "pending",
+   "updated": "2026-12-14 13:10",
+   "claimed_by": null,
+   "mins": 27,
+   "generated_at": "2026-12-14 13:13 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 13:10"
   }
  ],
  "esc_frozen_proof": [],
@@ -49,8 +63,8 @@
    ],
    "target_file": "staging B102 label opacity/visibility keys in scene JSON fragment (muse/sz-next via stage_writer)",
    "updated": "2026-12-14 12:44 EST",
-   "age_h": 0.3,
-   "generated_at": "2026-12-14 12:59 EST",
+   "age_h": 0.5,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "done-unreviewed@2026-12-14 12:44 EST"
@@ -71,8 +85,8 @@
    ],
    "target_file": "staging scene JSON fragment holding B011 voice/beat timing (worker confirms path on staging)",
    "updated": "2026-12-14 12:44 EST",
-   "age_h": 0.3,
-   "generated_at": "2026-12-14 12:59 EST",
+   "age_h": 0.5,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "done-unreviewed@2026-12-14 12:44 EST"
@@ -93,41 +107,82 @@
    ],
    "target_file": "staging B001 beat duration / post-question hold keys in b001-005 fragment JSON (muse/sz-next via stage_writer)",
    "updated": "2026-12-14 12:44 EST",
-   "age_h": 0.3,
-   "generated_at": "2026-12-14 12:59 EST",
+   "age_h": 0.5,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "done-unreviewed@2026-12-14 12:44 EST"
   },
   {
-   "row": "13175",
-   "id": "ATOM-B036-GHOST-CHIPS-END-R",
-   "lane": "noema",
-   "beat": "B036",
+   "row": "50795",
+   "id": "ESC-HQ-MAILBOX-1255",
+   "lane": "reviews",
+   "beat": "HQ",
    "status": "done-unreviewed",
-   "family": "ATOM",
+   "family": "TOOL",
    "owner": "ravi",
-   "claimed_by": "dispatcher",
+   "claimed_by": null,
    "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
+    "ravi",
+    "reviews"
    ],
-   "target_file": "plans/context/reports/ATOM-B036-GHOST-CHIPS-END-R.md",
-   "updated": "2026-12-14 12:49 EST",
+   "target_file": "plans/hq/noema/drive_send.py",
+   "updated": "2026-12-14 12:59",
    "age_h": 0.2,
-   "generated_at": "2026-12-14 12:59 EST",
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 12:49 EST"
+   "state_at_generation": "done-unreviewed@2026-12-14 12:59"
   },
   {
-   "row": "12033",
-   "id": "LAYER-U07-3D",
-   "lane": "noema",
-   "beat": "B066",
+   "row": "MANIFESTO-1300-1214",
+   "id": "MANIFESTO-1300-1214",
+   "lane": "main",
+   "beat": "ALL",
    "status": "done-unreviewed",
-   "family": "LAYER",
+   "family": "MANIFESTO",
+   "owner": "ravi",
+   "claimed_by": null,
+   "producer": [
+    "main",
+    "ravi"
+   ],
+   "target_file": "plans/manifesto/20261214-13.md",
+   "updated": "2026-12-14 13:01 EST",
+   "age_h": 0.2,
+   "generated_at": "2026-12-14 13:13 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "done-unreviewed@2026-12-14 13:01 EST"
+  },
+  {
+   "row": "TLDR-1301-1214",
+   "id": "TLDR-1301-1214",
+   "lane": "main",
+   "beat": "B033",
+   "status": "done-unreviewed",
+   "family": "TLDR",
+   "owner": "ravi",
+   "claimed_by": null,
+   "producer": [
+    "main",
+    "ravi"
+   ],
+   "target_file": "plans/jobs/ctx/6996.md + plans/jobs/ctx/7188.md + plans/jobs/ctx/50047.md",
+   "updated": "2026-12-14 13:01 EST",
+   "age_h": 0.2,
+   "generated_at": "2026-12-14 13:13 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "done-unreviewed@2026-12-14 13:01 EST"
+  },
+  {
+   "row": "8751",
+   "id": "LAYER-B054-4-R",
+   "lane": "noema",
+   "beat": "B054",
+   "status": "done-unreviewed",
+   "family": "LAYER-pulses",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
@@ -135,19 +190,19 @@
     "noema",
     "ravi"
    ],
-   "target_file": "plans/context/units/unit-07/spec_u07_v2.py",
-   "updated": "2026-12-14 12:51 EST",
-   "age_h": 0.1,
-   "generated_at": "2026-12-14 12:59 EST",
+   "target_file": "system/scenes/section-zero/b051-055.json (muse/sz-next)",
+   "updated": "2026-12-14 13:02 EST",
+   "age_h": 0.2,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 12:51 EST"
+   "state_at_generation": "done-unreviewed@2026-12-14 13:02 EST"
   },
   {
-   "row": "50047",
-   "id": "ESC-STALE-ALLOC-1240",
+   "row": "50835",
+   "id": "ESC-U07-P9P10-RENDER-1300",
    "lane": "dispatcher",
-   "beat": "B000",
+   "beat": "B071",
    "status": "done-unreviewed",
    "family": "ESC",
    "owner": "ravi",
@@ -156,21 +211,21 @@
     "dispatcher",
     "ravi"
    ],
-   "target_file": "plans/context/strategy.py",
-   "updated": "2026-12-14 12:58 EST",
-   "age_h": 0.0,
-   "generated_at": "2026-12-14 12:59 EST",
+   "target_file": "plans/context/units/unit-07/ P9 B071 + P10 B076 unlettered redraw panels shared to Noema (Drive id + sha256 in-row)",
+   "updated": "2026-12-14 13:05 EST",
+   "age_h": 0.1,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 12:58 EST"
+   "state_at_generation": "done-unreviewed@2026-12-14 13:05 EST"
   },
   {
-   "row": "6996",
-   "id": "ATOM-B033-CAPTION-TIME",
+   "row": "7190",
+   "id": "UPDF-APPLY-U01-12",
    "lane": "noema",
-   "beat": "B033",
+   "beat": "B007",
    "status": "done-unreviewed",
-   "family": "ATOM",
+   "family": "UPDF-APPLY",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
@@ -178,103 +233,101 @@
     "noema",
     "ravi"
    ],
-   "target_file": "staging JSON fragment for B033",
-   "updated": "2026-12-14 12:59 EST",
-   "age_h": 0.0,
-   "generated_at": "2026-12-14 12:59 EST",
+   "target_file": "system/scenes/section-zero-b001-035.final.json",
+   "updated": "2026-12-14 13:06 EST",
+   "age_h": 0.1,
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 12:59 EST"
+   "state_at_generation": "done-unreviewed@2026-12-14 13:06 EST"
+  },
+  {
+   "row": "7194",
+   "id": "UPDF-APPLY-U01-14",
+   "lane": "noema",
+   "beat": "B006-B009",
+   "status": "done-unreviewed",
+   "family": "UPDF-APPLY",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "noema",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b006-010.json",
+   "updated": "2026-12-14 13:06 EST",
+   "age_h": 0.1,
+   "generated_at": "2026-12-14 13:13 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "done-unreviewed@2026-12-14 13:06 EST"
   }
  ],
  "review_eligible": {
-  "context": 4,
-  "learning": 4,
-  "reviews": 4,
-  "noema": 1,
-  "teamwork": 4,
-  "dispatcher": 0
+  "context": 10,
+  "learning": 9,
+  "reviews": 9,
+  "noema": 5,
+  "teamwork": 10,
+  "dispatcher": 4
  },
- "backlog_flippable": 7,
+ "backlog_flippable": 13,
  "backlog_frozen": 0,
  "backlog_settled": 0,
- "load_ratio": 3.19,
+ "load_ratio": 2.47,
  "review_mode": "NORMAL",
- "slope_per_h": -5.8,
- "projected_1h": 14,
+ "slope_per_h": 4.0,
+ "projected_1h": 26,
  "stuck_runs": 0,
  "alloc": {
-  "dispatcher_review_slots": 0,
+  "dispatcher_review_slots": 1,
   "lane_min_reviews": 0,
   "learning_teamwork_review_share": 0.0,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 4,
-   "learning": 4,
-   "reviews": 4,
-   "noema": 1,
-   "teamwork": 4,
-   "dispatcher": 0
+   "context": 10,
+   "learning": 9,
+   "reviews": 9,
+   "noema": 5,
+   "teamwork": 10,
+   "dispatcher": 4
   }
  },
  "actions": [
   "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
-  "STARVE dispatcher: claimable 0 \u2192 main mints \u226516 atomic rows for dispatcher this run, or points dispatcher at reviews",
-  "LOAD 3.19\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds",
-  "ESC-UNCLAIMED 1 deadline rows due \u226430 min with no claim: 45051(main dl13:10) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
-  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run",
-  "REVIEW-ALLOC dispatcher eligible 0/7 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; context/learning/reviews must take the producer-lane backlog oldest-first (claim-review)",
-  "REVIEW-ALLOC dispatcher eligible 0 < slots 1 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:4, learning:4, reviews:4, noema:1, teamwork:4, dispatcher:0); dispatcher slots fill production, named not silent"
+  "STARVE dispatcher: claimable 1 \u2192 main mints \u226516 atomic rows for dispatcher this run, or points dispatcher at reviews",
+  "ESC-UNCLAIMED 2 deadline rows due \u226430 min with no claim: 50708(learning dl13:40), 50915(dispatcher dl13:40) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+  "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run"
  ],
  "allocation_asks": [
   {
    "ask": "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
-   "generated_at": "2026-12-14 12:59 EST",
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
+   "state_at_generation": "backlog=13 esc_unclaimed=['50708', '50915'] oldest10=['6816', '6472', '6784', '50795', 'MANIFESTO-1300-1214', 'TLDR-1301-1214', '8751', '50835', '7190', '7194']"
   },
   {
-   "ask": "STARVE dispatcher: claimable 0 \u2192 main mints \u226516 atomic rows for dispatcher this run, or points dispatcher at reviews",
-   "generated_at": "2026-12-14 12:59 EST",
+   "ask": "STARVE dispatcher: claimable 1 \u2192 main mints \u226516 atomic rows for dispatcher this run, or points dispatcher at reviews",
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
+   "state_at_generation": "backlog=13 esc_unclaimed=['50708', '50915'] oldest10=['6816', '6472', '6784', '50795', 'MANIFESTO-1300-1214', 'TLDR-1301-1214', '8751', '50835', '7190', '7194']"
   },
   {
-   "ask": "LOAD 3.19\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds",
-   "generated_at": "2026-12-14 12:59 EST",
+   "ask": "ESC-UNCLAIMED 2 deadline rows due \u226430 min with no claim: 50708(learning dl13:40), 50915(dispatcher dl13:40) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
-  },
-  {
-   "ask": "ESC-UNCLAIMED 1 deadline rows due \u226430 min with no claim: 45051(main dl13:10) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
-   "generated_at": "2026-12-14 12:59 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
+   "state_at_generation": "backlog=13 esc_unclaimed=['50708', '50915'] oldest10=['6816', '6472', '6784', '50795', 'MANIFESTO-1300-1214', 'TLDR-1301-1214', '8751', '50835', '7190', '7194']"
   },
   {
    "ask": "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run",
-   "generated_at": "2026-12-14 12:59 EST",
+   "generated_at": "2026-12-14 13:13 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
-  },
-  {
-   "ask": "REVIEW-ALLOC dispatcher eligible 0/7 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; context/learning/reviews must take the producer-lane backlog oldest-first (claim-review)",
-   "generated_at": "2026-12-14 12:59 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
-  },
-  {
-   "ask": "REVIEW-ALLOC dispatcher eligible 0 < slots 1 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:4, learning:4, reviews:4, noema:1, teamwork:4, dispatcher:0); dispatcher slots fill production, named not silent",
-   "generated_at": "2026-12-14 12:59 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['45051'] oldest10=['6816', '6472', '6784', '13175', '12033', '50047', '6996']"
+   "state_at_generation": "backlog=13 esc_unclaimed=['50708', '50915'] oldest10=['6816', '6472', '6784', '50795', 'MANIFESTO-1300-1214', 'TLDR-1301-1214', '8751', '50835', '7190', '7194']"
   }
  ],
  "prev_effective": true,

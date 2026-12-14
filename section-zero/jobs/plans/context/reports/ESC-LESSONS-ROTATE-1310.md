@@ -1,0 +1,3 @@
+# ESC-LESSONS-ROTATE-1310 (row 50915)
+STATS: LESSONS.md 383138B -> 254717B (<=260000B); 105 oldest sections moved verbatim to plans/hq/LESSONS_ARCHIVE_20261214-1314.md (129083B); lesson heading ids 164 = 116 board + 48 archive, duplicates none, next free L-809; json_writes 0 gaps_closed 0
+CLAIMS: not stale (383138B at start); rotation under flock plans/hq/.lessons.lock, verbatim partition asserted in script; STAMP-BATCH BYTE BUDGET rule retained in board head (grep 1); consumer-check: wc -c hq/LESSONS.md = 254717, lesson_id.py check duplicates none exit 0, lesson_id.py next L-809; no GitHub, never live; evidence in plans/jobs/ctx/50915.md

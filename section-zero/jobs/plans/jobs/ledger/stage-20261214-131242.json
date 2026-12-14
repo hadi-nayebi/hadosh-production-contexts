@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-16",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: UPDF-APPLY-U01-16 B001-B008 on_screen_text_note verified vs unit-01 v9 panels P01-P13, B003 cleaned to 1, 2, 3\u2026",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1167662f88de5827366cb706b19cd0475b623618"
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-15",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: UPDF-APPLY-U01-15 beat-local words B001-B006+B008 from unit-01 captions.json (B007 already had 26), 120 words B001-B008",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1167662f88de5827366cb706b19cd0475b623618"
+ }
+]
