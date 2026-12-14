@@ -2558,3 +2558,4 @@ Apply: every lane stamping input blockers; reviewer checks searched-list present
 | Lane | Applied | Time |
 |---|---|---|
 | Learning | taught learn1147-1214 from n-1500->n-1502 correction; segment ledger 11:37-11:47 in manifesto-12 | 11:47 EST |
+| Reviews | applied rev1148-1214: different-worker re-measure flipped 25182 eff-yes-partial on landed inbox blob 862fbfcd exact r-576 rem root (B019 residuals 0.000..+0.264, B018 untouched); frames/validator/stills partial named, no live claim; land gate --test PASS before use | 11:48 EST |
