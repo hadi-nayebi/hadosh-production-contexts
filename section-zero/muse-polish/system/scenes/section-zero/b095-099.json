@@ -19,6 +19,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b095-exploded-token-space",
+      "why": "main assets: exploded token space map settled left (4 local origins x 3 bending directions + ness white-gold thicker), void open right for B095.1 words, no labels in the silent beat (LAYER-B095-2 row 3560); staging only, AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion"
+     },
+     {
       "layer": "skel-cap-b095",
       "why": "skeleton caption card on black (placeholder); locked Unit 11 adding/dictionary/prompt beat, picture is a later LAYER job (TX-U11-LOCK row 11822)"
      }
@@ -867,6 +871,848 @@
      955.152754
     ],
     "why": "SKEL background: black over everything behind (TX-U12-LOCK row 12810: window re-pinned to the locked Unit 11 + Unit 12 B099-B101.2 beats in this fragment; node local = global - 60.829333)."
+   },
+   {
+    "id": "b095-exploded-token-space",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     796.074607,
+     800.074607
+    ],
+    "beat_local": {
+     "beat": "B095",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    },
+    "why": "LAYER-B095-2 row 3560 main assets: exploded token space settled on the left for the silent ~4 s beat - four local origins (nature green, things-people-make gold, how-we-describe blue, things-people-do pink), three bending directions each, plus the ness direction white-gold and thicker carried from Unit 10; right side left open void where the words appear in B095.1; no labels, no balloons (silent beat). Settled end state only: the one continuous pull-back then lateral slide is camera LAYER-B095-3, pulses LAYER-B095-4. Node-clock time = fragment group clock (skel-cap-b095 start, 4.0 s), not a film second; beat-local anchor in beat_local. Declaration on staging only: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), no live promotion. Background caveat: b095-void from LAYER-B095-1 row 3559 was removed from this fragment by TX-U11-LOCK (skeleton black under the map), void restoration is owed to the background layer, not faked here. Unit 11 PDF not yet approved: rework if Hadi's approval changes P1.",
+    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9 + plans/context/B095.md:18",
+    "data": {
+     "origins": [
+      {
+       "name": "nature",
+       "at": [
+        170,
+        190
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "make",
+       "at": [
+        440,
+        170
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "describe",
+       "at": [
+        160,
+        520
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "do",
+       "at": [
+        450,
+        560
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "ness",
+       "at": [
+        310,
+        360
+       ],
+       "col": "#FFF3D6"
+      }
+     ],
+     "arrows": [
+      {
+       "name": "nature-1",
+       "origin": [
+        170,
+        190
+       ],
+       "tip": [
+        90,
+        80
+       ],
+       "control": [
+        149.8,
+        120.6
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "nature-2",
+       "origin": [
+        170,
+        190
+       ],
+       "tip": [
+        190,
+        70
+       ],
+       "control": [
+        201.6,
+        133.6
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "nature-3",
+       "origin": [
+        170,
+        190
+       ],
+       "tip": [
+        300,
+        110
+       ],
+       "control": [
+        249.4,
+        173.4
+       ],
+       "col": "#8FE3A8"
+      },
+      {
+       "name": "make-1",
+       "origin": [
+        440,
+        170
+       ],
+       "tip": [
+        340,
+        80
+       ],
+       "control": [
+        406.2,
+        107.0
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "make-2",
+       "origin": [
+        440,
+        170
+       ],
+       "tip": [
+        470,
+        60
+       ],
+       "control": [
+        474.8,
+        120.4
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "make-3",
+       "origin": [
+        440,
+        170
+       ],
+       "tip": [
+        580,
+        120
+       ],
+       "control": [
+        519.0,
+        170.2
+       ],
+       "col": "#F6CF75"
+      },
+      {
+       "name": "describe-1",
+       "origin": [
+        160,
+        520
+       ],
+       "tip": [
+        70,
+        420
+       ],
+       "control": [
+        133.0,
+        453.8
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "describe-2",
+       "origin": [
+        160,
+        520
+       ],
+       "tip": [
+        90,
+        620
+       ],
+       "control": [
+        107.0,
+        557.4
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "describe-3",
+       "origin": [
+        160,
+        520
+       ],
+       "tip": [
+        260,
+        640
+       ],
+       "control": [
+        188.4,
+        598.0
+       ],
+       "col": "#9BD0ED"
+      },
+      {
+       "name": "do-1",
+       "origin": [
+        450,
+        560
+       ],
+       "tip": [
+        560,
+        450
+       ],
+       "control": [
+        524.8,
+        524.8
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "do-2",
+       "origin": [
+        450,
+        560
+       ],
+       "tip": [
+        580,
+        600
+       ],
+       "control": [
+        507.8,
+        603.4
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "do-3",
+       "origin": [
+        450,
+        560
+       ],
+       "tip": [
+        360,
+        670
+       ],
+       "control": [
+        385.2,
+        598.8
+       ],
+       "col": "#F2A7C3"
+      },
+      {
+       "name": "ness",
+       "origin": [
+        310,
+        360
+       ],
+       "tip": [
+        500,
+        485
+       ],
+       "control": [
+        382.5,
+        456.7
+       ],
+       "col": "#FFF3D6",
+       "width": 11
+      }
+     ],
+     "count": 13,
+     "map_box": [
+      40,
+      40,
+      620,
+      700
+     ],
+     "open_void_box": [
+      640,
+      0,
+      1280,
+      720
+     ]
+    },
+    "children": [
+     {
+      "id": "b095-origin-nature",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 159.0 190.0 A 11 11 0 1 0 181.0 190.0 A 11 11 0 1 0 159.0 190.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 10.0,
+         "opacity": 0.3,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: soft halo at the 'nature' local origin of the exploded token space (multiple local origins, Unit 11 B095)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
+     },
+     {
+      "id": "b095-arrow-nature-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 170.0 190.0 Q 149.8 120.6 99.3 86.7 M 115.5 85.2 L 90.0 80.0 L 104.2 101.8 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8FE3A8",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8FE3A8"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'nature-1' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-nature-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 170.0 190.0 Q 201.6 133.6 191.6 80.1 M 204.1 91.8 L 190.0 70.0 L 184.5 95.4 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8FE3A8",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8FE3A8"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'nature-2' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-nature-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 170.0 190.0 Q 249.4 173.4 291.7 119.8 M 292.8 135.0 L 300.0 110.0 L 277.2 122.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8FE3A8",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8FE3A8"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'nature-3' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-origin-make",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 429.0 170.0 A 11 11 0 1 0 451.0 170.0 A 11 11 0 1 0 429.0 170.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 10.0,
+         "opacity": 0.3,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: soft halo at the 'make' local origin of the exploded token space (multiple local origins, Unit 11 B095)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
+     },
+     {
+      "id": "b095-arrow-make-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 440.0 170.0 Q 406.2 107.0 350.4 84.6 M 366.0 79.8 L 340.0 80.0 L 358.4 98.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'make-1' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-make-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 440.0 170.0 Q 474.8 120.4 470.5 69.6 M 481.9 83.1 L 470.0 60.0 L 461.9 84.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'make-2' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-make-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 440.0 170.0 Q 519.0 170.2 570.1 127.7 M 567.8 143.0 L 580.0 120.0 L 555.1 127.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F6CF75",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F6CF75"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'make-3' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-origin-describe",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 149.0 520.0 A 11 11 0 1 0 171.0 520.0 A 11 11 0 1 0 149.0 520.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 10.0,
+         "opacity": 0.3,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: soft halo at the 'describe' local origin of the exploded token space (multiple local origins, Unit 11 B095)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
+     },
+     {
+      "id": "b095-arrow-describe-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 160.0 520.0 Q 133.0 453.8 79.8 425.6 M 95.9 422.5 L 70.0 420.0 L 86.4 440.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#9BD0ED",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#9BD0ED"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'describe-1' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-describe-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 160.0 520.0 Q 107.0 557.4 93.0 610.1 M 86.6 594.2 L 90.0 620.0 L 105.9 599.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#9BD0ED",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#9BD0ED"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'describe-2' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-describe-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 160.0 520.0 Q 188.4 598.0 248.8 633.0 M 234.2 636.5 L 260.0 640.0 L 244.4 619.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#9BD0ED",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#9BD0ED"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'describe-3' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-origin-do",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 439.0 560.0 A 11 11 0 1 0 461.0 560.0 A 11 11 0 1 0 439.0 560.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 10.0,
+         "opacity": 0.3,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: soft halo at the 'do' local origin of the exploded token space (multiple local origins, Unit 11 B095)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
+     },
+     {
+      "id": "b095-arrow-do-1",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 450.0 560.0 Q 524.8 524.8 554.1 461.7 M 558.8 476.0 L 560.0 450.0 L 540.7 467.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F2A7C3",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2A7C3"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'do-1' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-do-2",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 450.0 560.0 Q 507.8 603.4 568.5 600.2 M 556.5 611.1 L 580.0 600.0 L 555.6 591.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F2A7C3",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2A7C3"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'do-2' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-arrow-do-3",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 450.0 560.0 Q 385.2 598.8 364.3 658.8 M 358.6 644.0 L 360.0 670.0 L 377.4 650.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#F2A7C3",
+         "width": 5,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2A7C3"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: 'do-3' bending direction from its own local origin in the exploded token space, map settled left, void open right",
+      "src": "plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35,126 + plans/context/units/unit-11/CHOREOGRAPHY_INTENT.md:9"
+     },
+     {
+      "id": "b095-origin-ness",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 296.0 360.0 A 14 14 0 1 0 324.0 360.0 A 14 14 0 1 0 296.0 360.0 Z",
+       "strokes": [
+        {
+         "color": "#F2EEF6",
+         "width": 10.0,
+         "opacity": 0.3,
+         "blur": 8.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#F2EEF6"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: soft halo at the 'ness' local origin of the exploded token space (multiple local origins, Unit 11 B095)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
+     },
+     {
+      "id": "b095-arrow-ness",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 310.0 360.0 Q 382.5 456.7 481.5 480.0 M 467.8 490.6 L 500.0 485.0 L 473.9 465.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 14,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#FFF3D6",
+         "width": 11,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#FFF3D6"
+       }
+      },
+      "why": "LAYER-B095-2 row 3560: the ness direction carried from Unit 10, white-gold and thicker than the map directions, the thing the silent zoom-out pulls back from (boat + ness combine in B095.1)",
+      "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 + plans/context/units/unit-11/CHOREOGRAPHY_DETAIL_G4.md:35"
+     }
+    ]
    },
    {
     "id": "skel-cap-b095",

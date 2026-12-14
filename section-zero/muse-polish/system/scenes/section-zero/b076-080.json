@@ -5,7 +5,8 @@
   "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
   "TX-U08-LOCK (row 11021, 2026-12-13): Unit 8 LOCKED transcript (Hadi 2026-12-13 02:18, plans/context/units/unit-08/TRANSCRIPT_LOCKED.md) applied: 15 beats B079.1-B079.6 B080 B080.1 B082.1 B082.2 B082.4(silent rise) B082.5 B082.6 B082.7(silent ~3s pullback) B082.8 as audio+caption on black; pre-lock wording removed (old B079.1 tips-cover-a-ball, training-text line, sail-to-sailed, thin-it-out/thirteen); B082.3 already retired by TX-U07-LOCK; Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture is later LAYER jobs per Unit 8 PDF.",
   "AUDIO-U08-PAUSE row19313: B079+B079.1 timing.pause_after_s=0.35 each; B079.1 entry silence 0.20+0.35+0.25=0.80s, exit 0.20+0.35+0.25=0.80s (equiv lead0.6/tail0.55 simulation exec2041), src windows/onsets-in-beat unchanged, film +0.70s derived.",
-  "LAYER-B078-4 (row 3340): B078 visual.pulses declaration - size/age/speed arrival pulses, beat-local peaks 0.23/1.129/1.65 (onset-20ms), >=0.5s apart, 'direction' no pulse; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock."
+  "LAYER-B078-4 (row 3340): B078 visual.pulses declaration - size/age/speed arrival pulses, beat-local peaks 0.23/1.129/1.65 (onset-20ms), >=0.5s apart, 'direction' no pulse; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock.",
+  "LAYER-B081-3 (row 3363): B081 visual.camera declaration - 0 moves, inherited static pose held across both seams, family regroups are the only motion; declaration only on staging, AUDIO-BASE-100 pending, no live promotion."
  ],
  "beats": [
   {
@@ -165,7 +166,21 @@
       "layer": "skel-cap-b081",
       "why": "skeleton caption card on void (placeholder)"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B081",
+        0
+       ],
+       "pose": "inherited",
+       "hold": true,
+       "why": "LAYER-B081-3 (row 3363) camera: 0 camera moves through B081, one static pose key inherited unchanged at B081 entry from the B078 13-arrow concept-space framing (camera unmoved across the B078>B081 seam and held to the B081>B082 seam), hold/no interpolation and no camera-move key inside B081; the three family regroups (nature, things people make, how we describe) swinging in spoken order are the only motion, so the four groups can be read against a fixed origin. The cut's fan is likewise fixed-camera across both seams; its mid-beat brightness splice is a defect, not copied. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051), so no live promotion from this row.",
+       "src": "plans/context/units/unit-07/VISUAL_NARRATION_v4.md:83 (camera holds, wood/stone swing) + :91 (camera stays still so the four groups can be read) + plans/context/B081.md:133 (cut fixed camera B080>B081 and B081>B082, fan carried unchanged) + plans/context/B081.md:688 (same origin/framing across B081>B082) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:24"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "SKEL-B081",

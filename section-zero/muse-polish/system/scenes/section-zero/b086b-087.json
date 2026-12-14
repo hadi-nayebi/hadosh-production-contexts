@@ -13,7 +13,8 @@
   "LAYER-B086b-5 (row 3431, 2026-12-14): B086.2 audio.pace declaration only - Ravi take re-measured 37 syl / 7.391811 s speech-only (-35 dB d=0.05, 6 internal silences 0.565897 s, take 7.957708 s) = 5.006 syl/s inside 4.8-5.4 band, no re-take and no take/timing/pause/picture change; AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes), beat-local anchor [@B086.2, 0] only, no absolute film second added.",
   "LAYER-B086c-2 (row 3434, 2026-12-14): B086.3 visual.main_assets declaration only (one bright pair as equation constraint, wobbling shared direction arrows/unknowns, millions of faint pairs flooding as training solves, language fans owed background row 3433, settled tighter set handed to B086.4), sourced unit-09 TRANSCRIPT_LOCKED.md:14 + B086.3.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
   "LAYER-B086c-3 (row 3435, 2026-12-14): B086.3 visual.camera declaration only (hold inherited wide language-space framing whole beat, no zoom/pan/cut, one-pair-to-millions flood and wobble/settle are the internal motion, no pair push-in, exit unchanged into B086.4; held composition never frozen frame), sourced unit-09 TRANSCRIPT_LOCKED.md:12-15 + B086.3.md EVENTS/HANDOFF + b086-090.style.md camera row. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background row 3433 not built, so no camera keys placed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
-  "LAYER-B086c-4 (row 3436, 2026-12-14): B086.3 visual.pulses declaration only (7 word-anchored picks: pair w02 -> bright pair, directions w08 -> shared direction tips, unknowns w20 -> wobbling arrows, millions w22 -> faint-pair quantity, languages w30 -> fans/tips, pair w35 -> bright pair again, directions w38 -> settled set; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; equation/algebra/training/solving get no pulse) - AUDIO-BASE-100 pending + background row 3433/main_assets row 3434 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.3, 0] only, no absolute film second added."
+  "LAYER-B086c-4 (row 3436, 2026-12-14): B086.3 visual.pulses declaration only (7 word-anchored picks: pair w02 -> bright pair, directions w08 -> shared direction tips, unknowns w20 -> wobbling arrows, millions w22 -> faint-pair quantity, languages w30 -> fans/tips, pair w35 -> bright pair again, directions w38 -> settled set; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; equation/algebra/training/solving get no pulse) - AUDIO-BASE-100 pending + background row 3433/main_assets row 3434 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B087-3 (row 3453, 2026-12-14): B087 visual.camera one locked-wide static pose key at [@B087, 0], hold whole silent beat, no zoom/pan/cut, push-in deferred to B087.1 (CHOREOGRAPHY_DETAIL_G4.md:64); staging only, AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), b087-void absent (3451 artifact lost, sibling 3452 caveat) - void restoration owed, not faked; beat-local anchor only, no absolute film second added."
  ],
  "beats": [
   {
@@ -530,7 +531,21 @@
       "layer": "skel-cap-b087",
       "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B087",
+        0
+       ],
+       "pose": "locked-wide-english-local-space",
+       "hold": true,
+       "why": "LAYER-B087-3 (row 3453): locked wide inside the computer where Unit 9 ended, no move, no sphere build, no explosion for the whole silent beat; one static pose key, hold/no interpolation, no zoom/pan/cut at either boundary - boatness brightening/thickening (main assets row 3452) is the only motion so the eye lands on it; push-in on boatness belongs to B087.1, never started early in B087. Staging only: AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787), no live promotion; b087-void absent from fragment (row 3451 artifact lost in migration, per sibling 3452) so void restoration still owed to background layer, camera pose keyed against the declared local-space group, not faked void geometry.",
+       "src": "plans/context/units/unit-10/CHOREOGRAPHY_DETAIL_G4.md:64 (B087 locked wide, no move) + units/unit-10/TRANSCRIPT_LOCKED.md:9-10 (silent, boatness lights up; B087.1 camera moves in) + units/unit-10/VISUAL_NARRATION_v3.md:9-10 (P1 wide, origin centre, boatness lower right)"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "TX-U10-LOCK",
