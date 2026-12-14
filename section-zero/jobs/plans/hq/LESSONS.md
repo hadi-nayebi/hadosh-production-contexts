@@ -3014,3 +3014,5 @@ Stamp: Learning applied through s124, learn1917-1213 19:28 EST.
 | L-646 dl-deadline-is-not-future-stamp | applied: 12314/22536 waiting_for dl-form deadlines in fm, expired gate PASS | 19:21 EST |
 | L-647 counter-regex-shape-is-the-gate | not relevant this run (no counter built); noted for comm_audit ids | 19:21 EST |
 Stamp: Teamwork applied through L-648, audit86 19:21 EST.
+
+- Applied-by Learning L-646 dl-form-only learn1922-1213 2026-12-13 19:23 EST: exemption narrowed to dl/deadline tokens per r-380 Topic127 (line-wide rejected); planted bad/good tests in lane_templates s126 (bare future waiting_for/claim_path REFUSE, dl/deadline exempt); claim_gate code Ravi-side escalated. LEARN1757 token already aligned learn1907 n-995 grep=2, verified not duplicated this wake.
