@@ -5,6 +5,10 @@
   lane_queue.py --stats           per-lane pending/claimed/held/done-last-hour
   lane_queue.py --lane-of <row-file>   print derived lane (used by relabel)
   lane_queue.py overflow          spare-capacity picks: ESC deadline rows first, then context unit-PDF rows by approval order, then dispatcher rows
+  lane_queue.py claim-review <who> [--n K] [--dry-run]
+                                  claim oldest reviewable done-unreviewed rows; 0 claimed
+                                  against a non-empty backlog exits 3 naming every skip
+                                  (GATE-CLAIMREVIEW-EMPTY-0043)
   lane_queue.py --test            planted test
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
@@ -515,19 +519,46 @@ def _set_fm(path, fields):
         lines.pop()
     lines += [f'{k}: "{v}"' for k, v in fields.items()]
     open(path, 'w').write('---' + '\n'.join(lines) + '\n---' + body)
-def claim_review(who, n=1, now=None):
+def _review_skip_reason(d, who, now):
+    """Why claim-review cannot hand row d to who, or '' if it can.
+    GATE-CLAIMREVIEW-EMPTY-0043 (2026-12-14): dispatcher LOG 00:35-00:39
+    claim-review returned 0 against backlog 36 (every unclaimed row was
+    dispatcher-produced, so the producer rule skipped them all) and exited 0,
+    so SURGE review slots silently became overflow production. An empty claim
+    against a non-empty backlog must name every skip, never read as idle."""
+    if not d.get('target_file'):
+        return 'no target_file (not reviewable from artifacts)'
+    if review_claim_live(d, now):
+        return (f"review claim live: {d.get('review_claimed_by', '?')} at "
+                f"{d.get('review_claimed_at', '?')} (ttl {REVIEW_CLAIM_TTL}m)")
+    if who.lower() in _producer_lane(d):
+        return (f"producer-lane {who.lower()} (lane={lane_of(d)} owner={d.get('owner', '?')} "
+                f"claimed_by={d.get('claimed_by', '-')})")
+    if who.lower() == 'learning' and 'learn' in (d.get('id') or '').lower():
+        return 'learning own-id row'
+    return ''
+def claim_review_detailed(who, n=1, now=None, dry_run=False):
+    """(got_paths, skipped[(label, reason)], backlog_total). skipped covers
+    every done-unreviewed row not handed out when fewer than n were claimed,
+    so a short/empty claim always explains itself row by row."""
     now = now or _now_est()
     stamp = now.strftime('%Y-%m-%d %H:%M') + ' EST'
-    got = []
-    for d in review_backlog():
+    backlog = sorted((d for d in rows() if d.get('status') == 'done-unreviewed'), key=age_key)
+    got, skipped = [], []
+    for d in backlog:
         if len(got) >= n:
             break
-        if who.lower() in _producer_lane(d) or (who.lower() == 'learning' and 'learn' in (d.get('id') or '').lower()):
+        reason = _review_skip_reason(d, who, now)
+        if reason:
+            skipped.append((f"{d.get('row') or os.path.basename(d['_path'])[:-3]} {d.get('id', '?')}", reason))
             continue  # producer never reviews own lane's row
-        _set_fm(d['_path'], {'review_claimed_by': who, 'review_claimed_at': stamp})
-        d['review_claimed_by'] = who; d['review_claimed_at'] = stamp
+        if not dry_run:
+            _set_fm(d['_path'], {'review_claimed_by': who, 'review_claimed_at': stamp})
+            d['review_claimed_by'] = who; d['review_claimed_at'] = stamp
         got.append(d['_path'])
-    return got
+    return got, (skipped if len(got) < n else []), len(backlog)
+def claim_review(who, n=1, now=None):
+    return claim_review_detailed(who, n, now)[0]
 def test_review_claim():
     import tempfile, shutil
     global CTX
@@ -544,6 +575,33 @@ def test_review_claim():
               and open(os.path.join(tmp, '900.md')).read().endswith('body 0\n'))  # body intact
         later = _now_est() + datetime.timedelta(minutes=REVIEW_CLAIM_TTL + 1); _ROWS_CACHE.clear()
         ok = ok and all(not review_claim_live(d, later) for d in rows())   # TTL expires
+        # GATE-CLAIMREVIEW-EMPTY-0043 planted: backlog>0 but every unclaimed row
+        # dispatcher-produced -> got 0 AND a named skip reason per row (the CLI
+        # turns this into a nonzero exit); good case returns the OLDEST eligible.
+        tmp2 = tempfile.mkdtemp(); CTX = tmp2; _ROWS_CACHE.clear()
+        try:
+            for i in range(3):
+                open(os.path.join(tmp2, f'{910+i}.md'), 'w').write(
+                    f'---\nid: D-{i}\nrow: {910+i}\nlane: dispatcher\nowner: ravi\nclaimed_by: dispatcher\n'
+                    f'status: done-unreviewed\ncreated: "2026-12-13 1{i}:00 EST"\ntarget_file: "x/{i}.md"\n---\nbody\n')
+            got, skipped, total = claim_review_detailed('dispatcher', 3)
+            ok_empty = (got == [] and total == 3 and len(skipped) == 3
+                        and all('producer-lane dispatcher' in r for _, r in skipped))
+            print('CLAIMREVIEW-EMPTY', 'PASS' if ok_empty else 'FAIL', got, skipped, total)
+            open(os.path.join(tmp2, '920.md'), 'w').write(
+                '---\nid: OLD-ELIGIBLE\nrow: 920\nlane: teamwork\nowner: teamwork\nclaimed_by: teamwork\n'
+                'status: done-unreviewed\ncreated: "2026-12-13 09:00 EST"\ntarget_file: "x/old.md"\n---\nbody\n')
+            open(os.path.join(tmp2, '921.md'), 'w').write(
+                '---\nid: NEW-ELIGIBLE\nrow: 921\nlane: teamwork\nowner: teamwork\nclaimed_by: teamwork\n'
+                'status: done-unreviewed\ncreated: "2026-12-13 12:00 EST"\ntarget_file: "x/new.md"\n---\nbody\n')
+            _ROWS_CACHE.clear()
+            got2, skipped2, total2 = claim_review_detailed('dispatcher', 1, dry_run=True)
+            ok_oldest = (len(got2) == 1 and got2[0].endswith('920.md') and total2 == 5
+                         and 'review_claimed_by' not in open(os.path.join(tmp2, '920.md')).read())  # dry-run stamps nothing
+            print('CLAIMREVIEW-OLDEST', 'PASS' if ok_oldest else 'FAIL', got2, total2)
+            ok = ok and ok_empty and ok_oldest
+        finally:
+            shutil.rmtree(tmp2)
         print('REVIEW-CLAIM TEST', 'PASS' if ok else 'FAIL', a, b, rest); return ok
     finally:
         CTX = old; _ROWS_CACHE.clear(); shutil.rmtree(tmp)
@@ -553,10 +611,23 @@ if __name__ == '__main__':
     if not a: print(__doc__); sys.exit(2)
     if a[0] == '--test-review-claim': sys.exit(0 if test_review_claim() else 1)
     if a[0] == 'claim-review':
+        if len(a) < 2: print('usage: lane_queue.py claim-review <who> [--n K] [--dry-run]', file=sys.stderr); sys.exit(2)
         who = a[1]; k = int(a[a.index('--n') + 1]) if '--n' in a else 1
-        got = claim_review(who, k)
+        dry = '--dry-run' in a
+        got, skipped, backlog = claim_review_detailed(who, k, dry_run=dry)
         for pth in got: print(pth)
-        print(f'# claimed {len(got)} review rows for {who} (ttl {REVIEW_CLAIM_TTL}m)'); sys.exit(0)
+        print(f'# {"would claim" if dry else "claimed"} {len(got)} review rows for {who} (ttl {REVIEW_CLAIM_TTL}m, backlog {backlog})')
+        if skipped:
+            for label, reason in skipped:
+                print(f'# skipped {label}: {reason}', file=sys.stderr)
+        # GATE-CLAIMREVIEW-EMPTY-0043: 0 claimed against a non-empty backlog is
+        # a gate defect, not idle capacity -- exit nonzero so no lane silently
+        # converts its review slots to production (dispatcher LOG 00:35-00:39).
+        if k > 0 and not got and backlog > 0:
+            print(f'# CLAIMREVIEW-EMPTY: backlog {backlog} done-unreviewed, 0 claimable by {who} '
+                  f'({len(skipped)} skipped, reasons above) -- route these rows to another lane, do not fill review slots with production', file=sys.stderr)
+            sys.exit(3)
+        sys.exit(0)
     if a[0] == '--test': test()
     if a[0] == '--stats':
         S = stats()

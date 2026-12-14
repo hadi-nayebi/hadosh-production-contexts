@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "GATE-ACK-RE-2313",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ACK-RE-2313.md",
+   "context/reports/GATE-LESSON-ID-2313.md",
+   "hq/HQ.json",
+   "jobs/ctx/31293.md",
+   "jobs/ctx/31427.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "GATE-ACK-RE-2313.md": [
+    0,
+    733
+   ],
+   "GATE-LESSON-ID-2313.md": [
+    0,
+    518
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: LEARN-0043 SURGE reviews 29492/29532/30672/30392 eff-yes + gates 31293/31427 + lessons L-703..705",
+   "?/done-unreviewed: LEARN-0043 HQ report learning-20261214-0043"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes: planted prose-only re refused exit3 ack/report/adoption, good re passes, comm_audit --test PASS",
+  "enqueued_at": 1797227119.2314246
+ },
+ {
+  "job_id": "GATE-LESSON-ID-2313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31293.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher effective yes ok4/wrong0 planted dup L-694 refused exit2 fresh L-NEXT L-695 real check none",
+  "enqueued_at": 1797227250.1421793
+ },
+ {
+  "job_id": "ESC-LIVE-B066-PROMO",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31682.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher effective yes ok5/wrong0 row31682",
+  "enqueued_at": 1797227276.7907495
+ },
+ {
+  "job_id": "GATE-CLAIMREVIEW-EMPTY-0043",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/reports/GATE-CLAIMREVIEW-EMPTY-0043.md",
+   "jobs/ctx/32324.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "GATE-CLAIMREVIEW-EMPTY-0043.md": [
+    0,
+    3036
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "claim-review 0-vs-backlog exits 3 naming every skip; planted empty+oldest pass",
+  "enqueued_at": 1797227285.6977968
+ },
+ {
+  "job_id": "GHOST-2339-2-TERMINAL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32037.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: 18859+21888 released pending stamps 00:45 causes verified",
+  "enqueued_at": 1797227365.9107935
+ },
+ {
+  "job_id": "GATE-COMM-REC-ASK-0014",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31896.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: comm_audit selftest PASS, live faults 9 unadopted rec/orch",
+  "enqueued_at": 1797227377.6682882
+ },
+ {
+  "job_id": "ATOM-B049-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B049-2.md",
+   "jobs/ctx/32524.md",
+   "jobs/ctx/3651.md",
+   "plan/atoms/ATOM-B049-2.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B049-2.md": [
+    0,
+    800
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B049 space void background atom + EXEC row 32524",
+  "enqueued_at": 1797227385.6455085
+ },
+ {
+  "job_id": "ATOM-B053-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B053-1.md",
+   "jobs/ctx/32564.md",
+   "jobs/ctx/3654.md",
+   "plan/atoms/ATOM-B053-1.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B053-1.md": [
+    0,
+    1269
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B053 space: inherited void stage fan-then-halo atom + held EXEC row 32564",
+  "enqueued_at": 1797227391.1625645
+ },
+ {
+  "job_id": "SWEEP-0050",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

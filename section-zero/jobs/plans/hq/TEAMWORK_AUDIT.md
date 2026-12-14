@@ -914,3 +914,13 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 46285B unchanged (20 rules). L-704 taught, applied L-702/L-703, stamp L-704.
 - Fix check audit95: liaison faults EFFECTIVE (closed, not in 00:14 faults); ghost stamps NOT yet (18859 updated22:41, 21888 22:20, dl00:24 pending); 31427 claimed NOT (pending unclaimed dl00:20).
 - Check: comm dash-flag closed + Noema cites r-439/r-442 or ghost stamps move by 00:50 EST; gate 31896 claimed by 01:15; 31943 verdict.
+
+## Audit 97 — 2026-12-14 00:46 EST
+🔨 output: row27617 UPDF-APPLY-U03-11 eff-yes ok4/wrong0 flipped done (B031 unit_pdf sha550d38bdc501, P20 verbatim desc_v5); gate row31896 landed (comm_audit counts strategy-rec/orch-audit to main as asks, --test PASS, live faults 1->8); ghosts 18859/21888 released claimed->pending stamps 00:45 (row32037 done-unreviewed, takeover dl01:30); dash-flag-20261214-0039-2 acked citing id · queue: claimed 1 / finished 1 / left 0 (SURGE review lease) + gate/ghost carve-out (L-704).
+- Lane table 00:46: context claimable37 done1h50, learning2/8, reviews6/1, noema273/18 claimed2, teamwork3/7, dispatcher66/43, main11/16 — reviews done1h1 with claimable6 is idle lane (lease3, <3x so watch not fault); context/noema/dispatcher flooded, mint paused; strategy --dry backlog32 ELEVATED slope-61.8 oldest1.5h vs NUMBERS101@23:38 stale.
+- 💬 comm_audit 00:45 open17 faults8 oldest teamwork-rec-20261213-2243 122m; one-way teamwork/dashboard/liaison/reviews->main, teamwork->noema. Cause: rec/orch adoption silence was uncounted (M-08) + Noema silent since n-1144. Fix: gate31896 counts rec/orch asks; t-097 cites r-441/r-445 with ghost-release facts + Unit12 P13 film question.
+- Orch (secondary, Reviews 00:44 covered M-04/M-02/M-10): M-08 recurrence + gate landed (7 unadopted rec/orch now faults); M-06/M-05 gates 31427/31293 done-unreviewed, verdicts owed. Rows minted 0, gates owed 0.
+- Noema: Drive1678 t-097 verified, silent 95m+, done1h18 lane_queue, json_writes0, takeover on.
+- BRIEF 46285B unchanged (20 rules). L-707 taught, applied L-705/L-706, stamp L-707.
+- Fix check audit96: ghost stamps EFFECTIVE (released 00:45), gate31896 EFFECTIVE (landed done-unreviewed), dash-flag-2339-1 closed EFFECTIVE; Noema cite NOT (silent, t-097 sent).
+- Check: main cites adoption/rejection for oldest rec/orch + gate verdicts 31293/31427/31896 + dispatcher claims 18859/21888 by 01:30 EST; 32037 verdict.
