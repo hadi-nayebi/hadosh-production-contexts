@@ -11,15 +11,14 @@ Top level `variants` (an object; fragments may supply it with `"$include"`):
 ```json
 "variants": {
   "alt-b040": {
-    "fork_beat": "B040", "rejoin_beat": "B041",
-    "fork": 278.907, "rejoin": 281.557,          // = fork_beat.start and rejoin_beat.start (scene seconds)
+    "fork_beat": "B040", "rejoin_beat": "B041",   // beats name the fork/rejoin; seconds are DERIVED
     "default": "a", "decided": null,             // decided: set by ALT-SELECT (Hadi's pick)
     "options": [
       {"id": "a", "label": "A · now", "inline": true, "beats": ["B040"]},
-      {"id": "b", "label": "B · take another picture", "picture": "own", "length": 2.85,
-       "beats": [{"id": "B040", "start": 0, "end": 2.85, "written": {"narration": "..."}, "visual": {"layers": [...]}}],
+      {"id": "b", "label": "B · take another picture", "picture": "own",
+       "beats": [{"id": "B040", "timing": {"hold_s": 2.85}, "written": {"narration": "..."}, "src": "..."}],
        "nodes": [ ...scene nodes, times on the option clock (0 = fork)... ],
-       "audio": [ ...clips, times on the option clock, same shape as top-level audio (voices variants allowed)... ]}
+       "audio": [ {"id": "...", "beat": "B040", "at": 0.33, "asset": "...", "voices": {...}} ]}
     ]
   }
 }
@@ -28,16 +27,60 @@ Top level `variants` (an object; fragments may supply it with `"$include"`):
 * **Exactly one option is `inline`**: the stretch as it already sits in the timeline (`beats` = ids from fork_beat
   up to, not including, rejoin_beat). A film with no choice made plays this — so identity renders and the final
   render never change by adding variants.
-* **Every other option is a complete container** on its own clock (0 = fork, `length` seconds): its own beats
+* **Every other option is a complete container** on its own clock (0 = fork): its own beats
   (narration = its transcript), its own nodes (its picture: caption card now, its own visual layer later), its own
   audio (a Ravi TTS draft or a Hadi clone take whose words match the narration exactly). Asset ids come from the
-  top-level `assets`.
+  top-level `assets`. Option beats are compartments exactly like film beats (`timing` is one of `src` range,
+  `hold_s`, or `lead_s`+take+`tail_s`, plus `pause_after_s`); the option length is the sum of its beats and is
+  never stored. A clip's `at` is beat-local speech onset (derived from `lead_s` in a lead/tail beat, never stored
+  there) — in a one-beat option that is the option clock, as before. No fork/rejoin/length seconds are stored
+  anywhere: beat compartments derive every film time (see the schema doc), and the validator ERRORs on stored
+  seconds.
 * **Runtime** (Hadi 2026-12-11 22:01, `plans/context/RUNTIME_BUDGET.md`): alternatives add NO runtime — only the
   inline/default content is the film. `"sequence": true` on a group marks it for ALT-SEQUENCE (both versions one
   after the other); the validator then counts every non-inline option's full length on top.
 * `picture: "own"` — the film underneath holds at the fork frame and the option's nodes draw on top.
   `picture: "base"` — no own picture; the film underneath is retimed linearly across the option's length (for a
   wording/pace change over the same visuals).
+
+## `scope: "unit"` — a whole unit as the stretch
+
+`"scope": "unit"` (the only other scope; absent or `"beat"` is the stretch above) makes the group span one whole
+unit, so a unit can hold several complete versions (e.g. alternate openings) behind the same circle UI:
+
+```json
+"alt-u01": {
+  "scope": "unit", "unit": "U01",
+  "fork_beat": "B001", "rejoin_beat": "B008",    // the unit's FIRST and LAST beats
+  "default": "a", "decided": null,
+  "options": [
+    {"id": "a", "label": "A · now", "inline": true, "beats": ["B001", "...", "B008"]},
+    {"id": "b", "label": "B · other opening", "picture": "own", "src": "...",
+     "beats": [ ...a full unit container: beat compartments, each with written.narration,
+                captions (beat-local at), visual.nodes (beat-local) and a src... ],
+     "visual": {"nodes": [ ...unit-local layers; "@B003" anchors name this option's beats... ]},
+     "nodes": [ ...option-local layers... ],
+     "audio": [ {"id": "...", "beat": "B001", "asset": "...", "voices": {...}} ]}
+  ]
+}
+```
+
+* Fork = the unit's first beat start; **rejoin = the unit's last beat END** — the next unit's hinge — so
+  `rejoin_beat` is the last beat *inside* the unit (unlike beat scope, where it is the first beat after the
+  stretch). `fork_beat`/`rejoin_beat` may be omitted and are filled from the unit; if present they must match,
+  and the player refuses a group whose fork/rejoin disagree with its unit. The validator ERRORs on a fork that
+  is not the unit's first beat, a rejoin outside the unit, an inline option whose beats are not exactly the
+  unit's beat range, or more/fewer than one inline option.
+* Every non-inline option is a **full unit container**: its own beat compartments (own transcript, captions,
+  audio takes, beat `visual.nodes`), its own unit-local `visual.nodes` and/or option-local `nodes`. Every beat
+  and every layer carries a `src` (decision link) — the validator ERRORs without one. Audio clips name an
+  option beat; `at` is beat-local or derived from `lead_s`. Nothing stores film seconds.
+* Playback is the same machinery: default/inline plays the film untouched (identity renders unchanged); a chosen
+  container plays on its own clock from the fork, everything after the rejoin shifts by the length difference,
+  and with `picture: "own"` the inline unit's beat/unit layers are hidden under the container. The circle UI is
+  unchanged (small A/B/C circles, 5→1 countdown on the default, rejoin circles jump back); `film.variants()`
+  reports `scope` and `unit` beside fork/rejoin. Unit options come from JSON only — the player stays
+  video-agnostic and knows no unit ids.
 
 ## Timing
 
@@ -75,12 +118,14 @@ Voice clips of the inline stretch are replaced by the option's clips; music play
   A `decided` non-inline option must be spliced into the timeline (ALT-SELECT) before the final render; the
   validator warns until then.
 
-## Validator (`tools/validate_scene.py`)
+## Validator (`tools/validate_scene.py`, compartments in `tools/validate_compartments.py`)
 
-fork/rejoin beats exist and match their start times; ids unique; `default` (and `decided` if set) name an option;
-exactly one inline option whose beats equal the timeline span; every other option self-contained: length > 0,
-beats contiguous 0..length with narration, every beat layer is one of its nodes, node times and audio inside
-0..length, assets exist on disk, node ids not reused from the film.
+fork/rejoin beats exist; stored fork/rejoin/length seconds are ERRORs (derived, never stored); ids unique;
+`default` (and `decided` if set) name an option; exactly one inline option whose beats equal the timeline span
+(for `scope: "unit"`, exactly the unit's range, fork = first beat, rejoin = last beat); every other option
+self-contained: beat compartments with one timing form, captions/audio beat-local, node times inside the derived
+option length, assets exist. Planted cases: `tools/test_compartments.py` (valid unit variant accepted; rejoin
+outside the unit, wrong fork, inline mismatch and a missing beat `src` refused).
 Runtime printed two ways (`RUNTIME default-only … | with ALT-SEQUENCE groups in full …`): past 17:00 (reserve line)
 WARN, past 20:00 (cap) ERROR.
 

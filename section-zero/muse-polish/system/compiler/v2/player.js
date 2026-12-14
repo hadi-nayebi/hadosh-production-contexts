@@ -94,7 +94,11 @@
  *   include further fragments. A scene without "$include" is returned unchanged.
  *
  * Variants (generic A/B versions of one stretch; full doc compiler/v2/VARIANTS.md):
- *   variants {<group id>: {fork, rejoin (scene s), default, decided?, options: [
+ *   variants {<group id>: {fork_beat, rejoin_beat, default, decided?, options: [
+ *   scope: "unit" + unit: "<unit id>" makes the stretch a whole unit: fork_beat = the unit's
+ *   first beat, rejoin_beat = its LAST beat, and the rejoin time is that beat's end (the next
+ *   unit's hinge); the inline option lists the unit's beats, every other option is a full unit
+ *   container. No fork/rejoin seconds are stored either way -- the resolver derives them.
  *              {id, label, inline: true}                                   the stretch as it is in the timeline, or
  *              {id, label, length, picture: "own"|"base", beats, nodes, audio}  a complete container on its OWN clock
  *                                                                          (0 = fork; asset ids from the top-level assets)
@@ -1509,22 +1513,64 @@
     const pu = (spec.integration || {}).playUntil;
     if (Array.isArray(pu) && index[pu[0]]) spec.integration._playUntil_s = anchorS(pu);
     else if (typeof pu === 'string' && index[pu]) spec.integration._playUntil_s = index[pu].end;
-    // A/B variants: fork/rejoin seconds + option lengths derived from beat ids / option hold_s
+    // A/B variants: fork/rejoin seconds + option lengths derived, never stored. Beat scope:
+    // fork = fork_beat.start, rejoin = rejoin_beat.start (inline beats run fork..rejoin).
+    // scope "unit": fork_beat/rejoin_beat are the unit's first/LAST beats (filled from the unit
+    // when omitted, refused when they disagree), rejoin = last beat's end = next unit's hinge,
+    // and each non-inline option is a full unit container of beat compartments.
     for (const [gid, g] of Object.entries(Array.isArray(spec.variants) ? {} : (spec.variants || {}))) {
       if (!g || gid[0] === '_' || g.dormant) continue;
-      const fork = g.fork_beat || g.fork, rejoin = g.rejoin_beat || g.rejoin;
-      if (index[fork]) g.fork = index[fork].start;
-      if (index[rejoin]) g.rejoin = index[rejoin].start;
+      if (g.scope !== undefined && g.scope !== 'beat' && g.scope !== 'unit')
+        throw Error('variant ' + gid + ': scope ' + JSON.stringify(g.scope) + ' (only "beat" or "unit")');
+      if (g.scope === 'unit') {
+        const u = (spec.units || []).find(x => x.id === g.unit);
+        if (!u || !u.beats || u.beats.length !== 2) throw Error('variant ' + gid + ': scope unit names no unit ' + JSON.stringify(g.unit));
+        if (g.fork_beat && g.fork_beat !== u.beats[0])
+          throw Error('variant ' + gid + ': fork_beat ' + g.fork_beat + ' is not unit ' + u.id + ' first beat ' + u.beats[0]);
+        if (g.rejoin_beat && g.rejoin_beat !== u.beats[1])
+          throw Error('variant ' + gid + ': rejoin_beat ' + g.rejoin_beat + ' is outside unit ' + u.id + ' (its last beat is ' + u.beats[1] + ')');
+        g.fork_beat = u.beats[0]; g.rejoin_beat = u.beats[1];
+        g.fork = index[g.fork_beat].start; g.rejoin = index[g.rejoin_beat].end;
+      } else {
+        const fork = g.fork_beat || g.fork, rejoin = g.rejoin_beat || g.rejoin;
+        if (index[fork]) g.fork = index[fork].start;
+        if (index[rejoin]) g.rejoin = index[rejoin].start;
+      }
       for (const o of g.options || []) {
         const obeats = (o.beats || []).filter(b => b && typeof b === 'object');
+        const obeat = {};
         if (obeats.length) {
+          // option beats are compartments like film beats: src range | hold_s |
+          // lead_s + longest-mode take + tail_s, + pause_after_s; option-local from 0
           let t0 = 0;
-          for (const b of obeats) { const d = (b.timing && b.timing.hold_s) || 0; b.start = R6(t0); b.end = R6(t0 + d); t0 += d; }
+          for (const b of obeats) {
+            const tm = b.timing || {}; let d;
+            if (tm.src) d = tm.src[1] - tm.src[0];
+            else if ('hold_s' in tm) d = tm.hold_s;
+            else if ('lead_s' in tm) {
+              const nar = (o.audio || []).filter(c => c.beat === b.id && c.voices !== undefined && c.voices !== null);
+              if (nar.length !== 1) throw Error('variant ' + gid + ' option ' + o.id + ' beat ' + b.id + ': lead/tail timing needs exactly one narration clip, has ' + nar.length);
+              const c = nar[0], play = (aid, ss, ln) => ln !== undefined && ln !== null ? ln : meta(aid).dur_s - ss;
+              let take = play(c.asset, c.sourceStart || 0, c.len);
+              for (const [, v] of variants(c)) take = Math.max(take, play(v.asset, v.sourceStart !== undefined ? v.sourceStart : (c.sourceStart || 0), v.len));
+              d = tm.lead_s + take + (tm.tail_s || 0);
+            } else throw Error('variant ' + gid + ' option ' + o.id + ' beat ' + b.id + ': timing needs src, hold_s or lead_s');
+            d += tm.pause_after_s || 0;
+            b.start = R6(t0); b.end = R6(t0 + d); obeat[b.id] = b; t0 += d;
+          }
           o.length = R6(t0);
         }
         for (const c of o.audio || []) {
-          if (!('at' in c)) continue;
-          const nar = c.voices !== undefined && c.voices !== null, at = c.at;
+          const ob = obeat[c.beat], nar = c.voices !== undefined && c.voices !== null;
+          let at;
+          if (nar && ob && 'lead_s' in (ob.timing || {})) {
+            if ('at' in c) throw Error('variant ' + gid + ' option ' + o.id + ' clip ' + c.id + ': stores at, but beat ' + c.beat + ' derives it from lead_s');
+            at = ob.start + ob.timing.lead_s + onset(c.asset) - (c.sourceStart || 0);
+          } else {
+            if (!('at' in c)) continue;
+            at = (ob ? ob.start : 0) + c.at;   // at is beat-local (single-beat options: option-local, as before)
+          }
+          c._at = R6(at - (ob ? ob.start : 0));
           const oplace = (aid, ss, ln) => { const t0 = at - (nar ? onset(aid) - ss : 0);
             const L = ln !== undefined && ln !== null ? ln : meta(aid).dur_s - ss; return [R6(t0), R6(t0 + L)]; };
           c.time = oplace(c.asset, c.sourceStart || 0, c.len);
@@ -1534,6 +1580,29 @@
               oo.time = oplace(oo.asset, oo.sourceStart !== undefined ? oo.sourceStart : (c.sourceStart || 0), oo.len); nv[k] = oo; }
             c.voices = nv; }
         }
+        // option picture: its own nodes (option-local) + beat visual.nodes (beat-local) +
+        // unit visual.nodes (unit-local, "@beat" anchors into this option's beats)
+        const onodes = JSON.parse(JSON.stringify(o.nodes || []));
+        const oanchors = (v, zero) => {
+          if (Array.isArray(v)) {
+            if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && typeof v[1] === 'number') {
+              const bb = obeat[v[0].slice(1)];
+              if (!bb) throw Error('variant ' + gid + ' option ' + o.id + ' anchor ' + v[0] + ': beat does not exist in this option');
+              return R6(bb.start + v[1] - zero);
+            }
+            return v.map(x => oanchors(x, zero));
+          }
+          if (v && typeof v === 'object') { const oo = {}; for (const [k, x] of Object.entries(v)) oo[k] = oanchors(x, zero); return oo; }
+          if (typeof v === 'string' && v[0] === '@' && obeat[v.slice(1)]) return R6(obeat[v.slice(1)].start - zero);
+          return v;
+        };
+        for (const b of obeats) for (const n of (b.visual && b.visual.nodes) || []) {
+          const nn = oanchors(JSON.parse(JSON.stringify(n)), 0);
+          if (Array.isArray(nn.time)) nn.time = nn.time.map(x => R6(x + b.start));
+          onodes.push(nn);
+        }
+        for (const n of (o.visual && o.visual.nodes) || []) onodes.push(oanchors(JSON.parse(JSON.stringify(n)), 0));
+        o._nodes = onodes;
       }
     }
     for (const a of (mus.plan || {}).anchors || []) if (Array.isArray(a.at))
@@ -1625,7 +1694,7 @@
 
   // ---- variants (see header and VARIANTS.md): A/B versions of one stretch on a viewer timeline ----
   function variantGroups(spec) {
-    return Object.entries(spec.variants || {}).filter(([k, g]) => k[0] !== '_' && g && !g.dormant && Array.isArray(g.options))
+    return Object.entries(Array.isArray(spec.variants) ? {} : (spec.variants || {})).filter(([k, g]) => k[0] !== '_' && g && !g.dormant && Array.isArray(g.options))
       .map(([id, g]) => Object.assign({ id }, g)).sort((a, b) => a.fork - b.fork);
   }
   function variantPick(g, choices) {
@@ -1723,13 +1792,13 @@
     // variant containers: every non-inline option is built once, on top of the film, on its own clock (hidden unless chosen)
     const optDraws = [];
     for (const g of variantGroups(spec)) for (const o of g.options) if (!o.inline)
-      optDraws.push({ g: g.id, o: o.id, draw: await scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o.nodes || [] }, host) });
+      optDraws.push({ g: g.id, o: o.id, draw: await scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o._nodes || o.nodes || [] }, host) });
     const fps = spec.fps || 30;
     let P = variantPlan(spec, opt.alt), view = variantView(spec, P);
     const film = {
       get spec() { return view; }, base: spec, fps, get frames() { return Math.round(view.duration * fps); },
       // A/B: groups on the viewer timeline (fork/rejoin in viewer seconds) and the current pick
-      variants() { return P.segs.map(s => ({ id: s.g.id, fork: s.v0, rejoin: s.v1, pick: s.o.id, decided: s.g.decided || null, default: s.g.default,
+      variants() { return P.segs.map(s => ({ id: s.g.id, scope: s.g.scope || 'beat', unit: s.g.unit || null, fork: s.v0, rejoin: s.v1, pick: s.o.id, decided: s.g.decided || null, default: s.g.default,
         forkBeat: s.g.fork_beat, rejoinBeat: s.g.rejoin_beat, options: s.g.options.map(o => ({ id: o.id, label: o.label || o.id, inline: !!o.inline })) })); },
       choices() { return Object.assign({}, P.pick); },
       setChoices(c) { P = variantPlan(spec, c); view = variantView(spec, P); return view; },
@@ -1744,7 +1813,8 @@
           rootEl.style.display = C === null ? 'none' : '';
           if (C !== null) await draw(C);
           for (const L of layerDraws) {
-            const on = t >= L.S && t < L.S + L.dur;
+            const underOwn = P.act.some(s => s.own && L.S < s.b1 - 1e-6 && L.S + L.dur > s.b0 + 1e-6);
+            const on = !underOwn && t >= L.S && t < L.S + L.dur;
             L.el.style.display = on ? '' : 'none';
             if (on) await L.draw(t - L.S);
           }

@@ -14,7 +14,10 @@ unwritable by schema; this module ERRORs on every one that can still be typed:
   assets               referenced ids + files exist; dur_s/speech_s/sha256 match the file (4,12,30)
   silent / sfx         hold_s > 0 and no voice; voice beat has a take; sfx only from the approved list (13,14)
   pauses               pause_after_s >= 0; declared unit pause bounds honoured (27)
-  variants             fork/rejoin/default/state contract, each option valid (8,31) [when present]
+  variants             fork/rejoin/default/state contract, each option valid (8,31) [when present];
+                       scope "unit": fork/rejoin are the unit's first/last beats, inline = the
+                       whole unit, each other option a full unit container (src on every
+                       beat/layer, beat-local audio/captions, no stored seconds)
   root cache           duration == derived total; playUntil is a beat id (2,16)
   manifest             hash over unit compartments + root decisions (32): manifest_hash()
 
@@ -408,6 +411,100 @@ def check(root_path):
             opts = [dict(o, id=o.get('id') or name) for name, o in opts.items()]
         if v.get('default') not in [o.get('id') for o in opts]:
             E.append(f'variant {gid}: default {v.get("default")} is not an option')
+        if v.get('scope') not in (None, 'beat', 'unit'):
+            E.append(f'variant {gid}: scope {v.get("scope")!r} (only "beat" or "unit")')
+        if v.get('scope') == 'unit':
+            # A whole-unit A/B: fork at the unit's first beat, rejoin at its LAST beat's end
+            # (the next unit's hinge). fork_beat/rejoin_beat name those beats; seconds derived.
+            unit = next((u for u in units_raw if u.get('id') == v.get('unit')), None)
+            if unit is None or len(unit.get('beats') or []) != 2:
+                E.append(f'variant {gid}: scope unit names no unit {v.get("unit")!r}')
+            else:
+                first, last = unit['beats']
+                unit_ids = ids[ids.index(first):ids.index(last) + 1] if first in bid and last in bid else []
+                if fork != first:
+                    E.append(f'variant {gid}: fork_beat {fork} is not unit {unit["id"]} first beat {first} (scope unit forks at the unit start)')
+                if rejoin != last:
+                    E.append(f'variant {gid}: rejoin_beat {rejoin} is outside unit {unit["id"]} (scope unit rejoins at its last beat {last} end, the next hinge)')
+                if v.get('decided') is not None and v.get('decided') not in [o.get('id') for o in opts]:
+                    E.append(f'variant {gid}: decided {v.get("decided")} is not an option')
+                inline = [o for o in opts if o.get('inline')]
+                if len(inline) != 1:
+                    E.append(f'variant {gid}: scope unit needs exactly one inline option, has {len(inline)}')
+                elif inline[0].get('beats') != unit_ids:
+                    E.append(f'variant {gid}: inline beats {inline[0].get("beats")} != unit {unit["id"]} beats {unit_ids}')
+                for o in opts:
+                    if o.get('inline'):
+                        continue
+                    obeats = [b for b in o.get('beats') or [] if isinstance(b, dict)]
+                    if not obeats or len(obeats) != len(o.get('beats') or []):
+                        E.append(f'variant {gid} option {o.get("id")}: scope unit option must be a full unit container of beat compartments')
+                        continue
+                    obid = {}
+                    for b in obeats:
+                        if b.get('id') in obid:
+                            E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: defined twice in this option')
+                        obid[b.get('id')] = b
+                        if not b.get('src'):
+                            E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: no src (decision link)')
+                        tm = b.get('timing') or {}
+                        kinds = [k for k in ('src', 'hold_s', 'lead_s') if k in tm]
+                        if len(kinds) != 1:
+                            E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: timing must have exactly one of src/hold_s/lead_s, has {kinds}')
+                        for k in tm:
+                            if k not in ('src', 'hold_s', 'lead_s', 'tail_s', 'pause_after_s', 'dur_s'):
+                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: timing.{k} is not in the schema')
+                        for n in (b.get('visual') or {}).get('nodes') or []:
+                            if not n.get('src'):
+                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")} layer {n.get("id")}: no src (decision link)')
+                    # derived option length (mirrors player resolveSequence) for window checks
+                    olen, odur = 0.0, {}
+                    for b in obeats:
+                        tm = b.get('timing') or {}
+                        if 'src' in tm:
+                            d = tm['src'][1] - tm['src'][0]
+                        elif 'hold_s' in tm:
+                            d = tm['hold_s']
+                        elif 'lead_s' in tm:
+                            nar = [c for c in o.get('audio') or [] if c.get('beat') == b.get('id') and c.get('voices') is not None]
+                            if len(nar) != 1:
+                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: lead/tail timing needs exactly one narration clip, has {len(nar)}')
+                                d = tm['lead_s'] + (tm.get('tail_s') or 0)
+                            else:
+                                c = nar[0]
+                                take = 0.0
+                                for aid in [c.get('asset')] + [(x if isinstance(x, str) else (x or {}).get('asset')) for x in (c.get('voices') or {}).values() if x]:
+                                    a = assets.get(aid) or {}
+                                    if a.get('dur_s') is not None:
+                                        take = max(take, a['dur_s'])
+                                d = tm['lead_s'] + take + (tm.get('tail_s') or 0)
+                        else:
+                            d = 0.0
+                        d += tm.get('pause_after_s') or 0
+                        odur[b.get('id')] = d
+                        olen += d
+                        for cap in b.get('captions') or []:
+                            if not (0 <= cap.get('at', -1) <= d):
+                                E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: caption at local {cap.get("at")} outside the beat')
+                    for c in o.get('audio') or []:
+                        ob = obid.get(c.get('beat'))
+                        if ob is None:
+                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: beat {c.get("beat")} is not a beat of this option')
+                            continue
+                        if c.get('asset') not in assets:
+                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: asset {c.get("asset")} missing')
+                        nar = c.get('voices') is not None
+                        if nar and 'lead_s' in (ob.get('timing') or {}) and 'at' in c:
+                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: stores at, but beat {c.get("beat")} derives it from lead_s')
+                        if 'at' in c and not (0 <= c['at'] <= odur.get(c.get('beat'), 0)):
+                            E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: at {c["at"]} is not beat-local (outside beat {c.get("beat")})')
+                    for n in list(o.get('nodes') or []) + list((o.get('visual') or {}).get('nodes') or []):
+                        if not n.get('src'):
+                            E.append(f'variant {gid} option {o.get("id")} layer {n.get("id")}: no src (decision link)')
+                        t = n.get('time')
+                        if isinstance(t, list) and len(t) == 2 and all(isinstance(x, (int, float)) for x in t):
+                            if not (0 <= t[0] < t[1] <= olen + 1e-6):
+                                E.append(f'variant {gid} option {o.get("id")} layer {n.get("id")}: time {t} outside the option container (derived length {olen:.3f})')
         for o in opts:
             if 'length' in o and any(isinstance(b, dict) for b in o.get('beats') or []):
                 E.append(f'variant {gid} option {o.get("id")}: stores length (derived from its beats)')

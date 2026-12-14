@@ -245,6 +245,88 @@ try:
 finally:
     shutil.rmtree(t, ignore_errors=True)
 
+# ---- scope "unit" variants (UALT-ABUNIT-1): a whole unit as the A/B stretch -------------------
+def _unit_case():
+    """First unit [first,last] + its beat ids in film order + one measured narration asset."""
+    sys.path.insert(0, os.path.join(TREE, 'system/capture'))
+    import scene_include
+    root = json.load(open(os.path.join(TREE, ROOT_REL)))
+    frags = {}
+    for f in scene_include.fragment_files(os.path.join(TREE, ROOT_REL)):
+        try:
+            frags[os.path.abspath(str(f))] = json.load(open(f))
+        except Exception:
+            pass
+    units = []
+    for u in root.get('units', []):
+        if '$include' in u:
+            f = os.path.abspath(os.path.join(TREE, 'system/scenes', u['$include'].split('#')[0]))
+            units += frags.get(f, {}).get('units', [])
+        else:
+            units.append(u)
+    ids = []
+    for e in root.get('beats', []):
+        if isinstance(e, dict) and '$include' in e:
+            f = os.path.abspath(os.path.join(TREE, 'system/scenes', e['$include'].split('#')[0]))
+            ids += [b['id'] for b in frags.get(f, {}).get('beats', []) if isinstance(b, dict) and 'id' in b]
+    unit = next(u for u in units if len(u.get('beats') or []) == 2)
+    first, last = unit['beats']
+    unit_ids = ids[ids.index(first):ids.index(last) + 1]
+    after = ids[ids.index(last) + 1]
+    asset = next(aid for d in frags.values() for aid, a in (d.get('assets') or {}).items()
+                 if isinstance(a, dict) and a.get('dur_s') and a.get('speech_s'))
+    return unit['id'], first, last, unit_ids, after, asset
+
+
+def _unit_group(**over):
+    uid, first, last, unit_ids, after, asset = _unit_case()
+    g = {'id': 'alt-unit-test', 'scope': 'unit', 'unit': uid,
+         'fork_beat': first, 'rejoin_beat': last, 'default': 'a', 'decided': None,
+         'options': [
+             {'id': 'a', 'label': 'A now', 'inline': True, 'beats': unit_ids},
+             {'id': 'b', 'label': 'B other unit', 'picture': 'own', 'src': 'test: planted unit variant',
+              'beats': [{'id': first, 'unit': uid, 'written': {'narration': 'planted'},
+                         'timing': {'lead_s': 0.25, 'tail_s': 0.2}, 'src': 'test: planted beat',
+                         'captions': [{'at': 0.3, 'text': 'planted'}],
+                         'visual': {'nodes': [{'id': 'planted-cap', 'type': 'image', 'asset': 'skel-black',
+                                               'box': [0, 0, 1280, 720], 'time': [0, 1.0],
+                                               'src': 'test: planted layer'}]}}],
+              'nodes': [{'id': 'planted-black', 'type': 'image', 'asset': 'skel-black',
+                         'box': [0, 0, 1280, 720], 'time': [0, 1.0], 'src': 'test: planted layer'}],
+              'audio': [{'id': 'voice-planted', 'beat': first, 'asset': asset,
+                         'voices': {'ravi': asset}}]}]}
+    g.update(over)
+    return g
+
+
+def case_ok(name, fn):
+    t = fresh()
+    try:
+        edit(t, ROOT, fn)
+        errs, _, _ = VC.check(os.path.join(t, ROOT_REL))
+        results.append((not errs, name, f'errs {errs[:3]}'))
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+case_ok('POS scope unit variant accepted (fork=first, rejoin=last, inline=whole unit)',
+        lambda d: d.update(variants=[_unit_group()]))
+_uid, _first, _last, _uids, _after, _asset = _unit_case()
+case('scope unit rejoin outside unit refused', ROOT,
+     lambda d: d.update(variants=[_unit_group(rejoin_beat=_after)]), 'outside unit')
+case('scope unit fork not unit first beat refused', ROOT,
+     lambda d: d.update(variants=[_unit_group(fork_beat=_uids[1])]), 'first beat')
+case('scope unit inline beats != unit range refused', ROOT,
+     lambda d: d.update(variants=[_unit_group(options=[
+         {'id': 'a', 'inline': True, 'beats': _uids[:-1]},
+         _unit_group()['options'][1]])]), 'inline beats')
+case('scope unit option beat without src refused', ROOT,
+     lambda d: d.update(variants=[_unit_group(options=[
+         _unit_group()['options'][0],
+         dict(_unit_group()['options'][1],
+              beats=[{k: v for k, v in _unit_group()['options'][1]['beats'][0].items() if k != 'src'}])])]),
+     'no src')
+
 for ok, name, note in results:
     print(('PASS' if ok else 'FAIL'), name, note if not ok else '')
 print(f'{sum(1 for r in results if r[0])}/{len(results)} planted/positive cases pass')
