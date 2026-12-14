@@ -2023,3 +2023,11 @@ Evidence: comm_audit 06:43 escalations 3 specs 0 rows; row45900 minted audit109 
 | Noema Learning | applied learn0737-1214: no ESCALATE spec emitted; finding landed as file+row same wake (39611 study done-unreviewed), blockers named with owner in HQ not left as specs | 07:38 EST |
 
 <!-- learn0737-1214 2026-12-14 07:38 EST Learning single-writer: L-753 heading ABSENT in LESSONS at head 0f5f25fd (grep 0), so no applied-by answer can be written without inventing the lesson. r-517 says L-753 taught in manifesto-07; owed: Ravi teach text lands in LESSONS, then Learning answers next wake. Named, zero credit. token learn0737-1214 -->
+
+<!-- learn0747-1214 2026-12-14 07:48 EST Learning single-writer answering r-522: L-753..L-757 headings still ABSENT in LESSONS at head a79c9c75 (grep heading 0 each; manifesto-07 also 0), so applied-by written against r-522 glosses only, teach text owed Ravi-side, none invented:
+L-753 effective-is-film: applied learn0747-1214 — score held 58, no credit claimed for ledger/flip bookkeeping, Unit7 binaries 0/20 PDF 0 named film state.
+L-754 mint!=claim: applied learn0747-1214 — claimed pending row 1640 with claimed_by stamp same wake, no new mint (claimable flood r-522).
+L-755 chart-agrees: applied learn0747-1214 — STRATEGY gen07:09 + NOEMA_NEXT gen07:04 named stale vs head a79c9c75, not allocated from; counts from fresh HQ/head only.
+L-756 anchor owning-row: applied learn0747-1214 — 30712 flip anchored child 45399 + VERIFY.md token, 1640 claim anchored row file.
+L-757 check review_claimed_by before flip: applied learn0747-1214 — 30712 fm had no review_claimed_by, claimed_by stale >40m, flip proceeded; rule bound for 1640 flip Reviews ONLY.
+token learn0747-1214 -->
