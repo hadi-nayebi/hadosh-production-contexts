@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NEEDS-B014-SLIPS-1914",
+  "author": "ravi",
+  "files": [
+   "context/B014.md",
+   "context/reports/NEEDS-B014-SLIPS-1914.md",
+   "context/reports/NEEDS-B015-TWICE-1914.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B014.md": [
+    40818,
+    41251
+   ],
+   "NEEDS-B014-SLIPS-1914.md": [
+    0,
+    513
+   ],
+   "NEEDS-B015-TWICE-1914.md": [
+    0,
+    519
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 9039/9005 settled held U02v5 learn2143, lessons L-677..679"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "9039/9005 hold corrected AUDIO-BASE-100, U02 approved 21:48",
+  "enqueued_at": 1797216513.3305736
+ },
+ {
+  "job_id": "UPDF-U05-HADI2141",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-U05-HADI2141.md",
+   "context/units/unit-05/fresh_check_v6_independent_28565.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-U05-HADI2141.md": [
+    0,
+    1092
+   ],
+   "fresh_check_v6_independent_28565.md": [
+    0,
+    3036
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 5 v6 verified row 28565: independent fresh check CONFIRMED items 1-5, gate PASS, PDF sha in row",
+  "enqueued_at": 1797217858.865476
+ },
+ {
+  "job_id": "AUDIO-DEFECT-CLAIM-2030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26617.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "verify six defect rows 22:11: 24682 pending unclaimed, 26617 back pending",
+  "enqueued_at": 1797217907.129382
+ },
+ {
+  "job_id": "WORKERS-LOG-STALL-2103",
+  "author": "ravi",
+  "files": [
+   "context/reports/WORKERS-LOG-STALL-2103.md",
+   "jobs/ctx/26897.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "WORKERS-LOG-STALL-2103.md": [
+    0,
+    1172
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: LOG STATUS fresh 21:57-22:11 busy4 naming rows, dashboard snapshot 22:07 workers.running=4 stale=false; root cause 3600s-held runs coalescing occurrences, refill loop now iterating",
+  "enqueued_at": 1797217949.0541966
+ },
+ {
+  "job_id": "SYNC-MERGE-2214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24602.md",
+   "jobs/ctx/24682.md",
+   "jobs/ctx/5424.md",
+   "jobs/ctx/6477.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2214",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/CHANGELOG_v7.md",
+   "context/units/unit-04/consolidation_v7.json",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CHANGELOG_v7.md": [
+    0,
+    2656
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

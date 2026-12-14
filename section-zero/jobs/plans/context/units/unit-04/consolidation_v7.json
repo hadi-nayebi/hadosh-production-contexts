@@ -1,0 +1,89 @@
+{
+ "unit": "unit-04",
+ "version": "v7",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "Panel art from our own player frames (groundtruth/v1, staging muse/sz-next 92fbad7), unchanged since Hadi's v4 stamp. v6 adds 5 LIVE v97 frames (warm_png, evidence_v6/live_v97_frames_263.5-289.5.png) to describe what live shows for B036–B039; B040–B048 have no live picture."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 21:03); transcript_check_u04.py on the DRAWN balloons (balloons_drawn_v6.json): 13/13 beats + hinge exact; Noema NOEMA_XCHECK_U04.md: 18/18 == locked."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh panel check (v6 balloons + panels)",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px); v4: P18 CONFIRMED (fresh_check_v7.md, vs cut 303.4 s), P17 OFF in v7 → redone → CONFIRMED (fresh_check_v8.md, different fresh workers), balloons clear, reading order as P16; v5: only P17 bracket \"]\" moved 20 px left (diff box 37×29 px at the bracket, by code) — no picture content changed, checked by pixel diff, not re-sent to a fresh worker"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v7.json: 18/18 panels, every spoken line on the live v97 (12f52f4b) mixed-mode clock from word times of the live takes + beat-local offset + panel moment (= own span end − 0.25 s, every panel); picture text without cut/staging clock numbers; per panel 'LIVE v97 today' + film status; P17 rewritten to match the picture (Noema 17/18 → fixed); live film check page: heard vs locked per beat, clip spans, gaps. Measured (make_desc_v6.py + check): 18/18 panels with no absolute time in picture text, no stale AUDIO OWED, P17 matches picture. v7: P8 'houseboa' sentence removed (art fixed); TARGET notes on P8–P11/P13–P17 (film fix row 30025). VISUAL_NARRATION_v7.md: VISUAL STORY per beat B036–B048 with times + WHY IT WORKS + 18/18 '## P<n>' panel descriptions printed beside each panel (narration gate on page 1)."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "CLOCK_TABLE.md v6: 13/13 beats, live beat window, clip t0 + beat-local onset, clip end from real duration, speech span, gap to next clip (0 overlaps), heard = locked; v5 staging table kept as CLOCK_TABLE_v5.md."
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "Visual layer stamped by Hadi (v4 02:46). v7 closes both v6 deductions by code (fix_tags_v7.py, never hand-drawn): (1) 'houseboa' → 'houseboat' on P8–P11, P13–P17: the houseboat plate moved 62 px screen-left (gap 25 px to the cutter plate, 3 px clear of the photo card), its hidden right end restored from the same plate where unobstructed (P7 cream / P12 active), uncovered background rebuilt from the tray rim; changed pixels only inside x 175–456, y 475–532; tag contrast 7.0–17.7:1 (evidence_v7/tag_contrast_v7.json). (2) P7–P9 long arrows: stroke median blue 54 vs frame 73 measured → recoloured to frame teal (P8 [29,72,54]→[29,72,69], frame [28,72,73]). Before/after: evidence_v7/p08_before_after.png, p13_before_after.png."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py PASS: 18/18 panels have a visual, 0 duplicate images (re-run on v6). Row 10081 md5 evidence: panels_v2 13/18 distinct (p10=p13=p18 f4daed25, p11=p12 1f1ecf81, p14=p15=p16 a11ff320) because groundtruth/v1 is itself 15/18 (p11=p12 44fd8530 black skeleton card, p14=p15=p16 2a6ef4af held flower); superseded by panels_v5 18/18 distinct md5 with P11-P18 labelled NEW VISUAL (B043 cutter on coast P11/P12, B044 purpose-home P13, B046 fourth-number slot P16, B048 step inside computer P18); desc_v6 keepout filled 18/18 (P11/P12 13 boxes each; desc_v1 had 1 box each). Distinctness is real new art, never pixel tweaks."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF (Noema)",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "read from noema_status.json at build: NOEMA_XCHECK_U04.md (n-900) credited"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 21:03 EST: TRANSCRIPT_LOCKED.md"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "all checks done · left: Hadi 1%",
+ "cover_note": "STAMPED 02:46 (v4) · v7: houseboat tag whole, arrows to frame teal, visual narration added · clock live v97 mixed",
+ "left": [
+  "[fresh] different fresh worker checks changed panels + page 1 + narration → fresh_status_v7.json, re-run build",
+  "Hadi's last 1%",
+  "FILM (not in this PDF's score): tag placement row 30025; live B036/B038 pre-lock takes; B036–B039 older picture; B040–B048 audio-only; clone takes wait FINAL-RUN"
+ ],
+ "changed": [
+  "Tag fix by code: 'houseboat' whole on P8–P11, P13–P17 (houseboat plate 62 px left; cutter unchanged on its pole). Film fix row 30025 (lane noema, waiting AUDIO-BASE-100) moves the film to the same placement.",
+  "P7–P9 long arrows recoloured to the frame's teal (v6 look note closed, measured).",
+  "NEW: VISUAL STORY (per beat, with times) + WHY IT WORKS pages, and panel-by-panel pages with each still beside its written visual description (VISUAL_NARRATION_STANDARD, Hadi 21:41/21:48).",
+  "Fresh check v7 by a different worker on changed panels, page 1 and the narration (fresh_status_v7.json)."
+ ]
+}
