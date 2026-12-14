@@ -3,6 +3,8 @@
 
   completeness.py            -> ~/workspace/your_files/section-zero/context-completeness-<HHMM>.png + context/COMPLETENESS.json
   completeness.py --json     -> also print the JSON summary
+  completeness.py --json --no-png --no-hub -> summary only, no PNG/hub (CTXREV-1517)
+  completeness.py --gaps B013 B014 [--fix-fm] -> counted gap lines per beat, exit1 on stale fm/owner/duplicate; --fix-fm rewrites fm gaps_open to counted (CTXREV-1743/1813)
 
 SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (every number computed here at run time):
   Beat files = plans/context/B*.md (BLOCKERS.md excluded). Sections = '## NAME ...' headings;

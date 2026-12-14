@@ -78,3 +78,30 @@ Tally: CONFIRMED 5 / OFF 10 / MISSING 0.
 | P15 | B086.6 | CONFIRMED | Other language directions faded dark, wireframe boat fully in frame, local space 13 arrowheads countable in crop (yellow + 12, incl. green sliver behind the yellow shaft and pink head behind the rust cone), purple shaft bends near the local origin; English tag readable immediately beside the thick gold English tube; 1 balloon, exact text, clear. |
 
 Tally: CONFIRMED 13 / OFF 2 / MISSING 0.
+
+## Round 4
+
+- Checker: independent fresh worker, round 4 targeted (not the builder of these panels); judged only P5 and P7 fresh from the current images, other panels unchanged since round 3; nothing edited except this section; no commit, no GitHub.
+- Date/time: 2026-12-13 ~19:50 EST.
+- Artifacts viewed: `desc_v3.json` panels 5 and 7, `TRANSCRIPT_LOCKED.md`, rounds 1–3 above, `panels_v3/p05.jpg` and `p07.jpg` at full size, plus enlarged crops of both P5 local spaces and the P7 tag/icon areas.
+- Criteria: P5 — both local spaces at the tips of the gold English / orange Spanish lit tubes from one visible shared origin, dotted arc linking the boat/barco tips, tags at the tips, balloon exact/clear, each local space 13 arrowheads countable (tube cone excluded, as in rounds 1–3), bending near the local origin, real 3D shaded tubes/cone heads, no flat fan/plane. P7 — six separate language tubes from a visible shared origin, each with yellow boat arrow + icon + readable tag (ghayegh/Boot/fune/boat/barco/bateau) unambiguously assigned, no tag covering icon/cone, balloons exact, ≤2, left-to-right and clear, real 3D tubes/cone heads. Strict but fair: a defect must be visible.
+
+| Panel | Beat | Verdict | Reason |
+|---|---|---|---|
+| P5 | B085 | OFF | Everything else now reads correctly: gold English (left) and orange Spanish (right) lit shaded tubes with cone heads meet at one visible shared origin at the bottom, both local spaces sit at the tube tips, the dotted arc links the yellow boat/barco tips with the boat and barco tags beside those tips, shafts bend slightly near the local origins, no flat fan/plane, and the single balloon is exact ("That trip is a translation.") and clear. But neither local space shows 13 countable arrowheads: left cluster 12 and right cluster 12 in enlarged crops (yellow boat/barco arrow included; the big gold/orange tube cone excluded), so the 13th local head in each space is still hidden behind the tube cone and 13 per local space cannot be verified from the panel. |
+| P7 | B086 | CONFIRMED | Six separate shaded language tubes with cone heads (green ghayegh, lilac Boot, pink fune, gold boat, orange barco, teal bateau) converge on one visible shared origin at the bottom; each carries its own yellow boat arrow and wireframe boat icon at the tip, and all six tags (ghayegh, Boot, fune, boat, barco, bateau) are readable, sit clear of every icon and cone, and assign unambiguously by tube colour and tip ordering (the close ghayegh/Boot pair resolves by the green/lilac tubes and the Boot tag above the upper arrow, ghayegh beside the lower). Two balloons, exact locked text, left-to-right, clear of the picture; real 3D tubes/cone heads throughout. |
+
+Tally (round 4, P5+P7 only): CONFIRMED 1 / OFF 1 / MISSING 0. P5 arrowhead counts: left 12, right 12 (13 required each).
+
+## Round 5
+
+- Checker: independent fresh worker, round 5 targeted P5 only (not the builder of this panel); judged P5 fresh from the current image; nothing edited except this section; no commit, no GitHub.
+- Date/time: 2026-12-13 ~19:55 EST.
+- Artifacts viewed: `desc_v3.json` panel 5, rounds 1–4 above, `panels_v3/p05.jpg` at full size, plus enlarged crops of both local spaces.
+- Criteria: P5 (B085 "That trip is a translation.") — gold English / orange Spanish lit shaded tubes from one visible shared origin, local spaces at their tips, dotted arc linking the boat/barco tips, tags at the tips readable, balloon exact locked text clear of the picture, real 3D shaded tubes/cone heads with no flat fan/plane, each local space 13 arrowheads countable (yellow boat/barco included, language tube cone excluded), arrows bending near the local origin. Strict but fair: a defect must be visible.
+
+| Panel | Beat | Verdict | Reason |
+|---|---|---|---|
+| P5 | B085 | CONFIRMED | Gold English (left) and orange Spanish (right) lit shaded tubes with cone heads meet at one visible shared origin (white dot, bottom centre), tube cones now stop short of the local origins so nothing is hidden behind them, and both local spaces sit at the tube tips. Dotted arc links the yellow boat/barco tips, with the boat and barco tags readable beside those tips. Each local space shows 13 countable arrowheads in enlarged crop (yellow boat/barco included, big gold/orange tube cone excluded): left 13 (incl. the small blue head under the teal east arrow and the khaki head behind the yellow shaft) and right 13 (incl. the small olive head left of the yellow shaft and the tan head behind the mauve east arrow). Shafts bend slightly near the local origins, real 3D shaded tubes/cone heads throughout with no flat fan/plane, and the single balloon is exact ("That trip is a translation.") and clear of the picture. |
+
+Tally (round 5, P5 only): CONFIRMED 1 / OFF 0 / MISSING 0. P5 arrowhead counts: left 13, right 13 (13 required each).

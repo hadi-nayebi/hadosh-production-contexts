@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT87-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT87-1213.md",
+   "context/reports/VALIDATOR-SEAM-B061-B065.md",
+   "jobs/ctx/25596.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT87-1213.md": [
+    0,
+    575
+   ],
+   "VALIDATOR-SEAM-B061-B065.md": [
+    0,
+    1715
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit87 12590 seam report + comm_audit status-ack gate",
+  "enqueued_at": 1797209446.497432
+ },
+ {
+  "job_id": "GAPCLOSE-CTXREV1953",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/B014.md",
+   "context/B068.1.md",
+   "context/B090.md",
+   "context/B091.md",
+   "context/reports/GAPCLOSE-CTXREV1953.md",
+   "jobs/ctx/25810.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B013.md": [
+    34567,
+    36157
+   ],
+   "B014.md": [
+    38122,
+    40400
+   ],
+   "B068.1.md": [
+    11842,
+    12253
+   ],
+   "B090.md": [
+    12405,
+    13741
+   ],
+   "B091.md": [
+    13549,
+    14001
+   ],
+   "GAPCLOSE-CTXREV1953.md": [
+    0,
+    2411
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "close B013/B014 pulse-anchor + source-identity gaps, re-anchor B068.1/B090/B091 picture gaps",
+  "enqueued_at": 1797209903.994595
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-7",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "context/reports/UPDF-VERIFY-U01-7.md",
+   "context/units/unit-01/VERIFY.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B007.md": [
+    43552,
+    44296
+   ],
+   "UPDF-VERIFY-U01-7.md": [
+    0,
+    2898
+   ],
+   "VERIFY.md": [
+    4773,
+    6276
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "PASS B007 WORDS pulse peak 25.565 vs onset 25.585 diff -0.020s, frames 765/767/771",
+  "enqueued_at": 1797209910.870713
+ },
+ {
+  "job_id": "SYNC-MERGE-2001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11642.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2001",
+  "author": "ravi",
+  "files": [
+   "context/completeness.py",
+   "context/units/unit-09/consolidation_v3.json",
+   "context/units/unit-09/fresh_check_v3.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v3.md": [
+    18846,
+    23702
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
