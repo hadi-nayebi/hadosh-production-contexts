@@ -140,7 +140,7 @@ GT = lambda p: p.get('occ_path') or os.path.join(H, 'groundtruth', 'v1', f"p{p.g
 def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     COMIC['path'] = os.path.join(fr, p['img'])
-    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p['panel'] in (12, 13, 14, 16, 17) else []);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
+    COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p["panel"] in (12, 13, 14, 16) else [])  # P17: authored split, balloon 1 may sit top-right (order 1 top-right, 2 below passed fresh_check_v9);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
     COMIC['new'] = p.get('visual') == 'new'  # restored v6 fix (fresh_check_v9: was swallowed by the comment)
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20 and p['panel'] != 17: tries.append([' '.join(p['balloons'])])

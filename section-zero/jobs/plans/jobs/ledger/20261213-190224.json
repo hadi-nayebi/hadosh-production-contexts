@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1805-1213",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "15108 re-own, HQ ack, lessons L-629..L-634 applied",
+  "enqueued_at": 1797203679.6192763
+ },
+ {
+  "job_id": "SYNC-MERGE-1902",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12750.md",
+   "jobs/ctx/13342.md",
+   "jobs/ctx/1555.md",
+   "jobs/ctx/GAPCLOSE-EXEC1851-1213.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1902",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/_u04_test_tmp.py",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-10/v2work/render/p06.proj.json",
+   "context/units/unit-10/v2work/render/p21.proj.json"
+  ],
+  "lines_added": 177,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

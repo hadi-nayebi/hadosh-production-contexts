@@ -18,4 +18,4 @@ updated: "2026-12-13 19:02 EST"
 - claimed=1 done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=1 gaps_opened=1 json_writes=0 plan_ready=no takeover ON. Different-worker review owed.
 - Check: grep -c 'pass: CTX-AUD-B010' plans/context/B010.md >= 10; grep exec1851-1213 plans/context/B010.md plans/jobs/ctx/1555.md plans/jobs/ctx/GAPCLOSE-EXEC1851-1213.md >= 1 each.
 
-rev1858-1213 review PASS ok5/wrong0 effective:yes: sample-5 from report file (pace/gaps/density/pulse/check-greps) all recomputed vs plans/context/B010.md:163-178 at 66f919eb; gaps_closed=1 pace-basis stands.
+MANIFESTO-1900 2026-12-13 19:02 EST different-worker review PASS ok5/wrong0 flipped done effective:yes (1555 settled above; check grep pass=11, exec1851-1213 token in B010.md/1555.md/this row >=1 each).
