@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "ATOM-B078-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32764.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked row 32764: Unit 7 PDF approval hold current (U7 paused behind U6, HADI-PDF-STAMP); AUDIO-BASE-100 not gate; no build",
+  "enqueued_at": 1797278400.3552744
+ },
+ {
+  "job_id": "SYNC-MERGE-1501",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52560.md",
+   "jobs/ctx/53489.md",
+   "jobs/ctx/53529.md",
+   "jobs/ctx/53889.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1501",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1456.md",
+   "context/units/unit-06/blender_u06_v5.py"
+  ],
+  "lines_added": 204,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "HADI_FEEDBACK_20261214-1456.md": [
+    0,
+    706
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
