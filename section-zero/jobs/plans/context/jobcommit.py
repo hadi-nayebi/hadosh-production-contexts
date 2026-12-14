@@ -429,7 +429,12 @@ def main(argv):
             _rt = open(_f, errors='ignore').read(4000)
             if fmval(_rt, 'status') == 'done-unreviewed':
                 _rid = fmval(_rt, 'id')
-                if _rid and not os.path.exists(L + f'context/reports/{_rid}.md'):
+                # REV-2143: fm report: <existing path> [token] is a real producer report
+                # (jobstats _has_report counts it); gate refused 19560 whose slice report
+                # plans/context/units/unit-13/b103_pause_exec2131.md exists.
+                _rep = (fmval(_rt, 'report') or '').strip().strip('"').split()
+                _rep_ok = bool(_rep) and os.path.exists(os.path.join(os.path.dirname(L.rstrip('/')), _rep[0].replace('section-zero/jobs/','')))
+                if _rid and not _rep_ok and not os.path.exists(L + f'context/reports/{_rid}.md'):
                     _report_missing.append(_rid)
     if status == 'done-unreviewed' and not os.path.exists(L + f'context/reports/{job_id}.md') and job_id not in _report_missing:
         _report_missing.append(job_id)

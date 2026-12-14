@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "LEARN-2113",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-2113.md",
+   "hq/LESSONS_ARCHIVE.md",
+   "jobs/ctx/27137.md"
+  ],
+  "lines_added": 313,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LEARN-2113.md": [
+    0,
+    516
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-666..676 applied/taught board split 420932->382519 HQ uptake",
+  "enqueued_at": 1797214960.9949954
+ },
+ {
+  "job_id": "SYNC-MERGE-2159",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27937.md",
+   "jobs/ctx/28685.md",
+   "jobs/ctx/28725.md",
+   "jobs/ctx/28805.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2159",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/units/unit-05/v6work/render/p101.proj.json",
+   "context/units/unit-05/v6work/render/p102.proj.json",
+   "context/units/unit-05/v6work/render/p103.proj.json",
+   "context/units/unit-05/v6work/render/p111.proj.json",
+   "context/units/unit-05/v6work/scene_u05_v6.py",
+   "context/units/unit-05/v6work/shots_u05_v6.json",
+   "context/units/unit-07/FRESH_CHECK_BRIEF_narration_v4.md",
+   "context/units/unit-07/selfcheck_v4_narration.md",
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 775,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "FRESH_CHECK_BRIEF_narration_v4.md": [
+    0,
+    1547
+   ],
+   "selfcheck_v4_narration.md": [
+    0,
+    2910
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

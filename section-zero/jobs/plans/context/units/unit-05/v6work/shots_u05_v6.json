@@ -1,0 +1,447 @@
+[
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 101,
+  "kind": "fan",
+  "photo": {
+   "path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/v4work/photo_print.png",
+   "center": [
+    -0.283,
+    0.633,
+    -0.002
+   ],
+   "w": 10.05,
+   "h": 5.033,
+   "strength": 1.0
+  },
+  "zlift": 0.06,
+  "r": 0.028,
+  "col_v4": true,
+  "eye": [
+   -0.283,
+   -1.9,
+   9.6
+  ],
+  "target": [
+   -0.283,
+   0.633,
+   0
+  ],
+  "lens": 35,
+  "why": "item 2 stage 1: photo close, its arrows lift a hair off the print as lit tubes on the exact printed lines (photo_px data)"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 102,
+  "kind": "fan",
+  "photo": {
+   "path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-05/v4work/photo_print.png",
+   "center": [
+    -0.283,
+    0.633,
+    -0.002
+   ],
+   "w": 10.05,
+   "h": 5.033,
+   "strength": 0.6,
+   "alpha": 0.25
+  },
+  "zlift": 0.25,
+  "r": 0.028,
+  "col_v4": true,
+  "eye": [
+   -0.283,
+   -1.9,
+   9.6
+  ],
+  "target": [
+   -0.283,
+   0.633,
+   0
+  ],
+  "lens": 35,
+  "why": "item 2 stage 2: print fading, arrows stay registered, same camera, no flip"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 103,
+  "kind": "fan",
+  "zlift": 0.25,
+  "r": 0.028,
+  "col_v4": true,
+  "eye": [
+   -0.283,
+   -1.9,
+   9.6
+  ],
+  "target": [
+   -0.283,
+   0.633,
+   0
+  ],
+  "lens": 35,
+  "why": "item 2 stage 3: print gone, only its arrows remain where the print drew them"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 104,
+  "kind": "speed",
+  "r": 0.026,
+  "col_v4": true,
+  "eye": [
+   0.6,
+   -6.6,
+   1.5
+  ],
+  "target": [
+   0,
+   0.3,
+   0.15
+  ],
+  "lens": 35,
+  "why": "item 2 second photo: 3D speed arrows turned to the speed photograph camera (low, front)"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 105,
+  "kind": "straight",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 100,
+  "R": 1.6,
+  "eye": [
+   -50,
+   -125,
+   0.25
+  ],
+  "target": [
+   -50,
+   0,
+   0.25
+  ],
+  "lens": 35,
+  "r": 0.2,
+  "core": 0.7,
+  "why": "item 4 zoom OUT: whole 60-unit shaft, tip spread <5% of length"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 106,
+  "kind": "straight",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 100,
+  "R": 1.6,
+  "eye": [
+   -1.6,
+   -5.6,
+   0.5
+  ],
+  "target": [
+   -1.3,
+   0,
+   0
+  ],
+  "lens": 35,
+  "r": 0.029,
+  "why": "item 4 zoom back IN at the tips"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "kind": "phantom",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 60,
+  "R": 1.6,
+  "panel": 110,
+  "m": -60,
+  "r": 0.12,
+  "core": 0.5,
+  "mcore": 0,
+  "mstrength": 0,
+  "malpha": 0.0,
+  "eye": [
+   -27,
+   -72,
+   3.0
+  ],
+  "target": [
+   -27,
+   0,
+   0
+  ],
+  "lens": 35,
+  "why": "5a straight lines from the distant origin: one straight bundle, far shot"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "kind": "phantom",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 60,
+  "R": 1.6,
+  "panel": 111,
+  "m": -30,
+  "r": 0.12,
+  "core": 0.5,
+  "mcore": 0.42,
+  "mstrength": 8,
+  "malpha": 0.7,
+  "eye": [
+   -27,
+   -72,
+   3.0
+  ],
+  "target": [
+   -27,
+   0,
+   0
+  ],
+  "lens": 35,
+  "why": "5b marker split off the distant origin, gliding up the shaft: one line behind, fan ahead"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "kind": "phantom",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 60,
+  "R": 1.6,
+  "panel": 112,
+  "m": 0,
+  "mode": "local",
+  "Rl": 1.4,
+  "r": 0.03,
+  "core": 0.2,
+  "mcore": 0.13,
+  "mstrength": 8,
+  "malpha": 0.7,
+  "stem_strength": 0.35,
+  "stem_alpha": 0.35,
+  "dashes": [
+   {
+    "from": [
+     -60,
+     0,
+     0.32
+    ],
+    "to": [
+     -0.2,
+     0,
+     0.32
+    ],
+    "n": 70,
+    "r": 0.012,
+    "col": "#fff3c4",
+    "strength": 1.2
+   }
+  ],
+  "eye": [
+   2.0,
+   -5.6,
+   2.6
+  ],
+  "target": [
+   -0.8,
+   0,
+   0
+  ],
+  "lens": 32,
+  "why": "5c camera settles on the marker: 13 short arrows fan in three local directions; faint dashed shared run behind"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "kind": "phantom",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 60,
+  "R": 1.6,
+  "panel": 113,
+  "m": -52,
+  "r": 0.12,
+  "core": 0.5,
+  "mcore": 0.42,
+  "mstrength": 8,
+  "malpha": 0.7,
+  "eye": [
+   -27,
+   -72,
+   3.0
+  ],
+  "target": [
+   -27,
+   0,
+   0
+  ],
+  "lens": 35,
+  "why": "5d marker slides back into the distant origin, fan collapsing, bundle straight again"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "kind": "phantom",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 60,
+  "R": 1.6,
+  "panel": 114,
+  "m": -2.6,
+  "r": 0.029,
+  "core": 0.2,
+  "mcore": 0.11,
+  "mstrength": 8,
+  "malpha": 0.7,
+  "eye": [
+   9.5,
+   1.0,
+   0.7
+  ],
+  "target": [
+   -2.6,
+   0,
+   0
+  ],
+  "lens": 40,
+  "why": "5e B056 looking back down the arrow: marker reappears, fan opens into the second photograph pattern"
+ },
+ {
+  "res": [
+   960,
+   540
+  ],
+  "samples": 16,
+  "panel": 109,
+  "kind": "straight",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "T0": [
+   0,
+   0,
+   0
+  ],
+  "D": 100,
+  "R": 1.6,
+  "eye": [
+   -50,
+   -115,
+   10
+  ],
+  "target": [
+   -50,
+   0,
+   -6
+  ],
+  "lens": 35,
+  "r": 0.2,
+  "core": 0.7,
+  "why": "item 3 base: whole shaft far side shot, coloured arrows eased to 60%, warm-white average through the middle; top band left free for the wire-boat stream",
+  "average": {
+   "r": 0.36,
+   "strength": 1.6
+  },
+  "strength": 0.6,
+  "alpha": 0.6
+ }
+]
