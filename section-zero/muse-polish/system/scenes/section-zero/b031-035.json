@@ -1,7 +1,8 @@
 {
  "_readme": [
   "Fragment of section-zero-b001-035.final.json: beats B031-035 and the render subtrees / clips / signals / cues this stretch owns.",
-  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js).",
+  "ESC-STAGE-B032-2220 row30632 exec2211-1213: B032 pause_after_s=0.648, clip head/tail trims to speech+-0.05, onsets unchanged; see row report."
  ],
  "beats": [
   {
@@ -129,7 +130,8 @@
     "src": [
      216.95115,
      228.18415
-    ]
+    ],
+    "pause_after_s": 0.648
    },
    "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B032"
   },
@@ -23622,99 +23624,114 @@
     "id": "voice-b032-01",
     "asset": "line-b032-01",
     "gain": 0.7413,
-    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
     "voices": {
      "hadi": {
       "asset": "line-b032-01",
-      "len": 2.49,
+      "len": 2.57,
       "gain": 0.7889
      },
      "ravi": {
       "asset": "ravi-b032-01",
-      "len": 2.06
+      "len": 2.56,
+      "fadeOut": 0.08
      },
      "previous": null
     },
     "beat": "B032",
     "at": 0.57,
-    "len": 2.49
+    "len": 2.57
    },
    {
     "id": "voice-b032-02",
     "asset": "line-b032-02",
     "gain": 0.7269,
-    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
     "voices": {
      "hadi": {
       "asset": "line-b032-02",
-      "len": 2.595,
-      "gain": 0.7551
+      "len": 2.03,
+      "gain": 0.7551,
+      "sourceStart": 0.5
      },
      "ravi": {
       "asset": "ravi-b032-02",
-      "len": 2.165
+      "len": 2.5,
+      "sourceStart": 0.07
      },
      "previous": null
     },
     "beat": "B032",
     "at": 3.06,
-    "len": 2.595
+    "len": 2.03,
+    "sourceStart": 0.5
    },
    {
     "id": "voice-b032-03",
     "asset": "line-b032-03",
     "gain": 0.7137,
-    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
     "voices": {
      "hadi": {
       "asset": "line-b032-03",
-      "len": 2.5,
-      "gain": 0.7595
+      "len": 2.2,
+      "gain": 0.7595,
+      "sourceStart": 0.47
      },
      "ravi": {
       "asset": "ravi-b032-03",
-      "len": 2.39
+      "len": 2.25,
+      "sourceStart": 0.36
      },
      "previous": null
     },
     "beat": "B032",
     "at": 5.625,
-    "len": 2.5
+    "len": 2.2,
+    "sourceStart": 0.47
    },
    {
     "id": "voice-b032-04",
     "asset": "line-b032-04",
     "gain": 0.7269,
-    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
     "voices": {
      "hadi": {
       "asset": "line-b032-04",
-      "len": 2.51,
-      "gain": 0.6361
+      "len": 2.2,
+      "gain": 0.6361,
+      "sourceStart": 0.46
      },
      "ravi": {
       "asset": "ravi-b032-04",
-      "len": 2.53
+      "len": 2.24,
+      "sourceStart": 0.48
      },
      "previous": null
     },
     "beat": "B032",
     "at": 8.135,
-    "len": 2.51
+    "len": 2.2,
+    "sourceStart": 0.46
    },
    {
     "id": "voice-b032-05",
     "asset": "ravi-b032-05",
     "gain": 0.7194,
-    "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. | ESC-STAGE-B032-2220 row30632: head/tail trim to speech+-0.05 (energy-verified speech_s), onset at unchanged; ravi-01 len capped at next onset 3.06 (real speech overlap ~0.08, fadeOut 0.08) so overlaps=0.",
     "voices": {
      "hadi": null,
-     "ravi": "ravi-b032-05",
+     "ravi": {
+      "asset": "ravi-b032-05",
+      "len": 1.39
+     },
      "previous": null
     },
     "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'Yeah, both are boats' (locked Yet), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'Yet'). Restore hadi at FINAL-RUN clone.",
     "beat": "B032",
-    "at": 10.495
+    "at": 10.495,
+    "sourceStart": 0.31,
+    "len": 1.39
    },
    {
     "id": "voice-b033-01",

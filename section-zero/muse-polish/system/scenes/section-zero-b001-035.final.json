@@ -35,7 +35,7 @@
   1280,
   720
  ],
- "duration": 1200.134607,
+ "duration": 1200.782607,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -2218,7 +2218,8 @@
    "section-zero/alt-b084.json#/variants",
    "section-zero/alt-b086.json#/variants",
    "section-zero/alt-b086b.json#/variants",
-   "section-zero/alt-b086d.json#/variants"
+   "section-zero/alt-b086d.json#/variants",
+   "section-zero/alt-u01-1.json#/variants"
   ]
  },
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9766,7 +9767,8 @@
    "section-zero/alt-b094i.json#/assets",
    "section-zero/alt-b095.json#/assets",
    "section-zero/alt-b097.json#/assets",
-   "section-zero/alt-b099.json#/assets"
+   "section-zero/alt-b099.json#/assets",
+   "section-zero/alt-u01-1.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -15793,7 +15795,7 @@
     ],
     "at": [
      "B034",
-     2.00115
+     1.35315
     ],
     "xfade_beats": 1,
     "seam": 0.648,
@@ -15811,14 +15813,14 @@
     "cue": {
      "out_from": [
       "B048",
-      0.09607
+      2.97787
      ],
      "in_s": 0.01,
      "clip": "voice-b049",
      "onset_s": 0.0
     },
     "seam": 0.087,
-    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (325.429 s; B049 beat start 325.179); outgoing bar 49 fades from its downbeat 321.236 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
+    "why": "cue: bar 9 downbeat ON voice-b049 voice onset (326.077 s; B049 beat start 325.827); outgoing bar 49 fades from its downbeat 324.766 to 0 at the cue - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset) | SKEL-FIX-MUSIC-B049-ANCHOR row6014: CUE edit (MUSIC-EXT §0.3): no grid downbeat lies near the B049 onset (snapped downbeat was -1.353 s), so bar 9's downbeat is placed exactly on the voice onset and the outgoing segment fades from its own downbeat to zero there."
    },
    {
     "bars": [
@@ -15852,7 +15854,7 @@
      "onset_s": 0.210708
     },
     "seam": -0.159,
-    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (559.793 s; B078 beat start 559.333); outgoing bar 55 fades from its downbeat 558.392 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+    "why": "cue: bar 45 downbeat ON voice-b078 voice onset (560.441 s; B078 beat start 559.981); outgoing bar 55 fades from its downbeat 559.040 to 0 at the cue - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
    },
    {
     "bars": [
@@ -15886,7 +15888,7 @@
      "onset_s": 0.0
     },
     "seam": 0.017,
-    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (749.537 s; B087.1 beat start 749.287); outgoing bar 66 fades from its downbeat 746.870 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
+    "why": "cue: bar 9 downbeat ON voice-b087.1 voice onset (750.185 s; B087.1 beat start 749.935); outgoing bar 66 fades from its downbeat 747.518 to 0 at the cue - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section | TX-U10-LOCK row 11762: anchor beat B087 -> B087.1 (B087 silent in locked Unit 10)."
    },
    {
     "bars": [
@@ -15920,7 +15922,7 @@
      "onset_s": 0.0
     },
     "seam": 1.0,
-    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (861.991 s; B095.1 beat start 861.741); outgoing bar 44 fades from its downbeat 858.959 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
+    "why": "cue: bar 45 downbeat ON voice-b095.1 voice onset (862.639 s; B095.1 beat start 862.389); outgoing bar 44 fades from its downbeat 859.607 to 0 at the cue - SKEL 2026-12-11: U08 story / attention starts the bar-45 section | TX-U11-LOCK row 11822: anchor beat B095 -> B095.1 (B095 silent in locked Unit 11, revertible)."
    },
    {
     "bars": [
