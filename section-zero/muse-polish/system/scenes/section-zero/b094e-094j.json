@@ -4,7 +4,8 @@
   "SKEL-FIX-B094J-GAPS (row 5950, 2026-12-12): gaps (-35 dB d=0.05) B094i->B094j 0.449396 / B094j->B095 0.526146 -> 0.650 each; chain shifts B094j+ +0.200604, B095+ +0.123854 (total +0.324458 on B095 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "SKEL-FIX-B094E-B097A-SUBGAPS (row 6122, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B094e->B094f 0.592792 / B094f->B094g 0.539271 / B094g->B094h 0.632812 / B094h->B094i 0.601229 / B096->B097 0.513855 / B097->B097a 0.513853 -> 0.650 each; chain shifts B094f+ +0.057208, B094g+ +0.110729, B094h+ +0.017188, B094i+ +0.048771, B097+ +0.136145, B097a+ +0.136147 (total +0.506188 on B099 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched.",
   "TX-U09-LOCK row 11236: 8 node local times +28.773621 s with the Unit 9 insert (film clock hold removed; local = global - 60.829333).",
-  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B088.3 B088.4 B088.5 B088.6 B088.7 B094.1 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count."
+  "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B088.3 B088.4 B088.5 B088.6 B088.7 B094.1 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
+  "LAYER-B094a-5 (row 3503, 2026-12-14): B094.1 audio.pace PASS - locked Unit 10 line, 14 syl / 2.910 s speech-only = 4.810 syl/s in 4.8-5.4 band, Ravi take ravi-b094.1 unchanged, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B094.1, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -185,7 +186,29 @@
      856.90394
     ]
    },
-   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094.1"
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094.1",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B094.1",
+      0
+     ],
+     "status": "pass-no-retake",
+     "take": "ravi-b094.1 (assets/audio/voice/placeholder-ravi/B094.1_ravi.wav, sha256 6e802b7dad72fec89feb8ad5ad71c84d4e2868cdf14795842d27050cdcd6be83, dur 3.447 s, clip voice-b094.1 at 0.25 beat-local, tts speed 140 AUDIO-ASR-WORDS row 24722 retake, never clone until FINAL-RUN, never time-stretched)",
+     "syllables": 14,
+     "speech_only_s": 2.91,
+     "pace_syl_s": 4.81,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS: 14 hand syllables / 2.910 s speech-only = 4.810 syl/s, inside 4.8-5.4 band (near floor) - no re-take, no timing/pause/picture change; pre-lock narration superseded by Unit 10 lock",
+     "method": "pace_counter.py syl+speech_s (-35 dBFS, silences >=0.05 s removed) on the staging wav, sha256 matches asset record; clip why/asset note declared 4.93 syl/s at retake time, re-measured 4.810 with the settled counter - still in band, counter/method difference noted, not a take defect",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the small-pieces-add-up line is the Unit 10 hand-off into whole words and Unit 11, so it must land at speaking pace on the hold before the zoom out",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:33 (B094.1 locked line, Hadi lock 2026-12-13 04:25); plans/context/audio/pace_counter.py speech_s definition"
+    }
+   }
   }
  ],
  "nodes": {
