@@ -281,7 +281,7 @@ def P12():
 def slab(s,c,w,h):
     """Paper as a 3D slab: 3 angled strips with lit faces + thickness edge (no flat plane)."""
     def rotp(p):
-        x,y,z=p; ax,ay=0.22,-0.3
+        x,y,z=p; ax,ay=0.3,-0.58
         y,z=y*math.cos(ax)-z*math.sin(ax),y*math.sin(ax)+z*math.cos(ax)
         x,z=x*math.cos(ay)+z*math.sin(ay),-x*math.sin(ay)+z*math.cos(ay)
         return (c[0]+x,c[1]+y,c[2]+z)
@@ -307,7 +307,7 @@ def P13():
     s=Scene(Cam(cx=1150,cy=660,ax=0.3,ay=-0.45,dist=7.6)); o=(0.2,-3.1,-1.3); origin_dot(s,o,0.1)
     lang(s,o,(-0.95,1.0,0),4.6,ENG,0.058,0.9); lang(s,o,(1.0,1.0,0),4.6,SPA,0.058,0.9)
     beads(s,(-2.6,1.15,-1.3),(3.0,1.2,-1.3),(255,235,190),15,0.8,0.7,0.03)
-    t1,t2=slab(s,(0.55,-0.3,0.3),2.35,3.0)
+    t1,t2=slab(s,(0.75,-0.35,0.3),2.15,2.8)
     return s.render(),[tag_at(s,"Attention Is All You Need",t1,-235,-30),tag_at(s,"Google · 2017",t2,-120,-25)]
 def P14():
     s=Scene(Cam(cx=1024,cy=610,ax=0.36,ay=-0.52,dist=8.7)); o=(0,-1.3,0); origin_dot(s,o,0.12); tips=[]
@@ -343,6 +343,7 @@ def fits(I,shape,x,y,w,h,pad=6):
     return I[y1,x1]-I[y0,x1]-I[y1,x0]+I[y0,x0]==0
 def integral(m):
     I=np.zeros((m.shape[0]+1,m.shape[1]+1),dtype=np.int64); I[1:,1:]=np.cumsum(np.cumsum(m.astype(np.int64),0),1); return I
+XRANGE={7:[(0.0,0.42),(0.45,1.0)],9:[(0.0,0.45),(0.45,1.0)],10:[(0.0,0.45),(0.45,1.0)],12:[(0.0,0.45),(0.45,1.0)],14:[(0.0,0.45),(0.45,1.0)]}
 def place(img,balloons):
     m=mask(img).copy(); I=integral(m); out=[]
     for bi,t in enumerate(balloons):
@@ -353,7 +354,8 @@ def place(img,balloons):
                 ys=list(range(int(0.03*HH),HH-h-10,16))
                 if bi: ys=[y for y in ys if y>=out[-1][1]]+[y for y in ys if y<out[-1][1]]
                 for yy in ys:
-                    for xx in range(int(0.02*W),W-w-10,16):
+                    xr=XRANGE.get(CUR,[(0,1)]*2)[min(bi,1)]
+                    for xx in range(max(int(0.02*W),int(xr[0]*W)),min(W-w-10,int(xr[1]*W)),16):
                         if fits(I,m.shape,xx,yy,w,h):
                             out.append((xx,yy,w,h,L)); m[max(0,yy-20):yy+h+20,max(0,xx-20):xx+w+20]=True; I=integral(m); done=True; break
                     if done: break
@@ -371,7 +373,7 @@ if __name__=='__main__':
     log=[]
     for n,fn in enumerate(BUILDERS,1):
         if n not in want: continue
-        beat,bal=DESC[n-1]['beat'],DESC[n-1]['balloons']
+        beat,bal=DESC[n-1]['beat'],DESC[n-1]['balloons']; globals()['CUR']=n
         img,tags=fn(); assert len(tags)<=6,(n,tags)
         tb=[tag(img,t,x,y) for t,x,y in tags]
         bx,area=place(img,bal) if bal else ([],0)

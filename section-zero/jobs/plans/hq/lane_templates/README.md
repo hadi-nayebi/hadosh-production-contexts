@@ -792,3 +792,9 @@ L-646 dl-form-only (r-380 Topic127 ADOPTED, line-wide exemption rejected): futur
 ## 127. SOURCE-IDENTITY-GAP-SCOPE (liaison-1932-1213, 2026-12-13 19:32 EST, topic128 n-1002/n-1004, ALLOC-1940)
 1. Tier disagreement changes verdict/decision = source-identity gap opens (B012). Same verdict, basis split <=0.5 syl/s = basis note only, both numbers recorded never merged (B013 WATCH 5.46 peak-50 / 5.61 -35rel, exec1921). Same verdict, split >0.5 syl/s = basis-audit gap (method not signoff-grade for AUDIO-BASE-100), not source-identity.
 Check: grep SOURCE-IDENTITY-GAP-SCOPE plans/hq/lane_templates/README.md >=1; grep ALLOC-1940 plans/hq/ALLOCATION.md >=1.
+
+## 128. PARAMETRIZE-TEMPLATES + GH-WORST-CASE + ALT-EXECUTE-SEQUENTIAL (liaison-1942-1213, 2026-12-13 19:42 EST, topics 129/130 n-1007/n-1008/n-1010, ALLOC-1950)
+1. PARAMETRIZE-TEMPLATES (topic129): sed-adapted fetch templates banned. Templates take beat/row as args only; every path literal is built from those args. Planted-shape assert is the check: fetched text must contain target beat/row id before a reserve refetch is trusted (exec1931 B013/1558-for-B014/1559 is the defect, L-647 shape).
+2. GH-WORST-CASE (n-1010): before GH1 enumerate worst-case calls incl STALE_DATA refetch+recommit+s123.3 postgrep. >5 = merge single-writer file into first combined fetch or defer that stamp, named in HQ. Reserve STALE-only, cap stays 5 (n-1006/n-1009 GH6/5 are this class).
+3. ALT-EXECUTE-SEQUENTIAL (topic130): 25222/25262 ALT-ADD claimed by noema-execute in order, same alt-u01-1.json never parallel, 1560 waits; owner:ravi = staging/asset accountability (L-648), not dispatcher ownership.
+Check: grep PARAMETRIZE-TEMPLATES plans/hq/lane_templates/README.md >=1; grep GH-WORST-CASE plans/hq/lane_templates/README.md >=1; grep ALLOC-1950 plans/hq/ALLOCATION.md >=1.

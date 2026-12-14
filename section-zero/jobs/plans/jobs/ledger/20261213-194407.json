@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "GAPCLOSE-CTXREV1913",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B009.md",
+   "context/B010.md",
+   "context/B011.md",
+   "context/B012.md",
+   "context/B060.md",
+   "context/B106.md",
+   "context/reports/GAPCLOSE-CTXREV1913.md",
+   "jobs/ctx/25389.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B005.md": [
+    38541,
+    38894
+   ],
+   "B006.md": [
+    37085,
+    37772
+   ],
+   "B007.md": [
+    42671,
+    43552
+   ],
+   "B009.md": [
+    35894,
+    36128
+   ],
+   "B010.md": [
+    33847,
+    34144
+   ],
+   "B011.md": [
+    36053,
+    36720
+   ],
+   "B012.md": [
+    36489,
+    37262
+   ],
+   "B060.md": [
+    110397,
+    111161
+   ],
+   "B106.md": [
+    99821,
+    100222
+   ],
+   "GAPCLOSE-CTXREV1913.md": [
+    0,
+    1654
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close 9 counted gaps B005-B012 B060 B106, curiosity B006",
+  "enqueued_at": 1797208857.399997
+ },
+ {
+  "job_id": "AUDIO-VALIDATOR-BEATSTART",
+  "author": "ravi",
+  "files": [
+   "context/B009.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797208953.8803391
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md",
+   "jobs/ctx/25262.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1950 + s128 topics129/130 n-1005..n-1011",
+  "enqueued_at": 1797208991.9200442
+ },
+ {
+  "job_id": "SWEEP-1944",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/desc_v3.json",
+   "context/units/unit-09/panels_v3.json",
+   "context/units/unit-09/panels_v3.py",
+   "context/units/unit-09/panels_v3/p07.json",
+   "context/units/unit-10/v2work/render/p13.proj.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 161,
+  "lines_removed": 166,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
