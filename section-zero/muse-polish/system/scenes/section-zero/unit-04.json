@@ -74,7 +74,7 @@
      "node": "retro-computer-screen",
      "state": {
       "visible": true,
-      "pose": "screen fills frame, one tiny pale dot, hinge into Unit 5"
+      "pose": "screen fills frame, one pale dot #F7F0D8 centred on dark screen #101418 (16.2:1), push continuous into B049/Unit 5"
      }
     },
     {
@@ -2470,12 +2470,16 @@
        {
         "at": 0.0,
         "pose": "leave tray, track right along table, push into screen"
+       },
+       {
+        "at": 3.91,
+        "pose": "screen fills frame, pale dot centred and legible, push continues into B049 without cut or reset"
        }
       ]
      },
      "choreography": {
       "idea": "step inside the computer",
-      "move": "camera leaves tray and arrow flower, travels along table to small retro computer with one tiny pale dot on dark screen, pushes in until screen fills frame",
+      "move": "camera leaves tray and arrow flower, travels along table to small retro computer with one pale dot on dark screen (dot #F7F0D8 on #101418, 16.2:1, >=28 px master / 9.0 px at 412 px phone width, growing with the push), pushes in until screen fills frame, continuous into B049",
       "why": "room has no direction left; hinge to Unit 5",
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md hinge out"
      },
@@ -2490,10 +2494,26 @@
        "entry": {
         "kind": "carry"
        },
-       "why": "small cream retro computer, dark screen one tiny pale dot",
+       "why": "small cream retro computer, dark screen #101418 with one pale dot #F7F0D8 (screen-dot layer, 16.2:1)",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
        "exit": {
         "kind": "fade"
+       }
+      },
+      {
+       "id": "screen-dot",
+       "role": "element",
+       "time": [
+        0.25,
+        3.91
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "one pale dot centred on the dark screen, fill #F7F0D8 on screen #101418 = 16.2:1 contrast (>= 4.5:1 floor, FEEL_AND_PACING legibility); diameter >=28 px on 1280x720 master at +0.25 s = 9.0 px on a 412 px-wide phone, growing monotonically with the push-in to >=50 px master (16.1 px phone) at the P18 moment 334.01 s, never shrinking or dimming; centre stays above the subtitle band (screen centre y=360 of 720 when it fills the frame)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/shared/FEEL_AND_PACING.md legibility floor",
+       "exit": {
+        "kind": "carry"
        }
       },
       {
@@ -2506,7 +2526,7 @@
        "entry": {
         "kind": "draw"
        },
-       "why": "push in until screen fills frame, Unit 5 opens on same move",
+       "why": "push in until screen fills frame, dot growing with the screen and staying centred/legible (>=50 px master at 334.01 s), move continuous into B049 with no cut, reset or dimming; Unit 5 opens on same move",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
        "pulse": {
         "at": 0.25,
@@ -2514,7 +2534,7 @@
         "kind": "TARGET"
        },
        "exit": {
-        "kind": "fade"
+        "kind": "carry"
        }
       }
      ]
