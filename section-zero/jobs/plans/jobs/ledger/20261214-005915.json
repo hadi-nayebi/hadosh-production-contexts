@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "ATOM-B085-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B085-2.md",
+   "jobs/ctx/32964.md",
+   "plan/atoms/ATOM-B085-2.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B085-2.md": [
+    0,
+    865
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B085 boat/barco labels held through beat; EXEC row 32964 minted",
+  "enqueued_at": 1797227777.5668068
+ },
+ {
+  "job_id": "ATOM-B083-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B083-1.md",
+   "jobs/ctx/32924.md",
+   "plan/atoms/ATOM-B083-1.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B083-1.md": [
+    0,
+    953
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B083 text: English label plan + EXEC row 32924 pending on picture nodes",
+  "enqueued_at": 1797227780.4771292
+ },
+ {
+  "job_id": "ATOM-B081-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B081-2.md",
+   "jobs/ctx/33004.md",
+   "jobs/ctx/3669.md",
+   "plan/atoms/ATOM-B081-2.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B081-2.md": [
+    0,
+    936
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN atom B081 group-tag text (locked wording) + mint EXEC row 33004 gated AUDIO-BASE-100",
+  "enqueued_at": 1797227786.7604587
+ },
+ {
+  "job_id": "ATOM-B082d-1",
+  "author": "ravi",
+  "files": [
+   "context/B082.4.md",
+   "context/reports/ATOM-B082d-1.md",
+   "jobs/ctx/33044.md",
+   "jobs/ctx/3670.md",
+   "plan/atoms/ATOM-B082d-1.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B082.4.md": [
+    113666,
+    114216
+   ],
+   "ATOM-B082d-1.md": [
+    0,
+    867
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B082.4 space atom + EXEC 33044 gated",
+  "enqueued_at": 1797227871.0781863
+ },
+ {
+  "job_id": "SYNC-MERGE-0059",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27737.md",
+   "jobs/ctx/27777.md",
+   "jobs/ctx/27817.md",
+   "jobs/ctx/3632.md",
+   "jobs/ctx/3676.md",
+   "jobs/ctx/3677.md",
+   "jobs/ctx/3678.md"
+  ],
+  "lines_added": 93,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]
