@@ -1,0 +1,2240 @@
+{
+ "schema": "visual-compartments/1",
+ "units": [
+  {
+   "id": "unit-02",
+   "visual": {
+    "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md",
+    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+    "material": "sticker",
+    "legacy_picture": true,
+    "palette": {
+     "numerals": "dark-green",
+     "labels": "cream",
+     "tray": "pale-green felt",
+     "brass": "brass",
+     "book": "red",
+     "keys": "teal"
+    },
+    "camera_rig": {
+     "default_move": "hold",
+     "ease": "smooth"
+    },
+    "assets": {
+     "workshop-table": {
+      "path": "plans/context/units/unit-02/unit-02-APPROVED-v5.pdf",
+      "sha256": "unmeasured-legacy-picture"
+     },
+     "twice-token": {
+      "path": "plans/jobs/P051-T/twice_token@2x.png",
+      "sha256": "unmeasured-legacy-picture"
+     }
+    },
+    "carry_in": [
+     {
+      "node": "tray",
+      "state": {
+       "visible": true,
+       "pose": "centre overhead, push continues Unit 2"
+      }
+     },
+     {
+      "node": "dictionary-closed",
+      "state": {
+       "visible": true,
+       "pose": "upper left overhead"
+      }
+     },
+     {
+      "node": "crt-computer",
+      "state": {
+       "visible": true,
+       "pose": "cut off right edge overhead"
+      }
+     }
+    ],
+    "carry": [
+     {
+      "node": "dictionary-closed",
+      "from": "B010",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md book cropped top-left whole unit P4-P26"
+     },
+     {
+      "node": "tray",
+      "from": "B010",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md tray stage whole unit P4-P26"
+     },
+     {
+      "node": "number-line",
+      "from": "B010",
+      "until": "B015",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md line P4-P14, cleared for size guide"
+     },
+     {
+      "node": "numerals-248",
+      "from": "B010",
+      "until": "B015",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md numerals P4-P14"
+     },
+     {
+      "node": "canoe-sticker",
+      "from": "B016",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md size-order stickers P16-P26 (earlier spans end in-beat)"
+     },
+     {
+      "node": "yacht-sticker",
+      "from": "B016",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md size-order stickers P16-P26"
+     },
+     {
+      "node": "galleon-sticker",
+      "from": "B016",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md size-order stickers P16-P26"
+     },
+     {
+      "node": "size-guide",
+      "from": "B016",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md guide P15-P26 into Unit 3"
+     },
+     {
+      "node": "era-tag",
+      "from": "B017",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md c. 1600 tag P17-P26"
+     },
+     {
+      "node": "order-register",
+      "from": "B019",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md register P23-P26"
+     },
+     {
+      "node": "counter-4",
+      "from": "B019",
+      "until": "B020",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md counter recap P22-P25"
+     },
+     {
+      "node": "brass-rule",
+      "from": "B013",
+      "until": "B014",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md rule P8-P11, ends B015"
+     },
+     {
+      "node": "twice-token",
+      "from": "B013",
+      "until": "B014",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md TARGET token P8-P11, ends B015"
+     },
+     {
+      "node": "index-arrow",
+      "from": "B016",
+      "until": "B018",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md arrow to carriage marker P16-P21"
+     },
+     {
+      "node": "leaf-card",
+      "from": "B020",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md map cards P24-P26"
+     },
+     {
+      "node": "key-card",
+      "from": "B020",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md map cards P24-P26"
+     },
+     {
+      "node": "keeper-box",
+      "from": "B020",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md keeper P25-P26"
+     },
+     {
+      "node": "red-ribbon",
+      "from": "B020",
+      "until": "B021",
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md ribbon P25-P26"
+     }
+    ],
+    "carry_out": [
+     {
+      "node": "tray",
+      "state": {
+       "visible": true,
+       "pose": "overhead, camera lift Unit 3 excluded"
+      }
+     },
+     {
+      "node": "size-guide",
+      "state": {
+       "visible": true,
+       "pose": "lower tray, register set in"
+      }
+     },
+     {
+      "node": "era-tag",
+      "state": {
+       "visible": true,
+       "pose": "top centre with red ribbon"
+      }
+     },
+     {
+      "node": "order-register",
+      "state": {
+       "visible": true,
+       "pose": "three teal keys, keeper on galleon key"
+      }
+     },
+     {
+      "node": "readout-chip-8",
+      "state": {
+       "visible": true,
+       "pose": "lower right under register"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "B010",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4 #B010",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the lookup",
+       "move": "hold",
+       "why": "computer handed a number follows it to a word",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "number-line",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "thin dark-green ticked line across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "numerals-248",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         4.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         4.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label cream",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         4.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "counter-4",
+        "role": "element",
+        "time": [
+         1.0,
+         4.6
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "round dark-green counter with cream 4 arrives below printed 4",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4"
+       },
+       {
+        "id": "lookup-stroke",
+        "role": "motion",
+        "time": [
+         1.2,
+         4.5
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "thin brass stroke runs from 4 up to yacht label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "fade"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B011",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5 #B011",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the name tag",
+       "move": "hold",
+       "why": "green label plus free counter together name the yacht",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "number-line",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "thin dark-green ticked line across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "numerals-248",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         3.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         3.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label dark green, name-tag state",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         3.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "counter-4",
+        "role": "element",
+        "time": [
+         0.0,
+         3.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "counter rises onto line right of 4, brass eyelet, not yet tied",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       },
+       {
+        "id": "yacht-label-green",
+        "role": "motion",
+        "time": [
+         1.0,
+         3.4
+        ],
+        "entry": {
+         "kind": "morph"
+        },
+        "why": "yacht label turns dark green with cream letters on name tag",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P5"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B012",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7 #B012",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6-P7",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "only the numbers",
+       "move": "hold",
+       "why": "bare 2, 4, 8 held still; empty felt is the question",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+       },
+       {
+        "id": "number-line",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "thin dark-green ticked line across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+       },
+       {
+        "id": "numerals-248",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         0.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "boats and labels lift away at beat start",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "slide"
+        }
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         0.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "boats and labels lift away at beat start",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "slide"
+        }
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         0.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "boats and labels lift away at beat start",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "slide"
+        }
+       },
+       {
+        "id": "counter-4",
+        "role": "element",
+        "time": [
+         0.0,
+         0.6
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "counter leaves with the boats",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "slide"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B013",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9 #B013",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8-P9",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "twice is arithmetic",
+       "move": "hold",
+       "why": "brass rule measures 4 then 8; twice token anchored to numerals (TARGET)",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+       },
+       {
+        "id": "number-line",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "thin dark-green ticked line across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+       },
+       {
+        "id": "numerals-248",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+       },
+       {
+        "id": "brass-rule",
+        "role": "element",
+        "time": [
+         0.3,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "folding rule hinged at 4 swings second leg to 8, then lies straight 0-8",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8"
+       },
+       {
+        "id": "twice-token",
+        "role": "element",
+        "time": [
+         2.2,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "TARGET quoted twice token in numeral ink between 4 and 8, stays put",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "asset": "twice-token"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         3.4,
+         7.2
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "yacht returns above 4 after rule straightens",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         3.4,
+         7.2
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "galleon returns above 8; canoe absent",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P9"
+       },
+       {
+        "id": "rule-swing",
+        "role": "motion",
+        "time": [
+         0.3,
+         2.6
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "second leg swings up toward 8 measuring the doubling",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "pulse-twice-token",
+        "role": "pulse",
+        "time": [
+         {
+          "word": "B013.w08",
+          "off": -0.02
+         },
+         3.2
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "TARGET token pulses just before spoken twice",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P8",
+        "at": {
+         "word": "B013.w08",
+         "off": -0.02
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B014",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11 #B014",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10-P11",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "trading labels",
+       "move": "hold",
+       "why": "boats trade places, rule numerals and token do not move",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "number-line",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "thin dark-green ticked line across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "numerals-248",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "brass-rule",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "rule straight 0-8, unmoved by trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "twice-token",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "TARGET token stays between 4 and 8 while labels trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "asset": "twice-token"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         8.0
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "canoe returns, crosses near 4, settles over 8",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         8.0
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "yacht crosses near 4, settles over 4",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         8.0
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "galleon lifts high to centre, settles over 2",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10"
+       },
+       {
+        "id": "label-trade",
+        "role": "motion",
+        "time": [
+         1.4,
+         4.5
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "trade motion above line on trade two labels",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "pulse-twice-token",
+        "role": "pulse",
+        "time": [
+         {
+          "word": "B014.w13",
+          "off": -0.02
+         },
+         4.6
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "TARGET token pulses once on canoe is twice a yacht",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P11",
+        "at": {
+         "word": "B014.w13",
+         "off": -0.02
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B015",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14 #B015",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12-P14",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "twice belongs to the numbers",
+       "move": "hold",
+       "why": "anything over 8; token pulses, ink link 4-8, cards dim then clear",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+       },
+       {
+        "id": "number-line",
+        "role": "environment",
+        "time": [
+         0.0,
+         14.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "thin dark-green ticked line across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+       },
+       {
+        "id": "numerals-248",
+        "role": "element",
+        "time": [
+         0.0,
+         14.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "green numerals 2, 4, 8 printed under line; never move in trade",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12"
+       },
+       {
+        "id": "brass-rule",
+        "role": "element",
+        "time": [
+         0.0,
+         14.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "rule stays, leaves at beat end taking token with it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P14"
+       },
+       {
+        "id": "twice-token",
+        "role": "element",
+        "time": [
+         0.0,
+         14.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "TARGET token stays between 4 and 8, leaves with rule",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "asset": "twice-token"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         8.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "galleon over 2, card dims then clears",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         8.4
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "yacht over 4, card dims then clears",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         1.0
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "canoe over 8 replaced by anything label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "slide"
+        }
+       },
+       {
+        "id": "anything-label",
+        "role": "element",
+        "time": [
+         1.0,
+         8.4
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "brass setting tool lowers cream anything label over 8",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "ink-link-4-8",
+        "role": "element",
+        "time": [
+         5.0,
+         14.4
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "TARGET curved ink link draws under numerals 4 to 8",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13"
+       },
+       {
+        "id": "setting-tool",
+        "role": "motion",
+        "time": [
+         0.8,
+         3.0
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "small brass tool comes down top right, lowers label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P12",
+        "exit": {
+         "kind": "slide"
+        }
+       },
+       {
+        "id": "cards-dim",
+        "role": "motion",
+        "time": [
+         5.0,
+         8.4
+        ],
+        "entry": {
+         "kind": "fade"
+        },
+        "why": "word cards dim slightly as twice belongs to numbers",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "pulse-twice-token",
+        "role": "pulse",
+        "time": [
+         {
+          "word": "B015.w15",
+          "off": -0.02
+         },
+         6.0
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "TARGET token pulses on that twice belongs to the numbers",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P13",
+        "at": {
+         "word": "B015.w15",
+         "off": -0.02
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B016",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16 #B016",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15-P16",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "a size guide",
+       "move": "hold",
+       "why": "empty tray, guide slides in, farther right means larger",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15"
+       },
+       {
+        "id": "size-guide",
+        "role": "environment",
+        "time": [
+         1.1,
+         "carry"
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "TARGET timing guide slides in on choose numbers more carefully, in by order by size",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P15"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         3.4,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "small canoe above left stop, cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         3.4,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "medium yacht above middle stop, cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         3.4,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "large galleon above right stop, cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+       },
+       {
+        "id": "index-arrow",
+        "role": "element",
+        "time": [
+         5.9,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "brass index arrow on track",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16"
+       },
+       {
+        "id": "arrow-travel",
+        "role": "motion",
+        "time": [
+         5.9,
+         7.6
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "arrow travels right on farther right means larger",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P16",
+        "exit": {
+         "kind": "fade"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B017",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18 #B017",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17-P18",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the era",
+       "move": "hold",
+       "why": "c. 1600 tag is a second idea the size line cannot hold",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "size-guide",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden plank, green track, three stops across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label cream",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "index-arrow",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "arrow at right end, becomes carriage marker under galleon",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18"
+       },
+       {
+        "id": "era-tag",
+        "role": "element",
+        "time": [
+         1.6,
+         "carry"
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "cream c. 1600 tag on brass clip drops top centre, up-left of galleon",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P17"
+       },
+       {
+        "id": "arrow-to-carriage",
+        "role": "motion",
+        "time": [
+         4.5,
+         7.0
+        ],
+        "entry": {
+         "kind": "morph"
+        },
+        "why": "arrow becomes left-right carriage marker on where could you move it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P18"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B018",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21 #B018",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19-P21",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "every move is a size move",
+       "move": "hold",
+       "why": "label slides left and right; both moves change size",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "size-guide",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden plank, green track, three stops across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label cream",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "index-arrow",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "carriage marker between stops, then runs right, settles right",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P20"
+       },
+       {
+        "id": "era-tag",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "c. 1600 tag never moves",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19"
+       },
+       {
+        "id": "galleon-label-slide",
+        "role": "motion",
+        "time": [
+         0.4,
+         7.4
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "galleon label slides left toward yacht, back right; sticker stays right end",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P19",
+        "exit": {
+         "kind": "fade"
+        }
+       },
+       {
+        "id": "teal-arrow-right",
+        "role": "motion",
+        "time": [
+         3.6,
+         5.2
+        ],
+        "entry": {
+         "kind": "draw"
+        },
+        "why": "short teal arrow as marker runs right, size larger",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P20",
+        "exit": {
+         "kind": "fade"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "B019",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23 #B019",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22-P23",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the recap",
+       "move": "hold",
+       "why": "green label and clasped 4 recall B011; register keys for one aspect",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "size-guide",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden plank, green track, three stops across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label dark green, name-tag state",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "era-tag",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "c. 1600 tag holds top centre",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "counter-4",
+        "role": "element",
+        "time": [
+         0.6,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "4 counter tied to green yacht label by brass clasp, then moves beside era tag",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       },
+       {
+        "id": "order-register",
+        "role": "element",
+        "time": [
+         4.6,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "three teal keys in brass wells under stops; galleon key cream knob only",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P23"
+       },
+       {
+        "id": "yacht-label-green",
+        "role": "motion",
+        "time": [
+         0.6,
+         3.2
+        ],
+        "entry": {
+         "kind": "morph"
+        },
+        "why": "yacht label turns dark green again on identify a word",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P22"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B020",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25 #B020",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24-P25",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "the open question",
+       "move": "hold",
+       "why": "map cards, keeper box and red ribbon set up second number",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "size-guide",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden plank, green track, three stops across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label cream",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "era-tag",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "c. 1600 tag holds beside galleon",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "counter-4",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "counter beside era tag holds",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "order-register",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "register keys hold in guide",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "leaf-card",
+        "role": "element",
+        "time": [
+         1.2,
+         "carry"
+        ],
+        "entry": {
+         "kind": "grow"
+        },
+        "why": "leaf card folds open on bare wood left edge outside tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "key-card",
+        "role": "element",
+        "time": [
+         1.2,
+         "carry"
+        ],
+        "entry": {
+         "kind": "grow"
+        },
+        "why": "key card folds open beside leaf card",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P24"
+       },
+       {
+        "id": "keeper-box",
+        "role": "element",
+        "time": [
+         4.6,
+         "carry"
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "small brass keeper box closes around galleon key",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25"
+       },
+       {
+        "id": "red-ribbon",
+        "role": "element",
+        "time": [
+         4.8,
+         "carry"
+        ],
+        "entry": {
+         "kind": "slide"
+        },
+        "why": "small red ribbon drops from c. 1600 tag beside galleon",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P25"
+       }
+      ]
+     }
+    },
+    {
+     "id": "B021",
+     "visual": {
+      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 #B021",
+      "legacy_picture": true,
+      "background": {
+       "asset": "workshop-table",
+       "src": "plans/context/VISUAL_COMPARTMENTS.md units 1-4 legacy; plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+      },
+      "camera": {
+       "move": "hold",
+       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
+       "keys": [
+        {
+         "at": 0.0,
+         "pose": "locked overhead tray, book cropped top-left"
+        }
+       ]
+      },
+      "choreography": {
+       "idea": "hinge-out",
+       "move": "hold",
+       "why": "readout chip writes galleon size number; Unit 3 lift excluded",
+       "src": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md"
+      },
+      "layers": [
+       {
+        "id": "dictionary-closed",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "closed red book cropped corner top-left, parked whole unit",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "tray",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "pale-green rimmed felt tray fills frame; every change happens on it",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "size-guide",
+        "role": "environment",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden plank, green track, three stops across lower tray",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "canoe-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "wooden canoe die-cut sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "yacht-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "white motor-yacht sticker; label cream",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "galleon-sticker",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "tall-masted galleon sticker with cream label",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "era-tag",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "c. 1600 tag holds",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "order-register",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "register holds; keeper on galleon key",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "keeper-box",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "keeper box around galleon key holds",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "red-ribbon",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "red ribbon beside galleon holds",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "leaf-card",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "leaf card open at left edge holds",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "key-card",
+        "role": "element",
+        "time": [
+         0.0,
+         "carry"
+        ],
+        "entry": {
+         "kind": "carry"
+        },
+        "why": "key card open at left edge holds",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       },
+       {
+        "id": "readout-chip-8",
+        "role": "element",
+        "time": [
+         0.9,
+         1.4
+        ],
+        "entry": {
+         "kind": "pop"
+        },
+        "why": "[8] readout chip lower right under register on you guessed it right",
+        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
