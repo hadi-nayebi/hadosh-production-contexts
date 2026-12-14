@@ -22,6 +22,93 @@
       "written": {
         "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below."
       },
+      "words": [
+        {
+          "id": "B037.w01",
+          "word": "Let",
+          "onset_s": 0.32
+        },
+        {
+          "id": "B037.w02",
+          "word": "this",
+          "onset_s": 0.43
+        },
+        {
+          "id": "B037.w03",
+          "word": "grid",
+          "onset_s": 0.57
+        },
+        {
+          "id": "B037.w04",
+          "word": "mark",
+          "onset_s": 0.83
+        },
+        {
+          "id": "B037.w05",
+          "word": "a",
+          "onset_s": 1.23
+        },
+        {
+          "id": "B037.w06",
+          "word": "reference",
+          "onset_s": 1.43
+        },
+        {
+          "id": "B037.w07",
+          "word": "speed.",
+          "onset_s": 1.69
+        },
+        {
+          "id": "B037.w08",
+          "word": "The",
+          "onset_s": 2.47
+        },
+        {
+          "id": "B037.w09",
+          "word": "speedboat",
+          "onset_s": 2.53
+        },
+        {
+          "id": "B037.w10",
+          "word": "points",
+          "onset_s": 3.05
+        },
+        {
+          "id": "B037.w11",
+          "word": "above",
+          "onset_s": 3.27
+        },
+        {
+          "id": "B037.w12",
+          "word": "it.",
+          "onset_s": 3.57
+        },
+        {
+          "id": "B037.w13",
+          "word": "The",
+          "onset_s": 4.07
+        },
+        {
+          "id": "B037.w14",
+          "word": "slower",
+          "onset_s": 4.19
+        },
+        {
+          "id": "B037.w15",
+          "word": "houseboat",
+          "onset_s": 4.49
+        },
+        {
+          "id": "B037.w16",
+          "word": "points",
+          "onset_s": 4.97
+        },
+        {
+          "id": "B037.w17",
+          "word": "below.",
+          "onset_s": 5.27
+        }
+      ],
       "timing": {
         "src": [
           269.78815,
@@ -142,6 +229,83 @@
       "written": {
         "narration": "What would our map look like if we gave every vessel a number for speed?"
       },
+      "words": [
+        {
+          "id": "B039.w01",
+          "word": "What",
+          "onset_s": 0.67
+        },
+        {
+          "id": "B039.w02",
+          "word": "would",
+          "onset_s": 0.85
+        },
+        {
+          "id": "B039.w03",
+          "word": "our",
+          "onset_s": 0.93
+        },
+        {
+          "id": "B039.w04",
+          "word": "map",
+          "onset_s": 1.03
+        },
+        {
+          "id": "B039.w05",
+          "word": "look",
+          "onset_s": 1.19
+        },
+        {
+          "id": "B039.w06",
+          "word": "like",
+          "onset_s": 1.45
+        },
+        {
+          "id": "B039.w07",
+          "word": "if",
+          "onset_s": 1.65
+        },
+        {
+          "id": "B039.w08",
+          "word": "we",
+          "onset_s": 1.97
+        },
+        {
+          "id": "B039.w09",
+          "word": "gave",
+          "onset_s": 2.15
+        },
+        {
+          "id": "B039.w10",
+          "word": "every",
+          "onset_s": 2.29
+        },
+        {
+          "id": "B039.w11",
+          "word": "vessel",
+          "onset_s": 2.59
+        },
+        {
+          "id": "B039.w12",
+          "word": "a",
+          "onset_s": 2.97
+        },
+        {
+          "id": "B039.w13",
+          "word": "number",
+          "onset_s": 3.27
+        },
+        {
+          "id": "B039.w14",
+          "word": "for",
+          "onset_s": 3.53
+        },
+        {
+          "id": "B039.w15",
+          "word": "speed?",
+          "onset_s": 3.79
+        }
+      ],
       "visual": {
         "layers": [
           {
@@ -7591,10 +7755,11 @@
     },
     "pulse-speedboat-b037": {
       "type": "pulse",
-      "at": [
-        "say-speedboat-b037",
-        -0.15
-      ],
+      "at": {
+        "beat": "B037",
+        "word_id": "B037.w09",
+        "offset_s": 0.0679
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
@@ -7603,10 +7768,11 @@
     },
     "pulse-houseboat-b037": {
       "type": "pulse",
-      "at": [
-        "say-houseboat-b037",
-        -0.15
-      ],
+      "at": {
+        "beat": "B037",
+        "word_id": "B037.w15",
+        "offset_s": 0.108
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
@@ -7654,10 +7820,11 @@
     },
     "pulse-map-b039": {
       "type": "pulse",
-      "at": [
-        "say-map-b039",
-        -0.15
-      ],
+      "at": {
+        "beat": "B039",
+        "word_id": "B039.w04",
+        "offset_s": -0.017
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
@@ -7666,10 +7833,11 @@
     },
     "pulse-arrows-b041": {
       "type": "pulse",
-      "at": [
-        "say-arrows-b041",
-        -0.15
-      ],
+      "at": {
+        "beat": "B041",
+        "word_id": "B041.w03",
+        "offset_s": 0.1125
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
@@ -7678,10 +7846,11 @@
     },
     "pulse-houseboat-b042": {
       "type": "pulse",
-      "at": [
-        "say-houseboat-b042",
-        -0.15
-      ],
+      "at": {
+        "beat": "B042",
+        "word_id": "B042.w04",
+        "offset_s": 0.145013
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
@@ -7690,10 +7859,11 @@
     },
     "pulse-cutter-b042": {
       "type": "pulse",
-      "at": [
-        "say-cutter-b042",
-        -0.15
-      ],
+      "at": {
+        "beat": "B042",
+        "word_id": "B042.w07",
+        "offset_s": 0.065013
+      },
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
@@ -7714,14 +7884,7 @@
       "sync": "peak = at+attack = 267.6652 = onset -20 ms; house shape 0.10/0.15/0.20, one pulse per mention per object | AUDIO-PULSE-ANCHOR-REDO row 33211: at={beat,word_id,offset_s} peak=word onset+offset_s, resolved by sequence resolver; was say-cue 281.546325"
     }
   },
-  "cues": {
-    "say-speedboat-b037": 272.38605,
-    "say-houseboat-b037": 274.38615,
-    "say-map-b039": 283.033484,
-    "say-arrows-b041": 290.488984,
-    "say-houseboat-b042": 293.338184,
-    "say-cutter-b042": 294.538184
-  },
+  "cues": {},
   "tracks": {},
   "assets": {
     "ravi-b036": {
