@@ -359,3 +359,37 @@ Consequence: once landed on staging, stage_writer JSON enqueues from a tree with
 this validator refuse until the 17 errors are fixed — a fix row for the early
 clips (trim head silence via sourceStart, speech onset unchanged) + B032/B060/B006/
 B018 window ends is the next step; gate re-audit after promotion.
+
+## Re-audit 2026-12-14 02:41 EST — row 34479 AUDIO-GATE-REAUDIT-0236
+
+Verdict: **FAIL — AUDIO-BASE-100 is still not 100%. Gate stays pending; LAYER-BG
+rows stay parked** (30 rows status parked with waiting_for AUDIO-BASE-100,
+measured by grep this run). Redos 33211 + 33258 are both done effective-yes
+(fm 02:12 / 02:17 EST), but their own honest remainders are gate blockers, and
+the fixes they and the defect rows landed are staging enqueues — live is
+unchanged since 00:44 EST, so no check below passes on the live tree yet.
+
+Fresh measurement this run (not copied): `validate_scene.py --no-smooth` on
+staging tree work/33258-root (195 beats) exit 1, **17 errors / 43 warnings**;
+`test_compartments.py` 46/46 PASS. That tree predates row 33211's pulse
+anchoring (INFO anchored_pulses=0 legacy_pulses=30 there; 33211's tree
+reports anchored=7 legacy=23), so combined staging = 7 anchored / 23 legacy
+plus the 17 errors.
+
+| # | Original check | Verdict 2026-12-14 |
+|---|---|---|
+| 1 | 195 beats, own takes, pauses JSON values, one music bed | PASS on staging (195 beats, runtime 1199.476 s); B036/B038 locked wording fixed on staging only (24562 done eff-yes), live still old wording |
+| 1 | Music seams (4 weak joins) | OPEN — row 19720 AUDIO-MUSIC parked, lane main, ear-listen at B049/B078/B087.1/B095.1 joins + live promotion main-owned |
+| 2 | Narration overlap / beat-start validator exit 0 | **FAIL** — wired by 33258 (eff-yes) and now honestly errors: 8 early starts (B003/B006x2/B007/B009x2/B010/B012) + 9 speech-past-window cuts (B006 hadi, B018, B032-01..04, B060) = 17 errors. Fix row 34693 minted this run, lane dispatcher, T0 |
+| 3 | Pace 4.8–5.4 | PASS by decision/retake: early accept-approved (24642 done), late 9 retakes in band enqueued (24682 done); staging-only until promotion |
+| 3 | ASR word-exact | PARTIAL — B094.1/B094.3 retakes + B010/B032-05 hadi drop enqueued (24722); B103.4 current take base.en still hears "gas" (small.en "guess"), candidate k_caps_comma116 both-models exact, ear+swap owed. Row 19800 done eff-yes on ASR evidence; open follow-up row 34787 minted this run, lane main |
+| 3 | Loudness spread ≤3 LU | PASS on staging (24762 done: spread 0.32 LU main, TP ≤ −1.00 dBTP); staging-only |
+| 4 | Word onsets + every pulse word-ID anchored | **FAIL film-wide** — onset tables 195 beats, B038 7 pulses anchored (33211 eff-yes), but legacy_pulses=23 on beats without word tables. Fix row 34740 minted this run, lane dispatcher, T0 |
+| 5 | Voice-mode speech-onset parity (B032-01 0.418 s breach) | OPEN/unverified on current staging; B032 speech-cut errors ride row 34693 — re-measure parity there |
+| 6 | Frozen picture / root clock | PASS as reported in v99 compartments (migration-owned) |
+
+Remaining blockers, all laned: 34693 AUDIO-VALIDATOR-17ERR-FIX (dispatcher),
+34740 AUDIO-PULSE-LEGACY-23 (dispatcher), 34787 AUDIO-B103-4-EAR-SWAP (main),
+19720 AUDIO-MUSIC (main, parked ear), plus staging→live promotion (main-owned)
+before any staging PASS counts at the gate. Flip AUDIO-BASE-100 done only
+after a re-audit on the promoted live tree passes every check above.

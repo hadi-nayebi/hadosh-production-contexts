@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "ESC-CLAIM-BEFORE-DL-0235",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-CLAIM-BEFORE-DL-0235.md",
+   "context/strategy.py"
+  ],
+  "lines_added": 80,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "ESC-CLAIM-BEFORE-DL-0235.md": [
+    0,
+    2964
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "overflow leads with every due deadline row (other-lane named unclaimable); deadline = latest fm vs waiting_for dl in lane_queue+strategy; planted consumer tests PASS",
+  "enqueued_at": 1797234010.2199264
+ },
+ {
+  "job_id": "N-249-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4043-R.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW 4043 effective:no gaps count 4vs5 no gap ticked; redo 4043-R pending",
+  "enqueued_at": 1797234027.5054164
+ },
+ {
+  "job_id": "AUDIO-GATE-REAUDIT-0236",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-GATE-REAUDIT-0236.md",
+   "jobs/ctx/34479.md",
+   "jobs/ctx/34693.md",
+   "jobs/ctx/34740.md",
+   "jobs/ctx/34787.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    23762,
+    26900
+   ],
+   "AUDIO-GATE-REAUDIT-0236.md": [
+    0,
+    767
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "re-audit FAIL gate stays pending blockers 34693/34740/34787/19720",
+  "enqueued_at": 1797234097.6659539
+ },
+ {
+  "job_id": "ESC-QUEUE-REGEN-0240",
+  "author": "ravi",
+  "files": [
+   "context/noema_next.py",
+   "context/reports/ESC-QUEUE-REGEN-0240.md",
+   "context/strategy.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/34646.md"
+  ],
+  "lines_added": 180,
+  "lines_removed": 168,
+  "beat_bytes": {
+   "ESC-QUEUE-REGEN-0240.md": [
+    0,
+    1087
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "NOEMA_NEXT regen drops held 20308 (range-frozen+HELD skip); strategy flippable backlog 34/35, planted PASS",
+  "enqueued_at": 1797234162.0081384
+ },
+ {
+  "job_id": "SYNC-MERGE-0243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/30712.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]

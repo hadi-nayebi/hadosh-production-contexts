@@ -134,6 +134,12 @@ def main():
         if JSON_GATE_ON and JSON_FAM.match(fam): skipped['JSON-COMPARTMENTS gate'] += 1; return True
         if fam == 'TX' and beatids.ID_FULL_RX.match(beatids.canon(b) or '') and int(beatids.canon(b)[1:4]) <= 65:
             skipped['locked transcript (ALT only)'] += 1; return True                     # Units 1-6 transcripts locked
+        # ESC-QUEUE-REGEN-0240 (n-1177): a RANGE touching frozen beats (20308 beat
+        # B037-B048, remainder frozen B041-B048) and any HELD row must never list;
+        # the exact-beat check above let 20308 through at #4 in the 02:30 regen.
+        if 'HELD' in (r.get('waiting_for') or '').upper(): skipped['held'] += 1; return True
+        _nums=[int(x) for x in re.findall(r'B0*(\d{1,3})', b.upper())]
+        if _nums and any(41 <= n <= 48 for n in range(min(_nums), max(_nums)+1)): skipped['frozen'] += 1; return True
         if b in FROZEN or (b[:4] in FROZEN and not b[4:5].isdigit()): skipped['frozen'] += 1; return True
         if b and beatids.is_old_alias(b): skipped['alias'] += 1; return True
         if tf:

@@ -1,29 +1,32 @@
 {
- "t": "2026-12-14 02:32",
+ "t": "2026-12-14 02:43",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 31,
+ "backlog": 36,
+ "backlog_flippable": 34,
+ "backlog_frozen": 1,
+ "backlog_settled": 1,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.5,
- "finished_1h": 101,
- "reviewed_1h": 70,
- "slope_per_h": 7.5,
+ "oldest_h": 0.6,
+ "finished_1h": 112,
+ "reviewed_1h": 76,
+ "slope_per_h": -8.0,
  "review_mode": "NORMAL",
  "claimable": {
-  "context": 28,
+  "context": 29,
   "learning": 2,
   "reviews": 6,
   "noema": 265,
-  "teamwork": 1,
-  "dispatcher": 7
+  "teamwork": 2,
+  "dispatcher": 3
  },
  "review_eligible": {
-  "context": 28,
-  "learning": 31,
-  "reviews": 31,
-  "noema": 30,
-  "teamwork": 30,
-  "dispatcher": 6
+  "context": 33,
+  "learning": 35,
+  "reviews": 35,
+  "noema": 35,
+  "teamwork": 34,
+  "dispatcher": 3
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
@@ -32,124 +35,110 @@
    "id": "AUDIO-U07-PAUSE",
    "lane": "main",
    "dl": "02:45",
-   "mins": 12
+   "mins": 1
   },
   {
    "row": "30712",
    "id": "UPDF-VERIFY-U03-FRAMES-2-R",
    "lane": "noema",
    "dl": "02:50",
-   "mins": 17
+   "mins": 6
   },
   {
    "row": "30752",
    "id": "UPDF-VERIFY-U03-FRAMES-3-R",
    "lane": "noema",
    "dl": "03:00",
-   "mins": 27
+   "mins": 16
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "03:00",
-   "mins": 27
+   "mins": 16
   },
   {
    "row": "33985",
    "id": "ESC-B099-INTEGRATE-0200",
    "lane": "main",
    "dl": "03:00",
-   "mins": 27
-  },
-  {
-   "row": "34312",
-   "id": "ESC-B067-INPUTS-0230",
-   "lane": "dispatcher",
-   "dl": "03:00",
-   "mins": 27
-  },
-  {
-   "row": "34352",
-   "id": "ESC-DRIVE-TOKEN-0230",
-   "lane": "dispatcher",
-   "dl": "03:00",
-   "mins": 27
+   "mins": 16
   }
  ],
  "oldest10": [
-  {
-   "row": "MANIFESTO-0200-1214",
-   "id": "MANIFESTO-0200-1214",
-   "lane": "main",
-   "updated": "2026-12-14 02:00 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": null,
-   "id": "ORCH-AUDIT-2257-R",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:01 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": "1880",
-   "id": "CTX-CLK-B007",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 02:06 EST",
-   "age_h": 0.4
-  },
   {
    "row": "1882",
    "id": "CTX-CLK-B009",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:06 EST",
-   "age_h": 0.4
+   "age_h": 0.6
   },
   {
    "row": "1879",
    "id": "CTX-CLK-B006",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:06 EST",
-   "age_h": 0.4
+   "age_h": 0.6
   },
   {
    "row": "1877",
    "id": "CTX-CLK-B004",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:07 EST",
-   "age_h": 0.4
+   "age_h": 0.6
   },
   {
    "row": "1881",
    "id": "CTX-CLK-B008",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:07 EST",
-   "age_h": 0.4
+   "age_h": 0.6
   },
   {
    "row": "1886",
    "id": "CTX-CLK-B013",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:08 EST",
-   "age_h": 0.4
+   "age_h": 0.6
   },
   {
    "row": "1885",
    "id": "CTX-CLK-B012",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:09 EST",
-   "age_h": 0.4
+   "age_h": 0.6
   },
   {
    "row": "1883",
    "id": "CTX-CLK-B010",
    "lane": "dispatcher",
    "updated": "2026-12-14 02:10 EST",
-   "age_h": 0.4
+   "age_h": 0.6
+  },
+  {
+   "row": "1884",
+   "id": "CTX-CLK-B011",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:11 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "1888",
+   "id": "CTX-CLK-B015",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:11 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "1887",
+   "id": "CTX-CLK-B014",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 02:11 EST",
+   "age_h": 0.5
   }
  ],
- "load_ratio": 3.37,
+ "load_ratio": 1.73,
  "pdf": {
   "U01": {
    "ver": "v9",
