@@ -5,7 +5,8 @@
 For every readable text (texture is never logged) at every sample where it is at least 60% opaque:
   - effective size >= its class minimum: titles 80, must-read 63, secondary (source/inkS tiers) 48
   - its box inside title-safe (90%: 96..1824 x 54..1026)
-  - no two readable boxes overlap
+  - no two readable boxes overlap (words on swarm tiles are checked against each other too)
+  - no swarm tile is drawn over a word that is on screen (cross)
   - no on-screen string says 'learn' (narration may; on-screen claims about the model may not)
 Exit 1 on any failure."""
 import json, sys, re
@@ -20,6 +21,8 @@ def main():
     for s in data:
         t = s['t']; vis = [x for x in s['texts'] if x['alpha'] >= 0.6]
         n += len(vis)
+        cross = [x for x in vis if x.get('cross')]; vis = [x for x in vis if not x.get('cross')]
+        for x in cross: fail('cross', f"{x['id']} over {x['cross']}", t, 'a swarm tile is drawn over a word on screen')
         for x in vis:
             key = f"{x['id']}:{x['text']}"
             if x['px'] < minimum(x['tier']) - 0.5: fail('size', key, t, f"{x['px']:.0f}px < {minimum(x['tier'])} ({x['tier']})")
@@ -29,7 +32,7 @@ def main():
         for i in range(len(vis)):
             for j in range(i+1, len(vis)):
                 a, b = vis[i]['box'], vis[j]['box']
-                if vis[i]['id'] == vis[j]['id']: continue
+                if vis[i]['id'] == vis[j]['id'] and not (vis[i].get('swarm') and vis[j].get('swarm')): continue
                 ox = min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0]); oy = min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1])
                 if ox > 2 and oy > 2: fail('overlap', f"{vis[i]['id']}:{vis[i]['text']} x {vis[j]['id']}:{vis[j]['text']}", t, f'{ox:.0f}x{oy:.0f}px')
     rows = sorted(fails.values(), key=lambda f: f['from'])

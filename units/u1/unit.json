@@ -164,18 +164,18 @@
      [
       42.6,
       [
-       20,
-       40,
-       54
+       0,
+       26,
+       62
       ],
       "inoutquint"
      ],
      [
-      44.4,
+      46.2,
       [
-       21,
-       39,
-       52
+       0.5,
+       25.6,
+       60
       ],
       "sine"
      ],
@@ -304,16 +304,16 @@
       42.6,
       [
        0,
-       19,
+       23.5,
        0
       ],
       "inoutquint"
      ],
      [
-      44.4,
+      46.2,
       [
-       1,
-       19,
+       0.5,
+       23.5,
        0
       ]
      ],
@@ -327,7 +327,7 @@
       "inoutquint"
      ]
     ],
-    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe. For the public-text comparison the small cube sits 2 units in front of the flood cube's centre and the camera stands at x 10 looking at x 4.7: solved so that the drawn silhouettes compare at 0.45 in width and height (true side ratio 669/1474 = 0.454), because perspective otherwise shows the near cube's side face and inflates it.",
+    "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe. For the public-text comparison the small cube sits 2 units in front of the flood cube's centre and the camera stands at x 10 looking at x 4.7: solved so that the drawn silhouettes compare at 0.45 in width and height (true side ratio 669/1474 = 0.454), because perspective otherwise shows the near cube's side face and inflates it. For the word wheel (42.6-46.2) the camera faces the wheel square on, so every word is the same size and sharp; the aperture closes so the month cube behind stays sharp too.",
     "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them"
    },
    "fog": {
@@ -375,7 +375,15 @@
      ],
      [
       42.6,
-      58
+      42
+     ],
+     [
+      46.2,
+      42
+     ],
+     [
+      47.2,
+      60
      ]
     ],
     "aperture": [
@@ -401,6 +409,22 @@
      ],
      [
       16.2,
+      2
+     ],
+     [
+      41.1,
+      2
+     ],
+     [
+      42.6,
+      0.6
+     ],
+     [
+      46.2,
+      0.6
+     ],
+     [
+      47.2,
       2
      ]
     ]
@@ -888,12 +912,12 @@
          [
           16,
           20,
-          12
+          6
          ],
          [
           36,
           18,
-          24
+          14
          ],
          [
           70,
@@ -916,7 +940,7 @@
        }
       }
      ],
-     "why": "one token becomes 3.2 quadrillion: copies appear across the sky as the camera pulls back from the first one, then they condense into Google's month as one cube of the same tiles (2648 tiles stand for 3.2e15 at true side 1474 m), then the cube opens into the river of chapter 2",
+     "why": "one token becomes 3.2 quadrillion: copies appear across the sky as the camera pulls back from the first one, then they condense into Google's month as one cube of the same tiles (2648 tiles stand for 3.2e15 at true side 1474 m), then the cube opens into the river of chapter 2 The river leaves behind the word wheel (it stays deeper than the wheel until it is clear of it), so it never crosses a word.",
      "streakMin": 1.2,
      "inset_why": "each cube lattice is inset by one tile size so the outside edge of the drawn tiles equals the true side; without it the small cubes look up to 6% too big because every tile adds the same half tile to each face"
     },
@@ -1413,49 +1437,89 @@
         "kind": "stream",
         "points": [
          [
-          -26,
-          22,
-          -2
+          15.0,
+          20,
+          0.0
          ],
          [
-          0,
-          22,
-          0
+          13.86,
+          20,
+          5.74
          ],
          [
-          26,
-          22,
-          2
+          10.61,
+          20,
+          10.61
          ],
          [
-          31,
-          22,
-          10
+          5.74,
+          20,
+          13.86
          ],
          [
-          24,
-          22,
-          19
+          0.0,
+          20,
+          15.0
          ],
          [
-          0,
-          22,
-          21
+          -5.74,
+          20,
+          13.86
          ],
          [
-          -24,
-          22,
-          19
+          -10.61,
+          20,
+          10.61
          ],
          [
-          -31,
-          22,
-          10
+          -13.86,
+          20,
+          5.74
          ],
          [
-          -26,
-          22,
-          -2
+          -15.0,
+          20,
+          0.0
+         ],
+         [
+          -13.86,
+          20,
+          -5.74
+         ],
+         [
+          -10.61,
+          20,
+          -10.61
+         ],
+         [
+          -5.74,
+          20,
+          -13.86
+         ],
+         [
+          -0.0,
+          20,
+          -15.0
+         ],
+         [
+          5.74,
+          20,
+          -13.86
+         ],
+         [
+          10.61,
+          20,
+          -10.61
+         ],
+         [
+          13.86,
+          20,
+          -5.74
+         ],
+         [
+          15.0,
+          20,
+          -0.0
          ]
         ],
         "speed": 16,
@@ -1471,34 +1535,34 @@
         1
        ],
        [
-        "@N10.same",
+        "@N10.same-0.1",
         1
        ],
        [
-        "@N10.passing+0.3",
+        "@N10.same+0.4",
         0.28,
         "inoutquint"
        ],
        [
-        44.37,
+        45.6,
         0.28
        ],
        [
-        45.4,
+        46.6,
         0,
         "in"
        ]
       ]
      },
-     "why": "'more than ten times that whole estimate': ten copies of the cream cube in a row, then flattened into ten slabs that fill Google's month; then the same words circulate through it again and again; dims to a soft background stream while the word tiles pass, so no tile covers a word",
+     "why": "'more than ten times that whole estimate': ten copies of the cream cube in a row, then flattened into ten slabs that fill Google's month; then the same words circulate through it again and again; dims to a soft background stream while the word tiles pass, so no tile covers a word The stream circles the cube at radius 15, behind the word wheel (which stands 20 units in front), so it never passes in front of a word.",
      "streakMin": 1.2
     },
     {
      "type": "swarm",
      "id": "word-loop",
-     "count": 14,
+     "count": 6,
      "asset": "papertile",
-     "size": 4.4,
+     "size": 6.6,
      "seed": 12,
      "wordMin": 150,
      "wordScale": 0.42,
@@ -1509,15 +1573,7 @@
       "and",
       "to",
       "in",
-      "is",
-      "that",
-      "it",
-      "for",
-      "you",
-      "on",
-      "with",
-      "as",
-      "was"
+      "is"
      ],
      "in": {
       "at": "@N10.same",
@@ -1525,68 +1581,26 @@
       "preset": "fade"
      },
      "out": {
-      "at": "@N10:end+0.4",
+      "at": 46.6,
       "dur": "std"
      },
      "formations": [
       {
        "at": 0,
        "shape": {
-        "kind": "stream",
-        "points": [
-         [
-          -26,
-          22,
-          -2
-         ],
-         [
-          0,
-          22,
-          0
-         ],
-         [
-          26,
-          22,
-          2
-         ],
-         [
-          31,
-          22,
-          10
-         ],
-         [
-          24,
-          22,
-          19
-         ],
-         [
-          0,
-          22,
-          21
-         ],
-         [
-          -24,
-          22,
-          19
-         ],
-         [
-          -31,
-          22,
-          10
-         ],
-         [
-          -26,
-          22,
-          -2
-         ]
+        "kind": "ring",
+        "plane": "xy",
+        "center": [
+         0,
+         24,
+         20
         ],
-        "speed": 16,
-        "spread": 2.4,
-        "flat": true
+        "radius": 9,
+        "spin": -2.73
        }
       }
      ],
-     "why": "close to the camera, the passing tiles carry the most common English words: the same words, passing through again and again; fewer, larger tiles so each word reads at 63 px or more, and words show only inside title-safe"
+     "why": "'the same words, passing through again and again': the six most common English words ride an upright wheel in front of Google's month, facing the camera, so every tile is the same distance away, in focus and readable; one turn takes 2.3 s, so each word comes round twice before the shot moves on (review 2, blocker 2). Tiles carry no streak and nothing passes in front of them."
     },
     {
      "type": "label3d",

@@ -503,7 +503,9 @@ const Q = (() => {
         const col = i % cols, row = Math.floor(i/cols) % rows; const x = (col - (cols-1)/2)*gx, y = ((rows-1)/2 - row)*gy;
         return shape.plane === 'xz' ? [c[0]+x, c[1], c[2]+y] : [c[0]+x, c[1]+y, c[2]]; }
       case 'list': { const p = shape.points[i % shape.points.length]; return p; }
-      case 'ring': { const c = shape.center, R = shape.radius; const a = i/N*6.2832 + (t*(shape.spin||0)); return [c[0]+R*Math.cos(a), c[1] + (shape.wobble||0)*Math.sin(a*3+t), c[2]+R*Math.sin(a)]; }
+      case 'ring': { const c = shape.center, R = shape.radius; const a = i/N*6.2832 + (t*(shape.spin||0));
+        if (shape.plane === 'xy') return [c[0]+R*Math.cos(a), c[1]+R*Math.sin(a), c[2] + (shape.wobble||0)*Math.sin(a*3+t)];   // an upright wheel facing the camera
+        return [c[0]+R*Math.cos(a), c[1] + (shape.wobble||0)*Math.sin(a*3+t), c[2]+R*Math.sin(a)]; }
       case 'text': { const P = textPoints(shape); return P[i % P.length]; }
       case 'path': case 'stream': {
         const loop = shape.kind === 'stream' || shape.loop; const speed = shape.speed || 0; const pts = shape.points;
@@ -550,6 +552,10 @@ const Q = (() => {
         if (streak) { const L = Math.min(Math.hypot(...streak)*(e.streak||1), px*4); const a = Math.atan2(streak[1], streak[0]);
           const gr = ctx.createLinearGradient(sx - L*Math.cos(a), sy - L*Math.sin(a), sx, sy); gr.addColorStop(0, 'rgba(255,170,70,0)'); gr.addColorStop(1, e.streakColor || 'rgba(255,184,90,0.55)');
           ctx.strokeStyle = gr; ctx.lineWidth = px*0.55; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx - L*Math.cos(a), sy - L*Math.sin(a)); ctx.lineTo(sx, sy); ctx.stroke(); }
+        // QA: a tile drawn over a word that is already on screen is a crossing (the swarm passes in front of a label)
+        if (film.qa && film.qa._words && ctx.globalAlpha > 0.31) { const tb = [sx - px/2, sy - px/2, px, px];
+          for (const wb of film.qa._words) { const b = wb.box; const ox = Math.min(tb[0]+tb[2], b[0]+b[2]) - Math.max(tb[0], b[0]), oy = Math.min(tb[1]+tb[3], b[1]+b[3]) - Math.max(tb[1], b[1]);
+            if (ox > 8 && oy > 8) film.qa.push({id: e.id, cross: wb.id + ':' + wb.text, text: '', tier: 'cross', px: 999, alpha: 1, box: tb}); } }
         const img = film.blurred(imgId, lvl); const pad = img._pad ? img._pad*px : 0; const h = px*(img.height - (img._pad? 2*img._pad*128 : 0))/(img.width - (img._pad ? 2*img._pad*128 : 0));
         if (rotA) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(rotA); ctx.drawImage(img, -px/2 - pad, -h/2 - pad, px + 2*pad, h + 2*pad); ctx.restore(); }
         else ctx.drawImage(img, sx - px/2 - pad, sy - h/2 - pad, px + 2*pad, h + 2*pad);
@@ -560,7 +566,9 @@ const Q = (() => {
           const S = film.safe || [96, 54, 1824, 1026]; const hw = mw*sc/2, hh = fsz*sc*0.6;
           const margin = Math.min(sx - hw - S[0], S[2] - (sx + hw), sy - hh - S[1], S[3] - (sy + hh)); const wa = clamp(margin/60)*clamp((px - (e.wordMin || 34))/((e.wordMin || 34)*0.08));
           if (wa > 0) { ctx.save(); ctx.globalAlpha *= wa; ctx.textAlign = 'left'; ctx.translate(sx - hw, sy + fsz*0.34*sc); ctx.scale(sc, sc); ctx.fillText(w, 0, 0);
-            film.logText(ctx, {id: e.id, tier: e.wordTier || null}, w, fsz, 0, 0, mw); ctx.restore(); } }
+            film.logText(ctx, {id: e.id, tier: e.wordTier || null}, w, fsz, 0, 0, mw);
+            if (film.qa && film.qa.length) { const q = film.qa[film.qa.length-1]; q.swarm = true; (film.qa._words || (film.qa._words = [])).push(q); }
+            ctx.restore(); } }
       }});
     }
   };
