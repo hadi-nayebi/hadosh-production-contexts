@@ -1,0 +1,360 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0030 liaison: no n since n-1144, r-444 dl00:40 standing; re-own 30352/21888 dl01:00",
+  "enqueued_at": 1797226221.1727033
+ },
+ {
+  "job_id": "ESC-STRATEGY-OLDEST-2250",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31046.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW-LEARN-0043-2 review 31046/30839/30512 effective yes ok4/4/6 wrong0",
+  "enqueued_at": 1797227065.5430515
+ },
+ {
+  "job_id": "ESC-LIVE-B066-PROMO",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LIVE-B066-PROMO.md",
+   "jobs/ctx/31682.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-LIVE-B066-PROMO.md": [
+    0,
+    1589
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "cue port + B066 live 7e15b25d, ear check owed by main",
+  "enqueued_at": 1797227079.8199503
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-12",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27657.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797227084.1204815
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-13",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27697.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797227086.4695327
+ },
+ {
+  "job_id": "ESC-HQAPPEND-GATE-2310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27537.md",
+   "jobs/ctx/27577.md",
+   "jobs/ctx/31206.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW-LEARN-0043-1 review 31206/27537/27577 effective yes ok4/partial0/wrong0 each",
+  "enqueued_at": 1797227096.859735
+ },
+ {
+  "job_id": "CTXREV-0043",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/CTX_RUN.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/10512.md",
+   "jobs/ctx/3008.md",
+   "jobs/ctx/3009.md",
+   "jobs/ctx/3010.md",
+   "jobs/ctx/3011.md",
+   "jobs/ctx/3012.md",
+   "jobs/ctx/3013.md",
+   "jobs/ctx/31086.md",
+   "jobs/ctx/32277.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B010.md": [
+    35244,
+    35634
+   ],
+   "CTX_RUN.md": [
+    40253,
+    40579
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews 31086+10512 eff-yes, RECIPE-STYLE 3008-3013 already-satisfied done, L-705",
+  "enqueued_at": 1797227101.064801
+ },
+ {
+  "job_id": "ATOM-B049-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B049-1.md",
+   "jobs/ctx/32364.md",
+   "jobs/ctx/3650.md",
+   "plan/atoms/ATOM-B049-1.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B049-1.md": [
+    0,
+    783
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN: locked void camera one static key [@B049,0]; EXEC row 32364 minted",
+  "enqueued_at": 1797227132.2848163
+ },
+ {
+  "job_id": "ATOM-B048-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B048-1.md",
+   "jobs/ctx/32404.md",
+   "jobs/ctx/3647.md",
+   "plan/atoms/ATOM-B048-1.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B048-1.md": [
+    0,
+    798
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN: B048 camera entry-move atom (beat-local) + EXEC row 32404 minted",
+  "enqueued_at": 1797227140.6735506
+ },
+ {
+  "job_id": "ATOM-B048-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B048-3.md",
+   "jobs/ctx/32444.md",
+   "jobs/ctx/3649.md",
+   "plan/atoms/ATOM-B048-3.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B048-3.md": [
+    0,
+    931
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN ATOM-B048-3: bracket fade-out plan atom + EXEC row 32444",
+  "enqueued_at": 1797227159.004335
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-11",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27617.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "teamwork audit97",
+  "enqueued_at": 1797227161.503469
+ },
+ {
+  "job_id": "SKEL-U03-AUDIO",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18859.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "teamwork audit97",
+  "enqueued_at": 1797227162.6129441
+ },
+ {
+  "job_id": "UPDF-FIX-U12V2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "teamwork audit97",
+  "enqueued_at": 1797227163.3156443
+ },
+ {
+  "job_id": "ATOM-B048-2",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/reports/ATOM-B048-2.md",
+   "jobs/ctx/32484.md",
+   "jobs/ctx/3648.md",
+   "plan/atoms/ATOM-B048-2.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B048.md": [
+    47295,
+    47617
+   ],
+   "ATOM-B048-2.md": [
+    0,
+    892
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "ATOM-B048-2 plan: B048 space layer plan + EXEC row 32484",
+  "enqueued_at": 1797227170.9690595
+ },
+ {
+  "job_id": "GATE-COMM-REC-ASK-0014",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/GATE-COMM-REC-ASK-0014.md",
+   "jobs/ctx/31896.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "GATE-COMM-REC-ASK-0014.md": [
+    0,
+    546
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "teamwork audit97 gate",
+  "enqueued_at": 1797227177.2892344
+ },
+ {
+  "job_id": "GHOST-2339-2-TERMINAL",
+  "author": "ravi",
+  "files": [
+   "context/reports/GHOST-2339-2-TERMINAL.md",
+   "jobs/ctx/32037.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GHOST-2339-2-TERMINAL.md": [
+    0,
+    757
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "teamwork audit97 ghost terminal",
+  "enqueued_at": 1797227190.1373396
+ },
+ {
+  "job_id": "SYNC-MERGE-0047",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29492.md",
+   "jobs/ctx/29532.md",
+   "jobs/ctx/30392.md",
+   "jobs/ctx/30432.md",
+   "jobs/ctx/30472.md",
+   "jobs/ctx/30552.md",
+   "jobs/ctx/30592.md",
+   "jobs/ctx/30632.md",
+   "jobs/ctx/30672.md",
+   "jobs/ctx/31126.md",
+   "jobs/ctx/31293.md",
+   "jobs/ctx/31427.md"
+  ],
+  "lines_added": 164,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0047",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

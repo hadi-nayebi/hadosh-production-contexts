@@ -61,6 +61,10 @@ def load(path, src):
 def is_ask(m):
     if m['kind'] in ('lesson', 'report', 'ack', 'answer', 'flag-close', 'return', 'manifesto'):
         return False
+    # GATE-COMM-REC-ASK-0014 (M-08): a strategy-rec/orch-audit to main is an ask until main
+    # adopts/rejects it citing its id; adoption silence must count as an open ask, not nowhere.
+    if m['kind'] in ('strategy-rec', 'orch-audit'):
+        return m['to'] == 'main'
     return m['kind'] in ASK_KINDS or bool(ASK_WORDS.search(m['body'][:600]))
 
 
@@ -148,10 +152,13 @@ def selftest():
             dict(src='x', i=1, id='n-2', frm='noema', to='main', kind='discussion', re='', body='Proposal: merge PDFs?', at=t0),
             dict(src='x', i=2, id='r-1', frm='main', to='noema', kind='order', re='n-1', body='Unit 2 first.', at=t0),
             dict(src='x', i=3, id='dash-1', frm='dashboard', to='context', kind='alarm', re='', body='stale?', at=t0, status='acked'),
-            dict(src='x', i=4, id='dash-2', frm='dashboard', to='context', kind='alarm', re='', body='stale2?', at=t0, status='open')]
+            dict(src='x', i=4, id='dash-2', frm='dashboard', to='context', kind='alarm', re='', body='stale2?', at=t0, status='open'),
+            dict(src='x', i=5, id='rec-1', frm='teamwork', to='main', kind='strategy-rec', re='', body='keep SURGE backlog101', at=t0, status='open'),
+            dict(src='x', i=6, id='orch-1', frm='reviews', to='main', kind='orch-audit', re='', body='2 findings gates owed', at=t0, status='open'),
+            dict(src='x', i=7, id='ack-1', frm='main', to='all', kind='ack', re='orch-1', body='adopted orch-1', at=t0)]
     r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
     ids = [f['id'] for f in r['faults']]
-    ok = 'n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids
+    ok = 'n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids and 'orch-1' not in ids
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids)
     return 0 if ok else 1
 

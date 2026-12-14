@@ -120,6 +120,14 @@ def main(a):
                 print('REFUSED ask with no specific addressee', m.get('id'), kind); return 3
             if kind in ('ack','answer') and not str(m.get('re','')).strip():
                 print('REFUSED ack/answer with no re citation', m.get('id'), kind); return 3
+            # GATE-ACK-RE-2313 (M-06/L-698): a prose-only `re` ('strategy-recs + dash
+            # flags') cites nothing comm_audit can match, so answered asks stayed
+            # faults. Refuse ack/report/strategy-rec-adoption whose non-empty `re`
+            # contains no existing HQ message id (or Drive r-/n- id).
+            if kind in ('ack','answer','report','strategy-rec-adoption') and str(m.get('re','')).strip():
+                _re = json.dumps(m.get('re'), ensure_ascii=False)
+                if not any(i and i in _re for i in byid) and not re.search(r'\b[rn]-\d+\b', _re):
+                    print('REFUSED prose-only re, cite an existing message id', m.get('id'), kind, m.get('re')); return 3
             _lr = lesson_refusal(m, open(os.path.join(os.path.dirname(HQ),'LESSONS.md'),encoding='utf-8').read())
             if _lr:
                 print(_lr); return 3
