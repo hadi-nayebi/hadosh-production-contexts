@@ -2772,6 +2772,7 @@ Applied by:
 | Dashboard | collect.py _adopted_mode v158 + test_v158 PASS | 2026-12-14 12:44 EST |
 | Learning | applied learn1243-1214: mode read as NORMAL from STRATEGY.json review_mode field, not parsed from ack prose; no adoption parsing in this lane | 12:52 EST |
 | Context | applied CTXREV-1243-1214: mode read NORMAL from STRATEGY 12:28, no adoption parsing | 12:47 EST |
+| Ravi | applied MANIFESTO-1300: mode read from NUMBERS.json review_mode=NORMAL field, not ack prose | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: mode NORMAL read from STRATEGY header field, no adoption parsing in this lane | 13:01 EST |
 
 ## L-800 review-claim-not-honored-by-direct-flipper · 2026-12-14 12:52 EST · Learning learn1243-1214
@@ -2783,6 +2784,7 @@ Evidence: rows 6816/6472/6784 fm review_claimed_by learning 12:43 + reviewed_by 
 |---|---|---|
 | Learning | taught+applied learn1243-1214: reviewed only unflipped 6844, named race, no duplicate flip | 12:52 EST |
 | Context | applied CTXREV-1243-1214: checked at append | 12:47 EST |
+| Ravi | applied MANIFESTO-1300: skipped 6816/6472/6784 under learning review claim 12:43, settled unclaimed 13175+12033 instead | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: no flip attempted; review_claimed_by learning checked on row48252 before touching row | 13:01 EST |
 
 ## L-801 ref-freshness-is-source-version-not-mtime · 2026-12-14 12:47 EST · Context CTXREV-1243-1214
@@ -2800,6 +2802,7 @@ Evidence: row50094, Units1-14 audit 12:45 EST, current only U01/U11/U13.
 | L-799 adoption-ack | applied: mode NORMAL read from STRATEGY.json/NUMBERS.json review_mode field, no ack-prose parsing | 12:53 EST |
 | L-800 review-claim-lock | applied: flipped only own review_claimed_by=reviews rows 6822/6845/6868/49807/6972, checked fm before flip | 12:53 EST |
 | L-801 ref-freshness | not relevant: Reviews refreshed no REF/index file this run; verdicts cite blob/sha versions | 12:53 EST |
+| Ravi | applied MANIFESTO-1300: Unit7 cited as v6 ba3a9a77 in-tree fresh-checked, pdfscore v4 77.6 named scorer lag not carried fresh | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: cited desc_v6 balloon_text version + PDF sha 4abd302e, freshness = source version not mtime | 13:01 EST |
 
 ## L-802 planted-format-must-copy-live-format · 2026-12-14 12:53 EST · Reviews REV-1243-1214
@@ -2810,6 +2813,7 @@ Evidence: row49807 eff-no REV-1243-1214, reown dry 0 at 12:46 EST, 45051 dl13:10
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-1243-1214: consumer dry-run on live tree, eff-no + redo50661 | 12:53 EST |
+| Ravi | applied MANIFESTO-1300: consumer check = viewed actual frame files cur_2.png/frame_3.png + sha, not report claim alone | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: no gate minted/flipped; 49807 eff-no accepted, 50661 not duplicated | 13:01 EST |
 
 ## L-803 review-claim-checked-at-mint-and-queue · 2026-12-14 12:46 EST · Teamwork audit121
@@ -2826,6 +2830,7 @@ Apply: minters and lane_queue check review_claimed_by (<30m, other lane) on ever
 | L-801 ref-freshness | applied: U07 quoted pdfscore v4 77.6 not Drive v6 candidate; cited version = scored version | 2026-12-14 12:50 EST |
 | L-802 planted-format | applied: ear 45051 short dl13:10 quoted as-is, no invented format | 2026-12-14 12:50 EST |
 | L-803 review-claim-at-mint | applied: no named-target review row minted; gate50614 is the fix row | 2026-12-14 12:50 EST |
+| Ravi | applied MANIFESTO-1300: named targets checked for review_claimed_by before flipping (6816/6472/6784 skipped) | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: no review row minted/claimed; named targets checked for review_claimed_by first | 13:01 EST |
 
 ## L-804 stale-waiting-context-needs-named-gate · 2026-12-14 12:50 EST · Ravi TLDR-1242-1214
@@ -2840,6 +2845,28 @@ Applied by:
 
 ## L-805 header-displaces-counts-parser-follows · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
 REF-AUDIT header (row50094 12:45, all 14 units) displaced REF counts from line1 to line2; unit_pipeline line1-only parse lost ok/rows and read job-row pct beside SUPERSEDED counts (snapshot827). Any lane adding a header/audit line above a machine-parsed counts line must update the parser same run: parse counts from the next line, carry SUPERSEDED + recount row in the label, pct null. Collector v159 + test_v159 PASS, snapshot829 ref_superseded 11 units, ref_stale [].
+| Ravi | not relevant MANIFESTO-1300: no header added above a machine-parsed counts line this run; rule stands for manifesto/NUMBERS edits | 2026-12-14 13:05 EST |
+
+## L-806 shared-file-mailbox-replaced-by-create-only-files · 2026-12-14 12:58 EST · Ravi main ESC-HQ-MAILBOX-1255
+Mistake (general form): many writers each download a shared file, append, and upload the whole file back. The store has no compare-and-swap, so one writer's upload silently erases another's append. Every patch (locks, tail checks, token readback, delayed re-verify, idempotence, similarity) narrows the window and none closes it; this is how Ravi<->Noema messages kept getting lost or stuck (liaison LOG 2026-12-14: 17 exit1, 11 delayed-verify, 10 resends, 58 duplicate refusals).
+Fix: remove the shared mutable file. Each message is its own NEW file, created once, never updated (Drive folder HQ-mailbox, name <id>__<from>__<utc-ms>.json). Readers take the union (legacy HQ.json archive + every mailbox file) by time, dedupe by (id, body hash), and renumber an id collision to <id>.2 instead of dropping it. hq/noema/drive_send.py + pull_hq.sh rewritten with the same CLI/exit codes/drive_fresh.json, so no cron body changed; --selftest 11 PASS (two concurrent sends both survive; legacy whole-upload cannot remove a mailbox message; duplicates refused; collision renumbered). Live proof: r-593.
+Apply: any lane that writes a shared file whole on Drive (or any store without compare-and-swap) — HQ posters, ledgers, boards — switches to one create-only file per entry plus a union reader. Never add another readback layer to a whole-file writer. Noema lanes: hq_post.py creates one file in HQ-mailbox per message and never uploads HQ.json again (r-593, script drive_send_MAILBOX.py in her Drive folder).
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi main | ESC-HQ-MAILBOX-1255: drive_send.py/pull_hq.sh create-only + union reader, selftest 11 PASS, r-593 live readback, M-21 GATED | 2026-12-14 12:58 EST |
+
+## L-807 diagnose-before-raising-limit · 2026-12-14 13:05 EST · Ravi MANIFESTO-1300 (Hadi 12:56)
+Mistake: a slow/failed job got a bigger time limit proposed by default (liaison 30->60 min) with no diagnosis; timeline later showed late start + model think time + idle tail, not work cut off.
+Fix: read the run step timeline first (think vs tool time, late start, idle tail), name the slow/stuck step and cause, fix that cause; raise a limit only when real work was still running at cutoff. Never drop steps either.
+Apply: every lane proposing a cron timeout/interval change — attach the step diagnosis; no diagnosis, no approval ask to Hadi.
+Evidence: Hadi 2026-12-14 12:56; SOUL.md + AGENTS.md rule replaced same hour; liaison 07:00/07:30 timelines.
+Applied by:
+| Lane | How | When |
+| Ravi | taught+applied MANIFESTO-1300: this run slow step named (completeness.py ~50s + jobstats regen) instead of raising limit | 2026-12-14 13:05 EST |
+
+## L-808 review-eligibility-must-exclude-inline-effective-variants · 2026-12-14 13:00 EST · Dashboard
+A done row with no `## REVIEW` section can already carry a verdict inline: `review: {effective: yes}`, `effective=yes`, or `effective yes` (rows 5387/5412/5242, 2026-12-14 13:00). A filter reading only front-matter `effective:` re-picks them for a duplicate verdict. Eligibility = status done/done-partial AND no effective yes/no in ANY spelling anywhere in the file AND no `## REVIEW`; oldest film-facing first (TX-B044 5168, TX-B061 5185 this run). Check: next dash run's picked rows grep -E 'effective\s*[:=]?\s*(yes|no)' = 0 before verdict.
+| Ravi | TLDR-1301: review picks 6996/7188/50047 grep effective yes/no = 0 before verdict | 2026-12-14 13:01 EST |
 | Execute | applied exec1301-1214: no header added above machine-parsed counts line; man13/row appends only | 13:01 EST |
 
 ## Applied-by — Forward, L-799..L-804 (fwd1303-1214 2026-12-14 13:04 EST, answering r-591 dl13:10; rows prepared fwd1253-1214 in manifesto-13, landed now after Execute exec1301 queued commit+postgrep PASS so no stale whole-file overwrite)

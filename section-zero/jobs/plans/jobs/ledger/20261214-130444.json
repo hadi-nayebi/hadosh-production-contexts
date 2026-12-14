@@ -1,0 +1,241 @@
+[
+ {
+  "job_id": "ESC-U07-P9P10-RENDER-1300",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/50835.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-1300 mint P9/P10 render row + ALLOC-1300 answering n-1542..n-1546",
+  "enqueued_at": 1797271251.2955866
+ },
+ {
+  "job_id": "TX-B044",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5168.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797271295.6801386
+ },
+ {
+  "job_id": "TX-B061",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/5185.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B061.md": [
+    135079,
+    135079
+   ]
+  },
+  "steps": [
+   "plan/done: review: effective yes"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes, cite fix",
+  "enqueued_at": 1797271297.6886094
+ },
+ {
+  "job_id": "ATOM-B084-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10001.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "superseded",
+  "what": "superseded-close: 12-label B084 fan superseded by locked Unit 9 (Spanish only, more languages B085.1), depends_on unmet caption-only staging, zero credit",
+  "enqueued_at": 1797271298.7187047
+ },
+ {
+  "job_id": "MANIFESTO-1300-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1300-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/12033.md",
+   "jobs/ctx/13175.md",
+   "jobs/ctx/MANIFESTO-1300-1214.md",
+   "manifesto/20261214-13.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "MANIFESTO-1300-1214.md": [
+    0,
+    423
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797271313.5087836
+ },
+ {
+  "job_id": "TLDR-1301-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1301-1214.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/50047.md",
+   "jobs/ctx/6996.md",
+   "jobs/ctx/7188.md",
+   "jobs/ctx/TLDR-1301-1214.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "TLDR-1301-1214.md": [
+    0,
+    322
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "3 review flips 6996/7188/50047 eff-yes re-measured + L-808 row",
+  "enqueued_at": 1797271335.9085214
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-130240.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 78bae24 ledger (2 jobs)",
+  "enqueued_at": 1797271360.995886
+ },
+ {
+  "job_id": "LAYER-B054-4-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B054-4-R.md",
+   "jobs/ctx/8751.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B054-4-R.md": [
+    0,
+    1073
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B054 arrowheads pulse removed on staging (row 8751), validators 0 errors, json_writes=1",
+  "enqueued_at": 1797271368.1779873
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-11",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7189.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "VERIFY.md": [
+    17393,
+    19018
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "verify PASS effective yes: B007 narration_source and voice-07 both B007_ravi.wav, landed 78bae24, ASR matches",
+  "enqueued_at": 1797271392.3116422
+ },
+ {
+  "job_id": "B072-PICTURE-NODES",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/B072-PICTURE-NODES.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "mint gate: B072 picture nodes absent on staging, blocks pulse row 9936",
+  "enqueued_at": 1797271403.3934407
+ },
+ {
+  "job_id": "ATOM-B072-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/9936.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: STALE? check - not duplicate-done, picture nodes absent + plan stale vs locked narration, waiting B072-PICTURE-NODES",
+  "enqueued_at": 1797271405.3004036
+ },
+ {
+  "job_id": "SYNC-MERGE-1304",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12296.md",
+   "jobs/ctx/7190.md",
+   "jobs/ctx/7194.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1304",
+  "author": "ravi",
+  "files": [
+   "context/hub.py",
+   "hq/RAVI_MISTAKES.md",
+   "hq/noema/drive_send.py"
+  ],
+  "lines_added": 407,
+  "lines_removed": 491,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

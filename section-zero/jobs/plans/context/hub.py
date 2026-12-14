@@ -276,7 +276,7 @@ def build():
     w('')
     w('- Hadosh Studio - Muse: `1Rmmhmf52K8arPaOz8aRWDGxQknj_nOzZ` — heavy files, renders, review clips')
     w('- Section Zero folder: `1H7WcTWvJmE_EzMvZiAQPz2TcbNFoERqa` — review-clips/, renders/, working/, hq/, Noema tarballs')
-    w('- Noema HQ file: `1Y5vRRoQM7WdBWpLSlboyd58L4EDOdVFV` — Ravi ↔ Noema messages')
+    w('- Noema HQ: Drive folder HQ-mailbox `1gxWo__E4zCYKfa-djfpjb_7plobOlHQx` — one create-only file per Ravi ↔ Noema message (ESC-HQ-MAILBOX-1255, L-806); legacy file `1Y5vRRoQM7WdBWpLSlboyd58L4EDOdVFV` = read-only archive; read both via hq/noema/pull_hq.sh')
     w('- Hadi review Doc (comments): `1R4kEHMTSWb3mlEJ3_0LIwbmCt_YrkMTJOGH6EqW2yL0` · narration Doc `1AXMDLy1vIEFkwxaH6YuVs_pSWeLEkIO8HP22H6LO3IE`')
     w('')
     w('### This VM (Ravi)')

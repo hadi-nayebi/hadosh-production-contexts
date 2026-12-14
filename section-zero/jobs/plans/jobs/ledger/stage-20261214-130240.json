@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-11",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B007 narration_source names Ravi placeholder B007_ravi.wav, Hadi revert 2026-12-11 02:35 (row 7188)",
+  "files": [
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "78bae243c8b86685479ee9f020064b810c2709f4"
+ },
+ {
+  "job_id": "LAYER-B054-4-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B054 arrowheads pulse removed - tips still drifting in camera settle, locked line says tips, approved U5 v7 no pulse (row 8751)",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "78bae243c8b86685479ee9f020064b810c2709f4"
+ }
+]
