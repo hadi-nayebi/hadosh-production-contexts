@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "MANIFESTO-1400-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1400-1214.md",
+   "jobs/ctx/MANIFESTO-1400-1214.md",
+   "manifesto/20261214-14.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-1400-1214.md": [
+    0,
+    481
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 14:00 settle 51725/51765 L-817",
+  "enqueued_at": 1797275280.7440941
+ },
+ {
+  "job_id": "CONVERGE-1405-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B025.md",
+   "context/B026.md",
+   "context/B032.md",
+   "context/B036.md",
+   "jobs/ctx/52473.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B025.md": [
+    37902,
+    38510
+   ],
+   "B026.md": [
+    42539,
+    42986
+   ],
+   "B032.md": [
+    45972,
+    46419
+   ],
+   "B036.md": [
+    106502,
+    106957
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 51048 flip, Unit7 cover PASS, 50214 REF recount into beat files",
+  "enqueued_at": 1797275608.0539067
+ },
+ {
+  "job_id": "ESC-U07-COVER-RESCORE-1330",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52138.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797275660.0918715
+ },
+ {
+  "job_id": "SYNC-MERGE-1416",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32684.md",
+   "jobs/ctx/50334.md",
+   "jobs/ctx/50374.md",
+   "jobs/ctx/50414.md",
+   "jobs/ctx/50755.md",
+   "jobs/ctx/51605.md",
+   "jobs/ctx/51645.md",
+   "jobs/ctx/51685.md",
+   "jobs/ctx/52085.md",
+   "jobs/ctx/52185.md",
+   "jobs/ctx/TLDR-1332-1214.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1417",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 542,
+  "lines_removed": 496,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
