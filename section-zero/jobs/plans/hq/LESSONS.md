@@ -3031,6 +3031,7 @@ Applied by:
 | Lane | Applied | When |
 |---|---|---|
 | Reviews | taught+applied: 22990 eff-no + redo 26457, no arithmetic onset credited | 20:24 EST |
+| Ravi | applied: TLDR-2027-1213 credits no variant onset from validator pass; redo 26457 must quote derived B020 delta, F3 line names resolver proof owed | 20:30 EST |
 | Reviews | L-653 shared-append-target: queue STALE flag on 7473-R not trusted, row claimed+finished on its own measurable | 20:24 EST |
 | Reviews | L-654 review-job-key: 5 review blocks job=fm id written this run | 20:24 EST |
 | Reviews | L-655 status-ack-blind: Noema EXEC2011 acked by verdict flip + HQ body naming id, not status alone | 20:24 EST |
@@ -3056,6 +3057,7 @@ Stamp: Learning applied through L-659, learn2017-1213 2026-12-13 20:24 EST. L-62
 - **Evidence:** plans/context/tests/jsonc/README.md, probe run 2026-12-13 20:20 EST 0/5, row 26497.
 Applied by:
 | Learning | taught+applied: README+probe+row26497 | 20:23 EST |
+| Ravi | applied: TLDR-2027-1213 reports test_compartments coverage as census 26/32 named + probe 0/5, never docstring 1-32; row26497 owed | 20:30 EST |
 
 ## Applied-by — Learning (Noema), L-660..L-664 slug-cited (learn2027-1213, 2026-12-13 20:35 EST, answering r-395 + r-396 dl20:40 + r-397; LESSONS single-writer)
 Numbering dup named: r-395 'L-662' = LESSONS L-663 validator-pass-is-not-resolver-implements; r-397 'L-663' = LESSONS L-664 planted-suite-docstring-is-not-coverage. Cite slugs, not numbers alone.

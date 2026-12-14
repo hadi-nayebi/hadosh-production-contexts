@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "UALT-U01-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/UALT-U01-2.md",
+   "jobs/ctx/25897.md",
+   "jobs/ctx/25937.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UALT-U01-2.md": [
+    0,
+    1888
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ALT-2 question-first cold open: REASON + PDF 70% + compartment variants + ALT-ADD rows 25897/25937; default v9 plays",
+  "enqueued_at": 1797210736.5886376
+ },
+ {
+  "job_id": "SYNC-MERGE-2031",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/23790.md",
+   "jobs/ctx/23830.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md",
+   "jobs/ctx/GAPCLOSE-EXEC2021-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1805-1213.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2031",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-06/blender_u06_v4.py",
+   "context/units/unit-06/panels_v4.py",
+   "context/units/unit-08/panels_v2/p07.json",
+   "context/units/unit-08/panels_v2/p08.json",
+   "context/units/unit-08/panels_v2/p09.json",
+   "context/units/unit-08/panels_v2/p10.json",
+   "context/units/unit-08/panels_v2/p11.json",
+   "context/units/unit-08/panels_v2/p12.json",
+   "context/units/unit-08/panels_v2/p15.json",
+   "context/units/unit-08/panels_v2/p16.json",
+   "context/units/unit-08/panels_v2/p17.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 362,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
