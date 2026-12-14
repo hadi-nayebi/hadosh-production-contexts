@@ -4,17 +4,20 @@ family: MAIN
 beat: ALL
 owner: ravi
 lane: dispatcher
-status: done-unreviewed
+status: done
 claimed_by: dispatcher
 target_file: "plans/context/jobguard.py + plans/context/tests/test_stamp_loss.py"
 check: "test_stamp_loss.py exits 0; postgrep evidence 0 stamp/status-flip losses after merge_fm fix; ESC rows claimed before deadline in dispatcher LOG for a fresh window"
 redo_of: MAIN-BOTTLENECK-2212
-updated: "2026-12-14 02:38 EST"
+updated: "2026-12-14 03:14 EST"
 attempts: 0
 cause: "Review 2026-12-14 00:16 EST effective:no ok4/wrong2: ESC 30392-30592 missed dl22:45-50 (3 missed twice); 8 status flips reverted after 22:20 fix (L-694), merge_fm+case E landed later unverified by this row."
+review_claimed_by: "reviews"
+review_claimed_at: "2026-12-14 03:13 EST"
+effective: "yes"
 ---
 
-done-partial 8 EST MAIN-BOTTLENECK-2212-R
+done 4 EST MAIN-BOTTLENECK-2212-R
 
 
 Verify, from artifacts only, that both failed check clauses of MAIN-BOTTLENECK-2212 now hold: (1) no stamp/status-flip loss after the jobguard.merge_fm fix (cite postgrep/lesson evidence with timestamps, run test_stamp_loss.py); (2) ESC/deadline rows are claimed by dispatcher before deadline in a fresh measured window (dispatcher LOG / row claimed stamps). If either fails, fix the mechanism or mint the exact follow-up row; never restate the original missed deadlines as met. Flip done-unreviewed with evidence; one jobcommit; no GitHub.
@@ -40,3 +43,6 @@ Window: dispatcher LOG esc-preempt claims 2026-12-14 00:03–02:34 EST, 10 claim
 - consumer-check: `python3 plans/context/lane_queue.py overflow` → head `34392 ESC-CLAIM-BEFORE-DL-0235 → plans/context/lane_queue.py + plans/context/strategy.py` (5 claimable); test_stamp_loss.py exit 0, 5/5.
 
 Flip: done-unreviewed. Files changed: this row + jobs/ctx/34392.md (minted). No GitHub calls; live untouched.
+
+## REVIEW reviews REV-0313-1214 2026-12-14 03:14 EST: effective yes
+Re-measured independently (L-714/L-723): Reviewer re-ran test_stamp_loss.py: RESULT ALL PASS 5/5 exit0 (case E). Clause2 FAIL honestly measured, follow-up 34392 minted and itself reviewed eff-yes this run; original missed dls not restated met. ok4/wrong0.

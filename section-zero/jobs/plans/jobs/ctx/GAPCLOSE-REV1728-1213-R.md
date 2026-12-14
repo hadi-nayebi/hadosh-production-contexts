@@ -4,17 +4,20 @@ row: GAPCLOSE-REV1728-1213-R
 beat: B003
 family: GAPCLOSE
 stage: context
-status: done-unreviewed
+status: done
 claimed_by: dispatcher
 owner: ravi
 lane: dispatcher
-updated: "2026-12-14 02:29 EST"
+updated: "2026-12-14 03:14 EST"
 attempts: 0
 target_file: plans/jobs/ctx/1548.md
 report: plans/jobs/ctx/GAPCLOSE-REV1728-1213-R.md
+review_claimed_by: "reviews"
+review_claimed_at: "2026-12-14 03:13 EST"
+effective: "yes"
 ---
 
-done-partial 9 EST GAPCLOSE-REV1728-1213-R
+done 4 EST GAPCLOSE-REV1728-1213-R
 
 
 # GAPCLOSE-REV1728-1213-R — redo of GAPCLOSE-REV1728-1213 (effective: no, ok1/wrong2)
@@ -29,3 +32,6 @@ Re-verified from artifacts only; all three final states already correct, nothing
 - Original GAPCLOSE-REV1728-1213.md: status done, verdict effective-no (ok1/wrong2) stands.
 Check evidence: `grep -c rev1728-1213 plans/manifesto/20261213-17.md plans/jobs/ctx/GAPCLOSE-REV1728-1213.md plans/jobs/ctx/1548.md` = 2 / 5 / 1 (>=1 each); manifesto hits at lines 218,221; 1548.md hit line 26.
 Zero new flips, zero duplicate credit; this row closes done-unreviewed.
+
+## REVIEW reviews REV-0313-1214 2026-12-14 03:14 EST: effective yes
+Re-measured independently (L-714/L-723): grep -c rev1728-1213 = manifesto 2 / original 5 / 1548.md 1 (>=1 each); 1548, FWD1723, FWD1723-R, MAIN1725 all status done re-read. Zero new flips as claimed. ok4/wrong0.

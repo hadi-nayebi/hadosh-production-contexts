@@ -1,0 +1,303 @@
+[
+ {
+  "job_id": "CTX-GAP-B048-space",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B048-space.md",
+   "jobs/ctx/5015.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-GAP-B048-space.md": [
+    0,
+    781
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: row 5015 done-unreviewed superseded: B048 space settled, gaps_open 0, ATOM-B048-2 plan exists",
+   "observe/done-unreviewed: row 5015 repair body first line mangled by stamp; status done-unreviewed superseded stands"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 5015 restore brief line (prefixed, stamp-safe); done-unreviewed superseded",
+  "enqueued_at": 1797236043.677421
+ },
+ {
+  "job_id": "CTX-GAP-B042-space",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B042-space.md",
+   "jobs/ctx/5006.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-GAP-B042-space.md": [
+    0,
+    659
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 5006 done-unreviewed superseded: B042 space settled (B042.md:4,6,284,294), no OPEN space line",
+  "enqueued_at": 1797236053.707146
+ },
+ {
+  "job_id": "TLDR-0312-1214",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/B028.md",
+   "context/B030.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/TLDR-0312-1214.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B022.md": [
+    34264,
+    34722
+   ],
+   "B028.md": [
+    34538,
+    34894
+   ],
+   "B030.md": [
+    31343,
+    31706
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B022/B028/B030 clock gaps closed PLAN decides beat-local; 20308 re-owned dl03:45",
+  "enqueued_at": 1797236054.2041588
+ },
+ {
+  "job_id": "CTX-GAP-B044-camera",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/reports/CTX-GAP-B044-camera.md",
+   "jobs/ctx/5009.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B044.md": [
+    80254,
+    80689
+   ],
+   "CTX-GAP-B044-camera.md": [
+    0,
+    801
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 5009 superseded: B044 camera settled, DECIDED line B044.md:299",
+  "enqueued_at": 1797236055.1768827
+ },
+ {
+  "job_id": "CTX-GAP-B041-space",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B041-space.md",
+   "jobs/ctx/5004.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-GAP-B041-space.md": [
+    0,
+    862
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "superseded: B041 space already settled, no OPEN space line, gaps_open 0, ATOM-B041-4 done/reviewed; producer report",
+  "enqueued_at": 1797236072.5977488
+ },
+ {
+  "job_id": "ATOM-B042-1-V-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33658-R.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797236106.826324
+ },
+ {
+  "job_id": "REVIEW-LEARN-0313-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/35121.md",
+   "jobs/ctx/REVIEW-LEARN-0313-1.md",
+   "jobs/ctx/STRATEGY-2226-R.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "Learning W1 reviews: 35121 eff-yes ok5, STRATEGY-2226-R eff-yes ok4, 12701 eff-yes ok3/partial1",
+  "enqueued_at": 1797236110.5763142
+ },
+ {
+  "job_id": "REVIEW-LEARN-0313-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35201.md",
+   "jobs/ctx/35241.md",
+   "jobs/ctx/REVIEW-LEARN-0313-2.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 35201 eff-no ok3/partial2/wrong0 redo 35241",
+  "enqueued_at": 1797236116.0760374
+ },
+ {
+  "job_id": "GAPCLOSE-REV1728-1213-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV1728-1213-R.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "REV-0313-1214 review eff-yes ok4/wrong0",
+  "enqueued_at": 1797236142.296363
+ },
+ {
+  "job_id": "MAIN-BOTTLENECK-2212-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MAIN-BOTTLENECK-2212-R.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0313-1214 review eff-yes ok4/wrong0",
+  "enqueued_at": 1797236143.8759823
+ },
+ {
+  "job_id": "ESC-CLAIM-BEFORE-DL-0235",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34392.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0313-1214 review eff-yes ok4/wrong0",
+  "enqueued_at": 1797236145.5937994
+ },
+ {
+  "job_id": "ESC-QUEUE-REGEN-0240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34646.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0313-1214 review eff-yes ok4/wrong0",
+  "enqueued_at": 1797236147.2828453
+ },
+ {
+  "job_id": "ESC-B021-RENDER-0240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34566.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-0313-1214 review eff-yes ok4/wrong0",
+  "enqueued_at": 1797236148.988909
+ },
+ {
+  "job_id": "LEARN-0313",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/34693.md",
+   "jobs/ctx/34740.md",
+   "jobs/ctx/35001.md",
+   "jobs/ctx/35041.md",
+   "jobs/ctx/LEARN-0313.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "learning rev0313 wake4 eff-yes lessons L719-724 HQ",
+  "enqueued_at": 1797236156.4180717
+ },
+ {
+  "job_id": "SYNC-MERGE-0316",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34867.md",
+   "jobs/ctx/5007.md",
+   "jobs/ctx/5010.md",
+   "jobs/ctx/7270.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0316",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
