@@ -74,15 +74,18 @@
   }
  ],
  "raw": 88.35,
- "gate": "PASS (visual_gate, fresh_check_v4 20/20) -> no 79 cap",
- "cap79": false,
+ "gate": "Hadi 14:26 score 75 overrides; v4 fresh check predates U5 approval + grammar standard (CARRY_CHECK_U5.md)",
+ "cap79": true,
  "eta_final_est": "after Noema cross-check + audio row 10372",
- "cover_note": "B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 all 20 panels clear 3D",
+ "cover_note": "B057-B065+B059.1 · transcript LOCKED · NOT STAMPED · Hadi scored 75 (14:26): straight local arrows, faded XY grid, palette, slot machine (HADI_FEEDBACK_20261214-1426.md)",
  "left": [
   "Noema cross-check of v4 (5 pts)",
   "Audio B059.1+B060 takes (row 10372); clock B059.1 window",
   "Hadi stamp + last 1%"
  ],
  "changed": "v3->v4: 10 OFF panels re-rendered real 3D (Blender), fresh 20/20, gate PASS",
- "score": 88.35
+ "score": 88.35,
+ "hadi_score": 75,
+ "hadi_score_sha": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
+ "hadi_score_at": "2026-12-14 14:26 EST"
 }

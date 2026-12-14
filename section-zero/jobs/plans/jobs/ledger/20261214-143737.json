@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1437",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14893.md",
+   "jobs/ctx/3164.md",
+   "jobs/ctx/3165.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/49593.md",
+   "jobs/ctx/50334.md",
+   "jobs/ctx/50374.md",
+   "jobs/ctx/50414.md",
+   "jobs/ctx/51260.md",
+   "jobs/ctx/51313.md",
+   "jobs/ctx/51366.md",
+   "jobs/ctx/51419.md",
+   "jobs/ctx/52138.md",
+   "jobs/ctx/53529.md",
+   "jobs/ctx/FROZEN-B041-B048.md"
+  ],
+  "lines_added": 111,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 16 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1437",
+  "author": "ravi",
+  "files": [
+   "context/pdfscore.py",
+   "context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "context/units/unit-06/consolidation_v4.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 700,
+  "lines_removed": 577,
+  "beat_bytes": {
+   "VISUAL_GRAMMAR_STANDARD.md": [
+    1323,
+    4631
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

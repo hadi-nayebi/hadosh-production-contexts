@@ -93,6 +93,12 @@ def score_unit(u, units=UNITS):
         if raw >= 99 and not fresh_pass: r['why'].append(f'raw ≥99 but fresh {r["fresh"]} → not real-99')
     else:
         r['score'] = min(raw, 79.0); r['label'] = 'held≤79'
+    # HADI-SCORE-1426 (Hadi 2026-12-14 14:26 set Unit 6 v4 to 75): a score Hadi gives is a ceiling for the PDF
+    # it was given on (hadi_score + hadi_score_sha in the consolidation json); a newer PDF sha drops the ceiling.
+    hs = c.get('hadi_score')
+    if hs is not None and (not c.get('hadi_score_sha') or c.get('hadi_score_sha') == pdf_sha):
+        if r['score'] is None or float(hs) < r['score']:
+            r['score'] = float(hs); r['why'].append(f'Hadi scored {hs} ({c.get("hadi_score_at", "")})')
     return r
 
 def all_units(units=UNITS):
