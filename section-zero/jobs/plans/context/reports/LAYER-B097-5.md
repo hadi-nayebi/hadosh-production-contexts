@@ -1,0 +1,12 @@
+# LAYER-B097-5 (row 3575) — B097 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Dependency: layer 5/5 (pace) for B097, staging file system/scenes/section-zero/b095-099.json. Built on base blob 54a9094e3a05911ef37f6d51b9a9c5b139d1e419 (= queued LAYER-B097a-5 B097.1 pace copy; first build on dc599428 refused stale-base exit 5, rebuilt on current), pristine work/3575-pristine before editing, root work/3575-root.
+- Gate: SKEL-B097 landed — B097 compartment present in b095-099.json with clip voice-b097 at 0.25 beat-local. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); staging declaration only, no live promotion, nothing faked.
+- Finding: pace PASS, no re-take. Locked Unit 11 line "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home." (plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:18, Hadi lock 2026-12-13 04:37; B097.md UNIT anchor, pre-lock lantern narration superseded): 22 hand syllables (sentences=3, before=2, keeper=2, rest 1 — pace_counter.py MULTI lacks sentences/keeper and reads 19 syl / 4.545 OUT; counter gap noted, hand count governs) over speech-only 4.181 s (pace_counter.speech_s, -35 dBFS, silences >=0.05 s removed, on B097_ravi.wav sha256 3402d4379798d9aabba055595d96e3405af0cb0c1ffdf87e31564da6c7279fac, blob 09ae8af4 = stage rem, dur 5.395667 s) = 5.262 syl/s, inside the 4.8-5.4 band, matching clip why (tts speed 108, ASR word-for-word). Never time-stretched, never clone until FINAL-RUN.
+- Change (declaration only): B097 audio.pace {at ["@B097",0], status pass-no-retake, take ravi-b097, syllables 22, speech_only_s 4.181, pace_syl_s 5.262, band [4.8,5.4], verdict/method/gate/why/src} plus a _readme entry. No take, timing, pause or picture byte changed; no absolute film second added; diff = pace declaration + readme only.
+- Landing: stage_writer enqueue 1797266998518-LAYER-B097-5, system/scenes/section-zero/b095-099.json spool blob 7b03633024987eb62c79246b7622d4ac408ed28a != base 54a9094e3a05911ef37f6d51b9a9c5b139d1e419 (--base-from work/3575-pristine), based 1.
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, duration 1200.95869 both); validate_scene --no-smooth 24 errors/50 warnings pre-existing before and after (only manifest hash differs).
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B097 once landed.

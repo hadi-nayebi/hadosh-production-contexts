@@ -99,8 +99,11 @@ def audit(msgs, now, max_age, window_h=6):
             idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
             for later in ms[k + 1:]:
+                # audit119: sender terminal close in prose ('sender-closing my own drive#2135')
+                # counts like flag-close; t-115 discussion citing drive#2135 was skipped, fault repeated.
+                sender_close = 'sender-clos' in later['body'].lower()
                 if later['frm'] == m['frm'] and later['kind'] not in ('flag-close', 'flag-terminal',
-                                                                      'strategy-adoption') and m['frm'] != m['to']:
+                                                                      'strategy-adoption') and not sender_close and m['frm'] != m['to']:
                     continue  # sender's own terminal close of its alarm counts (dash-terminal-0017)
                     # GATE-COMM-SELFACK-0652 (M-13/M-16 audit109): a self-addressed escalation
                     # (liaison main->main) acked by its owner in an adoption re-list IS answered;
@@ -192,6 +195,69 @@ def alarm_escalations(faults, age_min=30):
     return out
 
 
+def esc_claimed_past_dl(rows, msgs, now):
+    """GATE-ESC-CLAIMED-PASTDL-1115 (49140): an ESC row status claimed/running
+    past its deadline with no exact-id ack in HQ and no flip is a fault, and
+    the consumer itself emits the auto-escalation spec (claimed_by=lane) --
+    claimed != acked (48766 sat claimed past dl11:10, invisible). Acked =
+    a later HQ message from the row's lane/claimer (or an ack/answer/
+    adoption) citing the row id exactly. Before-dl and acked pass."""
+    faults = []
+    for row in rows:
+        if str(row.get('family') or '') != 'ESC':
+            continue
+        if str(row.get('status') or '') not in ('claimed', 'running'):
+            continue
+        dl = parse_at(row.get('deadline'))
+        if not dl or now <= dl:
+            continue
+        rid = str(row.get('id') or '')
+        if not rid:
+            continue
+        idpat = re.compile(r'(?<![\w-])' + re.escape(rid) + r'(?![\w])')
+        lane_ = str(row.get('lane') or row.get('claimed_by') or '')
+        acked = any(idpat.search(cited_text(m)) and
+                    (m['frm'] == lane_ or m['kind'] in ('ack', 'answer', 'strategy-adoption'))
+                    for m in msgs)
+        if acked:
+            continue
+        slug = re.sub(r'[^A-Za-z0-9]+', '-', rid).strip('-').upper()
+        faults.append(dict(id=rid, row=row.get('row'), lane=lane_,
+                           mins_past=int((now - dl).total_seconds() // 60),
+                           escalation=dict(id=f'ESC-CLAIMED-PASTDL-{slug}', family='ESC',
+                                           lane=lane_, owner=lane_, claimed_by=lane_,
+                                           status='claimed', src_id=rid,
+                                           check=f"{lane_} acks {rid} citing its id or flips it; claimed past dl is a fault")))
+    return faults
+
+
+def load_esc_rows():
+    d = os.path.join(P, 'plans/jobs/ctx')
+    rows = []
+    try:
+        names = os.listdir(d)
+    except OSError:
+        return rows
+    for n in names:
+        if not n.endswith('.md'):
+            continue
+        try:
+            with open(os.path.join(d, n)) as f:
+                head = f.read(2048)
+        except OSError:
+            continue
+        if 'family: ESC' not in head and 'family: "ESC"' not in head:
+            continue
+        row = {}
+        for line in head.splitlines():
+            m = re.match(r'^(\w+):\s*"?([^"\n]*)"?\s*$', line)
+            if m:
+                row.setdefault(m.group(1), m.group(2).strip())
+        if row:
+            rows.append(row)
+    return rows
+
+
 def selftest():
     t0 = dt.datetime(2026, 12, 13, 12, 0)
     msgs = [dict(src='x', i=0, id='n-1', frm='noema', to='main', kind='discussion', re='', body='Which unit first?', at=t0),
@@ -217,13 +283,15 @@ def selftest():
             dict(src='x', i=17, id='lia-1', frm='main', to='main', kind='liaison-escalation', re='', body='push overdue?', at=t0, status='open'),
             dict(src='x', i=18, id='adopt-3', frm='main', to='all', kind='strategy-adoption', re='lia-1', body='acked lia-1 row done', at=t0),
             dict(src='x', i=19, id='self-1', frm='main', to='noema', kind='order', re='', body='do it?', at=t0, status='open'),
-            dict(src='x', i=20, id='ack-4', frm='main', to='all', kind='ack', re='self-1', body='self-1 handled', at=t0)]
+            dict(src='x', i=20, id='ack-4', frm='main', to='all', kind='ack', re='self-1', body='self-1 handled', at=t0),
+            dict(src='x', i=21, id='self-2', frm='teamwork', to='noema', kind='discussion', re='', body='please ack?', at=t0),
+            dict(src='x', i=22, id='t-9', frm='teamwork', to='noema', kind='discussion', re='self-2', body='sender-closing my own self-2, answered in n-9', at=t0)]
     r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
     ids = [f['id'] for f in r['faults']]
     ok = ('n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids
           and 'orch-1' not in ids and 'dash-3' in ids and 'dash-4' not in ids and 'adopt-1' not in ids
           and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids
-          and 'lia-1' not in ids and 'self-1' in ids)
+          and 'lia-1' not in ids and 'self-1' in ids and 'self-2' not in ids)
     # GATE-COMM-AUTOMINT-0915 (47738) planted: 31m named-lane fault (any kind)
     # mints claimed_by addressee, 29m passes, broadcast never mints; acked
     # alarm below mints nothing (never reaches faults).
@@ -244,6 +312,24 @@ def selftest():
     ok = ok and bool(validate_alarm_esc_row(dict(id='ESC-ALARM-DASH-0344-0652', lane='dispatcher',
                                                  claimed_by='', status='pending')))
     ok = ok and not validate_alarm_esc_row(auto[0])
+    # GATE-ESC-CLAIMED-PASTDL-1115 (49140) planted: claimed past dl no ack ->
+    # fault + auto-escalation spec; claimed before dl passes; acked past dl
+    # passes; done past dl passes (flipped).
+    _rows = [dict(id='ESC-A', row=1, family='ESC', status='claimed', lane='main',
+                  claimed_by='main', deadline='2026-12-13 11:10 EST'),
+             dict(id='ESC-B', row=2, family='ESC', status='claimed', lane='main',
+                  claimed_by='main', deadline='2026-12-13 13:00 EST'),
+             dict(id='ESC-C', row=3, family='ESC', status='claimed', lane='reviews',
+                  claimed_by='reviews', deadline='2026-12-13 11:10 EST'),
+             dict(id='ESC-D', row=4, family='ESC', status='done', lane='main',
+                  claimed_by='main', deadline='2026-12-13 11:10 EST')]
+    _msgs = [dict(src='x', i=0, id='ack-9', frm='reviews', to='main', kind='ack',
+                  re='ESC-C', body='on ESC-C', at=t0)]
+    _f = esc_claimed_past_dl(_rows, _msgs, t0)
+    ok = ok and [x['id'] for x in _f] == ['ESC-A'] and _f[0]['mins_past'] == 50 \
+        and _f[0]['escalation']['claimed_by'] == 'main' \
+        and not validate_alarm_esc_row(_f[0]['escalation'])
+    print('ESC-CLAIMED-PASTDL-1115', 'PASS' if [x['id'] for x in _f] == ['ESC-A'] else 'FAIL', _f)
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
           'auto-claim=', [(e['id'], e['claimed_by']) for e in auto])
     return 0 if ok else 1
@@ -258,6 +344,7 @@ if __name__ == '__main__':
     drive = DRIVE if os.path.exists(DRIVE) else os.path.join(P, 'hq/noema/HQ.json')
     msgs = load(OURS, 'hq') + load(drive, 'drive')
     r = audit(msgs, now, max_age)
+    r['esc_claimed_past_dl'] = esc_claimed_past_dl(load_esc_rows(), msgs, now)
     if '--json' in a:
         print(json.dumps(r, indent=1, default=str))
     else:
@@ -266,8 +353,10 @@ if __name__ == '__main__':
             print(f"  OPEN {o['age']:>4}m {o['src']}:{o['id']} {o['frm']}->{o['to']} [{o['kind']}] {o['gist']}")
         for e in r['escalations']:
             print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} claimed_by:{e['claimed_by']} for {e['src_id']} ({e['frm']}->{e['lane']})")
+        for f in r['esc_claimed_past_dl']:
+            print(f"  ESC-CLAIMED-PASTDL {f['mins_past']:>4}m {f['id']} lane:{f['lane']} mint {f['escalation']['id']} claimed_by:{f['escalation']['claimed_by']}")
         print('  silent >90m:', r['silent'] or 'none')
         print('  one-way channels (asks, no reply traffic):', r['one_way'] or 'none')
         print('  noise last 3h:', r['noise'])
         print('  channels last 3h:', ', '.join(f"{k} {v['n']}({v['asks']}a,{v['min_since']}m)" for k, v in list(r['pairs'].items())[:14]))
-    sys.exit(3 if r['faults'] else 0)
+    sys.exit(3 if (r['faults'] or r['esc_claimed_past_dl']) else 0)

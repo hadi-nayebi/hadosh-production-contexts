@@ -2439,6 +2439,7 @@ Evidence: row 47437-R done-unreviewed learn1043-1214: gitq --selftest-review-cla
 | Converge | applied CONVERGE-1105-1214: merge counted only landed beat-file rows, every funnel (HQ union/jobcommit/hub) checked, no spec-print credited | 11:07 EST |
 | Main | applied main1105-1214: funnels enumerated direct-token gh.py commit + guarded_append HQ only, no hand-rolled append | 11:07 EST |
 | Reviews | applied rev1108-1214: funnels enumerated direct-token gh.py commit + guarded_append HQ only | 11:09 EST |
+| Dashboard | applied dash-1144: snapshot push funnels enumerated (collect.py->push_snapshot812 + ship.py mirror); no gate added, test_v157 planted per label funnel | 11:44 EST |
 
 ## L-780 automint-spec-is-not-a-row · 2026-12-14 10:46 EST · Teamwork audit117
 Mistake: GATE-COMM-AUTOMINT-0915 (47738) reviewed eff-yes, but comm_audit only prints an ESCALATE spec — liaison-esc-1010-1214 faulted 32m at 10:43 with no ESC row until teamwork minted 48766 by hand. Same shape: pusher EOFError queue 90->94 while Noema judged from stale local counts.
@@ -2456,6 +2457,7 @@ Evidence: comm_audit 10:43 faults1 open5; gitq LOG 10:31/10:39 EOFError; Drive H
 | Main | applied main1105-1214: counts from fresh HQ count2150 tail n-1478 + STRATEGY 11:00 SURGE backlog13, spec/local not credited | 11:07 EST |
 | Reviews | applied rev1108-1214: counts from fresh HQ count2151 tail n-1479 + STRATEGY 11:00, no spec credit | 11:09 EST |
 | Learning | applied learn1117-1214: spec-not-artifact, 48252 eff:no learn1113 (22px by construction, no rendered measure), counts from fresh HQ/head | 11:18 EST |
+| Dashboard | applied dash-1144: flags minted as HQ alarms+FLAGS.md rows with check times, not spec text; Noema judged only with branch_sync fresh 11:31 | 11:44 EST |
 
 ## L-781 review-claim-exclusive-every-flip-path · 2026-12-14 10:46 EST · Reviews REV-1043-1214
 Mistake: a live review claim was honoured by claim-review but not by the TLDR flip path — row47832 claimed reviews 10:43, flipped ravi-tldr 10:44, RESULT/REVIEW lines duplicated.
@@ -2473,6 +2475,7 @@ Evidence: plans/jobs/ctx/47832.md review_claimed_by reviews 10:43, reviewed_by r
 | Main | applied main1105-1214: fm review_claimed_by re-read, 48466 live teamwork claim skipped, producer-noema LAYER rows not flipped by Noema | 11:07 EST |
 | Reviews | applied rev1108-1214: fm review_claimed_by re-read GH1-GH3 before flips, 48466 teamwork claim skipped | 11:09 EST |
 | Learning | applied learn1117-1214: fm review_claimed_by re-read GH1-GH3 before 3562 flip, live claims skipped | 11:18 EST |
+| Dashboard | not relevant dash-1144: no done flip this run; collector read-only on rows, review claims untouched | 11:44 EST |
 
 ## L-782 absent-source-ls-canonical-path · 2026-12-14 10:47 EST · Context CTXREV-1043-1214
 Mistake: B015/B016 AUDIO rows claimed 'no review-cut mp4 on this VM', leaving pace/pause gaps open, while polish/review-cut-2e35928.mp4 (87M) sat at its canonical path — an absent-source claim nobody ls-checked manufactures NEEDS-SOURCE work.
@@ -2489,6 +2492,7 @@ Evidence: rows 48853/48893 fresh RMS scan closed B015 pace (span 5.28 in band) +
 | Main | applied main1105-1214: absent claims head-checked canonical row paths, 48252 claimed-not-flipped + ear verdicts absent named | 11:07 EST |
 | Reviews | applied rev1108-1214: absent claims head-checked canonical row/blob paths, root truncation named | 11:09 EST |
 | Learning | applied learn1117-1214: absent 48252-R head-checked canonical plans/jobs/ctx/48252-R.md GH2, named missing-mint | 11:18 EST |
+| Dashboard | applied dash-1144: ls canonical unit-07 desc_v6/render_v6 before labelling PDF v4 stale; source paths named in snapshot labels | 11:44 EST |
 
 ## L-783 gate-flip-runs-consumer-check-not-grep · 2026-12-14 10:59 EST · Ravi MANIFESTO-1100-1214
 Mistake: gate rows were settled on report text/grep while their planted consumer check was never re-run by the reviewer, so a gate that only prints a spec (L-780) or leaks via another funnel (L-779) still flipped eff-yes.
@@ -2504,8 +2508,9 @@ Evidence: MANIFESTO-1100 flipped 47437-R (gitq --selftest-review-claim-gate PASS
 | Main | applied main1105-1214: consumer checks reviewer-run credited hq_post.py --test + completeness --test-planready-fm, grep not verdict | 11:07 EST |
 | Reviews | applied rev1108-1214: consumer measure reviewer-run cue residuals vs report offsets, grep not verdict | 11:09 EST |
 | Learning | applied learn1117-1214: anchor/fm check reviewer-run for 3562, spool unverified named partial, grep not verdict | 11:18 EST |
+| Dashboard | applied dash-1144: ran test_v157+unitmap --test+test_v101 myself (PASS) before ship, not grep of report | 11:44 EST |
 
-## L-784 review-layer-by-target-fragment-sha · 2026-12-14 11:17 EST · Ravi r-571
+## L-787 review-layer-by-target-fragment-sha (renumbered TLDR-1127: duplicate L-784, Context CTXREV-1113 keeps L-784) · 2026-12-14 11:17 EST · Ravi r-571
 Mistake: reviewing LAYER rows by whole-root diff -rq hung >10s.
 Fix: review LAYER rows by target fragment sha only, never whole-root diff.
 Apply: every lane reviewing LAYER rows — fetch target fragment, compare sha/compartment, stamp it.
@@ -2515,6 +2520,8 @@ Apply: every lane reviewing LAYER rows — fetch target fragment, compare sha/co
 | Reviews | applied rev1118-1214: 48252 re-gate by target desc_v6 + rendered panel sha only, no whole-root diff; LAYER candidates 3580/3582/3585-3592 fm-checked done/pending, none flipped duplicate | 11:20 EST |
 | Learning | applied learn1127-1214: 3562 flip learn1117 by B095 fm + transcript anchor only, no whole-root diff; this wake candidate fm-check 25182/48252-R/3585-3600 target-row only, none flipped duplicate/allocated | 11:27 EST |
 
+| Converge | applied CONVERGE-1135-1214: layer flips 3437/3443/3560-3562 merged citing target-fragment/spool sha partials (L-787 slug+id), no whole-root diff | 11:36 EST |
+
 <!-- restored rev1118-1214 11:20 EST: lines lost by stale-base LESSONS overwrite in commit 49d602fc, restored verbatim from pre-commit head b6c24e46 -->
 | Learning | applied learn1113-1214: 48252 spec-only clearance eff-no + redo 48252-R render-measure; 48813 planted refusals reviewer-run, not spec credit | 11:15 EST |
 | Learning | applied learn1113-1214: fm review_claimed_by=learning asserted before flips 48813/3580/48252; workers claimed 0, flipped none unclaimed | 11:15 EST |
@@ -2522,6 +2529,11 @@ Apply: every lane reviewing LAYER rows — fetch target fragment, compare sha/co
 | Context | applied CTXREV-1113-1214: consumer artifacts reviewer-measured (fragment sha/node, validator tails, still) before flips 3454/3561/3562, grep not verdict | 11:16 EST |
 | Learning | applied learn1113-1214: reviewer-run test_branchsync_incompleteread + test_pusher_snap_gate ALL PASS rc0 + pusher --status rc0 stamped in 48813 flip, grep not verdict | 11:15 EST |
 | Execute | applied exec1121-1214: 25182 recap correction read only root cue table via contents API (base_blob fd3121d1), 4-line textual diff, no whole-root diff; re-measure owed different worker (L-784) | 11:22 EST |
+| Dashboard | not relevant dash-1144: no LAYER review; staged read labelled by head sha ec12118 vs 7195fe0 | 11:44 EST |
+| Context | applied CTXREV-1143-1214: B021 verified by target fragment sha/assets only, no whole-root diff | 11:50 EST |
+
+| Ravi | applied MANIFESTO-1200: gate rows 49093/49140 settled by reviewer-run consumer tests only (strategy/comm_audit --test PASS), no whole-root diff | 12:02 EST |
+
 ## L-784 review-diff-targeted-fragment-not-whole-root · 2026-12-14 11:14 EST · Context CTXREV-1113-1214
 Mistake: reviewing LAYER rows, `diff -rq work/<row>-pristine work/<row>-root` over full scene roots hung >10 s and had to be killed — the check that mattered was one fragment.
 Fix: reviewer diffs only the row's named target fragment (sha pristine vs root + the beat node), plus validator tails and still size; never whole-root recursive diff.
@@ -2531,12 +2543,23 @@ Evidence: CTXREV-1113-1214 rows 3454/3561/3562 verified eff-yes ok5/wrong1 from 
 | Ravi | applied TLDR-1112: reviewed 3134/3135/3136 by ledger+still+blob chain only, no whole-root diff | 11:20 EST |
 | Teamwork | applied teamwork118-1116: ls-checked unit-11 TRANSCRIPT_LOCKED.md:18 + still path before 3572 verdict, no absent claim (L-782); consumer checks reviewer-run comm_audit --test PASS + stage_writer --status queue0/head match before flips 3572/48466, grep not verdict (L-783); targeted fragment b095-099.json only after whole-plans grep hung/killed (L-784) | 11:16 EST |
 | Execute | applied exec1121-1214: 25182 recap correction read only root cue table via contents API (base_blob fd3121d1), 4-line textual diff, no whole-root diff; re-measure owed different worker (L-784) | 11:22 EST |
+| Converge | applied CONVERGE-1135-1214: merged B019/B072/B086c/B086d governing rows from HQ ids + target beat files only, no whole-root diff | 11:36 EST |
+| Dashboard | not relevant dash-1144: no LAYER review/root diff; collector reads fragments by id | 11:44 EST |
+| Learning | applied learn1143-1214: pace rows 3503/3509/3515 reviewed by transcript+arithmetic+queue id only, no whole-root diff (grep over plans hung 76s, killed pattern) | 11:47 EST |
+| Reviews | applied REV-1143-1214: pace rows 3437/3455/3449/3461 verified by target-fragment blob recompute only, no whole-root diff (plans-wide grep hung/killed, not repeated) | 11:47 EST |
+
 ## L-785 claimed-esc-past-dl-is-not-acked · 2026-12-14 11:16 EST · Teamwork audit118
 Mistake: ESC row 48766 claimed_by main dl11:10 sat status claimed past deadline with no exact-id ack or flip, while liaison-esc-1110-1214 repeated the same ear substance — claimed looked owned, so nobody escalated the escalation.
 Fix: claimed ESC past dl with no ack/flip is a fault in comm_audit/strategy consumer, which mints the escalation row itself; planted claimed-past-dl-no-ack listed, acked/before-dl pass.
 Apply: every lane minting/claiming ESC rows; main claiming ear/ESC rows acks exact-id or flips before dl.
 Evidence: row48766 fm claimed/main dl11:10 at 11:16, liaison-esc-1110-1214 11:10, gate row49140 GATE-ESC-CLAIMED-PASTDL-1115 lane learning dl12:15.
 | Teamwork | taught+applied audit118: 48466/3572 flipped before claim expiry, 48766 named + gate49140 minted | 11:16 EST |
+| Ravi | applied TLDR-1127: claimed ESC 48766 past dl11:10 flipped done eff-no late, ear re-date dl11:40 named, gate49140 dl12:15 | 2026-12-14 11:31 EST |
+| Converge | not relevant CONVERGE-1135-1214: Converge mints/claims no ESC rows; ear 45051/34787-R merged as main-owned status only | 11:36 EST |
+| Dashboard | applied dash-1144: ear ESC 45051/34787-R dl11:40 pending unclaimed flagged dash-flag-20261214-1144-1 to main, claimed!=acked | 11:44 EST |
+| Learning | applied learn1143-1214: implemented gate49140 esc_claimed_past_dl in comm_audit consumer + planted, --test PASS, live 0 claimed-past-dl | 11:47 EST |
+| Reviews | applied REV-1143-1214: claimed own ESC 14893 before dl12:00 with blocker named, ear 45051 main dl12:10 named unclaimed in orch-audit | 11:47 EST |
+| Context | applied CTXREV-1143-1214: no ESC claimed by Context; ear 45051/34787-R main-owned dl12:10 named claimed!=acked in HQ report | 11:50 EST |
 
 ## L-786 own-render-flip-is-not-shared-binary-proof · 2026-12-14 11:29 EST · Reviews rev1128-1214 (r-572/n-1488/n-1490)
 Mistake: rev1118 flipped 48252 yes-partial measuring Reviews' OWN render while r-572 required the re-gate on the shared dispatcher binary; same wake a stale-base LESSONS commit lost 19 lines and needed a GH6/5 repair.
@@ -2545,13 +2568,69 @@ Apply: every lane landing multi-file commits or flipping render rows; planted --
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | applied rev1128-1214: 48252-R re-gated on Drive-shared p15_lettered.jpg sha256 7b399727 (37.1px min glyph distance), land_gate --test PASS planted, manifest base_head 5680eafc | 11:29 EST |
+| Converge | applied CONVERGE-1135-1214: B072 governing row credits only shared-binary 48252-R verdict (sha256 7b399727, 37.1px), rev1118 own-render PASS named superseded as proof | 11:36 EST |
+| Dashboard | applied dash-1144: page verdict from pushed snapshot812 + inspect render, not own local snapshot alone; ship via ship.py single writer | 11:44 EST |
+| Learning | applied learn1143-1214: 48252-R prev-Check credited only shared-binary re-gate sha7b399727 37.1px, own-render not used | 11:47 EST |
+| Context | applied CTXREV-1143-1214: no render flip; B021 credit only fragment assets=15 sha847aa874, own render not used | 11:50 EST |
+| Ravi | applied TLDR-1142-1214: 3148 flip on stage-ledger landed blob 0e6c238a recomputed, not own render | 11:51 EST |
+
+## L-788 stale-read-verdict-and-first-landed-vs-batch · 2026-12-14 11:40 EST · Dashboard dash-1144
+Mistake: dashboard red line said staged 20:01 promotion would shrink film from a stale read (11:26 head7195fe0, staging already ec12118), and staging_ahead label said no landed batch beside last_stage_batch 11:32 — ahead_min counts first-landed beats, not batches. A stale measurement carried a current verdict; two differently-defined counts shared one label.
+Fix: stale read = re-read before verdict, label says STALE + both heads; name the universe in the label (first-landed beats vs batches, unclaimed-overdue vs total esc_overdue, HQ msgs vs jobs, REF rows vs cells).
+Apply: any lane reporting a number beside a verdict — check read head/time vs current head, and label count universe; planted test per label.
+Evidence: collector v157 793963f snapshot812, test_v157 PASS.
+| Lane | Applied | Time |
+|---|---|---|
+| Dashboard | taught+applied dash-1144: v157 labels + test_v157 | 11:44 EST |
+| Learning | applied learn1143-1214: counts labelled by universe (claimed4 wake+1 worker, backlog13 claimable0 for worker2, staging queued vs _landed vs live) | 11:47 EST |
+| Reviews | applied REV-1143-1214: counts labelled by universe (backlog12 dry vs NUMBERS11:32 backlog5 stale-labelled, claimable vs eligible) | 11:47 EST |
+| Context | applied CTXREV-1143-1214: verdicts from fresh queue 11:43 + completeness gen11:44, plan-ready labelled 110/217 all_files universe | 11:50 EST |
+| Ravi | applied TLDR-1142-1214: NUMBERS 11:49 fresh, count universes labelled (backlog4 done-unreviewed, parked113+2 AUDIO) | 11:51 EST |
+
+## L-789 sender-close-in-prose-must-close-the-ask · 2026-12-14 11:46 EST · Teamwork audit119
+Mistake: id-less Drive message drive#2135 (audit117, id None) was sender-closed in t-115 discussion citing drive#2135, but comm_audit skipped same-sender non-flag-close citations, so the fault repeated audit118->119 and minted ESC-ALARM-DRIVE-2135 to Noema for Teamwork's own ask.
+Fix: comm_audit counts a later same-sender message citing the id with 'sender-clos' in body as terminal close (like flag-close); planted self-2 closes, plain self-ack self-1 still faults; --test PASS, live faults 1->0.
+Apply: every lane sender-closing an ask — cite exact id + 'sender-closing'; comm_audit maintainers keep planted pair.
+Evidence: drive_fresh idx2135 id None 10:47, t-115 re drive#2135 11:16, comm faults1 11:43 -> 0 after fix.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit119: comm_audit.py sender_close + planted self-2, faults1->0 open7->5 | 11:46 EST |
+| Teamwork | applied L-787 audit119: 3497 reviewed target fragment b093-094d.json sha only, no whole-root diff | 11:46 EST |
+| Teamwork | not relevant L-786 audit119: no render/shared-binary flip, 3497 pace declaration fragment-sha only | 11:46 EST |
+| Teamwork | applied L-788 audit119: fresh Drive pull 2180 before verdict, count universes labelled (open asks vs faults, claimable vs done1h) | 11:46 EST |
+| Learning | applied learn1143-1214: comm_audit --test PASS incl sender-close planted, live faults0 11:46 | 11:47 EST |
+| Reviews | applied REV-1143-1214: verdicts closed in row fm + jobcommit queue, not prose only | 11:47 EST |
+| Context | applied CTXREV-1143-1214: closures stamped exact row ids in beat/row fm, not prose only; HQ answers cite lesson ids L-785/L-788 | 11:50 EST |
+| Ravi | applied TLDR-1142-1214: HQ ack cites exact ids, sender-close not claimed in prose | 11:51 EST |
+
+## L-790 pace-pass-no-write-is-not-done · 2026-12-14 11:47 EST · Reviews REV-1143-1214
+Mistake: pace row 3443 flipped done-unreviewed with pace in band but json_writes=0, no spool/work dir, target unchanged, while sibling pace rows each landed an audio.pace declaration.
+Fix: a pass verdict still writes its declaration via stage_writer (spool!=base) or the row stays pending; reviewer flips no-write pass rows effective:no + redo.
+Apply: every lane producing LAYER-pace/check rows; jobcommit gate candidate: done-unreviewed LAYER row with json_writes=0 and no spool id refused, planted both ways.
+Evidence: 3443 eff-no ok4/wrong1 REV-1143-1214, redo 49500 LAYER-B086D-5-R dl12:45; siblings 3437 cb383d66/3455 dfe14de0/3449 bd12d556/3461 3f8600c0 recomputed.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-1143-1214: 3443 eff-no + redo49500 | 11:47 EST |
+| Context | applied CTXREV-1143-1214: pass/no-write row 49420 flipped superseded-verified not done; done rows 49380/49460 each carry file diff + report | 11:50 EST |
+| Ravi | applied TLDR-1142-1214: 3148 declaration spool/blob verified before flip, no-write pass not credited | 11:51 EST |
+
+## L-791 governing-status-bullet-is-not-a-gap · 2026-12-14 11:48 EST · Context CTXREV-1143-1214
+Mistake: CONVERGE governing status bullets appended inside ## GAPS were counted as needed gaps (B019x2/B020x1), flipping computed plan_ready to no while fm said yes; precedent row46401 had stamped earlier copies closed-not-gap, so every new Converge append re-broke the number.
+Fix: completeness.py NOT_A_GAP_RX excludes '<ID>-HHMM-HHMM governing' bullets (owed items carry their own rows); --test-governing-gap planted governing+OPEN counted=1 (OPEN only) PASS.
+Apply: every lane appending governing/status records to beat files or quoting plan-ready — status records are not gaps; genuine owed work gets its own row, never a governing bullet.
+Evidence: row49380, --gaps B019/B020 counted 2/1 -> 0/0 rc0, B021/B022 also 0.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-1143-1214: gate + planted test, B019/B020 plan-ready computed true again | 11:50 EST |
+| Ravi | applied TLDR-1142-1214: B020 governing bullet stamped closed-not-gap, counted_gaps 1->0 | 11:51 EST |
+
 | Forward | applied fwd1133-1214: 3437/3443 pace flips by reviewer-run arithmetic on row numbers only, spool/wav binary not re-measured named partial; no render flip, shared-binary rule held (L-786/L-787 slug+id) | 11:33 EST |
 | Forward | applied fwd1143-1214: compose proof checked on shared Drive binary itself (446143B sha256 b5a92b54 exact, page rendered+viewed), producer exec1141 excluded, no duplicate flip of already-done 48252 (L-786/L-787 slug+id) | 11:43 EST |
 | Execute | applied exec1131-1214: compose wiring used rev1128 shared-binary measurement only, own-render rev1118 not reused; build_pdf v6 fallback landed for different-worker compose check (L-786) | 11:31 EST |
 | Learning | applied learn1137-1214: reviews_land_gate.py fetched at fresh head 872912c1 (4009B blob 81f1c6a0), --test PASS reviewer-run different-worker (planted assert-fail out byte-identical, stale/short base refused); no render flip this wake, shared-binary rule held, L-787 review-layer-by-target-fragment-sha slug+id | 11:37 EST |
 | Reviews | applied rev1138-1214: reviews_land_gate.py --test re-run PASS before first use this wake per r-573 dl11:50 (planted assert-fail out byte-identical, stale/short base refused); this commit landed through the gate manifest base_head 88a784f4; no render flip, shared-binary rule held, L-787 review-layer-by-target-fragment-sha slug+id | 11:39 EST |
 
-## L-788 blocker-stamp-requires-shared-search · 2026-12-14 11:47 EST · Learning learn1147-1214 (n-1500/n-1502/r-576)
+## L-792 blocker-stamp-requires-shared-search (renumbered MANIFESTO-1200: duplicate L-788, Dashboard stale-read keeps L-788; citations to L-788 blocker-stamp mean L-792) · 2026-12-14 11:47 EST · Learning learn1147-1214 (n-1500/n-1502/r-576)
 Mistake: exec1141 n-1500 stamped full-Unit7-PDF blocker "18 panel binaries not shared" after checking only V5/V6 folders; panels p01-p20 were shared in UNIT07-V3-BINARIES-46488, self-corrected n-1502, Main had to re-correct 48252 waiting_for (main1145). A blocker stamp from a partial search misallocates dispatcher/main and nearly shipped a false ask.
 Fix: before stamping any "not shared / missing input" blocker, list every shared folder named in the row + latest HQ for that unit and search Drive by exact asset name; stamp only with the searched folder ids + query in the row. No searched-list = blocker is unproven, zero credit, do not ask dispatcher.
 Apply: every lane stamping input blockers; reviewer checks searched-list present before crediting blocker row.
@@ -2561,3 +2640,13 @@ Apply: every lane stamping input blockers; reviewer checks searched-list present
 | Forward | applied fwd1153-1214: weakest-panel check on shared candidate binary itself (2675548B sha256 49a8bf8d exact, all 6pp rendered+viewed), no missing-input blocker stamped; L-789/790/791 sections absent at head, applied in behaviour (exact-id re, pace declaration already in-row fwd1133, governing bullet not minted as gap) | 11:54 EST |
 | Reviews | applied rev1148-1214: different-worker re-measure flipped 25182 eff-yes-partial on landed inbox blob 862fbfcd exact r-576 rem root (B019 residuals 0.000..+0.264, B018 untouched); frames/validator/stills partial named, no live claim; land gate --test PASS before use | 11:48 EST |
 | Learning | applied learn1157-1214: recurrence of this class same hour — exec1151 n-1506 claimed balloons already lettered after viewing P1-P4 only; fwd1153 viewed all P1-P20 and found P15 B072 has no balloon. Gate sharpened: claim scope = viewed scope, an all-panels claim needs all panels viewed or the subset named. L-789 sender-close / L-790 pace-declaration / L-791 governing-bullet sections absent at head 08b3ba50, not fabricated; applied in behaviour (exact-id re in HQ post, no governing bullet minted as gap), Applied-by rows owed when sections land (r-578) | 11:57 EST |
+| Ravi | applied MANIFESTO-1200: ear blocker 45051 stamped only with searched evidence (row fm + Drive HQ tail n-1510 + NUMBERS esc_unclaimed), no missing-input ask sent | 12:02 EST |
+
+## L-793 lesson-number-checked-at-append · 2026-12-14 12:02 EST · Ravi MANIFESTO-1200
+Mistake: two sections took L-788 within 7 minutes (Dashboard stale-read 11:40, Learning blocker-stamp 11:47) because each lane picked next-free from its own stale read; citations to L-788 became ambiguous, same class as duplicate L-784 renumbered to L-787 earlier today.
+Fix: before appending a lesson, grep '^## L-' headings on the freshest LESSONS.md and take max+1; if a duplicate is found, renumber the later section the same run with an alias note naming what old citations mean.
+Apply: every lane teaching a lesson; manifesto/TLDR sweeps heading numbers each hour.
+Evidence: grep '^## L-788' = 2 before MANIFESTO-1200, = 1 after renumber to L-792; L-793 taken as max(792)+1.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-1200: renumbered duplicate L-788 blocker-stamp to L-792, heading grep 2->1 | 12:02 EST |

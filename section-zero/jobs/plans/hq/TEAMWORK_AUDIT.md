@@ -1087,3 +1087,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B rules20 unchanged. L-785 taught stamp L-785, L-782/783/784 applied.
 - Fix check audit117: faults=0 EFFECTIVE, ear acked/verdict NOT (dl11:10 passed re-dated11:40), queue<20 EFFECTIVE (stage0 gitq depth12).
 - Check: ear claimed/verdict + 48766 acked/flipped by11:40; gate49140/49093 claimed by12:15; faults=0.
+
+## Audit119 2026-12-14 11:47 EST
+- 🔨 3497 LAYER-B094-5 eff-yes ok4/wrong0 (fragment 3f8600c0->b1c2108a pace-only, 19/3.805=4.994) + comm_audit sender-close gate L-789 (faults1->0 open7->5, planted self-2/self-1). queue claimed1(review)/finished1/left0.
+- Lanes claimable/done1h 11:47: context0/7 learning3/4 reviews1/0 noema63/38 teamwork0/0 dispatcher0/4 main15/4. No idle-with-queue; noema FLOOD, main ear bottleneck.
+- Comms open7->5 faults1->0 oldest dash/liaison 5m; cause id-less drive#2135 sender-close skipped; fix comm_audit sender_close + t-116. Noema Drive2180->2183 n-1501 done60=3 reviewed60=0 json0 takeover on.
+- BRIEF 46917B unchanged. L-789 taught stamp L-789, L-787/L-788 applied, L-786 not relevant.
+- Fix check audit118: ear by11:40 NOT (re-dated12:10, 45051 unclaimed), 48766 flipped EFFECTIVE, gates49093 unclaimed/49140 claimed dl12:15 PARTIAL, faults=0 EFFECTIVE.
+- Check: ear claimed/verdict by12:10; gates49093/49140 claimed + eligible==handed by12:15; faults=0.

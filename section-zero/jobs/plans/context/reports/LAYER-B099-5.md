@@ -1,0 +1,12 @@
+# LAYER-B099-5 (row 3587) — B099 pace layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=3
+
+## CLAIMS
+- Dependency: layer 5/5 (pace) for B099, staging file system/scenes/section-zero/b095-099.json. Built on base blob 7b03633024987eb62c79246b7622d4ac408ed28a (= newest queued copy incl. B097/B097.1 pace), pristine work/3587-pristine before editing, root work/3587-root; first build on 54a9094e rebased after B097 pace queued.
+- Gate: SKEL-B099 landed — B099 compartment present in b095-099.json. AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); staging declaration only, no live promotion, nothing faked.
+- Finding: pace PASS, no re-take. Locked Unit 12 line "Language is tricky. Some words are spelled the same, but mean different things. Take bank." (plans/context/units/unit-12/TRANSCRIPT_LOCKED.md B099 row, Hadi lock 2026-12-13 06:58); pre-lock book narration in B099.md superseded. Measured own: hand/dictionary 19 syllables (language=2, tricky=2, different=3, rest 1; pace_counter.py MULTI lacks tricky so raw counter prints 18 syl / 4.770 OUT — hand count governs per its docstring and matches TX-U12-LOCK asset record 19 syl / 5.035) / speech-only 3.774 s (pace_counter speech_s, silences >=0.05 s below -35 dBFS removed, B099_ravi.wav sha256 7a3e9cca3d47f05972933fb052e8a2332087f2691ec897b33aba464ef4319407 matching asset record, dur 5.29825 s) = 5.034 syl/s, inside 4.8-5.4 band. Clip voice-b099 at 0.25 beat-local, tts speed 112. Never time-stretched, never clone until FINAL-RUN.
+- Change (declaration only): B099 audio.pace {at ["@B099",0], status pass-no-retake, take ravi-b099, syllables 19, speech_only_s 3.774, pace_syl_s 5.034, band [4.8,5.4], verdict/method/gate/why/src} plus a _readme entry. No take, timing, pause or picture byte changed; no absolute film second added; diff = pace declaration + readme only.
+- Landing: stage_writer enqueue 1797267085651-LAYER-B099-5, system/scenes/section-zero/b095-099.json spool blob 6af4bb2efbcc7d7c696bee7a3dddf6210920bf3c != base 7b03633024987eb62c79246b7622d4ac408ed28a (--base-from work/3587-pristine), based 1.
+- Verify: validate_compartments 0 errors/15 warnings before and after (195 beats, duration 1200.95869 both); validate_scene --no-smooth 24 errors/50 warnings pre-existing before and after (only manifest hash/warning order differ). Outputs work/3587-out/.
+- Still: 390px still not rendered (declaration only, picture identity by construction). Deep link ?t=B099 once landed.

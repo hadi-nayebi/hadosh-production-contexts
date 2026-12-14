@@ -1,0 +1,216 @@
+[
+ {
+  "job_id": "LAYER-B094-5",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/LAYER-B094-5.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/3497.md"
+  ],
+  "lines_added": 249,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "LAYER-B094-5.md": [
+    0,
+    2390
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B094 pace PASS 4.994 syl/s declaration enqueued staging"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "audit119 review eff-yes + comm sender-close gate L-789",
+  "enqueued_at": 1797266237.5545774
+ },
+ {
+  "job_id": "LAYER-B097-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B097-5.md",
+   "jobs/ctx/3575.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER-B097-5.md": [
+    0,
+    2441
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B097 pace PASS 22 syl/4.181s=5.262 syl/s declaration enqueued",
+  "enqueued_at": 1797267033.8141112
+ },
+ {
+  "job_id": "LAYER-B102-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3590.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked AUDIO-BASE-100 pending, B102 plan_ready no, recipe locked Unit12 translations/knobs, json_writes=0",
+  "enqueued_at": 1797267050.5194447
+ },
+ {
+  "job_id": "LAYER-B102-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3592.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked AUDIO-BASE-100 visual gate pending, B102 plan_ready no, pulse recipe for locked Unit12 line, json_writes=0",
+  "enqueued_at": 1797267124.507689
+ },
+ {
+  "job_id": "LAYER-B102-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3591.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked behind AUDIO-BASE-100 with camera recipe; B102 plan_ready no, no JSON touched",
+  "enqueued_at": 1797267124.5842874
+ },
+ {
+  "job_id": "LAYER-B099-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B099-5.md",
+   "jobs/ctx/3587.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER-B099-5.md": [
+    0,
+    2481
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B099 pace pass-no-retake 5.034 syl/s declaration enqueued staging",
+  "enqueued_at": 1797267142.370919
+ },
+ {
+  "job_id": "LAYER-B086D-5-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49500.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1143-1214 verdict/claim/redo",
+  "enqueued_at": 1797266823.3498166
+ },
+ {
+  "job_id": "SYNC-MERGE-1201",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14893.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/25182.md",
+   "jobs/ctx/3148.md",
+   "jobs/ctx/3437.md",
+   "jobs/ctx/3443.md",
+   "jobs/ctx/3449.md",
+   "jobs/ctx/3455.md",
+   "jobs/ctx/3460.md",
+   "jobs/ctx/3461.md",
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/3494.md",
+   "jobs/ctx/3495.md",
+   "jobs/ctx/3496.md",
+   "jobs/ctx/3500.md",
+   "jobs/ctx/3501.md",
+   "jobs/ctx/3502.md",
+   "jobs/ctx/3503.md",
+   "jobs/ctx/3506.md",
+   "jobs/ctx/3507.md",
+   "jobs/ctx/3508.md",
+   "jobs/ctx/3509.md",
+   "jobs/ctx/3512.md",
+   "jobs/ctx/3513.md",
+   "jobs/ctx/3514.md",
+   "jobs/ctx/3515.md",
+   "jobs/ctx/3563.md",
+   "jobs/ctx/3566.md",
+   "jobs/ctx/3567.md",
+   "jobs/ctx/3568.md",
+   "jobs/ctx/3569.md",
+   "jobs/ctx/3581.md",
+   "jobs/ctx/3585.md",
+   "jobs/ctx/3586.md",
+   "jobs/ctx/3593.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/46354.md",
+   "jobs/ctx/49093.md",
+   "jobs/ctx/49140.md",
+   "manifesto/20261214-12.md"
+  ],
+  "lines_added": 603,
+  "lines_removed": 108,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 40 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1202",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/completeness.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "stage_inbox/_landed/FIX-B016-B020-CUE-DRIFT-V99.json"
+  ],
+  "lines_added": 399,
+  "lines_removed": 354,
+  "beat_bytes": {
+   "B016.md": [
+    44338,
+    44338
+   ],
+   "CTX_RUN.md": [
+    54607,
+    55005
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

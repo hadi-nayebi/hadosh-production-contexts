@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 11:12 EST",
+ "generated": "2026-12-14 11:59 EST",
  "beats": 217,
  "overall": 55.7,
  "schema": "v2-11rows",
@@ -16,11 +16,11 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 110,
+ "plan_ready": 114,
  "all_rows_met": 90,
- "plan_ready_all_files": 110,
+ "plan_ready_all_files": 114,
  "beats_all_files": 217,
- "plan_ready_canonical": 91,
+ "plan_ready_canonical": 95,
  "beats_canonical": 195,
  "plan_ready_noncanonical": 19,
  "plan_ready_noncanonical_ids": [
@@ -121,7 +121,7 @@
   "clock",
   "cut"
  ],
- "gaps_open": 87,
+ "gaps_open": 83,
  "checked_rows": 4137,
  "units": [
   {
@@ -162,7 +162,7 @@
    "score": 91.7,
    "live_beats": 12,
    "status": "live",
-   "gaps_open": 2,
+   "gaps_open": 0,
    "checked": 356,
    "collections": [
     "b006-010",
@@ -192,7 +192,7 @@
    "score": 86.4,
    "live_beats": 16,
    "status": "live",
-   "gaps_open": 8,
+   "gaps_open": 6,
    "checked": 376,
    "collections": [
     "b021-025",
@@ -1655,10 +1655,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1686,10 +1686,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1717,10 +1717,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],
@@ -1748,10 +1748,10 @@
     "assets": true,
     "handoff": false
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [
     "handoff"
    ],

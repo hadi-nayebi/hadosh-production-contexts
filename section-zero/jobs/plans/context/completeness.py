@@ -473,7 +473,7 @@ def closed_ok(line, beat=None):
     return _outside_source(_strip_self_claims(line, beat), beat)  # row 6207: beat passed for image resolution
 
 
-NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|PROPOSED|idea\.|verdict|gaps_closed|gap_closed)', re.I)  # CTXREV-0143: PROPOSED curiosity bullet inside ## GAPS counted as 4th gap B068.1
+NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|PROPOSED|idea\.|verdict|gaps_closed|gap_closed|[A-Z][A-Z0-9-]*-\d{4}-\d{4} governing\b)', re.I)  # CTXREV-0143 PROPOSED; CTXREV-1143-1214 row49380 CONVERGE governing status record inside ## GAPS counted as needed gap B019x2/B020 (precedent row46401 stamped copies; owed items carry own rows)
 
 
 _OGL_CACHE = {}
@@ -941,6 +941,19 @@ def test_planready_fm():
     return ok
 
 
+def test_governing_gap():
+    """Planted CTXREV-1143-1214: governing status bullet in ## GAPS is
+    not a counted gap; a genuine OPEN bullet still counts."""
+    text = ("---\nbeat: B019\n---\n## GAPS\n"
+            "- CONVERGE-1135-1214 governing (raw, unreviewed): row 25182 FAIL, re-measure owed dl12:10.\n"
+            "- OPEN: per-asset live presence not checked.\n")
+    gaps = open_gap_lines(text)
+    ok = len(gaps) == 1 and gaps[0].strip().startswith("- OPEN:")
+    print(f'planted governing+OPEN counted={len(gaps)} want=1 (OPEN only)')
+    print('GOVERNING-GAP-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
+
 def gaps_cli(beats, fix_fm=False):
     """CTXREV-1743: counted open gap lines per beat, for work-picking.
     Front-matter gaps_open is a stale hand counter (B010 fm=2 vs counted 7,
@@ -1019,6 +1032,8 @@ if __name__ == '__main__':
         print(__doc__)
     elif '--test-planready-fm' in sys.argv[1:]:
         sys.exit(0 if test_planready_fm() else 1)
+    elif '--test-governing-gap' in sys.argv[1:]:
+        sys.exit(0 if test_governing_gap() else 1)
     elif '--gaps' in sys.argv[1:]:
         sys.exit(gaps_cli([a for a in sys.argv[1:] if a not in ('--gaps', '--fix-fm')],
                           fix_fm='--fix-fm' in sys.argv[1:]))

@@ -1,0 +1,16 @@
+{
+ "job": "FIX-B016-B020-CUE-DRIFT-V99",
+ "row": 25182,
+ "author": "noema",
+ "targets": [
+  "system/scenes/section-zero-b001-035.final.json"
+ ],
+ "assets": [],
+ "base_commit": "muse/sz-next",
+ "queued": "1797266008780-FIX-B016-B020-CUE-DRIFT-V99",
+ "validator": "validator did not finish",
+ "json_write": true,
+ "note": "queued on muse/sz-next via stage_writer; lands in its next batch",
+ "entry_hash": "da0e75150202",
+ "at": "2026-12-14 11:33:28 EST"
+}
