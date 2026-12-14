@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "CTX-AUD-B032",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "context/reports/CTX-AUD-B032.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B032.md": [
+    39266,
+    45336
+   ],
+   "CTX-AUD-B032.md": [
+    0,
+    2100
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B032 audio+pulse table: 5 sentence segments own -35/-40dB scan, pauses/gaps, syllables/pace, pulse peaks; gaps_closed=1",
+  "enqueued_at": 1797237217.4621038
+ },
+ {
+  "job_id": "ESC-HQ-IDEMPOTENT-0330",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py",
+   "context/reports/ESC-HQ-IDEMPOTENT-0330.md",
+   "hq/ALLOCATION.md",
+   "hq/noema/drive_send.py",
+   "jobs/ctx/35488.md"
+  ],
+  "lines_added": 221,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "ESC-HQ-IDEMPOTENT-0330.md": [
+    0,
+    2370
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0330 mint HQ idempotence gate row 35488 + ALLOC-0330"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "body-hash idempotence in hq_append.py + drive_send.py: same from+re+body-hash refused exit2 naming existing id, own-upload false-fail retry already-sent 0, distinct body appends; fix hq_append new/new_t shadow crash-after-write; planted tests PASS",
+  "enqueued_at": 1797237082.4660482
+ },
+ {
+  "job_id": "ESC-STRATEGY-AGE-0330",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STRATEGY-AGE-0330.md",
+   "context/strategy.py",
+   "hq/LANES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/35528.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 84,
+  "beat_bytes": {
+   "ESC-STRATEGY-AGE-0330.md": [
+    0,
+    1346
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0330 mint STRATEGY age gate row 35528"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "age>15m STRATEGY do-not-audit gate in generated header+json, LANES, planted test PASS",
+  "enqueued_at": 1797237083.194627
+ },
+ {
+  "job_id": "CTX-AUD-B034",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "context/reports/CTX-AUD-B034.md",
+   "jobs/ctx/1579.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B034.md": [
+    39561,
+    42520
+   ],
+   "CTX-AUD-B034.md": [
+    0,
+    1614
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CTX-AUD-B034 B034 audio+pulse table measured",
+  "enqueued_at": 1797237287.3805256
+ },
+ {
+  "job_id": "SYNC-MERGE-0337",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1606.md",
+   "jobs/ctx/18859.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/30712.md",
+   "jobs/ctx/31642.md",
+   "jobs/ctx/35575.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]

@@ -1,39 +1,40 @@
-# STRATEGY — 2026-12-14 03:28 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
+# STRATEGY — 2026-12-14 03:34 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
 
-**Review mode: ELEVATED** — flow in 103/h vs reviewed 77/h · backlog 26 (ALL done-unreviewed rows, one denominator; 26 of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope +6.0/h, projected 1 h 52, oldest 0.4 h
-- flippable backlog 9 of 26 total (frozen B041-B048 17 + settled/held 0 cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)
+> AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) — re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.
+
+**Review mode: SURGE** — flow in 107/h vs reviewed 77/h · backlog 30 (ALL done-unreviewed rows, one denominator; 30 of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope +11.7/h, projected 1 h 60, oldest 0.5 h
+- flippable backlog 15 of 30 total (frozen B041-B048 15 + settled/held 0 cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)
 - dispatcher: 0 of 4 slots on oldest reviews
-- review-eligible backlog per lane (producer-excluded, GATE-REVIEW-ALLOC-0113): {'context': 2, 'learning': 9, 'reviews': 9, 'noema': 9, 'teamwork': 9, 'dispatcher': 0} → review lanes []
-- review-eligible per lane (producer excluded, L-710): context:2, learning:9, reviews:9, noema:9, teamwork:9, dispatcher:0
-- every lane: ≥1 oldest reviews per run (rows it did not produce)
-- learning + teamwork: 50% of their lease on reviews
-- production minting: normal
-- previous decision effective: False · held 1 runs without improving
+- review-eligible backlog per lane (producer-excluded, GATE-REVIEW-ALLOC-0113): {'context': 7, 'learning': 15, 'reviews': 15, 'noema': 9, 'teamwork': 15, 'dispatcher': 0} → review lanes []
+- review-eligible per lane (producer excluded, L-710): context:7, learning:15, reviews:15, noema:9, teamwork:15, dispatcher:0
+- every lane: ≥2 oldest reviews per run (rows it did not produce)
+- learning + teamwork: 100% of their lease on reviews
+- production minting: paused except ESC/T0/F5/PDF-approval
+- previous decision effective: False
 
 ## Other problems → actions
-- STARVE context: claimable 1 → main mints ≥6 atomic rows for context this run, or points context at reviews
 - STARVE learning: claimable 0 → main mints ≥4 atomic rows for learning this run, or points learning at reviews
 - STARVE teamwork: claimable 1 → main mints ≥2 atomic rows for teamwork this run, or points teamwork at reviews
-- FLOOD noema: claimable 223 > 2 h of work → no new noema rows; dispatcher overflow takes oldest
-- LOAD 0.97× CPUs → headroom: scale.py may add workers
+- FLOOD noema: claimable 216 > 2 h of work → no new noema rows; dispatcher overflow takes oldest
+- LOAD 0.95× CPUs → headroom: scale.py may add workers
 - ESC-UNCLAIMED 4 deadline rows due ≤30 min with no claim: 30752(noema dl03:40), 19273(main dl03:50), 30352(main dl03:50), 33985(main dl03:50) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)
-- REVIEW-ALLOC dispatcher eligible 0/26 (producer-lane backlog) → dispatcher review slots 0, overflow only; learning/reviews/noema must take the producer-lane backlog oldest-first (claim-review)
-- REVIEW-ALLOC dispatcher eligible 0 < slots 2 (producer-lane backlog, L-710) → dispatcher review alloc 0; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:2, learning:9, reviews:9, noema:9, teamwork:9, dispatcher:0); dispatcher slots fill production, named not silent
+- REVIEW-ALLOC dispatcher eligible 0/30 (producer-lane backlog) → dispatcher review slots 0, overflow only; learning/reviews/teamwork must take the producer-lane backlog oldest-first (claim-review)
+- REVIEW-ALLOC dispatcher eligible 0 < slots 3 (producer-lane backlog, L-710) → dispatcher review alloc 0; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:7, learning:15, reviews:15, noema:9, teamwork:15, dispatcher:0); dispatcher slots fill production, named not silent
 
 ## oldest-10 done-unreviewed (lanes take top-down; ESC-STRATEGY-OLDEST-2250)
-- row 14190 TX-B047-R age 0.4h updated 2026-12-14 03:05 EST
-- row 13168 ASSET-U04-TRAY-AXES age 0.4h updated 2026-12-14 03:06 EST
-- row 14110 TX-B045-R age 0.4h updated 2026-12-14 03:07 EST
-- row 5003 CTX-GAP-B041-camera age 0.3h updated 2026-12-14 03:09 EST
-- row 14150 TX-B046-R age 0.3h updated 2026-12-14 03:10 EST
-- row 5013 CTX-GAP-B047-camera age 0.3h updated 2026-12-14 03:10 EST
-- row 5005 CTX-GAP-B042-camera age 0.3h updated 2026-12-14 03:11 EST
-- row 5008 CTX-GAP-B043-camera age 0.3h updated 2026-12-14 03:11 EST
-- row 5014 CTX-GAP-B048-camera age 0.3h updated 2026-12-14 03:11 EST
-- row 5006 CTX-GAP-B042-space age 0.3h updated 2026-12-14 03:13 EST
+- row 13168 ASSET-U04-TRAY-AXES age 0.5h updated 2026-12-14 03:06 EST
+- row 5003 CTX-GAP-B041-camera age 0.4h updated 2026-12-14 03:09 EST
+- row 14150 TX-B046-R age 0.4h updated 2026-12-14 03:10 EST
+- row 5013 CTX-GAP-B047-camera age 0.4h updated 2026-12-14 03:10 EST
+- row 5005 CTX-GAP-B042-camera age 0.4h updated 2026-12-14 03:11 EST
+- row 5008 CTX-GAP-B043-camera age 0.4h updated 2026-12-14 03:11 EST
+- row 5014 CTX-GAP-B048-camera age 0.4h updated 2026-12-14 03:11 EST
+- row 5006 CTX-GAP-B042-space age 0.4h updated 2026-12-14 03:13 EST
+- row 5015 CTX-GAP-B048-space age 0.4h updated 2026-12-14 03:13 EST
+- row 5009 CTX-GAP-B044-camera age 0.3h updated 2026-12-14 03:14 EST
 
 ## Changed this run
-- mode ELEVATED kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why
+- review mode ELEVATED → SURGE
 
 ## Side-chat recommendations (last 60 min, HQ kind strategy-rec) — main adopts or rejects each with a reason
 - Section Zero · Dashboard (b524f088) @02:40: shift NORMAL→ELEVATED operating because finished101/h > reviewed70/h slope+7.5/h backlog31→pending35 (last dash-rec-0152 rejection at backlog27 was overtaken: adopted ELEVATED op. 02:17/02:31, dashboard v148 now shows operating_mode)

@@ -24,9 +24,18 @@ detects the race instead of trusting it away:
 Residual window: an append landing between the gate re-pull and the upload itself can still be
 overwritten by us (or overwrite us); the loser's readback then misses its id and its retry lands it.
 
+BODY-HASH IDEMPOTENCE (ESC-HQ-IDEMPOTENT-0330, row 35488, n-1203): r-472 duplicated r-471
+when a token-verify false-fail made the sender retry an append that had already landed.
+Before uploading, an append whose (from, re, sha256 of whitespace-normalized body/text)
+already exists in the pulled HQ is refused as an idempotent no-op (exit 2, no upload)
+naming the existing id — except when that existing message is the one THIS send() call
+already uploaded and its readback false-failed: then the retry returns 0 'already sent
+as <id>' instead of minting the duplicate. A distinct body appends.
+
   drive_send.py <msg.json>   msg id may be "r-NEXT" / "t-NEXT" -> next free number for that prefix
   drive_send.py --selftest   planted stale-tail cases, in-memory only, no Drive access
-Exit 0 = sent and verified; 1 = pull/upload/verify failed; 2 = duplicate id; 3 = stale-tail rejected.
+Exit 0 = sent and verified (or already sent by this call, idempotent); 1 = pull/upload/verify
+failed; 2 = duplicate id / duplicate body; 3 = stale-tail rejected.
 """
 import copy, fcntl, hashlib, json, os, re, subprocess, sys
 
@@ -91,8 +100,37 @@ def verify_appended(messages, new):
     return fails
 
 
+def body_key(m):
+    """Port of hq_append.py body_key (ESC-HQ-IDEMPOTENT-0330): idempotence key
+    (from, re, sha256 of whitespace-normalized body/text), None if no body/text."""
+    text = ''
+    for k in ('body', 'text'):
+        v = m.get(k)
+        if isinstance(v, str) and v.strip():
+            text = v; break
+    if not text:
+        return None
+    re_v = m.get('re', '')
+    re_canon = ' '.join(re_v.split()) if isinstance(re_v, str) \
+        else json.dumps(re_v, sort_keys=True, ensure_ascii=False)
+    return (str(m.get('from', '')).strip().lower(), re_canon,
+            hashlib.sha256(' '.join(text.split()).encode()).hexdigest())
+
+
+def find_body_duplicate(existing, m):
+    """The existing message with m's body_key, or None."""
+    k = body_key(m)
+    if k is None:
+        return None
+    for x in existing:
+        if body_key(x) == k:
+            return x
+    return None
+
+
 def send(template, pull_fn=pull, upload_fn=upload):
     """Append template (dict) with the merge-reject gate. Returns exit code."""
+    sent_id = None  # id this call already uploaded (readback may false-fail)
     for attempt in (0, 1):
         d = pull_fn()
         if d is None:
@@ -107,6 +145,17 @@ def send(template, pull_fn=pull, upload_fn=upload):
             pre = m.group(1)
             nums = [int(x.group(1)) for x in (re.match(rf'^{pre}-(\d+)$', str(z.get('id', ''))) for z in msgs) if x]
             msg['id'] = mid = f'{pre}-{max(nums + [0]) + 1:03d}'
+        # ESC-HQ-IDEMPOTENT-0330: same from+re+body-hash already in HQ -> no-op.
+        _dup = find_body_duplicate(msgs, msg)
+        if _dup is not None:
+            if sent_id is not None and str(_dup.get('id')) == sent_id:
+                print(f"already sent as {sent_id} (idempotent no-op: this call's upload "
+                      f"landed, readback false-failed; not re-appended as {mid})")
+                return 0
+            print(f"duplicate body (idempotent no-op): already in HQ as {_dup.get('id')} "
+                  f"(from={msg.get('from')} re={msg.get('re')} body-hash={body_key(msg)[2][:12]}); "
+                  f"not appended as {mid} — adopt {_dup.get('id')}")
+            return 2
         if mid in base_ids:
             print('duplicate id', mid); return 2
         stamp(msg, 'at')
@@ -125,6 +174,7 @@ def send(template, pull_fn=pull, upload_fn=upload):
             return 3
         if not upload_fn(cand):
             return 1
+        sent_id = mid
         d2 = pull_fn()
         m2 = msgs_of(d2) if d2 is not None else []
         ids2 = [str(z.get('id')) for z in m2]
@@ -209,6 +259,39 @@ def selftest():
           bool(verify_appended(theirs, mine)) and not verify_appended(mine, mine)
           and bool(verify_appended(mine + mine, mine)) and bool(verify_appended([], mine)),
           'collision FAILS, own PASS, duplicate FAILS, missing FAILS')
+    # S6 planted duplicate body (r-471=r-472 class, ESC-HQ-IDEMPOTENT-0330): same
+    # from+re+body already in HQ, retry would mint r-472 -> refused, zero uploads.
+    up6 = []
+    landed = [{'id': 'r-471', 'from': 'Ravi', 're': 'n-1203', 'body': 'gate the append path'}]
+    rc = send({'id': 'r-NEXT', 'from': 'ravi', 're': 'n-1203', 'body': 'gate  the\nappend path'},
+              lambda: copy.deepcopy(landed), lambda d: up6.append(d) or True)
+    check('planted duplicate body refused naming r-471', rc == 2 and not up6,
+          f'rc={rc} uploads={len(up6)} existing r-471 named, no r-472 minted')
+
+    # S7 distinct body (same from+re) still appends.
+    box7 = {'msgs': copy.deepcopy(landed)}
+    rc = send({'id': 'r-NEXT', 'from': 'Ravi', 're': 'n-1203', 'body': 'a distinct body'},
+              lambda: copy.deepcopy(box7['msgs']),
+              lambda d: box7.update(msgs=copy.deepcopy(d)) or True)
+    check('distinct body appends', rc == 0 and [z['id'] for z in box7['msgs']] == ['r-471', 'r-472'],
+          f'rc={rc} readback ids={[z["id"] for z in box7["msgs"]]}')
+
+    # S8 token-verify false-fail retry: upload lands but readback pull is stale
+    # (own id missing); the retry pull shows our message -> already-sent 0,
+    # exactly one upload, no duplicate minted.
+    box8 = {'msgs': [{'id': 'n-1203', 'from': 'Noema', 'body': 'ask'}], 'uploads': 0, 'pulls': 0}
+    def pull_falsefail():
+        box8['pulls'] += 1
+        if box8['pulls'] == 3:  # readback after upload: stale copy, own id absent
+            return [{'id': 'n-1203', 'from': 'Noema', 'body': 'ask'}]
+        return copy.deepcopy(box8['msgs'])
+    def upload_land8(d):
+        box8['uploads'] += 1; box8['msgs'] = copy.deepcopy(d); return True
+    rc = send({'id': 'r-NEXT', 'from': 'Ravi', 're': 'n-1203', 'body': 'the answer'},
+               pull_falsefail, upload_land8)
+    check('false-fail retry is idempotent already-sent',
+          rc == 0 and box8['uploads'] == 1 and len(box8['msgs']) == 2,
+          f'rc={rc} uploads={box8["uploads"]} count={len(box8["msgs"])} (base 1+1, no duplicate)')
     print('selftest', 'OK' if ok else 'FAILED')
     return 0 if ok else 1
 

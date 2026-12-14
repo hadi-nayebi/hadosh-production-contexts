@@ -12,14 +12,20 @@ Usage:
   hq_append.py append  <msg.json>            # one message object or a list of them
   hq_append.py status  <id> <new-status> [<id> <new-status> ...]
   hq_append.py status-file <pairs.json>       # [["id","status"], ...]
-Exit 0 ok, 1 verify failed (file restored), 2 id not found.
-  hq_append.py --test                       # planted collision test (learn0227-1214)
+Exit 0 ok, 1 verify failed (file restored), 2 id not found / duplicate id / duplicate body.
+  hq_append.py --test                       # planted collision + body-idempotence test
+BODY-HASH IDEMPOTENCE (ESC-HQ-IDEMPOTENT-0330, row 35488, n-1203): r-472 duplicated
+r-471 when a drive_send token-verify false-fail made the sender retry an append that
+had already landed. An append whose (from, re, sha256 of whitespace-normalized
+body/text) already exists in HQ — or earlier in the same batch — is refused as an
+idempotent no-op (exit 2, nothing appended) naming the existing message id, so the
+caller adopts that id instead of minting a duplicate. A distinct body appends.
 L-717 strengthened (learn0227-1214): id-only readback is NOT landed proof --
 learn0217 and rev0218 both took n-1169, id grep passed on the other lane's
 message while Learning's was lost. After writing, re-read and require each
 appended id exactly once AND its body/re token present in that message.
 """
-import json, sys, os, shutil, re
+import hashlib, json, sys, os, shutil, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clock import stamp  # FIX-FUTURESTAMP-1410: `at` comes from the clock at append time, never typed
 
@@ -108,6 +114,36 @@ def lesson_refusal(m, board):
     return None
 
 
+def body_key(m):
+    """Idempotence key (ESC-HQ-IDEMPOTENT-0330): (from, re, body-hash), or None
+    when the message carries no body/text (an empty body never blocks an append).
+    Body text is whitespace-normalized so a re-wrapped retry still matches;
+    `body` and `text` are the same content field across HQ/Drive templates."""
+    text = ''
+    for k in ('body', 'text'):
+        v = m.get(k)
+        if isinstance(v, str) and v.strip():
+            text = v; break
+    if not text:
+        return None
+    re_v = m.get('re', '')
+    re_canon = ' '.join(re_v.split()) if isinstance(re_v, str) \
+        else json.dumps(re_v, sort_keys=True, ensure_ascii=False)
+    return (str(m.get('from', '')).strip().lower(), re_canon,
+            hashlib.sha256(' '.join(text.split()).encode()).hexdigest())
+
+
+def find_body_duplicate(existing, m):
+    """The existing message with m's body_key, or None."""
+    k = body_key(m)
+    if k is None:
+        return None
+    for x in existing:
+        if body_key(x) == k:
+            return x
+    return None
+
+
 def verify_appended(messages, new):
     """L-717+: each appended message present exactly once, token-matched.
     Returns list of failure strings (empty = landed)."""
@@ -131,6 +167,7 @@ def main(a):
     if a[0] == 'append':
         new = json.load(open(a[1]))
         new = new if isinstance(new, list) else [new]
+        pool = [s[3] for s in spans]  # existing messages; batch members join as accepted
         for m in new:
             # Teamwork audit82 (comm_audit 17:15): oldest asks n-804/n-822 sat 332/287m because
             # answers never cited their ids; dashboard alarms to teamwork/context likewise unacked.
@@ -151,8 +188,18 @@ def main(a):
             _lr = lesson_refusal(m, open(os.path.join(os.path.dirname(HQ),'LESSONS.md'),encoding='utf-8').read())
             if _lr:
                 print(_lr); return 3
+            # ESC-HQ-IDEMPOTENT-0330: same from+re+body-hash already in HQ (or
+            # earlier in this batch) -> idempotent no-op, whole batch refused
+            # before any write, existing id named for the caller to adopt.
+            _dup = find_body_duplicate(pool, m)
+            if _dup is not None:
+                print(f"duplicate body (idempotent no-op): already in HQ as {_dup.get('id')} "
+                      f"(from={m.get('from')} re={m.get('re')} body-hash={body_key(m)[2][:12]}); "
+                      f"not appended as {m.get('id')} — adopt {_dup.get('id')}")
+                return 2
             if m.get('id') in byid:
                 print('duplicate id', m.get('id')); return 2
+            pool.append(m)
             # Dashboard 12:40 (flag dash-flag-20261212-1141-1): an ack answers something and
             # needs no answer itself; 53 acks sat 'open' for up to 13 h and buried real work.
             # Dashboard 14:10 (FIX-FUTURESTAMP-1410): 12/42 flags today were typed future stamps and 91
@@ -178,18 +225,21 @@ def main(a):
                 edits.append((s + 1, s + 1, f'"status": {json.dumps(st)}, '))
     else:
         print(__doc__); return 1
-    new = apply(edits, t)
-    if not verify(t, new, edits):
+    # ESC-HQ-IDEMPOTENT-0330: this was `new = apply(...)`, shadowing the appended
+    # message list, so verify_appended iterated the file TEXT and crashed after
+    # writing — every append read back as failed, inviting the duplicate retry.
+    new_t = apply(edits, t)
+    if not verify(t, new_t, edits):
         print('verify failed'); return 1
     shutil.copy(HQ, HQ + '.bak')
-    open(HQ, 'w', encoding='utf-8').write(new)
+    open(HQ, 'w', encoding='utf-8').write(new_t)
     # final re-read check: id+token, never id alone (L-717, learn0227-1214)
     chk = json.load(open(HQ))
     if a[0] == 'append':
         fails = verify_appended(chk['messages'], new)
         if fails:
             print('NOT LANDED', fails); return 1
-    print(f'ok edits={len(edits)} messages={len(chk["messages"])} bytes {len(t)}->{len(new)}')
+    print(f'ok edits={len(edits)} messages={len(chk["messages"])} bytes {len(t)}->{len(new_t)}')
     return 0
 
 
@@ -201,6 +251,22 @@ if __name__ == '__main__':
         assert not verify_appended(mine, mine), 'own message must pass'
         assert verify_appended(mine + mine, mine), 'duplicate must fail'
         assert verify_appended([], mine), 'missing must fail'
-        print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214)')
+        # ESC-HQ-IDEMPOTENT-0330 planted body-idempotence (r-471=r-472 class):
+        landed = [{'id': 'r-471', 'from': 'Ravi', 're': 'n-1203', 'body': 'gate the append path'}]
+        retry = {'id': 'r-472', 'from': 'ravi', 're': 'n-1203', 'body': 'gate  the\nappend path'}
+        dup = find_body_duplicate(landed, retry)
+        assert dup and dup['id'] == 'r-471', 'same from+re+body-hash must name existing r-471'
+        assert find_body_duplicate(landed, {**retry, 'body': 'a distinct body'}) is None, \
+            'distinct body must append'
+        assert find_body_duplicate(landed, {**retry, 're': 'n-9999'}) is None, \
+            'distinct re must append'
+        assert find_body_duplicate(landed, {**retry, 'from': 'Noema'}) is None, \
+            'distinct from must append'
+        assert find_body_duplicate(landed, {'id': 'x', 'from': 'Ravi', 're': 'n-1203'}) is None, \
+            'empty body never blocks'
+        assert find_body_duplicate(landed, {**retry, 'body': '', 'text': 'gate the append path'})['id'] == 'r-471', \
+            'text field is the same content as body'
+        print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
+              '+ body-idempotence duplicate-names-r-471/distinct-body/re/from append (ESC-HQ-IDEMPOTENT-0330)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))

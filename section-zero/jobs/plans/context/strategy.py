@@ -41,6 +41,20 @@ REVIEW_ALLOC = {
 }
 ORDER = ['NORMAL', 'ELEVATED', 'SURGE']
 
+# ESC-STRATEGY-AGE-0330 (row 35528, n-1203): lanes burned wakes auditing a 39-min-old
+# STRATEGY. BOTH fixes, neither alone: regen on TLDR cadence AND this age gate.
+STRATEGY_AGE_RULE = ("AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, "
+    "do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already "
+    "be claimed or superseded) — re-run `python3 plans/context/strategy.py` (TLDR cadence) or read "
+    "the newest header, then act only on that. Age <=15 min: act on it as written.")
+def strategy_age_action(header_t, now):
+    """header_t/now: 'YYYY-MM-DD HH:MM' strings or datetimes. >15m -> do-not-audit."""
+    import datetime as _dt
+    f=lambda x: x if isinstance(x,_dt.datetime) else _dt.datetime.strptime(str(x)[:16],'%Y-%m-%d %H:%M')
+    age_min=(f(now)-f(header_t)).total_seconds()/60
+    return ('do-not-audit-dead-list: re-run strategy.py / read newest header' if age_min>15
+            else 'act-on-it'), age_min
+
 def parse_t(s):
     s = str(s or '').strip().strip('"')
     for f in ('%Y-%m-%d %H:%M EST', '%Y-%m-%d %H:%M', '%Y-%m-%dT%H:%M', '%Y-%m-%dT%H:%M:%S'):
@@ -257,9 +271,10 @@ def recs(hours=1.0):
     return out
 
 def write(s):
+    s['age_rule']=STRATEGY_AGE_RULE
     json.dump(s, open(os.path.join(HQ, 'STRATEGY.json'), 'w'), indent=1)
     a = s['alloc']
-    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '',
+    md = [f"# STRATEGY — {s['t']} (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)", '', '> '+STRATEGY_AGE_RULE, '',
           f"**Review mode: {s['review_mode']}** — flow in {s['finished_1h']}/h vs reviewed {s['reviewed_1h']}/h · backlog {s['backlog']} (ALL done-unreviewed rows, one denominator; {s.get('backlog_with_target', '?')} of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope {s['slope_per_h']:+}/h, projected 1 h {s['projected_1h']}, oldest {s['oldest_h']} h",
           f"- flippable backlog {s.get('backlog_flippable', '?')} of {s['backlog']} total (frozen B041-B048 {s.get('backlog_frozen', '?')} + settled/held {s.get('backlog_settled', '?')} cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)",
           f"- dispatcher: {a['dispatcher_review_slots']} of 4 slots on oldest reviews",
@@ -370,6 +385,15 @@ def test():
         {'status': 'done', 'beat': 'B042', 'id': 'NOTBACKLOG'}])
     ok_fb = fb == {'backlog_flippable': 1, 'backlog_frozen': 2, 'backlog_settled': 2}
     print('FLIPPABLE-BACKLOG', 'PASS' if ok_fb else 'FAIL', fb); ok &= ok_fb
+    # ESC-STRATEGY-AGE-0330 planted stale/fresh/boundary headers
+    stale=strategy_age_action('2026-12-14 02:49','2026-12-14 03:28')   # n-1203 case, 39m
+    fresh=strategy_age_action('2026-12-14 03:28','2026-12-14 03:35')   # 7m
+    edge15=strategy_age_action('2026-12-14 03:13','2026-12-14 03:28')  # exactly 15m
+    edge16=strategy_age_action('2026-12-14 03:12','2026-12-14 03:28')  # 16m
+    ok_age=(stale[0].startswith('do-not-audit') and stale[1]==39 and fresh[0]=='act-on-it'
+            and edge15[0]=='act-on-it' and edge16[0].startswith('do-not-audit')
+            and '>15 min' in STRATEGY_AGE_RULE and 'do NOT audit' in STRATEGY_AGE_RULE)
+    print('STRATEGY-AGE-GATE','PASS' if ok_age else 'FAIL',stale,fresh,edge15,edge16); ok&=ok_age
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
