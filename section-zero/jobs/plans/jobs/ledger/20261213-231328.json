@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "CONVERGE-2305-1213",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/B040.md",
+   "context/B099.md",
+   "context/B106.md",
+   "jobs/ctx/31166.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B036.md": [
+    97148,
+    97572
+   ],
+   "B040.md": [
+    69950,
+    70376
+   ],
+   "B099.md": [
+    82869,
+    83234
+   ],
+   "B106.md": [
+    100636,
+    100949
+   ]
+  },
+  "steps": [
+   "?/done: converge: B036/B040 slice + U12/U14 desc_v2 governing rows n-1132/n-1142, lessons L-692..L-696, hub regen"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "converge: stamp clock-at-write fix row31166",
+  "enqueued_at": 1797221275.2230163
+ },
+ {
+  "job_id": "GAPCLOSE-LEARN2017-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-LEARN2017-1213.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "REVIEW PASS ok5/partial1/wrong0 effective yes, flip done",
+  "enqueued_at": 1797221425.0438526
+ },
+ {
+  "job_id": "LEARN-2013-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26537.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW ok6/wrong1 effective yes numbering dup L-663 vs L-664",
+  "enqueued_at": 1797221440.4154978
+ },
+ {
+  "job_id": "ORCH-AUDIT-2257",
+  "author": "ravi",
+  "files": [
+   "context/reports/ORCH-AUDIT-2257.md",
+   "hq/REQUESTS.md",
+   "jobs/ctx/ORCH-AUDIT-2257.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ORCH-AUDIT-2257.md": [
+    0,
+    3464
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "own-mistake gates M-01..M-04 + orch-audit crons (Hadi 22:57)",
+  "enqueued_at": 1797221475.6423326
+ },
+ {
+  "job_id": "ESC-STAGE-B040-CAP-2240",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STAGE-B040-CAP-2240.md",
+   "jobs/ctx/30472.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-STAGE-B040-CAP-2240.md": [
+    0,
+    1523
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B040 caption key 15.0 CPS span to beat end, B041-B045 frozen hashes identical, enqueued stage 1797221497819",
+  "enqueued_at": 1797221518.631505
+ },
+ {
+  "job_id": "SWEEP-2313",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/fresh_status_v7.json",
+   "context/units/unit-09/fresh_check_v4_narration.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "fresh_check_v4_narration.md": [
+    8533,
+    13200
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -16,6 +16,9 @@ target_file: plans/hq/LESSONS.md
 report: plans/manifesto/20261213-21.md learn2017-1213
 review: {job: GAPCLOSE-LEARN2017-1213, verdict: pass, effective: yes, ok: 5, partial: 1, wrong: 0, reviewer: dispatcher-fresh-review, at: '2026-12-13 23:10 EST'}
 ---
+
+done 0 EST GAPCLOSE-LEARN2017-1213
+
 # GAPCLOSE-LEARN2017-1213 — L-659 stamp + 23830 claim/evidence (r-393/r-394)
 Trigger: r-393 L-657/L-658/L-659 Applied-by by 20:25, r-394 Learning stamps single-writer by 20:30, n-1032/main2015 Learning claim 23830 by 20:33.
 Verified at head 465b1baa (GH1-GH3): L-657/L-658 Learning stamps present learn2007, L-659 Ravi row only — the one unanswered stamp; L-621/L-622/L-623 Learning stamps already in file (learn1717/learn1656), stale cron body not re-stamped. completeness.py help lists --gaps/--fix-fm (--fix-fm x5, --gaps x3). CLOCK.md parse: 92 timed beats, speech 494.89s, cut end 736.03s=12.27min vs ~20min working size.

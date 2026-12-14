@@ -1,1 +1,11 @@
-{"version": "v16", "sha256_checked": "9877f22975493fc62f7b98c87e8e5ab013e9334f944767127dabb182ca35ce3f", "done": 1.0, "off": [], "evidence": "fresh check v16 (different fresh worker, ESC-FIRST-2240): page 1 header lines separated, subtitle agrees with score, fresh line honest 0/14 pre-flip; P7 coracle ray GREEN matching player frame (median 31,116,66 vs frame 29,117,67), vessel arrows teal; P8 'houseboat' whole, clear gap from 'cutter'; VISUAL_NARRATION_v7.md 18/18 panel headings + VISUAL STORY + WHY IT WORKS. Supersedes v15 FAIL (22:28) whose 4 defects are fixed.", "checked_at": "2026-12-13 22:57 EST"}
+{
+ "version": "v17",
+ "sha256_checked": "eda4d670d27a2aab2313ae06ffe556a73a898f6a61f07f991814b6b665ac5c54",
+ "done": 0.0,
+ "off": [
+  "page-1 PANELS line touches box border (fixed by builder: box +16 px, pending re-check)",
+  "P8/P9 coracle ray teal vs frame green (fixed by builder: recoloured to frame green, pending re-check)"
+ ],
+ "evidence": "fresh_check_v17.md FAIL (22:56 EST). A foreign write at 22:57 EST (version v16, sha 9877f229\u2026, not a build of this worker, done 1.0) contradicted v16's own FAIL verdict in fresh_check_v16.md and was reverted; copy kept in work/u4v7/fresh_status_foreign_2257.json.",
+ "checked_at": "2026-12-13 22:56 EST"
+}
