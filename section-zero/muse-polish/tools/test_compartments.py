@@ -11,7 +11,15 @@ import validate_compartments as VC
 
 TREE = os.path.abspath(sys.argv[1])
 ROOT_REL = 'system/scenes/section-zero-b001-035.final.json'
-results = []
+class _Results(list):
+    """Per-case progress line as each case finishes (the suite copies the tree per case and
+    used to print only at the end: >110 s with no output, row 26497)."""
+    def append(self, item):
+        super().append(item)
+        print(f'[{len(self)}] {"PASS" if item[0] else "FAIL"} {item[1]}', flush=True)
+
+
+results = _Results()
 
 
 def fresh():
@@ -87,6 +95,22 @@ case('7 anchor B999', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).upd
 case('8/31 variant no end_state, rejoin<fork', ROOT, lambda d: d.update(variants=[
     {'id': 'v1', 'fork': 'B050', 'rejoin': 'B049', 'default': 'a',
      'options': {'a': {'beats': [{'id': 'B049x', 'timing': {'hold_s': 1}}]}}}]), 'variant')
+# row 26497: the 5 classes the Learning probe (plans/context/tests/jsonc/probe_missing_classes.py)
+# found the validator silent on
+case('15 pulse word_index out of range', U5, lambda d: beat(d, 'B049').update(
+    pulses=[{'word_index': 40, 'object': 'map'}]), 'pulse word_index 40 out of range')
+case('23 line_id wrong locked line', U5, lambda d: beat(d, 'B049').update(line_id='B999'),
+     'line_id')
+case('24 stored runtime_s', ROOT, lambda d: d.update(runtime_s=999.0), 'stores "runtime_s"')
+case('31 variant end_state != rejoin_state', ROOT, lambda d: d.update(variants=[
+    {'id': 'v1', 'fork': 'B049', 'rejoin': 'B050', 'default': 'a',
+     'rejoin_state': {'camera': 'wide', 'layers': []},
+     'options': {'a': {'end_state': {'camera': 'zoomed', 'layers': ['map']},
+                       'beats': [{'id': 'B049x', 'timing': {'hold_s': 1}}]}}}]), 'end_state')
+case('8 variant option beat hold_s=0', ROOT, lambda d: d.update(variants=[
+    {'id': 'v1', 'fork': 'B049', 'rejoin': 'B050', 'default': 'a',
+     'options': {'a': {'end_state': {'camera': 'wide'},
+                       'beats': [{'id': 'B049x', 'timing': {'hold_s': 0}}]}}}]), 'hold_s must be > 0')
 case('9 duplicate beat id', U5, lambda d: beat(d, 'B050').update(id='B049'), 'defined 2 times')
 case('9 anchor to retired B069', U5, lambda d: beat(d, 'B049').setdefault('visual', {}).update(
     nodes=[{'id': 'x', 'time': [['@B069', 0], ['@B050', 0]]}]), 'does not exist')

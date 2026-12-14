@@ -16,12 +16,18 @@ unwritable by schema; this module ERRORs on every one that can still be typed:
                        no offset/time_shift wrapper (7,20,21); word_id events exist in the word table (26,29)
   pulses               at = {beat, word_id, offset_s} resolves in the beat word table (planted typo
                        ERRORs); a pulse for a beat WITH a word table storing absolute seconds or a
-                       say-* cue ERRORs; legacy pulses on beats without a word table are INFO-counted
+                       say-* cue ERRORs; legacy pulses on beats without a word table are INFO-counted;
+                       a beat-level pulse word_index outside the beat's words ERRORs (15)
+  locked line          beat line_id, when present, is the beat's own id (23: wrong/missing locked
+                       line ERRORs); root runtime_s/total_s is stored derived time (24: ERROR);
+                       standalone unit-*.json compartment sets get the same beat contract
   identity             duplicate beat ids, fragment included twice, unit order/ranges tile the film (9,10,11)
   assets               referenced ids + files exist; dur_s/speech_s/sha256 match the file (4,12,30)
   silent / sfx         hold_s > 0 and no voice; voice beat has a take; sfx only from the approved list (13,14)
   pauses               pause_after_s >= 0; declared unit pause bounds honoured (27)
-  variants             fork/rejoin/default/state contract, each option valid (8,31) [when present];
+  variants             fork/rejoin/default/state contract, each option valid (8,31) [when present]:
+                       option beats are compartments (timing form, hold_s > 0), every option's
+                       end_state lands in the variant rejoin_state;
                        scope "unit": fork/rejoin are the unit's first/last beats, inline = the
                        whole unit, each other option a full unit container (src on every
                        beat/layer, beat-local audio/captions, no stored seconds)
@@ -74,6 +80,50 @@ def manifest_hash(root_path):
 _sha_cache = {}
 
 
+def _beat_contract_errors(b, where):
+    """One beat compartment's own contract: timing form (exactly one of src/hold_s/lead_s,
+    hold_s > 0, no negative lead/tail/pause, no unknown timing keys), locked line_id (23),
+    pulse word_index/word_id resolves (15/26). Shared by film beats, variant option beats
+    (8), and standalone unit-*.json compartment sets not yet in the film."""
+    E = []
+    tm = b.get('timing')
+    if not tm:
+        return [f'{where}: no timing']
+    kinds = [k for k in ('src', 'hold_s', 'lead_s') if k in tm]
+    if len(kinds) != 1:
+        E.append(f'{where}: timing must have exactly one of src/hold_s/lead_s, has {kinds}')
+    if 'hold_s' in tm and not tm['hold_s'] > 0:
+        E.append(f'{where}: hold_s must be > 0')
+    if 'src' in tm and not tm['src'][1] > tm['src'][0]:
+        E.append(f'{where}: timing.src out <= in')
+    for k in ('lead_s', 'tail_s', 'pause_after_s'):
+        if tm.get(k, 0) < 0:
+            E.append(f'{where}: timing.{k} negative')
+    for k in tm:
+        if k not in ('src', 'hold_s', 'lead_s', 'tail_s', 'pause_after_s', 'dur_s'):
+            E.append(f'{where}: timing.{k} is not in the schema')
+    if 'dur_s' in tm and ('src' not in tm or not tm['dur_s'] > 0):
+        E.append(f'{where}: timing.dur_s only with src, and > 0 (overlap: next beat starts early)')
+    # class 23: line_id points into TRANSCRIPT_LOCKED; the locked line for a beat is its own id
+    if 'line_id' in b and b['line_id'] != b.get('id'):
+        E.append(f'{where}: line_id {b["line_id"]!r} is not this beat\'s locked line '
+                 f'(expected {b.get("id")!r}; wording drift / wrong locked line)')
+    # class 15: a beat-level pulse word_index must name a word of this beat (word_id, class 26,
+    # is the stable form; a bare index that falls off the line is never valid)
+    for p in b.get('pulses') or []:
+        if not isinstance(p, dict):
+            E.append(f'{where}: pulse {p!r} is not an object'); continue
+        words = b.get('words') or []
+        n_words = len(words) or len(((b.get('written') or {}).get('narration') or '').split())
+        if 'word_index' in p:
+            wi = p['word_index']
+            if not isinstance(wi, int) or isinstance(wi, bool) or not 0 <= wi < n_words:
+                E.append(f'{where}: pulse word_index {wi!r} out of range (beat has {n_words} words)')
+        if 'word_id' in p and words and p['word_id'] not in {w.get('id') for w in words}:
+            E.append(f'{where}: pulse word_id {p["word_id"]} not in the beat word table')
+    return E
+
+
 def check(root_path):
     import scene_include
     E, W = [], []
@@ -119,24 +169,22 @@ def check(root_path):
         for k in ('start', 'end', 'duration_s', 'length_s', 'dur', 'time'):
             if k in b:
                 E.append(f'beat {b["id"]}: stores "{k}" (film time/duration is derived, never stored)')
-        tm = b.get('timing')
-        if not tm:
-            E.append(f'beat {b["id"]}: no timing'); continue
-        kinds = [k for k in ('src', 'hold_s', 'lead_s') if k in tm]
-        if len(kinds) != 1:
-            E.append(f'beat {b["id"]}: timing must have exactly one of src/hold_s/lead_s, has {kinds}')
-        if 'hold_s' in tm and not tm['hold_s'] > 0:
-            E.append(f'beat {b["id"]}: hold_s must be > 0')
-        if 'src' in tm and not tm['src'][1] > tm['src'][0]:
-            E.append(f'beat {b["id"]}: timing.src out <= in')
-        for k in ('lead_s', 'tail_s', 'pause_after_s'):
-            if tm.get(k, 0) < 0:
-                E.append(f'beat {b["id"]}: timing.{k} negative')
-        for k in tm:
-            if k not in ('src', 'hold_s', 'lead_s', 'tail_s', 'pause_after_s', 'dur_s'):
-                E.append(f'beat {b["id"]}: timing.{k} is not in the schema')
-        if 'dur_s' in tm and ('src' not in tm or not tm['dur_s'] > 0):
-            E.append(f'beat {b["id"]}: timing.dur_s only with src, and > 0 (overlap: next beat starts early)')
+        E += _beat_contract_errors(b, f'beat {b["id"]}')
+    # Standalone unit compartment sets (section-zero/unit-*.json) not yet included in the film:
+    # their beats enter the film as compartments, so the same beat contract applies now --
+    # a wrong line_id / pulse word_index there must not wait for integration to surface.
+    import glob as _glob
+    for f in sorted(_glob.glob(os.path.join(base, 'section-zero', 'unit-*.json'))):
+        if os.path.abspath(f) in frags:
+            continue
+        try:
+            d = json.load(open(f))
+        except Exception as ex:
+            E.append(f'{os.path.relpath(f, base)}: unreadable ({ex})'); continue
+        for b in d.get('beats', []) or []:
+            if isinstance(b, dict) and 'id' in b:
+                E += _beat_contract_errors(
+                    b, f'{os.path.relpath(f, base)} beat {b["id"]}')
     unit_of = {}
     for b in beats:
         unit_of[b['id']] = b.get('unit')
@@ -285,6 +333,11 @@ def check(root_path):
     if abs((root.get('duration') or 0) - s['duration']) > 0.001:
         E.append(f'root duration cache {root.get("duration")} != derived {s["duration"]} '
                  f'(run tools/sequence_cache.py --write)')
+    # class 24: runtime is derived, never stored (the duration cache above is the one root cache)
+    for k in ('runtime_s', 'total_s'):
+        if k in root:
+            E.append(f'root: stores "{k}" {root[k]!r} (runtime is derived, never stored; '
+                     f'derived runtime {s["duration"]:.3f} s)')
     # narration per mode: speech spans, one onset, inside beat (1,3); clip start vs its named
     # beat + speech past window (row 33258: src beats got lo=start-1.0, so a clip starting before
     # its own beat passed; the end-cut was WARN only even when speech was cut)
@@ -542,12 +595,34 @@ def check(root_path):
                         if isinstance(t, list) and len(t) == 2 and all(isinstance(x, (int, float)) for x in t):
                             if not (0 <= t[0] < t[1] <= olen + 1e-6):
                                 E.append(f'variant {gid} option {o.get("id")} layer {n.get("id")}: time {t} outside the option container (derived length {olen:.3f})')
+        # class 31: every option must land in the state the film rejoins in
+        if v.get('rejoin_state') is not None:
+            for o in opts:
+                if o.get('end_state') != v['rejoin_state']:
+                    E.append(f'variant {gid} option {o.get("id")}: end_state {o.get("end_state")!r} '
+                             f'!= rejoin_state {v["rejoin_state"]!r} '
+                             f'(every option lands in the rejoin state)')
+        else:
+            states = [o['end_state'] for o in opts if 'end_state' in o]
+            if states and any(st != states[0] for st in states[1:]):
+                E.append(f'variant {gid}: option end_state values disagree {states!r} '
+                         f'(options must land in one rejoin_state)')
         for o in opts:
             if 'length' in o and any(isinstance(b, dict) for b in o.get('beats') or []):
                 E.append(f'variant {gid} option {o.get("id")}: stores length (derived from its beats)')
             for b in o.get('beats') or []:
-                if isinstance(b, dict) and ('start' in b or 'end' in b or not b.get('timing')):
+                if not isinstance(b, dict):
+                    continue
+                if 'start' in b or 'end' in b or not b.get('timing'):
                     E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: not a compartment')
+                # class 8: an option beat is a compartment like any beat -- same contract
+                if b.get('timing'):
+                    E += _beat_contract_errors(
+                        b, f'variant {gid} option {o.get("id")} beat {b.get("id")}')
+                for k in ('duration_s', 'length_s', 'time'):
+                    if k in b:
+                        E.append(f'variant {gid} option {o.get("id")} beat {b.get("id")}: stores "{k}" '
+                                 f'(derived, never stored)')
             for c in o.get('audio') or []:
                 if 'time' in c or 'start' in c or 'end' in c:
                     E.append(f'variant {gid} option {o.get("id")} clip {c.get("id")}: stores time (beat + at only)')
