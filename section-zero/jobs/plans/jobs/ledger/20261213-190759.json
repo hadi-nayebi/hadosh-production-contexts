@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "GAPCLOSE-LEARN1848-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/GAPCLOSE-LEARN1848-1213.md",
+   "hq/HQ.json",
+   "jobs/ctx/GAPCLOSE-LEARN1848-1213.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "GAPCLOSE-LEARN1848-1213.md": [
+    0,
+    410
+   ]
+  },
+  "steps": [],
+  "stage": "learning",
+  "status": "done-unreviewed",
+  "what": "lessons applied board re-split uptake HQ",
+  "enqueued_at": 1797205759.416452
+ },
+ {
+  "job_id": "SYNC-MERGE-1907",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5452.md",
+   "jobs/ctx/5777.md",
+   "manifesto/20261213-19.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1907",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/_u04_alt_tmp.py",
+   "context/units/unit-04/_u04_dbg_tmp.py",
+   "context/units/unit-10/v2work/render/p13.proj.json",
+   "context/units/unit-10/v2work/shots_u10_v2.json",
+   "hq/ALLOCATION.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 387,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
