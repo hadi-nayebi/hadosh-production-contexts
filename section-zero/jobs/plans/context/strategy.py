@@ -196,18 +196,36 @@ def deadline_of(d):
     cand = [c for c in cand if c]
     return max(cand) if cand else None
 
-def unclaimed_deadlines(allr, now, window_min=30):
-    """M-04 (RAVI_MISTAKES): a deadline row due within 30 min (or past) that nobody claimed.
-    Tonight: 23:00 live push promised on row 30552, pending + unclaimed at 22:40.
-    Deadline = deadline_of (latest of fm deadline: vs waiting_for dl)."""
+def _frozen_proof(d):
+    """GATE-ESC-FROZEN-PROOF-1213 (row 49760): a frozen/not-released row whose
+    deadline is a main proof/release decision, not a claim. Row 2400 (B041
+    frozen, do-not-claim) was listed ESC-UNCLAIMED at 10:05/11:01/12:15 with
+    the action 'claim or re-lane' — the opposite of its waiting_for."""
+    w = str(d.get('waiting_for') or '').lower()
+    return 'frozen' in w and any(s in w for s in ('do not claim', 'not released', 'release only'))
+
+def _deadline_rows(allr, now, window_min, frozen):
     out = []
     for d in allr:
         if d.get('status') != 'pending' or str(d.get('claimed_by') or '').strip(): continue
+        if _frozen_proof(d) != frozen: continue
         dl = deadline_of(d)
         if dl and (dl - now).total_seconds() <= window_min * 60:
             out.append({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'), 'dl': dl.strftime('%H:%M'),
                         'mins': round((dl - now).total_seconds() / 60)})
     return sorted(out, key=lambda x: x['mins'])
+
+def unclaimed_deadlines(allr, now, window_min=30):
+    """M-04 (RAVI_MISTAKES): a deadline row due within 30 min (or past) that nobody claimed.
+    Tonight: 23:00 live push promised on row 30552, pending + unclaimed at 22:40.
+    Deadline = deadline_of (latest of fm deadline: vs waiting_for dl).
+    Frozen proof rows are excluded here and reported by frozen_deadlines()."""
+    return _deadline_rows(allr, now, window_min, frozen=False)
+
+def frozen_deadlines(allr, now, window_min=30):
+    """Frozen/not-released rows due <=30 min: main owes proof/release decision
+    by dl; nobody claims the row itself (GATE-ESC-FROZEN-PROOF-1213)."""
+    return _deadline_rows(allr, now, window_min, frozen=True)
 
 def review_eligible(allr, now=None):
     # GATE-REVIEW-ALLOC-0113 row33618 (L-710): eligible backlog PER LANE,
@@ -238,11 +256,11 @@ def measure():
         if str(d.get('id', '')).upper().startswith('ESC-') and d.get('status') in ('pending', 'claimed', 'running'):
             dl = deadline_of(d)  # ESC-CLAIM-BEFORE-DL-0235: re-own (latest) wins, not first dl
             if dl and dl < now: esc_over += 1
-    esc_unclaimed = unclaimed_deadlines(allr, now)
+    esc_unclaimed = unclaimed_deadlines(allr, now); esc_frozen = frozen_deadlines(allr, now)
     try: load5 = float(open('/proc/loadavg').read().split()[1])
     except Exception: load5 = 0.0
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
-            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'oldest10': oldest_done_unreviewed(allr, now),
+            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed, 'esc_frozen_proof': esc_frozen, 'oldest10': oldest_done_unreviewed(allr, now),
             'review_eligible': review_eligible_by_lane(allr), **flippable_backlog(allr), 'load_ratio': round(load5 / CPUS, 2)}
 
 def decide(m, hist):
@@ -267,6 +285,8 @@ def decide(m, hist):
     elif m['load_ratio'] < 1.5: acts.append(f'LOAD {m["load_ratio"]}× CPUs → headroom: scale.py may add workers')
     eu = m.get('esc_unclaimed') or []
     if eu: acts.append(f'ESC-UNCLAIMED {len(eu)} deadline rows due ≤30 min with no claim: ' + ', '.join(f"{x['row']}({x['lane']} dl{x['dl']})" for x in eu[:10]) + ' → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)')
+    ef = m.get('esc_frozen_proof') or []
+    if ef: acts.append(f'ESC-FROZEN-PROOF {len(ef)} frozen/not-released rows due ≤30 min: ' + ', '.join(f"{x['row']}({x['lane']} dl{x['dl']})" for x in ef[:10]) + ' → main owes proof/release decision by dl; do NOT claim the row (GATE-ESC-FROZEN-PROOF-1213)')
     if m['esc_overdue']: acts.append(f'ESC {m["esc_overdue"]} escalation rows past deadline → dispatcher takes them first; main checks why same run')
     alloc, alloc_acts = review_alloc(mode, m.get('review_eligible') or {}, m['backlog']); acts += alloc_acts
     alloc = dict(REVIEW_ALLOC[mode])
@@ -340,7 +360,7 @@ def write_numbers(s):
          'backlog': s['backlog'], 'backlog_flippable': s.get('backlog_flippable'), 'backlog_frozen': s.get('backlog_frozen'), 'backlog_settled': s.get('backlog_settled'), 'backlog_rule': 'ALL rows status done-unreviewed (front matter)',
          'oldest_h': s['oldest_h'], 'finished_1h': s['finished_1h'], 'reviewed_1h': s['reviewed_1h'],
          'slope_per_h': s['slope_per_h'], 'review_mode': s['review_mode'], 'claimable': s['claimable'],
-         'review_eligible': s.get('review_eligible', {}), 'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
+         'review_eligible': s.get('review_eligible', {}), 'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'esc_frozen_proof': s.get('esc_frozen_proof', []), 'oldest10': s.get('oldest10', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
     json.dump(n, open(os.path.join(HQ, 'NUMBERS.json'), 'w'), indent=1, ensure_ascii=False)
 
 def history():
@@ -384,6 +404,16 @@ def test():
                 and ru[1]['dl'] == '23:00')
     print('REOWN-DEADLINE', 'PASS' if ok_reown else 'FAIL', ru)
     ok &= ok_reown
+    # GATE-ESC-FROZEN-PROOF-1213 planted: frozen do-not-claim row (2400 class)
+    # absent from ESC-UNCLAIMED, present in frozen list; plain ear row stays.
+    froz = [{'row': 2400, 'status': 'pending', 'lane': 'context', 'deadline': '2026-12-13 22:50 EST',
+             'waiting_for': 'row 2400 owner main dl 2026-12-13 22:50 EST: B041 frozen (not released); generator must stop listing it; release only if main names it'},
+            {'row': 45051, 'status': 'pending', 'lane': 'main', 'deadline': '2026-12-13 22:50 EST',
+             'waiting_for': 'row 45051 owner main dl 2026-12-13 22:50 EST: human ear verdict owed'}]
+    ok_froz = ([x['row'] for x in unclaimed_deadlines(froz, now)] == [45051]
+               and [x['row'] for x in frozen_deadlines(froz, now)] == [2400])
+    print('ESC-FROZEN-PROOF-1213', 'PASS' if ok_froz else 'FAIL',
+          unclaimed_deadlines(froz, now), frozen_deadlines(froz, now)); ok &= ok_froz
     planted_old = [{'row': i, 'id': f'R{i}', 'status': 'done-unreviewed',
                     'updated': f'2026-12-13 {10 + i:02d}:00 EST'} for i in range(12)] + \
                   [{'row': 99, 'id': 'DONE', 'status': 'done', 'updated': '2026-12-13 01:00 EST'},

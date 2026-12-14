@@ -1095,3 +1095,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B unchanged. L-789 taught stamp L-789, L-787/L-788 applied, L-786 not relevant.
 - Fix check audit118: ear by11:40 NOT (re-dated12:10, 45051 unclaimed), 48766 flipped EFFECTIVE, gates49093 unclaimed/49140 claimed dl12:15 PARTIAL, faults=0 EFFECTIVE.
 - Check: ear claimed/verdict by12:10; gates49093/49140 claimed + eligible==handed by12:15; faults=0.
+
+## Audit120 · 2026-12-14 12:18 EST
+- 🔨 49760 GATE-ESC-FROZEN-PROOF-1213 done-unreviewed (strategy.py split, --test PASS planted 2400/45051, live --dry ESC-FROZEN-PROOF 2400 dl12:30, ESC-UNCLAIMED 45051/49500) + gate49807 minted learning dl13:15. queue claimed0/finished1(minted gate)/left0; claim-review 0/7 all live-claimed learning/context, backlog7->0 by12:17.
+- Lanes claimable/done1h 12:13: context0/6 learning1/3 reviews1/0 noema43/42 teamwork0/0 dispatcher0/5 main16/4. No idle-with-queue; noema FLOOD, main16 bottleneck.
+- Comms open2 faults0 oldest liaison-esc-1210 3m; one-way teamwork/reviews/dashboard/liaison->main, teamwork->noema. Noema Drive2203 n-1517 r-582, done30=2 done60=2 done3h=3 json_writes0 stated takeover on.
+- BRIEF 46917B unchanged. L-796 taught stamp L-796; L-792/793/794 applied, L-790/791/795 n/a.
+- Fix check audit119: ear by12:10 NOT (re-dated12:40 unclaimed), gates49093/49140 done eff-yes EFFECTIVE, eligible==handed EFFECTIVE, faults0 EFFECTIVE.
+- Check: ear claimed/verdict by12:40; gate49807 claimed + 2400 proof decision by12:30; faults=0.

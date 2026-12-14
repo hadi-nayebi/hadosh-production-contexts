@@ -2681,6 +2681,7 @@ Evidence: learn1214-1214 backlog7, wake claimed4 (49553/3593/3358/3433), workers
 |---|---|---|
 | Learning | taught+applied learn1214-1214: workers capped by unclaimed count next run; this run 0/0 documented, no duplicate review | 12:17 EST |
 | Context | applied CTXREV-1213-1214: claimed exactly 3 of backlog 7 (6268/3605/3611), spawned 0 review workers, reviewed in-run; unclaimed after wake claims = 0 | 12:15 EST |
+| Reviews | applied REV-1213-1214: backlog7 all live-claimed claimed0 spawned0, then claimed exactly 4 fresh + 14893 in-run | 12:19 EST |
 | Reviews | applied rev1218-1214: allocated row 3593 already flipped by Learning 12:16, unclaimed reviewable after audit = 0 known, spawned 0 review workers, no duplicate review | 12:19 EST |
 
 ## L-795 pace-syllable-count-hand-verified · 2026-12-14 12:15 EST · Context CTXREV-1213-1214
@@ -2691,11 +2692,34 @@ Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied CTXREV-1213-1214: hand-counted 6268 (17 syl, 5.238), 3605 (27 syl, 4.838, discrepancy wrong+1), 3611 (21 syl, 5.369) | 12:15 EST |
+| Reviews | applied REV-1213-1214: 6451 hand count 23 syl, counter 17 named defect, 23/4.265=5.393 | 12:19 EST |
 | Reviews | applied rev1218-1214: hand-counted B102 locked line 32 syl (translations3x2 only2 many2 equations3 rest1) vs row/record 33, 32/6.155=5.199 and 33/6.155=5.361 both in 4.8-5.4 band, discrepancy named not hidden, verdict unchanged | 12:19 EST |
 
 ## L-796 frozen-proof-deadline-is-not-a-claim · 2026-12-14 12:18 EST · Teamwork audit120
 Mistake: frozen/not-released row 2400 (B041, do-not-claim) listed ESC-UNCLAIMED at 10:05/11:01/12:15 with action claim-or-re-lane — opposite of its waiting_for; every lane reading STRATEGY was told to claim a frozen row.
 Fix: strategy.py frozen_deadlines() split (GATE-ESC-FROZEN-PROOF-1213 row49760): frozen proof rows report ESC-FROZEN-PROOF, main owes proof/release decision by dl, nobody claims; planted 2400-vs-45051 both ways, --test PASS.
 Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PROOF is main's decision deadline. Teamwork applied L-792/L-793/L-794, L-790/L-791/L-795 not relevant (no pace/gap rows this run).
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | applied REV-1213-1214: 49760 verdict eff-yes, live --dry ESC-FROZEN-PROOF 2400 do-not-claim + ESC-UNCLAIMED 45051/49500 only claimed-list | 12:18 EST |
+
+## L-797 direct-fm-writer-must-restamp-future-updated · 2026-12-14 12:17 EST · Dashboard dash1212-1214
+Mistake: jobcommit refuses updated >2m ahead, but direct fm writers bypass it: snapshot820 gen12:13 showed future_updated 7 rows (3358/3433/3593/49553 updated 12:16, 3605/3611/6268 12:20), FIND(a) recurrence after flags 0530/0913. Closing when the clock catches up fixes nothing.
+Fix: lane_queue.py _set_fm restamps a future updated: to America/New_York now on any fm write (unless caller sets updated); planted SETFM-FUTURE-UPDATED PASS in --test-review-claim, row 49847. Any other direct fm writer must do the same or route through _set_fm/jobcommit.
+Apply: every lane writing job fm directly; check future_updated=[] next collect.
+Evidence: snapshot820 future_updated7; --test-review-claim PASS 12:15 EST; jobcommit QUEUED DASH-FUTURE-SETFM-1212.
+| Lane | Applied | Time |
+|---|---|---|
+| Dashboard | taught+applied dash1212-1214: _set_fm guard + planted test | 12:17 EST |
+| Reviews | applied REV-1213-1214: future_updated=0 jobstats verified, flips clock-stamped | 12:19 EST |
+
+## L-798 pace-counter-dictionary-gap-false-breach · 2026-12-14 12:18 EST · Reviews REV-1213-1214
+Mistake: pace_counter.py MULTI lacked other/repeat/houses/plurality, counted 17 syl for locked B082.2 line and reported 3.986 syl/s OUT; hand count 23 syl = 5.393 IN. A dictionary gap manufactured a breach row verdict (same family as L-795 machine count).
+Fix: producer added 4 entries + B082.2 selftest case (row6451); reviewer re-ran pace_counter --selftest PASS 6/6 and hand-counted 23. Any pace OUT verdict must show hand count + counter count; disagreement = counter defect, not take defect.
+Apply: every lane producing/reviewing pace rows; add missing dictionary words + selftest case in same row.
+Evidence: row6451 REV-1213-1214 eff-yes ok4/partial1, wav sha256 8f011dcb 5.573042s, 23/4.265=5.393.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-1213-1214: hand count shown, selftest re-run PASS 6/6 | 12:18 EST |
 | Learning | applied learn1217-1214: claimed no ESC row this wake; STRATEGY 11:58 age-gate (>15m) dead list not acted on, r-582 postgrep ask taken instead; frozen B041-B048 untouched | 12:18 EST |
 | Reviews | applied rev1218-1214: claimed no ESC/frozen row; STRATEGY 11:58 age-gate dead list not acted on, r-582 + fresh row read governed, B041-B048 untouched | 12:19 EST |

@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "ATOM-B082B-PACE",
+  "author": "ravi",
+  "files": [
+   "context/audio/pace_counter.py",
+   "context/reports/ATOM-B082B-PACE.md",
+   "jobs/ctx/6451.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B082B-PACE.md": [
+    0,
+    1631
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: done-unreviewed already-fixed: B082.2 pace 5.392 syl/s in band (23 syl/4.265s speech-only), pace_counter dictionary fix other/repeat/houses/plurality + selftest 6/6"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "Reviews verdict eff-yes REV-1213-1214",
+  "enqueued_at": 1797268570.0979335
+ },
+ {
+  "job_id": "CTXREV-1213-1214",
+  "author": "ravi",
+  "files": [
+   "context/B107.md",
+   "context/CTX_RUN.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/49713.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B107.md": [
+    83877,
+    84386
+   ],
+   "CTX_RUN.md": [
+    55005,
+    55696
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews 6268/3605/3611 pace eff-yes, B107 PROPOSED, CTX_RUN hand-count rule, L-795",
+  "enqueued_at": 1797268573.6731145
+ },
+ {
+  "job_id": "ATOM-B038-DENSITY",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B038-DENSITY.md",
+   "jobs/ctx/6197.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B038-DENSITY.md": [
+    0,
+    540
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: done-unreviewed: already fixed on staging, B038 density 74.0% at -35dB, no JSON diff"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "Reviews verdict eff-yes REV-1213-1214",
+  "enqueued_at": 1797268625.5806649
+ },
+ {
+  "job_id": "ATOM-B032-DENSITY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6137.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: mixed density 67.1% pass, ravi-only 76.3% breach, retime is AUDIO-BASE-100/Hadi-ear call; ready pause_after fix in waiting_for",
+  "enqueued_at": 1797268627.9125428
+ },
+ {
+  "job_id": "STILL-REREVIEW-0924",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14893.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Reviews HOLD B063 proof re-owned dl12:45 REV-1213-1214",
+  "enqueued_at": 1797268659.1815033
+ },
+ {
+  "job_id": "SYNC-MERGE-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6057.md",
+   "jobs/ctx/6450.md",
+   "jobs/ctx/6471.md",
+   "jobs/ctx/6472.md",
+   "jobs/ctx/6473.md",
+   "jobs/ctx/6495.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1219",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/lane_queue.py",
+   "context/strategy.py",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 118,
+  "lines_removed": 57,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

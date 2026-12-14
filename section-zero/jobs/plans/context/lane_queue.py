@@ -1059,6 +1059,20 @@ def _producer_lane(d):
 def _set_fm(path, fields):
     t = open(path, errors='ignore').read()
     head, fm, body = t.split('---', 2)
+    # FIND(a) recurrence dash1212-1214: direct fm writers bypass jobcommit's
+    # future-updated gate (rows 3358/3433/3593/3605/3611/49553/6268 stamped
+    # 12:16/12:20 at 12:13 collect). Any _set_fm write restamps a future
+    # updated: (>2m ahead of New York now) to now, unless caller sets it.
+    if 'updated' not in fields:
+        m = re.search(r'^updated:\s*["\']?(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', fm, re.M)
+        if m:
+            try:
+                upd = datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%Y-%m-%d %H:%M')
+                now = _now_est()
+                if (upd - now).total_seconds() > 120:
+                    fields = dict(fields, updated=now.strftime('%Y-%m-%d %H:%M') + ' EST')
+            except ValueError:
+                pass
     lines = [l for l in fm.split('\n') if not any(l.startswith(k + ':') for k in fields)]
     while lines and lines[-1] == '':
         lines.pop()
@@ -1221,6 +1235,15 @@ def test_review_claim():
             ok_oldest = (len(got2) == 1 and got2[0].endswith('920.md') and total2 == 5
                          and 'review_claimed_by' not in open(os.path.join(tmp2, '920.md')).read())  # dry-run stamps nothing
             print('CLAIMREVIEW-OLDEST', 'PASS' if ok_oldest else 'FAIL', got2, total2)
+            # dash1212-1214 planted: _set_fm restamps future updated: to now
+            fut = (_now_est() + datetime.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M')
+            open(os.path.join(tmp2, '922.md'), 'w').write(
+                f'---\nid: FUT-UPD\nrow: 922\nstatus: done\nupdated: "{fut} EST"\n---\nbody\n')
+            _set_fm(os.path.join(tmp2, '922.md'), {'review_claimed_by': 'dashboard'})
+            _t922 = open(os.path.join(tmp2, '922.md')).read()
+            ok_fut = fut not in _t922 and 'review_claimed_by: "dashboard"' in _t922
+            print('SETFM-FUTURE-UPDATED', 'PASS' if ok_fut else 'FAIL', _t922.splitlines()[4] if ok_fut else _t922)
+            ok = ok and ok_fut
             import subprocess
             bad = subprocess.run([sys.executable, os.path.abspath(__file__), 'claim-review', '--help'], capture_output=True, text=True)
             ok_bad = bad.returncode != 0 and 'unknown reviewer' in bad.stderr
