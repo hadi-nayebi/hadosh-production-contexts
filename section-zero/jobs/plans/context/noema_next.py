@@ -155,7 +155,10 @@ def main():
     cand = [r for r in rows if (r['owner'] == 'noema' or r.get('lane') == 'noema') and r['status'] == 'pending'
             and 'JSON-COMPARTMENTS' not in (r.get('waiting_for') or '') and 'AUDIO-BASE-100' not in (r.get('waiting_for') or '')
             and not os.path.exists(r['p'] + '.claim') and not _dead(r)]
-    cand.sort(key=lambda r: (r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row']) if (r['row'] or '').isdigit() else 999999))
+    # ESC-NOEMA-FLIPCREDIT-0744 (teamwork audit112): lane:noema rows owned by ravi/unclaimed earn
+    # zero owner-noema flip credit (1640/6183/39611 flipped done owner:ravi, bar stayed 0/0), so
+    # owner:noema rows sort FIRST; lane-only rows fill only after them and are labelled by owner.
+    cand.sort(key=lambda r: (r['owner'] != 'noema', r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row']) if (r['row'] or '').isdigit() else 999999))
     dry = '--dry-run' in sys.argv
     # ALLOC-1600 (Hadi 2026-12-13 16:00): no JSON-timing row is minted or reserved while the
     # JSON-COMPARTMENTS gate is on (goal hidden_files/dispatcher/JSON_COMPARTMENTS_GATE).
@@ -168,7 +171,7 @@ def main():
          'Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change',
          '(a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".', '',
          f'Noema: done last hour {done_h} / owned {len(owned)} · pending split ravi {pend["ravi"]} / noema {pend["noema"]}', '',
-         '| # | row | id | beat | tier | playbook |', '|---|---|---|---|---|---|']
+         '| # | row | id | beat | tier | owner | playbook |', '|---|---|---|---|---|---|---|']
     if res:
         L[-2:-2] = [f'RESERVED SLOT (row 1, claim it FIRST every cycle until json_writes>=1): {act}. A cycle without this',
                     'stage_writer/JSON row claimed is refused by plans/context/claim_gate.py gate_json_slot().', '']
@@ -176,7 +179,7 @@ def main():
         pb = playbook(r['family'], r['id'])
         if res and r is res:
             pb = "reserved slot: the row's own body; land JSON via plans/stage_inbox/<JOB-ID>/ (how-to plans/hq/lane_templates/NOEMA_STAGE_INBOX.md)"
-        L.append(f"| {i} | {r['row']} | {r['id']} | {r['beat']} | {r.get('tier','')} | {pb} |")
+        L.append(f"| {i} | {r['row']} | {r['id']} | {r['beat']} | {r.get('tier','')} | {r.get('owner','')} | {pb} |")
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'w').write('\n'.join(L) + '\n')
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'a').write('')
     print(f'RESERVED: {res["row"]} {res["id"]} {res["beat"]} ({act})' if res else f'RESERVED: none ({act})')

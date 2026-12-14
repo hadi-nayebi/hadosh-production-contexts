@@ -1,0 +1,268 @@
+[
+ {
+  "job_id": "CONVERGE-0805-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B026.md",
+   "context/B072.md",
+   "context/B076.md",
+   "context/B079.md",
+   "context/B081.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/46829.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B026.md": [
+    42073,
+    42539
+   ],
+   "B072.md": [
+    148783,
+    149624
+   ],
+   "B076.md": [
+    123675,
+    124168
+   ],
+   "B079.md": [
+    127725,
+    128098
+   ],
+   "B081.md": [
+    130727,
+    131164
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge desc_v4 eff-yes B072/B081/B079, 6183 B076, 1640 B035, 30712 B026; HQ union 1996; L-758/L-759",
+  "enqueued_at": 1797253933.5646582
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44371.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797254107.1891615
+ },
+ {
+  "job_id": "ESC-U07-BINARIES-0740",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12073.md",
+   "jobs/ctx/46488.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0810 re-own 46488+12073 dl08:45 explicit, n-1371/n-1372 blocker",
+  "enqueued_at": 1797254181.9586256
+ },
+ {
+  "job_id": "GATE-COMM-ALARM-AUTOCLAIM-0744",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/GATE-COMM-ALARM-AUTOCLAIM-0744.md",
+   "jobs/ctx/46749.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "GATE-COMM-ALARM-AUTOCLAIM-0744.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "46749 alarm>30m auto-mints ESC claimed_by=addressee, unclaimed refused, --test PASS token learn0813-1214a",
+  "enqueued_at": 1797254235.200732
+ },
+ {
+  "job_id": "ESC-NOEMA-FLIPCREDIT-0744",
+  "author": "ravi",
+  "files": [
+   "context/noema_next.py",
+   "context/reports/ESC-NOEMA-FLIPCREDIT-0744.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/46702.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "ESC-NOEMA-FLIPCREDIT-0744.md": [
+    0,
+    509
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "teamwork audit112: noema_next owner-first flip-credit fix, NOEMA_NEXT regen top5 owner:noema, M-13/M-04/M-18, L-761",
+  "enqueued_at": 1797254241.0624995
+ },
+ {
+  "job_id": "GATE-REVIEW-CLAIM-FLIP-0713",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/GATE-REVIEW-CLAIM-FLIP-0713.md",
+   "jobs/ctx/46194.md"
+  ],
+  "lines_added": 107,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "GATE-REVIEW-CLAIM-FLIP-0713.md": [
+    0,
+    1251
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row46194 review-claim flip gate: refuse done flip under another lane live claim (exit 30) + planted tests",
+  "enqueued_at": 1797254293.6570647
+ },
+ {
+  "job_id": "ANCHOR-U05-P7",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/ANCHOR-U05-P7.md",
+   "jobs/ctx/42731.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B050.md": [
+    125346,
+    129241
+   ],
+   "ANCHOR-U05-P7.md": [
+    0,
+    355
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 5 approved panel P7 settled into B050.md verbatim (desc_v7+narration, owners 41491/20595)",
+  "enqueued_at": 1797254336.3945725
+ },
+ {
+  "job_id": "ANCHOR-U05-P8",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "context/reports/ANCHOR-U05-P8.md",
+   "jobs/ctx/42811.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B051.md": [
+    197465,
+    202414
+   ],
+   "ANCHOR-U05-P8.md": [
+    0,
+    378
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 42811: settle approved Unit 5 panel P8 into B051.md verbatim from desc_v7 + VISUAL_NARRATION_v7, film-today owning rows 41531/20595, citegate 0",
+  "enqueued_at": 1797254336.4123354
+ },
+ {
+  "job_id": "AUDIO-PROMOTE-B026-B107-LIVE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46274.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797254402.069691
+ },
+ {
+  "job_id": "SYNC-MERGE-0821",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42051.md",
+   "jobs/ctx/42091.md",
+   "jobs/ctx/42131.md",
+   "jobs/ctx/42171.md",
+   "jobs/ctx/42771.md",
+   "jobs/ctx/42851.md",
+   "jobs/ctx/42891.md",
+   "jobs/ctx/42931.md",
+   "jobs/ctx/44411.md",
+   "jobs/ctx/44451.md",
+   "jobs/ctx/45239.md",
+   "jobs/ctx/45900.md",
+   "jobs/ctx/MANIFESTO-0800-1214.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0821",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/anchor_check.py",
+   "context/units/unit-05/VERIFY.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 500,
+  "lines_removed": 532,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    50939,
+    51462
+   ],
+   "VERIFY.md": [
+    1508,
+    2142
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

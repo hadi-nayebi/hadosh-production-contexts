@@ -10,9 +10,12 @@ def main():
     vn=pathlib.Path(narr).read_text(); defects=[]
     for bf in beats:
         t=pathlib.Path(bf).read_text()
+        seen=set()
         for m in re.finditer(r"^## UNIT (\d+) APPROVED PANEL P(\d+)\n(.*?)(?=^## UNIT \d+ APPROVED PANEL |\Z)",t,re.M|re.S):
             if m.group(1)!=unit.split('-')[-1].lstrip('0'): continue
             pn,block=int(m.group(2)),m.group(3)
+            if pn in seen: defects.append(f"{bf} P{pn}: duplicate APPROVED PANEL block (concurrent anchor race, CTXREV-0813)")
+            seen.add(pn)
             if pn not in panels: continue
             p=panels[pn]
             for k in ["beat","status","visual","note","moves","target_for"]:
@@ -39,7 +42,9 @@ def _test():
     assert main()==1, "planted no-owning-row must fail"
     bad.write_text(bad.read_text().replace("owner TBD","owning row 30105"))
     assert main()==0, "owning row named must pass"
-    print("anchor_check --test PASS (planted no-owning-row exit1, named exit0)")
+    bad.write_text(bad.read_text()+bad.read_text())
+    assert main()==1, "planted duplicate panel block must fail"
+    print("anchor_check --test PASS (planted no-owning-row exit1, named exit0, duplicate exit1)")
 if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--test": _test()
     elif len(sys.argv)<5 or sys.argv[1] in ("-h","--help"):

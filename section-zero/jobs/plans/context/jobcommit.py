@@ -5,7 +5,8 @@ GITQ-1837 (Hadi 18:36, GitHub quota ran out 18:33): this script NO LONGER CALLS 
 local helper rewrites and ENQUEUES the step in context/gitq/QUEUE.jsonl; the single serialized
 pusher (context/pusher.py, ~60 s cycles, budget-capped) makes the real commit under this job id.
 Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim lock), 4 = duplicate id,
-29 = binary/non-UTF8 --files refused (pusher would silently skip it; row 46020). --test runs planted tests.
+29 = binary/non-UTF8 --files refused (pusher would silently skip it; row 46020),
+30 = status-done flip under another lane's live review claim (row 46194). --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 
@@ -501,6 +502,80 @@ def test_esc_claim_gate():
     print('ESC-CLAIM-GATE planted bad/past refused, claimed/far/nonesc pass:', 'PASS' if ok else 'FAIL')
     return ok
 
+_REVIEW_CLAIM_ALIASES = [
+    {'learning', 'learn'}, {'reviews', 'review', 'rev'}, {'context', 'ctx'},
+    {'teamwork'}, {'dispatcher', 'disp'}, {'dashboard', 'dash'}, {'manifesto'},
+]
+def _identity_tokens(s):
+    return set(re.findall(r'[a-z]+', (s or '').lower())) - {'ravi'}
+def _expand_aliases(tokens):
+    out = set(tokens)
+    for group in _REVIEW_CLAIM_ALIASES:
+        if tokens & group: out |= group
+    return out
+def review_claim_flip_gate(text, flipper_ids=(), now=None):
+    """GATE-REVIEW-CLAIM-FLIP-0713 (row 46194, M-07 recurrence REV-0713-1214,
+    L-757): row 42491 review_claimed_by reviews 07:16 EST, flipped done by
+    ravi-manifesto-0700 07:17 anyway -- the claim stamp lane_queue.py writes
+    (claim-review, 40m TTL) was enforced nowhere at flip, so two reviewers
+    did the same row. jobcommit is the entry point every flip uses: a
+    status-done flip refuses while fm review_claimed_by is live (<=40m)
+    and the flipper identity in the commit does not match the claim.
+    Flipper identity = fm reviewed_by / reviewer + the committing job id
+    (REVIEW-LEARN-0813-1, REV-0713-1214, MANIFESTO-0700-1214), matched on
+    lane-alias tokens; author is excluded (ravi covers every Ravi lane).
+    Own-claim flips pass; expired/unparseable claims pass (lane_queue
+    treats them as not live); done-unreviewed (producer) flips never gate.
+    A legitimate claimer whose job id carries no lane token stamps
+    reviewed_by: <claim lane> and passes. Returns refusal str or ''."""
+    if fmval(text, 'status') != 'done': return ''
+    claim_by = fmval(text, 'review_claimed_by').strip(' "')
+    if not claim_by: return ''
+    m = re.search(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', fmval(text, 'review_claimed_at'))
+    if not m: return ''
+    at = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+    now = now or datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+    if (now - at).total_seconds() > 40 * 60: return ''
+    claim_tokens = _expand_aliases(_identity_tokens(claim_by))
+    flipper_tokens = set()
+    for ident in (fmval(text, 'reviewed_by'), fmval(text, 'reviewer')) + tuple(flipper_ids):
+        flipper_tokens |= _identity_tokens(ident)
+    if claim_tokens & _expand_aliases(flipper_tokens): return ''
+    rid = fmval(text, 'id') or '?'
+    return (f'{rid} status done flip refused: review claim live by {claim_by} at '
+            f'{m.group(1)} EST (<=40m) and flipper identity '
+            f'{"/".join(x for x in (fmval(text, "reviewed_by"), fmval(text, "reviewer")) + tuple(flipper_ids) if x) or "?"} '
+            f'does not match it -- let {claim_by} flip it, wait out the 40m claim, '
+            f'or if the claim is yours stamp reviewed_by: {claim_by} (L-757)')
+
+def test_review_claim_flip_gate():
+    now = datetime.datetime(2026, 12, 14, 7, 17)
+    base = ('---\nid: ANCHOR-U05-P4\nrow: 42491\nstatus: done\n'
+            'review_claimed_by: "reviews"\nreview_claimed_at: "2026-12-14 07:16 EST"\n'
+            'reviewed_by: ravi-manifesto-0700\n---\n')
+    other = review_claim_flip_gate(base, ('MANIFESTO-0700-1214',), now)
+    print('planted live other-claim flip (reviews claim, manifesto flip):',
+          'REFUSED' if other else 'PASSED-BAD', other)
+    own_text = base.replace('"reviews"', '"learning"').replace('ravi-manifesto-0700', 'learning')
+    own = review_claim_flip_gate(own_text, ('REVIEW-LEARN-0717-1',), now)
+    print('planted own-claim flip (learning claim, REVIEW-LEARN flip):',
+          'PASS' if not own else 'REFUSED-BAD', own)
+    own_job_only = review_claim_flip_gate(
+        base.replace('reviewed_by: ravi-manifesto-0700\n', ''), ('REV-0717-1214',), now)
+    print('planted own-claim flip by job id only (reviews claim, REV flip):',
+          'PASS' if not own_job_only else 'REFUSED-BAD', own_job_only)
+    expired = review_claim_flip_gate(
+        base.replace('07:16', '06:36'), ('MANIFESTO-0700-1214',), now)
+    print('planted expired claim flip (41m old, manifesto flip):',
+          'PASS' if not expired else 'REFUSED-BAD', expired)
+    producer = review_claim_flip_gate(
+        base.replace('status: done', 'status: done-unreviewed'), ('46194',), now)
+    print('planted producer done-unreviewed under live claim:',
+          'PASS' if not producer else 'REFUSED-BAD', producer)
+    ok = bool(other) and not own and not own_job_only and not expired and not producer
+    print('REVIEW-CLAIM-FLIP-GATE-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
 def binary_offenders(paths):
     """BINARY-QUEUE GATE (GATE-BINARY-QUEUE-0643, row 46020): pusher.py
     silently skips non-UTF8 files at push (data.decode() except
@@ -572,6 +647,7 @@ def main(argv):
         ok = test_binary_queue_gate()
         ok = test_body_claim_future_stamp() and ok
         ok = test_esc_claim_gate() and ok
+        ok = test_review_claim_flip_gate() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -582,6 +658,8 @@ def main(argv):
         return 0 if test_body_claim_future_stamp() else 1
     if argv == ['--test-esc-claim']:
         return 0 if test_esc_claim_gate() else 1
+    if argv == ['--test-review-claim-flip']:
+        return 0 if test_review_claim_flip_gate() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -871,6 +949,15 @@ def main(argv):
             if _bc:
                 print(f'jobcommit: REFUSED {job_id} - {_f} body claim stamp "{_bc}" is >2m ahead of America/New_York now; stamp from the NY clock at write (L-745), then commit again')
                 return 28
+    # REVIEW-CLAIM FLIP GATE (GATE-REVIEW-CLAIM-FLIP-0713 row46194): see
+    # review_claim_flip_gate. Scan every ctx row in the commit set (batch
+    # flips ride parent commits, L-543 class); flipper = committing job id.
+    for _f in files:
+        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            _rc = review_claim_flip_gate(open(_f, errors='ignore').read(), (job_id,))
+            if _rc:
+                print(f'jobcommit: REFUSED {job_id} - {_rc}; then commit again')
+                return 30
     # BINARY-QUEUE GATE at enqueue (row 46020): whole commit set, so a
     # binary held in <row>.files before this gate also refuses here.
     if refuse_binary(job_id, files):

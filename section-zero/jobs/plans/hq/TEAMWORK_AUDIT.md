@@ -1040,3 +1040,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B rules20 unchanged. L-758 taught stamp L-758, applied L-755/756/757.
 - Fix check audit110: faults<=1 NOT (3), 34787 claimed NOT/EFFECTIVE re-dated dl07:50 main ack07:44, 45900 acked NOT past dl, branch_sync ok NOT (EOFError07:27, row46655).
 - Check: 0344 acked/sender-closed + faults<=1 by08:30; 46655 branch_sync ok + 46702 flip-credit aligned by08:30; gate46749 claimed dl08:45.
+
+## Audit 112 · 2026-12-14 08:18 EST
+- 🔨 row46702 done-unreviewed: noema_next.py owner:noema-first + owner column, NOEMA_NEXT regen08:16 top5 owner:noema; flips 1640/6183/39611 owner:ravi explained bar 0/0. queue claimed1/finished1/left0, claim-review 0/5 unfillable. ELEVATED backlog8 fin47 rev39 slope+5.6 NUMBERS08:02.
+- Lanes claimable/done1h 08:13: context43/22 learning3/5 reviews7/10 noema193/5 teamwork1/3 dispatcher5/6 main12/5. No idle-with-queue; context+noema FLOOD, teamwork STARVE pointed at reviews/handoffs.
+- Comms open6 faults3 08:16 oldest dash0344-1 275m dispatcher row45900 past dl, dash0644-1 91m context, drive1803 238m; t-110 sent Drive2004 citing drive#1803 + Unit7 film question. HQ orch/rec/report/lesson ids present once each despite verify-race warnings.
+- Noema Drive2000+ n-1372, done60=0 rev60=0 takeover on, branch_sync ok08:09. BRIEF 46917B unchanged. L-761 taught stamp L-761, L-759/L-760 applied.
+- Fix check audit111: 0344 acked NOT (275m), faults<=1 NOT (3), 46655 branch_sync EFFECTIVE (ok08:09), 46702 EFFECTIVE done-unreviewed, gate46749 claimed NOT (pending dl08:45).
+- Check: faults<=1 + 46749 claimed + 0344 acked/sender-closed by09:00; 46702 verdict.

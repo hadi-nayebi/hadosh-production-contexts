@@ -158,17 +158,36 @@ def audit(msgs, now, max_age, window_h=6):
                 noise=dict(broadcast_lesson_report=bcast, addressed_asks=addressed))
 
 
+def validate_alarm_esc_row(row):
+    """GATE-COMM-ALARM-AUTOCLAIM-0744 (M-13): an ESC alarm row is refused unless it
+    is claimed by its addressee lane at mint (row45900 sat pending past dl with
+    claimed_by empty: minting/surfacing != claim). Returns refusal or ''."""
+    lane_ = str(row.get('lane') or '').strip()
+    claimed = str(row.get('claimed_by') or '').strip()
+    if not lane_ or claimed != lane_:
+        return (f"ESC alarm row {row.get('id', '?')} refused: claimed_by={claimed or 'empty'} "
+                f"!= addressee lane {lane_ or '?'} (auto-claim at mint, M-13)")
+    return ''
+
+
 def alarm_escalations(faults, age_min=90):
-    """GATE-ALARM-AGE-0520 (M-13): a fault unanswered >90m to a named lane emits a
-    laned escalation row spec for the ADDRESSEE (surfacing is not claiming, L-744);
-    <=90m or broadcast faults emit none. Caller mints via rowmint; audit stays read-only."""
+    """GATE-ALARM-AGE-0520 + GATE-COMM-ALARM-AUTOCLAIM-0744 (M-13): an alarm ask
+    unanswered >30m to a named lane auto-mints a laned ESC row spec for the
+    ADDRESSEE, stamped claimed_by=addressee lane + status claimed at mint (other
+    faults keep >90m; broadcast faults emit none; acked alarms never reach faults,
+    so they mint nothing). Caller mints via rowmint from this spec; audit stays
+    read-only. Every spec passes validate_alarm_esc_row or it is not emitted."""
     out = []
     for o in faults:
-        if o['age'] > age_min and o['to'] not in ('all', '?', ''):
+        thresh = 30 if o.get('kind') == 'alarm' else age_min
+        if o['age'] > thresh and o['to'] not in ('all', '?', ''):
             slug = re.sub(r'[^A-Za-z0-9]+', '-', o['id']).strip('-').upper()
-            out.append(dict(id=f'ESC-ALARM-{slug}', lane=o['to'], age=o['age'],
-                            src_id=o['id'], frm=o['frm'],
-                            check=f"addressee {o['to']} acks/answers {o['id']} citing its id, or closes it terminal with cause"))
+            spec = dict(id=f'ESC-ALARM-{slug}', family='ESC', lane=o['to'], owner=o['to'],
+                        claimed_by=o['to'], status='claimed', age=o['age'],
+                        src_id=o['id'], frm=o['frm'],
+                        check=f"addressee {o['to']} acks/answers {o['id']} citing its id, or closes it terminal with cause")
+            if not validate_alarm_esc_row(spec):
+                out.append(spec)
     return out
 
 
@@ -209,7 +228,21 @@ def selftest():
                              dict(id='dash-10', frm='dashboard', to='dispatcher', age=89),
                              dict(id='dash-11', frm='dashboard', to='all', age=200)])
     ok = ok and [e['id'] for e in esc] == ['ESC-ALARM-DASH-9'] and esc[0]['lane'] == 'dispatcher'
-    print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc])
+    # GATE-COMM-ALARM-AUTOCLAIM-0744 planted: alarm >30m to dispatcher auto-mints ESC
+    # stamped claimed_by=dispatcher; acked alarm mints nothing; unclaimed past-dl
+    # ESC row like 45900 is refused by the validator.
+    auto = audit([dict(src='x', i=0, id='dash-auto', frm='dashboard', to='dispatcher', kind='alarm',
+                       re='', body='idle?', at=t0, status='open'),
+                  dict(src='x', i=1, id='dash-acked', frm='dashboard', to='dispatcher', kind='alarm',
+                       re='', body='idle?', at=t0, status='acked')],
+                 t0 + dt.timedelta(minutes=45), 30)['escalations']
+    ok = ok and [(e['id'], e['lane'], e['claimed_by'], e['status']) for e in auto] == \
+        [('ESC-ALARM-DASH-AUTO', 'dispatcher', 'dispatcher', 'claimed')]
+    ok = ok and bool(validate_alarm_esc_row(dict(id='ESC-ALARM-DASH-0344-0652', lane='dispatcher',
+                                                 claimed_by='', status='pending')))
+    ok = ok and not validate_alarm_esc_row(auto[0])
+    print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
+          'auto-claim=', [(e['id'], e['claimed_by']) for e in auto])
     return 0 if ok else 1
 
 
@@ -229,7 +262,7 @@ if __name__ == '__main__':
         for o in sorted(r['faults'], key=lambda o: -o['age'])[:25]:
             print(f"  OPEN {o['age']:>4}m {o['src']}:{o['id']} {o['frm']}->{o['to']} [{o['kind']}] {o['gist']}")
         for e in r['escalations']:
-            print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} for {e['src_id']} ({e['frm']}->{e['lane']})")
+            print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} claimed_by:{e['claimed_by']} for {e['src_id']} ({e['frm']}->{e['lane']})")
         print('  silent >90m:', r['silent'] or 'none')
         print('  one-way channels (asks, no reply traffic):', r['one_way'] or 'none')
         print('  noise last 3h:', r['noise'])

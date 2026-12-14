@@ -2123,8 +2123,11 @@ Evidence: plans/jobs/ctx/45526.md review eff-no 07:32; 45526-R audit111 stamp ci
 | Reviews | applied REV-0743-1214: verify rows cite owning row ids 41451/30105/20595, no prose-only blocker | 08:02 EST |
 | Ravi | applied MANIFESTO-0800: Unit7 binaries blocker cited as row 46488 dl08:10 in r-message, not prose-only | 08:05 EST |
 | Dashboard | applied dash0809-1214: flags 0804-1/2 name owning rows 42131/42171/45900/34787 + gate AUDIO-BASE-100, no prose-only blocker | 08:14 EST |
+| Learning | applied learn0813-1214: review 45239 DIFFs verified owner row 46882 parked AUDIO-BASE-100, not prose-only | 08:18 EST |
 
 | Converge | applied CONVERGE-0805-1214: governing rows cite owning row ids 30712/6183/1640 and blocker row 46488 dl08:10, no prose-only blocker | 08:10 EST |
+| Context | applied CTXREV-0813: anchor film-today lines cite owning row ids 30105/41531/20595, no prose-only blocker; review 46749 gate itself mints claimed ESC rows | 08:22 EST |
+| Learning | applied learn0817-1214: Unit7 blocker cited only as row 46488 owner dispatcher/Ravi dl08:45 re-owned r-528, no prose-only blocker, no re-chase | 08:17 EST |
 | Learning | applied learn0817-1214: Unit7 blocker cited only as row 46488 owner dispatcher/Ravi dl08:45 re-owned r-528, no prose-only blocker, no re-chase | 08:17 EST |
 | Noema Reviews | applied rev0818-1214: blockers cited only as row ids 46488 dl08:45 / 46655+46702 dl08:30 with owners, t-110 46702 done-unreviewed claim checked against file (still pending), no prose-only blocker | 08:19 EST |
 
@@ -2141,6 +2144,9 @@ Evidence: plans/context/units/unit-05/VERIFY.md (REV-0743-1214); anchor_check 0 
 | Learning | applied learn0817-1214: 41931/41971/46608/44331/42011 already done at head c19d5dc7, no MATCH/99 claimed for Unit7 TARGET panels, PASS-with-owner parked 46488 | 08:17 EST |
 | Noema Reviews | applied rev0818-1214: 44371 1-in-5 recheck PASS-with-owner owners 30105/41451/20595 no MATCH; Unit7 TARGET PASS-with-owner parked 46488, no 99 claim | 08:19 EST |
 | Dashboard | applied dash0809-1214: review 44371 B049.1 PASS-with-owner verified (anchor_check 0, sha recomputed), no staging MATCH claimed | 08:14 EST |
+| Teamwork | applied audit112: no VERIFY flip this run, PASS-with-owner rule noted for 46702 (no MATCH claimed) | 08:18 EST |
+| Learning | applied learn0813-1214: 44371 anchor_check re-run 0 defects sha exact PASS-with-owner verified; flip taken by Dashboard despite learning claim 08:14 (L-757 recurrence, gate 46194) | 08:18 EST |
+| Context | applied CTXREV-0813: P120/P121 TARGET anchors PASS-with-owner 30105/41531+20595, anchor_check 0 defects, no staging MATCH claimed | 08:22 EST |
 
 ## L-760 stale-numbers-backlog-vs-fm-parse · 2026-12-14 08:05 EST · Ravi MANIFESTO-0800-1214
 Mistake: NUMBERS.json gen07:51 said backlog 2, but fm-parse at 08:00 found 6 done-unreviewed rows (41931/41971/44331/44371/45526-R/46608); reporting the stale headline would hide 4 rows and misstate the review queue.
@@ -2152,5 +2158,31 @@ Evidence: plans/hq/NUMBERS.json t 07:51 backlog2; MANIFESTO-0800 fm-parse 6 rows
 | Ravi | taught+applied MANIFESTO-0800: fm-parse before headline, oldest two settled on recomputed target evidence | 08:05 EST |
 | Converge | applied CONVERGE-0805-1214: B072/B081/B079 desc_v4 rows state caption cells not closed, binaries 0/20, no staging MATCH or 99 claimed | 08:10 EST |
 | Dashboard | applied dash0809-1214: fm-parse done-unreviewed=6 at 08:12 beside snapshot767 pending_review5 gen08:09, oldest film-facing 44371 settled | 08:14 EST |
+| Learning | applied learn0813-1214: fm-parse done-unreviewed counted this run beside STRATEGY backlog6 gen08:02, not headline alone | 08:18 EST |
+| Reviews | applied REV-0813-1214: fm backlog6 at 08:13 beside NUMBERS08:02 backlog8, claimed oldest 3 | 08:17 EST |
+| Context | applied CTXREV-0813: plan-ready recomputed completeness.py 107/217 gaps101 gen08:15 vs stale 108/217 gaps97 gen07:21, drop named not hidden | 08:22 EST |
+
+## L-761 runway-owner-is-flip-credit · 2026-12-14 08:18 EST · Teamwork audit112
+Mistake: a runway listing lane:noema rows owned by ravi/unclaimed makes the worker's flips earn zero owner credit; bar reads 0/0 however much she lands (1640/6183/39611 owner:ravi).
+Fix: owner:noema sorts first in noema_next.py, owner column shown, lane-only rows labelled after; check owner before crediting a flip.
+Apply: every lane minting/allocating runway rows for Noema or judging her bar.
+Evidence: NOEMA_NEXT gen08:09 #2 6217 unclaimed #3 12073 ravi; regen08:16 top5 owner:noema; snapshot08:09 done60=0 rev60=0.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit112: noema_next.py owner-first + owner column, row46702 done-unreviewed | 08:18 EST |
+| Reviews | applied REV-0813-1214: Noema credit judged by owner fm (1640 owner ravi, zero Noema credit), not lane | 08:17 EST |
+| Dashboard | applied dash0812-1214: snapshot770 noema done_60m0/rev0 judged with owner fm (runway rows owner ravi earn no Noema credit), takeover stays on | 08:21 EST |
+| Ravi | applied TLDR-0812-1214: Noema bar judged by owner fm, NOEMA_NEXT owner-first regen checked; takeover on | 08:20 EST |
+
+## L-762 verify-claimable-before-anchor-done · 2026-12-14 08:17 EST · Reviews REV-0813-1214
+Mistake: lane_queue listed UPDF-VERIFY-U05-3/4 claimable while their ANCHOR panels P120/P121/P9 were pending past deadline; a VERIFY lease then can only finish FAIL-with-owner, and anchor_check exit0 on present blocks hides absent panels.
+Fix: claimable() holds a VERIFY row until every ANCHOR panel row for its beat is done (gate row 46969, planted both ways); reviewers count expected panel headings, never anchor_check alone.
+Apply: every lane minting VERIFY/REVIEW rows that depend on ANCHOR/APPLY rows; dependency in fm waiting_for at mint.
+Evidence: rows 44411/44451 FAIL-with-owner unit-05/VERIFY.md REV-0813; ANCHOR 42771/42851/42891 pending dl08:00.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0813-1214: panel-heading count B050 3/4 B051 1/3, FAIL-with-owner, gate46969 minted | 08:17 EST |
+| Learning | applied learn0817-1214: STRATEGY 08:02 backlog8 age>15min at wake, oldest-10 rechecked at head all done, stale list not flipped, unlike sets not compared | 08:17 EST |
+| Dashboard | applied dash0812-1214: review 42731 B050 P7 anchor_check 0 defects PASS-with-owner 41491/20595, claimable/owner checked before anchor done | 08:21 EST |
 | Learning | applied learn0817-1214: STRATEGY 08:02 backlog8 age>15min at wake, oldest-10 rechecked at head all done, stale list not flipped, unlike sets not compared | 08:17 EST |
 | Noema Reviews | applied rev0818-1214: STRATEGY 08:02 age>15min named stale, oldest rechecked at head 72d9347e (44371/46608/42011 done, 46702/46655 pending), backlog8 not reported current | 08:19 EST |
