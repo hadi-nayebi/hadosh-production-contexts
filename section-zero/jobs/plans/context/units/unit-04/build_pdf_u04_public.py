@@ -42,6 +42,11 @@ def SAN(t):
     t = _rs.sub(r"staging muse/sz-next", "our build", t)
     t = _rs.sub(r"\(staging build[^)]*\)", "", t)
     t = _rs.sub(r"\s*\[src:[^\]]*\]", "", t)
+    t = t.replace('(staging timing)', '(build timing)')
+    t = _rs.sub(r"\s*\(crop evidence[^()]*\)", "", t)
+    t = t.replace(", mixed mode. Red lines:", ". Red lines:")
+    t = t.replace("Bars = live beat windows; green = spoken span (word times); pink beat / red outline = live take says pre-lock words (film defect). B040–B048 are audio-only in live (no picture).",
+                  "Bars = beat windows in our film; green = spoken span (word times); pink beat / red outline = the current take still says the older wording.")
     return _rs.sub(r"  +", " ", t).strip()
 
 sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG; P = D['panels']
@@ -51,7 +56,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/tr
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
 mar, gut, strip = int(10 * MM), int(5 * MM), int(8 * MM); pw = (W - 2 * mar - gut) // 2; ph = int(pw * 9 / 16)
 GREY, INK, RED = (105, 105, 105), (25, 25, 25), (185, 40, 40)
-NARR_MD = os.path.join(H, 'VISUAL_NARRATION_v7.md'); NARR = open(NARR_MD).read(); NARR = '\n'.join(SAN(l) if l.strip() else l for l in NARR.split('\n'))
+NARR_MD = os.path.join(H, 'VISUAL_NARRATION_v7.md'); NARR = open(NARR_MD).read(); NARR = _rs.sub(r'film fix row\s+(\d+)', r'film fix row \1', NARR); NARR = '\n'.join(SAN(l) if l.strip() else l for l in NARR.split('\n'))
 GATE_OK, GATE = VG.gate(P, fr); raw_score = sum(i['weight'] * i['done'] for i in C['items']); score = VG.capped(raw_score, GATE_OK); score, NARR_OK, NARR_R = VG.narration_capped(score, os.path.join(H, 'unit-04-storyboard-v7.pdf')); mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
 pages, LOG = [], []
 def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
@@ -208,7 +213,7 @@ def panel_at(pg, d, p, x, yv):
     d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · live {p['t0']:.1f}–{p['t1']:.1f} s (beat +{p['local0']:.2f}) · moment {p['frame_t']:.1f} s{tag}",
            font=fnt(32, NEWV), fill=(30, 60, 150) if NEWV else (RED if 'OWED' in tag else GREY))
 def draw_timeline(d, ty):
-    d.text((mar, ty), 'Unit 4 timeline — live v97 (12f52f4b) mixed-mode seconds: beats, speech, panel moments', font=fnt(48, True), fill=INK)
+    d.text((mar, ty), 'Unit 4 timeline — our film\'s clock (Muse version), seconds: beats, speech, panel moments', font=fnt(48, True), fill=INK)
     x0, x1, T0, T1 = mar + 230, W - mar - 20, 263.0, 336.0; X = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0)
     rows = {'beats': ty + 110, 'speech': ty + 230, 'panels': ty + 360}
     for n, ry in rows.items(): d.text((mar, ry + 12), n, font=fnt(40, True), fill=GREY)
@@ -274,7 +279,7 @@ def narr_pages(title, text):
         m = _re.match(r'\*\*(.+?)\*\*\s*(.*)', q)
         items.append((m.group(1), m.group(2)) if m else ('', q))
     textpage(title, items)
-narr_pages('VISUAL STORY — what the camera and every asset do, beat by beat (staging build shown in the panels; TARGET = fix the film still owes)', _section('VISUAL STORY'))
+narr_pages('VISUAL STORY — what the camera and every asset do, beat by beat (panels show our current build; TARGET = what the film still owes)', _section('VISUAL STORY'))
 narr_pages('WHY IT WORKS — how the picture complements the words', _section('WHY IT WORKS'))
 PB = {}
 for m in _re.finditer(r'(?ms)^## P(\d+)\s*(.*?)\n(.*?)(?=^#|\Z)', NARR): PB[int(m.group(1))] = (m.group(2).strip().lstrip('—').strip(), m.group(3).strip().replace('\n', ' '))

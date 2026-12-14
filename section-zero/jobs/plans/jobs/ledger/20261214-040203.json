@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "CTX-SCORER-ONE-WRITER-0344",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-SCORER-ONE-WRITER-0344.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "CTX-SCORER-ONE-WRITER-0344.md": [
+    1087,
+    584
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 35670 effective yes ok5 wrong1: rolling no-append 351->351, completeness sole writer, consumer-check supplied",
+  "enqueued_at": 1797238753.4721534
+ },
+ {
+  "job_id": "CTXREV-0343-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35750.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 35750 eff-yes ok5 wrong0",
+  "enqueued_at": 1797238832.6130939
+ },
+ {
+  "job_id": "SYNC-MERGE-0402",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1606.md",
+   "jobs/ctx/1623.md",
+   "jobs/ctx/35321.md",
+   "jobs/ctx/35710.md",
+   "jobs/ctx/6044.md",
+   "jobs/ctx/UPDF-FIX2-U14P11-1214.md",
+   "manifesto/20261214-04.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0402",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/build_pdf_u04_public.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 456,
+  "lines_removed": 268,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
