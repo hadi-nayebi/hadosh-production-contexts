@@ -1,0 +1,11 @@
+# ATOM-B040-2 — B040 camera → HELD pose, no camera key / no EXECUTE row (visual layer gated)
+- Asked: add a cited camera key (pose + time) to B040's picture node (row 3625, PLAN-ATOM-camera).
+- Source: plans/context/B040.md:54 style.camera_unit (checked) — camera HELD, no move, through B040; low oblique over the tray, identical framing at beat start and end; still frame per workshop/ending.py:11.
+- Beat src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040 (already on the compartment).
+- Current compartment (unit-04.json, muse/sz-next): B040 timing {lead_s, tail_s}, visual.layers = [], layer.maturity = audio, next = VISUAL-B040 from the approved unit-04 PDF. No picture node exists to key.
+- Gate: visual layers wait on AUDIO-BASE-100 + approved Unit 4 PDF (audio layer first, Hadi 2026-12-13 14:04); an EXECUTE row now would build picture ahead of that gate.
+- Decision (binds VISUAL-B040): camera delta = 0 across the whole beat, anchored ["@B040", 0] → ["@B041", 0]; no camera move, no new key at beat start (a same-pose key is a redundant hold and invites a pop at the seam).
+- Exact held pose to reuse (legacy spaces.b036.camera last key, b036-040.json): eye [19.3118, -16.32233, 4.28158], target [-2.92155, 2.81867, 1.71487], f 4047.935, center [640, 247.146].
+- If VISUAL-B040 builds B040 in its own space: one held pose = the values above for the full beat span, layer `why` cites plans/context/B040.md:54, layer `src` = unit-04 PDF panel for B040; beat-local timing only, cross-beat anchors ["@Bxxx", offset], no absolute film second stored.
+- JSON change from this atom: none. No ATOM-B040-2-X row (precedent ATOM-B045-1 static camera, ATOM-B040-1 duplicate cue).
+- Verify (at VISUAL-B040): validate_compartments.py + validate_scene.py 0 errors; 390 px stills at ["@B040", 0] and just before ["@B041", 0] show identical framing (delta 0), differing only by flash/photo-card layers.

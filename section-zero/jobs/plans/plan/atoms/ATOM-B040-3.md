@@ -1,0 +1,12 @@
+# ATOM-B040-3 — B040 space/background → inherited tabletop tray space, no void/space3d, no EXECUTE row (visual gated)
+- Asked: replace skeleton black with the cited background/space under the caption card (row 3626, PLAN-ATOM-space).
+- Cited source in row (B040.md clock.cut_beat_window) is a clock row, not a space spec; space rows are B040.md:57-58 (checked).
+- Decision: B040 keeps the B039 tabletop space unchanged — empty cream tray board (191,179,157), sage-green rim (79,103,80), brown book left, sharp wood table foreground, heavily blurred warm window/room behind (B040.md:57-58). No boat objects; 13 rays + labels only (B040.md:57).
+- Not the void and not shared space3d: the inside-the-computer void belongs to later units; B040 is still on the table (ARC-4), and B041 inherits this same tray frame + both photo cards (B040.md asset.neighbours).
+- No floating neon grid: absent in the cut, walkthrough grid-lift still OPEN (B040.md:58) — default cut-faithful; grid variant only as an A/B alternate, never silently.
+- Gate: B040 compartment (unit-04.json, muse/sz-next) is audio-only (visual.layers=[], per ATOM-B040-2); visual layers wait on AUDIO-BASE-100 + approved Unit 4 PDF (audio first, Hadi 2026-12-13 14:04). An EXECUTE row now would build picture ahead of that gate.
+- Exact change for VISUAL-B040: one background layer in B040 visual.layers, under caption/rays/cards, anchored ["@B040", 0] → ["@B041", 0], reusing the B039 tray-space asset/space id (continuity, no new background asset), held pose per ATOM-B040-2.
+- Layer `why` cites plans/context/B040.md:57-58; layer `src` = plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040 + approved unit-04 PDF panel for B040.
+- Beat-local timing only, cross-beat anchors ["@Bxxx", offset]; no absolute film second stored anywhere in this plan or the layer.
+- JSON change from this atom: none. No ATOM-B040-3-X row (precedent ATOM-B040-2 camera, ATOM-B045-1).
+- Verify (at VISUAL-B040): validate_compartments.py + validate_scene.py 0 errors; 390 px stills at ["@B040", 0] and just before ["@B041", 0] show same tray/blurred-room space as B039/B041, caption above background, no void, no neon grid.

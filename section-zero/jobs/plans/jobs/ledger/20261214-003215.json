@@ -1,0 +1,197 @@
+[
+ {
+  "job_id": "ORCH-AUDIT-2257",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/ORCH-AUDIT-2257-R.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no ok4/wrong2 redo ORCH-AUDIT-2257-R dispatcher",
+  "enqueued_at": 1797226152.4090686
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT94-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31380.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher eff-yes ok4/wrong1 flip done",
+  "enqueued_at": 1797226169.9806798
+ },
+ {
+  "job_id": "LANE-EFFECT-2319",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31467.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher eff-yes ok4/wrong1 row31467",
+  "enqueued_at": 1797226182.7484539
+ },
+ {
+  "job_id": "ATOM-B040-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B040-2.md",
+   "jobs/ctx/3625.md",
+   "plan/atoms/ATOM-B040-2.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "ATOM-B040-2.md": [
+    0,
+    1038
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B040 camera held: atom plan, no key/no EXEC (visual gated), row done-unreviewed",
+  "enqueued_at": 1797226218.9374158
+ },
+ {
+  "job_id": "GHOST-2339-2-TERMINAL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32037.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal flag2339-2 ghost claimed 18859/21888 dl01:30",
+  "enqueued_at": 1797226226.8692892
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-7",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27457.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797226227.8257318
+ },
+ {
+  "job_id": "TX-B019-IDENTITY-R2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12314.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "review-failed",
+  "what": "review: effective no ear/phone missing",
+  "enqueued_at": 1797226228.6437986
+ },
+ {
+  "job_id": "CHART-JOBFLOW-2255",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31333.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok6 wrong0",
+  "enqueued_at": 1797226239.6566978
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT95-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31602.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher eff-yes ok5/wrong0 flip done",
+  "enqueued_at": 1797226296.0753803
+ },
+ {
+  "job_id": "CTXREV-2343-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31555.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher eff-yes ok6/wrong0 row31555",
+  "enqueued_at": 1797226296.8240886
+ },
+ {
+  "job_id": "ATOM-B040-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B040-3.md",
+   "jobs/ctx/3626.md",
+   "plan/atoms/ATOM-B040-3.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B040-3.md": [
+    0,
+    1199
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan: B040 space = inherited tabletop tray, no void/EXEC (visual gated)",
+  "enqueued_at": 1797226309.3607547
+ },
+ {
+  "job_id": "SYNC-MERGE-0032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/21888.md",
+   "jobs/ctx/27497.md",
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
