@@ -9577,7 +9577,25 @@
          292,
          95
         ],
-        "why": "houseboat label (asset void-houseboat.png from row 3248), lit for \"the HOUSEboat\" (film 423.42) and held to the bundle exit; cut dims it 426.0-427.0 right as it is spoken = defect not copied (GAPCLOSE-0843-A). No boat pictures on screen in B064 (B064.md CTX-ASSET-B064 ceramic row: not needed), so the name breaks no rule."
+        "why": "houseboat label (asset void-houseboat.png from row 3248), lit for \"the HOUSEboat\" (film 423.42) and held to the bundle exit; cut dims it 426.0-427.0 right as it is spoken = defect not copied (GAPCLOSE-0843-A). No boat pictures on screen in B064 (B064.md CTX-ASSET-B064 ceramic row: not needed), so the name breaks no rule. Pulse row 3262 LAYER-B064-4 on 'houseboat' (SYNC rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys in src-window time = timing.src[0] 485.803876 + beat-local, cf. B062 pulses row 3250): peak src 490.453876, 20ms before /h/ onset clip 4.42 in placed B064_ravi.wav (voice beat-local at 0.25), peak beat-local 4.65; peaks >=0.5s apart (gaps 1.94s, 2.18s). No separate pulse on 'boat' (clip 4.84, only 0.42s after 'houseboat' onset, inside the 0.5s floor; same mention cluster) or on idea/part/live (no on-screen object named).",
+        "tracks": {
+         "scale": [
+          [
+           490.303876,
+           1
+          ],
+          [
+           490.453876,
+           1.1,
+           "smooth"
+          ],
+          [
+           490.653876,
+           1,
+           "smooth"
+          ]
+         ]
+        }
        }
       ],
       "why": "boat bundle (13 rays, boatness mean + label, original step, houseboat label) exits together film 425.66-426.02: after speech ends (on. 425.58), before B064 ends 426.14, so B065 inherits only origin + house arrow + \"house\" label (B064.md HANDOFF OUT; GAPCLOSE-B064-1055 row 6826: the cut carries it off bottom-right by the camera push = separate camera row; this opacity is the asset side of that exit)."
@@ -9600,6 +9618,22 @@
         [
          488.033876,
          0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         486.183876,
+         1
+        ],
+        [
+         486.333876,
+         1.1,
+         "smooth"
+        ],
+        [
+         486.533876,
+         1,
          "smooth"
         ]
        ]
@@ -10008,7 +10042,11 @@
         "why": "arrowhead of b064-copy (concept_map.py:30 arrow(end-unit*head,end,ink,5))."
        }
       ],
-      "why": "grown copy held dashed through \"That step\" (step film 419.16), dashes give way to the solid house arrow film 420.71-420.96 (B064.md GAPCLOSE-0843-A / -0850 PLAN decides: plan timing wins, cut early solid arrow at 421.0-421.5 not copied)."
+      "why": "grown copy held dashed through \"That step\" (step film 419.16), dashes give way to the solid house arrow film 420.71-420.96 (B064.md GAPCLOSE-0843-A / -0850 PLAN decides: plan timing wins, cut early solid arrow at 421.0-421.5 not copied). Pulse row 3262 LAYER-B064-4 on 'step' (SYNC rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change; scale keys in src-window time = timing.src[0] 485.803876 + beat-local): peak src 486.333876, 20ms before /s/ frication clip 0.30 in placed B064_ravi.wav (voice beat-local at 0.25), peak beat-local 0.53, about the common-origin pivot [0.430625,0.551111] (same as b063-copy pulse row 3256) so the copy grows from its base and direction is preserved; 2.38s after B063 'same' peak src 483.955772.",
+      "origin": [
+       0.430625,
+       0.551111
+      ]
      },
      {
       "id": "b064-house",
@@ -10027,6 +10065,22 @@
         ],
         [
          488.033876,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         488.123876,
+         1
+        ],
+        [
+         488.273876,
+         1.1,
+         "smooth"
+        ],
+        [
+         488.473876,
          1,
          "smooth"
         ]
@@ -10119,7 +10173,11 @@
         "why": "\"house\" label, existing void label asset label-void-house (b072-075a, same recipe as boatness/houseboat); enters with the reveal, complete 0.32 s before spoken \"house\" (film 421.283), not 1.6-2.1 s early as the cut (GAPCLOSE-0843-A). The one new word of B064 (DENSITY <=3-4 new things)."
        }
       ],
-      "why": "house reveal film 420.713-420.963: the copy closes into the solid house-colour arrow and the \"house\" label enters at its tip, completing 0.32 s before spoken HOUSE 421.283 (B064.md ASSETS house arrow row; GAPCLOSE-B064-0740 row 6452 asset list; GAPCLOSE-0843-A timing). Single unsplit arrow to the end; the cut-early strand split is deferred to B065 \"draw closer\" (GAPCLOSE-B064-0940 row 6754)."
+      "why": "house reveal film 420.713-420.963: the copy closes into the solid house-colour arrow and the \"house\" label enters at its tip, completing 0.32 s before spoken HOUSE 421.283 (B064.md ASSETS house arrow row; GAPCLOSE-B064-0740 row 6452 asset list; GAPCLOSE-0843-A timing). Single unsplit arrow to the end; the cut-early strand split is deferred to B065 \"draw closer\" (GAPCLOSE-B064-0940 row 6754). Pulse row 3262 LAYER-B064-4 on 'house' (SYNC rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change; scale keys in src-window time = timing.src[0] 485.803876 + beat-local): peak src 488.273876, 20ms before /h/ onset clip 2.24 in placed B064_ravi.wav (voice beat-local at 0.25), peak beat-local 2.47, attack starting after the reveal completes (opacity 1 at src 488.033876), about the common-origin pivot [0.430625,0.551111] so arrow+label grow from the origin; gap 1.94s after 'step' peak.",
+      "origin": [
+       0.430625,
+       0.551111
+      ]
      },
      {
       "id": "b064-origin",
