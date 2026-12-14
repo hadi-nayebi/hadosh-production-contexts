@@ -130,62 +130,36 @@ def adoption_refusal(m, byid):
             'teamwork-rec-20261214-0317, not lane+time; L-734) ' + str(m.get('id')))
 
 def rec_dedupe_refusal(m, existing, now=None):
-    """GATE-REC-DEDUPE-0447 / L-739: a second strategy-rec from the same
-    lane within 10m manufactures an open ask nobody closes (dash-rec
-    burst 03:41, duplicate fault 63m). Refuse unless it cites the prior
-    rec id as superseded (supersedes field, or exact id in re/body)."""
-    if str(m.get('kind','')).lower() != 'strategy-rec':
-        return None
-    import datetime as _dt
-    def parse(v):
-        mm = re.search(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', str(v or ''))
-        return _dt.datetime.strptime(mm.group(1)+' '+mm.group(2), '%Y-%m-%d %H:%M') if mm else None
-    now = now or parse(m.get('at')) or _dt.datetime.now()
-    lane = str(m.get('from','')).strip().lower()
-    hay = json.dumps([m.get('supersedes'), m.get('re')], ensure_ascii=False) + ' ' + str(m.get('body') or m.get('text') or '')
-    for x in existing:
-        if str(x.get('kind','')).lower() != 'strategy-rec': continue
-        if str(x.get('from','')).strip().lower() != lane: continue
-        at = parse(x.get('at'))
-        if at is None or not (0 <= (now-at).total_seconds() < 600): continue
-        if x.get('id') and x['id'] in hay: return None
-        return (f"REFUSED strategy-rec duplicate within 10m of {x.get('id')} from same lane; "
-                f"cite it as supersedes or wait (GATE-REC-DEDUPE-0447) " + str(m.get('id')))
-    return None
-
-def rec_dedupe_refusal(m, pool):
-    """GATE-REC-DEDUPE-0447 / M-15: a strategy-rec from the same lane within
-    10 min of a prior strategy-rec manufactures a second open ask (dash-rec
-    burst 03:41, duplicate never closed). Refuse unless it supersedes the
-    prior rec: `supersedes` field set, or the exact prior id in re/body."""
+    """GATE-REC-DEDUPE-0447 / M-15 (40331-R, learn0547-1214): ONE definition.
+    A strategy-rec from the same lane within 10 min of a prior strategy-rec
+    manufactures a second open ask (dash-rec burst 03:41, duplicate never
+    closed). Refuse unless it supersedes the EXACT prior rec id: supersedes
+    field equal to / containing that id, or the exact id in re/body. Any
+    other non-empty supersedes value (e.g. 'totally-unrelated') refuses."""
     if str(m.get('kind','')).lower() != 'strategy-rec':
         return None
     import datetime as _dt
     def _at(x):
         for k in ('at','claimed_at'):
-            v=str(x.get(k,'') or '')
-            mm=re.search(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', v)
+            mm=re.search(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', str(x.get(k,'') or ''))
             if mm:
                 return _dt.datetime.strptime(mm.group(1)+' '+mm.group(2), '%Y-%m-%d %H:%M')
         return None
-    now=_at(m) or _dt.datetime.now()
-    hay=json.dumps(m.get('re'), ensure_ascii=False)+' '+str(m.get('body') or m.get('text') or '')
-    for x in pool:
-        if str(x.get('kind','')).lower() != 'strategy-rec':
-            continue
-        if str(x.get('from','')).strip().lower() != str(m.get('from','')).strip().lower():
-            continue
-        if x.get('id') == m.get('id'):
-            continue
-        t=_at(x)
-        if t is None or not (0 <= (now-t).total_seconds() < 600):
-            continue
-        if str(m.get('supersedes','') or '').strip() or (x.get('id') and x['id'] in hay):
-            return None
-        return (f"REFUSED strategy-rec duplicate within 10m of {x.get('id')} from same lane "
-                f"(supersede it: supersedes field or exact prior id in re/body; GATE-REC-DEDUPE-0447) {m.get('id')}")
+    now = now or _at(m) or _dt.datetime.now()
+    lane = str(m.get('from','')).strip().lower()
+    sup = json.dumps(m.get('supersedes'), ensure_ascii=False)
+    hay = json.dumps(m.get('re'), ensure_ascii=False) + ' ' + str(m.get('body') or m.get('text') or '')
+    for x in existing:
+        if str(x.get('kind','')).lower() != 'strategy-rec': continue
+        if str(x.get('from','')).strip().lower() != lane: continue
+        if x.get('id') == m.get('id'): continue
+        t = _at(x)
+        if t is None or not (0 <= (now-t).total_seconds() < 600): continue
+        if x.get('id') and (x['id'] in sup or x['id'] in hay): return None
+        return (f"REFUSED strategy-rec duplicate within 10m of {x.get('id')} from same lane; "
+                f"supersede the exact prior id (supersedes field or re/body) or wait "
+                f"(GATE-REC-DEDUPE-0447) " + str(m.get('id')))
     return None
-
 
 def body_key(m):
     """Idempotence key (ESC-HQ-IDEMPOTENT-0330): (from, re, body-hash), or None
@@ -365,6 +339,7 @@ if __name__ == '__main__':
         _prior=[{'id':'dash-rec-20261214-0345','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:45 EST','body':'keep ELEVATED'}]
         assert rec_dedupe_refusal({'id':'dash-rec-20261214-0346','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','body':'keep ELEVATED again'},_prior), 'same-lane dup <10m must refuse'
         assert rec_dedupe_refusal({'id':'x2','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','supersedes':'dash-rec-20261214-0345','body':'revised'},_prior) is None, 'supersedes field must pass'
+        assert rec_dedupe_refusal({'id':'x2b','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','supersedes':'totally-unrelated','body':'revised'},_prior), 'unrelated supersedes must refuse (40331-R)'
         assert rec_dedupe_refusal({'id':'x3','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','re':'dash-rec-20261214-0345','body':'revised'},_prior) is None, 'exact prior id in re must pass'
         assert rec_dedupe_refusal({'id':'x4','kind':'strategy-rec','from':'teamwork','at':'2026-12-14 03:46 EST','body':'keep'},_prior) is None, 'other lane must pass'
         assert rec_dedupe_refusal({'id':'x5','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:56 EST','body':'keep'},_prior) is None, 'after 10m must pass'
