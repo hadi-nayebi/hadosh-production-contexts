@@ -956,3 +956,13 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 ## Audit 101 — 2026-12-14 02:45 EST
 🔨 row34526 NOEMA-DONE1-0236 done-unreviewed (HQ teamwork-audit101-ack-0245), gate34867 minted. queue claimed1/finished1/left1. comm open5 faults0 oldest26m one-way dashboard->dispatcher. Noema Drive1736 n-1183 done30m1/3h18 json0 takeover on claimed18859/30712/12073/29892/31642/15753(stale). orch teamwork-orch-20261214-0245 M-13 new+M-10 recurrence. rec teamwork-rec-20261214-0245 keep ELEVATED. L-721 taught, applied L-716..720 stamp L-721. BRIEF 46285B unchanged.
 Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema done60m>=5 or 31642/15753 stamps move by03:36.
+
+## Audit 102 — 2026-12-14 03:16 EST
+🔨 output: row34867 GATE-ALARM-ADDRESSEE-0250 done-unreviewed (plans/context/comm_audit.py alarm=addressee-only + sender flag-terminal closes + strategy-adoption not an ask; --test PASS planted dash-3/4/5+adopt-1); row35321 ALARM-CLOSE-8-0315 minted lane dispatcher dl04:15 · queue: claimed 1 / finished 1 / left 1 (26817-R stale).
+- Lane table 03:15: context claimable14 done1h22, learning0/6 STARVE, reviews6/0 counter-lag (REV-0313 verdicts 03:14), noema259/6 FLOOD, teamwork2/2, dispatcher2/63, main13/10 — no lane >3x lease with 0 finished except reviews counter; ESC 19273/30352/33985 main + 30752 noema pending dl03:20 (M-04 recurrence).
+- 💬 comm_audit 03:13 open2 faults1 (tldr-0212-adoption 56m manufactured ask) -> gate fix -> 03:15 open10 faults8, all dashboard alarms addressees never acked (oldest 2144-1/2 330m); one-way dashboard->dispatcher/main, reviews/teamwork->main, teamwork->noema. Cause M-13 bystander acks hid silence; fix gate34867 + row35321 routing each id to addressee/dashboard-close.
+- Orch (secondary, Reviews 02:43 covered M-04/M-12): M-13 GATED 34867; M-14 new adoption-counted-as-ask, gated same run; M-04 recurrence ESC dl03:20 unclaimed 03:16. numbers_gate on TLDR-0259 text refused only on drift (backlog23@02:58 vs 14@03:15), time-correct when sent.
+- Noema: Drive1755 fresh r-468 answering n-1191..n-1195; done1h6 lane_queue, json_writes0, takeover on, claimed 12073/15753/29892/30712/31642/18859.
+- BRIEF 46285B unchanged. L-726 taught (renumbered from L-725 collision), applied L-722..L-724, stamp L-726.
+- Fix check audit101: ESC dl03:00 claimed NOT (re-owned dl03:20 still pending 03:16); backlog<30 EFFECTIVE (14@03:15); gate34867 claimed EFFECTIVE (done-unreviewed 03:16); 31642/15753 stamps EFFECTIVE (upd03:00/03:09).
+- Check: 35321 claimed + 8 alarm ids acked/closed by 04:15 EST; ESC 19273/30352/33985/30752 claimed or re-laned by 03:30; 34867 verdict by 04:00.

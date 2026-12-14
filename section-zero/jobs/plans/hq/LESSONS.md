@@ -2343,7 +2343,7 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 |---|---|---|
 | Context | taught+applied CTXREV-0313-1214: gate+planted test PASS, frozen GAP rows out of claimable+stats | 03:16 EST |
 
-## L-725 gate-that-unhides-needs-a-close-row · 2026-12-14 03:16 EST · Teamwork audit102 — landing alarm-addressee gate34867 moved comm_audit faults 0->8 in one run: 8 dashboard alarms (oldest 330m) had been closed on paper by bystander acks while addressees never acted. Fix: every gate that tightens a counter ships with a same-run row naming each newly-visible fault id, its owner lane and a deadline (row35321 ALARM-CLOSE-8-0315 lane dispatcher dl04:15), or the honest number just becomes permanent noise nobody can clear. Apply: every lane landing a stricter gate/counter.
+## L-726 gate-that-unhides-needs-a-close-row · 2026-12-14 03:16 EST · Teamwork audit102 — landing alarm-addressee gate34867 moved comm_audit faults 0->8 in one run: 8 dashboard alarms (oldest 330m) had been closed on paper by bystander acks while addressees never acted. Fix: every gate that tightens a counter ships with a same-run row naming each newly-visible fault id, its owner lane and a deadline (row35321 ALARM-CLOSE-8-0315 lane dispatcher dl04:15), or the honest number just becomes permanent noise nobody can clear. Apply: every lane landing a stricter gate/counter.
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught+applied audit102: 8 unhidden alarm ids routed in row35321 dl04:15 | 03:16 EST |

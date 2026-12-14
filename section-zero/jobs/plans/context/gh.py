@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Minimal GitHub REST helper using the stored custom.github-pat token.
+Usage:
+  gh.py GET <path>                      e.g. /user, /repos/o/r/branches/b
+  gh.py PUT|POST|PATCH|DELETE <path> <json-file-or-'-'>
+  gh.py put-file <owner/repo> <branch> <repo_path> <local_file> <message> [--author-name N] [--author-email E]
+        (text or binary; author/committer default "Muse (Ravi)" <ravi@muse.section-zero>, never the
+         token owner - without this GitHub credits the commit to Hadi)
+  gh.py get-file <owner/repo> <branch> <repo_path> <local_out>
+
+Full output (TOOLS-GH-FULL-2257): the generic path prints at most 20000 chars by
+default, which makes large responses (e.g. compare) unparseable JSON. Opt out with
+  gh.py --full GET <path>               print the whole {"status","body"} JSON, no truncation
+  gh.py --out <file> GET <path>         write the whole JSON to <file>, print
+                                        {"status": st, "out": <file>, "bytes": n}
+  GH_FULL_OUTPUT=1 gh.py GET <path>     env equivalent of --full
+  GH_OUTPUT_FILE=<file> gh.py GET ...   env equivalent of --out
+(--full/--out are also accepted after the path: gh.py GET <path> --full)
+"""
+import base64, json, os, sys, time, urllib.request, urllib.error
+sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+from dynamic_credentials import add_surrogate_to_request, read_json_response
+
+HOSTS = ["api.github.com", "uploads.github.com"]
+DEFAULT_AUTHOR = ("Muse (Ravi)", "ravi@muse.section-zero")
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a):
+        raise RuntimeError("redirect refused, verify the endpoint")
+
+CALLERS_LOG = os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/CALLERS.log")
+
+def _log(method, path, status, remaining):
+    """GITQ-1837: one line per API call so we can see who spends the 5,000/hr quota."""
+    try:
+        caller = os.environ.get("GH_CALLER") or os.path.basename(sys.argv[0] or "?")
+        os.makedirs(os.path.dirname(CALLERS_LOG), exist_ok=True)
+        with open(CALLERS_LOG, "a") as f:
+            # SWEEP-0135-D: always America/New_York. time.strftime used the process TZ, so callers without
+            # TZ set (the VM is UTC) logged UTC and others EST in the same file (1,688 UTC-stamped lines
+            # 20:39-00:37 EST mixed in), which made every per-window caller count false.
+            import datetime as _dt
+            from zoneinfo import ZoneInfo as _Z
+            ts = _dt.datetime.now(_Z("America/New_York")).strftime('%Y-%m-%dT%H:%M:%S')
+            f.write(f"{ts}\t{caller}\t{method}\t{path.split('?')[0][:120]}\t{status}\t{remaining}\n")
+    except Exception:
+        pass
+
+import re as _re
+
+# ESC-GH-STAMP-GATE-0310 (row 35201, n-1194): future-stamp gate at the shared
+# commit helper, mirroring jobcommit.py future_updated_gate/future_body_stamp.
+# Direct-token commits (contents PUT, GraphQL createCommitOnBranch, tree
+# items with inline content) bypassed jobcommit, so 9 future stamps landed
+# 02:00-03:00 despite its gate. Any non-GET payload carrying a future
+# front-matter updated stamp (>2 min ahead of America/New_York now) or a
+# future done/done-partial/done-unreviewed body stamp (>5 min ahead) is
+# REFUSED here, before any GitHub call. Payload texts are scanned raw and,
+# for base64 content/contents fields, decoded. Selftest (no network):
+#   gh.py selftest-future-stamp
+def _future_stamp_offenders(text, now=None):
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    now = now or _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
+    out = []
+    for m in _re.finditer(r'^updated:\s*"?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', text, _re.M):
+        try: stamp = _dt.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+        except ValueError: continue
+        if (stamp - now).total_seconds() > 120:
+            out.append('updated "' + m.group(1) + '"')
+    for ln in text.splitlines():
+        m = _re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b', ln)
+        if m:
+            t = now.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+            if (t - now).total_seconds() > 300:
+                out.append('body stamp "' + ln.strip()[:60] + '"')
+    return out
+
+def _payload_texts(body, key=None):
+    if isinstance(body, dict):
+        for k, v in body.items():
+            yield from _payload_texts(v, k)
+    elif isinstance(body, (list, tuple)):
+        for v in body:
+            yield from _payload_texts(v, key)
+    elif isinstance(body, str):
+        yield body
+        if key in ("content", "contents") and len(body) >= 8:
+            try:
+                yield base64.b64decode(body, validate=True).decode("utf-8", "ignore")
+            except Exception:
+                pass
+
+def future_stamp_gate(body, now=None):
+    """Return the first future-stamp offender in a commit payload, or None."""
+    if body is None: return None
+    for text in _payload_texts(body):
+        bad = _future_stamp_offenders(text, now=now)
+        if bad: return bad[0]
+    return None
+
+def _selftest_future_stamp():
+    """Planted refuse/pass test. Stubs _raw_call/_log: zero GitHub calls."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    now = _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
+    fut = (now + _dt.timedelta(minutes=60)).strftime('%Y-%m-%d %H:%M')
+    fut_hm = (now + _dt.timedelta(minutes=60)).strftime('%H:%M')
+    clean = '---\nstatus: done-unreviewed\nupdated: "' + now.strftime('%Y-%m-%d %H:%M') + ' EST"\n---\ndone-unreviewed ' + now.strftime('%H:%M') + '\n'
+    planted_upd = '---\nstatus: claimed\nupdated: "' + fut + ' EST"\n---\nbody\n'
+    planted_body = '---\nstatus: done-unreviewed\n---\ndone-unreviewed ' + fut_hm + '\n'
+    cases = [
+        ("planted updated, contents PUT (base64)", "PUT", "/repos/o/r/contents/plans/jobs/ctx/1.md",
+         {"message": "x", "content": base64.b64encode(planted_upd.encode()).decode()}, 423),
+        ("planted body stamp, GraphQL variables (base64)", "POST", "/graphql",
+         {"query": "mutation{createCommitOnBranch}", "variables": {"input": {"fileChanges":
+          {"additions": [{"path": "plans/jobs/ctx/1.md",
+                          "contents": base64.b64encode(planted_body.encode()).decode()}]}}}}, 423),
+        ("planted updated, tree item inline content", "POST", "/repos/o/r/git/trees",
+         {"tree": [{"path": "plans/jobs/ctx/1.md", "content": planted_upd}]}, 423),
+        ("clean payload passes to transport stub", "PUT", "/repos/o/r/contents/plans/jobs/ctx/1.md",
+         {"message": "x", "content": base64.b64encode(clean.encode()).decode()}, 200),
+    ]
+    global _raw_call, _log
+    real_raw, real_log = _raw_call, _log
+    _raw_call = lambda method, path, body=None: (200, {"stub": True})
+    _log = lambda *a: None
+    ok = True
+    try:
+        for name, method, path, body, want in cases:
+            st, res = call(method, path, body)
+            verdict = "PASS" if st == want else "FAIL"
+            ok = ok and st == want
+            print(f"selftest-future-stamp: {verdict} {name}: status={st} want={want} "
+                  f"msg={str(res.get('message', res))[:110]}")
+    finally:
+        _raw_call, _log = real_raw, real_log
+    print("selftest-future-stamp: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
+    return 0 if ok else 1
+
+# FIX-2235 (Hadi 22:34): build workers never write to GitHub; readers share a 60/h budget.
+_BUILD = _re.compile(r'^(SKEL|EXEC|ATOM|ALT|TX|LAYER|PLAN|VERIFY|REVIEW|CTX|RECIPE|OBSERVE)', _re.I)
+_FREE = {"pusher", "stage-writer"}
+
+def call(method, path, body=None):
+    if method != "GET":
+        _fut = future_stamp_gate(body)
+        if _fut:
+            _log(method, path, 423, "refused")
+            import datetime as _dt
+            from zoneinfo import ZoneInfo as _ZI
+            return 423, {"message": "ESC-GH-STAMP-GATE-0310: REFUSED before GitHub call - "
+                         + _fut + " is in the future (America/New_York now "
+                         + _dt.datetime.now(_ZI("America/New_York")).strftime('%Y-%m-%d %H:%M')
+                         + "); stamp from the clock at write, never an estimated end, then commit again"}
+    caller = os.environ.get("GH_CALLER") or os.path.basename(sys.argv[0] or "?")
+    if caller not in _FREE and _BUILD.match(caller):
+        if method != "GET":
+            _log(method, path, 423, "refused")
+            return 423, {"message": "FIX-2235: build workers never write to GitHub. Prepare the change locally and run "
+                         "~/workspace/section-zero/polish/plans/context/stage_writer.py enqueue <JOB-ID> ... "
+                         "(staging) or jobcommit.py (text). The single writer lands it."}
+    if caller != "stage-writer" and method != "GET" and "/git/refs/heads/muse/sz-next" in path:
+        _log(method, path, 423, "refused")
+        return 423, {"message": "FIX-2235: only stage_writer.py moves muse/sz-next. Enqueue your change: "
+                     "~/workspace/section-zero/polish/plans/context/stage_writer.py enqueue <JOB-ID> --root <dir> --msg ... <files>"}
+    if caller not in _FREE and method == "GET" and not path.startswith("/rate_limit"):
+        try:   # every reader GET (library or CLI, any caller name) shares the 60/h reader budget
+            sys.path.insert(0, os.path.expanduser("~/workspace/section-zero/polish/plans/context"))
+            import ghbudget
+            if not getattr(_raw_call, "_in_gate", False):
+                return ghbudget.gated(_raw_call, caller)(method, path, body)
+        except ImportError:
+            pass
+    return _raw_call(method, path, body)
+
+def _raw_call(method, path, body=None):
+    url = path if path.startswith("https://") else "https://api.github.com" + path
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("X-GitHub-Api-Version", "2022-11-28")
+    req.add_header("User-Agent", "muse-ravi")
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    add_surrogate_to_request(req, "custom.github-pat", allowed_hosts=HOSTS)
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=120) as r:
+            _log(method, path, r.status, r.headers.get("X-RateLimit-Remaining", ""))
+            return r.status, read_json_response(r)
+    except urllib.error.HTTPError as e:
+        try: payload = json.loads(e.read().decode() or "{}")
+        except Exception: payload = {}
+        _log(method, path, e.code, e.headers.get("X-RateLimit-Remaining", "") if e.headers else "")
+        return e.code, payload
+
+def emit(st, res, full=False, out=None):
+    """Print {"status": st, "body": res}. Default caps at 20000 chars (legacy);
+    full=True prints it whole so it always parses as JSON; out=<path> writes it
+    whole to that file and prints {"status", "out", "bytes"} instead."""
+    text = json.dumps({"status": st, "body": res})
+    if out:
+        with open(out, "w") as f:
+            f.write(text)
+        print(json.dumps({"status": st, "out": out, "bytes": len(text.encode())}))
+    elif full:
+        print(text)
+    else:
+        print(text[:20000])
+    return 0 if st < 300 else 1
+
+def _output_opts(a):
+    """Strip --full / --out <file> (leading, or trailing after the path) and the
+    GH_FULL_OUTPUT / GH_OUTPUT_FILE env equivalents. Returns (args, full, out)."""
+    full = os.environ.get("GH_FULL_OUTPUT", "").lower() in ("1", "true", "yes")
+    out = os.environ.get("GH_OUTPUT_FILE") or None
+    rest = []
+    i = 0
+    while i < len(a):
+        if a[i] == "--full":
+            full = True; i += 1; continue
+        if a[i] == "--out" and i + 1 < len(a):
+            out = a[i + 1]; i += 2; continue
+        rest.append(a[i]); i += 1
+    return rest, full, out
+
+def main(a):
+    a, full, out = _output_opts(a)
+    if a and a[0] == "selftest-future-stamp":
+        return _selftest_future_stamp()
+    if a[0] == "put-file":
+        repo, branch, rpath, local, msg = a[1:6]
+        name, email, rest = DEFAULT_AUTHOR[0], DEFAULT_AUTHOR[1], a[6:]
+        i = 0
+        while i < len(rest):
+            if rest[i] == "--author-name" and i + 1 < len(rest): name = rest[i + 1]; i += 2; continue
+            if rest[i] == "--author-email" and i + 1 < len(rest): email = rest[i + 1]; i += 2; continue
+            print(json.dumps({"status": 0, "error": f"unknown option {rest[i]}"})); return 1
+        if not name.strip() or not email.strip():
+            print(json.dumps({"status": 0, "error": "author name/email must not be empty"})); return 1
+        raw = open(local, "rb").read()
+        _fut = future_stamp_gate({"content": base64.b64encode(raw).decode()})
+        if _fut:  # refused before ANY GitHub call, incl. the sha GET below
+            print(json.dumps({"status": 423, "error": "ESC-GH-STAMP-GATE-0310: REFUSED before GitHub call - "
+                              + _fut + " is in the future; stamp from the clock at write, then commit again"}))
+            return 1
+        st, cur = call("GET", f"/repos/{repo}/contents/{rpath}?ref={branch}")
+        who = {"name": name, "email": email}
+        body = {"message": msg, "branch": branch, "author": who, "committer": who,
+                "content": base64.b64encode(raw).decode()}
+        if st == 200 and isinstance(cur, dict) and cur.get("sha"):
+            body["sha"] = cur["sha"]
+        st, res = call("PUT", f"/repos/{repo}/contents/{rpath}", body)
+        out = {"status": st, "commit": (res.get("commit") or {}).get("sha"), "path": rpath} if st in (200, 201) else {"status": st, "error": res}
+        print(json.dumps(out)); return 0 if st in (200, 201) else 1
+    if a[0] == "get-file":
+        repo, branch, rpath, out = a[1:5]
+        st, cur = call("GET", f"/repos/{repo}/contents/{rpath}?ref={branch}")
+        if st != 200: print(json.dumps({"status": st, "error": cur})); return 1
+        open(out, "wb").write(base64.b64decode(cur["content"])); print(json.dumps({"status": st, "sha": cur["sha"]})); return 0
+    if len(a) < 2 or a[0] in ("-h","--help","help"):  # usage guard REV-0443
+        print(__doc__ or "usage: gh.py [--full|--out FILE] GET <path>"); return 0 if a and a[0] in ("-h","--help","help") else 2
+    method, path = a[0].upper(), a[1]
+    body = None
+    if len(a) > 2:
+        body = json.load(sys.stdin if a[2] == "-" else open(a[2]))
+    st, res = call(method, path, body)
+    return emit(st, res, full=full, out=out)
+
+if __name__ == "__main__":
+    # FIX-2235: CLI GETs are gated inside call() like every other reader
+    sys.exit(main(sys.argv[1:]))

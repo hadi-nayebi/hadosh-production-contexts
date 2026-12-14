@@ -59,7 +59,10 @@ def load(path, src):
 
 
 def is_ask(m):
-    if m['kind'] in ('lesson', 'report', 'ack', 'answer', 'flag-close', 'return', 'manifesto'):
+    if m['kind'] in ('lesson', 'report', 'ack', 'answer', 'flag-close', 'return', 'manifesto',
+                     'strategy-adoption'):
+        # audit102: an adoption IS the answer to recs/orch-audits; counting it as an
+        # open ask (tldr-0212-adoption fault 56m) manufactures a fault nobody can close.
         return False
     # GATE-COMM-REC-ASK-0014 (M-08): a strategy-rec/orch-audit to main is an ask until main
     # adopts/rejects it citing its id; adoption silence must count as an open ask, not nowhere.
@@ -96,11 +99,14 @@ def audit(msgs, now, max_age, window_h=6):
             idpat = re.compile(r'(?<![\w-])' + re.escape(m['id']) + r'(?![\w])')
             answered = None
             for later in ms[k + 1:]:
-                if later['frm'] == m['frm']:
+                if later['frm'] == m['frm'] and later['kind'] not in ('flag-close', 'flag-terminal'):
+                    continue  # sender's own terminal close of its alarm counts (dash-terminal-0017)
+                if (m['kind'] == 'alarm' and m['to'] not in ('all', '?') and later['frm'] != m['to']
+                        and later['kind'] not in ('flag-close', 'flag-terminal')):
+                    # GATE-ALARM-ADDRESSEE-0250 (M-13/L-721): an alarm is answered only by
+                    # its addressee lane; a bystander ack citing the id (teamwork acking a
+                    # dashboard->dispatcher alarm) must not hide the addressee's silence.
                     continue
-                if m['to'] not in ('all', '?') and later['frm'] != m['to'] and not (m['to'] == 'main' and later['frm'] in ('main', 'liaison')):
-                    # an answer from a third party still counts if it cites the id
-                    pass
                 if idpat.search(cited_text(later)):
                     answered = later['id']
                     break
@@ -155,10 +161,20 @@ def selftest():
             dict(src='x', i=4, id='dash-2', frm='dashboard', to='context', kind='alarm', re='', body='stale2?', at=t0, status='open'),
             dict(src='x', i=5, id='rec-1', frm='teamwork', to='main', kind='strategy-rec', re='', body='keep SURGE backlog101', at=t0, status='open'),
             dict(src='x', i=6, id='orch-1', frm='reviews', to='main', kind='orch-audit', re='', body='2 findings gates owed', at=t0, status='open'),
-            dict(src='x', i=7, id='ack-1', frm='main', to='all', kind='ack', re='orch-1', body='adopted orch-1', at=t0)]
+            dict(src='x', i=7, id='ack-1', frm='main', to='all', kind='ack', re='orch-1', body='adopted orch-1', at=t0),
+            # GATE-ALARM-ADDRESSEE-0250 planted: wrong-lane ack must NOT close, addressee ack must
+            dict(src='x', i=8, id='dash-3', frm='dashboard', to='dispatcher', kind='alarm', re='', body='idle?', at=t0, status='open'),
+            dict(src='x', i=9, id='ack-2', frm='teamwork', to='main', kind='ack', re='dash-3', body='acked dash-3', at=t0),
+            dict(src='x', i=10, id='dash-4', frm='dashboard', to='dispatcher', kind='alarm', re='', body='idle2?', at=t0, status='open'),
+            dict(src='x', i=11, id='ack-3', frm='dispatcher', to='dashboard', kind='ack', re='dash-4', body='on it dash-4', at=t0),
+            dict(src='x', i=12, id='adopt-1', frm='main', to='all', kind='strategy-adoption', re='', body='ADOPT decide ELEVATED', at=t0),
+            dict(src='x', i=13, id='dash-5', frm='dashboard', to='dispatcher', kind='alarm', re='', body='idle3?', at=t0, status='open'),
+            dict(src='x', i=14, id='term-1', frm='dashboard', to='all', kind='flag-terminal', re='dash-5', body='dash-5 closed terminal', at=t0)]
     r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
     ids = [f['id'] for f in r['faults']]
-    ok = 'n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids and 'orch-1' not in ids
+    ok = ('n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids
+          and 'orch-1' not in ids and 'dash-3' in ids and 'dash-4' not in ids and 'adopt-1' not in ids
+          and 'dash-5' not in ids)
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids)
     return 0 if ok else 1
 

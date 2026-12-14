@@ -245,6 +245,8 @@ def claimable(lane):
             continue
         if verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key):
             continue
+        if _frozen_beat(d) is not None and not str(d.get('family','')).startswith('UPDF'):
+            continue  # CLAIMABLE-FROZEN CTXREV-0313-1214: frozen B041-B048 pending rows headed queue, claim-review hid them but claimable did not
         if sub and sublane_of(d) != sub:
             continue
         if lane == 'context' and main99_skip(d):
@@ -417,7 +419,7 @@ def stats():
         l = lane_of(d); st = d.get('status', '')
         if st == 'pending':
             S[l]['pending'] += 1
-            if held(d) or verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key): S[l]['held'] += 1
+            if held(d) or verifies_unlanded(d, by_id) or waiting_other_unfinished(d, by_key) or (_frozen_beat(d) is not None and not str(d.get('family','')).startswith('UPDF')): S[l]['held'] += 1
             elif d.get('target_file'): S[l]['claimable'] += 1
         elif st == 'parked' and any(k in (d.get('waiting_for') or '') for k in HOLD_KEYS):
             S[l]['held'] += 1
@@ -505,11 +507,16 @@ def test():
     _ROWS_CACHE.clear(); rq = [d['id'] for d in claimable('reviews')]
     ok_parent = ('PARENT-EARLY-1' not in rq and 'PARENT-READY-1' in rq and 'SELF-WAIT-1' in rq)
     print('PARENT-WAIT-GATE', 'PASS' if ok_parent else 'FAIL', rq)
+    w('35', 'id: GAP-B042-FROZEN\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
+    w('36', 'id: GAP-B049-OK\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B049\ntarget_file: "plans/context/B049.md"')
+    _ROWS_CACHE.clear(); cq3 = [d['id'] for d in claimable('context')]
+    ok_frozen_q = ('GAP-B042-FROZEN' not in cq3 and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-B048' in [d['id'] for d in claimable('noema')])
+    print('CLAIMABLE-FROZEN', 'PASS' if ok_frozen_q else 'FAIL', cq3)
     _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
     CTX = old; shutil.rmtree(tmp)
     ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
     print('STALE-CLAIM', 'PASS' if ok_claim else 'FAIL', sc)
-    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent
+    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent and ok_frozen_q
     ok_apply = (pdf_priority_key({'id':'UPDF-APPLY-U03-3','family':'UPDF-APPLY','tier':'T1'},'context')
                 < pdf_priority_key({'id':'UALT-ABUNIT-1','family':'UALT','tier':'T2'},'context')
                 < pdf_priority_key({'id':'GAP-B050-X','family':'GAP','tier':'T0'},'context')

@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "CTX-GAP-B042-text",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B042-text.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-GAP-B042-text.md": [
+    0,
+    757
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed superseded: B042 text settled, no OPEN line",
+  "enqueued_at": 1797236180.038644
+ },
+ {
+  "job_id": "GAPCLOSE-B052-1510-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35368.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review row 7270 effective no ok4 wrong3 redo 35368",
+  "enqueued_at": 1797236183.919583
+ },
+ {
+  "job_id": "CTX-GAP-B044-space",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B044-space.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX-GAP-B044-space.md": [
+    0,
+    830
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed superseded: no OPEN space gap, B044 space settled layer1.space:287 gaps_open 0",
+  "enqueued_at": 1797236191.3819046
+ },
+ {
+  "job_id": "CTXREV-0313-1214",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/CTX_RUN.md",
+   "context/lane_queue.py",
+   "context/reports/GAPCLOSE-B052-1510-R.md",
+   "context/reports/GAPCLOSE-B053-1510-R.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/35281.md",
+   "jobs/ctx/4043-R.md",
+   "jobs/ctx/7280.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B052.md": [
+    152430,
+    152730
+   ],
+   "CTX_RUN.md": [
+    43331,
+    43981
+   ],
+   "GAPCLOSE-B052-1510-R.md": [
+    0,
+    264
+   ],
+   "GAPCLOSE-B053-1510-R.md": [
+    0,
+    322
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ctx 0313: 4043-R/7270/7280 settled, frozen-queue gate CLAIMABLE-FROZEN, L-725",
+  "enqueued_at": 1797236209.189965
+ },
+ {
+  "job_id": "CTX-GAP-B048-text",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-GAP-B048-text.md",
+   "jobs/ctx/5016.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-GAP-B048-text.md": [
+    0,
+    915
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "row 5016 done-unreviewed superseded: B048 text settled, no OPEN text gap",
+  "enqueued_at": 1797236304.1890347
+ },
+ {
+  "job_id": "SYNC-MERGE-0319",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19273.md",
+   "jobs/ctx/30352.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/33985.md",
+   "jobs/ctx/34867.md",
+   "jobs/ctx/35241.md",
+   "jobs/ctx/5011.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0319",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/comm_audit.py",
+   "context/gh.py",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 328,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
