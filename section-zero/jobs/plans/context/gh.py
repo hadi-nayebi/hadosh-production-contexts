@@ -142,7 +142,71 @@ def _selftest_future_stamp():
 _BUILD = _re.compile(r'^(SKEL|EXEC|ATOM|ALT|TX|LAYER|PLAN|VERIFY|REVIEW|CTX|RECIPE|OBSERVE)', _re.I)
 _FREE = {"pusher", "stage-writer"}
 
+# GATE-GH-WAKECAP-0527 (watchdog n-1264 / Main n-1266, dl05:45): GH cap breach
+# repeated same hour (Main n-1260 GH6/5, Execute n-1263 GH6/5) = prior fix
+# failed. Mechanical gate: when GH_WAKE_COUNTER points at the wake's counter
+# file, call() hard-refuses (423, before transport) once the counter reaches
+# GH_WAKE_CAP (default 5); otherwise it increments the counter itself, so
+# callers must NOT also increment. Reserve the last slot for postgrep: a
+# mid-wake Ravi arrival queues to the next wake instead of spending past cap.
+# No env = no gate (Ravi/dispatcher paths unchanged).
+def wake_cap_gate(counter_path=None, cap=None):
+    path = counter_path or os.environ.get("GH_WAKE_COUNTER")
+    if not path:
+        return None
+    cap = int(cap or os.environ.get("GH_WAKE_CAP", "5"))
+    try:
+        n = int(open(path).read().strip() or 0)
+    except Exception:
+        n = 0
+    if n >= cap:
+        return (f"GATE-GH-WAKECAP-0527: REFUSED call {n+1} - wake cap {cap} reached "
+                f"(counter {path}={n}); reserve slot is postgrep, queue new work to next wake")
+    with open(path, "w") as f:
+        f.write(str(n + 1))
+    return None
+
+def _selftest_wake_cap():
+    """Planted refuse/pass test. Stubs _raw_call/_log: zero GitHub calls."""
+    import tempfile
+    global _raw_call, _log
+    real_raw, real_log = _raw_call, _log
+    _raw_call = lambda method, path, body=None: (200, {"stub": True})
+    _log = lambda *a: None
+    ok = True
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            counter = os.path.join(td, "gh_calls.txt")
+            os.environ["GH_WAKE_COUNTER"] = counter
+            os.environ["GH_WAKE_CAP"] = "5"
+            open(counter, "w").write("5")
+            st, res = call("GET", "/rate_limit")
+            c1 = st == 423 and "WAKECAP" in str(res.get("message", ""))
+            print(f"selftest-wake-cap: {'PASS' if c1 else 'FAIL'} planted call6 refused status={st}")
+            open(counter, "w").write("4")
+            st, res = call("GET", "/rate_limit")
+            c2 = st == 200 and open(counter).read().strip() == "5"
+            print(f"selftest-wake-cap: {'PASS' if c2 else 'FAIL'} call5 passes+increments status={st}")
+            st, res = call("GET", "/rate_limit")
+            c3 = st == 423
+            print(f"selftest-wake-cap: {'PASS' if c3 else 'FAIL'} next call refused status={st}")
+            del os.environ["GH_WAKE_COUNTER"]
+            st, res = call("GET", "/rate_limit")
+            c4 = st == 200
+            print(f"selftest-wake-cap: {'PASS' if c4 else 'FAIL'} no-env unaffected status={st}")
+            ok = c1 and c2 and c3 and c4
+    finally:
+        _raw_call, _log = real_raw, real_log
+        os.environ.pop("GH_WAKE_COUNTER", None); os.environ.pop("GH_WAKE_CAP", None)
+    print("selftest-wake-cap: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
+    return 0 if ok else 1
+
+
 def call(method, path, body=None):
+    _wc = wake_cap_gate()
+    if _wc:
+        _log(method, path, 423, "refused")
+        return 423, {"message": _wc}
     if method != "GET":
         _fut = future_stamp_gate(body)
         if _fut:
@@ -228,6 +292,8 @@ def main(a):
     a, full, out = _output_opts(a)
     if a and a[0] == "selftest-future-stamp":
         return _selftest_future_stamp()
+    if a and a[0] == "selftest-wake-cap":
+        return _selftest_wake_cap()
     if a[0] == "put-file":
         repo, branch, rpath, local, msg = a[1:6]
         name, email, rest = DEFAULT_AUTHOR[0], DEFAULT_AUTHOR[1], a[6:]
