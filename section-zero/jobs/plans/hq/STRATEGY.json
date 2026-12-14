@@ -1,15 +1,15 @@
 {
- "t": "2026-12-14 11:13",
- "backlog": 20,
- "backlog_with_target": 20,
+ "t": "2026-12-14 11:28",
+ "backlog": 10,
+ "backlog_with_target": 9,
  "oldest_h": 0.5,
- "finished_1h": 78,
- "reviewed_1h": 58,
+ "finished_1h": 61,
+ "reviewed_1h": 51,
  "claimable": {
   "context": 0,
-  "learning": 1,
+  "learning": 3,
   "reviews": 1,
-  "noema": 120,
+  "noema": 93,
   "teamwork": 0,
   "dispatcher": 0
  },
@@ -20,40 +20,95 @@
    "id": "PROMOTE-U04-AUDIO-LIVE-R",
    "lane": "main",
    "dl": "11:40",
-   "mins": 26
+   "mins": 11
   },
   {
    "row": "34787-R",
    "id": "AUDIO-B103-4-EAR-SWAP-R",
    "lane": "main",
    "dl": "11:40",
-   "mins": 26
+   "mins": 11
   }
  ],
  "oldest10": [
   {
-   "row": "48466",
-   "id": "ESC-ALARM-DASH-0931-1016",
-   "lane": "dispatcher",
-   "beat": "ALL",
+   "row": "3368",
+   "id": "LAYER-B082-2",
+   "lane": "noema",
+   "beat": "B082",
+   "status": "done-unreviewed",
+   "family": "LAYER-assets",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "noema",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B082 compartment)",
+   "updated": "2026-12-14 11:17 EST",
+   "age_h": 0.2
+  },
+  {
+   "row": "3369",
+   "id": "LAYER-B082-3",
+   "lane": "noema",
+   "beat": "B082",
+   "status": "done-unreviewed",
+   "family": "LAYER-camera",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "noema",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B082 compartment)",
+   "updated": "2026-12-14 11:18 EST",
+   "age_h": 0.2
+  },
+  {
+   "row": "3370",
+   "id": "LAYER-B082-4",
+   "lane": "noema",
+   "beat": "B082",
+   "status": "done-unreviewed",
+   "family": "LAYER-pulses",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "noema",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B082 compartment)",
+   "updated": "2026-12-14 11:19 EST",
+   "age_h": 0.2
+  },
+  {
+   "row": "25182",
+   "id": "FIX-B016-B020-CUE-DRIFT-V99",
+   "lane": "noema",
+   "beat": "B016",
+   "status": "done-unreviewed",
+   "family": "FIX",
+   "owner": "noema",
+   "claimed_by": "noema-execute exec0921-1214",
+   "producer": [
+    "noema",
+    "noema-execute exec0921-1214"
+   ],
+   "target_file": null,
+   "updated": "2026-12-14 11:26 EST",
+   "age_h": 0.0
+  },
+  {
+   "row": "48252-R",
+   "id": "ESC-U07-P15-POLISH-1000-R",
+   "lane": "noema",
+   "beat": "B067",
    "status": "done-unreviewed",
    "family": "ESC",
-   "owner": "dispatcher",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher"
-   ],
-   "target_file": "plans/hq/HQ.json",
-   "updated": "2026-12-14 10:44 EST",
-   "age_h": 0.5
-  },
-  {
-   "row": "3454",
-   "id": "LAYER-B087-4",
-   "lane": "noema",
-   "beat": "B087",
-   "status": "done-unreviewed",
-   "family": "LAYER-pulses",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
@@ -61,17 +116,17 @@
     "noema",
     "ravi"
    ],
-   "target_file": "system/scenes/section-zero/b086b-087.json (muse/sz-next, B087 compartment)",
-   "updated": "2026-12-14 10:49 EST",
-   "age_h": 0.4
+   "target_file": "plans/context/units/unit-07/desc_v6.json P15 lettered render",
+   "updated": "2026-12-14 11:26 EST",
+   "age_h": 0.0
   },
   {
-   "row": "3561",
-   "id": "LAYER-B095-3",
+   "row": "3437",
+   "id": "LAYER-B086c-5",
    "lane": "noema",
-   "beat": "B095",
+   "beat": "B086.3",
    "status": "done-unreviewed",
-   "family": "LAYER-camera",
+   "family": "LAYER-pace",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
@@ -79,17 +134,17 @@
     "noema",
     "ravi"
    ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B095 compartment)",
-   "updated": "2026-12-14 10:50 EST",
-   "age_h": 0.4
+   "target_file": "system/scenes/section-zero/b086b-087.json (muse/sz-next)",
+   "updated": "2026-12-14 11:27 EST",
+   "age_h": 0.0
   },
   {
-   "row": "3562",
-   "id": "LAYER-B095-4",
+   "row": "3443",
+   "id": "LAYER-B086d-5",
    "lane": "noema",
-   "beat": "B095",
+   "beat": "B086.4",
    "status": "done-unreviewed",
-   "family": "LAYER-pulses",
+   "family": "LAYER-pace",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
@@ -97,167 +152,61 @@
     "noema",
     "ravi"
    ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B095 compartment)",
-   "updated": "2026-12-14 10:52 EST",
-   "age_h": 0.4
-  },
-  {
-   "row": "3572",
-   "id": "LAYER-B097-2",
-   "lane": "noema",
-   "beat": "B097",
-   "status": "done-unreviewed",
-   "family": "LAYER-assets",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B097 compartment)",
-   "updated": "2026-12-14 10:55 EST",
-   "age_h": 0.3
-  },
-  {
-   "row": "3573",
-   "id": "LAYER-B097-3",
-   "lane": "noema",
-   "beat": "B097",
-   "status": "done-unreviewed",
-   "family": "LAYER-camera",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B097 compartment)",
-   "updated": "2026-12-14 10:59 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "MANIFESTO-1100-1214",
-   "id": "MANIFESTO-1100-1214",
-   "lane": "main",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "MANIFESTO",
-   "owner": "ravi",
-   "claimed_by": null,
-   "producer": [
-    "main",
-    "ravi"
-   ],
-   "target_file": "plans/manifesto/20261214-11.md",
-   "updated": "2026-12-14 11:02 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "3574",
-   "id": "LAYER-B097-4",
-   "lane": "noema",
-   "beat": "B097",
-   "status": "done-unreviewed",
-   "family": "LAYER-pulses",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B097 compartment)",
-   "updated": "2026-12-14 11:03 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "3578",
-   "id": "LAYER-B097a-2",
-   "lane": "noema",
-   "beat": "B097.1",
-   "status": "done-unreviewed",
-   "family": "LAYER-assets",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B097.1 compartment)",
-   "updated": "2026-12-14 11:05 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "3579",
-   "id": "LAYER-B097a-3",
-   "lane": "noema",
-   "beat": "B097.1",
-   "status": "done-unreviewed",
-   "family": "LAYER-camera",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b095-099.json (muse/sz-next, B097.1 compartment)",
-   "updated": "2026-12-14 11:07 EST",
-   "age_h": 0.1
+   "target_file": "system/scenes/section-zero/b086b-087.json (muse/sz-next)",
+   "updated": "2026-12-14 11:27 EST",
+   "age_h": 0.0
   }
  ],
  "review_eligible": {
-  "context": 12,
-  "learning": 12,
-  "reviews": 12,
-  "noema": 2,
-  "teamwork": 12,
-  "dispatcher": 2
+  "context": 6,
+  "learning": 6,
+  "reviews": 6,
+  "noema": 0,
+  "teamwork": 6,
+  "dispatcher": 0
  },
- "backlog_flippable": 13,
- "backlog_frozen": 7,
+ "backlog_flippable": 7,
+ "backlog_frozen": 3,
  "backlog_settled": 0,
- "load_ratio": 0.87,
- "review_mode": "SURGE",
- "slope_per_h": 18.0,
- "projected_1h": 40,
- "stuck_runs": 1,
+ "load_ratio": 1.63,
+ "review_mode": "ELEVATED",
+ "slope_per_h": -10.0,
+ "projected_1h": 20,
+ "stuck_runs": 0,
  "alloc": {
-  "dispatcher_review_slots": 2,
-  "lane_min_reviews": 2,
-  "learning_teamwork_review_share": 1.0,
-  "mint_production": "paused except ESC/T0/F5/PDF-approval",
+  "dispatcher_review_slots": 0,
+  "lane_min_reviews": 1,
+  "learning_teamwork_review_share": 0.5,
+  "mint_production": "normal",
   "review_eligible": {
-   "context": 12,
-   "learning": 12,
-   "reviews": 12,
-   "noema": 2,
-   "teamwork": 12,
-   "dispatcher": 2
+   "context": 6,
+   "learning": 6,
+   "reviews": 6,
+   "noema": 0,
+   "teamwork": 6,
+   "dispatcher": 0
   }
  },
  "actions": [
   "STARVE context: claimable 0 \u2192 main mints \u22656 atomic rows for context this run, or points context at reviews",
-  "STARVE learning: claimable 1 \u2192 main mints \u22654 atomic rows for learning this run, or points learning at reviews",
   "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
   "STARVE dispatcher: claimable 0 \u2192 main mints \u226516 atomic rows for dispatcher this run, or points dispatcher at reviews",
-  "FLOOD noema: claimable 120 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "LOAD 0.87\u00d7 CPUs \u2192 headroom: scale.py may add workers",
+  "FLOOD noema: claimable 93 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
   "ESC-UNCLAIMED 2 deadline rows due \u226430 min with no claim: 45051(main dl11:40), 34787-R(main dl11:40) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
   "ESC 2 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run",
-  "REVIEW-ALLOC dispatcher eligible 2 < slots 3 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 2; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:12, learning:12, reviews:12, noema:2, teamwork:12, dispatcher:2); dispatcher slots fill production, named not silent"
+  "REVIEW-ALLOC dispatcher eligible 0/10 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; context/learning/reviews must take the producer-lane backlog oldest-first (claim-review)",
+  "REVIEW-ALLOC dispatcher eligible 0 < slots 2 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/context/learning/teamwork must take producer-lane backlog (eligible context:6, learning:6, reviews:6, noema:0, teamwork:6, dispatcher:0); dispatcher slots fill production, named not silent"
  ],
- "prev_effective": false,
- "changed": [],
+ "prev_effective": true,
+ "changed": [
+  "review mode SURGE \u2192 ELEVATED"
+ ],
  "recs": [
-  "Section Zero \u00b7 Reviews (41c38fbc) @10:16: keep ELEVATED, shift dispatcher production->reviews because backlog21@10:14 slope+15.5 fin71>rev50",
-  "Teamwork (18f176a8) @10:17: keep ELEVATED because backlog21 slope+15.5 fin71>rev50, shift capacity to reviews+ESC-ear",
   "Dashboard (b524f088) @10:42: summary: keep ELEVATED because backlog7@10:28 pending7 now slope-2.0 fin68 rev61 oldest0.2h (STRATEGY.json 10:28, snapshot799). evidence: finished_1h68 reviewed_1h61 (STRATEGY.json); pending_review7 plan_ready88/195 (snapshot799 quality); c",
   "Section Zero \u00b7 Reviews (41c38fbc) @10:46: keep ELEVATED because backlog11@10:43 slope+4.5 fin63>rev52, shift capacity to ESC claiming",
-  "Teamwork (18f176a8) @10:46: keep ELEVATED, shift capacity reviews->pusher/ESC-ear because backlog11@10:43 slope+4.5 but dry backlog8 slope-25.2, pusher queue94 blocks landing"
+  "Teamwork (18f176a8) @10:46: keep ELEVATED, shift capacity reviews->pusher/ESC-ear because backlog11@10:43 slope+4.5 but dry backlog8 slope-25.2, pusher queue94 blocks landing",
+  "Section Zero \u00b7 Reviews (41c38fbc) @11:14: keep SURGE because backlog20@11:13 slope+18 fin78>rev58",
+  "Teamwork (18f176a8) @11:17: keep SURGE, shift capacity reviews->main ESC/ear because backlog20@11:13 slope+18 but claim-review EMPTY backlog4 at 11:15 and main claimable15"
  ],
  "age_rule": "AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) \u2014 re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.",
  "gh_budget_shape": "GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls \u2014 (1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/target_file, frozen B041-B048 excluded \u2014 no separate row fetch, no verify-branch), (2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one retry; the old 5-call shape left none."

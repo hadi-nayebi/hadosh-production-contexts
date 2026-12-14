@@ -1,0 +1,183 @@
+[
+ {
+  "job_id": "LAYER-B086d-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086d-5.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086d-5.md": [
+    0,
+    1398
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.4 pace check PASS 4.956 syl/s in band, no retake, done-unreviewed",
+  "enqueued_at": 1797265656.518482
+ },
+ {
+  "job_id": "LAYER-B086c-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B086c-5.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B086c-5.md": [
+    0,
+    2372
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B086.3 pace in band 4.926 syl/s declaration, enqueue 1797265663343",
+  "enqueued_at": 1797265682.2098987
+ },
+ {
+  "job_id": "LAYER-B086e-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3445.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked AUDIO-BASE-100 gate pending + plan_ready no; unpark recipe",
+  "enqueued_at": 1797265749.0623417
+ },
+ {
+  "job_id": "LAYER-B086e-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3446.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: AUDIO-BASE-100 pending + B086.5 plan_ready no; unpark recipe in row",
+  "enqueued_at": 1797265749.8501177
+ },
+ {
+  "job_id": "LAYER-B086e-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3448.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: AUDIO-BASE-100 pending, B086.5 pulses wait for background/elements layers",
+  "enqueued_at": 1797265750.4647863
+ },
+ {
+  "job_id": "LAYER-B082-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3368.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1127 review eff-yes from artifacts blob-chain+stage-ledger",
+  "enqueued_at": 1797265751.3380978
+ },
+ {
+  "job_id": "LAYER-B082-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3369.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1127 review eff-yes from artifacts blob-chain+stage-ledger",
+  "enqueued_at": 1797265752.06033
+ },
+ {
+  "job_id": "LAYER-B082-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3370.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "TLDR-1127 review eff-yes from artifacts blob-chain+stage-ledger",
+  "enqueued_at": 1797265752.7552705
+ },
+ {
+  "job_id": "LAYER-B086e-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3447.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: AUDIO-BASE-100 pending + Unit9 PDF unapproved + plan_ready no; unpark recipe in body",
+  "enqueued_at": 1797265763.1132526
+ },
+ {
+  "job_id": "SYNC-MERGE-1131",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3146.md",
+   "jobs/ctx/3147.md",
+   "jobs/ctx/3449.md",
+   "jobs/ctx/3455.md",
+   "jobs/ctx/3458.md",
+   "jobs/ctx/3459.md",
+   "jobs/ctx/48252-R.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1131",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 327,
+  "lines_removed": 434,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
