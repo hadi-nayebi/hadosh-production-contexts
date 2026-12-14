@@ -1,0 +1,171 @@
+[
+ {
+  "job_id": "ESC-ALT3-B002-APPLY-0550",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0550 mint B002 apply + branchsync rows answering n-1273..n-1281",
+  "enqueued_at": 1797245482.2818158
+ },
+ {
+  "job_id": "ESC-ALT2-B002-APPLY-0610",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALT2-B002-APPLY-0610.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALT2-B002-APPLY-0610.md": [
+    0,
+    1759
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: alt-u01-2 B002 clip+asset staged pace5.06 ASR WER0 validator0 (stage 1797247024891-ESC-ALT2-B002-APPLY-0600)",
+  "enqueued_at": 1797247250.1847365
+ },
+ {
+  "job_id": "ANCHOR-U05-P1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42211.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0612 review eff-yes ok7/wrong0 anchor_check 0 defects",
+  "enqueued_at": 1797247264.2885606
+ },
+ {
+  "job_id": "ANCHOR-U05-P100",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42251.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0612 review eff-yes ok7/wrong0 anchor_check 0 defects",
+  "enqueued_at": 1797247265.1892679
+ },
+ {
+  "job_id": "ANCHOR-U05-P104",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42291.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0612 review eff-yes ok7/wrong0 anchor_check 0 defects",
+  "enqueued_at": 1797247265.9482121
+ },
+ {
+  "job_id": "GATE-ALARM-AGE-0520",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40691.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797247350.7873282
+ },
+ {
+  "job_id": "ESC-HQ-SIMILARITY-GATE-0620",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/45279.md",
+   "jobs/ctx/45319.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0620 answering n-1292..n-1298: minted 45279 similarity gate + 45319 hourly mistake TLDR, ALLOC-0620",
+  "enqueued_at": 1797247356.729414
+ },
+ {
+  "job_id": "ESC-GATE-DEDUPE-REDO-0610",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py",
+   "context/reports/ESC-GATE-DEDUPE-REDO-0610.md",
+   "jobs/ctx/44851.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ESC-GATE-DEDUPE-REDO-0610.md": [
+    0,
+    1083
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge second GATE sub-header into single planted block, keep 12 asserts, one PASS",
+  "enqueued_at": 1797247356.9469612
+ },
+ {
+  "job_id": "SYNC-MERGE-0623",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30712.md",
+   "jobs/ctx/35321.md",
+   "jobs/ctx/39971.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0623",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/rowmint.py",
+   "context/units/unit-05/compose_public_u05.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 289,
+  "lines_removed": 113,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

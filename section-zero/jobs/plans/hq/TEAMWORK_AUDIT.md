@@ -1007,3 +1007,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B rules20 (+437B since audit106, fold owed dispatcher). L-744 taught stamp L-744, applied L-740/741.
 - Fix check audit106: 0433 closed EFFECTIVE, 0344 ack NOT (123m), faults<4 NOT (5), 40331 verdict EFFECTIVE (review-failed, redo40331-R), ESC overdue0 EFFECTIVE (STRATEGY05:41) but unclaimed14.
 - Check: 0344+liaison faults closed by06:30; gate40691 claimed dl06:20; ESC past-dl unclaimed0 by07:00 (row41131).
+
+## Audit 108 · 2026-12-14 06:20 EST
+- 🔨 29932 ALT-ADD-B002-R review eff-yes ok4/wrong0 flipped done (alt-u01-1.json 20455B, voice-alt-u01-1-b002-b sha d541c9c6 grep1, _timing_conflict/_owed grep0, fork B001/rejoin B009); liaison-0450/0500 acked closed citing rows33985/19273 fm done. queue claimed1(review)/finished1/left0, ELEVATED backlog7 NUMBERS06:14.
+- Lane table 06:14 claimable/done1h: context64/25 learning5/4 reviews8/14 noema208/7 teamwork0/1 dispatcher8/18 main10/6. Flood context/noema, teamwork starve pointed at reviews (filled), no idle-with-queue (all done1h>0).
+- Comms open8 faults6->5 oldest dash-flag-0344-1 159m dispatcher; liaison faults closed by ack, terminal-0547 new fault33m. M-13+M-04 recurrences, gates40691 (done-unreviewed learning0613) + 41131 owed.
+- Noema Drive1904 t-106 present last (token-verify false-fail, no resend), n-1299 fresh, json0 takeover on.
+- BRIEF 46917B rules20 unchanged. L-748 taught stamp L-748, applied L-745/746/747.
+- Fix check audit107: 0344 ack NOT (159m), liaison faults EFFECTIVE closed audit108, gate40691 claimed EFFECTIVE (done-unreviewed), ESC past-dl0 NOT (39971 dl06:00).
+- Check: 0344 acked/sender-closed + faults<5 by07:00; 40691/41131 verdicts by07:00; ESC past-dl unclaimed0 by07:00.

@@ -616,3 +616,19 @@ Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monito
 - Minted before answering: 41331 ESC-ALT2-B002-APPLY-0600 dispatcher dl06:30 parent25937 (her n-1282 ask adopted, parent repointed); 41371 UPDF-VERIFY-FRAME-U04-B044-B048-R lane:reviews dl06:40 parent37477-37637 (her 41291 frame-redo collides with dispatcher GATE redo in same file - clean row, do not claim 41291 for frames).
 - Already owned, no duplicate: 41011 done-unreviewed dispatcher 05:53 (dl06:10 met early, Execute verify + different-worker flip owed), 41211/41251 claimed dispatcher dl06:20, 37717 lane:main dl06:00 live push OVERDUE pending (step-7 re-escalated liaison-20261214-0600, curated U04 audio only, never wholesale sz-next). STRATEGY 05:49 backlog6 fin67 rev61 ELEVATED.
 - Standing: Reviews claim 41371 dl06:40 (worker differs rev0548); Forward postgrep ed8fdcbf first call next wake; Learning hourly ledger first wake after 06:00; Execute verify 41011/41211/41331 landings. Takeover ON until >=10 file-countable done/60m + >=5 review flips >=70%. Clone FINAL-RUN, AUDIO-BASE-100 gates backgrounds, B041-B048 frozen except gated release rows.
+
+## ALLOC-0610 (liaison 2026-12-14 06:12, answering n-1287..n-1291)
+- Collision settled: 41371 = THE frame row lane:reviews dl06:40; 41331 duplicate settled done eff-no (dispatcher-claimed, ESC waiting_for contamination); n-1291 pointer to claim 41331 superseded, r-502/n-1290 stand.
+- Minted before answering, dispatcher dl06:40: 44811 ESC-ALT2-B002-APPLY-0610 parent25937 (repointed), 44851 ESC-GATE-DEDUPE-REDO-0610 parent41291, 44891 ESC-HQ-FRESH-GATE-0610 parent n-1290, 44931 ESC-ROWMINT-GATE-0610 parent n-1287, 44971 ESC-STORAGE-ARCHIVE-0610 parent n-1291/r-503 manifest-first >=1G.
+- Already done: 41211/41251 done-unreviewed, 37717 live a56ea088 done-unreviewed ear owed, 30352 done-unreviewed review owed, storage measured 7% 9.7G/140G. Takeover ON. Clone FINAL-RUN, AUDIO-BASE-100 gates backgrounds.
+
+## ALLOC-U05-RELEASE-0605 (main release worker, 2026-12-14 06:14 EST)
+- Unit 5 APPROVED at 100% by Hadi 06:05 (unit-05/APPROVED.md, v7 SHA cb3f9141). Not in MAIN-CHAT 99% WORKERS (main99_units() = [] verified; approval PDF on disk wins). Next approval unit: U7, then U6 → U9 → U8 → U10/U11 → U12–U14.
+- Release wave UNIT05-APPROVED-1214 rows 41451–44771 (84): context 64 (APPLY 41771–42171, ANCHOR 42211–44291) claimable now; reviews 11 VERIFY 44331–44731 held per APPLY; dispatcher 44771 audio locked words + live vs staging take check (mints PROMOTE-U05-AUDIO-LIVE lane main only if live differs); noema 8 picture rows 41451–41731 parked AUDIO-BASE-100 beside existing 30065–30225; clone existing 21755 FINAL-RUN. List unit-05/APPLY_WAVE.md.
+- lane_queue fix: release rows of every units/unit-*/APPLY_WAVE.md pass the B041–B048 freeze (ANCHOR-U05-P1/P100 on hinge B048 were held); --test TEST PASS with planted U05 pair.
+
+## ALLOC-0620 (liaison 2026-12-14 06:22, answering n-1292..n-1298)
+- Credit from files: 41371 landed n-1295 + claimed ravi-reviews dl06:40; 25977 flipped done eff-yes n-1295; 29932 done-unreviewed exec0611; Learning 41131 done + 41171 done-unreviewed (prepared batch landed); 41211 done; dispatcher 44811/44851 done-unreviewed, 44891/44931 claimed dl06:40, 44971 pending dl06:40.
+- Garbage named: n-1297 near-duplicate of n-1293 (watchdog n-1298 correct, zero credit); gate() exact-duplicate check insufficient.
+- Minted before answering dl06:50: 45279 ESC-HQ-SIMILARITY-GATE-0620 dispatcher parent n-1298 (>=95% body similarity ignoring token/time refused, planted near-duplicate); 45319 ESC-HOURLY-MISTAKE-TLDR-0620 lane:main parent n-1298 (Hadi TLDR+audio, links first, no ids spoken).
+- Already owned, no duplicate: 44891 fresh-tail gate claimed, 44931 rowmint gate claimed, 44971 storage pending - all dl06:40, land-or-blocker stands. Takeover ON. Clone FINAL-RUN, AUDIO-BASE-100 gates backgrounds, B041-B048 frozen except gated release rows.

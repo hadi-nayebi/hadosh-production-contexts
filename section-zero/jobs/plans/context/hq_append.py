@@ -24,6 +24,16 @@ L-717 strengthened (learn0227-1214): id-only readback is NOT landed proof --
 learn0217 and rev0218 both took n-1169, id grep passed on the other lane's
 message while Learning's was lost. After writing, re-read and require each
 appended id exactly once AND its body/re token present in that message.
+FRESH-TAIL GATE (ESC-HQ-FRESH-GATE-0610, row 44891, n-1290): n-1289 was
+composed on tail n-1288 while r-502/r-503/r-504 sat unread in the fresh HQ;
+the gate then checked duplicates, not freshness. A message that declares the
+tail it was composed on -- `hq_tail`/`body_tail`/`composed_on_tail` field, or
+body text 'fresh HQ tail <id>' / 'composed on tail <id>' -- is refused
+(exit 3, nothing appended) when the fresh HQ contains an r-message newer
+than that declared tail which the message does not cite in re/supersedes/
+body/text. Citing the newer r-messages (a correction composed after reading
+them) or declaring the current tail passes. No declared tail = ungated
+(backward compatible with every existing poster).
 """
 import hashlib, json, sys, os, shutil, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -155,6 +165,58 @@ def rec_dedupe_refusal(m, existing, now=None):
     return None
 
 
+def declared_tail(m):
+    """The HQ tail this message says it was composed on, or None.
+    Explicit field wins; else the body template every Noema wake uses
+    ('fresh HQ tail n-1288') and the correction form ('composed on tail
+    n-1288'). First match only: later 'tail r-504 unread' mentions are
+    citations of what was missed, not the composition tail."""
+    for k in ('hq_tail', 'body_tail', 'composed_on_tail'):
+        v = str(m.get(k) or '').strip()
+        if re.fullmatch(r'[rn]-\d+', v):
+            return v
+    text = str(m.get('body') or m.get('text') or '')
+    mm = re.search(r'(?:fresh HQ tail|composed on tail|body tail|hq_tail)'
+                   r'\s*[:=]?\s*([rn]-\d+)', text)
+    return mm.group(1) if mm else None
+
+
+def fresh_tail_refusal(m, existing):
+    """ESC-HQ-FRESH-GATE-0610 / n-1290: refuse a post composed on a stale
+    tail when the fresh HQ holds an unread r-message newer than the
+    declared body tail. 'Newer' is list order in the fresh HQ (r- and
+    n- sequences interleave chronologically there); when the declared
+    tail is an r-id absent from the list, r-number order decides. An
+    n-tail absent from the fresh HQ cannot be proven fresh -> refused.
+    'Unread' = the r-id is cited nowhere in re/supersedes/body/text."""
+    tail = declared_tail(m)
+    if tail is None:
+        return None
+    ids = [x.get('id') for x in existing]
+    if tail in ids:
+        newer = existing[ids.index(tail) + 1:]
+    elif tail.startswith('r-'):
+        n = int(tail[2:])
+        newer = [x for x in existing
+                 if re.fullmatch(r'r-\d+', str(x.get('id') or ''))
+                 and int(str(x['id'])[2:]) > n]
+    else:
+        return (f'REFUSED fresh-tail gate: declared body tail {tail} is not '
+                f'in the fresh HQ, freshness unprovable; re-read the HQ tail '
+                f'and recompose (ESC-HQ-FRESH-GATE-0610) ' + str(m.get('id')))
+    hay = json.dumps([m.get('re'), m.get('supersedes')], ensure_ascii=False) \
+        + ' ' + str(m.get('body') or '') + ' ' + str(m.get('text') or '')
+    unread = [x['id'] for x in newer
+              if re.fullmatch(r'r-\d+', str(x.get('id') or ''))
+              and not re.search(r'\b' + re.escape(str(x['id'])) + r'\b', hay)]
+    if not unread:
+        return None
+    return (f'REFUSED fresh-tail gate: unread r-message(s) '
+            f'{",".join(unread)} newer than body tail {tail}; read them and '
+            f'cite/recompose before posting (ESC-HQ-FRESH-GATE-0610) '
+            + str(m.get('id')))
+
+
 def body_key(m):
     """Idempotence key (ESC-HQ-IDEMPOTENT-0330): (from, re, body-hash), or None
     when the message carries no body/text (an empty body never blocks an append).
@@ -232,6 +294,9 @@ def main(a):
             _rd = rec_dedupe_refusal(m, pool)
             if _rd:
                 print(_rd); return 3
+            _ft = fresh_tail_refusal(m, pool)
+            if _ft:
+                print(_ft); return 3
             _lr = lesson_refusal(m, open(os.path.join(os.path.dirname(HQ),'LESSONS.md'),encoding='utf-8').read())
             if _lr:
                 print(_lr); return 3
@@ -319,7 +384,7 @@ if __name__ == '__main__':
         assert adoption_refusal({'id':'a3','kind':'strategy-adoption','re':['teamwork-rec-20261214-0317'],'body':'adopted'}, {}) is None, 'exact rec id in re list must pass'
         assert adoption_refusal({'id':'a4','kind':'orch-adoption','re':'','body':'reject reviews-orch-20261214-0413'}, {}) is None, 'exact orch id in body must pass'
         assert adoption_refusal({'id':'a5','kind':'report','re':'Teamwork 03:17'}, {}) is None, 'non-adoption unaffected'
-        # GATE-REC-DEDUPE-0447 planted (merged single block): dup/wrong-supersedes refused, superseding/exact-re/other-lane/after-10m/non-rec pass
+        # GATE-REC-DEDUPE-0447 planted (merged single block): dup/wrong-supersedes refused, superseding/exact-re/other-lane/after-10m/non-rec pass, incl. at-field timing / bare lane name variants
         _prior=[{'id':'dash-rec-20261214-0345','kind':'strategy-rec','from':'Section Zero \u00b7 Dashboard (b524f088)','at':'2026-12-14 03:41 EST','body':'x'}]
         import datetime as _d; _now=_d.datetime(2026,12,14,3,46)
         assert rec_dedupe_refusal({'id':'dash-rec-20261214-0346','kind':'strategy-rec','from':'Section Zero \u00b7 Dashboard (b524f088)','body':'y'},_prior,_now), 'dup within 10m must refuse'
@@ -328,7 +393,6 @@ if __name__ == '__main__':
         assert rec_dedupe_refusal({'id':'r1','kind':'strategy-rec','from':'Teamwork','body':'y'},_prior,_now) is None, 'other lane unaffected'
         assert rec_dedupe_refusal({'id':'r2','kind':'strategy-rec','from':'Section Zero \u00b7 Dashboard (b524f088)','body':'y'},_prior,_d.datetime(2026,12,14,3,52)) is None, 'after 10m passes'
         assert rec_dedupe_refusal({'id':'r3','kind':'report','from':'Section Zero \u00b7 Dashboard (b524f088)'},_prior,_now) is None, 'non-rec unaffected'
-        # same asserts via at-field timing / bare lane names (merged, GATE-REC-DEDUPE-0447-R2):
         _prior=[{'id':'dash-rec-20261214-0345','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:45 EST','body':'keep ELEVATED'}]
         assert rec_dedupe_refusal({'id':'dash-rec-20261214-0346','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','body':'keep ELEVATED again'},_prior), 'same-lane dup <10m must refuse'
         assert rec_dedupe_refusal({'id':'x2','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','supersedes':'dash-rec-20261214-0345','body':'revised'},_prior) is None, 'supersedes field must pass'
@@ -336,8 +400,42 @@ if __name__ == '__main__':
         assert rec_dedupe_refusal({'id':'x4','kind':'strategy-rec','from':'teamwork','at':'2026-12-14 03:46 EST','body':'keep'},_prior) is None, 'other lane must pass'
         assert rec_dedupe_refusal({'id':'x5','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:56 EST','body':'keep'},_prior) is None, 'after 10m must pass'
         assert rec_dedupe_refusal({'id':'x6','kind':'report','from':'dashboard','at':'2026-12-14 03:46 EST','body':'keep'},_prior) is None, 'non-rec unaffected'
+        # ESC-HQ-FRESH-GATE-0610 planted (n-1289/n-1290 class): composed on
+        # tail n-1288 while r-502..r-504 unread -> refused naming them;
+        # fresh tail, cited correction, explicit field, no-declaration pass.
+        _hq = [{'id': 'n-1288'}, {'id': 'r-502'}, {'id': 'r-503'}, {'id': 'r-504'}]
+        _stale = {'id': 'n-1289', 'from': 'Noema',
+                  'body': 'answering r-501 (fresh HQ tail n-1288, head b7310510)'}
+        _r = fresh_tail_refusal(_stale, _hq)
+        assert _r and 'r-502' in _r and 'r-504' in _r and 'n-1288' in _r, \
+            'planted stale-tail must refuse naming unread r-502..r-504'
+        assert fresh_tail_refusal(
+            {'id': 'n-1292', 'body': 'answering r-504 (fresh HQ tail r-504)'},
+            _hq) is None, 'planted fresh-tail must pass'
+        assert fresh_tail_refusal(
+            {'id': 'n-1290', 're': ['r-502', 'r-503', 'r-504'],
+             'body': 'CORRECTION: n-1289 body composed on tail n-1288, '
+                     'r-502/r-503/r-504 arrived during my wake'}, _hq) is None, \
+            'correction citing the newer r-messages must pass'
+        assert fresh_tail_refusal(
+            {'id': 'n-1293', 'hq_tail': 'n-1288', 'body': 'no tail in body'},
+            _hq), 'explicit hq_tail field stale must refuse'
+        assert fresh_tail_refusal(
+            {'id': 'x1', 'body': 'ordinary lane report, no declared tail'},
+            _hq) is None, 'no declared tail stays ungated (backward compat)'
+        assert fresh_tail_refusal(
+            {'id': 'n-1294', 'body': 'fresh HQ tail r-501'}, _hq), \
+            'r-tail older than fresh r-messages must refuse (number order)'
+        assert fresh_tail_refusal(
+            {'id': 'n-1295', 'body': 'fresh HQ tail n-9999'}, _hq), \
+            'declared n-tail absent from fresh HQ must refuse (unprovable)'
+        assert fresh_tail_refusal(
+            {'id': 'n-1296', 'body': 'fresh HQ tail n-1288'},
+            [{'id': 'n-1288'}, {'id': 'n-1289'}]) is None, \
+            'newer n-message only: gate scope is unread r-messages (n-1290)'
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
               '+ body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) '
-              '+ rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214)')
+              '+ rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214) '
+              '+ fresh-tail stale-tail-refused/fresh-tail-pass (ESC-HQ-FRESH-GATE-0610)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))
