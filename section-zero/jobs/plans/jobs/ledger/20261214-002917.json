@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "GHOST-ACTIVITY-0015",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/GHOST-ACTIVITY-0015.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "GHOST-ACTIVITY-0015.md": [
+    0,
+    1846
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ghost check: claimed+running >10m listed with ledger/report/target last-activity evidence, ghost_running = no activity >10m",
+  "enqueued_at": 1797225967.6456344
+ },
+ {
+  "job_id": "DESC-U12-V2-FWD2243-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/DESC-U12-V2-FWD2243-1213.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5/wrong0 desc_v2 union exact",
+  "enqueued_at": 1797226025.0842264
+ },
+ {
+  "job_id": "DESC-U14-V2-FWD2243-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/DESC-U14-V2-FWD2243-1213.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5/wrong0 desc_v2 union verified",
+  "enqueued_at": 1797226030.3246834
+ },
+ {
+  "job_id": "NS-DIFF-TO-ROWS",
+  "author": "ravi",
+  "files": [
+   "context/diff_to_rows.py",
+   "context/reports/NS-DIFF-TO-ROWS.md",
+   "jobs/ctx/22823.md"
+  ],
+  "lines_added": 377,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "NS-DIFF-TO-ROWS.md": [
+    0,
+    4141
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "diff_to_rows.py prototype: transcript/desc diff -> one row per compartment x layer, --test ALL PASS, unit-12 v5->v6 dry run in report",
+  "enqueued_at": 1797226066.7754738
+ },
+ {
+  "job_id": "SYNC-MERGE-0029",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31333.md",
+   "jobs/ctx/31380.md",
+   "jobs/ctx/31467.md",
+   "jobs/ctx/3625.md",
+   "jobs/ctx/ORCH-AUDIT-2257.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]

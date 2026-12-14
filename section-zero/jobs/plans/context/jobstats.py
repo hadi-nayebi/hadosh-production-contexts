@@ -43,6 +43,7 @@ def fm(path):
                 if os.path.exists(_p) and _m.group(1) not in open(_p,errors='ignore').read(): _sm.append(_m.group(1)+' absent in '+_f)
     out['_stamp_missing']=_sm
     out['_landing_owed'] = str(out.get('family', '')).upper().startswith(('ALT', 'SKEL-FIX', 'ATOM', 'EXEC', 'LAYER', 'TX-EXEC')) and bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
+    out['_path'] = path  # GHOST-ACTIVITY-0015: row-file mtime is last-activity evidence
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
 from zoneinfo import ZoneInfo
@@ -280,14 +281,66 @@ res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)
 mins = [float(str(r['minutes']).strip()) for r in rev if re.match(r'^[\d.]+$', str(r.get('minutes', '')).strip())]
 res['median_min'] = round(statistics.median(mins), 1) if mins else None
-ghosts = []
+# GHOST-ACTIVITY-0015 (row 5674): age alone cannot tell a dead worker from a slow
+# one (jobs/AGENTS.md). Every claimed/running row whose updated: is >10m old is
+# listed in ghost_activity with its last-activity evidence (row-file mtime,
+# report/target mtime, newest matching ledger/batch entry); ghost_running holds
+# only those with NO activity in the last 10m. Listing, never auto-flipping:
+# re-queue (pending, attempts+1, cause) only after confirming the worker dead.
+def _mtime_est(p):
+    try: return datetime.datetime.fromtimestamp(os.path.getmtime(p), ZoneInfo('America/New_York')).replace(tzinfo=None)
+    except Exception: return None
+_polish = os.path.dirname(os.path.dirname(os.path.dirname(D.rstrip('/'))))  # polish/ (target_file is plans/...-relative)
+_ledger_files = sorted(glob.glob(os.path.join(os.path.dirname(D.rstrip('/')), 'ledger', '*.json')))
+def _ledger_last(j, since):
+    keys = {str(j.get('id', '')), str(j.get('row', ''))}
+    rowfile = 'jobs/ctx/' + os.path.basename(str(j.get('_path', '')))
+    best = None
+    for lf in _ledger_files:
+        m = re.search(r'(\d{8})-(\d{6})', os.path.basename(lf))
+        if not m: continue
+        try: lts = datetime.datetime.strptime(m.group(1) + m.group(2), '%Y%m%d%H%M%S')
+        except Exception: continue
+        if lts < since: continue  # only activity at/after the claim stamp can prove life
+        try: txt = open(lf, errors='ignore').read()
+        except Exception: continue
+        if not any(k and k in txt for k in keys) and rowfile not in txt: continue
+        try: entries = json.load(open(lf))
+        except Exception: continue
+        for e in entries if isinstance(entries, list) else []:
+            if str(e.get('job_id', '')) in keys or rowfile in (e.get('files') or []):
+                if best is None or lts > best[0]: best = (lts, 'ledger ' + os.path.basename(lf))
+    return best
+ghost_activity, ghosts = [], []
 for j in jobs:
-    if j.get('status') == 'running':
-        try:
-            u = datetime.datetime.strptime(j['updated'].replace(' EST', '').strip()[:16], '%Y-%m-%d %H:%M')
-            if (now - u).total_seconds() > 300: ghosts.append(j['id'])
-        except Exception: ghosts.append(j['id'])
+    if j.get('status') not in ('claimed', 'running'): continue
+    try: u = datetime.datetime.strptime(str(j['updated']).replace(' EST', '').replace(' EDT', '').strip()[:16], '%Y-%m-%d %H:%M')
+    except Exception: u = None
+    if u is not None and (now - u).total_seconds() <= 600: continue
+    ev = []
+    for label, p in [('row-file', j.get('_path')),
+                     ('report', os.path.join(os.path.dirname(__file__), 'reports', str(j.get('id', '')) + '.md'))]:
+        t = _mtime_est(p) if p else None
+        if t: ev.append((t, label + ' ' + os.path.basename(str(p))))
+    for field in ('report', 'target_file'):
+        v = str(j.get(field, '')).strip().strip('"').split()
+        if v:
+            p = os.path.join(_polish, v[0].replace('section-zero/jobs/', ''))
+            t = _mtime_est(p)
+            if t: ev.append((t, field + ' ' + v[0]))
+    led = _ledger_last(j, u or (now - datetime.timedelta(days=7)))
+    if led: ev.append(led)
+    last_t, last_src = max(ev) if ev else (u, 'updated: only, no file/ledger activity found')
+    idle = round((now - last_t).total_seconds() / 60, 1) if last_t else None
+    ghost_activity.append({'row': j.get('row'), 'id': j.get('id'), 'status': j.get('status'),
+        'claimed_by': j.get('claimed_by'), 'updated': j.get('updated'),
+        'age_min': round((now - u).total_seconds() / 60, 1) if u else None,
+        'last_activity': last_t.strftime('%Y-%m-%d %H:%M EST') if last_t else None,
+        'last_activity_source': last_src, 'idle_min': idle,
+        'verdict': 'no activity >10m: confirm worker dead, then re-queue pending attempts+1 with cause' if (idle is None or idle > 10) else 'activity within 10m: live, do not steer/kill'})
+    if idle is None or idle > 10: ghosts.append(j.get('id'))
 res['ghost_running'] = ghosts
+res['ghost_activity'] = ghost_activity
 fam = collections.defaultdict(C)
 for j in jobs: fam[j.get('family')][j.get('status')] += 1
 res['family'] = {k: dict(v) for k, v in sorted(fam.items(), key=lambda kv: str(kv[0]))}
@@ -327,5 +380,5 @@ if not os.environ.get('JOBSTATS_NO_REGEN'):
         print(f'views regen failed: {_e}', file=sys.stderr)
 if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))
 else:
-    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','future_updated','future_updated_ids','unit_desc_empty_moves','unit_desc_empty_move_ids','plan_ready'):
+    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','ghost_activity','future_updated','future_updated_ids','unit_desc_empty_moves','unit_desc_empty_move_ids','plan_ready'):
         print(f'{k}: {res[k]}')
