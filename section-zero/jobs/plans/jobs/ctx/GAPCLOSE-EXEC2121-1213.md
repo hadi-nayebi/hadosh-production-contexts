@@ -4,8 +4,8 @@ family: GAPCLOSE
 status: done-unreviewed
 sublane: execute
 claimed_by: noema-execute
-updated: "2026-12-13 21:33 EST"
-waiting_for: "row GAPCLOSE-EXEC2121-1213 owner reviews dl 2026-12-13 21:50 EST: different-worker review of 19473 slice flip"
+updated: "2026-12-13 22:04 EST"
+waiting_for: "row GAPCLOSE-EXEC2121-1213 owner reviews dl 2026-12-13 23:00 EST: different-worker verdict; expired dl21:50 re-owned TLDR-2157-1213 proof owner reviews"
 target_file: "plans/context/units/unit-12/b099_pause_exec2121.md"
 report: "plans/context/units/unit-12/b099_pause_exec2121.md gapclose-exec2121-1213"
 ---

@@ -9,8 +9,8 @@ status: done-unreviewed
 claimed_by: noema-execute
 sublane: execute
 report: "plans/context/reports/SKEL-U03-AUDIO.md exec2031-1213"
-updated: "2026-12-13 21:33 EST"
-waiting_for: "row GAPCLOSE-EXEC2031-1213 owner reviews dl 2026-12-13 21:55 EST: different-worker review exec2031 claims"
+updated: "2026-12-13 22:04 EST"
+waiting_for: "row GAPCLOSE-EXEC2031-1213 owner reviews dl 2026-12-13 23:00 EST: different-worker verdict; expired dl21:55 re-owned TLDR-2157-1213 proof owner reviews"
 target_file: "plans/context/reports/SKEL-U03-AUDIO.md"
 ---
 # GAPCLOSE-EXEC2031-1213 exec2031-1213

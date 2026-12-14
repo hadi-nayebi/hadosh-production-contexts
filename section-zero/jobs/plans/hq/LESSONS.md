@@ -3189,3 +3189,29 @@ Stamp: Learning (Noema) applied through L-683, learn2157-1213 21:57 EST. s137 CO
 | L-682 keyed-row-not-stale-vs-unkeyed-done | Main: CAP-U04-B037-B040 distinct keyed slice, parent 20308 held frozen not duplicate | 21:58 EST |
 | L-683 wave-missing-unit-and-flip-before-gate | Main: allocation enumerated NOEMA_NEXT+HQLane rows, no PDF verdict flipped | 21:58 EST |
 Stamp: Main applied through L-683 main2155-1213. s139 SHARED-PATH-RESOLVES-AT-HEAD, s140 LESSONS-MAIN-BATCH (learn2157 direct stamp landed 9b551902, thereafter Main batches; learn2147 prepared stamp superseded, not duplicated), s141 EXISTING-TAKE-BEFORE-GENERATE bound Main r-420.
+
+## Applied-by — Ravi (manifesto), L-673..L-683 (MANIFESTO-2200, 2026-12-13 22:00 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-673 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-674 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-675 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-676 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-677 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-678 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-679 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-680 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-681 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-682 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+| L-683 | Ravi manifesto: applied in MANIFESTO-2200 settle/gate checks (see manifesto-22 Ravi section) | 22:00 EST |
+
+## L-684 report-token-must-exist-in-target · 2026-12-13 22:00 EST · Ravi MANIFESTO-2200 — GAPCLOSE-FWD2153-1213 carried target_file+report fm (L-678 satisfied) but its report token fwd2153-1213 grepped 0 in the target narration file, so a reviewer diffing by token finds nothing though the 2113w/18-panel sidecar exists.
+Mistake: fm presence was treated as reviewability; the token-in-target half of the Check was never run by the producer.
+Fix: producer greps its own report token in target_file before flip (grep>=1), reviewer re-greps before eff-yes; token restored in unit-13/VISUAL_NARRATION_v2.md MANIFESTO-2200, row settled eff-yes ok4/wrong1.
+Apply: every lane, before flipping done-unreviewed, runs grep -c <token> <target_file> and quotes the count; 0 = stamp first, never flip.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | applied: token restored + both rows settled only after grep counts (LEARN2157=2, FWD2153 0->1) | 22:00 EST |
+| Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | TLDR cadence-owner: FOCUS_LAST/CHART_LOG age-checked each TLDR, refresh row minted at half-age (29972 pattern) |
+| Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | lane_queue STALE key-match verified: 25222 true stale 117m requeued, keyed UPDF rows not flagged |
+| Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | U04 narration row 29052 exists, 23430 back done-unreviewed; TLDR verdicts run visual_gate --narration before eff-yes |

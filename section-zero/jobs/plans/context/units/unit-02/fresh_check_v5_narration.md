@@ -1,0 +1,77 @@
+# Fresh check — Unit 2 visual narration appendix v5 (row 28605 UPDF-NARR-U02)
+
+Checker: a separate fresh subagent (bfbb29b5), not the author. Date 2026-12-13 ~22:00 EST.
+Checked: VISUAL_NARRATION_v5.md (26 `## P<n>` blocks, with P7 using the same image as P6, plus intro, 13 VISUAL STORY and 5 WHY IT WORKS paragraphs). I compared them with panels_v5/*.jpg, using the panel→img mapping in desc_v5.json: P20=p20a, P21=p20, P22=p21a, P23=p22, P24=p23, P25=p24, P26=p25. I also used groundtruth/v1 frames, desc_v5.json moves and times, and the B009–B021 beat-file camera rows.
+PDF: your_files/section-zero/unit-02-APPROVED-v5-narration-appendix.pdf. Its SHA-256 is 259e3ab6…bf88d, which matches the brief and the plans/context/units copy. It has 13 pages, rendered with pdftoppm at 100 dpi.
+
+Times: every panel header t0–t1 and every "frame beat +x s" matches desc_v5.json to 0.01 s, checked by script. Every VISUAL STORY beat window matches desc_v5 beats[].beat_start/end.
+Camera: the push/crane happens in B009 only. Every panel from P2 to P26 is the same locked overhead framing, and the beat files agree ("no camera move" rows B010–B021).
+TARGET labels: the twice token appears in P8–P14 and is labelled TARGET in every block and in the B013/B014/B015 story paragraphs. The B016 guide entry is labelled TARGET timing in P15 and in the B016 story paragraph. WHY #3 is headed TARGET.
+
+## Panel blocks
+
+| P<n> | VERDICT | note |
+|---|---|---|
+| P1 | CONFIRMED | Push/crane 0.16–2.52 s beat-local (38.74–41.10) matches desc. Book top-left, keyboard corner top-right, empty pale-green tray, no stickers: all visible in p01. |
+| P2 | CONFIRMED | Overhead and locked. Dark-green ticked line across the lower tray. Canoe with a cream "canoe" label above the left part. No numerals. |
+| P3 | CONFIRMED | Yacht and galleon with labels. 2 and 4 printed. 8 is visibly fainter (still fading in). |
+| P4 | CONFIRMED | Round dark-green "4" counter below the printed 4. A thin brass arrow-stroke runs up from 4 toward the yacht label. |
+| P5 | OFF | The yacht label is green and the counter sits on the line right of 4 (between the 5th and 6th ticks), both correct. But it says "tied to the yacht label like a tag on a string": p05 (52.8 s) shows no string, loop or clasp. The counter stands free with only a brass eyelet. A real tie/clasp only appears in B019 (P22, p21a). Fix: drop "tied … string", or say "eyelet, not yet tied". |
+| P6 | CONFIRMED | Bare line with 2, 4, 8 and empty felt. p06 and p07 are identical (md5 equal). |
+| P7 | CONFIRMED | Same image as P6 (pixel-identical files). Shown once in the storyboard. |
+| P8 | CONFIRMED | Folding rule hinged at 4: left leg flat from 0 to 4, right leg swung up toward 8. Token with glow and ticks between 4 and 8, labelled TARGET. |
+| P9 | CONFIRMED | Rule straight 0→8. Yacht over 4 and galleon over 8 with labels. No canoe. Token unpulsed, labelled TARGET. |
+| P10 | CONFIRMED | Canoe back. Galleon lifted high toward the centre. Canoe and yacht overlapping near 4. Rule and numerals unmoved. Token labelled TARGET. |
+| P11 | CONFIRMED | Galleon/2, yacht/4, canoe/8. Token glowing (pulse), labelled TARGET. |
+| P12 | CONFIRMED | Brass setting tool at top right holding a cream "anything" label at the 8 column. Galleon and yacht left over 2 and 4. Token labelled TARGET. |
+| P13 | CONFIRMED | "anything" rests over 8. Token pulse, curved 4→8 link under the numerals, cards dimmed: all visible and labelled TARGET. |
+| P14 | CONFIRMED | Only rule, line, 2/4/8, link and token, labelled TARGET. Frame 82.6 s is 0.42 s before t0 83.017, as stated. |
+| P15 | CONFIRMED | Tray is completely empty felt in p15. Guide entry on cue is labelled TARGET timing (ALLOC-1840). |
+| P16 | CONFIRMED | Wooden plank with green track and 3 stops. Canoe, yacht and galleon from small to large with labels. Brass arrow at the right end. |
+| P17 | CONFIRMED | "c. 1600" cream tag with brass clip and compass mark, top of tray. Arrow at right. Caveat (not counted): the tag sits top-centre, up and to the left of the galleon (tag x≈650–880, galleon x≈855–1045), not directly over it. desc says the same. |
+| P18 | CONFIRMED | Carriage marker with left/right arrowheads under the galleon on the track. Tag held (same position caveat as P17). |
+| P19 | OFF | The label slides left toward the yacht, the sticker stays right, and the marker sits between the yacht and galleon stops: all correct. But "leaving a stamped impression" is not visible. A zoom of p19 at the label's old position (x≈880–1040) shows plain felt, the same as p18. The claim comes only from desc_v5 and the panel does not support it. Fix: remove it, or cite a frame that shows it. |
+| P20 | CONFIRMED | p20a: label pushed back right past the galleon stop. Marker beyond the stop with a short dark-green/teal arrow pointing right. Tag unmoved. |
+| P21 | CONFIRMED | p20: galleon, label and marker back at the right stop. Tag unchanged. |
+| P22 | CONFIRMED | p21a: yacht label green, "4" counter tied by a clasp on its left. The counter→tag move is confirmed by groundtruth/v1/p21.jpg, where the 4 sits beside "c. 1600". |
+| P23 | OFF | The register (3 teal keys in brass wells, track and stops staying) is correct. But "A brass keeper latches onto the galleon's key" is wrong for this beat. In p22 (120.0 s, B019) and p23 (125.3 s) the galleon key has only the cream knob/reader, with no keeper box. The brass keeper box first appears in p24 (129.8 s, B020). B020.md agrees: "keeper box closes around galleon size marker" and "layer why: leaf/key cards fold open, keeper latches over galleon size key, ribbon drops from date tag" (b016-020.json). desc_v5 P23 has the same error. |
+| P24 | CONFIRMED | Leaf card and key card open on the bare wood at the left edge, outside the tray. Register, boats and tag hold. No keeper yet, which is correct. |
+| P25 | OFF | The red ribbon hanging from the "c. 1600" tag clip is correct. But "everything else holds still" is wrong: the brass keeper box closes around the galleon's key in this beat. It is absent in P24 (p23, 125.3 s) and present in P25 (p24, 129.8 s). The keeper needs to be described here (B020), with its timing. |
+| P26 | CONFIRMED | "[8]" chip at lower right under the register (under the galleon key). Frame +1.42 s. The Unit 3 camera move is excluded. The beat file B021 P3 says "tilts down from top-down to the low tray view". "Lifting off overhead" is loose wording for the same move and is not counted. |
+
+## Section paragraphs
+
+| Section | VERDICT | note |
+|---|---|---|
+| Intro (approval/sources/TARGET/caveat) | CONFIRMED | Matches APPROVED.md (21:48 EST, v5). TARGET scope (P8–P14 token/pulses/link and the B016 guide entry) is stated correctly. |
+| PANEL BY PANEL intro | CONFIRMED | Generic method statement. |
+| VS B009 | OFF | "The tray now fills the frame slightly left of centre" is wrong. In p02–p25 the tray spans x≈265–1130 of 1280, so its centre is ≈697, which is right of centre. The rest is confirmed: push/crane settles by 41.1, book cropped top-left, keyboard leaves frame, line, canoe, 2/4 printed, 8 fading at 45.3 s. |
+| VS B010 | CONFIRMED | Counter "4" below the printed 4. Brass stroke up toward the yacht label. |
+| VS B011 | OFF | Same defect as P5: "tied to the yacht label like a tag on a string". No tie is visible in p05. |
+| VS B012 | CONFIRMED | Bare line with 2, 4, 8 held still through both questions. |
+| VS B013 | CONFIRMED | Rule hinged at 4, then straight 0→8. Yacht/4, galleon/8. Both token sentences labelled TARGET. |
+| VS B014 | CONFIRMED | Trade motion and settled positions match p10/p11. Token labelled TARGET. |
+| VS B015 | CONFIRMED | Setting tool from top right, "anything" over 8, cleared tray with rule and numerals. Token/link labelled TARGET. Ravi voice matches desc beats.B015 voice=ravi. |
+| VS B016 | CONFIRMED | Empty felt at 92.0 s, then guide with stops and boats by size, arrow travels right. Guide-entry timing labelled TARGET. |
+| VS B017 | CONFIRMED | Tag drop and carriage marker. Same tag-position caveat as P17 (not counted). |
+| VS B018 | OFF | "an impression stamped where it was" is not visible in p19 (see P19). Moves, marker and fixed tag are otherwise confirmed. |
+| VS B019 | OFF | (1) "an exact echo of B011" is wrong. In B019 the counter sits left of the yacht label, attached by a clasp. In B011 it sits on the number line right of 4, untied. It is a recall, not an exact echo. (2) "A brass keeper latches onto the galleon's key" is the wrong beat. There is no keeper in p22 (120.0 s). It appears in B020 (see P23/P25). |
+| VS B020 | OFF | Cards and red ribbon are correct. But "the whole tray holds still through the question" leaves out the keeper box that closes around the galleon key in B020 (absent at 125.3 s, present at 129.8 s; B020.md layer row). |
+| VS B021 s1 | CONFIRMED | "[8]" chip lower right under the register. The Unit 3 move is excluded (wording caveat as in P26). |
+| WHY 1 The picture argues… | OFF | "the green label and the tied 4 counter show it" refers to B011, where the counter is not tied (p05). Same root as P5. The boats-away answer is confirmed. |
+| WHY 2 Arithmetic before words | CONFIRMED | Rule measures 4/8 with no boats (p08). Rule and numerals still during the trade (p10/p11). "anything" over 8 (p12/p13). |
+| WHY 3 TARGET: the token… | CONFIRMED | Labelled TARGET. The token stays put while the words move, matching p10–p13. |
+| WHY 4 Setups and payoffs | OFF | (1) "The single straight line set up in B009 becomes the size guide" is wrong. The panels show the line, rule and numerals cleared to an empty tray (p15) and then a new plank arriving (p16). It is replaced, not transformed. Use "is echoed by" instead. (2) "B019 repeats B011's … tied 4": B011's 4 is not tied (same root as P5). Tag, carriage, register, ribbon and [8] are confirmed. |
+| WHY 5 One camera, one surface | CONFIRMED | Camera is locked overhead from P2 to P26. The move is saved for Unit 3. |
+
+## Rendered PDF check
+
+- 13 pages: cover (p1), 9 panel pages (p2–p10, 3 panels per page, P26 alone on p10), VISUAL STORY (p11–p12), WHY IT WORKS (p13).
+- Every block sits to the right of its own panel. I checked all 26, including the off-by-one image mapping P20–P26 (p20a/p20/p21a/p22/p23/p24/p25). P7 is shown with the P6 image as stated.
+- No text overflows or is clipped. Text is readable at 100 dpi. P8–P14 headers carry "NEW VISUAL (TARGET)". The P15 header has no TARGET tag, but its body labels the TARGET timing. That is acceptable.
+- Note: the PDF has no text layer (pdftotext is empty, so the pages are images). This does not affect readability, but the text cannot be searched or copied.
+
+OFF: 11  (panels P5, P19, P23, P25; VISUAL STORY B009, B011, B018, B019, B020; WHY IT WORKS 1, 4)
+
+Root causes (4): untied counter in B011 described as tied (P5, VS B011, WHY 1, WHY 4b); stamped impression not visible (P19, VS B018); keeper latch placed in B019 instead of B020 (P23, P25, VS B019b, VS B020), with desc_v5 P23 sharing the error; plus single wording errors (VS B009 tray left of centre, VS B019a "exact echo", WHY 4a "becomes the size guide").
+Result: not a pass (pass = 0 OFF). Per the brief, the fix is: edit the md, rebuild with build_appendix_u02_v5.py and re-run visual_gate.py --narration. This checker made no edits (task scope). desc_v5.json P23 "moves" should be corrected for the keeper too.

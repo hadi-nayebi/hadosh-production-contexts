@@ -8,8 +8,8 @@ lane: noema
 sublane: forward
 claimed_by: noema-forward
 status: done-unreviewed
-updated: "2026-12-13 21:33 EST"
-waiting_for: "row GAPCLOSE-FWD2113-1213 owner noema-reviews dl 2026-12-13 21:40 EST: different-worker review; ear/music/live push on row 19273"
+updated: "2026-12-13 22:04 EST"
+waiting_for: "row GAPCLOSE-FWD2113-1213 owner reviews dl 2026-12-13 23:00 EST: different-worker verdict; expired dl21:40 re-owned TLDR-2157-1213 proof owner reviews"
 report: "plans/context/units/unit-07/b066_bundle_fwd2113.md fwd2113-1213"
 target_file: "plans/context/units/unit-07/b066_bundle_fwd2113.md"
 ---

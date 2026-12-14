@@ -9,8 +9,8 @@ owner: noema
 lane: noema
 sublane: reviews
 claimed_by: noema-reviews
-waiting_for: "row GAPCLOSE-REV2028-1213 owner ravi-reviews dl 2026-12-13 21:53 EST: different-worker review verdict ok/wrong; bare token had no owner/dl TLDR-2112-1213"
-updated: "2026-12-13 21:17 EST"
+waiting_for: "row GAPCLOSE-REV2028-1213 owner reviews dl 2026-12-13 23:00 EST: different-worker verdict; expired dl21:53 re-owned TLDR-2157-1213 proof owner reviews"
+updated: "2026-12-13 22:04 EST"
 attempts: 1
 target_file: plans/context/reports/SHARED-L0-CONFORMANCE.md
 report: plans/manifesto/20261213-21.md rev2028-1213

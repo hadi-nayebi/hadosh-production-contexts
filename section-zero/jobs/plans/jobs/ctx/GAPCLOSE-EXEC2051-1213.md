@@ -9,8 +9,8 @@ sublane: execute
 status: done-unreviewed
 claimed_by: noema-execute
 report: "plans/context/units/unit-09/b083_pause_exec2051.md exec2051-1213"
-updated: "2026-12-13 21:33 EST"
-waiting_for: "row GAPCLOSE-EXEC2051-1213 owner reviews dl 2026-12-13 22:00 EST: different-worker review exec2051 claims"
+updated: "2026-12-13 22:04 EST"
+waiting_for: "row GAPCLOSE-EXEC2051-1213 owner reviews dl 2026-12-13 23:00 EST: different-worker verdict; expired dl22:00 re-owned TLDR-2157-1213 proof owner reviews"
 target_file: "plans/context/units/unit-09/b083_pause_exec2051.md"
 ---
 # GAPCLOSE-EXEC2051-1213 exec2051-1213

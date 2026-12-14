@@ -1,0 +1,168 @@
+[
+ {
+  "job_id": "TLDR-2127-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2127-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/19560.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md",
+   "jobs/ctx/29052.md",
+   "jobs/ctx/AUDIO-BASE-100.md",
+   "jobs/ctx/GAPCLOSE-EXEC2031-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2051-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2101-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2111-1213.md",
+   "jobs/ctx/GAPCLOSE-EXEC2121-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2103-1213.md",
+   "jobs/ctx/GAPCLOSE-FWD2113-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2105-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2115-1213.md",
+   "jobs/ctx/TLDR-2127-1213.md"
+  ],
+  "lines_added": 137,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "TLDR-2127-1213.md": [
+    0,
+    511
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: expired x6 re-owned, 12750 stale pending, 23430 fresh18/18 page6, target_file x9 GAPCLOSE, L-674..678"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2143-1213 verdicts + L-683 + stamps restored + report-gate fm fix",
+  "enqueued_at": 1797215773.1617408
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/21675.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-2150 + s139 s140 liaison n-1088..n-1093",
+   "?/done: ALLOC-2150 addendum s141 topic145 n-1094"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2200 liaison n-1095..n-1098: 21675 compartment-only s142 frozen-subtree-hash",
+  "enqueued_at": 1797216746.2449186
+ },
+ {
+  "job_id": "UPDF-NARR-U10",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-NARR-U10.md",
+   "context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+   "context/units/unit-10/VISUAL_NARRATION_v3.md",
+   "context/units/unit-10/selfcheck_v3_narration.md",
+   "jobs/ctx/28725.md"
+  ],
+  "lines_added": 188,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-NARR-U10.md": [
+    0,
+    1453
+   ],
+   "FRESH_CHECK_BRIEF_narration_v3.md": [
+    0,
+    1404
+   ],
+   "VISUAL_NARRATION_v3.md": [
+    0,
+    10737
+   ],
+   "selfcheck_v3_narration.md": [
+    0,
+    2193
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 10 v3: VISUAL_NARRATION_v3.md (25 per-panel blocks + WHY IT WORKS), gate --narration exit 0 (25/25), producer report, fresh-check brief (independent check owed)",
+  "enqueued_at": 1797217345.8085773
+ },
+ {
+  "job_id": "SYNC-MERGE-2205",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12510.md",
+   "jobs/ctx/25222.md",
+   "jobs/ctx/25262.md",
+   "jobs/ctx/27217.md",
+   "jobs/ctx/28765.md",
+   "jobs/ctx/28805.md",
+   "jobs/ctx/3301.md",
+   "jobs/ctx/3302.md",
+   "jobs/ctx/GAPCLOSE-FWD2153-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1917-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2057-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2157-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2055-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2125-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1918-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1928-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1958-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2008-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2018-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2028-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2038-1213.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 21 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2205",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/fresh_check_v5_narration.md",
+   "context/units/unit-03/VISUAL_NARRATION_v5.md",
+   "context/units/unit-03/build_appendix_u03_v5.py",
+   "context/units/unit-05/VISUAL_NARRATION_v6.md",
+   "context/units/unit-05/desc_v6.json",
+   "context/units/unit-05/v6work/render/p111.proj.json",
+   "context/units/unit-05/v6work/render/p114.proj.json",
+   "context/units/unit-05/v6work/shots_u05_v6.json",
+   "hq/FOCUS.md",
+   "hq/license/APPLIED.md"
+  ],
+  "lines_added": 1866,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "fresh_check_v5_narration.md": [
+    0,
+    11418
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    0,
+    22772
+   ],
+   "VISUAL_NARRATION_v6.md": [
+    0,
+    21283
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -7,8 +7,8 @@ claimed_by: noema-learning
 lane: learning
 sublane: learning
 status: done-unreviewed
-updated: "2026-12-13 21:16 EST"
-waiting_for: "row GAPCLOSE-LEARN2057-1213 owner noema-reviews dl 2026-12-13 21:35 EST: different-worker verdict L-665..669 stamps; expired re-owned TLDR-2112-1213 explicit, proof owner noema-reviews"
+updated: "2026-12-13 22:04 EST"
+waiting_for: "row GAPCLOSE-LEARN2057-1213 owner reviews dl 2026-12-13 23:00 EST: different-worker verdict; expired dl21:35 re-owned TLDR-2157-1213 proof owner reviews"
 target_file: plans/hq/LESSONS.md
 report: plans/manifesto/20261213-21.md learn2057-1213
 ---

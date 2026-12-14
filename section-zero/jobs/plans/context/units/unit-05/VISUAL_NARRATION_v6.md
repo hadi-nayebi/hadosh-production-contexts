@@ -1,0 +1,178 @@
+# VISUAL STORY
+
+Unit 5, B048–B056, about 58 s on the staging clock (312.0–369.8 s). The new beats B049.1, B052.1 and B053.1 have proposed slots. Times inside a beat are beat-local. Panels marked TARGET are the picture the film must reach (Hadi 2026-12-13 21:41/21:52, FLAGS_V5.md). The other panels are the v5 storyboard, and their balloons are unchanged.
+
+## B048 → B049 · into the computer (0.0–7.6 s)
+The camera has travelled along the workshop table to the small cream retro computer. In one continuous push the screen grows until its dark glass becomes the whole frame. The single soft dot in the middle of the screen never stops: on the same ease as the camera it opens into the first photograph, the size × history print of the tray. The print settles centre frame in the dark void, cream border, softly glowing. The cut held the dot for about three seconds and then popped a tile in; that hold is removed. "Remember this photograph?" lands as the print reaches full size.
+
+## B049 → B049.1 · the photo's arrows come out (7.6–15.8 s)
+The camera moves closer and squares up over the print. The thirteen printed arrows are traced by lit tubes that lift a hair off the paper, exactly on the printed lines, from the printed origin, with the photo's own cream tags riding with their tips. "Two numbers, one for size and one for history" is carried by the printed axes still under the tubes. On "Together they gave each word a direction" the paper background fades to a quarter and then away. Only its arrows stay, unmoved, in the same orientation: no flip, no re-layout. In the silent B049.1 beat the camera eases from top-down to an oblique low angle, so the thirteen arrows are seen as objects in space for the first time.
+
+## B050 · speed, the second photograph (0–6.9 s)
+A thin lit speed axis grows up out of the origin on "its own axis". The 3D arrangement is turned to the viewpoint of the second photograph, the speed print from the workshop. The print appears over it, its arrows sitting on our arrows, then its background dissolves and the arrows stay. "Lifted some arrows above the plane and sent others below it" plays as the fast designs rise and the slow ones sink from their flat positions. A low side camera makes up and down read as up and down. Only the three fastest and three slowest keep a faint ghost of where they were.
+
+## B051 · each boat at its tip (0–6.5 s)
+One continuous orbit carries the camera to a three-quarter view. The cream tags sit just past each cone head and never jump. Three thin dim axes name size, history and speed. "But what makes them all boats?" ends on the whole set, tags dimming.
+
+## B052 · one more direction (0–6.1 s)
+The camera swings onto the axis of the new direction: the same arrows, now seen head-on from beyond their tips, which is the second photograph's pattern. A ghost of the workshop print's frame surrounds the fan. On "In here, there is" the frame dissolves outward and the shared origin starts to recede straight back.
+
+## B052.1 · the slow reveal (~10 s, proposed slot)
+"Look closer": a three-second push-in on the held tips. The camera eases off the axis. The shafts show depth and run back behind the tips; there is no glow at their crossing. "Their origin is much, much farther away": the far origin glows small on the left of frame.
+
+## B053 · the sideways turn, zoom out then in (0–5 s)
+The camera pulls WAY back to a side view of the whole shaft. The bundle is about a hundred units long, and the tips differ by about three percent of that: one needle, one direction. That is the deliberate zoom-out, the moment to minimise variation. Then the camera dollies back in to the tips, where the small separation the far shot hid becomes readable.
+
+## B053.1 · straight or local (0–14 s, proposed slot)
+From the far side shot, "As straight lines from the distant origin" shows every shaft as one straight bundle. On "Or curving in toward a local origin" a second marker splits off the distant origin. It looks the same as the origin but is slightly ghosted, and it glides up the shared shaft toward the tips in one continuous move. Behind it the bundle stays a single straight line. Ahead of it the arrows restart from the marker and fan out sharply. On "the one every three-dimensional view needs, where they differ only at their tips" the camera settles on the marker. The thirteen short arrows fan in their three local directions, and a faint dashed line keeps the straight shared run visible behind. On "We'll stay with the straight lines" the marker slides back into the distant origin, the fan collapses and the bundle is straight again.
+
+## B054 · same way all along (0–6.9 s)
+Head-on at the tips, with a faint ghost of the first print behind them: on the tray the tips looked far apart. The camera pulls back to the same far side shot as B053, and "They've been pointing the same way all along" plays over one narrow bundle.
+
+## B055 · the average, boatness (0–8.3 s+)
+In the far side shot the thirteen arrows ease to sixty percent. A thicker warm-white average grows from the origin through the middle of the bundle. Across the top of the frame, wire diagrams of the thirteen boats stream right to left while the whole shaft holds. "We'll call it boatness" lands as the LAST wire boat passes top-centre: a cream "boatness" tag appears under it, and a dashed leader drops to the average arrow's tip. The camera moves in for the made-up-word aside. A handwritten "a made-up word" note sits beside the tag. kind·ness, dark·ness and boat·ness stack as a column with the ·ness parts aligned. On "Hold on to that word" the boatness tag keeps a small steady glow and pulses once.
+
+## B056 · back to the local origin (0–6.6 s)
+The camera sits just past the tips beside the average arrow, looking back down it. The same ghosted marker as B053.1 reappears near the tips. Its fan opens and, as the shafts line up head-on, spreads into the second photograph's pattern. A ghost of that print fades in under the tips for about a second and then out. That is the hand-off to Unit 6, which opens at the local origin.
+
+## P1 — B048 312.0–314.5 s
+Hinge from Unit 4, comic style. The camera has slid along the table to the cream computer and pushes into its screen. The dark glass fills most of the frame with one small glowing dot at its centre, and zoom streaks at the edges carry the push. In the film, staging still holds the arrow flower here, then black.
+
+## P100 — B048→B049 0.0–2.4 s (TARGET)
+TARGET for Hadi item 1. Four moments of ONE move on one ease curve. At 0.0 s the camera pushes into the screen. At about 0.8 s the screen fills the frame and only the dot is left. At about 1.6 s the dot opens into a small print. At about 2.4 s the print is near full (P2). There is no hold on the dot and no pop. The camera depth and the dot-to-print scale share the same smooth-step timing.
+
+## P2 — B049 0.0–2.4 s
+The first photograph, the size × history print of the tray, hangs in the dark void with a cream border and a soft glow, slightly tilted. Twelve printed tags plus one unlabelled dot (cutter) are visible. "Remember this photograph?" lands as the print settles at full size, continuing P100's growth.
+
+## P3 — B049 2.4–5.0 s
+The camera moves closer over the same print. In v5 the print turns and tilts the opposite way here, and that turn is the flip Hadi rejected. Superseded by P101/P102: the print squares up toward the camera instead and never mirrors. Balloon unchanged: "We gave each boat word two numbers…".
+
+## P101 — B049 2.4–5.0 s (TARGET)
+TARGET for Hadi item 2. The print is close and square to the camera. Each printed arrow is traced by a lit tube with a cone head lifting a hair off the paper, from the printed origin to the printed dot, while the cream tags and the handwritten axis labels stay readable underneath. Rendered in Blender from photo_print.png, with arrows placed from the photo pixel data.
+
+## P102 — B049 5.0–7.1 s (TARGET)
+TARGET item 2, continued. Same camera, no flip. The print background fades to about a quarter brightness while the thirteen lit arrows rise slightly and stay exactly where the print drew them, so the viewer sees the arrows come OUT of the picture. This happens on "Together they gave each word a direction".
+
+## P4 — B049 5.0–7.1 s
+v5 panel: the thirteen arrows from one glowing origin in the void, seen from above. Its layout does not match the printed lines (FLAGS F1), so the target replaces it with P102→P103's registered arrows. It is kept so the change is visible.
+
+## P103 — B049.1 0.0–1.3 s (TARGET)
+TARGET item 2, end, and flag F3. The print is gone and only its thirteen arrows remain, in the same place and orientation. During this silent beat the camera eases from top-down to oblique, so the arrows read as 3D objects lifted out of the photograph. Rendered with the same lit-tube rig and data.
+
+## P5 — B049.1 0.0–1.3 s
+v5 panel for the silent beat: the camera tilts to a lower oblique view of the same flat arrows. It differs from P4 only slightly, which is why flag F3 moves the background vanish into this beat (P103) so the silent beat carries the lift.
+
+## P6 — B050 0.0–2.4 s
+A thin white speed axis rises from the origin with a handwritten "speed" label while the arrows are still flat. Flag F4: the axis must be a lit tube with a shaded cone head, growing out of the origin on "its own axis".
+
+## P120 — B050 2.4–4.9 s (TARGET)
+TARGET for item 2, second photograph. Three steps. (1) The speed print comes close (ChatGPT cut frame 321.3 s, reference look). (2) Our lit 3D arrows, turned to the print's camera, sit on its arrows (blend sketch). (3) The background is gone and only its arrows stay. The camera is matched before the print appears, so nothing flips.
+
+## P7 — B050 2.4–6.9 s
+Each arrow lifts or sinks by its speed value, with a faint ghost and dashed drop link on most arrows. Flag F5: too busy on a phone and there is no plane cue. The target uses a low side camera and animates the lift, keeping ghosts only for the three fastest and three slowest.
+
+## P8 — B051 0.0–2.2 s
+The same 3D arrows with a cream word tag just past every head, so each boat sits at its arrow's tip. Flag F6: the layout differs from P7 because of a camera jump. The target joins P7→P8→P9 with one continuous orbit, and the tags never reshuffle.
+
+## P9 — B051 2.2–6.5 s
+Three-quarter view from the other side, with three thin axes (size, history, speed) and dimmer tags as "But what makes them all boats?" ends. Flag F4: the axes are flat strokes. Flag F6: the tag positions reshuffle from P8.
+
+## P10 — B052 0.0–3.6 s
+Film frame: the head-on fan of thirteen arrows round a soft origin glow. Its arrangement is the second photograph's pattern. Flag F7: nothing bridges P9's colour map and layout to this fan. The target fixes one colour map and turns head-on to the SAME arrows that the speed print showed in B050.
+
+## P11 — B052 3.6–6.1 s
+Held head-on frame at the end of the recede, with faint recede rings. Flag F8: "no room in the workshop / in here there is" has no picture. The target puts a ghost of the print frame round the fan, and the frame dissolves outward on "In here, there is".
+
+## P12 — B052.1 0.0–3.0 s
+"Look closer": a slow push-in, head-on, on the same thirteen tips, the shafts running straight back behind them. Flag F9: some head-on cones read as balls. Turning the camera 8–10° off the axis gives every head a visible side.
+
+## P13 — B052.1 3.0–6.0 s
+Reveal 1/4: the camera eases off the axis and the shafts begin to show depth. Flag F10: a bright hub where they cross reads as "they start here", just before "They don't start here". The target removes that glow and lets the shafts run on, fading toward the far origin.
+
+## P14 — B052.1 6.0–10.0 s
+Reveal 2/4: the camera steps back to a high three-quarter view, with the tips on the right and the shafts converging on a small far origin on the left, revealed on "much, much farther away". It holds about two seconds.
+
+## P105 — B053 0.0–2.5 s (TARGET)
+TARGET for Hadi item 4: zoom WAY out. A far side view of the whole shaft, about 100 units long, origin glowing left. The tips differ by 3.2% of the length at most, so the bundle reads as one needle, one direction. The camera dollies out continuously from P14 on "From the side".
+
+## P15 — B053 2.5–5.0 s
+v5 side view from a closer distance. The spread is about 10% of the visible length, so it does not yet read as "runs together". Replaced in timing by the P105 zoom-out followed by the P106 zoom-in, and kept so the change is visible.
+
+## P106 — B053 2.5–5.0 s (TARGET)
+TARGET item 4, second half: a deliberate zoom back IN to the tips. The camera dollies along the bundle to a close side view at the tip end. Only here, after the far shot proved one direction, does the small separation between the thirteen tips become readable.
+
+## P16 — B053.1 0.0–2.5 s
+v5 low view from behind the far origin up the whole length. Flag F12: "two ways" with one way shown. Superseded by P110→P111 (the two ways as one continuous move on the same object). Balloons unchanged.
+
+## P110 — B053.1 2.5–4.5 s (TARGET)
+TARGET item 5a: "As straight lines from the distant origin". A far side shot with the origin glowing at the left. Every shaft runs as one straight bundle to its tip at the right, with no marker yet. The camera holds still for the whole sentence so the straight reading settles.
+
+## P111 — B053.1 4.5–7.0 s (TARGET)
+TARGET item 5b: "Or curving in toward a local origin". A second marker, the same glow as the origin but ghosted, splits off the distant origin and glides up the shared shaft toward the tips in one continuous move. Behind it the bundle is a single straight line. Ahead of it the arrows restart from the marker and fan out sharply.
+
+## P17 — B053.1 4.5–9.5 s
+v5 bend panel: a single stem bending near a small local origin into thirteen 3D directions. There is no marker splitting from the distant origin, which is Hadi item 5. Superseded by P111/P112, which use the same data and the same bend directions (word minus shared mean).
+
+## P112 — B053.1 7.0–9.5 s (TARGET)
+TARGET item 5c: "the one every three-dimensional view needs, where they differ only at their tips". The camera settles close on the marker. The thirteen short arrows fan out in their three local directions around it. A faint dashed line keeps the straight shared run visible behind, back to the distant origin.
+
+## P18 — B053.1 9.5–14.0 s
+v5: back to the straight lines, seen high from behind the far origin. Superseded by P113, where the marker returns home and the fan collapses in the same far side shot as P110, so the viewer sees the same object, not a new angle.
+
+## P113 — B053.1 9.5–14.0 s (TARGET)
+TARGET item 5d: "We'll stay with the straight lines, and bring the local view back when we need it". The marker slides back down the shaft into the distant origin. The arrows' fan collapses as it goes, and the bundle is straight again in the far side shot.
+
+## P19 — B054 0.0–3.2 s
+Near head-on at the tips with the word tags on: the tips look far apart. Flag F13: "On the tray" has no tray recall. The target adds a faint ghost of the first print behind the tips for this line.
+
+## P20 — B054 3.2–6.9 s
+Pull back to a view from above: the same thirteen arrows are one narrow bundle from the far origin, "pointing the same way all along". Flag F11: in the target this is the SAME far side shot as P105/P110, origin always left.
+
+## P21 — B055 0.0–1.4 s
+Side view of the bundle with a thicker warm-white average arrow through its middle. Flag F14: the average is half hidden and has no arrival. The target grows it from the origin while the thirteen ease to 60%.
+
+## P131 — B055 0.0–4.1 s (TARGET)
+TARGET for Hadi item 3: the far side shot of the whole shaft, with the coloured arrows eased and the average through the middle. Wire diagrams of the boats stream right to left across the top band at a steady speed while the shaft holds still. The camera does not move.
+
+## P22 — B055 4.1–5.4 s
+v5: the coloured arrows dim, the average brightens and a "boatness" tag appears at its tip. There is no wire-boat stream, which is Hadi item 3. Superseded in timing by P132.
+
+## P132 — B055 4.1–5.4 s (TARGET)
+TARGET item 3, payoff: "We'll call it boatness" lands exactly as the LAST wire boat passes top-centre. The cream "boatness" tag appears under that boat and a dashed leader drops to the average arrow's tip. Timing from the planned coincidence at 363.40 s (B055.md:171).
+
+## P23 — B055 5.4–7.4 s
+Closer: a handwritten "a made-up word" note beside the boatness tag on the average arrow while the coloured arrows stay dim. It reads well. Balloons "You won't find it in a typical dictionary." / "We made it up." are unchanged.
+
+## P24 — B055 7.4–11.0 s
+The tag splits "boat · ness", with handwritten kind·ness and dark·ness above and below. Flag F15: they float loose. The target stacks the three as a column with the ·ness parts aligned, so boat· stands out as the odd one.
+
+## P25 — B055 11.0–15.0 s
+The thirteen word tags return dimly at the tips while the boatness tag glows brightest. Flag F16: nothing marks it as the word to hold. The target gives it a steady glow and one pulse on "Hold on to that word".
+
+## P26 — B056 0.0–2.5 s
+The camera is just past the tips beside the white average arrow, looking back down it, with the shafts receding to the origin. Hadi item 5e: no local origin is marked, so P114 replaces it with the same marker reappearing.
+
+## P114 — B056 0.0–3.5 s (TARGET)
+TARGET item 5e: "look back down that arrow, toward the local origin". Looking back from beyond the tips, the same ghosted marker as B053.1 reappears near the tips. Its arrows open outward, so the head-on tips spread into the second photograph's pattern as the camera settles onto the axis.
+
+## P27 — B056 3.5–6.6 s
+The camera is on the axis, head-on from beyond the tips: the shafts line up and the thirteen tips with their tags spread in the film's held pattern, the same as P10/P11, which is the second photograph's arrangement.
+
+## P141 — B056 3.5–6.6 s (TARGET)
+TARGET flag F13 payoff. Over the opened marker fan, a ghost of the second photograph (speed print, cut frame reference) fades in at about 22% for roughly one second and then out, so "the pattern from our second photograph comes back into view" is shown rather than claimed.
+
+# WHY IT WORKS
+
+The unit's job is to turn two familiar workshop pictures into objects the viewer can walk around, and then to show that thirteen boats which looked different all point one way. Hadi's v5 verdict was that the elements were fine but the story was weak. Every target serves one thread: the viewer must never lose the sense that these are the same arrows.
+
+Entering on one continuous move (P100) makes the computer a continuation of the workshop, not a new place. The dot IS the photograph arriving, so "Remember this photograph?" is answered by the picture as the words land.
+
+Extracting the arrows from the print without moving or flipping them (P101–P103, P120) is the core recall. The words only say "we gave each word a direction". The picture proves those directions are the very lines we drew on the tray and on the speed print, now freed from the paper. Dissolving the background on the silent beat gives the lift its own breath.
+
+The deliberate zoom grammar (P105/P106) carries what the narration says in seven words: "most of each arrow runs together". Far out, the deviation is about 3% and the bundle is one needle. Close in, the difference lives only at the tips. The words name the idea and the camera distance measures it.
+
+The marker split (P110–P114) plants the most important picture in the episode without one extra word. Unit 5 says "local origin"; the picture shows the arrows really are straight in a bigger space, sharing one long run and differing only at the tips, where a second origin magnifies them. Unit 10 names it: B088.2 "To show more, we move the origin", B088.3 "phantom origins … like the ones we used for boats and houses", and B088.6 "still one straight direction". B088.3's recall works only if Unit 5 showed THIS marker, so the identical marker look (same glow, slightly ghosted) is the link across the two units. Unit 5 says "local", Unit 10 says "phantom", and the visual identity carries it. Any wording alignment is a later ALT. B056 brings the same marker back, so "toward the local origin" pays off the B053.1 setup instead of contradicting "We'll stay with the straight lines".
+
+The boatness stream (P131/P132) keeps "these are boats" in view while the abstraction peaks. The word landing as the last boat passes makes boatness feel like what is left when every boat has gone by: the shared part, named. The ·ness column and the persistent glow (F15/F16) turn a joke and a setup line into a visual hook that Unit 10 (B091.2 "Boatness, houseness") can recall.
+
+Finally, the two photo ghosts (F13: first print at B054, second print at B056) make the recall lines show-and-prove moments. The viewer sees the same pattern come back, and so believes the claim "they've been pointing the same way all along".

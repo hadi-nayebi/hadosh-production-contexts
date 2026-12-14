@@ -6,6 +6,10 @@ Last set: 2026-12-13 21:58 EST (F1/F5 updates below); areas set 19:59 EST (Hadi:
 
 ## Areas, in priority order
 
+### F0 — Hadi's recent requests (until each is 100%)
+Why now: Hadi 22:02 — "the last thing that I added, like the licenses, I would expect that to become the focus until it is done, then it gets replaced". Every OPEN row in plans/hq/REQUESTS.md gets its own TLDR line (first, before F1) with % done measured exactly as that row says, change since last TLDR, and what's blocking. Chart: top panel F0 = one bar per OPEN request (% done). A row at 100% is verified from files, moved to DONE with time, and reported once as "✅ done" then dropped. Main chat adds a row the same turn Hadi asks for anything.
+Sources: plans/hq/REQUESTS.md and the files each row names.
+
 ### F1 — PDF layer: storyboards for all 14 units
 Why now: approved unit PDFs are the reference every beat file, context row and JSON value must match. Approved at 100%: U1 (v9, 2026-12-12), U3 (v5, 21:27), U2 (v5 "twice", 21:48). Order: U4 (v7: houseboa tag + visual narration; Hadi wants to approve it when ready, 21:43) → U5 v6 (Hadi rejected v5 visuals 21:41; feedback unit-05/HADI_FEEDBACK_20261213-2141.md incl. phantom-origin split 21:52, transcript unchanged) → U7 → U6 → U9 → U8 → U10/U11 → U12–U14. NEW RULE (Hadi 21:41/21:48): every panel in every unit PDF carries a written visual description beside it + a Visual Storytelling section (plans/context/units/VISUAL_NARRATION_STANDARD.md); no PDF ≥80 without them; approved U1/U2/U3 get appendices.
 Measure per unit: newest version, score (capped 79 until clear real-3D visuals), fresh check confirmed/total, state (approved / real-99 awaiting Hadi / ≥80 shown / held <80), who owns it now. Headline: units approved, units at real 99, units shown, change since last TLDR.
