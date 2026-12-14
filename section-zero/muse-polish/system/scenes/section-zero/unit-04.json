@@ -2309,7 +2309,7 @@
      },
      "choreography": {
       "idea": "no direction left",
-      "move": "same camera/layout, bracket back to three names, one right-angle mark at corner, three faint dashed trial lines from corner lying on tray floor, every candidate falling back into room, none perpendicular to all three",
+      "move": "same camera/layout, bracket back to three names shifted left so closing ']' clears the houseboat, one right-angle mark at corner, three faint dashed trial lines from corner lying on tray floor with trial-3 tip above the subtitle band, every candidate falling back into room, none perpendicular to all three",
       "why": "trial directions all fall back into room",
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md no direction left"
      },
@@ -2331,6 +2331,22 @@
        }
       },
       {
+       "id": "bracket-three-names",
+       "role": "element",
+       "time": [
+        0.0,
+        6.11
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "bracket back to '[ size, history, speed ]' held all beat, box [196,546,354,46] on 1280x720 (shifted left 96 from legacy [292,546,354,46]); right edge 550 clears the held houseboat left edge 568 by 18 px, closing ']' fully visible, not occluded (REVIEW-11191 caveat fixed, approved P17)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "trial-lines",
        "role": "motion",
        "time": [
@@ -2340,7 +2356,7 @@
        "entry": {
         "kind": "draw"
        },
-       "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; fade on perpendicular PROPOSED not panel",
+       "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; trial-3 from corner (800,645) shortened to tip (688,612), 16 px above the subtitle band top y=628 on 1280x720 (legacy tip (648,708) was under the subtitle, REVIEW-11191 caveat fixed, approved P17); fade on perpendicular PROPOSED not panel",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
        "exit": {
         "kind": "fade"
