@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "ESC-B067-INPUTS-0230",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0230 ALLOC-0230 + rows 34312/34352 + 20308 held + 12073 waiting",
+  "enqueued_at": 1797233482.6144547
+ },
+ {
+  "job_id": "ESC-LESSONS-ROTATE-0300",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35121.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0300 ALLOC-0300 + row35121 lessons rotate",
+  "enqueued_at": 1797235270.7073636
+ },
+ {
+  "job_id": "JSONC-VALIDATOR-GAPS",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797235287.7310305
+ },
+ {
+  "job_id": "SYNC-MERGE-0304",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13168.md",
+   "jobs/ctx/14190.md",
+   "jobs/ctx/STRATEGY-2226-R.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]

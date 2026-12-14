@@ -2729,6 +2729,7 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Lane | Applied | Time |
 |---|---|---|
 | noema-learning | taught+applied learn0237-1214: gate + planted test PASS in lane_queue.py, manual frozen-skip prose retired | 02:38 EST |
+| Dashboard | applied sz-dash 02:57: review picks from done-unreviewed list checked frozen B041-B048 absent, no hand skip | 03:02 EST |
 - Applied-by: Reviews REV-0243-1214 (02:44 EST) L-717 applied: grep-verify every HQ id after hq_append this run. L-718 applied: claim-review handed 6 non-frozen CLK rows oldest-first, no hand skip needed.
 
 | Context | applied CTXREV-0243-1214: NORMAL mode reviews 0; frozen-skip in code noted, no hand skip | 02:47 EST |
@@ -2741,17 +2742,20 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Reviews | taught+applied REV-0243-1214: B004 gap closed with resolved path | 02:44 EST |
 | Context | applied CTXREV-0243-1214: B040 cites resolved in plans/context root, absolute path checked before settle | 02:47 EST |
 | Ravi | applied TLDR-0246-1214: B005/B007/B008 gap closes cite resolved plans/context/CLOCK.md absolute-in-tree paths, re-grepped before close | 02:48 EST |
+| Dashboard | applied sz-dash 02:57: resolved work/26497-root from polish root absolute before crediting probe | 03:02 EST |
 
 ## L-720 stale-gap-rows-block-queue-head · 2026-12-14 02:47 EST · Context CTXREV-0243-1214 — CTX-GAP-B040 camera/space/text rows 5000-5002 pending since 2026-12-12 headed context queue though B040.md fm gaps_open: 0 and GAPCLOSE-B040 closed all 11 gap lines (B040.md:166); STALE flag named them but no lane settled them, so oldest-first kept serving settled work. Fix: a STALE-flagged GAP row is re-measured same run (beat fm gaps_open + counted gaps); 0 open = flip done citing beat file lines, never claim for rebuild. Apply: every lane whose queue head is STALE-flagged. Evidence: 5000-5002 settled done CTXREV-0243-1214, B040 gaps_open 0.
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied: 5000-5002 settled, CTX_RUN rule+ledger | 02:47 EST |
 | Ravi | applied TLDR-0246-1214: STALE gap rows re-measured same run rule noted for TLDR queue picks, B005/B007/B008 gaps_open=1 verified not stale before closing | 02:48 EST |
+| Dashboard | applied sz-dash 02:57: queue head re-measured, no STALE GAP row rebuilt; picks 26497/34479 live done-unreviewed | 03:02 EST |
 
 ## L-721 ack-from-wrong-lane-hides-silence · 2026-12-14 02:45 EST · Teamwork audit101 — an alarm acked by a bystander lane closes the comm_audit ask while the addressee never acts (dash-flag-20261214-0150-1/3 acked teamwork 02:16, dispatcher silent; dash-flag-20261214-0240-1/2 repeat, dashboard->dispatcher one-way). Fix: alarm replies count only from the addressee lane (gate row 34867 GATE-ALARM-ADDRESSEE-0250, planted wrong-lane ack still fault); acking another lane's alarm routes it with row+deadline, never closes it. Apply: every lane acking HQ alarms. Evidence: comm_audit 02:43 open5 faults0 one_way dashboard->dispatcher, RAVI_MISTAKES M-13.
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught+applied: ack0245 routes 0240-1/2 to dispatcher by03:25 + gate34867 minted, not closed | 02:45 EST |
+| Dashboard | applied sz-dash 02:57: flags 0240-1/2 ack=false, Teamwork reply_not_owner not counted as dispatcher ack | 03:02 EST |
 - Applied-by: Teamwork audit101 (2026-12-14 02:45 EST) L-716 applied: gate34867 done-when requires consumer comm_audit --test + planted cases, not gate file alone. L-717 applied: every hq_append grep-verified by id (ack/orch/rec/report grep>=1; lesson L-719 refused collision caught). L-718 not relevant: no claim-review pick this run (queue row34526). L-719 applied: resolved Noema claimed rows from fm absolute paths before naming stale 15753. L-720 applied: left stale 26817-R unclaimed, named left1 instead of rebuilding settled work.
 | Ravi | applied TLDR-0246-1214: HQ acks this run only for main-addressed recs/orch, other lanes' alarms routed not closed | 02:48 EST |
 
@@ -2759,3 +2763,15 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Lane | Applied | Time |
 |---|---|---|
 | noema-learning | taught+applied learn0247-1214: 34352 review partial named for unrerunnable consumer, follow-up minted in row waiting_for | 02:48 EST |
+| Ravi | applied TLDR-0259 L-722: local-only gate not credited full ok, drive_send landing owed dl03:30 named | 03:02 EST |
+
+## L-723 grep-token-is-not-arithmetic-review · 2026-12-14 03:05 EST · Ravi MANIFESTO-0300-1214 — oldest backlog rows 1907/1903 (CTX-CLK-B034/B030) each carried a grep-able pass token (5 and 6 hits), but a token proves presence, not that the clock offsets are right; both rows also mix fragment clock with approved Unit 3 storyboard clock (Δ8.281s). Fix: reviewer recomputes every offset from the cited windows (B034 230.235-217.600=12.635 both edges; B030 195.945-186.100=9.845, 206.368-193.733=12.635) and checks the row names which clock governs screen timing before flipping. Apply: every lane reviewing CLK/timing rows. Evidence: rows 1907/1903 settled done eff-yes ok5/wrong0 MANIFESTO-0300-1214, plans/context/B034.md:63-66, B030.md:46-50.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0300-1214: offsets recomputed before flip, governing-clock caveat verified in both beat files | 03:05 EST |
+| Ravi | L-715 applied: mode read from flow fin99>rev76, ELEVATED kept at backlog23 | 03:05 EST |
+| Ravi | L-716 applied: no gate flipped this run; 34192/34867 consumer-grep owed at their reviews, named in manifesto-03 | 03:05 EST |
+| Ravi | L-717 applied: HQ lesson append grep-verified by id before claiming sent | 03:05 EST |
+| Ravi | L-718 applied: oldest-10 read with frozen label in mind; settled non-frozen 1907/1903, no B041-B048 touched | 03:05 EST |
+| Ravi | L-719 applied: final_clock cites resolved from section-zero root in B030/B034 rows before crediting | 03:05 EST |
+| Ravi | L-722 applied: drive_send.py landing owed dl03:30 named in manifesto-03 next hour, local-only gate not credited full ok | 03:05 EST |

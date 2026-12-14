@@ -4,12 +4,12 @@ id: STRATEGY-2226-R
 family: FIX
 owner: ravi
 lane: dispatcher
-status: pending
+status: claimed
 target_file: plans/hq/HQ.json
 tier: T1
 consumer: "python3 plans/context/strategy.py --dry"
 redo_of: STRATEGY-2226
-updated: 2026-12-14 01:57 EST
+updated: "2026-12-14 03:05 EST"
 cause: "Review 2026-12-14 00:20 EST effective:no ok3/wrong1 on STRATEGY-2226: recs from 3 lanes and slope -38.9/h by 23:38 met, but main TLDR adopted only the first 4 recs (hq-ack-tldr2242-1213 22:55); reviews-rec-20261213-2313, teamwork-rec-20261213-2316, dashboard-rec-20261213-2339, reviews-rec-20261213-2343 had no adopt/reject with reason by the 23:45 check (still none at 00:20; M-08 adoption silence)."
 ---
 
@@ -36,3 +36,5 @@ Close the adoption loop the check required: get a main-TLDR adopt/reject with a 
 - Re-escalated via hq_append.py: HQ id `esc-strategy-2226-r-0157` (01:57 EST, re[] = the 4 exact ids + hq-ack-tldr0112-1214 + esc-strategy-2226-r-0105). Dispatcher cannot adopt for main per job text.
 - Exact blocker: main ack citing those 4 ids ADOPTED/REJECTED + reason. Flip done-unreviewed only citing that ack id; do not re-claim until it lands. Status released to pending.
 - consumer-check: `python3 plans/context/strategy.py --dry` → exit 1, IndentationError line 170 unexpected indent (01:56 EST, timeout-guarded).
+
+- 2026-12-14 03:05 EST dispatcher: claimed (overflow/takeover refill, run 03:02)
