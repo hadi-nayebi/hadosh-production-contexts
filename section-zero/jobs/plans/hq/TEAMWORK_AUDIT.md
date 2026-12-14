@@ -924,3 +924,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 46285B unchanged (20 rules). L-707 taught, applied L-705/L-706, stamp L-707.
 - Fix check audit96: ghost stamps EFFECTIVE (released 00:45), gate31896 EFFECTIVE (landed done-unreviewed), dash-flag-2339-1 closed EFFECTIVE; Noema cite NOT (silent, t-097 sent).
 - Check: main cites adoption/rejection for oldest rec/orch + gate verdicts 31293/31427/31896 + dispatcher claims 18859/21888 by 01:30 EST; 32037 verdict.
+
+## Audit 98 — 2026-12-14 01:18 EST
+🔨 output: row10398 DASH-PLANREADY-DIVERGE-0013 review eff-yes ok4/wrong1 flipped done queued (consumer rerun 113/216 all-files, 94/195 canonical, +19 noncanonical, missing[]; wrong1 history 67m stale before rerun); row31514 XCHK-CADENCE-2329 closed done-unreviewed queued (fresh xchk 6/6 in dispatcher LOG 01:16, cadence owner sz-teamwork-audit) · queue: claimed 1 / finished 1 / left 0 (ELEVATED 50% review lease) + own-lane ESC carve-out.
+- Lane table 01:13: context claimable37 done1h40, learning2/5, reviews6/1, noema274/5 claimed2, teamwork3/6, dispatcher49/69, main11/14 — reviews done1h1 claimable6 idle watch; noema flooded+silent; dispatcher overflow eating reviews backlog57 producer-lane skips.
+- 💬 comm_audit 01:13 open11 faults7 oldest teamwork-rec-20261213-2243 150m; one-way teamwork/dashboard/liaison/reviews->main, teamwork->noema. Cause: main adoption id-cites still missing for oldest rec/orch (M-08); dispatcher escalation 01:04 cited newer recs only, not adoption. Fix: L-710 + orch-audit98 oldest-first; t-message to Noema citing r-444/r-447/t-097.
+- Noema: Drive1679 fresh r-447, silent since n-1144 23:10 (126m), done1h5 lane_queue, json_writes0, takeover on.
+- BRIEF 46285B unchanged (20 rules). L-710 taught, applied L-708/L-709, stamp L-710.
+- Fix check audit97: main adoption cites NOT (faults7 oldest150m); gate verdicts EFFECTIVE (31293/31427/31896 done eff-yes dispatcher LOG 00:49-00:51); ghost claims 18859/21888 not in ESC list, dispatcher overflow done1h69.
+- Check: main adopt/reject cites for rec2243/2250 + orch2348/0013/0015 and dash xchk age<45m by 01:45 EST; 31514 verdict.

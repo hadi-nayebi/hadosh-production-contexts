@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "CTXREV-0113-1214",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "context/CTX_RUN.md",
+   "context/reports/REVIEW-ATOM-B043-1.md",
+   "context/reports/TLDR-1820-1213-R.md",
+   "context/units/unit-11/b095_pause_exec2111.md",
+   "jobs/ctx/33578.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B043.md": [
+    78516,
+    79067
+   ],
+   "CTX_RUN.md": [
+    40579,
+    41323
+   ],
+   "REVIEW-ATOM-B043-1.md": [
+    0,
+    721
+   ],
+   "TLDR-1820-1213-R.md": [
+    0,
+    873
+   ],
+   "b095_pause_exec2111.md": [
+    2029,
+    2227
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ctxrev 0113: review 3636 eff-yes cite fix, GAPCLOSE-EXEC2111-R stamp, 24282-R already-satisfied, L-709",
+  "enqueued_at": 1797228969.3480146
+ },
+ {
+  "job_id": "ATOM-B042-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-1-X.md",
+   "jobs/ctx/33124.md",
+   "jobs/ctx/33658.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B042-1-X.md": [
+    0,
+    1442
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B042 pulses measured no-op: peaks 0.605/1.805 = HOUSE 0.625/CUT 1.825 onset-0.020, 1.20s apart, validators 0 errors, verify row 33658",
+  "enqueued_at": 1797229178.1118343
+ },
+ {
+  "job_id": "SYNC-MERGE-0120",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33418.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0121",
+  "author": "ravi",
+  "files": [
+   "context/fetch_gate.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 306,
+  "lines_removed": 240,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,21 +1,21 @@
 {
- "t": "2026-12-14 01:08",
+ "t": "2026-12-14 01:18",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 50,
+ "backlog": 42,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 1.0,
- "finished_1h": 118,
- "reviewed_1h": 71,
- "slope_per_h": -34.0,
+ "oldest_h": 0.7,
+ "finished_1h": 112,
+ "reviewed_1h": 70,
+ "slope_per_h": -35.4,
  "review_mode": "ELEVATED",
  "claimable": {
-  "context": 36,
-  "learning": 2,
+  "context": 34,
+  "learning": 1,
   "reviews": 6,
   "noema": 274,
-  "teamwork": 3,
-  "dispatcher": 46
+  "teamwork": 2,
+  "dispatcher": 42
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
@@ -24,180 +24,166 @@
    "id": "LAYER-B1073-PIC-1513",
    "lane": "noema",
    "dl": "17:15",
-   "mins": -473
+   "mins": -483
   },
   {
    "row": "20475",
    "id": "LAYER-B1074-PIC-1513",
    "lane": "noema",
    "dl": "17:30",
-   "mins": -458
+   "mins": -468
   },
   {
    "row": "28438",
    "id": "FUTURE-UPDATED-U03",
    "lane": "context",
    "dl": "22:30",
-   "mins": -158
+   "mins": -168
   },
   {
    "row": "30799",
    "id": "FUTURE-STAMP-TLDR2212",
    "lane": "main",
    "dl": "23:30",
-   "mins": -98
+   "mins": -108
   },
   {
    "row": "20308",
    "id": "SKEL-U04-CAPTION-KEYS",
    "lane": "noema",
    "dl": "23:40",
-   "mins": -88
+   "mins": -98
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "00:00",
-   "mins": -68
+   "mins": -78
   },
   {
    "row": "29052",
    "id": "UPDF-NARR-U04",
    "lane": "context",
    "dl": "00:30",
-   "mins": -38
-  },
-  {
-   "row": "31514",
-   "id": "XCHK-CADENCE-2329",
-   "lane": "teamwork",
-   "dl": "00:30",
-   "mins": -38
+   "mins": -48
   },
   {
    "row": "GAPCLOSE-REV2148-1213-R",
    "id": "GAPCLOSE-REV2148-1213-R",
    "lane": "noema",
    "dl": "00:30",
-   "mins": -38
-  },
-  {
-   "row": "GATE-REVIEW-CLAIM-2343",
-   "id": "GATE-REVIEW-CLAIM-2343",
-   "lane": "learning",
-   "dl": "00:45",
-   "mins": -23
+   "mins": -48
   },
   {
    "row": "12073",
    "id": "DATA-U07-COTTAGE",
    "lane": "noema",
    "dl": "00:47",
-   "mins": -21
+   "mins": -31
   },
   {
    "row": "29892",
    "id": "UPDF-VERIFY-U03-FRAMES-1-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": -8
+   "mins": -18
   },
   {
    "row": "30712",
    "id": "UPDF-VERIFY-U03-FRAMES-2-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": -8
+   "mins": -18
   },
   {
    "row": "30752",
    "id": "UPDF-VERIFY-U03-FRAMES-3-R",
    "lane": "noema",
    "dl": "01:00",
-   "mins": -8
+   "mins": -18
   },
   {
-   "row": "31809",
-   "id": "GATE-FETCH-COMPLETE-0013",
-   "lane": "learning",
-   "dl": "01:15",
-   "mins": 7
+   "row": "31722",
+   "id": "ESC-LIVE-PROMO-DIVERGE",
+   "lane": "main",
+   "dl": "01:40",
+   "mins": 22
   }
  ],
  "oldest10": [
   {
-   "row": "10398",
-   "id": "DASH-PLANREADY-DIVERGE-0013",
+   "row": "3639",
+   "id": "ATOM-B044-3",
    "lane": "dispatcher",
-   "updated": "2026-12-14 00:06 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "10618",
-   "id": "DASH-FUTURE-BYPASS-0051",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:07 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "27857",
-   "id": "UPDF-APPLY-U03-17",
-   "lane": "context",
-   "updated": "2026-12-14 00:07 EST",
-   "age_h": 1.0
-  },
-  {
-   "row": "8464",
-   "id": "UALT-ABUNIT-1",
-   "lane": "context",
-   "updated": "2026-12-14 00:12 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "29212-R",
-   "id": "UPDF-APPLY-U02-5-R",
-   "lane": "context",
-   "updated": "2026-12-14 00:18 EST",
-   "age_h": 0.8
-  },
-  {
-   "row": "19800",
-   "id": "AUDIO-B103-4",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:23 EST",
-   "age_h": 0.8
-  },
-  {
-   "row": null,
-   "id": "ESC-FIRST-2240-R",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:24 EST",
+   "updated": "2026-12-14 00:38 EST",
    "age_h": 0.7
   },
   {
-   "row": "5674",
-   "id": "GHOST-ACTIVITY-0015",
+   "row": "3640",
+   "id": "ATOM-B044-4",
    "lane": "dispatcher",
-   "updated": "2026-12-14 00:25 EST",
+   "updated": "2026-12-14 00:38 EST",
    "age_h": 0.7
   },
   {
-   "row": "22823",
-   "id": "NS-DIFF-TO-ROWS",
+   "row": "3641",
+   "id": "ATOM-B044-5",
    "lane": "dispatcher",
-   "updated": "2026-12-14 00:27 EST",
-   "age_h": 0.7
-  },
-  {
-   "row": "3625",
-   "id": "ATOM-B040-2",
-   "lane": "dispatcher",
-   "updated": "2026-12-14 00:30 EST",
+   "updated": "2026-12-14 00:40 EST",
    "age_h": 0.6
+  },
+  {
+   "row": "3645",
+   "id": "ATOM-B046-1",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:40 EST",
+   "age_h": 0.6
+  },
+  {
+   "row": "3646",
+   "id": "ATOM-B047-1",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:40 EST",
+   "age_h": 0.6
+  },
+  {
+   "row": "3649",
+   "id": "ATOM-B048-3",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:45 EST",
+   "age_h": 0.6
+  },
+  {
+   "row": "3650",
+   "id": "ATOM-B049-1",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:46 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "3647",
+   "id": "ATOM-B048-1",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:47 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "3648",
+   "id": "ATOM-B048-2",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:47 EST",
+   "age_h": 0.5
+  },
+  {
+   "row": "32324",
+   "id": "GATE-CLAIMREVIEW-EMPTY-0043",
+   "lane": "dispatcher",
+   "updated": "2026-12-14 00:47 EST",
+   "age_h": 0.5
   }
  ],
- "load_ratio": 1.35,
+ "load_ratio": 2.69,
  "pdf": {
   "U01": {
    "ver": "v9",
