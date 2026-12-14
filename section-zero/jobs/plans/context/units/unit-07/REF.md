@@ -78,3 +78,31 @@
 # Desc/spec-specified head counts (desc_v3.json moves + spec_u07_v3.py 13-home geometry, NOT image counts): P9 B071 13 faint thin home shafts into 1 thick house arrow (+ boat bundle boatness/boats/houseboat, head count unstated) verdict arrow-ok-by-desc stands; P10 B076 3 material sub-bundles x 3 short arrows = 9 step heads at house tip; P11 B076 3 material steps dimmed at tip + 3 origin copies = 6 step heads; P12 B073 1 bright home step at houseboat tip + dim material steps (count unstated); P13 B073 3 purpose steps (patrol/sport/transport); P14 B075.1 4 purpose steps bright+labelled (home/patrol/sport/transport); P15 B072 1 house arrow + material steps + boat bundle + purpose steps (counts unstated). No P10-P15 panel states 13 individual heads: bundle-exempt-by-desc verdicts stand, overlap risk P10/P14/P15 at house tip stands (fresh_check_v3b).
 # REF arrow recompute unchanged: 8/13 counted-ok + B071 desc-ok = 9/13 desc-or-counted, B076/B073/B075.1/B072 bundle-exempt-by-desc 4/13, image count OPEN all P9-P15, caption B081 20.5/B079 20.0 CPS over cap unchanged. No 99 claim until binaries land in shared space + image count + caption fix.
 # gaps_closed=0 gaps_opened=1 (binaries missing) json_writes=0 plan_ready=no status count-note token exec0721-1214
+
+# ASSEMBLY 2026-12-14 07:28 EST Forward fwd0723-1214 Unit 7 renderable-frame inventory + panel-to-standard gap list (Main n-1331 dl07:35 flip owner Reviews ONLY; Execute n-1334 binaries blocker; r-516 one outcome Unit7 PDF real 99)
+# CORRECTION owned: PREP3 fwd0713 'landed v3 renders / frames renderable now' was WRONG in shared space (Execute exec0721 tree+Drive check, re-verified this wake GH tree head c3e392db: unit-07/ root has no p*.jpg/PDF, render_v3/ logs+json only, out/ boxes only per exec0721). fresh_check_v3b 20 CONFIRMED checked a builder-local PDF sha256 4233e804. No panel binary is renderable/checkable from shared space today: inventory below is desc/spec/script inventory, NOT image proof. Score -2 for the wrong claim.
+# RENDER PATH present in shared tree (oids at head c3e392db): desc_v3.json 2a38090a, spec_u07_v3.py 6256608c, geom_u07_v3.py 008406db, blender_u07_v3.py 8b0fd317, compose_u07_v3.py ce3e8f35, build_pdf_u07.py 5f904bb4, render_u07_v3.sh 4ad726f7, chk_u07_v3.py a6a5d439, fresh_check_v3b.md ed95fcd4, STANDARDS.md 0a1ec3ff (unit-07 local). VISUAL_GRAMMAR_STANDARD.md NOT found at plans/, plans/hq/, plans/context/, jobs/, plans/shared/ this wake - Ravi/Main name its repo path; panel-to-standard check below uses fresh_check_v3b criteria + desc moves as interim, standard check OPEN, no 99 claim.
+# INVENTORY panel|beat|img|t|frame_t|binary_shared|gap_to_99
+# P1|B066|p01.jpg|433.37-436.57|435.6|ABSENT|arrow 13 counted v3b; binary absent
+# P2|B066|p02.jpg|436.57-439.37|438.9|ABSENT|arrow 13 counted; binary absent
+# P3|B067|p03.jpg|439.87-443.67|441.8|ABSENT|arrow 13 counted; binary absent
+# P4|B067|p04.jpg|443.67-444.87|444.3|ABSENT|arrow 13 counted; binary absent
+# P5|B068|p05.jpg|445.37-447.57|446.5|ABSENT|13+allowed material arrow counted; binary absent
+# P6|B068|p06.jpg|447.57-450.17|448.4|ABSENT|arrow 13 counted; binary absent
+# P7|B068.1|p07.jpg|450.67-452.87|451.8|ABSENT|13 counted; bundle blunt stubs ~160px, bend/depth flat (v3b risk); binary absent
+# P8|B068.1|p08.jpg|452.87-456.07|454.5|ABSENT|13 counted; same bundle/bend risk; binary absent
+# P9|B071|p09.jpg|456.57-461.77|459.2|ABSENT|13 shafts desc-only, image count OPEN; binary absent
+# P10|B076|p10.jpg|462.27-464.87|463.6|ABSENT|bundle-exempt desc, step-head overlap risk, clearance11.0; binary absent
+# P11|B076|p11.jpg|464.87-469.27|467.1|ABSENT|bundle-exempt desc, clearance26.9; binary absent
+# P12|B073|p12.jpg|469.77-472.97|471.4|ABSENT|bundle-exempt desc, clearance9.0 tight; binary absent
+# P13|B073|p13.jpg|472.97-476.57|474.8|ABSENT|bundle-exempt desc, clearance15.0; binary absent
+# P14|B075.1|p14.jpg|477.07-480.67|478.9|ABSENT|bundle-exempt desc, overlap risk, clearance11.4; binary absent
+# P15|B072|p15.jpg|481.17-483.77|482.5|ABSENT|bundle-exempt desc, overlap risk, clearance9.0 tight; binary absent
+# P16|B078|p16.jpg|484.27-487.27|485.8|ABSENT|13 labelled counted; binary absent
+# P17|B081|p17.jpg|487.77-490.57|489.2|ABSENT|13 counted; caption B081 20.5 CPS over cap; binary absent
+# P18|B081|p18.jpg|490.57-494.57|492.6|ABSENT|13 counted; caption B081 over cap; binary absent
+# P19|B082|p19.jpg|495.07-497.87|496.5|ABSENT|13 counted; binary absent
+# P20|B079|p20.jpg|498.37-502.37|500.4|ABSENT|13+faint counted; caption B079 20.0 CPS over cap; binary absent
+# TOTALS: panels 20/20 desc-present, beats 13/13, binaries shared 0/20, PDF shared 0, fresh_check_v3b 20 CONFIRMED builder-local only, arrow counted-ok 8/13 + B071 desc-ok + 4/13 bundle-exempt-desc, image count OPEN P9-P15, caption mismatch B081 20.5/B079 20.0 CPS, keepout desc_v3 (prior consolidation exit1) OPEN.
+# NEXT ATOMIC (owner builder/Execute render slot, flip Learning; Forward does not self-flip): run render_u07_v3.sh + compose_u07_v3.py + build_pdf_u07.py from shared scripts, land p01-p20.jpg + unit-07-storyboard-v3.pdf (or v4) into unit-07/ shared tree/Drive with sha256, then Execute image head-count P9-P15, then Reviews audit this assembly. If Blender/render slot unavailable, builder uploads existing local binaries - either route closes binaries 0/20. dl next Forward/Execute wake; Main re-date if render >1 wake.
+# gaps_closed=0 gaps_opened=0 (binaries gap already opened exec0721) json_writes=0 plan_ready=no status assembly-note token fwd0723-1214
