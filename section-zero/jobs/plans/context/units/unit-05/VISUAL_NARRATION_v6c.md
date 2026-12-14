@@ -18,7 +18,7 @@ One continuous orbit carries the camera from the speed-print view to a three-qua
 The camera swings onto the axis of the new direction: the same arrows, now seen head-on from beyond their tips, which is the second photograph's pattern. The shared origin starts to recede straight back (P10, P11). PLANNED (no panel yet, flag F8): a ghost of the workshop print's frame surrounds the fan and dissolves outward on "In here, there is".
 
 ## B052.1 · the slow reveal (~10 s, proposed slot)
-"Look closer": a three-second push-in on the held tips. The camera then eases well off the axis, about thirty-five degrees, so every cone shows its side. The shafts show depth and run back behind the tips, fading into the dark before they could meet: no meeting point is in frame and nothing glows (P123; v5's P13 still shows the hub this removes). "Their origin is much, much farther away": the far origin glows small on the left of frame.
+"Look closer": a three-second push-in on the held tips. The camera then eases well off the axis, about thirty-nine degrees, so every cone shows its side. The shafts show depth and run back behind the tips, fading into the dark before they could meet: no meeting point is in frame and nothing glows (P123; v5's P13 still shows the hub this removes). "Their origin is much, much farther away": the far origin glows small on the left of frame.
 
 ## B053 · the sideways turn, zoom out then in (0–5 s)
 The camera pulls WAY back to a side view of the whole shaft. The bundle is about a hundred units long, and the tips differ by about three percent of that: one needle, one direction. That is the deliberate zoom-out, the moment to minimise variation. Then the camera dollies back in to the tips, where the small separation the far shot hid becomes readable.
@@ -90,13 +90,13 @@ Film frame: the head-on fan of thirteen arrows round a soft origin glow. Its arr
 Held head-on frame at the end of the recede, with faint recede rings. Flag F8: "no room in the workshop / in here there is" has no picture. PLANNED (no panel yet, flag F8): a ghost of the print frame round the fan that dissolves outward on "In here, there is".
 
 ## P12 — B052.1 0.0–3.0 s
-"Look closer": a slow push-in, head-on, on the same thirteen tips, the shafts running straight back behind them. Flag F9: some head-on cones read as balls. PLANNED for this shot (flag F9): turn the camera off the axis far enough that every head shows a side. At about nine degrees the heads still read end-on (v6b check), so the target is the thirty-five to thirty-eight degrees that P123 and P114 show.
+"Look closer": a slow push-in, head-on, on the same thirteen tips, the shafts running straight back behind them. Flag F9: some head-on cones read as balls. PLANNED for this shot (flag F9): turn the camera off the axis far enough that every head shows a side. At about nine degrees the heads still read end-on (v6b check), so the target is the thirty-eight to thirty-nine degrees that P114 and P123 show.
 
 ## P13 — B052.1 3.0–6.0 s
 Reveal 1/4: the camera eases off the axis and the shafts begin to show depth. Flag F10: a bright hub where they cross reads as "they start here", just before "They don't start here". The target removes that glow and lets the shafts run on: shown in P123.
 
 ## P123 — B052.1 3.0–6.0 s (TARGET)
-TARGET for flags F10 and F9 (v6c re-render). The camera has eased about thirty-five degrees off the axis, so every cone shows its side, as in P114. The thirteen lit shafts are solid just behind their tips, then fade into the dark over the next stretch; the far origin sixty units back lies outside the frame, so no meeting point and no glow appear. The only glow comes later, the real far origin in P14.
+TARGET for flags F10 and F9 (v6c re-render). The camera has eased about thirty-nine degrees off the axis, so every cone shows its side, as in P114. The thirteen lit shafts are solid just behind their tips, then fade into the dark over the next stretch; the far origin sixty units back lies outside the frame, so no meeting point and no glow appear. The only glow comes later, the real far origin in P14.
 
 ## P14 — B052.1 6.0–10.0 s
 Reveal 2/4: the camera steps back to a high three-quarter view, with the tips on the right and the shafts converging on a small far origin on the left, revealed on "much, much farther away". It holds about two seconds.

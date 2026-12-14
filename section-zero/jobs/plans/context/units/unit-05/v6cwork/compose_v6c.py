@@ -96,8 +96,8 @@ def p107():
         if '@' in n or n.startswith(('axis', 'sphere')): continue
         if n == 'cutter': continue   # v6c: the print has no cutter tag (P2: unlabelled dot; P101: 12 tags), so its arrow stays untagged here too
         im = tag(im, px(v), n, size=19, alpha=0.5)
-    band(im, 'B049.1 (silent) · the print is gone; the camera has eased from top-down to a low oblique angle, so the 13 arrows stand as objects. '
-             'The print\'s 12 tags ride with their tips, dimmed; the cutter arrow stays untagged, as on the print (F2, F3)').save(os.path.join(OUT, 'p107.jpg'), quality=92)
+    band(im, 'B049.1 (silent) · print gone; camera eased from top-down to a low oblique angle, the 13 arrows stand as objects. '
+             'The print\'s 12 tags ride with their tips, dimmed; cutter stays untagged, as on the print (F2, F3)').save(os.path.join(OUT, 'p107.jpg'), quality=92)
 
 def p121():
     """F6 + F4: B051 one continuous orbit from the print camera to a 3/4 view; same arrows, same colours, tags ride on their own tips."""
@@ -107,15 +107,19 @@ def p121():
     for k in range(3):
         fr = Image.open(os.path.join(R, 'p%d.png' % (1210 + k))).convert('RGB').resize((W, HH), Image.LANCZOS)
         pj = json.load(open(os.path.join(R, 'p%d.proj.json' % (1210 + k))))
-        PLACED.clear()
-        for n in ('runabout', 'speedboat', 'trireme', 'carrack', 'houseboat'):   # five tags followed through the move (all 13 ride in film)
-            fr = tag(fr, px(pj[n]), n, size=30)
-        if k == 2:
+        PLACED.clear(); labs_ax = []
+        if k == 2:   # v6c: axis labels + the vertical speed axis are reserved BEFORE the tags, so no tag covers the speed cone or its label
+            hf = ImageFont.truetype(HAND, 36); dd = ImageDraw.Draw(fr)
             for a in ('size', 'history', 'speed'):
                 if 'axis-' + a not in pj: continue
-                x_, y_ = px(pj['axis-' + a])
-                if a == 'speed': x_, y_ = x_ + 14, max(y_ - 6, 132)   # v6c: label beside the speed cone, kept inside the crop (crop top = 126)
-                ImageDraw.Draw(fr).text((x_, y_), a, font=ImageFont.truetype(HAND, 34), fill=(205, 212, 224))
+                x_, y_ = px(pj['axis-' + a]); tw = dd.textlength(a, font=hf)
+                if a == 'speed':
+                    ox, oy = px(pj['origin']); x_, y_ = x_ - tw - 20, max(y_ - 4, 140)   # label left of the speed cone, inside the crop (top 126)
+                    PLACED.append((ox - 22, y_ - 6, ox + 22, oy - 40))                     # the speed shaft + cone column
+                PLACED.append((x_ - 6, y_ - 4, x_ + tw + 6, y_ + 48)); labs_ax.append((x_, y_, a))
+        for n in ('runabout', 'speedboat', 'trireme', 'carrack', 'houseboat'):   # five tags followed through the move (all 13 ride in film)
+            fr = tag(fr, px(pj[n]), n, size=30)
+        for x_, y_, a in labs_ax: ImageDraw.Draw(fr).text((x_, y_), a, font=ImageFont.truetype(HAND, 36), fill=(214, 220, 232))
         x, y = [(20, 104), (540, 104), (20, 104 + fh + 40)][k]; fr = fr.crop((224, 126, 1056, 594)); im.paste(fr.resize((fw, fh), Image.LANCZOS), (x, y)); d.rectangle([x, y, x + fw, y + fh], outline=(90, 110, 140), width=2)
         d.text((x + 4, y + fh + 6), labs[k], font=fnt(20, False), fill=(200, 210, 225))
         if k == 0: d.polygon([(x + fw + 6, y + fh // 2 - 10), (x + fw + 26, y + fh // 2), (x + fw + 6, y + fh // 2 + 10)], fill=(255, 243, 196))
@@ -126,8 +130,8 @@ def p121():
     banner(im); im.save(os.path.join(OUT, 'p121.jpg'), quality=92)
 
 def p123():
-    wrap(123, 'p123.jpg', 'B052.1 "Keep the tips where they are, and follow the arrows back": camera ~35° off the axis, every cone shows its side; '
-                         'the shafts run back behind the tips and fade into the dark before they meet. No meeting point, no glow (F9, F10)')
+    wrap(123, 'p123.jpg', 'B052.1 "Keep the tips where they are, and follow the arrows back": camera ~39° off axis, cones show their sides; '
+                         'shafts fade into the dark; far origin out of frame: no meeting point, no glow (F9, F10)')
 
 def p133():
     """F15: kind·ness / dark·ness / boat·ness stacked as a column, the ·ness parts aligned; boat· is the odd one out."""

@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "ESC-FIRST-2240",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-FIRST-2240.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/ESC-FIRST-2240.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-FIRST-2240.md": [
+    0,
+    2960
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ESC overflow first + front-matter field merge + U04 v7 99 + L-694",
+  "enqueued_at": 1797221167.3343208
+ },
+ {
+  "job_id": "UPDF-U05-V6-HADI2141",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/VISUAL_NARRATION_v6c.md",
+   "context/units/unit-05/consolidation_v6c.json",
+   "context/units/unit-05/fresh_check_v6_independent.md",
+   "context/units/unit-05/v6cwork/compose_v6c.py",
+   "context/units/unit-05/v6cwork/gate_v6c.txt",
+   "context/units/unit-05/v6cwork/make_shots_v6c.py",
+   "context/units/unit-05/v6cwork/run_v6c.sh",
+   "context/units/unit-05/v6cwork/scene_u05_v6c.py",
+   "context/units/unit-05/v6cwork/shots_u05_v6c.json",
+   "context/units/unit-05/v6cwork/transcript_page.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v6c.md": [
+    26679,
+    26679
+   ],
+   "fresh_check_v6_independent.md": [
+    25285,
+    29530
+   ],
+   "transcript_page.md": [
+    0,
+    1997
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U5 v6c: fix re-check round 2 OFF 5",
+  "enqueued_at": 1797221245.8411715
+ },
+ {
+  "job_id": "GAPCLOSE-FWD2013-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-FWD2013-1213.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong1: pause audit measurement verified, refined B066 values noted",
+  "enqueued_at": 1797221291.9593587
+ },
+ {
+  "job_id": "SHARED-GEMINI-APPLY-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26257.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 26257 effective yes ok5 wrong0",
+  "enqueued_at": 1797221303.4538834
+ },
+ {
+  "job_id": "SYNC-MERGE-2310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26537.md",
+   "jobs/ctx/GAPCLOSE-LEARN2017-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN2015-1213.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2310",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-04/desc_v7.json",
+   "context/units/unit-05/v6cwork/narr_sections_only.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "narr_sections_only.md": [
+    0,
+    10801
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

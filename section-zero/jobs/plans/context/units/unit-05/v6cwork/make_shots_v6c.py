@@ -41,8 +41,8 @@ S.append(p)
 p = dict(old[103]); p.update(panel=107, eye=[-0.283, -6.6, 3.6], target=[-0.1, 0.4, 0.25], lens=52, core=0.0001, spheres=[dict(c=[0, 0, 0.25], r=0.05, strength=12, name='origin')], why='P107 B049.1 end: camera eased from top-down to oblique; tags ride with tips')
 S.append(p)
 # P123 (B052.1) off-axis, shafts run far back, no glow at any crossing
-S.append(dict(panel=123, kind='straight', axis=[1, 0, 0], T0=[0, 0, 0], D=60, R=1.6, samples=24, res=[960, 540], eye=[7.6, -5.6, 1.4], target=[0.3, 0.1, 0.0], lens=40, r=0.029, core=0.001, fade=[3.5, 9.0, 8],
-              why='P123 v6c B052.1: camera ~35 deg off the axis (cones show their sides, as P114); shafts full only near the tips then fade to nothing (fade=[full, fade length, steps]); far origin 60 units back, outside the frame; no glow anywhere'))
+S.append(dict(panel=123, kind='straight', axis=[1, 0, 0], T0=[0, 0, 0], D=60, R=1.6, samples=24, res=[960, 540], eye=[7.6, -5.6, 1.4], target=[0.3, 0.1, 0.0], lens=40, r=0.029, core=0.001, fade=[3.5, 9.0, 18],
+              why='P123 v6c B052.1: camera ~39 deg off the axis (measured acos 7.3/9.37; cones show their sides, as P114); shafts full only near the tips then fade to nothing (fade=[full, fade length, steps]); far origin 60 units back, outside the frame; no glow anywhere'))
 # P141 base (B056 3.5-6.6 s, settled near head-on): same marker as P114, no far-origin glow, 9 deg off-axis (F9)
 p = dict(old[114]); p.update(panel=1141, gcore=0, r=0.03, mcore=0.13, mstrength=8, malpha=0.7, eye=[9.5, 1.6, 1.1], target=[-2.6, 0, 0], lens=40, stem_strength=0.5, stem_alpha=0.5,
          why='P141 base v6b: one marker, global origin hidden, ~9 deg off-axis')

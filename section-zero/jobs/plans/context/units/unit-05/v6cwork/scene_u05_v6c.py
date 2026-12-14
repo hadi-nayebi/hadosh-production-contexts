@@ -216,7 +216,7 @@ def build(shot):
                 arrow([s0, tip], hexrgb(wd['col']), r=shot.get('r', 0.014), strength=st, head=shot.get('head'))
                 for k in range(nst):
                     a0 = s0 - u * (fd * k / nst); a1 = s0 - u * (fd * (k + 1) / nst); al = 0.85 * (1 - (k + 0.5) / nst) ** 1.6
-                    tube([a0 + u * 0.01, a1], shot.get('r', 0.014), emis(hexrgb(wd['col']), st * max(0.15, 1 - k / nst), max(0.03, al), True))
+                    tube([a0, a1], shot.get('r', 0.014), emis(hexrgb(wd['col']), st * max(0.15, 1 - k / nst), max(0.03, al), True))
             else:
                 arrow([F, tip], hexrgb(wd['col']), r=shot.get('r', 0.014), strength=st, head=shot.get('head'), alpha=shot.get('alpha', 1.0))  # v5: alpha<1 = the coloured arrows visibly dim (P22-P24, fresh v8 note)
             proj[wd['name']] = list(world_to_camera_view(sc, cam, tip))[:2]
