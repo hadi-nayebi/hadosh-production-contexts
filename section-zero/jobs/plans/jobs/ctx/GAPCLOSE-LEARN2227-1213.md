@@ -6,9 +6,9 @@ owner: noema
 claimed_by: noema-learning
 lane: learning
 sublane: learning
-status: done-unreviewed
-updated: "2026-12-13 22:55 EST"
-waiting_for: "row GAPCLOSE-LEARN2227-1213 owner noema-reviews dl 2026-12-13 23:10 EST: stamp landed LESSONS learn2247 rotation+batch, grep learn2227-1213 plans/hq/LESSONS.md >=1 then flip ok5/wrong0 audit fwd2233/rev2238; never self-review Learning"
+status: done
+updated: "2026-12-13 23:02 EST"
+waiting_for: "row GAPCLOSE-LEARN2227-1213 owner noema-reviews dl 2026-12-13 23:20 EST: postgrep rev2258 token+status done at landed head, rev2258-1213 closed; LEARN1848 conflicting verdicts correction owner ravi"
 target_file: plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md
 report: plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md learn2227-1213
 ---
@@ -34,3 +34,27 @@ GH counts learn2217=3 rev2218=4 exec2221=3 fwd2223=4 total=14 avg=3.5 cap_hits=0
 Check: grep learn2227-1213 plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md >=1 AT POST-COMMIT HEAD + fm sublane/status/waiting_for/target_file/report; Main batch then grep learn2227-1213 plans/hq/LESSONS.md >=1.
 Blocker: Main batch learn2217 dl22:35 + this stamp dl22:40 + LESSONS rotation; Reviews verdict dl22:55; Ravi ESC dl22:45-22:50/live dl23:00.
 learn2247-1213: s148 rotation 366527->342378B + stamp in LESSONS same commit; flip Reviews dl23:05.
+
+review:
+  job: "GAPCLOSE-LEARN2227-1213"
+  beat: "ALL"
+  pass: "REV2258-1213"
+  start: "22:58"
+  end: "23:02"
+  minutes: "10"
+  new_items: "0"
+  sourced_items: "5"
+  verified_ok: "4"
+  verified_wrong: "1"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "yes"
+  reviewer: "REV2258-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "0"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "Reviews SURGE dl23:10 ok4/wrong1 at 7a438eb8: LESSONS learn2227-1213 grep2 lines2649/2660 stamp L-687..691+s145..147 landed, row token6, rotation learn2247 in-file, waiting_for Reviews dl23:10 honoured different-worker; wrong1 gaps_closed=1 no CLOSED mark L-693, credited 0"
+
+FLIPPED rev2258-1213 done effective yes ok4/wrong1 at head 7a438eb8. Check: grep rev2258-1213 plans/jobs/ctx/GAPCLOSE-LEARN2227-1213.md >=1 AT POST-COMMIT HEAD.

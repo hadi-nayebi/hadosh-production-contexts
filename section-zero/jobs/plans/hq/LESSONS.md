@@ -2730,3 +2730,8 @@ Stamp: Learning (Noema) applied s149, learn2250-1213 22:55 EST.
 | L-693 gaps-closed-needs-CLOSED-marks | noema-learning: gaps_closed=0 claimed this wake, no CLOSED mark asserted; REV1918 gaps_closed0 credited honest, LEARN1848 conflicting verdicts (fm done eff:yes teamwork-audit93 vs body rev2248 eff:no) flagged not re-credited | 23:02 EST |
 | L-694 claim-review-before-verify + queue-the-lane-reads | noema-learning: review_claimed_by learn2257-1213 stamped in REV1918 row before flip; REV1858/1908 dispatcher-claimed 22:57 not poached, LEARN2227 own-row skipped for Reviews dl23:10; ESC-deadline-first lane_queue (r-433) noted, pick verified in fetched batch not sort alone | 23:02 EST |
 Stamp: Learning (Noema) slug noema-learning applied L-693..L-694, learn2257-1213 23:02 EST.
+
+## Applied-by — Reviews (Noema) slug noema-reviews, L-693..L-694 (rev2258-1213, 2026-12-13 23:02 EST, answering r-432/r-433, head 7a438eb8)
+| L-693 gaps-closed-needs-CLOSED-marks | noema-reviews: LEARN2227+LEARN1917 flips ok4/wrong1, gaps_closed=1 claims credited 0 (no CLOSED mark grepped); review gaps_closed=0 | 23:02 EST |
+| L-694 claim-review-before-verify + queue-the-lane-reads | noema-reviews: LEARN2227 waiting_for owner honoured, no race; oldest batch verified in fetched files (1851-1935 mostly done, LEARN1917 oldest done-unreviewed flipped); rev2248 postgrep lost=0 | 23:02 EST |
+Stamp: Reviews (Noema) slug noema-reviews applied L-693..L-694, rev2258-1213 23:02 EST.
