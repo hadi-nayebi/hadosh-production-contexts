@@ -6,9 +6,13 @@
 # (about one in six, chosen by a fixed hash of floor, column and the city's seed 7).
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 import math
+import sys
 SRC = '/home/claude/q4/wt/assets/u3/win_facade_close.webp'
-OUT = '/home/claude/q4/wt/assets/world/hero_facade.png'
-W, H, ppm = 46, 26, 40
+# defaults: the act 2 hero facade. Arguments: OUT W H window-centres lit-share (the act 3 building: 2017_facade.png 30 18 15 0)
+OUT = '/home/claude/q4/wt/assets/world/' + (sys.argv[1] if len(sys.argv) > 1 else 'hero_facade.png')
+W, H, ppm = (int(sys.argv[2]), int(sys.argv[3]), 40) if len(sys.argv) > 3 else (46, 26, 40)
+SHOPS = [float(v) for v in sys.argv[4].split(',')] if len(sys.argv) > 4 else [11.75, 19.25, 26.75, 34.25]
+LIT = int(sys.argv[5]) if len(sys.argv) > 5 else 166    # lit windows per 997 (166: about one in six, the city's rule)
 src = Image.open(SRC).convert('RGB'); sw, sh = src.size
 # a clean stone patch: left of the window, between two horizontal joints (thumbnail x 125-235, y 48-264 of 960x540)
 k = sw/960
@@ -45,10 +49,10 @@ def surround(x0, x1, y0, y1, sill=0.22, lint=0.18):
     d.rectangle([X(x0 - 0.35), Y(y0), X(x1 + 0.35), Y(y0 - sill)], fill=stone_hi)
     d.line([(X(x0 - 0.35), Y(y0 - sill)), (X(x1 + 0.35), Y(y0 - sill))], fill=(4, 6, 12, 255), width=3)   # the sill's shadow line
 # upper floors on the city grid
-for fl in range(3, 7):
+for fl in range(3, int((H - 0.5)/3.4 - 0.78) + 1):   # every floor whose window top stays 0.5 m under the roof
     for cl in range(int(W/3.0)):
         x0 = (cl + 0.22)*3.0; x1 = (cl + 0.78)*3.0; y0 = fl*3.4 + 0.28*3.4; y1 = fl*3.4 + 0.78*3.4
-        lit = ((fl*73856093) ^ (cl*19349663) ^ (7*83492791)) % 997 < 166   # the documented seed 7, about one window in six
+        lit = ((fl*73856093) ^ (cl*19349663) ^ (7*83492791)) % 997 < LIT   # the documented seed 7, about one window in six
         surround(x0, x1, y0, y1, 0.12, 0.10)
         if lit:
             for yy in range(Y(y1), Y(y0)):
@@ -58,7 +62,7 @@ for fl in range(3, 7):
         else:
             d.rectangle([X(x0), Y(y1), X(x1), Y(y0)], fill=(10, 14, 26, 255))
 # the four shop windows, cut out (the rooms are separate plates behind them)
-for cx in [11.75, 19.25, 26.75, 34.25]:
+for cx in SHOPS:
     surround(cx - 3, cx + 3, 4.2, 7.8)
     d.rectangle([X(cx - 3), Y(7.8), X(cx + 3) - 1, Y(4.2) - 1], fill=(0, 0, 0, 0))
 # the shop floor below: a dark recessed base course

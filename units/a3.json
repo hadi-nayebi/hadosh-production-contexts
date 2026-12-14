@@ -1,0 +1,778 @@
+{
+ "type": "group",
+ "id": "a3",
+ "chapter": "Origin",
+ "time": [
+  "@L18:start",
+  "@L24:start"
+ ],
+ "children": [
+  {
+   "type": "pin",
+   "id": "g17",
+   "at3d": [
+    -299.81,
+    5.76,
+    -20.4
+   ],
+   "scaleWithDepth": 4.3,
+   "in": {
+    "at": "@L18.need:end",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@L19.building",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Google · 2017",
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    }
+   ],
+   "why": "S18: the paper's source and year, on the glass under the paper as the title is finished"
+  },
+  {
+   "type": "pin",
+   "id": "grail",
+   "at3d": [
+    -300.0,
+    6.315,
+    -20.4
+   ],
+   "scaleWithDepth": 7.8,
+   "out": {
+    "at": "@L20.learning-0.3",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      0
+     ],
+     "text": "The cat sat on the mat.",
+     "words": [
+      {
+       "text": "The",
+       "t": 104.69
+      },
+      {
+       "text": "cat",
+       "t": 104.78
+      },
+      {
+       "text": "sat",
+       "t": 104.87
+      },
+      {
+       "text": "on",
+       "t": 104.96
+      },
+      {
+       "text": "the",
+       "t": 105.05
+      },
+      {
+       "text": "mat.",
+       "t": 105.14
+      }
+     ],
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    },
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      80
+     ],
+     "text": "in French: …",
+     "in": {
+      "at": 105.47000000000003,
+      "dur": "std",
+      "preset": "fade"
+     }
+    }
+   ],
+   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "once",
+   "at3d": [
+    -301.442,
+    6.0,
+    -20.4
+   ],
+   "scaleWithDepth": 7.8,
+   "out": {
+    "at": "@L21.so",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Once upon a",
+     "words": [
+      {
+       "text": "Once",
+       "t": 109.15
+      },
+      {
+       "text": "upon",
+       "t": 109.31
+      },
+      {
+       "text": "a",
+       "t": 109.47
+      }
+     ],
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    },
+    {
+     "type": "text",
+     "tier": "amberL",
+     "at": [
+      406.1,
+      0
+     ],
+     "text": "time",
+     "words": [
+      {
+       "text": "time",
+       "t": 110.72
+      }
+     ],
+     "wrap": 400
+    }
+   ],
+   "why": "S20: 'learning to predict the next word': a sentence a person began (cream) and the next word the model writes (amber), on 'next word' (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "attA",
+   "at3d": [
+    -301.931,
+    6.0,
+    -20.4
+   ],
+   "scaleWithDepth": 7.8,
+   "out": {
+    "at": "@N29.finish-0.2",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Once upon a time",
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     },
+     "in": {
+      "at": 118.54,
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      564.7,
+      14,
+      170,
+      8
+     ],
+     "radius": 4,
+     "fill": "#f2a64a",
+     "in": {
+      "at": 118.84,
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "amberL",
+     "at": [
+      565.8,
+      0
+     ],
+     "text": "there",
+     "words": [
+      {
+       "text": "there",
+       "t": 124.5
+      }
+     ],
+     "wrap": 400
+    }
+   ],
+   "why": "S22: a sentence and the blank after it; streams from each earlier word into the blank, widest from the words that matter most; the next word is written on 'predicting the next word' (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "attB",
+   "at3d": [
+    -302.161,
+    6.0,
+    -20.4
+   ],
+   "scaleWithDepth": 7.8,
+   "out": {
+    "at": "@N29.horse",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "I tied my boat at the",
+     "words": [
+      {
+       "text": "I",
+       "t": 126.98
+      },
+      {
+       "text": "tied",
+       "t": 127.04
+      },
+      {
+       "text": "my",
+       "t": 127.3
+      },
+      {
+       "text": "boat",
+       "t": 127.62
+      },
+      {
+       "text": "at",
+       "t": 127.94
+      },
+      {
+       "text": "the",
+       "t": 128.14
+      }
+     ],
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      652.3,
+      14,
+      170,
+      8
+     ],
+     "radius": 4,
+     "fill": "#f2a64a",
+     "in": {
+      "at": 125.85999999999999,
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "amberL",
+     "at": [
+      661.2,
+      0
+     ],
+     "text": "dock",
+     "words": [
+      {
+       "text": "dock",
+       "t": 130.28
+      }
+     ],
+     "wrap": 400,
+     "out": {
+      "at": 130.98,
+      "dur": "quick"
+     }
+    }
+   ],
+   "why": "S22: 'finish the sentence': typed as it is read; 'dock' is written as the narration says it (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "attC",
+   "at3d": [
+    -302.252,
+    6.0,
+    -20.4
+   ],
+   "scaleWithDepth": 7.8,
+   "out": {
+    "at": "@N30.the-0.2",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "I tied my horse at the",
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     },
+     "in": {
+      "at": 131.92,
+      "dur": "quick",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      686.9,
+      14,
+      170,
+      8
+     ],
+     "radius": 4,
+     "fill": "#f2a64a",
+     "in": {
+      "at": 131.92,
+      "dur": "quick",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "amberL",
+     "at": [
+      702.9,
+      0
+     ],
+     "text": "post",
+     "words": [
+      {
+       "text": "post",
+       "t": 133.46
+      }
+     ],
+     "wrap": 400
+    }
+   ],
+   "why": "S22: 'change boat to horse': the word changes, the streams move with it, and 'post' is written (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "trans",
+   "at3d": [
+    -300.0,
+    6.0,
+    -20.4
+   ],
+   "scaleWithDepth": 7.8,
+   "out": {
+    "at": "@L23.the-0.2",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -215
+     ],
+     "text": "The cat sat on the mat.",
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     },
+     "in": {
+      "at": 136.16999999999996,
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      -80
+     ],
+     "text": "Die Katze saß auf der Matte.",
+     "words": [
+      {
+       "text": "Die",
+       "t": 137.85
+      },
+      {
+       "text": "Katze",
+       "t": 137.92
+      },
+      {
+       "text": "saß",
+       "t": 137.99
+      },
+      {
+       "text": "auf",
+       "t": 138.06
+      },
+      {
+       "text": "der",
+       "t": 138.13
+      },
+      {
+       "text": "Matte.",
+       "t": 138.2
+      }
+     ],
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    },
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      -15
+     ],
+     "text": "28.4 BLEU · a new record",
+     "in": {
+      "at": 139.98999999999998,
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      120
+     ],
+     "text": "Le chat était assis sur le tapis.",
+     "words": [
+      {
+       "text": "Le",
+       "t": 138.51
+      },
+      {
+       "text": "chat",
+       "t": 138.58
+      },
+      {
+       "text": "était",
+       "t": 138.65
+      },
+      {
+       "text": "assis",
+       "t": 138.72
+      },
+      {
+       "text": "sur",
+       "t": 138.79
+      },
+      {
+       "text": "le",
+       "t": 138.86
+      },
+      {
+       "text": "tapis.",
+       "t": 138.93
+      }
+     ],
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    },
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      185
+     ],
+     "text": "41.8 BLEU · a new single-model record",
+     "in": {
+      "at": 140.23999999999998,
+      "dur": "std",
+      "preset": "fade"
+     }
+    }
+   ],
+   "why": "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records' (written on the 2017 window's glass)"
+  },
+  {
+   "type": "counter",
+   "id": "yearc",
+   "tier": "title",
+   "at": [
+    960,
+    190
+   ],
+   "format": {
+    "style": "year"
+   },
+   "tracks": {
+    "value": [
+     [
+      0,
+      2026.315
+     ],
+     [
+      "@L18.motion",
+      2026.315
+     ],
+     [
+      98.294,
+      2019.5,
+      "in"
+     ],
+     [
+      "@L18.attention",
+      2017,
+      "out"
+     ]
+    ]
+   },
+   "in": {
+    "at": "@L18.motion",
+    "dur": "quick",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@L18.attention+0.5",
+    "dur": "std"
+   },
+   "why": "S18: the trail leads back: the year counts down as the camera flies west along the river, and stops at 2017 at the window"
+  },
+  {
+   "type": "pin",
+   "id": "tfname",
+   "at3d": [
+    -300.0,
+    6.704,
+    -20.4
+   ],
+   "scaleWithDepth": 11.0,
+   "out": {
+    "at": "@N32.the#2-0.3",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Transformer",
+     "words": [
+      {
+       "text": "Transformer",
+       "t": 141.73
+      }
+     ],
+     "wrap": 900,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    }
+   ],
+   "why": "S24: the model's name, as it is said, in amber (it is the token machine) (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "gpt",
+   "at3d": [
+    -301.578,
+    6.297,
+    -20.4
+   ],
+   "scaleWithDepth": 11.0,
+   "out": {
+    "at": "@L24.in-0.3",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "titleL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ChatGP",
+     "words": [
+      {
+       "text": "ChatGP",
+       "t": 151.579
+      }
+     ],
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(6,8,14,0.78)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 22
+     }
+    },
+    {
+     "type": "text",
+     "tier": "titleAmberL",
+     "at": [
+      365.2,
+      0
+     ],
+     "text": "T",
+     "words": [
+      {
+       "text": "T",
+       "t": 151.739
+      }
+     ],
+     "wrap": 300
+    }
+   ],
+   "why": "S25: 'the T in ChatGPT': the name, with its T in the token colour (written on the 2017 window's glass)"
+  },
+  {
+   "type": "pin",
+   "id": "gptx",
+   "at3d": [
+    -303.073,
+    5.555,
+    -20.4
+   ],
+   "scaleWithDepth": 11.0,
+   "out": {
+    "at": "@L24.in-0.3",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "sourceL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Generative Pre-trained",
+     "in": {
+      "at": 153.07899999999995,
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "sourceAmberL",
+     "at": [
+      543.8,
+      0
+     ],
+     "text": "Transformer",
+     "in": {
+      "at": 153.71899999999994,
+      "dur": "std",
+      "preset": "fade"
+     }
+    }
+   ],
+   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said (written on the 2017 window's glass)"
+  }
+ ],
+ "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."
+}

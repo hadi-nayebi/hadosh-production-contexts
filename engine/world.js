@@ -431,7 +431,7 @@
       const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
       this.groundU.uFog.value = fd;
       if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1); this.cityU.uLit.value = sample(w.lit, t, 0.3);
-        if (w.wave) { const W = w.wave; const c0 = W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); }
+        if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); }
         this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);
         const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
       if (n.bloom) { this.bloom.strength = sample(n.bloom.strength, t, 0.55); this.bloom.radius = n.bloom.radius ?? 0.35; this.bloom.threshold = n.bloom.threshold ?? 0.2; }

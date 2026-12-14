@@ -1,0 +1,32 @@
+Did you know? Every month, about three point two quadrillion tokens are processed.
+A token is a small piece of text: a short word, or part of a longer one.
+And that is just Google, by its own count.
+In two years, that monthly number grew more than three hundred times.
+How much is that? All the usable public text people have ever written is estimated at about three hundred trillion tokens.
+So in one month, Google alone works through more than ten times that.
+Much of it is the same text, passing through again and again.
+[break]
+So where does it all go? Each token is part of a small job.
+A search comes back as a written answer.
+A voice becomes text; a long document, a summary.
+A sentence written in one language is read in another.
+Electricity became a general kind of energy: one current could light a room or run a factory.
+Tokens are becoming something like that for language: one stream, many kinds of work.
+If machines multiplied the strength of our hands, this may be the start of something that multiplies the reach of our minds.
+[break]
+How did it begin? The trail leads back to a paper from twenty seventeen: Attention Is All You Need.
+People had long hoped for machines that could understand and translate language.
+One way in was simple: learn to predict the next word.
+A team at Google built a new design around one idea: attention.
+Before guessing the next word, it could look back at which earlier words mattered most.
+Try it: I tied my boat at the...
+You probably thought dock. The word boat led you there.
+Change boat to horse, and you'd think post.
+Tested on translation, English into German and French, it set new records.
+They called it the Transformer, and it could learn from huge collections of text.
+That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.
+[break]
+In this series, we'll follow how one ability grew into the next: from predicting a word, to writing, to conversation, to using tools, to agents doing whole jobs.
+Along the way, we'll learn how it works, how to use it well, and how to live alongside it.
+And we'll begin with a question that sounds simple:
+how could a computer turn a word into numbers, and still keep its meaning?
