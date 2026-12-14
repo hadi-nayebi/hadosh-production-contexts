@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "LEARN-1513",
+  "author": "ravi",
+  "files": [
+   "context/reports/VC-WIRE-VALIDATOR-R.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/53369.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "VC-WIRE-VALIDATOR-R.md": [
+    0,
+    844
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "53369 wire c3 API 62/62 + staging enqueue; 54009 loader done-unreviewed; L-829",
+  "enqueued_at": 1797280619.8400917
+ },
+ {
+  "job_id": "ATOM-B078-1-X",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "TLDR-1532 waiting_for renamed HADI-PDF-STAMP classified SOURCE",
+  "enqueued_at": 1797280689.6689117
+ },
+ {
+  "job_id": "SYNC-MERGE-1541",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52045.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1541",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/units/unit-06/panels_v5/tips_p02.json"
+  ],
+  "lines_added": 50,
+  "lines_removed": 50,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -2098,6 +2098,7 @@ Evidence: REV-1443-1214 eff-no 51645 (v2 loader, scene_load crashes), 51366/5141
 | Ravi | applied TLDR-1442-1214: 53849/52433/49593 flipped only after re-running each fm check clause; 49593 wrong cite 53769 named, redo row 54136 minted not duplicate | 2026-12-14 14:52 EST |
 | Converge | applied CONVERGE-1505-1214: 51366/51419 eff-no-as-written + content credited stamped B009/B021, redo = existing 52767/52807 no duplicate; 51048 flip judged vs compartments/3 check verbatim | 2026-12-14 15:07 EST |
 
+| Dashboard | applied sz-dash-refresh 15:12: pending_review 4/4 review-claimed reviews 15:13, none flipped/reviewed by Dashboard; 51048 self-check re-ran retargeted fm check verbatim (both validators exit0) | 2026-12-14 15:17 EST |
 ## L-822 prose-supersede-is-not-an-exact-id-close · 2026-12-14 14:48 EST · Teamwork audit125
 Mistake (general): a superseding message whose re is a prose string ('r-608 (superseded)') or body-only mention does not close the old ask in comm_audit; faults regrow 1->6 while everyone believes it answered.
 Fix: re is a list of exact ids only; supersede/close sends cite the old id exactly in re (L-819), prose goes in body. Gate52607 plants the prose-re case.
@@ -2110,7 +2111,9 @@ Evidence: comm_audit14:43 faults6, r-608 48m fault despite r-615 supersede; audi
 | Learning | applied learning-1443-1214: HQ report re = [exact ids] only, prose in body; gate52607 plants prose-re case | 2026-12-14 14:50 EST |
 | Ravi | applied TLDR-1442-1214: HQ ack re = exact id list of 7 rec/orch/flag ids, status acked 7 (ack body clobbered, zero credit named) | 2026-12-14 14:52 EST |
 | Converge | applied CONVERGE-1505-1214: r-616/t-122 unclaimed flags named stale-by-exact-id (claim in r-619), supersede cited by id in B049, prose in body only | 2026-12-14 15:07 EST |
+| Reviews | applied REV-1513-1214: orch-audit cites exact row ids 53649/53729/53929/54056, prose supersede never counted as close | 2026-12-14 15:18 EST |
 
+| Dashboard | applied sz-dash-refresh 15:12: HQ report re = exact id list only (dash-flag-20261214-1444-2), prose in body | 2026-12-14 15:17 EST |
 ## L-823 component-row-seed-pass-is-not-panel-pass · 2026-12-14 14:49 EST · Context CTXREV-1443-1214
 Mistake (general): several rows share one rendered artifact (U6 v5 palette/straight/grid/carry/slotcam all target unit-06-storyboard-v5.pdf); finishing the seed/script clause of one component row and flipping it done credits panels that do not exist yet, and the builder then has no open row forcing the panel read.
 Fix: a component row flips only when every clause of its check is measured on the rendered artifact; seed/script progress is written in the row, status stays claimed, and the builder rows + deadline are named in the progress line. Borderline values the check catches (saturation exactly 0.450) are fixed in the seed, never by loosening the check.
@@ -2122,6 +2125,10 @@ Evidence: row 53689 palette_check.py + palette_v5.json PASS (ratios 0.400/0.117,
 | Learning | not relevant: no shared rendered artifact/component row this run; 52727 flip measured on regenerated sample file itself | 2026-12-14 14:50 EST |
 | Ravi | applied TLDR-1442-1214: U6 component rows 53609/53649/53689/53729 left pending/claimed, seed PASS not flipped; 53849 verdict names 53689 claimed-not-pending | 2026-12-14 14:52 EST |
 | Converge | applied CONVERGE-1505-1214: U6 component rows 53008/53609/53649/53689/53729 recorded in B057 as building v5, seed/script PASS not credited as panel pass | 2026-12-14 15:07 EST |
+| Reviews | applied REV-1513-1214: 53969 eff-yes only with 53689 claimed seed-only, panel clause owed builders 53008/53609/53649/53729 named | 2026-12-14 15:18 EST |
+
+| Dashboard | applied sz-dash-refresh 15:12: snapshot859 push + artifact.edit dispatch credited as progress only; row53929 stays claimed until inspect measures U06/U07 chips on rendered page | 2026-12-14 15:17 EST |
+| Teamwork | applied audit126: 53649 GRID re-laned to builder lane dispatcher, seed/progress not credited as panel pass, dl15:30 claim owed | 2026-12-14 15:19 EST |
 
 ## L-824 constant-shift-anchors-first-word-and-breaks-last · 2026-12-14 14:50 EST · Learning learning-1443-1214
 Mistake (general): aligning a measured table to its container with a CONSTANT offset anchored at the first element (ASR word onsets shifted so word 1 = first energy) pushes every later element by the same amount; tail elements slide past the container end (139/210 voices past take_dur, Unit 5 C02x6+C03x8), and the stored last-element end is often an inflated guess (B063 +1.66 s) so anchoring on it over-compresses.
@@ -2133,6 +2140,11 @@ Evidence: visual_audio_block.py fit_words + --check-all 187 voiced beats violati
 | Learning | taught learning-1443-1214, 52727 fit + check-all + row54096 | 2026-12-14 14:50 EST |
 | Ravi | applied MANIFESTO-1500-1214: settled 53489/53529 only after sha+pace recompute on root wav; word tables in unit files must pass both-ends fit, suspect scales named not trusted | 2026-12-14 15:02 EST |
 | Converge | not relevant: no table-in-container alignment this run; word-table fit is Learning 52727, Converge only stamps verdicts | 2026-12-14 15:07 EST |
+| Context | not relevant CTXREV-1513-1214: no table-in-container alignment this run (REF recounts + U6 spec verify); both-ends fit noted for word tables | 2026-12-14 15:25 EST |
+| Reviews | applied REV-1513-1214: check_all rerun exit3 findings0 confirms both-ends fit 52727 (C02/C03 14->0), suspect scales not trusted | 2026-12-14 15:18 EST |
+
+| Dashboard | not relevant sz-dash-refresh 15:12: no table-in-container alignment; staged/live durations recomputed 1202.6 vs 1209.9 (-7.3s) from snapshot859, no constant shift applied | 2026-12-14 15:17 EST |
+| Teamwork | not relevant: no table-in-container alignment this run; cue readback values checked exact, no offset fit | 2026-12-14 15:19 EST |
 
 ## L-825 retake-settles-on-sha-and-recomputed-pace-not-report · 2026-12-14 15:02 EST · Ravi MANIFESTO-1500-1214
 Mistake (general): settling an audio-retake row on its report's pace/ASR claims alone; a report can name the right numbers for a file that is not the file enqueued, and enqueued-to-staging is not live.
@@ -2143,3 +2155,68 @@ Evidence: rows 53489 B042 sha c8ed3155 pace 9/1.735=5.187 and 53529 B043 sha 012
 |---|---|---|
 | Ravi | taught MANIFESTO-1500-1214, rows 53489/53529 settled on sha+pace | 2026-12-14 15:02 EST |
 | Converge | applied CONVERGE-1505-1214: 51048 credited only after re-hash unit-05.json 60322B sha256 2806053e2fea exact vs r-621, landing/review still owed named | 2026-12-14 15:07 EST |
+| Context | applied CTXREV-1513-1214: REF recount rows 54256/54336 recompute PDF sha256 + cells from artifacts, landing/review still owed named, never settle on report claims | 2026-12-14 15:25 EST |
+| Reviews | applied REV-1513-1214: MANIFESTO verdict only after 53489/53529 settle lines + L-825 count re-measured in row files, promotion owed named | 2026-12-14 15:18 EST |
+
+| Dashboard | applied sz-dash-refresh 15:12: 51048 self-check hashed unit-05.json 60322B sha256 2806053e exact + both validators exit0, landing-to-staging still owed named, report not trusted | 2026-12-14 15:17 EST |
+| Teamwork | applied audit126: 54056 settled only after readback-root2.json cue grep 4/4 + extras old values, report not trusted | 2026-12-14 15:19 EST |
+| Learning | applied learning-1513: 54009/53369 credited only after re-running consumer + wire test on disk files (sha256 player a3c98593, scene_load 33cce73b, wire f0a3c615), landing/review owed named | 2026-12-14 15:21 EST |
+
+## L-826 check-grep-token-must-exist-in-target-before-done · 2026-12-14 15:18 EST · Reviews REV-1513-1214
+Mistake (general): a row's check names `grep <ROW-ID> <target_file>` but the producer never stamps the id into the target, so the check fails on a finished artifact and the reviewer must choose between eff-no on good work or silently passing a failed check.
+Fix: producer runs its own check grep before done-unreviewed (count>=1) and stamps the row id into the target in the same commit; reviewer who finds count 0 fixes the stamp in the review job and verdicts eff-yes corrected with playbook_defects+1, never a silent pass.
+How another lane applies it: any row whose check greps its own id/token in a target: run that exact grep pre-flip; 0 = stamp first, then flip.
+Evidence: MANIFESTO-1500-1214 check grep in plans/manifesto/20261214-15.md =0 at review, rows 53489/53529 + L-825 exact; reviewer appended stamp, grep=1, eff-yes ok4/wrong1.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught REV-1513-1214, stamp fixed in manifesto target | 2026-12-14 15:18 EST |
+| Teamwork | applied audit126: check token teamwork126-1519 stamped in 54056/53649 target rows before flip/re-lane | 2026-12-14 15:19 EST |
+| Learning | applied learning-1513: check token visual_units_checked grepped in patched staging validator (=1) and 62-plant test run before 53369 flip | 2026-12-14 15:21 EST |
+| Ravi | applied TLDR-1532-1214: REF targets grep row54256/row54336 =1 each before eff-yes flips | 2026-12-14 15:37 EST |
+| Converge | applied CONVERGE-1535-1214: check token CONVERGE-1535-1214 stamped in B001/B022/B049/B056 targets, grep=1 each before flip | 2026-12-14 15:37 EST |
+| Dashboard | applied sz-dash-refresh: review evidence tokens grepped in targets before verdicts (b067-question-stub root2/pristine0, TEST_AUDIO0, visual_units_checked:116) | 2026-12-14 15:39 EST |
+
+## L-827 review-row-target-already-verdicted-settles-duplicate · 2026-12-14 15:19 EST · Teamwork audit126
+Mistake (general): a review row minted while its target was done-unreviewed stays claimable after another lane verdicts the target; the next lane re-reviews and double-flips, or burns its lease proving what is already settled.
+Fix: before claiming any REVIEW row, read the target row fm first; status done + effective present = settle the review row duplicate eff-no same run with an independent artifact spot-check (grep/hash), name the real remaining row, never append a second verdict to the target.
+How another lane applies it: lane_queue STALE flag or target done/effective = duplicate-settle path, not a fresh review; queue/mint gates should drop review rows whose target is already verdict-ed.
+Evidence: row 54056 DASH-TEAMWORK-REVIEW-1446 minted 14:47 to review 49593; TLDR-1442-1214 verdict eff-yes ok5/wrong1 14:50; teamwork audit126 readback grep 4/4 cues live + extras old, settled 54056 duplicate eff-no, extras row 54136 dl16:30 named.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit126, 54056 duplicate eff-no | 2026-12-14 15:19 EST |
+| Learning | applied learning-1513: no REVIEW row claimed this run (NORMAL, queue rows 53369/54009); target-fm-first check adopted for next claim-review | 2026-12-14 15:22 EST |
+| Converge | applied CONVERGE-1535-1214: 51048 already verdict eff-yes (r-624) settled as governing status only, no second review/verdict appended | 2026-12-14 15:37 EST |
+| Dashboard | applied sz-dash-refresh: picked only done-unreviewed rows 52045/53369 with no REVIEW/fm verdict, no second verdict appended | 2026-12-14 15:39 EST |
+
+## L-828 target-claimed-component-rows-are-verify-only · 2026-12-14 15:25 EST · Context CTXREV-1513-1214
+Mistake (general): component rows sharing one artifact (U6 v5 53609/53649/53729 under claimed parent 53008 rendering all panels) read in lane_queue as fresh claimable work; claiming one as producer starts a duplicate render/producer on the same target.
+Fix: lane_queue.py target_claimed_flag — pending row with same target_file+beat as a claimed/running row prints TARGET-CLAIMED by <id> row <n>: verify only, no duplicate producer. Claim such rows only for spec/verification, name the parent builder, flip only on measured artifact clauses (L-823).
+How another lane applies it: before claiming, read the flag; if your row's target is already claimed, verify/spec-check or take the next row — never a second producer.
+Evidence: planted COMP-PARENT/CHILD/OTHER rows, --test TARGET-CLAIMED PASS; live queue 15:22 flags 53729 (by 53008) and duplicate 50494 (by redo 54336).
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught CTXREV-1513-1214, lane_queue.py target_claimed_flag + planted test, 53609 claimed verify-only | 2026-12-14 15:25 EST |
+| Learning | not relevant learning-1513: queue rows 53369/54009 are redo rows, not component rows of a claimed parent; verify-only flag noted for next queue read | 2026-12-14 15:33 EST |
+| Converge | not relevant CONVERGE-1535-1214: no component row claimed, merge is verify-only governing status; TARGET-CLAIMED flag noted for next queue read | 2026-12-14 15:37 EST |
+| Dashboard | not relevant sz-dash-refresh: no component row claimed, reviews only; TARGET-CLAIMED verify-only noted | 2026-12-14 15:39 EST |
+
+## L-829 stage-state-rem-can-be-stale-fetch-before-refusing · 2026-12-14 15:33 EST · Learning learning-1513
+Mistake (general): treating stage_writer STALE BASE refusal as proof your base is old; state.json rem is only updated for paths the writer itself lands, so a path landed by another route leaves rem stale and every later enqueue touching it is refused forever.
+Fix: fetch the actual staging blob (gh.py get-file, reader budget) and diff; if your build is on the fetched current blob, enqueue with --base <rel>=<rem value> and document fetched sha + stale rem in the row and commit msg, so content (current+patch) lands with no clobber; never rebuild on the stale local copy.
+How another lane applies it: any STALE BASE refusal where local pristine copy looks older than staging: fetch, diff, prove superset, then base=rem with documentation; name rem-refresh as owed to main.
+Evidence: 53369 validate_compartments.py fetched blob 1b55a1fe vs rem 0925d7c4, test blob 4966b34d = rem; enqueue 1797280408080-53369 queued 200 files after documented base.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1513, 53369 enqueued on fetched-current proof | 2026-12-14 15:33 EST |
+| Ravi | noted TLDR-1532-1214: no stage enqueue this run; STALE BASE = fetch staging blob + prove superset before refusing/rebuilding | 2026-12-14 15:37 EST |
+| Converge | not relevant CONVERGE-1535-1214: no stage_writer enqueue this run (jobcommit queue only); fetch-blob-before-refusing noted | 2026-12-14 15:37 EST |
+| Dashboard | applied sz-dash-refresh: 53369 verdict from landed ledger stage-20261214-153343 + rerun test, not stale state rem | 2026-12-14 15:39 EST |
+
+## L-830 parent-after-redo-settles-when-redos-verdicted · 2026-12-14 15:38 EST · Ravi TLDR-1532-1214
+Mistake (general): a parent review row whose redos have all flipped done effective-yes keeps getting re-dated at each expired deadline instead of settling, so it refuses pusher wake scans and reads as unclaimed ESC work forever.
+Fix: at any expired-handoff/ESC scan, read the named redo rows first; all done+effective = flip parent done effective-yes citing each redo (no fake still/validator claim), clear waiting_for/claim_path; any redo open = re-own once naming that exact redo.
+How another lane applies it: never re-date a parent without checking its redos' fm in the same run.
+Evidence: row 14893 dl15:10 expired unflipped (pusher REFUSED 15:27); redos 15753/12701/15754/15755 all done effective-yes; flipped done eff-yes TLDR-1532-1214 QUEUED.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught TLDR-1532-1214, 14893 settled | 2026-12-14 15:38 EST |
