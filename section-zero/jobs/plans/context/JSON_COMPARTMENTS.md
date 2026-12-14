@@ -141,6 +141,14 @@ with voice, sfx not approved · music in seconds or without a beat anchor · roo
 with the derived total · declared pause bounds breached · variant fork/rejoin/default/end-state
 contract broken. `validate_scene.py` runs these whenever the root has `"sequence"`.
 
+- Filename-range rule (topic134, n-1037, adopted ALLOC-2030): a fragment filename that declares a beat range
+  (e.g. `b036-040.json`) is a claim the validator checks - `beats[]` ids must cover exactly that range.
+  Mismatch undeclared = ERROR; beats outside the declared range = ERROR always. A staging fragment that is
+  genuinely partial declares its missing beat ids in the fragment, the declaration must match the mismatch
+  exactly (validator WARN + count), and a declared-partial fragment in a live root = ERROR. No silent
+  BEAT-ADD exemption: case `b036-040.json` holding only B036-B039 on staging (B040 sfx clip only, n-1037)
+  is exactly the drift this refuses. Planted case owed in `tools/test_compartments.py` (row 26497).
+
 ## Identity at migration (2026-12-13, vs the v98 interim fix)
 
 195 beat windows, film duration, 11 music joins, B001–B039 picture clock: **exact** (0 ms).
@@ -247,3 +255,8 @@ Python/JS resolvers + converter + music_fill all implement them):
   rides in `tail_s` so the old beat window is preserved.
 - Option beats are compartments (`timing.hold_s`), option clips `{beat, at}`
   option-local; option `length` is derived, never stored.
+- Validator bundle rule (topic135, n-1043, adopted ALLOC-2034): running the validator remotely dies on
+  transitive imports (`validate_compartments` -> `system/capture/scene_include` -> `scene_sequence`), each
+  hop a separate fetch. The playbook carries one standard validator bundle path list, fetched in ONE call;
+  before spending that call, static-scan the already-fetched validator's imports against the bundle list.
+  A hop missing from the bundle is a named blocker in the report, never an extra fetch past the GH cap.

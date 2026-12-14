@@ -53,13 +53,13 @@
    ],
    "balloon_boxes": [
     [
-     0.691,
+     0.621,
      0.03,
-     0.995,
-     0.265
+     0.991,
+     0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p01.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 2,
@@ -114,11 +114,11 @@
     [
      0.02,
      0.03,
-     0.271,
-     0.247
+     0.293,
+     0.265
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p02.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 3,
@@ -173,19 +173,19 @@
    ],
    "balloon_boxes": [
     [
-     0.59,
-     0.03,
-     0.964,
-     0.202
+     0.02,
+     0.168,
+     0.394,
+     0.341
     ],
     [
-     0.246,
-     0.571,
-     0.574,
-     0.932
+     0.02,
+     0.752,
+     0.458,
+     0.987
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p03.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 4,
@@ -244,13 +244,13 @@
    ],
    "balloon_boxes": [
     [
-     0.02,
+     0.52,
      0.03,
-     0.444,
+     0.944,
      0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p04.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 5,
@@ -309,7 +309,7 @@
      0.328
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p05.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 6,
@@ -378,17 +378,17 @@
     [
      0.02,
      0.03,
-     0.242,
-     0.377
+     0.282,
+     0.328
     ],
     [
      0.02,
-     0.405,
-     0.232,
-     0.766
+     0.363,
+     0.273,
+     0.661
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p06.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 7,
@@ -443,7 +443,7 @@
      0.139
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p07.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 8,
@@ -490,7 +490,7 @@
      0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p08.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 9,
@@ -537,7 +537,7 @@
      0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p09.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 10,
@@ -592,11 +592,11 @@
     [
      0.02,
      0.03,
-     0.232,
-     0.293
+     0.452,
+     0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p10.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 11,
@@ -663,13 +663,13 @@
      0.139
     ],
     [
-     0.402,
+     0.543,
      0.03,
-     0.878,
-     0.139
+     0.937,
+     0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p11.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 12,
@@ -730,7 +730,7 @@
      0.202
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p12.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 13,
@@ -778,7 +778,7 @@
     ]
    ],
    "balloon_boxes": [],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p13.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 14,
@@ -833,19 +833,19 @@
    ],
    "balloon_boxes": [
     [
-     0.512,
+     0.02,
      0.03,
-     0.938,
+     0.445,
      0.139
     ],
     [
-     0.465,
+     0.02,
      0.752,
-     0.893,
+     0.447,
      0.924
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p14.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 15,
@@ -894,11 +894,11 @@
     [
      0.02,
      0.03,
-     0.446,
+     0.397,
      0.265
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p15.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 16,
@@ -928,7 +928,7 @@
     ]
    ],
    "balloon_boxes": [],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p16.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   },
   {
    "panel": 17,
@@ -983,13 +983,13 @@
      0.139
     ],
     [
-     0.355,
+     0.551,
      0.03,
-     0.738,
+     0.934,
      0.139
     ]
    ],
-   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p17.jpg, balloon_boxes masked out (panels_v1.json)"
+   "keepout_src": "balloon_boxes from panels_v2.json (v2 code placement, density mask); keepout boxes carried from v1 content mask"
   }
  ],
  "beats": {

@@ -33,7 +33,7 @@ def fan(scale=1.0, axes=True, pulse_axes=False, seed=6):
     return A
 
 def spec(arrows, cam_loc=(0,-7.4,1.0), look=(0,0,0.1), **kw):
-    s = dict(arrows=arrows, cam=dict(loc=list(cam_loc), look=list(look), lens=42), samples=48, halo_r=0.085)
+    s = dict(arrows=arrows, cam=dict(loc=list(cam_loc), look=list(look), lens=42), samples=24, halo_r=0.085)
     s.update(kw); return s
 
 def slot_machine():
@@ -45,15 +45,15 @@ def slot_machine():
     return boxes, cyls, extra, sph
 
 PANELS = {}
-PANELS[1] = spec(fan())
-PANELS[2] = spec(fan())
-PANELS[5] = spec(fan())
-PANELS[6] = spec(fan(), boxes=[dict(name=f'q{i}', loc=[x,0,2.35], size=[0.42,0.16,0.42],
+PANELS[1] = spec(fan(scale=0.80))
+PANELS[2] = spec(fan(scale=0.80))
+PANELS[5] = spec(fan(scale=0.80))
+PANELS[6] = spec(fan(scale=0.80), boxes=[dict(name=f'q{i}', loc=[x,0,2.35], size=[0.42,0.16,0.42],
                                     col=[30,38,46], bevel=0.07, glow=0.2) for i,x in enumerate((-2.1,-1.45,1.45,2.1))])
-PANELS[7] = spec(fan(pulse_axes=True))
+PANELS[7] = spec(fan(scale=0.80,pulse_axes=True))
 for n in (8,9):
     b,c,e,sp = slot_machine()
-    PANELS[n] = spec(fan(scale=0.82), cam_loc=(0,-8.2,0.9), look=(0,0,0.45), boxes=b, cylinders=c, extra=e, spheres=sp)
+    PANELS[n] = spec(fan(scale=0.66), cam_loc=(0,-8.2,0.9), look=(0,0,0.45), boxes=b, cylinders=c, extra=e, spheres=sp)
 # P18: boatness bundle + house arrow + TWO separated yellow heads (step + houseboat), countable
 A = []
 for i in range(5):

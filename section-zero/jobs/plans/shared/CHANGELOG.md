@@ -3,6 +3,7 @@
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
 ## 2026-12-13 (evening)
+- FEEL_AND_PACING pause floor (2026-12-13 20:33 EST): total silence between beats floor 0.6 s, target 0.8-1.0 s, longer at unit entries and question holds; lengthening under-floor pauses is accepted, no compensating trim. No narration changed.
 - REVIEWS/README corrected (2026-12-13 20:20 EST): review index links the in-pack GEMINI_20261213.md, carries no share/private ids, and records L0 conformance as checked; cold-producer test is next. No narration changed.
 - **Pack expanded for all producer groups** at Hadi Nayebi's request (2026-12-13 19:59 EST), applying the Gemini review of this pack. New: `DELIVERABLE_CONTRACT.md`, `VISUAL_REQUIREMENTS.md`, `FEEL_AND_PACING.md`, `REVIEWS/`.
 - README: who reads the pack, what is shared vs yours (visual storytelling is open; narration changes allowed as marked proposals in the listed weakest parts), spoken word count 3,426, 198 lines = 195 beats with three s1/s2 splits.

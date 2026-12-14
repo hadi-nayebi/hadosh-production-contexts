@@ -207,20 +207,20 @@ def P12():
     t1=local_map(s,(-1.9,-0.7,0.2),1.25,0,51,1.0,hi=(2,5)); step(s,t1[2],t1[5],(255,170,60),0.055)
     t2=local_map(s,(1.9,-0.7,0.2),1.25,6,52,1.0,hi=(2,5)); step(s,t2[2],t2[5],(255,170,60),0.055)
     return s.render(),[("boat → boats",330,880),("house → houses",1420,880)]
-def P13():
-    s=Scene(Cam(cx=1024,cy=700,ax=0.55,ay=-0.7,dist=9)); sphere(s,(0,-1.5,0),1.7,600,False,True,0.9)
+def P13():  # silent rise: camera lifts off the surface, sphere shrinks below, concept arrows rise with it
+    s=Scene(Cam(cx=1024,cy=640,ax=0.55,ay=-0.7,dist=9)); sphere(s,(0,-1.35,0),1.85,600,False,True,0.9)
     rng=random.Random(9)
-    for i in range(26):
-        x=rng.uniform(-2.6,2.6); y=rng.uniform(-0.6,2.6); z=rng.uniform(-1,1)
-        s.line((x,y-0.55,z),(x,y,z),(170,210,255),3,0.55)
+    for i in range(13):  # rising 3D arrows above the surface (lit tubes + cone heads, not streaks)
+        x=rng.uniform(-2.2,2.2); y=rng.uniform(0.1,2.3); z=rng.uniform(-0.8,0.8)
+        s.arrow((x,y-0.85,z),(0.18,1,0.05),0.95,PAL[i%13],0.028,0.24,0.85)
     return s.render(),[]
 def scattered(s,scale=2.3,alpha=1.0,seed=61):
     tips=[]
     for i,d in enumerate(fib_dirs(13,seed)):
         tips.append(s.curved_arrow((0,0,0),d,scale,PAL[i],seed*10+i,0.05,alpha))
     s.dot((0,0,0),(255,250,230),0.08,alpha); return tips
-def P14():
-    s=Scene(Cam(cx=1050,ax=0.35,ay=-0.55)); sphere(s,(0,0,-1.2),2.9,500,False,True,0.22); scattered(s)
+def P14():  # scene shifted right so both balloons stack top-first in the clear left column (reading order)
+    s=Scene(Cam(cx=1320,ax=0.35,ay=-0.55)); sphere(s,(0,0,-1.2),2.9,500,False,True,0.22); scattered(s)
     return s.render(),[]
 def P15():
     s=Scene(Cam(cx=1050,ax=0.35,ay=-0.55))

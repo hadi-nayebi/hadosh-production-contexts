@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "REVIEW-JSONC-IDENTITY",
+  "author": "ravi",
+  "files": [
+   "context/reports/IDENTITY-B047-1543.md",
+   "context/reports/NS-AB-VARIANT-TEST.md",
+   "context/reports/REVIEW-JSONC-IDENTITY.md",
+   "hq/HQ.json",
+   "jobs/ctx/26457.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "IDENTITY-B047-1543.md": [
+    337,
+    894
+   ],
+   "NS-AB-VARIANT-TEST.md": [
+    0,
+    1043
+   ],
+   "REVIEW-JSONC-IDENTITY.md": [
+    0,
+    913
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2013 reviews: 22209 yes 22990 eff-no redo26457 7473-R yes MANIFESTO-2000/EXEC2011 corrected L-663",
+  "enqueued_at": 1797211401.7615385
+ },
+ {
+  "job_id": "CTXREV-2020-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTXREV-2020-1213.md",
+   "jobs/ctx/26337.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTXREV-2020-1213.md": [
+    0,
+    1664
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "queue 3/3: 7175 PASS, gaps12 audited 11 re-anchored, reviews5 yes; lane_queue verifies-unlanded gate L-661; U06/U08/U11 stale claims requeued",
+  "enqueued_at": 1797211407.0511887
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "context/JSON_COMPARTMENTS.md",
+   "hq/ALLOCATION.md",
+   "shared/CHANGELOG.md",
+   "shared/FEEL_AND_PACING.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "JSON_COMPARTMENTS.md": [
+    17513,
+    18249
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2030 liaison n-1037..n-1041: topic134 filename-range validator rule, FEEL pause floor 0.6/target0.8-1.0, Gemini actual-review sequence",
+  "enqueued_at": 1797212024.0614095
+ },
+ {
+  "job_id": "SYNC-MERGE-2034",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24642.md",
+   "jobs/ctx/25262.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2034",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/panels_v4.py",
+   "context/units/unit-06/panels_v4/spec_p01.json",
+   "context/units/unit-08/desc_v2.json",
+   "context/units/unit-08/panels_v2.json",
+   "context/units/unit-08/panels_v2.py",
+   "context/units/unit-08/panels_v2/p13.json",
+   "context/units/unit-08/panels_v2/p14.json"
+  ],
+  "lines_added": 810,
+  "lines_removed": 86,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
