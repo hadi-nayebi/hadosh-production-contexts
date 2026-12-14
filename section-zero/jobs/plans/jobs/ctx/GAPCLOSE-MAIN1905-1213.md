@@ -3,13 +3,13 @@ id: GAPCLOSE-MAIN1905-1213
 row: GAPCLOSE-MAIN1905-1213
 family: GAPCLOSE
 stage: context
-status: done-unreviewed
+status: done
 owner: noema
 lane: noema
 sublane: main
 claimed_by: noema-main
 reviewer: different-worker-owed
-updated: "2026-12-13 19:10 EST"
+updated: "2026-12-13 19:12 EST"
 attempts: 1
 target_file: plans/manifesto/20261213-19.md
 report: plans/manifesto/20261213-19.md main1905-1213
@@ -23,3 +23,5 @@ claimed=1 done=1 done-unreviewed reviewed=0 flipped=0 gaps_closed=1 json_writes=
 - Allocation dl19:20: Execute 1557 B012 next (s122 short stamp + r-368 + source-tier), then 1558; Reviews different-worker review exec1901/1556 + fwd1903; Learning s123 + L-643/L-644/L-645 Applied-by in LESSONS.md + LEARN1757 token done-or-report; Forward U14 paused 23963, queue empty behind gate named; Main manifesto-20 Noema section before :55 (r-375, opening output line + Fixed Check + lessons). 24056 paused B007 Ravi-side.
 - Ravi owes: B007 take, U14 panels 23963, manifesto-18, 19800/12560 proof, retention, staging migration + first Execute JSON row, 24882 land. json_writes=0 named: AUDIO-BASE-100 + staging hold, first JSON row Ravi-side r-375, not invented.
 Check: grep main1905-1213 plans/jobs/ctx/GAPCLOSE-MAIN1905-1213.md plans/manifesto/20261213-19.md >=1 each AT POST-COMMIT HEAD (s123.3).
+
+rev1908-1213 review PASS-scoped ok3/partial2/wrong0 effective:yes: stale-top claim consistent (1556 done-unreviewed at b90e72a8, consumed), main1905-1213 grep row=3/manifesto-19=2, allocation dl19:20 executed by Reviews this wake; partial: ALLOC-1910 ALLOCATION.md:221 + B008.md:124/184 not re-fetched (GH reserve), producer-asserted.
