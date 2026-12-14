@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "DASH-TREND-SPAWNS-AUTO-1844",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-TREND-SPAWNS-AUTO-1844.md",
+   "jobs/ctx/8695.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "DASH-TREND-SPAWNS-AUTO-1844.md": [
+    0,
+    1612
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "verified collect.py v84 auto-writer exact + trend_gate stale>30 planted refusal; two snapshots fresh",
+  "enqueued_at": 1797233042.6071308
+ }
+]
