@@ -15,23 +15,23 @@
  "unit-03": {
   "locked": "2026-12-12 20:28",
   "visuals_stamped": "2026-12-13 00:10",
-  "pdf": "PDF v5 100% APPROVED Hadi 21:27 · sha 550d38bd · fresh 31/31",
-  "src": "main chat Hadi 2026-12-13 21:27 Unit3 complete + units/unit-03/APPROVED.md + unit-03-APPROVED-v5.pdf sha550d38bd",
+  "pdf": "PDF v5 100% APPROVED Hadi 21:27 · sha 550d38bd · narration appendix built 23:15 sha d9c850a6",
+  "src": "main chat Hadi 2026-12-13 21:27 + units/unit-03/APPROVED.md + unit-03-APPROVED-v5.pdf sha550d38bd + unit-03-APPROVED-v5-narration-appendix.pdf sha d9c850a6 23:15",
   "approved": "2026-12-13 21:27"
  },
  "unit-04": {
   "locked": "2026-12-12 21:03",
-  "pdf": "PDF v7 85.0 rebuilt 22:56 · fresh v16 PASS 22:57 (P7 green ray, P8 houseboat) · consolidation fresh item unflipped, Hadi 1% owed · sha 9877f229",
-  "src": "units/unit-04/unit-04-storyboard-v7.pdf sha 9877f229 22:56 + fresh_status_v7.json v16 done1.0 PASS 22:57 + consolidation_v7.json 85.0 (fresh_check done0.0 pre-flip)"
+  "pdf": "PDF v7 85.0 (pdfscore) rebuilt 23:21 · fresh v18 PASS on sha202c9c79, final rebuild score-text only · Hadi stamp owed · sha f9f8d28d",
+  "src": "units/unit-04/unit-04-storyboard-v7.pdf sha f9f8d28d 23:21 + fresh_status_v7.json v18 PASS done1.0 sha202c9c79 23:17 + CHANGELOG_v7.md item8 + pdfscore.py 4 raw85 fresh-stale-other-PDF + main chat 23:24 4th check clean"
  },
  "unit-05": {
   "locked": "2026-12-12 22:25",
-  "pdf": "PDF v6b 88.55 capped79 built 22:36 · visual narration · fresh check + Hadi stamp owed · sha 41ba1bdd",
-  "src": "units/unit-05/unit-05-storyboard-v6b.pdf sha 41ba1bdd 22:36 + consolidation_v6b.json 88.55 cap79"
+  "pdf": "PDF v6e 88.55 capped79 built 23:20 · fresh re-check OFF0 filed · Hadi stamp owed · sha 01a4842f",
+  "src": "units/unit-05/unit-05-storyboard-v6e.pdf sha 01a4842f 23:20 + consolidation_v6e.json 88.55 cap79 + fresh_check_v6_independent.md re-check round5 OFF0 (content stamp ~23:35 future vs mtime23:25)"
  },
  "unit-06": {
   "locked": "2026-12-12 23:53",
-  "pdf": "PDF v4 score88.35 built 21:03 · fresh 20/20 · Noema xchk + Hadi stamp owed",
+  "pdf": "PDF v4 score88.35 built 21:03 · fresh 20/20 · Noema xchk + Hadi stamp owed · sha bfd980f5",
   "src": "units/unit-06/unit-06-storyboard-v4.pdf 21:03 + consolidation_v4.json 88.35 + fresh_check_v4.md 20/20"
  },
  "unit-07": {
@@ -46,13 +46,13 @@
  },
  "unit-11": {
   "locked": "2026-12-13 04:37",
-  "pdf": "PDF v2 score72 built 20:49 · capped79 · fresh/Hadi review owed",
+  "pdf": "PDF v2 score72 built 20:49 · capped79 · fresh/Hadi review owed · sha 06eb97c4",
   "src": "units/unit-11/unit-11-storyboard-v2.pdf 20:49 + consolidation_v2.json raw72 cap79; review row12880 eff-yes"
  },
  "unit-09": {
   "locked": "2026-12-13 03:03",
-  "pdf": "PDF v4 rebuilt 22:51 · visual narration · fresh narration check filed 22:55 (OFFs P1/P6/P8…) · v3 91 shown Hadi 20:00 · sha d80e2cd5",
-  "src": "units/unit-09/unit-09-storyboard-v4.pdf shad80e2cd5 22:51 + fresh_check_v4_narration.md 22:55"
+  "pdf": "PDF v4 rebuilt · visual narration · fresh narration check filed 22:55 (OFFs P1/P6/P8…) · v3 91 shown Hadi 20:00 · sha a46f5d65",
+  "src": "units/unit-09/unit-09-storyboard-v4.pdf sha a46f5d65 + fresh_check_v4_narration.md 22:55"
  },
  "unit-10": {
   "locked": "2026-12-13 04:25",
@@ -61,8 +61,8 @@
  },
  "unit-14": {
   "locked": "2026-12-13 06:58",
-  "pdf": "PDF v2 score66 built 14:26 · fresh 13/13 · not shown to Hadi yet",
-  "src": "units/unit-14/unit-14-storyboard-v2.pdf + main chat 15:33 (score66, not shown)"
+  "pdf": "PDF v2 score66 narration rebuilt 23:14 · fresh 13/13 · not shown to Hadi yet · sha 931adf72",
+  "src": "units/unit-14/unit-14-storyboard-v2.pdf sha931adf72 rebuilt23:14 + HQ ctx-review-20261213-2313 narration gate PASS score66 + pdfscore.py 14 raw66"
  },
  "unit-12": {
   "locked": "2026-12-13 06:58",
