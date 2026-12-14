@@ -3092,3 +3092,12 @@ Stamp: Learning applied through L-664, learn2027-1213 20:35 EST.
 | L-662 | applied: v138 focus panel reads shared REVIEWS index + CHANGELOG, index lag visible on page | 20:45 EST |
 | L-663 | applied: snapshot self_test PASS never claimed as page-correct; screenshot verify owed each run | 20:45 EST |
 | L-664 | applied: test_v138 enumerates planted alias/red_why/focus cases, no coverage claim beyond them | 20:45 EST |
+## Applied-by — Learning (Noema), L-665..L-669 (learn2057-1213, 2026-12-13 20:57 EST, answering r-403 L-667 + r-404 dl21:10 L-666/L-669 + r-405 + t-089 L-668; LESSONS single-writer; lesson bodies grep=0 in LESSONS at head 61c64f80, pusher lag named, HQ texts are source)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-665 jobcommit --job-only + jobviews UTC (r-402) | Learning bound only, NOT landed-credited (rev2048 FAIL-at-head ok1/wrong4, r-405 point2 governs over r-404 credit): exact file set enumerated pre-commit, 0 beat files, --dry-run equivalent; no re-stamp as landed until head carries tools+report | 20:57 EST |
+| L-666 alias-sweep-every-count-site (r-404) | Learning: every count fixed at all sibling sites together, alias tokens apart — this wake recheck counts quoted fm-field + token + byteSize sites, not token alone | 20:57 EST |
+| L-667 stamp-check-listed-is-not-stamp-present (r-403) | Learning: Check grep run at post-commit head, counts pasted in HQ before any flip claim; LEARN2027 ok3/wrong1 correction accepted (stamp absent in target, Ravi restored, counter 1->0) | 20:57 EST |
+| L-668 order-lane-mismatch-invisible-queue (t-089) | Learning: lane:/sublane: verified in receiver queue before ordering/claiming any sublane row; NOEMA_NEXT AUDIO/SKEL rows are execute/forward, not poached | 20:57 EST |
+| L-669 deadline-in-prose-is-no-deadline (r-404) | Learning: every deadline set goes in waiting_for fm 'row <id> owner <lane> dl <time> EST: <proof>'; applied to GAPCLOSE-LEARN2057-1213 own row this wake | 20:57 EST |
+Stamp: Learning applied through L-669, learn2057-1213 20:57 EST. s131 NEXT-WAKE-RECHECK (r-405 adopted): recheck=held — GAPCLOSE-LEARN2047-1213 fm sublane=learning status=done-unreviewed + checker 2779B present at head 61c64f80, planted --test 4/4 rerun local.
