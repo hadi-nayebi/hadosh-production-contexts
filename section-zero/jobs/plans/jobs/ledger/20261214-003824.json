@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "ATOM-B041-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B041-3.md",
+   "jobs/ctx/32117.md",
+   "jobs/ctx/3630.md",
+   "plan/atoms/ATOM-B041-3.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B041-3.md": [
+    0,
+    981
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN atom camera B041 fixed hold + EXEC row 32117",
+  "enqueued_at": 1797226571.3144057
+ },
+ {
+  "job_id": "ATOM-B041-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B041-4.md",
+   "jobs/ctx/3631.md",
+   "plan/atoms/ATOM-B041-4.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B041-4.md": [
+    0,
+    1072
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B041 space plan atom: inherited tray/flower space, gated, no EXECUTE row",
+  "enqueued_at": 1797226573.1617608
+ },
+ {
+  "job_id": "ATOM-B042-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-3.md",
+   "jobs/ctx/3634.md",
+   "plan/atoms/ATOM-B042-3.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B042-3.md": [
+    0,
+    861
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN atom: B042 space already applied LAYER-B042-1, no EXEC row",
+  "enqueued_at": 1797226580.7330594
+ },
+ {
+  "job_id": "ATOM-B042-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-2.md",
+   "jobs/ctx/32077.md",
+   "jobs/ctx/3633.md",
+   "plan/atoms/ATOM-B042-2.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B042-2.md": [
+    0,
+    539
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN atom B042 camera fixed key + EXEC row 32077",
+  "enqueued_at": 1797226581.2466993
+ },
+ {
+  "job_id": "CONVERGE-0035-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B019.md",
+   "context/B040.md",
+   "context/B103.4.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/32100.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "B019.md": [
+    43208,
+    43616
+   ],
+   "B040.md": [
+    71179,
+    71853
+   ],
+   "B103.4.md": [
+    11467,
+    12131
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B040 ATOM-B040-3/4, B103.4 AUDIO-B103-4, B019 TX-B019-IDENTITY-R2 governing rows; HQ union 1676; lessons L-703..L-704",
+  "enqueued_at": 1797226600.7137177
+ },
+ {
+  "job_id": "SYNC-MERGE-0038",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3635.md",
+   "jobs/ctx/3636.md",
+   "jobs/ctx/3639.md",
+   "jobs/ctx/3640.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]

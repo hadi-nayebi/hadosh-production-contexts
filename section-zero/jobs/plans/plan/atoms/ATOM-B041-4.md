@@ -1,0 +1,12 @@
+# ATOM-B041-4 — B041 space/background → inherited tray/flower space, no void/space3d, no EXECUTE row (visual gated)
+- Asked: replace skeleton black with the cited background/space under the caption card (row 3631, PLAN-ATOM-space).
+- Cited source in row (plans/context/B041.md clock.cut_beat_window) is a clock row, not a space spec; space rows are B041.md visual[0]-[2] (checked 5/5).
+- Decision: B041 keeps the B040 exit space unchanged — settled 13-ray flower from one origin floating above the green tray, low fixed camera, window behind, both photo cards in their B040 slots, pure still (B041.md visual[0]-[2]; PLN-B041 §0/D1).
+- Not the void and not shared space3d: inside-the-computer void belongs to later units; B041 is ARC-4, 3D above the tabletop, and extends the B040 flower/camera/cards across the boundary without re-entering, re-growing or duplicating them (PLN-B041 §0).
+- No sweep/glint/fade/camera move in-beat; card depart and pair focus belong to B042 (PLN-B041 D1, B041.md visual[1]-[2]).
+- Gate: B041 compartment is audio-only until AUDIO-BASE-100 passes and the Unit 4 PDF is approved (audio first, Hadi 2026-12-13 14:04); an EXECUTE row now would build picture ahead of that gate.
+- Exact change for VISUAL-B041: one background/space layer in the B041 compartment visual.layers (system/scenes/section-zero/b040-045.json on muse/sz-next, or its unit-04 compartment successor), under caption/rays/cards, anchored ["@B041", 0] → ["@B042", 0], reusing the B039/B040 tray-space asset/space id — continuity, no new background asset.
+- Layer `why` cites plans/context/B041.md visual[0]-[2] + plans/plan/PLN-B041.md §0/D1; layer `src` = plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B041 + approved unit-04 PDF panel for B041.
+- Beat-local timing only, cross-beat anchors ["@Bxxx", offset]; no absolute film second stored anywhere in this plan or the layer.
+- JSON change from this atom: none. No ATOM-B041-4-X row (precedent ATOM-B040-3 space, ATOM-B040-4 text).
+- Verify (at VISUAL-B041): validate_compartments.py + validate_scene.py 0 errors; 390 px stills at ["@B041", 0] and just before ["@B042", 0] show the same tray/window space and settled flower as the B040 exit, caption above background, no void, no motion.

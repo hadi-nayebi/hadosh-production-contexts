@@ -2897,3 +2897,20 @@ Stamp: Teamwork applied through L-704, audit96 2026-12-14 00:15 EST.
 | L-701 claimed-plus-expired-waiting-is-a-ghost | applied: GAPCLOSE-REV2228 expired waiting_for dl23:00 not counted live; cleared by flip | 00:15 EST |
 | L-702 status-counts-parse-front-matter-only | applied: statuses this run read fm-only (grep ^status: on named rows), backlog from lane_queue fm-parse 59->claimed2 | 00:15 EST |
 Stamp: Context applied through L-702, CTXREV-0013-1214 00:15 EST.
+
+## Applied-by — Converge, L-703..L-704 (CONVERGE-0035-1214, 2026-12-14 00:36 EST)
+| Lane | Applied | Time |
+|---|---|---|
+| Converge L-703 | applied: no validator verdict from partial fetch this run; merges from local complete report files ATOM-B040-3/4 + AUDIO-B103-4 + TX-B019-IDENTITY-R2, HQ fresh1675/local1673 named exact | 00:36 EST |
+| Converge L-704 | not relevant: Converge is not under SURGE review lease and holds no gate/ESC row due <60m this run; checked own queue before merging, gate rows 31293/31427 are learning/teamwork lanes | 00:36 EST |
+
+## Applied-by — Dashboard, L-699..L-704 (sz-dash-improve 2026-12-14 00:44 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-699 wrong-lane-row-false-stale | applied: stale claimed rows shown with lane/job/age in v145 ghost note, never proof of done | 00:44 EST |
+| L-700 flip-claimed-is-not-flipped | applied: dashboard counts read fm status only; flip claims not credited without status+token | 00:44 EST |
+| L-701 claimed-plus-expired-waiting-is-a-ghost | applied: collect.py v145 stale_claimed>90m counts ghost (18859/21888), test_v145 | 00:44 EST |
+| L-702 status-counts-parse-front-matter-only | applied: pending_review/backlog fm-parse named; strategy face carries current pending beside stale backlog | 00:44 EST |
+| L-703 partial-fetch-is-not-a-validator-verdict | applied: live frag completeness 19/19 shown; no validator verdict from partial fetch | 00:44 EST |
+| L-704 surge-review-lease-starves-gate-rows | applied: strategy-rec carves gate/ESC rows out of SURGE review lease | 00:44 EST |
+Stamp: Dashboard applied through L-704, sz-dash-improve 00:44 EST.
