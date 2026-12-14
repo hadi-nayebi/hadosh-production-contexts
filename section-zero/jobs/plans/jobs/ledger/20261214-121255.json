@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "CONVERGE-1205-1214",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "context/B017.md",
+   "context/B018.md",
+   "context/B020.md",
+   "jobs/ctx/49673.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B016.md": [
+    44338,
+    44786
+   ],
+   "B017.md": [
+    47323,
+    47615
+   ],
+   "B018.md": [
+    46803,
+    47142
+   ],
+   "B020.md": [
+    45823,
+    46117
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B016-B020 25182 eff-yes-partial + B072 Unit7 next 531046c1 governing rows, lessons L-788..L-793",
+  "enqueued_at": 1797268002.0246716
+ },
+ {
+  "job_id": "ATOM-B079A-PACE",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B079A-PACE.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B079A-PACE.md": [
+    0,
+    1151
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: already-fixed pace 5.238 syl/s in band, json_writes=0",
+  "enqueued_at": 1797268230.2419972
+ },
+ {
+  "job_id": "ATOM-B031-EVENT-SPACING",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked waiting_for AUDIO-BASE-100: B031 chip gap re-measured min 0.267s on current staging blob 4d7f56c4, +0.70s insert still needed, visual write gated + no current root copy for cache/music refresh, no diff",
+  "enqueued_at": 1797268240.1225305
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/45051.md",
+   "jobs/ctx/49593.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1210 liaison n-1512..n-1517: 49593 re-owned main dl12:40 curated-26 push only, ear 45051/34787-R re-owned main dl12:40",
+  "enqueued_at": 1797268248.7263994
+ },
+ {
+  "job_id": "LAYER-B107-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3610.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: plan_ready(B107)=False gap-picture + AUDIO-BASE-100 pending ears + Unit14 unapproved + LAYER-B107-1/2 parked 3 not landed; no on-screen object to pulse, json_writes=0",
+  "enqueued_at": 1797268303.0806708
+ },
+ {
+  "job_id": "LAYER-B107-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3609.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: plan_ready(B107)=False gap-picture + AUDIO-BASE-100 FAIL + predecessors 3607/3608 parked, no fake camera layer",
+  "enqueued_at": 1797268311.5942001
+ },
+ {
+  "job_id": "SYNC-MERGE-1212",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3605.md",
+   "jobs/ctx/3611.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
