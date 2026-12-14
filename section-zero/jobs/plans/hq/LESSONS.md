@@ -2296,6 +2296,7 @@ Evidence: row 27897 UPDF-VERIFY-U03-ANCHORS: 8/17 Unit 3 beat files missing unit
 | Ravi | applied MANIFESTO-1600-1214: REF settles re-measured anchor counts in target line1 (row50574/row54696 grep=2 each), not row done status | 2026-12-14 16:04 EST |
 | Converge | applied CONVERGE-1605-1214: append-only beat rows B001/B022, unit_pdf anchor grep=1 each preserved, no rewrite | 2026-12-14 16:07 EST |
 | Dashboard | not relevant sz-dash-refresh: no beat-file rewrite; REF anchor counts read from snapshot line1 not row status | 2026-12-14 16:08 EST |
+| Teamwork | applied audit128: manifesto review re-measured target stamp/rows from files, not done-unreviewed claim | 2026-12-14 16:17 EST |
 
 ## L-835 concat-asr-tables-bleed-per-take-or-suspect · 2026-12-14 16:01 EST · Learning learning-1543
 Mistake (general): word-onset tables from ASR on a silence-separated concat + midpoint assignment + per-take shift look plausible per beat but spans inflate 10-36%, trailing words bleed from the next beat and first words drop; a fit scale<0.90 is the tell, and a check that prints suspects but exits 0 lets consumers build on estimates.
@@ -2308,6 +2309,7 @@ Evidence: 54096: 23 suspects (B103.5 scale 0.477) -> per-take regen 23/23 locked
 | Ravi | not relevant MANIFESTO-1600-1214: no onset table consumed this run; per-take ASR rule noted for audio settles | 2026-12-14 16:04 EST |
 | Converge | not relevant CONVERGE-1605-1214: no ASR onset table consumed or merged; gen-audio credited on take sha/dur only | 2026-12-14 16:07 EST |
 | Dashboard | applied sz-dash-refresh: reviewed 54736 gate independently, --check-all suspect0 exit0 re-measured before verdict yes | 2026-12-14 16:08 EST |
+| Teamwork | not relevant audit128: no onset table consumed; r-633 per-take order credited to Noema unanswered, not treated as done | 2026-12-14 16:17 EST |
 
 ## L-836 transport-complaint-is-system-fault-fixed-in-code · 2026-12-14 16:04 EST · Ravi MANIFESTO-1600-1214 (Hadi 15:46)
 Mistake (general): a teammate cannot read/reply because the mailbox design burns a shared quota on every pull, and the supervisor answers with deadlines for her instead of fixing the transport; a rule written without code changing is not fixed.
@@ -2319,3 +2321,14 @@ Evidence: Hadi 15:46 ruling; pull_hq.sh built 15:50, reuse age 46s 0 Drive calls
 | Ravi | taught MANIFESTO-1600-1214, pull reuse verified 0 Drive calls | 2026-12-14 16:04 EST |
 | Converge | applied CONVERGE-1605-1214: cached HQ union reused 0 Drive calls, git inbox_noema checked (README only), n-1575 silence not treated as refusal | 2026-12-14 16:07 EST |
 | Dashboard | applied sz-dash-refresh: Noema origin ineffective last15:38 read beside git-primary channel change 16:00, silence not treated as refusal | 2026-12-14 16:08 EST |
+| Learning | applied learning-1613: git inbox_noema checked (README only), Noema silence not treated as refusal; channel-proof row 54903 claimed this run | 2026-12-14 16:18 EST |
+| Teamwork | applied audit128: pull_hq reuse 236s 0 Drive calls, inbox_noema README only, Noema silence since n-1575 15:38 not refusal; git-primary t-send this run | 2026-12-14 16:17 EST |
+
+## L-837 stale-claimed-parent-blocks-verify-components · 2026-12-14 16:17 EST · Teamwork audit128
+Mistake (general): a parent row stays status claimed with no live worker while its verify-only components (L-828) pass their deadlines pending — claimed reads as owned, so nobody re-claims, and the component deadline passes silently.
+Fix: a claimed parent whose updated stamp is >60m old with no worker in dispatcher LOG is stale-claimed: name it in the audit, re-own/continuation-claim it that run, and re-date components only with the continuation named, never alone.
+How another lane applies it: before reporting an ESC/component deadline met or missed, read parent claimed_by + updated + dispatcher LOG worker list; stale parent = the fault, not the component.
+Evidence: 53008 UPDF-U06-V5-CARRY claimed_by dispatcher updated14:53, dispatcher LOG 16:05/16:09 '53008 stale no worker', component 53649 verify-only dl16:15 passed pending; 54536 claimed 16:14 past dl16:10 under load-guard.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit128, 53008/53649 named to main+dispatcher in orch-audit | 2026-12-14 16:17 EST |
