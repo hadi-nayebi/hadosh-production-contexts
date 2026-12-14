@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "CONVERGE-2135-1213",
+  "author": "ravi",
+  "files": [
+   "context/B078.md",
+   "context/B103.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/28518.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B078.md": [
+    153754,
+    153709
+   ],
+   "B103.md": [
+    4328,
+    5305
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B099/B103/B078/B087 governing rows n-1077/n-1081/n-1082/n-1078 HQ1581 lessons L-673..678",
+  "enqueued_at": 1797215954.6838727
+ },
+ {
+  "job_id": "UNIT02-APPROVED-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/UNIT02-APPROVED-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/28605.md",
+   "jobs/ctx/29005.md",
+   "jobs/ctx/29092.md",
+   "jobs/ctx/29132.md",
+   "jobs/ctx/29172.md",
+   "jobs/ctx/29212.md",
+   "jobs/ctx/29252.md",
+   "jobs/ctx/29292.md",
+   "jobs/ctx/29332.md",
+   "jobs/ctx/29372.md",
+   "jobs/ctx/29412.md",
+   "jobs/ctx/29452.md",
+   "jobs/ctx/29492.md",
+   "jobs/ctx/29532.md",
+   "jobs/ctx/29572.md",
+   "jobs/ctx/29612.md",
+   "jobs/ctx/29652.md",
+   "jobs/ctx/29692.md",
+   "jobs/ctx/29732.md",
+   "jobs/ctx/29772.md",
+   "jobs/ctx/29812.md"
+  ],
+  "lines_added": 537,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UNIT02-APPROVED-1213.md": [
+    0,
+    1036
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 2 approved 100% (Hadi 21:48): release wave 19 rows + per-panel visual description gate",
+  "enqueued_at": 1797216736.4223351
+ },
+ {
+  "job_id": "UPDF-NARR-U01",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-NARR-U01.md",
+   "context/units/unit-01/FRESH_CHECK_BRIEF_narration_v9.md",
+   "context/units/unit-01/VISUAL_NARRATION_v9.md",
+   "context/units/unit-01/selfcheck_v9_narration.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-NARR-U01.md": [
+    0,
+    1312
+   ],
+   "FRESH_CHECK_BRIEF_narration_v9.md": [
+    0,
+    1175
+   ],
+   "VISUAL_NARRATION_v9.md": [
+    0,
+    7095
+   ],
+   "selfcheck_v9_narration.md": [
+    0,
+    1591
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 1 APPROVED v9 narration appendix: VISUAL_NARRATION_v9.md (14 per-panel blocks + WHY IT WORKS), gate exit 0 (14/14), approval unchanged, producer report, fresh-check brief",
+  "enqueued_at": 1797217480.8295577
+ },
+ {
+  "job_id": "AUDIO-U13-PAUSE",
+  "author": "ravi",
+  "files": [
+   "context/B103.md",
+   "jobs/ctx/19560.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797217653.2329464
+ },
+ {
+  "job_id": "SYNC-MERGE-2208",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24482.md",
+   "jobs/ctx/26657.md",
+   "jobs/ctx/27217.md",
+   "manifesto/20261213-22.md"
+  ],
+  "lines_added": 65,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2208",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/DESC_V5_ERRATA.md",
+   "context/units/unit-02/VISUAL_NARRATION_v5.md",
+   "context/units/unit-02/fresh_check_v5_narration.md",
+   "context/units/unit-04/fix_tags_v7.py",
+   "context/units/unit-05/build_pdf_u05_v6.py",
+   "context/units/unit-05/consolidation_v6.json",
+   "context/units/unit-05/v6work/compose_v6.py",
+   "context/units/unit-05/v6work/narr_sections_only.md",
+   "context/units/unit-05/v6work/render/p106.proj.json",
+   "context/units/unit-05/v6work/transcript_page.md",
+   "context/units/unit-13/VISUAL_NARRATION_v2.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 355,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "DESC_V5_ERRATA.md": [
+    0,
+    3397
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    19475,
+    20435
+   ],
+   "fresh_check_v5_narration.md": [
+    11418,
+    14719
+   ],
+   "narr_sections_only.md": [
+    0,
+    8892
+   ],
+   "transcript_page.md": [
+    0,
+    1884
+   ],
+   "VISUAL_NARRATION_v2.md": [
+    12272,
+    12393
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

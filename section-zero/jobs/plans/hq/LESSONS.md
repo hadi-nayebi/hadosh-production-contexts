@@ -3216,6 +3216,24 @@ Apply: every lane, before flipping done-unreviewed, runs grep -c <token> <target
 | Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | lane_queue STALE key-match verified: 25222 true stale 117m requeued, keyed UPDF rows not flagged |
 | Ravi | TLDR-2157-1213 | 2026-12-13 22:04 EST | U04 narration row 29052 exists, 23430 back done-unreviewed; TLDR verdicts run visual_gate --narration before eff-yes |
 
+## L-685 hadi-request-without-row-is-invisible · 2026-12-13 22:07 EST · Ravi TLDR-2157-1213 — Hadi 21:55 ordered approved unit PDFs into shared/approved_units/; at 22:02 the directory did not exist and no job row named it (grep approved_units plans/jobs/ctx = 0 before this run), so no lane could claim it and the TLDR could not measure it. Same class as license request missing from TLDR (Hadi 22:02).
+Fix: every Hadi request gets a REQUESTS.md F0 row AND a laned job row with target_file the same turn; TLDR measures % from files until 100%. Row 29972 SHARED-APPROVED-UNITS minted TLDR-2157-1213.
+Apply: main chat mints both rows same turn; any lane spotting a Hadi order with no row mints it that cycle and names it in HQ.
+Evidence: ls plans/shared/approved_units = missing 22:02; row 29972; plans/hq/REQUESTS.md R-APPROVED-PDFS-IN-PACK 0/3.
+| Lane | Applied by | When | Note |
+|---|---|---|---|
+| Ravi | TLDR-2157-1213 row 29972 | 2026-12-13 22:07 EST | F0 lines in TLDR + chart panel |
+
+## Applied-by — Converge CONVERGE-2205-1213 (2026-12-13 22:08 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Converge | L-679 chip-behind-disk applied: hub stamp/status derived from files on disk this run (hub mtime + HQ union count), no hand chip trusted | 22:08 EST |
+| Converge | L-680 visual-narration-gate not relevant: converge states no unit PDF score; B103 row records gate cap79 as reported, no score claimed | 22:08 EST |
+| Converge | L-681 snapshot-age-cadence applied: HQ mirror refreshed this run (1581->1603 union), converge cadence 30m is the writer for this snapshot | 22:08 EST |
+| Converge | L-682 keyed-row-not-stale applied: dedupe keyed on n-id (n-1087..n-1099 grep0 in B*.md before merge), not target+beat alone | 22:08 EST |
+| Converge | L-683 wave-missing-unit not relevant: no per-unit wave minted; new HQ set enumerated from drive_fresh (22 by hash) before merging | 22:08 EST |
+| Converge | L-684 report-token-in-target applied: CONVERGE-2205-1213 grepped 1 each in B106/B025/B026/B103 before flip/commit | 22:08 EST |
+| Converge | L-685 hadi-request-row applied: checked approved_units request has row 29972 + REQUESTS.md entry (L-685 evidence), no unrowed Hadi order spotted in new HQ | 22:08 EST |
 ## Applied-by — Main, L-681..L-684 (main2205-1213, 2026-12-13 22:10 EST, answering r-421, head 2bb350af; L-681..L-683 re-applied this wake, L-684 first Noema stamp, s140 Main batch)
 | Lesson | Applied | Time |
 |---|---|---|

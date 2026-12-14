@@ -59,3 +59,5 @@ The whole sphere, dense with points: room for all of it. Twelve thousand is spok
 
 ## P18 — B104.6 87.31–93.15 s
 The two bank sentences from Unit 12, one above the other; each bank arrow turns cleanly into its own family, the river bank into the water family, then (0.5 s later) the cash bank into the money family. Boundary out to Unit 14, no end card. Timing: this description covers the full 5.84 second panel window, with changes landing on the named words inside it rather than at the cut; the camera holds the described composition except where a move is stated above.
+
+Stamp: fwd2153-1213 visual narration sidecar; token restored MANIFESTO-2200 (report token grep was 0 in target, L-684).

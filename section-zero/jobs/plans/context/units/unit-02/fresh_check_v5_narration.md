@@ -75,3 +75,26 @@ OFF: 11  (panels P5, P19, P23, P25; VISUAL STORY B009, B011, B018, B019, B020; W
 
 Root causes (4): untied counter in B011 described as tied (P5, VS B011, WHY 1, WHY 4b); stamped impression not visible (P19, VS B018); keeper latch placed in B019 instead of B020 (P23, P25, VS B019b, VS B020), with desc_v5 P23 sharing the error; plus single wording errors (VS B009 tray left of centre, VS B019a "exact echo", WHY 4a "becomes the size guide").
 Result: not a pass (pass = 0 OFF). Per the brief, the fix is: edit the md, rebuild with build_appendix_u02_v5.py and re-run visual_gate.py --narration. This checker made no edits (task scope). desc_v5.json P23 "moves" should be corrected for the keeper too.
+
+## Fix round 1 (author Ravi subagent, 2026-12-13 ~22:10 EST; checker verdicts above left unchanged)
+
+Each OFF was re-verified on panels_v5 images (p05, p19, p21a, p22, p23, p24, p02 tray bounds) before editing VISUAL_NARRATION_v5.md. A recheck by a different fresh worker is still owed for pass = 0 OFF.
+
+| OFF | fix in VISUAL_NARRATION_v5.md | verified on |
+|---|---|---|
+| P5 | "tied to the yacht label like a tag on a string" → counter "stands free with a small brass eyelet, not yet tied", between 5th and 6th ticks | p05: eyelet only, no string |
+| P19 | "leaving a stamped impression" → "leaving plain felt behind" | p19: plain felt at old label position |
+| P23 | keeper sentence removed → "galleon's key shows only its cream reader knob; the brass keeper does not arrive until B020" | p22 (120.0 s): no keeper |
+| P25 | "everything else holds still" → adds "a small brass keeper box closes around the galleon's key in the register (absent in P24's frame at 125.3 s, in place here at 129.8 s). After that the tray holds" | p23 vs p24; B020.md:56/64 |
+| VS B009 | "slightly left of centre" → "slightly right of centre (its centre near x 697 of 1280)" | p02–p25 tray x≈265–1130 |
+| VS B011 | same as P5: free counter, brass eyelet, "not yet tied to anything" | p05 |
+| VS B018 | "an impression stamped where it was" → "leaving plain felt where it was" | p19 |
+| VS B019 | (a) "an exact echo of B011" → counter "now sits just left of the label, tied to it by a brass clasp: a recall of B011's green label and 4, not an exact repeat (in B011 the counter stood free on the number line right of the 4, with only an eyelet)"; (b) keeper removed → "galleon's key carries only its small cream reader knob (no keeper yet)" | p21a, p05, p22 |
+| VS B020 | adds keeper box closing around the galleon key (absent 125.3 s, in by 129.8 s; B020 beat file layer row) before the ribbon; "then the tray holds still to the end of the question" | p23/p24; B020.md:56 |
+| WHY 1 | "the tied 4 counter" → "the 4 counter beside it" | p05 |
+| WHY 4 | (a) "becomes the size guide" → "is echoed by the size guide: the line, rule and numerals clear to an empty tray (P15) and a new wooden plank arrives with the same left-to-right track (P16)"; (b) "repeats B011's … tied 4" → "recalls B011's green label and 4 counter on purpose, now tied by a clasp" | p15, p16, p21a |
+
+Non-counted caveats also corrected: P17, P18 and VS B017 now place the "c. 1600" tag "top centre, up and to the left of the galleon". P22 now says the counter is "tied to it by a brass clasp on its left" (it was confirmed before; this makes the wording consistent).
+desc_v5.json was not edited. Its errors (P5 tied, P17/P18 tag position, P19 impression, P23 keeper, P25 missing keeper) are listed in unit-02/DESC_V5_ERRATA.md for APPLY rows 29372/29412/29452/29492.
+Rebuild: build_appendix_u02_v5.py → unit-02-APPROVED-v5-narration-appendix.pdf (13 pages, 8,758,380 bytes, SHA-256 89ff7418a6842005ac64a118f5f725e5828867454143b85ea86ee85f6f149091). P25/P26 page and story/why pages rendered at 75–90 dpi: no overflow.
+Gate: visual_gate.py --narration unit-02-APPROVED-v5.pdf 100 → pass True, score_out 100, visual_story_words 1490, why_words 387, panels_described 25/25, fails [], exit 0 (same on the appendix PDF).
