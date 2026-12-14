@@ -1,0 +1,213 @@
+[
+ {
+  "job_id": "PROMOTE-U04-AUDIO-LIVE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45051.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no ok5/wrong1 ear check owed; redo 45051 pending lane:dispatcher",
+  "enqueued_at": 1797247090.5353885
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-061825.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0d241fc ledger (1 jobs)",
+  "enqueued_at": 1797247105.7524722
+ },
+ {
+  "job_id": "ALT-ADD-U01-3-B001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25977.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5/wrong1 dispatcher claim-review re-measured validator0 pace5.23 camera0.94-0.975; identity literal frames caption-skeleton wrong1",
+  "enqueued_at": 1797247111.8141282
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-ANCHORS",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/29572.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "VERIFY.md": [
+    316,
+    12360
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "anchors 13/13 PASS vs desc_v5 + approved sha exact; VERIFY.md anchor rows",
+  "enqueued_at": 1797247135.635719
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-1",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/29612.md",
+   "jobs/ctx/45098.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "frames B009-B012: 6 panels TARGET-not-rendered (live-v97 frame_t vs beat-local staging), panel files/monotonic/in-beat checked, redo UPDF-VERIFY-U02-FRAMES-1-R row 45098",
+  "enqueued_at": 1797247136.7965682
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-2",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/29652.md",
+   "jobs/ctx/45145.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "frames B013-B015: 7 panels TARGET-not-rendered (live-v97 frame_t vs beat-local staging), panel files/monotonic/in-beat checked, redo UPDF-VERIFY-U02-FRAMES-2-R row 45145",
+  "enqueued_at": 1797247138.0864823
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-3",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/29692.md",
+   "jobs/ctx/45192.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "frames B016-B018: 7 panels TARGET-not-rendered (live-v97 frame_t vs beat-local staging), panel files/monotonic/in-beat checked, redo UPDF-VERIFY-U02-FRAMES-3-R row 45192",
+  "enqueued_at": 1797247140.0792553
+ },
+ {
+  "job_id": "ALT-ADD-B002-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29932.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "teamwork audit108 review eff-yes ok4/wrong0 flipped done",
+  "enqueued_at": 1797247140.5127435
+ },
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-4",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/29732.md",
+   "jobs/ctx/45239.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "frames B019-B021: 5 panels TARGET-not-rendered (live-v97 frame_t vs beat-local staging), panel files/monotonic/in-beat checked, redo UPDF-VERIFY-U02-FRAMES-4-R row 45239",
+  "enqueued_at": 1797247142.0115762
+ },
+ {
+  "job_id": "GATE-ALARM-AGE-0520",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/reports/GATE-ALARM-AGE-0520.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/40691.md",
+   "jobs/ctx/TLDR-0557-1214-R.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GATE-ALARM-AGE-0520.md": [
+    0,
+    499
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learn0613 reviews eff-yes3/no1 + alarm_escalations gate + redo + lessons",
+  "enqueued_at": 1797247154.7243118
+ },
+ {
+  "job_id": "SYNC-MERGE-0621",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41131.md",
+   "jobs/ctx/41171.md",
+   "jobs/ctx/44811.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0621",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/CTX_RUN.md",
+   "context/anchor_check.py"
+  ],
+  "lines_added": 48,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    48219,
+    48919
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

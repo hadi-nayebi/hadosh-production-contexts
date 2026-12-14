@@ -146,10 +146,25 @@ def audit(msgs, now, max_age, window_h=6):
         dedup.append(o)
     recent_open = [o for o in dedup if o['age'] <= window_h * 60]
     faults = [o for o in recent_open if o['age'] > max_age]
-    return dict(now=now.strftime('%Y-%m-%d %H:%M'), open=recent_open, faults=faults, silent=silent, one_way=one_way,
+    return dict(now=now.strftime('%Y-%m-%d %H:%M'), open=recent_open, faults=faults,
+                escalations=alarm_escalations(faults), silent=silent, one_way=one_way,
                 pairs={f'{a}->{b}': dict(n=v['n'], asks=v['asks'], min_since=int((now - v['last']).total_seconds() // 60))
                        for (a, b), v in sorted(pairs.items(), key=lambda x: -x[1]['n'])},
                 noise=dict(broadcast_lesson_report=bcast, addressed_asks=addressed))
+
+
+def alarm_escalations(faults, age_min=90):
+    """GATE-ALARM-AGE-0520 (M-13): a fault unanswered >90m to a named lane emits a
+    laned escalation row spec for the ADDRESSEE (surfacing is not claiming, L-744);
+    <=90m or broadcast faults emit none. Caller mints via rowmint; audit stays read-only."""
+    out = []
+    for o in faults:
+        if o['age'] > age_min and o['to'] not in ('all', '?', ''):
+            slug = re.sub(r'[^A-Za-z0-9]+', '-', o['id']).strip('-').upper()
+            out.append(dict(id=f'ESC-ALARM-{slug}', lane=o['to'], age=o['age'],
+                            src_id=o['id'], frm=o['frm'],
+                            check=f"addressee {o['to']} acks/answers {o['id']} citing its id, or closes it terminal with cause"))
+    return out
 
 
 def selftest():
@@ -177,7 +192,12 @@ def selftest():
     ok = ('n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids
           and 'orch-1' not in ids and 'dash-3' in ids and 'dash-4' not in ids and 'adopt-1' not in ids
           and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids)
-    print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids)
+    # GATE-ALARM-AGE-0520 planted: 91m named-lane fault mints, 89m passes, broadcast never mints
+    esc = alarm_escalations([dict(id='dash-9', frm='dashboard', to='dispatcher', age=91),
+                             dict(id='dash-10', frm='dashboard', to='dispatcher', age=89),
+                             dict(id='dash-11', frm='dashboard', to='all', age=200)])
+    ok = ok and [e['id'] for e in esc] == ['ESC-ALARM-DASH-9'] and esc[0]['lane'] == 'dispatcher'
+    print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc])
     return 0 if ok else 1
 
 
@@ -196,6 +216,8 @@ if __name__ == '__main__':
         print(f"COMM AUDIT {r['now']} EST · open asks (6h, deduped) {len(r['open'])} · faults >{max_age}m {len(r['faults'])}")
         for o in sorted(r['faults'], key=lambda o: -o['age'])[:25]:
             print(f"  OPEN {o['age']:>4}m {o['src']}:{o['id']} {o['frm']}->{o['to']} [{o['kind']}] {o['gist']}")
+        for e in r['escalations']:
+            print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} for {e['src_id']} ({e['frm']}->{e['lane']})")
         print('  silent >90m:', r['silent'] or 'none')
         print('  one-way channels (asks, no reply traffic):', r['one_way'] or 'none')
         print('  noise last 3h:', r['noise'])

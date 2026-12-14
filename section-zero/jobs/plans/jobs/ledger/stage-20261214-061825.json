@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "ESC-ALT2-B002-APPLY-0600",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: alt-u01-2 B002 Ravi take pace5.06 ASR WER0 validator0 staged row 41331 (parent 25937), clip beat-local 0.05 option-clock 4.51",
+  "files": [
+   "system/scenes/section-zero/alt-u01-2.json",
+   "system/scenes/assets/audio/voice/alt/alt-u01-2-b002-ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0d241fc5772d5588d65e2f0c8822b9e4858009fc"
+ }
+]

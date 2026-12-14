@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 06:09 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 06:18 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7015** files — done 4548 · to review 5 · claimed 5 · pending 290 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 143 · ineffective 1 · machine-checked 16 · no-change 1 · parked 282 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **7108** files — done 4557 · to review 5 · running 1 · claimed 7 · pending 363 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 143 · ineffective 1 · machine-checked 16 · no-change 1 · parked 290 · pending-redo 1 · redo 3 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 63 · waiting-apply 1 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **119 / 217** beats · average completeness 55.4%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,11 +85,11 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 91 | 7 | 1 | TLDR-0557-1214 (06:05) |
+| 1 | Opening | B001–B008 | 8/8 | 91 | 7 | 1 | TLDR-0557-1214 (06:19) |
 | 2 | 1D | B009–B020 | 12/12 | 90 | 12 | 0 | G4-CHOREO-U02 (04:31) |
 | 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | ESC-B026-SHIFT-0430 (06:04) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | UPDF-VERIFY-FRAME-U04-B044-B048-R (06:05) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | SKEL-U05-CAPTION-KEYS (05:29) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | ANCHOR-U05-P1 (06:20) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | ANCHOR-U05-P104 (06:20) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B052-1510-R-R (03:44) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | SKEL-U05-CAPTION-KEYS (05:29) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 06:10 MAIN-OWED-2213 (ALL, done-unreviewed)
-- 06:05 TLDR-0557-1214 (B001-B008, done-unreviewed)
-- 06:04 ESC-B026-SHIFT-0430 (B026-B030, done)
-- 06:04 ESC-ALT3-B001-APPLY-0540 (B001, done)
-- 06:04 MANIFESTO-0600-1214 (B037, done-unreviewed)
-- 06:03 ALT-ADD-U01-3-B001 (B001, done-unreviewed)
-- 06:02 PROMOTE-U04-AUDIO-LIVE (B036,B038,B044, done-unreviewed)
-- 06:01 GATE-REC-DEDUPE-0447-R2 (ALL, done)
-- 06:00 SKEL-U04-CAPTION-KEYS (B037-B048, done)
-- 06:00 ESC-GH-ERRPRINT-0510 (ALL, done)
+- 06:20 ANCHOR-U05-P1 (B048, done-unreviewed)
+- 06:20 ANCHOR-U05-P100 (B048, done-unreviewed)
+- 06:20 ANCHOR-U05-P104 (B049, done-unreviewed)
+- 06:19 MAIN-OWED-2213 (ALL, done)
+- 06:19 GATE-ALARM-AGE-0520 (ALL, done-unreviewed)
+- 06:19 ESC-ALT3-B002-APPLY-0550 (B002, done)
+- 06:19 TLDR-0557-1214 (B001-B008, done)
+- 06:19 MANIFESTO-0600-1214 (B037, done)
+- 06:16 ALT-ADD-U01-3-B001 (B001, done)
+- 06:16 ESC-BRANCHSYNC-0550 (ALL, done)
 
 ## Cross-project
 

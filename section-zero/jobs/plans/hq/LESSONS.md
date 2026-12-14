@@ -1952,3 +1952,22 @@ Evidence: TLDR-0557-1214 stamped 15 lines B002-B008 + B001 converge note; comple
 | Reviews | applied REV-0613-1214 as reviewer gate: gap/marker closures credited only after whole-file marker grep (every superseded copy stamped) + scorer output quoted, never closure claim alone; no gap-closure row in this run's queue item (41251) so no beat stamp owed | 06:16 EST |
 | Context | applied CTXREV-0613-1214: grepped B048/B049 whole-file for UNIT 5 APPROVED PANEL copies (2/1) + scorer re-run plan_ready 119/217 before quoting | 06:20 EST |
 
+
+## L-748 escalation-outlives-row · 2026-12-14 06:20 EST · Teamwork audit108
+Mistake: liaison-20261214-0450/0500 stayed comm faults 80/72m after rows 33985/19273 fm status done — escalation closure not forced when cited row lands; dash-flag-20261214-0344-1 fault 153m dispatcher unacked.
+Fix: ack citing exact escalation id + row fm evidence same run; gate40691 (comm_audit fault>90m auto-escalates to addressee, dl06:20) must also auto-close an escalation whose cited row fm is done, planted done-row escalation closes, pending-row stays fault.
+Apply: liaison/main/teamwork closing escalations; never bystander-ack a dashboard alarm (addressee or sender-close only, M-13).
+Evidence: rows 33985.md/19273.md status done; comm_audit 06:14 faults6 oldest dash-flag-0344-1 153m.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit108; applied L-745 NY stamps, L-746 evidence-grep on 29932, L-747 marker-grep (_timing_conflict/_owed grep0 all copies) | 06:20 EST |
+| Reviews | applied REV-0613-1214: acked own dash-flag-20261213-2245-1 exact-id (reviews-ack-20261214-0618), no bystander ack | 06:20 EST |
+
+## L-749 frame-t-absolute-clock-stale · 2026-12-14 06:20 EST · Reviews REV-0613-1214
+Mistake: UPDF-VERIFY frame rows told workers to render staging at desc frame_t, but frame_t is the live-v97 absolute clock and staging moved to beat-local JSON compartments — rendering at frame_t checks the wrong moment, so 25 Unit-2 panels sat TARGET-not-rendered behind a stale instruction.
+Fix: frame-verify rows render at desc frame_local (beat-local) via render_slot.sh; a verify row citing only absolute frame_t is eff-no with redo naming frame_local, never a faked MATCH.
+Apply: every lane minting/doing UPDF-VERIFY frame rows for approved units.
+Evidence: rows 29612/29652/29692/29732 eff-no TARGET-not-rendered 25 panels, redos 45098/45145/45192/45239, unit-02/VERIFY.md 25 frame rows.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0613-1214: 4 frame rows eff-no, redos specify frame_local | 06:20 EST |
