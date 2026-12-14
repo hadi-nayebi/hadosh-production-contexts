@@ -19,7 +19,8 @@
   "LAYER-B086c-5 (row 3437, 2026-12-14): B086.3 audio.pace in-band-no-retake - Ravi take re-measured 62 syl hand count / speech-only = 4.926 syl/s inside 4.8-5.4 (asset note 65 syl/5.164 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.3, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
   "LAYER-B087-5 (row 3455, 2026-12-14): B087 audio.pace silent-no-take - locked Unit 10 B087 is silent ~4 s, 0 syllables, no Ravi take/voice-b087 clip, pace band 4.8-5.4 syl/s N/A, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B087, 0] only, no absolute film second added.",
   "LAYER-B086e-5 (row 3449, 2026-12-14): B086.5 audio.pace in-band-no-retake - Ravi take re-measured 28 syl hand count (twenty seventeen year reading, same-voice TTS duration check) / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4 (asset note 27 syl/5.078 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.5, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
-  "LAYER-B086c-1 (row 3433, 2026-12-14): B086.3 visual.background declaration-only-owed - inside-computer void RGB(0,4,6) + held 12 language fans (dim .41 entry, staggered restore, shared direction set +-18% lengths, pair-only gold, settled fan held into B086.4); AUDIO-BASE-100 pending so no node/timing/pause/picture change, skeleton caption on black stays; beat-local anchor [@B086.3, 0] only, no absolute film second added."
+  "LAYER-B086c-1 (row 3433, 2026-12-14): B086.3 visual.background declaration-only-owed - inside-computer void RGB(0,4,6) + held 12 language fans (dim .41 entry, staggered restore, shared direction set +-18% lengths, pair-only gold, settled fan held into B086.4); AUDIO-BASE-100 pending so no node/timing/pause/picture change, skeleton caption on black stays; beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B086D-5-R (row 49500, 2026-12-14): B086.4 audio.pace declaration only - 32 syl hand count (machine counter 31, hand governs L-795/L-798) / 6.457 s speech-only = 4.956 syl/s inside 4.8-5.4, no re-take and no take/timing/pause/picture change; AUDIO-BASE-100 pending, beat-local anchor [@B086.4, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -519,7 +520,30 @@
      725.022439
     ]
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.4"
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.4",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.4",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.4 (B086.4_ravi.wav md5 3f554951ffd89dea603f51d30d555854 per row 3443, tts speed 100, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 32,
+     "syllable_count": "hand count from locked line: Most peo-ple first met lan-guage mod-els as chat-bots (12) + We can al-so see them as text cal-cu-la-tors keep the mean-ing change the lan-guage (20) = 32 (L-795); local vowel-group machine counter = 31 (people undercounted as 1), 31/6.457=4.801 also in band, hand count governs (L-798: disagreement = counter defect, not take defect; pace_counter.py itself not re-run this wake)",
+     "speech_only_s": 6.457,
+     "pace_syl_s": 4.956,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 32 syl / 6.457 s speech-only = 4.956 syl/s inside 4.8-5.4, no re-take, no timing/pause change",
+     "method": "speech-only 6.457 s (-35 dBFS, d=0.05, pace_counter.speech_s) from row 3443 measurement of B086.4_ravi.wav, not re-measured from binary this wake (named partial); pace recomputed 32/6.457=4.956",
+     "gate": "AUDIO-BASE-100 still pending (ear rows 46354/19720/45051/34787); declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line reframes chatbots as text calculators (keep meaning, change language); in-band pace lets the reframe land, final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md (locked B086.4 line, also written.narration in this compartment); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); row 49500 LAYER-B086D-5-R redo of 3443 (REV-1143-1214 eff-no: pace in band but no staging write)"
+    }
+   }
   },
   {
    "id": "B086.5",
