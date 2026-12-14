@@ -2026,29 +2026,52 @@
     "visual": {
      "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
      "camera": {
-      "move": "hold",
-      "src": "unit-05 PDF v7 P126 + CHOREOGRAPHY_v7 B054",
+      "move": "pull",
+      "src": "unit-05 PDF v7 P126 frame 1 (P123 off-axis tips) then frame 2 (P105 far side shot) + CHOREOGRAPHY_v7 B054",
       "keys": [
        {
         "at": 0.0,
-        "pose": "tips with first print ghost"
+        "pose": "P123 off-axis tips (about 39 degrees, every cone shows its side), tips far apart, word tags on, faint first-print ghost behind"
        },
        {
         "at": {
-         "word": "B054.w03",
+         "word": "B054.w17",
          "off": -0.02
         },
-        "pose": "far side, origin left"
+        "pose": "P105 far side shot exactly, origin glowing left, one narrow bundle, tip spread under 5%"
        }
       ]
      },
      "choreography": {
-      "idea": "tips, then same far side shot",
-      "move": "hold",
-      "why": "shared direction lights up",
+      "idea": "tips with first print ghost, then one continuous pull back to the same far side shot",
+      "move": "pull",
+      "why": "tray recalled on 'On the tray' (F13); 'same way all along' judged on the exact P105 shot that proved one needle (F11)",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
+      {
+       "id": "first-print-ghost@B054",
+       "role": "element",
+       "time": [
+        {
+         "word": "B054.w01",
+         "off": 0.0
+        },
+        {
+         "word": "B054.w17",
+         "off": 0.0
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "opacity": 0.2,
+       "why": "faint ghost of the first print (B033 tray photograph) hangs behind the tips for 'On the tray, those tips looked far apart, as if each boat pointed its own way', gone as the camera pulls back on 'They've'",
+       "src": "unit-05 PDF v7 P126 frame 1 + CHOREOGRAPHY_v7 B054"
+      },
       {
        "id": "arrow-set-boats@B054",
        "role": "element",

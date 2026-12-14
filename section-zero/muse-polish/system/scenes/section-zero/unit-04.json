@@ -29,31 +29,31 @@
    },
    "carry_in": [
     {
-     "node": "tray-plane",
+     "node": "tray-world",
      "state": {
       "visible": true,
-      "pose": "low tray Size/History axes TARGET P31"
-     }
-    },
-    {
-     "node": "houseboat-3d",
-     "state": {
-      "visible": true,
-      "pose": "lower-left TARGET"
+      "pose": "low table-height view after B036 camera drop; written grid lifted off tray floor as floating teal-blue wireframe, short vertical speed axis at tray centre, window/shelf racked out of focus (approved P2)"
      }
     },
     {
      "node": "speedboat-3d",
      "state": {
       "visible": true,
-      "pose": "lower-right teal TARGET"
+      "pose": "at [6, 2] on tray under floating grid, orange-brown arrow from origin (approved P1-P2)"
      }
     },
     {
-     "node": "readout-chip-62",
+     "node": "houseboat-3d",
      "state": {
       "visible": true,
-      "pose": "under houseboat [6, 2] TARGET"
+      "pose": "teal houseboat right of speedboat under floating grid (approved P1-P2)"
+     }
+    },
+    {
+     "node": "readout-chip-620",
+     "state": {
+      "visible": true,
+      "pose": "cream readout settled [6, 2, 0] as camera stops (approved P2; was [6, 2] TARGET)"
      }
     }
    ],
@@ -324,13 +324,31 @@
      },
      "layers": [
       {
+       "id": "floating-speed-grid",
+       "role": "environment",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "floating teal-blue wireframe grid hangs high over tray as reference speed level; vertical speed axis at tray centre",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "speedboat-above",
        "role": "element",
        "time": [
         0.25,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.20275
         }
        ],
@@ -349,8 +367,7 @@
        "time": [
         0.25,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.20275
         }
        ],
@@ -364,13 +381,50 @@
        }
       },
       {
+       "id": "guide-lines-to-axis",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "thin guide lines tie speedboat above and houseboat below to the vertical speed axis",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "readout-623",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "cream readout [6, 2, 3] with speedboat above grid (houseboat below, no readout change)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "speed-label",
        "role": "element",
        "time": [
         0.25,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.20275
         }
        ],
@@ -389,8 +443,7 @@
        "time": [
         4.7,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.19275
         }
        ],
@@ -559,6 +612,44 @@
      },
      "layers": [
       {
+       "id": "b038-houseboat-wait",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.199867
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "houseboat waits mid-air at axis while speedboat rises and holds (unit node houseboat-wait carries through pause to 8.64)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b038-drop-line-foot-ring",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": 0.199867
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "dashed orange drop line from risen speedboat to small orange foot ring on tray floor, its mark; ring stays exactly put, fades late (unit node drop-line-foot-ring carries through pause to 8.64)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "speedboat-rise",
        "role": "motion",
        "time": [
@@ -575,6 +666,25 @@
         "word": "B038.w01",
         "kind": "TARGET"
        },
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b038-still-hold",
+       "role": "motion",
+       "time": [
+        1.89,
+        {
+         "voice_end": true,
+         "off": 0.199867
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "long hold: speedboat high, foot ring unmoved, no pulse on mark/stays put; stillness is proof size/history unchanged (unit node still-hold carries through pause to 8.65)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P6",
        "exit": {
         "kind": "fade"
        }
@@ -714,6 +824,22 @@
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md flower of arrows"
      },
      "layers": [
+      {
+       "id": "boats-grid-clear",
+       "role": "motion",
+       "time": [
+        0.0,
+        0.25
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "why": "boats and floating grid clear away before flower grows; camera fixed",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+       "exit": {
+        "kind": "fade"
+       }
+      },
       {
        "id": "arrow-flower-twelve",
        "role": "motion",
