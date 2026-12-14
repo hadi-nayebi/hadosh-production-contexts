@@ -1,0 +1,204 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U04-8",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done-unreviewed: TLDR-0542 lessons L-744 L-745 Ravi applied NOEMA_NEXT"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes 12 ok 0 wrong B043 P11/P12 anchor+VERIFY re-measured",
+  "enqueued_at": 1797245300.293381
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-055840.json",
+   "jobs/ledger/stage-20261214-060321.json"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch b3e9058 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3658aa3 ledger (1 jobs)",
+  "enqueued_at": 1797245920.401606
+ },
+ {
+  "job_id": "GATE-REC-DEDUPE-0447-R2",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py",
+   "context/reports/GATE-REC-DEDUPE-0447-R2.md",
+   "jobs/ctx/41291.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "GATE-REC-DEDUPE-0447-R2.md": [
+    0,
+    1334
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "merge duplicate rec-dedupe planted blocks into one, 12 asserts kept, one PASS",
+  "enqueued_at": 1797246044.8401823
+ },
+ {
+  "job_id": "PROMOTE-U04-AUDIO-LIVE",
+  "author": "ravi",
+  "files": [
+   "context/reports/PROMOTE-U04-AUDIO-LIVE.md",
+   "jobs/ctx/37717.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "PROMOTE-U04-AUDIO-LIVE.md": [
+    0,
+    1973
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 37717 done-unreviewed: U04 locked-word takes live a56ea088",
+  "enqueued_at": 1797246172.2220585
+ },
+ {
+  "job_id": "ESC-B026-SHIFT-0430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B026-SHIFT-0430.md",
+   "context/units/unit-03/VERIFY.md",
+   "jobs/ctx/39931.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ESC-B026-SHIFT-0430.md": [
+    0,
+    1143
+   ],
+   "VERIFY.md": [
+    11544,
+    13589
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "esc39931-0600 done-unreviewed: root held-clock aligned to warp/camera + vessels fade to plane-marks window, enqueued staging 1797246014005 spool 7f4b5abb base 3e093499, P10 1.309 P11 1.354 P18 1.194 P19 1.299, VERIFY updated, never live",
+  "enqueued_at": 1797246172.2841058
+ },
+ {
+  "job_id": "TLDR-0557-1214",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/reports/TLDR-0557-1214.md",
+   "jobs/ctx/TLDR-0557-1214.md"
+  ],
+  "lines_added": 86,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "B001.md": [
+    52881,
+    53076
+   ],
+   "B002.md": [
+    52829,
+    53131
+   ],
+   "B003.md": [
+    51045,
+    51983
+   ],
+   "B004.md": [
+    35808,
+    36977
+   ],
+   "B005.md": [
+    41170,
+    42409
+   ],
+   "B006.md": [
+    41349,
+    42889
+   ],
+   "B007.md": [
+    46606,
+    48146
+   ],
+   "B008.md": [
+    43733,
+    45273
+   ],
+   "TLDR-0557-1214.md": [
+    0,
+    511
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B001-B008 stale render-blocked summaries closed, plan-ready",
+  "enqueued_at": 1797246255.3064868
+ },
+ {
+  "job_id": "SYNC-MERGE-0605",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20308.md",
+   "jobs/ctx/25937.md",
+   "jobs/ctx/30752.md",
+   "jobs/ctx/40611.md",
+   "jobs/ctx/41011.md",
+   "manifesto/20261214-06.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0605",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/branchsync.py",
+   "context/tests/test_branchsync_incompleteread.py"
+  ],
+  "lines_added": 34,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

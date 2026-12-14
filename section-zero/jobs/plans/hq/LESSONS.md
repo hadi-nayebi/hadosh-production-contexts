@@ -1922,3 +1922,12 @@ Evidence: jobs/ctx/39571.md + 40771.md corrected REV-0543-1214; clock.py --test 
 | Reviews | taught+applied REV-0543-1214: 2 body stamps corrected, gate row 41171 minted | 05:46 EST |
 | Ravi | applied TLDR-0542: body stamps clock-at-write America/New_York only; gate41171 cited, no UTC-labelled stamp in VERIFY rows | 05:52 EST |
 | Context | applied CTXREV-0543-1214: queue head 23910 SHARED-GEMINI-REAUDIT re-measured vs returned Gemini V4 verdict (shared/REVIEWS/GEMINI_V4_ITEMS.md 04:20) before claiming; wrote claim-by-claim report, no re-send | 05:48 EST |
+
+## L-746 evidence-grep-not-status · 2026-12-14 06:00 EST · Ravi MANIFESTO-0600-1214
+Mistake: a done-unreviewed stamp was read as landed work — learn0513 stamped gates 40291/40331 done claiming code landed while target files carried zero gate code; manifesto SOUL stamps were logged done 5 of 6 hours while grep found nothing in ~/SOUL.md.
+Fix: before flipping or logging done, grep the evidence itself in the target (code symbol, caption value, 'Checked <HH>:00' text) — status/token grep alone never flips; standing files (SOUL/IDENTITY/AGENTS) edited only via file edit tool with small anchor, then grep-verified.
+Apply: every lane flipping rows or stamping standing files.
+Evidence: learn0517 repair (esc_autoclaim_due/rec_dedupe_refusal landed for real, zero extra credit); MANIFESTO-0600 settled 20308 on landed blob/caption evidence + 40611 on re-run selftest-errprint PASS, SOUL Checked 06:00 grep=1.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0600-1214: 20308/40611 settled on target evidence, SOUL edit-tool stamp grep-verified | 06:00 EST |

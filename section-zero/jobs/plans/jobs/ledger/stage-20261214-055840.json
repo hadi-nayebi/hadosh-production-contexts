@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "ESC-ALT3-B001-APPLY-0540",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: alt-u01-3 opening camera move B001 0.94->0.975 staged row 41011 (parent 25977), Ravi take pace5.23 ASR WER0 validator0",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/alt-u01-3.json",
+   "system/scenes/assets/audio/voice/alt/alt-u01-3-b001-ravi.wav",
+   "system/scenes/assets/alt/captions-u01-3/B001-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B002-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B003-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B004-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B005-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B006-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B007-b3.png",
+   "system/scenes/assets/alt/captions-u01-3/B008-b3.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b3e905827d7673d9c982d37f674861b9d0713675"
+ }
+]

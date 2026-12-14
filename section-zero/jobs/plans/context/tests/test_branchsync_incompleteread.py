@@ -88,4 +88,14 @@ with tempfile.TemporaryDirectory() as d:
         urllib.request.urlopen, branchsync.time.sleep = orig_open, orig_sleep
     assert raised and not os.path.exists(branchsync.SNAP)
 print('persistent-failure raises ok')
+
+# 4: ESC-BRANCHSYNC-0550: _download exhausts its 4 attempts (IncompleteRead
+# escapes snapshot's retry loop in the old code) -> snapshot retries whole
+# download and succeeds on the next attempt.
+state4 = {'n': 0}
+def opener_flaky(req, timeout=None):
+    state4['n'] += 1
+    return Resp(DATA, 200, fail_after=5) if state4['n'] <= 4 else Resp(DATA, 200)
+run_case('download-retry', opener_flaky)
+assert state4['n'] == 5, state4
 print('ALL PASS')

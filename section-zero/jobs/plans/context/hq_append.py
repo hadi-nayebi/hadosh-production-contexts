@@ -319,7 +319,7 @@ if __name__ == '__main__':
         assert adoption_refusal({'id':'a3','kind':'strategy-adoption','re':['teamwork-rec-20261214-0317'],'body':'adopted'}, {}) is None, 'exact rec id in re list must pass'
         assert adoption_refusal({'id':'a4','kind':'orch-adoption','re':'','body':'reject reviews-orch-20261214-0413'}, {}) is None, 'exact orch id in body must pass'
         assert adoption_refusal({'id':'a5','kind':'report','re':'Teamwork 03:17'}, {}) is None, 'non-adoption unaffected'
-        # GATE-REC-DEDUPE-0447 planted: duplicate refused, superseding passes
+        # GATE-REC-DEDUPE-0447 planted (merged single block): dup/wrong-supersedes refused, superseding/exact-re/other-lane/after-10m/non-rec pass
         _prior=[{'id':'dash-rec-20261214-0345','kind':'strategy-rec','from':'Section Zero \u00b7 Dashboard (b524f088)','at':'2026-12-14 03:41 EST','body':'x'}]
         import datetime as _d; _now=_d.datetime(2026,12,14,3,46)
         assert rec_dedupe_refusal({'id':'dash-rec-20261214-0346','kind':'strategy-rec','from':'Section Zero \u00b7 Dashboard (b524f088)','body':'y'},_prior,_now), 'dup within 10m must refuse'
@@ -328,9 +328,7 @@ if __name__ == '__main__':
         assert rec_dedupe_refusal({'id':'r1','kind':'strategy-rec','from':'Teamwork','body':'y'},_prior,_now) is None, 'other lane unaffected'
         assert rec_dedupe_refusal({'id':'r2','kind':'strategy-rec','from':'Section Zero \u00b7 Dashboard (b524f088)','body':'y'},_prior,_d.datetime(2026,12,14,3,52)) is None, 'after 10m passes'
         assert rec_dedupe_refusal({'id':'r3','kind':'report','from':'Section Zero \u00b7 Dashboard (b524f088)'},_prior,_now) is None, 'non-rec unaffected'
-        print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
-              '+ body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id (GATE-ADOPTION-ID-0416) + rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447)')
-        # GATE-REC-DEDUPE-0447 planted: same-lane dup <10m refused, superseding/other-lane/after-10m/non-rec pass
+        # same asserts via at-field timing / bare lane names (merged, GATE-REC-DEDUPE-0447-R2):
         _prior=[{'id':'dash-rec-20261214-0345','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:45 EST','body':'keep ELEVATED'}]
         assert rec_dedupe_refusal({'id':'dash-rec-20261214-0346','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','body':'keep ELEVATED again'},_prior), 'same-lane dup <10m must refuse'
         assert rec_dedupe_refusal({'id':'x2','kind':'strategy-rec','from':'dashboard','at':'2026-12-14 03:46 EST','supersedes':'dash-rec-20261214-0345','body':'revised'},_prior) is None, 'supersedes field must pass'

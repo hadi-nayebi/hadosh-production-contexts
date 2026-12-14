@@ -113,7 +113,12 @@ def snapshot(head, rem):
     if not want: open(SNAP, 'w').write(head); return 0
     n = 0; last = None
     for attempt in range(3):                    # truncated gzip can slip past transport: re-download
-        data = _download(TAR_URL.format(head))
+        try:
+            data = _download(TAR_URL.format(head))
+        except Exception as ex:                 # ESC-BRANCHSYNC-0550: _download raising
+            last = ex                           # IncompleteRead escaped this loop, so one
+            if attempt + 1 < 3: time.sleep(2 * 2 ** attempt)  # bad download = snap fail that cycle
+            continue
         try:
             with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tf:
                 for m in tf:

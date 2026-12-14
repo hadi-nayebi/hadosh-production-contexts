@@ -1,0 +1,6 @@
+# GATE-REC-DEDUPE-0447-R2 producer report (2026-12-14 05:59 EST)
+STATS: planted_blocks_before 2 planted_blocks_after 1; pass_prints_before 2 pass_prints_after 1; rec_asserts_kept 12; defs 1; test_exit 0; gaps_closed 0; json_writes 0
+CLAIMS: merged the two GATE-REC-DEDUPE-0447 planted test blocks in plans/context/hq_append.py into one single-header block keeping all 12 rec_dedupe_refusal asserts (dup refused, superseding pass, wrong-supersedes 'totally-unrelated' refused, exact prior id in re pass, other-lane/after-10m/non-rec pass, both now-arg and at-field/bare-lane variants); one PASS print; gate logic unchanged; grep def rec_dedupe_refusal=1, planted header=1; different-worker review flip owed.
+consumer-check: python3 plans/context/hq_append.py --test -> hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) + body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) + rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214) exit0
+hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) + body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) + rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214)
+exit0

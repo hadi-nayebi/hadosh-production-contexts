@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ESC-B026-SHIFT-0430",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ESC/done-unreviewed: root held-* clock pairs aligned to warp/camera clock in src domain [[176.582817,176.582817],[184.282817,176.582817],[208.082817,200.382817],[210.872817,200.382817]] x4 + vessels f",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3658aa3b53c4be6326facaf76a7b3b936c7bddb6"
+ }
+]
