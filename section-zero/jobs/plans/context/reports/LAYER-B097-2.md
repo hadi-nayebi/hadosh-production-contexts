@@ -1,0 +1,10 @@
+# LAYER-B097-2 producer report (row 3572, takeover)
+
+- Base: work/3562-root (b095-099.json blob 68215aa0 = staging rem, queue empty for this path at build), pristine copy work/3572-pristine before editing, root work/3572-root.
+- Gate: plan_ready(B097) yes, gaps_open 0 (plans/context/B097.md:4-6); predecessors SKEL-B097 (3570) done, LAYER-B097-1 (3571) done/effective yes, but its b097-void node was removed from this fragment by TX-U11-LOCK (skeleton black only) — named in JSON why, void restoration owed to background layer, not faked.
+- AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787): staging only, no live promotion, blocker named in JSON group + layer why.
+- Built: b097-sentence-adds group inserted before skel-cap-b097 — locked sentence as two grouped lines of 12 word-spheres (The boat crossed the lake / before dawn, to bring the keeper home.), each sphere holding its word's one direction arrow; 12-arrow tip-to-tail chain; one combined sentence sphere (aqua, r92) labelled "one sentence". Lake aqua / dawn gold / keeper+home mint mark the families that light on the map. Settled end state only (camera LAYER-B097-3, pulses LAYER-B097-4). Beat-local anchor {beat B097, start_offset_s 0, end beat_end}; node-clock time = fragment group clock, no absolute film second. Src: units/unit-11/TRANSCRIPT_LOCKED.md:18 + CHOREOGRAPHY_DETAIL_G4.md:43,80-94 + CHOREOGRAPHY_INTENT.md:16 (supersedes pre-lock lantern-page picture in B097.md PROPOSED/style sheet).
+- Validators vs pristine: validate_compartments 0 errors/15 warnings both; validate_scene --no-smooth 24 errors/50 warnings both (pre-existing; root layers 280->281; sorted diff = manifest + summary lines only).
+- Still: work/3572-out/b097-still-390.png (390x219 PIL from declaration, read back: two word rows with spheres, chain bottom-left, combined sphere bottom-right, all legible). Deep link ?t=B097 once landed.
+- stage_writer enqueue 1797263752236-LAYER-B097-2 based 1, spool blob ebb2dfee != base 68215aa0, 1 file. Zero GitHub calls.
+- counts: gaps_closed=0 json_writes=1

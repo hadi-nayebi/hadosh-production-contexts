@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "LEARN-1043",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed: lessons L-777 applied L-779 taught, HQ report, uptake row",
+  "enqueued_at": 1797263219.959886
+ },
+ {
+  "job_id": "LAYER-B097-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B097-2.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B097-2.md": [
+    0,
+    2065
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B097-2 done-unreviewed: B097 sentence word-spheres + tip-to-tail chain + combined sphere staged (queue 1797263752236), validators no new errors, AUDIO-BASE-100 pending staging only",
+  "enqueued_at": 1797263773.3808208
+ },
+ {
+  "job_id": "LAYER-B043-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B043-4.md",
+   "jobs/ctx/3136.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "LAYER-B043-4.md": [
+    0,
+    2253
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B043 pulse layer declared in compartment, staging enqueued 1797263831417",
+  "enqueued_at": 1797263857.4811726
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-105744.json"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 43d695b ledger (3 jobs)",
+  "enqueued_at": 1797263864.618776
+ },
+ {
+  "job_id": "SYNC-MERGE-1059",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3146.md",
+   "jobs/ctx/3573.md",
+   "jobs/ctx/47437-R.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/48506.md",
+   "manifesto/20261214-11.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]

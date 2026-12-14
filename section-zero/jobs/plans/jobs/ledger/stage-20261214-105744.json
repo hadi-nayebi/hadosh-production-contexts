@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LAYER-B043-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B043-3 B043 camera hold declared P11/P12, declaration only",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "43d695b97fe97a1e3dea768690c7754c2b43b935"
+ },
+ {
+  "job_id": "LAYER-B097-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B097-2 B097 sentence word-spheres + tip-to-tail chain + combined sentence sphere (staging only, AUDIO-BASE-100 pending)",
+  "files": [
+   "system/scenes/section-zero/b095-099.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "43d695b97fe97a1e3dea768690c7754c2b43b935"
+ },
+ {
+  "job_id": "LAYER-B043-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B043-4 B043 pulse layer declared (visual.pulses cutter/coast/map/houseboat none, size/history/speed b043-tip-glow in turn, P11/P12; declaration only)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "43d695b97fe97a1e3dea768690c7754c2b43b935"
+ }
+]
