@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "ESC-AUD-PACE-B042-1430",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ESC-AUD-PACE-B042-1430/done-unreviewed: B042 Ravi retake speed115 pace 5.187 IN, ASR base+small word-exact",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4256eb770d74afb2bafa28b6bb765d67a81fe1b5"
+ },
+ {
+  "job_id": "ESC-AUD-PACE-B043-1430",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ESC-AUD-PACE-B043-1430/done-unreviewed: B043 faster Ravi retake pace 5.151 IN, ASR base/small word-exact",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B043_ravi.wav",
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4256eb770d74afb2bafa28b6bb765d67a81fe1b5"
+ }
+]

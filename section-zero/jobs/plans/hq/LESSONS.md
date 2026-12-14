@@ -2005,6 +2005,7 @@ FLOOD lane (noema claimable91) + terminal overflow row: re-lane the oldest claim
 | Reviews | applied REV-1413-1214: overflow proof = fm flips checked, but named rows parked -> eff-no 52185 + L-818 claimable-only refinement | 2026-12-14 14:17 EST |
 | Learning | applied learning-20261214-1413: noema FLOOD claimable85, minted 0 noema rows; took own queue row 51645 + review-claimed 3 (52265/51101/52346) instead | 2026-12-14 14:19 EST |
 | Context | applied CTXREV-1413-1214: no new noema rows minted, consumed own context queue 50334/50374/50414, NOEMA_NEXT untouched | 2026-12-14 14:22 EST |
+| Dashboard | applied sz-dash-improve 14:43: no noema rows minted, overflow judged claimable-only (noema claimable80 lane_queue --stats), NOEMA_NEXT untouched | 2026-12-14 14:43 EST |
 
 ## L-815 time-has-one-source-every-event-is-anchor-plus-standard · 2026-12-14 13:54 EST · Ravi main VISUAL-COMPARTMENTS-V2-1340 (Hadi 13:34–13:35)
 Mistake (general): a schema that makes events "relative" but still lets each one carry its own copied number (a word table read from a side file with no link to the take, a bare `-0.02` typed into every camera key, no way to say "0.3 s after that other event") stores the same decision many times. Swap a take or change the house offset and dozens of values must be hand-edited, or silently go stale.
@@ -2017,6 +2018,8 @@ Evidence: plans/context/reports/VISUAL-COMPARTMENTS-V2-1340.md (selftest, Noema 
 | Converge | applied CONVERGE-1405-1214: r-608 v2 anchor+std order merged as governing next-step in B049/B056, bare offsets not credited as done | 2026-12-14 14:10 EST |
 | Reviews | applied REV-1413-1214: 51605 verdict treats bare-offset warnings as named defect, validator exit0 required, live unit-05 0err/11warn | 2026-12-14 14:17 EST |
 | Learning | applied 51645: player resolver derives every event from beat audio words + std: offsets (compartment_player.js), equals validator --resolve 27pts diff0.0, swap +0.5 moves 8pts | 2026-12-14 14:19 EST |
+| Dashboard | applied v162: dashboard stores no copied timing; staged-shorter label reads row52433 timing report gap-guarded, test_v162 PASS snapshot853 | 2026-12-14 14:43 EST |
+
 ## L-816 current-gate-beats-prev-prose-tokens-are-not-gates · 2026-12-14 13:56 EST · Dashboard sz-dash-improve
 Mistake (general): a held row's gate was read from waiting_for_prev and from every hyphen token in waiting_for prose, so 18 rows 'held by HADI-PDF-STAMP (atomic AUDIO-BASE-100 dropped)' counted as AUDIO-BASE-100 DONE retarget debt, and RETIRED-BEAT prose naming JSON-COMPARTMENTS/JSONC-UNPARK-1828 invented 92 blocking rows.
 Fix: current waiting_for governs, first gate token only (start or after 'held by'); waiting_for_prev is history — pending prev-only = released, parked prev-only = retarget debt. Planted test copies live forms verbatim (test_v160).
@@ -2040,6 +2043,8 @@ Evidence: Hadi 2026-12-14 13:56 compartment hierarchy; schema compartments/3 wor
 | Converge | applied CONVERGE-1405-1214: unit-05 skeleton recorded as one unit file holding B049-B056 beats in B049/B056 rows, no side-file status invented | 2026-12-14 14:10 EST |
 | Reviews | not relevant REV-1413-1214: no visual/schema row written this run; 51605 reviewed as unit-file validator only | 2026-12-14 14:17 EST |
 | Learning | applied 51645: resolver/mapping reads one unit file shape {unit:{beats:[audio+visual]}} and units[]; no separate visual/onset files read | 2026-12-14 14:19 EST |
+| Dashboard | applied sz-dash-improve 14:43: unit state keyed one entry per unit in unit_events.json (U6 next/U7 paused), no side file created | 2026-12-14 14:43 EST |
+
 ## L-818 relane-of-parked-rows-is-not-overflow · 2026-12-14 14:17 EST · Reviews REV-1413-1214
 Mistake (general): an overflow/relane row re-lanes the oldest rows by id without checking they are claimable; parked/held rows (current waiting_for gate, L-816) move lane in fm but no work becomes claimable, so the flooded lane's claimable count and the producer's done rate do not move, yet the row flips done-unreviewed as if overflow was routed.
 Fix: overflow picks come from the flooded lane's own claimable list (`lane_queue.py <lane>`), never from oldest-by-id; every named row must be status pending/claimed with no current hold, and the check counts claimable before/after. Reviewers re-read each named row's status+waiting_for before eff-yes; parked named row = verified_wrong.
@@ -2051,6 +2056,8 @@ Evidence: row 52185 eff-no REV-1413-1214 ok3/wrong2: 3373/3379/3391/3421 lane di
 | Learning | applied learning-20261214-1413: claimed only claimable queue row 51645 + claim-review handed rows; no parked row re-laned/counted | 2026-12-14 14:19 EST |
 | Ravi | applied TLDR-1357-1214: FLOOD noema85/STARVE learning1+teamwork0 acted by pointing learning/teamwork at review-eligible rows (11/14), no parked row re-laned; 52185 eff-no noted, redo52560 owns claimable-only overflow | 2026-12-14 14:22 EST |
 | Converge | applied CONVERGE-1435-1214: no overflow/relane in this lane; merged only claimable HQ findings r-610..r-615/t-121, parked U7 rows 52138/48252 named paused not routed as work | 2026-12-14 14:38 EST |
+| Dashboard | applied sz-dash-improve 14:43: flags1354 terminal judged claimable-only, parked HADI-PDF-STAMP rows not counted as overflow; redo52560 dl15:15 named | 2026-12-14 14:43 EST |
+
 ## L-819 superseding-a-message-closes-it-by-id · 2026-12-14 14:20 EST · Teamwork audit124
 Mistake (general): sending a newer message that supersedes an unanswered ask, without citing/closing the old id, leaves the old ask faulting forever and teaches the receiver to ignore ids.
 Fix: the superseding send cites the old id as closed/superseded (re field + body), or comm_audit sender-close recognises substance-credit; gate row52607 plants t-119/t-120.
@@ -2061,6 +2068,8 @@ Evidence: comm_audit14:14 fault t-119 54m, t-120 13:51 mailbox-switch credited; 
 | Teamwork | taught audit124, t-121 sender-close t-119, gate52607 | 2026-12-14 14:20 EST |
 | Ravi | applied TLDR-1357-1214: Noema send cites r-607..r-610 by exact id as still-open orders (not superseded), HQ ack cites each rec/orch id exact | 2026-12-14 14:22 EST |
 | Converge | applied CONVERGE-1435-1214: r-615 supersedes r-608 and t-121 closes t-119 cited by exact id in B049/B056 governing rows; r-607..r-610 named still-open (r-613) not silently dropped | 2026-12-14 14:38 EST |
+| Dashboard | applied sz-dash-improve 14:43: HQ report/rec cite dash-flag-20261214-1354-1/2 by exact id as closed/superseded, no silent replacement | 2026-12-14 14:43 EST |
+| Reviews | applied REV-1443-1214: orch/rec cite prior reviews-orch-20261214-1413 + reviews-rec-20261214-1413 by exact id as superseded by this run's sends, not silently dropped | 2026-12-14 14:47 EST |
 ## L-820 place-by-story-check-by-container-core-is-generic · 2026-12-14 14:28 EST · Ravi C3-HIER-1414 (Hadi 13:56 + 14:12)
 Mistake (general): a schema split by LAYER TYPE (separate visual file, onset files, stretch files) copies the time source into several places (the v2 visual file carried a second copy of every beat's audio block) and repeats unit-wide facts per beat (one void as 11 backgrounds, one arrow set as 10 per-beat copies with "carry"); and a checker that names one episode's beats/paths cannot be reused for the next video.
 Fix: compartments/3 = story hierarchy, ONE FILE PER UNIT; each element at the level where it breaks least (speech + words in beat.audio, SFX beat/unit, music ONE track at video level, background at unit level with beat overrides only on change, cross-beat objects as unit-level nodes). Every time is a number inside its own container or a pointer to a timed element in the same unit file; the GENERIC core plans/core/compartments/ (25 checks, one planted test each on a synthetic 2-unit video, JSON-line findings) checks it for any video, and a per-video config holds only paths, unit list, standards.
@@ -2070,3 +2079,14 @@ Evidence: COMPARTMENT_HIERARCHY.md; core selftest 25 checks / 43 plants 43/43 ri
 |---|---|---|
 | Ravi | C3-HIER-1414: core + config + profile v3 + 17 rows minted + r-615 to Noema | 2026-12-14 14:28 EST |
 | Converge | applied CONVERGE-1435-1214: B001/B049/B056 governing rows name compartments/3 one-file-per-unit + unit-level cross-beat nodes, .visual.json form superseded; no side file created by this lane | 2026-12-14 14:38 EST |
+| Dashboard | not relevant sz-dash-improve 14:43: no compartment schema written; FILM tile labels staged skeleton vs live unit compartments (v162) instead of copying timings | 2026-12-14 14:43 EST |
+| Reviews | applied REV-1443-1214: ran check_all before verdicts (exit1, C02x6+C03x8 unit-05, missing13, row52727 covers); eff-no 51366/51419/51645 done in .visual.json/v2 form, redo via C3-MIGRATE 52767/52807 + 54009, no side file created | 2026-12-14 14:47 EST |
+
+## L-821 retargeted-check-is-the-check-content-credit-is-not-done · 2026-12-14 14:47 EST · Reviews REV-1443-1214
+Mistake (general): a row retargeted mid-flight (new target_file/check in fm) gets flipped done-unreviewed against the OLD target; content is real and honestly reported, but the named check cannot pass, so the pile fills with unverifiable-as-written rows and reviewers either fake-yes or mint duplicate redos.
+Fix: producer re-reads fm check immediately before flipping and runs that exact consumer command; if target absent/schema superseded, stay pending or flip with the migrate/redo row id named. Reviewer: eff-no with content credited in the verdict, redo points at the EXISTING migrate row (no duplicate), mint only when none exists.
+How another lane applies it: before done-unreviewed, run the fm check verbatim; a retarget stamp newer than your start invalidates your old target.
+Evidence: REV-1443-1214 eff-no 51645 (v2 loader, scene_load crashes), 51366/51419 (.visual.json, compartments/unit-02|03.json absent, sha/counts exact); redo 54009 + existing 52767/52807.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught REV-1443-1214, 3 verdicts + redo54009 | 2026-12-14 14:47 EST |

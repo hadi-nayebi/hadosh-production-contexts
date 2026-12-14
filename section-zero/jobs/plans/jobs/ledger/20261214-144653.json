@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "ESC-AUD-PACE-B043-1430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-AUD-PACE-B043-1430.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-AUD-PACE-B043-1430.md": [
+    0,
+    1709
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B043 faster Ravi retake pace 5.151 IN ASR base/small exact, enqueued 1797277359960",
+  "enqueued_at": 1797277414.078572
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-144344.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4256eb7 ledger (2 jobs)",
+  "enqueued_at": 1797277424.4677858
+ },
+ {
+  "job_id": "STORY-ORDER-1415",
+  "author": "ravi",
+  "files": [
+   "context/B107.3.md",
+   "context/reports/STORY-ORDER-1415.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/53129.md",
+   "jobs/ctx/53409.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B107.3.md": [
+    5266,
+    5338
+   ],
+   "STORY-ORDER-1415.md": [
+    0,
+    1126
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Hadi 14:15 story-order approvals U6->U14; U7 paused on U6 stamp; U6 carry check vs approved U5; v5 rows 53008/53088/53129",
+  "enqueued_at": 1797277457.7805786
+ },
+ {
+  "job_id": "DASH-V162-LABELS-1444",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-V162-LABELS-1444.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/53889.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-V162-LABELS-1444.md": [
+    0,
+    849
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "collector v162 labels snapshot853 + Dashboard lesson rows L-814..L-820",
+  "enqueued_at": 1797277465.9533653
+ },
+ {
+  "job_id": "U06-HADI-1426",
+  "author": "ravi",
+  "files": [
+   "context/reports/U06-HADI-1426.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/53129.md",
+   "jobs/ctx/53609.md",
+   "jobs/ctx/53649.md",
+   "jobs/ctx/53689.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/53849.md"
+  ],
+  "lines_added": 134,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U06-HADI-1426.md": [
+    0,
+    1266
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Hadi 14:26 U6 v4=75: pdfscore hadi ceiling, grammar rules straight-local/grid/palette/device, slot collage A-H, rows 53609/53649/53689/53729",
+  "enqueued_at": 1797277469.4662876
+ },
+ {
+  "job_id": "ESC-AUD-PACE-B047-1430",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-AUD-PACE-B047-1430.md",
+   "jobs/ctx/53569.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-AUD-PACE-B047-1430.md": [
+    0,
+    1622
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B047 faster Ravi retake pace 5.219 IN ASR word-exact enqueued 1797277432969",
+  "enqueued_at": 1797277491.3504632
+ },
+ {
+  "job_id": "DASH-CHIPCAP-U6U7-1444",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53929.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row for chip-cap U06/U07 absent + staged-not-live green (inspect14:39)",
+  "enqueued_at": 1797277495.9003048
+ },
+ {
+  "job_id": "SYNC-MERGE-1446",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/37837.md",
+   "jobs/ctx/50454.md",
+   "jobs/ctx/50494.md",
+   "jobs/ctx/51048.md",
+   "jobs/ctx/51366.md",
+   "jobs/ctx/51419.md",
+   "jobs/ctx/51472.md",
+   "jobs/ctx/51645.md",
+   "jobs/ctx/51805.md",
+   "jobs/ctx/52045.md",
+   "jobs/ctx/52386.md",
+   "jobs/ctx/52560.md",
+   "jobs/ctx/52607.md",
+   "jobs/ctx/52727.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ }
+]
