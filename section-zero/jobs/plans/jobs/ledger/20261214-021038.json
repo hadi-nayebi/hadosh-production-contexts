@@ -1,0 +1,268 @@
+[
+ {
+  "job_id": "CONVERGE-0205-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B082.4.md",
+   "context/B083.md",
+   "context/B085.md",
+   "context/B088.md",
+   "context/B099.md",
+   "jobs/ctx/34025.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B082.4.md": [
+    114215,
+    114548
+   ],
+   "B083.md": [
+    131507,
+    131810
+   ],
+   "B085.md": [
+    124487,
+    124783
+   ],
+   "B088.md": [
+    136835,
+    137155
+   ],
+   "B099.md": [
+    83234,
+    83741
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merged B099/B085/B083/B088/B082.4 governing rows n-1147/n-1153/n-1156/n-1161, HQ union 1708, lessons L-712..L-714",
+  "enqueued_at": 1797232000.6665394
+ },
+ {
+  "job_id": "CTX-CLK-B009",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/reports/CTX-CLK-B009.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B009.md": [
+    40219,
+    42074
+   ],
+   "CTX-CLK-B009.md": [
+    0,
+    1280
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B009 clock: cut voice 36.64-43.24 -35dB/-40 cross-check, film 38.578-46.112, film-cut +1.57/+2.17, window +2.145 matching B008; GAPS clock closed",
+  "enqueued_at": 1797232041.518638
+ },
+ {
+  "job_id": "CTX-CLK-B006",
+  "author": "ravi",
+  "files": [
+   "context/B006.md",
+   "context/reports/CTX-CLK-B006.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B006.md": [
+    38508,
+    40999
+   ],
+   "CTX-CLK-B006.md": [
+    0,
+    1415
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B006 clock: cut -35dB 20.38-23.48/-40dB 20.37-23.49, film 20.300-23.900 offsets, 1 OPEN placement gap",
+  "enqueued_at": 1797232043.6276283
+ },
+ {
+  "job_id": "CTX-CLK-B008",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/reports/CTX-CLK-B008.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B008.md": [
+    41160,
+    43475
+   ],
+   "CTX-CLK-B008.md": [
+    0,
+    1604
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B008 clock: fresh cut scan, film window, film-cut offsets, OPEN offset-definition gap",
+  "enqueued_at": 1797232054.2169394
+ },
+ {
+  "job_id": "CTX-CLK-B007",
+  "author": "ravi",
+  "files": [
+   "context/B007.md",
+   "context/reports/CTX-CLK-B007.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B007.md": [
+    44296,
+    46418
+   ],
+   "CTX-CLK-B007.md": [
+    0,
+    679
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B007 clock: cut voice 24.05-30.72 -35dB/-40 cross-check, film 23.9-33.478 offsets 0/+2.145, 1 gap opened",
+  "enqueued_at": 1797232061.0164654
+ },
+ {
+  "job_id": "CTX-CLK-B012",
+  "author": "ravi",
+  "files": [
+   "context/B012.md",
+   "context/reports/CTX-CLK-B012.md",
+   "jobs/ctx/1885.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B012.md": [
+    38755,
+    40953
+   ],
+   "CTX-CLK-B012.md": [
+    0,
+    916
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B012 clock: fresh cut scan both sentences, film offsets, gap closed",
+  "enqueued_at": 1797232166.791007
+ },
+ {
+  "job_id": "CTX-CLK-B013",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/reports/CTX-CLK-B013.md",
+   "jobs/ctx/1886.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B013.md": [
+    38061,
+    40382
+   ],
+   "CTX-CLK-B013.md": [
+    0,
+    746
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B013 clock fresh -35/-40 scan film-cut offsets, stale groups closed",
+  "enqueued_at": 1797232169.9810722
+ },
+ {
+  "job_id": "CTX-CLK-B011",
+  "author": "ravi",
+  "files": [
+   "context/B011.md",
+   "context/reports/CTX-CLK-B011.md",
+   "jobs/ctx/1884.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B011.md": [
+    37846,
+    40879
+   ],
+   "CTX-CLK-B011.md": [
+    0,
+    779
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B011 clock fresh -35/-40 scan, film-cut offsets, stale CLOCK gap closed",
+  "enqueued_at": 1797232179.6002367
+ },
+ {
+  "job_id": "CTX-CLK-B010",
+  "author": "ravi",
+  "files": [
+   "context/B010.md",
+   "context/reports/CTX-CLK-B010.md",
+   "jobs/ctx/1883.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B010.md": [
+    35634,
+    38423
+   ],
+   "CTX-CLK-B010.md": [
+    0,
+    919
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B010 clock: cut 44.14-48.31 -35/-40dB, live 46.112-50.812, film-cut +2.145 both ends",
+  "enqueued_at": 1797232188.0049682
+ },
+ {
+  "job_id": "SYNC-MERGE-0210",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11552.md",
+   "jobs/ctx/12073.md",
+   "jobs/ctx/21888.md",
+   "jobs/ctx/30919.md",
+   "jobs/ctx/32364.md",
+   "jobs/ctx/33211.md",
+   "jobs/ctx/33458.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 99,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]
