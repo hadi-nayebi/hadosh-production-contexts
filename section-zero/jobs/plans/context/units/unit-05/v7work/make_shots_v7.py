@@ -52,7 +52,7 @@ S.append({'panel': 1242, 'kind': 'custom', 'res': [960, 540], 'samples': 16, 'or
           'frames': [{'center': fc, 'u': u, 'v': v, 'w': fw * 1.3, 'h': fh * 1.3, 'alpha': 0.18, 'strength': 0.8, 'r': 0.016}],
           'why': 'P124 frame 2/2 B052 "In here, there is": camera eases 32 deg, the frame widens and fades, the fourth direction (warm white) runs out of the frame plane'})
 # P126: B054 "On the tray, those tips looked far apart": first print ghost behind the tips (P123 camera), print faces the head-on direction
-p123 = dict(V6C[123]); p123.update(panel=1261, photo=None, photos=[{'path': PRINT, 'center': [-1.6, 0.0, 0.2], 'w': 8.4, 'h': 8.4 * 604 / 1206, 'rot': [math.pi / 2, 0, math.pi / 2], 'strength': 0.5, 'alpha': 0.24}],
+p123 = dict(V6C[123]); p123.update(panel=1261, photo=None, photos=[{'path': PRINT, 'center': [-1.6, 0.0, 0.2], 'w': 8.4, 'h': 8.4 * 604 / 1206, 'rot': [math.pi / 2, 0, math.pi / 2], 'strength': 0.25, 'alpha': 0.1}],
             why='P126 frame 1/2 B054: the P123 off-axis view of the tips, with a faint ghost of the first print (B033 tray) behind them')
 p123.pop('photo'); S.append(p123)
 # P134: B055 the average grows out of the far origin while the coloured arrows ease to 60% (P109/P131 far side camera)

@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "ESC-ALARM-TERMINAL-0428",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39811.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint teamwork ESC: terminally close 3 superseded dashboard alarms, flip 35321",
+  "enqueued_at": 1797240483.4126875
+ },
+ {
+  "job_id": "UNFREEZE-U04-0405",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/38324.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 38324 effective yes verified 4 wrong 0",
+  "enqueued_at": 1797240596.8063943
+ },
+ {
+  "job_id": "ANCHOR-U04-P2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36477.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0427 review effective yes 7/7 vs desc_v7",
+  "enqueued_at": 1797240651.0936415
+ },
+ {
+  "job_id": "ANCHOR-U04-P5",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36597.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0427 review effective yes 7/7 vs desc_v7",
+  "enqueued_at": 1797240651.8789375
+ },
+ {
+  "job_id": "ANCHOR-U04-P6",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36637.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0427 review effective yes 7/7 vs desc_v7",
+  "enqueued_at": 1797240652.6099331
+ },
+ {
+  "job_id": "SYNC-MERGE-0432",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md",
+   "jobs/ctx/35797.md",
+   "jobs/ctx/35917.md",
+   "jobs/ctx/35957.md",
+   "jobs/ctx/38764.md",
+   "jobs/ctx/38804.md",
+   "jobs/ctx/38971.md",
+   "jobs/ctx/MANIFESTO-0400-1214.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 50,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0432",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-05/VISUAL_NARRATION_v7.md",
+   "context/units/unit-05/desc_v7.json",
+   "context/units/unit-05/v7work/make_narration_v7.py",
+   "context/units/unit-05/v7work/make_shots_v7.py",
+   "context/units/unit-05/v7work/new_blocks_v7.json",
+   "context/units/unit-05/v7work/render/p1342.proj.json",
+   "context/units/unit-05/v7work/render/p1350.proj.json",
+   "context/units/unit-05/v7work/shots_u05_v7.json",
+   "context/units/unit-05/v7work/story_v7.md",
+   "context/units/unit-05/v7work/why_add_v7.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 2263,
+  "lines_removed": 461,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v7.md": [
+    0,
+    35176
+   ],
+   "story_v7.md": [
+    0,
+    8781
+   ],
+   "why_add_v7.md": [
+    0,
+    1859
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]
