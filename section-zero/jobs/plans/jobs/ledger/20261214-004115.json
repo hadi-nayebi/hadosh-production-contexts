@@ -1,0 +1,172 @@
+[
+ {
+  "job_id": "ATOM-B042-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-4.md",
+   "plan/atoms/ATOM-B042-4.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B042-4.md": [
+    0,
+    1195
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan atom: B042 name plates already applied EXEC-B042, beat-local anchors, no EXEC row",
+  "enqueued_at": 1797226707.2461352
+ },
+ {
+  "job_id": "ATOM-B044-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B044-4.md",
+   "plan/atoms/ATOM-B044-4.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B044-4.md": [
+    0,
+    625
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan atom B044 space: duplicate of PLN-B044 J6 cabin glow, no EXEC row",
+  "enqueued_at": 1797226711.24916
+ },
+ {
+  "job_id": "ATOM-B043-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B043-1.md",
+   "jobs/ctx/32157.md",
+   "jobs/ctx/3636.md",
+   "plan/atoms/ATOM-B043-1.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B043-1.md": [
+    0,
+    816
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan atom: B043 camera fixed static key anchored @B043 citing B043.md:139; EXEC row 32157 ATOM-B043-1-X created pending",
+  "enqueued_at": 1797226720.635003
+ },
+ {
+  "job_id": "ATOM-B044-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B044-3.md",
+   "jobs/ctx/3639.md",
+   "plan/atoms/ATOM-B044-3.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B044-3.md": [
+    0,
+    856
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN atom B044 camera: duplicate/no-key, owned PLN-B044 D1/J1 + row 3141",
+  "enqueued_at": 1797226729.9249678
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0040 liaison: Noema silent 90m, r-444 dl00:40 missed, nudge dl01:00",
+  "enqueued_at": 1797226823.5356326
+ },
+ {
+  "job_id": "ATOM-B047-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B047-1.md",
+   "jobs/ctx/32197.md",
+   "jobs/ctx/3646.md",
+   "plan/atoms/ATOM-B047-1.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B047-1.md": [
+    0,
+    771
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B047 camera static hold atom + EXEC row 32197",
+  "enqueued_at": 1797226834.44199
+ },
+ {
+  "job_id": "ATOM-B046-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B046-1.md",
+   "jobs/ctx/3645.md",
+   "plan/atoms/ATOM-B046-1.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B046-1.md": [
+    0,
+    862
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B046 space plan: duplicate, LAYER-B046-1 already landed room+flower, no EXEC row",
+  "enqueued_at": 1797226846.809938
+ },
+ {
+  "job_id": "ATOM-B044-5",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B044-5.md",
+   "jobs/ctx/32237.md",
+   "jobs/ctx/3641.md",
+   "plan/atoms/ATOM-B044-5.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ATOM-B044-5.md": [
+    0,
+    664
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan atom: hide boat-name labels in hull window (r.names), EXEC 32237 parked AUDIO-BASE-100",
+  "enqueued_at": 1797226847.18544
+ }
+]

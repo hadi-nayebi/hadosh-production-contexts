@@ -1,0 +1,10 @@
+# ATOM-B042-4 — B042 on-screen text (houseboat/cutter name plates) → ALREADY APPLIED (EXEC-B042), no EXECUTE row
+- Asked: add the cited on-screen text/label in the B042 compartment of system/scenes/section-zero/b040-045.json (muse/sz-next), asset image, collection style.
+- Source: plans/context/B042.md:28 picture tags cream plates teal pair (checked, CTX-CODE-B042): inactive cream (246,235,210)/dark text (39,59,51), active teal (25,77,76)/cream text (252,247,231), positions houseboat (371,478), cutter (583,494) at 1280x720, active when focus>.55 — flower/flower.py L17, L19-24, L46.
+- Locked line src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:15 "Look at the houseboat and the cutter." (unit-04, B042.md:14).
+- Prereq met: SKEL-B042 landed; B042 compartment exists in b040-045.json (B042.md:294 layer1.space, LAYER-B042-1).
+- Already applied: EXEC-B042 landed on muse/sz-next batch cedd9e4 with chip_houseboat_active/chip_cutter_active; active plates crossfade in on the focus ease, non-pair tags dim (B042.md:234 exec.landed, :235 exec.picture, both checked REVIEW-EXEC-B042).
+- Deviation recorded, not "fixed": landed active plates are light-green Regular, matching the cut frames (B042.md:237 exec.cut_match, light-green px measured), not the code's teal (25,77,76); cut is the floor, so no recolour to code values.
+- Beat-local form (compartment rule): plates inherited cream from ["@B041", 0]; active crossfade anchored ["@B042", speech+0.65] (focus>.55 point, B042.md:22,34); active state held to ["@B043", 0]; no absolute film second stored or needed.
+- JSON change from this atom: none — a second pair of name plates would duplicate EXEC-B042. Any future restyle re-uses this plan and waits for AUDIO-BASE-100.
+- Verify: in b040-045.json confirm chip_houseboat_active/chip_cutter_active present once each in the B042 compartment with why citing plans/context/B042.md:28; validate_compartments.py + validate_scene.py 0 errors; 390 px still at ["@B042", speech+0.65] shows both plates active, other tags dimmed.

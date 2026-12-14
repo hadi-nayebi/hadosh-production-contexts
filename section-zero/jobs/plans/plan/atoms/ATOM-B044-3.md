@@ -1,0 +1,9 @@
+# ATOM-B044-3 — B044 camera → DUPLICATE / NO KEY (static plate; owned by PLN-B044 D1/J1 + row 3141), no EXECUTE row
+- Asked: add the cited camera key (pose + time) to B044's picture node in the B044 compartment of system/scenes/section-zero/b040-045.json (muse/sz-next).
+- Source row: plans/context/B044.md:26 picture.camera (checked, REVIEW-N-N-166; src pair/beat41.py:70-71): the pair/workshop picture is a STATIC tabletop plate; the recipe's only camera move is the later computer() zoom, which belongs to the computer entry (B046–B048), not B044. There is no B044 camera pose/time to key.
+- Corroboration: B044.md HANDOFF handoff.camera-continuity — one locked camera/registration across B043→B044→B045, overlays move, never re-frame at a beat boundary; OPEN-2 closed: no CRT dissolve in B044.
+- Owner already exists: plans/plan/PLN-B044.md D1 (camera locked at B043 end pose through B044 into B045, no re-frame) + §4 J1 (locked camera across the whole beat, explicitly "no camera keys", verify pose = B043 end, jump <2 px).
+- Already landed: LAYER-B044-1 (row 3139) put the settled 13-ray flower (b039-map) in B044 with fixed camera and removed skeleton black from B044; skeleton.job SKEL-B044 confirms the beat exists in the fragment.
+- Execute owner already exists: LAYER-B044-3 (row 3141, lane noema, pending) is the camera-layer execute row for this compartment; an ATOM-B044-3-X would duplicate it.
+- JSON change from this atom: none. Plan row (beat-local only): B044 compartment camera = inherited locked pose, anchor ["@B043", 0] held to ["@B045", 0], no camera keys, no absolute film second; src: units/unit-04/TRANSCRIPT_LOCKED.md:17 + B044.md:26.
+- Verify: grep PLN-B044.md D1/J1 ("no camera keys"); row 3141 LAYER-B044-3 pending; B044.md:26 static plate. Row 3141's own verify (validators 0 errors, 390 px still) governs when it executes.
