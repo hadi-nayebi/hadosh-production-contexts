@@ -1,0 +1,159 @@
+[
+ {
+  "job_id": "ANCHOR-U04-P7",
+  "author": "ravi",
+  "files": [
+   "context/B039.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 70,
+  "beat_bytes": {
+   "B039.md": [
+    89092,
+    94901
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797240842.1034312
+ },
+ {
+  "job_id": "ANCHOR-U04-P8",
+  "author": "ravi",
+  "files": [
+   "context/B040.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B040.md": [
+    74562,
+    77233
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797240843.233362
+ },
+ {
+  "job_id": "G4-APPLY-0420",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39771.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 39771 effective yes ok6 wrong0",
+  "enqueued_at": 1797240951.206807
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-3",
+  "author": "ravi",
+  "files": [
+   "context/B038.md",
+   "context/reports/UPDF-APPLY-U04-3.md",
+   "jobs/ctx/35997.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 65,
+  "beat_bytes": {
+   "B038.md": [
+    88705,
+    94755
+   ],
+   "UPDF-APPLY-U04-3.md": [
+    0,
+    1756
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B038 to approved Unit 4 v7 P5/P6, stamp 61 governing lines superseded",
+  "enqueued_at": 1797241004.5064356
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-5",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/UPDF-APPLY-U04-5.md",
+   "jobs/ctx/36077.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-APPLY-U04-5.md": [
+    0,
+    1842
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B040 to approved Unit 4 v7 panel P8: unit_pdf line, locked line, 23 superseded stamps",
+  "enqueued_at": 1797241005.3078752
+ },
+ {
+  "job_id": "SYNC-MERGE-0438",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36037.md",
+   "jobs/ctx/36117.md",
+   "jobs/ctx/36157.md",
+   "jobs/ctx/36197.md",
+   "jobs/ctx/38117.md",
+   "jobs/ctx/UPDF-FIX2-U14P11-1214.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0438",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-04/build_pdf_u04_public.py",
+   "context/units/unit-05/PROGRESS.md",
+   "context/units/unit-05/build_pdf_u05_v7.py",
+   "context/units/unit-05/consolidation_v7.json",
+   "context/units/unit-05/v7work/narr_sections_only.md",
+   "context/units/unit-05/v7work/transcript_page.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 967,
+  "lines_removed": 404,
+  "beat_bytes": {
+   "PROGRESS.md": [
+    1303,
+    1564
+   ],
+   "narr_sections_only.md": [
+    0,
+    13732
+   ],
+   "transcript_page.md": [
+    0,
+    1997
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

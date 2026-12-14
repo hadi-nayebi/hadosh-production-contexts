@@ -1,114 +1,205 @@
 {
- "t": "2026-12-14 04:29",
+ "t": "2026-12-14 04:34",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 20,
- "backlog_flippable": 20,
+ "backlog": 17,
+ "backlog_flippable": 17,
  "backlog_frozen": 0,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
  "oldest_h": 0.4,
- "finished_1h": 72,
- "reviewed_1h": 52,
- "slope_per_h": -5.8,
+ "finished_1h": 71,
+ "reviewed_1h": 54,
+ "slope_per_h": -10.0,
  "review_mode": "ELEVATED",
  "claimable": {
-  "context": 40,
-  "learning": 4,
-  "reviews": 5,
+  "context": 37,
+  "learning": 3,
+  "reviews": 7,
   "noema": 248,
   "teamwork": 1,
-  "dispatcher": 2
+  "dispatcher": 8
  },
  "review_eligible": {
-  "context": 11,
-  "learning": 19,
-  "reviews": 20,
-  "noema": 20,
-  "teamwork": 20,
-  "dispatcher": 6
+  "context": 9,
+  "learning": 16,
+  "reviews": 17,
+  "noema": 16,
+  "teamwork": 17,
+  "dispatcher": 3
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
+  {
+   "row": "35321",
+   "id": "ALARM-CLOSE-8-0315",
+   "lane": "dispatcher",
+   "dl": "04:15",
+   "mins": -19
+  },
   {
    "row": "20308",
    "id": "SKEL-U04-CAPTION-KEYS",
    "lane": "noema",
    "dl": "04:40",
-   "mins": 10
+   "mins": 6
   },
   {
    "row": "19273",
    "id": "AUDIO-U07-PAUSE",
    "lane": "main",
    "dl": "04:45",
-   "mins": 15
+   "mins": 11
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "04:45",
-   "mins": 15
+   "mins": 11
   },
   {
    "row": "33985",
    "id": "ESC-B099-INTEGRATE-0200",
    "lane": "main",
    "dl": "04:45",
-   "mins": 15
+   "mins": 11
   },
   {
    "row": "31642",
    "id": "GAPCLOSE-EXEC2121-1213-R",
    "lane": "noema",
    "dl": "04:50",
-   "mins": 20
+   "mins": 16
   },
   {
    "row": "18859",
    "id": "SKEL-U03-AUDIO",
    "lane": "noema",
    "dl": "04:50",
-   "mins": 20
+   "mins": 16
+  },
+  {
+   "row": "40051",
+   "id": "SKEL-U04-CAPTION-RELEASE-0430",
+   "lane": "noema",
+   "dl": "04:55",
+   "mins": 21
+  },
+  {
+   "row": "35997",
+   "id": "UPDF-APPLY-U04-3",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36037",
+   "id": "UPDF-APPLY-U04-4",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36077",
+   "id": "UPDF-APPLY-U04-5",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36117",
+   "id": "UPDF-APPLY-U04-6",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36157",
+   "id": "UPDF-APPLY-U04-7",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36197",
+   "id": "UPDF-APPLY-U04-8",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36237",
+   "id": "UPDF-APPLY-U04-9",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36277",
+   "id": "UPDF-APPLY-U04-10",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36317",
+   "id": "UPDF-APPLY-U04-11",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36357",
+   "id": "UPDF-APPLY-U04-12",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "36397",
+   "id": "UPDF-APPLY-U04-13",
+   "lane": "context",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "39851",
+   "id": "ESC-B049-BASE-0430",
+   "lane": "dispatcher",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "39891",
+   "id": "ESC-FROZEN-QUEUE-0430",
+   "lane": "dispatcher",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "39931",
+   "id": "ESC-B026-SHIFT-0430",
+   "lane": "dispatcher",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "39971",
+   "id": "ESC-B021-VERIFY-0430",
+   "lane": "dispatcher",
+   "dl": "05:00",
+   "mins": 26
+  },
+  {
+   "row": "40011",
+   "id": "ESC-G4-LAND-0430",
+   "lane": "dispatcher",
+   "dl": "05:00",
+   "mins": 26
   }
  ],
  "oldest10": [
-  {
-   "row": "36477",
-   "id": "ANCHOR-U04-P2",
-   "lane": "context",
-   "beat": "B036",
-   "status": "done-unreviewed",
-   "family": "UPDF-ANCHOR",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "context",
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/B036.md",
-   "updated": "2026-12-14 04:04 EST",
-   "age_h": 0.4
-  },
-  {
-   "row": "MANIFESTO-0400-1214",
-   "id": "MANIFESTO-0400-1214",
-   "lane": "main",
-   "beat": "B001",
-   "status": "done-unreviewed",
-   "family": "MANIFESTO",
-   "owner": "ravi",
-   "claimed_by": null,
-   "producer": [
-    "main",
-    "ravi"
-   ],
-   "target_file": "plans/manifesto/20261214-04.md",
-   "updated": "2026-12-14 04:04 EST",
-   "age_h": 0.4
-  },
   {
    "row": "38077",
    "id": "ESC-B099-VALIDATORS-0400",
@@ -124,7 +215,7 @@
    ],
    "target_file": "live unit-12 compartment B099 manifest (validators)",
    "updated": "2026-12-14 04:10 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
    "row": "38117",
@@ -141,7 +232,7 @@
    ],
    "target_file": "plans/context/jobguard.py + plans/context/tests/test_stamp_loss.py",
    "updated": "2026-12-14 04:12 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
    "row": "38157",
@@ -158,7 +249,7 @@
    ],
    "target_file": "music anchor (beat-ID anchored) + unit-07 B066 pause values",
    "updated": "2026-12-14 04:12 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
    "row": "38197",
@@ -175,13 +266,13 @@
    ],
    "target_file": "plans/context/reports/SKEL-U03-AUDIO.md (U04 slice)",
    "updated": "2026-12-14 04:12 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
-   "row": "36597",
-   "id": "ANCHOR-U04-P5",
+   "row": "36757",
+   "id": "ANCHOR-U04-P9",
    "lane": "context",
-   "beat": "B038",
+   "beat": "B041",
    "status": "done-unreviewed",
    "family": "UPDF-ANCHOR",
    "owner": "ravi",
@@ -191,64 +282,99 @@
     "dispatcher",
     "ravi"
    ],
-   "target_file": "plans/context/B038.md",
-   "updated": "2026-12-14 04:14 EST",
+   "target_file": "plans/context/B041.md",
+   "updated": "2026-12-14 04:18 EST",
    "age_h": 0.3
   },
   {
-   "row": "35797",
-   "id": "GATE-ESC-CLAIM-0347",
-   "lane": "learning",
+   "row": "37677",
+   "id": "AUDIO-U04-LOCKED-WORDS",
+   "lane": "dispatcher",
+   "beat": "B036,B038,B044",
+   "status": "done-unreviewed",
+   "family": "AUDIO",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "system/scenes/section-zero/b036-040.json + b040-045.json (muse/sz-next) via stage_writer.py",
+   "updated": "2026-12-14 04:18 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "36797",
+   "id": "ANCHOR-U04-P10",
+   "lane": "context",
+   "beat": "B042",
+   "status": "done-unreviewed",
+   "family": "UPDF-ANCHOR",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B042.md",
+   "updated": "2026-12-14 04:19 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "35877",
+   "id": "ESC-U04-SHARED-0350",
+   "lane": "dispatcher",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/shared/approved_units/unit-04.pdf + MANIFEST.md + plans/shared/CHANGELOG.md",
+   "updated": "2026-12-14 04:21 EST",
+   "age_h": 0.2
+  },
+  {
+   "row": "36837",
+   "id": "ANCHOR-U04-P11",
+   "lane": "context",
+   "beat": "B043",
+   "status": "done-unreviewed",
+   "family": "UPDF-ANCHOR",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B043.md",
+   "updated": "2026-12-14 04:21 EST",
+   "age_h": 0.2
+  },
+  {
+   "row": "39771",
+   "id": "G4-APPLY-0420",
+   "lane": "main",
    "beat": "B001",
    "status": "done-unreviewed",
-   "family": "PROCESS",
-   "owner": "learning",
-   "claimed_by": "learning",
-   "producer": [
-    "learning"
-   ],
-   "target_file": "plans/context/jobcommit.py",
-   "updated": "2026-12-14 04:16 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "36637",
-   "id": "ANCHOR-U04-P6",
-   "lane": "context",
-   "beat": "B038",
-   "status": "done-unreviewed",
-   "family": "UPDF-ANCHOR",
+   "family": "SHAREDPACK",
    "owner": "ravi",
-   "claimed_by": "ravi-ctxrev",
+   "claimed_by": null,
    "producer": [
-    "context",
-    "ravi",
-    "ravi-ctxrev"
+    "main",
+    "ravi"
    ],
-   "target_file": "plans/context/B038.md",
-   "updated": "2026-12-14 04:16 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "36677",
-   "id": "ANCHOR-U04-P7",
-   "lane": "context",
-   "beat": "B039",
-   "status": "done-unreviewed",
-   "family": "UPDF-ANCHOR",
-   "owner": "ravi",
-   "claimed_by": "ravi-ctxrev",
-   "producer": [
-    "context",
-    "ravi",
-    "ravi-ctxrev"
-   ],
-   "target_file": "plans/context/B039.md",
-   "updated": "2026-12-14 04:16 EST",
+   "target_file": "plans/shared/REVIEWS/GEMINI_V4_ITEMS.md",
+   "updated": "2026-12-14 04:21",
    "age_h": 0.2
   }
  ],
- "load_ratio": 3.07,
+ "load_ratio": 2.07,
  "pdf": {
   "U01": {
    "ver": "v9",
@@ -280,9 +406,9 @@
   },
   "U05": {
    "ver": "v6f",
-   "raw": 92.8,
-   "score": 79.0,
-   "label": "held≤79",
+   "raw": 94.0,
+   "score": 94.0,
+   "label": "stamped",
    "fresh": "PASS"
   },
   "U06": {

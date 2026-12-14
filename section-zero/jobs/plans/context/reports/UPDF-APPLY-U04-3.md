@@ -1,0 +1,8 @@
+# UPDF-APPLY-U04-3 — row 35997 anchor B038 to approved Unit 4 v7 (2026-12-14 04:36 EST)
+
+STATS: target plans/context/B038.md; grep -c unit_pdf = 1 (line 17, sha f9f8d28d); recomputed sha256 plans/context/units/unit-04-APPROVED-v7.pdf = f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044 (match); locked line verbatim grep -F count 2; superseded stamps 62 (61 governing lines + governing-block sentence); citegate exit 0; gaps_closed=0 json_writes=0 (context only).
+
+CLAIMS:
+- Added single unit_pdf line + P5/P6 governing block from plans/context/units/unit-04/desc_v7.json: P5 278.34-279.68 frame_t 279.43 speedboat at very top edge, dashed orange drop line to small orange foot ring on tray floor, houseboat mid-air at axis, proposed hold until "Watch" / rise only on "rise" / pulse foot ring once on "tray"; P6 279.98-286.74 frame_t 286.49 held high, foot ring stays then fades, no pulse on "mark" or "stays put". Panel blocks P5/P6 already at file end (ANCHOR-U04-P5/P6), untouched.
+- Locked line verbatim "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history." from plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:11; approval plans/context/units/unit-04/APPROVED.md (Hadi 2026-12-14 03:44 EST 100%).
+- Stamped 61 contradicting governing lines (STATE/STABLE/CLOCK/STORY/CONCEPTS TEACHES/VISUAL/PROPOSED/CONCEPTS/TX/NOEMA old wording/STANDARDS old measurements) "superseded by approved Unit 4 PDF panels P5/P6 (unit-04/APPROVED.md)"; stamp wording avoids repeating the unit_pdf token so the row check grep -c unit_pdf = 1 holds exactly. Evidence/history sections (EVENTS/PICTURE/ASSETS/OUR FRAMES/AUDIO/HANDOFF/HADI/GAPS/PASSES) declared non-governing where they conflict with P5/P6.

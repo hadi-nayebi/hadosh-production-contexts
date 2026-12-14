@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PUBLIC EDITION builder (U04-RELEASE-0344): same code as build_pdf_u04_v7.py, internal pages dropped (status, live check, PROPOSED, strengths/weaknesses, appendix), internal attributions removed by SAN(); panels identical.
+"""PUBLIC EDITION builder (U04-RELEASE-0344; clean rebuild ESC-U04-CLEAN-0420, 2026-12-14): same code as build_pdf_u04_v7.py, internal pages dropped (status, live check, PROPOSED, strengths/weaknesses, appendix) and baked production annotations stripped by SAN() (no beat ids, no live timings, no NEW VISUAL / TARGET / film-defect / Film-today notes, no timeline); story and panels identical to approved v7.
 Unit 4 storyboard PDF (copied from unit-03/build_pdf_u03.py as of ~21:05; Unit 1 v9 / Unit 2 v1 recipe: A4 landscape
 300 dpi, status page, 2x2 storyboard, timeline, written description, strengths/weaknesses, PROPOSED motion, appendices).
 Balloons: Unit 1 lettering (LETTERING_STANDARD) placed by code in still-background zones (place_zones below).
@@ -33,20 +33,41 @@ C['left'] = [l for l in C['left'] if not (l.startswith('[noema]') and _status('n
 import re as _rs
 def SAN(t):
     t = t or ''
-    t = _rs.sub(r"\s*\([^()]*(?:Noema|desc_noema|row \d|rows \d|staging row|commit|fresh_check)[^()]*\)", "", t)
+    # ESC-U04-CLEAN-0420: baked production annotations are internal tracking.
+    t = _rs.sub(r"\s*\([^()]*(?:Noema|desc_noema|row \d|rows \d|staging|commit|fresh_check|film defect|crop evidence)[^()]*\)", "", t)
+    t = _rs.sub(r"\s*TARGET:[^.]*\.", "", t)
+    t = _rs.sub(r"\s*PROPOSED[^.]*\.", "", t)
+    t = _rs.sub(r"\s*This panel's plates never overlapped\.", "", t)
+    t = _rs.sub(r"\s*These dashes are faint[^.]*\.", "", t)
+    t = _rs.sub(r"\s*Composition from ChatGPT's cut[^.]*\.", "", t)
+    t = _rs.sub(r"\s*\(v\d[^()]*\)", "", t)
+    t = _rs.sub(r"\s*v\d+:[^.]*\.", "", t)
+    t = _rs.sub(r" in v\d+,", ",", t)
     t = _rs.sub(r"\s*[—-]\s*Noema's note", "", t)
+    # headings: beat id + live/beat-local timings out, story title kept
+    t = _rs.sub(r"\*\*B\d+ · [\d.]+–[\d.]+ s · ([a-z])", lambda m: '**' + m.group(1).upper(), t)
+    t = _rs.sub(r"(## P\d+ — )B\d+ · (?:beat-local )?[+\d.]+–[\d.]+ s · ", r"\1", t)
+    t = t.replace(', NEW VISUAL)', ')').replace(' (NEW VISUAL)', '').replace('NEW VISUAL ', '')
+    # body beat references -> story words
+    for a, b in [("arrives in B040", "arrives in the next moment"), ("arrives during B040", "arrives with the next line"), ("end of the beat", "end of the line"),
+                 ("camera drop in B036 is", "camera drop is"),
+                 ("B037 and B038 then teach", "The next two moments then teach"),
+                 ("flower in B039 turns", "flower turns"),
+                 ("photo in B040 plants", "photo plants"),
+                 ("search in B041 hands", "search hands"),
+                 ("ease in B042 answers", "ease answers"),
+                 ("From B043 on the toys", "From there the toys"),
+                 ("B045 to B047 rehearse", "The next moments rehearse"),
+                 ("computer in B048 is", "computer is"),
+                 (" at about +1.0 s", ""),
+                 ("before the beat ends", "before the line ends"),
+                 ("Near the end of the beat", "Near the end of the line"),
+                 ("late in the beat", "late in the line")]:
+        t = t.replace(a, b)
+    t = _rs.sub(r"\bB0\d\d(?:–B0\d\d)?\b", "this moment", t)  # fallback: no beat id survives
     t = t.replace('live v97 (12f52f4b), mixed mode', "our film's clock (Muse version)").replace('live v97 (12f52f4b)', "our film's clock")
-    t = t.replace('LIVE v97 today', 'Film today').replace('live v97', 'our film')
-    t = _rs.sub(r"TARGET: tag placement corrected; film fix row \d+\.?", "TARGET: tag placement corrected (film fix pending).", t)
-    t = _rs.sub(r"film fix row \d+", "film fix pending", t)
+    t = _rs.sub(r"film fix row \d+", "", t)
     t = _rs.sub(r"staging muse/sz-next", "our build", t)
-    t = _rs.sub(r"\(staging build[^)]*\)", "", t)
-    t = _rs.sub(r"\s*\[src:[^\]]*\]", "", t)
-    t = t.replace('(staging timing)', '(build timing)')
-    t = _rs.sub(r"\s*\(crop evidence[^()]*\)", "", t)
-    t = t.replace(", mixed mode. Red lines:", ". Red lines:")
-    t = t.replace("Bars = live beat windows; green = spoken span (word times); pink beat / red outline = live take says pre-lock words (film defect). B040–B048 are audio-only in live (no picture).",
-                  "Bars = beat windows in our film; green = spoken span (word times); pink beat / red outline = the current take still says the older wording.")
     return _rs.sub(r"  +", " ", t).strip()
 
 sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG; P = D['panels']
@@ -56,7 +77,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/tr
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
 mar, gut, strip = int(10 * MM), int(5 * MM), int(8 * MM); pw = (W - 2 * mar - gut) // 2; ph = int(pw * 9 / 16)
 GREY, INK, RED = (105, 105, 105), (25, 25, 25), (185, 40, 40)
-NARR_MD = os.path.join(H, 'VISUAL_NARRATION_v7.md'); NARR = open(NARR_MD).read(); NARR = _rs.sub(r'film fix row\s+(\d+)', r'film fix row \1', NARR); NARR = '\n'.join(SAN(l) if l.strip() else l for l in NARR.split('\n'))
+NARR_MD = os.path.join(H, 'VISUAL_NARRATION_v7.md'); NARR = SAN(open(NARR_MD).read())
 GATE_OK, GATE = VG.gate(P, fr); raw_score = sum(i['weight'] * i['done'] for i in C['items']); score = VG.capped(raw_score, GATE_OK); score, NARR_OK, NARR_R = VG.narration_capped(score, os.path.join(H, 'unit-04-storyboard-v7.pdf')); mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
 pages, LOG = [], []
 def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
@@ -204,14 +225,10 @@ def panel_at(pg, d, p, x, yv):
             OUTBOX[p['panel']] = bx if p['panel'] not in OUTBOX else (min(OUTBOX[p['panel']][0], bx[0]), oy, max(OUTBOX[p['panel']][2], bx[2]), max(OUTBOX[p['panel']][3], bx[3]))
             DRAWN[p['panel']]['balloons'].append(t); DRAWN[p['panel']]['outside_panel'].append([t, [ox - x, oy - yv, bx[2] - x, bx[3] - yv]])
             LOG[-1] += f" | balloon {j + 1 + len(p['balloons'])} OUTSIDE the panel (below), B 44px, {int(Lo['w'])}x{int(Lo['h'])} page px"
-    pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=(30, 60, 150) if p.get('visual') == 'new' else INK, width=7 if p.get('visual') != 'new' else 12)
+    pg.paste(im, (x, yv)); d.rectangle([x, yv, x + pw, yv + ph], outline=INK, width=7)
     n = p['note']
-    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge→U5' if n.startswith('hinge-out') else \
-          ' · AUDIO OWED' if n.startswith('AUDIO OWED') else ''
-    NEWV = p.get('visual') == 'new'
-    if NEWV: tag += ' · NEW VISUAL'
-    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · live {p['t0']:.1f}–{p['t1']:.1f} s (beat +{p['local0']:.2f}) · moment {p['frame_t']:.1f} s{tag}",
-           font=fnt(32, NEWV), fill=(30, 60, 150) if NEWV else (RED if 'OWED' in tag else GREY))
+    tag = ' · hinge-in (Unit 3)' if n.startswith('hinge-in') else ' · hinge into Unit 5' if n.startswith('hinge-out') else ''
+    d.text((x + 4, yv + ph + 16), f"P{p['panel']}{tag}", font=fnt(32), fill=GREY)
 def draw_timeline(d, ty):
     d.text((mar, ty), 'Unit 4 timeline — our film\'s clock (Muse version), seconds: beats, speech, panel moments', font=fnt(48, True), fill=INK)
     x0, x1, T0, T1 = mar + 230, W - mar - 20, 263.0, 336.0; X = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0)
@@ -238,7 +255,7 @@ for s in range(0, len(P), 4):
     pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{npg}'); chunk = P[s:s + 4]
     ex = 190 if any(q['panel'] in OUTP for q in chunk[:2]) and len(chunk) > 2 else 0  # room under a top-row panel whose balloons sit below it
     for k, p in enumerate(chunk): panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut + ex))
-    if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 60 + (max(0, max(OUTBOX[q['panel']][3] for q in chunk if q['panel'] in OUTBOX) - (top + ph + strip + gut + 40)) if any(q['panel'] in OUTBOX for q in chunk) else 0)); tl_done = True
+    if len(chunk) <= 2: tl_done = True  # ESC-U04-CLEAN-0420: timeline (beat windows, live clock) dropped
     pages.append(pg)
 if not tl_done:
     pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 300); pages.append(pg)
@@ -253,8 +270,8 @@ def textpage(title, items, hw=100, bw=112):
         for l in textwrap.wrap(body, bw): d.text((mar + 50, y), l, font=fnt(37), fill=(45, 45, 45)); y += 48
         y += 30
     pages.append(pg)
-textpage('Written description: what is said, and what moves while it is said (existing video; NEW VISUAL panels name what the film still lacks)',
-         [(f"P{p['panel']} · {p['beat']} · live {p['t0']:.2f}–{p['t1']:.2f} s (beat-local +{p['local0']:.2f}–{p['local1']:.2f}) · panel moment {p['frame_t']:.2f} s   “{' '.join(p['balloon_text'])}”", SAN('Picture (panel): ' + p['moves'] + '  Film today: ' + p['live'])) for p in P])
+textpage('Written description: what is said, and what moves while it is said',
+         [(f"P{p['panel']}   “{' '.join(p['balloon_text'])}”", SAN(p['moves'])) for p in P])
 _cut0=len(pages); textpage('Live film check (v97 12f52f4b, mixed mode): heard words vs locked, clip spans, overlaps (film defects are recorded, not hidden)', D['live_check'])
 textpage('PROPOSED motion — one idea per beat (NOT in the video; for Hadi, sourced)',
          [(f"{b} · live {v['t0']:.1f}–{v['t1']:.1f} s · “{v['text']}”", 'PROPOSED: ' + v['proposed'] + '  [src: ' + v['proposed_src'] + ']') for b, v in D['beats'].items()])
@@ -279,7 +296,7 @@ def narr_pages(title, text):
         m = _re.match(r'\*\*(.+?)\*\*\s*(.*)', q)
         items.append((m.group(1), m.group(2)) if m else ('', q))
     textpage(title, items)
-narr_pages('VISUAL STORY — what the camera and every asset do, beat by beat (panels show our current build; TARGET = what the film still owes)', _section('VISUAL STORY'))
+narr_pages('VISUAL STORY — what the camera and every asset do, moment by moment', _section('VISUAL STORY'))
 narr_pages('WHY IT WORKS — how the picture complements the words', _section('WHY IT WORKS'))
 PB = {}
 for m in _re.finditer(r'(?ms)^## P(\d+)\s*(.*?)\n(.*?)(?=^#|\Z)', NARR): PB[int(m.group(1))] = (m.group(2).strip().lstrip('—').strip(), m.group(3).strip().replace('\n', ' '))

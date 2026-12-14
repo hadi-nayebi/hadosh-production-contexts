@@ -1,0 +1,94 @@
+{
+ "unit": "unit-05",
+ "version": "v6f",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "Unchanged from v6f (stamped by Hadi 04:05): v5 film panels from our own player frames (groundtruth/v1 staging renders, INDEX.csv); every TARGET panel is a Blender Cycles render of real lit tubes with cone heads from scene_u05_v7.py / shots_u05_v7.json (v7work/render, render_slot), each viewed."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons unchanged since v6f: code-lettered from TRANSCRIPT_LOCKED.md, max 2 per panel, B049.1 silent; v7 adds 0 balloons (TARGET panels carry none); build re-checks every balloon_text against TRANSCRIPT_LOCKED.md (0 diffs) and refuses the arrow-count digit/word."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "fresh_status_v7.json: a different fresh worker on the exact v7 bytes (pdfscore counts it only when sha256_checked = this PDF)"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "VISUAL_NARRATION_v7.md: 53/53 '## P<n>' blocks (visual_gate --narration) on the LIVE clock (beat-local windows from groundtruth/live_clock_v2.json word times), VISUAL STORY rewritten so every sentence names its panel, 0 PLANNED lines left (generator asserts), WHY IT WORKS + v7 paragraphs; Visual Choreography & Intent page (CHOREOGRAPHY_v7.md) opens the PDF."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "CLOCK_TABLE_v2.md: one clock = the live film; all 12 beats incl. B049.1/B052.1/B053.1 have live windows (v1 had none for the new beats), voice on/off beat-local, gaps ≥0.45 s (0 overlaps), ASR of the 10 Unit 5 takes == TRANSCRIPT_LOCKED (10/10); panel times in the PDF are beat-local live times."
+  },
+  {
+   "id": "comic",
+   "label": "Real 3D visuals (Hadi rules 03:47)",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "Real 3D visuals: every v5 checker deduction now has a TARGET panel: end-on heads/beads (P123, P126 frame 1, P114, P141 at 38–39° off axis), thin shafts (P110, P134 thicker average), runabout colour change (one colour map: P101–P103, P107 re-rendered, P120–P122); flags F1–F16 all shown (FLAGS_V7_STATUS.md). Stamped visual grammar kept (VISUAL_GRAMMAR_STANDARD.md)."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py PASS on desc_v7.json: 53/53 panels have a visual, each image once (P126 frame 2 reuses the P105 render small, by design, its own composed file)."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": "noema_status_v7.json",
+   "evidence": "read from noema_status_v7.json at build"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 22:25 EST 2026-12-12: TRANSCRIPT_LOCKED.md, unchanged in v7."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "eta_final_est": "to 100%: Hadi's approval only",
+ "cover_note": "v7 = v6f + every planned flag panel + choreography page · STAMPED (Hadi 2026-12-14 04:05: \"passes 80\")",
+ "left": [
+  "Hadi's last 1% (approval for 100)",
+  "Film rows LAYER U05 build the TARGET panels into scene JSON (waiting AUDIO-BASE-100 by design)",
+  "Audio lane: B048 retake file not found locally by sha (window from live JSON); no PDF change"
+ ],
+ "changes": [
+  "Visual Choreography & Intent page opens the PDF (Gemini V4 item 1; matches VISUAL_REQUIREMENTS.md § Unit 5): 80% core (camera path, spatial reveals, motifs, what persists) vs 20% freedom; boatness named reveal 1 of the 4× motif; persist/carry_over list.",
+  "P104 new: both kept prints (B033, B040) recalled in the void at entry; backgrounds stripped, arrows left as main characters (Gemini V4 item 2).",
+  "P108 new: B050 low side camera, speed axis grows from the origin, one smooth lift, ghosts only on the 3 fastest + 3 slowest (F4, F5).",
+  "P122 new: B052 one swing three-quarter → head-on, same arrows, same colours (F7); P101, P102, P103, P107 re-rendered in the one colour map.",
+  "P124 new: B052 print-frame ghost, then room beyond it (F8). P126 new: B054 first-print ghost behind the tips, then the same far shot as P105 (F13, F11).",
+  "P134 new: B055 the average grows out of the origin (F14). P135 new: boatness glow + one pulse on \"Hold on to that word\" (F16).",
+  "P131/P132: full wire set, carrack and speedboat drawn (row 30145).",
+  "Live clock: CLOCK_TABLE_v2 (live windows for all 12 beats); every panel time beat-local on the live clock.",
+  "Flags page rewritten as plain status lines (no markdown pipes): every flag DONE with its panel. Page 1 prints the pdfscore-computed score."
+ ]
+}
