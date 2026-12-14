@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "ESC-PLANREADY-HOLD-1324",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-PLANREADY-HOLD-1324.md",
+   "jobs/ctx/51965.md",
+   "jobs/ctx/52045.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-PLANREADY-HOLD-1324.md": [
+    0,
+    1104
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PLAN-READY fan-out 20->10: 6 beats recount plan_ready=yes gaps=0 (fm fixed B082.2/B086.1/B086.5), 3423/3445 pending, predecessor-only holds named, space3d rows 51965/52045 minted for 3249/3279, remaining 10 name exact gap-picture line + HADI-PDF-STAMP in depends_on; audit faults 0",
+  "enqueued_at": 1797273087.014344
+ },
+ {
+  "job_id": "TLDR-1332-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/CONVERGE-1235.md",
+   "context/reports/TLDR-1332-1214.md",
+   "jobs/ctx/TLDR-1332-1214.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CONVERGE-1235.md": [
+    0,
+    289
+   ],
+   "TLDR-1332-1214.md": [
+    0,
+    389
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "settled superseded converge rows 6891/6982 duplicate, 6933 done-unreviewed",
+  "enqueued_at": 1797273218.0130992
+ },
+ {
+  "job_id": "ESC-B048-CAMERA-1324",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B048-CAMERA-1324.md",
+   "jobs/ctx/FROZEN-B041-B048.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B048-CAMERA-1324.md": [
+    0,
+    1140
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "camera keys decided beat-local in B048 compartment (3165 depends_on only row 3164); 3164 re-laned noema->dispatcher, freeze/mesh inputs named; FROZEN-B041-B048 gate row minted lane main dl14:30",
+  "enqueued_at": 1797273245.8033428
+ },
+ {
+  "job_id": "DASH-NOEMA-OVERFLOW-1329",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52185.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row for dash-flag-20261214-1244-2",
+  "enqueued_at": 1797273268.0087416
+ },
+ {
+  "job_id": "ESC-LANEQUEUE-TEST-1330",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LANEQUEUE-TEST-1330.md",
+   "jobs/ctx/52085.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-LANEQUEUE-TEST-1330.md": [
+    0,
+    900
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix lane_queue --test ESC-REOWN: planted held row JSON-COMPARTMENTS, AUDIO-BASE-100 not-a-gate planted reown; TEST PASS",
+  "enqueued_at": 1797273277.8033345
+ }
+]

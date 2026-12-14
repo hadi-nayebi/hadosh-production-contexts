@@ -1,0 +1,5 @@
+# ESC-B048-CAMERA-1324
+STATS gaps_closed=0 json_writes=0 camera_decision_fanout_before=1 camera_decision_fanout_after=0 rows_relane=1 rows_depends_on_named=1 faults_after=0
+CLAIMS: 3165 LAYER-B048-3: camera-key location decided beat-local visuals.camera block in B048 compartment (JSON_COMPARTMENTS.md B4 + class 7), never spaces.b036.camera.tracks in b036-040.json; waiting_for/depends_on now name only row 3164 output; status blocked. 3164 LAYER-B048-2: re-laned noema->dispatcher (takeover on, not NOEMA_NEXT runway), depends_on/waiting_for name FROZEN-B041-B048 release for non-release B048 LAYER rows (main decision, unit-04 APPLY_WAVE.md:86) + CRT mesh asset + room-extension asset + generic mesh layer; status pending, no ghost claim (lane_queue _frozen_beat=48, release=False, claimable in no lane until freeze lifts).
+consumer-check: python3 plans/context/bottleneck_audit.py exit 0, held rows 286, blockers 19, faults 0, CAMERA-DECISION grep count 0 in table output, row:3164 STRUCTURAL fan-out 1 gate pending, dependency faults none.
+Gate row minted: plans/jobs/ctx/FROZEN-B041-B048.md lane main dl 2026-12-14 14:30 EST (L-614).

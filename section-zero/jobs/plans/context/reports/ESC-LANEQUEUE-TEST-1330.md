@@ -1,0 +1,4 @@
+# ESC-LANEQUEUE-TEST-1330
+STATS gaps_closed=0 json_writes=0 test_subtests_pass=20 test_fail=0 planted_rows_added=1
+CLAIMS: root cause stale planted test, not queue code: HOLD_KEYS dropped AUDIO-BASE-100 (Hadi 2026-12-14 13:04 not-a-gate) but test_esc_reown planted held row 968 still waited on it, so correct reown (8 vs expected 7) failed ESC-REOWN + overall TEST. Fix in plans/context/lane_queue.py only: 968 waiting_for -> JSON-COMPARTMENTS (held, still refused, assertion unchanged); new planted 975 ESC-AB100-PAST waiting_for AUDIO-BASE-100 must reown dispatcher/dispatcher-auto; header doc hold list corrected to JSON-COMPARTMENTS/FINAL-RUN. CLAIMABLE-FROZEN PASS on this tree. Full output pasted in plans/jobs/ctx/52085.md.
+consumer-check: python3 plans/context/lane_queue.py --test -> exit 0, 20 PASS, 0 FAIL, ESC-REOWN PASS, CLAIMABLE-FROZEN PASS, final TEST PASS ['UPDF-FIX-U99', 'FIX-1'].
