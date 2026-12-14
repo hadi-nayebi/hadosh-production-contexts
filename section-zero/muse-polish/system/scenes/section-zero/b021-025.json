@@ -6417,6 +6417,135 @@
       "why": "the dashed row now reaches the runabout (it slid left in B026) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names)."
      }
     ]
+   },
+   {
+    "id": "b021-tray-boats",
+    "type": "group",
+    "time": [
+     125.7,
+     133.699483
+    ],
+    "why": "UPDF-VERIFY-U03-FRAMES-1-R row 29892: size-stations end at closing-cut/teaching handoff (source ~125.735) but the tilt vessels (in-vessels-1) only start at 133.699, leaving the top-down tray empty of boats+labels at B021 P1/P2 (film 132.235/134.605, source 130.102/132.472; VERIFY.md meanabs 5.746/5.423%). This group holds the same sticker boats + word plaques at their size-station boxes until the tilt vessels take over at 133.699, so the tray is never empty and labels clear exactly at the lift. Element fix on the existing beat; no new background.",
+    "src": "plans/context/units/unit-03/VERIFY.md P1/P2 FAIL row 27937; plans/jobs/ctx/29892.md",
+    "children": [
+     {
+      "id": "b021-tray-canoe-shadow",
+      "type": "image",
+      "asset": "sticker-canoe-rank-shadow",
+      "box": [
+       356.0,
+       271.56756756756755,
+       148,
+       87.43243243243244
+      ],
+      "why": "float shadow of the 1D sticker, same box/opacity as size-station-canoe (b016-020)",
+      "tracks": {
+       "opacity": 0.5
+      }
+     },
+     {
+      "id": "b021-tray-canoe",
+      "type": "image",
+      "asset": "sticker-canoe-rank",
+      "box": [
+       356.0,
+       271.56756756756755,
+       148,
+       87.43243243243244
+      ],
+      "why": "the canoe sticker stays on the top-down tray through the B021 hinge (approved Unit 3 PDF panels P1/P2), same box as size-station-canoe"
+     },
+     {
+      "id": "b021-tray-label-canoe",
+      "type": "image",
+      "asset": "canoe-stone-glazed",
+      "box": [
+       346.5,
+       337.0,
+       166,
+       77
+      ],
+      "why": "the canoe word plaque stays under its sticker through the B021 hinge (panels P1/P2), same box as rank-word-canoe"
+     },
+     {
+      "id": "b021-tray-yacht-shadow",
+      "type": "image",
+      "asset": "sticker-yacht-rank-shadow",
+      "box": [
+       585.0,
+       162.2569,
+       218,
+       201.5
+      ],
+      "why": "float shadow of the 1D sticker, same box/opacity as size-station-yacht (b016-020)",
+      "tracks": {
+       "opacity": 0.5
+      }
+     },
+     {
+      "id": "b021-tray-yacht",
+      "type": "image",
+      "asset": "sticker-yacht-rank",
+      "box": [
+       585.0,
+       162.2569,
+       218,
+       201.5
+      ],
+      "why": "the yacht sticker stays on the top-down tray through the B021 hinge (approved Unit 3 PDF panels P1/P2), same box as size-station-yacht"
+     },
+     {
+      "id": "b021-tray-label-yacht",
+      "type": "image",
+      "asset": "yacht-stone-glazed",
+      "box": [
+       616.0,
+       337.0,
+       156,
+       77
+      ],
+      "why": "the yacht word plaque stays under its sticker through the B021 hinge (panels P1/P2), same box as rank-word-yacht"
+     },
+     {
+      "id": "b021-tray-galleon-shadow",
+      "type": "image",
+      "asset": "sticker-galleon-rank-shadow",
+      "box": [
+       834.0,
+       123.47999999999999,
+       248,
+       235.52
+      ],
+      "why": "float shadow of the 1D sticker, same box/opacity as size-station-galleon (b016-020)",
+      "tracks": {
+       "opacity": 0.5
+      }
+     },
+     {
+      "id": "b021-tray-galleon",
+      "type": "image",
+      "asset": "sticker-galleon-rank",
+      "box": [
+       834.0,
+       123.47999999999999,
+       248,
+       235.52
+      ],
+      "why": "the galleon sticker stays on the top-down tray through the B021 hinge (approved Unit 3 PDF panels P1/P2), same box as size-station-galleon"
+     },
+     {
+      "id": "b021-tray-label-galleon",
+      "type": "image",
+      "asset": "galleon-stone-glazed",
+      "box": [
+       867.0,
+       338.0,
+       182,
+       77
+      ],
+      "why": "the galleon word plaque stays under its sticker through the B021 hinge (panels P1/P2), same box as rank-word-galleon"
+     }
+    ]
    }
   ],
   "in-vessels-1": [
