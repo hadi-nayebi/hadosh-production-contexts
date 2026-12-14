@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "CTX-AUD-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "context/reports/CTX-AUD-B028.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B028.md": [
+    34894,
+    37945
+   ],
+   "CTX-AUD-B028.md": [
+    0,
+    1684
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "AUD table B028: 8 rows, cut segments/pauses/pace/pulse measured, 1 gap opened",
+  "enqueued_at": 1797237086.9549737
+ },
+ {
+  "job_id": "TX-B047-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14190.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797237120.5150595
+ },
+ {
+  "job_id": "TX-B045-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14110.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797237121.2325556
+ },
+ {
+  "job_id": "GHOST-0240-2-TERMINAL",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/35575.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row dash-flag-0240-2 ghost4 dl04:30 + lessons L-722..726 Dashboard applied",
+  "enqueued_at": 1797237121.9952266
+ },
+ {
+  "job_id": "TLDR-0327-1214",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "jobs/ctx/TLDR-0327-1214.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 50,
+  "beat_bytes": {
+   "B005.md": [
+    41170,
+    41170
+   ],
+   "B006.md": [
+    40999,
+    41349
+   ],
+   "B007.md": [
+    46606,
+    46606
+   ],
+   "B008.md": [
+    43733,
+    43733
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B006 gap closed onset anchor; B005/B007/B008 fm fixed; 29892 re-owned dl03:50; L-725/L-726 applied",
+  "enqueued_at": 1797237125.0559309
+ },
+ {
+  "job_id": "CTX-AUD-B033",
+  "author": "ravi",
+  "files": [
+   "context/B033.md",
+   "context/reports/CTX-AUD-B033.md",
+   "jobs/ctx/1578.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B033.md": [
+    29542,
+    32260
+   ],
+   "CTX-AUD-B033.md": [
+    0,
+    1420
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B033 audio+pulse table 10ms -35dB scan, pace gap opened",
+  "enqueued_at": 1797237150.186852
+ },
+ {
+  "job_id": "CTX-AUD-B030",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/reports/CTX-AUD-B030.md",
+   "jobs/ctx/1575.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B030.md": [
+    31706,
+    34635
+   ],
+   "CTX-AUD-B030.md": [
+    0,
+    1242
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B030 audio+pulse table from cut scan",
+  "enqueued_at": 1797237168.102024
+ },
+ {
+  "job_id": "SYNC-MERGE-0334",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1577.md",
+   "jobs/ctx/1579.md",
+   "jobs/ctx/1606.md",
+   "jobs/ctx/1622.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
