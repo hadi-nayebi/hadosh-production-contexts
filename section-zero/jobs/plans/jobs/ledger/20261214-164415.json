@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "UPDF-U06-V5-GRID",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261214-1636__tldr-1627__1636.md"
+  ],
+  "lines_added": 1117,
+  "lines_removed": 603,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1627 verify-only dl17:15 panels p01-p13",
+  "enqueued_at": 1797284389.2467775
+ },
+ {
+  "job_id": "SWEEP-1644",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p15.json",
+   "context/units/unit-06/panels_v5/spec_p16.json",
+   "context/units/unit-06/panels_v5/spec_p17.json",
+   "context/units/unit-06/panels_v5/tips_p14.json",
+   "context/units/unit-06/panels_v5/tips_p15.json",
+   "context/units/unit-06/panels_v5/tips_p16.json"
+  ],
+  "lines_added": 1536,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

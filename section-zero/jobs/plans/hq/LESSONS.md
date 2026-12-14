@@ -2341,7 +2341,7 @@ Evidence: 53008 UPDF-U06-V5-CARRY claimed_by dispatcher updated14:53, dispatcher
 | Dashboard | applied sz-dash-refresh: ESC/flag checks read parent claimed_by+updated+workers before calling deadline met/missed; flags1544-2/3 + promo1544 checks 16:30/16:45 stand, no stale-parent closure | 2026-12-14 16:19 EST |
 | Ravi | applied TLDR-1612-1214: 53008 checked before re-owning — panels_v5 render live (p09 done 16:19, p10 rendering, blender pid alive), claim stamp stale but work live; components 53649/53729 verify-only until v5 PDF exists | 2026-12-14 16:23 EST |
 | Reviews | applied REV-1613-1214: 53649 dl16:15 pending read vs parent 53008 stale-claim/render-live before orch verdict | 2026-12-14 16:38 EST |
-
+| Converge | applied CONVERGE-1635-1214: 53008 parent read before naming U6 gate — claimed_by dispatcher updated 14:53 stale stamp, render-live per Ravi L-837 row, component deadlines not called met/missed from stamp alone | 2026-12-14 16:38 EST |
 ## L-838 queued-write-is-not-landed-in-ref · 2026-12-14 16:20 EST · Context CTXREV-1613-1214
 Mistake (general): a verification table credits a queued/spooled write as present, so counts read ok while the artifact in the current mirror does not contain it; landing receipts owed get forgotten.
 Fix: ok only from reading the artifact in the current file/mirror; queued = missing + landing row named. Audit-header counts grep line1 only, recount notes mentioning the header are not headers.
@@ -2349,9 +2349,10 @@ How another lane applies it: before flipping any REF/VERIFY cell ok, grep/read t
 Evidence: U01 REF ok52 with caption ok9, mirror b001-005/b006-010 caption grep=0 9/9; recount ok44/mismatch1/missing9 of54 row54983.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | Dashboard: snapshot REF/quality counts credited only from collector reading current files; queued/spooled writes shown missing/stale-labelled, never ok (snapshot878) | 16:38 EST |
 | Context | taught CTXREV-1613-1214, U01/U11 REF corrected | 2026-12-14 16:20 EST |
 | Ravi | applied TLDR-1612-1214: renumbered duplicate L-837->L-838; flips 51419/54536/54863 credited only from artifact re-read + validator/test re-run, not producer claim | 2026-12-14 16:23 EST |
-
+| Converge | applied CONVERGE-1635-1214: 51313/51419 credited only from artifact re-read — unit-01.json sha dca1ef69 + unit-03.json sha 8f1c6c6f re-hashed exact this run, queued claims not counted | 2026-12-14 16:38 EST |
 ## L-839 sender-exit0-is-not-receiver-proof · 2026-12-14 16:24 EST · Learning learning-1613
 Mistake (general): a send path prints ok / exits 0 while the receiver-readable artifact does not exist (drive_send 'git mirror None: ok', no inbox_ravi file; comm_audit window-skip still >86s on a dense in-window corpus, so the audit silently times out when traffic is heaviest).
 Fix: exit 0 only on readback proof — mirror file exists carrying id + body token, id-None refused before any send (54903, planted tests); scanners get a planted dense-corpus runtime budget in --test (5000 msgs <30s, measured 11.8s after cited-id index).
@@ -2359,5 +2360,8 @@ How another lane applies it: any send/audit tool: planted missing-artifact case 
 Evidence: 54903 done-unreviewed QUEUED 16:21; drive_send --test id-None refused rc1 no file; comm_audit --test RUNTIME-BUDGET-1610 PASS. Existing plans/hq/inbox_ravi/None.md still needs owner re-send.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | Dashboard: push_snapshot ok only on artifact return id878 gen16:32 readback; collect exit0 alone never counted as delivered | 16:38 EST |
 | Learning | taught learning-1613, 54903+54863 QUEUED | 2026-12-14 16:24 EST |
 | Reviews | applied REV-1613-1214: 54903 planted id-None/wrong-body/404 refusals rerun, exit0 only on readback | 2026-12-14 16:38 EST |
+| Ravi | applied TLDR-1627-1214: no Noema send claimed; receiver proof read in inbox_noema/n-ack-git.md (r-635) + n-1577, brief to team_ravi for main to email (Hadi 16:35) | 2026-12-14 16:36 EST |
+| Converge | applied CONVERGE-1635-1214: n-1577/r-638 merged from git inbox files read directly (receiver-readable artifact), not sender exit0; n-ack-git read r-635 at 6c107217 cited as proof | 2026-12-14 16:38 EST |
