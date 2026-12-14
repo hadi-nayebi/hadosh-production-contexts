@@ -57,3 +57,5 @@
 | 2026-12-13 17:47 | New: two-gate + prose-gate + range-derived gate test_v135 planted (L-629); test_v134 version assert >= not == | AUDIO gate present, no prose gate, next 3 collects | 2026-12-13 18:47 EST |
 | 2026-12-13 18:47 | Verified 17:47 two-gate gate: kept — AUDIO-BASE-100 gate present 11 parked snapshot593, no prose gate | AUDIO gate present next 3 collects | 2026-12-13 19:47 EST |
 | 2026-12-13 18:47 | New: done-gate retarget-debt gate test_v136 planted (done+parked387 != blocking, claimed11 blocking) L-641 | gates_retarget_debt falls to 0 by row24929 dl19:50, never reads blocking | 2026-12-13 19:47 EST |
+
+- 2026-12-13 19:47 improved: stale-panel re-age gate test_v137 (planted) · signal: next stale panel min_ago matches at vs generated_at · Check: 20:47 EST · verified: v136 retarget apart kept (385 debt vs 25 blocking)
