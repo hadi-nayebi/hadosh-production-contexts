@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "LAYER-U07-3D",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-U07-3D.md",
+   "jobs/ctx/12033.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "LAYER-U07-3D.md": [
+    0,
+    2363
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B066-B068.1 homes map real 3D space3d, landed bf85360 + clock fix queued (row 12033)",
+  "enqueued_at": 1797271007.9985812
+ },
+ {
+  "job_id": "SYNC-MERGE-1258",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19720.md",
+   "jobs/ctx/46354.md",
+   "jobs/ctx/49967.md",
+   "jobs/ctx/50047.md",
+   "jobs/ctx/6822.md",
+   "jobs/ctx/6844.md",
+   "jobs/ctx/6996.md",
+   "jobs/ctx/7188.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ }
+]
