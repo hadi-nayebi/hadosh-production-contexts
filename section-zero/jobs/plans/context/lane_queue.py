@@ -376,6 +376,34 @@ def esc_autoclaim_due(d, now=None):
         return False
     return (dl-(now or _now_est())).total_seconds() <= 15*60
 
+def _dl_stamps(d):
+    """All distinct deadline timestamps named in fm deadline: + waiting_for
+    dl mentions, sorted. GATE-EAR-REDATE-CLAIM-1213 (row 49807)."""
+    out=set()
+    for s in [d.get('deadline') or ''] + re.findall(r'dl (\d{4}-\d\d-\d\d \d\d:\d\d)', d.get('waiting_for') or ''):
+        m=re.search(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', str(s))
+        if m:
+            try: out.add(datetime.datetime.strptime(m.group(1)+' '+m.group(2), '%Y-%m-%d %H:%M'))
+            except ValueError: pass
+    return sorted(out)
+
+def _redated_main_unclaimed(d, now):
+    """GATE-EAR-REDATE-CLAIM-1213 (row 49807, teamwork audit120): ear 45051
+    was re-dated dl12:10->12:40 before its dl passed, claimed_by empty, so
+    the past-dl-only reown gate never fired -- re-dating defeated auto-claim.
+    A pending lane-main non-ESC row whose named deadlines show >=2 distinct
+    stamps with an earlier stamp already past (i.e. it was re-dated at least
+    once past an original dl, latest still future) is stamped claimed_by
+    main NOW, before the new dl. A future first deadline (single stamp) and
+    non-main rows are untouched."""
+    i=(d.get('id') or '').upper()
+    if lane_of(d)!='main' or i.startswith('ESC-') or i.startswith('GATE-ESC'):
+        return False
+    if str(d.get('claimed_by') or '').strip():
+        return False
+    stamps=_dl_stamps(d)
+    return len(stamps)>=2 and stamps[0]<=now<stamps[-1]
+
 def reown_esc_rows(dry_run=False, now=None):
     """GATE-ESC-REOWN-0543 (row 41131) + DASH-ESC-REOWN-0711 (row 46147):
     the consuming wake actually claims/re-lanes past-dl rows, not only
@@ -414,8 +442,11 @@ def reown_esc_rows(dry_run=False, now=None):
             if not d.get('target_file'):
                 continue  # unclaimable rows stay surfaced, never masked by a stamp
             dl = deadline_of(d)
-            if not dl or dl > now:
-                continue  # far/future deadline untouched; past-dl only
+            if not dl:
+                continue
+            redated = dl > now and _redated_main_unclaimed(d, now)
+            if dl > now and not redated:
+                continue  # future first-dl untouched; past-dl or re-dated-main only (row 49807)
             claimed = str(d.get('claimed_by') or '').strip()
             if claimed:
                 # refresh only our own stale gate stamp; a worker claim is untouched
@@ -434,9 +465,12 @@ def reown_esc_rows(dry_run=False, now=None):
             if main_owned:
                 _set_fm(d['_path'], {'claimed_by': 'main', 'reowned_by': 'gate-esc-reown',
                                      'reowned_at': stamp, 'updated': stamp})
-                note = (f"\n- auto-claimed-for-main gate {stamp}: past-dl unclaimed lane main -> "
-                        f"claimed_by main, ear/main-owned slot, deadline not re-dated "
-                        f"(DASH-ESC-REOWN-0711 row 46147)\n")
+                why = ("re-dated unclaimed lane main (earlier dl already past, latest future) -> "
+                       "claimed_by main before new dl, re-date does not defeat auto-claim "
+                       "(GATE-EAR-REDATE-CLAIM-1213 row 49807)" if redated else
+                       "past-dl unclaimed lane main -> claimed_by main, ear/main-owned slot, "
+                       "deadline not re-dated (DASH-ESC-REOWN-0711 row 46147)")
+                note = f"\n- auto-claimed-for-main gate {stamp}: {why}\n"
             else:
                 _set_fm(d['_path'], {'lane': 'dispatcher', 'claimed_by': 'dispatcher-auto',
                                      'reowned_by': 'gate-esc-reown',
@@ -906,18 +940,25 @@ def test_esc_reown():
     w('967', f'id: FIX-NOTARGET-PAST\nrow: 967\nfamily: FIX\nlane: dispatcher\nstatus: pending\ndeadline: "{ts(-10)} EST"')
     w('968', f'id: ESC-HELD-PAST\nrow: 968\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "AUDIO-BASE-100"\ndeadline: "{ts(-10)} EST"')
     w('969', f'id: ESC-MAIN-PAST\nrow: 969\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
+    w('971', f'id: AUDIO-EAR-REDATED\nrow: 971\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "ear verdict dl {ts(-60)} EST re-dated dl {ts(-30)} EST re-dated dl {ts(30)} EST owner main"')
+    w('972', f'id: AUDIO-EAR-FIRSTDL\nrow: 972\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"')
+    w('973', f'id: FIX-REDATED-NONMAIN\nrow: 973\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl {ts(-60)} EST re-dated dl {ts(30)} EST"')
     _ROWS_CACHE.clear()
     dry = reown_esc_rows(dry_run=True, now=now)
-    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md']
+    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md']
               and parse(os.path.join(tmp, '961.md')).get('lane') == 'reviews'
               and 'claimed_by' not in parse(os.path.join(tmp, '965.md')))
     _ROWS_CACHE.clear()
     got = reown_esc_rows(now=now)
     r = {n: parse(os.path.join(tmp, n + '.md')) for n in
-         ('961', '962', '963', '964', '965', '966', '967', '968', '969')}
+         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973')}
     _ROWS_CACHE.clear()
     disp = [d['id'] for d in claimable('dispatcher')]
-    ok = (ok_dry and len(got) == 5
+    ok = (ok_dry and len(got) == 6
+          and r['971'].get('lane') == 'main' and r['971'].get('claimed_by') == 'main'
+          and r['971'].get('reowned_by') == 'gate-esc-reown' and r['971'].get('status') == 'pending'
+          and 'claimed_by' not in r['972'] and 'reowned_by' not in r['972']
+          and 'claimed_by' not in r['973'] and 'reowned_by' not in r['973']
           and r['961'].get('lane') == 'dispatcher' and r['961'].get('claimed_by') == 'dispatcher-auto'
           and r['961'].get('reowned_by') == 'gate-esc-reown' and r['961'].get('status') == 'pending'
           and r['964'].get('lane') == 'dispatcher' and r['964'].get('claimed_by') == 'dispatcher-auto'

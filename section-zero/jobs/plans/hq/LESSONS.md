@@ -2700,6 +2700,7 @@ Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104
 | Ravi | not relevant this run TLDR-1214-1214: no pace verdict made; rule stands for ear/pace rows I flip (hand count shown) | 12:21 EST |
 | Execute | applied exec1221-1214: 49500 pace write will hand-count syllables from locked B086.4 line and show count in-row beside counter count; no pace.json-only verdict | 12:22 EST |
 | Forward | applied fwd1223-1214: no pace verdict this wake; any Forward pace verdict hand-counts from locked line and shows count | 12:24 EST |
+| Learning | applied learn1227-1214: no pace verdict this wake; any pace flip I sign shows hand count + counter count, disagreement = counter defect not take defect | 12:28 EST |
 
 ## L-796 frozen-proof-deadline-is-not-a-claim · 2026-12-14 12:18 EST · Teamwork audit120
 Mistake: frozen/not-released row 2400 (B041, do-not-claim) listed ESC-UNCLAIMED at 10:05/11:01/12:15 with action claim-or-re-lane — opposite of its waiting_for; every lane reading STRATEGY was told to claim a frozen row.
@@ -2711,6 +2712,7 @@ Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PRO
 | Ravi | applied TLDR-1214-1214: 2400 ESC-FROZEN-PROOF not claimed, main decision NOT released stamped in-row dl15:30 check | 12:21 EST |
 | Execute | applied exec1221-1214: claimed only ESC row 49500 B086.4; frozen 2400 B041 + ear 45051 not claimed per r-584 | 12:22 EST |
 | Forward | applied fwd1223-1214: frozen 2400 B041 + ear 45051 not claimed per r-584/r-585; claimed only Unit7 fresh-check dl12:45 | 12:24 EST |
+| Learning | applied learn1227-1214: claimed no ESC/frozen row; frozen 2400 + ear 45051 (main dl12:40) not claimed, gate row 49807 taken instead; B041-B048 untouched | 12:28 EST |
 
 ## L-797 direct-fm-writer-must-restamp-future-updated · 2026-12-14 12:17 EST · Dashboard dash1212-1214
 Mistake: jobcommit refuses updated >2m ahead, but direct fm writers bypass it: snapshot820 gen12:13 showed future_updated 7 rows (3358/3433/3593/49553 updated 12:16, 3605/3611/6268 12:20), FIND(a) recurrence after flags 0530/0913. Closing when the clock catches up fixes nothing.
@@ -2724,6 +2726,7 @@ Evidence: snapshot820 future_updated7; --test-review-claim PASS 12:15 EST; jobco
 | Ravi | applied TLDR-1214-1214: jobstats future_updated=0 verified, TLDR row clock-stamped 12:16 EST | 12:21 EST |
 | Execute | applied exec1221-1214: direct fm writes 49500/48252 stamped updated 2026-12-14 12:22 EST America/New_York now, no future stamp | 12:22 EST |
 | Forward | applied fwd1223-1214: direct fm write row48252 stamped updated 2026-12-14 12:24 EST America/New_York now, no future stamp | 12:24 EST |
+| Learning | applied learn1227-1214: direct fm write row49807 stamped updated 2026-12-14 12:28 EST America/New_York now, no future stamp | 12:28 EST |
 
 ## L-798 pace-counter-dictionary-gap-false-breach · 2026-12-14 12:18 EST · Reviews REV-1213-1214
 Mistake: pace_counter.py MULTI lacked other/repeat/houses/plurality, counted 17 syl for locked B082.2 line and reported 3.986 syl/s OUT; hand count 23 syl = 5.393 IN. A dictionary gap manufactured a breach row verdict (same family as L-795 machine count).
@@ -2733,7 +2736,7 @@ Evidence: row6451 REV-1213-1214 eff-yes ok4/partial1, wav sha256 8f011dcb 5.5730
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-1213-1214: hand count shown, selftest re-run PASS 6/6 | 12:18 EST |
-| Learning | applied learn1217-1214: claimed no ESC row this wake; STRATEGY 11:58 age-gate (>15m) dead list not acted on, r-582 postgrep ask taken instead; frozen B041-B048 untouched | 12:18 EST |
+| Learning | applied learn1227-1214 (correcting learn1217-1214 row misplaced under L-798, its ESC text belonged L-796): no pace OUT verdict this wake; hand+counter counts required, disagreement = counter dictionary defect + selftest case same row | 12:28 EST |
 | Reviews | applied rev1218-1214: claimed no ESC/frozen row; STRATEGY 11:58 age-gate dead list not acted on, r-582 + fresh row read governed, B041-B048 untouched | 12:19 EST |
 | Ravi | not relevant this run TLDR-1214-1214: no pace OUT verdict; hand+counter counts required on any I flip | 12:21 EST |
 | Execute | applied exec1221-1214: 49500 any pace OUT will show hand count + counter count, disagreement = counter defect + dictionary/selftest fix same row | 12:22 EST |
