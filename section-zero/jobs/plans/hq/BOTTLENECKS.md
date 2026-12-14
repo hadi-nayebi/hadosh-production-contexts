@@ -25,7 +25,7 @@ Classes: SOURCE · STRUCTURAL · ATOMIC · END (FINAL-RUN = home of atomic end j
 
 | key | class | why (what depends on it) |
 |---|---|---|
-| `HADI-PDF-STAMP` | SOURCE | unit PDF visual stamp (80%) / approval (99%) feeds every beat, row, asset and JSON value of the unit |
+| `HADI-PDF-STAMP` | SOURCE | unit PDF visual stamp (80%) / approval (99%) feeds every beat, row, asset and JSON value of the unit; stamps go in STORY ORDER U6→U7→…→U14 (Hadi 2026-12-14 14:15) and unit N+1's PDF rows depend_on unit N's stamp because it consumes N's carry_out |
 | `HADI-UNIT-BOUNDARY` | SOURCE | unit boundary decides which beats and jobs belong to which unit PDF |
 | `JSON-COMPARTMENTS` | STRUCTURAL | compartment schema every layer builds on; live since 2026-12-13 18:25 v99 — a hold left on it is stale |
 | `PLAN-READY` | STRUCTURAL | the beat's context plan that all of that beat's layer rows build from; we close the gap lines ourselves |

@@ -607,7 +607,9 @@ def claimable(lane):
 # PDF-PRIORITY-1803 (Hadi 2026-12-13 18:03, LANES.md § PDF APPROVAL PRIORITY): the PDF
 # layer runs at the same priority as the JSON layer. Unit PDF rows sort by how near the
 # unit is to Hadi's approval, ahead of GAP/REF rows; build before verify inside a unit.
-UNIT_APPROVAL_ORDER = ['02', '03', '04', '07', '05', '06', '09', '08', '10', '11']
+# STORY-ORDER-1415 (Hadi 2026-12-14 14:15): units are approved IN STORY ORDER because the
+# computer-scene visuals carry from one unit into the next (U7 consumes U6's carry_out).
+UNIT_APPROVAL_ORDER = ['06', '07', '08', '09', '10', '11', '12', '13', '14']
 def unit_of(d):
     i = (d.get('id') or '').upper(); t = d.get('target_file') or ''
     m = re.search(r'(?:^|[-_/])U(\d{1,2})(?=$|[-_/.A-Z])', i) or re.search(r'unit-(\d{1,2})', t)

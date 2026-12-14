@@ -11,7 +11,7 @@ attempts: 0
 target_file: plans/hq/FOCUS.md
 tier: T0
 claim_path: "gate row: Hadi visual stamp/approval per unit; rows parked on it unpark per unit, never in bulk"
-measurable: "for a given unit, plans/context/units/unit-NN/APPROVED.md exists (Hadi 100% approval, or explicit visual stamp recorded there); only then that unit's parked LAYER rows unpark. Approved so far U1-U5; next U7; order U7→U6→U9→U8→U10/U11→U12–U14 (plans/hq/FOCUS.md F1)"
+measurable: "for a given unit, plans/context/units/unit-NN/APPROVED.md exists (Hadi 100% approval, or explicit visual stamp recorded there); only then that unit's parked LAYER rows unpark. Approved so far U1-U5; next U6; order STORY ORDER U6→U7→U8→U9→U10→U11→U12→U13→U14 (Hadi 2026-12-14 14:15: visuals carry unit to unit) (plans/hq/FOCUS.md F1)"
 ---
 
 pending HADI-PDF-STAMP

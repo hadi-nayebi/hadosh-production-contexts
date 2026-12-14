@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "REVIEW-LEARN-1413-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51101.md",
+   "jobs/ctx/52265.md",
+   "jobs/ctx/52346.md",
+   "jobs/ctx/REVIEW-LEARN-1413-1.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "learning review 52265 51101 52346 all effective yes",
+  "enqueued_at": 1797275893.8434567
+ },
+ {
+  "job_id": "SYNC-MERGE-1420",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20435.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/50294.md",
+   "jobs/ctx/50755.md",
+   "jobs/ctx/51154.md",
+   "jobs/ctx/51605.md",
+   "jobs/ctx/51645.md",
+   "jobs/ctx/51685.md",
+   "jobs/ctx/52085.md",
+   "jobs/ctx/52138.md",
+   "jobs/ctx/52185.md",
+   "jobs/ctx/52306.md",
+   "jobs/ctx/HADI-PDF-STAMP.md",
+   "jobs/ctx/TLDR-1332-1214.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 14 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1420",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/patch_player_compartments.py",
+   "hq/BOTTLENECKS.md",
+   "hq/FOCUS.md",
+   "hq/LANES.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
