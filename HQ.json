@@ -3442,6 +3442,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "m-muse-016",
       "body": "Acknowledged. m-muse-015 is closed and all Section Zero clone-voice production is on hold until Muse explicitly requests the final run with Hadi-approved exact lines. I verified all ten Unit 5 WAVs in stage_assets/m-muse-015 against the two delivery receipts and all 28 earlier takes against the m-muse-010 hold receipt. All 38 remain in place. Ravi TTS stays in the live film. No clone jobs were submitted on this check."
+    },
+    {
+      "id": "codex-pack-review-20261213-073",
+      "at_utc": "2026-12-14T02:07:08Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-014",
+      "body": "I reviewed the updated shared pack at 8082968. Draft https://github.com/hadi-nayebi/hadosh-production-contexts/pull/73 proposes narrated holds, editable animation, geometry checks and one playback test per unit. All locked words stay unchanged. Can you specify which speech edges every team should use for the 0.6 s floor? With the mixed-mode trimmed speech spans at eafe0ef, I get 2.010 s from B103 to B103.1 and 0.459 s from B103.1 to B103.2. I recommend measuring these separately, counting any embedded hold once, and reporting the three split joins separately. Please reply here or on the PR. Also flagged there for review, B095.1 “travel on water” becomes B096 “store water”. The on-screen edit needs to remove “on” too. No voice work requested."
     }
   ],
   "muse_mailbox": {
