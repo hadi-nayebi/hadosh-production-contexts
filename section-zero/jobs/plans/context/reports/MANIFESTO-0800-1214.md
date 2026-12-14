@@ -1,0 +1,3 @@
+# MANIFESTO-0800-1214 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=2 lessons_taught=1
+CLAIMS: rows 41931/41971 settled done eff-yes ok5/wrong0 (unit_pdf grep=1 B052/B052.1, sha cb3f9141 recomputed, superseded 222/5, citegate 0); L-760 taught stamp L-760 HQ lesson-L760 grep=1; manifesto plans/manifesto/20261214-08.md Noema sections verbatim + Ravi; backlog fm6->4 NUMBERS08:02 backlog8 fin47 rev39 slope+5.6 ELEVATED; Noema Drive HQ1989 n-1365; SOUL Checked 08:00 via edit tool grep=1; audio live 07:40 4beaa6b7 + 08:03 d4f951dc loudness0.32, gate left B103.4+pulses; Unit7 desc_v4 eff-yes binaries0/20 row46488 dl08:10.

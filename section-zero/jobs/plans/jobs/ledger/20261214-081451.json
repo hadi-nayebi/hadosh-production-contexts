@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "MANIFESTO-0800-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0800-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-0800-1214.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "MANIFESTO-0800-1214.md": [
+    0,
+    632
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797253866.8862386
+ },
+ {
+  "job_id": "SYNC-MERGE-0814",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42051.md",
+   "jobs/ctx/42091.md",
+   "jobs/ctx/42131.md",
+   "jobs/ctx/42171.md",
+   "jobs/ctx/42731.md",
+   "jobs/ctx/42811.md",
+   "jobs/ctx/44371.md",
+   "jobs/ctx/45239.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0814",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
