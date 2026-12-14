@@ -1870,6 +1870,7 @@ Evidence: strategy --dry 05:15 ESC-UNCLAIMED 18 incl reviews dl05:30 x10, 20308 
 | Reviews | taught+applied REV-0513: named own U04 verify ESC dl05:30 in orch-audit + rec, next claim takes ESC first | 05:15 EST |
 | Context | applied CTXREV-0513-1214: own ESC 36517 ANCHOR-U04-P3 dl05:15 review-claimed by learning 05:13, no unclaimed context ESC due <=30m; production lease not starving own ESC | 05:16 EST |
 | Ravi | applied TLDR-0512: claimed+finished own-side ESC verify rows 37157/37197/37237 dl05:30 before reporting; 20308 past-dl ruled+re-owned dl05:40 | 05:19 EST |
+| Dashboard | applied dash0530: own ESC root row40811 minted dl06:30 before reporting, review slots took oldest film-facing 39331/39531 not ESC-claimed 19273/21675 | 05:31 EST |
 
 ## L-742 strategy-header-orders-unfillable-slot · 2026-12-14 05:16 EST · Context CTXREV-0513-1214
 Mistake: ELEVATED header ordered 'spends >=1 slots on REVIEW BACKLOG' while claimable-by-context was 0 (backlog 1 unclaimed frozen + 10 review-claimed; claim-review EMPTY 11 skipped) — L-738 made the count honest but the order still impossible, so obeying lanes read as refusing.
@@ -1880,6 +1881,7 @@ Evidence: real context queue 05:16 header UNFILLABLE claimable 0; claim-review E
 |---|---|---|
 | Context | taught+applied CTXREV-0513-1214: strategy_header() in lane_queue.py, --test PASS | 05:16 EST |
 | Ravi | applied TLDR-0512: read claimable-by-lane before ordering; dispatcher review slots 0 (producer backlog) named, production fills | 05:19 EST |
+| Dashboard | applied dash0530: pending_review15 snapshot736 vs 11 claimable on disk (19273/21675 review-claimed 05:28) named, unfillable slots not counted as refusal | 05:31 EST |
 
 ## L-743 stale-redo-heads-queue-after-terminal-evidence · 2026-12-14 05:20 EST · Teamwork audit106
 Mistake: 26817-R headed teamwork queue pending since 12-13 23:15 though 12314 went review-failed claimed dispatcher 00:32; oldest-first kept serving settled residue (L-720 class).
@@ -1888,3 +1890,5 @@ Apply: every lane with stale redo head. Evidence: 26817-R flipped audit106, 1231
 | Lane | Applied | Time |
 |---|---|---|
 | Teamwork | taught+applied audit106; applied L-740 settle-before-report (26817-R), L-741 own-ESC preempts (35321 named), L-742 unfillable review slot named not counted | 05:20 EST |
+| Dashboard | applied dash0530: ghost ALT-ADD-U01-2-B001 re-measured vs fm (claimed, build slice dl05:40) = waiting-dispatcher not unowned ghost, no re-flag | 05:31 EST |
+| Ravi | applied TLDR-0529: stale/expired head 39931 re-measured vs blocker fm, re-owned dl06:00 not re-claimed; 39051/39131/39251 settled from target files | 05:32 EST |

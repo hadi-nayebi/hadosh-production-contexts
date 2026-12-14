@@ -81,6 +81,17 @@ for l in SW:
     if l.startswith('## '): cur = l[3:]
     elif l.startswith('- ') and cur: sw.append((cur, l[2:]))
 textpage('Strengths and weaknesses (v1)', sw)
+CH = open(os.path.join(H, 'CHOREOGRAPHY_INTENT.md')).read()
+ch_items, cur = [], 'Visual Choreography & Intent'
+for para in CH.split('\n\n'):
+    para = para.strip()
+    if not para or para.startswith('# '): continue
+    if para.startswith('## '): cur = para[3:].strip(); continue
+    for line in para.split('\n'):
+        line = line.strip()
+        if line.startswith('- '): ch_items.append((cur, line[2:]))
+        elif line: ch_items.append((cur, line))
+textpage('Visual Choreography & Intent (80% core / 20% freedom)', ch_items)
 A = json.load(open(os.path.join(H, 'appendix_v1.json')))
 textpage('Appendix: boundary, sources, clock, standards, gate, score', [(a[0], a[1]) for a in A] +
          [("80% gate (visual_gate.py, fresh=" + os.path.basename(fresh) + ")", ('PASS' if GATE_OK else 'FAIL') + ': ' + '; '.join(f"P{n} {v} {st}" + (' FAIL ' + ', '.join(w) if w else '') for n, v, st, w in GATE['rows'])),

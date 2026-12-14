@@ -1,0 +1,165 @@
+[
+ {
+  "job_id": "GATE-ESC-AUTOCLAIM-0443",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ESC-AUTOCLAIM-0443.md",
+   "context/reports/GATE-REC-DEDUPE-0447.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/40731.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "GATE-ESC-AUTOCLAIM-0443.md": [
+    0,
+    266
+   ],
+   "GATE-REC-DEDUPE-0447.md": [
+    0,
+    250
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: learn0513 reviews38284/36517/40531/40371 eff-yes gates40291/40331 planted PASS lessons L-737-740"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no redo 40731",
+  "enqueued_at": 1797243377.5127006
+ },
+ {
+  "job_id": "ESC-B049-LANDED-0500",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/21675.md",
+   "jobs/ctx/39971.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0500 mint 40531 + ALLOC-0500 + re-own 39971/35321",
+  "enqueued_at": 1797242550.7359314
+ },
+ {
+  "job_id": "G4-CHOREO-U14",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U14.md",
+   "context/units/unit-14/CHOREOGRAPHY_INTENT.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U14.md": [
+    0,
+    1385
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    8423
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 14 Visual Choreography & Intent section (80/20) for next PDF build",
+  "enqueued_at": 1797243900.022828
+ },
+ {
+  "job_id": "G4-CHOREO-DETAIL-U12",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-DETAIL-U12.md",
+   "context/units/unit-12/CHOREOGRAPHY_DETAIL_G4.md"
+  ],
+  "lines_added": 173,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-DETAIL-U12.md": [
+    0,
+    1456
+   ],
+   "CHOREOGRAPHY_DETAIL_G4.md": [
+    0,
+    16849
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-12 choreography detail G4: 16 beat lines, borrowing/multi-pass/knobs, panel list",
+  "enqueued_at": 1797243951.2368548
+ },
+ {
+  "job_id": "G4-CHOREO-U13",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U13.md",
+   "context/units/unit-13/CHOREOGRAPHY_INTENT.md",
+   "context/units/unit-13/build_pdf_u13.py"
+  ],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "G4-CHOREO-U13.md": [
+    0,
+    1869
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    12628
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 13 Visual Choreography & Intent (80/20) + build_pdf_u13 renders it as a section; test build gate True 18pp",
+  "enqueued_at": 1797243961.2064793
+ },
+ {
+  "job_id": "SYNC-MERGE-0532",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19273.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/25897.md",
+   "jobs/ctx/26817-R.md",
+   "jobs/ctx/39051.md",
+   "jobs/ctx/39131.md",
+   "jobs/ctx/39251.md",
+   "jobs/ctx/39331.md",
+   "jobs/ctx/39531.md",
+   "jobs/ctx/39931.md",
+   "jobs/ctx/40611.md"
+  ],
+  "lines_added": 156,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0533",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
