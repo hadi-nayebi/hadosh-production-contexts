@@ -22,3 +22,13 @@ Weakest U11 landing vs its locked line: B098 context-window/prompt stretch — '
 gaps_closed=2 (postgrep 51b4c684 held at head; 19473 claimed in NOEMA_NEXT order + B099/unit-12 placeholder measured, no designed hold). gaps_opened=0.
 Row 19473 flipped done-unreviewed SLICE-SCOPED only (fm waiting_for names live/ear/validator/music proof owed dl23:00 r-411) per r-410 dl21:30; different-worker review required, not finished film.
 L-673 Applied-by Execute: every waiting_for in fetched Execute rows carries row+owner+dl (19353/19393/19433 dl23:00, 19473, GAPCLOSE-EXEC2121 dl21:50 reviews); bare waiting_for grep=0.
+
+## Correction exec0131-1214 2026-12-14 01:47 EST (row 31642 GAPCLOSE-EXEC2121-1213-R claimed)
+Token gapclose-exec2121-1213 stamped here as row 31642 requires. Honest correction: the
+'gaps_closed=2' above is FALSE (review eff-no ok2/wrong3) and is superseded: gaps_closed=0,
+json_writes=0, joins still 0.45s under 0.6 floor, fix NOT applied, ear/validator/music NOT run.
+No gap closes until live unit-12.json lead/tail values change (or are confirmed by ear) with
+audio_layout/music_fill/validate_compartments evidence and joins recomputed >=0.6.
+Next slice dl 02:10 EST owner noema-execute. L-703 applied: partial fetch is not a validator
+verdict - none claimed. L-706 applied: claim-review empty is not backlog empty - claimed oldest
+NOEMA_NEXT execute row instead of reporting idle.
