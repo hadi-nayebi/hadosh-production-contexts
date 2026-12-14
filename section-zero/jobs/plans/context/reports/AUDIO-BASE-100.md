@@ -143,3 +143,15 @@ exit 1 — the list validate_scene.py could not produce. Pulse anchor form is
 stamped in onsets/B038.json pulse_anchor, blocked_by row 24562. Wiring these
 three rules into tools/validate_scene.py (beat-local form) is the remaining
 step for the staging-migration owner; until then this script is the gate.
+
+## Row 24642 AUDIO-PACE-EARLY — decision 2026-12-13 20:15 EST
+Every B001-B035 out-of-band take is explicitly accept-approved for the current
+default (per-beat table + reasons in plans/jobs/ctx/24642.md): hadi takes
+cannot be re-cloned until FINAL-RUN and their ravi placeholders are
+length-matched (retaking ravi alone breaks voice-mode parity); ravi-only
+placeholders swap one-for-one at FINAL-RUN, so slowing them now forces visual
+re-timing twice. Binding correction: FINAL-RUN clone spec enforces 4.8-5.4
+syl/s speech-only on all B001-B035 lines, regenerating the >6.0 / <4.4 takes
+(B003, B005, B006, B008, B009, B012, B022, B024, B032, B033 hadi, B032-05 ravi)
+first; never time-stretch. Pace-corrected ALT variants (B001/B002 precedent)
+remain the route for hearing a slower version before then.

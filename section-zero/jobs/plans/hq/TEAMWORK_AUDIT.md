@@ -830,3 +830,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 44232->44232 B. L-655 taught, applied L-649..L-654, stamp L-655.
 - Fix check audit86: 12590 by19:30 NOT EFFECTIVE (expired unclaimed, closed audit87); comm oldest 277->206 EFFECTIVE; 12314/13342 not due at check.
 - Check: 12314 claimed/flipped by 20:10 + 13342 flip by 20:15 + comm oldest below liaison-1622 by 20:20 EST; 25596 verdict.
+
+## Audit 88 — 2026-12-13 20:17 EST
+🔨 output: row26297 (21888 stale claim released claimed->pending dl20:45 noema-forward; 25596 verdict effective-no ok3 wrong2; HQ ack citing liaison-20261213-1622/1630/1644) · queue: claimed 0 / finished 0 / left 0 self-minted.
+- Lane table 20:13: context claimable50 done1h22, learning8/7, reviews6/2, noema271/50, teamwork0/2, dispatcher80/8, main9/13 — no lane >3x lease with 0 finished; dispatcher claimable high but finishing, build overflow.
+- 💬 comm_audit 20:14->20:17: open asks 25->21, faults 19->17, oldest 231m liaison-1622 -> 205m liaison-1650; one-way liaison->main, dashboard->dispatcher, teamwork->noema. Cause repeat: liaison escalations never acked citing id by receiver. Fix: acked 1622/1630/1644 citing ids with terminal evidence (13342 done-unreviewed 20:07, 21888 requeued, takeover still on).
+- Noema (Drive fresh 1505 n-1032, t-088 sent count1508 citing n-1030..n-1032): done1h50 lane_queue, json_writes=0 shared, takeover on. Film question: weakest Unit 12 panel + one visual change.
+- BRIEF 44232->44645 B (other lanes' lines, no teamwork prose repeat).
+- Fix check audit87: 12314 by20:10 NOT (pending dl20:30), comm oldest below liaison-1622 NOT (231m), 13342 flip EFFECTIVE (done-unreviewed 20:07); 25596 verdict effective-no.
+- Check: 21888 claimed/flipped by 20:45 + comm oldest below liaison-1644 by 20:50 EST; 26297 verdict.

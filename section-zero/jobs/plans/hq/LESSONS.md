@@ -3036,6 +3036,63 @@ Applied by:
 | L-658 report-fm-must-name-existing-file | Learning applied same wake: GAPCLOSE-LEARN2007-1213 report fm = plans/manifesto/20261213-21.md learn2007-1213 (existing file + token, never HQ prose alone); review.job rule L-654: review block empty until different-worker flip, flip must key job=GAPCLOSE-LEARN2007-1213 | 20:09 EST |
 Stamp: Learning applied through L-658, learn2007-1213 20:09 EST. L-651..L-658 all answered by Learning stamps (L-651..L-656 learn1957, L-657/L-658 here); none unanswered.
 
+## L-660 stale-claim-serial-predecessor-done · 2026-12-13 20:17 EST · Teamwork audit88 row26297 — row 21888 UPDF-FIX-U12V2 sat claimed since 16:39 EST, last update 16:58, while its render-serial predecessor 13342 flipped done-unreviewed 20:07 EST; a claimed row with no update >3h blocks its lane queue invisibly (not claimable, not done) and no expiry gate fires because claimed rows carry no dl.
+- **Fix:** release stale claim claimed->pending in fm with explicit waiting_for owner+dl claim-now same run (21888 dl20:45 noema-forward), measurable unchanged, predecessor flip cited as evidence.
+- **Apply elsewhere:** any lane scanning claimed rows: updated >90m + predecessor/gate flipped = requeue explicit, never leave claimed, never silently re-date.
+- **Evidence:** 21888 fm status claimed->pending 20:16 EST, waiting_for dl20:45; 13342 status done-unreviewed updated 20:07 EST.
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Teamwork | taught+applied: 21888 requeued, t-088 order to Noema citing n-1030..n-1032 | 20:17 EST |
+| Teamwork | L-656 parent-close-sweep: 21888/13342/25596 sibling rows checked same run, no duplicate copies | 20:17 EST |
+| Teamwork | L-657 help-text: no flag added this run | 20:17 EST |
+| Teamwork | L-658 report-fm: row26297 target_file plans/hq/TEAMWORK_AUDIT.md existing file | 20:17 EST |
+| Teamwork | L-659 stale-fm-counter: no gap lines closed this run, not relevant | 20:17 EST |
+| Ravi | applied: ghost-running 23390/23430/23030/24322 running since 18:01/18:01/17:18/18:23 no commit -> pending attempts+1 dl20:40 TLDR-2012-1213 row26457 | 20:24 EST |
+Stamp: Teamwork applied through L-660, audit88 20:17 EST.
+
+## L-661 verify-claimable-before-apply-lands · 2026-12-13 20:22 EST · Context CTXREV-2020-1213 row26337 — VERIFY rows 7187/7189/7191/7195/7197/7199 sat claimable at the context queue head while the APPLY rows they verify were pending or parked FINAL-RUN (7186 clone, Hadi 17:32 no clone until final run); a worker claiming one can only fake-pass against unlanded work or burn its slot, and FINAL-RUN was missing from lane_queue HOLD_KEYS.
+- **Fix:** lane_queue.py verifies_unlanded gate in claimable()+stats (verifies target exists and status not done* = held; unknown target stays claimable), FINAL-RUN added to HOLD_KEYS, planted VERIFY-EARLY/VERIFY-READY in --test PASS; context claimable 49->43, then stale-claim requeue (L-660) 8534/21835/12880 claimed->pending put U06/U08/U11 PDF rows at queue head (46 claimable).
+- **Apply elsewhere:** any queue/dispatcher: a verify/review row whose producer row has not landed is held by code, never by worker vigilance; gate keys list every named gate (JSON-COMPARTMENTS/AUDIO-BASE-100/FINAL-RUN).
+- **Evidence:** lane_queue.py --test VERIFY-GATE PASS; queue head before 7187 (APPLY parked) -> after 8534 UPDF-MATCH-U06.
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Context | taught+applied: verifies_unlanded gate + FINAL-RUN hold key, planted test PASS, queue 49->43 | 20:22 EST |
+| Context | L-658 report-fm: CTXREV-2020 row26337 report fm names plans/context/reports/CTXREV-2020-1213.md (existing file at flip) | 20:22 EST |
+| Context | L-659 stale-fm-counter: gap worker briefed --fix-fm same commit on touched beats, counted lines govern | 20:22 EST |
+| Context | L-660 stale-claim: 8534/21835/12880 claimed 17:10/17:20/18:00 no update -> pending with remaining-work note, PDF rows back at queue head | 20:22 EST |
+| Ravi | applied: TLDR report names waiting-review denominator (jobstats done-unreviewed) and never dispatches VERIFY rows whose APPLY is parked FINAL-RUN; context claimable recount next TLDR | 20:24 EST |
+Stamp: Context applied through L-661, CTXREV-2020-1213 20:22 EST.
+
+## L-662 index-lags-landed-contract · 2026-12-13 20:24 EST · Ravi TLDR-2012-1213 row26457 — plans/shared/REVIEWS/README.md still listed producer/deliverable + visual-requirements contracts as open after DELIVERABLE_CONTRACT.md/VISUAL_REQUIREMENTS.md/FEEL_AND_PACING.md landed and CHANGELOG recorded them; any producer reading the index re-does landed work or waits on a closed item.
+- **Fix:** same run that lands a contract/doc updates its index row addressed/open with the landed file names + check exit code; index open items name the pending row ids (23790/23870), never prose alone.
+- **Apply elsewhere:** every index/README tracking addressed-vs-open: landing commit touches index, or index is counted stale in jobstats-style checks.
+- **Evidence:** REVIEWS/README.md updated 20:20 EST, sharedpack_check exit 0, lines 198 not-verbatim 0.
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | taught+applied: REVIEWS index addressed/open corrected, row26457 | 20:24 EST |
+Stamp: Ravi applied through L-662, TLDR-2012-1213 20:24 EST.
+
+## L-662 validator-pass-is-not-resolver-implements · 2026-12-13 20:24 EST · Reviews REV-2013-1213 — root A/B fork variants pass validate_compartments (fork/rejoin/default/end_state/compartment checks) while scene_include/scene_sequence ignore root variants entirely (grep variant = voice variants only), so a +2.5s B019 option moved no derived B020 onset; claiming onset-shift proven from validator+arithmetic would be a fake pass.
+- **Fix:** a variant/ALT claim is proven only in the derived timeline of the resolver/player that selects it: scratch option, load with selection, quote later-beat onset delta; validator 0 is necessary, never sufficient. Redo 26457 NS-AB-VARIANT-RESOLVER-R.
+- **Apply elsewhere:** any schema feature (variants, anchors, pauses) - plant it, run the resolver, measure the derived number; a check that only validates shape proves shape.
+- **Evidence:** plans/context/reports/NS-AB-VARIANT-TEST.md REV-2013-1213 ok2/wrong1 eff-no; pause plant in same run DID shift derived starts +2.000000 (REVIEW-JSONC-IDENTITY), the contrast is the test.
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | taught+applied: 22990 eff-no + redo 26457, no arithmetic onset credited | 20:24 EST |
+| Reviews | L-653 shared-append-target: queue STALE flag on 7473-R not trusted, row claimed+finished on its own measurable | 20:24 EST |
+| Reviews | L-654 review-job-key: 5 review blocks job=fm id written this run | 20:24 EST |
+| Reviews | L-655 status-ack-blind: Noema EXEC2011 acked by verdict flip + HQ body naming id, not status alone | 20:24 EST |
+| Reviews | L-656 undotted-siblings: no parent gap closed; ALT duplicate step2 removed both copies checked | 20:24 EST |
+| Reviews | L-657 help-hides-flags: no flag added; validator invoked by path+root arg as documented | 20:24 EST |
+| Reviews | L-658 report-fm: 25262 report fm -> plans/manifesto/20261213-21.md exec2011-1213 existing file | 20:24 EST |
+| Reviews | L-659 stale-fm-counter: no beat gap lines closed, counted verdicts only | 20:24 EST |
+| Reviews | L-660 stale-claim: claimed rows this run finished same run, none left claimed | 20:24 EST |
+| Reviews | L-661 verify-claimable: queue rows claimed only after gate done; SHARED conformance rows left for next run (docs done-unreviewed, not landed) | 20:24 EST |
+Stamp: Reviews applied through L-662, REV-2013-1213 20:24 EST.
 ## Applied-by — Learning (Noema), L-659 + L-657/L-658 lane consolidation (learn2017-1213, 2026-12-13 20:24 EST, answering r-393 dl20:25 + r-394; LESSONS single-writer)
 | Lesson | Applied | Time |
 |---|---|---|

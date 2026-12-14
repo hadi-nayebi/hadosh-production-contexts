@@ -1,0 +1,10 @@
+# REVIEW-CTX2020-1213 (row 26377) — Context review worker, CTXREV-2020-1213 row 26337
+2026-12-13 20:18-20:22 EST. Pick: oldest done-unreviewed excluding CTXREV-* / NOEMA_NEXT (13342); proof-holds 3277/3301/3302 refused by claim_gate --review-pick (already verdict), 7183 flipped by another reviewer during scan; picked 8444/8454/13222/23510/23630 gate PASS, stamped reviewing: REVIEW-CTX2020-1213 20:20 before verifying.
+STATS reviewed=5 effective_yes=5 effective_no=0 redo_rows=0 json_writes=0 gaps_closed=0
+CLAIMS:
+- 8444 UALT-U01-2 yes ok6/wrong0: alt-2 REASON (4 URLs, ARC-1), PDF 6pp A4 sha256 208af55e matches row, desc 14 panels max2 balloons, consolidation weights 70.25, variants fork B001/rejoin B009/default a/decided null/hold_sum 37.171/src 8/8/no stored seconds, ALT-ADD 25897/25937 pending noema. src: plans/context/units/unit-01/alt-2/REASON.md, plans/jobs/ctx/25897.md
+- 8454 UALT-U01-3 yes ok6/wrong0: alt-3 REASON (2 URLs, ARC-1, 0.94->0.975->1.00), PDF 6pp 5792089B sha256 10fc9b1d matches, desc 14/max2, weights 70.25, variants lead/hold only, narration approved verbatim, voices.hadi null x8, ALT-ADD 25977/26017 pending. src: plans/context/units/unit-01/alt-3/REASON.md, plans/jobs/ctx/25977.md
+- 13222 LESSONS-SPLIT yes ok5/wrong0: LESSONS.md 391905B <400000 (later 19:56 re-split), header split 1079013->~384000 + size rule, archive present, lesson_id.py next L-661 / check duplicates: none, L-636 present. src: plans/hq/LESSONS.md, plans/hq/lesson_id.py
+- 23510 TLDR-1805-1213 yes ok3/wrong0: stamp grep=1 each in 11161 (dl18:35), 3302 (dl18:40, redo parked), 19760 (settled, later done eff-yes). src: plans/jobs/ctx/11161.md, plans/jobs/ctx/19760.md
+- 23630 TEAMWORK-AUDIT84-1213 yes ok6/wrong0: audit84 stamp in 6 parked rows, 11511 done, 12314 re-owned, TEAMWORK_AUDIT.md:801 gate REFUSED7->PASS, L-637 LESSONS.md:2523. src: plans/hq/TEAMWORK_AUDIT.md, plans/hq/LESSONS.md
+playbook fix: none needed; proof-hold refusal + reviewing stamp worked as designed (7183 race avoided by gate re-check).

@@ -186,3 +186,63 @@ All of these are visible in the 250 dpi crop. Mask/art overlap is 31 px in the k
 | P31 | CONFIRMED | md5 = v2b | 1, exact | 426 | ok |
 
 **Result: 30/31 CONFIRMED.** OFF: P19, a regression in this rebuild: balloon 2 moved into the plot and covers drawn content. Every previous OFF (P9, P17, P22, P25, P30) now clears by 18 px native or more.
+
+## Re-check 4 (rebuild 237b5e55)
+Checker: a fourth fresh, independent worker. I did not build v5 or write any check above. Run Sun 2026-12-13 ~20:10–20:40 EST.
+Object: unit-03-storyboard-v5.pdf, sha256 237b5e55b51c6c0fa53ca8a85e8d70084b5b03539c5a04387ee7255bc6247ce3 (19 pages; each page is one embedded 3508×2480 JPEG at 300 dpi).
+
+### Method
+- Page images were pulled out with `pdfimages -j` at 300 dpi, the embedded resolution, with no re-rasterising. Panel rects came from `collage_u03_v5.layout()`. Native factor = 1280 / panel width: wide 0.587, medium 0.789, small 1.193–1.200.
+- **Balloon masks.** These are cream pixels where the page differs from the stamped art (panels_v5 resized with LANCZOS), closed and hole-filled, then grown to the dark outline. The panel-number tag is excluded.
+- **Clearance.** Measured to label ink: art pixels with gray < 75 and low saturation inside each keepout box (±15 rows). Values are Euclidean minimums in native px, plus the column gap where noted. Every value under 25 px was crop-inspected. In all, 12 views were looked at, each ≤900 px wide or a ≤600 px crop.
+- **Words.** By code, `balloons == balloon_text` holds for all 31 panels, every balloon string is a verbatim substring of TRANSCRIPT_LOCKED.md, and the maximum is 2 balloons per panel. P19's balloons were also read off the page image.
+
+### (1) P19 in detail (band 0.34)
+- **Placement.** Balloon 1 covers x 0.022–0.604, y 0.020–0.252. Balloon 2 covers x 0.606–0.937, y 0.020–0.178. Both are in the top band, side by side, above the tray. Balloon 2 is no longer in the plot.
+- **Words.** Balloon 1 = "With a direction, we can see that the canoe and kayak are alike in more than one way:". Balloon 2 = "in size and in history.". Together they are exactly one line of TRANSCRIPT_LOCKED.md (grep count 1). Reading order is left → right, and there are 2 balloons.
+- **Clearance** (native px, Euclidean):
+  - "Longer history" label: **76.0**
+  - galleon box (mast tip): **32.9** from balloon 2
+  - kayak/canoe keepout (loop, dashes): **152.7**
+  - neutral ink in the galleon keepout: 96.3
+- **Overlap.** Mask/label-ink overlap is **0 px** in every keepout. The brown loop, the canoe's dashed projection, the centre axis and the galleon drop line are all fully uncovered (crop-checked).
+- **Note, not a fail.** Balloon 1's lower scallop tips rest on the outer green tray rim, about 6 px native into it, and the balloon covers the top of the background book at top-left. That is scenery, not plot content. It is the same top-band treatment P14 and P17 have (their balloons overlap the rim too), and both were CONFIRMED in re-check 3. The grid floor, axis top and every label sit ≥ ~20 px native below the balloon. → **P19 CONFIRMED.**
+
+### (2) Spot-check of the other 30 panels against re-check 3
+| Panel | Re-check 3 | Now (300 dpi embedded) | Within ±1? |
+|---|---|---|---|
+| P9 | 21.1 col / 21.9 eu | **21.7 col / 22.3 eu** | yes (eu +0.4, col +0.6) |
+| P22 | 63.4 col / 63.5 eu | **64.6 col / 63.6 eu** | yes (eu +0.1) |
+| P30 | 66.2 col / 63.5 eu | **65.5 col / 63.7 eu** | yes (eu +0.2) |
+| P7 | 8.4 eu | **6.5 eu, sub-pixel edge-to-edge 6.26** (integer rows: 5 clear page rows = 6.0) | **no**, so fully re-measured |
+| P25 | 18.1 eu / 21.8 col (carrack plaque) | **22.9–23.7 eu** to the carrack plaque outline; thumbnail ≈21 (crop: 27 page px × 0.789) | **no**, so fully re-measured |
+
+- **P7, full re-measure.** Balloon 2 (x 0.126–0.615, y 0.425–0.665) sits under the "Longer history" label. The closest point is the "y" descender at column 450–452. The art goes from 25 to 144 gray between rows 250 and 251, and the balloon outline starts at row 256–257. That leaves 5 clear page rows, and the sub-pixel 50%-crossing gap is **6.26 px native**. This is ≥6, so it passes, but with only ~0.3 px margin.
+  - Re-check 1 measured 7.2 and re-check 3 measured 8.4 on this same placement. P7's inputs were not changed by this rebuild: make_desc_v5.py only adds `by[19]['band'] = 0.34`, and collage_u03_v5.py is dated 21:13Z, before re-check 3. So the spread is measurement method (250 dpi re-raster vs 300 dpi embedded), not movement.
+  - Balloon 1 is clear of the book by about 25 px native (crop). Its 207-px "overlap" with keepout[5] is dark wood inside the box margin, not the book.
+  - **CONFIRMED, thin margin.** Recommend a code-only bump of P7's keepout[1] bottom (0.43 → 0.445, like P6) at the next rebuild.
+- **P25, full re-measure.** The balloon spans x 0.201–0.878, y 0.019–0.325. Its bottom outline is at page row 297, and the carrack plaque top outline is at row 326 in columns 1010–1150 (crop-checked). That is a column gap of about 23 px native and a Euclidean distance of 22.9. Two points under 6 px came from my mask: (1427,272) and (323,114). Crop inspection shows both are dark wood grain or the tray rim inside the keepout margins, not label or plaque ink. The thumbnail gap is ≈21. → **CONFIRMED.** Mine is the larger number, so the pass holds either way.
+- **All 25 remaining panels, by code** (nearest neutral label ink, native eu):
+  - P1 195.9, P2 193.8, P3 143.9, P4 211.1, P5 304.8, P6 16.7 (re-check 3: 17.2), P8 122.4, P9a 121.7, P10a 120.1, P10 63.2
+  - P11 121.2, P12 62.4 (63.4), P13 64.8 (64.8), P14 65.6 (65.5), P15 121.5, P16 100.8, P17 64.5 (64.3), P18 121.5, P20 119.9, P21 63.9 (63.5)
+  - P24 54.2, P26 82.8, P27 27.6 to label, P29 78.1, P31 448.7
+  - Overlap with label ink is 0 px on every panel.
+  - The balloon boxes match the band/placement re-check 3 describes, with all agreeing values within ±1.
+  - The brown galleon and carrack plaque gaps (P10a/P11/P16/P18/P27, 10–17 px in re-check 3) are not picked up by the neutral-ink filter. Those panels' inputs are unchanged, so they carry over.
+
+### (3) Page 1
+- **Score shown.** "Consolidated: 99%", with the gold progress bar filled to 99% and "99% est. fresh check of v5, then Hadi's 1%". The checklist shows Panels vs frames at 14/15.
+- **80% gate line: NOT PRESENT.** No 80% marker or gate line is drawn on the bar or anywhere on page 1. build_pdf_u03_v5.py page-1 code draws only the bar background and the fill (lines 36–37); there is no 80 tick. This fails item (3). It is a page-1 defect and is not counted in the panel tally.
+  - Suggested fix: draw a vertical tick at `bx0 + 0.8*(bx1-bx0)` across the bar, labelled "80% visual gate".
+- **Page-1 look defects (not panel items):**
+  - The orange line "B035.1 picture: frozen, then the tag slides back home · motion PROPOSED" runs past the gold box and is clipped at the right page edge.
+  - The "What's left to 99% / 100%" bullets (the FILM DEFECTS bullet) spill below the rounded box and run to the page bottom.
+
+### Per-panel verdicts
+- P1–P18 CONFIRMED (unchanged from re-check 3; P7 re-measured at 6.26, thin margin).
+- **P19 CONFIRMED** (fixed: both balloons in the top band, 0 overlap, label 76.0, galleon 32.9).
+- P20–P31 CONFIRMED (P25 re-measured at 22.9 to the carrack plaque).
+
+**Result: 31/31 CONFIRMED.** No panel is OFF.
+- Page 1 fails the "80% gate line" requirement: the score is shown, but there is no gate line. There are also two page-1 text overflows.
+- P7 passes at 6.26 px native, which is right at the strict 6 px bar.

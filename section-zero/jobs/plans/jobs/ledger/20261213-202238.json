@@ -1,0 +1,243 @@
+[
+ {
+  "job_id": "CTXREV-1953-1213",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/CTXREV-1953-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/25716.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    35189,
+    35831
+   ],
+   "CTXREV-1953-1213.md": [
+    0,
+    486
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "queue 3/3 VERIFY7181 PASS gaps3 reviews5 help-flags L-657",
+  "enqueued_at": 1797210177.100314
+ },
+ {
+  "job_id": "AUDIO-PACE-EARLY",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-PACE-EARLY.md",
+   "jobs/ctx/24642.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    9301,
+    10106
+   ],
+   "AUDIO-PACE-EARLY.md": [
+    0,
+    1617
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 24642 per-beat accept-approved decisions B001-B035, pace fix bound to FINAL-RUN clone spec",
+  "enqueued_at": 1797210987.0810988
+ },
+ {
+  "job_id": "AUDIO-B005-TRUNC",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/24602.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row 24602 fix prepared speech_beyond_cut=0, landing blocked by pre-existing alt-b094.1 compartments gate",
+  "enqueued_at": 1797211180.2578156
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-9",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U01-9.md",
+   "context/units/unit-01/VERIFY.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U01-9.md": [
+    0,
+    1985
+   ],
+   "VERIFY.md": [
+    7796,
+    10296
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "PASS Google up at 31.0 frame, complete 30.945 before spoken 30.965",
+  "enqueued_at": 1797211215.0781367
+ },
+ {
+  "job_id": "REVIEW-CTX2020-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX2020-1213.md",
+   "jobs/ctx/13222.md",
+   "jobs/ctx/23510.md",
+   "jobs/ctx/23630.md",
+   "jobs/ctx/26377.md",
+   "jobs/ctx/8444.md",
+   "jobs/ctx/8454.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "REVIEW-CTX2020-1213.md": [
+    0,
+    2025
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 8444/8454/13222/23510/23630 all effective yes (REVIEW-CTX2020-1213)",
+  "enqueued_at": 1797211286.941233
+ },
+ {
+  "job_id": "GAP-CTX2020-1213",
+  "author": "ravi",
+  "files": [
+   "context/B087.1.md",
+   "context/B087.2.md",
+   "context/B087.3.md",
+   "context/B087.4.md",
+   "context/B088.1.md",
+   "context/B088.2.md",
+   "context/B088.3.md",
+   "context/B088.4.md",
+   "context/B088.5.md",
+   "context/B088.6.md",
+   "context/B088.7.md",
+   "context/reports/GAP-CTX2020-1213.md",
+   "jobs/ctx/26417.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B087.1.md": [
+    10605,
+    11102
+   ],
+   "B087.2.md": [
+    11148,
+    11645
+   ],
+   "B087.3.md": [
+    10646,
+    11143
+   ],
+   "B087.4.md": [
+    10943,
+    11440
+   ],
+   "B088.1.md": [
+    11712,
+    12335
+   ],
+   "B088.2.md": [
+    12087,
+    12710
+   ],
+   "B088.3.md": [
+    10337,
+    10934
+   ],
+   "B088.4.md": [
+    9666,
+    10263
+   ],
+   "B088.5.md": [
+    9816,
+    10439
+   ],
+   "B088.6.md": [
+    9851,
+    10474
+   ],
+   "B088.7.md": [
+    9856,
+    10479
+   ],
+   "GAP-CTX2020-1213.md": [
+    0,
+    3107
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit 12 counted gap-picture lines B068.1/B087.1-4/B088.1-7: closed 0 build-owed behind AUDIO-BASE-100, re-anchored 11 stale owners, fm==counted all 12",
+  "enqueued_at": 1797211290.0504613
+ },
+ {
+  "job_id": "SYNC-MERGE-2022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12880.md",
+   "jobs/ctx/21835.md",
+   "jobs/ctx/22209.md",
+   "jobs/ctx/22990.md",
+   "jobs/ctx/25262.md",
+   "jobs/ctx/7175.md",
+   "jobs/ctx/7473-R.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/GAPCLOSE-EXEC2011-1213.md"
+  ],
+  "lines_added": 116,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2022",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-03/fresh_check_v5.md",
+   "context/units/unit-03/fresh_status.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "fresh_check_v5.md": [
+    22871,
+    30127
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
