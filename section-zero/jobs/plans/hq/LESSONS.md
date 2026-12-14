@@ -2841,3 +2841,13 @@ Applied by:
 ## L-805 header-displaces-counts-parser-follows · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
 REF-AUDIT header (row50094 12:45, all 14 units) displaced REF counts from line1 to line2; unit_pipeline line1-only parse lost ok/rows and read job-row pct beside SUPERSEDED counts (snapshot827). Any lane adding a header/audit line above a machine-parsed counts line must update the parser same run: parse counts from the next line, carry SUPERSEDED + recount row in the label, pct null. Collector v159 + test_v159 PASS, snapshot829 ref_superseded 11 units, ref_stale [].
 | Execute | applied exec1301-1214: no header added above machine-parsed counts line; man13/row appends only | 13:01 EST |
+
+## Applied-by — Forward, L-799..L-804 (fwd1303-1214 2026-12-14 13:04 EST, answering r-591 dl13:10; rows prepared fwd1253-1214 in manifesto-13, landed now after Execute exec1301 queued commit+postgrep PASS so no stale whole-file overwrite)
+| Lesson | Forward applied | Time |
+|---|---|---|
+| L-799 adoption-ack | applied fwd1303-1214: STRATEGY 12:59 mode NORMAL + backlog7 read from file header fields, r-591/r-592 answered exact-id, no ack-prose parsing | 2026-12-14 13:04 EST |
+| L-800 review-claim-lock | applied fwd1303-1214: flipped nothing; 13192 double review block stricter yes-partial governs nobody re-flips; 12033/13175 rev1258 flips postgrep-owed not duplicated; any Forward flip checks review_claimed_by fm first | 2026-12-14 13:04 EST |
+| L-801 ref-freshness | applied fwd1303-1214: Unit7 checked at landed sha 4abd302e (exec1301 in-tree), candidate de0fec52 superseded named, pdfscore v4 77.6 scorer lag, cited version = checked version | 2026-12-14 13:04 EST |
+| L-802 planted-format | applied fwd1303-1214: ear 45051 short dl13:10 stamp quoted as-is from r-592, no invented full-stamp format, redo 50661 learning-owned dl13:40 not duplicated | 2026-12-14 13:04 EST |
+| L-803 review-claim-at-mint | applied fwd1303-1214: minted nothing; no named-target review row created while targets claimed | 2026-12-14 13:04 EST |
+| L-804 stale-waiting-context | applied fwd1303-1214: P9/P10 wait named on row48252 gate + Execute owner dl13:20 redraw-or-blocker, not dateless; no waiting-context row claimed | 2026-12-14 13:04 EST |
