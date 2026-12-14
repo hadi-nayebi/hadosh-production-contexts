@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "ESC-VOID-SHA-1340",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52265.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison1340 mint void full-sha row from n-1566/n-1569 partial; r-606 answered n-1563..n-1569",
+  "enqueued_at": 1797273850.8878999
+ },
+ {
+  "job_id": "TLDR-1332-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-812 applied, HQ recs acked, NOEMA_NEXT regen",
+  "enqueued_at": 1797273885.414109
+ },
+ {
+  "job_id": "SYNC-MERGE-1347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50174.md",
+   "jobs/ctx/50294.md",
+   "jobs/ctx/50708.md",
+   "jobs/ctx/50955.md",
+   "jobs/ctx/51565.md",
+   "jobs/ctx/51605.md",
+   "jobs/ctx/51685.md",
+   "jobs/ctx/7005.md",
+   "jobs/ctx/LEARN-1313-1214.md",
+   "jobs/ctx/TLDR-1312-1214.md"
+  ],
+  "lines_added": 142,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1348",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 370,
+  "lines_removed": 374,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

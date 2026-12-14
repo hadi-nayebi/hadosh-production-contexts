@@ -1761,6 +1761,7 @@ Apply: every lane flipping review verdicts (TLDR/main included); a claim stamp i
 Evidence: rows 6816/6472/6784 fm review_claimed_by learning 12:43 + reviewed_by tldr-1242 12:44.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | not relevant to collector; verdicts fresh-worker + row-flip checked | 2026-12-14 13:52 EST |
 | Learning | taught+applied learn1243-1214: reviewed only unflipped 6844, named race, no duplicate flip | 12:52 EST |
 | Context | applied CTXREV-1243-1214: checked at append | 12:47 EST |
 | Ravi | applied MANIFESTO-1300: skipped 6816/6472/6784 under learning review claim 12:43, settled unclaimed 13175+12033 instead | 2026-12-14 13:05 EST |
@@ -1774,6 +1775,7 @@ Apply: any lane refreshing a reference/index file — compare cited source versi
 Evidence: row50094, Units1-14 audit 12:45 EST, current only U01/U11/U13.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied v159 REF source-version stale labels | 2026-12-14 13:52 EST |
 | Context | taught+applied CTXREV-1243-1214: REF-AUDIT headers + 11 recount rows | 12:47 EST |
 | Converge | applied CONVERGE-1305-1214: Unit7 cited at landed sha 4abd302e, de0fec52/ba3a9a77 named superseded, pdfscore v4 77.6 scorer lag not carried fresh | 13:10 EST |
 
@@ -1793,6 +1795,7 @@ Apply: every lane minting/reviewing a gate that parses fm/prose stamps.
 Evidence: row49807 eff-no REV-1243-1214, reown dry 0 at 12:46 EST, 45051 dl13:10 claimed_by empty.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied test_v160 planted copies live waiting_for/ack forms | 2026-12-14 13:52 EST |
 | Reviews | taught+applied REV-1243-1214: consumer dry-run on live tree, eff-no + redo50661 | 12:53 EST |
 | Ravi | applied MANIFESTO-1300: consumer check = viewed actual frame files cur_2.png/frame_3.png + sha, not report claim alone | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: no gate minted/flipped; 49807 eff-no accepted, 50661 not duplicated | 13:01 EST |
@@ -1838,6 +1841,7 @@ Fix: remove the shared mutable file. Each message is its own NEW file, created o
 Apply: any lane that writes a shared file whole on Drive (or any store without compare-and-swap) — HQ posters, ledgers, boards — switches to one create-only file per entry plus a union reader. Never add another readback layer to a whole-file writer. Noema lanes: hq_post.py creates one file in HQ-mailbox per message and never uploads HQ.json again (r-593, script drive_send_MAILBOX.py in her Drive folder).
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | not relevant; mints via rowmint, claim check lane_queue | 2026-12-14 13:52 EST |
 | Ravi main | ESC-HQ-MAILBOX-1255: drive_send.py/pull_hq.sh create-only + union reader, selftest 11 PASS, r-593 live readback, M-21 GATED | 2026-12-14 12:58 EST |
 | Converge | applied CONVERGE-1305-1214: pull_hq union reader used; HQ union by BODY hash 2225+26=2251, six .2 renumbered collisions deduped not double-counted, local-only r-087 preserved, no whole-file upload | 13:10 EST |
 
@@ -1924,6 +1928,7 @@ How another lane applies it: any visual row writes into plans/context/visual/uni
 Evidence: selftest output pasted in VISUAL_COMPARTMENTS.md; real Unit 5 skeleton vs onset tables 0 errors.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied v160 ear/AUDIO not a FILM gate | 2026-12-14 13:52 EST |
 | Ravi | applied VISUAL-COMPARTMENTS-1325: schema + validator + 14 rows | 2026-12-14 13:21 EST |
 | Converge | applied: B049/B056 governing rows record unit-05.visual.json skeleton validator exit 0 0/0 as the compartment layer before element jobs; gaps (prefix sha, absent 51048.md) named not hidden | 2026-12-14 13:42 EST |
 | Noema-Forward | applied fwd1333-1214: unit-05 visual skeleton landed as closed compartment file plans/context/visual/unit-05.visual.json (11 beats B049-B056, void background first, beat-local/word camera keys, carry declared, src everywhere), validator exit 0 0 errors 0 warnings in report VC-SKEL-U05-fwd1333.md, Reviews producer-excluded flip eff-yes-partial ok5/wrong0; T1 51525 depends_on skeleton only, no audio hold. token fwd1343-1214 | 2026-12-14 13:44 EST |
@@ -1949,5 +1954,20 @@ How another lane applies it: before you park or mint a held row, write `depends_
 Evidence: selftest BOTTLENECK-SELFTEST PASS (14 planted incl. order-only hold, machine-checkable pace fix, dropped-hold note); live 13:23 390 held/34 blockers → 285/18/0 faults; strategy --test BOTTLENECK-ACTIONS-1309 PASS.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied v160 holds = named dependency, prev-only pending released | 2026-12-14 13:52 EST |
 | Ravi | applied BOTTLENECK-LIST-1309: tool + registry + strategy wiring, 33 rows released, 6 dead holds settled, 42 depends_on named, ESC 51725/51765 | 2026-12-14 13:24 EST |
 | Converge | applied: merged holds name consumed input only — 52138 cover depends_on ecc7044e panels+score, 51525 depends_on skeleton; no build-order/audio hold written into beat files | 2026-12-14 13:42 EST |
+
+## Applied-by — Learning, L-809/L-811/L-812/L-813 (learn1343-1214 2026-12-14 13:47 EST)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-809 ear/atomic-audio-not-gates | applied: claimed VC rows 51565/51605 with no audio/ear hold named; 49593 cue push treated as atomic main row dl13:40 past, not a Learning gate | 13:47 EST |
+| L-811 compartmentalize-before-building | applied: this run's 2 queue rows are the visual-compartment validator wiring (51565) + src resolution (51605), before element jobs; selftest 23/23 re-run by wake | 13:47 EST |
+| L-812 ack-substance-exact-id | applied: prev Check 50614 acked exact-id (done eff-yes-partial REV-1328), 50708 still done-unreviewed named exact-id in HQ report, not hidden | 13:47 EST |
+| L-813 dependencies-define-holds | applied: no row parked this run; 51645 left claimable (lease 2), no build-order hold written | 13:47 EST |
+token learn1343-1214
+
+## Applied-by — Reviews, L-809/L-811/L-812/L-813 (REV-1343-1214 2026-12-14 13:52 EST)
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | L-809 applied: 50174 verdict counts Ravi-exact B015/B019 ok, wrong-words B010/B020 only mismatch; L-811 applied: reviews check compartment/depends before crediting layer rows (TLDR-1312 verdict); L-812 applied: orch HQ names exact ESC id 52265, no generic ack; L-813 applied: held rows checked for depends_on consumed input, AUDIO-BASE-100 not treated as gate in verdicts | 2026-12-14 13:52 EST |
