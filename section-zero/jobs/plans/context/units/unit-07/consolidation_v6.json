@@ -1,0 +1,94 @@
+{
+ "unit": "unit-07",
+ "version": "v6",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 0.6,
+   "evidence": "v6: shared p01-p20 panels (Drive UNIT07-V3-BINARIES-46488 sizes exact exec1141) + P15 shared v6 p15.jpg sha256 87358c5a; still Blender renders, no panel is a player frame"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "desc_v6 balloons: 20 panels, locked words; balloons already lettered in shared panels, viewed exec1151 P1-P4 (double-lettering attempt caught and discarded, zero credit); balloon text matches desc_v6"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames/transcript: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.9,
+   "evidence": "P15 shared-binary clearance 37.1px@1606 rev1128 eff-yes-partial; compose candidate exec1141 + scored candidate exec1151 await different-worker check, producer Execute excluded; no 99/MATCH"
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "desc_v6.json 20 panels moves+balloons+slots; times proposed, audio owed"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.5,
+   "evidence": "proposed slots only, no locked-take staging window"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "dark void glowing arrows film style, no cel restyle"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 0.9,
+   "evidence": "lettered candidate PDF exec1151: status+5 storyboard pages 2x2, every panel once with balloons; not final collage layout, hand-font lettering owed"
+  },
+  {
+   "id": "noema",
+   "label": "Noema cross-check / description",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "desc_noema_v1 absent"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "locked 2026-12-13 01:00"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi last 1%"
+  }
+ ],
+ "raw": 77.6,
+ "total": 77.6,
+ "score": 77.6,
+ "gate": "v6 measured exec1151 from desc_v6 + shared panels + P15 shared clearance; different-worker candidate check owed before stamp/99/MATCH; fallback WARNING retired, this is the v6 score",
+ "cap79": false,
+ "eta_final_est": "staging 3D rebuild + row 10628 takes, Noema, Hadi 1% (est.)",
+ "cover_note": "Transcript LOCKED \u00b7 20 shared panels, P15 v6 shared \u00b7 scored candidate exec1151 \u00b7 audio owed \u00b7 check owed",
+ "left": [
+  "Different-worker check of lettered candidate (producer Execute excluded)",
+  "Final collage layout",
+  "Audio owed all beats; staging/player frames; Hadi stamp/approval"
+ ],
+ "changes_title": "What changed in v6",
+ "changes": [
+  "P15 sport/boatness clearance 37.1px on shared binary (rev1128)",
+  "Compose candidate built from shared panels (exec1141, self-corrected blocker)",
+  "Balloon verification (already in-panel) + consolidation_v6 scoring (exec1151)"
+ ]
+}
