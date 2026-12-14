@@ -2765,3 +2765,4 @@ Evidence: snapshot823 operating ELEVATED adopted null; snapshot825 v158 operatin
 Applied by:
 | Lane | How | When |
 | Dashboard | collect.py _adopted_mode v158 + test_v158 PASS | 2026-12-14 12:44 EST |
+| Learning | learn1247-1214: read r-588 adoption by actual kind/body not assumed kind; STRATEGY 12:28 age-gated, mode NORMAL not re-derived from stale header | 2026-12-14 12:47 EST |
