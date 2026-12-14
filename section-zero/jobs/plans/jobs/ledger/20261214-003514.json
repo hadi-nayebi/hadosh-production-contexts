@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "MANIFESTO-0000-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-0000-1214.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher PASS ok5/wrong0 effective-yes",
+  "enqueued_at": 1797226417.3561485
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT96-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31943.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW eff-yes ok4 wrong0",
+  "enqueued_at": 1797226418.3480167
+ },
+ {
+  "job_id": "UNOTE-U10-B088-3-MARKER",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29852.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 29852 effective yes ok4 wrong0",
+  "enqueued_at": 1797226418.7757976
+ },
+ {
+  "job_id": "ATOM-B040-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B040-4.md",
+   "jobs/ctx/3627.md",
+   "plan/atoms/ATOM-B040-4.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B040-4.md": [
+    0,
+    1296
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN atom: B040 text = 13 cream plates, cutter ghosted->full [@B040,+0.5], visual gated, no EXEC row",
+  "enqueued_at": 1797226429.0390813
+ }
+]

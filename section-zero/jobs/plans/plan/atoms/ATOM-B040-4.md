@@ -1,0 +1,13 @@
+# ATOM-B040-4 — B040 on-screen text → 13 cream boat name plates, "cutter" ghosted→full, no EXECUTE row (visual gated)
+- Asked: add the cited on-screen text/label as decided (row 3627, PLAN-ATOM-text).
+- Cited source (B040.md P+0.5, now :194) is struck through / superseded_by CTX-CLK-B040-REPIN — held-build frames, not a text spec; do not build from it.
+- Live decision: B040.md:56 style.labels — 13 cream name plates (Noto Sans Regular 32, fill (246,235,210), outline (91,95,78), r5), leader lines to ray tips; no axis plates in B040.
+- Only text event in the beat: B040.md:110 cut_cutter_label_restore — "cutter" plate ghosted/faint at beat start, full opacity by ["@B040", +0.5] (cut 264.6→265.1, beat-localised; no absolute second stored).
+- Not a handwritten asset image: plates are the ray-label layer inherited from B039, same style/positions; the collection handwritten style applies to comic balloons, not these in-film plates.
+- 13 labels exceed the CLUTTER ≤6 cap (B040.md:113 clutter_labels_13, still open) — cut-faithful default keeps all 13; any reduction is an A/B alternate decided at VISUAL-B040, never silently here.
+- Gate: B040 compartment (unit-04.json, muse/sz-next) is audio-only (visual.layers=[], per ATOM-B040-2); visual layers wait on AUDIO-BASE-100 + approved Unit 4 PDF (audio first, Hadi 2026-12-13 14:04). An EXECUTE row now would build picture ahead of that gate.
+- Exact change for VISUAL-B040: one label layer in B040 visual.layers (13 plates + leader lines, inherited B039 positions), anchored ["@B040", 0] → ["@B041", 0]; "cutter" opacity key ghosted at ["@B040", 0] → full at ["@B040", +0.5], all other plates full throughout.
+- Layer `why` cites plans/context/B040.md:56 + :110; layer `src` = plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B040 + approved unit-04 PDF panel for B040.
+- Beat-local timing only, cross-beat anchors ["@Bxxx", offset]; no absolute film second stored anywhere in this plan or the layer.
+- JSON change from this atom: none. No ATOM-B040-4-X row (precedent ATOM-B040-2 camera, ATOM-B040-3 space).
+- Verify (at VISUAL-B040): validate_compartments.py + validate_scene.py 0 errors; 390 px stills at ["@B040", 0] ("cutter" ghosted, 13 plates, no axis plates) and ["@B040", +0.5] ("cutter" full) match cut@264.6/265.1.
