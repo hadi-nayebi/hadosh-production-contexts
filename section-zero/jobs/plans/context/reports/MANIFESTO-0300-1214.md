@@ -1,0 +1,3 @@
+# MANIFESTO-0300-1214 report
+STATS: gaps_closed=0 json_writes=0 rows_settled=2 lessons_taught=1
+CLAIMS: rows 1907 CTX-CLK-B034 + 1903 CTX-CLK-B030 settled done eff-yes ok5/wrong0, offsets recomputed (B034 +12.635 both edges, B030 +9.845/+12.635), governing-clock caveat verified; L-723 taught, Ravi applied L-715..L-722 stamp L-723, HQ lesson-L723-manifesto-0300-1214 grep-verified; manifesto plans/manifesto/20261214-03.md Ravi section + Noema verbatim; backlog23 ELEVATED fin99 rev76 slope-22 NUMBERS 02:58, plan-ready110/217 all-files 91/195 canonical gen02:57, live v99 20:14.9 unchanged, 56 rows waiting AUDIO-BASE-100; Noema Drive HQ1746 n-1189, r-466 sent verified count1748; SOUL append denied, evidence soul/LOG.

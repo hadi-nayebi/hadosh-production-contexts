@@ -137,3 +137,12 @@ plant on the roof, washing line with 3 cloths on deck beside the cabin. Same 19-
 turntable sprite format/lighting/camera-drop progression as houseboatNN / cutter
 (420x280 RGBA, transparent). Built in Blender (work/13158/houseboat_home.py), Cycles,
 warm key light; no generator prompt used.
+
+## ASSET-U04-TRAY-AXES (row 13168, 2026-12-14) — NO image-generator call; code-lettered (PIL)
+Spec (acceptance panels_v5/p14.jpg + p15.jpg + p16.jpg, desc_v5 panels 14-16 moves, B045/B046):
+handwritten teal tray-floor axis labels "Size" (right), "History" (back), "SPEED" with up
+arrow, and the handwritten bracket "[ size, history, speed ]" / "[ size, history, speed, ? ]"
+(orange question mark), written directly on the tray, no plaque. Existing
+opening/muse/final/label-size.webp + label-longer-history.webp are pale-green plaques in
+dark sans — do NOT match, not reused. Lettered by code with vendored Kalam Bold /
+Patrick Hand (unit-01/fonts, OFL), per-letter jitter, transparent PNG; no generator prompt.

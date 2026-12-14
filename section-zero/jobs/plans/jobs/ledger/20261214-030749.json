@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "MANIFESTO-0300-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0300-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-0300-1214.md",
+   "manifesto/20261214-03.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 468,
+  "beat_bytes": {
+   "MANIFESTO-0300-1214.md": [
+    0,
+    722
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 03:00",
+  "enqueued_at": 1797235323.0696383
+ },
+ {
+  "job_id": "STRATEGY-2226-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/STRATEGY-2226-R.md",
+   "jobs/ctx/STRATEGY-2226-R.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "STRATEGY-2226-R.md": [
+    0,
+    824
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ack hq-ack-tldr0157-1214 verified for remaining 4 recs, flipped done-unreviewed",
+  "enqueued_at": 1797235495.0471208
+ },
+ {
+  "job_id": "TX-B047-R",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "context/reports/TX-B047-R.md",
+   "jobs/ctx/14190.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B047.md": [
+    50586,
+    52290
+   ],
+   "TX-B047-R.md": [
+    0,
+    1567
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TX-B047-R row14190: ## TX KEEP verdict in B047.md, pace by take not wording",
+  "enqueued_at": 1797235515.2355227
+ },
+ {
+  "job_id": "ESC-LESSONS-ROTATE-0300",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LESSONS-ROTATE-0300.md",
+   "hq/LESSONS.md",
+   "hq/LESSONS_ARCHIVE_20261214-0305.md",
+   "jobs/ctx/35121.md"
+  ],
+  "lines_added": 489,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-LESSONS-ROTATE-0300.md": [
+    0,
+    1294
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row35121 done-unreviewed: LESSONS 354862B->298663B, 59 oldest sections verbatim to LESSONS_ARCHIVE_20261214-0305.md, ids 135=112+23 dup none next L-724",
+  "enqueued_at": 1797235547.8523066
+ },
+ {
+  "job_id": "ASSET-U04-TRAY-AXES",
+  "author": "ravi",
+  "files": [
+   "context/reports/ASSET-U04-TRAY-AXES.md",
+   "context/units/unit-04/PROMPTS.md",
+   "jobs/ctx/13168.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ASSET-U04-TRAY-AXES.md": [
+    0,
+    1700
+   ],
+   "PROMPTS.md": [
+    28535,
+    29251
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: handwritten teal tray axis labels + bracket enqueued to staging (1797235555686-13168)",
+  "enqueued_at": 1797235604.9369626
+ },
+ {
+  "job_id": "SYNC-MERGE-0307",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12701.md",
+   "jobs/ctx/14110.md",
+   "jobs/ctx/1905.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]

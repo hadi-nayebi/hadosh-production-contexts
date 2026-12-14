@@ -4,16 +4,16 @@ id: STRATEGY-2226-R
 family: FIX
 owner: ravi
 lane: dispatcher
-status: claimed
+status: done-unreviewed
 target_file: plans/hq/HQ.json
 tier: T1
 consumer: "python3 plans/context/strategy.py --dry"
 redo_of: STRATEGY-2226
-updated: "2026-12-14 03:05 EST"
+updated: "2026-12-14 03:06 EST"
 cause: "Review 2026-12-14 00:20 EST effective:no ok3/wrong1 on STRATEGY-2226: recs from 3 lanes and slope -38.9/h by 23:38 met, but main TLDR adopted only the first 4 recs (hq-ack-tldr2242-1213 22:55); reviews-rec-20261213-2313, teamwork-rec-20261213-2316, dashboard-rec-20261213-2339, reviews-rec-20261213-2343 had no adopt/reject with reason by the 23:45 check (still none at 00:20; M-08 adoption silence)."
 ---
 
-pending 7 EST STRATEGY-2226-R
+done-partial 6 EST STRATEGY-2226-R
 
 
 # STRATEGY-2226-R (redo of STRATEGY-2226)
@@ -38,3 +38,9 @@ Close the adoption loop the check required: get a main-TLDR adopt/reject with a 
 - consumer-check: `python3 plans/context/strategy.py --dry` → exit 1, IndentationError line 170 unexpected indent (01:56 EST, timeout-guarded).
 
 - 2026-12-14 03:05 EST dispatcher: claimed (overflow/takeover refill, run 03:02)
+
+## REPORT 2026-12-14 03:06 EST (dispatcher worker) — ack verified, flipped done-unreviewed
+- Verified in plans/hq/HQ.json: main ack `hq-ack-tldr0157-1214` (2026-12-14 02:01 EST, from HQ main chat, status done) cites all 4 remaining exact ids in re[]: reviews-rec-20261213-2313, teamwork-rec-20261213-2316, dashboard-rec-20261213-2339, reviews-rec-20261213-2343 (plus esc-strategy-2226-r-0157).
+- Body verdict+reason for each: "Old keep-SURGE recs 2313/2316/2339/2343 REJECT superseded by NORMAL numbers" (strategy.py rerun 02:00 NORMAL backlog27 slope-21.4/h cited in same body). Grouped REJECT with reason covers all 4 exact ids.
+- Combined with hq-ack-tldr0112-1214 (6/10 adopted by exact id), all 10 recs from esc-strategy-2226-r-0105 now have main adopt/reject+reason. Adoption loop closed; row flipped done-unreviewed citing hq-ack-tldr0157-1214.
+- consumer-check: `python3 plans/context/strategy.py --dry` (from ~/workspace/section-zero/polish, timeout 60) → exit 0; review ELEVATED (backlog 16 total / 14 flippable, -28.1/h, proj 32, oldest 0.8h), dispatcher review slots 1/4, ESC-UNCLAIMED 4, recs received (60 min): 5, changed: kept, prev effective: True.
