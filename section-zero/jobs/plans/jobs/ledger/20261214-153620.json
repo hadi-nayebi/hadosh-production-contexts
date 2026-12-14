@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "DASH-CHIPCAP-U6U7-1444",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-CHIPCAP-U6U7-1444.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "DASH-CHIPCAP-U6U7-1444.md": [
+    0,
+    740
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: U06/U07 chips pinned, staged-not-live red, audit pass overflow0",
+  "enqueued_at": 1797280360.153713
+ },
+ {
+  "job_id": "REF-RECOUNT-U09-1243-R",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/REF.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "REF.md": [
+    7478,
+    8349
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1532 review eff-yes ok5/wrong0 REF U09 ok71/72 sha exact",
+  "enqueued_at": 1797280363.3738258
+ },
+ {
+  "job_id": "SYNC-MERGE-1535",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51313.md",
+   "jobs/ctx/51419.md",
+   "jobs/ctx/53369.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1536",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 506,
+  "lines_removed": 204,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
