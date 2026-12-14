@@ -1,0 +1,155 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-011139.json"
+  ],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 9a3aaa1 ledger (4 jobs)",
+  "enqueued_at": 1797228699.527841
+ },
+ {
+  "job_id": "ATOM-B048-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B048-1-X.md",
+   "jobs/ctx/32404.md",
+   "jobs/ctx/33418.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B048-1-X.md": [
+    0,
+    1508
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ATOM-B048-1-X done-unreviewed: B048 camera keys [@B048,0.46]->[@B048,6.46]+6.0s through-glass->[@B048,7.36] 0.90s hold enqueued 1797228695465 spool ba0b7cc6!=base 96923b54; verify row ATOM-B048-1-V 33418 (row 32404)",
+  "enqueued_at": 1797228717.8765259
+ },
+ {
+  "job_id": "ATOM-B049-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B049-1-X.md",
+   "jobs/ctx/32364.md",
+   "jobs/ctx/33458.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B049-1-X.md": [
+    0,
+    1494
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B049 camera locked inside void: one static key [@B049,0] inherited hold enqueued 1797228707104 spool cf0bce7 != base ba0b7cc, VERIFY row 33458 minted",
+  "enqueued_at": 1797228742.2750447
+ },
+ {
+  "job_id": "ATOM-B047-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B047-1-X.md",
+   "jobs/ctx/32197.md",
+   "jobs/ctx/33498.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B047-1-X.md": [
+    0,
+    1184
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B047 camera static hold enqueued 1797228725235 spool bf97bcdd != base cf0bce72, validators 0 errors, VERIFY row 33498 minted",
+  "enqueued_at": 1797228747.1081786
+ },
+ {
+  "job_id": "ATOM-B048-3-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B048-3-X.md",
+   "jobs/ctx/32444.md",
+   "jobs/ctx/33538.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B048-3-X.md": [
+    0,
+    1479
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B048 bracket fade-out enqueued 1797228753320 spool 47669f89 != base bf97bcdd, VERIFY row 33538 minted (row 32444)",
+  "enqueued_at": 1797228773.8431501
+ },
+ {
+  "job_id": "SYNC-MERGE-0114",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10398.md",
+   "jobs/ctx/10618.md",
+   "jobs/ctx/19800.md",
+   "jobs/ctx/22823.md",
+   "jobs/ctx/27857.md",
+   "jobs/ctx/29212-R.md",
+   "jobs/ctx/32484.md",
+   "jobs/ctx/32524.md",
+   "jobs/ctx/32924.md",
+   "jobs/ctx/33004.md",
+   "jobs/ctx/3625.md",
+   "jobs/ctx/3626.md",
+   "jobs/ctx/3627.md",
+   "jobs/ctx/3630.md",
+   "jobs/ctx/3631.md",
+   "jobs/ctx/3633.md",
+   "jobs/ctx/3634.md",
+   "jobs/ctx/3635.md",
+   "jobs/ctx/3636.md",
+   "jobs/ctx/5674.md",
+   "jobs/ctx/8464.md",
+   "jobs/ctx/ESC-FIRST-2240-R.md"
+  ],
+  "lines_added": 240,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 22 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0114",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 209,
+  "lines_removed": 121,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

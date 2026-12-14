@@ -11,6 +11,8 @@ tier: T0
 consumer: "python3 plans/context/tests/test_stamp_loss.py"
 updated: "2026-12-14 00:24 EST"
 cause: "REVIEW ESC-FIRST-2240 effective:no ok4/wrong2 — U04 v7 v16 PASS/99/sha2a67f95b false (v16 FAIL, corrected by UPDF-99-U04-V7 v18/f9f8d28d); 6 ESC rows pending past 22:45-22:55 deadlines at 23:06, done-partial."
+review_claimed_by: "reviews"
+review_claimed_at: "2026-12-14 01:13 EST"
 ---
 
 done-partial 4 EST ESC-FIRST-2240-R

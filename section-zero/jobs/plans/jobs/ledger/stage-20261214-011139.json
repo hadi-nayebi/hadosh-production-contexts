@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "AUDIO-PULSE-ANCHOR-REDO",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging/done-unreviewed: B038 pulses word-anchored {beat,word_id,offset_s}, validator+resolvers error on word-id typo (row 33211)",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "tools/validate_compartments.py",
+   "tools/test_compartments.py",
+   "system/compiler/v2/player.js",
+   "system/capture/scene_sequence.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9a3aaa14f2c5c03984ce87a30a63239e0a201127"
+ },
+ {
+  "job_id": "AUDIO-VALIDATOR-BEATSTART-REDO",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "AUDIO/done-unreviewed: validate_scene beat-local early-start + speech-cut ERROR, silent tail WARN (row 33258)",
+  "files": [
+   "tools/validate_compartments.py",
+   "tools/validate_scene.py",
+   "tools/test_compartments.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9a3aaa14f2c5c03984ce87a30a63239e0a201127"
+ },
+ {
+  "job_id": "ATOM-B042-2-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B042-2-X one fixed B042 camera key [@B042,0] hold pose yaw0.86/dist29.44975/pitch5/focal4047.93/look[-2.92,2.82,1.71] src plans/context/B042.md:18",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9a3aaa14f2c5c03984ce87a30a63239e0a201127"
+ },
+ {
+  "job_id": "ATOM-B043-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B043 camera fixed, one static pose key [@B043,0] inherited hold, no camera-move key in B043 (row 32157)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9a3aaa14f2c5c03984ce87a30a63239e0a201127"
+ }
+]
