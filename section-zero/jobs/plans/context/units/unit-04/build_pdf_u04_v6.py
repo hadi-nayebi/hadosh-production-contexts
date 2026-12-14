@@ -98,9 +98,10 @@ def _place_all(img, balloons, keepout, S, iw, ih, placed, ban, pad=5):
                 for yy in range(8, ih - h - 8, 8):
                     if best and yy >= best[1]: break
                     for xx in range(8, iw - w - 8, 8):
-                        if not free(max(0, xx - pad), max(0, yy - pad), min(iw - 1, xx + w + pad), min(ih - 1, yy + h + pad)): continue  # fresh check v4: >=5 px clearance from frame content
+                        if not free(max(0, xx - pad - 14), max(0, yy - pad - 14), min(iw - 1, xx + w + pad + 14), min(ih - 1, yy + h + pad + 14)): continue  # fresh v11: + scallop overshoot  # fresh check v4: >=5 px clearance from frame content
                         fb = (xx / iw, yy / ih, (xx + w) / iw, (yy + h) / ih)
-                        if any(Lt.overlap(fb, k) for k in keepout): continue
+                        _m = (pad + 14) / iw; _mh = (pad + 14) / ih  # fresh v11: drawn scallops reach ~14 px past the layout box, so keep-outs are tested against the drawn outline
+                        if any(Lt.overlap((fb[0] - _m, fb[1] - _mh, fb[2] + _m, fb[3] + _mh), k) for k in keepout): continue
                         if bi == 0 and any(Lt.overlap((xx, yy, xx + w, yy + h), k) for k in ban): continue
                         if bi == 0 and any(Lt.overlap(fb, k) for k in COMIC.get('ban1', [])): continue  # v4: per-panel zone balloon 1 may not use (reading order: first half on the left)
                         if any(Lt.overlap((xx - 14, yy - 14, xx + w + 14, yy + h + 14), q[2]) for q in placed): continue

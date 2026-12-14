@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-13 20:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-13 20:15 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **216** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **6483** files — done 3852 · to review 64 · running 4 · claimed 13 · pending 434 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 139 · ineffective 1 · machine-checked 16 · no-change 1 · parked 244 · pending-redo 1 · redo 3 · review-failed 92 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 59 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Jobs: **6492** files — done 3857 · to review 72 · running 4 · claimed 17 · pending 425 · deferred 1135 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 140 · ineffective 1 · machine-checked 16 · no-change 1 · parked 244 · pending-redo 1 · redo 3 · review-failed 92 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 59 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
 - Ready to plan: **113 / 216** beats · average completeness 55.2%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,10 +85,10 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 0 | UPDF-VERIFY-U01-8 (20:06) |
-| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | GAPCLOSE-CTXREV1953 (19:53) |
+| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 0 | AUDIO-PACE-EARLY (20:15) |
+| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | NS-AB-VARIANT-TEST (20:16) |
 | 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | UPDF-DESC-U03-MOVES (18:25) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | AUDIO-PULSE-ANCHOR (19:34) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | IDENTITY-B047-1543-R (20:16) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-REV1718-1213 (20:05) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | REVIEW-N-CLOSURES-0103 (16:52) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
@@ -100,7 +100,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | UPDF-MATCH-U10V1 (11:16) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | GAPCLOSE-MAIN1635-1213 (18:06) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | UPDF-FIX-U14V1 (20:02) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 2 | UPDF-FIX-U14V1 (20:07) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | LANDING-OWED-0059 (18:22) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 20:15 AUDIO-PACE-EARLY (B001, done-unreviewed)
+- 20:14 GAPCLOSE-LEARN1957-1213 (B090, done)
+- 20:14 GAPCLOSE-EXEC2001-1213 (, done)
+- 20:14 GAPCLOSE-EXEC2011-1213 (, done-unreviewed)
+- 20:14 GAPCLOSE-REV2008-1213 (B001, done-unreviewed)
+- 20:11 UALT-U01-2 (B001-B008, done-unreviewed)
+- 20:10 UALT-U01-3 (B001-B008, done-unreviewed)
 - 20:10 HADI-SHARED-CORE (, done)
 - 20:10 SHARED-DELIVERABLE-CONTRACT (ALL, done-unreviewed)
 - 20:10 SHARED-VISUAL-REQUIREMENTS (ALL, done-unreviewed)
-- 20:10 SHARED-FEEL-PACING (ALL, done-unreviewed)
-- 20:06 UPDF-VERIFY-U01-8 (B007, done-unreviewed)
-- 20:06 MANIFESTO-2000-1213 (B001, done-unreviewed)
-- 20:05 GAPCLOSE-REV1718-1213 (B049, done)
-- 20:05 GAPCLOSE-REV1728-1213 (B003, done-unreviewed)
-- 20:03 GAPCLOSE-EXEC2001-1213 (, done-unreviewed)
-- 20:02 GAPCLOSE-LEARN1957-1213 (B090, done-unreviewed)
 
 ## Cross-project
 

@@ -5,6 +5,8 @@ owner: noema
 lane: noema
 sublane: execute
 claimed_by: noema-execute
+target_file: "plans/jobs/ctx/25222.md + plans/jobs/ctx/25262.md"
+report: "plans/jobs/ctx/GAPCLOSE-EXEC2001-1213.md GAPCLOSE-EXEC2001-1213"
 updated: "2026-12-13 20:14 EST"
 ---
 
@@ -16,3 +18,5 @@ updated: "2026-12-13 20:14 EST"
 - Check grep exec2001-1213 plans/jobs/ctx/25222.md plans/jobs/ctx/25262.md plans/jobs/ctx/GAPCLOSE-EXEC2001-1213.md >=1 each post-commit; wav byteSize 609222, json byteSize 6601.
 
 rev2008-1213 different-worker review PASS ok4/partial1/wrong0 flipped done effective:yes: receiver readback head 406cd79a B001-b_ravi-48k.wav byteSize 609222 exact, alt-u01-1.json 6601 exact; json audio B001 sha fcdf920e bytes609222 pace4.93/-50 4.89 speech1.10-5.07 matches row, _timing_conflict present x2 B002 window-fit gap opened honest not faked, default a decided null; partial sha/pace producer+json asserted (binary truncated in fetch, size receiver-verified). Review block: job GAPCLOSE-EXEC2001-1213 beat B001 pass rev2008 sourced5 ok4 partial1 wrong0 dup0 json0 gaps0 plan_ready no authority y reviewer rev2008-1213.
+
+- 2026-12-13 20:20 EST TLDR-2012-1213: report/target_file fm added (jobstats missing_producer_reports + done_unreviewed_no_fm_target flagged this row; L-658).

@@ -38,3 +38,37 @@ STATS new_items=15 sourced_items=15 events_added=0 gaps_closed=1 duplicates=0 pl
 2. PDF v2 rebuilt 11 pages, gate FAIL capped 79, score raw/shown 61.0, sha256 6e0da8b72fba4c5826078a7b0608b20214af89cdd1074d2ee246bf01a42b55fa: src plans/context/units/unit-09/unit-09-storyboard-v2.pdf, plans/context/units/unit-09/consolidation_v2.json
 3. Builder-check not independent, 03:47 0/15 CONFIRMED 15 OFF; v1 content 15/15: src plans/context/units/unit-09/fresh_check_v2.md, plans/context/units/unit-09/fresh_check_v1.md
 4. B083/B086 citegate bare-prefix grep 0 hits after canonicalization: src plans/context/B083.md, plans/context/B086.md
+
+## Remainder closed 2026-12-13 19:58 EST (row 11642, dispatcher overflow claim 19:17)
+- Real-3D rebuild: `plans/context/units/unit-09/panels_v3.py` code-renders all 15
+  panels to Hadi 03:47 rules (lit shaded tubes + cone heads, perspective/depth,
+  local arrows bend near origin by seeded equation, 13 arrowheads per local
+  space, language directions = thick tube arrows from one shared origin, bead
+  strings/threads, calculator = 3D box, paper = bent slab with side faces).
+  Engine adapted from unit-08/panels_v2.py. Rendered via tools/render_slot.sh
+  (fast lane, chunked). `panels_v3/` + `panels_v3.json`; balloons exact locked
+  text, <=2/panel, code-placed clear; tags <=6.
+- Independent fresh check `fresh_check_v3.md` rounds 1-5 (different workers,
+  artifacts only): 6/15 -> 5/15 -> 13/15 -> P7 CONFIRMED -> P5 CONFIRMED
+  (13+13 heads). Final 15/15 CONFIRMED under 03:47.
+- Live-audio re-time: `make_desc_v3.py` derives beat windows from the
+  compartment mirror (v99) via scene_sequence: unit-09 film 676.003-755.000 s;
+  `desc_v3.json` t0/t1 = speech onset/end unit clock + film_t0/film_t1,
+  narration asserted byte-exact vs TRANSCRIPT_LOCKED.md. Keepout re-measured
+  on panels_v3: 15/15 non-empty, 0 overlaps.
+- PDF `unit-09-storyboard-v3.pdf` 11 pages, score raw=shown 91.0
+  (consolidation_v3.json), visual_gate PASS (fresh=fresh_check_v3.md),
+  sha256 ef30fc147710f4d771e68543d17dcff719e0f6fe7b03a0a76a924ccb0a75d770.
+  Cover + all pages viewed (pdftoppm sheet). Left: Noema cross-check, Hadi
+  80% stamp then 99%, film layers after stamp, TX-U09-LOCK 11236 identity/ear
+  proof on its own row.
+- B083/B086 citegate re-run exit 0 (defects already fixed in the 17:25 pass).
+
+## STATS v3
+STATS new_items=15 sourced_items=15 events_added=0 gaps_closed=1 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+
+## CLAIMS v3
+1. Fresh 15/15 CONFIRMED under 03:47, rounds 1-5 independent: src plans/context/units/unit-09/fresh_check_v3.md
+2. PDF v3 11pp score 91.0 visual_gate PASS sha256 ef30fc147710f4d771e68543d17dcff719e0f6fe7b03a0a76a924ccb0a75d770: src plans/context/units/unit-09/unit-09-storyboard-v3.pdf, plans/context/units/unit-09/consolidation_v3.json
+3. desc_v3 times = live audio film 676.003-755.000, keepout 15/15 0 overlaps: src plans/context/units/unit-09/desc_v3.json, plans/context/units/unit-09/make_desc_v3.py
+4. B083/B086 citegate exit 0: src plans/context/B083.md, plans/context/B086.md

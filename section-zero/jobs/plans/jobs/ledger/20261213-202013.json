@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "UPDF-FIX-U09-KEEPOUT",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U09-KEEPOUT.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX-U09-KEEPOUT.md": [
+    3045,
+    5476
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 9 v3 real-3D panels + live-audio desc + fresh 15/15 + PDF v3 91 gate PASS (row 11642)",
+  "enqueued_at": 1797210002.8950002
+ },
+ {
+  "job_id": "SYNC-MERGE-2019",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13222.md",
+   "jobs/ctx/21888.md",
+   "jobs/ctx/22169.md",
+   "jobs/ctx/23510.md",
+   "jobs/ctx/23630.md",
+   "jobs/ctx/23830.md",
+   "jobs/ctx/25596.md",
+   "jobs/ctx/7175.md",
+   "jobs/ctx/7183.md",
+   "jobs/ctx/7185.md",
+   "jobs/ctx/8444.md",
+   "jobs/ctx/8454.md",
+   "jobs/ctx/GAPCLOSE-EXEC2001-1213.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2020",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-04/_u04_t.py",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/consolidation_v6.json",
+   "context/units/unit-04/desc_v6.json",
+   "context/units/unit-04/make_desc_v6.py"
+  ],
+  "lines_added": 216,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

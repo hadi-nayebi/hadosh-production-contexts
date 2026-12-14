@@ -88,8 +88,8 @@ D['timeline_note'] = (f"Clock: live v97 (12f52f4b), mixed mode. Red lines: unit 
 for _p in D['panels']:  # fresh_check_v9 (18:20): with the comic's own content protected, P17 only has the right column free -> split at the sentence break (short question first, top-to-bottom)
     if _p['panel'] == 17: _p['balloons'] = ["Where could its arrow go?", "There's no direction left in this room that's perpendicular to all three."]
 # fresh_check_v9 v10 (2026-12-13): faint tag plaques / ghost boat / tray back rim as keep-outs (measured 0-5.6 px native before)
-_K = {10: [[0.70, 0.33, 0.785, 0.445]], 12: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.075, 0.04, 0.245, 0.175]],
-      13: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.672, 1.0, 0.80]], 14: [[0.76, 0.66, 0.93, 0.80]]}
+_K = {10: [[0.70, 0.33, 0.79, 0.445]], 12: [[0.70, 0.33, 0.79, 0.445], [0.65, 0.44, 0.815, 0.535], [0.075, 0.04, 0.245, 0.175]],
+      13: [[0.70, 0.33, 0.79, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.672, 1.0, 0.80], [0.075, 0.04, 0.245, 0.175], [0.21, 0.37, 0.34, 0.47]], 16: [[0.375, 0.20, 0.398, 0.70]], 14: [[0.76, 0.66, 0.93, 0.80]]}
 for _p in D['panels']:
     for _k in _K.get(_p['panel'], []):
         _k = [round(_k[0] - 9 / 1606, 4), round(_k[1] - 9 / 903, 4), round(_k[2] + 9 / 1606, 4), round(_k[3] + 9 / 903, 4)]  # +9 panel px = 7.2 native >= 6 (keep-outs get no mask dilation)
