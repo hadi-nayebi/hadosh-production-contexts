@@ -1,0 +1,271 @@
+{
+ "t": "2026-12-13 23:01",
+ "tz": "America/New_York",
+ "source": "strategy.py measure() + pdfscore.py",
+ "backlog": 125,
+ "backlog_rule": "ALL rows status done-unreviewed (front matter)",
+ "oldest_h": 3.6,
+ "finished_1h": 166,
+ "reviewed_1h": 83,
+ "slope_per_h": -90.0,
+ "review_mode": "SURGE",
+ "claimable": {
+  "context": 54,
+  "learning": 0,
+  "reviews": 6,
+  "noema": 269,
+  "teamwork": 1,
+  "dispatcher": 83
+ },
+ "esc_overdue": 0,
+ "esc_unclaimed": [
+  {
+   "row": "20435",
+   "id": "LAYER-B1073-PIC-1513",
+   "lane": "noema",
+   "dl": "17:15",
+   "mins": -346
+  },
+  {
+   "row": "20475",
+   "id": "LAYER-B1074-PIC-1513",
+   "lane": "noema",
+   "dl": "17:30",
+   "mins": -331
+  },
+  {
+   "row": "10398",
+   "id": "DASH-PLANREADY-DIVERGE-0013",
+   "lane": "dispatcher",
+   "dl": "19:30",
+   "mins": -211
+  },
+  {
+   "row": "10512",
+   "id": "DASH-NOEMA-EFFECT-0030",
+   "lane": "dispatcher",
+   "dl": "19:45",
+   "mins": -196
+  },
+  {
+   "row": "10618",
+   "id": "DASH-FUTURE-BYPASS-0051",
+   "lane": "dispatcher",
+   "dl": "20:00",
+   "mins": -181
+  },
+  {
+   "row": "12314",
+   "id": "TX-B019-IDENTITY-R2",
+   "lane": "dispatcher",
+   "dl": "22:30",
+   "mins": -31
+  },
+  {
+   "row": "28344",
+   "id": "REV-BACKLOG-2130",
+   "lane": "reviews",
+   "dl": "22:30",
+   "mins": -31
+  },
+  {
+   "row": "28438",
+   "id": "FUTURE-UPDATED-U03",
+   "lane": "context",
+   "dl": "22:30",
+   "mins": -31
+  },
+  {
+   "row": "30352",
+   "id": "MAIN-OWED-2213",
+   "lane": "main",
+   "dl": "22:45",
+   "mins": -16
+  },
+  {
+   "row": "12073",
+   "id": "DATA-U07-COTTAGE",
+   "lane": "context",
+   "dl": "22:47",
+   "mins": -14
+  },
+  {
+   "row": "30472",
+   "id": "ESC-STAGE-B040-CAP-2240",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "30512",
+   "id": "ESC-RENDER-U12-A-2210",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "30552",
+   "id": "ESC-MUSIC-B066-2210",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "30592",
+   "id": "ESC-PROOF-B0591-390-2250",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "30632",
+   "id": "ESC-STAGE-B032-2220",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "30839",
+   "id": "ESC-STAGE-B001-2225",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": null,
+   "id": "UPDF-U14-NARR-FWD2233-1213",
+   "lane": "context",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "31046",
+   "id": "ESC-STRATEGY-OLDEST-2250",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": "31086",
+   "id": "ESC-LEARN1848-RECONCILE-2250",
+   "lane": "dispatcher",
+   "dl": "23:20",
+   "mins": 19
+  },
+  {
+   "row": null,
+   "id": "DESC-U12-V2-FWD2243-1213",
+   "lane": "noema",
+   "dl": "23:25",
+   "mins": 24
+  },
+  {
+   "row": "30799",
+   "id": "FUTURE-STAMP-TLDR2212",
+   "lane": "main",
+   "dl": "23:30",
+   "mins": 29
+  }
+ ],
+ "load_ratio": 3.87,
+ "pdf": {
+  "U01": {
+   "ver": "v9",
+   "raw": 100.0,
+   "score": 100.0,
+   "label": "approved",
+   "fresh": null
+  },
+  "U02": {
+   "ver": "v5",
+   "raw": 100.0,
+   "score": 100.0,
+   "label": "approved",
+   "fresh": null
+  },
+  "U03": {
+   "ver": "v5",
+   "raw": 100.0,
+   "score": 100.0,
+   "label": "approved",
+   "fresh": null
+  },
+  "U04": {
+   "ver": "v7",
+   "raw": 99.0,
+   "score": 99.0,
+   "label": "real-99",
+   "fresh": "PASS"
+  },
+  "U05": {
+   "ver": "v6",
+   "raw": 88.5,
+   "score": 79.0,
+   "label": "held≤79",
+   "fresh": "unverified (no fresh_status json with sha)"
+  },
+  "U06": {
+   "ver": "v4",
+   "raw": 88.4,
+   "score": 79.0,
+   "label": "held≤79",
+   "fresh": "unverified (no fresh_status json with sha)"
+  },
+  "U07": {
+   "ver": "v4",
+   "raw": 79.2,
+   "score": 79.0,
+   "label": "held≤79",
+   "fresh": "unverified (no fresh_status json with sha)"
+  },
+  "U08": {
+   "ver": "v2",
+   "raw": 82.5,
+   "score": 79.0,
+   "label": "held≤79",
+   "fresh": "unverified (no fresh_status json with sha)"
+  },
+  "U09": {
+   "ver": "v4",
+   "raw": 91.0,
+   "score": 79.0,
+   "label": "held≤79",
+   "fresh": "unverified (no fresh_status json with sha)"
+  },
+  "U10": {
+   "ver": "v3",
+   "raw": 75.8,
+   "score": 75.8,
+   "label": "held≤79",
+   "fresh": "unverified (no fresh_status json with sha)"
+  },
+  "U11": {
+   "ver": "v2",
+   "raw": 72.0,
+   "score": 72.0,
+   "label": "held≤79",
+   "fresh": "none"
+  },
+  "U12": {
+   "ver": "v2",
+   "raw": 66.0,
+   "score": 66.0,
+   "label": "held≤79",
+   "fresh": "none"
+  },
+  "U13": {
+   "ver": "v1",
+   "raw": 66.0,
+   "score": 66.0,
+   "label": "held≤79",
+   "fresh": "none"
+  },
+  "U14": {
+   "ver": "v2",
+   "raw": 66.0,
+   "score": 66.0,
+   "label": "held≤79",
+   "fresh": "none"
+  }
+ }
+}

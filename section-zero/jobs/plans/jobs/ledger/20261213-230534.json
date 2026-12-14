@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "CTXREV-1913-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25342.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row25342 effective yes ok5/wrong0",
+  "enqueued_at": 1797221013.4489543
+ },
+ {
+  "job_id": "LAYER-B067-1-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/14443-R.md",
+   "jobs/ctx/14443.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective no ok4/wrong1 proof absent, redo 14443-R pending",
+  "enqueued_at": 1797221028.4349353
+ },
+ {
+  "job_id": "REV-CTXREV1913",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25436-R.md",
+   "jobs/ctx/25436.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective no ok5 wrong1: 1558 missing 19-key fm review block, redo 25436-R pending",
+  "enqueued_at": 1797221029.042241
+ },
+ {
+  "job_id": "TLDR-2302-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2302-1213.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/11742.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/20308.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md",
+   "jobs/ctx/27137.md",
+   "jobs/ctx/TLDR-2302-1213.md"
+  ],
+  "lines_added": 253,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "TLDR-2302-1213.md": [
+    0,
+    81
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "settle 3 eff-no expired + reown 4 expired + L-695",
+  "enqueued_at": 1797221030.638002
+ },
+ {
+  "job_id": "SYNC-MERGE-2305",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18859.md",
+   "jobs/ctx/25716.md",
+   "jobs/ctx/27937.md",
+   "jobs/ctx/28845.md",
+   "jobs/ctx/GAPCLOSE-MAIN2005-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1728-1213.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2305",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/claim_gate.py",
+   "context/jobcommit.py",
+   "context/numbers_gate.py",
+   "context/pdfscore.py",
+   "context/strategy.py",
+   "context/units/unit-05/v6cwork/render/p1212.proj.json",
+   "hq/LANES.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "lines_added": 608,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

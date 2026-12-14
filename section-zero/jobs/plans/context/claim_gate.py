@@ -560,7 +560,47 @@ def gate_history_fresh(plans=None, now_str=None, max_age_min=30):
     return errs
 
 
+CONSUMER_GATE_FROM = "2026-12-13 23:00"
+def gate_consumer(row_text, report_text, now_str=None):
+    """M-03 (RAVI_MISTAKES, Hadi 2026-12-13 22:57): a FIX/TOOL row cannot flip done unless its
+    report shows the output of the exact entry point its consumer runs. Tonight: ESC-first was
+    tested in `lane_queue.py dispatcher` while the dispatcher cron reads `lane_queue.py overflow`;
+    the pusher stamp fix was tested on bodies while front matter was still lost.
+    Rule: rows (family FIX/TOOL, id FIX-*, or any row with consumer:) updated at/after
+    CONSUMER_GATE_FROM and status done/done-unreviewed need
+      consumer: <exact command the consuming cron/tool runs>
+    and the report must contain a line 'consumer-check: <that command>' followed by ≥1
+    non-empty output line. Returns list of refusals."""
+    import re as _re
+    fm = lambda k: (_re.search(r'^' + k + r':\s*"?([^"\n]*)"?\s*$', row_text, _re.M) or [None, ''])[1].strip()
+    status, fam, rid, cons, upd = fm('status'), fm('family').upper(), fm('id'), fm('consumer'), fm('updated')
+    if status not in ('done', 'done-unreviewed'): return []
+    scoped = bool(cons) or fam in ('FIX', 'TOOL') or rid.upper().startswith('FIX-')
+    if not scoped: return []
+    if upd[:16] < CONSUMER_GATE_FROM and not cons: return []   # rows closed before the gate existed
+    if not cons:
+        return [f'{rid}: FIX/TOOL row flipped {status} without consumer: (the exact command its consumer runs)']
+    lines = (report_text or '').splitlines()
+    for i, l in enumerate(lines):
+        if l.strip().lower().startswith('consumer-check:') and cons in l:
+            out = [x for x in lines[i + 1:i + 6] if x.strip() and not x.strip().lower().startswith('consumer-check:')]
+            if out: return []
+            return [f'{rid}: consumer-check line for `{cons}` has no output under it']
+    return [f'{rid}: report has no "consumer-check: {cons}" line with its output (test the path the consumer actually runs)']
+
+def test_consumer():
+    ok = True
+    bad_row = 'id: FIX-ESC\nfamily: FIX\nstatus: done-unreviewed\nupdated: "2026-12-13 23:10 EST"\nconsumer: python3 plans/context/lane_queue.py overflow\n'
+    ok &= gate_consumer(bad_row, 'consumer-check: python3 plans/context/lane_queue.py dispatcher\nrow 30672 ESC first') != []   # wrong view
+    ok &= gate_consumer(bad_row, '') != []
+    ok &= gate_consumer(bad_row.replace('consumer: python3 plans/context/lane_queue.py overflow\n', ''), 'x') != []            # no consumer field
+    ok &= gate_consumer(bad_row, 'consumer-check: python3 plans/context/lane_queue.py overflow\n  1. 30672 ESC-LAND (dl 22:50)') == []  # good
+    ok &= gate_consumer('id: GAPCLOSE-1\nfamily: GAP\nstatus: done\nupdated: "2026-12-13 23:10"\n', '') == []                # out of scope
+    ok &= gate_consumer('id: FIX-OLD\nfamily: FIX\nstatus: done\nupdated: "2026-12-13 20:00"\n', '') == []                    # pre-gate
+    print('CONSUMER-GATE-TEST', 'PASS' if ok else 'FAIL'); return ok
+
 if __name__=="__main__":
+    if len(sys.argv)>1 and sys.argv[1]=="--test-consumer": sys.exit(0 if test_consumer() else 1)
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
     print("n-469 gate:", "FAIL as required" if e else "PASS BUG", e)

@@ -468,6 +468,18 @@ def main(argv):
     if _pend:
         for _p in _pend: print(f'jobcommit: REFUSED {job_id} - {_p}')
         print('jobcommit: flip the named row done with its verdict (or verdict-NO + redo cite) in this commit, then commit again'); return 11
+    # CONSUMER GATE (M-03 RAVI_MISTAKES, ORCH-AUDIT-2257): FIX/TOOL row done needs consumer: + report
+    # 'consumer-check: <consumer cmd>' with output — the path the consumer actually runs.
+    try:
+        import claim_gate as _cg2
+        _rp = os.path.join(L, 'context', 'reports', job_id + '.md')
+        _cons = _cg2.gate_consumer(jt, open(_rp).read() if os.path.exists(_rp) else '')
+    except Exception as _e:
+        _cons = []
+        print(f'jobcommit: consumer gate unreadable ({_e}) - not enforced this commit')
+    if _cons:
+        for _p in _cons: print(f'jobcommit: REFUSED {job_id} - {_p}')
+        return 12
     # DUP-GAP GATE (REV-FIX-2243): exact duplicate gap copy, one stamped one not, refuses.
     for _f in files:
         if re.match(r'B\d{3}[a-z]?\.md$', os.path.basename(_f)):

@@ -73,6 +73,22 @@ def backlog_rows(allr):
     # status string). Reviewable subset is reported separately, never swapped in.
     return [d for d in allr if d.get('status') == 'done-unreviewed']
 
+def unclaimed_deadlines(allr, now, window_min=30):
+    """M-04 (RAVI_MISTAKES): a deadline row due within 30 min (or past) that nobody claimed.
+    Tonight: 23:00 live push promised on row 30552, pending + unclaimed at 22:40.
+    Deadline = front-matter deadline: or 'dl YYYY-MM-DD HH:MM' in waiting_for."""
+    out = []
+    for d in allr:
+        if d.get('status') != 'pending' or str(d.get('claimed_by') or '').strip(): continue
+        dl = parse_t(d.get('deadline'))
+        if not dl:
+            m = re.search(r'dl (\d{4}-\d\d-\d\d \d\d:\d\d)', str(d.get('waiting_for') or ''))
+            dl = parse_t(m.group(1)) if m else None
+        if dl and (dl - now).total_seconds() <= window_min * 60:
+            out.append({'row': d.get('row'), 'id': d.get('id'), 'lane': d.get('lane'), 'dl': dl.strftime('%H:%M'),
+                        'mins': round((dl - now).total_seconds() / 60)})
+    return sorted(out, key=lambda x: x['mins'])
+
 def measure():
     import lane_queue as lq
     now = datetime.datetime.now()
@@ -88,10 +104,11 @@ def measure():
         if str(d.get('id', '')).upper().startswith('ESC-') and d.get('status') in ('pending', 'claimed', 'running'):
             m = re.search(r'dl (\d{4}-\d\d-\d\d \d\d:\d\d)', str(d.get('waiting_for') or ''))
             if m and parse_t(m.group(1)) and parse_t(m.group(1)) < now: esc_over += 1
+    esc_unclaimed = unclaimed_deadlines(allr, now)
     try: load5 = float(open('/proc/loadavg').read().split()[1])
     except Exception: load5 = 0.0
     return {'t': now.strftime('%Y-%m-%d %H:%M'), 'backlog': len(du), 'backlog_with_target': sum(1 for d in du if d.get('target_file')), 'oldest_h': round(max(ages) if ages else 0, 1),
-            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over,
+            'finished_1h': fin, 'reviewed_1h': rev, 'claimable': claim, 'esc_overdue': esc_over, 'esc_unclaimed': esc_unclaimed,
             'load_ratio': round(load5 / CPUS, 2)}
 
 def decide(m, hist):
@@ -114,6 +131,8 @@ def decide(m, hist):
     for l in flood: acts.append(f'FLOOD {l}: claimable {m["claimable"][l]} > 2 h of work → no new {l} rows; dispatcher overflow takes oldest')
     if m['load_ratio'] > 3: acts.append(f'LOAD {m["load_ratio"]}× CPUs → spawn cap 1, renders serialized, reviews (cheap) before builds')
     elif m['load_ratio'] < 1.5: acts.append(f'LOAD {m["load_ratio"]}× CPUs → headroom: scale.py may add workers')
+    eu = m.get('esc_unclaimed') or []
+    if eu: acts.append(f'ESC-UNCLAIMED {len(eu)} deadline rows due ≤30 min with no claim: ' + ', '.join(f"{x['row']}({x['lane']} dl{x['dl']})" for x in eu[:10]) + ' → dispatcher claims them NOW; main promises no time to Hadi on an unclaimed row (M-04)')
     if m['esc_overdue']: acts.append(f'ESC {m["esc_overdue"]} escalation rows past deadline → dispatcher takes them first; main checks why same run')
     alloc = dict(REVIEW_ALLOC[mode])
     effective = None
@@ -159,6 +178,21 @@ def write(s):
     os.makedirs(os.path.dirname(HIST), exist_ok=True)
     with open(HIST, 'a') as f: f.write(json.dumps({k: s[k] for k in ('t', 'backlog', 'oldest_h', 'finished_1h', 'reviewed_1h', 'review_mode', 'slope_per_h', 'stuck_runs', 'load_ratio', 'esc_overdue', 'prev_effective')}) + '\n')
 
+def write_numbers(s):
+    """M-02: ONE numbers source. Every report (TLDR, Dashboard, trend chart, main replies)
+    quotes these values; numbers_gate.py refuses a report that differs or is >20 min old."""
+    try:
+        import pdfscore
+        pdf = {f"U{r['unit']:02d}": {k: r[k] for k in ('ver', 'raw', 'score', 'label', 'fresh')} for r in pdfscore.all_units()}
+    except Exception as e:
+        pdf = {'error': str(e)}
+    n = {'t': s['t'], 'tz': 'America/New_York', 'source': 'strategy.py measure() + pdfscore.py',
+         'backlog': s['backlog'], 'backlog_rule': 'ALL rows status done-unreviewed (front matter)',
+         'oldest_h': s['oldest_h'], 'finished_1h': s['finished_1h'], 'reviewed_1h': s['reviewed_1h'],
+         'slope_per_h': s['slope_per_h'], 'review_mode': s['review_mode'], 'claimable': s['claimable'],
+         'esc_overdue': s['esc_overdue'], 'esc_unclaimed': s.get('esc_unclaimed', []), 'load_ratio': s['load_ratio'], 'pdf': pdf}
+    json.dump(n, open(os.path.join(HQ, 'NUMBERS.json'), 'w'), indent=1, ensure_ascii=False)
+
 def history():
     try: return [json.loads(l) for l in open(HIST) if l.strip()]
     except Exception: return []
@@ -176,12 +210,18 @@ def test():
     planted = [{'status': 'done-unreviewed', 'target_file': 'x.md'}, {'status': 'done-unreviewed'},
                {'status': 'done-unreviewed', 'target_file': ''}, {'status': 'done', 'target_file': 'y.md'}]
     ok &= len(backlog_rows(planted)) == 3   # no-target rows still count (22:47 denominator fix)
+    now = datetime.datetime(2026, 12, 13, 22, 40)
+    rows = [{'row': 1, 'status': 'pending', 'waiting_for': 'row 1 owner dispatcher dl 2026-12-13 22:50 EST'},   # BAD: unclaimed, due in 10
+            {'row': 2, 'status': 'pending', 'claimed_by': 'dispatcher', 'deadline': '2026-12-13 22:50 EST'},  # claimed → ok
+            {'row': 3, 'status': 'pending', 'deadline': '2026-12-13 23:40 EST'},                               # 60 min away → ok
+            {'row': 4, 'status': 'pending', 'deadline': '2026-12-13 22:30 EST'}]                               # BAD: past, unclaimed
+    ok &= [x['row'] for x in unclaimed_deadlines(rows, now)] == [4, 1]
     print('STRATEGY-TEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
     if '--test' in sys.argv: test()
     s = decide(measure(), history()); s['recs'] = recs()
-    if '--dry' not in sys.argv: write(s)
+    if '--dry' not in sys.argv: write(s); write_numbers(s)
     print(f"🧭 review {s['review_mode']} (backlog {s['backlog']}, {s['slope_per_h']:+}/h, proj {s['projected_1h']}, oldest {s['oldest_h']}h) · dispatcher review slots {s['alloc']['dispatcher_review_slots']}/4 · lanes ≥{s['alloc']['lane_min_reviews']}/run · minting {s['alloc']['mint_production']}")
     for a in s['actions']: print('  →', a)
     for r in s['recs']: print('  rec:', r)

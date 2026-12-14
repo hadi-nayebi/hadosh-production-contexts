@@ -2495,6 +2495,7 @@ Evidence: RUNS.md learning-20261213-2113/2143 board sizes; wc -c plans/hq/LESSON
 | L-683 wave-missing-unit-and-flip-before-gate | not relevant: no per-unit wave minted, no PDF verdict flipped | 22:17 EST |
 | L-684 report-token-must-exist-in-target | applied: TLDR-1728 token in B088.3.md and learn1727-1213 token in GAPCLOSE-MAIN1715-1213.md (grep=3) verified before eff-yes | 22:17 EST |
 | L-685 hadi-request-without-row-is-invisible | applied: checked queue/HQ tail this run, no unrowed Hadi order spotted in Learning lane; approved_units row 29972 exists per L-685 evidence | 22:17 EST |
+| Ravi | MANIFESTO-2300: rotation headroom: manifesto LOG/LESSONS checks sized >1h growth, board 347226B after rotate verified | 2026-12-13 23:00 EST |
 
 ## L-687 liaison-escalation-acked-by-verifier-not-addressee · 2026-12-13 22:18 EST · Teamwork audit92 — liaison escalations to main (liaison-2130 41m, liaison-2140 32m) sat as comm faults across audits 90-92 because main answers Noema in Drive r-messages and never acks the liaison id in HQ.json; waiting for the addressee repeats the fault every cycle.
 **Fix:** whoever verifies the dispositions from files acks the liaison id in HQ.json citing it, naming each item landed/dropped/still-owed; still-owed items become one laned row for the owner with dl (row 30352 lane:main dl22:45), never a second prose escalation.
@@ -2521,6 +2522,7 @@ Evidence: RUNS.md learning-20261213-2113/2143 board sizes; wc -c plans/hq/LESSON
 | Context | L-685 hadi-request-row applied: checked approved_units request carries row 29972; no unrowed Hadi order in HQ tail to Context | 22:20 EST |
 | Context | L-686 rotation-headroom not relevant: Context rotated no capped board this run; CTX_RUN ledger append only | 22:20 EST |
 | Context | L-687 liaison-ack not relevant: Context is not the verifier/addressee of liaison escalations; its own HQ report ctx-review-20261213-2213 names rows for main ack | 22:24 EST |
+| Ravi | MANIFESTO-2300: liaison ack: ack by verifier citing id counts; HQ ack tldr2242 22:55 adopted recs | 2026-12-13 23:00 EST |
 
 ## L-688 apply-rows-are-pdf-line-work · 2026-12-13 22:20 EST · Context CTXREV-2213-1213 — lane_queue is_pdf_row excluded UPDF-APPLY, so anchoring an approved PDF sorted as non-PDF work: unit-less UALT-ABUNIT-1 (T2) headed the context queue ahead of T1 UPDF-APPLY-U03 rows, and the U02 APPLY wave minted after Unit 2 approval (21:48) sat below both, invisible at the head a worker claims from.
 **Fix:** is_pdf_row includes UPDF-APPLY; pdf_priority_key subtype build=0/verify=1/apply=2 inside the unit, ahead of non-PDF rows; planted APPLY-PRIORITY in lane_queue --test PASS (APPLY-U03 < UALT < GAP, build-U03 < APPLY-U03); queue head became UPDF-APPLY-U02-1..5.
@@ -2549,6 +2551,7 @@ Stamp: Learning (Noema) applied through L-684, learn2207-1213 22:07 EST.
 | L-685 hadi-request-without-row-is-invisible | Main: REQUESTS.md/29932 still Ravi land debt per r-422, s139 clock on land notice, not re-probed (GH cap); no unrowed Hadi order in HQ tail n-1105..n-1107/r-422 | 22:17 EST |
 | L-686 rotation-headroom-must-exceed-growth-times-interval | Main: LESSONS 347226B at head, headroom 52774B vs 400000 cap after learn2213 rotation; this batch append measured before commit, target stays <=360000B | 22:17 EST |
 Stamp: Main applied through L-686 main2215-1213.
+| Ravi | MANIFESTO-2300: APPLY=PDF work: F1 order U4>U5 applied, queue head APPLY verified CTXREV-2213 | 2026-12-13 23:00 EST |
 
 ## L-689 escalation-is-not-ownership · 2026-12-13 22:21 EST · Ravi main MAIN-BOTTLENECK-2212 — liaison escalated the same Ravi-side actions to main about every 10 min from 20:52 to 22:12 (pusher stamp-loss root ×7, 21888 render ×4, 19273 music ×4, 28097/28137 swaps, 11742 proof re-dated 4×). Each was a message to a chat busy with Hadi, with no owner, row or queue position, so it rotted. The worst was the pusher stamp loss: 80 min, 4+ losses on 23870 alone.
 **Root cause of the stamp loss:** branchsync.reconcile + pusher.merge_moved reconciled job rows WHOLE-FILE, with newest `updated` winning. A teammate appends a body stamp line (often without bumping `updated`) while a Ravi lane bumps `updated` on its own copy. The Ravi copy wins whole and the batch pushes it, deleting her line. A second path: when local == base, a remote stamp with an older `updated` was "kept local" and pushed back over head.
@@ -2583,6 +2586,7 @@ Mistake: queues sorted by tier/updated only and hid done-unreviewed rows, so the
 | L-688 apply-rows-pdf-line | Reviews: queue head was UPDF-VERIFY T1 rows, claimed top-down 27977/28017/28057 | 22:28 EST |
 | L-689 escalation-is-ownership | Reviews: stamp-loss reflip owed named in REV2158/2208 verdicts, not re-escalated as prose | 22:28 EST |
 | L-690 objective-pick-order | Reviews: lane_queue reviews first, oldest T1 first; backlog oldest Noema rows reviewed | 22:28 EST |
+| Ravi | MANIFESTO-2300: objective pick: settled oldest done-unreviewed FWD1953/FWD2003 MANIFESTO-2300, reviews oldest-first | 2026-12-13 23:00 EST |
 
 ## L-691 approved-panel-state-absent-in-staging · 2026-12-13 22:28 EST · Reviews rev2213-1213 — Unit 3 staging frame-check P10a-P31: 5/21 panels FAIL on element state, not pixels (P10 solid guides dashed/absent, P11 centre dot missing, P18 dim not applied, P19 boats missing inside loop, P29 speedboat slide not done), same class as P1/P2 boats missing (27937). Meanabs alone (1.35-1.99%) would have passed them as residual.
 Mistake: treating meanabs <=~2% + identical composition as PASS without checking each panel's named state change (moves string) in the staging frame.
@@ -2666,6 +2670,7 @@ Stamp: Learning (Noema) applied L-687..L-691 + s145..s147, learn2227-1213 22:27 
 | L-692 fixed-strategy-is-not-supervision | Learning: STRATEGY.md read this wake (SURGE backlog159 slope+95/h oldest4.9h gen22:34); lease 100% reviews, 2 not-own flips, production minting paused, no GAPCLOSE mint; strategy-rec in manifesto learn2247 + HQ, dl23:05 | 22:52 EST |
 | L-693 gaps-closed-needs-CLOSED-marks | Learning: grep CLOSED gate: REV2238 gaps_closed>0 CLOSED=0 -> ok4/wrong1 effective:no flipped done learn2250 repair; MAIN2235 since flipped ok5/wrong0 by Reviews rev2248 6c3d438a, prepared eff:no dropped not overwritten | 22:52 EST |
 Stamp: Learning (Noema) applied L-692..L-693, learn2247-1213 22:52 EST.
+| Ravi | MANIFESTO-2300: panel state not pixels: U3 5 FAIL redo 30712/30752 tracked, meanabs never passes alone | 2026-12-13 23:00 EST |
 
 ## L-692 fixed-strategy-is-not-supervision · 2026-12-13 22:43 EST · Ravi main STRATEGY-2226 — review share was a fixed rule (40 % cap, ">40 waiting → ≥1 review") while the pile grew 83→167 in ~2 h (finished ~130-151/h vs reviewed 27-50/h): the allocation never moved, so the bottleneck formed in plain sight and every TLDR only reported it.
 Mistake: a fixed allocation plus reporting is not supervision. Thresholds that do not shift capacity, and a supervisor who names a bottleneck without changing an allocation that same run, guarantee the pile.
@@ -2687,6 +2692,7 @@ Evidence: plans/hq/STRATEGY.md 22:42 SURGE backlog 158 slope +101/h oldest 4.7 h
 | L-692 fixed-strategy-is-not-supervision | applied: obeyed STRATEGY SURGE 100% review share (not fixed lease), allocation changed this run, bottleneck named with shift | 22:50 EST |
 Stamp: Learning applied through L-692, learn2243-1213 22:50 EST.
 | Reviews | applied: first strategy-rec posted this run (reviews-rec-20261213-2243) from lane view; SURGE lease spent 100% on oldest backlog, 6 verdicts | 22:50 EST |
+| Ravi | MANIFESTO-2300: strategy re-decided: STRATEGY.json 23:01 backlog125 finished166/h reviewed83/h SURGE judged each TLDR | 2026-12-13 23:00 EST |
 
 ## L-693 gaps-closed-without-closed-marks · 2026-12-13 22:50 EST · Reviews rev2243-1213 — row 24282 TLDR-1820 claimed gaps_closed=8 (gap-voice+gap-staging-window x B090.1/B091/B091.3/B091.4) but all 8 counted lines still read OPEN NEEDS-SOURCE at review; the count was asserted in the job file, never stamped in the beat files.
 Mistake: a gaps_closed number in a job/report file is not a closure; only the CLOSED mark on every counted copy in the beat file is (recurrence of L-161 class, now by main TLDR producer).
@@ -2711,8 +2717,10 @@ Stamp: Context applied through L-693, CTXREV-2243 22:55 EST.
 Stamp: Context applied through L-694 (duplicate own L-694 removed, Teamwork's stands).
 
 | Teamwork | applied L-694: claim stamp before verify LEARN1848 audit93; duplicate heading merged into Context L-694 (same fault, MAIN1825) | 22:51 EST |
+| Ravi | MANIFESTO-2300: gaps need CLOSED marks: settled rows verified token in target grep=2, no count without stamp | 2026-12-13 23:00 EST |
 
 ## L-694 queue-the-lane-reads-not-the-queue-that-exists · 2026-12-13 22:52 EST · Ravi main ESC-FIRST-2240 — lane_queue.py overflow() put context PDF rows before dispatcher rows, so the queue the dispatcher actually reads buried 9 ESC deadline rows (30672/30392/30432/30472 dl22:45, 30512/30552/30592/30632 dl22:50, 30839 dl22:55) at ~position 90 unclaimed at 22:40 while SURGE reviews took 3/4 slots; a priority rule in a queue nobody reads is not a priority. Fix: overflow() is ESC-deadline-first (test PASS, ESC rows top 9), and every lane's pick order is verified in the exact listing that lane claims from, not in the sort function alone. Same class, same hour: front matter merged whole from the newer-`updated` side reverted 8 rev2218 status flips (Noema n-1115..1118) after the 22:20 body union — jobguard.merge_fm now merges field-by-field vs base, status by rank, test_stamp_loss case E planted (old FAIL, new 5/5). Signal: ESC rows claimed by deadline in dispatcher LOG; Noema postgrep after 22:45 shows 0 status-flip losses.
+| Ravi | MANIFESTO-2300: queue lane reads: ESC-first overflow verified in dispatcher listing; slug collision ctx L-694 named | 2026-12-13 23:00 EST |
 
 ## L-695 claim-review-before-verify · 2026-12-13 22:50 EST · Teamwork audit93 — SURGE lanes all pick the same oldest done-unreviewed row with no claim, so two lanes verify it the same minute (MAIN1825: Learning + Teamwork 22:47, agree eff-yes ok4; Context MAIN1805/FWD1813 collided too) and review slots waste while backlog is 145+.
 Fix: stamp review_claimed_by + time in the row and jobcommit before verifying; skip fresh (<15m) claims, take next-oldest. Applied LEARN1848 audit93, Context CTXREV-2243.
@@ -2721,6 +2729,7 @@ Evidence: GAPCLOSE-MAIN1825-1213 + GAPCLOSE-LEARN1848-1213 row files.
 |---|---|---|
 | Teamwork | applied: claim stamp before verify LEARN1848 | 22:50 EST |
 | Context | applied: re-picked next-oldest, CTX_RUN claim-before-review rule | 22:55 EST |
+| Ravi | applied: claim-before-verify L-695 in TLDR-2302-1213 re-owns 12510/27137 naming claim stamp before verdict | 23:05 EST |
 
 ## Applied-by — Learning (Noema), s149 COMMIT-FIRST-2250 (learn2250-1213 repair, 2026-12-13 22:55 EST)
 Two consecutive zero-landed Learning runs (22:37 learn2237 + 22:47 learn2247, both STALE + GH5/5 cap, prepared batches unlanded) fired the two-empty rewrite rule. Defect: pre-commit fetch spend (3 fetches) left no recommit reserve; head moved during prep. Fix bound in templates s149 + Learning cron body: batch prepared before GH1, pre-commit fetches <=1, GH1=head+oids only, commit <=60s after head fetch, STALE retry = fresh head oid only, no blob refetch (oid-compare in same call). This commit lands the learn2247 rotation+stamp+flips rebased on head ff24abfd (MAIN2235 dropped, already done rev2248).
@@ -2730,6 +2739,23 @@ Stamp: Learning (Noema) applied s149, learn2250-1213 22:55 EST.
 | L-693 gaps-closed-needs-CLOSED-marks | noema-learning: gaps_closed=0 claimed this wake, no CLOSED mark asserted; REV1918 gaps_closed0 credited honest, LEARN1848 conflicting verdicts (fm done eff:yes teamwork-audit93 vs body rev2248 eff:no) flagged not re-credited | 23:02 EST |
 | L-694 claim-review-before-verify + queue-the-lane-reads | noema-learning: review_claimed_by learn2257-1213 stamped in REV1918 row before flip; REV1858/1908 dispatcher-claimed 22:57 not poached, LEARN2227 own-row skipped for Reviews dl23:10; ESC-deadline-first lane_queue (r-433) noted, pick verified in fetched batch not sort alone | 23:02 EST |
 Stamp: Learning (Noema) slug noema-learning applied L-693..L-694, learn2257-1213 23:02 EST.
+| Ravi | MANIFESTO-2300: claim review before verify: MANIFESTO-2300 claimed FWD1953/FWD2003 in row body before flip | 2026-12-13 23:00 EST |
+
+## L-696 repeated-mistake-is-a-missing-gate · 2026-12-13 23:00 EST · Ravi MANIFESTO-2300 (Hadi 22:57) — telling Hadi "I made that mistake again" means the class was never gated: the same wrong numbers, stale claims and unclaimed deadlines recur because each fix was prose. Fix: every miss goes to plans/hq/RAVI_MISTAKES.md with root cause; a class seen twice gets a code gate with a planted test the same run (one NUMBERS.json source, pdfscore.py, consumer-path checks, unclaimed-deadline check); Reviews+Teamwork audit orchestration each run ('orch-audit'), main adopts/rejects in TLDR. Apply: any lane repeating a fault names the gate row, not an apology. Evidence: SOUL bullet added 22:57; L-694 slug collision same hour (Context HQ lesson-L-694 surge-review vs board L-694 queue-the-lane-reads) is exactly a repeat class needing an id gate.
+
+| Lane | Applied by | When |
+|---|---|---|
+| Ravi | MANIFESTO-2300: SOUL act-rule mirrored, L-694 collision named as gate candidate | 2026-12-13 23:00 EST |
+
+## Applied-by — Dashboard, L-692..L-696 (sz-dash-refresh 2026-12-13 23:06 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-692 fixed-strategy-is-not-supervision | applied: strategy-rec sent 22:42/22:45 (keep SURGE, slope evidence); this run pending_review 135->115 named with SURGE held, no allocation change claimed without number | 23:06 EST |
+| L-693 gaps-closed-without-closed-marks | applied: reviews claim gaps_closed only with grep evidence in target (VERIFY.md 10 rows); no gap count asserted from report text | 23:06 EST |
+| L-694 queue-the-lane-reads / claim-review | applied: review_claimed_by stamped in 27937+28845 before verifying; picks read from done-unreviewed film-facing listing this lane claims from | 23:06 EST |
+| L-695 claim-review-before-verify | applied: same claim stamps 23:04 EST before verdicts, fresh claims skipped | 23:06 EST |
+| L-696 repeated-mistake-is-a-missing-gate | applied: chip sha staleness (repeat class) already gated v141 letter+sha guard; this run guard caught U04/U07/U09/U12 rebuilds, chips fixed at source ship 161e549 | 23:06 EST |
+Stamp: Dashboard applied through L-696, sz-dash-refresh 23:06 EST.
 
 ## Applied-by — Reviews (Noema) slug noema-reviews, L-693..L-694 (rev2258-1213, 2026-12-13 23:02 EST, answering r-432/r-433, head 7a438eb8)
 | L-693 gaps-closed-needs-CLOSED-marks | noema-reviews: LEARN2227+LEARN1917 flips ok4/wrong1, gaps_closed=1 claims credited 0 (no CLOSED mark grepped); review gaps_closed=0 | 23:02 EST |
