@@ -7,7 +7,8 @@
   "AUDIO-U08-PAUSE row19313: B079+B079.1 timing.pause_after_s=0.35 each; B079.1 entry silence 0.20+0.35+0.25=0.80s, exit 0.20+0.35+0.25=0.80s (equiv lead0.6/tail0.55 simulation exec2041), src windows/onsets-in-beat unchanged, film +0.70s derived.",
   "LAYER-B078-4 (row 3340): B078 visual.pulses declaration - size/age/speed arrival pulses, beat-local peaks 0.23/1.129/1.65 (onset-20ms), >=0.5s apart, 'direction' no pulse; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock.",
   "LAYER-B081-3 (row 3363): B081 visual.camera declaration - 0 moves, inherited static pose held across both seams, family regroups are the only motion; declaration only on staging, AUDIO-BASE-100 pending, no live promotion.",
-  "LAYER-B081-4 (row 3364): B081 visual.pulses declaration - 8 word-anchored pulses (Wood/nature/Boats/bricks/make/Size/speed/describe), beat-local peaks onset-20ms, >=0.5s apart, stone/houses/age dropped for spacing; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock."
+  "LAYER-B081-4 (row 3364): B081 visual.pulses declaration - 8 word-anchored pulses (Wood/nature/Boats/bricks/make/Size/speed/describe), beat-local peaks onset-20ms, >=0.5s apart, stone/houses/age dropped for spacing; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signals at final audio lock.",
+  "LAYER-B080-4 (row 3358): B080 visual.pulses declaration - one pulse, neighborhoods peak beat-local 0.79 s (onset 0.81-0.02), here/read pulse none; old cut directions fan pulse superseded by locked Unit 8 wording; declaration only on staging, AUDIO-BASE-100 pending, wire word-anchored signal at final audio lock."
  ],
  "beats": [
   {
@@ -919,6 +920,36 @@
        "max_pct_per_s": 4,
        "why": "LAYER-B080-3 (row 3357) camera: the beat's one move - a single smooth slow descent toward the hypersphere surface starting on 'neighborhoods' (beat-local onset 0.81 s) so the three familiar local-map neighborhoods (LAYER-B080-2) resolve as we come down to them, easing out through 'read' (2.61 s) and continuing unbroken into B080.1's fly-over, never broken into parts, no interior stop; labels stay screen-size. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion from this row; re-anchor to the locked take's word onset at final audio lock.",
        "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 (B080 descend toward the surface, familiar local maps resolve; B080.1 fly-over) + plans/context/audio/onsets/B080.json (neighborhoods onset beat-local 0.81 s, read 2.61 s) + plans/context/b076-080.style.md:13 (slow easeInOutSine move, <=6 px/frame, <=4%/s; labels screen-size :14)"
+      }
+     ]
+    },
+    "pulses": {
+     "rule": "LAYER-B080-4 (row 3358) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once. Locked B080 'Some neighborhoods up here, we can already read.' names one on-screen object group, the surface neighborhoods, so exactly one pulse: neighborhoods onset beat-local 0.81 s, peak 0.79 s, brighten/scale amount 0.10 attack 0.15 release 0.20 on b080-surface-neighborhoods as the camera descent (LAYER-B080-3) starts on the same word - the pulse rides the resolve, no second cue stacked. 'here'/'already'/'read' name no object (place/state/verb), pulse none; the old cut pulse plan (directions whole-fan, B080.md:61-64) is superseded by the locked Unit 8 wording/picture and is not copied. Declaration only on staging: AUDIO-BASE-100 gate still pending (ears owed 46354/19720/45051/34787), so no live promotion and no signal node wired from this row; wire as a word-anchored signal {beat B080, word_id B080.w02, offset_s -0.02} at final audio lock, re-measuring the onset on the locked take (onsets file warns ASR onsets are estimates). No absolute film second stored.",
+     "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40 (locked B080 wording/picture) + plans/context/audio/onsets/B080.json (neighborhoods B080.w02 onset beat-local 0.81 s) + plans/context/B080.md:4-6 (plan_ready yes, gaps_open 0), :184-186 (density >=0.5 s, sync peak -20 ms) + this fragment b080-surface-neighborhoods (LAYER-B080-2 row 3356) and camera descent at [@B080,0.81] (LAYER-B080-3 row 3357)",
+     "mentions": [
+      {
+       "mention": "neighborhoods",
+       "target": "b080-surface-neighborhoods",
+       "anchor_word": "neighborhoods",
+       "word_id": "B080.w02",
+       "word_onset_s": 0.81,
+       "peak_s": 0.79,
+       "amount": 0.1,
+       "attack_s": 0.15,
+       "release_s": 0.2,
+       "why": "the one named on-screen object group; pulse peaks 20 ms before its stressed onset as the neighborhoods resolve under the descent"
+      },
+      {
+       "mention": "here",
+       "target": "b080-surface-neighborhoods",
+       "pulse": "none",
+       "why": "place word, names no new object; a second group pulse would stack on the resolve"
+      },
+      {
+       "mention": "read",
+       "target": "b080-surface-neighborhoods",
+       "pulse": "none",
+       "why": "verb naming what we can do, not an object; the maps resolving through 'already/read' is the camera/assets motion, no extra accent"
       }
      ]
     }

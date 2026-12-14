@@ -18,7 +18,8 @@
   "LAYER-B087-4 (row 3454, 2026-12-14): B087 visual.pulses declared none - locked silent ~4 s beat has zero spoken mentions, so zero pulses (boatness brightening row 3452 is asset reveal, not a narration pulse; first boatness pulse at B087.1 naming). AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging only; b087-void absent (3451 lost in migration) owed. Beat-local anchor [@B087, 0] only, no absolute film second added.",
   "LAYER-B086c-5 (row 3437, 2026-12-14): B086.3 audio.pace in-band-no-retake - Ravi take re-measured 62 syl hand count / speech-only = 4.926 syl/s inside 4.8-5.4 (asset note 65 syl/5.164 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.3, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
   "LAYER-B087-5 (row 3455, 2026-12-14): B087 audio.pace silent-no-take - locked Unit 10 B087 is silent ~4 s, 0 syllables, no Ravi take/voice-b087 clip, pace band 4.8-5.4 syl/s N/A, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B087, 0] only, no absolute film second added.",
-  "LAYER-B086e-5 (row 3449, 2026-12-14): B086.5 audio.pace in-band-no-retake - Ravi take re-measured 28 syl hand count (twenty seventeen year reading, same-voice TTS duration check) / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4 (asset note 27 syl/5.078 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.5, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1."
+  "LAYER-B086e-5 (row 3449, 2026-12-14): B086.5 audio.pace in-band-no-retake - Ravi take re-measured 28 syl hand count (twenty seventeen year reading, same-voice TTS duration check) / 5.316605 s speech-only = 5.267 syl/s inside 4.8-5.4 (asset note 27 syl/5.078 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.5, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
+  "LAYER-B086c-1 (row 3433, 2026-12-14): B086.3 visual.background declaration-only-owed - inside-computer void RGB(0,4,6) + held 12 language fans (dim .41 entry, staggered restore, shared direction set +-18% lengths, pair-only gold, settled fan held into B086.4); AUDIO-BASE-100 pending so no node/timing/pause/picture change, skeleton caption on black stays; beat-local anchor [@B086.3, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -409,6 +410,43 @@
       {
        "words": "satisfy / pin / lean alike",
        "why": "verbs with no distinct on-screen object; decorative pulses removed, one per mention of an object only"
+      }
+     ]
+    },
+    "background": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed); background/space geometry declared here, never faked, skeleton caption on black stays until gate clears",
+     "why": "Locked Unit 9 picture sits in the held language space: directions wobble, settle tighter as each translated pair tightens many directions at once; the space itself must not reset or tear down between B086.2 pairs, this beat, and B086.4 carrying a sentence through the pinned directions",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:12-15; plans/context/B086.3.md EVENTS/ASSETS/HANDOFF rows; plans/context/b086-090.style.md void/arrows/emphasis rows",
+     "items": [
+      {
+       "space": "inside-computer void background, near-black teal-black RGB(0,4,6), constant, no grade step",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "replaces skeleton black with the settled shared void of the b086-090 collection; near-black fraction falls only as fans fill frame, never a brightness change; existing computer-void asset family, no new image",
+       "src": "plans/context/b086-090.style.md void background row + rule 1; plans/context/B086.3.md asset.void_bg (cut insertion box mean RGB(0,4,6), void node MISSING in fragment)"
+      },
+      {
+       "space": "12 language fans/anchors held from B086.2, other ten dimmed to .41 around the bright pair at entry, restoring staggered",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-in state: B086.2 supplies pairs bright against dimmed fans, this beat spends them without re-staging; restore staggered, never one mass re-brighten, <=6 readable labels; fans are JSON arrow nodes with seeded data, no image assets",
+       "src": "plans/context/B086.3.md EVENTS + HANDOFF hand-in + ASSETS language-fans; plans/context/b086-090.style.md emphasis grammar row"
+      },
+      {
+       "space": "one shared direction set at every anchor, non-boatness lengths varied +-18% per language, boatness exact; pair-only gold on English/Spanish, other fans family colours",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "alike in direction, not identical in length; gold settled pair-only (cut measurement + style rule 2), all-gold is rejected A/B alternate; 12-arrow donor fan vs thirteen-arrow rule flagged open in style sheet, not settled here",
+       "src": "plans/context/B086.3.md chatgpt-one-target-set-all-languages + chatgpt-alike-not-identical-variation + asset gap CLOSED TLDR-1042; plans/context/b086-090.style.md arrows/count row + rule 2"
+      },
+      {
+       "space": "settled 12-language fan held at exit, no teardown or re-zoom into B086.4",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "hand-out: B086.4 carries through the same settled space; directions read pinned/tighter, not reset to wobble",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15; plans/context/B086.3.md EVENTS exit row + HANDOFF hand-out"
       }
      ]
     }
