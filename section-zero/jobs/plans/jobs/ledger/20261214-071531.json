@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U04-5-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U04-5-R.md",
+   "context/units/unit-04/VERIFY.md",
+   "jobs/ctx/37317-R.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U04-5-R.md": [
+    0,
+    972
+   ],
+   "VERIFY.md": [
+    16236,
+    17339
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "frame verify B040 P8 FAIL-with-owner",
+  "enqueued_at": 1797249051.616765
+ },
+ {
+  "job_id": "UPDF-VERIFY-U04-4-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U04-4-R.md",
+   "context/units/unit-04/VERIFY.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U04-4-R.md": [
+    0,
+    945
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "frame verify B039 P7 FAIL-with-owner",
+  "enqueued_at": 1797249128.8560786
+ },
+ {
+  "job_id": "ESC-U04-FRAME-BINARY-0650",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/45980.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "ALLOC-0650 liaison n-1312..n-1318: 45980 binary delivery dl07:20, 45686 scope+42331, 45319 re-owned dl07:20",
+  "enqueued_at": 1797249304.0921264
+ },
+ {
+  "job_id": "SYNC-MERGE-0715",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/42491.md",
+   "jobs/ctx/45098.md",
+   "jobs/ctx/45766.md",
+   "jobs/ctx/TLDR-0557-1214-R.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0715",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 478,
+  "lines_removed": 212,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
