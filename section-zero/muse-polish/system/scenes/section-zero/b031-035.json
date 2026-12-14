@@ -424,7 +424,112 @@
      245.81615
     ]
    },
-   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B034"
+   "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B034",
+   "words": [
+    {
+     "id": "B034.w01",
+     "word": "Look",
+     "onset_s": 0.1383
+    },
+    {
+     "id": "B034.w02",
+     "word": "at",
+     "onset_s": 0.5983
+    },
+    {
+     "id": "B034.w03",
+     "word": "houseboat",
+     "onset_s": 0.8183,
+     "onset_src": "acoustic stressed-syllable onset 0.680 s in line-b034 (ASR start 0.64)"
+    },
+    {
+     "id": "B034.w04",
+     "word": "and",
+     "onset_s": 1.3383
+    },
+    {
+     "id": "B034.w05",
+     "word": "speedboat",
+     "onset_s": 1.6233,
+     "onset_src": "acoustic stressed-syllable onset 1.485 s in line-b034 (ASR start 1.48)"
+    },
+    {
+     "id": "B034.w06",
+     "word": "their",
+     "onset_s": 2.1783
+    },
+    {
+     "id": "B034.w07",
+     "word": "arrows",
+     "onset_s": 2.5183
+    },
+    {
+     "id": "B034.w08",
+     "word": "point",
+     "onset_s": 2.8983
+    },
+    {
+     "id": "B034.w09",
+     "word": "almost",
+     "onset_s": 3.1783
+    },
+    {
+     "id": "B034.w10",
+     "word": "the",
+     "onset_s": 3.5183
+    },
+    {
+     "id": "B034.w11",
+     "word": "same",
+     "onset_s": 3.7383
+    },
+    {
+     "id": "B034.w12",
+     "word": "way.",
+     "onset_s": 3.9383
+    },
+    {
+     "id": "B034.w13",
+     "word": "Which",
+     "onset_s": 4.6383
+    },
+    {
+     "id": "B034.w14",
+     "word": "one",
+     "onset_s": 5.1383
+    },
+    {
+     "id": "B034.w15",
+     "word": "would",
+     "onset_s": 5.3383
+    },
+    {
+     "id": "B034.w16",
+     "word": "you",
+     "onset_s": 5.4783
+    },
+    {
+     "id": "B034.w17",
+     "word": "expect",
+     "onset_s": 5.5783
+    },
+    {
+     "id": "B034.w18",
+     "word": "to",
+     "onset_s": 5.8583
+    },
+    {
+     "id": "B034.w19",
+     "word": "move",
+     "onset_s": 6.0383
+    },
+    {
+     "id": "B034.w20",
+     "word": "faster?",
+     "onset_s": 6.1783
+    }
+   ],
+   "src_words": "row 46314: faster-whisper small.en word starts on default take line-b034, file zero = clip at 0.428342 - speech_s[0] 0.29; anchor words = measured acoustic onsets"
   },
   {
    "id": "B035",
@@ -23771,27 +23876,35 @@
   },
   "pulse-houseboat-b034": {
    "type": "pulse",
-   "at": "say-houseboat-b034",
+   "at": {
+    "beat": "B034",
+    "word_id": "B034.w03",
+    "offset_s": -0.02
+   },
    "amount": 0.15,
    "attack": 0.08,
    "release": 0.35,
-   "mention": "B034: \"houseboat\" (word onset, word_times.json)"
+   "mention": "B034 \"HOUSE-boat\": /h/ onset file 0.680 s on default take line-b034 (Hadi, MIXED default; /t/ closure 0.60-0.67, breath HF rise 0.68, vowel 0.76); Ravi-only take ravi-b034 /h/ 0.69 file = same beat-local time within 10 ms - one word table per beat",
+   "sync": "peak = B034.w03 onset_s 0.8183 - 0.02 s (Hadi pulse rule); was legacy at \"say-houseboat-b034\" (row 46314)"
   },
   "pulse-speedboat-b034": {
    "type": "pulse",
-   "at": "say-speedboat-b034",
+   "at": {
+    "beat": "B034",
+    "word_id": "B034.w05",
+    "offset_s": -0.02
+   },
    "amount": 0.15,
    "attack": 0.08,
    "release": 0.35,
-   "mention": "B034: \"speedboat\" (word onset, word_times.json)"
+   "mention": " voiced to 1.47, fricative HF-dominant 1.49-1.55, /p/ closure 1.56-1.62); Ravi-only take ravi-b034 /s/ 1.44 file = 65 ms earlier beat-local - one word table per beat",
+   "sync": "peak = B034.w05 onset_s 1.6233 - 0.02 s (Hadi pulse rule); was legacy at \"say-speedboat-b034\" (row 46314)"
   }
  },
  "cues": {
   "say-canoe-b032": 218.06615,
   "say-kayak-b032": 218.42615,
-  "say-canoe-b032b": 223.54115,
-  "say-houseboat-b034": 239.34415,
-  "say-speedboat-b034": 240.15415
+  "say-canoe-b032b": 223.54115
  },
  "tracks": {},
  "assets": {

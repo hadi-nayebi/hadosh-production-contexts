@@ -41,7 +41,101 @@
           284.235484
         ]
       },
-      "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B038"
+      "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B038",
+      "words": [
+        {
+          "id": "B038.w01",
+          "word": "Watch",
+          "onset_s": 0.2502
+        },
+        {
+          "id": "B038.w02",
+          "word": "the",
+          "onset_s": 0.4302
+        },
+        {
+          "id": "B038.w03",
+          "word": "speedboat",
+          "onset_s": 0.6702
+        },
+        {
+          "id": "B038.w04",
+          "word": "rise.",
+          "onset_s": 1.1102
+        },
+        {
+          "id": "B038.w05",
+          "word": "Its",
+          "onset_s": 1.6902
+        },
+        {
+          "id": "B038.w06",
+          "word": "mark",
+          "onset_s": 1.8502
+        },
+        {
+          "id": "B038.w07",
+          "word": "on",
+          "onset_s": 2.0902
+        },
+        {
+          "id": "B038.w08",
+          "word": "the",
+          "onset_s": 2.2502
+        },
+        {
+          "id": "B038.w09",
+          "word": "tray",
+          "onset_s": 2.3502
+        },
+        {
+          "id": "B038.w10",
+          "word": "stays",
+          "onset_s": 2.5502
+        },
+        {
+          "id": "B038.w11",
+          "word": "put.",
+          "onset_s": 2.7702
+        },
+        {
+          "id": "B038.w12",
+          "word": "Speed",
+          "onset_s": 3.4852,
+          "onset_src": "acoustic stressed-syllable onset 3.235 s in ravi-b038 (ASR start 3.32)"
+        },
+        {
+          "id": "B038.w13",
+          "word": "changes",
+          "onset_s": 3.7702
+        },
+        {
+          "id": "B038.w14",
+          "word": "without",
+          "onset_s": 4.2502
+        },
+        {
+          "id": "B038.w15",
+          "word": "touching",
+          "onset_s": 4.6102
+        },
+        {
+          "id": "B038.w16",
+          "word": "size",
+          "onset_s": 5.0102
+        },
+        {
+          "id": "B038.w17",
+          "word": "or",
+          "onset_s": 5.3702
+        },
+        {
+          "id": "B038.w18",
+          "word": "history.",
+          "onset_s": 5.6102
+        }
+      ],
+      "src_words": "row 46314: faster-whisper small.en word starts on default take ravi-b038, file zero = clip at 0.250175 - speech_s[0] 0.0; anchor words = measured acoustic onsets"
     },
     {
       "id": "B039",
@@ -4278,16 +4372,19 @@
   "signals": {
     "pulse-speed-b038": {
       "type": "pulse",
-      "at": "say-speed-b038",
+      "at": {
+        "beat": "B038",
+        "word_id": "B038.w12",
+        "offset_s": -0.02
+      },
       "amount": 0.4,
       "attack": 0.08,
       "release": 0.35,
-      "mention": "B038 \"Speed\" (locked line, row 37677 ASR onset beat-local 3.49)"
+      "mention": "B038 \"Speed changes\": /s/ onset file 3.235 s on ravi-b038 (B038_ravi.wav, sha db8cebdd; both modes; fricative HF-dominant 3.24-3.31), beat-local 3.4852 (old cue say-speed-b038 = beat-local 3.49, row 37677 ASR)",
+      "sync": "peak = B038.w12 onset_s 3.4852 - 0.02 s (Hadi pulse rule); was legacy at \"say-speed-b038\" (row 46314)"
     }
   },
-  "cues": {
-    "say-speed-b038": 281.57615
-  },
+  "cues": {},
   "tracks": {},
   "assets": {
     "ravi-b036": {

@@ -339,7 +339,176 @@
      214.64915
     ]
    },
-   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B030"
+   "src": "plans/context/units/unit-03/TRANSCRIPT_LOCKED.md#B030",
+   "words": [
+    {
+     "id": "B030.w01",
+     "word": "With",
+     "onset_s": 0.4873
+    },
+    {
+     "id": "B030.w02",
+     "word": "one",
+     "onset_s": 0.6673
+    },
+    {
+     "id": "B030.w03",
+     "word": "number,",
+     "onset_s": 0.9073
+    },
+    {
+     "id": "B030.w04",
+     "word": "we",
+     "onset_s": 1.4073
+    },
+    {
+     "id": "B030.w05",
+     "word": "could",
+     "onset_s": 1.4273
+    },
+    {
+     "id": "B030.w06",
+     "word": "only",
+     "onset_s": 1.5273
+    },
+    {
+     "id": "B030.w07",
+     "word": "say",
+     "onset_s": 1.6673
+    },
+    {
+     "id": "B030.w08",
+     "word": "bigger",
+     "onset_s": 1.8873
+    },
+    {
+     "id": "B030.w09",
+     "word": "or",
+     "onset_s": 2.2073
+    },
+    {
+     "id": "B030.w10",
+     "word": "smaller.",
+     "onset_s": 2.6473
+    },
+    {
+     "id": "B030.w11",
+     "word": "With",
+     "onset_s": 3.4673
+    },
+    {
+     "id": "B030.w12",
+     "word": "a",
+     "onset_s": 3.6273
+    },
+    {
+     "id": "B030.w13",
+     "word": "direction,",
+     "onset_s": 3.7473
+    },
+    {
+     "id": "B030.w14",
+     "word": "we",
+     "onset_s": 4.5073
+    },
+    {
+     "id": "B030.w15",
+     "word": "can",
+     "onset_s": 4.5273
+    },
+    {
+     "id": "B030.w16",
+     "word": "see",
+     "onset_s": 4.6473
+    },
+    {
+     "id": "B030.w17",
+     "word": "that",
+     "onset_s": 4.8073
+    },
+    {
+     "id": "B030.w18",
+     "word": "the",
+     "onset_s": 4.9873
+    },
+    {
+     "id": "B030.w19",
+     "word": "canoe",
+     "onset_s": 5.1873
+    },
+    {
+     "id": "B030.w20",
+     "word": "and",
+     "onset_s": 5.4473
+    },
+    {
+     "id": "B030.w21",
+     "word": "kayak",
+     "onset_s": 5.6323,
+     "onset_src": "acoustic stressed-syllable onset 5.145 s in ravi-b030 (ASR start 5.14)"
+    },
+    {
+     "id": "B030.w22",
+     "word": "are",
+     "onset_s": 6.0073
+    },
+    {
+     "id": "B030.w23",
+     "word": "alike",
+     "onset_s": 6.1473
+    },
+    {
+     "id": "B030.w24",
+     "word": "in",
+     "onset_s": 6.3873
+    },
+    {
+     "id": "B030.w25",
+     "word": "more",
+     "onset_s": 6.5873
+    },
+    {
+     "id": "B030.w26",
+     "word": "than",
+     "onset_s": 6.8273
+    },
+    {
+     "id": "B030.w27",
+     "word": "one",
+     "onset_s": 6.9673
+    },
+    {
+     "id": "B030.w28",
+     "word": "way,",
+     "onset_s": 7.2073
+    },
+    {
+     "id": "B030.w29",
+     "word": "in",
+     "onset_s": 7.6873
+    },
+    {
+     "id": "B030.w30",
+     "word": "size",
+     "onset_s": 7.8073
+    },
+    {
+     "id": "B030.w31",
+     "word": "and",
+     "onset_s": 8.1473
+    },
+    {
+     "id": "B030.w32",
+     "word": "in",
+     "onset_s": 8.5873
+    },
+    {
+     "id": "B030.w33",
+     "word": "history.",
+     "onset_s": 8.7073
+    }
+   ],
+   "src_words": "row 46314: faster-whisper small.en word starts on default take ravi-b030, file zero = clip at 0.5373 - speech_s[0] 0.05; anchor words = measured acoustic onsets"
   }
  ],
  "nodes": {
@@ -16246,15 +16415,16 @@
  "signals": {
   "p054c-pulse-pair": {
    "type": "pulse",
-   "at": [
-    "w30-kayak",
-    -0.17
-   ],
+   "at": {
+    "beat": "B030",
+    "word_id": "B030.w21",
+    "offset_s": -0.02
+   },
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B030 \"the canoe and KAY-ak\": ca-NOE /n/ and KAY /k/ are 0.387 s apart (< 0.5 s), so ONE pulse on the pair at KAY-ak (PLN-P054c step 8 fallback); replaces the simultaneous pulse-kayak + pulse-canoe rings",
-   "sync": "peak = at + attack = kayak onset - 20 ms"
+   "mention": "B030 \"the canoe and KAY-ak\": one pulse on the pair at KAY-ak (canoe /n/ and kayak /k/ < 0.5 s apart, PLN-P054c). /k/ release burst file 5.145 s on ravi-b030 (B030_alike-v3.wav, sha 4711575a; closure 5.13-5.14, HF/LF ratio jumps at 5.15), beat-local 5.6323 (old cue w30-kayak 209.86545 = beat-local 5.6393, 7 ms)",
+   "sync": "peak = B030.w21 onset_s 5.6323 - 0.02 s (Hadi pulse rule); was legacy at [\"w30-kayak\", -0.17] (row 46314)"
   }
  },
  "cues": {
