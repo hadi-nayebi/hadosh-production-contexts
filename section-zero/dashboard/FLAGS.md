@@ -130,3 +130,7 @@
 | dash-flag-20261213-2245-1 | Reviews | 22:45 | waiting-review150 finished134/h reviewed39/h slope+95 oldest4.9h snapshot647/STRATEGY.json22:34 | pending_review falling by 23:30 | closed 2026-12-13 22:51 EST by moved number: pending_review 150->135 snapshot649 gen22:46, check met early |
 | dash-flag-20261213-2245-2 | Context | 22:45 | U04 chart99 vs consolidation85 fresh FAIL done0.0 snapshot647 chip fixed | chart U04=85 + fresh redo claimed by 23:30 | closed 2026-12-13 23:06 EST by moved number: TLDR 22:54 chart U04 v7 85, fresh v16 PASS 22:57 done1.0 (fresh_status_v7.json, sha9877f229), chip snapshot651 sha9877f229 chip_stale=[] |
 | dash-flag-20261213-2245-3 | Dispatcher | 22:45 | live unchanged16:34 staging b1d2f3a22:26 AUDIO-BASE-100 dl22:30 expired blocking21 snapshot647 | gate claimed + live moved by 23:15 | closed 2026-12-13 23:17 EST terminal handed-to-main: check23:15 passed live bd6daae unmoved staging 0ded921, promo candidate HQ dash-promo-20261213-2318, AUDIO-BASE-100 re-owned dl00:15 dispatcher |
+
+
+| dash-flag-20261213-2339-1 | Dispatcher | 23:39 | live unchanged425m AUDIO-BASE-100 blocking21 snapshot659 | gate claimed/done or defect redos flipped by 00:15 | open |
+| dash-flag-20261213-2339-2 | Teamwork | 23:39 | ghost claimed 18859 updated22:41, 21888 updated22:20 snapshot659 | ghost_running=0 or stamps move by 00:24 | open |

@@ -123,3 +123,6 @@
 23:11 ok=true collect_s=59.3 generated=23:10 stale_panels=1 pushed=653 err=-
 23:18 ok=true collect_s=13.2 generated=23:18 stale_panels=1 pushed=655 err=-
 23:27 ok=true collect_s=49.1 generated=23:26 stale_panels=1 pushed=656 err=spawns_query_timeout_kept_existing
+23:34 ok=true collect_s=19.5 generated=23:34 stale_panels=1 pushed=658 err=-
+23:42 ok=true collect_s=12.7 generated=23:42 stale_panels=1 pushed=660 err=-
+23:51 ok=true collect_s=45.5 generated=23:50 stale_panels=1 pushed=662 err=-
