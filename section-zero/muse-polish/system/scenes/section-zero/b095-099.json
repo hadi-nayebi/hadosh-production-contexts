@@ -9,7 +9,9 @@
   "TX-U12-LOCK (row 12810, 2026-12-13): Unit 12 LOCKED transcript (Hadi 2026-12-13 06:58, plans/context/units/unit-12/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B099 B099.1 B099.2 B099.3 B100 B100.1 B100.2 B100.3 B100.4 B101 B101.1 B101.2 as audio+caption on black; pre-lock B099 wording and b099-void removed from the runtime (picture is later LAYER jobs); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made.",
   "LAYER-B095-4 (row 3562, 2026-12-14): B095 pulses declared zero - locked silent beat, no spoken mentions, no pulse signal; camera pull-back (LAYER-B095-3) is the sole cue. AUDIO-BASE-100 pending, staging only.",
   "LAYER-B097-4 (row 3574, 2026-12-14): B097 pulses declared word-tied (Sentences/add/boat/lake/keeper; dawn/home suppressed by >=0.5 s spacing). AUDIO-BASE-100 pending, staging only.",
-  "LAYER-B097a-4 (row 3580, 2026-12-14): B097.1 pulses declared word-tied (lantern/shore; waited/far suppressed). AUDIO-BASE-100 pending, staging only."
+  "LAYER-B097a-4 (row 3580, 2026-12-14): B097.1 pulses declared word-tied (lantern/shore; waited/far suppressed). AUDIO-BASE-100 pending, staging only.",
+  "LAYER-B095-5 (row 3563, 2026-12-14): B095 pace declared pass-silent-no-take - locked silent ~4 s beat, 0 syllables, no voice clip/asset, no re-take. AUDIO-BASE-100 pending, staging only.",
+  "LAYER-B096-5 (row 3569, 2026-12-14): B096 pace declared pass-no-retake - 12 syl / 2.321 s speech-only = 5.171 syl/s in 4.8-5.4 band, Ravi take unchanged. AUDIO-BASE-100 pending, staging only."
  ],
  "beats": [
   {
@@ -69,7 +71,30 @@
      860.90394
     ]
    },
-   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095"
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B095",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B095",
+      0
+     ],
+     "status": "pass-silent-no-take",
+     "take": "none - locked silent beat, no voice clip in audio_runs and no ravi-b095 asset (only skel-cap-b095 caption card); pre-lock sentence-page narration superseded by Unit 11 lock, its old placeholder take is not in this compartment",
+     "syllables": 0,
+     "speech_only_s": 0,
+     "hold_s": 4.0,
+     "pace_syl_s": null,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS (silent): 0 syllables over the locked ~4 s silent hold (timing.src window 4.000 s) - no Ravi take to measure, no re-take, no timing/pause/picture change",
+     "method": "read B095 compartment in b095-099.json (blob 22ac395e = stage rem): written.narration '(no narration: silent ~4 s, zoom out to the exploded token space; map slides left)', timing.src span 4.000 s, audio_runs has no clip with beat B095, assets has no voice asset for B095; locked line '(silent, ~4 s)' unit-11 TRANSCRIPT_LOCKED.md:10",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the silent zoom-out from ness to the exploded token space, map sliding left and space opening right, is the breath before B095.1 words appear - pace layer must not invent speech for a locked silent beat",
+     "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:10 (B095 silent ~4 s, Hadi lock 2026-12-13 04:37); plans/context/B095.md UNIT anchor (locked silent line; pre-lock narration superseded)"
+    }
+   }
   },
   {
    "id": "B095.1",
@@ -249,7 +274,29 @@
      895.434024
     ]
    },
-   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B096"
+   "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md#B096",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B096",
+      0
+     ],
+     "status": "pass-no-retake",
+     "take": "ravi-b096 (assets/audio/voice/placeholder-ravi/B096_ravi.wav, sha256 9490f13914fdd54b8f9621ec6b7204a96c5878cdff59b1de08f03ba2643415cd matching asset record, dur 2.4875 s, clip voice-b096 at 0.25 beat-local, tts speed 145)",
+     "syllables": 12,
+     "speech_only_s": 2.321,
+     "pace_syl_s": 5.171,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS: 12 syllables / 2.321 s speech-only = 5.171 syl/s, inside the 4.8-5.4 band - no re-take, never time-stretch, never clone until FINAL-RUN, no timing/pause/picture change",
+     "method": "pace_counter.py (plans/context/audio/pace_counter.py, settled counter row 24682: hand/dictionary syllables vessel=2 water=2, rest 1) on B096_ravi.wav from the pristine staging copy; speech-only = silences >=0.05 s below -35 dBFS removed (ffmpeg silencedetect); locked line 'Now change one word. A vessel made to store water.' unit-11 TRANSCRIPT_LOCKED.md:16",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "changing one word (travel on -> store) swings the total from a boat to a container - the pace layer keeps that swap landing at the same speaking rate as its neighbours, so the meaning change, not a speed change, is what the viewer feels",
+     "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md:16 (B096 locked line, Hadi lock 2026-12-13 04:37); plans/context/B096.md UNIT anchor (locked line; pre-lock keeper narration superseded); plans/context/audio/pace_counter.py (settled counter, band 4.8-5.4)"
+    }
+   }
   },
   {
    "id": "B096.1",

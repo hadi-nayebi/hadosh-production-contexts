@@ -7,7 +7,8 @@
   "TX-U10-LOCK (row 11762, 2026-12-13): Unit 10 LOCKED transcript (Hadi 2026-12-13 04:25, plans/context/units/unit-10/TRANSCRIPT_LOCKED.md) applied in this fragment: beats B094 B094.3 B094.2 B088 B088.1 B088.2 as audio+caption on black (silent beats timed per lock); pre-lock wording removed (retired B089 B092 B092.1 B092.2 B093 B094.4-B094.10 leave the runtime; no road/thirteen/transformer in default narration); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR checked, never clone), caption cards re-made; picture is later LAYER jobs per Unit 10 PDF (row 11772). B088.5 'about fifty' = locked wording; final number must match the built picture's dimension count.",
   "LAYER-B088-5 (row 3461, 2026-12-14): B088 audio.pace PASS - locked Unit 10 line, 18 hand syl / 3.507 s speech-only = 5.133 syl/s in 4.8-5.4 band, Ravi take ravi-b088 unchanged, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B088, 0] only, no absolute film second added.",
   "LAYER-B094-5 (row 3497, 2026-12-14): B094 audio.pace PASS - locked Unit 10 line, 19 hand syl / 3.805 s speech-only = 4.994 syl/s in 4.8-5.4 band, Ravi take ravi-b094 unchanged, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B094, 0] only, no absolute film second added.",
-  "LAYER-B094b-5 (row 3509, 2026-12-14): B094.2 audio.pace PASS (silent) - locked Unit 10 beat is '(silent, ~2 s)', 0 syllables, 2.000 s hold, no voice clip/asset, no re-take/timing/pause/picture change; pre-lock categories narration superseded; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B094.2, 0] only, no absolute film second added."
+  "LAYER-B094b-5 (row 3509, 2026-12-14): B094.2 audio.pace PASS (silent) - locked Unit 10 beat is '(silent, ~2 s)', 0 syllables, 2.000 s hold, no voice clip/asset, no re-take/timing/pause/picture change; pre-lock categories narration superseded; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B094.2, 0] only, no absolute film second added.",
+  "LAYER-B094c-5 (row 3515, 2026-12-14): B094.3 audio.pace PASS - locked Unit 10 line, 21 hand syl / 4.156 s speech-only = 5.053 syl/s in 4.8-5.4 band, Ravi take ravi-b094.3 unchanged, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B094.3, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -90,7 +91,29 @@
      809.699981
     ]
    },
-   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094.3"
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094.3",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B094.3",
+      0
+     ],
+     "status": "pass-no-retake",
+     "take": "ravi-b094.3 (assets/audio/voice/placeholder-ravi/B094.3_ravi.wav, sha256 2e0614098528805df6fab21f149fd4f2f5c510d8b875e37d4484e2b25730c5e3, dur 4.446042 s, clip voice-b094.3 at 0.25 beat-local, tts speed 120 AUDIO-ASR-WORDS row 24722, never clone until FINAL-RUN, never time-stretched)",
+     "syllables": 21,
+     "speech_only_s": 4.156,
+     "pace_syl_s": 5.053,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE PASS: 21 hand syllables / 4.156 s speech-only = 5.053 syl/s, inside 4.8-5.4 band - no re-take, no timing/pause/picture change",
+     "method": "hand count direction=3 borrowed=2 boatness=2, rest 1 (pace_counter.py MULTI lacks borrowed and reads 20 syl / 4.812, still IN - counter gap noted, hand count governs); speech-only via pace_counter.speech_s (-35 dBFS, silences >=0.05 s removed) on the staging wav, sha256 matches asset record; clip why declared 5.08 syl/s at retake, re-measure 5.053, both in band",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the ness-steps line must land at speaking pace so the steps lining up into one borrowed direction registers before the silent pull-back",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:23 (B094.3 locked line, Hadi lock 2026-12-13 04:25); plans/context/B094.3.md UNIT anchor; plans/context/audio/pace_counter.py speech_s definition"
+    }
+   }
   },
   {
    "id": "B094.2",
