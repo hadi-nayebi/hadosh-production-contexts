@@ -23700,14 +23700,15 @@
    },
    {
     "id": "voice-b032-05",
-    "asset": "line-b032-05",
+    "asset": "ravi-b032-05",
     "gain": 0.7413,
     "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
-     "hadi": "line-b032-05",
+     "hadi": null,
      "ravi": "ravi-b032-05",
      "previous": null
     },
+    "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'Yeah, both are boats' (locked Yet), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'Yet'). Restore hadi at FINAL-RUN clone.",
     "beat": "B032",
     "at": 10.495
    },

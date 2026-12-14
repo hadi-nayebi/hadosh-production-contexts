@@ -5422,22 +5422,20 @@
    },
    {
     "id": "voice-10",
-    "asset": "voice-10-revised",
+    "asset": "ravi-b010",
     "gain": 0.695,
     "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
     "fadeCurve": "linear",
     "voices": {
-     "hadi": {
-      "asset": "voice-10-revised",
-      "len": 4.755
-     },
+     "hadi": null,
      "ravi": {
       "asset": "ravi-b010",
       "len": 4.775
      },
      "previous": null
     },
+    "why_voice": "AUDIO-ASR-WORDS row 24722 decision: hadi take says 'a four IN this list' (locked AND), ASR base+small confirmed; no clone voice until FINAL-RUN, so hadi variant dropped and MIXED falls back to the Ravi take (ASR exact 'and'; four onset +0.057 s vs hadi, pulse-four-b010 within 0.2 s). Restore hadi at FINAL-RUN clone.",
     "beat": "B010",
     "at": 0.1647,
     "len": 4.755

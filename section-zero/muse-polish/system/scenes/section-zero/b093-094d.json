@@ -322,12 +322,12 @@
   },
   "ravi-b094.3": {
    "src": "assets/audio/voice/placeholder-ravi/B094.3_ravi.wav",
-   "sha256": "bdf41b76f3690f63a1992c824a5bd9782ef51abbc0b85a788f68b2b8b0d67162",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B094.3: \"All of these ness steps point the same way. That's the direction boat borrowed to make boatness.\" 4.732167 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 122, not time-stretched, 21 syl pace 5.112 syl/s speech-only, ASR exact except 'ness steps/boatness' heard as 'nest steps/boat nests' (alternate s118 same; ear check owed) (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 4.732167,
+   "sha256": "2e0614098528805df6fab21f149fd4f2f5c510d8b875e37d4484e2b25730c5e3",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094.3: \"All of these ness steps point the same way. That's the direction boat borrowed to make boatness.\" 4.446042 s. AUDIO-ASR-WORDS (row 24722) Ravi retake: locked wording, tts speed 120, silences compressed only (speech not time-stretched), 21 syl pace 5.08 syl/s speech-only, ASR word-exact faster-whisper small.en (base.en hears 'NES' at ness only). One-for-one swap when the final clone take exists.",
+   "dur_s": 4.446042,
    "speech_s": [
-    0.0,
-    4.73
+    0.02,
+    4.4
    ]
   },
   "skel-cap-b094.3": {
@@ -405,7 +405,7 @@
     "id": "voice-b094.3",
     "asset": "ravi-b094.3",
     "gain": 0.891,
-    "why": "B094.3 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 122, 21 syl pace 5.112 syl/s speech-only (-35 dB d=0.05), ASR exact except 'ness steps/boatness' heard as 'nest steps/boat nests' (alternate s118 same; ear check owed), never clone, never time-stretched. Gain = -1 dB rule.",
+    "why": "B094.3 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), AUDIO-ASR-WORDS row 24722 retake tts speed 120, 21 syl pace 5.08 syl/s speech-only (-35 dB d=0.05), ASR word-exact small.en, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b094.3",

@@ -382,12 +382,12 @@
   },
   "ravi-b094.1": {
    "src": "assets/audio/voice/placeholder-ravi/B094.1_ravi.wav",
-   "sha256": "97d85854be51ecb0e3fc08bdb9f2fcecc020362bfecd9fd18d9e0afb24b44571",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B094.1: \"And if small pieces like ness can add up, so can whole words.\" 3.233667 s. TX-U10-LOCK (row 11762): locked Unit 10 wording, tts speed 131, not time-stretched, 14 syl pace 5.027 syl/s speech-only, ASR exact except 'ness' heard as 'nests' (alternate s124 same; ear check owed) (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 3.233667,
+   "sha256": "6e802b7dad72fec89feb8ad5ad71c84d4e2868cdf14795842d27050cdcd6be83",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094.1: \"And if small pieces like ness can add up, so can whole words.\" 3.447 s. AUDIO-ASR-WORDS (row 24722) Ravi retake: locked wording, tts speed 140, not time-stretched, 14 syl pace 4.93 syl/s speech-only, ASR word-exact faster-whisper small.en (base.en hears 'nests' at ness only, LM artefact; spliced genuine ness same). One-for-one swap when the final clone take exists.",
+   "dur_s": 3.447,
    "speech_s": [
-    0.0,
-    3.23
+    0.02,
+    3.4
    ]
   },
   "skel-cap-b094.1": {
@@ -467,7 +467,7 @@
     "id": "voice-b094.1",
     "asset": "ravi-b094.1",
     "gain": 0.891,
-    "why": "B094.1 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), tts speed 131, 14 syl pace 5.027 syl/s speech-only (-35 dB d=0.05), ASR exact except 'ness' heard as 'nests' (alternate s124 same; ear check owed), never clone, never time-stretched. Gain = -1 dB rule.",
+    "why": "B094.1 line, Ravi placeholder TX-U10-LOCK (row 11762): locked Unit 10 wording (plans/context/units/unit-10/TRANSCRIPT_LOCKED.md, Hadi lock 2026-12-13 04:25), AUDIO-ASR-WORDS row 24722 retake tts speed 140, 14 syl pace 4.93 syl/s speech-only (-35 dB d=0.05), ASR word-exact small.en, never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b094.1",
