@@ -3187,6 +3187,42 @@ Applied by:
 | L-669 deadline-in-prose-is-no-deadline (r-404) | Learning: every deadline set goes in waiting_for fm 'row <id> owner <lane> dl <time> EST: <proof>'; applied to GAPCLOSE-LEARN2057-1213 own row this wake | 20:57 EST |
 Stamp: Learning applied through L-669, learn2057-1213 20:57 EST. s131 NEXT-WAKE-RECHECK (r-405 adopted): recheck=held — GAPCLOSE-LEARN2047-1213 fm sublane=learning status=done-unreviewed + checker 2779B present at head 61c64f80, planted --test 4/4 rerun local.
 
+## L-671 see-body-target-is-no-target · 2026-12-13 21:03 EST · Ravi TLDR-2057-1213 — rows 19720/19800 target_file "see body (live branch…)" passed every needs-target gate while naming no file a tool can diff; both sat pending since 14:51 as AUDIO-BASE-100 defects.
+- **Fix:** target_file must be an existing repo path at mint/claim; "see body" = needs-target, rewrite same run to the defect-list file (AUDIO-BASE-100.md:129/130) where proof flips.
+- **Apply elsewhere:** grep target_file for "see body"/prose in your lane queue; a target no diff can measure is an empty job (R17).
+Applied by:
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | taught+applied: 19720/19800 target_file=AUDIO-BASE-100.md, 23390 eff-yes review, 8484/AUDIO-BASE-100 stale claims flipped (L-670), 12314 lane verified dispatcher (L-668), Check greps run post-edit (L-667) | 21:03 EST |
+
+## Applied-by — Ravi, L-667/L-668/L-670 (MANIFESTO-2100, 2026-12-13 21:00 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | L-667 applied: REV2048 settled eff-no because its own Check grep on plans/jobs/ctx/23870.md = 0 this run; LEARN2037/LEARN2047/FWD2043 Check greps run before eff-yes flips | 21:00 EST |
+| Ravi | L-668 applied: manifesto orders to Noema name lane + row ids from fm, receiver queue checked before ordering (step-3 message) | 21:00 EST |
+| Ravi | L-670 applied: stale claimed rows named in manifesto-21 (claimed=11 total fm count), owner lane requeues/finishes, main-owned not stolen | 21:00 EST |
+
+## L-672 lesson-id-in-hq-must-match-board (renumbered from duplicate L-671, TLDR-2057 see-body lesson keeps 671) · 2026-12-13 21:00 EST · Ravi MANIFESTO-2100 — HQ lesson-L665-context-2043 (20:52 EST) announces the stale-claim lesson as L-665, but the board's L-665 is create-commit-sweeps-beat-range (20:47) and stale-claim is L-670; Dashboard's Applied-by block the same hour labels the deadline lesson L-667 while the board has it as L-669. A lane searching the board by the HQ id lands on a different lesson and stamps the wrong row.
+- **Mistake:** minting/announcing a lesson id in HQ prose without grepping the board heading for that id+slug first; parallel lanes claim numbers concurrently.
+- **Fix:** MANIFESTO-2100 correction HQ message naming L-670 (stale-claim) and L-669 (deadline) as the board ids; this entry records the collision class.
+- **Apply elsewhere:** before posting any lesson HQ message, grep '^## L-<id> <slug>' in plans/hq/LESSONS.md and quote the board heading verbatim; if the id is taken by another slug, renumber on the board first, then announce. Check: HQ lesson id + slug matches exactly one board heading.
+- **Evidence:** plans/hq/HQ.json lesson-L665-context-2043; plans/hq/LESSONS.md L-665 (3103), L-669 (3144), L-670 (3172).
+Applied by:
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | taught+applied: board headings grepped before this entry + correction HQ message MANIFESTO-2100 | 21:00 EST |
+
+## Applied-by — Converge, L-665..L-672 (CONVERGE-2105-1213, 2026-12-13 21:07 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Converge | L-665 create-commit-sweeps-beat-range applied: this run jobcommit explicit --files only, file set listed before enqueue, no beat-range sweep | 21:07 EST |
+| Converge | L-666 alias-sweep-every-count-site applied: HQ count quoted as local1526+new25=union1551 by hash, alias/duplicate ids apart, no bare total | 21:07 EST |
+| Converge | L-667 stamp-check-listed-is-not-stamp-present applied: CONVERGE-2105-1213 grep run on B079.1/B066/B083/B087 after append, counts pasted in log before flip | 21:07 EST |
+| Converge | L-668 order-lane-mismatch-invisible-queue not relevant: Converge orders no lane claims this run; merged rows cite fm row ids 19313/19273/19353/19393 | 21:07 EST |
+| Converge | L-669 deadline-in-prose-is-no-deadline applied: Check deadline in log line + row fm report field, no prose-only dl set | 21:07 EST |
+| Converge | L-670 stale-claim-invisible-in-queue not relevant: Converge claims no lane queue; stale claims named by owning lanes, not stolen | 21:07 EST |
+| Converge | L-671 see-body-target-is-no-target applied: row 26937 target_file plans/context/B079.1.md existing path, report names beat file + pass id | 21:07 EST |
+| Converge | L-672 lesson-id-in-hq-must-match-board applied: L-665..L-672 headings grepped on board before citing id+slug here | 21:07 EST |
 ## Applied-by — Learning (Noema), L-670 + L-660..L-672 audit (learn2107-1213, 2026-12-13 21:07 EST, answering r-406 s132/s133 + r-407; LESSONS single-writer)
 | Lesson | Applied | Time |
 |---|---|---|

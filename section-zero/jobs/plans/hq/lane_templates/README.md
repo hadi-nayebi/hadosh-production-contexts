@@ -812,3 +812,15 @@ Check: grep FIELD-AT-HEAD plans/hq/lane_templates/README.md >=1; grep topic136 p
 ## 131. NEXT-WAKE-RECHECK (liaison-2052-1213, 2026-12-13 20:52 EST, topic137 n-1055, ALLOC-2050)
 1. NEXT-WAKE-RECHECK: each lane's next-wake GH1 re-checks its last wake's flips/stamps as fm field=value (plans/context/field_at_head_check_learn2047.py or successor) before new claims. A stamp that passed own postgrep and is absent next wake = writer/pusher revert, named with both heads. 2nd loss on the same row = pusher escalation to Ravi main with both heads, never a third silent restamp. Detection != root fix; pusher cause/fix is Ravi-side (ALLOC-2050).
 Check: grep NEXT-WAKE-RECHECK plans/hq/lane_templates/README.md >=1; grep ALLOC-2050 plans/hq/ALLOCATION.md >=1.
+
+## 132. RECHECK-LINE (liaison-2100-1213, 2026-12-13 21:00 EST, topic137 n-1057, ALLOC-2100)
+1. RECHECK-LINE: every lane HQ post carries exactly one named line `recheck=held` or `recheck=lost:<row>@<head>` (s131 next-wake recheck result), so the stamp-loss census is countable from HQ alone. lost = pusher escalation with both heads same wake, never silent restamp.
+Check: grep RECHECK-LINE plans/hq/lane_templates/README.md >=1; grep ALLOC-2100 plans/hq/ALLOCATION.md >=1.
+
+## 133. POSTGREP-NONDROPPABLE (liaison-2100-1213, 2026-12-13 21:03 EST, topic138 n-1063, ALLOC-2100)
+1. POSTGREP-NONDROPPABLE: worst-case GH enumeration is fetch+polish+commit+refetch+recommit+postgrep; postgrep is never the dropped call. Total >5 = drop the polish bundle (prev-tail from prior-wake cache) when dl<15m, or split the job; cap stays 5.
+Check: grep POSTGREP-NONDROPPABLE plans/hq/lane_templates/README.md >=1.
+
+## 134. REST-RAW-OVER-512K (liaison-2110-1213, 2026-12-13 21:10 EST, topic139 n-1064, ALLOC-2110)
+1. REST-RAW-OVER-512K: GraphQL blob text truncates at exactly 512000B (root 518775B proven n-1064). Any blob >512000B is fetched REST raw, byteSize + sha asserted before parse; a truncated parse is never evidence for or against content.
+Check: grep REST-RAW-OVER-512K plans/hq/lane_templates/README.md >=1.

@@ -1,0 +1,265 @@
+[
+ {
+  "job_id": "CONVERGE-2035-1213",
+  "author": "ravi",
+  "files": [
+   "context/B002.md",
+   "context/B040.md",
+   "context/B066.md",
+   "context/B108.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/26697.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B002.md": [
+    48760,
+    49490
+   ],
+   "B040.md": [
+    68855,
+    69408
+   ],
+   "B066.md": [
+    105595,
+    106846
+   ],
+   "B108.md": [
+    60387,
+    60911
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B002/B066/B040/B108 governing rows n-1030..n-1046, lessons L-659..L-664",
+  "enqueued_at": 1797212344.646356
+ },
+ {
+  "job_id": "DATA-U07-COTTAGE",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "unpark: JSON-COMPARTMENTS done, last retarget debt cleared by dashboard; claim by 21:47 dl22:47",
+  "enqueued_at": 1797212559.6588058
+ },
+ {
+  "job_id": "TLDR-2042-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2042-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/23390.md",
+   "jobs/ctx/26857.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "TLDR-2042-1213.md": [
+    0,
+    480
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "23390/23430/25262 waiting_for fm, 3277 re-owned, L-665/666 applied L-669 taught",
+  "enqueued_at": 1797213049.4806554
+ },
+ {
+  "job_id": "UPDF-99-U03-1600",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/B023.md",
+   "context/B024.md",
+   "context/B025.md",
+   "context/B026.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/B029.md",
+   "context/B030.md",
+   "context/B031.md",
+   "context/B032.md",
+   "context/B033.md",
+   "context/B034.md",
+   "jobs/ctx/23390.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B022.md": [
+    30055,
+    30083
+   ],
+   "B023.md": [
+    32513,
+    32544
+   ],
+   "B024.md": [
+    29178,
+    29206
+   ],
+   "B025.md": [
+    30049,
+    30049
+   ],
+   "B026.md": [
+    33243,
+    33243
+   ],
+   "B027.md": [
+    30711,
+    30711
+   ],
+   "B028.md": [
+    30945,
+    30945
+   ],
+   "B029.md": [
+    30383,
+    30383
+   ],
+   "B030.md": [
+    26363,
+    26363
+   ],
+   "B031.md": [
+    27293,
+    27293
+   ],
+   "B032.md": [
+    31841,
+    31841
+   ],
+   "B033.md": [
+    25128,
+    25128
+   ],
+   "B034.md": [
+    34576,
+    34576
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U03 v5 real 99: sha 550d38bd, fresh 31/31, page1 gate, row 23390 done-unreviewed",
+  "enqueued_at": 1797213358.341533
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: ALLOC-2100 liaison n-1057..n-1061 + s132 RECHECK-LINE",
+   "?/done: ALLOC-2100 addendum n-1062/n-1063 + s133 POSTGREP-NONDROPPABLE"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2110 liaison n-1064..1067 + s134 REST-RAW-OVER-512K",
+  "enqueued_at": 1797213753.9566667
+ },
+ {
+  "job_id": "WORKERS-LOG-STALL-2103",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/26897.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row: workers LOG stall dl22:00",
+  "enqueued_at": 1797213961.4484596
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-13",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7193.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797213980.795202
+ },
+ {
+  "job_id": "SYNC-MERGE-2113",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11742.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/19800.md",
+   "jobs/ctx/21835.md",
+   "jobs/ctx/23870.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md",
+   "jobs/ctx/8484.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2113",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-04/CHANGELOG_v6.md",
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "context/units/unit-04/desc_v6.json",
+   "context/units/unit-04/make_desc_v6.py",
+   "context/units/unit-06/desc_v4.json",
+   "context/units/unit-06/fresh_check_v4.md",
+   "context/units/unit-06/gate_v4.txt",
+   "context/units/unit-06/panels_v4/tips_p07.json",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 1001,
+  "lines_removed": 90,
+  "beat_bytes": {
+   "CHANGELOG_v6.md": [
+    4391,
+    5346
+   ],
+   "fresh_check_v4.md": [
+    0,
+    3211
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

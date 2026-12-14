@@ -20,3 +20,9 @@ Art unchanged. transcript_check_u04.py: 13 beats, 18 drawn panels, 0 mismatches.
 12. fresh_check_v9 v10 (14/18; OFF P10/P12/P13/P14 on faint plaques/ghost/rim): keep-outs added (+9 panel px = 7.2 native margin) for galleon plaque (P10/P12/P13), carrack (P12/P13), runabout (P12), tray back rim (P13), Size ghost (P14); in make_desc_v6.py and desc_v6.json. Lettering may drop to the 42 px LETTERING_STANDARD floor as a last resort (P12 b1, P13 b1, P14 b2).
 13. Linked splits now prefer a phrase (comma) break and KEEP the comma (transcript_check caught "map," / "own," dropped: 2 → 0 mismatches). P16 now splits "…of its own,…" / "…we'd need a fourth number."
 14. Page 1: "What changed" item and "What's left" list rewritten to match this build (5 items, fits its box).
+
+## v6 rebuilds 4–5 (row 23430, 2026-12-13 ~20:40–21:05 EST) — sha 92289fed… → 20cad9ee…
+15. Keep-outs are now tested against the drawn balloon OUTLINE plus a margin (`COMIC['kom']`, 14 px; 0 for P17), not just the text box. fresh v11 numbers fixed: galleon plaque right edge (P10/P12/P13), kayak + runabout (P13), pole (P16).
+16. P13's two balloons now sit BELOW the panel (left then right) like P17 balloon 2; an extra row gap (190 px) under a top-row panel with outside balloons keeps the next row clear. P10's balloon moved to the bottom.
+17. fresh v12 (14/18; OFF P12/P13/P16/P17): below-panel balloons now start ≥ 8 page px under the caption (oy +66 → +74); P12 cutter-plaque keep-out [0.558,0.643,0.705,0.743]; P16 pale fan-arrow-to-carrack keep-outs [0.46,0.34,0.56,0.40], [0.56,0.37,0.67,0.46]. Mirrored in make_desc_v6.py (`_K2`) and desc_v6.json.
+Art unchanged. transcript_check_u04.py: 13 beats, 18 drawn panels, 0 mismatches.
