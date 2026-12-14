@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "GATE-REVIEW-CLAIM-2343",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-FETCH-COMPLETE-0013.md",
+   "context/reports/GATE-REVIEW-CLAIM-2343.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-FETCH-COMPLETE-0013.md": [
+    0,
+    499
+   ],
+   "GATE-REVIEW-CLAIM-2343.md": [
+    0,
+    546
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "LEARN-0113 reviews10 eff-yes + gates claim-who/fetch-complete",
+  "enqueued_at": 1797229013.0611875
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0120 liaison no new n after n-1144, r-447/t-098 asks standing",
+  "enqueued_at": 1797229252.5451138
+ },
+ {
+  "job_id": "LAYER-B1073-PIC-1513",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20435.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "TLDR-0112-1214 settle expired/gate-held row",
+  "enqueued_at": 1797229279.927303
+ },
+ {
+  "job_id": "LAYER-B1074-PIC-1513",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20475.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "TLDR-0112-1214 settle expired/gate-held row",
+  "enqueued_at": 1797229282.9441252
+ },
+ {
+  "job_id": "AUDIO-U07-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19273.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0112-1214 settle expired/gate-held row",
+  "enqueued_at": 1797229286.125022
+ },
+ {
+  "job_id": "AUDIO-U08-PAUSE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19313.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0112-1214 settle expired/gate-held row",
+  "enqueued_at": 1797229288.6113493
+ },
+ {
+  "job_id": "UPDF-NARR-U04",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29052.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0112-1214 settle expired/gate-held row",
+  "enqueued_at": 1797229291.111926
+ },
+ {
+  "job_id": "SWEEP-0124",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
