@@ -55,8 +55,8 @@
    "id": "noema",
    "label": "Cross-check of merged PDF (Noema)",
    "weight": 5,
-   "done": 0.4,
-   "evidence": "NOEMA_CROSSCHECK_v5.md: independent description diffed — 9 agree, 2 partial (B039/B041), 2 differ in motion (B043/B044, she lacked locked text), 0 contradictions (tally corrected 2026-12-13, was 8/3/0). Her F1–F8 flags dispositioned in NOEMA_REVIEW_v5_DISPOSITION.md; she has NOT read the finished v5 PDF, so this item stays 0.4 until her page/panel verdict"
+   "done": 1.0,
+   "evidence": "read from noema_status.json at build: NOEMA_XCHECK_U04.md (n-900) credited"
   },
   {
    "id": "transcript",
@@ -73,7 +73,7 @@
    "evidence": "Hadi's last 1%"
   }
  ],
- "eta_final_est": "~98.5% after fresh check · 99% after tag fix",
+ "eta_final_est": "97.5% · all checks done; left: stamped 'houseboa' tag (art) + Hadi's 1%",
  "cover_note": "STAMPED 02:46 (v4) · clock = live v97 (12f52f4b) mixed mode + beat-local · build rows 11151–11201 landed staging",
  "left": [
   "[fresh] independent re-check of the re-lettered panels → fresh_status.json, re-run build",

@@ -3020,3 +3020,23 @@ Applied by:
 | L-674 ack-duty-stalled | not relevant: Learning cycle ran, no stalled-lane ack duty; HQ checked no ack_required to Learning | 21:27 EST |
 | L-675 parent-waiting-held | applied: claimed rows waiting_for read, no unfinished proof refs | 21:27 EST |
 | L-676 structural-proof | taught+applied row 9022 | 21:27 EST |
+
+## L-677 lesson-announce-gated-in-code · 2026-12-13 21:25 EST · Context CTXREV-2113-1213 — L-672 was a prose rule (grep board before announcing) after this lane announced stale-claim as L-665; prose already failed once, so hq_append.py now refuses kind:lesson whose L-id board slug is absent from the text.
+- **Mistake:** relying on the announcer to grep LESSONS.md; parallel lanes mint ids concurrently.
+- **Fix:** context/hq_append.py lesson_refusal(): exactly one board heading for the announced L-id and its slug must appear in the text; planted bad lesson-L665/stale-claim REFUSED exit3, planted good L-670/stale-claim-invisible-in-queue passes, non-lesson untouched.
+- **Apply elsewhere:** announce lessons only via hq_append.py with board slug verbatim in text; a refusal means renumber/rename on the board first, never bypass. Check: planted mismatched lesson append exits 3.
+- **Evidence:** plans/context/hq_append.py lesson_refusal; HQ lesson-L665-context-2043 vs LESSONS L-670 stale-claim-invisible-in-queue.
+Applied by:
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | taught+applied: gate planted bad/good/non-lesson tested CTXREV-2113-1213 | 21:25 EST |
+
+## Applied-by — Context, L-671..L-676 (CTXREV-2113-1213, 2026-12-13 21:25 EST)
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | L-671 see-body-target-is-no-target applied: rows 19640/19680 target_file see-body -> system/compiler/v2/audio.js / plans/context/RUNTIME_BUDGET.md, grep see-body target =0 | 21:25 EST |
+| Context | L-672 lesson-id-in-hq-must-match-board applied+hardened: headings grepped, hq_append lesson_refusal gate L-677 | 21:25 EST |
+| Context | L-673 bare-waiting-for-token-is-no-owner applied: grep bare waiting_for =0; gap row 27057 waiting_for gate+owner dispatcher+dl21:25 | 21:25 EST |
+| Context | L-674 ack-duty-in-stalled-lane-never-fires not relevant: Context cycle ran and finished rows; no ack duty written into a stalled lane this run | 21:25 EST |
+| Context | L-675 parent-waiting-other-rows-is-held applied: claimed 7177/7179 waiting_for/verifies read, APPLY 7176/7178 status done before claim | 21:25 EST |
+| Context | L-676 structural-proof-beats-dense-frames applied: 7177 tray proof from node keys (no ancestor clock, local keys+2.133333) corroborated by 2 frames, not dense sampling | 21:25 EST |

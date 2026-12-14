@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT89-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT89-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/26817.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT89-1213.md": [
+    0,
+    690
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit89: 12314 re-laned dispatcher, liaison pile acked, 26297 verdict, L-668",
+  "enqueued_at": 1797213047.5544918
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-25",
+  "author": "ravi",
+  "files": [
+   "context/B008.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B008.md": [
+    40502,
+    41160
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797214634.363449
+ },
+ {
+  "job_id": "REV-CTX2113-1213",
+  "author": "ravi",
+  "files": [
+   "context/B080.md",
+   "context/reports/REVIEW-REV-CTX2113-1213.md",
+   "jobs/ctx/27097.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B080.md": [
+    143150,
+    143284
+   ],
+   "REVIEW-REV-CTX2113-1213.md": [
+    0,
+    1791
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 0326/0328/0329/0330/0331 all effective yes ok5/0,4/1,5/0,3/2,5/0; B080 stale cites fixed",
+  "enqueued_at": 1797214789.9804246
+ },
+ {
+  "job_id": "SYNC-MERGE-2128",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0312.md",
+   "jobs/ctx/0314.md",
+   "jobs/ctx/FIX-DISPATCHER-CYCLE-WAIT-1213.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2128",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-01/VERIFY.md",
+   "context/units/unit-04/build_pdf_u04_v6.py",
+   "context/units/unit-04/consolidation_v6.json"
+  ],
+  "lines_added": 10,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    36202,
+    36825
+   ],
+   "VERIFY.md": [
+    14302,
+    17393
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
