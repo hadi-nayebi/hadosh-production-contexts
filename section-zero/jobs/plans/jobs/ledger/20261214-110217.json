@@ -1,0 +1,184 @@
+[
+ {
+  "job_id": "LAYER-B097-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B097-3.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B097-3.md": [
+    0,
+    1871
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B097 camera widen staged (queue 1797263959244, blob ebb2dfee->1253f60b), done-unreviewed",
+  "enqueued_at": 1797263985.3088207
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/25182.md",
+   "jobs/ctx/48813.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1100 liaison n-1472..n-1476: 48813 checkpoint met dl11:30, 25182 repoint Reviews dl11:20",
+  "enqueued_at": 1797264044.1028895
+ },
+ {
+  "job_id": "TLDR-1059",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/reports/TLDR-1059.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/48973.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B017.md": [
+    47022,
+    47323
+   ],
+   "B019.md": [
+    47758,
+    48245
+   ],
+   "B020.md": [
+    44380,
+    44880
+   ],
+   "TLDR-1059.md": [
+    0,
+    707
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "close B017 B019 B020 counted gaps, live asset sets named",
+  "enqueued_at": 1797264058.207742
+ },
+ {
+  "job_id": "LAYER-B041-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3124.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797264060.2869964
+ },
+ {
+  "job_id": "LAYER-B087-3",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "jobs/ctx/3453.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B087.md": [
+    144597,
+    144597
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797264061.2390003
+ },
+ {
+  "job_id": "MANIFESTO-1100-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1100-1214.md",
+   "jobs/ctx/MANIFESTO-1100-1214.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-1100-1214.md": [
+    0,
+    553
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 11:00",
+  "enqueued_at": 1797264075.3490806
+ },
+ {
+  "job_id": "LAYER-B045-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B045-2.md",
+   "jobs/ctx/3146.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LAYER-B045-2.md": [
+    0,
+    2455
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B045 main assets declared (12 layers P14/P15 whys, staging enqueue 1797264087602, spool 90cef5fc != base f9f5dc29)",
+  "enqueued_at": 1797264099.1258202
+ },
+ {
+  "job_id": "SYNC-MERGE-1102",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/3574.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1102",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 33,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
