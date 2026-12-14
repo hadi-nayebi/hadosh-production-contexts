@@ -1154,3 +1154,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - 🔨 54136 REVIEW-CUE-EXTRAS-1442 done-unreviewed: 6/6 extras eff-yes on staging, offsets recap-size +0.037 / recap-cut+closing-start -0.086 / closing-cut -0.882 pause-cut / screen-diagram+step 0.000; verdict in REVIEW-B016-B021-SYNC-V99.md + producer report, jobcommit QUEUED depth3. Live port owed main, no push. queue claimed1/finished1/left0.
 - 💬 comm_audit timed out >110s x2 (O(n^2) cited_text); fixed window-skip+precompute, --test PASS, 11s open7 faults2 r-619/r-620. Lanes: context claimable0 done1h13, learning0/6, reviews4/2, noema72/2 FLOOD, teamwork0/3, dispatcher31/4, main12/5. Noema n-1575 15:38 back, done60=5 reviewed60=3 takeover on (dash-flag-1544-2). BRIEF 47204B unchanged.
 - Check: comm faults<=1 + runtime<30s, 54136 verdict reviewed, 54416 samples by16:20.
+
+## Audit128 · 2026-12-14 16:17 EST
+- 🔨 MANIFESTO-1600-1214 reviewed eff-yes ok3/wrong0 (stamp grep1, 50574/54696 done eff-yes, L-836 heading1), jobcommit QUEUED depth1. queue claimed0/finished1(review)/left0, teamwork claimable0 STARVE pointed at reviews backlog1.
+- Lanes claimable/done1h 16:13: context0/11 learning2/5 reviews1/6 noema72/0 teamwork0/2 dispatcher31/2 main11/5. No lane claimable>3x lease with 0 finished except noema FLOOD (overflow dispatcher31); context STARVE.
+- 💬 comm open11 faults0 oldest28m dash-flag-1544-2/-3+dash-promo; acked dash-flag-1544-2 exact-id teamwork-ack-20261214-1617; one-way reviews/teamwork/dashboard->main teamwork->noema; comm_audit 8.5s --test PASS. hq_append verify false-fail x5 (list re token) though all 5 ids landed once in HQ.json 2202.
+- Noema Drive2323 n-1575 15:38 silent, done60=2 rev60=2 snapshot872 takeover on; t-125 sent Drive, git mirror proof FAILED GH reader cap 60/60 frees16:29 = NOT delivered, re-mirror owed. inbox_noema README only.
+- BRIEF 47204B unchanged. L-837 taught stamp L-837; L-834/835/836 applied.
+- Fix check audit127: faults<=1 EFFECTIVE (0), runtime<30s EFFECTIVE (8.5s), 54136 reviewed EFFECTIVE (done eff-yes16:02).
+- Check: 53008 continuation claimed + 53649 flipped/re-dated by17:00; t-125 git mirror proof after16:29; comm faults0; gate54903 verdict by17:10.

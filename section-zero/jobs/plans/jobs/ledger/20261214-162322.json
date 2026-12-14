@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "ESC-GITMAIL-1545",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-GITMAIL-1545.md",
+   "hq/GITMAIL_PILOT.md",
+   "jobs/ctx/54536.md"
+  ],
+  "lines_added": 181,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ESC-GITMAIL-1545.md": [
+    0,
+    1478
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "GITMAIL_PILOT measured go/no-go + pull_hq O(history) audit, row 54536 done-unreviewed",
+  "enqueued_at": 1797283288.084332
+ },
+ {
+  "job_id": "SYNC-MERGE-1622",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54576.md",
+   "jobs/ctx/54863.md",
+   "jobs/ctx/54903.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1623",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/panels_v5/spec_p10.json",
+   "context/units/unit-06/panels_v5/tips_p09.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 917,
+  "lines_removed": 525,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
