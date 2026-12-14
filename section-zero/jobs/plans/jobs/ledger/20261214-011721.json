@@ -1,0 +1,178 @@
+[
+ {
+  "job_id": "REVIEW-LEARN-0113-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/x-REVIEW-LEARN-0113-2.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review 3627/3630/3631 effective yes ok4/partial1 each, flipped done",
+  "enqueued_at": 1797228878.5390434
+ },
+ {
+  "job_id": "ATOM-B083-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32924.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "returned pending: depends_on B083 picture nodes not landed (b083-086a skeleton only, blob e805afba); no label enqueued",
+  "enqueued_at": 1797228896.5888002
+ },
+ {
+  "job_id": "ATOM-B049-2-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32524.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "park gated: B049 background held behind AUDIO-BASE-100 (re-audit 01:01 FAIL row 31990), no staging enqueue",
+  "enqueued_at": 1797228901.217497
+ },
+ {
+  "job_id": "DASH-PLANREADY-DIVERGE-0013",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10398.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review eff-yes ok4 wrong1 teamwork audit98",
+  "enqueued_at": 1797228905.273408
+ },
+ {
+  "job_id": "XCHK-CADENCE-2329",
+  "author": "ravi",
+  "files": [
+   "context/reports/XCHK-CADENCE-2329.md",
+   "jobs/ctx/31514.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "XCHK-CADENCE-2329.md": [
+    0,
+    578
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fresh xchk 6/6 + cadence owner teamwork audit98",
+  "enqueued_at": 1797228910.0791218
+ },
+ {
+  "job_id": "UPDF-APPLY-U03-17",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27857.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797228916.8484876
+ },
+ {
+  "job_id": "GATE-REVIEW-ALLOC-0113",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/19800.md",
+   "jobs/ctx/22823.md",
+   "jobs/ctx/33618.md",
+   "jobs/ctx/3625.md",
+   "jobs/ctx/3626.md",
+   "jobs/ctx/5674.md",
+   "jobs/ctx/ESC-FIRST-2240-R.md"
+  ],
+  "lines_added": 209,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review alloc gate row + 6 verdicts REV-0113",
+  "enqueued_at": 1797228958.1495
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-011638.json"
+  ],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c2a0f15 ledger (4 jobs)",
+  "enqueued_at": 1797228998.9487283
+ },
+ {
+  "job_id": "SYNC-MERGE-0117",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10618.md",
+   "jobs/ctx/24282-R.md",
+   "jobs/ctx/29212-R.md",
+   "jobs/ctx/31809.md",
+   "jobs/ctx/33124.md",
+   "jobs/ctx/33338.md",
+   "jobs/ctx/33378.md",
+   "jobs/ctx/33458.md",
+   "jobs/ctx/3636.md",
+   "jobs/ctx/8464.md",
+   "jobs/ctx/GAPCLOSE-EXEC2111-1213-R.md",
+   "jobs/ctx/GATE-REVIEW-CLAIM-2343.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0117",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/lane_queue.py",
+   "plan/atoms/ATOM-B043-1.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -599,6 +599,11 @@ def test_review_claim():
             ok_oldest = (len(got2) == 1 and got2[0].endswith('920.md') and total2 == 5
                          and 'review_claimed_by' not in open(os.path.join(tmp2, '920.md')).read())  # dry-run stamps nothing
             print('CLAIMREVIEW-OLDEST', 'PASS' if ok_oldest else 'FAIL', got2, total2)
+            import subprocess
+            bad = subprocess.run([sys.executable, os.path.abspath(__file__), 'claim-review', '--help'], capture_output=True, text=True)
+            ok_bad = bad.returncode != 0 and 'unknown reviewer' in bad.stderr
+            print('CLAIMREVIEW-BADWHO', 'PASS' if ok_bad else 'FAIL', bad.returncode)
+            ok = ok and ok_bad
             ok = ok and ok_empty and ok_oldest
         finally:
             shutil.rmtree(tmp2)
@@ -613,6 +618,10 @@ if __name__ == '__main__':
     if a[0] == 'claim-review':
         if len(a) < 2: print('usage: lane_queue.py claim-review <who> [--n K] [--dry-run]', file=sys.stderr); sys.exit(2)
         who = a[1]; k = int(a[a.index('--n') + 1]) if '--n' in a else 1
+        # GATE-REVIEW-CLAIM-2343: any string used to claim ('--help' claimed
+        # row 9005 23:43, row 3639 01:14). Refuse unknown reviewers, claim 0.
+        if who not in LANES + ['dashboard'] and not (who.startswith('noema-') and who[6:] in SUBLANES):
+            print(f'claim-review: unknown reviewer {who!r}; valid: {LANES + ["dashboard"]} + noema-<sublane>', file=sys.stderr); sys.exit(2)
         dry = '--dry-run' in a
         got, skipped, backlog = claim_review_detailed(who, k, dry_run=dry)
         for pth in got: print(pth)

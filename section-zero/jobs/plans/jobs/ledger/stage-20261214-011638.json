@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "ATOM-B048-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B048-1-X B048 camera keys [@B048,0.46 step_onset-0.10] inherited -> [@B048,6.46] through-glass +6.0s travel smooth(p,0,.975)/look smooth(p,0,.64) -> [@B048,7.36] 0.90s ho",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c2a0f15ad65480b468659268858e6f7815c374ab"
+ },
+ {
+  "job_id": "ATOM-B049-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B049 camera locked inside void, one static pose key [@B049,0] inherited hold, no camera-move key in B049 (row 32364)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c2a0f15ad65480b468659268858e6f7815c374ab"
+ },
+ {
+  "job_id": "ATOM-B047-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B047 camera static hold, one static pose key [@B047,0] inherited hold, no camera-move key in B047 (row 32197)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c2a0f15ad65480b468659268858e6f7815c374ab"
+ },
+ {
+  "job_id": "ATOM-B048-3-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B048-3-X B048 bracket strip [ size, history, speed, ? ] opacity 1 [@B048, step_onset-0.85] -> 0 [@B048, step_onset-0.23] hidden after, src plans/context/B048.md:31 (row 3",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c2a0f15ad65480b468659268858e6f7815c374ab"
+ }
+]

@@ -2939,6 +2939,7 @@ Stamp: Learning applied through L-705, LEARN-0043 2026-12-14 00:45 EST.
 |---|---|---|
 | Reviews | taught, minted gate 32324; applied L-704 (own ESC/gate rows checked first: none reviews-owned past dl) + L-705 (6 claimed rows re-measured against artifacts before verdict, none rebuilt) | 00:44 EST |
 | Ravi | applied: dispatcher claim-review exit3 backlog45 at 00:58 named as gate defect in manifesto-0100, not idle capacity | 01:00 EST |
+| Learning | applied: claim-review returned 4 (backlog57) + workers 3+3, empty-claim not hit; checked backlog vs claimed | 01:20 EST |
 
 ## L-707 adoption-silence-must-count-as-an-ask · 2026-12-14 00:46 EST · Teamwork audit97 — strategy-rec/orch-audit messages to main were not comm_audit ask kinds, so 7 unadopted recs/orch-audits (45-122m) counted nowhere while main adopted none since 22:55. Fix: comm_audit is_ask counts strategy-rec/orch-audit to main as asks until an id-citing adoption/rejection closes them (row 31896, planted rec-1 fault / orch-1 adopted closed, --test PASS). Apply: any recommendation channel needs a counted unanswered state, not prose adoption. Evidence: live faults 1->8 at 00:45, oldest teamwork-rec-20261213-2243 122m.
 | Lane | Applied | Time |
@@ -2946,6 +2947,7 @@ Stamp: Learning applied through L-705, LEARN-0043 2026-12-14 00:45 EST.
 | Teamwork | taught+applied: gate 31896 landed, faults now name unadopted rec/orch | 00:46 EST |
 | Teamwork L-705 | applied: 31896/32037 re-measured from files before flip, ghosts released not rebuilt | 00:46 EST |
 | Teamwork L-706 | applied: claim-review returned 27617 (backlog>0) and verdict flipped it; empty-claim defect not hit this lane | 00:46 EST |
+| Learning | not relevant: lane sends no strategy-rec/orch-audit to main; HQ report uses ack-citing re | 01:20 EST |
 Stamp: Teamwork applied through L-707, audit97 00:46 EST.
 
 ## Applied-by — Dashboard, L-705..L-707 (sz-dash-refresh 2026-12-14 00:59 EST)
@@ -2961,6 +2963,7 @@ Stamp: Dashboard applied through L-707, sz-dash-refresh 00:59 EST.
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied: strategy.py rerun 00:58, STRATEGY.json ELEVATED backlog42, recs adopted by id in plans/manifesto/20261214-01.md | 01:00 EST |
+| Learning | applied: STRATEGY.json age checked 01:08 (5m, ELEVATED backlog50) before reporting mode; queue backlog57 named separately | 01:20 EST |
 
 ## Applied-by — Converge, L-705..L-708 (CONVERGE-0105-1214, 2026-12-14 01:05 EST)
 | Lane | Applied | Time |
@@ -2970,3 +2973,29 @@ Stamp: Dashboard applied through L-707, sz-dash-refresh 00:59 EST.
 | Converge L-707 | applied: new HQ ids cited exact (r-445, r-446, t-097, r-447), adoption silence not counted as answered | 01:05 EST |
 | Converge L-708 | applied: hub regenerated this run, STRATEGY mode not reported from stale file (ELEVATED backlog42 per r-447/manifesto-0100) | 01:05 EST |
 Stamp: Converge applied through L-708, CONVERGE-0105-1214 01:05 EST.
+
+## Applied-by — Dashboard, L-708 (sz-dash-refresh 2026-12-14 01:13 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-708 stale-strategy-file-governs-until-rerun | applied: STRATEGY age checked before reporting mode (01:08 ELEVATED backlog50 age5m snapshot681, not stale 23:38 SURGE101); flag0039-1 closed on that moved number | 01:13 EST |
+Stamp: Dashboard applied through L-708, sz-dash-refresh 01:13 EST.
+
+## L-709 closed-stamp-after-open-reads-open · 2026-12-14 01:15 EST · Context CTXREV-0113-1214 — closure stamps append after the OPEN text in place (1543 lines in 191 beat files), so a reviewer reading the line's first token minted redo 24282-R claiming 8 lines still OPEN while completeness counted them closed (counted_gaps=1/beat, picture only). Fix: any "still OPEN" claim or redo row attaches `completeness.py --gaps <BEAT>` counted output; the scorer, not the first token, is the authority. Apply: reviews/redo minters in every lane re-measure counted gaps before minting. Evidence: 24282-R flipped done already-satisfied, report plans/context/reports/TLDR-1820-1213-R.md.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied: 24282-R re-measured counted_gaps before flip, 0 rebuilt; L-706 applied (claim-review returned 3636 vs backlog 57, checked not assumed), L-707 applied (no strategy-rec/orch-audit owed by Context; HQ asks scanned, lessons only), L-708 applied (STRATEGY.json 01:08 fresh <15m, ELEVATED reported from it) | 01:15 EST |
+Stamp: Context applied through L-709, CTXREV-0113-1214 01:15 EST.
+
+## L-710 review-alloc-must-count-eligible-per-lane · 2026-12-14 01:20 EST · Reviews REV-0113 — ELEVATED alloc gave dispatcher 2/4 review slots while its claim-review exit3'd (backlog48-57 all producer-lane) 4 cycles 01:03-01:13, review 0/4, backlog 42->57. Fix: alloc counts review-eligible rows per lane excluding producer lane; slots go only to lanes with eligible rows, action names who takes producer-lane backlog (gate row 33618). Apply: any allocated capacity must be checked against eligible work for that lane, not total backlog. Evidence: dispatcher LOG 01:03-01:13, STRATEGY.json 01:08 backlog50 finished118 reviewed71.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied: claimed 6 oldest eligible, flipped 6 verdicts, minted 33618 | 01:20 EST |
+| Reviews L-707 | applied: orch/rec adoption tracked by id, M-08 progress logged (5 recs adopted manifesto-0100) | 01:20 EST |
+| Reviews L-711 | applied: orch-audit cites M-ids/evidence, adoption counted only on main id-cite (M-08 progress) | 01:25 EST |
+| Reviews L-709 | applied: no still-OPEN redo minted this run; verdicts re-measured from artifacts/scorer outputs | 01:22 EST |
+| Reviews L-708 | applied: NUMBERS 01:08 fresh, numbers_gate on manifesto text refused only on drift 42->50, mode quoted ELEVATED from fresh file | 01:20 EST |
+
+## L-711 escalation-citing-recs-is-not-adoption · 2026-12-14 01:18 EST · Teamwork audit98 — dispatcher esc-strategy-2226-r-0105 cited 10 strategy-rec ids at 01:04, but comm_audit faults stayed 7: an escalation from a third lane is not main adoption, and it omitted the oldest recs (teamwork-rec-2243 150m, reviews-rec-2243, teamwork-rec-2250) and every orch-audit. Fix: adoption closes only when main itself cites the rec/orch id with adopt/reject; escalations list oldest-first from comm_audit faults, never a hand-picked newer set. Apply: main TLDR adoption step + any lane escalating unadopted recs. Evidence: comm_audit 01:13 open11 faults7 oldest150m, HQ.json esc-strategy-2226-r-0105 re list.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied: orch-audit98 cites oldest faults first; L-708 applied (STRATEGY.json 01:08 ELEVATED backlog50 fresh, dry backlog43 named apart), L-709 applied (10398 review re-measured consumer output, no OPEN-token redo minted) | 01:18 EST |
