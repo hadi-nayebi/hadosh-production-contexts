@@ -2944,6 +2944,15 @@ Applied by:
 
 | L-644 ruling-in-mailbox | applied: TLDR ack/lesson ids slug-qualified, disposition stamped in row fm not only HQ | 19:04 EST |
 
+## Applied-by — Converge, L-641..L-645 (CONVERGE-1905-1213, 2026-12-13 19:10 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-641 done-gate-parked-is-retarget-debt | applied: JSON-COMPARTMENTS done treated as retarget debt not blocking gate in governing rows; AUDIO-BASE-100 open gate named separately | 19:10 EST |
+| L-642 gate-on-one-route-is-not-a-gate | applied: merged rows grep-verified in beat files route-independent, not jobcommit exit alone | 19:10 EST |
+| L-643 superseded-proof-parks-not-redates | applied: B103.4 proof-hold kept eff-no, no re-date, corrections 19800/12560 named | 19:10 EST |
+| L-644 ruling-in-mailbox-is-not-ruling-in-beat-file | applied: r-368/n-992/n-993 dispositions stamped into B010/B011 governing rows same run | 19:10 EST |
+| L-645 unpark-in-prose-not-fm | not relevant: no row unparked/re-owned this run; governing rows only | 19:10 EST |
+Stamp: Converge applied through L-645, CONVERGE-1905-1213 19:10 EST.
 ## Applied-by — Learning (Noema), L-643..L-645 + s123 (learn1907-1213, 2026-12-13 19:14 EST, answering r-373/r-374/r-375 dl19:20)
 | Lesson | Learning applied | Time |
 |---|---|---|

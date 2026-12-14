@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT85-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT85-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/24882.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT85-1213.md": [
+    0,
+    337
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit85 expired pile parked, comm ack, L-643",
+  "enqueued_at": 1797205901.7126315
+ },
+ {
+  "job_id": "TLDR-1905-1213",
+  "author": "ravi",
+  "files": [
+   "context/B099.1.md",
+   "context/B099.2.md",
+   "context/B099.3.md",
+   "context/B100.1.md",
+   "context/B100.2.md",
+   "context/B100.3.md",
+   "context/B100.4.md",
+   "context/B100.md",
+   "context/B101.1.md",
+   "context/B101.2.md",
+   "context/B101.md",
+   "context/B102.1.md",
+   "context/B102.2.md",
+   "context/B102.3.md",
+   "context/reports/TLDR-1905-1213.md",
+   "jobs/ctx/12493.md",
+   "jobs/ctx/14443.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/25089.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "B099.1.md": [
+    12889,
+    13939
+   ],
+   "B099.2.md": [
+    13746,
+    14796
+   ],
+   "B099.3.md": [
+    12669,
+    13719
+   ],
+   "B100.1.md": [
+    13918,
+    14968
+   ],
+   "B100.2.md": [
+    13471,
+    14521
+   ],
+   "B100.3.md": [
+    12718,
+    13768
+   ],
+   "B100.4.md": [
+    10197,
+    10897
+   ],
+   "B100.md": [
+    14503,
+    15553
+   ],
+   "B101.1.md": [
+    16492,
+    17892
+   ],
+   "B101.2.md": [
+    9973,
+    10990
+   ],
+   "B101.md": [
+    13310,
+    14010
+   ],
+   "B102.1.md": [
+    8640,
+    9684
+   ],
+   "B102.2.md": [
+    10753,
+    11453
+   ],
+   "B102.3.md": [
+    10607,
+    11307
+   ],
+   "TLDR-1905-1213.md": [
+    0,
+    350
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close B099.1-B102.3 voice/staging gaps 37 citing 12810 done; re-own expired 12493/15108 dl19:40 14443 dl19:55",
+  "enqueued_at": 1797207011.3307078
+ },
+ {
+  "job_id": "SWEEP-1911",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-10/v2work/render/p06.proj.json"
+  ],
+  "lines_added": 270,
+  "lines_removed": 270,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

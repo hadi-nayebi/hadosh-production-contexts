@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-13 18:24 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-13 19:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **216** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **6385** files — done 3766 · to review 49 · running 4 · claimed 13 · pending 160 · deferred 1134 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 139 · ineffective 1 · machine-checked 16 · no-change 1 · parked 523 · pending-redo 1 · redo 3 · review-failed 92 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 361 · superseded 59 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
-- Ready to plan: **112 / 216** beats · average completeness 55.2%
+- Jobs: **6426** files — done 3797 · to review 54 · running 4 · claimed 9 · pending 165 · deferred 1134 · blocked 3 · blocked-asset 1 · done-partial 1 · done-skip 1 · duplicate 139 · ineffective 1 · machine-checked 16 · no-change 1 · parked 526 · pending-redo 1 · redo 3 · review-failed 92 · reviewed-effective 11 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 59 · waiting-boundary 2 · waiting-context 4 · waiting-hadi 18 · withdrawn 12
+- Ready to plan: **109 / 216** beats · average completeness 55.2%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -85,22 +85,22 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 6 | RECIPE-STYLE-B001-B005 (18:26) |
-| 2 | 1D | B009–B020 | 12/12 | 89 | 12 | 0 | UPDF-99-U02-1600 (18:18) |
+| 1 | Opening | B001–B008 | 8/8 | 82 | 1 | 3 | MANIFESTO-1900-1213 (19:05) |
+| 2 | 1D | B009–B020 | 12/12 | 89 | 9 | 3 | CONVERGE-1905-1213 (19:08) |
 | 3 | 2D | B021–B035 | 15/15 | 88 | 15 | 0 | UPDF-DESC-U03-MOVES (18:25) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | TX-U04-EAR-CHECK (18:26) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | UPDF-MATCH-U05 (18:25) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | GAP-1848-R (18:48) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-REV1708-1213 (18:55) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | REVIEW-N-CLOSURES-0103 (16:52) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | REF-U05-ARROW-COUNTS (16:22) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 8 | 1 | LAYER-B063-4 (18:26) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 8 | 1 | GAPCLOSE-MAIN1855-1213 (19:02) |
 | 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B071-2 (18:26) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-MATCH-U07 (17:32) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | CTX-HAND-B082d>B083 (11:44) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | UPDF-MATCH-U10V2 (18:17) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | TLDR-1742-1213 (17:52) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | UPDF-MATCH-U10V1 (11:16) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-HAND-B094g>B094h (05:45) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 4 | 2 | GAPCLOSE-MAIN1635-1213 (18:06) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 3 | UPDF-FIX-U14V1 (18:08) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 100 | 2 | 3 | UPDF-FIX-U14V1 (19:05) |
 | 17 | Prediction | B109–B109 | 1/1 | 100 | 1 | 0 | LANDING-OWED-0059 (18:22) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 18:28 PDF-PRIORITY-1815 (ALL, done)
-- 18:26 TEAMWORK-AUDIT84-1213 (-, done-unreviewed)
-- 18:26 TX-U04-EAR-CHECK (B036, done)
-- 18:26 LAYER-B063-4 (B063, done)
-- 18:26 LAYER-B065-3 (B065, done)
-- 18:26 LAYER-B071-2 (B071, done)
-- 18:25 UPDF-DESC-U03-MOVES (B021-B036, done)
-- 18:25 UPDF-U04-VERSION-FIELD-0243 (B048, done)
-- 18:25 UPDF-U03-EVIDENCE-FIX (B035.1, done)
-- 18:24 CTX-AUD-B007 (B007, done)
+- 19:10 GAPCLOSE-MAIN1905-1213 (, done-unreviewed)
+- 19:08 CONVERGE-1905-1213 (B009, done)
+- 19:07 TOOLS-UPDATED-TZ-GUARD (, done)
+- 19:07 READER-CAP-ATTRIB (, done)
+- 19:05 MANIFESTO-1900-1213 (B001, done-unreviewed)
+- 19:05 GAPCLOSE-FWD1903-1213 (B106, done-unreviewed)
+- 19:03 CTX-AUD-B011 (B011, done-unreviewed)
+- 19:03 GAPCLOSE-EXEC1901-1213 (, done-unreviewed)
+- 19:02 CTX-AUD-B003 (B003, done)
+- 19:02 CTX-AUD-B010 (B010, done)
 
 ## Cross-project
 
