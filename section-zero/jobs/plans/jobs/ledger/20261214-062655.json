@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "CTXREV-0613-1214",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/B049.md",
+   "context/reports/ANCHOR-U05-P1.md",
+   "context/reports/ANCHOR-U05-P100.md",
+   "context/reports/ANCHOR-U05-P104.md",
+   "context/reports/CTXREV-0613-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/45011.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B048.md": [
+    54074,
+    57432
+   ],
+   "B049.md": [
+    212216,
+    214358
+   ],
+   "ANCHOR-U05-P1.md": [
+    0,
+    243
+   ],
+   "ANCHOR-U05-P100.md": [
+    0,
+    249
+   ],
+   "ANCHOR-U05-P104.md": [
+    0,
+    249
+   ],
+   "CTXREV-0613-1214.md": [
+    0,
+    226
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor U05 P1/P100/P104 verbatim + anchor_check.py",
+  "enqueued_at": 1797247308.4832752
+ },
+ {
+  "job_id": "ESC-ROWMINT-GATE-0610",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ROWMINT-GATE-0610.md",
+   "jobs/ctx/44931.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ROWMINT-GATE-0610.md": [
+    0,
+    1137
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "rowmint fresh-head collision gate: --row refused exit9, auto repick, --test PASS",
+  "enqueued_at": 1797247442.8914733
+ },
+ {
+  "job_id": "ESC-ALT2-B002-APPLY-0610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44811.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B002 alt-u01-2 already landed staging 0d241fc5 via 41331 attempt, verified pace5.06 ASR WER0 validator0, no duplicate",
+  "enqueued_at": 1797247444.4444833
+ },
+ {
+  "job_id": "SYNC-MERGE-0626",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25937.md",
+   "jobs/ctx/26017.md",
+   "jobs/ctx/41331.md",
+   "jobs/ctx/41371.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0626",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/public_work/target_panels_clean/_drawn_text.json"
+  ],
+  "lines_added": 713,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

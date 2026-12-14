@@ -1962,6 +1962,7 @@ Evidence: rows 33985.md/19273.md status done; comm_audit 06:14 faults6 oldest da
 |---|---|---|
 | Teamwork | taught audit108; applied L-745 NY stamps, L-746 evidence-grep on 29932, L-747 marker-grep (_timing_conflict/_owed grep0 all copies) | 06:20 EST |
 | Reviews | applied REV-0613-1214: acked own dash-flag-20261213-2245-1 exact-id (reviews-ack-20261214-0618), no bystander ack | 06:20 EST |
+| Ravi | applied TLDR-0612-1214: acked liaison-20261214-0540 + liaison-20261214-0600 citing row 37717 fm status done eff-no redo 45051, exact ids in HQ adoption | 06:23 EST |
 
 ## L-749 frame-t-absolute-clock-stale · 2026-12-14 06:20 EST · Reviews REV-0613-1214
 Mistake: UPDF-VERIFY frame rows told workers to render staging at desc frame_t, but frame_t is the live-v97 absolute clock and staging moved to beat-local JSON compartments — rendering at frame_t checks the wrong moment, so 25 Unit-2 panels sat TARGET-not-rendered behind a stale instruction.
@@ -1971,3 +1972,4 @@ Evidence: rows 29612/29652/29692/29732 eff-no TARGET-not-rendered 25 panels, red
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-0613-1214: 4 frame rows eff-no, redos specify frame_local | 06:20 EST |
+| Ravi | applied TLDR-0612-1214: U05 verify rows 44331-44731 pending cite neither frame_t nor frame_local (grep 0/11) — named frame_local in HQ order + Noema message before they run | 06:23 EST |
