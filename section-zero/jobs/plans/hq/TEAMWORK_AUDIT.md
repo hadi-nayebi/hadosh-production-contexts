@@ -813,3 +813,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Noema: done1h44 (lane_queue), json_writes shared 0, takeover on (gate-blocked); t-085 verified Drive HQ1435, Unit 2 panel film question.
 - Fix check audit84: expired PASS did not hold (REFUSED3 18:48) NOT EFFECTIVE, fixed audit85 by parking superseded proof (L-643); comm 23->24 NOT EFFECTIVE (new liaison asks), oldest acked this run.
 - Check: expired gate PASS held + 12590 claimed/flipped by 19:30 + comm oldest < dash-flag-1344-2 by 19:45 EST; 24882 verdict.
+
+## Audit 86 — 2026-12-13 19:21 EST
+🔨 output: row25129 TEAMWORK-AUDIT86-1213 (row23963 U14 panels delivered Drive stage_assets/UPDF-U14-PANELS 1pKevf8UeqeWjwMUWhBIU_y39hEl4sZ-F 15 files manifest size+id 14/14 sha256 09a0d6cf; 13342 unparked status claimed dl20:15; expired gate REFUSED 13342/22536 -> PASS; 12314 re-owned dispatcher dl19:50). queue: claimed 0 / finished 0 / left 0 (self-minted, queue empty).
+- Lane table 19:21: context claimable54 done1h7, learning8/11, reviews0/4, noema33/51 held347, teamwork0/2, dispatcher44/0 claimed1, main9/11 — dispatcher 44 claimable 0 finished is the fault; fix: HQ order claim 12314 dl19:50 then 12590 dl19:30.
+- 💬 comm_audit 19:14 open25 oldest dash-promo-1314 357m -> 19:23 open24 oldest dash-flag-1445-2 277m; one-way liaison->main dashboard->context/dispatcher teamwork->noema. Cause repeat: dashboard alarms unacked by receiver + delivery row owned by receiver (L-648). Fix: 2 oldest acked citing ids with terminal evidence; t-086 citing n-999.
+- Noema: Drive HQ1457 t-086 verified, done1h51, json_writes0, takeover on (r-379 criterion >=10 done + >=5 reviewed >=70%).
+- Fix check audit85: expired PASS did not hold (REFUSED 13342 19:16, 22536) NOT EFFECTIVE as a held state, both dispositioned audit86; comm oldest fell 354->277 EFFECTIVE.
+- Check: 13342 v3 assembly/flip by 20:15 + 12314 claimed by 19:50 + 12590 by 19:30 + comm oldest below dash-flag-1445-2 by 19:50 EST; 25129 verdict.

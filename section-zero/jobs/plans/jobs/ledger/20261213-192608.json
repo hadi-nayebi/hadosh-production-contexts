@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "REVIEW-B016-B021-SYNC-V99",
+  "author": "ravi",
+  "files": [
+   "context/B016.md",
+   "jobs/ctx/24969.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B016.md": [
+    32612,
+    32600
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1913 drift report + verdicts + L-647",
+  "enqueued_at": 1797207772.3059182
+ },
+ {
+  "job_id": "UPDF-MATCH-U05",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U05.md",
+   "context/units/unit-05/v5work/run_slot.sh",
+   "jobs/ctx/8494.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-MATCH-U05.md": [
+    1783,
+    3536
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "deferred",
+  "what": "Unit 5 storyboard v5: P12-P27 on film held-frame arrangement, fresh check 27/27, gate PASS, score 79 (cap L-465), deferred to Hadi re-review",
+  "enqueued_at": 1797207792.4171894
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT86-1213",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT86-1213.md",
+   "context/reports/UPDF-U14-PANELS-DELIVERY.md",
+   "hq/HQ.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/25129.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT86-1213.md": [
+    0,
+    501
+   ],
+   "UPDF-U14-PANELS-DELIVERY.md": [
+    0,
+    528
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit86: 23963 U14 panels Drive-delivered, 13342 unparked dl20:15, expired gate PASS, comm acks, L-648",
+  "enqueued_at": 1797207827.295036
+ },
+ {
+  "job_id": "SYNC-MERGE-1926",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "jobs/ctx/8434.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B013.md": [
+    34547,
+    34567
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1926",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/panels_v3/p08.json",
+   "context/units/unit-09/panels_v3/p09.json",
+   "context/units/unit-10/v2work/render/p06.proj.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
