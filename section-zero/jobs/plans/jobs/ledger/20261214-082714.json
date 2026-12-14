@@ -1,0 +1,270 @@
+[
+ {
+  "job_id": "CTXREV-0813-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P120.md",
+   "context/reports/ANCHOR-U05-P121.md",
+   "context/reports/CTXREV-0813-1214.md",
+   "jobs/ctx/46922.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P120.md": [
+    0,
+    331
+   ],
+   "ANCHOR-U05-P121.md": [
+    0,
+    299
+   ],
+   "CTXREV-0813-1214.md": [
+    0,
+    451
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "CTXREV-0813 anchors P120/P121 + review 46749 + anchor_check duplicate gate",
+  "enqueued_at": 1797254353.5940726
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-11",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "context/reports/UPDF-APPLY-U05-11.md"
+  ],
+  "lines_added": 271,
+  "lines_removed": 244,
+  "beat_bytes": {
+   "B056.md": [
+    155904,
+    218793
+   ],
+   "UPDF-APPLY-U05-11.md": [
+    0,
+    2897
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B056 to approved Unit 5 v7 panels P26/P114/P27/P141, 239 superseded stamps, done-unreviewed",
+  "enqueued_at": 1797254409.1471822
+ },
+ {
+  "job_id": "UPDF-APPLY-U05-10",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/UPDF-APPLY-U05-10.md"
+  ],
+  "lines_added": 384,
+  "lines_removed": 356,
+  "beat_bytes": {
+   "B055.md": [
+    173069,
+    269424
+   ],
+   "UPDF-APPLY-U05-10.md": [
+    0,
+    3550
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B055 to approved Unit 5 v7 PDF, 335 superseded stamps, citegate 0",
+  "enqueued_at": 1797254450.7618203
+ },
+ {
+  "job_id": "ANCHOR-U05-P9",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P9.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P9.md": [
+    0,
+    436
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P9 done-unreviewed: Unit 5 approved panel P9 settled into B051.md verbatim",
+  "enqueued_at": 1797254452.0595791
+ },
+ {
+  "job_id": "ANCHOR-U05-P122",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/reports/ANCHOR-U05-P122.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B052.md": [
+    203963,
+    211452
+   ],
+   "ANCHOR-U05-P122.md": [
+    0,
+    292
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit 5 approved panel P122 into B052.md verbatim desc_v7 + narration, film today row 41571, citegate 0",
+  "enqueued_at": 1797254452.9153352
+ },
+ {
+  "job_id": "ANCHOR-U05-P10",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/reports/ANCHOR-U05-P10.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U05-P10.md": [
+    0,
+    304
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P10 done-unreviewed: Unit 5 approved panel P10 settled into B052.md",
+  "enqueued_at": 1797254561.0607345
+ },
+ {
+  "job_id": "ANCHOR-U05-P105",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/reports/ANCHOR-U05-P105.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B053.md": [
+    240109,
+    244562
+   ],
+   "ANCHOR-U05-P105.md": [
+    0,
+    426
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor approved Unit 5 panel P105 into B053.md",
+  "enqueued_at": 1797254564.772783
+ },
+ {
+  "job_id": "ANCHOR-U05-P13",
+  "author": "ravi",
+  "files": [
+   "context/B052.1.md",
+   "context/reports/ANCHOR-U05-P13.md",
+   "jobs/ctx/43131.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B052.1.md": [
+    12624,
+    15947
+   ],
+   "ANCHOR-U05-P13.md": [
+    0,
+    495
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U05-P13 done-unreviewed: P13 approved panel block into B052.1.md",
+  "enqueued_at": 1797254679.7630708
+ },
+ {
+  "job_id": "UPDF-VERIFY-U05-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/44451-R.md",
+   "jobs/ctx/44451.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REVIEW effective:no stale FAIL, P121/P9 landed 08:19-20, redo 44451-R",
+  "enqueued_at": 1797254682.2875202
+ },
+ {
+  "job_id": "ANCHOR-U05-P124",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "context/reports/ANCHOR-U05-P124.md",
+   "jobs/ctx/43011.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ANCHOR-U05-P124.md": [
+    0,
+    462
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor approved Unit 5 panel P124 into B052.md verbatim from desc_v7 + narration, film-today row 41571",
+  "enqueued_at": 1797254686.1867745
+ },
+ {
+  "job_id": "SYNC-MERGE-0827",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43051.md",
+   "jobs/ctx/43171.md",
+   "jobs/ctx/43291.md",
+   "jobs/ctx/43331.md",
+   "jobs/ctx/46702.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0827",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
