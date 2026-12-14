@@ -1,13 +1,7 @@
-# ATOM-B042-1 — pulse on B042 houseboat/cutter → WAITING-CONTEXT (5853 take not on staging); no new key, re-time only
-- Asked: one pulse for the named object (peak = stressed onset −20 ms, ≥0.5 s from any other cue, object on screen).
-- Source row: plans/context/B042.md:71 open_questions[1] (rings exist, pair.py L8-15, staggered houseboat then cutter) — times there are context only, not current clock.
-- Current staging (muse/sz-next head 6e1b5cb, stage/state.json rem: b040-045.json 50b53a7c, b036-040.json in rem, B042_ravi.wav 69a6c5a2; mirror work/alt-land-b082-mirror hash-checked equal):
-  - B042 284.0→286.666 in b040-045.json; both pulses ALREADY exist in system/scenes/section-zero/b036-040.json:
-    signals["pulse-houseboat-b042"] at [say-houseboat-b042, −0.15], attack 0.15 → peak 284.44 (onset 284.46 − 20 ms)
-    signals["pulse-cutter-b042"] at [say-cutter-b042, −0.15], attack 0.15 → peak 285.62 (onset 285.64 − 20 ms); gap 1.18 s ≥ 0.5 ✓
-  - Anchors are absolute: b036-040.json events (L7620-7621) "say-houseboat-b042": 284.44, "say-cutter-b042": 285.62 — derived from the OLD take (EXEC-B042 T0).
-- Blocker: SKEL-FIX-B042-PACE (row 5853, done-unreviewed) replaced the B042 take (new sha256 1e558855…, clip 283.929687, speed 115) and shifts B042 start to 283.929687; enqueued 1797057505604-SKEL-FIX-B042-PACE, NOT landed (rem fragment/wav still old blobs). The two event times will be wrong once it lands.
-- Planned change after 5853 lands (no new signal key — adding one would duplicate a mention):
-  b036-040.json events["say-houseboat-b042"] and events["say-cutter-b042"] = (new stressed onset of "HOUSE-boat"/"CUT-ter" in placed B042_ravi.wav, film time) − 0.020, measured by 10 ms RMS+HF scan; keep the ≥0.5 s gap and update each signal's "mention"/"sync" text.
-- Verify: on a mirror at the landed head, `git hash-object` of B042_ravi.wav = new take; recompute onsets; peaks = onset−0.020 ±1 frame; tools/validate_scene.py 0 errors; 390 px still at each peak (review.py --time --scale).
-- Status: waiting-context, waiting_for: 5853 landing on muse/sz-next. No EXEC row yet.
+# ATOM-B042-1 — B042 houseboat/cutter pulses, beat-local re-time (compartment form)
+- Asked: one pulse per named object on B042 ("Look at the houseboat and the cutter."), peak 20 ms before the stressed-syllable onset in the current Ravi take, peaks ≥0.5 s apart, only while the pair picture is on screen. No new/duplicate key: both pulses already exist; this atom re-times/verifies them.
+- Source: plans/context/B042.md:71 open_questions[1] (tip rings exist, staggered houseboat then cutter, flower/pair.py L8-15); wording src: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:15 (B042 line).
+- Target: B042 compartment in system/scenes/section-zero/b040-045.json (muse/sz-next). EXEC first confirms the fragment holds beat B042 with its current take; if absent, leave the EXEC row pending with that cause.
+- Exact change (beat-local only; no absolute film second anywhere): measure stressed onsets of "HOUSE-boat" and "CUT-ter" inside the B042 take (10 ms RMS+HF scan, offsets from the beat's speech onset); set each existing pulse signal's anchor to ["@B042", onset_offset − 0.020 − attack] so its peak lands at onset − 0.020, keeping attack/release and the ≥0.5 s peak gap; update each signal's why/mention text citing B042.md:71 + TRANSCRIPT_LOCKED.md:15, and src on the beat/layer pointing at that transcript line. Cross-beat items, if any, anchor ["@B042", offset] only. Never edit b036-040.json or the player.
+- If both peaks already sit at onset − 0.020 (±1 frame) in beat-local form, EXEC makes no JSON change and reports the measured offsets as a no-op.
+- Verify: tools/validate_compartments.py + tools/validate_scene.py 0 errors; 390 px still at each peak (review.py --scale) showing the ring on the named tip; identity pair (2 renders, framemd5 equal) if picture bytes change. EXEC applies via stage_writer.py enqueue only, then mints ATOM-B042-1-V.

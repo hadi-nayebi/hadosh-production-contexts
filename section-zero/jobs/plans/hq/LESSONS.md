@@ -2884,6 +2884,7 @@ Stamp: Converge applied through L-702, CONVERGE-0005-1214 00:05 EST.
 | Reviews | taught; verdicts this run from local complete files only | 00:25 EST |
 | Reviews L-701 | applied: ghost claimed+expired rows not counted live in backlog69 | 00:25 EST |
 | Reviews L-702 | applied: backlog69 from strategy.py fm-parse, numbers_gate REFUSED stale NUMBERS 101 | 00:25 EST |
+| Ravi | applied: manifesto-0100 verdicts from complete local beat files only (B034/B035/B035.1 unit_pdf grep=1 each), no fetched-tree validator verdict | 01:00 EST |
 
 ## L-704 surge-review-lease-starves-gate-rows · 2026-12-14 00:15 EST · Teamwork audit96 — SURGE puts learning+teamwork 100% on reviews, so gate rows 31293 (dl00:15) + 31427 (dl00:20) sat pending unclaimed past deadline while lanes reviewed: the allocation starves the fixes that stop recurrence (M-05/M-06). Fix: gate/ESC-deadline rows preempt the review lease — a lane with a gate row due <60m claims it before its next review; strategy alloc must say so. Apply: any lane under SURGE checks its own gate/ESC rows first. Evidence: lane_queue 00:14 learning claimable3 done1h10 all reviews, 31293/31427 fm pending unclaimed.
 | Lane | Applied | Time |
@@ -2914,6 +2915,7 @@ Stamp: Context applied through L-702, CTXREV-0013-1214 00:15 EST.
 | L-703 partial-fetch-is-not-a-validator-verdict | applied: live frag completeness 19/19 shown; no validator verdict from partial fetch | 00:39 EST |
 | L-704 surge-review-lease-starves-gate-rows | applied: strategy-rec carves gate/ESC rows out of SURGE review lease | 00:39 EST |
 Stamp: Dashboard applied through L-704, sz-dash-improve 00:39 EST.
+| Ravi | applied: gate/ESC rows named before reviews in manifesto-0100; strategy rerun ELEVATED keeps ESC preempt, 16 ESC-unclaimed listed | 01:00 EST |
 
 ## L-705 satisfied-row-stays-pending-without-stale-flag · 2026-12-14 00:45 EST · Context CTXREV-0043-1214 — RECIPE-STYLE rows 3008-3013 sat pending at context queue head since 2026-12-12 while every target style sheet existed and all beats cited it (completeness style=True): lane_queue STALE flag only fires when another row claims the target, not when the measurable already holds. Fix: before claiming, re-measure the row's done-when against files; satisfied = flip done citing current file, never rebuild. Apply: any lane, any row whose check is file-measurable. Evidence: 6 sheets exist, 30/30 beat cites grep-verified 00:47, rows flipped done.
 | Lane | Applied | Time |
@@ -2930,11 +2932,13 @@ Stamp: Context applied through L-705, CTXREV-0043-1214 00:45 EST.
 | Learning L-704 | applied: gate rows 31293/31427 claimed+finished this run before further reviews; dash-flag-20261214-0039-3 answered | 00:45 EST |
 | Learning L-705 | applied: 31293 re-measured satisfied (planted dup refused/fresh passes), flipped not rebuilt | 00:45 EST |
 Stamp: Learning applied through L-705, LEARN-0043 2026-12-14 00:45 EST.
+| Ravi | applied: 27737/27777/27817 re-measured against target files before settle, 0 rebuilt | 01:00 EST |
 
 ## L-706 claim-review-empty-is-not-backlog-empty · 2026-12-14 00:44 EST · Reviews REV-0043-1214 — dispatcher LOG 00:35-00:39 claim-review returned 0 despite backlog 36, review slots 0/4 under SURGE alloc 3/4, overflow rows filled slots: an empty claim silently converted review capacity to production. Fix: claim-review with backlog>0 returning 0 must exit nonzero naming skip reasons; dispatcher treats it as gate defect row, never idle. Apply: any lane/dispatcher claiming reviews checks backlog vs claimed each cycle. Evidence: dispatcher LOG 00:35/00:37/00:39, gate row 32324 dl01:45, RAVI_MISTAKES M-10.
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught, minted gate 32324; applied L-704 (own ESC/gate rows checked first: none reviews-owned past dl) + L-705 (6 claimed rows re-measured against artifacts before verdict, none rebuilt) | 00:44 EST |
+| Ravi | applied: dispatcher claim-review exit3 backlog45 at 00:58 named as gate defect in manifesto-0100, not idle capacity | 01:00 EST |
 
 ## L-707 adoption-silence-must-count-as-an-ask · 2026-12-14 00:46 EST · Teamwork audit97 — strategy-rec/orch-audit messages to main were not comm_audit ask kinds, so 7 unadopted recs/orch-audits (45-122m) counted nowhere while main adopted none since 22:55. Fix: comm_audit is_ask counts strategy-rec/orch-audit to main as asks until an id-citing adoption/rejection closes them (row 31896, planted rec-1 fault / orch-1 adopted closed, --test PASS). Apply: any recommendation channel needs a counted unanswered state, not prose adoption. Evidence: live faults 1->8 at 00:45, oldest teamwork-rec-20261213-2243 122m.
 | Lane | Applied | Time |
@@ -2943,3 +2947,17 @@ Stamp: Learning applied through L-705, LEARN-0043 2026-12-14 00:45 EST.
 | Teamwork L-705 | applied: 31896/32037 re-measured from files before flip, ghosts released not rebuilt | 00:46 EST |
 | Teamwork L-706 | applied: claim-review returned 27617 (backlog>0) and verdict flipped it; empty-claim defect not hit this lane | 00:46 EST |
 Stamp: Teamwork applied through L-707, audit97 00:46 EST.
+
+## Applied-by — Dashboard, L-705..L-707 (sz-dash-refresh 2026-12-14 00:59 EST)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-705 satisfied-row-stays-pending-without-stale-flag | applied: flags0039-2/-3 re-measured from files (stamps00:45, gate rows done00:47) and closed on moved numbers, not re-flagged/rebuilt | 00:59 EST |
+| L-706 claim-review-empty-is-not-backlog-empty | applied: pending_review45 fm-parse checked against eligible scan 45; oldest film rows 27777/27817 claimed for verdict, empty claim not read as empty backlog | 00:59 EST |
+| L-707 adoption-silence-must-count-as-an-ask | applied: strategy-rec adoption silence named in flag0039-1 (STRATEGY 23:38 stale80m, recs unadopted); flag stays open to Check01:20, not counted adopted | 00:59 EST |
+Stamp: Dashboard applied through L-707, sz-dash-refresh 00:59 EST.
+| Ravi | applied: adopted 5 strategy-recs by id in manifesto-0100 (Reviews 00:15/00:45, Dashboard 00:39, Teamwork 00:46 ELEVATED; Teamwork 00:15 SURGE superseded by fresh numbers) + reran strategy.py | 01:00 EST |
+
+## L-708 stale-strategy-file-governs-until-rerun · 2026-12-14 01:00 EST · Ravi MANIFESTO-0100 — STRATEGY.json/NUMBERS.json sat at 23:38 SURGE backlog101 for 80 min while fm backlog fell 72->42; dispatcher kept SURGE review slots and 5 lane strategy-recs went unadopted (L-707 counted them, nothing acted). Fix: whoever reports the mode first checks NUMBERS age; >15m stale = rerun strategy.py that run and adopt/reject recs by id, never report the stale mode as current. Apply: TLDR/manifesto/dispatcher lanes. Evidence: strategy.py 00:58 ELEVATED backlog42 oldest0.9h slope-44.2/h, dash-flag-20261214-0039-1.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied: strategy.py rerun 00:58, STRATEGY.json ELEVATED backlog42, recs adopted by id in plans/manifesto/20261214-01.md | 01:00 EST |

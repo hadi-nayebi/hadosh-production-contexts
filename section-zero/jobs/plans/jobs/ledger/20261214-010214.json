@@ -1,0 +1,196 @@
+[
+ {
+  "job_id": "ATOM-B095-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B095-1.md",
+   "plan/atoms/ATOM-B095-1.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B095-1.md": [
+    0,
+    908
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "plan atom: no text layer for locked silent B095, superseded picture named, no EXEC no-op",
+  "enqueued_at": 1797227955.2743719
+ },
+ {
+  "job_id": "ATOM-B088-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B088-1.md",
+   "jobs/ctx/33084.md",
+   "jobs/ctx/3676.md",
+   "plan/atoms/ATOM-B088-1.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ATOM-B088-1.md": [
+    0,
+    1058
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN-ATOM B088 space: void plan (locked U10 governs, dictionary cite superseded) + EXEC row 33084 held AUDIO-BASE-100",
+  "enqueued_at": 1797227963.3184862
+ },
+ {
+  "job_id": "MANIFESTO-0100-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0100-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "jobs/ctx/MANIFESTO-0100-1214-R.md",
+   "jobs/ctx/MANIFESTO-0100-1214.md",
+   "manifesto/20261214-01.md"
+  ],
+  "lines_added": 436,
+  "lines_removed": 295,
+  "beat_bytes": {
+   "MANIFESTO-0100-1214.md": [
+    0,
+    595
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: hourly manifesto 01:00 settle 27737/27777/27817 strategy ELEVATED L-708"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no ok3/wrong1 token MANIFESTO-0100 grep0 in target, redo MANIFESTO-0100-1214-R",
+  "enqueued_at": 1797227964.0763357
+ },
+ {
+  "job_id": "ATOM-B042-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B042-1.md",
+   "jobs/ctx/33124.md",
+   "jobs/ctx/3632.md",
+   "plan/atoms/ATOM-B042-1.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "ATOM-B042-1.md": [
+    0,
+    568
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B042 pulses beat-local compartment form; EXEC row 33124 minted; done-unreviewed",
+  "enqueued_at": 1797227978.3192775
+ },
+ {
+  "job_id": "ATOM-B094a-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B094a-1.md",
+   "jobs/ctx/33164.md",
+   "jobs/ctx/3677.md",
+   "plan/atoms/ATOM-B094a-1.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B094a-1.md": [
+    0,
+    629
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B094.1 space atom: void background under caption, locked Unit 10 hold supersedes ball-burst; EXEC row 33164 held AUDIO-BASE-100",
+  "enqueued_at": 1797227983.6848364
+ },
+ {
+  "job_id": "AUDIO-GATE-REDO-0015",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-GATE-REDO-0015.md",
+   "jobs/ctx/19720.md",
+   "jobs/ctx/31990.md",
+   "jobs/ctx/33211.md",
+   "jobs/ctx/33258.md",
+   "jobs/ctx/AUDIO-BASE-100.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "AUDIO-GATE-REDO-0015.md": [
+    0,
+    939
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "19720 parked dated, 19800 verified done-unreviewed, redos 33211/33258 minted+claimed for 24802/24842, AUDIO-BASE-100 re-audit FAIL stamp with exact blockers",
+  "enqueued_at": 1797228086.151173
+ },
+ {
+  "job_id": "SHARED-README-OVERWRITE-CHECK",
+  "author": "ravi",
+  "files": [
+   "context/reports/SHARED-README-OVERWRITE-CHECK.md",
+   "jobs/ctx/30919.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SHARED-README-OVERWRITE-CHECK.md": [
+    0,
+    1041
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "verdict: adda7e3b pure additions README +1/-0 CHANGELOG +3/-0, no line lost",
+  "enqueued_at": 1797228118.1181738
+ },
+ {
+  "job_id": "SYNC-MERGE-0102",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11552.md",
+   "jobs/ctx/30352.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0102",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

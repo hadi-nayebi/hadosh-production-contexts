@@ -7,12 +7,12 @@ owner: ravi
 lane: dispatcher
 claimed_by: main
 status: pending
-updated: "2026-12-13 23:17 EST"
+updated: "2026-12-14 01:01 EST"
 attempts: 0
 target_file: plans/context/LAYER1_BACKGROUND.md
 report: plans/manifesto/20261213-16.md MANIFESTO-1600
 tier: T0
-waiting_for: "re-owned dash-terminal 2026-12-13 23:17 EST: gate proof dl 2026-12-14 00:15 EST lane dispatcher after defect rows flip: 24602/24682/24762 done-unreviewed, 24802/24842 reviewed-ineffective (redo owed), 19720/19800 pending"
+waiting_for: "re-audit 2026-12-14 01:01 EST row 31990 AUDIO-GATE-REDO-0015: gate NOT 100%. Blockers: redo 33211 (24802 pulse anchor) + 33258 (24842 validator wiring) claimed dispatcher; 19720 AUDIO-MUSIC parked dated (live ear/push main-owned); 19800 done-unreviewed awaiting human ear + swap. Defect rows 24562/24642/24602/24682/24722/24762 status done. Flip done only after re-audit passes every check."
 claim_path: "lane_queue.py dispatcher first; gate row is the bottleneck, claim before self-minted work"
 ---
 
@@ -33,3 +33,5 @@ Audit 2026-12-13 18:47 EST: FAIL, gate stays claimed. Report plans/context/repor
 - 2026-12-13 22:04 EST TLDR-2157-1213: expired dl re-owned, proof owner named.
 
 - DASH-TERMINAL 2026-12-13 23:17 EST: flag2245-3 check23:15 passed, live unmoved; promo candidate HQ dash-promo-20261213-2318 handed to main; gate proof re-owned dl 2026-12-14 00:15 EST dispatcher. Flip done only after re-audit passes every check.
+
+- 2026-12-14 01:01 EST AUDIO-GATE-REDO-0015 (row 31990) re-audit stamp: FAIL, gate stays pending — exact blockers, no re-escalation of flag2339-1. Defect rows 24562/24642/24602/24682/24722/24762 = done. 24802/24842 reviewed-ineffective -> redos minted+claimed dispatcher: 33211 AUDIO-PULSE-ANCHOR-REDO (24562 done, B038 unblocked), 33258 AUDIO-VALIDATOR-BEATSTART-REDO (audio_anchor_check --selftest PASS 7/7 re-run 2026-12-14 01:01 EST, still no caller in plans/context/*.py or tools/*.py). 19720 AUDIO-MUSIC parked 2026-12-14 01:01 EST dated reason (live listen/push main-owned 31682/31722). 19800 AUDIO-B103-4 done-unreviewed 00:23 EST, ear-check + swap still owed. LAYER-BG rows stay parked behind this gate.

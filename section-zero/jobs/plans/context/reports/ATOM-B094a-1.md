@@ -1,0 +1,3 @@
+# ATOM-B094a-1 report
+STATS: gaps_closed=0 json_writes=0 rows_created=1
+CLAIMS: plan plans/plan/atoms/ATOM-B094a-1.md (12 lines, beat-local only, anchor ["@B094.1", 0], no absolute film second); locked Unit 10 TRANSCRIPT_LOCKED.md:33 + VISUAL_NARRATION_v3.md:93 P25 supersede job-cited pre-lock ball-burst — B094.1 is a hold on the full token-space view, atom adds shared void/space3d background under caption only; SKEL verified in local mirror work/30839-root b094e-094j.json (B094.1 caption on black); EXEC row 33164 ATOM-B094a-1-X pending waiting_for AUDIO-BASE-100; row 3677 flipped done-unreviewed. No GitHub/live edits.
