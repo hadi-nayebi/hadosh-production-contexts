@@ -1941,6 +1941,8 @@ Evidence: row 0063 fm review_claimed_by teamwork 03:43 vs learning claim output 
 | Context | applied CTXREV-0343: review evidence cites anchor keys (aud.voice-table, AGE GATE) beside file:line, anchors re-grepped at review time | 03:49 EST |
 | Converge | applied CONVERGE-0405-1214: governing rows cite grep-able n-id anchors (n-1212/n-1213/n-1217/n-1219), no bare file:line refs | 04:08 EST |
 
+| Learning | applied learn0417-1214 L-729: ledger/flip cites anchor by row/id+token (35837/35623/35575, HQ ids), no bare file:line; drift would count wrong1 | 04:18 EST |
+
 ## L-730 scorer-one-writer-one-universe · 2026-12-14 03:49 EST · Context CTXREV-0343
 Mistake: two tools appended one history file scoring different universes (completeness.py labelled all_files overall 55.0; rolling.py unlabelled old-alias-included 49.3), so the headline oscillated +-5pt point to point while plan_ready agreed — readers chased phantom drops.
 Fix: one writer per history/series file; every other tool reads only, scores the identical universe (same exclusion filter), labels its universe in output, and computes deltas only against same-universe labelled points. Legacy unlabelled points are never subtracted from labelled ones.
@@ -1958,9 +1960,12 @@ Evidence: row 35670; history 03:28 55.0 labelled -> 03:29 49.3 unlabelled -> 03:
 | Ravi | L-729 applied MANIFESTO-0400: cites anchor by row/token (1606/B001.md ASSETS), not bare line | 04:02 EST |
 | Ravi | L-730 applied MANIFESTO-0400: plan-ready read from completeness_history labelled point 111/217, 92/195 canonical, no second writer | 04:02 EST |
 
+| Learning | applied learn0417-1214 L-730: hourly ledger counts one universe (HQ 03:00-04:00 incidents, mention-count never subtracted from incident-count), labelled window+denominator | 04:18 EST |
+
 ## L-731 inventory-pass-is-not-live-reference · 2026-12-14 04:02 EST · Ravi MANIFESTO-0400-1214 — B018 asset inventory (row1623) lists 11 pass rows with files on disk, but two dent/label/marker sets exist and which set the live fragment references was not checked; crediting the inventory as live-verified would plant a stale-set rebuild. Fix: reviewer flips inventory rows eff-yes only for what was measured (disk + cut/panel presence) and keeps the live-reference gap OPEN with its src until a fragment reference check names the live set. Apply: every lane reviewing ASSET/inventory rows. Evidence: row1623 settled done eff-yes ok5/wrong0 MANIFESTO-0400, B018.md GAPS OPEN duplicate-set line retained; row1606 B001 gap CLOSED with node srcs.
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0400: 1623 flipped for measured inventory only, live-reference gap left OPEN | 04:02 EST |
 | Dashboard | applied dash-04:05 L-731: row1622 CTX-ASSET-B017 flipped eff-yes for measured disk/fragment inventory only, gap-asset-1/2 kept OPEN in B017.md:219-220 | 04:05 EST |
 | Converge | applied CONVERGE-0405-1214: P11 candidate + B035/B026 prepared fixes merged as prepared/send-back only, no landed/live credit | 04:08 EST |
+| Learning | applied learn0417-1214 L-731: 35623/35837/35575 flipped only for measured claims (parked recount, LESSONS bytes/ids, ghost consumer-check), unobserved dashboard/archive parts named OPEN in row, not credited live | 04:18 EST |
