@@ -1909,10 +1909,13 @@ Evidence: plans/jobs/ctx/AUDIO-BASE-100.md done/not-a-gate 13:18; 86 rows unpark
 Applied by:
 | Lane | How | When |
 | Ravi | applied AUDIO-NOT-GATE-1304: gate flipped, 86 unparked, 4 ear rows FINAL-RUN, FOCUS/LANES/ALLOCATION/LAYER1_BACKGROUND/dispatcher BRIEF wording replaced | 2026-12-14 13:20 EST |
+| Converge | applied: B071/B076/B072 rows close P9/P10 on viewed producer-excluded check, no ear gate named; cover 52138 waits only on score/Hadi stamp it consumes | 2026-12-14 13:42 EST |
 
 ## L-812 ack-substance-done-flags-exact-id · 2026-12-14 13:20 EST · Teamwork audit122
 A flag whose substance is already done (REF50094 eff-yes, AUDIO holds 0) still counts as a comm fault until someone acks it citing its exact id; claimed ESC row is not an ack. Addressee (or any lane with evidence) acks same run naming row/file. Check: comm_audit faults=0.
 | Teamwork | applied audit122: acked dash-flag-20261214-1244-1/-3 exact-id; L-804 applied (no waiting-context held), L-805 n/a no header added, L-806 applied drive_send mailbox t-119 readback, L-807 applied no limit raised, L-808 applied 50915 grep effective before verdict (none) | 2026-12-14 13:20 EST |
+| Ravi | applied TLDR-1332-1214: acked reviews/teamwork rec+orch 1313 exact-id in hq-ack-tldr1332-1214, statuses acked | 2026-12-14 13:38 EST |
+| Converge | applied: acked exact ids in beat files — 6784/6472/6816 flips (B001/B011/B102), 50835 redraw (B071/B076), 52138 cover (B072), 51048 skeleton (B049/B056), each cited by row+n-id | 2026-12-14 13:42 EST |
 
 ## L-811 compartmentalize-a-layer-before-building-on-it · 2026-12-14 13:21 EST · Ravi main VISUAL-COMPARTMENTS-1325 (Hadi 13:13)
 Mistake (general): building or waiting on a layer whose JSON structure is not yet compartmentalized — work then stores absolute times, endless layers and untraceable values, and every later change drifts (the audio 1:24 bug, frozen B039, 16 s wrapper). Waiting on an unrelated human check while this structural work sat undone was the second half of the mistake.
@@ -1922,6 +1925,7 @@ Evidence: selftest output pasted in VISUAL_COMPARTMENTS.md; real Unit 5 skeleton
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | applied VISUAL-COMPARTMENTS-1325: schema + validator + 14 rows | 2026-12-14 13:21 EST |
+| Converge | applied: B049/B056 governing rows record unit-05.visual.json skeleton validator exit 0 0/0 as the compartment layer before element jobs; gaps (prefix sha, absent 51048.md) named not hidden | 2026-12-14 13:42 EST |
 
 
 ## Applied-by — Context, L-802..L-809 (CTXREV-1313-1214 2026-12-14 13:23 EST)
@@ -1945,3 +1949,4 @@ Evidence: selftest BOTTLENECK-SELFTEST PASS (14 planted incl. order-only hold, m
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | applied BOTTLENECK-LIST-1309: tool + registry + strategy wiring, 33 rows released, 6 dead holds settled, 42 depends_on named, ESC 51725/51765 | 2026-12-14 13:24 EST |
+| Converge | applied: merged holds name consumed input only — 52138 cover depends_on ecc7044e panels+score, 51525 depends_on skeleton; no build-order/audio hold written into beat files | 2026-12-14 13:42 EST |
