@@ -1,0 +1,228 @@
+[
+ {
+  "job_id": "ANCHOR-U04-P13",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/reports/ANCHOR-U04-P13.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B044.md": [
+    94039,
+    95897
+   ],
+   "ANCHOR-U04-P13.md": [
+    0,
+    466
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ANCHOR-U04-P13 row 36917: UNIT 4 APPROVED PANEL P13 block in B044.md 5/5 verbatim desc_v7, visual=new, owning 37837+30025",
+  "enqueued_at": 1797241567.3152242
+ },
+ {
+  "job_id": "REVIEW-LEARN-0443-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/REVIEW-LEARN-0443-2.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 36117/36157/36197 UPDF-APPLY-U04-6/7/8 all effective yes (4/1/0, 5/0/0, 4/1/0)",
+  "enqueued_at": 1797241573.8241162
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-13",
+  "author": "ravi",
+  "files": [
+   "context/B048.md",
+   "context/reports/UPDF-APPLY-U04-13.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B048.md": [
+    48413,
+    51473
+   ],
+   "UPDF-APPLY-U04-13.md": [
+    0,
+    1655
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B048 to approved Unit 4 v7 P18, stamp contradicting governing lines",
+  "enqueued_at": 1797241576.8761184
+ },
+ {
+  "job_id": "GATE-REC-DEDUPE-0447",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40331.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint M-15 dedupe gate lane learning dl05:45 audit105",
+  "enqueued_at": 1797241586.9999785
+ },
+ {
+  "job_id": "TLDR-0442-1214",
+  "author": "ravi",
+  "files": [
+   "context/B107.3.md",
+   "context/B107.4.md",
+   "jobs/ctx/TLDR-0442-1214.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B107.3.md": [
+    2437,
+    2549
+   ],
+   "B107.4.md": [
+    3762,
+    3874
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 36277+36357 eff-yes; B107.3/B107.4 stale-owner re-anchor",
+  "enqueued_at": 1797241601.2226844
+ },
+ {
+  "job_id": "GATE-ADOPTION-ID-0416",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ADOPTION-ID-0416.md",
+   "jobs/ctx/38891.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "GATE-ADOPTION-ID-0416.md": [
+    0,
+    1062
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "LEARN-0443 wake reviews 36757/36797/37677 eff-yes 35877 eff-no-superseded-39731 + adoption exact-id gate planted PASS",
+  "enqueued_at": 1797241625.4120817
+ },
+ {
+  "job_id": "ANCHOR-U04-P11",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/40291.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-0443 eff-yes",
+  "enqueued_at": 1797241663.0888522
+ },
+ {
+  "job_id": "CTXREV-0443-1214",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/lane_queue.py",
+   "context/reports/CTXREV-0443-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/40251.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    46178,
+    46683
+   ],
+   "CTXREV-0443-1214.md": [
+    0,
+    556
+   ]
+  },
+  "steps": [
+   "?/done: ctxrev0443: queue 3/3 (39011 choreo-u03, 36917/36957 anchor p13/p14), backlog header claimable-by-lane L-738, curiosity B045"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "ctxrev0443: L-739 applied row, stamp L-739",
+  "enqueued_at": 1797241664.2822292
+ },
+ {
+  "job_id": "UPDF-FIX3-U14P11-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40131.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797241694.0941188
+ },
+ {
+  "job_id": "SYNC-MERGE-0449",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36317.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0449",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/hq_append.py",
+   "context/units/unit-05/fresh_check_v7_round1.md",
+   "context/units/unit-05/v7work/fresh_status_v7_round1_e946386e.json",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "fresh_check_v7_round1.md": [
+    0,
+    10907
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

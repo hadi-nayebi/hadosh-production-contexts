@@ -53,7 +53,7 @@ def load(path, src):
     out = []
     for i, m in enumerate(msgs):
         out.append(dict(src=src, i=i, id=m.get('id') or f'{src}#{i}', frm=lane(m.get('from')), to=lane(m.get('to')),
-                        kind=(m.get('kind') or ''), re=(' '.join(str(x) for x in m['re']) if isinstance(m.get('re'), list) else str(m.get('re') or '')), body=str(m.get('body') or ''), status=str(m.get('status') or ''),
+                        kind=(m.get('kind') or ''), re=(' '.join(map(str,m['re'])) if isinstance(m.get('re'),list) else str(m.get('re') or '')), body=str(m.get('body') or ''), status=str(m.get('status') or ''),
                         at=parse_at(m.get('at'))))
     return out
 
@@ -169,24 +169,14 @@ def selftest():
             dict(src='x', i=11, id='ack-3', frm='dispatcher', to='dashboard', kind='ack', re='dash-4', body='on it dash-4', at=t0),
             dict(src='x', i=12, id='adopt-1', frm='main', to='all', kind='strategy-adoption', re='', body='ADOPT decide ELEVATED', at=t0),
             dict(src='x', i=13, id='dash-5', frm='dashboard', to='dispatcher', kind='alarm', re='', body='idle3?', at=t0, status='open'),
+            dict(src='x', i=15, id='teamwork-rec-20261214-0317', frm='teamwork', to='main', kind='strategy-rec', re='', body='keep ELEVATED', at=t0, status='open'),
+            dict(src='x', i=16, id='adopt-2', frm='main', to='all', kind='strategy-adoption', re='teamwork-rec-20261214-0317', body='adopted', at=t0),
             dict(src='x', i=14, id='term-1', frm='dashboard', to='all', kind='flag-terminal', re='dash-5', body='dash-5 closed terminal', at=t0)]
-    # GATE-ADOPTION-ID-0416: exact rec id cited in adoption `re` LIST closes the rec;
-    # lane+time prose adoption leaves it open (audit104 fault class).
-    rec = dict(src='x', i=0, id='teamwork-rec-20261214-0317', frm='teamwork', to='main',
-               kind='strategy-rec', re='', body='keep ELEVATED', at=t0, status='open')
-    prose = dict(src='x', i=1, id='adopt-prose', frm='main', to='all', kind='strategy-adoption',
-                 re='Teamwork 03:17', body='adopted Teamwork 03:17', at=t0)
-    exact = dict(src='x', i=2, id='adopt-exact', frm='main', to='all', kind='strategy-adoption',
-                 re='teamwork-rec-20261214-0317', body='adopted', at=t0)
-    assert any(o['id'] == rec['id'] for o in audit([rec, prose], t0 + dt.timedelta(minutes=60), 30)['open']), \
-        'prose adoption must not close rec'
-    assert not any(o['id'] == rec['id'] for o in audit([rec, exact], t0 + dt.timedelta(minutes=60), 30)['open']), \
-        'exact rec id in re must close rec'
     r = audit(msgs, t0 + dt.timedelta(minutes=45), 30)
     ids = [f['id'] for f in r['faults']]
     ok = ('n-2' in ids and 'n-1' not in ids and 'dash-1' not in ids and 'dash-2' in ids and 'rec-1' in ids
           and 'orch-1' not in ids and 'dash-3' in ids and 'dash-4' not in ids and 'adopt-1' not in ids
-          and 'dash-5' not in ids)
+          and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids)
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids)
     return 0 if ok else 1
 

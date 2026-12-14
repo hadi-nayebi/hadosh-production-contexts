@@ -1,0 +1,8 @@
+# UPDF-APPLY-U04-13 — row 36397 anchor B048 to approved Unit 4 v7 (2026-12-14 04:46 EST)
+
+STATS: target plans/context/B048.md; grep -c unit_pdf = 1 (sha f9f8d28d); recomputed sha256 plans/context/units/unit-04-APPROVED-v7.pdf = f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044 (match); locked line verbatim present; superseded stamps 27 governing lines (+ governing-block sentence = 28 total); citegate exit 0; gaps_closed=0 json_writes=0 (context only).
+
+CLAIMS:
+- Added single unit_pdf line + P18 governing block from plans/context/units/unit-04/desc_v7.json panel 18 (330.61-334.26): camera leaves tray and arrow flower (galleon/carrack tags drifting out upper left), moves right along table to small cream retro computer, dark screen with one tiny pale dot, pushes in until screen fills frame = hinge into Unit 5; live no picture (audio-only), staging NEW VISUAL landed, VERIFY vs P18 owed.
+- Locked line verbatim from plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21: "Let's step inside the computer and look at our map another way."; approval plans/context/units/unit-04/APPROVED.md (Hadi 2026-12-14 03:44 EST 100%).
+- Stamped 27 contradicting governing lines "superseded by approved Unit 4 PDF panel P18 (unit-04/APPROVED.md)" (stale STABLE, old cut timing/6.0s+0.90s move/bracket/CRT+keyboard/glass-portal/void-dot PROPOSED, clock boundary proposal, desc_v1 panel18 + screen-point idea, LAYER-B048-1 owed, HANDOFF PLAN directives, aud/asset/watch proposals); stamp wording avoids repeating the unit_pdf token so grep -c unit_pdf = 1 holds exactly. Pure cut-history evidence declared non-governing where it conflicts with P18.

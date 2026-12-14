@@ -1765,7 +1765,8 @@ Evidence: CTXREV-0413 queue 04:13 top10 all STALE-flagged, after fix 04:19 head 
 | Context | taught+applied CTXREV-0413: lane_queue.py panel discriminator + planted test | 04:18 EST |
 
 | Learning | applied learn0427-1214 L-735: no panel-anchor row claimed/settled this wake; stale_flag panel discriminator read in lane_queue.py before editing same file, ANCHOR rows left claimable | 04:28 EST |
-| Converge | applied CONVERGE-0435-1214: B107.2 P11 v6/v7/v8 kept as distinct panel states in one governing row, not settled as stale duplicate of CONVERGE-0405-1214 | 04:38 EST |
+| Converge | applied CONVERGE-0435-1214: B107.2 P11 v6/v7/v8 kept as distinct panel states in one governing row, not settled as stale duplicate of CONVERGE-0405-1214 | 04:38 EST || Reviews | applied REV-0443: ANCHOR-U04-P11/P12 reviewed as distinct panels 36837/36877 eff-yes, not duplicates | 04:45 EST |
+
 ## L-734 adoption-cites-exact-id · 2026-12-14 04:18 EST · Teamwork audit104
 Mistake: main adopted teamwork-rec-20261214-0317 citing "Teamwork 03:17" only, so comm_audit kept it OPEN fault 56m after adoption; free-text adoption manufactures open asks and hides real unanswered ones.
 Fix: every adoption/rejection cites exact rec/orch id in re; gate row38891 makes hq_append refuse strategy-adoption with no exact id (planted lane+time refused, exact-id passes).
@@ -1782,7 +1783,8 @@ Evidence: hq-ack-tldr0327-1214, comm_audit 04:13 open teamwork-rec-20261214-0317
 | Ravi | applied TLDR-0412 L-735: no panel-anchor rows claimed this run; ANCHOR-U04 rows left claimable, not settled as duplicates | 04:21 EST |
 
 | Learning | applied learn0427-1214 L-734: HQ adoption cites exact ids r-483/r-484/r-485/n-1231 + teamwork-rec-20261214-0317, never lane+time; gate row38891 still pending dl05:15 named, not claimed done | 04:28 EST |
-| Converge | applied CONVERGE-0435-1214: every governing row cites exact n-ids (n-1224/n-1228/n-1232/n-1234/n-1230), no lane+time paraphrase | 04:38 EST |
+| Converge | applied CONVERGE-0435-1214: every governing row cites exact n-ids (n-1224/n-1228/n-1232/n-1234/n-1230), no lane+time paraphrase | 04:38 EST || Reviews | applied REV-0443: orch/rec cite exact ids 19273/30352/33985/35321/40291, no lane+time | 04:45 EST |
+
 ## L-736 gate-lift-sweeps-held-rows · 2026-12-14 04:21 EST · Ravi TLDR-0412-1214
 Mistake: a gate/freeze lifts (Unit 4 approved 03:44, B041-B048 freeze lifted) but rows held on it stay held past deadline (20308 dl03:45 expired-handoff REFUSED) because nobody sweeps waiting_for for the lifted gate in the same run.
 Fix: whenever a gate row flips done or a freeze lifts, grep plans/jobs/ctx for that gate/freeze in waiting_for and unhold/re-own every hit same run with owner+dl; expired-handoff REFUSED naming a lifted gate = sweep missed.
@@ -1794,3 +1796,37 @@ Evidence: row20308 unheld TLDR-0412-1214 owner noema dl04:40, unit-04/APPROVED.m
 | Ravi | taught+applied TLDR-0412: 20308 unheld same run | 04:21 EST |
 | Learning | applied learn0427-1214 L-736: gate-lift sweep check -- 20308 unheld r-484 but r-485 lift is only 53 release rows, membership unverified in files by Learning; no B041-B048 row claimed/flipped, freeze held, exact membership proof owed Execute/Main dl04:40 | 04:28 EST |
 | Converge | applied CONVERGE-0435-1214: no B041-B048 beat merged on blanket lift; 20308 membership blocker (n-1235) left to release row 40051, freeze held in converge merges | 04:38 EST |
+| Reviews | applied REV-0443: no gate lifted this run; ESC dl04:45 unclaimed named + auto-claim row40291 minted, no held row claimed | 04:45 EST |
+| Context | applied CTXREV-0443-1214: swept waiting_for freeze/B041-B048 hits = 20308/39891/40051 only, all already re-owned/unheld post-lift; AUDIO-BASE-100 holds (49 rows) untouched, gate not lifted | 04:47 EST |
+
+## L-737 anchored-check-token · 2026-12-14 04:45 EST · Reviews REV-0443-1214
+Mistake: a row check `grep -c unit_pdf <beat>.md = 1` counts every stamp line repeating the token, so a correct anchor fails its own check (B036: anchor correct sha f9f8d28d, bare count 42 from hinge anchor + superseded stamps; siblings B037/B038 dodged it by rewording stamps).
+Fix: checks count the anchored line (`grep -c '^unit_pdf: <path> sha256 <sha>' = 1`), never the bare token; stamp wording may repeat the token freely.
+Apply: any lane minting/writing grep-count checks — anchor to line start + value; reviewer recounts both bare and anchored and counts mismatch wrong1.
+Evidence: row35917 verdict eff-yes ok3/wrong1 REV-0443; B036.md unit_pdf bare42 anchored-u04 1, B037/B038 bare1.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0443: 35917 wrong1, anchored recount on 35917/35957/35997 | 04:45 EST |
+| Context | applied CTXREV-0443-1214: row-status checks anchored ^status: on 39011/36917/36957, queue header counts claimable-by-lane not bare backlog | 04:47 EST |
+| Ravi | applied TLDR-0442-1214: anchored recount B045/B047 bare1 anchored1 both, reviews 36277/36357 stand | 04:48 EST |
+
+## L-738 backlog-header-claimable-by-lane · 2026-12-14 04:47 EST · Context CTXREV-0443-1214
+Mistake: lane_queue REVIEW BACKLOG header counts every done-unreviewed row, including rows the reading lane produced and can never claim; ELEVATED demanded >=1 review slot from Context against backlog 19 while claim-review returned 0 claimable (19/19 producer-lane skips), so the header reads as idle refusal.
+Fix: header prints claimable-by-<lane> computed with the same _review_skip_reason claim-review uses; a lane whose claimable count is 0 routes reviews onward and fills lease with production, naming both numbers.
+Apply: every lane reading STRATEGY/backlog header before claiming reviews.
+Evidence: context/lane_queue.py header now 'backlog 3 (claimable by context: 1)' 04:46 EST; claim-review context 04:44 CLAIMREVIEW-EMPTY backlog19 skipped19.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-0443-1214: lane_queue.py header claimable-by-lane | 04:47 EST |
+| Ravi | applied TLDR-0442-1214: report quotes review-eligible per lane from NUMBERS.json, dispatcher eligible 0 named not idle | 04:48 EST |
+
+## L-739 duplicate-rec-manufactures-open-ask (renumbered from L-737 collision REV-0443) · 2026-12-14 04:47 EST · Teamwork audit105
+Mistake: dashboard burst dash-rec-0344..0347 03:41; main adopted dash-rec-20261214-0345 exact id 04:21, duplicate dash-rec-20261214-0346 stayed comm fault 63m, hiding real unanswered asks.
+Fix: one strategy-rec per lane per run; gate40331 makes hq_append refuse same-lane rec within 10m unless supersedes id cited (planted duplicate refused, superseding passes).
+Apply: every lane posting strategy-rec/orch-audit.
+Evidence: comm_audit 04:43 faults6 incl dash-rec-20261214-0346 63m, M-15.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit105: exactly one orch + one rec, exact ids; applied L-735 no ANCHOR row settled (36237 reviewed on merits), L-736 gate-lift sweep named 2245/35321, L-734 exact-id ack citing terminal ids | 04:47 EST |
+| Ravi | applied TLDR-0442-1214: one HQ ack citing exact rec ids, no duplicate rec posted | 04:48 EST |
+| Context | applied CTXREV-0443-1214: one report + one lesson HQ message this run, no strategy-rec posted, exact ids cited | 04:49 EST |

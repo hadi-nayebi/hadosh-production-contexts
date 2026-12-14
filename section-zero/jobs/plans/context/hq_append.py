@@ -114,21 +114,20 @@ def lesson_refusal(m, board):
     return None
 
 
-# GATE-ADOPTION-ID-0416 (row 38891, M-16 audit104): an adoption citing lane+time
-# only ("Teamwork 03:17") closes nothing comm_audit can match, so the rec stayed
-# an OPEN fault 56m. Adoption kinds must cite an exact rec/orch id in re or body.
-ADOPTION_KINDS = ('strategy-adoption', 'strategy-rec-adoption', 'orch-adoption', 'adoption')
-REC_ID = re.compile(r'\b[\w-]*?(?:rec|orch)[\w-]*-\d{8}-\d{4}\b|\b(?:teamwork-rec|strategy-rec|orch-audit)-[\w-]+\b')
 def adoption_refusal(m, byid):
-    if str(m.get('kind','')).lower() not in ADOPTION_KINDS:
+    """GATE-ADOPTION-ID-0416 / L-734: an adoption citing lane+time only
+    ('Teamwork 03:17') closes nothing in comm_audit and manufactures an
+    OPEN fault. Refuse any *adoption* kind whose re (str or list) and
+    body/text carry no exact rec/orch/message id."""
+    if 'adoption' not in str(m.get('kind','')).lower():
         return None
-    cited = json.dumps(m.get('re'), ensure_ascii=False) + ' ' + str(m.get('body',''))
-    if REC_ID.search(cited):
+    hay = json.dumps(m.get('re'), ensure_ascii=False) + ' ' + str(m.get('body') or m.get('text') or '')
+    if any(i and i in hay for i in byid):
         return None
-    if any(i and i in cited and ('rec' in i or 'orch' in i) for i in byid):
+    if re.search(r'[\w-]*-(?:rec|orch)-\d{8}-\d{4}\b', hay):
         return None
-    return (f"REFUSED adoption with no exact rec/orch id {m.get('id')} "
-            f"{m.get('kind')} re={m.get('re')!r} cite e.g. teamwork-rec-20261214-0317")
+    return ('REFUSED adoption with no exact rec/orch id in re/body (cite e.g. '
+            'teamwork-rec-20261214-0317, not lane+time; L-734) ' + str(m.get('id')))
 
 def body_key(m):
     """Idempotence key (ESC-HQ-IDEMPOTENT-0330): (from, re, body-hash), or None
@@ -285,17 +284,13 @@ if __name__ == '__main__':
             'empty body never blocks'
         assert find_body_duplicate(landed, {**retry, 'body': '', 'text': 'gate the append path'})['id'] == 'r-471', \
             'text field is the same content as body'
-        # GATE-ADOPTION-ID-0416 planted: lane+time citation refused, exact id passes
-        assert adoption_refusal({'id':'a1','kind':'strategy-adoption','re':'Teamwork 03:17',
-                                 'body':'adopted Teamwork 03:17 rec'}, {}), 'prose adoption must refuse'
-        assert adoption_refusal({'id':'a2','kind':'strategy-adoption','re':['teamwork-rec-20261214-0317'],
-                                 'body':'adopted'}, {}) is None, 'exact rec id in re list must pass'
-        assert adoption_refusal({'id':'a3','kind':'orch-adoption','re':'',
-                                 'body':'adopt orch-audit-20261214-0400'}, {}) is None, 'exact orch id in body must pass'
-        assert adoption_refusal({'id':'a4','kind':'report','re':'Teamwork 03:17','body':'x'}, {}) is None, \
-            'non-adoption kinds unaffected'
+        # GATE-ADOPTION-ID-0416 planted: lane+time refused, exact id passes
+        assert adoption_refusal({'id':'a1','kind':'strategy-adoption','re':'Teamwork 03:17','body':'adopted'}, {}), 'lane+time must refuse'
+        assert adoption_refusal({'id':'a2','kind':'strategy-adoption','re':None,'body':'ADOPT ELEVATED'}, {}), 'no id must refuse'
+        assert adoption_refusal({'id':'a3','kind':'strategy-adoption','re':['teamwork-rec-20261214-0317'],'body':'adopted'}, {}) is None, 'exact rec id in re list must pass'
+        assert adoption_refusal({'id':'a4','kind':'orch-adoption','re':'','body':'reject reviews-orch-20261214-0413'}, {}) is None, 'exact orch id in body must pass'
+        assert adoption_refusal({'id':'a5','kind':'report','re':'Teamwork 03:17'}, {}) is None, 'non-adoption unaffected'
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
-              '+ body-idempotence duplicate-names-r-471/distinct-body/re/from append (ESC-HQ-IDEMPOTENT-0330) '
-              '+ adoption-id prose-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416)')
+              '+ body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))

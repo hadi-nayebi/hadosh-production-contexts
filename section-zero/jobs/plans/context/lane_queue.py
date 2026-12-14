@@ -291,8 +291,8 @@ def claimable(lane):
             continue
         if gap_auto_settled(d):
             continue  # GATE-GAP-AUTOSETTLE-0413 L-732: superseded GAP, never claimed
-        if _frozen_beat(d) is not None and not str(d.get('family','')).startswith('UPDF'):
-            continue  # CLAIMABLE-FROZEN CTXREV-0313-1214: frozen B041-B048 pending rows headed queue, claim-review hid them but claimable did not
+        if _frozen_beat(d) is not None:
+            continue  # CLAIMABLE-FROZEN CTXREV-0313-1214 + ESC-FROZEN-QUEUE-0430 (row 39891): non-release B041-B048 rows never claimable (no UPDF-family exemption); only the 53 APPLY_WAVE release rows pass _frozen_beat
         if sub and sublane_of(d) != sub:
             continue
         if lane == 'context' and main99_skip(d):
@@ -488,7 +488,7 @@ def test():
     w('2', 'id: LAYER-B999\nfamily: LAYER\nstatus: pending\ntarget_file: "x"\nwaiting_for: "JSON-COMPARTMENTS"')
     w('3', 'id: GAP-B001\nfamily: GAP\nstatus: pending')                      # no target → not claimable
     w('4', 'id: FIX-1\nfamily: FIX\nlane: context\nstatus: pending\ntarget_file: "y"')  # explicit lane wins
-    w('5', 'id: UPDF-APPLY-U04-B048\nfamily: UPDF-APPLY\nstatus: pending\ntarget_file: "z"')
+    w('5', 'id: UPDF-APPLY-U04-13\nrow: 36397\nfamily: UPDF-APPLY\nbeat: B048\nstatus: pending\ntarget_file: "z"')  # ESC-FROZEN-QUEUE-0430: exact APPLY_WAVE release pair
     w('6', 'id: UPDF-FIX-U13\nfamily: UPDF\nlane: noema\nstatus: pending\ntarget_file: "p"')
     w('7', 'id: ASSET-X\nfamily: ASSET\nlane: noema\nsublane: reviews\nstatus: pending\ntarget_file: "q"')
     w('8', 'id: JSON-COMPARTMENTS\nfamily: JSON\nlane: learning+reviews\nstatus: pending\ntarget_file: "r"')
@@ -547,10 +547,10 @@ def test():
     c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']
     ok &= ok_prio and ok_m99
-    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-B048', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
+    ok &= sorted(d['id'] for d in claimable('noema')) == ['ASSET-X', 'GAPCLOSE-FWD9999-1213', 'GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'REDTEAM-30', 'REVIEW-14', 'UPDF-APPLY-U04-13', 'UPDF-FIX-U13', 'UPDF-VERIFY-U99']
     ok &= sorted(d['id'] for d in claimable('noema-forward')) == ['GAPCLOSE-FWD9999-1213', 'UPDF-FIX-U13']  # lane:noema UPDF; context UPDF-FIX-U99 not stolen
     ok &= sorted(d['id'] for d in claimable('noema-reviews')) == ['ASSET-X', 'REDTEAM-30', 'REVIEW-14', 'UPDF-VERIFY-U99']  # explicit wins; VERIFY subtype beats UPDF family
-    ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-B048']  # GAPCLOSE producer, never reviews
+    ok &= sorted(d['id'] for d in claimable('noema-execute')) == ['GAPCLOSE-MAIN9999-1213', 'GAPCLOSE-XYZ-1213', 'UPDF-APPLY-U04-13']  # GAPCLOSE producer, never reviews
     ok &= 'JSON-COMPARTMENTS' in [d['id'] for d in claimable('learning')]  # compound lane, not noema fallback
     w('29', 'id: PARENT-EARLY-1\nfamily: REVIEW\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "row 24 owner noema dl 2026-12-14 12:00 EST: proof; then row 29 owner reviews dl 2026-12-14 12:00 EST: flip"')
     w('30', 'id: PARENT-READY-1\nfamily: REVIEW\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "row 14 owner noema dl 2026-12-14 12:00 EST: proof done"')
@@ -560,8 +560,23 @@ def test():
     print('PARENT-WAIT-GATE', 'PASS' if ok_parent else 'FAIL', rq)
     w('35', 'id: GAP-B042-FROZEN\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
     w('36', 'id: GAP-B049-OK\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B049\ntarget_file: "plans/context/B049.md"')
+    # ESC-FROZEN-QUEUE-0430 planted: non-release B042 (FIX + UPDF family --
+    # no family exemption) and 20308 excluded; exact release pair
+    # 36157/UPDF-APPLY-U04-7 (B042) and B049 claimable; 53 release pairs.
+    w('41', 'id: FIX-B042-NONRELEASE\nrow: 41\nfamily: FIX\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
+    w('42', 'id: UPDF-FIX-U04-B042\nrow: 42\nfamily: UPDF\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
+    w('20308', 'id: SKEL-U04-CAPTION-KEYS\nrow: 20308\nfamily: SKEL\nlane: context\nstatus: pending\nbeat: B037-B048\ntarget_file: "plans/context/units/unit-04/REF.md"')
+    w('36157', 'id: UPDF-APPLY-U04-7\nrow: 36157\nfamily: UPDF-APPLY\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
+    w('43', 'id: UPDF-APPLY-U04-7\nrow: 43\nfamily: UPDF-APPLY\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')  # release id, wrong row: frozen
+    ALLOC = os.path.join(tmp, 'ALLOC-empty.md'); _M99.clear()  # main99_skip must not hide the U04 release row in the planted ctx
     _ROWS_CACHE.clear(); cq3 = [d['id'] for d in claimable('context')]
-    ok_frozen_q = ((('GAP-B042-FROZEN' in cq3) if _U04_APPROVED else ('GAP-B042-FROZEN' not in cq3)) and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-B048' in [d['id'] for d in claimable('noema')])
+    _cq3_rows = [str(d.get('row')) for d in claimable('context')]
+    ok_frozen_q = ('GAP-B042-FROZEN' not in cq3 and 'FIX-B042-NONRELEASE' not in cq3
+                   and 'UPDF-FIX-U04-B042' not in cq3 and 'SKEL-U04-CAPTION-KEYS' not in cq3
+                   and '36157' in _cq3_rows and '43' not in _cq3_rows
+                   and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-13' in [d['id'] for d in claimable('noema')]
+                   and len(_u04_release_rows()) == 53
+                   and ('20308', 'SKEL-U04-CAPTION-KEYS') not in _u04_release_rows())
     print('CLAIMABLE-FROZEN', 'PASS' if ok_frozen_q else 'FAIL', cq3)
     # GATE-GAP-AUTOSETTLE-0413 planted: settled GAP auto-settles, live OPEN keyword stays
     beats_tmp=os.path.join(tmp,'beats'); os.makedirs(beats_tmp)
@@ -687,18 +702,51 @@ def _set_fm(path, fields):
         lines.pop()
     lines += [f'{k}: "{v}"' for k, v in fields.items()]
     open(path, 'w').write('---' + '\n'.join(lines) + '\n---' + body)
-# B041-B048 freeze (2026-12-12, held while Unit 4 was being consolidated) LIFTS when Unit 4 is
-# approved: Hadi approved unit-04 v7 100% 2026-12-14 03:44 EST and ordered its jobs started
-# (UNFREEZE-U04-0405). The approved PDF is now the reference those rows are checked against.
-_U04_APPROVED = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'units', 'unit-04', 'APPROVED.md'))
-FROZEN_BEATS = range(0) if _U04_APPROVED else range(41, 49)
+# B041-B048 freeze (2026-12-12, held while Unit 4 was being consolidated).
+# ESC-FROZEN-QUEUE-0430 (row 39891, r-485): Hadi's Unit 4 approval
+# (2026-12-14 03:44 EST) lifted the freeze ONLY for the 53 release rows
+# minted U04-RELEASE-0344 and listed in units/unit-04/APPLY_WAVE.md
+# (rows 35917-37997, step 40) -- NOT wholesale. The previous
+# approval switch emptied FROZEN_BEATS for every B041-B048 row,
+# admitting non-release rows (e.g. 20308 SKEL-U04-CAPTION-KEYS, listed
+# held/frozen in APPLY_WAVE 'Found, not minted'). Discriminator = exact
+# (row, id) pair parsed from the APPLY_WAVE.md rows table, so a row
+# merely numbered inside 35917-37997, or reusing a release id under a
+# different row, stays frozen. Fail closed: unreadable APPLY_WAVE.md
+# admits no release rows.
+FROZEN_BEATS = range(41, 49)
+U04_APPLY_WAVE = os.environ.get('LANE_QUEUE_U04_APPLY_WAVE') or os.path.join(HERE, 'units', 'unit-04', 'APPLY_WAVE.md')
+_U04_RELEASE_CACHE = {}
+def _u04_release_rows():
+    if U04_APPLY_WAVE not in _U04_RELEASE_CACHE:
+        rel = set()
+        try:
+            for line in open(U04_APPLY_WAVE, errors='ignore'):
+                m = re.match(r'\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|', line)
+                if m:
+                    rel.add((m.group(1), m.group(2).strip()))
+        except OSError:
+            pass
+        _U04_RELEASE_CACHE[U04_APPLY_WAVE] = rel
+    return _U04_RELEASE_CACHE[U04_APPLY_WAVE]
+def _is_u04_release(d):
+    row = str(d.get('row') or '').strip()
+    if not row.isdigit():
+        stem = os.path.basename(d.get('_path') or '')[:-3]
+        row = stem if stem.isdigit() else ''
+    return (row, (d.get('id') or '').strip()) in _u04_release_rows()
 def _frozen_beat(d):
     """Beat number in the frozen range named by beat:/id:, or None.
     Ranges count: beat B037-B048 touches frozen beats, so it is skipped whole.
     learn0237-1214: claim-review had NO frozen check, so the oldest-first
     backlog (STRATEGY02:13 oldest-10 = 8 frozen B042-B048 rows) would hand a
     frozen row to the first reviewer who ran it; every lane was skipping by
-    hand in prose instead (learn0207/0217/0227, rev0218, main0235)."""
+    hand in prose instead (learn0207/0217/0227, rev0218, main0235).
+    ESC-FROZEN-QUEUE-0430: the 53 APPLY_WAVE release rows are not frozen;
+    ESC-* meta rows about the freeze are not beat work and stay visible
+    (else the escalation that repairs the queue hides from the queue)."""
+    if _is_u04_release(d) or (d.get('id') or '').upper().startswith('ESC-'):
+        return None
     for field in (d.get('beat') or '', d.get('id') or ''):
         nums = [int(x) for x in re.findall(r'B0*(\d{1,3})(?:\.\d+)?', field.upper())]
         if len(nums) >= 2 and '-' in field:

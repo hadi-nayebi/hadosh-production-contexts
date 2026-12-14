@@ -980,3 +980,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46480B (was46285, +195 dispatcher rules, gate not folded — watch). L-734 taught stamp L-734, applied L-728..732.
 - Fix check audit103: ESC claimed by04:00 NOT (main 3 dl04:15 pending), alarm faults0 by04:15 NOT (8), gate35797 claimed NOT (pending dl04:45), backlog<30 EFFECTIVE (25@04:14).
 - Check: 2245-1/2 closed/acked + faults<8 by05:00; gate38891 claimed dl05:15; ESC past-dl0 by05:00.
+
+## Audit 105 · 2026-12-14 04:47 EST
+- 🔨 36237 UPDF-APPLY-U04-9 review eff-yes ok4/wrong0 flipped done (unit_pdf=1 B044.md:18, sha f9f8d28d recomputed, locked line verbatim, 31 P13 stamps, citegate0); gate40331 GATE-REC-DEDUPE-0447 minted lane learning dl05:45. queue claimed1(review)/finished1/left1 (26817-R stale), ELEVATED backlog19 STRATEGY04:43.
+- Lane table 04:44: context claimable27 done1h51, learning3/4, reviews16/2, noema248/13, teamwork1/0, dispatcher10/16, main14/5. Flood context/noema, reviews low vs claimable16 (>3x lease3, done1h2 not 0), teamwork starved pointed at reviews.
+- Comms open10 faults6 oldest esc-gh-stamp-gate-0310-r-0317 86m dispatcher->noema; 2245-1/2 sender-closed dash-close-2245-20261214-0443; ack citing terminal-0353/0407 routed to dashboard. M-15 recurrence + M-04 gate-leaked.
+- Noema Drive1829 t-103 sent verified, n-1239, done1h13 lane_queue, json0 takeover on.
+- BRIEF 46480B unchanged. L-737 taught stamp L-737, applied L-735/L-736/L-734.
+- Fix check audit104: 2245 closed EFFECTIVE (dash-close 04:42, faults8->6); gate38891 claimed EFFECTIVE (learning 04:48); ESC past-dl0 NOT (35321 past dl04:15, main dl04:45 pending).
+- Check: 35321 claimed/retired + past-dl ESC=0 by05:15; gate40331 claimed dl05:45; dash-flag-0344-1 acked by dispatcher by05:15.
