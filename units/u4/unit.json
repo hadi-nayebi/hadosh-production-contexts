@@ -1021,16 +1021,16 @@
      "id": "l24-first",
      "at": [
       -56,
-      18,
-      0
+      19.5,
+      1.5
      ],
-     "dx": -40,
-     "dy": 170,
+     "dx": 0,
+     "dy": -142,
      "tier": "amber",
      "style": {
-      "align": "left"
+      "align": "center"
      },
-     "text": "predicting the next word",
+     "text": "predicting",
      "in": {
       "at": "@L24.predicting",
       "dur": "std",
@@ -1040,31 +1040,31 @@
       "at": 159.6,
       "dur": "quick"
      },
-     "why": "leaves before the camera turns away to the newest node; it returns on the wide shot (l24-first-wide)"
+     "why": "close on the first stage as it is named; leaves before the camera turns to the newest stage and returns on the wide shot"
     },
     {
      "type": "label3d",
-     "id": "l24-first-wide",
+     "id": "l24-first-2",
      "at": [
       -56,
-      18,
-      0
+      19.5,
+      1.5
      ],
-     "dx": -40,
-     "dy": 170,
+     "dx": 0,
+     "dy": -60,
      "tier": "amber",
      "style": {
-      "align": "left"
+      "align": "center"
      },
-     "text": "predicting the next word",
+     "text": "the next word",
      "in": {
-      "at": 163.0,
+      "at": "@L24.predicting+0.08",
       "dur": "std",
-      "preset": "fade"
+      "preset": "rise"
      },
      "out": {
-      "at": 171.3,
-      "dur": "std"
+      "at": 159.6,
+      "dur": "quick"
      }
     },
     {
@@ -1072,23 +1072,226 @@
      "id": "l24-last",
      "at": [
       56,
-      30,
-      0
+      36.5,
+      6.5
      ],
-     "dx": 60,
-     "dy": -260,
+     "dx": 0,
+     "dy": -142,
      "tier": "amber",
      "style": {
-      "align": "right"
+      "align": "center"
      },
-     "text": "agentic systems doing jobs",
+     "text": "agentic systems",
      "in": {
       "at": "@L24.agentic",
       "dur": "std",
       "preset": "rise"
      },
      "out": {
-      "at": 171.3,
+      "at": 161.8,
+      "dur": "quick"
+     },
+     "why": "close on the last stage as it is named"
+    },
+    {
+     "type": "label3d",
+     "id": "l24-last-2",
+     "at": [
+      56,
+      36.5,
+      6.5
+     ],
+     "dx": 0,
+     "dy": -60,
+     "tier": "amber",
+     "style": {
+      "align": "center"
+     },
+     "text": "doing jobs",
+     "in": {
+      "at": "@L24.agentic+0.08",
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 161.8,
+      "dur": "quick"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l24-first-wide",
+     "at": [
+      -56,
+      19.5,
+      1.5
+     ],
+     "dx": -150,
+     "dy": -142,
+     "tier": "amber",
+     "style": {
+      "align": "left"
+     },
+     "text": "predicting",
+     "in": {
+      "at": 163.0,
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": 168.5,
+      "dur": "std"
+     },
+     "why": "stage names share one style (amber, 68 px) and one rule: anchored to the cluster's front edge, 45 px clear of it, above for the first, middle and last stage and below for the two between, so neighbours never share a row; the long names break into two lines so every name fits inside title-safe on the wide shot (review 2, blocker 4)"
+    },
+    {
+     "type": "label3d",
+     "id": "l24-first-wide-2",
+     "at": [
+      -56,
+      19.5,
+      1.5
+     ],
+     "dx": -150,
+     "dy": -60,
+     "tier": "amber",
+     "style": {
+      "align": "left"
+     },
+     "text": "the next word",
+     "in": {
+      "at": 163.0,
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": 168.5,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "ab1-name",
+     "at": [
+      -28,
+      18.5,
+      2.5
+     ],
+     "dx": 0,
+     "dy": 98,
+     "tier": "amber",
+     "style": {
+      "align": "center"
+     },
+     "text": "writing",
+     "in": {
+      "at": 163.2,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 168.5,
+      "dur": "std"
+     },
+     "why": "stage names share one style (amber, 68 px) and one rule: anchored to the cluster's front edge, 45 px clear of it, above for the first, middle and last stage and below for the two between, so neighbours never share a row; the long names break into two lines so every name fits inside title-safe on the wide shot (review 2, blocker 4); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
+    },
+    {
+     "type": "label3d",
+     "id": "ab2-name",
+     "at": [
+      0,
+      27.75,
+      3.75
+     ],
+     "dx": 0,
+     "dy": -60,
+     "tier": "amber",
+     "style": {
+      "align": "center"
+     },
+     "text": "conversation",
+     "in": {
+      "at": 163.45,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 168.5,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "ab3-name",
+     "at": [
+      28,
+      22.0,
+      5.0
+     ],
+     "dx": 0,
+     "dy": 98,
+     "tier": "amber",
+     "style": {
+      "align": "center"
+     },
+     "text": "using tools",
+     "in": {
+      "at": 163.7,
+      "dur": "std",
+      "preset": "rise"
+     },
+     "out": {
+      "at": 168.5,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l24-last-wide",
+     "at": [
+      56,
+      36.5,
+      6.5
+     ],
+     "dx": 130,
+     "dy": -142,
+     "tier": "amber",
+     "style": {
+      "align": "right"
+     },
+     "text": "agentic systems",
+     "in": {
+      "at": 163.0,
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": 168.5,
+      "dur": "std"
+     }
+    },
+    {
+     "type": "label3d",
+     "id": "l24-last-wide-2",
+     "at": [
+      56,
+      36.5,
+      6.5
+     ],
+     "dx": 130,
+     "dy": -60,
+     "tier": "amber",
+     "style": {
+      "align": "right"
+     },
+     "text": "doing jobs",
+     "in": {
+      "at": 163.0,
+      "dur": "std",
+      "preset": "fade"
+     },
+     "out": {
+      "at": 168.5,
       "dur": "std"
      }
     },
@@ -1097,11 +1300,15 @@
      "id": "l25-2017",
      "at": [
       -56,
-      18,
-      0
+      16.5,
+      1.5
      ],
-     "dy": -90,
+     "dx": 0,
+     "dy": 98,
      "tier": "cold",
+     "style": {
+      "align": "center"
+     },
      "text": "2017",
      "in": {
       "at": "@L25.twenty",
@@ -1109,20 +1316,25 @@
       "preset": "rise"
      },
      "out": {
-      "at": 171.3,
+      "at": 168.5,
       "dur": "std"
-     }
+     },
+     "why": "the two ends of the path are dated as they are spoken, under the first and last stage, in the same place relative to each"
     },
     {
      "type": "label3d",
      "id": "l25-today",
      "at": [
       56,
-      30,
-      0
+      23.5,
+      6.5
      ],
-     "dy": 230,
+     "dx": 0,
+     "dy": 98,
      "tier": "cold",
+     "style": {
+      "align": "center"
+     },
      "text": "today",
      "in": {
       "at": "@L25.today",
@@ -1130,7 +1342,7 @@
       "preset": "rise"
      },
      "out": {
-      "at": 171.3,
+      "at": 168.5,
       "dur": "std"
      }
     },
@@ -1175,72 +1387,6 @@
       "dur": "std"
      },
      "why": "the 2017 office front at the left end of the path, where the series starts; it slides out of frame as the camera swings into today's sky"
-    },
-    {
-     "type": "label3d",
-     "id": "ab1-name",
-     "at": [
-      -28,
-      21,
-      0
-     ],
-     "dy": 110,
-     "tier": "source",
-     "text": "writing",
-     "in": {
-      "at": 163.2,
-      "dur": "std",
-      "preset": "rise"
-     },
-     "out": {
-      "at": 171.3,
-      "dur": "std"
-     },
-     "why": "names the middle stage so the path reads as one ability growing into the next, not as more of the same tiles (review r4, blocker 8); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
-    },
-    {
-     "type": "label3d",
-     "id": "ab2-name",
-     "at": [
-      0,
-      24,
-      0
-     ],
-     "dy": 110,
-     "tier": "source",
-     "text": "conversation",
-     "in": {
-      "at": 163.45,
-      "dur": "std",
-      "preset": "rise"
-     },
-     "out": {
-      "at": 171.3,
-      "dur": "std"
-     },
-     "why": "names the middle stage so the path reads as one ability growing into the next, not as more of the same tiles (review r4, blocker 8); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
-    },
-    {
-     "type": "label3d",
-     "id": "ab3-name",
-     "at": [
-      28,
-      27,
-      0
-     ],
-     "dy": 110,
-     "tier": "source",
-     "text": "using tools",
-     "in": {
-      "at": 163.7,
-      "dur": "std",
-      "preset": "rise"
-     },
-     "out": {
-      "at": 171.3,
-      "dur": "std"
-     },
-     "why": "names the middle stage so the path reads as one ability growing into the next, not as more of the same tiles (review r4, blocker 8); the stages are the general public sequence in plan/facts.md, not a claim about any one model"
     }
    ],
    "why": "the same sky again, the path of the series drawn through it; the camera visits the first and newest ability and returns to the single token"
