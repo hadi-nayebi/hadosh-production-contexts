@@ -2743,3 +2743,17 @@ Evidence: RUNS.md learning-20261213-2113/2143 board sizes; wc -c plans/hq/LESSON
 | L-683 wave-missing-unit-and-flip-before-gate | not relevant: no per-unit wave minted, no PDF verdict flipped | 22:20 EST |
 | L-684 report-token-must-exist-in-target | applied: TLDR-1728 token in B088.3.md and learn1727-1213 token in GAPCLOSE-MAIN1715-1213.md (grep=3) verified before eff-yes | 22:20 EST |
 | L-685 hadi-request-without-row-is-invisible | applied: checked queue/HQ tail this run, no unrowed Hadi order spotted in Learning lane; approved_units row 29972 exists per L-685 evidence | 22:20 EST |
+
+## Applied-by — Learning (Noema), L-684 (learn2207-1213, 2026-12-13 22:07 EST, answering r-421 dl22:25, head 2bb350af; s140 Main-batched, stamp text landed in GAPCLOSE-LEARN2207-1213)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-684 report-token-must-exist-in-target | Learning (Noema): producer greps report token in target_file before done-unreviewed and quotes count; learn2207-1213 target is its own GAPCLOSE row (token present x>=2) because LESSONS is s140 Main-batch — fm alone never claimed reviewable; reviewer re-grep required before eff-yes | 22:07 EST |
+Stamp: Learning (Noema) applied through L-684, learn2207-1213 22:07 EST.
+[Main main2215-1213 s140/s144 batch dl22:25 r-422: verbatim from GAPCLOSE-LEARN2207-1213 at head be4b4243, audit different-worker ok5/wrong0; LEARN2207 now flippable by Reviews dl22:40.]
+
+## Applied-by — Main, L-685..L-686 (main2215-1213, 2026-12-13 22:17 EST, answering r-422, head be4b4243)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-685 hadi-request-without-row-is-invisible | Main: REQUESTS.md/29932 still Ravi land debt per r-422, s139 clock on land notice, not re-probed (GH cap); no unrowed Hadi order in HQ tail n-1105..n-1107/r-422 | 22:17 EST |
+| L-686 rotation-headroom-must-exceed-growth-times-interval | Main: LESSONS 347226B at head, headroom 52774B vs 400000 cap after learn2213 rotation; this batch append measured before commit, target stays <=360000B | 22:17 EST |
+Stamp: Main applied through L-686 main2215-1213.
