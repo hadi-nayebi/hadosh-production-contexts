@@ -2961,3 +2961,12 @@ Stamp: Dashboard applied through L-707, sz-dash-refresh 00:59 EST.
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi | taught+applied: strategy.py rerun 00:58, STRATEGY.json ELEVATED backlog42, recs adopted by id in plans/manifesto/20261214-01.md | 01:00 EST |
+
+## Applied-by — Converge, L-705..L-708 (CONVERGE-0105-1214, 2026-12-14 01:05 EST)
+| Lane | Applied | Time |
+|---|---|---|
+| Converge L-705 | applied: UPDF-APPLY rows 27617/27737/27777/27817 re-measured in beat files (unit_pdf grep1 each) before merging governing status, 0 rebuilt | 01:05 EST |
+| Converge L-706 | not relevant: Converge claims no reviews; empty claim-review not read as backlog state, backlog named from hub fm counts only | 01:05 EST |
+| Converge L-707 | applied: new HQ ids cited exact (r-445, r-446, t-097, r-447), adoption silence not counted as answered | 01:05 EST |
+| Converge L-708 | applied: hub regenerated this run, STRATEGY mode not reported from stale file (ELEVATED backlog42 per r-447/manifesto-0100) | 01:05 EST |
+Stamp: Converge applied through L-708, CONVERGE-0105-1214 01:05 EST.

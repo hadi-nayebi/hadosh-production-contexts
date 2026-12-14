@@ -3,7 +3,8 @@ id: ORCH-AUDIT-2257-R
 family: FIX
 owner: ravi
 lane: dispatcher
-status: pending
+status: claimed
+claimed_by: dispatcher
 target_file: plans/context/reports/ORCH-AUDIT-2257.md
 redo_of: ORCH-AUDIT-2257
 tier: T1

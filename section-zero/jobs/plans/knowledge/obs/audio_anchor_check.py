@@ -11,7 +11,9 @@ Rules (beat-local form, AUDIO-BASE-100 audit 2026-12-13):
    absolute film seconds (raw list or say-* cue value) is an ERROR, and a
    word_id absent from the beat's onset table is an ERROR (planted typo).
 
-Usage: audio_anchor_check.py [--selftest] [onsets_dir]
+Usage: audio_anchor_check.py [--selftest] [--scene <fragment.json>] [onsets_dir]
+--scene: every pulse whose name ends -bNNN for a beat with an onset table entry in
+pulse_anchor (e.g. B038) must store at={beat,word_id,offset_s}; say-*/absolute ERRORs.
 Exit 1 if any ERROR. Onset tables: plans/context/audio/onsets/<beat>.json
 """
 import glob, json, os, sys
@@ -54,10 +56,42 @@ def selftest():
     print("selftest:", "PASS 7/7" if not bad else f"FAIL {bad}")
     return 1 if bad else 0
 
+def check_scene(path, onsets_dir):
+    """Pulses named in any onset table's pulse_anchor must be word-anchored in the scene."""
+    errs, checked = [], 0
+    scene = json.load(open(path))
+    for f in sorted(glob.glob(os.path.join(onsets_dir, "*.json"))):
+        t = json.load(open(f))
+        pa = (t.get("pulse_anchor") or {}).get("pulses") or {}
+        if not pa:
+            continue
+        ids = {w["id"] for c in t.get("clips", []) for v in c.get("voices", {}).values() for w in v.get("words", [])}
+        for name in pa:
+            sg = (scene.get("signals") or {}).get(name)
+            if sg is None:
+                errs.append(f"pulse {name}: missing from scene {path}"); continue
+            checked += 1
+            at = sg.get("at")
+            if not isinstance(at, dict):
+                errs.append(f"pulse {name}: at={at!r} not {{beat,word_id,offset_s}} (absolute/say-*)")
+            else:
+                errs += check_pulse({"id": name, "at": at}, ids)
+                if at.get("beat") != t["beat"]:
+                    errs.append(f"pulse {name}: anchor beat {at.get('beat')} != {t['beat']}")
+        for cue in (scene.get("cues") or {}):
+            if cue.startswith("say-") and cue.endswith("-" + t["beat"].lower()):
+                errs.append(f"cue {cue}: say-* cue remains for anchored beat {t['beat']}")
+    return errs, checked
+
+
 def main():
     if "--selftest" in sys.argv:
         return selftest()
-    d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "../../context/audio/onsets")
+    args = [a for a in sys.argv[1:] if a != "--selftest"]
+    scene = None
+    if "--scene" in args:
+        i = args.index("--scene"); scene = args[i + 1]; del args[i:i + 2]
+    d = args[0] if args else os.path.join(os.path.dirname(__file__), "../../context/audio/onsets")
     errs, warns, clips = [], [], 0
     for f in sorted(glob.glob(os.path.join(d, "*.json"))):
         t = json.load(open(f))
@@ -66,6 +100,9 @@ def main():
                 clips += 1
                 e, w = check_clip(t["beat"], voice, vd.get("beat_local_clip_start_s"))
                 errs += e; warns += w
+    if scene:
+        se, n = check_scene(scene, d); errs += se
+        print(f"scene pulses checked: {n} word-anchored in {scene}")
     for e in errs: print("ERROR ", e)
     for w in warns: print("WARN  ", w)
     print(f"{clips} voice clips, {len(errs)} errors, {len(warns)} warnings")

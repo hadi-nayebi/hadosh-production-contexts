@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "CONVERGE-0105-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B031.md",
+   "context/B034.md",
+   "context/B035.1.md",
+   "context/B035.md",
+   "context/B066.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/33298.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B031.md": [
+    28305,
+    28694
+   ],
+   "B034.md": [
+    36361,
+    36738
+   ],
+   "B035.1.md": [
+    10646,
+    10950
+   ],
+   "B035.md": [
+    43271,
+    45852
+   ],
+   "B066.md": [
+    107446,
+    107990
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B031/B034/B035/B035.1 U03 anchors eff-yes + B066 live promo governing, HQ union 1680, lessons L-705..L-708",
+  "enqueued_at": 1797228411.641096
+ },
+ {
+  "job_id": "AUDIO-PULSE-ANCHOR-REDO",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B038.json",
+   "context/reports/AUDIO-PULSE-ANCHOR-REDO.md",
+   "jobs/ctx/33211.md",
+   "knowledge/obs/audio_anchor_check.py"
+  ],
+  "lines_added": 135,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "AUDIO-PULSE-ANCHOR-REDO.md": [
+    0,
+    1132
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 33211 B038 pulses word-anchored, validator wired, staging enqueued",
+  "enqueued_at": 1797228453.353294
+ },
+ {
+  "job_id": "SYNC-MERGE-0108",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32077.md",
+   "jobs/ctx/32157.md",
+   "jobs/ctx/ORCH-AUDIT-2257-R.md",
+   "jobs/ctx/STRATEGY-2226-R.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]

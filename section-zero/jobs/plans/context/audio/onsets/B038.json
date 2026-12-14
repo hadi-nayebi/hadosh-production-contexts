@@ -166,7 +166,7 @@
   }
  ],
  "pulse_anchor": {
-  "status": "ANCHORED row 24562: staging take speaks locked wording (18 words); all 7 B038 pulse peaks within 0.2 s of word onsets (base.en table)",
+  "status": "ANCHORED row 33211 AUDIO-PULSE-ANCHOR-REDO: all 7 B038 pulses in staging b036-040.json store at={beat,word_id,offset_s} (peak=word onset+offset_s), say-*-b038 cues removed, beat B038 words[18] table added; resolved at identical to old say-cue at (diff 0.0 s x7); validate_scene 0 errors anchored_pulses=7 legacy_pulses=23; planted B038.w99 typo ERRORs in validate_compartments + both resolvers; test_compartments 45/45",
   "locked_words": 18,
   "spoken_words": 18,
   "pulses": {
@@ -175,57 +175,93 @@
     "word": "speedboat",
     "peak_beat_local_s": 0.565,
     "word_onset_beat_local_s": 0.59,
-    "peak_minus_onset_s": -0.025
+    "peak_minus_onset_s": -0.025,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w03",
+     "offset_s": -0.024825
+    }
    },
    "pulse-mark-b038": {
     "word_id": "B038.w06",
     "word": "mark",
     "peak_beat_local_s": 1.873,
     "word_onset_beat_local_s": 1.77,
-    "peak_minus_onset_s": 0.103
+    "peak_minus_onset_s": 0.103,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w06",
+     "offset_s": 0.102675
+    }
    },
    "pulse-speed-b038": {
     "word_id": "B038.w12",
     "word": "Speed",
     "peak_beat_local_s": 3.468,
     "word_onset_beat_local_s": 3.49,
-    "peak_minus_onset_s": -0.022
+    "peak_minus_onset_s": -0.022,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w12",
+     "offset_s": -0.022325
+    }
    },
    "pulse-axis-b038": {
     "word_id": "B038.w12",
     "word": "Speed",
     "peak_beat_local_s": 3.468,
     "word_onset_beat_local_s": 3.49,
-    "peak_minus_onset_s": -0.022
+    "peak_minus_onset_s": -0.022,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w12",
+     "offset_s": -0.022325
+    }
    },
    "pulse-perpendicular-b038": {
     "word_id": "B038.w15",
     "word": "touching",
     "peak_beat_local_s": 4.68,
     "word_onset_beat_local_s": 4.53,
-    "peak_minus_onset_s": 0.15
+    "peak_minus_onset_s": 0.15,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w15",
+     "offset_s": 0.150175
+    }
    },
    "pulse-directions-b038": {
     "word_id": "B038.w16",
     "word": "size",
     "peak_beat_local_s": 4.743,
     "word_onset_beat_local_s": 4.93,
-    "peak_minus_onset_s": -0.187
+    "peak_minus_onset_s": -0.187,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w16",
+     "offset_s": -0.187325
+    }
    },
    "pulse-history-b038": {
     "word_id": "B038.w18",
     "word": "history.",
     "peak_beat_local_s": 5.675,
     "word_onset_beat_local_s": 5.57,
-    "peak_minus_onset_s": 0.105
+    "peak_minus_onset_s": 0.105,
+    "anchor": {
+     "beat": "B038",
+     "word_id": "B038.w18",
+     "offset_s": 0.105175
+    }
    }
   },
   "anchor_form": {
    "beat": "B038",
    "word_id": "B038.wNN",
-   "offset_s": 0.0
+   "offset_s": "peak minus word onset_s (beat-local)"
   },
-  "row": "24562 AUDIO-WORDING-B036-B038",
-  "stamped": "2026-12-13 20:26 EST"
+  "row": "33211 AUDIO-PULSE-ANCHOR-REDO (redo of 24802; wording row 24562)",
+  "stamped": "2026-12-14 01:15 EST",
+  "legacy_pulses_remaining": "23 pulses on beats without a word table still store absolute/say-* (validator INFO legacy_pulses=23); they ERROR once their beat gains a words table until re-anchored"
  }
 }
