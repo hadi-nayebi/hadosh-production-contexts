@@ -1,0 +1,2928 @@
+{
+ "schema": "compartments/3",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "unit": {
+  "id": "unit-13",
+  "name": "Unit 13: prediction, the next word, learned from what people wrote",
+  "purpose": "locked transcript unit-13, audio layer",
+  "visual": {
+   "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md:43 unit 13 (B103-B104.6 computer void)",
+   "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+   "material": "wire",
+   "background": {
+    "asset": "computer-void",
+    "src": "plans/context/LAYER1_BACKGROUND.md:43 unit 13 computer void; asset def carried from unit-09"
+   },
+   "assets": {
+    "computer-void": {
+     "path": "assets/computer/void.png",
+     "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
+    },
+    "ravi-b103": {
+     "src": "assets/audio/voice/placeholder-ravi/B103_ravi.wav",
+     "sha256": "686ef5e14ff3912e2e86df5f1ba7fdb264239ee8f9a286ba46e7488c88399afb",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103: \"Take the river again. The river rose over its bank, and flooded the…\" 4.249792 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 121), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 4.249792,
+     "speech_s": [
+      0.0,
+      4.24
+     ]
+    },
+    "ravi-b103.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.1_ravi.wav",
+     "sha256": "60f83ea84efd4c12b7f76d7df8b3cca162d0c1ca52efe1839e4c92af0ff64f97",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.1: \"What word came to your mind?\" 1.319 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 150), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 1.319,
+     "speech_s": [
+      0.0,
+      1.31
+     ]
+    },
+    "ravi-b103.2": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
+     "sha256": "672ea798c59870e4e6f50e3401fff36fe68a6cc4c851b70a55064c950e315295",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.2: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.\" 6.555750 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 107, not time-stretched; settled counter pace_counter.py: syl 30 speech 5.748 pace 5.219 IN (band 4.8-5.4); ASR faster-whisper small.en: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead toward what should come next.\" (word-exact). One-for-one swap when the final clone take exists.",
+     "dur_s": 6.55575,
+     "speech_s": [
+      0.0,
+      6.55
+     ]
+    },
+    "ravi-b103.3": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.3_ravi.wav",
+     "sha256": "dac0ff0f05419310e8fafae881a8d3a7d282d173039329817f7cb265b4f516c6",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.3: \"To see where it lands, let's go back to the surface.\" 2.797792 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 104), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 2.797792,
+     "speech_s": [
+      0.0,
+      2.79
+     ]
+    },
+    "ravi-b103.4": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
+     "sha256": "cc3cde74a26a7dd04cab0ab2d86e17aaced492dba780af13cf7b8534873e4fef",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.4: \"Like every arrow, the guess shows up as a single point, where it reaches the surface.\" 4.641625 s. Row 34787 ear/ASR swap 2026-12-14: candidate k_caps_comma116 (row 19800, caps+comma TTS phrasing, locked words unchanged, not time-stretched, 21 syl pace 5.252 syl/s speech-only) passes faster-whisper base.en AND small.en word-exact \"the guess shows\"; previous take heard \"gas\" (live both models, staging base.en). Gain peak-capped: -23.85 LUFS / TP -1.12, gain 1.014 (+0.12 dB) = adj -23.73 LUFS, adj TP -1.00 (AUDIO-LOUDNESS -23.0 target, TP cap -1; peak-capped precedent B086.4). One-for-one swap when the final clone take exists.",
+     "dur_s": 4.641625,
+     "speech_s": [
+      0.0,
+      4.64
+     ]
+    },
+    "ravi-b103.5": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.5_ravi.wav",
+     "sha256": "bb14fa34d80de7e137df1a4de0384697df727d8069d5f9161bdaa52aae391f4c",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.5: \"Look closer.\" 0.895833 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 142), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 0.895833,
+     "speech_s": [
+      0.0,
+      0.89
+     ]
+    },
+    "ravi-b103.6": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.6_ravi.wav",
+     "sha256": "8bc45a2bc654a5d050f7b717c7e2ae894550be2faacdb54986d6d7618197eee2",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.6: \"The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.\" 7.452792 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 7.452792,
+     "speech_s": [
+      0.0,
+      7.45
+     ]
+    },
+    "ravi-b103.7": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.7_ravi.wav",
+     "sha256": "f6860ed5cdd03a3e272b523e1a7154e50bf133a26be577c41d0f33e336373a3a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.7: \"The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town.\" 7.979958 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 104), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 7.979958,
+     "speech_s": [
+      0.0,
+      7.97
+     ]
+    },
+    "ravi-b103.8": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.8_ravi.wav",
+     "sha256": "8066174564f831b5676030eef525167dab921215c3432c1147646a493d526690",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.8: \"Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along.\" 10.413333 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 106), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 10.413333,
+     "speech_s": [
+      0.0,
+      10.41
+     ]
+    },
+    "ravi-b103.9": {
+     "src": "assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
+     "sha256": "c1d7f6623a875a59722aee4e7f6ca794f55b66daae706ecb469fcf9549bdeee1",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B103.9: \"It's a bias, baked in from the text it learned from.\" 2.677917 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 119, not time-stretched; settled counter pace_counter.py: syl 12 speech 2.429 pace 4.941 IN (band 4.8-5.4); ASR faster-whisper small.en: \"It's a bias, baked in from the text it learned from.\" (word-exact). One-for-one swap when the final clone take exists.",
+     "dur_s": 2.677917,
+     "speech_s": [
+      0.0,
+      2.67
+     ]
+    },
+    "ravi-b104": {
+     "src": "assets/audio/voice/placeholder-ravi/B104_ravi.wav",
+     "sha256": "05294bc55156293c1a007d2a8faa3582ad605d677390c7cd179a46d38c78ef65",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" 6.878875 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 120, not time-stretched; settled counter pace_counter.py: syl 30 speech 5.858 pace 5.121 IN (band 4.8-5.4); ASR faster-whisper small.en: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" (word-exact). One-for-one swap when the final clone take exists.",
+     "dur_s": 6.878875,
+     "speech_s": [
+      0.0,
+      6.87
+     ]
+    },
+    "ravi-b104.1": {
+     "src": "assets/audio/voice/placeholder-ravi/B104.1_ravi.wav",
+     "sha256": "4168d4b09b995fc19d57b518f987435eab07c5f8c178d81cc3aeab0efda7260a",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104.1: \"Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way.\" 5.38225 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 5.38225,
+     "speech_s": [
+      0.0,
+      5.38
+     ]
+    },
+    "ravi-b104.2": {
+     "src": "assets/audio/voice/placeholder-ravi/B104.2_ravi.wav",
+     "sha256": "2dc5879e14467b8312dba45d6cb2200fcfcf6324c83322d329570d8283732a40",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104.2: \"During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.\" 8.082875 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 8.082875,
+     "speech_s": [
+      0.0,
+      8.08
+     ]
+    },
+    "ravi-b104.3": {
+     "src": "assets/audio/voice/placeholder-ravi/B104.3_ravi.wav",
+     "sha256": "7b3b12e12c63f176e5609576cc353505a7c05d1ffc207d56b566531bf69afb4e",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104.3: \"Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.\" 5.899708 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 115), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 5.899708,
+     "speech_s": [
+      0.0,
+      5.88
+     ]
+    },
+    "ravi-b104.4": {
+     "src": "assets/audio/voice/placeholder-ravi/B104.4_ravi.wav",
+     "sha256": "080eb3a481ecf57f0b97e612458d51d879dda37d6314d1dce8218eb7c4303822",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104.4: \"Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.\" 7.192208 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 117), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 7.192208,
+     "speech_s": [
+      0.0,
+      7.19
+     ]
+    },
+    "ravi-b104.5": {
+     "src": "assets/audio/voice/placeholder-ravi/B104.5_ravi.wav",
+     "sha256": "4e44ff07b9274dd56b260e2f5d65b5099cdc96262dc945c92384ab0b117f988d",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104.5: \"Five thousand years of writing. Twelve thousand dimensions leave room for all of it.\" 4.341333 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 4.341333,
+     "speech_s": [
+      0.0,
+      4.34
+     ]
+    },
+    "ravi-b104.6": {
+     "src": "assets/audio/voice/placeholder-ravi/B104.6_ravi.wav",
+     "sha256": "198db611d3eceb84adf2e4ff66fc49ab168b95fcf96d81cbd75aa0477a329f61",
+     "note": "Ravi TTS placeholder (not Hadi's voice) for B104.6: \"So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.\" 5.764083 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
+     "dur_s": 5.764083,
+     "speech_s": [
+      0.0,
+      5.76
+     ]
+    }
+   },
+   "why": "Background ONCE at unit level (computer void). Beats carry no visual layers yet (audio layer, Hadi 2026-12-13 14:04); layers arrive one element at a time from the approved unit-13 PDF."
+  },
+  "sfx": [],
+  "beats": [
+   {
+    "id": "B103",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103_ravi.wav",
+     "take_sha256": "686ef5e14ff3912e2e86df5f1ba7fdb264239ee8f9a286ba46e7488c88399afb",
+     "take_dur_s": 4.249792,
+     "lead_s": 0.25,
+     "tail_s": 1.75,
+     "transcript": "Take the river again. The river rose over its bank, and flooded the…",
+     "words": {
+      "take_sha256": "686ef5e14ff3912e2e86df5f1ba7fdb264239ee8f9a286ba46e7488c88399afb",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B103.w01",
+        "w": "Take",
+        "t0": 0.0,
+        "t1": 0.24
+       },
+       {
+        "id": "B103.w02",
+        "w": "the",
+        "t0": 0.24,
+        "t1": 0.54
+       },
+       {
+        "id": "B103.w03",
+        "w": "river",
+        "t0": 0.54,
+        "t1": 0.68
+       },
+       {
+        "id": "B103.w04",
+        "w": "again.",
+        "t0": 0.68,
+        "t1": 1.0
+       },
+       {
+        "id": "B103.w05",
+        "w": "The",
+        "t0": 1.74,
+        "t1": 1.82
+       },
+       {
+        "id": "B103.w06",
+        "w": "river",
+        "t0": 1.82,
+        "t1": 2.0
+       },
+       {
+        "id": "B103.w07",
+        "w": "rose",
+        "t0": 2.0,
+        "t1": 2.36
+       },
+       {
+        "id": "B103.w08",
+        "w": "over",
+        "t0": 2.36,
+        "t1": 2.6
+       },
+       {
+        "id": "B103.w09",
+        "w": "its",
+        "t0": 2.6,
+        "t1": 2.78
+       },
+       {
+        "id": "B103.w10",
+        "w": "bank,",
+        "t0": 2.78,
+        "t1": 3.14
+       },
+       {
+        "id": "B103.w11",
+        "w": "and",
+        "t0": 3.14,
+        "t1": 3.74
+       },
+       {
+        "id": "B103.w12",
+        "w": "flooded",
+        "t0": 3.74,
+        "t1": 3.88
+       },
+       {
+        "id": "B103.w13",
+        "w": "the…",
+        "t0": 3.88,
+        "t1": 4.22
+       }
+      ],
+      "repair": "'The' zero-span 1.74-1.74 -> t1=t0+0.08, next word 'river' t0 shifted 1.74->1.82; C26/C05"
+     },
+     "src": "plans/context/audio/onsets/B103.json + assets/audio/voice/placeholder-ravi/B103_ravi.wav",
+     "gain": 0.9365
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: river sentence returns as word-spheres, grows past bank to a blank"
+       },
+       {
+        "at": {
+         "word": "B103.w01",
+         "off": 0
+        },
+        "pose": "held: river sentence returns as word-spheres, grows past bank to a blank"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Take the river again. The river rose over its bank, and flooded the…"
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103"
+   },
+   {
+    "id": "B103.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.1_ravi.wav",
+     "take_sha256": "60f83ea84efd4c12b7f76d7df8b3cca162d0c1ca52efe1839e4c92af0ff64f97",
+     "take_dur_s": 1.319,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "What word came to your mind?",
+     "words": {
+      "take_sha256": "60f83ea84efd4c12b7f76d7df8b3cca162d0c1ca52efe1839e4c92af0ff64f97",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B103.1.w01",
+        "w": "What",
+        "t0": 0.0,
+        "t1": 0.4
+       },
+       {
+        "id": "B103.1.w02",
+        "w": "word",
+        "t0": 0.4,
+        "t1": 0.7
+       },
+       {
+        "id": "B103.1.w03",
+        "w": "came",
+        "t0": 0.7,
+        "t1": 0.94
+       },
+       {
+        "id": "B103.1.w04",
+        "w": "to",
+        "t0": 0.94,
+        "t1": 1.1
+       },
+       {
+        "id": "B103.1.w05",
+        "w": "your",
+        "t0": 1.1,
+        "t1": 1.18
+       },
+       {
+        "id": "B103.1.w06",
+        "w": "mind?",
+        "t0": 1.18,
+        "t1": 1.28
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B103.1.json + assets/audio/voice/placeholder-ravi/B103.1_ravi.wav",
+     "gain": 1.0965
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held on the blank, pulsing once on the question; no candidates lettered"
+       },
+       {
+        "at": {
+         "word": "B103.1.w01",
+         "off": 0
+        },
+        "pose": "held on the blank, pulsing once on the question; no candidates lettered"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "What word came to your mind?"
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.1"
+   },
+   {
+    "id": "B103.2",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
+     "take_sha256": "672ea798c59870e4e6f50e3401fff36fe68a6cc4c851b70a55064c950e315295",
+     "take_dur_s": 6.55575,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.",
+     "words": {
+      "take_sha256": "672ea798c59870e4e6f50e3401fff36fe68a6cc4c851b70a55064c950e315295",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9014,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.6643
+      },
+      "items": [
+       {
+        "id": "B103.2.w01",
+        "w": "The",
+        "t0": 0.0,
+        "t1": 0.1442
+       },
+       {
+        "id": "B103.2.w02",
+        "w": "model",
+        "t0": 0.1442,
+        "t1": 0.2884
+       },
+       {
+        "id": "B103.2.w03",
+        "w": "faces",
+        "t0": 0.2884,
+        "t1": 0.613
+       },
+       {
+        "id": "B103.2.w04",
+        "w": "the",
+        "t0": 0.613,
+        "t1": 0.8293
+       },
+       {
+        "id": "B103.2.w05",
+        "w": "same",
+        "t0": 0.8293,
+        "t1": 1.0637
+       },
+       {
+        "id": "B103.2.w06",
+        "w": "blank.",
+        "t0": 1.0637,
+        "t1": 1.3341
+       },
+       {
+        "id": "B103.2.w07",
+        "w": "After",
+        "t0": 1.7848,
+        "t1": 1.9651
+       },
+       {
+        "id": "B103.2.w08",
+        "w": "all",
+        "t0": 1.9651,
+        "t1": 2.2355
+       },
+       {
+        "id": "B103.2.w09",
+        "w": "that",
+        "t0": 2.2355,
+        "t1": 2.3797
+       },
+       {
+        "id": "B103.2.w10",
+        "w": "borrowing,",
+        "t0": 2.3797,
+        "t1": 2.7222
+       },
+       {
+        "id": "B103.2.w11",
+        "w": "the",
+        "t0": 3.1369,
+        "t1": 3.227
+       },
+       {
+        "id": "B103.2.w12",
+        "w": "last",
+        "t0": 3.227,
+        "t1": 3.4434
+       },
+       {
+        "id": "B103.2.w13",
+        "w": "word's",
+        "t0": 3.4434,
+        "t1": 3.7498
+       },
+       {
+        "id": "B103.2.w14",
+        "w": "direction",
+        "t0": 3.7498,
+        "t1": 4.1104
+       },
+       {
+        "id": "B103.2.w15",
+        "w": "points",
+        "t0": 4.1104,
+        "t1": 4.5251
+       },
+       {
+        "id": "B103.2.w16",
+        "w": "ahead",
+        "t0": 4.5251,
+        "t1": 4.8676
+       },
+       {
+        "id": "B103.2.w17",
+        "w": "toward",
+        "t0": 4.8676,
+        "t1": 5.2822
+       },
+       {
+        "id": "B103.2.w18",
+        "w": "what",
+        "t0": 5.2822,
+        "t1": 5.769
+       },
+       {
+        "id": "B103.2.w19",
+        "w": "should",
+        "t0": 5.769,
+        "t1": 6.0394
+       },
+       {
+        "id": "B103.2.w20",
+        "w": "come",
+        "t0": 6.0394,
+        "t1": 6.2557
+       },
+       {
+        "id": "B103.2.w21",
+        "w": "next.",
+        "t0": 6.2557,
+        "t1": 6.5557
+       }
+      ],
+      "repair": "relabelled ASR 'words' -> locked \"word's\" (timings kept); C27"
+     },
+     "src": "plans/context/audio/onsets/B103.2.json + assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
+     "gain": 1.0174
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.2",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: last word's arrow extends past the blank, direction points ahead"
+       },
+       {
+        "at": {
+         "word": "B103.2.w01",
+         "off": 0
+        },
+        "pose": "held: last word's arrow extends past the blank, direction points ahead"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.2"
+   },
+   {
+    "id": "B103.3",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.3_ravi.wav",
+     "take_sha256": "dac0ff0f05419310e8fafae881a8d3a7d282d173039329817f7cb265b4f516c6",
+     "take_dur_s": 2.797792,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "To see where it lands, let's go back to the surface.",
+     "words": {
+      "take_sha256": "dac0ff0f05419310e8fafae881a8d3a7d282d173039329817f7cb265b4f516c6",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9691,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.220 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0822
+      },
+      "items": [
+       {
+        "id": "B103.3.w01",
+        "w": "To",
+        "t0": 0.0,
+        "t1": 0.4652
+       },
+       {
+        "id": "B103.3.w02",
+        "w": "see",
+        "t0": 0.4652,
+        "t1": 0.6202
+       },
+       {
+        "id": "B103.3.w03",
+        "w": "where",
+        "t0": 0.6202,
+        "t1": 0.8916
+       },
+       {
+        "id": "B103.3.w04",
+        "w": "it",
+        "t0": 0.8916,
+        "t1": 0.9885
+       },
+       {
+        "id": "B103.3.w05",
+        "w": "lands,",
+        "t0": 0.9885,
+        "t1": 1.1823
+       },
+       {
+        "id": "B103.3.w06",
+        "w": "let's",
+        "t0": 1.5893,
+        "t1": 1.9188
+       },
+       {
+        "id": "B103.3.w07",
+        "w": "go",
+        "t0": 1.9188,
+        "t1": 2.132
+       },
+       {
+        "id": "B103.3.w08",
+        "w": "back",
+        "t0": 2.132,
+        "t1": 2.3064
+       },
+       {
+        "id": "B103.3.w09",
+        "w": "to",
+        "t0": 2.3064,
+        "t1": 2.4809
+       },
+       {
+        "id": "B103.3.w10",
+        "w": "the",
+        "t0": 2.4809,
+        "t1": 2.5778
+       },
+       {
+        "id": "B103.3.w11",
+        "w": "surface.",
+        "t0": 2.5778,
+        "t1": 2.7977
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B103.3.json + assets/audio/voice/placeholder-ravi/B103.3_ravi.wav",
+     "gain": 0.7843
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "pull",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.3",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "one continuous rise out to the concept sphere surface (Unit 8 look)"
+       },
+       {
+        "at": {
+         "word": "B103.3.w01",
+         "off": 0
+        },
+        "pose": "one continuous rise out to the concept sphere surface (Unit 8 look)"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "To see where it lands, let's go back to the surface."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.3"
+   },
+   {
+    "id": "B103.4",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
+     "take_sha256": "cc3cde74a26a7dd04cab0ab2d86e17aaced492dba780af13cf7b8534873e4fef",
+     "take_dur_s": 4.641625,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Like every arrow, the guess shows up as a single point, where it reaches the surface.",
+     "words": {
+      "take_sha256": "cc3cde74a26a7dd04cab0ab2d86e17aaced492dba780af13cf7b8534873e4fef",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9517,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.340 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2584
+      },
+      "items": [
+       {
+        "id": "B103.4.w01",
+        "w": "Like",
+        "t0": 0.0,
+        "t1": 0.18
+       },
+       {
+        "id": "B103.4.w02",
+        "w": "every",
+        "t0": 0.18,
+        "t1": 0.4187
+       },
+       {
+        "id": "B103.4.w03",
+        "w": "arrow,",
+        "t0": 0.4187,
+        "t1": 0.7233
+       },
+       {
+        "id": "B103.4.w04",
+        "w": "the",
+        "t0": 0.9898,
+        "t1": 1.104
+       },
+       {
+        "id": "B103.4.w05",
+        "w": "guess",
+        "t0": 1.104,
+        "t1": 1.5988
+       },
+       {
+        "id": "B103.4.w06",
+        "w": "shows",
+        "t0": 1.5988,
+        "t1": 1.9795
+       },
+       {
+        "id": "B103.4.w07",
+        "w": "up",
+        "t0": 1.9795,
+        "t1": 2.1508
+       },
+       {
+        "id": "B103.4.w08",
+        "w": "as",
+        "t0": 2.1508,
+        "t1": 2.3602
+       },
+       {
+        "id": "B103.4.w09",
+        "w": "a",
+        "t0": 2.3602,
+        "t1": 2.4554
+       },
+       {
+        "id": "B103.4.w10",
+        "w": "single",
+        "t0": 2.4554,
+        "t1": 2.7599
+       },
+       {
+        "id": "B103.4.w11",
+        "w": "point",
+        "t0": 2.7599,
+        "t1": 3.1596
+       },
+       {
+        "id": "B103.4.w12",
+        "w": "where",
+        "t0": 3.1596,
+        "t1": 3.5783
+       },
+       {
+        "id": "B103.4.w13",
+        "w": "it",
+        "t0": 3.5783,
+        "t1": 3.7496
+       },
+       {
+        "id": "B103.4.w14",
+        "w": "reaches",
+        "t0": 3.7496,
+        "t1": 4.0732
+       },
+       {
+        "id": "B103.4.w15",
+        "w": "the",
+        "t0": 4.0732,
+        "t1": 4.3016
+       },
+       {
+        "id": "B103.4.w16",
+        "w": "surface.",
+        "t0": 4.3016,
+        "t1": 4.6416
+       }
+      ],
+      "repair": "inserted locked 'Like' missing from ASR at 0.0-0.18 (splitting 'every' span 0.0-0.4187, every t0->0.18); relabelled ASR 'gas' -> locked 'guess'; C27"
+     },
+     "src": "plans/context/audio/onsets/B103.4.json + assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
+     "gain": 1.014
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "push",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.4",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "push in: the guess lands as a single bright point on the surface"
+       },
+       {
+        "at": {
+         "word": "B103.4.w01",
+         "off": 0
+        },
+        "pose": "push in: the guess lands as a single bright point on the surface"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Like every arrow, the guess shows up as a single point, where it reaches the surface."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.4"
+   },
+   {
+    "id": "B103.5",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.5_ravi.wav",
+     "take_sha256": "bb14fa34d80de7e137df1a4de0384697df727d8069d5f9161bdaa52aae391f4c",
+     "take_dur_s": 0.895833,
+     "lead_s": 0.25,
+     "tail_s": 1.75,
+     "transcript": "Look closer.",
+     "words": {
+      "take_sha256": "bb14fa34d80de7e137df1a4de0384697df727d8069d5f9161bdaa52aae391f4c",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B103.5.w01",
+        "w": "Look",
+        "t0": 0.0,
+        "t1": 0.42
+       },
+       {
+        "id": "B103.5.w02",
+        "w": "closer.",
+        "t0": 0.42,
+        "t1": 0.76
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B103.5.json + assets/audio/voice/placeholder-ravi/B103.5_ravi.wav",
+     "gain": 1.1735
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "push",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.5",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "slow zoom starts on Look, settles before next line; no candidates yet"
+       },
+       {
+        "at": {
+         "word": "B103.5.w01",
+         "off": 0
+        },
+        "pose": "slow zoom starts on Look, settles before next line; no candidates yet"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Look closer."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.5"
+   },
+   {
+    "id": "B103.6",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.6_ravi.wav",
+     "take_sha256": "8bc45a2bc654a5d050f7b717c7e2ae894550be2faacdb54986d6d7618197eee2",
+     "take_dur_s": 7.452792,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.",
+     "words": {
+      "take_sha256": "8bc45a2bc654a5d050f7b717c7e2ae894550be2faacdb54986d6d7618197eee2",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B103.6.w01",
+        "w": "The",
+        "t0": 0.0,
+        "t1": 0.34
+       },
+       {
+        "id": "B103.6.w02",
+        "w": "area",
+        "t0": 0.34,
+        "t1": 0.8
+       },
+       {
+        "id": "B103.6.w03",
+        "w": "around",
+        "t0": 0.8,
+        "t1": 0.98
+       },
+       {
+        "id": "B103.6.w04",
+        "w": "the",
+        "t0": 0.98,
+        "t1": 1.12
+       },
+       {
+        "id": "B103.6.w05",
+        "w": "point,",
+        "t0": 1.12,
+        "t1": 1.36
+       },
+       {
+        "id": "B103.6.w06",
+        "w": "keeps",
+        "t0": 1.54,
+        "t1": 1.64
+       },
+       {
+        "id": "B103.6.w07",
+        "w": "shrinking,",
+        "t0": 1.64,
+        "t1": 1.96
+       },
+       {
+        "id": "B103.6.w08",
+        "w": "but",
+        "t0": 2.42,
+        "t1": 2.52
+       },
+       {
+        "id": "B103.6.w09",
+        "w": "it",
+        "t0": 2.52,
+        "t1": 2.74
+       },
+       {
+        "id": "B103.6.w10",
+        "w": "never",
+        "t0": 2.74,
+        "t1": 2.96
+       },
+       {
+        "id": "B103.6.w11",
+        "w": "narrows",
+        "t0": 2.96,
+        "t1": 3.48
+       },
+       {
+        "id": "B103.6.w12",
+        "w": "to",
+        "t0": 3.48,
+        "t1": 3.58
+       },
+       {
+        "id": "B103.6.w13",
+        "w": "just",
+        "t0": 3.58,
+        "t1": 3.76
+       },
+       {
+        "id": "B103.6.w14",
+        "w": "one",
+        "t0": 3.76,
+        "t1": 4.0
+       },
+       {
+        "id": "B103.6.w15",
+        "w": "word,",
+        "t0": 4.0,
+        "t1": 4.32
+       },
+       {
+        "id": "B103.6.w16",
+        "w": "fields,",
+        "t0": 4.64,
+        "t1": 4.88
+       },
+       {
+        "id": "B103.6.w17",
+        "w": "town,",
+        "t0": 5.12,
+        "t1": 5.26
+       },
+       {
+        "id": "B103.6.w18",
+        "w": "village,",
+        "t0": 5.62,
+        "t1": 5.7
+       },
+       {
+        "id": "B103.6.w19",
+        "w": "a",
+        "t0": 6.18,
+        "t1": 6.36
+       },
+       {
+        "id": "B103.6.w20",
+        "w": "few",
+        "t0": 6.36,
+        "t1": 6.52
+       },
+       {
+        "id": "B103.6.w21",
+        "w": "always",
+        "t0": 6.52,
+        "t1": 6.92
+       },
+       {
+        "id": "B103.6.w22",
+        "w": "sit",
+        "t0": 6.92,
+        "t1": 7.22
+       },
+       {
+        "id": "B103.6.w23",
+        "w": "nearby.",
+        "t0": 7.22,
+        "t1": 7.38
+       }
+      ],
+      "repair": "deleted extra ASR token 'Get' (zero-span 0.8-0.8, not in locked transcript); relabelled 'keep' -> locked 'keeps'; C26/C27"
+     },
+     "src": "plans/context/audio/onsets/B103.6.json + assets/audio/voice/placeholder-ravi/B103.6_ravi.wav",
+     "gain": 0.9705
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "push",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.6",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "zoom continues: area shrinks, fields/town/village sit nearby and light as named"
+       },
+       {
+        "at": {
+         "word": "B103.6.w01",
+         "off": 0
+        },
+        "pose": "zoom continues: area shrinks, fields/town/village sit nearby and light as named"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.6"
+   },
+   {
+    "id": "B103.7",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.7_ravi.wav",
+     "take_sha256": "f6860ed5cdd03a3e272b523e1a7154e50bf133a26be577c41d0f33e336373a3a",
+     "take_dur_s": 7.979958,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town.",
+     "words": {
+      "take_sha256": "f6860ed5cdd03a3e272b523e1a7154e50bf133a26be577c41d0f33e336373a3a",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9625,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.22
+      },
+      "items": [
+       {
+        "id": "B103.7.w01",
+        "w": "The",
+        "t0": 0.0,
+        "t1": 0.462
+       },
+       {
+        "id": "B103.7.w02",
+        "w": "closer",
+        "t0": 0.462,
+        "t1": 0.7122
+       },
+       {
+        "id": "B103.7.w03",
+        "w": "a",
+        "t0": 0.7122,
+        "t1": 0.9432
+       },
+       {
+        "id": "B103.7.w04",
+        "w": "word",
+        "t0": 0.9432,
+        "t1": 1.155
+       },
+       {
+        "id": "B103.7.w05",
+        "w": "is,",
+        "t0": 1.155,
+        "t1": 1.4822
+       },
+       {
+        "id": "B103.7.w06",
+        "w": "the",
+        "t0": 1.5592,
+        "t1": 1.7132
+       },
+       {
+        "id": "B103.7.w07",
+        "w": "more",
+        "t0": 1.7132,
+        "t1": 2.002
+       },
+       {
+        "id": "B103.7.w08",
+        "w": "likely",
+        "t0": 2.002,
+        "t1": 2.2907
+       },
+       {
+        "id": "B103.7.w09",
+        "w": "it",
+        "t0": 2.2907,
+        "t1": 2.541
+       },
+       {
+        "id": "B103.7.w10",
+        "w": "is",
+        "t0": 2.541,
+        "t1": 2.6757
+       },
+       {
+        "id": "B103.7.w11",
+        "w": "to",
+        "t0": 2.6757,
+        "t1": 2.772
+       },
+       {
+        "id": "B103.7.w12",
+        "w": "be",
+        "t0": 2.772,
+        "t1": 2.8875
+       },
+       {
+        "id": "B103.7.w13",
+        "w": "picked.",
+        "t0": 2.8875,
+        "t1": 3.1185
+       },
+       {
+        "id": "B103.7.w14",
+        "w": "Usually",
+        "t0": 3.4842,
+        "t1": 3.7152
+       },
+       {
+        "id": "B103.7.w15",
+        "w": "it's",
+        "t0": 3.7152,
+        "t1": 3.9847
+       },
+       {
+        "id": "B103.7.w16",
+        "w": "the",
+        "t0": 3.9847,
+        "t1": 4.1002
+       },
+       {
+        "id": "B103.7.w17",
+        "w": "nearest.",
+        "t0": 4.1002,
+        "t1": 4.3697
+       },
+       {
+        "id": "B103.7.w18",
+        "w": "Sometimes",
+        "t0": 4.3697,
+        "t1": 5.159
+       },
+       {
+        "id": "B103.7.w19",
+        "w": "the",
+        "t0": 5.159,
+        "t1": 5.6595
+       },
+       {
+        "id": "B103.7.w20",
+        "w": "one",
+        "t0": 5.6595,
+        "t1": 5.8135
+       },
+       {
+        "id": "B103.7.w21",
+        "w": "just",
+        "t0": 5.8135,
+        "t1": 6.1215
+       },
+       {
+        "id": "B103.7.w22",
+        "w": "beside",
+        "t0": 6.1215,
+        "t1": 6.4872
+       },
+       {
+        "id": "B103.7.w23",
+        "w": "it.",
+        "t0": 6.4872,
+        "t1": 6.6605
+       },
+       {
+        "id": "B103.7.w24",
+        "w": "This",
+        "t0": 6.9877,
+        "t1": 7.1032
+       },
+       {
+        "id": "B103.7.w25",
+        "w": "time,",
+        "t0": 7.1032,
+        "t1": 7.2957
+       },
+       {
+        "id": "B103.7.w26",
+        "w": "town.",
+        "t0": 7.7,
+        "t1": 7.9799
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B103.7.json + assets/audio/voice/placeholder-ravi/B103.7_ravi.wav",
+     "gain": 0.9397
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.7",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: candidate glow follows closeness, pick lands on town as named"
+       },
+       {
+        "at": {
+         "word": "B103.7.w01",
+         "off": 0
+        },
+        "pose": "held: candidate glow follows closeness, pick lands on town as named"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.7"
+   },
+   {
+    "id": "B103.8",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.8_ravi.wav",
+     "take_sha256": "8066174564f831b5676030eef525167dab921215c3432c1147646a493d526690",
+     "take_dur_s": 10.413333,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along.",
+     "words": {
+      "take_sha256": "8066174564f831b5676030eef525167dab921215c3432c1147646a493d526690",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B103.8.w01",
+        "w": "Why",
+        "t0": 0.0,
+        "t1": 0.3
+       },
+       {
+        "id": "B103.8.w02",
+        "w": "town?",
+        "t0": 0.3,
+        "t1": 0.74
+       },
+       {
+        "id": "B103.8.w03",
+        "w": "And",
+        "t0": 1.12,
+        "t1": 1.14
+       },
+       {
+        "id": "B103.8.w04",
+        "w": "not",
+        "t0": 1.14,
+        "t1": 1.34
+       },
+       {
+        "id": "B103.8.w05",
+        "w": "village?",
+        "t0": 1.34,
+        "t1": 1.6
+       },
+       {
+        "id": "B103.8.w06",
+        "w": "Bank",
+        "t0": 2.46,
+        "t1": 2.54
+       },
+       {
+        "id": "B103.8.w07",
+        "w": "still",
+        "t0": 2.54,
+        "t1": 2.84
+       },
+       {
+        "id": "B103.8.w08",
+        "w": "carries",
+        "t0": 2.84,
+        "t1": 3.12
+       },
+       {
+        "id": "B103.8.w09",
+        "w": "everything",
+        "t0": 3.12,
+        "t1": 3.62
+       },
+       {
+        "id": "B103.8.w10",
+        "w": "the",
+        "t0": 3.62,
+        "t1": 3.92
+       },
+       {
+        "id": "B103.8.w11",
+        "w": "model",
+        "t0": 3.92,
+        "t1": 4.1
+       },
+       {
+        "id": "B103.8.w12",
+        "w": "has",
+        "t0": 4.1,
+        "t1": 4.34
+       },
+       {
+        "id": "B103.8.w13",
+        "w": "read",
+        "t0": 4.34,
+        "t1": 4.48
+       },
+       {
+        "id": "B103.8.w14",
+        "w": "about",
+        "t0": 4.48,
+        "t1": 4.74
+       },
+       {
+        "id": "B103.8.w15",
+        "w": "it.",
+        "t0": 4.74,
+        "t1": 4.88
+       },
+       {
+        "id": "B103.8.w16",
+        "w": "If",
+        "t0": 5.24,
+        "t1": 5.42
+       },
+       {
+        "id": "B103.8.w17",
+        "w": "bank",
+        "t0": 5.42,
+        "t1": 5.72
+       },
+       {
+        "id": "B103.8.w18",
+        "w": "shows",
+        "t0": 5.72,
+        "t1": 6.0
+       },
+       {
+        "id": "B103.8.w19",
+        "w": "up",
+        "t0": 6.0,
+        "t1": 6.2
+       },
+       {
+        "id": "B103.8.w20",
+        "w": "more",
+        "t0": 6.2,
+        "t1": 6.44
+       },
+       {
+        "id": "B103.8.w21",
+        "w": "often",
+        "t0": 6.44,
+        "t1": 6.84
+       },
+       {
+        "id": "B103.8.w22",
+        "w": "in",
+        "t0": 6.84,
+        "t1": 7.04
+       },
+       {
+        "id": "B103.8.w23",
+        "w": "pages",
+        "t0": 7.04,
+        "t1": 7.34
+       },
+       {
+        "id": "B103.8.w24",
+        "w": "about",
+        "t0": 7.34,
+        "t1": 7.68
+       },
+       {
+        "id": "B103.8.w25",
+        "w": "towns",
+        "t0": 7.68,
+        "t1": 7.98
+       },
+       {
+        "id": "B103.8.w26",
+        "w": "than",
+        "t0": 7.98,
+        "t1": 8.4
+       },
+       {
+        "id": "B103.8.w27",
+        "w": "about",
+        "t0": 8.4,
+        "t1": 8.56
+       },
+       {
+        "id": "B103.8.w28",
+        "w": "villages,",
+        "t0": 8.56,
+        "t1": 8.8
+       },
+       {
+        "id": "B103.8.w29",
+        "w": "that",
+        "t0": 9.4,
+        "t1": 9.5
+       },
+       {
+        "id": "B103.8.w30",
+        "w": "leaning",
+        "t0": 9.5,
+        "t1": 9.7
+       },
+       {
+        "id": "B103.8.w31",
+        "w": "comes",
+        "t0": 9.7,
+        "t1": 10.08
+       },
+       {
+        "id": "B103.8.w32",
+        "w": "along.",
+        "t0": 10.08,
+        "t1": 10.34
+       }
+      ],
+      "repair": "relabelled ASR 'Banks'/'banks' -> locked 'Bank'/'bank' (timings kept); C27"
+     },
+     "src": "plans/context/audio/onsets/B103.8.json + assets/audio/voice/placeholder-ravi/B103.8_ravi.wav",
+     "gain": 0.9616
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.8",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: why town not village, ghost pages behind bank"
+       },
+       {
+        "at": {
+         "word": "B103.8.w01",
+         "off": 0
+        },
+        "pose": "held: why town not village, ghost pages behind bank"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.8"
+   },
+   {
+    "id": "B103.9",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
+     "take_sha256": "c1d7f6623a875a59722aee4e7f6ca794f55b66daae706ecb469fcf9549bdeee1",
+     "take_dur_s": 2.677917,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "It's a bias, baked in from the text it learned from.",
+     "words": {
+      "take_sha256": "c1d7f6623a875a59722aee4e7f6ca794f55b66daae706ecb469fcf9549bdeee1",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9679,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.200 (median word dur), last t1=take_dur",
+       "overflow_s": 0.1821
+      },
+      "items": [
+       {
+        "id": "B103.9.w01",
+        "w": "It's",
+        "t0": 0.0,
+        "t1": 0.1742
+       },
+       {
+        "id": "B103.9.w02",
+        "w": "a",
+        "t0": 0.1742,
+        "t1": 0.2517
+       },
+       {
+        "id": "B103.9.w03",
+        "w": "bias",
+        "t0": 0.2517,
+        "t1": 0.6388
+       },
+       {
+        "id": "B103.9.w04",
+        "w": "baked",
+        "t0": 0.6388,
+        "t1": 1.2002
+       },
+       {
+        "id": "B103.9.w05",
+        "w": "in",
+        "t0": 1.2002,
+        "t1": 1.4713
+       },
+       {
+        "id": "B103.9.w06",
+        "w": "from",
+        "t0": 1.4713,
+        "t1": 1.6261
+       },
+       {
+        "id": "B103.9.w07",
+        "w": "the",
+        "t0": 1.6261,
+        "t1": 1.8004
+       },
+       {
+        "id": "B103.9.w08",
+        "w": "text",
+        "t0": 1.8004,
+        "t1": 2.1101
+       },
+       {
+        "id": "B103.9.w09",
+        "w": "it",
+        "t0": 2.1101,
+        "t1": 2.3037
+       },
+       {
+        "id": "B103.9.w10",
+        "w": "learned",
+        "t0": 2.3037,
+        "t1": 2.4779
+       },
+       {
+        "id": "B103.9.w11",
+        "w": "from.",
+        "t0": 2.4779,
+        "t1": 2.6779
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B103.9.json + assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
+     "gain": 1.0728
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B103.9",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: thin pull leans from bank toward town, bias baked in"
+       },
+       {
+        "at": {
+         "word": "B103.9.w01",
+         "off": 0
+        },
+        "pose": "held: thin pull leans from bank toward town, bias baked in"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "It's a bias, baked in from the text it learned from."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B103.9"
+   },
+   {
+    "id": "B104",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104_ravi.wav",
+     "take_sha256": "05294bc55156293c1a007d2a8faa3582ad605d677390c7cd179a46d38c78ef65",
+     "take_dur_s": 6.878875,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.",
+     "words": {
+      "take_sha256": "05294bc55156293c1a007d2a8faa3582ad605d677390c7cd179a46d38c78ef65",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9012,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.300 (median word dur), last t1=take_dur",
+       "overflow_s": 0.8011
+      },
+      "items": [
+       {
+        "id": "B104.w01",
+        "w": "Pick",
+        "t0": 0.0,
+        "t1": 0.4326
+       },
+       {
+        "id": "B104.w02",
+        "w": "one,",
+        "t0": 0.4326,
+        "t1": 0.6309
+       },
+       {
+        "id": "B104.w03",
+        "w": "and",
+        "t0": 0.8471,
+        "t1": 0.9913
+       },
+       {
+        "id": "B104.w04",
+        "w": "the",
+        "t0": 0.9913,
+        "t1": 1.1175
+       },
+       {
+        "id": "B104.w05",
+        "w": "sentence",
+        "t0": 1.1175,
+        "t1": 1.3518
+       },
+       {
+        "id": "B104.w06",
+        "w": "grows",
+        "t0": 1.3518,
+        "t1": 1.6402
+       },
+       {
+        "id": "B104.w07",
+        "w": "by",
+        "t0": 1.6402,
+        "t1": 1.9106
+       },
+       {
+        "id": "B104.w08",
+        "w": "a",
+        "t0": 1.9106,
+        "t1": 2.0187
+       },
+       {
+        "id": "B104.w09",
+        "w": "word.",
+        "t0": 2.0187,
+        "t1": 2.1629
+       },
+       {
+        "id": "B104.w10",
+        "w": "Then",
+        "t0": 2.5955,
+        "t1": 2.7036
+       },
+       {
+        "id": "B104.w11",
+        "w": "every",
+        "t0": 2.7036,
+        "t1": 3.0822
+       },
+       {
+        "id": "B104.w12",
+        "w": "word",
+        "t0": 3.0822,
+        "t1": 3.4246
+       },
+       {
+        "id": "B104.w13",
+        "w": "looks",
+        "t0": 3.4246,
+        "t1": 3.6229
+       },
+       {
+        "id": "B104.w14",
+        "w": "back",
+        "t0": 3.6229,
+        "t1": 3.8572
+       },
+       {
+        "id": "B104.w15",
+        "w": "again,",
+        "t0": 3.8572,
+        "t1": 4.1816
+       },
+       {
+        "id": "B104.w16",
+        "w": "borrows",
+        "t0": 4.416,
+        "t1": 4.7764
+       },
+       {
+        "id": "B104.w17",
+        "w": "again,",
+        "t0": 4.7764,
+        "t1": 4.9747
+       },
+       {
+        "id": "B104.w18",
+        "w": "and",
+        "t0": 5.2991,
+        "t1": 5.3532
+       },
+       {
+        "id": "B104.w19",
+        "w": "the",
+        "t0": 5.3532,
+        "t1": 5.5695
+       },
+       {
+        "id": "B104.w20",
+        "w": "next",
+        "t0": 5.5695,
+        "t1": 5.7498
+       },
+       {
+        "id": "B104.w21",
+        "w": "guess",
+        "t0": 5.7498,
+        "t1": 5.9841
+       },
+       {
+        "id": "B104.w22",
+        "w": "points",
+        "t0": 5.9841,
+        "t1": 6.2905
+       },
+       {
+        "id": "B104.w23",
+        "w": "somewhere",
+        "t0": 6.2905,
+        "t1": 6.5789
+       },
+       {
+        "id": "B104.w24",
+        "w": "new.",
+        "t0": 6.5789,
+        "t1": 6.8788
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B104.json + assets/audio/voice/placeholder-ravi/B104_ravi.wav",
+     "gain": 0.862
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: chosen word joins row, borrowing redraws, new point lands"
+       },
+       {
+        "at": {
+         "word": "B104.w01",
+         "off": 0
+        },
+        "pose": "held: chosen word joins row, borrowing redraws, new point lands"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104"
+   },
+   {
+    "id": "B104.1",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104.1_ravi.wav",
+     "take_sha256": "4168d4b09b995fc19d57b518f987435eab07c5f8c178d81cc3aeab0efda7260a",
+     "take_dur_s": 5.38225,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way.",
+     "words": {
+      "take_sha256": "4168d4b09b995fc19d57b518f987435eab07c5f8c178d81cc3aeab0efda7260a",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9486,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.260 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2577
+      },
+      "items": [
+       {
+        "id": "B104.1.w01",
+        "w": "Word",
+        "t0": 0.0,
+        "t1": 0.5312
+       },
+       {
+        "id": "B104.1.w02",
+        "w": "by",
+        "t0": 0.5312,
+        "t1": 0.7589
+       },
+       {
+        "id": "B104.1.w03",
+        "w": "word.",
+        "t0": 0.7589,
+        "t1": 1.0055
+       },
+       {
+        "id": "B104.1.w04",
+        "w": "That's",
+        "t0": 1.2711,
+        "t1": 1.5177
+       },
+       {
+        "id": "B104.1.w05",
+        "w": "how",
+        "t0": 1.5177,
+        "t1": 1.7264
+       },
+       {
+        "id": "B104.1.w06",
+        "w": "a",
+        "t0": 1.7264,
+        "t1": 1.8212
+       },
+       {
+        "id": "B104.1.w07",
+        "w": "model",
+        "t0": 1.8212,
+        "t1": 2.0299
+       },
+       {
+        "id": "B104.1.w08",
+        "w": "writes.",
+        "t0": 2.0299,
+        "t1": 2.2576
+       },
+       {
+        "id": "B104.1.w09",
+        "w": "Every",
+        "t0": 2.675,
+        "t1": 2.7698
+       },
+       {
+        "id": "B104.1.w10",
+        "w": "answer",
+        "t0": 2.7698,
+        "t1": 3.1682
+       },
+       {
+        "id": "B104.1.w11",
+        "w": "you've",
+        "t0": 3.1682,
+        "t1": 3.4717
+       },
+       {
+        "id": "B104.1.w12",
+        "w": "read",
+        "t0": 3.4717,
+        "t1": 3.6045
+       },
+       {
+        "id": "B104.1.w13",
+        "w": "from",
+        "t0": 3.6045,
+        "t1": 3.7943
+       },
+       {
+        "id": "B104.1.w14",
+        "w": "a",
+        "t0": 3.7943,
+        "t1": 3.8701
+       },
+       {
+        "id": "B104.1.w15",
+        "w": "chatbot",
+        "t0": 3.8701,
+        "t1": 4.2306
+       },
+       {
+        "id": "B104.1.w16",
+        "w": "was",
+        "t0": 4.2306,
+        "t1": 4.4962
+       },
+       {
+        "id": "B104.1.w17",
+        "w": "built",
+        "t0": 4.4962,
+        "t1": 4.8946
+       },
+       {
+        "id": "B104.1.w18",
+        "w": "this",
+        "t0": 4.8946,
+        "t1": 5.1223
+       },
+       {
+        "id": "B104.1.w19",
+        "w": "way.",
+        "t0": 5.1223,
+        "t1": 5.3822
+       }
+      ]
+     },
+     "src": "plans/context/audio/onsets/B104.1.json + assets/audio/voice/placeholder-ravi/B104.1_ravi.wav",
+     "gain": 0.8453
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104.1",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: pick-borrow-guess loop writes word by word"
+       },
+       {
+        "at": {
+         "word": "B104.1.w01",
+         "off": 0
+        },
+        "pose": "held: pick-borrow-guess loop writes word by word"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104.1"
+   },
+   {
+    "id": "B104.2",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104.2_ravi.wav",
+     "take_sha256": "2dc5879e14467b8312dba45d6cb2200fcfcf6324c83322d329570d8283732a40",
+     "take_dur_s": 8.082875,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.",
+     "words": {
+      "take_sha256": "2dc5879e14467b8312dba45d6cb2200fcfcf6324c83322d329570d8283732a40",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9902,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.0571
+      },
+      "items": [
+       {
+        "id": "B104.2.w01",
+        "w": "During",
+        "t0": 0.0,
+        "t1": 0.5149
+       },
+       {
+        "id": "B104.2.w02",
+        "w": "training,",
+        "t0": 0.5149,
+        "t1": 0.7922
+       },
+       {
+        "id": "B104.2.w03",
+        "w": "the",
+        "t0": 1.1883,
+        "t1": 1.2873
+       },
+       {
+        "id": "B104.2.w04",
+        "w": "real",
+        "t0": 1.2873,
+        "t1": 1.5843
+       },
+       {
+        "id": "B104.2.w05",
+        "w": "next",
+        "t0": 1.5843,
+        "t1": 1.9012
+       },
+       {
+        "id": "B104.2.w06",
+        "w": "word",
+        "t0": 1.9012,
+        "t1": 2.2379
+       },
+       {
+        "id": "B104.2.w07",
+        "w": "is",
+        "t0": 2.2379,
+        "t1": 2.4161
+       },
+       {
+        "id": "B104.2.w08",
+        "w": "known.",
+        "t0": 2.4161,
+        "t1": 2.6142
+       },
+       {
+        "id": "B104.2.w09",
+        "w": "When",
+        "t0": 3.2677,
+        "t1": 3.3073
+       },
+       {
+        "id": "B104.2.w10",
+        "w": "a",
+        "t0": 3.3073,
+        "t1": 3.3865
+       },
+       {
+        "id": "B104.2.w11",
+        "w": "guess",
+        "t0": 3.3865,
+        "t1": 3.545
+       },
+       {
+        "id": "B104.2.w12",
+        "w": "lands",
+        "t0": 3.545,
+        "t1": 3.8222
+       },
+       {
+        "id": "B104.2.w13",
+        "w": "off,",
+        "t0": 3.8222,
+        "t1": 4.1589
+       },
+       {
+        "id": "B104.2.w14",
+        "w": "every",
+        "t0": 4.555,
+        "t1": 4.6936
+       },
+       {
+        "id": "B104.2.w15",
+        "w": "knob",
+        "t0": 4.6936,
+        "t1": 5.0699
+       },
+       {
+        "id": "B104.2.w16",
+        "w": "gets",
+        "t0": 5.0699,
+        "t1": 5.3868
+       },
+       {
+        "id": "B104.2.w17",
+        "w": "nudged",
+        "t0": 5.3868,
+        "t1": 5.9215
+       },
+       {
+        "id": "B104.2.w18",
+        "w": "toward",
+        "t0": 5.9215,
+        "t1": 6.1195
+       },
+       {
+        "id": "B104.2.w19",
+        "w": "the",
+        "t0": 6.1195,
+        "t1": 6.2581
+       },
+       {
+        "id": "B104.2.w20",
+        "w": "right",
+        "t0": 6.2581,
+        "t1": 6.4958
+       },
+       {
+        "id": "B104.2.w21",
+        "w": "answer,",
+        "t0": 6.4958,
+        "t1": 6.8721
+       },
+       {
+        "id": "B104.2.w22",
+        "w": "and",
+        "t0": 7.0899,
+        "t1": 7.1691
+       },
+       {
+        "id": "B104.2.w23",
+        "w": "so",
+        "t0": 7.1691,
+        "t1": 7.5652
+       },
+       {
+        "id": "B104.2.w24",
+        "w": "do",
+        "t0": 7.5652,
+        "t1": 7.7039
+       },
+       {
+        "id": "B104.2.w25",
+        "w": "the",
+        "t0": 7.7039,
+        "t1": 7.8029
+       },
+       {
+        "id": "B104.2.w26",
+        "w": "directions.",
+        "t0": 7.8029,
+        "t1": 8.0828
+       }
+      ],
+      "repair": "relabelled ASR 'guest' -> locked 'guess' (timings kept); C27"
+     },
+     "src": "plans/context/audio/onsets/B104.2.json + assets/audio/voice/placeholder-ravi/B104.2_ravi.wav",
+     "gain": 1.0666
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104.2",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held: guess point off real point, knobs on links nudged, directions turn"
+       },
+       {
+        "at": {
+         "word": "B104.2.w01",
+         "off": 0
+        },
+        "pose": "held: guess point off real point, knobs on links nudged, directions turn"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104.2"
+   },
+   {
+    "id": "B104.3",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104.3_ravi.wav",
+     "take_sha256": "7b3b12e12c63f176e5609576cc353505a7c05d1ffc207d56b566531bf69afb4e",
+     "take_dur_s": 5.899708,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.",
+     "words": {
+      "take_sha256": "7b3b12e12c63f176e5609576cc353505a7c05d1ffc207d56b566531bf69afb4e",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.9429,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.280 (median word dur), last t1=take_dur",
+       "overflow_s": 0.3603
+      },
+      "items": [
+       {
+        "id": "B104.3.w01",
+        "w": "Do",
+        "t0": 0.0,
+        "t1": 0.5846
+       },
+       {
+        "id": "B104.3.w02",
+        "w": "that",
+        "t0": 0.5846,
+        "t1": 0.792
+       },
+       {
+        "id": "B104.3.w03",
+        "w": "across",
+        "t0": 0.792,
+        "t1": 1.0183
+       },
+       {
+        "id": "B104.3.w04",
+        "w": "more",
+        "t0": 1.0183,
+        "t1": 1.5841
+       },
+       {
+        "id": "B104.3.w05",
+        "w": "text",
+        "t0": 1.5841,
+        "t1": 1.7727
+       },
+       {
+        "id": "B104.3.w06",
+        "w": "than",
+        "t0": 1.7727,
+        "t1": 2.0367
+       },
+       {
+        "id": "B104.3.w07",
+        "w": "anyone",
+        "t0": 2.0367,
+        "t1": 2.4704
+       },
+       {
+        "id": "B104.3.w08",
+        "w": "could",
+        "t0": 2.4704,
+        "t1": 2.659
+       },
+       {
+        "id": "B104.3.w09",
+        "w": "read",
+        "t0": 2.659,
+        "t1": 2.8099
+       },
+       {
+        "id": "B104.3.w10",
+        "w": "in",
+        "t0": 2.8099,
+        "t1": 2.9607
+       },
+       {
+        "id": "B104.3.w11",
+        "w": "many",
+        "t0": 2.9607,
+        "t1": 3.2436
+       },
+       {
+        "id": "B104.3.w12",
+        "w": "lifetimes,",
+        "t0": 3.2436,
+        "t1": 3.7528
+       },
+       {
+        "id": "B104.3.w13",
+        "w": "and",
+        "t0": 3.9413,
+        "t1": 4.0213
+       },
+       {
+        "id": "B104.3.w14",
+        "w": "the",
+        "t0": 4.0213,
+        "t1": 4.2996
+       },
+       {
+        "id": "B104.3.w15",
+        "w": "guesses",
+        "t0": 4.2996,
+        "t1": 4.5448
+       },
+       {
+        "id": "B104.3.w16",
+        "w": "land",
+        "t0": 4.5448,
+        "t1": 4.8088
+       },
+       {
+        "id": "B104.3.w17",
+        "w": "closer",
+        "t0": 4.8088,
+        "t1": 5.2614
+       },
+       {
+        "id": "B104.3.w18",
+        "w": "and",
+        "t0": 5.2614,
+        "t1": 5.6197
+       },
+       {
+        "id": "B104.3.w19",
+        "w": "closer.",
+        "t0": 5.6197,
+        "t1": 5.8997
+       }
+      ],
+      "repair": "deleted duplicate ASR 'more' (zero-span 1.5841-1.5841); 'and' zero-span 3.9413-3.9413 -> t1=t0+0.08, next word 'the' t0 shifted to match; C26/C27"
+     },
+     "src": "plans/context/audio/onsets/B104.3.json + assets/audio/voice/placeholder-ravi/B104.3_ravi.wav",
+     "gain": 0.9026
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "pull",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104.3",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "pull: text streams past, guess points tighten onto real words"
+       },
+       {
+        "at": {
+         "word": "B104.3.w01",
+         "off": 0
+        },
+        "pose": "pull: text streams past, guess points tighten onto real words"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104.3"
+   },
+   {
+    "id": "B104.4",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104.4_ravi.wav",
+     "take_sha256": "080eb3a481ecf57f0b97e612458d51d879dda37d6314d1dce8218eb7c4303822",
+     "take_dur_s": 7.192208,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.",
+     "words": {
+      "take_sha256": "080eb3a481ecf57f0b97e612458d51d879dda37d6314d1dce8218eb7c4303822",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 0.95,
+       "offset_s": -0.0,
+       "anchor": "first onset->0, last onset->take_dur-0.200 (median word dur), last t1=take_dur",
+       "overflow_s": 0.2278
+      },
+      "items": [
+       {
+        "id": "B104.4.w01",
+        "w": "Guessing",
+        "t0": 0.0,
+        "t1": 0.456
+       },
+       {
+        "id": "B104.4.w02",
+        "w": "the",
+        "t0": 0.456,
+        "t1": 0.589
+       },
+       {
+        "id": "B104.4.w03",
+        "w": "next",
+        "t0": 0.589,
+        "t1": 0.684
+       },
+       {
+        "id": "B104.4.w04",
+        "w": "word",
+        "t0": 0.684,
+        "t1": 0.95
+       },
+       {
+        "id": "B104.4.w05",
+        "w": "sounds",
+        "t0": 0.95,
+        "t1": 1.273
+       },
+       {
+        "id": "B104.4.w06",
+        "w": "like",
+        "t0": 1.273,
+        "t1": 1.577
+       },
+       {
+        "id": "B104.4.w07",
+        "w": "a",
+        "t0": 1.577,
+        "t1": 1.7101
+       },
+       {
+        "id": "B104.4.w08",
+        "w": "small",
+        "t0": 1.7101,
+        "t1": 1.9761
+       },
+       {
+        "id": "B104.4.w09",
+        "w": "job,",
+        "t0": 1.9761,
+        "t1": 2.3181
+       },
+       {
+        "id": "B104.4.w10",
+        "w": "but",
+        "t0": 2.5081,
+        "t1": 2.6221
+       },
+       {
+        "id": "B104.4.w11",
+        "w": "to",
+        "t0": 2.6221,
+        "t1": 3.0211
+       },
+       {
+        "id": "B104.4.w12",
+        "w": "do",
+        "t0": 3.0211,
+        "t1": 3.1161
+       },
+       {
+        "id": "B104.4.w13",
+        "w": "it",
+        "t0": 3.1161,
+        "t1": 3.2111
+       },
+       {
+        "id": "B104.4.w14",
+        "w": "well,",
+        "t0": 3.2111,
+        "t1": 3.4581
+       },
+       {
+        "id": "B104.4.w15",
+        "w": "a",
+        "t0": 3.7621,
+        "t1": 3.8381
+       },
+       {
+        "id": "B104.4.w16",
+        "w": "model",
+        "t0": 3.8381,
+        "t1": 4.0661
+       },
+       {
+        "id": "B104.4.w17",
+        "w": "has",
+        "t0": 4.0661,
+        "t1": 4.2181
+       },
+       {
+        "id": "B104.4.w18",
+        "w": "to",
+        "t0": 4.2181,
+        "t1": 4.3511
+       },
+       {
+        "id": "B104.4.w19",
+        "w": "learn",
+        "t0": 4.3511,
+        "t1": 4.5031
+       },
+       {
+        "id": "B104.4.w20",
+        "w": "how",
+        "t0": 4.5031,
+        "t1": 4.6931
+       },
+       {
+        "id": "B104.4.w21",
+        "w": "we",
+        "t0": 4.6931,
+        "t1": 4.8451
+       },
+       {
+        "id": "B104.4.w22",
+        "w": "use",
+        "t0": 4.8451,
+        "t1": 5.0161
+       },
+       {
+        "id": "B104.4.w23",
+        "w": "every",
+        "t0": 5.0161,
+        "t1": 5.4342
+       },
+       {
+        "id": "B104.4.w24",
+        "w": "word",
+        "t0": 5.4342,
+        "t1": 5.8332
+       },
+       {
+        "id": "B104.4.w25",
+        "w": "and",
+        "t0": 5.8332,
+        "t1": 6.1182
+       },
+       {
+        "id": "B104.4.w26",
+        "w": "what",
+        "t0": 6.1182,
+        "t1": 6.4792
+       },
+       {
+        "id": "B104.4.w27",
+        "w": "we",
+        "t0": 6.4792,
+        "t1": 6.5932
+       },
+       {
+        "id": "B104.4.w28",
+        "w": "write",
+        "t0": 6.5932,
+        "t1": 6.7452
+       },
+       {
+        "id": "B104.4.w29",
+        "w": "about.",
+        "t0": 6.7452,
+        "t1": 7.1922
+       }
+      ],
+      "repair": "deleted extra ASR token 'out.' (6.9922-7.1922, split tail of 'about.'); 'about.' t1 extended 6.9922->7.1922; C27"
+     },
+     "src": "plans/context/audio/onsets/B104.4.json + assets/audio/voice/placeholder-ravi/B104.4_ravi.wav",
+     "gain": 0.9268
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "pull",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104.4",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "one continuous pull back: sentence shrinks into a sea of text"
+       },
+       {
+        "at": {
+         "word": "B104.4.w01",
+         "off": 0
+        },
+        "pose": "one continuous pull back: sentence shrinks into a sea of text"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104.4"
+   },
+   {
+    "id": "B104.5",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104.5_ravi.wav",
+     "take_sha256": "4e44ff07b9274dd56b260e2f5d65b5099cdc96262dc945c92384ab0b117f988d",
+     "take_dur_s": 4.341333,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "Five thousand years of writing. Twelve thousand dimensions leave room for all of it.",
+     "words": {
+      "take_sha256": "4e44ff07b9274dd56b260e2f5d65b5099cdc96262dc945c92384ab0b117f988d",
+      "method": "faster-whisper tiny.en word timestamps PER TAKE (54096 regen 2026-12-14; replaces concat+midpoint+shift table whose span overflowed the take). onset_beat_local_s = clip start + ASR onset on the take itself, no shift.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B104.5.w01",
+        "w": "Five",
+        "t0": 0.0,
+        "t1": 0.38
+       },
+       {
+        "id": "B104.5.w02",
+        "w": "thousand",
+        "t0": 0.38,
+        "t1": 0.56
+       },
+       {
+        "id": "B104.5.w03",
+        "w": "years",
+        "t0": 0.56,
+        "t1": 0.78
+       },
+       {
+        "id": "B104.5.w04",
+        "w": "of",
+        "t0": 0.78,
+        "t1": 0.98
+       },
+       {
+        "id": "B104.5.w05",
+        "w": "writing.",
+        "t0": 0.98,
+        "t1": 1.4
+       },
+       {
+        "id": "B104.5.w06",
+        "w": "Twelve",
+        "t0": 1.88,
+        "t1": 2.2
+       },
+       {
+        "id": "B104.5.w07",
+        "w": "thousand",
+        "t0": 2.2,
+        "t1": 2.5
+       },
+       {
+        "id": "B104.5.w08",
+        "w": "dimensions",
+        "t0": 2.5,
+        "t1": 2.98
+       },
+       {
+        "id": "B104.5.w09",
+        "w": "leave",
+        "t0": 3.36,
+        "t1": 3.4
+       },
+       {
+        "id": "B104.5.w10",
+        "w": "room",
+        "t0": 3.4,
+        "t1": 3.66
+       },
+       {
+        "id": "B104.5.w11",
+        "w": "for",
+        "t0": 3.66,
+        "t1": 4.0
+       },
+       {
+        "id": "B104.5.w12",
+        "w": "all",
+        "t0": 4.0,
+        "t1": 4.2
+       },
+       {
+        "id": "B104.5.w13",
+        "w": "of",
+        "t0": 4.2,
+        "t1": 4.32
+       },
+       {
+        "id": "B104.5.w14",
+        "w": "it.",
+        "t0": 4.32,
+        "t1": 4.3413
+       }
+      ],
+      "repair": "'it.' zero-span 4.32-4.32 -> t1=4.3413 (inside take_dur_s 4.341333); C26"
+     },
+     "src": "plans/context/audio/onsets/B104.5.json + assets/audio/voice/placeholder-ravi/B104.5_ravi.wav",
+     "gain": 0.9627
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "pull",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104.5",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "whole sphere dense with points, Unit 8 look: room for all of it"
+       },
+       {
+        "at": {
+         "word": "B104.5.w01",
+         "off": 0
+        },
+        "pose": "whole sphere dense with points, Unit 8 look: room for all of it"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "Five thousand years of writing. Twelve thousand dimensions leave room for all of it."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104.5"
+   },
+   {
+    "id": "B104.6",
+    "audio": {
+     "take": "assets/audio/voice/placeholder-ravi/B104.6_ravi.wav",
+     "take_sha256": "198db611d3eceb84adf2e4ff66fc49ab168b95fcf96d81cbd75aa0477a329f61",
+     "take_dur_s": 5.764083,
+     "lead_s": 0.25,
+     "tail_s": 0.2,
+     "transcript": "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.",
+     "words": {
+      "take_sha256": "198db611d3eceb84adf2e4ff66fc49ab168b95fcf96d81cbd75aa0477a329f61",
+      "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+      "fit": {
+       "scale": 1.0,
+       "offset_s": 0.0,
+       "anchor": "inside take, unchanged"
+      },
+      "items": [
+       {
+        "id": "B104.6.w01",
+        "w": "So,",
+        "t0": 0.0,
+        "t1": 0.22
+       },
+       {
+        "id": "B104.6.w02",
+        "w": "guessing.",
+        "t0": 0.48,
+        "t1": 0.66
+       },
+       {
+        "id": "B104.6.w03",
+        "w": "Again",
+        "t0": 1.38,
+        "t1": 1.46
+       },
+       {
+        "id": "B104.6.w04",
+        "w": "and",
+        "t0": 1.46,
+        "t1": 1.56
+       },
+       {
+        "id": "B104.6.w05",
+        "w": "again,",
+        "t0": 1.56,
+        "t1": 1.8
+       },
+       {
+        "id": "B104.6.w06",
+        "w": "set",
+        "t0": 1.92,
+        "t1": 2.1
+       },
+       {
+        "id": "B104.6.w07",
+        "w": "every",
+        "t0": 2.1,
+        "t1": 2.38
+       },
+       {
+        "id": "B104.6.w08",
+        "w": "knob.",
+        "t0": 2.38,
+        "t1": 2.64
+       },
+       {
+        "id": "B104.6.w09",
+        "w": "Everything",
+        "t0": 3.14,
+        "t1": 3.3
+       },
+       {
+        "id": "B104.6.w10",
+        "w": "the",
+        "t0": 3.3,
+        "t1": 3.5
+       },
+       {
+        "id": "B104.6.w11",
+        "w": "model",
+        "t0": 3.5,
+        "t1": 3.64
+       },
+       {
+        "id": "B104.6.w12",
+        "w": "knows,",
+        "t0": 3.64,
+        "t1": 4.0
+       },
+       {
+        "id": "B104.6.w13",
+        "w": "it",
+        "t0": 4.24,
+        "t1": 4.38
+       },
+       {
+        "id": "B104.6.w14",
+        "w": "learned",
+        "t0": 4.38,
+        "t1": 4.58
+       },
+       {
+        "id": "B104.6.w15",
+        "w": "from",
+        "t0": 4.58,
+        "t1": 4.9
+       },
+       {
+        "id": "B104.6.w16",
+        "w": "what",
+        "t0": 4.9,
+        "t1": 5.18
+       },
+       {
+        "id": "B104.6.w17",
+        "w": "people",
+        "t0": 5.18,
+        "t1": 5.4
+       },
+       {
+        "id": "B104.6.w18",
+        "w": "wrote.",
+        "t0": 5.4,
+        "t1": 5.72
+       }
+      ],
+      "repair": "'Again' zero-span 1.38-1.38 -> t1=t0+0.08, next word 'and' t0 shifted 1.38->1.46; C26/C05"
+     },
+     "src": "plans/context/audio/onsets/B104.6.json + assets/audio/voice/placeholder-ravi/B104.6_ravi.wav",
+     "gain": 0.9594
+    },
+    "visual": {
+     "layers": [],
+     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "camera": {
+      "move": "hold",
+      "src": "plans/context/units/unit-13/CHOREOGRAPHY_INTENT.md B104.6",
+      "keys": [
+       {
+        "at": 0.0,
+        "pose": "held hinge: two bank sentences turn into families, guessing set every knob"
+       },
+       {
+        "at": {
+         "word": "B104.6.w01",
+         "off": 0
+        },
+        "pose": "held hinge: two bank sentences turn into families, guessing set every knob"
+       }
+      ]
+     }
+    },
+    "arc": null,
+    "written": {
+     "narration": "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote."
+    },
+    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md#B104.6"
+   }
+  ]
+ }
+}
