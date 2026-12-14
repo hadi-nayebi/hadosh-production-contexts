@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0530",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ESC/done-unreviewed: B037-B039 written.caption keys == locked (B040 already exact), staging only, row 40851",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "651aa7788b1b57b46a4b1d147d35aba0753cfacf"
+ }
+]

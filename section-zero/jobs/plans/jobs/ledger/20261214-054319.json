@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "CONVERGE-0535-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B041.md",
+   "context/B049.md",
+   "context/B099.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/40971.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B001.md": [
+    52449,
+    52881
+   ],
+   "B041.md": [
+    72432,
+    72857
+   ],
+   "B049.md": [
+    211075,
+    211527
+   ],
+   "B099.md": [
+    84275,
+    84631
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B099 reviewed-closed, B049 21675 PASS, B001 ALT takes, B041 40051 PASS; HQ union 1865; L-741..743",
+  "enqueued_at": 1797244636.525494
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-053823.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 651aa77 ledger (1 jobs)",
+  "enqueued_at": 1797244703.1524982
+ },
+ {
+  "job_id": "GATE-GAP-AUTOSETTLE-0413-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-GAP-AUTOSETTLE-0413-R.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-GAP-AUTOSETTLE-0413-R.md": [
+    0,
+    1431
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "BEATS-isolate --test + settle-gap writer (done+settled_by gate) + remove broken duplicate esc stub; --test PASS all",
+  "enqueued_at": 1797244739.7761428
+ },
+ {
+  "job_id": "SYNC-MERGE-0543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25977.md",
+   "jobs/ctx/38931.md",
+   "jobs/ctx/39491.md",
+   "jobs/ctx/40731.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0543",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 211,
+  "lines_removed": 222,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
