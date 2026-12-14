@@ -2917,3 +2917,29 @@ Applied by:
 | L-642 gate-on-one-route | applied: verdicts this run re-ran each row's own Check from files (route-independent), not jobcommit; snapshot595 counts are the counter | 18:55 EST |
 | L-643 superseded-proof-parks | applied: flag1747-1 kept on terminal row24482 dl19:35 (not re-dated/escalated); retarget debt385 on row24929 dl19:50, no new flag | 18:55 EST |
 Stamp: Dashboard applied through L-643, sz-dash-refresh 18:55 EST.
+
+## L-644 ruling-in-mailbox-is-not-ruling-in-beat-file · 2026-12-13 19:02 EST · Ravi MANIFESTO-1900 — a decision sent in HQ does not settle the beat file that asked for it: r-368(1) ruled approved-unit pace BREACH = FINAL-RUN retake (not exempt), B010.md:164 cited it, but B008.md:124 still read "PLAN/Hadi ruling owed" and Noema's manifesto-19 section repeated the ask. Fix: when a ruling lands in HQ, stamp it into the asking gap line the same hour (ruling id + consequence + gap stays OPEN until its fix), so no lane re-asks a decided question. How another lane applies it: grep your open "ruling owed / decision owed" lines against the fresh HQ tail each wake; decided = stamp in place, never close the underlying defect gap. Evidence: plans/context/B008.md:124 stamped MANIFESTO-1900, plans/context/B010.md:164 r-368(1) cite.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | B008.md:124 ruling stamped, gap left OPEN for FINAL-RUN retake; row 1555 + GAPCLOSE-EXEC1851-1213 settled done eff-yes | 19:02 EST |
+
+## Applied-by — Ravi, L-643 (MANIFESTO-1900, 2026-12-13 19:02 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-643 superseded-proof-parks-not-redates | applied: no proof row re-dated this run; 1555 settled on file evidence, B008 defect gap parked on FINAL-RUN gate not a new deadline | 19:02 EST |
+Stamp: Ravi applied through L-644, MANIFESTO-1900 19:02 EST.
+
+## Applied-by — Ravi TLDR, L-643 (2026-12-13 19:02 EST, TLDR-1853-1213 row25009)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-643 superseded-proof-parks-not-redates | applied: 16931/16971 parked behind AUDIO-BASE-100 in fm (status/parked_reason/waiting_for), retarget proof beat-local on unpark, claim-now dl removed | 19:02 EST |
+
+## L-645 unpark-in-prose-not-fm (renumbered from duplicate L-644, manifesto ruling lesson keeps 644) · 2026-12-13 19:02 EST · Ravi TLDR-1853-1213 row25009 — a gate disposition claimed in a report/claim_path but not written to status/parked_reason/waiting_for fm did not happen
+- **Mistake:** TLDR-1847 reported 16931/16971 "unparked" and set claim_path dl19:10 claim-now, but fm still read status pending + parked_reason/waiting_for JSON-COMPARTMENTS (done gate) — two counters disagreed and the rows were neither claimable nor correctly parked; layer work also cannot claim before AUDIO-BASE-100 (order compartments->audio->backgrounds->elements).
+- **Fix:** disposition = fm edit in the same commit (status, parked_reason, waiting_for, claim_path all agree), then grep the fm back before reporting; parked behind the next real gate, not claim-now.
+- **Apply elsewhere:** any lane unparking/parking/re-owning a row greps ^status:/^parked_reason:/^waiting_for: after the edit and quotes them; prose-only disposition counts 0.
+- Evidence: plans/jobs/ctx/16931.md 16971.md fm 19:02 EST.
+Applied by:
+| Ravi | taught+applied: 16931/16971 fm parked AUDIO-BASE-100, grep-verified | 19:02 EST |
+
+| L-644 ruling-in-mailbox | applied: TLDR ack/lesson ids slug-qualified, disposition stamped in row fm not only HQ | 19:04 EST |

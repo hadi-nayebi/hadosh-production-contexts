@@ -141,6 +141,7 @@ def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph))
     COMIC['path'] = os.path.join(fr, p['img'])
     COMIC['free_order'] = p.get('free_order', False); COMIC['ban1'] = p.get('ban1', []) or ([(int(im.size[0] * 0.5), 0, im.size[0], im.size[1])] if p["panel"] in (12, 13, 14, 16) else [])  # P17: authored split, balloon 1 may sit top-right (order 1 top-right, 2 below passed fresh_check_v9);  # v6 reading order (Noema NOEMA_XCHECK_U04.md): ban zone for balloon 1 so the split reads left-to-right / top-to-bottom; result verified per panel in build_v6.log
+    if p['panel'] == 17 and not p.get('ban1'): COMIC['ban1'] = [(0.0, 0.0, 0.6, 1.0), (0.0, 0.24, 1.0, 1.0)]  # P17 (fresh_check_v9 OFF): balloon 1 top-right so balloon 2 can sit below it on the blurred wall, clear of the drawn trials (fractional boxes; the default pixel ban never matched fb)
     COMIC['new'] = p.get('visual') == 'new'  # restored v6 fix (fresh_check_v9: was swallowed by the comment)
     base = im.copy(); tries = [p['balloons']]
     if len(p['balloons']) == 2 and p['words'] <= 20 and p['panel'] != 17: tries.append([' '.join(p['balloons'])])
@@ -165,10 +166,9 @@ def panel_at(pg, d, p, x, yv):
     if NEWV: tag += ' · NEW VISUAL'
     d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · live {p['t0']:.1f}–{p['t1']:.1f} s (beat +{p['local0']:.2f}) · moment {p['frame_t']:.1f} s{tag}",
            font=fnt(32, NEWV), fill=(30, 60, 150) if NEWV else (RED if 'OWED' in tag else GREY))
-import sys as _s
 for p in P:
-    if p['panel'] in (12,13,14,16,17):
+    if p['panel'] in (17,):
         pg, d = newp()
         try:
-            panel_at(pg, d, p, 0, 0); im,_=LETTERED[p['panel']]; im.save(f"/tmp/u04p{p['panel']}.jpg"); print('OK', p['panel'], LOG[-1][:300])
+            panel_at(pg, d, p, 0, 0); im,_=LETTERED[p['panel']]; im.resize((pw//2,ph//2)).save(f"/tmp/u04p{p['panel']}.jpg"); print('OK', p['panel'], LOG[-1][:300])
         except SystemExit as e: print('FAIL', p['panel'], e)

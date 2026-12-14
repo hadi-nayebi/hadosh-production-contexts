@@ -51,3 +51,12 @@ Non-blocking notes for the next pass (not OFF):
 - P5: add short leaders to the boat and ness tags; tone down the white wash on the ness cube.
 - P1 and P15: one arrowhead in each is cut by the frame edge.
 - P23 (and mildly P16–P18): fillet the polyline corners at the nodes.
+
+## Recheck P6/P21 after camera re-render (fresh worker, 2026-12-13 ~19:05 EST)
+
+| Panel | Beat | Verdict | Notes |
+|---|---|---|---|
+| P6 | B090 | OFF | Still a broadside view, not low beside/just above the boat line looking along it toward home: the white boat line runs flat and near-horizontal ~830 px from the central origin (~x1020,y575) to the tip (~x1850,y520) with no strong foreshortening or recession into depth, and the neighbouring families (purple upper-left, pink lower-left, green upper-right, teal lower-right, gold vertical) are large, bright and fill/crop at the frame edges rather than sitting far and dim. The boat head at the tip reads as a glowing ball/teardrop, not a cone. What works: no hairpin, the teal ness arrow stands perpendicular at the tip in the foreground, the ness/boat tags sit beside their targets with leaders, and the 2 balloons are in reading order and clear of content. |
+| P21 | B088.4 | CONFIRMED | All 7 bright inventions directions are individually readable around the phantom origin (~x1020,y575): left, upper-left, a short small-coned one going away upper-left-of-center, two upper-right, down-right/SE, and a large-coned one down-left toward the viewer — spread into every quadrant with no empty quadrant and clear toward/away depth. The left shaft bends smoothly into the origin. The unrelated brown/gold/green/purple arrows behind are much thinner and dimmer and do not confuse the count of 7. The inventions tag sits left/below the origin, off the origin and bend zone, with a leader; the single transcript balloon at lower-left is clear of all shafts. |
+
+Recheck tally: CONFIRMED 1 / OFF 1 (P21 confirmed, P6 still off)
