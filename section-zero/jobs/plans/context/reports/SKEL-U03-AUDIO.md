@@ -119,3 +119,18 @@ COMPARTMENTS 0 errors, 0 warnings (exit 0).
 18859 can close its B040 gap with these values; remaining 18859 gaps
 (pause values as stored fields for B036-B039, music anchor, U03/U04
 label) are untouched by this row.
+
+## Pause/music slice — exec0241-1214 (2026-12-14 02:45 EST, ahead of dl03:20)
+Source muse/sz-next 8e7b71cb: b036-040.json 308175B blob b1f2ca8afd19, b040-045.json 41936B blob 321302611d19. B041-B048 untouched (read B040 only from second fragment).
+B040 gap CLOSED as diagnosis: beat present in b040-045 (src [287.040484,289.976484] dur_s 3.118667, voice-b040 at 0.32 gain 0.929 asset dur 2.218917 speech [0.0,2.21]) exactly as row 31126 measured; adding B040 to b036-040 would duplicate. No staging edit.
+Measured speech gaps (speech end local = clip at + asset speech_s[1]; next onset = next clip at + speech_s[0]; tail = compartment len - speech end). pause_after_s equivalents are DERIVED, not stored: schema allows exactly one of src/hold_s/lead_s and tail sits inside compartment length, so storing pause_after_s beside src would double-count (31126 B040 form). No timing tuning (Hadi 15:18).
+| beat | len_s | voice at | speech end | tail_s | next onset | speech gap |
+|---|---|---|---|---|---|---|
+| B036 | 5.737 | 0.098342 | 4.318 | 1.419 | B037 0.390 | 1.809 ⚠ >1.2 |
+| B037 | 6.083 | 0.320425 | 5.900 | 0.183 | B038 0.250 | 0.433 ⚠ <0.6 |
+| B038 | 6.149 | 0.250175 | 5.940 | 0.209 | B039 1.090 | 1.299 ⚠ >1.2 |
+| B039 | 5.020 | 0.670133 | 4.670 | 0.350 | B040 0.320 | 0.670 ok |
+| B040 | 3.119 | 0.320 | 2.530 | 0.589 | B041 0.040 | 0.629 ok |
+PACING gaps 0.6-1.2 target 0.8-1.0: B036/B037/B038 breaks recorded PROPOSED raw, maturity raw, fix is a Ravi/Hadi timing decision not Execute tuning.
+Music: b036-040 tracks={} still, no music clip in audio_runs B036-B040 — one-music-track gap STANDS, anchor owed Ravi (which track/anchor beat), Execute cannot invent score.
+Verdict: row 18859 stays claimed NOT done-unreviewed; remaining = music anchor + U03/U04 label decision + different-worker review of this slice. gaps_closed=0 json_writes=0.
