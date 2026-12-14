@@ -127,10 +127,10 @@
               ]
             },
             "choreography": {
-              "idea": "the workshop wakes; words and numbers land apart",
-              "move": "hold",
-              "why": "book side vs computer side geography seen before naming",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "idea": "the workshop wakes: dictionary left, computer right, LLM wipes on",
+              "move": "camera holds wide; CRT flash, LLM wipe, WORDS grows from book, NUMBERS flies from computer, landing apart on their spoken cues",
+              "why": "the two halves of the problem come from two different places, so the gap is seen before it is named",
+              "src": "VISUAL_NARRATION_v9.md P1-P2 + CHOREOGRAPHY_INTENT.md computer wakes / two homes"
             },
             "layers": [
               {
@@ -141,10 +141,13 @@
                   "carry"
                 ],
                 "entry": {
-                  "kind": "carry"
+                  "kind": "cut"
                 },
-                "why": "words belong to book side, left of table",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -154,10 +157,13 @@
                   "carry"
                 ],
                 "entry": {
-                  "kind": "carry"
+                  "kind": "cut"
                 },
-                "why": "numbers belong to computer side, right of table",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "llm-screen",
@@ -167,10 +173,13 @@
                   "carry"
                 ],
                 "entry": {
-                  "kind": "draw"
+                  "kind": "slide"
                 },
-                "why": "LLM wipes on as machine wakes",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1"
+                "why": "names the machine before any word moves (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -182,8 +191,11 @@
                 "entry": {
                   "kind": "grow"
                 },
-                "why": "WORDS grows out of book, lands front left on spoken cue",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-object",
@@ -193,10 +205,13 @@
                   "carry"
                 ],
                 "entry": {
-                  "kind": "extract"
+                  "kind": "slide"
                 },
-                "why": "NUMBERS flies out of computer, lands centre",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2"
+                "why": "NUMBERS flown from the computer, apart from WORDS (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-flash",
@@ -208,7 +223,7 @@
                 "entry": {
                   "kind": "fade"
                 },
-                "why": "CRT glare/glow as it wakes",
+                "why": "glare points at the computer as it wakes / as reader (P1/P5)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
                 "exit": {
                   "kind": "fade"
@@ -238,9 +253,9 @@
             },
             "choreography": {
               "idea": "every word in English",
-              "move": "hold",
-              "why": "vocabulary handed over as object beside WORDS",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "move": "NUMBERS shrinks away, dictionary pages turn, ENGLISH rises from book to land beside WORDS on 'English'",
+              "why": "the whole vocabulary is handed over as a thing on the table",
+              "src": "VISUAL_NARRATION_v9.md P3 + CHOREOGRAPHY_INTENT.md every word in English"
             },
             "layers": [
               {
@@ -253,8 +268,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "pages turn in open dictionary",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -266,8 +284,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "LLM stays on screen",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-object",
@@ -279,7 +300,7 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "NUMBERS shrinks and fades from centre",
+                "why": "NUMBERS flown from the computer, apart from WORDS (P2)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
                 "exit": {
                   "kind": "fade"
@@ -295,8 +316,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS holds front left",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "english-object",
@@ -308,7 +332,7 @@
                 "entry": {
                   "kind": "grow"
                 },
-                "why": "ENGLISH rises from book, lands beside WORDS on spoken cue",
+                "why": "ENGLISH beside WORDS: every word handed over (P3)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
                 "exit": {
                   "kind": "fade"
@@ -324,8 +348,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "screen still reads LLM",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3"
+                "why": "names the machine before any word moves (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+                "exit": {
+                  "kind": "carry"
+                }
               }
             ]
           }
@@ -351,9 +378,9 @@
             },
             "choreography": {
               "idea": "words into numbers",
-              "move": "hold",
-              "why": "curl arrow draws task from book side to computer side",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "move": "ENGLISH shrinks away, '1, 2, 3...' flies from computer to centre, curl arrow loops WORDS toward numbers, CRT flashes on 'computer'",
+              "why": "the task drawn as a single gesture from book side to computer side; computer reminded as reader",
+              "src": "VISUAL_NARRATION_v9.md P4-P5 + CHOREOGRAPHY_INTENT.md task as one gesture / computer as reader"
             },
             "layers": [
               {
@@ -366,8 +393,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "book side holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -379,8 +409,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "computer as reader of numbers",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -392,8 +425,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS holds front left",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-123",
@@ -403,10 +439,13 @@
                   "carry"
                 ],
                 "entry": {
-                  "kind": "extract"
+                  "kind": "slide"
                 },
-                "why": "1, 2, 3 flies from computer to centre on spoken cue",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4"
+                "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "llm-screen",
@@ -418,8 +457,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "LLM stays, reader reminded",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5"
+                "why": "names the machine before any word moves (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "curl-arrow",
@@ -431,7 +473,7 @@
                 "entry": {
                   "kind": "draw"
                 },
-                "why": "green curl loops WORDS toward numbers then fades",
+                "why": "the task as one gesture, WORDS toward numbers (P4)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
                 "exit": {
                   "kind": "fade"
@@ -447,7 +489,7 @@
                 "entry": {
                   "kind": "fade"
                 },
-                "why": "second CRT flash peaks on computer",
+                "why": "glare points at the computer as it wakes / as reader (P1/P5)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
                 "exit": {
                   "kind": "fade"
@@ -476,10 +518,10 @@
               ]
             },
             "choreography": {
-              "idea": "where would you begin",
-              "move": "hold",
-              "why": "question handed to viewer as card and pencil",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "idea": "where would you begin?",
+              "move": "white card drops front right, pencil arrives and draws a wavy route; table objects hold",
+              "why": "the question handed to the viewer as their own workspace surface",
+              "src": "VISUAL_NARRATION_v9.md P6 + CHOREOGRAPHY_INTENT.md viewer's own workspace"
             },
             "layers": [
               {
@@ -492,8 +534,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "book holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -505,8 +550,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "CRT holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -518,8 +566,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-123",
@@ -531,8 +582,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "numbers hold centre",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+                "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "card-fork",
@@ -544,8 +598,11 @@
                 "entry": {
                   "kind": "slide"
                 },
-                "why": "white card drops front right, pencil draws wavy route",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+                "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "llm-screen",
@@ -557,8 +614,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "LLM on screen",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6"
+                "why": "names the machine before any word moves (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+                "exit": {
+                  "kind": "carry"
+                }
               }
             ]
           }
@@ -583,10 +643,10 @@
               ]
             },
             "choreography": {
-              "idea": "stopping where idea runs into trouble",
-              "move": "hold",
-              "why": "route forks exactly at trouble, junction ring glows",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "idea": "stopping where the idea runs into trouble",
+              "move": "pencil route tilts across card, junction ring glows at line end, route forks at 'runs into trouble'",
+              "why": "the series promise shown before it is explained: stop where an idea breaks",
+              "src": "VISUAL_NARRATION_v9.md P7 + CHOREOGRAPHY_INTENT.md stop where it runs into trouble"
             },
             "layers": [
               {
@@ -599,8 +659,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "book side holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -612,8 +675,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "computer side holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -625,8 +691,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-123",
@@ -638,8 +707,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "numbers hold",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+                "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "card-fork",
@@ -651,8 +723,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "pencil route forks, upper then lower dashed branch",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+                "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "llm-screen",
@@ -664,8 +739,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "LLM on screen",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7"
+                "why": "names the machine before any word moves (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "junction-ring",
@@ -677,7 +755,7 @@
                 "entry": {
                   "kind": "fade"
                 },
-                "why": "orange junction ring glows at line end and again at fork",
+                "why": "glow marks the fork point (P7-P8)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
                 "exit": {
                   "kind": "fade"
@@ -707,9 +785,9 @@
             },
             "choreography": {
               "idea": "find the next move",
-              "move": "hold",
-              "why": "card and screen show one fork shape",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "move": "junction ring glows again, CRT trades LLM for the same fork diagram with next-step dot, card stays",
+              "why": "what the viewer draws and what the model does are the same picture",
+              "src": "VISUAL_NARRATION_v9.md P8 + CHOREOGRAPHY_INTENT.md card and screen share one shape"
             },
             "layers": [
               {
@@ -722,8 +800,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "book holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -735,8 +816,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "screen trades LLM for fork diagram",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -748,8 +832,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-123",
@@ -761,8 +848,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "numbers hold",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+                "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "card-fork",
@@ -774,8 +864,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "forked card and pencil stay front right",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8"
+                "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "fork-screen",
@@ -785,9 +878,9 @@
                   3.6
                 ],
                 "entry": {
-                  "kind": "morph"
+                  "kind": "slide"
                 },
-                "why": "fork diagram plus next-step dot on CRT",
+                "why": "same fork on screen with next-step dot (P8)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
                 "exit": {
                   "kind": "fade"
@@ -803,7 +896,7 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "junction ring second glow peaks early beat",
+                "why": "glow marks the fork point (P7-P8)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
                 "exit": {
                   "kind": "fade"
@@ -833,9 +926,9 @@
             },
             "choreography": {
               "idea": "reasoning behind the model Google built",
-              "move": "hold",
-              "why": "known things pulsed in turn, lighting carries credit",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "move": "WORDS pulses on 'words', numbers brighten on 'numbers', bulb fades up on CRT, LANGUAGE MODELS sign settles, Google wipes onto screen",
+              "why": "lighting and one sign carry the credit while the words stay simple",
+              "src": "VISUAL_NARRATION_v9.md P9-P11 + CHOREOGRAPHY_INTENT.md starting from what you know / reasoning lit / credit on screen"
             },
             "layers": [
               {
@@ -848,8 +941,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "book holds",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9"
+                "why": "book side of the geography: words belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -861,8 +957,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "Google wipes onto screen after spoken word",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -874,8 +973,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS pointed at on spoken cue",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9"
+                "why": "WORDS as a 3D object grown from the book (P2)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "numbers-123",
@@ -887,8 +989,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "numbers brighten on spoken cue",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9"
+                "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "card-fork",
@@ -900,8 +1005,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "card stays on table",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10"
+                "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "bulb-crt",
@@ -913,7 +1021,7 @@
                 "entry": {
                   "kind": "fade"
                 },
-                "why": "bare bulb atop CRT fades up lit, dims out by beat end",
+                "why": "lit bulb carries 'reasoning' without lecturing (P10)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10-P11",
                 "exit": {
                   "kind": "fade"
@@ -929,7 +1037,7 @@
                 "entry": {
                   "kind": "slide"
                 },
-                "why": "sign settles on back bench just before language",
+                "why": "sign settles just before 'language' (P10)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10",
                 "exit": {
                   "kind": "fade"
@@ -943,9 +1051,9 @@
                   9.57
                 ],
                 "entry": {
-                  "kind": "draw"
+                  "kind": "slide"
                 },
-                "why": "Google on green screen, credit on machine",
+                "why": "builders credited on the machine, then let go (P11)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11",
                 "exit": {
                   "kind": "fade"
@@ -964,11 +1072,14 @@
                 "entry": {
                   "kind": "pop"
                 },
-                "why": "WORDS pulses once on words",
+                "why": "WORDS pulsed on its spoken cue (P9)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
                 "at": {
                   "word": "B007.w08",
                   "off": -0.02
+                },
+                "exit": {
+                  "kind": "fade"
                 }
               },
               {
@@ -984,11 +1095,14 @@
                 "entry": {
                   "kind": "pop"
                 },
-                "why": "numbers brighten with reflection sweep on numbers",
+                "why": "numbers brightened on their spoken cue (P9)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
                 "at": {
                   "word": "B007.w10",
                   "off": -0.02
+                },
+                "exit": {
+                  "kind": "fade"
                 }
               }
             ]
@@ -1015,9 +1129,9 @@
             },
             "choreography": {
               "idea": "the picture you develop here",
-              "move": "hold",
-              "why": "table clears, tray drops as stage",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "move": "WORDS/numbers shrink away, card gone, dictionary closes, Google and sign leave, screen dark, tray drops centre",
+              "why": "everything that posed the question clears so the answer builds from nothing; tray is the stage",
+              "src": "VISUAL_NARRATION_v9.md P12-P13 + CHOREOGRAPHY_INTENT.md table clears / tray as stage"
             },
             "layers": [
               {
@@ -1030,10 +1144,10 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "dictionary closes during clear",
+                "why": "book side of the geography: words belong here (P1)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
                 "exit": {
-                  "kind": "morph"
+                  "kind": "fade"
                 }
               },
               {
@@ -1046,8 +1160,11 @@
                 "entry": {
                   "kind": "morph"
                 },
-                "why": "closed red-covered book stays left",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13"
+                "why": "closed book remains after the table clears (P12-P14)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -1059,8 +1176,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "screen goes dark, dark CRT stays",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "words-object",
@@ -1072,7 +1192,7 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "WORDS shrinks and fades as table clears",
+                "why": "WORDS as a 3D object grown from the book (P2)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
                 "exit": {
                   "kind": "fade"
@@ -1088,7 +1208,7 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "numbers shrink and fade",
+                "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
                 "exit": {
                   "kind": "fade"
@@ -1104,10 +1224,10 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "card and pencil gone in clear",
+                "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
                 "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
                 "exit": {
-                  "kind": "cut"
+                  "kind": "fade"
                 }
               },
               {
@@ -1120,8 +1240,11 @@
                 "entry": {
                   "kind": "slide"
                 },
-                "why": "pale ceramic tray drops centre, only new thing, stage for next",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P13"
+                "why": "the stage where the viewer's picture will be built (P13-P14)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P13",
+                "exit": {
+                  "kind": "carry"
+                }
               }
             ]
           }
@@ -1154,10 +1277,10 @@
               ]
             },
             "choreography": {
-              "idea": "lets try the simplest thing",
-              "move": "push",
-              "why": "single push down onto tray hands off to Unit 2; U1 owns split B009 sentence 1",
-              "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md"
+              "idea": "let's try the simplest thing",
+              "move": "single camera push down from wide room onto tray, ending overhead book upper left, CRT right edge",
+              "why": "the only camera move in the unit is the hand-off into Unit 2",
+              "src": "VISUAL_NARRATION_v9.md P14 + CHOREOGRAPHY_INTENT.md hand-off push"
             },
             "layers": [
               {
@@ -1170,8 +1293,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "closed book upper left in overhead view",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+                "why": "closed book remains after the table clears (P12-P14)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "crt-computer",
@@ -1183,8 +1309,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "CRT and keyboard cut off at right edge overhead",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+                "why": "computer side of the geography: numbers belong here (P1)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+                "exit": {
+                  "kind": "carry"
+                }
               },
               {
                 "id": "tray",
@@ -1196,8 +1325,11 @@
                 "entry": {
                   "kind": "carry"
                 },
-                "why": "tray centre, push target, continues Unit 2",
-                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14"
+                "why": "the stage where the viewer's picture will be built (P13-P14)",
+                "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+                "exit": {
+                  "kind": "carry"
+                }
               }
             ]
           }
