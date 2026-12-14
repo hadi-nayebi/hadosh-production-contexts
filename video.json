@@ -394,7 +394,7 @@
   },
   "desk_cards": {
    "src": "assets/u3/cards.webp",
-   "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)"
+   "why": "the 2017 desk from the front: two blank cards; the desk's front panel and drawers fill the bottom of the frame (review 5: no void under the desk) (tools/blender/u3_desk.py only=cards)"
   },
   "win_facade": {
    "src": "assets/u3/win_facade.webp",
@@ -1297,13 +1297,132 @@
   {
    "at": [
     0,
-    0.6
+    2.3
    ],
-   "why": "opening: the film starts on the still token before the counter moves"
+   "why": "opening: the still token sits over the night city while 'did you know' is spoken; the counter starts on 'three'"
   },
   {
    "at": [
-    175.3,
+    19.0,
+    20.0
+   ],
+   "why": "the two dated labels (May 2024, 9.7 trillion; May 2026, 3.2 quadrillion) are read while 'grew' is spoken; camera still for reading, city lights keep moving"
+  },
+  {
+   "at": [
+    21.7,
+    22.8
+   ],
+   "why": "the x330 label is read before the leader exits; camera still for reading"
+  },
+  {
+   "at": [
+    25.2,
+    26.3
+   ],
+   "why": "the camera rests on the two cubes while 'consider this' is spoken, just before the heading starts on 'usable' (26.32 s)"
+  },
+  {
+   "at": [
+    29.3,
+    31.5
+   ],
+   "why": "heading, figure and source (about 15 words) are read; camera still for reading time"
+  },
+  {
+   "at": [
+    31.5,
+    34.6
+   ],
+   "why": "'about a tenth of Google's month' types on and is read; camera still for reading"
+  },
+  {
+   "at": [
+    96.5,
+    98.9
+   ],
+   "why": "the paper's title types onto the page; camera still while it is written"
+  },
+  {
+   "at": [
+    100.1,
+    101.3
+   ],
+   "why": "title, authors and abstract are read before the whip"
+  },
+  {
+   "at": [
+    101.6,
+    103.1
+   ],
+   "why": "'I tied' types into the translator; camera still while it is typed"
+  },
+  {
+   "at": [
+    106.9,
+    107.9
+   ],
+   "why": "'Once upon a' is read before the guesses appear"
+  },
+  {
+   "at": [
+    108.8,
+    111.5
+   ],
+   "why": "the likely-next-word bars and labels are read; camera still for reading"
+  },
+  {
+   "at": [
+    111.8,
+    113.1
+   ],
+   "why": "the empty stack settles after the whip as 'a new architecture' is named; slow push continues, tiles land next"
+  },
+  {
+   "at": [
+    125.9,
+    126.9
+   ],
+   "why": "the attention arcs re-weight toward 'boat'; camera still so the arcs can be compared"
+  },
+  {
+   "at": [
+    132.4,
+    134.0
+   ],
+   "why": "the English sentence is read before it is translated"
+  },
+  {
+   "at": [
+    137.6,
+    139.0
+   ],
+   "why": "the BLEU scores and test label are read before the whip"
+  },
+  {
+   "at": [
+    139.5,
+    142.7
+   ],
+   "why": "'Transformer' is read on the lit stack; slow push continues"
+  },
+  {
+   "at": [
+    145.6,
+    148.4
+   ],
+   "why": "'Transformer' stays on the lit stack while 'That design is still inside the AI you hear about today' is spoken; slow push continues"
+  },
+  {
+   "at": [
+    149.1,
+    152.1
+   ],
+   "why": "'ChatGPT' and 'Generative Pre-trained Transformer' are read; the stack is dimmed behind them on purpose (review 4: intended)"
+  },
+  {
+   "at": [
+    174.8,
     177.0
    ],
    "why": "end card: the closing card holds while the score's last chord fades"

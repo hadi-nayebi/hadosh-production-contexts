@@ -537,9 +537,9 @@
   },
   "assets/u3/cards.webp": {
    "id": "desk_cards",
-   "why": "the 2017 desk from the front: two blank cards (tools/blender/u3_desk.py)",
-   "sha256": "1ca1ca23f94a3f9899ad3f54eeaa12e8e974d40727ac459693619bf6fca7f925",
-   "bytes": 37802
+   "why": "the 2017 desk from the front: two blank cards; the desk's front panel and drawers fill the bottom of the frame (review 5: no void under the desk) (tools/blender/u3_desk.py only=cards)",
+   "sha256": "62197891b4eb099cb2a316b7597c96d1cdf6a5ab20b24357395f58606bd3ad77",
+   "bytes": 46424
   },
   "assets/u3/paper.webp": {
    "id": "desk_paper",

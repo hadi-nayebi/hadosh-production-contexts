@@ -66,6 +66,12 @@ DX, DY, DZ = 0.4, -1.95, 0.76         # desk top centre (under the window), top 
 box(DX, DY, 2.0, 0.85, 0.05, PL, z=DZ-0.05, bevel=0.02, name='desktop')
 for sx in (-0.92, 0.92):
     for sy in (-0.36, 0.36): box(DX+sx, DY+sy, 0.06, 0.06, DZ-0.05, PLD, bevel=0.05, name='leg')
+# the desk's front: a modesty panel with two drawers across the front, so a camera at desk height sees the desk's
+# own face below its top, not the void under it (review 5, blocker 1: the cards plate had 245 black rows)
+box(DX, DY+0.405, 1.92, 0.025, DZ-0.17, PLD, z=0.12, bevel=0.004, name='deskfront')
+for sx in (-0.48, 0.48):
+    box(DX+sx, DY+0.425, 0.80, 0.02, 0.20, PL, z=DZ-0.30, bevel=0.004, name='drawer')
+    kn = cyl(DX+sx, DY+0.435, DZ-0.20, 0.014, 0.03, PLD, name='knob'); kn.rotation_euler = (-math.pi/2, 0, 0)
 # lamp: base, two arms, shade, bulb, a warm spot down onto the desk
 LX, LY = DX-0.72, DY+0.22
 cyl(LX, LY, DZ, 0.11, 0.025, PLD, name='lampbase')

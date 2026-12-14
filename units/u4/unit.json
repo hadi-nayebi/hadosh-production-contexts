@@ -426,7 +426,7 @@
       ]
      ],
      "color": "rgba(255,207,122,0.55)",
-     "width": 6,
+     "width": 7,
      "glow": 14,
      "tracks": {
       "draw": [
@@ -451,7 +451,8 @@
        ]
       ]
      },
-     "why": "the path of the series, 2017 on the left, today on the right"
+     "why": "the path of the series, 2017 on the left, today on the right",
+     "why_width": "review 5: measured about 5 px on screen after anti-aliasing; 7 px keeps the primary stroke at the 6 px rule"
     },
     {
      "type": "swarm",

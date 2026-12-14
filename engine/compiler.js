@@ -200,7 +200,7 @@ const Q = (() => {
       if (n.in && t < n.in.at && n.in.hideBefore !== false) return;
       if (n.out && t > n.out.at + (n.out.dur ?? 0.6) + 0.001 && n.out.hideAfter !== false) return;
       const tr = n.tracks || {};
-      // mblur: horizontal motion blur in px (a whip pan). The node is drawn once into a layer; the layer is averaged over
+      // mblur: motion blur in px, horizontal by default (a whip pan), or along mblurAngle degrees. The node is drawn once into a layer; the layer is averaged over
       // N positions across the smear (a box shutter) and the average is softened once, so the cost does not grow with the node
       const mb = tr.mblur ? sample(tr.mblur, t, 0) : 0;
       if (mb > 1 && !n._mbPass) { const N = Math.min(24, Math.max(4, Math.ceil(mb/12))); const W = ctx.canvas.width, H = ctx.canvas.height;
@@ -208,9 +208,10 @@ const Q = (() => {
         if (!this._mbL || this._mbL.width !== W || this._mbL.height !== H) { this._mbL = mk(); this._mbA = mk(); }
         const L = this._mbL.getContext('2d'), Acc = this._mbA.getContext('2d'); const m = ctx.getTransform();
         L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, W, H); L.setTransform(m); L.filter = 'none'; L.globalAlpha = 1; L.globalCompositeOperation = 'source-over';
-        n._mbPass = true; const sm0 = this._smear || 0; this._smear = Math.max(sm0, mb*Math.hypot(m.a, m.b)); try { this.node(L, n, t, parentAlpha); } finally { n._mbPass = false; this._smear = sm0; }
+        n._mbPass = true; const sm0 = this._smear || 0; this._smear = Math.max(sm0, mb*Math.hypot(m.a*Math.cos((n.mblurAngle||0)*Math.PI/180) + m.c*Math.sin((n.mblurAngle||0)*Math.PI/180), m.b*Math.cos((n.mblurAngle||0)*Math.PI/180) + m.d*Math.sin((n.mblurAngle||0)*Math.PI/180))); try { this.node(L, n, t, parentAlpha); } finally { n._mbPass = false; this._smear = sm0; }
         Acc.setTransform(1, 0, 0, 1, 0, 0); Acc.clearRect(0, 0, W, H); Acc.globalCompositeOperation = 'lighter'; Acc.globalAlpha = 1/N;
-        for (let k = 0; k < N; k++) { const s0 = -mb/2 + mb*k/(N-1); Acc.drawImage(this._mbL, m.a*s0, m.b*s0); }
+        const th = (n.mblurAngle || 0)*Math.PI/180, vx = Math.cos(th), vy = Math.sin(th);   // mblurAngle: smear direction in the node's own axes (0 = horizontal whip, 90 = a vertical fall)
+        for (let k = 0; k < N; k++) { const s0 = -mb/2 + mb*k/(N-1); Acc.drawImage(this._mbL, (m.a*vx + m.c*vy)*s0, (m.b*vx + m.d*vy)*s0); }
         Acc.globalCompositeOperation = 'source-over'; Acc.globalAlpha = 1;
         const soft = Math.hypot(m.a, m.b)*mb/N*0.5; const f0 = ctx.filter;
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; if (soft > 0.5) ctx.filter = (f0 && f0 !== 'none' ? f0 + ' ' : '') + `blur(${soft.toFixed(1)}px)`;
@@ -601,7 +602,10 @@ const Q = (() => {
       // through its top-left, top-right and bottom-left corners in plate px, so they sit on an angled surface (exact for an
       // orthographic plate: the map is affine)
       if (e.face) { const F = e.face, a = (F.tr[0]-F.tl[0])/F.w, b = (F.tr[1]-F.tl[1])/F.w, c = (F.bl[0]-F.tl[0])/F.h, d = (F.bl[1]-F.tl[1])/F.h; ctx.transform(a, b, c, d, F.tl[0], F.tl[1]); }
-      for (const c of (e.children||[])) film.node(ctx, c, t, ctx.globalAlpha);
+      // mblur on a panel: screen px along mblurAngle (a fast fall or throw), applied to its children as one layer
+      const mbE = e.tracks && e.tracks.mblur ? sample(e.tracks.mblur, t, 0) : 0;
+      if (mbE > 1) film.node(ctx, {type: 'group', children: e.children || [], tracks: {mblur: [[0, mbE/k]]}, mblurAngle: e.mblurAngle}, t, ctx.globalAlpha);
+      else for (const c of (e.children||[])) film.node(ctx, c, t, ctx.globalAlpha);
       ctx.restore();
     }});
   };

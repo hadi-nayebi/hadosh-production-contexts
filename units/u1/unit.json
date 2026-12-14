@@ -144,16 +144,35 @@
       "sine"
      ],
      [
-      39.6,
+      39.25,
+      [
+       10.03,
+       22.34,
+       37.04
+      ],
+      [
+       0.2,
+       0.1,
+       0.7,
+       0.75
+      ]
+     ],
+     [
+      40.75,
       [
        0,
        30,
        92
       ],
-      "inout"
+      [
+       0.4,
+       0.15,
+       0.3,
+       1
+      ]
      ],
      [
-      41.1,
+      41.5,
       [
        0,
        30,
@@ -284,16 +303,29 @@
       ]
      ],
      [
-      39.6,
+      39.25,
+      [
+       4.7,
+       23.6,
+       0
+      ]
+     ],
+     [
+      40.75,
       [
        0,
        13,
        0
       ],
-      "inout"
+      [
+       0.4,
+       0.15,
+       0.3,
+       1
+      ]
      ],
      [
-      41.1,
+      41.5,
       [
        0,
        13,
@@ -329,7 +361,7 @@
     ],
     "why": "one continuous camera: a powers-of-ten pull from one token to the flood (log interpolation keeps the zoom rate constant), a push to the definition card, then single moves that frame each comparison, held still while text is read. The two-cube comparison (24.4-35.9 s) is framed 1.0 unit lower so both cube labels sit clear below the cubes inside title-safe. For the public-text comparison the small cube sits 2 units in front of the flood cube's centre and the camera stands at x 10 looking at x 4.7: solved so that the drawn silhouettes compare at 0.45 in width and height (true side ratio 669/1474 = 0.454), because perspective otherwise shows the near cube's side face and inflates it. For the word wheel (42.6-46.2) the camera faces the wheel square on, so every word is the same size and sharp; the aperture closes so the month cube behind stays sharp too.",
     "focus_why": "focus follows the subject of each beat; the aperture opens for the close-up and the card so the flood goes soft behind them",
-    "why_39": "gate evidence fix: the rise from the cube to the wide view eases out on a cubic, not a quint, so its tail does not sit still for 0.6 s before the creep to 41.1 s takes over"
+    "why_39": "review 5 blocker 3: the camera stays on the two cubes (about 55% of the frame's width) through 'let me say that again' and 'Every month, Google alone processes', creeping 4 units closer on a curve that never stops (so the frame never sits still), then pulls wide from 39.25 to 40.75 s, starting at the creep's speed, as 'ten' sends the ten copies out into their row, so the wide frame is never empty"
    },
    "fog": {
     "near": 90,
@@ -724,7 +756,7 @@
        }
       }
      ],
-     "why_out": "review 4 blocker 2: the tiles fall. After a 0.08 s lift (anticipation) they drop 15 units under gravity (ease in) toward the flood beneath the gathering cube and leave the bottom of the frame by about 13.9 s at full opacity; only then does the panel fade (13.92-14.12 s), out of view. The cube has been gathering behind them since 12.9 s, so the frame always has a subject. (The old out used a preset y offset, which 3D panels ignore: the drop was 4 px.)",
+     "why_out": "review 4 blocker 2: the tiles fall. After a 0.08 s lift (anticipation) they drop 15 units under gravity (ease in) toward the flood beneath the gathering cube and leave the bottom of the frame by about 14.0 s at full opacity (measured: the last row's top edge is at y 915 at 13.95 s and y 1069 at 14.00 s); only then does the panel fade (13.92-14.12 s), out of view. The cube has been gathering behind them since 12.9 s, so the frame always has a subject. (The old out used a preset y offset, which 3D panels ignore: the drop was 4 px.)",
      "tracks": {
       "at": [
        [
@@ -753,8 +785,33 @@
         ],
         "in"
        ]
+      ],
+      "mblur": [
+       [
+        13.6,
+        0
+       ],
+       [
+        13.75,
+        19,
+        "in"
+       ],
+       [
+        13.85,
+        40
+       ],
+       [
+        13.95,
+        52
+       ],
+       [
+        14.12,
+        58
+       ]
       ]
-     }
+     },
+     "mblurAngle": 90,
+     "why_mblur": "motion blur on the fall at a 180-degree shutter: half the tiles' on-screen travel per frame (measured 19 px at 13.75 s, 40 at 13.85, 52 at 13.95), vertical because they fall; once above 40 px they are streaks leaving the frame, not text to read"
     },
     {
      "type": "swarm",
@@ -1929,13 +1986,14 @@
     960,
     118
    ],
-   "text": "All usable public text written by people",
+   "text": "Usable public text written by people",
    "sync": "L04",
    "out": {
     "at": 31.2,
     "dur": "quick"
    },
-   "why": "the statement goes in the empty sky above the three cubes, so no label sits on a cube"
+   "why": "the statement goes in the empty sky above the three cubes, so no label sits on a cube",
+   "why_text": "review 5: the heading said 'All', a word the narration never speaks, so 'All' sat alone for 2.8 s; it now starts on 'usable' (26.32 s), the first word that is spoken"
   },
   {
    "type": "text",

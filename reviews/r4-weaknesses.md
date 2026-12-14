@@ -274,3 +274,29 @@ The fourth independent gate (reviews/r4-gate-review-4.md) said do not deliver: 6
 | 4c | Grey bars on the 2017 paper | The opening three sentences of the paper's real abstract, set as print | units/u3 l18-print |
 | 5 | 53.25 s: the answer typed before the query finished | Query at 28 characters a second, done by 53.06 s; the answer starts at 53.29 s | p-search-q, p-search-a |
 | 6 | Leader line orphaned at 23.4-23.9 s; freeze tool too lax; no sound effects at 46-92 s or in U4 | The arc leaves with its label; frozen.txt at 0.25/255 with holds listed in video.json; typing, board flaps, two whips, an electric surge, a token cascade on "cognitive", the ability clusters assembling | grew-arc; tools/qa/gate_frames.py; tools/audio/foley.py; video.json audio.effects |
+
+## Found in my own checks of the review 4 fix render
+
+Before the fifth review, I ran every measured check on the new render and looked at the changed shots at full size. Each item was fixed in the JSON or in a generic engine option.
+
+| # | What I found | What changed | Where |
+|---|---|---|---|
+| 7 | frozen.txt (at the stricter 0.25/255) listed 24 camera holds that video.json did not explain | Each is a hold while text is read or written, with ambient motion continuing; each is listed in video.json "holds" with its reason. 0 unintended | video.json holds |
+| 8 | 14.00 s: the falling definition tiles, 58 px at the frame's bottom edge, failed the text check | The fall now carries vertical motion blur at a 180-degree shutter (19 to 58 px). A new `mblurAngle` field sets the blur direction, and 3D panels now honour `mblur` | engine/compiler.js, u1 n02-card |
+| 9 | 58.4 s: the "billions of searches" caption still showed while the tablet's frame crossed it | The caption leaves at 57.8 s, as the line ends, and is gone before the camera moves | u2 l12-cap |
+| 10 | 90.3 s: a cognitive ribbon ended against the "cognitive power" label | The label is lifted 80 px. Its right edge stays inside title-safe | u2 c-cog |
+
+## Review 5 blockers, and what changed
+
+The fifth independent gate (reviews/r4-gate-review-5.md) said do not deliver: 3 blockers, 3 of 23 shots failed (review 4: 7).
+
+| # | Review 5 finding | What changed | Where |
+|---|---|---|---|
+| 1 | 101.6-106.2 and 131.95-138.9 s: a pure-black band under the translator desk (245 black rows in the plate) | The desk now has a front panel and two drawers, re-rendered in Blender from the same camera (anchors unchanged); the bottom of the frame is the desk's own face | tools/blender/u3_desk.py, assets/u3/cards.webp |
+| 2 | 23.4-26.2 s: "All" sat alone for 2.8 s and is never spoken | The heading reads "Usable public text written by people" and starts on the spoken "usable" (26.32 s); the hold's reason corrected | u1 l04-what, video.json holds |
+| 3 | 37.6-40.3 s: the wide frame was mostly empty | The camera stays on the two cubes (about 52% of the width) through "Every month, Google alone processes" and pulls wide only as "ten" sends the copies out (39.25-40.75 s) | u1 u1-world camera |
+| n1 | Three fast job pans strobed (200-400 px a frame) | Motion blur at a 180-degree shutter following each move's speed | u2 u2-world mblur |
+| n2 | Blue ribbons ended in mid-air | Endpoints set in the camera's ground axes so each lands visibly on the city inside the frame; lower apex | u2 phys-1..6 |
+| n3 | Grid lines through "cognitive power"; caption over the search wall | Denser quiet zone on the label; a quiet zone behind the caption | u2 c-cog, l12-cap |
+| n4 | Hold reason at 145.6-148.4 s was wrong | Corrected | video.json holds |
+| n5 | U4 timeline stroke about 5 px | 7 px | u4 u4-path |
