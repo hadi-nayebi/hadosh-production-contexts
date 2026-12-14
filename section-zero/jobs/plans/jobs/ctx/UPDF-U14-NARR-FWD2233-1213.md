@@ -13,6 +13,8 @@ target_file: plans/context/units/unit-14/VISUAL_NARRATION_v2.md
 report: plans/jobs/ctx/UPDF-U14-NARR-FWD2233-1213.md fwd2233-1213
 plan_ready: no
 json_writes: 0
+review_claimed_by: "dispatcher"
+review_claimed_at: "2026-12-14 00:17 EST"
 ---
 # UPDF-U14-NARR — rebuild Unit 14 v2 PDF with narration pages (named fwd2233-1213, r-429)
 Inputs at head 7101a358: VISUAL_NARRATION_v2.md 8798B (visual_gate PASS story442/why172 panels13/13, balloons 11/11 exact 66.5s, n-1113/r-427), build_pdf_u14_v2.py 7562B, panels_v2.json 7921B (11/13 per REF), desc_v1.json 10787B (no desc_v2 — skew named L-679).

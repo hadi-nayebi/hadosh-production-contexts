@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U02-4",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/31809.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-APPLY-U02-4 (REV-0013: 6 verdicts, 28344 settled, gate 31809, L-703)",
+  "enqueued_at": 1797225361.4390385
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-11",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/29452.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 29452 effective yes ok4 wrong0 B019 Unit2 anchor verified",
+  "enqueued_at": 1797225498.5655575
+ },
+ {
+  "job_id": "UPDF-APPLY-U02-5-R",
+  "author": "ravi",
+  "files": [
+   "context/B013.md",
+   "context/reports/UPDF-APPLY-U02-5-R.md",
+   "jobs/ctx/29212-R.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B013.md": [
+    38089,
+    38061
+   ],
+   "UPDF-APPLY-U02-5-R.md": [
+    0,
+    314
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix B013 unit_pdf sha256 to exact 64-char approved Unit 2 v5 sha",
+  "enqueued_at": 1797225506.9701886
+ },
+ {
+  "job_id": "PRIORITY-2222",
+  "author": "ravi",
+  "files": [
+   "context/reports/PRIORITY-2222.md",
+   "jobs/ctx/PRIORITY-2222.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "PRIORITY-2222.md": [
+    489,
+    1235
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes ok5 wrong0",
+  "enqueued_at": 1797225515.715978
+ },
+ {
+  "job_id": "TX-B019-IDENTITY-R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B019-IDENTITY-R2.md",
+   "jobs/ctx/10092.md",
+   "jobs/ctx/12314.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-B019-IDENTITY-R2.md": [
+    0,
+    322
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "identity x2 renders B019+B025 gate load3.55 probe13302, evidence in 10092, done-unreviewed",
+  "enqueued_at": 1797225590.2401695
+ },
+ {
+  "job_id": "SYNC-MERGE-0020",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/UPDF-U14-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0020",
+  "author": "ravi",
+  "files": [
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

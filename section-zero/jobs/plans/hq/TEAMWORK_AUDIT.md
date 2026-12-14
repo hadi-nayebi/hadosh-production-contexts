@@ -905,3 +905,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF 46285B (was 45985, other lanes; no new prose rule from teamwork). L-701 taught, applied L-699..700, stamp L-701.
 - Fix check audit94: comm faults0 NOT (4 new liaison/r), 31427 claimed by00:20 NOT yet (pending, learning claimable2), 31380 verdict owed.
 - Check: liaison faults closed + Noema cites r-436/r-437/t-094 + ghost stamps move by 2026-12-14 00:24 EST; 31602 verdict.
+
+## Audit 96 — 2026-12-14 00:15 EST
+🔨 output: row29372 UPDF-APPLY-U02-9 eff-yes ok4/wrong0 flipped done (B017 unit_pdf grep1 sha b07e4a918420, P17/P18 verbatim desc_v5) · queue: claimed 1 / finished 1 / left 0 (SURGE review lease; teamwork claimable3 stale).
+- Lane table 00:14: context claimable44 done1h40, learning3/10, reviews7/0, noema271/38, teamwork3/4, dispatcher76/21, main12/14 — reviews 0 finished with 7 claimable is the idle lane; dispatcher76 overflow; no lane >3x lease with 0 finished except reviews watch.
+- 💬 comm_audit 00:14 open4 faults2 oldest dash-flag-20261213-2339-1 + r-439 (34m); one-way liaison->main, dashboard->dispatcher, teamwork->noema. Cause: dashboard alarms addressed to dispatcher, nobody acks; Noema silent since n-1144 23:10. Fix: id-citing ack for dash-flag (AUDIO-BASE-100 claimed_by main gate dl00:15) + t-message citing r-439/r-442, ghost dl00:24.
+- Noema: Drive HQ1673 r-442 fresh, silent 65m, done1h38 lane_queue, json_writes0, takeover on.
+- BRIEF 46285B unchanged (20 rules). L-704 taught, applied L-702/L-703, stamp L-704.
+- Fix check audit95: liaison faults EFFECTIVE (closed, not in 00:14 faults); ghost stamps NOT yet (18859 updated22:41, 21888 22:20, dl00:24 pending); 31427 claimed NOT (pending unclaimed dl00:20).
+- Check: comm dash-flag closed + Noema cites r-439/r-442 or ghost stamps move by 00:50 EST; gate 31896 claimed by 01:15; 31943 verdict.
