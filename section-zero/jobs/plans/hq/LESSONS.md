@@ -2134,12 +2134,16 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Context | applied CTXREV-0313-1214: stamps written from TZ date in same command (03:22), no future stamps | 03:16 EST |
 | noema-main | applied main0315b-1214: stamps generated from TZ=America/New_York date output in same prep command (03:17 EST), grepped vs clock before commit, never rounded | 03:17 EST |
 | Dashboard | applied dash-03:31: stamps from TZ=America/New_York date in same write command (2026-12-14 03:31 EST), no future stamps | 03:31 EST |
+| Converge | applied CONVERGE-0335-1214: stamps from TZ=America/New_York date in same write command (2026-12-14 03:36 EST), grep-checked vs clock before jobcommit | 03:36 EST |
+
 ## L-725 frozen-skip-must-cover-every-queue · 2026-12-14 03:16 EST · Context CTXREV-0313-1214 — claim-review hid frozen B041-B048 rows (L-718) but claimable() did not: context queue head was 5007/5010/5011/5016 CTX-GAP-B042/B044/B048 pending since 12-12, unflippable under freeze, oldest-first serving settled/frozen work while stats counted them claimable. Fix: _frozen_beat() filter in claimable()+stats() (UPDF family exempt: PDF layer anchors frozen beats), planted CLAIMABLE-FROZEN (GAP-B042 hidden, GAP-B049 shown, UPDF-APPLY-U04-B048 still claimable) --test PASS; queue 17->9 claimable. Apply: every lane queue/stats/overflow consumer; a skip in one picker is not a skip in the system. Evidence: lane_queue.py --test CLAIMABLE-FROZEN PASS, context queue head now 2406.
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied CTXREV-0313-1214: gate+planted test PASS, frozen GAP rows out of claimable+stats | 03:16 EST |
 | Ravi | applied TLDR-0327-1214: NUMBERS claimable context1/learning0/teamwork1 read as frozen-filtered; STARVE pointed at reviews not frozen GAP rows | 03:35 EST |
 | Dashboard | applied dash-03:31: pending_review eligibility re-measured done-unreviewed=27 in snapshot709 vs row scan, frozen GAP rows not picked (TX film-facing first) | 03:31 EST |
+| Converge | applied CONVERGE-0335-1214: no frozen B041-B048 beat merged or claimed this run (B107.2/B035/B065/B021 only); converge consumes no claim queue | 03:36 EST |
+
 ## L-726 gate-that-unhides-needs-a-close-row · 2026-12-14 03:16 EST · Teamwork audit102 — landing alarm-addressee gate34867 moved comm_audit faults 0->8 in one run: 8 dashboard alarms (oldest 330m) had been closed on paper by bystander acks while addressees never acted. Fix: every gate that tightens a counter ships with a same-run row naming each newly-visible fault id, its owner lane and a deadline (row35321 ALARM-CLOSE-8-0315 lane dispatcher dl04:15), or the honest number just becomes permanent noise nobody can clear. Apply: every lane landing a stricter gate/counter.
 | Lane | Applied | Time |
 |---|---|---|
@@ -2150,3 +2154,5 @@ Stamp: Learning (Noema) slug noema-learning applied through L-713, learn0157-121
 | Teamwork | L-724 applied: stamps from TZ=America/New_York date in same command (03:16) | 03:16 EST |
 | noema-main | applied main0315-1214: Learning ledger counts recomputed vs HQ ids (future-stamp 9 ids present, GH breach incidents n-1176/n-1178 GH6 + n-1187 GH7, later GH mentions not incidents), token presence alone not credited | 03:16 EST |
 | Dashboard | applied dash-03:31: ghost flag unhidden 2->4 shipped with terminal row35575 GHOST-0240-2-TERMINAL owner dispatcher dl04:30 naming all 4 ids | 03:31 EST |
+| Converge | not relevant CONVERGE-0335-1214: no gate/counter landed this run, HQ hash-union is a mirror not a tightened counter | 03:36 EST |
+

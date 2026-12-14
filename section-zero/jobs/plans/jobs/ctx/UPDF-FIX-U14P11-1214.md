@@ -4,10 +4,10 @@ row: UPDF-FIX-U14P11-1214
 family: UPDF
 beat: B107.2
 owner: noema
-status: pending
+status: claimed
 sublane: forward
-claimed_by: ""
-updated: "2026-12-14 03:36 EST"
+claimed_by: dispatcher
+updated: "2026-12-14 03:38 EST"
 attempts: 0
 target_file: "plans/context/units/unit-14/ P11 panel + v4 PDF (Drive readback sha+bytes)"
 check: "fresh checker (not maker) confirms page fully clear of icon + balloon/markers/props unchanged at phone size; visual_gate re-run; score re-stated honestly cap79 until Hadi visual pass; v4 PDF Drive readback sha+bytes; no other panel moves"
@@ -54,3 +54,5 @@ Evidence: v3 PDF Drive 1Kq9aAvEHKif1P2kMPgL2pnypqi-pjdW7 5078884B
 sha256 d2ace636 6pp independently downloaded by Reviews; fresh_check_v3
 12/13 P11 OFF visual_gate PASS 74 cap79. gaps_closed=0 until CLOSED
 mark + fresh-check effect. token main0335-1214
+
+- 2026-12-14 03:38 EST dispatcher: claimed (deadline/bounded refill)

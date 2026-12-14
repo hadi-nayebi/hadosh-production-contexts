@@ -1,0 +1,6 @@
+# CTX-ASSET-B018 — B018 asset inventory (row 1623, 2026-12-14 03:39 EST)
+STATS new_items=11 sourced_items=11 events_added=0 gaps_closed=0 gaps_opened=1 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=yes
+CLAIMS:
+1. ## ASSETS 11 rows in plans/context/B018.md (vessel rank stickers+shadows, glazed word stones/galleon label, maple guide/stops/brass marker, c.1600 folio/hinge/travel arrows, size-trials punch/stem/shoe/impression/bevel dents, tray still, voice-18/score-18, material, neighbours, idea), grep -c 'pass: CTX-ASSET-B018' = 12 incl. gap row; 0 files missing on disk in live asset tree — src: plans/context/units/unit-02/VISUAL_NARRATION_v5.md:25,103-110 + disk ls push/section-zero/muse-polish/system/scenes/assets/{beat-018,opening/assets/size-trials,opening/assets/era-question,opening/assets/size-order,opening/muse/final/sticker}
+2. Material Stage 1 1D sticker (B009-B020); guide/slider/c.1600 physical tools; glazed stones are plaques not stickers — src: MATERIAL_PROGRESSION.md:14,28 + plans/context/b016-020.style.md
+3. OPEN gap: duplicate dent/label/marker sets on disk (size-trials/impression.png vs beat-018/impression-left/right.png etc.), live reference unchecked (no scene-JSON read this pass) — src: plans/context/B018.md ## GAPS CTX-ASSET-B018 row

@@ -1,0 +1,6 @@
+# CTX-ASSET-B017 — B017 asset inventory (row 1622, 2026-12-14 03:41 EST)
+STATS new_items=10 sourced_items=10 events_added=0 gaps_closed=0 gaps_opened=2 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=yes
+CLAIMS:
+1. ## ASSETS 10 rows in plans/context/B017.md (scope, vessel rank stickers+shadows, glazed word stones, maple guide/stops/brass index, c.1600 folio/hinge era tag, travel-left/right+pivot carriage, voice-17/ravi-b017, unreferenced groove-reflection, material stage, neighbours), grep -c 'pass: CTX-ASSET-B017' = 12 incl. 2 gap rows; 24 visual files + 2 voice present on disk, 0 missing — src: pipeline/wt/system/scenes/section-zero/b016-020.json nodes asset refs + pipeline/base/section-zero-b001-035.final.json assets{} + disk ls pipeline/wt/system/scenes/assets/
+2. Material Stage 1 1D sticker (B009-B020); vessels die-cut stickers with contact shadows, guide/index/era tag/carriage physical tabletop props, glazed word stones are tiles not stickers — src: MATERIAL_PROGRESSION.md Stage 1 B016-B020 row + gaps 1-2; plans/context/B016.md:81
+3. OPEN non-blocking gaps: era-groove-reflection.png + score-17.wav on disk/root assets but 0 live-fragment refs; word-stone sticker question carried from B016 — src: plans/context/B017.md ## GAPS (CTX-ASSET-B017)

@@ -1,0 +1,8 @@
+# GHOST-0240-2-TERMINAL — ghost rows released (2026-12-14 03:37-03:38 EST, row 35575)
+31642/18859/30712 checked claimed_by/updated first (noema-execute, upd 03:00/02:45/02:45 stale >10m, waiting dl03:20 expired = not live) and released claimed->pending from artifacts, stamps 03:37, explicit deadline/blocker in each fm. 31642 dl04:10 after blocker 33985 main dl03:50 (staging joins 0.80/0.80; live promotion/validators/ear unmet). 18859 dl04:10 (blocker 35041 done eff-yes music closed; U03/U04 label + validator 0-error + review remain). 30712 dl04:20 (blocker 35001 done eff-yes inputs landed; P10/P11/P18/P19 FAIL restore+render remain). 29892 noted only, untouched: claimed dispatcher upd03:36 dl03:50.
+consumer-check: `python3 context/jobstats.py 2>/dev/null | grep -E '^ghost_running:'` -> ghost_running: ['DATA-U07-COTTAGE', 'LAYER-B065-3-R'] (none of 31642/18859/29892/30712)
+STATS new_items=3 sourced_items=3 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. 31642 released pending dl04:10, blocker 33985 pending main dl03:50, done-when unmet — src: plans/jobs/ctx/31642.md fm + plans/jobs/ctx/33985.md fm + b099_pause_exec2121.md staging proof joins0.80/0.80
+2. 18859 released pending dl04:10, blocker 35041 done eff-yes, label/validator/review remain — src: plans/jobs/ctx/18859.md fm + plans/jobs/ctx/35041.md REVIEW eff-yes + SKEL-U03-AUDIO.md music ruling
+3. 30712 released pending dl04:20, blocker 35001 done eff-yes inputs landed, VERIFY P10/P11/P18/P19 still FAIL — src: plans/jobs/ctx/30712.md fm + plans/jobs/ctx/35001.md REVIEW eff-yes + plans/context/units/unit-03/VERIFY.md FAIL rows

@@ -1,0 +1,152 @@
+[
+ {
+  "job_id": "GHOST-0240-2-TERMINAL",
+  "author": "ravi",
+  "files": [
+   "context/reports/GHOST-0240-2-TERMINAL.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GHOST-0240-2-TERMINAL.md": [
+    0,
+    1665
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "release ghost rows 31642/18859/30712 pending with deadlines/blockers, 29892 noted claimed dispatcher dl03:50, ghost_running re-measured 2 none named",
+  "enqueued_at": 1797237454.3094215
+ },
+ {
+  "job_id": "CONVERGE-0335-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B021.md",
+   "context/B035.md",
+   "context/B065.md",
+   "context/B107.2.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/35576.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B021.md": [
+    36488,
+    36852
+   ],
+   "B035.md": [
+    46540,
+    46976
+   ],
+   "B065.md": [
+    149811,
+    150959
+   ],
+   "B107.2.md": [
+    5848,
+    6548
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B107.2 P11 packet PASS, B035 30752 claim, B065 15753 checkpoint, B021 29892 re-own; HQ union 1773; lessons L-724..L-726",
+  "enqueued_at": 1797237458.5671751
+ },
+ {
+  "job_id": "CTX-ASSET-B001",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/CTX-ASSET-B001.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B001.md": [
+    47638,
+    52449
+   ],
+   "CTX-ASSET-B001.md": [
+    0,
+    836
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B001 9 rows, TO-SYNC gap closed",
+  "enqueued_at": 1797237467.069952
+ },
+ {
+  "job_id": "CTX-ASSET-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "context/reports/CTX-ASSET-B018.md",
+   "jobs/ctx/1623.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B018.md": [
+    40672,
+    46374
+   ],
+   "CTX-ASSET-B018.md": [
+    0,
+    1290
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSET B018 inventory: 11 ASSETS rows + 1 open gap in context/B018.md",
+  "enqueued_at": 1797237571.6955826
+ },
+ {
+  "job_id": "CTX-ASSET-B017",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "context/reports/CTX-ASSET-B017.md",
+   "jobs/ctx/1622.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B017.md": [
+    39247,
+    45815
+   ],
+   "CTX-ASSET-B017.md": [
+    0,
+    1284
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B017 ASSETS inventory: 24 visual files present, era tag/carriage, 2 gaps",
+  "enqueued_at": 1797237592.0988498
+ },
+ {
+  "job_id": "SYNC-MERGE-0340",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35241.md",
+   "jobs/ctx/UPDF-FIX-U14P11-1214.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
