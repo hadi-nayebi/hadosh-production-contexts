@@ -1,0 +1,124 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "jobs/ctx/31206.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-2340 liaison: 31206 re-owned dl00:10, no new n after n-1144",
+  "enqueued_at": 1797223232.7329702
+ },
+ {
+  "job_id": "ESC-STAGE-B001-2225",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-STAGE-B001-2225.md",
+   "jobs/ctx/30839.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ESC-STAGE-B001-2225.md": [
+    0,
+    1210
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "alt-u01-1 staged enqueue 1797223233211, validator 0, caption-b001b hold 5.28, done-unreviewed",
+  "enqueued_at": 1797223253.327728
+ },
+ {
+  "job_id": "GAPCLOSE-REV2128-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV2128-1213-R.md",
+   "jobs/ctx/GAPCLOSE-REV2128-1213.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review eff-no ok3/wrong2 + redo -R",
+  "enqueued_at": 1797223269.8375614
+ },
+ {
+  "job_id": "ESC-LEARN1848-RECONCILE-2250",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-LEARN1848-RECONCILE-2250.md",
+   "jobs/ctx/31086.md",
+   "jobs/ctx/GAPCLOSE-LEARN1848-1213.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "ESC-LEARN1848-RECONCILE-2250.md": [
+    0,
+    621
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "reconcile LEARN1848 single verdict done eff-yes rev2248 superseded",
+  "enqueued_at": 1797223272.0342362
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261213-234153.json"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c911876 ledger (2 jobs)",
+  "enqueued_at": 1797223313.6422133
+ },
+ {
+  "job_id": "SYNC-MERGE-2343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/28925.md",
+   "jobs/ctx/30512.md",
+   "jobs/ctx/GAPCLOSE-FWD2143-1213.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2343",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-12/v3work/render/p11.proj.json",
+   "context/units/unit-12/v3work/render/p17.proj.json",
+   "context/units/unit-12/v3work/scene_u12_v3.py"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

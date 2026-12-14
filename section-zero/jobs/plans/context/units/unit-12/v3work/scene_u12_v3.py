@@ -287,7 +287,7 @@ def build(shot):
         heads = []
         for li in range(7):
             vv = 0.82 - li * 0.085; pts = chain(S(0.20, vv, dep, 1.0), 9, 100 + li, 1.0, dep, 0.75, stg=(0.5, 1.4)); heads.append(pts)
-        sp = dict(words=shot['river'], v=0.27,  # v3: labels+arrows fully inside window
+        sp = dict(words=shot['river'], v=0.33,  # v3: labels+arrows fully inside window
                     depth=dep - 0.5, k=0.75, glow_all=True, threads='from_bank' if shot.get('reach') else None)
         bases = sentence(sp, 'r')
         if shot.get('reach'):

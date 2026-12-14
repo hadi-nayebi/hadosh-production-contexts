@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "30632",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ESC-STAGE-B032-2220 B032 pause_after 0.648 head/tail trims speech+-0.05 onsets unchanged file-overlaps0 validator0",
+  "files": [
+   "system/scenes/section-zero/b031-035.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c9118764c26fec01be7b6e4228b7bfad07fe7b0f"
+ },
+ {
+  "job_id": "ESC-STAGE-B001-2225",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: alt-u01-1 hook-first Unit1 staged (row 30839, caption-b001b hold 5.28, validator 0, default identity exact)",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/alt-u01-1.json",
+   "system/scenes/assets/audio/voice/alt/B001-b_ravi.wav",
+   "system/scenes/assets/audio/voice/alt/B002-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B001a-b.png",
+   "system/scenes/assets/alt/captions/B001b-b.png",
+   "system/scenes/assets/alt/captions/B002-b.png",
+   "system/scenes/assets/alt/captions/B003-b.png",
+   "system/scenes/assets/alt/captions/B004-b.png",
+   "system/scenes/assets/alt/captions/B005-b.png",
+   "system/scenes/assets/alt/captions/B006-b.png",
+   "system/scenes/assets/alt/captions/B007-b.png",
+   "system/scenes/assets/alt/captions/B008-b.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c9118764c26fec01be7b6e4228b7bfad07fe7b0f"
+ }
+]

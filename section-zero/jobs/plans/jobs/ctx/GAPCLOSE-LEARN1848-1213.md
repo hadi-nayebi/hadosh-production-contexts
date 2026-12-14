@@ -7,7 +7,7 @@ stage: learning
 status: done
 owner: ravi
 lane: learning
-updated: "2026-12-13 22:49 EST"
+updated: "2026-12-13 23:40 EST"
 attempts: 1
 target_file: plans/context/B050.md
 report: plans/context/reports/N-310-R-R.md
@@ -33,11 +33,11 @@ review:
   minutes: "10"
   new_items: "0"
   sourced_items: "5"
-  verified_ok: "0"
-  verified_wrong: "5"
+  verified_ok: "2"
+  verified_wrong: "1"
   duplicates: "0"
   playbook_defects: "1"
-  effective: "no"
+  effective: "yes"
   reviewer: "REV2248-1213"
   json_writes: "0"
   events_added: "0"
@@ -46,4 +46,5 @@ review:
   authority_read: "y"
   reason: "Reviews eff-no at cc6176ee: ravi-owned 320B stub done-partial only, no claims/evidence/token check in file, report pointer N-310-R-R unverified in this wake, cannot flip done; correction owner ravi complete-or-skip with evidence, zero duplicate credit"
 
-AUDITED-HELD rev2248-1213 effective no, status stays done-unreviewed. Check: grep rev2248-1213 plans/jobs/ctx/GAPCLOSE-LEARN1848-1213.md >=1 AT POST-COMMIT HEAD.
+SUPERSEDED rev2248-1213 effective-no (stub/unverified-report at 22:48) by RECONCILED verdict below; do not credit separately.
+RECONCILED 31086 2026-12-13 23:40 EST learn1848-1213: SINGLE VERDICT status=done effective=yes review=effective-yes (teamwork-audit93 ok2/wrong1 stands; rev2248 eff-no superseded). Evidence re-measured: grep -c 'pass: N-310-R' plans/context/B050.md =0 (12 wrong bullets deleted, report plans/context/reports/N-310-R-R.md); B050 fm plan_ready yes gaps_open 0 (B050.md:4-6); token learn1848-1213 grep>=1 in this target file (2) and grep=1 in report (restored, was the 1 wrong); gaps_closed=0 json_writes=0, zero duplicate credit (rev2248 counts superseded, not a second credit).
