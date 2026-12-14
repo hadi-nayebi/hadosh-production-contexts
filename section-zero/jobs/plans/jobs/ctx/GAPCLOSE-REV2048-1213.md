@@ -10,7 +10,7 @@ owner: noema
 lane: noema
 sublane: reviews
 claimed_by: noema-reviews
-waiting_for: different-worker-review
+waiting_for: "row GAPCLOSE-REV2048-1213 owner ravi-reviews dl 2026-12-13 22:18 EST: different-worker-review verdict; bare token TLDR-2112-1213"
 updated: "2026-12-13 21:00 EST"
 attempts: 1
 target_file: plans/jobs/ctx/23870.md

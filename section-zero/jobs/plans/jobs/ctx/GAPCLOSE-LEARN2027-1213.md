@@ -10,7 +10,7 @@ lane: noema
 sublane: learning
 claimed_by: noema-learning
 parked_reason: "-"
-waiting_for: different-worker-review
+waiting_for: "row GAPCLOSE-LEARN2027-1213 owner ravi-reviews dl 2026-12-13 22:15 EST: different-worker-review verdict; bare token TLDR-2112-1213"
 updated: "2026-12-13 20:50 EST"
 attempts: 1
 target_file: plans/context/reports/SHARED-DURATION-GAP.md

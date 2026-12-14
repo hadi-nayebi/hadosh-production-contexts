@@ -14,7 +14,7 @@ Usage:
   hq_append.py status-file <pairs.json>       # [["id","status"], ...]
 Exit 0 ok, 1 verify failed (file restored), 2 id not found.
 """
-import json, sys, os, shutil
+import json, sys, os, shutil, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clock import stamp  # FIX-FUTURESTAMP-1410: `at` comes from the clock at append time, never typed
 
@@ -83,6 +83,26 @@ def verify(old, new, edits):
     return apply(edits, old) == new
 
 
+def lesson_refusal(m, board):
+    """L-672: HQ lesson id+slug must match exactly one LESSONS.md heading.
+    lesson-L665-context-2043 announced stale-claim (board L-670) as L-665
+    (board: create-commit-sweeps-beat-range). Refuse when the announced
+    L-id's board slug is absent from the message text."""
+    if str(m.get('kind','')).lower() != 'lesson':
+        return None
+    text = str(m.get('text') or m.get('body') or m.get('summary') or '')
+    ids = re.findall(r'lesson-L(\d+)', str(m.get('id',''))) or re.findall(r'\bL-(\d+)\b', text)
+    if not ids:
+        return 'REFUSED lesson with no L-id ' + str(m.get('id'))
+    lid = ids[0]
+    heads = re.findall(r'^## L-' + lid + r' ([a-z0-9][a-z0-9-]*)', board, re.M)
+    if len(heads) != 1:
+        return f'REFUSED lesson L-{lid}: {len(heads)} board headings (need exactly 1, grep LESSONS.md first)'
+    if heads[0] not in text:
+        return f'REFUSED lesson L-{lid}: board slug {heads[0]} absent from text (id/slug mismatch, L-672)'
+    return None
+
+
 def main(a):
     t = open(HQ, encoding='utf-8').read()
     spans, close = msg_spans(t)
@@ -100,6 +120,9 @@ def main(a):
                 print('REFUSED ask with no specific addressee', m.get('id'), kind); return 3
             if kind in ('ack','answer') and not str(m.get('re','')).strip():
                 print('REFUSED ack/answer with no re citation', m.get('id'), kind); return 3
+            _lr = lesson_refusal(m, open(os.path.join(os.path.dirname(HQ),'LESSONS.md'),encoding='utf-8').read())
+            if _lr:
+                print(_lr); return 3
             if m.get('id') in byid:
                 print('duplicate id', m.get('id')); return 2
             # Dashboard 12:40 (flag dash-flag-20261212-1141-1): an ack answers something and

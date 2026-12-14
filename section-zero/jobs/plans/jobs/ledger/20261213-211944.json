@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "UPDF-FIX-U08-3D",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX-U08-3D.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX-U08-3D.md": [
+    0,
+    1721
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: Unit 8 storyboard v2: 17 panels code-rendered real 3D (03:47 rules, <=6 labels, one concept/fly-over), desc times vs TX11021 takes, independent fresh check 17/17, visual_gate PASS, score 82.5"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797212898.1419945
+ },
+ {
+  "job_id": "SYNC-MERGE-2119",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/0326.md",
+   "jobs/ctx/0328.md",
+   "jobs/ctx/0329.md",
+   "jobs/ctx/0330.md",
+   "jobs/ctx/0331.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/19353.md",
+   "jobs/ctx/19393.md",
+   "jobs/ctx/19433.md",
+   "jobs/ctx/19640.md",
+   "jobs/ctx/19680.md",
+   "jobs/ctx/7208.md",
+   "jobs/ctx/8534.md",
+   "jobs/ctx/8971.md",
+   "jobs/ctx/9022.md",
+   "jobs/ctx/GAPCLOSE-LEARN1907-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN1957-1213.md",
+   "jobs/ctx/GAPCLOSE-LEARN2027-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1915-1213.md",
+   "jobs/ctx/GAPCLOSE-MAIN1925-1213.md",
+   "jobs/ctx/GAPCLOSE-REV1938-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2048-1213.md",
+   "jobs/ctx/GAPCLOSE-REV2108-1213.md"
+  ],
+  "lines_added": 308,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 24 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2119",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py"
+  ],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
