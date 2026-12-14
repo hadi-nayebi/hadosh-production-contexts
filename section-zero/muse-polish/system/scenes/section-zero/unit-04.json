@@ -265,12 +265,12 @@
   },
   "ravi-b044": {
    "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
-   "sha256": "f0c9d5036dafad2b9967731b3746c08074ea14c6ef44233fdd812c1ba2709fac",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B044: \"But the houseboat was designed to be a home. Where does that purpose show up?\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.514 syl/s); new take tts speed 108, not time-stretched, pace 5.23 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 4.645771,
+   "sha256": "fb93ed81ab0a5d29ffe77a197071543e93528cecdd4d05c5475139923965ea18",
+   "note": "Ravi TTS placeholder for B044: \"But the houseboat was designed to be a home. Where does that purpose show up?\" 4.309 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 120, not time-stretched, pace 4.962 syl/s. One-for-one swap when the Hadi clone take of this wording exists.",
+   "dur_s": 4.3085,
    "speech_s": [
     0.0,
-    4.64
+    4.24
    ]
   },
   "ravi-b045": {

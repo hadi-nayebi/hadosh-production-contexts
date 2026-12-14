@@ -5,12 +5,12 @@
       "id": "B036",
       "unit": "U04",
       "written": {
-        "narration": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two."
+        "narration": "You guessed it again. We need a third number, pointing straight up from the tray."
       },
       "timing": {
         "src": [
           264.51615,
-          272.00315
+          270.25315
         ]
       },
       "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B036"
@@ -33,12 +33,12 @@
       "id": "B038",
       "unit": "U04",
       "written": {
-        "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray."
+        "narration": "Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history."
       },
       "timing": {
         "src": [
           278.08615,
-          287.09815
+          284.235484
         ]
       },
       "src": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md#B038"
@@ -2138,17 +2138,7 @@
                   0,
                   "standard"
                 ]
-              ],
-              "scale": {
-                "base": 1,
-                "add": [
-                  {
-                    "signal": "pulse-axis-b038",
-                    "out": "scale",
-                    "gain": 0.75
-                  }
-                ]
-              }
+              ]
             },
             "_why": "SPEED label at axis top, cut ~245.75; F-MERGE6: anchor 0.85 + pulse gain 0.75 keep left edge >=66 px at pulse peak (was 54) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem)"
           },
@@ -2241,17 +2231,7 @@
                   1,
                   "standard"
                 ]
-              ],
-              "scale": {
-                "base": 1,
-                "add": [
-                  {
-                    "signal": "pulse-directions-b038",
-                    "out": "scale",
-                    "gain": 1
-                  }
-                ]
-              }
+              ]
             },
             "_why": "houseboat stays on the tray (cut defect: it floated)"
           },
@@ -4302,40 +4282,22 @@
       "amount": 0.4,
       "attack": 0.08,
       "release": 0.35,
-      "mention": "B038 \"Speed\": the [6,2,3] chip carries the speed value (whisper base.en +0.10 s)"
-    },
-    "pulse-axis-b038": {
-      "type": "pulse",
-      "at": "say-axis-b038",
-      "amount": 0.4,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"axis\": the SPEED axis label (whisper base.en +0.10 s)"
-    },
-    "pulse-directions-b038": {
-      "type": "pulse",
-      "at": "say-directions-b038",
-      "amount": 0.3,
-      "attack": 0.08,
-      "release": 0.35,
-      "mention": "B038 \"both directions on the tray\": houseboat sits on the tray directions (whisper base.en +0.10 s)"
+      "mention": "B038 \"Speed\" (locked line, row 37677 ASR onset beat-local 3.49)"
     }
   },
   "cues": {
-    "say-speed-b038": 279.62305,
-    "say-axis-b038": 281.58305,
-    "say-directions-b038": 283.48305
+    "say-speed-b038": 281.57615
   },
   "tracks": {},
   "assets": {
     "ravi-b036": {
       "src": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
-      "sha256": "54378db6d5df5e621128d607867a6c88010dc77d43e0a0d2d8ef1b17a36ffd9b",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.\" 7.189 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists.",
-      "dur_s": 7.189083,
+      "sha256": "41f592ed7a631465fc9e82336bfe9e86c6915a1bc39e81a818ebcab59ea9a32c",
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, pointing straight up from the tray.\" 4.225 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 105, not time-stretched, pace 5.195 syl/s. One-for-one swap when the final clone take exists.",
+      "dur_s": 4.225458,
       "speech_s": [
-        0.07,
-        7.13
+        0.0,
+        4.22
       ]
     },
     "ravi-b037": {
@@ -4350,12 +4312,12 @@
     },
     "ravi-b038": {
       "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
-      "sha256": "6a415bb845acb45e750ec26ee7822bc082aefe5cd41ea1d06091d595ed5baa5a",
-      "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.\" 8.562 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists.",
-      "dur_s": 8.561958,
+      "sha256": "db8cebdd5b33d7f74f260f39d8177ea2a8c866def7faab919858a12d4562506f",
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.\" 5.699 s. TX-U04-LOCK (row 9551, 2026-12-13): locked Unit 4 wording, speed 125, not time-stretched, pace 5.026 syl/s. One-for-one swap when the final clone take exists.",
+      "dur_s": 5.699292,
       "speech_s": [
-        0.07,
-        8.51
+        0.0,
+        5.69
       ]
     },
     "b036-wood": {
@@ -4746,7 +4708,7 @@
           "previous": null
         },
         "beat": "B036",
-        "at": 0.168342
+        "at": 0.098342
       },
       {
         "id": "voice-b037",
@@ -4772,7 +4734,7 @@
           "previous": null
         },
         "beat": "B038",
-        "at": 0.320175
+        "at": 0.250175
       },
       {
         "id": "voice-b039",
