@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0450",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL/done-unreviewed: B041-B048 written.caption keys from unit-04 REF exec0441 payload, caption-only diff, frozen non-caption hash identical, validators 0 errors (row 40371)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6daf7aef43ff3dada19670d13b479421deeca889"
+ }
+]

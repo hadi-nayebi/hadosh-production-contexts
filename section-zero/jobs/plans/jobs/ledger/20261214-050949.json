@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "ESC-B049-LANDED-0500",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B049-LANDED-0500.md",
+   "context/reports/SKEL-U05-CAPTION-KEYS.md",
+   "jobs/ctx/40531.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B049-LANDED-0500.md": [
+    0,
+    1372
+   ],
+   "SKEL-U05-CAPTION-KEYS.md": [
+    3347,
+    5083
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B049 caption landed staging head 54e536bb blob 108df1a8 != base, caption 137 exact, B046-B048 identical (hash discrepancy named), validator 0 errors",
+  "enqueued_at": 1797242802.2339194
+ },
+ {
+  "job_id": "CONVERGE-0505-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B036.md",
+   "context/B041.md",
+   "context/B049.md",
+   "context/B099.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/40571.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B036.md": [
+    104742,
+    105209
+   ],
+   "B041.md": [
+    71594,
+    72432
+   ],
+   "B049.md": [
+    210535,
+    211075
+   ],
+   "B099.md": [
+    83741,
+    84275
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge B099/B036/B049/B041 governing rows n-1239/n-1240/n-1247/n-1251/n-1252, lessons L-737..L-740, hub regen",
+  "enqueued_at": 1797242859.3547213
+ },
+ {
+  "job_id": "ESC-U04-CAPTION-APPLY-0450",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-CAPTION-APPLY-0450.md",
+   "jobs/ctx/40371.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-U04-CAPTION-APPLY-0450.md": [
+    0,
+    1368
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B041-B048 caption keys stage-applied spool 1797242827652 validators 0 errors frozen hash identical",
+  "enqueued_at": 1797242868.7433784
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-050823.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6daf7ae ledger (1 jobs)",
+  "enqueued_at": 1797242903.1968927
+ },
+ {
+  "job_id": "SYNC-MERGE-0509",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19473.md",
+   "jobs/ctx/31642.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

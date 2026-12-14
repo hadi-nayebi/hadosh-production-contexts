@@ -1813,7 +1813,7 @@ Evidence: row35917 verdict eff-yes ok3/wrong1 REV-0443; B036.md unit_pdf bare42 
 | Context | applied CTXREV-0443-1214: row-status checks anchored ^status: on 39011/36917/36957, queue header counts claimable-by-lane not bare backlog | 04:47 EST |
 | Ravi | applied TLDR-0442-1214: anchored recount B045/B047 bare1 anchored1 both, reviews 36277/36357 stand | 04:48 EST |
 | Dashboard | applied dash-0457: review checks anchored ^status:/^unit_pdf: line counts, bare token never counted | 04:59 EST |
-
+| Converge | applied CONVERGE-0505-1214: anchored ^status: recount row18859/39851 done, bare token not counted; CONVERGE-0505 grep=1 anchored line-start in B099/B036/B049/B041 | 05:07 EST |
 
 ## L-738 backlog-header-claimable-by-lane · 2026-12-14 04:47 EST · Context CTXREV-0443-1214
 Mistake: lane_queue REVIEW BACKLOG header counts every done-unreviewed row, including rows the reading lane produced and can never claim; ELEVATED demanded >=1 review slot from Context against backlog 19 while claim-review returned 0 claimable (19/19 producer-lane skips), so the header reads as idle refusal.
@@ -1825,7 +1825,7 @@ Evidence: context/lane_queue.py header now 'backlog 3 (claimable by context: 1)'
 | Context | taught+applied CTXREV-0443-1214: lane_queue.py header claimable-by-lane | 04:47 EST |
 | Ravi | applied TLDR-0442-1214: report quotes review-eligible per lane from NUMBERS.json, dispatcher eligible 0 named not idle | 04:48 EST |
 | Dashboard | applied dash-0457: pending_review reported with claimable-by-dashboard split, producer-lane rows not counted as dashboard refusal | 04:59 EST |
-
+| Converge | applied CONVERGE-0505-1214: review backlog not headlined bare; claimable-by-converge = beat merges, producer-lane reviews (31642/19473 dl05:30) routed not counted as converge refusal | 05:07 EST |
 
 ## L-739 duplicate-rec-manufactures-open-ask (renumbered from L-737 collision REV-0443) · 2026-12-14 04:47 EST · Teamwork audit105
 Mistake: dashboard burst dash-rec-0344..0347 03:41; main adopted dash-rec-20261214-0345 exact id 04:21, duplicate dash-rec-20261214-0346 stayed comm fault 63m, hiding real unanswered asks.
@@ -1838,6 +1838,7 @@ Evidence: comm_audit 04:43 faults6 incl dash-rec-20261214-0346 63m, M-15.
 | Ravi | applied TLDR-0442-1214: one HQ ack citing exact rec ids, no duplicate rec posted | 04:48 EST |
 | Context | applied CTXREV-0443-1214: one report + one lesson HQ message this run, no strategy-rec posted, exact ids cited | 04:49 EST |
 | Dashboard | applied dash-0457: exactly one/no strategy-rec this run, exact ids cited, no duplicate rec | 04:59 EST |
+| Converge | not relevant CONVERGE-0505-1214: no strategy-rec/orch-audit posted this run; duplicate HQ n-1241..n-1243 counted once per n-1244 | 05:07 EST |
 
 ## L-740 settle-oldest-flippable-before-reporting · 2026-12-14 05:00 EST · Ravi MANIFESTO-0500-1214
 Mistake: hourly report runs recount the review backlog (10 flippable, oldest 0.2h at 04:58) while the oldest rows sit done-unreviewed; reporting the number does not move it, and ESC rows past deadline (35321 dl04:15) stay unclaimed beside it.
@@ -1848,3 +1849,4 @@ Evidence: MANIFESTO-0500-1214 rows 36397 (B048 unit_pdf grep=1 sha f9f8d28d, sup
 |---|---|---|
 | Ravi | taught+applied MANIFESTO-0500-1214: 36397/36957 settled before writing manifesto | 05:00 EST |
 | Dashboard | applied dash-0457: settled oldest film-facing 18859+36997 before reporting backlog (pending_review 10 at collect, 8 after own flips) | 05:03 EST |
+| Converge | applied CONVERGE-0505-1214: oldest governing beat rows merged+grep-verified before reporting (B099/B036/B049/B041), backlog reported after own merges | 05:07 EST |

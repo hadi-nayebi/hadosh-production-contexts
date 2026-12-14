@@ -56,3 +56,31 @@ blocker. token exec0421-1214
   108df1a864fef275afdec212acd8779bebd3c5eb != base 47669f89f8334375288816b5cf5ed4fba23b449f,
   queue=1 at enqueue; staging only, never live. json_writes=1 (enqueued).
   Parent 21675 flip still needs landed proof + different-worker review.
+
+## Landed proof ESC-B049-LANDED-0500 row 40531 (dispatcher, 2026-12-14 05:06 EST)
+
+- Spool 1797241781087-ESC-B049-BASE-0430 LANDED on staging muse/sz-next:
+  stage ledger plans/jobs/ledger/stage-20261214-045321.json status
+  landed-staging, commit/head 54e536bb8ac469d58543bcf741558879f5a39be2
+  (04:53:21 EST); stage_writer --status queue=0 head=54e536bb,
+  --head-check result match lag 0.0 min (local state.json, no GitHub call).
+- Landed blob system/scenes/section-zero/b046-050.json in state.json rem =
+  108df1a864fef275afdec212acd8779bebd3c5eb != base
+  47669f89f8334375288816b5cf5ed4fba23b449f. Local copy matching landed blob
+  byte-for-byte: work/39851/root/.../b046-050.json 60526 B sha256
+  03445c1f82a75f80beba239b4726e7af999d6870c50cf1b575dc79987b3f7a71.
+- B049 written.caption in landed fragment = 137 chars exact:
+  "Remember this photograph? We gave each boat word two numbers, one for size and one for history. Together they gave each word a direction."
+  (= written.narration; base caption absent).
+- B046/B047/B048 beat subtrees identical base->landed. Recomputed
+  sha256(json.dumps(beat,sort_keys=True))[:16]: B046 fe8a540b94338f2c,
+  B047 d421497443ba7e95, B048 89d799f2cc77e6cf (both sides);
+  B049 67388ca4c13221cd -> 1992031df8539906.
+  NOTE discrepancy: a25c464e/6056e394/052fd662 in row 39851/report above do
+  not reproduce under this (or compact/indent) canonical form, while B049's
+  pair does; identical-before/after itself verified true. Corrected hashes
+  above govern.
+- validate_compartments.py on assembled root
+  system/scenes/section-zero-b001-035.final.json (work/39851/root):
+  COMPARTMENTS 0 errors, 0 warnings, 195 beats, exit 0.
+- Staging only, never live. Parent 21675 Execute verify next.
