@@ -1,0 +1,118 @@
+[
+ {
+  "job_id": "TLDR-1505-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1505-1214.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/52607.md",
+   "jobs/ctx/52727.md",
+   "jobs/ctx/53569.md",
+   "jobs/ctx/54216.md"
+  ],
+  "lines_added": 560,
+  "lines_removed": 328,
+  "beat_bytes": {
+   "TLDR-1505-1214.md": [
+    0,
+    264
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review flips 53569+52727+52607 eff-yes, release 37837",
+  "enqueued_at": 1797278721.7847407
+ },
+ {
+  "job_id": "MANIFESTO-1500-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1500-1214.md",
+   "jobs/ctx/53489.md",
+   "jobs/ctx/53529.md",
+   "jobs/ctx/MANIFESTO-1500-1214.md",
+   "manifesto/20261214-15.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "MANIFESTO-1500-1214.md": [
+    0,
+    537
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 15:00 rows53489/53529 settled L-825",
+  "enqueued_at": 1797278738.4601848
+ },
+ {
+  "job_id": "VC-SKEL-U05",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "jobs/ctx/51048.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B049.md": [
+    252957,
+    253788
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797278765.584123
+ },
+ {
+  "job_id": "SYNC-MERGE-1507",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46882.md",
+   "jobs/ctx/50454.md",
+   "jobs/ctx/50494.md",
+   "jobs/ctx/51313.md",
+   "jobs/ctx/53008.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1507",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/build_pdf_u06_v5.py",
+   "context/units/unit-06/consolidation_v5.json",
+   "context/units/unit-06/desc_v5.json",
+   "context/units/unit-06/panels_v5/spec_p13.json",
+   "context/units/unit-06/panels_v5/tips_p02.json",
+   "context/units/unit-06/slot_v2/REFERENCE_NOTES.md",
+   "hq/soul_archive/IDENTITY-20261214-1505.md",
+   "hq/soul_archive/SOUL-20261214-1505.md"
+  ],
+  "lines_added": 1845,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REFERENCE_NOTES.md": [
+    0,
+    1977
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
