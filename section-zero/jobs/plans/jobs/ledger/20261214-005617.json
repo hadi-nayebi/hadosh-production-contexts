@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "ATOM-B078-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B078-1.md",
+   "jobs/ctx/32764.md",
+   "jobs/ctx/3664.md",
+   "plan/atoms/ATOM-B078-1.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B078-1.md": [
+    0,
+    1294
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B078 space atom + EXEC row 32764 held AUDIO-BASE-100",
+  "enqueued_at": 1797227652.424835
+ },
+ {
+  "job_id": "ATOM-B079-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B079-1.md",
+   "jobs/ctx/32804.md",
+   "jobs/ctx/3665.md",
+   "plan/atoms/ATOM-B079-1.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B079-1.md": [
+    0,
+    1300
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B079 space: atom plan + held EXEC row 32804",
+  "enqueued_at": 1797227656.0663583
+ },
+ {
+  "job_id": "ATOM-B080-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B080-1.md",
+   "jobs/ctx/32844.md",
+   "jobs/ctx/3667.md",
+   "plan/atoms/ATOM-B080-1.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B080-1.md": [
+    0,
+    1049
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B080 space void under caption, EXEC 32844 held AUDIO-BASE-100",
+  "enqueued_at": 1797227659.4523764
+ },
+ {
+  "job_id": "ATOM-B079a-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B079a-1.md",
+   "jobs/ctx/32884.md",
+   "jobs/ctx/3666.md",
+   "plan/atoms/ATOM-B079a-1.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ATOM-B079a-1.md": [
+    0,
+    1216
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "PLAN B079.1 space: concept-map void plan, 12,288 card deferred to B079.3, EXEC 32884 parked AUDIO-BASE-100",
+  "enqueued_at": 1797227663.9371605
+ },
+ {
+  "job_id": "SYNC-MERGE-0056",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3669.md",
+   "jobs/ctx/3670.md",
+   "jobs/ctx/3671.md",
+   "jobs/ctx/3674.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
