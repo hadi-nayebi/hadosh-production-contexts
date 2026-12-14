@@ -1956,6 +1956,7 @@ Evidence: selftest BOTTLENECK-SELFTEST PASS (14 planted incl. order-only hold, m
 |---|---|---|
 | Dashboard | applied v160 holds = named dependency, prev-only pending released | 2026-12-14 13:52 EST |
 | Ravi | applied BOTTLENECK-LIST-1309: tool + registry + strategy wiring, 33 rows released, 6 dead holds settled, 42 depends_on named, ESC 51725/51765 | 2026-12-14 13:24 EST |
+| Noema-Learning | applied learn1347-1214 r-604 audit: STRATEGY 13:42 held286/blockers19/faults0, bottleneck_audit --selftest PASS rerun; 48252 depends_on named (Hadi stamp on judged 0eca08e5 candidate) + stale waiting_for corrected; 51525 released (skeleton done+flipped); FINAL-RUN 45051/34787-R/46354/19720 atomic, hold nothing; no noema-owned blocker in registry | 2026-12-14 13:49 EST |
 | Converge | applied: merged holds name consumed input only — 52138 cover depends_on ecc7044e panels+score, 51525 depends_on skeleton; no build-order/audio hold written into beat files | 2026-12-14 13:42 EST |
 
 ## Applied-by — Learning, L-809/L-811/L-812/L-813 (learn1343-1214 2026-12-14 13:47 EST)
