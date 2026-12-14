@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "GATE-FUTURE-UPDATED-1607",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/reports/GATE-FUTURE-UPDATED-1607.md",
+   "jobs/ctx/54863.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "GATE-FUTURE-UPDATED-1607.md": [
+    0,
+    994
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "future-updated gate verified pre-existing (any future minute refused exit16 before held-locally); explicit +3min planted assertion added, test PASS",
+  "enqueued_at": 1797283124.263915
+ },
+ {
+  "job_id": "SYNC-MERGE-1620",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51313.md",
+   "jobs/ctx/54096.md",
+   "jobs/ctx/54536.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1620",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

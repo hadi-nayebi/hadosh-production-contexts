@@ -432,8 +432,9 @@ def test_claim_future_stamp_gate():
                and future_updated_gate(f"updated: '{fut.replace(' ', 'T')} EST'", now) == fut
                and future_updated_gate(f'updated: "{good_s} EST"', now) is None
                and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M'), now) is not None
+               and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=3)).strftime('%Y-%m-%d %H:%M'), now) is not None
                and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=4)).strftime('%Y-%m-%d %H:%M'), now) is not None)
-    print('planted fm future/T-quote/good/+1m-refused/+4m-refused unit (row50755):', 'PASS' if unit_ok else 'FAIL')
+    print('planted fm future/T-quote/good/+1m/+3m(row54863)/+4m-refused unit (row50755):', 'PASS' if unit_ok else 'FAIL')
     results = {}
     with tempfile.TemporaryDirectory() as d:
         ctx = os.path.join(d, 'jobs', 'ctx'); os.makedirs(ctx)
