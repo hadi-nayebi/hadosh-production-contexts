@@ -1283,28 +1283,39 @@
      "gain": 0.891
     },
     "visual": {
-     "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
+     "src": "unit-05 PDF v7 P12, P123, P14 + CHOREOGRAPHY_v7 B052.1 (FILM-U05-B052-1-NO-HUB row 41611, exec1811)",
      "camera": {
-      "move": "pull",
-      "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1",
+      "move": "push then orbit off-axis then pull",
+      "src": "unit-05 PDF v7 P12 (0.1-3.7s), P123 TARGET (3.7-6.8s), P14 (6.8-10.4s) + VISUAL_NARRATION_v7 B052.1",
       "keys": [
        {
         "at": 0.0,
-        "pose": "tips close"
+        "pose": "P12 head-on slow push-in on the thirteen tips, shafts running straight back behind them"
        },
        {
         "at": {
          "word": "B052.1.w03",
          "off": -0.02
         },
-        "pose": "along shafts to far origin"
+        "pose": "P123 TARGET: camera eases about 39 degrees off the axis so every cone head shows its side; tips held where they are, shafts solid just behind the tips then fading into the dark; far origin about 60 units back outside the frame, no meeting point, no bright hub, nothing glows",
+        "off_axis_deg": 39,
+        "hub_glow": 0,
+        "origin_in_frame": false
+       },
+       {
+        "at": {
+         "word": "B052.1.w18",
+         "off": -0.02
+        },
+        "pose": "P14: camera steps back to a high three-quarter view, tips on the right, shafts converging on the small far origin glowing on the left, revealed on 'much, much farther away'; hold about two seconds",
+        "origin_glow": "small, far left"
        }
       ]
      },
      "choreography": {
-      "idea": "push on tips then pull back along shafts",
-      "move": "pull",
-      "why": "origin is far away",
+      "idea": "push in head-on, ease 39 degrees off axis with shafts fading and no hub at the tips, then pull back to reveal the far origin",
+      "move": "push-orbit-pull",
+      "why": "they don't start here; their origin is much, much farther away (F9/F10 removed by P123)",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
@@ -1325,7 +1336,9 @@
         "kind": "carry"
        },
        "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P123, P14 + CHOREOGRAPHY_v7 B052.1"
+       "src": "unit-05 PDF v7 P12, P123, P14 + CHOREOGRAPHY_v7 B052.1",
+       "shaft_fade": "solid just behind tips, fading into dark over the next stretch (P123); no bright hub or meeting point near the tips",
+       "hub_glow": 0
       }
      ]
     },
