@@ -1,18 +1,23 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Video compiler</title>
 <style>html,body{margin:0;background:#000;height:100%;display:flex;align-items:center;justify-content:center}
-canvas{max-width:100vw;max-height:100vh;aspect-ratio:16/9;background:#000;cursor:pointer}
+canvas{max-width:100vw;max-height:100vh;aspect-ratio:16/9;background:#000}
 #ui{position:fixed;left:8px;bottom:8px;color:#aaa;font:12px monospace}</style></head>
 <body><canvas id="c"></canvas><div id="ui">loading…</div>
 <script src="compiler.js"></script>
 <script src="audio.js"></script>
+<script src="player.js"></script>
 <script>
 // Video-agnostic page. Nothing here knows any film.
 // ?video=path/to/video.json  ?t=seconds (one still)  ?capture=1 (frame and sound API for tools/render.mjs)
+// Without ?capture or ?t the page plays the film with controls (player.js).
 // The video JSON names its cue sheet and its units; units are JSON node trees with absolute, word-anchored times.
 (async () => {
   const q = new URLSearchParams(location.search);
-  const vurl = q.get('video') || '../video.json'; const base = vurl.slice(0, vurl.lastIndexOf('/') + 1);
+  const vurl = q.get('video') || '../video.json';
+  if (!q.has('capture') && !q.has('t')) { document.getElementById('c').remove(); document.getElementById('ui').remove();
+    await QPlayer.start({video: new URL(vurl, location.href).href, t: q.get('from')}); return; }
+  const base = vurl.slice(0, vurl.lastIndexOf('/') + 1);
   const get = async p => { const r = await fetch(base + p); if (!r.ok) throw new Error('missing ' + base + p); return r.json(); };
   const video = await get(vurl.slice(vurl.lastIndexOf('/') + 1));
   const cues = await get(video.cues); cues._base = video.cues.slice(0, video.cues.lastIndexOf('/') + 1); const units = [];   // clip paths are relative to the cue sheet
@@ -26,15 +31,8 @@ canvas{max-width:100vw;max-height:100vh;aspect-ratio:16/9;background:#000;cursor
     async sound() { sound = await QAudio.compile(film, m => console.log(m)); return {SR: sound.SR, n: sound.data.length, report: sound.report}; },
     soundChunk(i, n) { const a = sound.data.subarray(i, i + n); const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = '';
       for (let k = 0; k < b.length; k += 0x8000) s += String.fromCharCode.apply(null, b.subarray(k, k + 0x8000)); return btoa(s); }};
-  document.getElementById('ui').textContent = (video.title || '') + ' · click to play';
+  document.getElementById('ui').textContent = video.title || '';
   if (q.has('t')) { await window.FILM.frame(parseFloat(q.get('t'))); window.FILM.ready = true; return; }
-  window.FILM.ready = true; if (q.has('capture')) return;
-  // live preview: the compiled sound plays and frames follow its clock
-  let ac = null, t0 = null;
-  cv.onclick = async () => { if (!sound) { document.getElementById('ui').textContent = 'mixing…'; await window.FILM.sound(); }
-    ac = ac || new AudioContext({sampleRate: sound.SR}); const b = ac.createBuffer(1, sound.data.length, sound.SR); b.copyToChannel(sound.data, 0);
-    const src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(); t0 = ac.currentTime; document.getElementById('ui').textContent = video.title || ''; };
-  const loop = async () => { const t = t0 === null ? 0 : ac.currentTime - t0; await window.FILM.frame(t); requestAnimationFrame(loop); };
-  loop();
-})().catch(e => { document.getElementById('ui').textContent = 'error: ' + e.message; console.log('ERROR ' + e.stack); window.FILM_ERROR = e.message; });
+  window.FILM.ready = true;
+})().catch(e => { const u = document.getElementById('ui') || document.body.appendChild(Object.assign(document.createElement('div'), {id: 'ui'})); u.textContent = 'error: ' + e.message; console.log('ERROR ' + e.stack); window.FILM_ERROR = e.message; });
 </script></body></html>

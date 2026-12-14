@@ -4,7 +4,7 @@ A new cut of the published Quadrillion explainer, built as a system rather than 
 
 | Layer | Where | What it holds |
 |---|---|---|
-| Compiler (video-agnostic) | `engine/compiler.js`, `engine/audio.js`, `engine/index.html` | Draws and mixes any film described in JSON: 2D nodes (text, typewriter, split-flap, counter, tiles, bars, arcs, waveform, images, gradients), a 3D space with a camera (swarms, panels, 3D labels, lines), word-anchored time, and the sound mix. It knows nothing about this film. |
+| Compiler (video-agnostic) | `engine/compiler.js`, `engine/audio.js`, `engine/player.js`, `engine/index.html` | Draws and mixes any film described in JSON: 2D nodes (text, typewriter, split-flap, counter, tiles, bars, arcs, waveform, images, gradients), a 3D space with a camera (swarms, panels, 3D labels, lines), word-anchored time, and the sound mix. It knows nothing about this film. |
 | Decisions (video-specific) | `video.json`, `units/u1..u4/unit.json`, `cues.json` | Every word, timing, position, camera key, style token, beat and mix decision, each with its `why`. Times are written as words of the narration (`@L17.cognitive+0.2`), so moving a pause moves everything after it. |
 | Assets (video-specific) | `assets/`, listed in `assets/manifest.json` | Blender plates and sprites, fonts, the voice clips, the score stems, and the foley (`assets/audio/sfx`, made by `tools/audio/foley.py` from physical models and timed from the unit JSON). Each file has its sha256 and its reason. |
 
@@ -15,7 +15,7 @@ place a decision lives. Tools only make assets (`tools/blender`, `tools/sprites`
 ```
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
-Open `http://127.0.0.1:8000/engine/index.html` and click the film to play it from the start with sound.
+Open `http://127.0.0.1:8000/engine/index.html`. The player (`engine/player.js`, video-agnostic) loads the JSON and assets, mixes the sound in the browser, and plays with play/pause, seek and full screen (space, arrows, F). `?from=SECONDS` starts elsewhere.
 
 ## Check and render
 ```
