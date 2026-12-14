@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "CONVERGE-1635-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B001.md",
+   "context/B022.md",
+   "context/B059.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/55277.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B001.md": [
+    57308,
+    58396
+   ],
+   "B022.md": [
+    41023,
+    41755
+   ],
+   "B059.md": [
+    131138,
+    131691
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merged B001 51313 eff-yes, B022 51419 eff-yes flip landed, B059 slot phone still owed; HQ union 2328; lessons L-837..L-839",
+  "enqueued_at": 1797284647.5792973
+ },
+ {
+  "job_id": "SYNC-MERGE-1647",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54816.md",
+   "jobs/ctx/55237.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1647",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/panels_v5/spec_p18.json",
+   "context/units/unit-06/panels_v5/tips_p17.json",
+   "context/units/unit-06/slot_v2/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/team_ravi/tldr-20261214-1642__end__1642.md"
+  ],
+  "lines_added": 535,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    0,
+    2331
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

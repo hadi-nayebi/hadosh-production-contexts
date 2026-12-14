@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 16:37 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 16:45 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7390** files — done 5060 · running 1 · claimed 6 · pending 153 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 294 · pending-redo 1 · redo 3 · retired 5 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
+- Jobs: **7393** files — done 5061 · running 2 · claimed 7 · pending 153 · deferred 1134 · blocked 3 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 294 · pending-redo 1 · redo 3 · retired 5 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 72 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -132,6 +132,7 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 16:45 ESC-LIAISON-1643 (-, done)
 - 16:36 VISUAL-COMPARTMENTS-1325 (B049, done)
 - 16:36 C3-HIER-1414 (B049, done)
 - 16:34 EMAIL-LEADS-1635 (ALL, done)
@@ -141,7 +142,6 @@ Recently finished locally:
 - 16:23 GATE-FUTURE-UPDATED-1607 (ALL, done)
 - 16:20 GATE-CHANNEL-PROOF-1610 (ALL, done)
 - 16:20 CTXREV-1613-1214 (ALL, done)
-- 16:20 REF-U01-RECOUNT-1613 (B001-B009, done)
 
 ## Cross-project
 

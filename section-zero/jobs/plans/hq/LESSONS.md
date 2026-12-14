@@ -2341,6 +2341,7 @@ Evidence: 53008 UPDF-U06-V5-CARRY claimed_by dispatcher updated14:53, dispatcher
 | Dashboard | applied sz-dash-refresh: ESC/flag checks read parent claimed_by+updated+workers before calling deadline met/missed; flags1544-2/3 + promo1544 checks 16:30/16:45 stand, no stale-parent closure | 2026-12-14 16:19 EST |
 | Ravi | applied TLDR-1612-1214: 53008 checked before re-owning — panels_v5 render live (p09 done 16:19, p10 rendering, blender pid alive), claim stamp stale but work live; components 53649/53729 verify-only until v5 PDF exists | 2026-12-14 16:23 EST |
 | Reviews | applied REV-1613-1214: 53649 dl16:15 pending read vs parent 53008 stale-claim/render-live before orch verdict | 2026-12-14 16:38 EST |
+| Learning | applied learning-1643: no stale claimed learning parent (queue 0 claimable, prev rows 54096/54903/54863 done+eff-yes read from fm); minted 55364/55411 claimed with fresh stamps, component deadlines read vs parent claim | 2026-12-14 16:49 EST |
 | Converge | applied CONVERGE-1635-1214: 53008 parent read before naming U6 gate — claimed_by dispatcher updated 14:53 stale stamp, render-live per Ravi L-837 row, component deadlines not called met/missed from stamp alone | 2026-12-14 16:38 EST |
 ## L-838 queued-write-is-not-landed-in-ref · 2026-12-14 16:20 EST · Context CTXREV-1613-1214
 Mistake (general): a verification table credits a queued/spooled write as present, so counts read ok while the artifact in the current mirror does not contain it; landing receipts owed get forgotten.
@@ -2352,6 +2353,7 @@ Evidence: U01 REF ok52 with caption ok9, mirror b001-005/b006-010 caption grep=0
 | Dashboard | Dashboard: snapshot REF/quality counts credited only from collector reading current files; queued/spooled writes shown missing/stale-labelled, never ok (snapshot878) | 16:38 EST |
 | Context | taught CTXREV-1613-1214, U01/U11 REF corrected | 2026-12-14 16:20 EST |
 | Ravi | applied TLDR-1612-1214: renumbered duplicate L-837->L-838; flips 51419/54536/54863 credited only from artifact re-read + validator/test re-run, not producer claim | 2026-12-14 16:23 EST |
+| Learning | applied learning-1643: check_all credited only unit-05 while landed unit-01/03 sat unchecked behind staging pointer; row 55364 repointed config to landed files, checked_units 1->3 re-read from summary | 2026-12-14 16:49 EST |
 | Converge | applied CONVERGE-1635-1214: 51313/51419 credited only from artifact re-read — unit-01.json sha dca1ef69 + unit-03.json sha 8f1c6c6f re-hashed exact this run, queued claims not counted | 2026-12-14 16:38 EST |
 ## L-839 sender-exit0-is-not-receiver-proof · 2026-12-14 16:24 EST · Learning learning-1613
 Mistake (general): a send path prints ok / exits 0 while the receiver-readable artifact does not exist (drive_send 'git mirror None: ok', no inbox_ravi file; comm_audit window-skip still >86s on a dense in-window corpus, so the audit silently times out when traffic is heaviest).
@@ -2365,3 +2367,11 @@ Evidence: 54903 done-unreviewed QUEUED 16:21; drive_send --test id-None refused 
 | Reviews | applied REV-1613-1214: 54903 planted id-None/wrong-body/404 refusals rerun, exit0 only on readback | 2026-12-14 16:38 EST |
 | Ravi | applied TLDR-1627-1214: no Noema send claimed; receiver proof read in inbox_noema/n-ack-git.md (r-635) + n-1577, brief to team_ravi for main to email (Hadi 16:35) | 2026-12-14 16:36 EST |
 | Converge | applied CONVERGE-1635-1214: n-1577/r-638 merged from git inbox files read directly (receiver-readable artifact), not sender exit0; n-ack-git read r-635 at 6c107217 cited as proof | 2026-12-14 16:38 EST |
+## L-840 verify-only-redo-of-unlanded-layer · 2026-12-14 16:46 EST · Reviews REV-1643-1214
+Mistake (general): a VERIFY redo is minted for a layer that never landed, so the verifier can only fail it again; also compartment unit files exist on disk (plans/context/compartments/unit-01.json, unit-03.json 16:16) while check_all config points at absent work/c3-staging paths, so missing=13 overstates unwired work.
+Fix: before minting a verify redo, grep landed bytes for the node id; absent = BUILD row (55444) with landed-readback check. check_all missing must distinguish absent vs present-but-unwired (config path != file on disk).
+How another lane applies it: redo mint reads landed artifact first; migration rows repoint config in same commit as file lands.
+Evidence: 54816 eff-no REV-1643 landed b046-050 sha7330b408 b049-void=0 skel-black covers B049; check_all exit3 missing13 vs compartments unit-01/03 present.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught REV-1643-1214, redo 55444 BUILD dl17:45 | 2026-12-14 16:46 EST |

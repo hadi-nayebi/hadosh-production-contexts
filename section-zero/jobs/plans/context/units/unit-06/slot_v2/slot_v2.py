@@ -60,8 +60,8 @@ def glass_mat():
 
 CHROME = principled('chrome', (0.92, 0.93, 0.95), rough=0.06, metal=1.0)
 SATIN = brushed('satin', (0.78, 0.79, 0.82), rough=0.22)
-BODY = principled('body', (0.13, 0.135, 0.15), rough=0.42, metal=0.0, coat=0.5)   # painted metallic grey
-BODY_LT = principled('body_lt', (0.075, 0.078, 0.088), rough=0.5, metal=0.0, coat=0.4)
+BODY = principled('body', (0.40, 0.41, 0.44), rough=0.30, metal=1.0, coat=0.6)   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
+BODY_LT = principled('body_lt', (0.22, 0.225, 0.24), rough=0.36, metal=1.0, coat=0.5)
 GRAPH = principled('graphite', (0.035, 0.037, 0.042), rough=0.45, metal=0.3)
 CAV = principled('cavity', (0.012, 0.012, 0.014), rough=0.7)
 REEL = principled('reel', (0.11, 0.113, 0.125), rough=0.55, metal=0.0, coat=0.15)
@@ -257,11 +257,11 @@ R, RWID, GAP = 0.37, 0.345, 0.035
 REEL_Y = FY + 0.07 + R
 STEP = 2 * math.pi / 10
 WORDS = [
-    ['price', 'size', 'length', 'hull', 'crew', 'sails', 'mast', 'colour', 'keel', 'deck'],
-    ['carrying', 'age', 'weight', 'engines', 'fuel', 'cabins', 'draft', 'wake', 'rudder', 'flag'],
-    ['time aboard', 'speed', 'range', 'depth', 'noise', 'comfort', 'ports', 'route', 'safety', 'storage'],
+    ['sails', 'size', 'length', 'hull', 'crew', 'price', 'mast', 'colour', 'keel', 'deck'],
+    ['cabins', 'age', 'weight', 'engines', 'fuel', 'carrying', 'draft', 'wake', 'rudder', 'flag'],
+    ['comfort', 'speed', 'range', 'depth', 'noise', 'time aboard', 'ports', 'route', 'safety', 'storage'],
 ]
-REST_IDX, LAND_IDX = 1, 0      # rest row: size · age · speed ; landed: price · carrying · time aboard
+REST_IDX, LAND_IDX = 1, 5      # rest row: size · age · speed ; landed: price · carrying · time aboard
 reels = []
 for i in range(3):
     x = (i - 1) * (RWID + GAP)
@@ -272,13 +272,14 @@ for i in range(3):
     for k, wtxt in enumerate(WORDS[i]):
         phi = k * STEP
         bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d' % (i, k)
-        t.data.body = wtxt.replace(' ', '\n'); t.data.space_line = 0.85; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
-        t.data.size = 0.112 if ' ' not in wtxt else 0.084; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
+        t.data.body = wtxt; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
+        t.data.size = 0.112; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
         t.data.resolution_u = 6
         bpy.context.view_layer.update()
         wdt = t.dimensions.x
-        if wdt > RWID * 0.74:
-            t.data.size *= RWID * 0.74 / wdt
+        cap = RWID * (0.92 if ' ' in wtxt else 0.74)
+        if wdt > cap:
+            t.data.size *= cap / wdt
         link(t, WORD); t.parent = piv
         n = Vector((0, -math.cos(phi), math.sin(phi))); tv = Vector((0, math.sin(phi), math.cos(phi)))
         mtx = Matrix((Vector((1, 0, 0)), tv, n)).transposed().to_4x4()
@@ -308,9 +309,9 @@ sphere('knob', (0.07, 0.0, 0.94), 0.085, KNOB, parent=LP)
 LP.rotation_euler = (math.radians(-6), 0, 0)  # rest: slightly back
 
 # place machine: right third, front turned toward camera
-M.location = (2.05, 0.65, -0.70)
+M.location = (2.12, 0.65, -0.58)
 M.rotation_euler = (0, 0, math.radians(-10))
-M.scale = (1.45, 1.45, 1.45); print("MSCALE", M.scale[:], "KEY")
+M.scale = (1.34, 1.34, 1.34); print("MSCALE", M.scale[:], "KEY")
 
 # ---------------- lights ----------------
 def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None):
@@ -320,7 +321,8 @@ def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None
     return L
 area('key', (0.6, -3.6, 3.4), (math.radians(52), 0, math.radians(-25)), 2.8, 520, (1, 0.97, 0.93), sy=1.8)
 area('fill', (-1.0, -4.5, 0.8), (math.radians(82), 0, math.radians(-30)), 3.0, 110, (0.85, 0.9, 1.0))
-area('rim', (4.2, 2.6, 2.4), (math.radians(60), 0, math.radians(130)), 1.6, 420, (0.85, 0.9, 1.0), sy=0.5)
+area('rim', (4.2, 2.6, 2.4), (math.radians(60), 0, math.radians(130)), 1.6, 800, (0.85, 0.9, 1.0), sy=0.5)
+area('rim2', (0.6, 2.8, 2.6), (math.radians(60), 0, math.radians(-150)), 1.6, 380, (0.9, 0.93, 1.0), sy=0.6)
 area('top', (2.0, 0.4, 4.2), (0, 0, 0), 1.6, 120)
 
 # ---------------- camera ----------------
@@ -334,7 +336,7 @@ cam.data.dof.use_dof = False
 sc.render.fps = 24; sc.frame_start = 1; sc.frame_end = 72
 def key_lever(f, deg):
     LP.rotation_euler = (math.radians(deg), 0, 0); LP.keyframe_insert('rotation_euler', index=0, frame=f)
-key_lever(1, -6); key_lever(6, -6); key_lever(12, 62); key_lever(22, 62); key_lever(32, -6)
+key_lever(1, -6); key_lever(6, -6); key_lever(12, 48); key_lever(22, 48); key_lever(32, -6)
 a_rest = REST_IDX * STEP
 for i, piv in enumerate(reels):
     stop = 44 + i * 8
@@ -365,6 +367,8 @@ cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_
 sc.render.resolution_x, sc.render.resolution_y = RW, RH; sc.render.resolution_percentage = 100
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.6
+for _o in bpy.data.objects:
+    _o.cycles.motion_steps = 4   # curved (not chord) rotation blur on reels/lever
 for o in sc.objects:
     try: o.cycles.motion_steps = 4
     except Exception: pass
