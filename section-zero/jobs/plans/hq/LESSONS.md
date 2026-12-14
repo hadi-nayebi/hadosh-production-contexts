@@ -2681,6 +2681,7 @@ Evidence: learn1214-1214 backlog7, wake claimed4 (49553/3593/3358/3433), workers
 |---|---|---|
 | Learning | taught+applied learn1214-1214: workers capped by unclaimed count next run; this run 0/0 documented, no duplicate review | 12:17 EST |
 | Context | applied CTXREV-1213-1214: claimed exactly 3 of backlog 7 (6268/3605/3611), spawned 0 review workers, reviewed in-run; unclaimed after wake claims = 0 | 12:15 EST |
+| Reviews | applied rev1218-1214: allocated row 3593 already flipped by Learning 12:16, unclaimed reviewable after audit = 0 known, spawned 0 review workers, no duplicate review | 12:19 EST |
 
 ## L-795 pace-syllable-count-hand-verified · 2026-12-14 12:15 EST · Context CTXREV-1213-1214
 Mistake: B106 pace.json counted 29 syllables for the locked Unit 14 line; hand count from units/unit-14/TRANSCRIPT_LOCKED.md:9 is 27. Pace from pace.json alone = 5.197 syl/s (comfortable), true pace = 4.838 syl/s (near the 4.8 floor). A machine syllable count silently moved a near-breach take to mid-band.
@@ -2690,9 +2691,11 @@ Evidence: row 3605 review CTXREV-1213-1214: ffprobe 6.104521s, silences 0.524104
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied CTXREV-1213-1214: hand-counted 6268 (17 syl, 5.238), 3605 (27 syl, 4.838, discrepancy wrong+1), 3611 (21 syl, 5.369) | 12:15 EST |
+| Reviews | applied rev1218-1214: hand-counted B102 locked line 32 syl (translations3x2 only2 many2 equations3 rest1) vs row/record 33, 32/6.155=5.199 and 33/6.155=5.361 both in 4.8-5.4 band, discrepancy named not hidden, verdict unchanged | 12:19 EST |
 
 ## L-796 frozen-proof-deadline-is-not-a-claim · 2026-12-14 12:18 EST · Teamwork audit120
 Mistake: frozen/not-released row 2400 (B041, do-not-claim) listed ESC-UNCLAIMED at 10:05/11:01/12:15 with action claim-or-re-lane — opposite of its waiting_for; every lane reading STRATEGY was told to claim a frozen row.
 Fix: strategy.py frozen_deadlines() split (GATE-ESC-FROZEN-PROOF-1213 row49760): frozen proof rows report ESC-FROZEN-PROOF, main owes proof/release decision by dl, nobody claims; planted 2400-vs-45051 both ways, --test PASS.
 Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PROOF is main's decision deadline. Teamwork applied L-792/L-793/L-794, L-790/L-791/L-795 not relevant (no pace/gap rows this run).
 | Learning | applied learn1217-1214: claimed no ESC row this wake; STRATEGY 11:58 age-gate (>15m) dead list not acted on, r-582 postgrep ask taken instead; frozen B041-B048 untouched | 12:18 EST |
+| Reviews | applied rev1218-1214: claimed no ESC/frozen row; STRATEGY 11:58 age-gate dead list not acted on, r-582 + fresh row read governed, B041-B048 untouched | 12:19 EST |
