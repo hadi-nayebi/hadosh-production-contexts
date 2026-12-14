@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "TLDR-1905-1213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/25089.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "L-646 claim_gate dl exemption + planted test; NOEMA_NEXT regen; HQ ack dash1847/L-641",
+  "enqueued_at": 1797207326.5802133
+ },
+ {
+  "job_id": "GAPCLOSE-REV1838-1213",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/GAPCLOSE-REV1838-1213.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/13342.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "GAPCLOSE-REV1838-1213.md": [
+    0,
+    603
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REV-1843 7 reviews stamp counter L-642",
+  "enqueued_at": 1797205832.012238
+ },
+ {
+  "job_id": "AUDIO-NOCLIPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19760.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797207505.6974602
+ },
+ {
+  "job_id": "FIX-DISPATCHER-CYCLE-WAIT-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/FIX-DISPATCHER-CYCLE-WAIT-1213.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted by throughput watchdog: dispatcher cycle waited 63m on worker, lane starved",
+  "enqueued_at": 1797207507.5011454
+ },
+ {
+  "job_id": "SYNC-MERGE-1920",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11642.md",
+   "jobs/ctx/12314.md",
+   "jobs/ctx/12510.md",
+   "jobs/ctx/15108.md",
+   "jobs/ctx/23963.md",
+   "jobs/ctx/8434.md",
+   "jobs/ctx/8464.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1920",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B038.json",
+   "context/units/unit-04/CHANGELOG_v6.md",
+   "context/units/unit-05/consolidation_v5.json",
+   "context/units/unit-05/fresh_check_v12.md",
+   "context/units/unit-14/panels_v2/MANIFEST.json",
+   "knowledge/obs/audio_anchor_check.py"
+  ],
+  "lines_added": 232,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "CHANGELOG_v6.md": [
+    2268,
+    3623
+   ],
+   "fresh_check_v12.md": [
+    0,
+    6427
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

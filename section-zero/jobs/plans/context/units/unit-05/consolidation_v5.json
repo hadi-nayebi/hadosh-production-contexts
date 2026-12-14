@@ -20,8 +20,8 @@
    "id": "fresh_check",
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
-   "done": 0.85,
-   "evidence": "three independent fresh checks by different workers (none built panels): fresh_check_v6.md 3/27 (emission-only flat strokes) -> lit-material rebuild; fresh_check_v7.md 19/27 (OFF P3 P8 P9 P13 P16 P17 P19 P24) -> all 8 fixed; fresh_check_v8.md 23/27 (OFF P8 P9 P12 P24); P8 camera + P24 reframe re-rendered and P9 axis labels moved to their own axis heads after v8; P11->P12 layout jump still open (film's held frame and the photograph use different arrangements)"
+   "done": 1.0,
+   "evidence": "v5: four independent fresh checks by workers that built nothing: fresh_check_v9.md 21/27 (OFF P8 P9 P11 P22 P23 P25) -> all fixed; v10 25/27 (OFF P8 P9) -> P8 camera re-fit, P9 ticks/balloon order; v11 26/27 (OFF P9: axis over longship tag) -> tag pinned off axis; v12 27/27 CONFIRMED. P10/P11 -> P12 confirmed a clean push-in, no colour jumps; P27 returns to the P10 pattern"
   },
   {
    "id": "description",
@@ -41,8 +41,8 @@
    "id": "comic",
    "label": "Real 3D visuals (Hadi rules 03:47)",
    "weight": 15,
-   "done": 0.7,
-   "evidence": "v4: 23 panels are real 3D (Blender Cycles lit tube+cone arrows, Principled coat material + camera-relative key/rim/fill, measured shaft luminance gradient 23-50% in v7/v8 checks), seeded data_u05_v4.json, scene_u05_v4.py; P2/P3 = the film's B033 photograph; no fans/planes; P17 equation bend with 13 visible arrows; P12 new head-on render. Not re-reviewed by Hadi; P1 hinge + P10/P11 film frames kept; shafts 2-3 px at phone size (checker: still close to neon lines) and end-on heads read as balls on pins"
+   "done": 0.85,
+   "evidence": "v5: all arrow panels real 3D Blender Cycles lit tube+cone arrows (shaft luminance gradient 31-64% measured by checkers v9/v10), P12-P27 on the film's held-frame arrangement (data_u05_v5.json, scene_u05_v5.py); thickness unchanged (Hadi's call); checkers note end-on heads read as beads on pins (P12 P16 P19 P26 P27), thin shafts in P26, runabout orange->lime after P9"
   },
   {
    "id": "visuals",

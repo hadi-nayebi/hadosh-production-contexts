@@ -30,6 +30,18 @@ def fm(path):
     out['_review_outside_fm'] = (not t.startswith('---')) and 'review:' in t.split('---')[0]  # REV-0243: 11 rows (mostly Noema) had review block before fm, parser-invisible, counted unreviewed
     out['_target_none'] = 'Target: none' in t
     out['_has_stamp'] = 'STAMP:' in t
+    # REV-1843 RETURN: stamp-token defect 3rd in 24h (FWD1833 token absent in 13342) despite
+    # jobcommit exit25 - Noema route bypasses jobcommit, so count it here for every route.
+    _sm=[]
+    if re.search(r'^status:\s*done-unreviewed', t, re.M) and not re.search(r'effective:\s*"?no"?', t):
+        _base=os.path.expanduser('~/workspace/section-zero/polish')
+        for _ln in t.splitlines():
+            _m=re.search(r'Check:?\s+grep\s+([A-Za-z][A-Za-z0-9-]*\d{4}(?:-1213)?)\s+(.+?)>=1', _ln)  # REV-1913: MANIFESTO-1900 (uppercase, no -1213 suffix) evaded lowercase -1213-only token regex, counter read 0 while token absent
+            if not _m: continue
+            for _f in re.findall(r'(plans/[\w./-]+\.md)', _m.group(2)):
+                _p=os.path.join(_base,_f)
+                if os.path.exists(_p) and _m.group(1) not in open(_p,errors='ignore').read(): _sm.append(_m.group(1)+' absent in '+_f)
+    out['_stamp_missing']=_sm
     out['_landing_owed'] = str(out.get('family', '')).upper().startswith(('ALT', 'SKEL-FIX', 'ATOM', 'EXEC', 'LAYER', 'TX-EXEC')) and bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
@@ -96,6 +108,8 @@ def _has_report(j):
 _missing_rep = [j.get('id') for j in jobs if j.get('status') == 'done-unreviewed' and isinstance(j.get('id'), str) and not _has_report(j)]
 res['missing_producer_reports'] = len(_missing_rep)
 res['missing_producer_report_ids'] = _missing_rep[:20]
+_stamp=[j.get('id') for j in jobs if j.get('_stamp_missing')]
+res['stamp_token_missing']=len(_stamp); res['stamp_token_missing_ids']=_stamp[:20]
 # REV-1443 RETURN: no-diff GAPCLOSE (row 7035 Target: none, gaps_open already 0) counted, never credited.
 _noop=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and str(j.get('id','')).startswith('GAPCLOSE') and j.get('_target_none')]
 res['noop_gapclose']=len(_noop); res['noop_gapclose_ids']=_noop[:20]

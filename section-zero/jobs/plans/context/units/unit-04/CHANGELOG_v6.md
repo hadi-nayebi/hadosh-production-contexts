@@ -9,3 +9,9 @@ Art unchanged (stamped by Hadi on v4, 02:46). Consolidation only.
 6. **Appendix**: real status of build rows 11151–11201 and asset rows 13148/13158/13168; Noema credited by file; her minor notes (P11 wake, P18 dot) recorded.
 7. **Score inputs** read at build time: noema_status.json, fresh_status.json (fresh = 13/18 carry-over until Ravi checks the 5 re-lettered panels). Comic item 0.95 → 0.90 for the truncated "houseboa" tag (baked into stamped art + staging film; not repainted).
 8. New check: transcript_check_u04.py (drawn balloons vs TRANSCRIPT_LOCKED.md, planted-case --test).
+
+## v6 rebuild 2 (UPDF-99-U04, row 23430, 2026-12-13 ~19:15 EST) — sha df0b506d…
+9. **Balloon bug fixed** (fresh_check_v9 OFF P12/P13/P14/P16/P17): `COMIC['new'] = p.get('visual') == 'new'` runs again as its own statement in panel_at, so the comic's own drawn content (toys, ghost boats, bracket, orange trials) is in the occupancy mask and balloons are placed clear of it. Re-placed: P12 (linked split, left wall + right wall, same height), P13, P14, P16 (top-right, stacked on the blurred wall).
+10. **P17 keeps its authored sentence split.** Measured: with drawn content protected, no spot on the stamped art fits sentence 2 at the 42 px lettering floor (widest free column 288 px, narrowest balloon 303 px; all 12 alternative splits also fail). Balloon 1 "Where could its arrow go?" stays top-right inside the panel; balloon 2 breaks the frame and sits BELOW the panel, right-aligned under the caption (comic convention; covers no art). The timeline on that page moves down to make room. Recorded in balloons_drawn_v6.json (`outside_panel`).
+11. The default balloon-1 ban zone no longer applies to P17 (it used pixel boxes against fractional coordinates, so it never matched anything; noted for P12–P16, where reading order is enforced by the order rule instead).
+Art unchanged. transcript_check_u04.py: 13 beats, 18 drawn panels, 0 mismatches.

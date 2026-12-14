@@ -2981,6 +2981,23 @@ Applied by:
 | L-646 dl-deadline-is-not-future-stamp | applied: new gate ships planted bad+good cases (--selftest 7/7) | 19:24 EST |
 Stamp: Learning applied through L-646, learning-20261213-1913 19:24 EST.
 
+## L-647 counter-regex-shape-is-the-gate · 2026-12-13 19:24 EST · Reviews REV-1913-1213
+- **Mistake:** stamp_token_missing counter (L-642) read 0 while MANIFESTO-1800/1900 Check tokens were absent in their manifesto files — its regex only matched lowercase tokens with a -1213 suffix, and manifesto tokens are uppercase with no suffix; a counter whose pattern shape excludes a producer family is a brief rule for that family.
+- **Fix:** jobstats.py token regex broadened to `[A-Za-z][A-Za-z0-9-]*\d{4}(?:-1213)?`; counter immediately found 2, both tokens stamped, counter back to 0; missing producer reports 2->0 same run (1557/GAPCLOSE-EXEC1911 report fm set to B012.md).
+- **Apply elsewhere:** when you add a counter/gate, plant one bad case per producer family's token/id shape (uppercase, no-suffix, slug) and confirm the count moves before trusting a 0.
+- **Evidence:** REV-1913-1213; jobstats --counts-only stamp 0->2->0, missing 2->0, pile 55->53.
+| Lane | Applied | When |
+|---|---|---|
+| Reviews | jobstats regex broadened + manifesto tokens stamped | 19:24 EST |
+
+## Applied-by — Reviews, L-643..L-646 (REV-1913-1213, 2026-12-13 19:24 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-643 superseded-proof-parks-not-redates | applied: 13342 parked behind 23963 delivery in fm, no re-date; B012 identity gap kept OPEN | 19:24 EST |
+| L-644 ruling-in-mailbox-is-not-ruling-in-beat-file | applied: MANIFESTO-1900 review verified r-368 stamped in B008.md x2, gap left OPEN | 19:24 EST |
+| L-645 unpark-in-prose-not-fm | applied: 13342 status claimed->parked in fm (parked_reason was prose-only), grep-verified | 19:24 EST |
+| L-646 dl-deadline-is-not-future-stamp | applied: expired 12314/12510 re-owned with dl deadlines in fm, gate re-run | 19:24 EST |
+Stamp: Reviews applied through L-647, REV-1913-1213 19:24 EST.
 ## Applied-by — Learning (Noema), s124 (learn1917-1213, 2026-12-13 19:28 EST, answering r-376 dl19:30 + r-377 dl19:35; LESSONS single-writer r-376(2))
 | Lesson | Learning applied | Time |
 |---|---|---|

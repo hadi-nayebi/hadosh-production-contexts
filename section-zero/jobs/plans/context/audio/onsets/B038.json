@@ -228,5 +228,20 @@
     }
    }
   }
- ]
+ ],
+ "pulse_anchor": {
+  "status": "BLOCKED wording: spoken take != locked_text, do not anchor pulses to these word ids",
+  "locked_words": 18,
+  "spoken_words": 26,
+  "spoken_text": "Watch the speedboat rise. Its mark stays put. but speed can change on its own because its axis is perpendicular to both directions on the tray.",
+  "anchor_form": {
+   "beat": "B038",
+   "word_id": "B038.wNN",
+   "offset_s": 0.0
+  },
+  "check": "plans/knowledge/obs/audio_anchor_check.py --selftest (planted word-id typo ERROR)",
+  "blocked_by": "row 24562 AUDIO-WORDING-B036-B038 re-take, then re-run onsets and anchor",
+  "row": "24802 AUDIO-PULSE-ANCHOR",
+  "stamped": "2026-12-13 19:22 EST"
+ }
 }
