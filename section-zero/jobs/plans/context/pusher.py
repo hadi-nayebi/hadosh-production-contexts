@@ -63,6 +63,26 @@ SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
 class Stop(Exception): pass
 
 
+def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep):
+    """GATE-PUSHER-EOF-1045 (row 48813): the sync snapshot is the pull-down
+    that keeps local from going stale (DIAGNOSIS-0226). The old code caught
+    its EOFError, noted 'sync snap fail' and pushed anyway against stale
+    local with pulled possibly 0 (10:31 pulled 0, queue 64->74->94, head
+    moved, batch non-FF) -- a silent stale push, and Noema judged from
+    stale counts (L-768). Now: retry once with backoff; still failing, the
+    cycle is REFUSED (Stop -> entries back in queue, loud LOG line, retry
+    next cycle) rather than landing a batch built on an unpulled tree."""
+    last = None
+    for attempt in range(attempts):
+        try:
+            return branchsync.snapshot(head, rem)
+        except (EOFError, OSError) as ex:
+            last = ex
+            if attempt + 1 < attempts: sleep(2 * 2 ** attempt)
+    raise Stop(f'sync snap REFUSED after {attempts} attempts ({type(last).__name__}: {str(last)[:120]}); '
+               f'cycle refused, entries back in queue, retry next cycle -- never push on unpulled tree')
+
+
 def now_ny(): return datetime.datetime.now(NY)
 def blob_sha(d): return hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
 
@@ -555,8 +575,7 @@ def cycle(dry=False):
             # SYNC-0231 (DIAGNOSIS-0226): merge-before-push + pull-down. Never upload a stale local
             # file over a teammate's newer branch edit.
             import branchsync
-            try: nsnap = branchsync.snapshot(head, rem)
-            except Exception as ex: nsnap = f'fail {type(ex).__name__}'
+            nsnap = snap_pull(branchsync, head, rem)   # GATE-PUSHER-EOF-1045: refuse, never silent pulled-0
             gets = [0]
             def _gb(s):
                 if os.path.exists(CACHE + (s or '')): return open(CACHE + s, 'rb').read()

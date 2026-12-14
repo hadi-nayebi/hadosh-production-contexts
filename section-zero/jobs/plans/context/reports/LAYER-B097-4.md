@@ -1,0 +1,12 @@
+# LAYER-B097-4 producer report (row 3574, takeover)
+STATS: gaps_closed=0 json_writes=1; pulses 5 peaks 0.23/0.85/2.59/3.51/5.29 gaps>=0.62; validate_compartments 0 errors/15 warnings both, validate_scene 24 pre-existing errors/50 warnings both vs pristine; stage queue 1797264193540-LAYER-B097-4 spool 51ee0bc3 != base 1253f60b.
+CLAIMS: B097 visual.pulses + b097-sentence-adds data.pulses declared word-tied (Sentences/add/boat/lake/keeper), dawn/home pulse none by >=0.5 s spacing; AUDIO-BASE-100 pending staging only, no live promotion; still work/3574-out/b097-still-390.png read back.
+
+- Base: work/3573-root copy (b095-099.json blob 1253f60b = newest queued copy, LAYER-B097-3 queue 1797263959244), pristine work/3574-pristine, root work/3574-root. Insert-only diff (visual.pulses + data.pulses + _readme line).
+- Gate: plan_ready(B097) yes, gaps_open 0 (plans/context/B097.md:4-6, completeness counted_gaps=0); predecessors LAYER-B097-2 (3572) and LAYER-B097-3 (3573) done-unreviewed + enqueued, pulses explicitly owed to this row.
+- AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787): staging only, no live promotion, blocker named in JSON why (siblings 3572/3573 pattern).
+- Built: 5 word-tied pulses, peak 20 ms before stressed onset, amount 0.10 attack 0.15 release 0.20: Sentences 0.25->peak 0.23 combined sentence sphere, add 0.87->0.85 tip-to-tail chain, boat 2.61->2.59, lake 3.53->3.51 (aqua family), keeper 5.31->5.29 (keeper/home mint family); gaps 0.62/1.74/0.92/1.78 s all >=0.5, never two at once. Dawn (3.99, 0.48 s after lake peak) and home (5.55, 0.26 s after keeper peak, same mint family) declared pulse none with cause. Onsets plans/context/audio/onsets/B097.json (corrected ASR estimates, re-measure at final audio lock; declaration only, no signal node wired). Beat-local word_id anchors only, no absolute film second. Src: units/unit-11/TRANSCRIPT_LOCKED.md:18 + CHOREOGRAPHY_DETAIL_G4.md:43 (families light as words spoken).
+- Validators vs pristine: validate_compartments 0 errors/15 warnings both (manifest hash changed only); validate_scene --no-smooth 24 pre-existing errors/50 warnings both, sorted error/warn lines identical.
+- Still: work/3574-out/b097-still-390.png (390x219 PIL from declaration at lake peak 3.51 s, read back: two word rows legible, white pulse ring on lake sphere, chain + combined sphere visible). Deep link ?t=B097 once landed.
+- stage_writer enqueue 1797264193540-LAYER-B097-4 based 1, spool blob 51ee0bc3 != base 1253f60b, 1 file. Zero GitHub calls.
+- counts: gaps_closed=0 json_writes=1

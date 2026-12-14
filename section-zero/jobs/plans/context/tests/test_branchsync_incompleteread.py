@@ -150,4 +150,30 @@ with tempfile.TemporaryDirectory() as d:
         urllib.request.urlopen, branchsync.time.sleep = orig_open, orig_sleep
     assert raised and not os.path.exists(branchsync.SNAP)
 print('persistent-silent-truncation raises ok')
+
+# 8: GATE-PUSHER-EOF-1045 (row 48813): complete download of a TRUNCATED tar
+# (no Content-Length to catch it) -> tar EOF. Old snapshot() seeded those
+# bytes into the next attempt and Range-resumed them against a newly
+# generated tarball: poisoned splice, EOF every attempt. Now the retry must
+# be a FRESH download (no Range header) and succeed.
+calls8 = []
+def opener_trunc_tar(req, timeout=None):
+    rng = req.headers.get('Range'); calls8.append(rng)
+    return Resp(DATA[:CUT], 200) if len(calls8) == 1 else Resp(DATA, 200)
+run_case('truncated-tar-fresh-retry', opener_trunc_tar)
+assert calls8 == [None, None], calls8
+
+# 9: GATE-PUSHER-EOF-1045: 206 whose Content-Range start does not continue
+# the kept bytes (splice of two representations) -> seed discarded, fresh
+# restart succeeds; the mismatched tail is never appended.
+calls9 = []
+def opener_bad_range(req, timeout=None):
+    rng = req.headers.get('Range'); calls9.append(rng)
+    if rng is None: return Resp(DATA, 200, fail_after=CUT)
+    if len(calls9) == 2:
+        return Resp(DATA[10:], 206, headers={
+            'Content-Range': 'bytes 10-%d/%d' % (len(DATA) - 1, len(DATA))})
+    return Resp(DATA, 200)
+run_case('range-start-mismatch-restart', opener_bad_range)
+assert calls9[2] is None, calls9
 print('ALL PASS')

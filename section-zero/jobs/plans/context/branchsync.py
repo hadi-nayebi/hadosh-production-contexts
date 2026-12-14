@@ -91,17 +91,36 @@ def _download(url, attempts=4, seed=b''):
     r.read() itself was not caught here, same whole-restart. Now: a body
     shorter than its Content-Length/Content-Range total is treated as
     truncated and Range-resumed from the bytes kept; EOFError is caught and
-    resumed the same way; snapshot() seeds the next attempt with the
-    truncated bytes instead of discarding them."""
-    data = bytearray(seed); last = None
+    resumed the same way.
+
+    GATE-PUSHER-EOF-1045 (row 48813): EOFError recurred 09:36-10:39 despite
+    46655. Two poison paths: (1) snapshot() seeded the next attempt with the
+    truncated/corrupt tar bytes and Range-resumed them against a NEWLY
+    GENERATED codeload tarball -- a splice of two representations EOFs on
+    every attempt, so all retries were poisoned by the seed; (2) this resume
+    never validated that the 206 actually continues the kept bytes (no
+    If-Range/ETag, no Content-Range start check), so a mismatched tail was
+    appended silently. Now: resume sends If-Range with the first ETag, a 206
+    whose Content-Range start != bytes kept (or whose ETag changed) discards
+    the seed and restarts fresh, and snapshot() never seeds across attempts."""
+    data = bytearray(seed); last = None; etag = None
     for attempt in range(attempts):
         headers = {'Range': 'bytes=%d-' % len(data)} if data else {}
+        if data and etag: headers['If-Range'] = etag
         req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
+                hdrs = getattr(r, 'headers', None)
+                r_etag = hdrs.get('ETag') if hdrs else None
+                if data and getattr(r, 'status', 200) == 206:
+                    cr0 = hdrs.get('Content-Range') if hdrs else None
+                    m0 = re.match(r'bytes (\d+)-', cr0 or '')
+                    if (m0 and int(m0.group(1)) != len(data)) or (etag and r_etag and r_etag != etag):
+                        data = bytearray(); etag = None
+                        raise EOFError('range continuation mismatch (Content-Range %r, etag %r); seed discarded' % (cr0, r_etag))
                 if data and getattr(r, 'status', 200) != 206:
                     data = bytearray()          # Range ignored: full body follows
-                hdrs = getattr(r, 'headers', None)
+                if r_etag: etag = r_etag
                 expected = None
                 cr = hdrs.get('Content-Range') if hdrs else None
                 cl = hdrs.get('Content-Length') if hdrs else None
@@ -122,7 +141,7 @@ def _download(url, attempts=4, seed=b''):
             last = ex
         except urllib.error.HTTPError as ex:
             if ex.code == 416 and data:
-                data = bytearray()              # seed at/past EOF: restart fresh
+                data = bytearray(); etag = None  # seed at/past EOF: restart fresh
             last = ex
         except (EOFError, urllib.error.URLError, ConnectionError, TimeoutError, OSError) as ex:
             last = ex                           # keep bytes read so far; Range-resume
@@ -137,10 +156,10 @@ def snapshot(head, rem):
     except Exception: pass
     want = {rs for rs in rem.values() if not cache_has(rs)}
     if not want: open(SNAP, 'w').write(head); return 0
-    n = 0; last = None; seed = b''
-    for attempt in range(3):                    # truncated gzip can slip past transport: resume, not restart
-        try:
-            data = _download(TAR_URL.format(head), seed=seed)
+    n = 0; last = None
+    for attempt in range(3):                    # GATE-PUSHER-EOF-1045: fresh download per attempt,
+        try:                                    # never seed truncated bytes into a new tarball
+            data = _download(TAR_URL.format(head))
         except Exception as ex:                 # ESC-BRANCHSYNC-0550: _download raising
             last = ex                           # IncompleteRead escaped this loop, so one
             if attempt + 1 < 3: time.sleep(2 * 2 ** attempt)  # bad download = snap fail that cycle
@@ -155,8 +174,7 @@ def snapshot(head, rem):
                     if s in want and not cache_has(s): cache_put(d); n += 1
             break
         except (tarfile.TarError, EOFError, OSError) as ex:
-            last = ex
-            seed = data if isinstance(ex, EOFError) else b''   # truncated: Range-resume from kept bytes
+            last = ex                           # bytes are truncated/corrupt: discard, fresh retry
             if attempt + 1 < 3: time.sleep(2 * 2 ** attempt)
     else:
         raise last

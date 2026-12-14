@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "CTX-C-B041-TILT",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 9,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "pending",
+  "what": "re-own expired freeze dl10:30 to main dl12:30 frozen-not-released",
+  "enqueued_at": 1797264089.54139
+ },
+ {
+  "job_id": "ESC-B016-CUEPATH-1020",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B016-CUEPATH-1020.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B016-CUEPATH-1020.md": [
+    0,
+    1123
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B016 cue path/branch verified at muse/sz-next head 0f81bb7, named in 25182 with stage_inbox route",
+  "enqueued_at": 1797262469.2291515
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-110246.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2022539 ledger (2 jobs)",
+  "enqueued_at": 1797264166.777881
+ },
+ {
+  "job_id": "LAYER-B097-4",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B097-4.md",
+   "jobs/ctx/3574.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B097-4.md": [
+    0,
+    2563
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B097 word-tied pulses declaration enqueued staging, AUDIO-BASE-100 pending",
+  "enqueued_at": 1797264217.4679894
+ },
+ {
+  "job_id": "LAYER-B045-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B045-3.md",
+   "jobs/ctx/3147.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LAYER-B045-3.md": [
+    0,
+    2210
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B045 camera hold declared, staging enqueue 1797264284819",
+  "enqueued_at": 1797264298.7704184
+ },
+ {
+  "job_id": "SYNC-MERGE-1105",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3148.md",
+   "jobs/ctx/3578.md",
+   "jobs/ctx/3579.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1105",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/pusher.py",
+   "context/tests/test_branchsync_incompleteread.py",
+   "context/tests/test_pusher_snap_gate.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 465,
+  "lines_removed": 270,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

@@ -1,0 +1,11 @@
+# LAYER-B045-3 (row 3147) — B045 camera layer
+
+STATS: gaps_closed=0 json_writes=1 sourced_bullets=5
+
+## CLAIMS
+- Gate: plan_ready(B045)=yes, counted_gaps=0 (completeness.py --gaps B045; plans/context/B045.md front matter plan_ready yes, gaps_open 0). Predecessors: SKEL-B045 row 3144 done, LAYER-B045-1 row 3145 done/review yes, LAYER-B045-2 row 3146 done-unreviewed (its spool 90cef5fc is this job's base). AUDIO-BASE-100 still pending (Hadi ears owed 46354/19720/45051/34787): staging only, no live promotion, blocker named in the JSON why.
+- Finding: B045 has no camera move to build — camera fixed through B045 (plans/context/b041-045.style.md:6; plans/context/B045.md HADI, Hadi 2026-12-11 10:21 camera fixed, only the houseboat moves; approved Unit 4 PDF v7 panels P14/P15, plans/context/units/unit-04/APPROVED.md Hadi 2026-12-14 03:44 EST 100%). The compartment had no visual.camera declaration; sibling beats B040/B041/B043 carry the inherited-pose hold form.
+- Change: declaration only in system/scenes/section-zero/b040-045.json — beats[B045].visual.camera = one track key at ["@B045", 0], pose inherited (B044 orbit-end tray framing), hold true, sourced why/src, plus _readme entry. No node/timing/picture change, beat-local anchor only, no absolute film second, never b036-040.json, never live.
+- Owed, not claimed: houseboat/cutter tag placement row 30025 FILM-U04-TAGS-V7 (parked AUDIO-BASE-100; 390px still shows truncated 'houseboa' tag) and VERIFY vs P14/P15 by a different worker (owed from row 11171).
+- Landing: stage_writer enqueue 1797264284819-LAYER-B045-3 based 1, spool blob fe3ca020 != base 90cef5fc (--base-from pristine work/3147-pristine; root work/3147-root hardlink copy of work/3146-root, edited file replaced), 1 file.
+- Verify: validate_compartments 0 errors/15 warnings edited = pristine; validate_scene --no-smooth 24 errors/50 warnings both (pre-existing, unchanged; sorted outputs differ only in manifest hash), 195 beats. Still work/3147-out/b045-still-390.png (390x219 from work/11171/size.png, read back: held tray framing, houseboat slid right on Size, ghost at origin, bracket, caption 'Move it this way, and its size changes.'). Deep link ?t=B045 once landed.
