@@ -1,0 +1,65 @@
+[
+ {
+  "job_id": "UPDF-MATCH-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-MATCH-U06.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-MATCH-U06.md": [
+    0,
+    458
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 6 storyboard v4: 10 OFF panels re-rendered real 3D (Blender lit tubes/cone heads, slot dial cylinders), fresh 20/20, visual_gate PASS, score 88.35 no cap",
+  "enqueued_at": 1797213876.9881182
+ },
+ {
+  "job_id": "SYNC-MERGE-2137",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12880.md",
+   "jobs/ctx/19473.md",
+   "jobs/ctx/23430.md",
+   "jobs/ctx/26617.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2137",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-03/APPLY_WAVE.md",
+   "context/units/unit-03/VERIFY.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 87,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    0,
+    5381
+   ],
+   "VERIFY.md": [
+    0,
+    684
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
