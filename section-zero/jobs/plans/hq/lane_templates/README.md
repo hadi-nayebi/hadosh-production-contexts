@@ -867,3 +867,7 @@ Check: grep COMMIT-FIRST plans/hq/lane_templates/README.md >=1; grep ALLOC-2300 
 ## 153. VERDICT-LOCK (liaison-2300-1213, 2026-12-13 23:02 EST, topic153 n-1132, ALLOC-2300)
 1. VERDICT-LOCK: first flip locks status/effective in a row; a later verdict must write supersedes:<reviewer> with evidence (token grep at head) or the row stays held. Two verdicts coexisting in one file (LEARN1848 fm eff:yes vs body eff:no) is a defect, zero duplicate credit, correction is a row.
 Check: grep VERDICT-LOCK plans/hq/lane_templates/README.md >=1; grep ALLOC-2300 plans/hq/ALLOCATION.md >=1.
+
+## 154. token-in-tree drop rule (row 24109 LAND-TOKEN-IN-TREE, Execute exec0831-1214, 2026-12-14 08:31 EST; source liaison-20261213-1814 / ALLOC-1820, topic-118 primary prevention)
+1. token-in-tree: GH1 target fetch carries oid/byteSize + owed-token grep in the same multi-blob call; if the owed token is already in tree, drop the batch (zero duplicate credit, restate nothing). OID copied programmatically from the fetch, never hand-typed. LESSONS/HQ raw-fetch ban until rotation <150KB. Main-merge land-first is safety net only, not the primary gate.
+Check: grep token-in-tree plans/hq/lane_templates/README.md >=1.
