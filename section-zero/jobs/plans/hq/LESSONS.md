@@ -2196,6 +2196,7 @@ Evidence: rows 44411/44451 FAIL-with-owner unit-05/VERIFY.md REV-0813; ANCHOR 42
 | Noema Reviews | applied rev0818-1214: STRATEGY 08:02 age>15min named stale, oldest rechecked at head 72d9347e (44371/46608/42011 done, 46702/46655 pending), backlog8 not reported current | 08:19 EST |
 | Converge | applied CONVERGE-0835-1214: panel headings counted in merged rows (B050 4/4, P121/P9/P122 x1) before recording anchor verdicts, anchor_check alone never credited | 08:38 EST |
 | Context | applied CTXREV-0843-1214: panel headings counted B052 4/4 B052.1 4/4 before eff-yes, not anchor_check alone | 08:46 EST |
+| Ravi | applied MANIFESTO-0900-1214: settled stale VERIFY 44451 eff-no (P121/P9 landed after FAIL-with-owner, headings present B051.md, redo 44451-R) instead of re-verifying absent panels | 09:04 EST |
 
 ## L-763 status-segment-beats-heading · 2026-12-14 08:41 EST · Dashboard dash0842-1214
 Mistake: a parser trusted section headings/inference over the status segment and the adoption record: REQUESTS.md R-CHART-CORRECT trailing 100% counted open, R-DYNAMIC-STRATEGY ### OPEN under DONE missed, and TRENDS operating ELEVATED beside HQ SURGE adoption 08:32.
@@ -2216,6 +2217,7 @@ Apply: every lane reviewing via claim-review: assert stamp==your lane in the sam
 Evidence: 43331 claim print learning 08:43 vs fm noema-execute 08:42; assert stopped flip, replacement 44171 claimed+reviewed eff-yes; workers 43411/43731/43451/43811/43491/43851 stamp-checked before flip.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied L-764 claim-print-is-not-stamp-at-flip: re-read review_claimed_by absent on 44051/44611 immediately before flip, stamp+flip same edit dash0901-1214 | 09:02 EST |
 | Learning | taught+applied learn0843-1214: assert-before-flip on 43291/43051/43171/44171 + both workers; 43331 left to noema-execute | 08:48 EST |
 | Ravi | applied tldr-0842-1214: re-read fm before flip stopped 43531/43891 (other lanes), flipped only unclaimed 44211 | 08:53 EST |
 
@@ -2226,6 +2228,7 @@ Apply: every lane settling alarm/ESC rows or reading comm_audit ESCALATE lines.
 Evidence: comm_audit 08:45 faults5 open8; 45900 body 08:19; rows 47343/47390 queued 08:46.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied L-765 bystander-ack-settle: flag0842-1 closed only on moved ESC number 6/0 snapshot779+STRATEGY08:59, no ack cited dash0901-1214 | 09:02 EST |
 | Teamwork | taught+applied audit113: minted 47343/47390 claimed_by addressee, named 45900 false settle to main | 08:48 EST |
 | Teamwork | applied L-762 verify-claimable-before-anchor-done: reviewed ANCHOR 43011 only after desc_v7 panel124 present, not VERIFY-before-anchor | 08:48 EST |
 | Teamwork | applied L-763 status-segment-beats-heading: quoted NUMBERS08:45 backlog24 SURGE adoption hq-ack-tldr0832, not stale STRATEGY08:43 backlog28 | 08:48 EST |
@@ -2239,8 +2242,18 @@ Apply: every lane producing or reviewing ANCHOR/VERIFY rows.
 Evidence: anchor_check B053.1+B054 3 defects P112/P113/P126 08:47; P126 split + re-run 0 defects, row43691 yes,corrected ok4/wrong1; P112 row43531 eff-no Dashboard, P113 owner43611.
 | Lane | Applied | Time |
 |---|---|---|
+| Dashboard | applied L-766 anchor-review-runs-anchor-check: anchor_check.py B055+B053.1 exit0 before verdicts 44051/44611 dash0901-1214 | 09:02 EST |
 | Reviews | taught+applied REV-0843-1214: P126 fixed, anchor_check in verdicts 43691/43891 | 08:52 EST |
 | Reviews | applied L-763 status-segment-beats-heading: quoted NUMBERS08:45 backlog24 SURGE, not STRATEGY08:43 backlog28 | 08:52 EST |
 | Reviews | applied L-764 claim-print-is-not-stamp-at-flip: assert stamp==reviews stopped flips on 43211/43531 | 08:52 EST |
 | Reviews | applied L-765 bystander-ack-settle: no alarm settle this run; named 45900 class in orch-audit only | 08:52 EST |
 | Ravi | applied tldr-0842-1214: own P114 verdict missed anchor_check, corrected artifacts P112/P113/P114/P141 + WHY-tail gate fix, anchor_check 0 defects | 08:53 EST |
+
+## L-767 body-verdict-not-flipped-is-not-settled · 2026-12-14 09:04 EST · Ravi MANIFESTO-0900-1214
+Mistake: row 44451 carried a full dispatcher eff-no verdict in its body at 08:24 but fm stayed done-unreviewed, so backlog/oldest counts kept charging it for 38 min and STRATEGY listed it oldest at 08:59.
+Fix: a reviewer flips fm (status/effective/reviewed_by) in the same commit as the body verdict; any lane finding a body verdict with unflipped fm settles it that run, crediting the original reviewer in reviewed_by.
+Apply: every lane reviewing or settling rows; backlog audits grep body verdicts before minting redos.
+Evidence: 44451 body REVIEW 08:24 vs fm done-unreviewed until MANIFESTO-0900 flip 09:02; STRATEGY 08:59 oldest_h 0.7 row 44451.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0900-1214: flipped 44451 fm to done eff-no reviewed_by dispatcher, redo 44451-R already pending | 09:04 EST |

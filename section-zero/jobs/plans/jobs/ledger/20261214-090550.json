@@ -1,0 +1,126 @@
+[
+ {
+  "job_id": "CTXREV-0843-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U05-P24.md",
+   "context/reports/CTXREV-0843-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/47296.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ANCHOR-U05-P24.md": [
+    0,
+    342
+   ],
+   "CTXREV-0843-1214.md": [
+    0,
+    1195
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "SURGE reviews2 44491/44531 eff-yes, anchor P24 44011 B055, anchor_check absent-field fix",
+  "enqueued_at": 1797256245.3001337
+ },
+ {
+  "job_id": "ESC-BRANCHSYNC-EOF-0744",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-BRANCHSYNC-EOF-0744.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-BRANCHSYNC-EOF-0744.md": [
+    0,
+    1137
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "branchsync EOFError resume fix + planted truncated-read tests, 3 ok cycles",
+  "enqueued_at": 1797256928.9823012
+ },
+ {
+  "job_id": "GATE-VERIFY-ANCHOR-DEP-0813",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/46969.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 46969 effective yes: VERIFY-ANCHOR-DEP-GATE PASS, consumer reviews releases U05-3-R with anchors done",
+  "enqueued_at": 1797257022.1515384
+ },
+ {
+  "job_id": "AUDIO-B103-4-EAR-SWAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34787-R.md",
+   "jobs/ctx/34787.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW-34787 effective:no swap+ASR verified, human ear owed, redo 34787-R pending",
+  "enqueued_at": 1797257094.0115788
+ },
+ {
+  "job_id": "SYNC-MERGE-0905",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/43931.md",
+   "jobs/ctx/44051.md",
+   "jobs/ctx/44211.md",
+   "jobs/ctx/44451-R.md",
+   "jobs/ctx/44611.md",
+   "jobs/ctx/44651.md",
+   "jobs/ctx/44691.md",
+   "jobs/ctx/44731.md",
+   "jobs/ctx/46488.md",
+   "jobs/ctx/47009.md",
+   "manifesto/20261214-09.md"
+  ],
+  "lines_added": 165,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0905",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/REF.md",
+   "hq/ALLOCATION.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REF.md": [
+    56309,
+    60555
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
