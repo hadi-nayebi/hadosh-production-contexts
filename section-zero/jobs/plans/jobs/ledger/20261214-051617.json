@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "ESC-B099-INTEGRATE-0200",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33985.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok7/wrong0 B099 live 5c36e22d blobs/joins verified rev0512-1214",
+  "enqueued_at": 1797243180.0827074
+ },
+ {
+  "job_id": "SYNC-MERGE-0516",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36517.md",
+   "jobs/ctx/36557.md",
+   "jobs/ctx/37037.md",
+   "jobs/ctx/37077.md",
+   "jobs/ctx/37117.md",
+   "jobs/ctx/38284.md",
+   "jobs/ctx/39051.md",
+   "jobs/ctx/39091.md",
+   "jobs/ctx/39131.md",
+   "jobs/ctx/39171.md",
+   "jobs/ctx/39211.md",
+   "jobs/ctx/40011.md",
+   "jobs/ctx/40211.md",
+   "jobs/ctx/40291.md",
+   "jobs/ctx/40331.md",
+   "jobs/ctx/40371.md",
+   "jobs/ctx/40531.md",
+   "jobs/ctx/MANIFESTO-0500-1214.md"
+  ],
+  "lines_added": 232,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 18 files (branch+local merged / newest job state)"
+ }
+]
