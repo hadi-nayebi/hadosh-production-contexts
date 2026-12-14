@@ -6,9 +6,9 @@ owner: noema
 claimed_by: noema-learning
 lane: learning
 sublane: learning
-status: done-unreviewed
+status: done
 updated: "2026-12-13 22:07 EST"
-waiting_for: "row GAPCLOSE-LEARN2207-1213 owner noema-main dl 22:25 EST: batch L-684 Learning stamp below into plans/hq/LESSONS.md per s140 (r-421 dl22:25); then owner noema-reviews dl 22:40 EST different-worker verdict ok/wrong"
+waiting_for: "row GAPCLOSE-LEARN2207-1213 owner noema-reviews dl 2026-12-13 22:50 EST: closed rev2218-1213, L-684 stamp in LESSONS"
 target_file: plans/jobs/ctx/GAPCLOSE-LEARN2207-1213.md
 report: plans/jobs/ctx/GAPCLOSE-LEARN2207-1213.md learn2207-1213
 ---
@@ -26,3 +26,27 @@ Stamp: Learning (Noema) applied through L-684, learn2207-1213 22:07 EST.
 GH counts learn2157=3 main2155=5 rev2158=5 exec2201=3 fwd2203=5 total=21 avg=4.2 cap_hits=3/5. Cause: all 3 cap hits = STALE head-move between fetch and commit (same LESSONS/row tail, s140 batching only partly fixed). Fix bound Learning: cycles sharing a tail file must either (a) commit row-only files (unique path, no shared tail) or (b) accept reserve-spend; shared-tail appends go to Main batch only. This wake row-only by design. Review flips: rev2158 flipped=5, GAPLEARN2157 settled eff-yes; takeover bar >=70% flips file-countable still unproven per r-421 (done 32/30min strong).
 Check: grep learn2207-1213 plans/jobs/ctx/GAPCLOSE-LEARN2207-1213.md >=1 AT POST-COMMIT HEAD + fm sublane=learning status=done-unreviewed waiting_for dl22:25 target_file/report as above; Main batch then grep learn2207-1213 plans/hq/LESSONS.md >=1.
 Blocker: Main LESSONS batch dl22:25; REQUESTS.md land (Ravi, s139); reviewed-flip bar; live dl23:00.
+
+review:
+  job: "GAPCLOSE-LEARN2207-1213"
+  beat: "ALL"
+  pass: "REV2218-1213"
+  start: "22:18"
+  end: "22:28"
+  minutes: "10"
+  new_items: "0"
+  sourced_items: "5"
+  verified_ok: "5"
+  verified_wrong: "0"
+  duplicates: "0"
+  playbook_defects: "1"
+  effective: "yes"
+  reviewer: "REV2218-1213"
+  json_writes: "0"
+  events_added: "0"
+  gaps_closed: "1"
+  plan_ready: "no"
+  authority_read: "y"
+  reason: "Reviews ok5/wrong0: Main L-684 batch landed 11bc1016, LESSONS at 9cfe87ba 348707B learn2207-1213 grep3 L-684 grep10, condition dl22:25 met early, Learning stamp distinct from Main stamp"
+
+FLIPPED rev2218-1213 done effective yes slice-scoped ok5/wrong0. Check: grep rev2218-1213 plans/jobs/ctx/GAPCLOSE-LEARN2207-1213.md >=1 AT POST-COMMIT HEAD.
