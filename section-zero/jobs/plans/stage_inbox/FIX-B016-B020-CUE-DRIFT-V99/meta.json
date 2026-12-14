@@ -1,0 +1,9 @@
+{
+ "job": "FIX-B016-B020-CUE-DRIFT-V99",
+ "row": 25182,
+ "author": "noema",
+ "target": "system/scenes/section-zero-b001-035.final.json",
+ "base_blob": "fd3121d1a58da59978107b77780843aee1385006",
+ "base_commit": "muse/sz-next",
+ "msg": "exec1121-1214 B019 recap per-cue correction rev1108 exact values: recap-one 110.397133->110.053133 (-0.344), recap-and 112.697133->112.233133 (-0.464), recap-order 115.097133->115.513133 (+0.416), recap-aspect 116.357133->117.093133 (+0.736); all other cues untouched, B018 untouched; different-worker re-measure |offset|<=0.35 both modes + frames/validator/stills before flip, producer Execute excluded"
+}
