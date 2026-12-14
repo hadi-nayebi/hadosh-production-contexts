@@ -3,7 +3,8 @@
   "b066-071: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
   "LAYER-B071-2 (row 3290, main1345): b071-house-cluster placed - 13 cream rays carried from b068-house-fan tips + centre glow; no axes/legend/labels, no second ray set, no invented mean-arrow direction (centred tips mean 0.4px). Camera pull-back/re-base and pulses remain LAYER-B071-3/4.",
-  "ESC-MUSIC-B066-2210 (row 30552, 2026-12-13): B066 pause lead 0.559687 / tail 0.549333 applied in staging src-beat form (timing.dur_s 7.949687, voice-b066 at 0.559687); music re-anchored via music_fill --write, B078 cue anchor err 0.0."
+  "ESC-MUSIC-B066-2210 (row 30552, 2026-12-13): B066 pause lead 0.559687 / tail 0.549333 applied in staging src-beat form (timing.dur_s 7.949687, voice-b066 at 0.559687); music re-anchored via music_fill --write, B078 cue anchor err 0.0.",
+  "LAYER-B071-4 (row 3292, 2026-12-14): B071 visual.pulses declaration added (locked-wording mentions house/arrows/shared direction, peak -20 ms, >=0.5 s apart, scale-only 0.10/0.15/0.20; final house no pulse); declaration only, no signal wired, no timing/picture change - B071 word table still owed."
  ],
  "beats": [
   {
@@ -188,7 +189,17 @@
       "layer": "skel-cap-b071",
       "why": "skeleton caption card on black (placeholder)"
      }
-    ]
+    ],
+    "pulses": {
+     "rule": "LAYER-B071-4 (row 3292) pulses declaration: one pulse per spoken mention of an on-screen object, peak 20 ms before the stressed-syllable onset, >=0.5 s apart, never two at once; scale-only amount 0.10 attack 0.15 release 0.20, no colour/brightness. Declaration only: locked B071 take has no word table yet (camera node why: re-anchor on new audio) and the cluster scale track is the LAYER-B071-3 pull-back, so no signal node is wired and no absolute film second is stored; wire each entry as a word-anchored signal {beat B071, word, offset_s -0.02} on its target when the word table lands, dropping/merging any entry measured <0.5 s from its neighbour. Old-wording cut pulses (homes/arrows/direction, B071.md AUDIO table) are superseded by the locked line; their targets carry over.",
+     "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:18 (locked B071 wording) + plans/context/B071.md:92-94 (old-wording pulse targets, superseded anchors) + plans/context/B071.md:178 (direction pulse on already-visible shared/mean arrow, not entering label) + b071-house-cluster node why (13 rays + centre glow, no house label in B071)",
+     "mentions": [
+      {"mention": "house", "target": "b071-house-cluster rays (group)", "why": "'Pulling back from the house local space' - first naming of the family being pulled back from; rays already visible (inherited fan), no house label in B071 so rays only"},
+      {"mention": "arrows", "target": "b071-house-cluster 13 rays (group)", "why": "'the arrows draw together' - the shafts that converge; keep >=0.5 s after the house pulse or merge into it"},
+      {"mention": "shared direction", "target": "b071-house-cluster centre glow (shared/mean direction end-on)", "why": "'into the shared direction for house' - pulse the already-visible glow/mean, never an entering label (PLAN-decided, B071.md:178)"},
+      {"mention": "house (final)", "target": "none", "pulse": "none", "why": "no second house pulse: label-house is absent in B071 (first re-entry B072) and the shared-direction pulse already carries this mention; entering-object rule"}
+     ]
+    }
    },
    "skeleton": {
     "job": "SKEL-B071",
@@ -199,7 +210,8 @@
     "layers_done": [
      "LAYER-B071-1 background (b071-void)",
      "LAYER-B071-2 main assets (13 cream rays + centre glow, static; camera/re-base shared arrow, pulses, house label owed LAYER-B071-3/4)",
-     "LAYER-B071-3 camera (one eased pull-back scale 1.00->0.72, rays dim 0.45, centre glow 1.8x; origin-travel/mean-recolour gaps named in node why)"
+     "LAYER-B071-3 camera (one eased pull-back scale 1.00->0.72, rays dim 0.45, centre glow 1.8x; origin-travel/mean-recolour gaps named in node why)",
+     "LAYER-B071-4 pulses (declaration only: house/arrows/shared-direction mentions, peak -20 ms, >=0.5 s apart, scale-only 0.10/0.15/0.20; final house no pulse, label absent; wire word-anchored when B071 word table lands)"
     ]
    },
    "timing": {
@@ -333,8 +345,8 @@
       },
       {
        "name": "stone cottage",
-       "floor_area_m2": 65,
-       "age_yr": 143,
+       "floor_area_m2": 48,
+       "age_yr": 75,
        "material": "stone"
       },
       {
@@ -1105,7 +1117,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
+      "why": "home 9 'stone cottage' (48 m2, 75 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). LAYER-B066-4 pulses: ray swells 1.10x from map centre (640,358) on spoken 'map' — /m/ onset measured on placed Ravi take B066_ravi.wav clip +2.400 s = node 433.635, peak 433.615 = onset -20 ms; and on spoken 'homes' — /h/ onset clip +3.950 s = node 435.185, peak 435.165 = onset -20 ms; attack 0.15 s / release 0.20 s, no colour change (plans/knowledge/SYNC.md rules 1, 9, shape check 3; narration plans/context/B066.md:24).",
       "origin": [
        0.5,
        0.497222
@@ -1747,8 +1759,8 @@
       },
       {
        "name": "stone cottage",
-       "floor_area_m2": 65,
-       "age_yr": 143,
+       "floor_area_m2": 48,
+       "age_yr": 75,
        "material": "stone"
       },
       {
@@ -2173,7 +2185,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray09 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
+      "why": "home 9 'stone cottage' (48 m2, 75 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream ink #D8B986, no material recolour in B066 (home_space.py mat starts q8.2 = B068). Carried from b066-ray09 end pose (byte-exact geometry/asset/box, final value held) across B066>B067 seam node 437.656416 (B067.md:61 no re-entry). Static (no pulse in this layer).",
       "origin": [
        0.5,
        0.497222
@@ -2730,8 +2742,8 @@
       },
       {
        "name": "stone cottage",
-       "floor_area_m2": 65,
-       "age_yr": 143,
+       "floor_area_m2": 48,
+       "age_yr": 75,
        "material": "stone"
       },
       {
@@ -3718,7 +3730,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
+      "why": "home 9 'stone cottage' (48 m2, 75 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. cream before material recolour (cut #D8B986)."
      },
      {
       "id": "b068-ray09-mat",
@@ -3749,7 +3761,7 @@
         "color": "#94C7CC"
        }
       },
-      "why": "home 9 'stone cottage' (65 m2, 143 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
+      "why": "home 9 'stone cottage' (48 m2, 75 yr, stone); tip = centred (area, age) x [1.55,-1.63] from home_space.py:20 at cut origin. stone ink fades in over 0.3 s from the spoken 'stone' onset (grouped set, GAPCLOSE-B068-0835).",
       "tracks": {
        "opacity": [
         [
@@ -4226,8 +4238,8 @@
       },
       {
        "name": "stone cottage",
-       "floor_area_m2": 65,
-       "age_yr": 143,
+       "floor_area_m2": 48,
+       "age_yr": 75,
        "material": "stone"
       },
       {
@@ -4739,7 +4751,7 @@
         "color": "#D8B986"
        }
       },
-      "why": "LAYER-B071-2 main1345: home 9 'stone cottage' (65 m2, 143 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
+      "why": "LAYER-B071-2 main1345: home 9 'stone cottage' (48 m2, 75 yr, stone); material colour drained to house cream #D8B986 for ARC-9 pull-back (B071.md:37,55), same tip as B068 (no second ray set, B071.md:62).",
       "tracks": {
        "opacity": [
         [

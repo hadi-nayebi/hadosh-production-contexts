@@ -9,7 +9,8 @@
   "TX-U07-LOCK (row 10628, 2026-12-13): Unit 7 LOCKED transcript (Hadi 2026-12-13 01:00, plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) applied: beats in locked flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079, then retained Unit 8 beats B079.1 B080 B082.1 B082.2 B082.4; B074/B075/B077/B082.3 retired from the runtime (B069/B070 already absent); Ravi TTS takes (pace 4.8-5.4 syl/s speech-only, ASR exact, never clone), caption cards re-made; picture nodes shifted with their beat (not stretched), picture rework is later LAYER jobs.",
   "LAYER-B073-2 (row 3302, main1025): B073 main-assets labels boatness+house placed reusing LAYER-B072-2 void plaques cap36, node=film-7.483333; cutter label plaque binary asset owed Ravi (no text schema).",
   "LAYER-B073-3 (row 3303, 2026-12-14): B073 visual.camera declared - inherited near-hold open, one beat-local M3 eased reframe [\"@B073\",2.2]->[\"@B073\",3.95] easeInOutSine peak<=6px/frame, settled hold; declaration only, no node/timing/picture change (space/assets layers still skeleton), no absolute film second added.",
-  "LAYER-B073-4 (row 3304, 2026-12-14): B073 visual.pulses declaration added (locked-wording mentions steps/houseboat step/house/cutter/patrol/sport/transport, peak -20 ms, >=0.5 s apart, scale-only 0.10/0.15/0.20); declaration only, no signal wired, no timing/picture change - tips and B073 word table still owed."
+  "LAYER-B073-4 (row 3304, 2026-12-14): B073 visual.pulses declaration added (locked-wording mentions steps/houseboat step/house/cutter/patrol/sport/transport, peak -20 ms, >=0.5 s apart, scale-only 0.10/0.15/0.20); declaration only, no signal wired, no timing/picture change - tips and B073 word table still owed.",
+  "LAYER-B075a-1 (row 3319, 2026-12-14): B075.1 visual background/space declared - shared inside-computer void node skel-black-b072-075a (computer-void) named as first layer + visual.space hold anchored [\"@B075.1\",0]; declaration only, no node/timing/picture change (void already spans fragment behind caption card), no absolute film second added."
  ],
  "beats": [
   {
@@ -164,10 +165,26 @@
    "visual": {
     "layers": [
      {
+      "layer": "skel-black-b072-075a",
+      "why": "LAYER-B075a-1 (row 3319) background/space: inside-computer void (computer-void, near-black teal-black, no tray/room/lighting) is B075.1's settled background, shared fragment void node already behind the caption card; declaration only, no node/timing/picture change",
+      "src": "plans/context/b071-075.style.md void background + rule 4 (B075a inherits sheet whole, hold B075 picture, <=5 labels, no new colour/label/camera grammar); plans/context/B075.1.md HANDOFF handoff_out_B076_uncollapsed_fold_CLOSED (ends uncollapsed, group rays + <=5 labels, fold stays B076 opening)"
+     },
+     {
       "layer": "skel-cap-b075.1",
       "why": "skeleton caption card on black (placeholder)"
      }
-    ]
+    ],
+    "space": {
+     "background": "skel-black-b072-075a",
+     "asset": "computer-void",
+     "at": [
+      "@B075.1",
+      0
+     ],
+     "hold": true,
+     "why": "LAYER-B075a-1 (row 3319): general-rule line plays over the held inside-computer void/shared space inherited from B073/B075 picture; no collapse/recolour at this edge, no new sub-arrows/tags (sport/transport labels are the kinds, later asset layer), nothing moving in background; beat-local anchor only, no absolute film second",
+     "src": "plans/context/B075.1.md DECIDED (space) CTX-GAP-B075a-space + HANDOFF; plans/context/b071-075.style.md:6,18-19"
+    }
    },
    "skeleton": {
     "job": "SKEL-B075a",
