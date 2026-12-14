@@ -21,7 +21,7 @@
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
    "done": 0.9,
-   "evidence": "P15 shared-binary clearance 37.1px@1606 rev1128 eff-yes-partial; compose candidate exec1141 + scored candidate exec1151 await different-worker check, producer Execute excluded; no 99/MATCH"
+   "evidence": "fwd1313 PASS p.4 P9/P10 redraw + p.7; fwd1223 all pages earlier sha; P15 transport remnant partial; Forward check owed on cover52138 sha 0eca08e5, producer excluded"
   },
   {
    "id": "description",
@@ -34,8 +34,8 @@
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
-   "done": 0.5,
-   "evidence": "proposed slots only, no locked-take staging window"
+   "done": 0.6,
+   "evidence": "row 52138 re-score: candidate narration mp3 84075689 89.9s + p.7 exactly 20 panel lines give one candidate clock; no locked take/staging window"
   },
   {
    "id": "comic",
@@ -73,22 +73,22 @@
    "evidence": "Hadi last 1%"
   }
  ],
- "raw": 77.6,
- "total": 77.6,
- "score": 77.6,
- "gate": "v6 measured exec1151 from desc_v6 + shared panels + P15 shared clearance; different-worker candidate check owed before stamp/99/MATCH; fallback WARNING retired, this is the v6 score",
- "cap79": false,
+ "raw": 78.6,
+ "total": 78.6,
+ "score": 78.6,
+ "gate": "row 52138 cover+re-score 2026-12-14: 78.6 capped 79 unstamped on unit07-v6-next-cover52138.pdf sha256 0eca08e5466673cc599a317f63153e06ac3cabc26d06e13cf85f122b61c4cb1b; Forward producer-excluded check owed; no stamp/99/MATCH until score+Hadi",
+ "cap79": true,
  "eta_final_est": "staging 3D rebuild + row 10628 takes, Noema, Hadi 1% (est.)",
- "cover_note": "Transcript LOCKED \u00b7 20 shared panels, P15 v6 shared \u00b7 scored candidate exec1151 \u00b7 audio owed \u00b7 check owed",
+ "cover_note": "Transcript LOCKED · 20 panels all with visuals · P9/P10 redraw CLOSED fwd1313 · narration candidate in PDF · capped 79, no stamp",
  "left": [
-  "Different-worker check of lettered candidate (producer Execute excluded)",
-  "Final collage layout",
-  "Audio owed all beats; staging/player frames; Hadi stamp/approval"
+  "Forward producer-excluded check on sha 0eca08e5",
+  "Player/staging frames (panels are shared Blender renders)",
+  "Noema cross-check; locked-take clock; final collage lettering; Hadi stamp/approval"
  ],
- "changes_title": "What changed in v6",
+ "changes_title": "What changed in v6 cover+re-score (row 52138)",
  "changes": [
-  "P15 sport/boatness clearance 37.1px on shared binary (rev1128)",
-  "Compose candidate built from shared panels (exec1141, self-corrected blocker)",
-  "Balloon verification (already in-panel) + consolidation_v6 scoring (exec1151)"
+  "p.1 cover rebuilt: no longer claims P9/P10 unfixed; score arithmetic on cover",
+  "Re-score 77.6 -> 78.6 (clock 0.5->0.6 candidate narration clock; all else held)",
+  "p.7 narration exactly 20 panel lines P1-P20; mp3 attachment 84075689 unchanged"
  ]
 }

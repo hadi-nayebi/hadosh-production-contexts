@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "ESC-U07-COVER-RESCORE-1330",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U07-COVER-RESCORE-1330.md",
+   "context/units/unit-07/consolidation_v6.json",
+   "context/units/unit-07/cover_rescore_52138.py",
+   "hq/ALLOCATION.md",
+   "jobs/ctx/48252.md",
+   "jobs/ctx/52138.md"
+  ],
+  "lines_added": 208,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "ESC-U07-COVER-RESCORE-1330.md": [
+    0,
+    1338
+   ]
+  },
+  "steps": [
+   "?/pending: liaison1330 r-605: mint 52138 u07 cover-rescore noema dl13:50 + ALLOC-1330 (52085 dispatcher already claimed/done-partial 13:33, producer commits own)"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "cover rebuilt P9/P10 closed + re-score 78.6 capped79 sha 0eca08e5 done-unreviewed",
+  "enqueued_at": 1797273273.603699
+ },
+ {
+  "job_id": "SYNC-MERGE-1344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50174.md",
+   "jobs/ctx/50708.md",
+   "jobs/ctx/50955.md",
+   "jobs/ctx/51048.md",
+   "jobs/ctx/LEARN-1313-1214.md",
+   "jobs/ctx/TLDR-1312-1214.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1345",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
