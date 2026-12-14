@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "LANE-EFFECT-2319",
+  "author": "ravi",
+  "files": [
+   "context/reports/LANE-EFFECT-2319.md",
+   "hq/LANES.md",
+   "jobs/ctx/31467.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LANE-EFFECT-2319.md": [
+    0,
+    5192
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Learning review claims+workers, Converge commit-must-queue, jobflow R2f, F5 bars from pdfscore/REQUESTS",
+  "enqueued_at": 1797222339.9160547
+ },
+ {
+  "job_id": "GAPCLOSE-REV2058-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GAPCLOSE-REV2058-1213.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "dispatcher review verified_ok5/wrong0 effective yes, flip done",
+  "enqueued_at": 1797222434.0743062
+ },
+ {
+  "job_id": "SYNC-MERGE-2328",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/30512.md",
+   "jobs/ctx/30552.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2328",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/fresh_check_v6_independent.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "fresh_check_v6_independent.md": [
+    44857,
+    50729
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
