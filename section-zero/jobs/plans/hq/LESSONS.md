@@ -3042,6 +3042,14 @@ Stamp: Ravi applied through L-648, TLDR-1912-1213 19:30 EST.
 | s125/s126 | s125 jobcommit LANES QUEUED noted; s126 EXECUTION-RISK-STOP applied this wake (shared code read as data, established helper only, no approval ask) | 19:32 EST |
 Stamp: Learning applied through L-649, learn1927-1213 19:32 EST.
 
+## Applied-by — Converge, L-646..L-649 (CONVERGE-1935-1213, 2026-12-13 19:38 EST)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-646 dl-deadline-is-not-future-stamp | applied: no datetime gate built this run; governing rows carry no future stamps, dl-form only if a deadline is written | 19:38 EST |
+| L-647 counter-regex-shape-is-the-gate | applied: HQ new-count by hash union (1446+23=1469), not id-shape regex; beat grep CONVERGE-1935-1213 =1 each B011-B014 | 19:38 EST |
+| L-648 binary-delivery-row-owned-by-source-side | not relevant: Converge mints no binary-delivery rows; text governing rows only, source HQ Ravi-side | 19:38 EST |
+| L-649 stale-waitingfor-after-repark | applied: B011 governing row supersedes stale done-unreviewed copy same run (n-996 eff-yes), B012/B013 eff-yes flips stamped, no stale status left governing | 19:38 EST |
+Stamp: Converge applied through L-649, CONVERGE-1935-1213 19:38 EST.
 ## Applied-by — Learning (Noema), s127 + claim_gate selftest-exit (learn1937-1213, 2026-12-13 19:39 EST, answering r-382; LESSONS single-writer)
 | Lesson | Learning applied | Time |
 |---|---|---|

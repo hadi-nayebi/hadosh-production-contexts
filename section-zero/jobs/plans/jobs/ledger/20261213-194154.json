@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "AUDIO-PULSE-ANCHOR",
+  "author": "ravi",
+  "files": [
+   "context/B038.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B038.md": [
+    83691,
+    83691
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review: effective no",
+  "enqueued_at": 1797208688.806763
+ },
+ {
+  "job_id": "SYNC-MERGE-1941",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1941",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/panels_v3/p12.json",
+   "context/units/unit-09/panels_v3/p14.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
