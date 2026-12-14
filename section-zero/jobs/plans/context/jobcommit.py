@@ -6,7 +6,7 @@ local helper rewrites and ENQUEUES the step in context/gitq/QUEUE.jsonl; the sin
 pusher (context/pusher.py, ~60 s cycles, budget-capped) makes the real commit under this job id.
 Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim lock), 4 = duplicate id,
 29 = binary/non-UTF8 --files refused (pusher would silently skip it; row 46020),
-30 = status-done flip under another lane's live review claim (row 46194). --test runs planted tests.
+30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079). --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 
@@ -127,6 +127,27 @@ def claim_ok(jp, owner):
         return open(lk).read().strip() == owner
 
 
+def dup_fm_keys(text):
+    """DUP-FM GATE (GATE-DUP-FM-STRATEGY-0947 row 48079): duplicate top-level
+    front-matter keys (rows 3303/3304/3119/3213/3262 each 2x updated, fresh +
+    stale) made last-wins parsers report oldest14.2h and manufacture SURGE.
+    Refuse the commit; dedupe to one key (freshest updated) first."""
+    m = re.match(r'---\n(.*?)\n---', text, re.S)
+    if not m: return []
+    seen, dups = set(), []
+    for k in re.findall(r'^([A-Za-z_]+):', m.group(1), re.M):
+        if k in seen and k not in dups: dups.append(k)
+        seen.add(k)
+    return dups
+
+def test_dup_fm_gate():
+    bad = '---\nid: X-1\nupdated: "2026-12-14 09:38 EST"\nupdated: "2026-12-13 19:30 EST"\n---\nbody\n'
+    bad2 = '---\nid: X-1\nstatus: pending\nstatus: done\n---\nbody\n'
+    good = '---\nid: X-1\nstatus: pending\nreview:\n  effective: yes\nupdated: "2026-12-14 09:38 EST"\n---\nbody\n'
+    ok = dup_fm_keys(bad) == ['updated'] and dup_fm_keys(bad2) == ['status'] and dup_fm_keys(good) == []
+    print('DUP-FM-GATE-TEST', 'PASS' if ok else 'FAIL', dup_fm_keys(bad), dup_fm_keys(bad2), dup_fm_keys(good))
+    return ok
+
 def lesson_dup_ids(text):
     """LESSON GATE (row 7321, Teamwork audit 31): duplicate L-### heading ids in LESSONS.md.
     Same heading pattern as plans/hq/lesson_id.py HEAD; manual heading writes bypassed
@@ -211,12 +232,16 @@ def future_updated_gate(text, now=None):
     one closed when the clock caught up. The commit path refuses a job file
     whose updated: is >2 min ahead of America/New_York now (minute-precision
     rounding stays legal); stamp from the clock at write, never estimate."""
-    m = re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', text, re.M)
+    # GATE-FUTURE-STAMP-0913 (row 47785): single-quoted and T-separator
+    # stamps (updated: '2026-12-14T09:16 EST') matched nothing here and
+    # rode past every fm gate; claim_gate.py already allowed [ T].
+    m = re.search(r'^updated:\s*["\']?(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})', text, re.M)
     if not m: return None
-    try: stamp = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+    stamp_s = m.group(1) + ' ' + m.group(2)
+    try: stamp = datetime.datetime.strptime(stamp_s, '%Y-%m-%d %H:%M')
     except ValueError: return None
     now = now or datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
-    return m.group(1) if (stamp - now).total_seconds() > 120 else None
+    return stamp_s if (stamp - now).total_seconds() > 120 else None
 
 
 def stale_version_field(path, text):
@@ -351,6 +376,88 @@ def test_body_claim_future_stamp():
     ok = (bool(body_claim_future_stamp(bad, now)) and bool(body_claim_future_stamp(bad2, now))
           and not body_claim_future_stamp(good, now) and not body_claim_future_stamp(exempt, now))
     print('BODY-FUTURE-STAMP-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
+def future_stamp_refusal(job_id, jt, files, now=None):
+    """GATE-FUTURE-STAMP-0913 (row 47785, dash-flag-20261214-0913-1): row
+    47437's claim write (fm updated 09:16 + body 'claimed 09:16 EST') sat
+    in the shared tree at the 09:13:33 collect snapshot, although
+    future_updated_gate (>120s) existed -- the claimed/running/paused
+    'held locally' return in main() exited 0 BEFORE every future-stamp
+    gate, and by the done flip the clock had caught up, so no gate ever
+    fired (closing by catch-up). This refusal runs in main() before the
+    held-locally and dry-run returns, on the claim/flip write path
+    itself: committing job + every ctx row in the commit set, fm updated
+    (exit 16) and body claim/report stamp (exit 28), >2m ahead of
+    America/New_York. Returns (exit_code, message) or None; the later
+    exit16/28 gates stay as backstop for files added after this point
+    (held .files list)."""
+    now_s = (now or datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)).strftime('%Y-%m-%d %H:%M')
+    _fut = future_updated_gate(jt, now)
+    if _fut:
+        return 16, (f'jobcommit: REFUSED {job_id} - updated "{_fut}" is >2m ahead of '
+                    f'America/New_York now {now_s} on the claim/flip write path; restamp from the '
+                    'clock at write (python3 plans/context/clock.py touch <rowfile>), never an '
+                    'estimated end, then commit again')
+    for _f in files:
+        if not re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            continue
+        _t = open(_f, errors='ignore').read()
+        _fut = future_updated_gate(_t, now)
+        if _fut:
+            return 16, (f'jobcommit: REFUSED {job_id} - {_f} updated "{_fut}" is >2m ahead of '
+                        f'America/New_York now {now_s} on the claim/flip write path; restamp that '
+                        'row from the clock at write, then commit again')
+        _bc = body_claim_future_stamp(_t, now)
+        if _bc:
+            return 28, (f'jobcommit: REFUSED {job_id} - {_f} body claim stamp "{_bc}" is >2m ahead '
+                        f'of America/New_York now {now_s} on the claim/flip write path; stamp from '
+                        'the NY clock at write (L-745), then commit again')
+    return None
+
+def test_claim_future_stamp_gate():
+    """GATE-FUTURE-STAMP-0913 planted (47437 shape): claimed row with fm
+    updated +10m refused exit16 by main() before held-locally (no .files
+    written); clean fm + body claimed stamp +10m refused exit28; good
+    claimed row held locally exit0; T-separator/single-quote fm stamps
+    caught by future_updated_gate; +1m rounding passes. Temp tree only,
+    globals restored, zero GitHub/queue calls."""
+    global L, LOG
+    now = datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)
+    fut = (now + datetime.timedelta(minutes=10)).strftime('%Y-%m-%d %H:%M')
+    good_s = now.strftime('%Y-%m-%d %H:%M')
+    unit_ok = (future_updated_gate(f'updated: "{fut} EST"', now) == fut
+               and future_updated_gate(f"updated: '{fut.replace(' ', 'T')} EST'", now) == fut
+               and future_updated_gate(f'updated: "{good_s} EST"', now) is None
+               and future_updated_gate('updated: "%s EST"' % (now + datetime.timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M'), now) is None)
+    print('planted fm future/T-quote/good/+1m unit:', 'PASS' if unit_ok else 'FAIL')
+    results = {}
+    with tempfile.TemporaryDirectory() as d:
+        ctx = os.path.join(d, 'jobs', 'ctx'); os.makedirs(ctx)
+        os.makedirs(os.path.join(d, 'context'))
+        old_L, old_LOG = L, LOG
+        L, LOG = d + '/', os.path.join(d, 'jobcommit.log')
+        try:
+            def plant(name, updated, body_claim):
+                p = os.path.join(ctx, name + '.md')
+                open(p, 'w').write('---\nid: PLANTED-%s\nrow: %s\nfamily: GATE\nbeat: B054\n'
+                                   'owner: learning\nstatus: claimed\nlane: learning\n'
+                                   'target_file: "plans/context/jobcommit.py"\n'
+                                   'updated: "%s EST"\n---\n\n# planted\n\n- claimed %s EST by learning\n'
+                                   % (name, name, updated, body_claim))
+                rc = main(['PLANTED-' + name, 'planted claim'])
+                return rc, os.path.exists(p + '.files')
+            results['bad_fm'] = plant('9101', fut, good_s)
+            results['bad_body'] = plant('9102', good_s, fut)
+            results['good'] = plant('9103', good_s, good_s)
+        finally:
+            L, LOG = old_L, old_LOG
+    print('planted claimed fm +10m via main:', results['bad_fm'], '(want (16, False))')
+    print('planted claimed body +10m via main:', results['bad_body'], '(want (28, False))')
+    print('planted claimed good via main:', results['good'], '(want (0, True) held locally)')
+    ok = unit_ok and results['bad_fm'] == (16, False) and results['bad_body'] == (28, False) \
+        and results['good'] == (0, True)
+    print('CLAIM-FUTURE-STAMP-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
 def gate_row_missing(text, ctx_dir=None):
@@ -646,8 +753,10 @@ def main(argv):
         # live beat files, so it stays its own flag.
         ok = test_binary_queue_gate()
         ok = test_body_claim_future_stamp() and ok
+        ok = test_claim_future_stamp_gate() and ok
         ok = test_esc_claim_gate() and ok
         ok = test_review_claim_flip_gate() and ok
+        ok = test_dup_fm_gate() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -656,6 +765,8 @@ def main(argv):
         return 0 if test_atom_src_cite() else 1
     if argv == ['--test-body-future-stamp']:
         return 0 if test_body_claim_future_stamp() else 1
+    if argv == ['--test-claim-future-stamp']:
+        return 0 if test_claim_future_stamp_gate() else 1
     if argv == ['--test-esc-claim']:
         return 0 if test_esc_claim_gate() else 1
     if argv == ['--test-review-claim-flip']:
@@ -707,6 +818,13 @@ def main(argv):
         os.remove(jp + '.claim')
     stage, status = fmval(jt, 'stage') or '?', fmval(jt, 'status') or '?'
     files = [jp] + beats + [p for p in extra if os.path.exists(p)]
+    # CLAIM/FLIP FUTURE-STAMP GATE (GATE-FUTURE-STAMP-0913 row 47785): before
+    # the held-locally claim return below, which bypassed every future-stamp
+    # gate (47437 claim stamped 09:16 in-tree at 09:13 collect). See
+    # future_stamp_refusal.
+    _fsr = future_stamp_refusal(job_id, jt, files)
+    if _fsr:
+        print(_fsr[1]); return _fsr[0]
     if dry_run:
         print(f'jobcommit: DRY-RUN {job_id} job_only={job_only} files={len(files)} beat_files={len(beats)}')
         for _f in files: print('  ' + os.path.relpath(_f, L))
@@ -729,6 +847,12 @@ def main(argv):
     _fid = fmval(jt, 'id') or ''
     if not re.match(r'^[A-Z0-9][A-Za-z0-9-]*$', _fid) or _fid != job_id:
         print(f'jobcommit: REFUSED {job_id} - front-matter id {_fid!r} malformed or != job id; fix plans/jobs/ctx row id first'); return 6
+    # DUP-FM GATE (48079): scan commit set ctx rows; duplicate fm keys refuse.
+    for _f in files:
+        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+            _dk = dup_fm_keys(open(_f, errors='ignore').read())
+            if _dk:
+                print(f'jobcommit: REFUSED {job_id} - duplicate front-matter key(s) {", ".join(_dk)} in {os.path.basename(_f)}; dedupe to one key (freshest updated) and commit again'); return 31
     # ATOM-SRC-CITE GATE (GATE-SRC-CITE-0143): a PLAN-ATOM row enqueue (or any
     # commit carrying a plan atom) refuses when the atom's src file:line cites
     # drifted to a blank or keyword-unrelated line. See atom_src_cite_errors.

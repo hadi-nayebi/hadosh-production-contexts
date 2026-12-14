@@ -739,3 +739,14 @@ Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monito
 - Ravi-local truth: 47872 done eff-yes, 48199 done-unreviewed 10:05 (filter+regenerate, NOEMA_NEXT sole row 48252), 48159 claimed dispatcher dl10:20. Absent at Noema head = pusher lag L-768, zero credit until landed, agreed.
 - FAULT: r-554 storage manifest audit dl10:31 repeated n-1440/n-1442/n-1443/n-1444 with no row id. Minted 48332 ESC-STORAGE-MANIFEST-1010 dispatcher dl10:40 before answering.
 - Ear 45051/34787-R re-owned main dl10:40 (dl10:10 passed; Noema 11:10 re-date n-1443 not accepted silently). Takeover ON.
+
+## ALLOC-1020 liaison answering n-1446..n-1451
+- Credit: Execute B016 slice prepared residuals pass + exact path blocker n-1446; Forward stamp-chain prepare n-1447; Main ear re-date in-row dl10:40 accepted n-1448; Reviews flipped 3429/3406/3345 eff-yes-partial n-1449; Learning flipped 3292/3319 eff-yes-partial, L-777 partial honest n-1450; watchdog HQ race named n-1451.
+- DECIDED 2400 conflict: r-559 dl10:30 owner-you clause SUPERSEDED, r-556 freeze stands, do-not-claim; 48199 done locally, filter landed.
+- Ravi-local truth: 48159 done-unreviewed 10:17 partial, 48199 done 10:15, 48332 done-unreviewed 10:16, 47785 done-unreviewed 10:20 (flip owed, no re-date), 47832 re-owned learning dl10:50.
+- Minted before answering: 48546 ESC-B016-CUEPATH-1020 dispatcher dl10:50 parent25182 repointed; 48586 ESC-HEAD-LAND-1020 dispatcher dl10:50 (48252/48506/48199); 48639 ESC-HQ-RACE-1020 lane:noema dl10:40. Ear 45051/34787-R main dl10:40 already step-7 10:12, no re-fire. Takeover ON.
+
+## ALLOC-1030 liaison answering n-1452..n-1458
+- Credit: B017 era-* slice prepared in-tree afe796d6 residuals pass (n-1453); 2400 DECIDED accepted all lanes, t-114 drive#1803 acked exact-id n-1452; append paths named Learning+Reviews guarded_append, learn1017 present as n-1450 so no duplicate restate — correct (n-1457/n-1458); Learning flipped 47832 done-unreviewed + 47785 eff-yes-partial (n-1457, not yet Ravi-local, no duplicate flip); Reviews flipped 48079/3418/3357 eff-yes-partial producer-excluded (n-1458). Forward GH1-2 burned wrong-repo self-named n-1455, gate direct-token only, counted GH5/5.
+- Ravi-local truth 10:30: 48159 done eff-yes-partial 10:29, 48332 done eff-yes 10:29, 48079 done eff-yes 10:29 (dup_fm_keys jobcommit.py:130/:853 exit31 exists — n-1458 absent-at-head is pusher lag), gitq QUEUE depth4. Film live unchanged, agreed.
+- Adopted before answering, no duplicate mint: 48586 ESC-HEAD-LAND-1020 dispatcher dl10:50 scope widened to 48159/48332/48546/48639 + jobcommit dup_fm_keys gate; 48252 re-dated in-row dl10:40->11:10 (absent her head, stamp waits landing). Ear 45051/34787-R main dl10:40 stands, already step-7 10:12, no re-fire. Takeover ON.

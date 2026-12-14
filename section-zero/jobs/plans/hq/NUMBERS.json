@@ -1,5 +1,5 @@
 {
- "t": "2026-12-14 10:18",
+ "t": "2026-12-14 10:28",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
  "backlog": 7,
@@ -7,102 +7,94 @@
  "backlog_frozen": 0,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.6,
- "finished_1h": 72,
- "reviewed_1h": 65,
- "slope_per_h": -10.3,
+ "oldest_h": 0.2,
+ "finished_1h": 68,
+ "reviewed_1h": 61,
+ "slope_per_h": -2.0,
  "review_mode": "ELEVATED",
  "claimable": {
   "context": 0,
   "learning": 4,
   "reviews": 1,
-  "noema": 140,
+  "noema": 141,
   "teamwork": 0,
-  "dispatcher": 0
+  "dispatcher": 4
  },
  "review_eligible": {
-  "context": 5,
-  "learning": 4,
-  "reviews": 5,
-  "noema": 3,
-  "teamwork": 5,
+  "context": 7,
+  "learning": 5,
+  "reviews": 7,
+  "noema": 5,
+  "teamwork": 7,
   "dispatcher": 1
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
   {
-   "row": "47832",
-   "id": "GATE-REVIEW-ELIGIBLE-0913",
-   "lane": "learning",
-   "dl": "10:20",
-   "mins": 1
-  },
-  {
    "row": "2400",
    "id": "CTX-C-B041-TILT",
    "lane": "context",
    "dl": "10:30",
-   "mins": 11
+   "mins": 1
   },
   {
    "row": "45051",
    "id": "PROMOTE-U04-AUDIO-LIVE-R",
    "lane": "main",
    "dl": "10:40",
-   "mins": 21
+   "mins": 11
   },
   {
    "row": "34787-R",
    "id": "AUDIO-B103-4-EAR-SWAP-R",
    "lane": "main",
    "dl": "10:40",
-   "mins": 21
+   "mins": 11
   },
   {
    "row": "48252",
    "id": "ESC-U07-P15-POLISH-1000",
    "lane": "noema",
    "dl": "10:40",
+   "mins": 11
+  },
+  {
+   "row": "48639",
+   "id": "ESC-HQ-RACE-1020",
+   "lane": "noema",
+   "dl": "10:40",
+   "mins": 11
+  },
+  {
+   "row": "47832",
+   "id": "GATE-REVIEW-ELIGIBLE-0913",
+   "lane": "learning",
+   "dl": "10:50",
+   "mins": 21
+  },
+  {
+   "row": "47437-R",
+   "id": "GATE-REVIEW-CLAIM-ENFORCE-0843-R",
+   "lane": "learning",
+   "dl": "10:50",
+   "mins": 21
+  },
+  {
+   "row": "48546",
+   "id": "ESC-B016-CUEPATH-1020",
+   "lane": "dispatcher",
+   "dl": "10:50",
+   "mins": 21
+  },
+  {
+   "row": "48586",
+   "id": "ESC-HEAD-LAND-1020",
+   "lane": "dispatcher",
+   "dl": "10:50",
    "mins": 21
   }
  ],
  "oldest10": [
-  {
-   "row": "3292",
-   "id": "LAYER-B071-4",
-   "lane": "noema",
-   "beat": "B071",
-   "status": "done-unreviewed",
-   "family": "LAYER-pulses",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b066-071.json (muse/sz-next, B071 compartment)",
-   "updated": "2026-12-14 09:44 EST",
-   "age_h": 0.6
-  },
-  {
-   "row": "3319",
-   "id": "LAYER-B075a-1",
-   "lane": "noema",
-   "beat": "B075.1",
-   "status": "done-unreviewed",
-   "family": "LAYER-space",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "system/scenes/section-zero/b072-075a.json (muse/sz-next, B075.1 compartment)",
-   "updated": "2026-12-14 09:44 EST",
-   "age_h": 0.6
-  },
   {
    "row": "48079",
    "id": "GATE-DUP-FM-STRATEGY-0947",
@@ -117,7 +109,7 @@
    ],
    "target_file": "plans/context/strategy.py + plans/context/jobcommit.py",
    "updated": "2026-12-14 10:16 EST",
-   "age_h": 0.0
+   "age_h": 0.2
   },
   {
    "row": "48332",
@@ -134,7 +126,7 @@
    ],
    "target_file": "plans/context/reports/STORAGE-MANIFEST-AUDIT-1010.md",
    "updated": "2026-12-14 10:16 EST",
-   "age_h": 0.0
+   "age_h": 0.2
   },
   {
    "row": "48159",
@@ -151,7 +143,7 @@
    ],
    "target_file": "plans/context/reports/REVIEW-B016-B021-SYNC-V99.md + plans/jobs/ctx/47912.md + plans/jobs/ctx/47872.md + plans/jobs/ctx/47992.md at muse/sz-jobs head",
    "updated": "2026-12-14 10:17 EST",
-   "age_h": 0.0
+   "age_h": 0.2
   },
   {
    "row": "3418",
@@ -169,7 +161,23 @@
    ],
    "target_file": "system/scenes/section-zero/b083-086a.json (muse/sz-next, B086 compartment)",
    "updated": "2026-12-14 10:18 EST",
-   "age_h": 0.0
+   "age_h": 0.2
+  },
+  {
+   "row": "48466",
+   "id": "ESC-ALARM-DASH-0931-1016",
+   "lane": "dispatcher",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "ESC",
+   "owner": "dispatcher",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher"
+   ],
+   "target_file": "plans/hq/HQ.json",
+   "updated": "2026-12-14 10:19 EST",
+   "age_h": 0.2
   },
   {
    "row": "3357",
@@ -187,10 +195,27 @@
    ],
    "target_file": "system/scenes/section-zero/b076-080.json (muse/sz-next, B080 compartment)",
    "updated": "2026-12-14 10:20 EST",
-   "age_h": -0.0
+   "age_h": 0.1
+  },
+  {
+   "row": "47785",
+   "id": "GATE-FUTURE-STAMP-0913",
+   "lane": "dispatcher",
+   "beat": "B054",
+   "status": "done-unreviewed",
+   "family": "GATE",
+   "owner": "learning",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "dispatcher",
+    "learning"
+   ],
+   "target_file": "plans/context/jobcommit.py",
+   "updated": "2026-12-14 10:20 EST",
+   "age_h": 0.1
   }
  ],
- "load_ratio": 1.91,
+ "load_ratio": 0.63,
  "pdf": {
   "U01": {
    "ver": "v9",

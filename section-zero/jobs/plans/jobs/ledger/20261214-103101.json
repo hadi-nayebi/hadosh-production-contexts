@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "ESC-U07-DESC-V5-0920",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U07-DESC-V5-0920.md",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-U07-DESC-V5-0920.md": [
+    0,
+    1529
+   ]
+  },
+  "steps": [
+   "?/pending: liaison-0920 ALLOC-0920 + mint 47872 desc_v5 + re-own 12073 dl09:50 answering n-1408..n-1412",
+   "?/pending: liaison-0920 ALLOC-0920 addendum n-1413/n-1414 P15 FAIL + 44651 eff-yes",
+   "?/done-unreviewed: desc_v5 landed + P9 fan 13 heads counted + P15 clearance 109.1px rendered, REF supersede note",
+   "?/done: learning reviews 47872/47912/12073 eff-yes learn0943, lessons L-768..772 applied"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "learning HQ report 0943",
+  "enqueued_at": 1797258115.506482
+ },
+ {
+  "job_id": "SYNC-MERGE-1030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3357.md",
+   "jobs/ctx/3418.md",
+   "jobs/ctx/48079.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1031",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/jobcommit.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 354,
+  "lines_removed": 180,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
