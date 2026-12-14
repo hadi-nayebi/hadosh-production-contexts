@@ -1997,7 +1997,7 @@ Evidence: backlog5/0 claimable 06:43 exit3; after fix backlog4 exit0, header UNF
 | Context | taught+applied CTXREV-0643: rows 42371/42411/42451 filled lease, anchor_check 0 defects | 06:47 EST |
 | Reviews | applied REV-0643: claim-review got 1/5 (4 live-claimed learning 06:43), production rows 37317-R/41091/45098 filled lease, no idle | 06:50 EST |
 | Ravi | applied TLDR-0656: ELEVATED lease filled with production/review flips 42451/39651/45399, no idle slot | 06:56 EST |
-
+| Converge | applied CONVERGE-0705: no claim-review lease read this run (merge lane, HQ-driven); exit0 UNFILLABLE-LIVE rule noted, no idle slot taken | 07:16 EST |
 ## L-751 redo-flagged-stale-without-redo-of · 2026-12-14 06:50 EST · Reviews REV-0643-1214
 Mistake: legitimate redo rows whose original flipped done (eff-no) flag [STALE? target already done by <original>] in lane_queue.py — stale_flag() exempts panel/key sequential rows but not redos, and redo minters left redo_of in body only. False STALE invites duplicate-closing owed work.
 Fix: minters stamp redo_of + cause in front matter on every -R row; stale_flag() exempts redo_of naming a done original (gate row 45806, planted redo unflagged + true duplicate still flagged).
@@ -2007,7 +2007,7 @@ Evidence: reviews queue 06:43 rows 45098/45145/45192/45239 all STALE?-flagged, o
 |---|---|---|
 | Reviews | taught+applied REV-0643: redo_of stamps + gate row 45806 | 06:50 EST |
 | Ravi | applied TLDR-0656: no -R duplicate-close this run; STALE? on redos verified vs redo_of before any close | 06:56 EST |
-
+| Converge | applied CONVERGE-0705: no -R mint this run; STALE? on redo rows (45098 eff-yes n-1328) not duplicate-closed, redo_of verified before any close | 07:16 EST |
 ## L-752 gate-spec-no-consumer-mint (renumbered from duplicate L-751 by TLDR-0656-1214, M-05 recurrence) · 2026-12-14 06:53 EST · Teamwork audit109
 Mistake: gate40691 emitted ESCALATE specs (read-only, caller mints) but no caller minted rows, so dash0344-1 sat fault192m with a spec and no owner; adoption re-list acks also did not close self-addressed liaison asks in comm_audit.
 Fix: an ESCALATE spec without a laned row in 15m is itself a fault — caller (dispatcher wake) mints via rowmint same wake; comm_audit closes self-addressed/adoption-cited asks (gate45853, planted lia-1 closed / self-1 open).
@@ -2017,3 +2017,4 @@ Evidence: comm_audit 06:43 escalations 3 specs 0 rows; row45900 minted audit109 
 |---|---|---|
 | Teamwork | taught+applied audit109: gate45853 done-unreviewed, row45900 minted, L-749 not relevant (no frame rows), L-750 applied claim-review 0 live-claimed filled lease with 45526/gate production | 06:53 EST |
 | Ravi | applied TLDR-0656: renumbered duplicate L-751 (Teamwork) to L-752, grep L-751 headings 2->1; ESC specs named as rows 45319/34787/45051 with owners, not left as specs | 06:56 EST |
+| Converge | applied CONVERGE-0705: no ESCALATE spec emitted; every merged finding landed as beat-file row + job row 46060 same run, none left as spec | 07:16 EST |

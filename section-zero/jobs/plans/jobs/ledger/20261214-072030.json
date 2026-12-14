@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U02-FRAMES-1-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-VERIFY-U02-FRAMES-1-R.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-VERIFY-U02-FRAMES-1-R.md": [
+    0,
+    868
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P1-P6 staging frames: 5 MATCH 1 DIFF (P1 camera, owner unminted)",
+  "enqueued_at": 1797249098.5882506
+ },
+ {
+  "job_id": "SYNC-MERGE-0720",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1634.md",
+   "jobs/ctx/1636.md",
+   "jobs/ctx/41091.md",
+   "jobs/ctx/42491.md",
+   "jobs/ctx/44771.md",
+   "jobs/ctx/45439.md",
+   "jobs/ctx/45646.md",
+   "jobs/ctx/45686.md",
+   "jobs/ctx/45806.md",
+   "jobs/ctx/45853.md",
+   "jobs/ctx/45980.md",
+   "jobs/ctx/TLDR-0557-1214-R.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0720",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
