@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "DASH-NOEMA-OVERFLOW-1329-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52560.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1413-1214 verdict/redo",
+  "enqueued_at": 1797275983.2496948
+ },
+ {
+  "job_id": "SYNC-MERGE-1422",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32684.md",
+   "jobs/ctx/50334.md",
+   "jobs/ctx/50374.md",
+   "jobs/ctx/50414.md",
+   "jobs/ctx/51685.md",
+   "jobs/ctx/52473.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1423",
+  "author": "ravi",
+  "files": [
+   "context/COMPARTMENT_HIERARCHY.md",
+   "context/COMPLETENESS.json",
+   "context/VISUAL_COMPARTMENTS.md",
+   "context/compartments.config.json",
+   "context/validate_visual_compartments.py",
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 153,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "COMPARTMENT_HIERARCHY.md": [
+    7739,
+    13972
+   ],
+   "VISUAL_COMPARTMENTS.md": [
+    28437,
+    29051
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

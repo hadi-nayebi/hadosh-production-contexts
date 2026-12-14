@@ -362,7 +362,10 @@ class UnitResolver:
                 fi, ui = self.ids.index(c['from']), self.ids.index(c['until'])
                 if fi <= i <= ui and node in self.points.get(c['from'], {}):
                     return c['from']
-        if any(node in self.points.get(o, {}) for o in self.ids):
+        owners = [o for o in self.ids if node in self.points.get(o, {})]
+        if owners and getattr(self, 'allow_cross', False):
+            return owners[0]      # v3 (Hadi 14:12): any timed element in the same unit file
+        if owners:
             raise OtherBeat(node)
         raise Dangling(node)
 
@@ -823,6 +826,7 @@ def validate(doc, beat_audio=None, global_assets=None, stds=None, take_root=None
                                      if ctx.v3 else f'{nw}: anchor {x[0]} not a beat of this unit')
         scan_abs({k: v for k, v in uv.items() if k not in ('assets', 'nodes')}, f'{uw}.visual', ctx)
         R = UnitResolver(u, audio, ctx.stds, uv.get('carry', []) or [])
+        R.allow_cross = ctx.v3
         for b in u.get('beats', []):
             vis = b.get('visual')
             if vis is None:
@@ -1131,7 +1135,7 @@ PLANTS = [
         b(d, 0)['layers'][2].update(time=[{"ref": "flip-glow.start", "off": 0.1}, 7.0]))),
     plant('dangling ref (node does not exist)', lambda d: b(d, 0)['layers'][1].update(
         time=[{"ref": "ghost-node.end", "off": "std:follow-through-gap"}, 5.0])),
-    plant('ref to a node in another beat (not carried)', _late_tag),
+    plant('ref to a node in another beat resolves outside this beat', _late_tag),
     plant('word table made from a different take (sha mismatch)',
           lambda d: a(d, 0)['words'].update(take_sha256='b' * 64)),
     plant('unknown named standard', lambda d: b(d, 0)['layers'][2]['at'].update(off='std:pulse-peak-lead-typo')),

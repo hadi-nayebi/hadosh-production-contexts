@@ -1,0 +1,72 @@
+{
+ "_readme": "Section Zero per-video config for the generic compartments core (plans/core/compartments/). Paths relative to base (= the polish dir). unit files: target = the staging mirror work/c3-staging (built by C3-MIGRATE-UNN rows through stage_writer); unit-05 points at the converted real sample until C3-MIGRATE-U05 lands, then that row repoints it. Hadi 2026-12-14 13:56 + 14:12.",
+ "video": "section-zero",
+ "base": "../..",
+ "root": "work/c3-staging/section-zero-b001-035.final.json",
+ "standards": "plans/context/standards/TIMING_STANDARDS.json",
+ "take_root": "work/ag46314-live/system/scenes",
+ "units": [
+  {
+   "id": "unit-01",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-01.json"
+  },
+  {
+   "id": "unit-02",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-02.json"
+  },
+  {
+   "id": "unit-03",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-03.json"
+  },
+  {
+   "id": "unit-04",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-04.json"
+  },
+  {
+   "id": "unit-05",
+   "file": "plans/context/visual/samples/unit-05.c3-from-v2skeleton.json"
+  },
+  {
+   "id": "unit-06",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-06.json"
+  },
+  {
+   "id": "unit-07",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-07.json"
+  },
+  {
+   "id": "unit-08",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-08.json"
+  },
+  {
+   "id": "unit-09",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-09.json"
+  },
+  {
+   "id": "unit-10",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-10.json"
+  },
+  {
+   "id": "unit-11",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-11.json"
+  },
+  {
+   "id": "unit-12",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-12.json"
+  },
+  {
+   "id": "unit-13",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-13.json"
+  },
+  {
+   "id": "unit-14",
+   "file": "work/c3-staging/system/scenes/section-zero/unit-14.json"
+  }
+ ],
+ "samples": [
+  {
+   "file": "plans/context/visual/samples/unit-05.c3-from-v2skeleton.json",
+   "expect_checks": {"C02": 6, "C03": 8}
+  }
+ ]
+}

@@ -37,6 +37,13 @@
 >            "assets": {...}, "grade": {...}}}
 > ```
 >
+> **Timing authority = the generic core** (Hadi 14:12): `plans/core/compartments/` (README there) checks the
+> internal-consistency rule — every time is a number inside its own container or a pointer to a timed element
+> in the same unit file (pointers may cross beats inside the unit; the resolved time must land in the owner's
+> container) — with 25 checks / 43 synthetic planted tests and JSON-line findings; `check_all.py --config
+> plans/context/compartments.config.json` runs it over the whole video. This file's validator is the Section
+> Zero PROFILE on top (layer roles, materials, src resolution).
+>
 > v3 refusals added to every v1/v2 refusal that still applies (selftest 62/62): anchor into another unit file
 > (word / unit span / unit sfx / `unit-NN:` ref), per-beat music, music as an sfx item, unit-level music, word
 > table outside its beat audio block (beat.words / words_ref / unit onsets), duplicated audio block (copy in the

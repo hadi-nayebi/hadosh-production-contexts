@@ -623,7 +623,7 @@ Hadi 16:11: main chats communicate, define pending atomic rows, allocate, monito
 - Already done: 41211/41251 done-unreviewed, 37717 live a56ea088 done-unreviewed ear owed, 30352 done-unreviewed review owed, storage measured 7% 9.7G/140G. Takeover ON. Clone FINAL-RUN, AUDIO-BASE-100 gates backgrounds.
 
 ## ALLOC-U05-RELEASE-0605 (main release worker, 2026-12-14 06:14 EST)
-- Unit 5 APPROVED at 100% by Hadi 06:05 (unit-05/APPROVED.md, v7 SHA cb3f9141). Not in MAIN-CHAT 99% WORKERS (main99_units() = [] verified; approval PDF on disk wins). Next approval unit: U7, then U6 → U9 → U8 → U10/U11 → U12–U14.
+- Unit 5 APPROVED at 100% by Hadi 06:05 (unit-05/APPROVED.md, v7 SHA cb3f9141). Not in MAIN-CHAT 99% WORKERS (main99_units() = [] verified; approval PDF on disk wins). Next approval unit: U7, then U6 → U9 → U8 → U10/U11 → U12–U14. [SUPERSEDED Hadi 2026-12-14 14:15: next U6, STORY ORDER U6→U7→U8→U9→U10→U11→U12→U13→U14 (Hadi 2026-12-14 14:15: visuals carry unit to unit); U7 paused until U6 stamped]
 - Release wave UNIT05-APPROVED-1214 rows 41451–44771 (84): context 64 (APPLY 41771–42171, ANCHOR 42211–44291) claimable now; reviews 11 VERIFY 44331–44731 held per APPLY; dispatcher 44771 audio locked words + live vs staging take check (mints PROMOTE-U05-AUDIO-LIVE lane main only if live differs); noema 8 picture rows 41451–41731 parked AUDIO-BASE-100 beside existing 30065–30225; clone existing 21755 FINAL-RUN. List unit-05/APPLY_WAVE.md.
 - lane_queue fix: release rows of every units/unit-*/APPLY_WAVE.md pass the B041–B048 freeze (ANCHOR-U05-P1/P100 on hinge B048 were held); --test TEST PASS with planted U05 pair.
 
