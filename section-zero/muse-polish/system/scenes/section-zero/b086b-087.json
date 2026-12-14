@@ -15,7 +15,9 @@
   "LAYER-B086c-3 (row 3435, 2026-12-14): B086.3 visual.camera declaration only (hold inherited wide language-space framing whole beat, no zoom/pan/cut, one-pair-to-millions flood and wobble/settle are the internal motion, no pair push-in, exit unchanged into B086.4; held composition never frozen frame), sourced unit-09 TRANSCRIPT_LOCKED.md:12-15 + B086.3.md EVENTS/HANDOFF + b086-090.style.md camera row. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background row 3433 not built, so no camera keys placed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
   "LAYER-B086c-4 (row 3436, 2026-12-14): B086.3 visual.pulses declaration only (7 word-anchored picks: pair w02 -> bright pair, directions w08 -> shared direction tips, unknowns w20 -> wobbling arrows, millions w22 -> faint-pair quantity, languages w30 -> fans/tips, pair w35 -> bright pair again, directions w38 -> settled set; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; equation/algebra/training/solving get no pulse) - AUDIO-BASE-100 pending + background row 3433/main_assets row 3434 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.3, 0] only, no absolute film second added.",
   "LAYER-B087-3 (row 3453, 2026-12-14): B087 visual.camera one locked-wide static pose key at [@B087, 0], hold whole silent beat, no zoom/pan/cut, push-in deferred to B087.1 (CHOREOGRAPHY_DETAIL_G4.md:64); staging only, AUDIO-BASE-100 pending (ears 46354/19720/45051/34787), b087-void absent (3451 artifact lost, sibling 3452 caveat) - void restoration owed, not faked; beat-local anchor only, no absolute film second added.",
-  "LAYER-B087-4 (row 3454, 2026-12-14): B087 visual.pulses declared none - locked silent ~4 s beat has zero spoken mentions, so zero pulses (boatness brightening row 3452 is asset reveal, not a narration pulse; first boatness pulse at B087.1 naming). AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging only; b087-void absent (3451 lost in migration) owed. Beat-local anchor [@B087, 0] only, no absolute film second added."
+  "LAYER-B087-4 (row 3454, 2026-12-14): B087 visual.pulses declared none - locked silent ~4 s beat has zero spoken mentions, so zero pulses (boatness brightening row 3452 is asset reveal, not a narration pulse; first boatness pulse at B087.1 naming). AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging only; b087-void absent (3451 lost in migration) owed. Beat-local anchor [@B087, 0] only, no absolute film second added.",
+  "LAYER-B086c-5 (row 3437, 2026-12-14): B086.3 audio.pace in-band-no-retake - Ravi take re-measured 62 syl hand count / speech-only = 4.926 syl/s inside 4.8-5.4 (asset note 65 syl/5.164 also in band, disclosed); AUDIO-BASE-100 pending so declaration only, no take/timing/pause/picture change; beat-local anchor [@B086.3, 0] only, no absolute film second added; final-run clone swap re-checks pace 1-for-1.",
+  "LAYER-B087-5 (row 3455, 2026-12-14): B087 audio.pace silent-no-take - locked Unit 10 B087 is silent ~4 s, 0 syllables, no Ravi take/voice-b087 clip, pace band 4.8-5.4 syl/s N/A, no re-take/timing/pause/picture change; AUDIO-BASE-100 pending (ears 46354/19720/45051/34787) staging declaration only, no live promotion; beat-local anchor [@B087, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -423,7 +425,32 @@
      716.410314
     ]
    },
-   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.3"
+   "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md#B086.3",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "status": "in-band-no-retake",
+     "take": "ravi-b086.3 (assets/audio/voice/placeholder-ravi/B086.3_ravi.wav, sha256 cd5075b2974f7c2c1ad07f0ff4344e526d67a4eaf6ac8f5b7638b0b7a4bd8051, tts speed 99, never time-stretched, never clone until FINAL-RUN)",
+     "syllables": 62,
+     "syllable_count": "hand/dictionary count: Each pair is a small e-qua-tion the di-rec-tions have to sat-is-fy (17) + Like in al-ge-bra one e-qua-tion can't pin the un-knowns down (15) + Mil-lions can (3) + Train-ing is that solv-ing and be-cause lang-uag-es lean so a-like each pair tight-ens man-y di-rec-tions at once (27) = 62; asset note counted 65 (5.164 syl/s) - in band under either count, disclosed not hidden; pace_counter.py syl undercounts multisyllabic words here so only its speech_s method is used",
+     "take_dur_s": 15.860583,
+     "internal_silence_s": 3.273312,
+     "speech_only_s": 12.587271,
+     "pace_syl_s": 4.926,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "IN BAND: 62 syl / 12.587271 s speech-only = 4.926 syl/s inside 4.8-5.4, no re-take, no timing/pause change",
+     "method": "ffmpeg silencedetect noise=-35dB:d=0.05 on the take in this mirror: 24 silences sum 3.273312 s, speech-only = 15.860583 - 3.273312 = 12.587271 s (plans/context/audio/pace_counter.py speech_s definition)",
+     "gate": "AUDIO-BASE-100 still pending (08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed); pace is the audio layer itself and is in band, so declaration only - no take, timing, pause or picture change, nothing faked",
+     "why": "locked Unit 9 line builds one equation -> millions -> training solves; in-band pace lets each step land before the directions settle tighter, and the final-run clone swap must re-check pace 1-for-1",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14 (locked line); plans/knowledge/NARRATION.md:9 (4.8-5.4 syl/s speech-only, re-take never stretch); asset ravi-b086.3 note in this fragment (TX-U09-LOCK row 11236)"
+    }
+   }
   },
   {
    "id": "B086.4",
@@ -580,7 +607,30 @@
      747.988731
     ]
    },
-   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087"
+   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B087",
+   "audio": {
+    "pace": {
+     "at": [
+      "@B087",
+      0
+     ],
+     "status": "silent-no-take-no-retake",
+     "take": "none - locked B087 is silent ~4 s, no Ravi take, no voice-b087 clip in this fragment (only voice-b087.1+), never clone until FINAL-RUN",
+     "syllables": 0,
+     "hold_s": 4.0,
+     "speech_only_s": 0,
+     "pace_syl_s": null,
+     "band_syl_s": [
+      4.8,
+      5.4
+     ],
+     "verdict": "PACE N/A: 0 syllables over a silent 4.0 s hold - no speech to measure against 4.8-5.4 syl/s, no re-take possible or needed, no timing/pause change; pre-lock phrase narration superseded by Unit 10 lock",
+     "method": "compartment written.narration is '(no narration: silent ~4 s...)', timing.src window length 4.0 s, onsets/B087.json clips=[] locked_text=null, fragment grep voice-b087 exact = 0 (voice-b087.1 onward only)",
+     "gate": "AUDIO-BASE-100 still pending (ears owed 46354/19720/45051/34787); pace declaration only on staging, no take/timing/pause/picture change, no live promotion, nothing faked",
+     "why": "the silent beat lets the eye land on boatness lighting up in English local space before B087.1 first names it; inventing narration to pace-check would break the lock",
+     "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:9 (B087 silent ~4 s, boatness lights up; locked Hadi 2026-12-13 04:25); plans/context/B087.md UNIT anchor; plans/context/audio/onsets/B087.json clips=[]"
+    }
+   }
   },
   {
    "id": "B087.1",
