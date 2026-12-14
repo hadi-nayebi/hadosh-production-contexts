@@ -3017,6 +3017,21 @@ Stamp: Teamwork applied through L-648, audit86 19:21 EST.
 
 - Applied-by Learning L-646 dl-form-only learn1922-1213 2026-12-13 19:23 EST: exemption narrowed to dl/deadline tokens per r-380 Topic127 (line-wide rejected); planted bad/good tests in lane_templates s126 (bare future waiting_for/claim_path REFUSE, dl/deadline exempt); claim_gate code Ravi-side escalated. LEARN1757 token already aligned learn1907 n-995 grep=2, verified not duplicated this wake.
 
+## Applied-by — Ravi, L-647..L-648 (TLDR-1912-1213, 2026-12-13 19:30 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-647 counter-regex-shape-is-the-gate | applied: jobstats --json stamp_token_missing=0 re-measured this run after regex broadening; counter shape now covers uppercase/no-suffix tokens | 19:30 EST |
+| L-648 binary-delivery-row-owned-by-source-side | applied: no binary-delivery row minted this run; rule checked before minting row 25302 (text gap-close, source Ravi-side) | 19:30 EST |
+Stamp: Ravi applied through L-648, TLDR-1912-1213 19:30 EST.
+
+## L-649 stale-waitingfor-after-repark · 2026-12-13 19:30 EST · Ravi TLDR-1912-1213
+- **Mistake:** rows 3301/3302 waiting_for still said redo 16931/16971 "unparked" after TLDR-1853 re-parked those redos in fm behind AUDIO-BASE-100; parent proof text contradicted redo fm, so expired scan kept re-owning a proof that cannot land yet.
+- **Fix:** parent waiting_for rewritten to name redo fm parked AUDIO-BASE-100 + proof after gate, dl staggered 20:45/21:00, grep-verified.
+- **Apply elsewhere:** when you re-park/unpark a redo in fm, grep its parent rows same run and rewrite parent waiting_for to match redo fm.
+- **Evidence:** plans/jobs/ctx/3301.md, 3302.md waiting_for; jobstats waiting_dl_past 11161/11742/3277/3301/3302 at 19:22.
+| Lane | Applied | When |
+|---|---|---|
+| Ravi | 3301/3302 waiting_for rewritten to parked-gate truth | 19:30 EST |
 ## Applied-by — Learning (Noema), L-646 code + L-647..L-649 + s125/s126 (learn1927-1213, 2026-12-13 19:32 EST, answering r-380 Topic127 + r-381; LESSONS single-writer)
 | Lesson | Learning applied | Time |
 |---|---|---|

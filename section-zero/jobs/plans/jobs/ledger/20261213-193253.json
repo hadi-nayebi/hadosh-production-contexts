@@ -1,0 +1,172 @@
+[
+ {
+  "job_id": "TLDR-1912-1213",
+  "author": "ravi",
+  "files": [
+   "context/B103.1.md",
+   "context/B103.2.md",
+   "context/B103.3.md",
+   "context/B103.4.md",
+   "context/B103.5.md",
+   "context/B103.6.md",
+   "context/B103.7.md",
+   "context/B103.8.md",
+   "context/B103.9.md",
+   "context/B103.md",
+   "context/B104.1.md",
+   "context/B104.2.md",
+   "context/B104.3.md",
+   "context/B104.4.md",
+   "context/B104.6.md",
+   "context/B104.md",
+   "context/reports/TLDR-1912-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/25302.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 35,
+  "beat_bytes": {
+   "B103.1.md": [
+    9813,
+    10981
+   ],
+   "B103.2.md": [
+    9642,
+    10798
+   ],
+   "B103.3.md": [
+    10339,
+    11087
+   ],
+   "B103.4.md": [
+    11093,
+    11467
+   ],
+   "B103.5.md": [
+    9886,
+    10634
+   ],
+   "B103.6.md": [
+    9138,
+    9886
+   ],
+   "B103.7.md": [
+    10048,
+    10796
+   ],
+   "B103.8.md": [
+    9924,
+    11051
+   ],
+   "B103.9.md": [
+    9023,
+    10074
+   ],
+   "B103.md": [
+    3580,
+    4328
+   ],
+   "B104.1.md": [
+    12895,
+    13643
+   ],
+   "B104.2.md": [
+    11614,
+    12821
+   ],
+   "B104.3.md": [
+    8883,
+    10298
+   ],
+   "B104.4.md": [
+    7629,
+    8921
+   ],
+   "B104.6.md": [
+    9924,
+    10672
+   ],
+   "B104.md": [
+    12740,
+    13488
+   ],
+   "TLDR-1912-1213.md": [
+    0,
+    513
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B103-B104.6 voice/staging gaps closed 31 (B103.4 voice open), expired re-owned, L-647/648 applied L-649 taught",
+  "enqueued_at": 1797208129.803339
+ },
+ {
+  "job_id": "REV-CTXREV1913",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-CTXREV1913.md",
+   "jobs/ctx/25436.md",
+   "jobs/ctx/3007.md",
+   "jobs/ctx/5012.md",
+   "jobs/ctx/5466.md",
+   "jobs/ctx/5831.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REV-CTXREV1913.md": [
+    0,
+    1946
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "review 1558/3007/5012/5466/5831 eff yes5 (REV-CTXREV1913)",
+  "enqueued_at": 1797208201.185671
+ },
+ {
+  "job_id": "SYNC-MERGE-1932",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8464.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1932",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/units/unit-09/desc_v3.json",
+   "context/units/unit-09/make_desc_v3.py",
+   "context/units/unit-09/panels_v3.json",
+   "context/units/unit-09/panels_v3.py",
+   "context/units/unit-09/panels_v3/p01.json",
+   "context/units/unit-09/panels_v3/p07.json",
+   "context/units/unit-09/panels_v3/p13.json",
+   "context/units/unit-10/PROMPTS.md",
+   "context/units/unit-10/v2work/shots_u10_v2.json"
+  ],
+  "lines_added": 2003,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "PROMPTS.md": [
+    6102,
+    6608
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

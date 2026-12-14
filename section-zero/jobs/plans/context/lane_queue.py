@@ -169,7 +169,17 @@ def stale_flag(d, all_rows):
         if rr and rr in (o.get('row', ''), o.get('_path', '').rsplit('/', 1)[-1][:-3]):
             return f"STALE? reviews_row {rr} already {o.get('status')}"
         if d.get('target_file') and d['target_file'] == o.get('target_file') and d.get('id') != o.get('id'):
-            return f"STALE? target already done by {o.get('id')}"
+            # Shared append targets (VERIFY.md, REF.md) host many sequential
+            # rows: same file alone is not stale (CTXREV-1913: 14 UPDF-VERIFY
+            # rows flagged though each verifies a different APPLY row).
+            # Stale only when the work itself repeats: same verifies, or
+            # neither verifies and same beat.
+            dv, ov = (d.get('verifies') or '').strip(), (o.get('verifies') or '').strip()
+            if dv or ov:
+                if dv and dv == ov:
+                    return f"STALE? verifies {dv} already done by {o.get('id')}"
+            elif (d.get('beat') or '') == (o.get('beat') or ''):
+                return f"STALE? target already done by {o.get('id')}"
     return ''
 
 def held(d):
@@ -308,7 +318,12 @@ def test():
                and [d['id'] for d in overflow()][0] == 'UPDF-MATCH-PRIO')
     print('PDF-PRIORITY', 'PASS' if ok_prio else 'FAIL', cq)
     ALLOC = oldA; _M99.clear()
-    ok_stale = 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
+    w('21', 'id: VERIFY-DONE-1\nfamily: UPDF-VERIFY\nstatus: done\nbeat: B001\nverifies: APPLY-1\ntarget_file: "VERIFY.md"')
+    w('22', 'id: VERIFY-NEXT-2\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B006\nverifies: APPLY-2\ntarget_file: "VERIFY.md"')
+    w('23', 'id: VERIFY-DUP-1\nfamily: UPDF-VERIFY\nstatus: pending\nbeat: B001\nverifies: APPLY-1\ntarget_file: "VERIFY.md"')
+    _ROWS_CACHE.clear(); allr = list(rows()); by_id = {d['id']: d for d in allr}
+    ok_stale = ('STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
+                and stale_flag(by_id['VERIFY-NEXT-2'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-1'], allr))
     c = [d['id'] for d in claimable('context')]
     c = [x for x in c if x in ('UPDF-FIX-U99', 'FIX-1')]
     ok = c == ['UPDF-FIX-U99', 'FIX-1'] or sorted(c) == ['FIX-1', 'UPDF-FIX-U99']

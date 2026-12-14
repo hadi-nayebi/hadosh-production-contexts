@@ -1,0 +1,423 @@
+{
+ "version": "v3",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B083",
+   "img": "p01.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Let's carry one idea out of English: the one we started with, boat."
+   ],
+   "tags": [
+    "boat"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.462,
+      0.202
+     ],
+     "words": 13
+    }
+   ],
+   "area": 0.077
+  },
+  {
+   "panel": 2,
+   "beat": "B083.1",
+   "img": "p02.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "The idea stays the same."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.313,
+      0.139
+     ],
+     "words": 5
+    }
+   ],
+   "area": 0.032
+  },
+  {
+   "panel": 3,
+   "beat": "B083.1",
+   "img": "p03.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Only the language it travels through changes."
+   ],
+   "tags": [
+    "English",
+    "Spanish"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.436,
+      0.202
+     ],
+     "words": 7
+    }
+   ],
+   "area": 0.072
+  },
+  {
+   "panel": 4,
+   "beat": "B084",
+   "img": "p04.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Barco.",
+    "Same idea, same direction, in Spanish."
+   ],
+   "tags": [
+    "barco"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.125,
+      0.139
+     ],
+     "words": 1
+    },
+    {
+     "box": [
+      0.02,
+      0.168,
+      0.448,
+      0.278
+     ],
+     "words": 6
+    }
+   ],
+   "area": 0.058
+  },
+  {
+   "panel": 5,
+   "beat": "B085",
+   "img": "p05.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "That trip is a translation."
+   ],
+   "tags": [
+    "boat",
+    "barco"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.326,
+      0.139
+     ],
+     "words": 5
+    }
+   ],
+   "area": 0.034
+  },
+  {
+   "panel": 6,
+   "beat": "B085.1",
+   "img": "p06.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [],
+   "tags": [],
+   "balloon_boxes": [],
+   "area": 0
+  },
+  {
+   "panel": 7,
+   "beat": "B086",
+   "img": "p07.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Every language has a direction of its own,",
+    "and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+   ],
+   "tags": [
+    "ghayegh",
+    "Boot",
+    "fune",
+    "boat",
+    "barco",
+    "bateau"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.439,
+      0.202
+     ],
+     "words": 8
+    },
+    {
+     "box": [
+      0.566,
+      0.03,
+      0.945,
+      0.195
+     ],
+     "words": 13
+    }
+   ],
+   "area": 0.135
+  },
+  {
+   "panel": 8,
+   "beat": "B086.1",
+   "img": "p08.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "This is language space."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.295,
+      0.139
+     ],
+     "words": 4
+    }
+   ],
+   "area": 0.03
+  },
+  {
+   "panel": 9,
+   "beat": "B086.2",
+   "img": "p09.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles.",
+    "Millions of sentences, said in multiple languages."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.45,
+      0.265
+     ],
+     "words": 15
+    },
+    {
+     "box": [
+      0.465,
+      0.03,
+      0.895,
+      0.202
+     ],
+     "words": 7
+    }
+   ],
+   "area": 0.176
+  },
+  {
+   "panel": 10,
+   "beat": "B086.3",
+   "img": "p10.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Each pair is a small equation the directions have to satisfy.",
+    "Like in algebra, one equation can't pin the unknowns down. Millions can."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.399,
+      0.202
+     ],
+     "words": 11
+    },
+    {
+     "box": [
+      0.418,
+      0.03,
+      0.849,
+      0.202
+     ],
+     "words": 12
+    }
+   ],
+   "area": 0.14
+  },
+  {
+   "panel": 11,
+   "beat": "B086.3",
+   "img": "p11.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.435,
+      0.265
+     ],
+     "words": 17
+    }
+   ],
+   "area": 0.098
+  },
+  {
+   "panel": 12,
+   "beat": "B086.4",
+   "img": "p12.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Most people first met language models as chatbots.",
+    "We can also see them as text calculators: keep the meaning, change the language."
+   ],
+   "tags": [
+    "English",
+    "Spanish"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.458,
+      0.202
+     ],
+     "words": 8
+    },
+    {
+     "box": [
+      0.285,
+      0.321,
+      0.697,
+      0.473
+     ],
+     "words": 14
+    }
+   ],
+   "area": 0.138
+  },
+  {
+   "panel": 13,
+   "beat": "B086.5",
+   "img": "p13.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+   ],
+   "tags": [
+    "Attention Is All You Need",
+    "Google · 2017"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.446,
+      0.265
+     ],
+     "words": 15
+    }
+   ],
+   "area": 0.1
+  },
+  {
+   "panel": 14,
+   "beat": "B086.6",
+   "img": "p14.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "But translation is just one thing a text calculator can do.",
+    "Every relationship we add pins the directions down a little more."
+   ],
+   "tags": [],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.414,
+      0.202
+     ],
+     "words": 11
+    },
+    {
+     "box": [
+      0.473,
+      0.03,
+      0.863,
+      0.202
+     ],
+     "words": 11
+    }
+   ],
+   "area": 0.136
+  },
+  {
+   "panel": 15,
+   "beat": "B086.6",
+   "img": "p15.jpg",
+   "src": "panels_v3.py (code-rendered 3D, 03:47 rules)",
+   "visual": "new",
+   "balloons": [
+    "Back in English, let's see what else it can calculate."
+   ],
+   "tags": [
+    "English"
+   ],
+   "balloon_boxes": [
+    {
+     "box": [
+      0.02,
+      0.03,
+      0.446,
+      0.202
+     ],
+     "words": 10
+    }
+   ],
+   "area": 0.074
+  }
+ ]
+}

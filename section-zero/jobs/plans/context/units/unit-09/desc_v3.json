@@ -1,0 +1,1045 @@
+{
+ "version": "v3",
+ "clock": "unit clock = live audio layer (compartment mirror v99, resolved by scene_sequence): unit-09 film 676.003-755.000 s; t0/t1 = speech onset/end (lead_s/tail_s values), film_t0/film_t1 alongside; row 11236 takes",
+ "panels": [
+  {
+   "panel": 1,
+   "beat": "B083",
+   "balloons": [
+    "Let's carry one idea out of English: the one we started with, boat."
+   ],
+   "balloon_text": [
+    "Let's carry one idea out of English: the one we started with, boat."
+   ],
+   "t0": 0.25,
+   "t1": 4.394,
+   "frame_t": 2.322,
+   "img": "p01.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Opens where Unit 8 ended (English direction tagged): camera settles in English local space at the tip of the thick gold English tube arrow; the yellow boat arrow (the idea we started with) lifts out of its cluster, tag boat, small wireframe boat at its tip.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:6",
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.5,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.462,
+     0.202
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p01.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 676.253,
+   "film_t1": 680.398
+  },
+  {
+   "panel": 2,
+   "beat": "B083.1",
+   "balloons": [
+    "The idea stays the same."
+   ],
+   "balloon_text": [
+    "The idea stays the same."
+   ],
+   "t0": 4.844,
+   "t1": 6.789,
+   "frame_t": 5.816,
+   "img": "p02.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The carry, first half (~2 s, faster than the Unit 7 house move): the boat arrow slides down the English shared direction toward the one shared origin, dotted trail behind; spoken line fills the travel.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:7",
+   "note": "",
+   "keepout": [
+    [
+     0.625,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.5,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.313,
+     0.139
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p02.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 680.848,
+   "film_t1": 682.792
+  },
+  {
+   "panel": 3,
+   "beat": "B083.1",
+   "balloons": [
+    "Only the language it travels through changes."
+   ],
+   "balloon_text": [
+    "Only the language it travels through changes."
+   ],
+   "t0": 6.789,
+   "t1": 8.734,
+   "frame_t": 7.761,
+   "img": "p03.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The carry, second half (~2 s): through the shared origin and out along the Spanish (orange) direction toward its local cluster; English and Spanish tags on the two directions.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:7",
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.5,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.5,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.436,
+     0.202
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p03.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 682.792,
+   "film_t1": 684.737
+  },
+  {
+   "panel": 4,
+   "beat": "B084",
+   "balloons": [
+    "Barco.",
+    "Same idea, same direction, in Spanish."
+   ],
+   "balloon_text": [
+    "Barco.",
+    "Same idea, same direction, in Spanish."
+   ],
+   "t0": 9.184,
+   "t1": 12.702,
+   "frame_t": 10.943,
+   "img": "p04.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Lands in Spanish local space: the yellow arrow settles onto the Spanish word arrow and they glow as one; tag barco appears at the shared tip.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:8",
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.125,
+     0.139
+    ],
+    [
+     0.02,
+     0.168,
+     0.448,
+     0.278
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p04.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 685.187,
+   "film_t1": 688.705
+  },
+  {
+   "panel": 5,
+   "beat": "B085",
+   "balloons": [
+    "That trip is a translation."
+   ],
+   "balloon_text": [
+    "That trip is a translation."
+   ],
+   "t0": 13.152,
+   "t1": 14.773,
+   "frame_t": 13.962,
+   "img": "p05.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Hold: both local spaces (English left, Spanish right) sit at the tips of their lit tube directions from the shared origin, a soft arc links boat and barco: that trip = translation.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:9",
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.625,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.326,
+     0.139
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p05.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 689.155,
+   "film_t1": 690.777
+  },
+  {
+   "panel": 6,
+   "beat": "B085.1",
+   "balloons": [],
+   "balloon_text": [],
+   "t0": 14.973,
+   "t1": 17.973,
+   "frame_t": 16.473,
+   "img": "p06.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Silent ~3 s pullback: both local clusters fade into single averaged points at their tips; new language directions fade in around the origin (teal, lilac, pink, green), words pop at their tips, directions settle into loose families (picture only, never narrated).",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:10",
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.625,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p06.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 690.977,
+   "film_t1": 693.977
+  },
+  {
+   "panel": 7,
+   "beat": "B086",
+   "balloons": [
+    "Every language has a direction of its own,",
+    "and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+   ],
+   "balloon_text": [
+    "Every language has a direction of its own,",
+    "and the same idea waits in each of them: bateau, Boot, fune, ghayegh."
+   ],
+   "t0": 18.223,
+   "t1": 25.017,
+   "frame_t": 21.62,
+   "img": "p07.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): The boat idea lights at each language tip as it is named: bateau (French, teal), Boot (German, lilac), fune (Japanese, pink), ghayegh (Persian, green), with barco and boat already lit; each tip gets a tiny wireframe boat.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:11",
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.5,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.439,
+     0.202
+    ],
+    [
+     0.566,
+     0.03,
+     0.945,
+     0.195
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p07.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 694.227,
+   "film_t1": 701.02
+  },
+  {
+   "panel": 8,
+   "beat": "B086.1",
+   "balloons": [
+    "This is language space."
+   ],
+   "balloon_text": [
+    "This is language space."
+   ],
+   "t0": 25.467,
+   "t1": 26.501,
+   "frame_t": 25.984,
+   "img": "p08.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Wide reveal: dozens of language directions in families from one origin; the naming line lands on the whole picture.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:12",
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.295,
+     0.139
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p08.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 701.47,
+   "film_t1": 702.504
+  },
+  {
+   "panel": 9,
+   "beat": "B086.2",
+   "balloons": [
+    "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles.",
+    "Millions of sentences, said in multiple languages."
+   ],
+   "balloon_text": [
+    "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles.",
+    "Millions of sentences, said in multiple languages."
+   ],
+   "t0": 26.951,
+   "t1": 34.908,
+   "frame_t": 30.93,
+   "img": "p09.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Sentence pairs stream as strings of beads between language tips (books, laws, websites, subtitles): the training data, no hand-drawn directions.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:13",
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.45,
+     0.265
+    ],
+    [
+     0.465,
+     0.03,
+     0.895,
+     0.202
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p09.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 702.954,
+   "film_t1": 710.911
+  },
+  {
+   "panel": 10,
+   "beat": "B086.3",
+   "balloons": [
+    "Each pair is a small equation the directions have to satisfy.",
+    "Like in algebra, one equation can't pin the unknowns down. Millions can."
+   ],
+   "balloon_text": [
+    "Each pair is a small equation the directions have to satisfy.",
+    "Like in algebra, one equation can't pin the unknowns down. Millions can."
+   ],
+   "t0": 35.358,
+   "t1": 43.289,
+   "frame_t": 39.323,
+   "img": "p10.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Every direction wobbles (ghost copies at nearby angles): each streamed pair becomes a thread pulling two directions; one thread cannot fix them.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:14",
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.399,
+     0.202
+    ],
+    [
+     0.418,
+     0.03,
+     0.849,
+     0.202
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p10.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 711.361,
+   "film_t1": 719.292
+  },
+  {
+   "panel": 11,
+   "beat": "B086.3",
+   "balloons": [
+    "Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+   ],
+   "balloon_text": [
+    "Training is that solving, and because languages lean so alike, each pair tightens many directions at once."
+   ],
+   "t0": 43.289,
+   "t1": 51.219,
+   "frame_t": 47.254,
+   "img": "p11.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Millions of threads pull taut: ghosts collapse, each direction becomes one crisp line; because languages lean alike, one pair tightens several directions at once.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:14",
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.435,
+     0.265
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p11.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 719.292,
+   "film_t1": 727.222
+  },
+  {
+   "panel": 12,
+   "beat": "B086.4",
+   "balloons": [
+    "Most people first met language models as chatbots.",
+    "We can also see them as text calculators: keep the meaning, change the language."
+   ],
+   "balloon_text": [
+    "Most people first met language models as chatbots.",
+    "We can also see them as text calculators: keep the meaning, change the language."
+   ],
+   "t0": 51.669,
+   "t1": 59.831,
+   "frame_t": 55.75,
+   "img": "p12.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): A faint chat-bubble outline (how most people met language models) gives way to a calculator outline: a sentence (bead string) is carried from the English tip to the Spanish tip — keep the meaning, change the language.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:15",
+   "note": "",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.75,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.458,
+     0.202
+    ],
+    [
+     0.285,
+     0.321,
+     0.697,
+     0.473
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p12.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 727.672,
+   "film_t1": 735.834
+  },
+  {
+   "panel": 13,
+   "beat": "B086.5",
+   "balloons": [
+    "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+   ],
+   "balloon_text": [
+    "In fact, the 2017 Google paper behind today's language models was first tested on translation."
+   ],
+   "t0": 60.281,
+   "t1": 66.425,
+   "frame_t": 63.353,
+   "img": "p13.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Brief card: a bent paper slab with thickness, lit in three strips, Attention Is All You Need · Google · 2017, with the translation arc behind it (the paper was first tested on translation). Card is code-lettered; it leaves within the beat.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:16",
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.446,
+     0.265
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p13.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 736.284,
+   "film_t1": 742.429
+  },
+  {
+   "panel": 14,
+   "beat": "B086.6",
+   "balloons": [
+    "But translation is just one thing a text calculator can do.",
+    "Every relationship we add pins the directions down a little more."
+   ],
+   "balloon_text": [
+    "But translation is just one thing a text calculator can do.",
+    "Every relationship we add pins the directions down a little more."
+   ],
+   "t0": 66.875,
+   "t1": 72.772,
+   "frame_t": 69.823,
+   "img": "p14.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): New pins and threads are added around the origin, including in directions that are not translation pairs: every relationship pins the directions down further.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:17",
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.414,
+     0.202
+    ],
+    [
+     0.473,
+     0.03,
+     0.863,
+     0.202
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p14.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 742.879,
+   "film_t1": 748.775
+  },
+  {
+   "panel": 15,
+   "beat": "B086.6",
+   "balloons": [
+    "Back in English, let's see what else it can calculate."
+   ],
+   "balloon_text": [
+    "Back in English, let's see what else it can calculate."
+   ],
+   "t0": 72.772,
+   "t1": 78.797,
+   "frame_t": 75.785,
+   "img": "p15.jpg",
+   "visual": "new",
+   "moves": "NEW VISUAL (not yet in film): Push forward along the English direction to its local cluster; all other languages fade into the dark → next unit opens back in English.",
+   "src": "units/unit-09/TRANSCRIPT_LOCKED.md:17",
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.446,
+     0.202
+    ]
+   ],
+   "keepout_src": "make_desc_v3.py: content-mask boxes from panels_v3/p15.jpg, balloon_boxes masked out (panels_v3.json)",
+   "film_t0": 748.775,
+   "film_t1": 754.8
+  }
+ ],
+ "beats": {
+  "B083": {
+   "text": "Let's carry one idea out of English: the one we started with, boat.",
+   "t0": 0.25,
+   "t1": 4.394,
+   "film_t0": 676.253,
+   "film_t1": 680.398,
+   "beat_start": 676.003,
+   "beat_end": 680.598,
+   "syl": 17,
+   "line": 6
+  },
+  "B083.1": {
+   "text": "The idea stays the same. Only the language it travels through changes.",
+   "t0": 4.844,
+   "t1": 8.734,
+   "film_t0": 680.848,
+   "film_t1": 684.737,
+   "beat_start": 680.598,
+   "beat_end": 684.937,
+   "syl": 17,
+   "line": 7
+  },
+  "B084": {
+   "text": "Barco. Same idea, same direction, in Spanish.",
+   "t0": 9.184,
+   "t1": 12.702,
+   "film_t0": 685.187,
+   "film_t1": 688.705,
+   "beat_start": 684.937,
+   "beat_end": 688.905,
+   "syl": 12,
+   "line": 8
+  },
+  "B085": {
+   "text": "That trip is a translation.",
+   "t0": 13.152,
+   "t1": 14.773,
+   "film_t0": 689.155,
+   "film_t1": 690.777,
+   "beat_start": 688.905,
+   "beat_end": 690.977,
+   "syl": 7,
+   "line": 9
+  },
+  "B085.1": {
+   "text": "(silent, ~3 s)",
+   "t0": 14.973,
+   "t1": 17.973,
+   "film_t0": 690.977,
+   "film_t1": 693.977,
+   "beat_start": 690.977,
+   "beat_end": 693.977,
+   "syl": 0,
+   "line": 10
+  },
+  "B086": {
+   "text": "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh.",
+   "t0": 18.223,
+   "t1": 25.017,
+   "film_t0": 694.227,
+   "film_t1": 701.02,
+   "beat_start": 693.977,
+   "beat_end": 701.22,
+   "syl": 30,
+   "line": 11
+  },
+  "B086.1": {
+   "text": "This is language space.",
+   "t0": 25.467,
+   "t1": 26.501,
+   "film_t0": 701.47,
+   "film_t1": 702.504,
+   "beat_start": 701.22,
+   "beat_end": 702.704,
+   "syl": 5,
+   "line": 12
+  },
+  "B086.2": {
+   "text": "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages.",
+   "t0": 26.951,
+   "t1": 34.908,
+   "film_t0": 702.954,
+   "film_t1": 710.911,
+   "beat_start": 702.704,
+   "beat_end": 711.111,
+   "syl": 37,
+   "line": 13
+  },
+  "B086.3": {
+   "text": "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once.",
+   "t0": 35.358,
+   "t1": 51.219,
+   "film_t0": 711.361,
+   "film_t1": 727.222,
+   "beat_start": 711.111,
+   "beat_end": 727.422,
+   "syl": 62,
+   "line": 14
+  },
+  "B086.4": {
+   "text": "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language.",
+   "t0": 51.669,
+   "t1": 59.831,
+   "film_t0": 727.672,
+   "film_t1": 735.834,
+   "beat_start": 727.422,
+   "beat_end": 736.034,
+   "syl": 31,
+   "line": 15
+  },
+  "B086.5": {
+   "text": "In fact, the 2017 Google paper behind today's language models was first tested on translation.",
+   "t0": 60.281,
+   "t1": 66.425,
+   "film_t0": 736.284,
+   "film_t1": 742.429,
+   "beat_start": 736.034,
+   "beat_end": 742.629,
+   "syl": 27,
+   "line": 16
+  },
+  "B086.6": {
+   "text": "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate.",
+   "t0": 66.875,
+   "t1": 78.797,
+   "film_t0": 742.879,
+   "film_t1": 754.8,
+   "beat_start": 742.629,
+   "beat_end": 755.0,
+   "syl": 47,
+   "line": 17
+  }
+ },
+ "keepout_method": "content boxes balloons must not cover, measured by make_desc_v3.py from panels_v3 lettered balloon placement; 0 overlaps with balloon_boxes"
+}
