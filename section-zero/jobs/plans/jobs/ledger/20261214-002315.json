@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TEAMWORK-AUDIT96-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-AUDIT96-1214.md",
+   "jobs/ctx/31943.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-AUDIT96-1214.md": [
+    0,
+    290
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit96 done-unreviewed",
+  "enqueued_at": 1797225379.0410016
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-0020 liaison nudge dl00:40, no new n after n-1144",
+  "enqueued_at": 1797225630.152486
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT93",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/31006.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher ok4 wrong2 effective yes",
+  "enqueued_at": 1797225636.480132
+ },
+ {
+  "job_id": "UPDF-U14-NARR-FWD2233-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/UPDF-U14-NARR-FWD2233-1213.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok5 wrong0 U14 narration PDF rendered",
+  "enqueued_at": 1797225646.9956012
+ },
+ {
+  "job_id": "STRATEGY-2226",
+  "author": "ravi",
+  "files": [
+   "context/reports/STRATEGY-2226.md",
+   "jobs/ctx/STRATEGY-2226-R.md",
+   "jobs/ctx/STRATEGY-2226.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "STRATEGY-2226.md": [
+    3985,
+    4580
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective:no ok3/wrong1, redo STRATEGY-2226-R lane dispatcher",
+  "enqueued_at": 1797225664.1657715
+ },
+ {
+  "job_id": "LEARN-2113",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/27137.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 27137 effective yes ok4 wrong0",
+  "enqueued_at": 1797225761.6460729
+ },
+ {
+  "job_id": "CTX-C-B078-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12510.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 12510 effective yes ok4 wrong0 B078 gaps_open0",
+  "enqueued_at": 1797225770.2098472
+ },
+ {
+  "job_id": "SYNC-MERGE-0023",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/19800.md",
+   "jobs/ctx/ESC-FIRST-2240.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

@@ -20,3 +20,9 @@ Hadi 22:26: supervising strategy must be dynamic, re-decided every TLDR, thresho
 
 ## Check
 By 23:45 EST: ≥2 strategy-recs from different lanes in HQ (already true) AND backlog slope ≤0 or mode stepped; main TLDR adopts/rejects each rec with a reason. F5 chart must include R-DYNAMIC-STRATEGY + R-SUPERVISION bars (open-only rule) — TLDR-owned, noted for main, not done here.
+
+consumer-check: python3 plans/context/strategy.py --dry → ELEVATED backlog 49 slope -74.3/h oldest 1.8h dispatcher review slots 2/4 (reviewer run 2026-12-14 00:21 EST); --test STRATEGY-TEST PASS
+consumer-check: python3 plans/context/strategy.py --dry
+🧭 review ELEVATED (backlog 49, -72.6/h, proj 49, oldest 1.8h) · dispatcher review slots 2/4 · lanes ≥1/run · minting normal
+  → FLOOD context: claimable 42 > 2 h of work → no new context rows; dispatcher overflow takes oldest
+  → FLOOD noema: claimable 271 > 2 h of work → no new noema rows; dispatcher overflow takes oldest
