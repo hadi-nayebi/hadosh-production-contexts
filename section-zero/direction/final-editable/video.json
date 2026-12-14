@@ -85,7 +85,7 @@
   "revision": "04414aa3f4279e58f9a2d3d007753f9d7b3b1420",
   "sha256": "c950359cd99632132d0e7b171bcbafc4b24f894bc40ea79992e484beb4f82f31"
  },
- "versions": {"default":"A","labels":{"A":"Revised","B":"Earlier"},"scopes":["beat","unit"]},
+ "versions": {"default":"A","automatic":true,"leadSeconds":5,"replaySeconds":5,"scopes":["scene","beat","unit"]},
  "assetHashes": {
   "assets/arithmetic-first/left-jaw-shadow.png": "90b7bab6d0bb8400b2ba38856b5018c41a4b71d710b1ee69a5800dfcf2807db6",
   "assets/arithmetic-first/left-jaw.webp": "eb2d445b43f9aeb35e75be5a901b5a346dad8cb9622549b61d3ae0c2a189c9ec",

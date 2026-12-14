@@ -29,10 +29,7 @@ rows.forEach((u,i)=>{
   assert(!('duration' in u||'sourceFrameRange' in u||'visualTimeline' in u));
   const src=v.units[i].src;collect(u,src);
   for(const f of u.layerFiles||[])json(path.posix.join(path.posix.dirname(src),f));
-  const alt=u.comparison;
-  assert.equal(alt.from,u.beats[0].id);assert.equal(alt.through,u.beats.at(-1).id);
-  assert.equal(alt.rejoin,rows[i+1]?.beats[0].id??null);
-  box.patchPicture(u,alt.patches);
+  if(u.comparison)assert(u.comparison.windows?.length,'Comparison has no range '+u.id);
 });
 assert.equal(assets.size,Object.keys(v.assetHashes).length,'Unreferenced hashes');
 // Geometric invariants are authored with the display that owns the tracks.
@@ -72,7 +69,22 @@ function checkDisplay(display) {
     }else throw Error('Unknown geometric test '+test.kind);
   }
 }
-for(const u of rows)for(const n of u.root.children)checkDisplay(n.display);
+function validatePicture(u){
+  for(const n of u.root.children)checkDisplay(n.display);
+  const rule=guard.retired?.[u.id];
+  if(!rule)return;
+  function walk(n){
+    if(!n||typeof n!=='object')return;
+    assert(!rule.ids.includes(n.id),'Retired object '+n.id);
+    if(typeof n.text==='string'){
+      const label=n.text.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+      assert(!rule.labels.includes(label),'Retired overlay '+n.text);
+    }
+    for(const child of Object.values(n))walk(child);
+  }
+  for(const field of ['root','tracks','cues'])walk(u[field]);
+}
+for(const u of rows)validatePicture(u);
 
 function validate(data) {
   const plan=box.sequence(data,v.fps);
@@ -129,7 +141,47 @@ function checkCaptions(clock) {
   }
 }
 checkCaptions(plan);
-checkCaptions(box.sequence(rows,v.fps,()=>true));
+// Test every published choice with the same beat, caption and sound schedule.
+const windows=box.reviewWindows(rows,plan,v.versions);
+let visuals=0;
+for(const w of windows){
+  const u=rows.find(r=>r.id===w.unitId);
+  assert(w.before>=0&&w.to<=plan.duration,'Truncated notice '+w.from);
+  assert.equal(box.reviewAt(windows,w.start).phase,'live');
+  assert.equal(box.reviewAt(windows,w.end-.001).phase,'live');
+  for(const [start,phase,length] of [[w.before,'before',v.versions.leadSeconds],[w.end,'after',v.versions.replaySeconds]]){
+    for(let i=0;i<length;i++){
+      const state=box.reviewAt(windows,start+i+.01);
+      assert.equal(state.phase,phase);assert.equal(state.count,length-i);
+      assert.equal(state.item.from,w.from);
+    }
+  }
+  assert.equal(box.reviewAt(windows,w.to)?.item===w,false);
+  const pictures=new Set();
+  for(const code of w.options){
+    const view=code===v.versions.default?u:box.patchPicture(u,w.patches[code]);
+    const key=digest([view.root,view.tracks,view.cues]);
+    assert(!pictures.has(key),'Duplicate picture '+w.from+' '+code);
+    pictures.add(key);
+    validatePicture(view);
+    assert.deepEqual(view.beats,u.beats);
+    assert.deepEqual(view.assets,u.assets);
+    visuals++;
+  }
+}
+for(const [id,rule] of Object.entries(guard.retired||{})){
+  const u=rows.find(r=>r.id===id);
+  for(const node of [{id:rule.ids[0]},{text:rule.labels[0]+'?'}]){
+    const bad=structuredClone(u);bad.root.children.push(node);
+    assert.throws(()=>validatePicture(bad),/Retired/);
+  }
+}
+if(windows.length){
+  const bad=structuredClone(rows),w=windows[0];
+  const patch=bad.find(r=>r.id===w.unitId).comparison.windows[0].patches;
+  Object.values(patch)[0].push({path:['beats',0,'pauseAfter'],value:0});
+  assert.throws(()=>box.reviewWindows(bad,plan,v.versions),/picture changes/);
+}
 
 const pick=rows.flatMap(u=>u.beats).find(b=>b.id===guard.testBeat);
 function reject(fn,pattern){
@@ -149,12 +201,16 @@ for(let i=0;i<plan.timeline.length;i++){
   assert.deepEqual(before.picture,after.picture);
 }
 assert.equal(later.frameCount-plan.frameCount,v.fps);
-for(const b of plan.timeline){
-  const alt=box.sequence(rows,v.fps,(u,r)=>r.id===b.id);
-  assert.equal(alt.timeline.filter(t=>t.alt).length,1);
-  assert.equal(alt.byId.get(b.id).startFrame,b.startFrame);
-}
+// Check that the comparison schedule follows upstream edits instead of stale seconds.
+const movedWindows=box.reviewWindows(moved,later,v.versions);
+windows.forEach((w,i)=>{
+  for(const key of ['start','end']){
+    const beat=plan.byId.get(key==='start'?w.from:w.through);
+    const shift=beat[key]>=plan.timeline[pivot].end?1:0;
+    assert(Math.abs(movedWindows[i][key]-w[key]-shift)<.0001,'Stale comparison '+w.from);
+  }
+});
 if(process.argv.includes('--files'))console.log([...files].sort().join('\n'));
 else console.log(JSON.stringify({files:files.size,assets:assets.size,units:rows.length,beats:plan.timeline.length,
-  frames:plan.frameCount,seconds:plan.duration,gaps:checked,minGap,variantsChecked:plan.timeline.length,
-  negativeControls:['changed word rejected','delayed voice rejected'],oneSecondShift:'verified'},null,2));
+  frames:plan.frameCount,seconds:plan.duration,gaps:checked,minGap,comparisons:windows.length,picturesChecked:visuals,
+  negativeControls:['changed word rejected','delayed voice rejected','retired elements rejected','timing patch rejected'],oneSecondShift:'verified'},null,2));
