@@ -195,6 +195,15 @@
         "sine"
        ],
        [
+        92.2,
+        [
+         428.04,
+         56.04,
+         -38.34
+        ],
+        "sine"
+       ],
+       [
         93.6,
         [
          388,
@@ -353,6 +362,15 @@
         ]
        ],
        [
+        92.2,
+        [
+         397.12,
+         20,
+         -102.99
+        ],
+        "sine"
+       ],
+       [
         93.6,
         [
          400,
@@ -381,7 +399,8 @@
        ]
       ],
       "why": "the camera travels downstream with the river and stops at each job, square to its card and still while it is read; it ends tilting down toward the city. Each hold lasts until its card has faded below reading opacity, so no text is ever read while it shrinks or slides away. From 73 s it follows the token stream into the month cube that forms over the city (L15), circles it slowly through \"think about it\", cranes up and back on \"industrialization\" to see the city under the two fans of power (L17), turns back to the cube on \"what set this in motion\", then follows the amber thread past the cube and down into the dark city beyond it and through one lit window (L18): a true push-through, the facade passing the lens while the room behind it holds. It ends centred on the lit window 6 units off the facade at 96.7 s, as 'attention' is spoken: the opening (7.92 units) just overfills the frame (7.77 at that distance), so the frame is all room, and the room plate there is drawn at exactly the size the desk chapter opens on; the cut is invisible.",
-      "why_75_92": "75-92 s: the camera rises over the city and then makes one slow push straight down its own axis toward T (1.25x closer by 91.6 s): the city plate (tools/blender/u2_city.py) is rendered from the 76.4 s position, so a push along the same axis keeps the plate and the 3D tokens in register; the frame holds the industrial district (left) and the hanging month cube (right) together for both fans (review 2, blocker 5); the target drifts 5.9 units to the right of T by 91.6 s, a pan of 4.7 degrees: a pure turn of the camera moves every depth alike, so the plate stays in register, and it leaves room right of the cube for 'cognitive power' inside title-safe"
+      "why_75_92": "75-92 s: the camera rises over the city and then makes one slow push straight down its own axis toward T (1.25x closer by 91.6 s): the city plate (tools/blender/u2_city.py) is rendered from the 76.4 s position, so a push along the same axis keeps the plate and the 3D tokens in register; the frame holds the industrial district (left) and the hanging month cube (right) together for both fans (review 2, blocker 5); the target drifts 5.9 units to the right of T by 91.6 s, a pan of 4.7 degrees: a pure turn of the camera moves every depth alike, so the plate stays in register, and it leaves room right of the cube for 'cognitive power' inside title-safe",
+      "why_92_94": "91.6-92.2 s: the camera holds still while the city plate and its light layers fade, because the plate is a picture taken from this exact camera and would slide out of register the moment the camera translated; the fans retract by 91.6 s so no stream hangs in the air when the camera cranes down to the skyline at 92.2-93.6 s (review 3 pre-check: at 93.1-93.6 s the plate ghosted out of register and the amber streams dangled over the skyline)"
      },
      "fog": {
       "near": 90,
@@ -568,11 +587,11 @@
           "inoutquint"
          ],
          [
-          92.6,
+          91.6,
           1
          ],
          [
-          93.8,
+          92.2,
           0,
           "inoutquint"
          ]
@@ -622,11 +641,11 @@
           "inoutquint"
          ],
          [
-          92.3,
+          91.4,
           1
          ],
          [
-          93.4,
+          92.1,
           0,
           "inoutquint"
          ]
@@ -677,11 +696,11 @@
           "inoutquint"
          ],
          [
-          92.3,
+          91.4,
           1
          ],
          [
-          93.4,
+          92.1,
           0,
           "inoutquint"
          ]
@@ -732,11 +751,11 @@
           "inoutquint"
          ],
          [
-          92.3,
+          91.4,
           1
          ],
          [
-          93.4,
+          92.1,
           0,
           "inoutquint"
          ]
@@ -787,11 +806,11 @@
           "inoutquint"
          ],
          [
-          92.3,
+          91.4,
           0.75
          ],
          [
-          93.4,
+          92.1,
           0,
           "inoutquint"
          ]
@@ -833,11 +852,11 @@
           "inoutquint"
          ],
          [
-          92.3,
+          91.4,
           1
          ],
          [
-          93.4,
+          92.1,
           0,
           "inoutquint"
          ]
@@ -1368,7 +1387,9 @@
          "style": {
           "size": 84,
           "color": "#8a6a3a"
-         }
+         },
+         "texture": true,
+         "why_texture": "the magnifier is a glyph used as an icon in the search bar, not a word to read; it carries no information the query beside it does not (the motion-graphics skill: texture text is marked as texture)"
         },
         {
          "type": "typewriter",
@@ -1406,12 +1427,19 @@
          "text": "The Moon is about 384,400 km from Earth, on average.",
          "why": "a true answer (mean Earth-Moon distance, NASA); the film never shows a wrong fact",
          "style": {
-          "size": 88
+          "size": 88,
+          "color": "#ffffff",
+          "shadow": [
+           "rgba(6,12,28,0.95)",
+           30,
+           3
+          ]
          },
          "out": {
           "at": 55.05,
           "dur": "quick"
-         }
+         },
+         "why_contrast": "pure white with a deeper navy shadow: the cream answer measured 3.6-4.5:1 at 53-54 s against the screen's bright upper-left reflection (r4-contrast.md); WCAG 2.2 SC 1.4.3 needs 4.5:1"
         },
         {
          "type": "group",
@@ -2055,6 +2083,10 @@
          "steps": [
           [
            -1000000000,
+           ""
+          ],
+          [
+           63.05,
            "Where is the station?"
           ],
           [
@@ -2067,7 +2099,8 @@
          "out": {
           "at": 65.6,
           "dur": "quick"
-         }
+         },
+         "why_steps": "the flaps sit blank while the camera pans to the board (62.3-63.1 s) and turn to English as it settles on 'one language': text that rides in from off the frame edge fails title-safe and is too small mid-pan (r4-text.md)"
         },
         {
          "type": "text",
@@ -2081,6 +2114,11 @@
          "out": {
           "at": "@L13.read-0.45",
           "dur": "quick"
+         },
+         "in": {
+          "at": 63.05,
+          "dur": "std",
+          "preset": "rise"
          }
         },
         {
@@ -2368,8 +2406,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2421,8 +2459,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2474,8 +2512,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2527,8 +2565,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2580,8 +2618,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2633,8 +2671,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2686,8 +2724,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2739,8 +2777,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2792,8 +2830,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2845,8 +2883,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2898,8 +2936,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -2951,8 +2989,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 91.2,
-        "dur": "slow"
+        "at": 90.6,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3004,8 +3042,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3056,8 +3094,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3108,8 +3146,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3160,8 +3198,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3212,8 +3250,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3264,8 +3302,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3316,8 +3354,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3368,8 +3406,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3420,8 +3458,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3472,8 +3510,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3524,8 +3562,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3576,8 +3614,8 @@
         "preset": "fade"
        },
        "out": {
-        "at": 92.4,
-        "dur": "slow"
+        "at": 90.9,
+        "dur": "std"
        },
        "formations": [
         {
@@ -3630,7 +3668,7 @@
         "preset": "rise"
        },
        "out": {
-        "at": 91.2,
+        "at": 90.6,
         "dur": "std"
        },
        "why": "names the cold fan above the power station's stacks when the narration does"
@@ -3652,7 +3690,7 @@
         "preset": "rise"
        },
        "out": {
-        "at": 91.4,
+        "at": 90.9,
         "dur": "std"
        },
        "why": "names the amber fan beside the cube when the narration does",

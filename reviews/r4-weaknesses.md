@@ -229,3 +229,16 @@ Resolved: the fix is in this cut, at the time given. Answered: handled another w
 | W098 | resolved | reviews/r4-gate.md has a story check per beat |
 | W099 | resolved | phone-width sheet in reviews/r4-evidence |
 | W100 | resolved | a fresh reviewer agent runs the gate |
+
+## Found by the independent gates, and fixed
+
+The fresh reviewer (W100) found weaknesses this list had marked resolved too early. Each was fixed and re-checked in a new render.
+
+| Review 2 blocker | Fix | Where |
+|---|---|---|
+| 1 · flat UI cards at 6.5–13.7, 52–55.5, 58.3–65.5 s | the token tiles float alone; the jobs are rendered objects (a laptop, a tablet, a printed sheet, a station departure board) lit in the river's night | `tools/blender/u2_objects.py`, `units/u1` `n02-card`, `units/u2` `p-search`, `p-voice`, `p-doc`, `p-translate` |
+| 2 · the word loop crossed its own words | the loop runs around the words; the text check now fails any swarm tile drawn over a word | `units/u1`, `tools/qa/text_check.py` |
+| 3 · the window in and out were a flat panel and a dissolve | a 2017 office front rendered in Blender (wide and close plates), the camera passes through the hero window and cuts between identical frames | `tools/blender/u3_facade.py`, `tools/assets/window_layers.py`, `units/u2`, `units/u3`, `units/u4` |
+| 4 · the series stage names were too small for a phone | a larger tier | `units/u4` |
+| 5 · 75–92 s repeated chapter one; physical power was a thin fan; the cube about 6% of the width | the city from above (`tools/blender/u2_city.py`): the token network lights the streets ring by ring as the month cube gathers over the city; a power station and works by the river light cold blue on "physical power" with a twelve-stream fan from its stacks; a matching amber fan from the cube; the network brightens across the city on "cognitive power"; the cube at 18–20% of the width | `units/u2` `city-*`, `phys-*`, `cog-*`, camera |
+| 6 · the public-text cube read 0.48–0.54 of the month cube's side, not 0.454 | placed at the month cube's depth; measured on screen with `tools/qa/cube_ratio.py` | `units/u1` |

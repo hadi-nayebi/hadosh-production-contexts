@@ -207,7 +207,7 @@ const Q = (() => {
         if (!this._mbL || this._mbL.width !== W || this._mbL.height !== H) { this._mbL = mk(); this._mbA = mk(); }
         const L = this._mbL.getContext('2d'), Acc = this._mbA.getContext('2d'); const m = ctx.getTransform();
         L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, W, H); L.setTransform(m); L.filter = 'none'; L.globalAlpha = 1; L.globalCompositeOperation = 'source-over';
-        n._mbPass = true; try { this.node(L, n, t, parentAlpha); } finally { n._mbPass = false; }
+        n._mbPass = true; const sm0 = this._smear || 0; this._smear = Math.max(sm0, mb*Math.hypot(m.a, m.b)); try { this.node(L, n, t, parentAlpha); } finally { n._mbPass = false; this._smear = sm0; }
         Acc.setTransform(1, 0, 0, 1, 0, 0); Acc.clearRect(0, 0, W, H); Acc.globalCompositeOperation = 'lighter'; Acc.globalAlpha = 1/N;
         for (let k = 0; k < N; k++) { const s0 = -mb/2 + mb*k/(N-1); Acc.drawImage(this._mbL, m.a*s0, m.b*s0); }
         Acc.globalCompositeOperation = 'source-over'; Acc.globalAlpha = 1;
@@ -238,7 +238,7 @@ const Q = (() => {
       if (!this.qa || n.texture) return; const m = ctx.getTransform(); const k = Math.hypot(m.a, m.b);
       const p = (px, py) => [m.a*px + m.c*py + m.e, m.b*px + m.d*py + m.f];
       const [x0,y0] = p(x, y - size*0.78), [x1,y1] = p(x + w, y + size*0.22);
-      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0,y0,x1-x0,y1-y0]});
+      this.qa.push({id: n.id || null, tier: n.tier || null, text, px: size*k, alpha: ctx.globalAlpha, box: [x0,y0,x1-x0,y1-y0], smear: this._smear || 0});   // smear: px of whip-pan motion blur on screen
     }
   }
 

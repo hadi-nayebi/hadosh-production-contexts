@@ -1729,7 +1729,9 @@
       "at": 34.2,
       "dur": "quick"
      },
-     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe)"
+     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe)",
+     "dx": -40,
+     "why_dx": "nudged 40 px left of the cube's centre line (still under its front face): with the public-text label beside it the two read as one line 45 px apart at 31-37 s; 145 px now"
     },
     {
      "type": "label3d",
@@ -1773,7 +1775,9 @@
       "at": 34.2,
       "dur": "quick"
      },
-     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe); it names the Epoch AI figure exactly: an estimate of the usable stock, not all public text"
+     "why": "sits clear below its cube (the camera frames the pair 1 unit lower to make room inside title-safe); it names the Epoch AI figure exactly: an estimate of the usable stock, not all public text",
+     "dx": 60,
+     "why_dx": "nudged 60 px right: the label is wider than its small cube and ran to 45 px from 'Google, one month'; it still ends inside title-safe (about 1685 px)"
     }
    ],
    "why": "one continuous 3D night sky over the model city for the whole chapter, so every quantity is the same tile seen at one scale and the camera can travel without a cut"

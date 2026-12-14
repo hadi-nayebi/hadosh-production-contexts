@@ -1253,7 +1253,7 @@
       36.5,
       6.5
      ],
-     "dx": 130,
+     "dx": 114,
      "dy": -142,
      "tier": "amber",
      "style": {
@@ -1268,7 +1268,8 @@
      "out": {
       "at": 168.5,
       "dur": "std"
-     }
+     },
+     "why_dx": "dx 114, not 130: the right edge of 'agentic systems' measured 1827 px, 3 px past title-safe (1824) at 169 s"
     },
     {
      "type": "label3d",
@@ -1278,7 +1279,7 @@
       36.5,
       6.5
      ],
-     "dx": 130,
+     "dx": 114,
      "dy": -60,
      "tier": "amber",
      "style": {
@@ -1293,7 +1294,8 @@
      "out": {
       "at": 168.5,
       "dur": "std"
-     }
+     },
+     "why_dx": "dx 114, not 130: the right edge of 'agentic systems' measured 1827 px, 3 px past title-safe (1824) at 169 s"
     },
     {
      "type": "label3d",

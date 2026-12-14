@@ -8,14 +8,16 @@ For every readable text (texture is never logged) at every sample where it is at
   - no two readable boxes overlap (words on swarm tiles are checked against each other too)
   - no swarm tile is drawn over a word that is on screen (cross)
   - no on-screen string says 'learn' (narration may; on-screen claims about the model may not)
+Samples wholly outside the frame, and words smeared by more than SMEAR px of whip-pan blur, are counted but not checked.
 Exit 1 on any failure."""
 import json, sys, re
 SAFE = (96, 54, 1824, 1026)
+SMEAR = 40   # px of on-screen motion blur above which a word is a streak (a whip pan), not text to read
 SECONDARY = {'source', 'sourceL', 'inkS'}; TITLE = {'title'}
 def minimum(tier): return 80 if tier in TITLE else 48 if tier in SECONDARY else 63
 def main():
     src = sys.argv[1]; out = sys.argv[sys.argv.index('--out')+1] if '--out' in sys.argv else None
-    data = json.load(open(src)); fails = {}; n = 0
+    data = json.load(open(src)); fails = {}; n = 0; offframe = [0]; smeared = [0]
     def fail(kind, key, t, msg):
         k = (kind, key); f = fails.setdefault(k, {'kind': kind, 'key': key, 'from': t, 'to': t, 'msg': msg}); f['to'] = t
     for s in data:
@@ -24,6 +26,9 @@ def main():
         cross = [x for x in vis if x.get('cross')]; vis = [x for x in vis if not x.get('cross')]
         for x in cross: fail('cross', f"{x['id']} over {x['cross']}", t, 'a swarm tile is drawn over a word on screen')
         for x in vis:
+            b = x['box']
+            if b[0] > 1920 or b[1] > 1080 or b[0]+b[2] < 0 or b[1]+b[3] < 0: offframe[0] += 1; continue   # wholly outside the frame: not seen
+            if x.get('smear', 0) > SMEAR: smeared[0] += 1; continue   # inside a whip pan's blur: a streak, not readable text
             key = f"{x['id']}:{x['text']}"
             if x['px'] < minimum(x['tier']) - 0.5: fail('size', key, t, f"{x['px']:.0f}px < {minimum(x['tier'])} ({x['tier']})")
             b = x['box']
@@ -36,7 +41,7 @@ def main():
                 ox = min(a[0]+a[2], b[0]+b[2]) - max(a[0], b[0]); oy = min(a[1]+a[3], b[1]+b[3]) - max(a[1], b[1])
                 if ox > 2 and oy > 2: fail('overlap', f"{vis[i]['id']}:{vis[i]['text']} x {vis[j]['id']}:{vis[j]['text']}", t, f'{ox:.0f}x{oy:.0f}px')
     rows = sorted(fails.values(), key=lambda f: f['from'])
-    lines = [f"# Text check ({src}): {n} text samples, {len(rows)} failures", '', '| kind | element | from | to | detail |', '|---|---|---|---|---|']
+    lines = [f"# Text check ({src}): {n} text samples, {len(rows)} failures", '', f"Not checked: {offframe[0]} samples wholly outside the frame, {smeared[0]} inside a whip pan's blur (more than {SMEAR} px).", '', '| kind | element | from | to | detail |', '|---|---|---|---|---|']
     lines += [f"| {f['kind']} | {f['key']} | {f['from']:.2f} | {f['to']:.2f} | {f['msg']} |" for f in rows]
     txt = '\n'.join(lines); print(txt)
     if out: open(out, 'w').write(txt + '\n')
