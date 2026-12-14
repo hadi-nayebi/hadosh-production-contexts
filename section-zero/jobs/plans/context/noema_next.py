@@ -3,9 +3,12 @@
 
   noema_next.py        -> writes plans/hq/NOEMA_NEXT.md (regenerated every TLDR run) and prints a summary line
 
-Order: GAPCLOSE (B041-B048) first, then by tier T0..T4, then oldest row. Only status pending, owner noema,
-no .claim lock. Each row names the playbook it runs under. Also prints her done-last-hour / owned and the
-pending split ravi/noema, for the TLDR '🧑‍🏫 Noema:' line.
+Order: GAPCLOSE first (while not paused, see GAPCLOSE_PAUSED_R431), then by tier T0..T4, then oldest row.
+Only status pending, owner noema (lane:noema rows owned by ravi/unclaimed earn her no flip credit and are
+never listed), no .claim lock. Frozen B041-B048 rows are excluded except the 53 Unit 4 release rows in
+context/units/unit-04/APPLY_WAVE.md; external NEEDS-* rows are excluded. Each row names the playbook it
+runs under. Also prints her done-last-hour / owned and the pending split ravi/noema, for the TLDR
+'🧑‍🏫 Noema:' line. `--self-test` runs the planted exclusion test (ESC-NEXT-FILTER-1000).
 """
 import os, re, glob, datetime, collections, sys
 from zoneinfo import ZoneInfo
@@ -37,7 +40,69 @@ LAYER_ORDER = ['LAYER-space', 'LAYER-assets', 'LAYER-camera', 'LAYER-pulses']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beatids
 import os as _os
-FROZEN = set() if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'units', 'unit-04', 'APPROVED.md')) else {f'B0{n}' for n in range(41, 49)}  # UNFREEZE-U04-0405: lifted on Unit 4 approval
+# ESC-NEXT-FILTER-1000 (liaison-1000, 2026-12-14): Unit 4 approval lifted the B041-B048 freeze ONLY for
+# the 53 minted release rows (unit-04/APPROVED.md:7, APPLY_WAVE.md); every other B041-B048 row stays
+# frozen (2400 CTX-C-B041-TILT listed #1 at 09:47 was the fault). Parse the release set from APPLY_WAVE.md;
+# a parse failure yields an empty set = all frozen (fail closed), never a blanket unfreeze.
+FROZEN = {f'B0{n}' for n in range(41, 49)}
+def _release_u04():
+    try:
+        t = open(P + 'context/units/unit-04/APPLY_WAVE.md').read()
+        return {m for m in re.findall(r'^\| (\d+) \|', t, re.M)}
+    except OSError:
+        return set()
+RELEASE_U04 = _release_u04()
+# GAPCLOSE minting paused (r-431): paused GAPCLOSE rows never list. STRATEGY.json mint_production
+# 'paused...' also pauses them; lift r-431 by flipping this flag in a row, not by hand-editing NOEMA_NEXT.
+GAPCLOSE_PAUSED_R431 = True
+
+
+def _mint_paused():
+    try:
+        import json
+        alloc = json.load(open(P + 'hq/STRATEGY.json')).get('alloc') or {}
+        return 'paused' in str(alloc.get('mint_production') or '')
+    except Exception:
+        return False
+
+
+def exclusion(r):
+    """ESC-NEXT-FILTER-1000 exclusion reason for a candidate row, or None if claimable by Noema."""
+    if r.get('owner') != 'noema':
+        return 'not owner:noema'
+    jid = r.get('id') or ''
+    fam = r.get('family') or ''
+    if jid.startswith('NEEDS-') or fam == 'AUD-STEM':
+        return 'external NEEDS-STEM'
+    if (fam == 'GAPCLOSE' or jid.startswith('GAPCLOSE')) and (GAPCLOSE_PAUSED_R431 or _mint_paused()):
+        return 'GAPCLOSE paused (r-431)'
+    nums = [int(x) for x in re.findall(r'B0*(\d{1,3})', (r.get('beat') or '').upper())]
+    if nums and any(41 <= n <= 48 for n in range(min(nums), max(nums) + 1)) \
+            and str(r.get('row') or '') not in RELEASE_U04:
+        return 'frozen B041-B048 (not a Unit4 release row)'
+    return None
+
+
+def self_test():
+    base = {'owner': 'noema', 'family': 'C', 'beat': 'B050', 'row': '99999', 'id': 'CTX-C-B050'}
+    cases = [
+        ('frozen 2400-like B041 non-release excluded', {**base, 'row': '2400', 'beat': 'B041', 'id': 'CTX-C-B041-TILT'}, True),
+        ('Unit4 release row 36117 B041 allowed', {**base, 'row': '36117', 'beat': 'B041', 'id': 'UPDF-APPLY-U04-6'}, False),
+        ('paused GAPCLOSE excluded', {**base, 'row': '', 'beat': 'B001', 'family': '', 'id': 'GAPCLOSE-EXEC1941-1213-R'}, True),
+        ('external NEEDS-STEM 6217 excluded', {**base, 'row': '6217', 'owner': 'unclaimed', 'family': 'AUD-STEM', 'id': 'NEEDS-STEM-B050-0615'}, True),
+        ('owner:ravi lane row excluded', {**base, 'owner': 'ravi', 'id': 'AUDIO-U05-PAUSE', 'beat': 'B049'}, True),
+        ('clean owner:noema B050 allowed', dict(base), False),
+    ]
+    ok = True
+    for name, r, want_excluded in cases:
+        got = exclusion(r)
+        passed = (got is not None) == want_excluded
+        ok &= passed
+        print(f"{'PASS' if passed else 'FAIL'} {name}: exclusion={got!r}")
+    print(f"release rows parsed: {len(RELEASE_U04)} (expect 53)")
+    ok &= len(RELEASE_U04) == 53
+    print('SELF-TEST', 'PASS' if ok else 'FAIL')
+    return 0 if ok else 1
 _GATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/JSON_COMPARTMENTS_GATE')
 JSON_GATE_ON = os.path.exists(_GATE) and open(_GATE).read().strip().lower().startswith('on')
 
@@ -107,6 +172,8 @@ def reserve(rows, now, dry=False):
 
 
 def main():
+    if '--self-test' in sys.argv:
+        sys.exit(self_test())
     now = datetime.datetime.now(TZ)
     rows = []
     for p in glob.glob(P + 'jobs/ctx/*.md'):
@@ -131,6 +198,8 @@ def main():
         b = (r['beat'] or '').strip()
         tf = r.get('target_file') or ''
         fam = r.get('family') or ''
+        why = exclusion(r)  # ESC-NEXT-FILTER-1000: frozen non-release / paused GAPCLOSE / external / not owner:noema
+        if why: skipped[why] += 1; return True
         if fam.startswith('UPDF') and r.get('alloc') != 'ALLOC-1600': skipped['main-chat unit PDF'] += 1; return True      # main-chat PDF workers own these; ALLOC-1600 (Hadi 16:00) gives Noema UPDF rows 21888/12750/13342
         if JSON_GATE_ON and JSON_FAM.match(fam): skipped['JSON-COMPARTMENTS gate'] += 1; return True
         if fam == 'TX' and beatids.ID_FULL_RX.match(beatids.canon(b) or '') and int(beatids.canon(b)[1:4]) <= 65:
@@ -139,9 +208,7 @@ def main():
         # B037-B048, remainder frozen B041-B048) and any HELD row must never list;
         # the exact-beat check above let 20308 through at #4 in the 02:30 regen.
         if 'HELD' in (r.get('waiting_for') or '').upper(): skipped['held'] += 1; return True
-        _nums=[int(x) for x in re.findall(r'B0*(\d{1,3})', b.upper())]
-        if FROZEN and _nums and any(41 <= n <= 48 for n in range(min(_nums), max(_nums)+1)): skipped['frozen'] += 1; return True
-        if b in FROZEN or (b[:4] in FROZEN and not b[4:5].isdigit()): skipped['frozen'] += 1; return True
+        # frozen B041-B048 (with Unit4 release-row exemption) is handled by exclusion() above
         if b and beatids.is_old_alias(b): skipped['alias'] += 1; return True
         if tf:
             full = P.replace('plans/', '') + tf if tf.startswith('plans/') else P + tf
@@ -150,9 +217,10 @@ def main():
             if os.path.isfile(full) and open(full, errors='replace').read(300).find('moved: true') >= 0:
                 skipped['tombstone'] += 1; return True
         return False
-    # LANES-1213 (Hadi 2026-12-13 16:11): her runway = lane: noema rows (plans/hq/LANES.md),
-    # owner:noema still counts; held rows (waiting_for JSON-COMPARTMENTS/AUDIO-BASE-100) never listed.
-    cand = [r for r in rows if (r['owner'] == 'noema' or r.get('lane') == 'noema') and r['status'] == 'pending'
+    # LANES-1213 (Hadi 2026-12-13 16:11): her runway = lane: noema rows (plans/hq/LANES.md).
+    # ESC-NEXT-FILTER-1000: only owner:noema rows list (lane-only ravi/unclaimed rows earn no flip
+    # credit and 6217 NEEDS-STEM owner:unclaimed listed #3); held rows never listed.
+    cand = [r for r in rows if r['owner'] == 'noema' and r['status'] == 'pending'
             and 'JSON-COMPARTMENTS' not in (r.get('waiting_for') or '') and 'AUDIO-BASE-100' not in (r.get('waiting_for') or '')
             and not os.path.exists(r['p'] + '.claim') and not _dead(r)]
     # ESC-NOEMA-FLIPCREDIT-0744 (teamwork audit112): lane:noema rows owned by ravi/unclaimed earn

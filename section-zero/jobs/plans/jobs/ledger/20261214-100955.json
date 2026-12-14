@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "UPDF-VERIFY-U05-3-R",
+  "author": "ravi",
+  "files": [
+   "context/B049.1.md",
+   "context/B049.md",
+   "context/B050.md",
+   "context/B051.md",
+   "context/B052.1.md",
+   "context/B052.md",
+   "context/B053.md",
+   "context/reports/UPDF-VERIFY-U05-3-R.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B049.1.md": [
+    13345,
+    13457
+   ],
+   "B049.md": [
+    249489,
+    249657
+   ],
+   "B050.md": [
+    129589,
+    129701
+   ],
+   "B051.md": [
+    202817,
+    203421
+   ],
+   "B052.1.md": [
+    18376,
+    18397
+   ],
+   "B052.md": [
+    212200,
+    212332
+   ],
+   "B053.md": [
+    245081,
+    245213
+   ],
+   "UPDF-VERIFY-U05-3-R.md": [
+    0,
+    887
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B050 VERIFY PASS-with-owner; per-field absent moves/note lines B049-B053 anchor_check 13->0 defects",
+   "?/done: REV-0913-1214 review verdict effective yes"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0912 lessons L-768/L-769 applied + NOEMA_NEXT regen + strategy numbers",
+  "enqueued_at": 1797257820.265498
+ },
+ {
+  "job_id": "SYNC-MERGE-1009",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3351.md",
+   "jobs/ctx/3412.md",
+   "jobs/ctx/3431.md",
+   "jobs/ctx/3434.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1009",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/noema_next.py"
+  ],
+  "lines_added": 95,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
