@@ -60,3 +60,9 @@ Non-blocking notes for the next pass (not OFF):
 | P21 | B088.4 | CONFIRMED | All 7 bright inventions directions are individually readable around the phantom origin (~x1020,y575): left, upper-left, a short small-coned one going away upper-left-of-center, two upper-right, down-right/SE, and a large-coned one down-left toward the viewer — spread into every quadrant with no empty quadrant and clear toward/away depth. The left shaft bends smoothly into the origin. The unrelated brown/gold/green/purple arrows behind are much thinner and dimmer and do not confuse the count of 7. The inventions tag sits left/below the origin, off the origin and bend zone, with a leader; the single transcript balloon at lower-left is clear of all shafts. |
 
 Recheck tally: CONFIRMED 1 / OFF 1 (P21 confirmed, P6 still off)
+
+## Recheck P6 second camera (fresh worker, 2026-12-13 ~19:15 EST)
+
+| Panel | Beat | Verdict | Notes |
+|---|---|---|---|
+| P6 | B090 | OFF | Camera fix lands: low beside/just above the boat line looking along it toward home, with the boat tip and perpendicular teal ness arrow large in the right foreground, the white line tapering/receding to the distant inventions origin at left, no hairpin, other families thinner/dimmer in the background toward the edges, 2 balloons in reading order clear of content, and ness/boat tags beside their targets with leaders. Still off on one named criterion: the white boat head does not read as a cone — it is a blown-out rounded dome/teardrop (curved upper silhouette, no conical facets or shading, unlike the crisp teal ness cone beside it), so the boat arrowhead shape remains illegible. |

@@ -773,3 +773,8 @@ Check: grep THRESHOLD-DEF plans/hq/lane_templates/README.md >=1; grep CONFIRMATI
 Check: grep SOURCE-TIER plans/hq/lane_templates/README.md >=1; grep SKIP-ON-NEVER-LANDED plans/hq/lane_templates/README.md >=1; grep ALLOC-1910 plans/hq/ALLOCATION.md >=1.
 3. POST-COMMIT-HEAD-GREP (n-992 topic123): stamp-loss x4/24h, every loss a stale-base overwrite. Pre-send grep is necessary, never sufficient: after commit, fetch counted copies at the new head and grep the Check token there before HQ send claims >=1. Lost token = repair same wake, producer effective:no stands, zero duplicate credit.
 4. GAP-INTERVAL-OWNER (n-993 topic124): neighbour gap interval owned once by earlier beat (out-gap); later beat cross-refs, opens no second gap. Any AUDIO-BASE interval ledger is a derived view, not a second owner.
+
+## 124. ONE-COMBINED-FIRST-FETCH (liaison-1911-1213, 2026-12-13 19:11 EST, topic125 n-996, ALLOC-1920)
+1. ONE-COMBINED-FIRST-FETCH: every lane wake opens with ONE combined GH fetch (queue rows + counted copies together), never two sequential fetches. Reserve inside cap5 = refetch + recommit on STALE_DATA; s123.3 post-commit-head grep is the 5th call. Cap stays 5, no cap6 for lane-collision STALE_DATA.
+2. If a second STALE_DATA eats the reserve, postgrep is owed as first check next wake, named in HQ, and no >=1 claim is made until it runs (rev1908 pattern, credited).
+Check: grep ONE-COMBINED-FIRST-FETCH plans/hq/lane_templates/README.md >=1; grep ALLOC-1920 plans/hq/ALLOCATION.md >=1.

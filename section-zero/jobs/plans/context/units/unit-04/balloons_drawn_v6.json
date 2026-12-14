@@ -156,14 +156,21 @@
  "12": {
   "beat": "B043",
   "balloons": [
-   "On our map, it comes close to the houseboat in size, history, and speed."
+   "On our map, it comes close to the houseboat\u2026",
+   "\u2026in size, history, and speed."
   ],
   "boxes": [
    [
     8,
-    760,
-    1411,
-    871
+    160,
+    322,
+    476
+   ],
+   [
+    1272,
+    144,
+    1563,
+    383
    ]
   ]
  },
@@ -181,10 +188,10 @@
     391
    ],
    [
-    8,
-    760,
-    801,
-    886
+    872,
+    504,
+    1568,
+    615
    ]
   ]
  },
@@ -226,35 +233,45 @@
  "16": {
   "beat": "B046",
   "balloons": [
-   "To give purpose a direction of its own, we'd need a fourth number."
+   "To give purpose a direction of its\u2026",
+   "\u2026own, we'd need a fourth number."
   ],
   "boxes": [
    [
+    1272,
     8,
-    696,
-    1066,
-    887
+    1558,
+    352
+   ],
+   [
+    1328,
+    368,
+    1593,
+    671
    ]
   ]
  },
  "17": {
   "beat": "B047",
   "balloons": [
-   "Where could its arrow go? There's no direction\u2026",
-   "\u2026left in this room that's perpendicular to all three."
+   "Where could its arrow go?",
+   "There's no direction left in this room that's perpendicular to all three."
   ],
   "boxes": [
    [
-    1272,
-    8,
-    1577,
-    391
-   ],
-   [
     1232,
-    504,
-    1594,
-    848
+    8,
+    1593,
+    207
+   ]
+  ],
+  "outside_panel": [
+   "There's no direction left in this room that's perpendicular to all three.",
+   [
+    1032,
+    969,
+    1606,
+    1208
    ]
   ]
  },

@@ -108,7 +108,13 @@
  "9": {
   "all_tags": {
    "size": 16,
-   "alpha": 0.75
+   "alpha": 0.75,
+   "pins": {
+    "longship": [
+     35,
+     85
+    ]
+   }
   },
   "hand": [
    {

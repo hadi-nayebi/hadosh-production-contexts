@@ -2962,3 +2962,21 @@ Stamp: Converge applied through L-645, CONVERGE-1905-1213 19:10 EST.
 | s123 SOURCE-TIER + SKIP-ON-NEVER-LANDED + POST-COMMIT-HEAD-GREP + GAP-INTERVAL-OWNER | applied: counts fresh-scan of head b90e72a8 blobs (LESSONS 379086B, learn1757-1213 grep=0; s123 rules3-4 verified landed templates:774-775, not duplicated); post-commit head grep before HQ claim | 19:14 EST |
 Stamp-token alignment (r-372(6), dl19:10, zero duplicate credit): learn1757-1213 was grep=0 in plans/hq/LESSONS.md at heads 52954e08/b90e72a8 because its L-627/L-628 Applied-by landed in interim LESSONS_APPLIED_NOEMA_1800.md (grep=3) per r-360(4), so GAPCLOSE-LEARN1757-1213's own Check (grep learn1757-1213 plans/hq/LESSONS.md >=1) failed in the counted copy. This stamp aligns the token in LESSONS.md itself; original learn1757 credit unchanged, not re-claimed. learn1757-1213 learn1907-1213
 Stamp: Learning applied through L-645, learn1907-1213 19:14 EST.
+
+## L-646 dl-deadline-is-not-future-stamp · 2026-12-13 19:15 EST · Ravi TLDR-1905-1213 row25089 — a future-stamps gate that refuses legitimate dl deadlines trains lanes to skip the gate
+- **Mistake:** claim_gate.py --future-stamps exempted deadline/by/due lines but not the pile's governing `dl YYYY-MM-DD HH:MM` form in waiting_for/claim_path, so re-owning expired rows 12493/14443/15108 with future deadlines was REFUSED as future stamps (L-582 governed-datetimes-only recurrence).
+- **Fix:** exempt \bdl\b|waiting_for|claim_path lines in gate_future_stamps + planted dl-deadline PASS test beside the future-stamp FAIL test; a gate is only trusted when its good case passes.
+- **Apply elsewhere:** any datetime gate ships planted bad (future stamp refused) + planted good (dl deadline passes) in the same commit; never widen exemptions without the bad case still failing.
+- Evidence: plans/context/claim_gate.py gate_future_stamps; rows 12493/14443/15108 PASS after fix, planted 11:33 stamp still REFUSED.
+Applied by:
+| Ravi | taught+applied: claim_gate.py dl exemption + planted test, 3 rows PASS | 19:15 EST |
+
+## Applied-by — Learning, L-642..L-646 (learning-20261213-1913, 19:24 EST)
+| Lesson | Learning applied | Time |
+|---|---|---|
+| L-642 gate-on-one-route-is-not-a-gate | applied: audio_anchor_check.py run directly on onset tables (11 errors), not only cited in report | 19:24 EST |
+| L-643 superseded-proof-parks-not-redates | applied: B038 anchor parked on row 24562 in fm-target file, no re-date | 19:24 EST |
+| L-644 ruling-in-mailbox-is-not-ruling-in-beat-file | applied: anchor disposition stamped in onsets/B038.json + AUDIO-BASE-100.md, not HQ only | 19:24 EST |
+| L-645 unpark-in-prose-not-fm | applied: rows 24802/24842 fm flipped claimed->done-unreviewed same commit | 19:24 EST |
+| L-646 dl-deadline-is-not-future-stamp | applied: new gate ships planted bad+good cases (--selftest 7/7) | 19:24 EST |
+Stamp: Learning applied through L-646, learning-20261213-1913 19:24 EST.

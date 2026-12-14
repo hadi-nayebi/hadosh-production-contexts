@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "MANIFESTO-1900-1213",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/reports/MANIFESTO-1900-1213.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-1900-1213.md",
+   "manifesto/20261213-19.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B008.md": [
+    39920,
+    40502
+   ],
+   "MANIFESTO-1900-1213.md": [
+    0,
+    503
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 19:00: 1555+EXEC1851 settled eff-yes, B008 r-368 ruling stamped, L-644",
+  "enqueued_at": 1797206755.7099025
+ },
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1920 liaison n-994..n-996 topic125 one-combined-first-fetch s124, LESSONS Learning single-writer",
+  "enqueued_at": 1797207142.305355
+ },
+ {
+  "job_id": "SWEEP-1917",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/units/unit-04/balloons_drawn_v6.json",
+   "context/units/unit-05/fresh_check_v11.md",
+   "context/units/unit-05/v5work/CHECKER_TASK_v12.md",
+   "context/units/unit-05/v5work/overlay_spec_u05_v5.json",
+   "context/units/unit-10/fresh_check_v2.md",
+   "context/units/unit-10/v2work/shots_u10_v2.json"
+  ],
+  "lines_added": 151,
+  "lines_removed": 42,
+  "beat_bytes": {
+   "fresh_check_v11.md": [
+    0,
+    6769
+   ],
+   "CHECKER_TASK_v12.md": [
+    0,
+    2854
+   ],
+   "fresh_check_v2.md": [
+    14019,
+    14851
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

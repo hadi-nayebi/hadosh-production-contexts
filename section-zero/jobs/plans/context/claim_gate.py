@@ -364,7 +364,7 @@ def gate_future_stamps(text, now_str=None):
     now=_dt.datetime.strptime(now_str,"%Y-%m-%d %H:%M") if now_str else _now_est()
     errs=[]
     for i,line in enumerate((text or "").splitlines(),1):
-        if re.search(r"deadline|\bby\b|due",line,re.I): continue
+        if re.search(r"deadline|\bby\b|due|\bdl\b|waiting_for|claim_path",line,re.I): continue  # TLDR-1905: dl/waiting_for deadlines are governed future times, not stamps (L-582)
         for m in re.finditer(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})",line):
             try: ts=_dt.datetime.strptime(m.group(1)+" "+m.group(2),"%Y-%m-%d %H:%M")
             except ValueError: continue
@@ -696,7 +696,8 @@ if __name__=="__main__":
     print("claim planted 17recent+2:", "FAIL as required" if e24 else "PASS BUG", e24, "| 17recent+1 at cap:", "PASS" if not e25 else f"FAIL {e25}")
     e26=gate_future_stamps("> UNIT13-LOCK (2026-12-13 11:33 EST) locked\n","2026-12-13 07:13")
     e27=gate_future_stamps("> UNIT13-LOCK (2026-12-13 06:31 EST) locked; deadline 2026-12-13 08:13\n","2026-12-13 07:13")
-    print("future-stamp planted:", "FAIL as required" if e26 else "PASS BUG", e26, "| past+deadline good:", "PASS" if not e27 else f"FAIL {e27}")
+    e27b=gate_future_stamps('waiting_for: "row 12493 owner ravi dl 2026-12-13 19:40 EST: proof"\n',"2026-12-13 19:09")
+    print("future-stamp planted:", "FAIL as required" if e26 else "PASS BUG", e26, "| past+deadline good:", "PASS" if not e27 else f"FAIL {e27}", "| dl-deadline good:", "PASS" if not e27b else f"FAIL {e27b}")
     with _tf.TemporaryDirectory() as _td:
         os.makedirs(_td+"/jobs/ctx")
         open(_td+"/jobs/ctx/5778.md","w").write('---\nid: X\nstatus: pending\nupdated: "2026-12-13 06:55"\n---\nneeds-target -> pending. Target named.\n')
