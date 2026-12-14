@@ -1,0 +1,173 @@
+[
+ {
+  "job_id": "GATE-REVIEW-CLAIM-AT-MINT-1245",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50614.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint gate M-07 review-claim-at-mint audit121",
+  "enqueued_at": 1797270410.309435
+ },
+ {
+  "job_id": "ATOM-B015-CAPTION-CPS",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review eff-yes-partial CPS recomputed + L-800 + HQ learn1243",
+  "enqueued_at": 1797270421.11316
+ },
+ {
+  "job_id": "REVIEW-LEARN-1243-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13192.md",
+   "jobs/ctx/6994.md",
+   "jobs/ctx/6995.md",
+   "jobs/ctx/REVIEW-LEARN-1243-2.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "Learning review worker 2: 6994/6995/13192 effective yes, flipped done",
+  "enqueued_at": 1797270442.7834663
+ },
+ {
+  "job_id": "BUILD-B075-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12182.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "TLDR-1242 stale waiting-context parked on named gate with target_file",
+  "enqueued_at": 1797270469.8770123
+ },
+ {
+  "job_id": "BUILD-B086-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12192.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "TLDR-1242 stale waiting-context parked on named gate with target_file",
+  "enqueued_at": 1797270476.7267191
+ },
+ {
+  "job_id": "REVIEW-LEARN-1243-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6971.md",
+   "jobs/ctx/6973.md",
+   "jobs/ctx/7027.md",
+   "jobs/ctx/REVIEW-LEARN-1243-1.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 6973 6971 7027 effective yes caption-time already-fixed + minhold landed",
+  "enqueued_at": 1797270479.383992
+ },
+ {
+  "job_id": "ASSET-U13-SPHERE-POINTS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18428.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "TLDR-1242 stale waiting-context parked on named gate with target_file",
+  "enqueued_at": 1797270479.998717
+ },
+ {
+  "job_id": "SYNC-MERGE-1249",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/13175.md",
+   "jobs/ctx/14893.md",
+   "jobs/ctx/3183.md",
+   "jobs/ctx/3184.md",
+   "jobs/ctx/49807.md",
+   "jobs/ctx/6822.md",
+   "jobs/ctx/6845.md",
+   "jobs/ctx/6868.md",
+   "jobs/ctx/6972.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1249",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-01/REF.md",
+   "context/units/unit-02/REF.md",
+   "context/units/unit-03/REF.md",
+   "context/units/unit-05/REF.md",
+   "context/units/unit-06/REF.md",
+   "context/units/unit-07/REF.md",
+   "context/units/unit-08/REF.md",
+   "context/units/unit-09/REF.md",
+   "context/units/unit-10/REF.md",
+   "context/units/unit-11/REF.md",
+   "context/units/unit-12/REF.md",
+   "context/units/unit-13/REF.md",
+   "context/units/unit-14/REF.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    55696,
+    56487
+   ],
+   "REF.md": [
+    15637,
+    15886
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

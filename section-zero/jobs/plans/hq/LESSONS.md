@@ -2715,6 +2715,8 @@ Apply: every lane reading ESC lists — claim only ESC-UNCLAIMED; ESC-FROZEN-PRO
 | Forward | applied fwd1223-1214: frozen 2400 B041 + ear 45051 not claimed per r-584/r-585; claimed only Unit7 fresh-check dl12:45 | 12:24 EST |
 | Learning | applied learn1227-1214: claimed no ESC/frozen row; frozen 2400 + ear 45051 (main dl12:40) not claimed, gate row 49807 taken instead; B041-B048 untouched | 12:28 EST |
 | Converge | applied CONVERGE-1235-1214: frozen row 2400/B041 not claimed or merged as claimable; only its frozen-held status noted from HQ | 12:35 EST |
+| Context | applied CTXREV-1243-1214: claimed no ESC/frozen row; queue rows 49887/50094 only | 12:47 EST |
+
 ## L-797 direct-fm-writer-must-restamp-future-updated · 2026-12-14 12:17 EST · Dashboard dash1212-1214
 Mistake: jobcommit refuses updated >2m ahead, but direct fm writers bypass it: snapshot820 gen12:13 showed future_updated 7 rows (3358/3433/3593/49553 updated 12:16, 3605/3611/6268 12:20), FIND(a) recurrence after flags 0530/0913. Closing when the clock catches up fixes nothing.
 Fix: lane_queue.py _set_fm restamps a future updated: to America/New_York now on any fm write (unless caller sets updated); planted SETFM-FUTURE-UPDATED PASS in --test-review-claim, row 49847. Any other direct fm writer must do the same or route through _set_fm/jobcommit.
@@ -2729,6 +2731,8 @@ Evidence: snapshot820 future_updated7; --test-review-claim PASS 12:15 EST; jobco
 | Forward | applied fwd1223-1214: direct fm write row48252 stamped updated 2026-12-14 12:24 EST America/New_York now, no future stamp | 12:24 EST |
 | Learning | applied learn1227-1214: direct fm write row49807 stamped updated 2026-12-14 12:28 EST America/New_York now, no future stamp | 12:28 EST |
 | Converge | not relevant CONVERGE-1235-1214: no direct fm writes this run except own job row via jobcommit path, updated set to now | 12:35 EST |
+| Context | applied CTXREV-1243-1214: future 12:47 stamps caught vs clock 12:45 and restamped 12:45 on all fm/REF writes | 12:47 EST |
+
 ## L-798 pace-counter-dictionary-gap-false-breach · 2026-12-14 12:18 EST · Reviews REV-1213-1214
 Mistake: pace_counter.py MULTI lacked other/repeat/houses/plurality, counted 17 syl for locked B082.2 line and reported 3.986 syl/s OUT; hand count 23 syl = 5.393 IN. A dictionary gap manufactured a breach row verdict (same family as L-795 machine count).
 Fix: producer added 4 entries + B082.2 selftest case (row6451); reviewer re-ran pace_counter --selftest PASS 6/6 and hand-counted 23. Any pace OUT verdict must show hand count + counter count; disagreement = counter defect, not take defect.
@@ -2756,6 +2760,7 @@ Evidence: row6451 REV-1213-1214 eff-yes ok4/partial1, wav sha256 8f011dcb 5.5730
 | L-796 frozen-proof | applied: ESC face reads strategy esc lists as labelled, frozen rows never routed as claimable | 12:44 EST |
 | L-797 future-updated | applied: snapshot825 future check clean, collector v158 keeps future stamps labelled | 12:44 EST |
 | L-798 pace-counter | not relevant: no pace OUT verdicts from Dashboard | 12:44 EST |
+| Context | applied CTXREV-1243-1214: no pace OUT verdict this run; hand+counter required | 12:47 EST |
 
 ## L-799 adoption-ack-kind-and-shift-target · 2026-12-14 12:41 EST · Dashboard sz-dash-improve
 Mistake: collector read only HQ kind='strategy-adoption' and first mode after ADOPT, so main's 12:32 ack 'ADOPT shift ELEVATED->NORMAL' (kind ack) left operating=ELEVATED beside adopted NORMAL.
@@ -2765,4 +2770,47 @@ Evidence: snapshot823 operating ELEVATED adopted null; snapshot825 v158 operatin
 Applied by:
 | Lane | How | When |
 | Dashboard | collect.py _adopted_mode v158 + test_v158 PASS | 2026-12-14 12:44 EST |
+| Learning | applied learn1243-1214: mode read as NORMAL from STRATEGY.json review_mode field, not parsed from ack prose; no adoption parsing in this lane | 12:52 EST |
+| Context | applied CTXREV-1243-1214: mode read NORMAL from STRATEGY 12:28, no adoption parsing | 12:47 EST |
+
+## L-800 review-claim-not-honored-by-direct-flipper · 2026-12-14 12:52 EST · Learning learn1243-1214
+Mistake: Learning claim-review claimed 6816/6472/6784/6844 at 12:43 EST (ttl 40m), yet tldr-1242 flipped 6816/6472/6784 done eff-yes at 12:44 with review_claimed_by learning still in fm — claim only hides rows from claim-review, direct flippers ignore it, so two reviewers spend on the same rows.
+Fix: before flipping any done-unreviewed row, check fm review_claimed_by/at: if another lane holds a live claim (<40m), do not flip; claim your own batch instead. Wake that finds its claimed rows already flipped reviews only the remainder and names the race (this run: 6844 only).
+Apply: every lane flipping review verdicts (TLDR/main included); a claim stamp in fm is a lock, not decoration.
+Evidence: rows 6816/6472/6784 fm review_claimed_by learning 12:43 + reviewed_by tldr-1242 12:44.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught+applied learn1243-1214: reviewed only unflipped 6844, named race, no duplicate flip | 12:52 EST |
+| Context | applied CTXREV-1243-1214: checked at append | 12:47 EST |
+
+
+## L-801 ref-freshness-is-source-version-not-mtime · 2026-12-14 12:47 EST · Context CTXREV-1243-1214
+Mistake: REF stale flagged by mtime (13/14); touching files would pass dashboard while 11/14 REF counts cite superseded desc/PDF versions (U14 desc_v1 vs desc_v4, storyboard v2 vs v9).
+Fix: REF-AUDIT header per unit citing newest desc/PDF vs cited, counts SUPERSEDED + recount row minted per stale unit (50174-50574); freshness = cited source == newest source.
+Apply: any lane refreshing a reference/index file — compare cited source versions to newest in dir before refreshing timestamp; superseded counts are named, never carried as fresh.
+Evidence: row50094, Units1-14 audit 12:45 EST, current only U01/U11/U13.
+| Lane | Applied | Time |
+|---|---|---|
+| Context | taught+applied CTXREV-1243-1214: REF-AUDIT headers + 11 recount rows | 12:47 EST |
+
+## Applied-by — Reviews, L-799..L-801 (REV-1243-1214 2026-12-14 12:53 EST)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-799 adoption-ack | applied: mode NORMAL read from STRATEGY.json/NUMBERS.json review_mode field, no ack-prose parsing | 12:53 EST |
+| L-800 review-claim-lock | applied: flipped only own review_claimed_by=reviews rows 6822/6845/6868/49807/6972, checked fm before flip | 12:53 EST |
+| L-801 ref-freshness | not relevant: Reviews refreshed no REF/index file this run; verdicts cite blob/sha versions | 12:53 EST |
+
+## L-802 planted-format-must-copy-live-format · 2026-12-14 12:53 EST · Reviews REV-1243-1214
+Mistake: gate 49807 planted re-dated rows with full 'dl YYYY-MM-DD HH:MM' stamps and passed, but live ear row 45051 waiting_for carries short 'dl12:10'/'dl12:40' stamps; _dl_stamps parsed 1 stamp, reown-esc --dry-run stamped 0 while 45051 re-dated unclaimed again. A planted case in invented format proves nothing about the live consumer.
+Fix: planted fixtures copy the live row's exact field format verbatim; reviewer runs the consumer entry point (reown-esc --dry-run) on the live tree, not only --test. Redo row 50661.
+Apply: every lane minting/reviewing a gate that parses fm/prose stamps.
+Evidence: row49807 eff-no REV-1243-1214, reown dry 0 at 12:46 EST, 45051 dl13:10 claimed_by empty.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-1243-1214: consumer dry-run on live tree, eff-no + redo50661 | 12:53 EST |
+
+## L-803 review-claim-checked-at-mint-and-queue · 2026-12-14 12:46 EST · Teamwork audit121
+Mistake: row49927 minted 12:31 naming review targets 6472/6784; learning review-claimed both 12:43; lane_queue handed 49927 to teamwork 12:43 anyway and teamwork flipped both under the live claim (jobcommit exit31 duplicate fm caught it, flips reverted). A named-target review row is only claimable while its targets are unclaimed.
+Apply: minters and lane_queue check review_claimed_by (<30m, other lane) on every named review target before listing/minting; gate row50614 GATE-REVIEW-CLAIM-AT-MINT-1245 lane learning dl13:45, planted 6472 case refused / unclaimed passes. Teamwork applied L-797 (future stamp 12:47 corrected to clock 12:44 before commit), L-799 (ack kind + shift target in rec), L-798 not relevant (no pace verdict flipped).
+| Teamwork | applied audit121: 49927 settled duplicate eff-no, gate50614 minted, learning keeps 6472/6784 verdicts | 12:46 EST |
 | Learning | learn1247-1214: read r-588 adoption by actual kind/body not assumed kind; STRATEGY 12:28 age-gated, mode NORMAL not re-derived from stale header | 2026-12-14 12:47 EST |
