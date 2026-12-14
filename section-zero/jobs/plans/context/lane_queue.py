@@ -9,6 +9,7 @@
                                   claim oldest reviewable done-unreviewed rows; 0 claimed
                                   against a non-empty backlog exits 3 naming every skip
                                   (GATE-CLAIMREVIEW-EMPTY-0043)
+  lane_queue.py settle-gap [--dry-run]  writer: flip auto-settled GAP rows to done + settled_by gate
   lane_queue.py --test            planted test
 
 Claimable = status pending, lane == <lane> (front-matter `lane:`; falls back to
@@ -248,8 +249,8 @@ def gap_auto_settled(d, beat_text=None):
     REV-0413: 5004/5006/5007/5009/5010/5015). A live OPEN keyword line, a
     missing/unreadable beat file, or gaps_open>0 keeps it claimable: absence
     of proof never settles. Queue-time exclusion only -- claimable() must not
-    mutate row files in a read path (races); the row stays pending-but-settled
-    for a writer lane to stamp done/settled-by-gate."""
+    mutate row files in a read path (races); the explicit writer
+    `lane_queue.py settle-gap` (settle_gap_rows) stamps done + settled_by gate."""
     fam=(d.get('family') or '').upper(); rid=(d.get('id') or '').upper()
     if fam!='GAP' and not rid.startswith(('GAP-','CTX-GAP-')):
         return False
@@ -274,7 +275,35 @@ def gap_auto_settled(d, beat_text=None):
     return True
 
 
-# GATE-ESC-AUTOCLAIM-0443-R (row 40731, learn0537-1214): truncated esc_autoclaimable stub deleted; exactly one autoclaim predicate (esc_autoclaim_due) remains.
+def settle_gap_rows(dry_run=False, now=None):
+    """GATE-GAP-AUTOSETTLE-0413-R (row 40171): the named writer for
+    gap_auto_settled rows. Explicit command only (`lane_queue.py settle-gap
+    [--dry-run]`), never called from claimable()/any read path. Under flock,
+    re-scans pending rows and flips each auto-settled GAP row to
+    status: done + settled_by: "gate" (+ settled_at/updated, body note).
+    Held and frozen-beat (B041-B048) rows are never flipped. Returns paths."""
+    import fcntl
+    now = now or _now_est()
+    stamp = now.strftime('%Y-%m-%d %H:%M') + ' EST'
+    os.makedirs(CTX, exist_ok=True)
+    with open(os.path.join(CTX, '.settle-gap.lock'), 'w') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        _ROWS_CACHE.clear()
+        settled = []
+        for d in rows():
+            if d.get('status') != 'pending' or held(d) or _frozen_beat(d) is not None:
+                continue
+            if not gap_auto_settled(d):
+                continue
+            settled.append(d['_path'])
+            if not dry_run:
+                _set_fm(d['_path'], {'status': 'done', 'settled_by': 'gate',
+                                     'settled_at': stamp, 'updated': stamp})
+                with open(d['_path'], 'a') as f:
+                    f.write(f"\n- settled-by gate {stamp}: beat {d.get('beat')} plan_ready, gaps_open 0, no live OPEN keyword line (GATE-GAP-AUTOSETTLE-0413-R)\n")
+        _ROWS_CACHE.clear()
+        return settled
+
 def esc_autoclaim_due(d, now=None):
     """GATE-ESC-AUTOCLAIM-0443 (row 40291, learn0507-1214): an ESC*/GATE-ESC*
     pending row within 15m of deadline (or past) with claimed_by empty is
@@ -503,8 +532,12 @@ def stats():
 
 def test():
     import tempfile, shutil
-    global CTX
+    global CTX, BEATS
     tmp = tempfile.mkdtemp(); old = CTX; CTX = tmp
+    # GATE-GAP-AUTOSETTLE-0413-R: isolate ALL planted rows from real beat
+    # files (GAP-B042-FROZEN auto-settled against real settled B042.md);
+    # empty beats dir -> missing beat never settles, deterministic --test.
+    old_beats_all = BEATS; BEATS = os.path.join(tmp, 'beats'); os.makedirs(BEATS)
     def w(n, fm): open(os.path.join(tmp, n + '.md'), 'w').write('---\n' + fm + '\n---\nbody\n')
     w('1', 'id: UPDF-FIX-U99\nfamily: UPDF-FIX\nstatus: pending\ntarget_file: "x"\ntier: T2')
     w('2', 'id: LAYER-B999\nfamily: LAYER\nstatus: pending\ntarget_file: "x"\nwaiting_for: "JSON-COMPARTMENTS"')
@@ -601,10 +634,10 @@ def test():
                    and ('20308', 'SKEL-U04-CAPTION-KEYS') not in _u04_release_rows())
     print('CLAIMABLE-FROZEN', 'PASS' if ok_frozen_q else 'FAIL', cq3)
     # GATE-GAP-AUTOSETTLE-0413 planted: settled GAP auto-settles, live OPEN keyword stays
-    beats_tmp=os.path.join(tmp,'beats'); os.makedirs(beats_tmp)
+    beats_tmp=BEATS
     open(os.path.join(beats_tmp,'B060.md'),'w').write('---\nplan_ready: yes\ngaps_open: 0\n---\ngap-space CLOSED\n')
     open(os.path.join(beats_tmp,'B061.md'),'w').write('---\nplan_ready: yes\ngaps_open: 0\n---\ngap-camera OPEN needs source\n')
-    global BEATS; oldB=BEATS; BEATS=beats_tmp
+    oldB=BEATS; BEATS=beats_tmp
     w('39', 'id: CTX-GAP-B060-space\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B060\ntarget_file: "plans/context/B060.md"')
     w('40', 'id: CTX-GAP-B061-camera\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B061\ntarget_file: "plans/context/B061.md"')
     _ROWS_CACHE.clear(); cq4=[d['id'] for d in claimable('context')]
@@ -613,6 +646,19 @@ def test():
                    and not gap_auto_settled({'family':'GAP','id':'CTX-GAP-B061-camera','beat':'B061'})
                    and not gap_auto_settled({'family':'GAP','id':'CTX-GAP-B099-space','beat':'B099'}))
     print('GAP-AUTOSETTLE', 'PASS' if ok_autosettle else 'FAIL', cq4)
+    # writer: planted settled GAP ends done + settled_by gate, absent from
+    # claimable; planted live-OPEN GAP stays pending + claimable; dry-run first
+    _dry=settle_gap_rows(dry_run=True)
+    _dry_ok=(len(_dry)==1 and _dry[0].endswith('39.md')
+             and parse(os.path.join(tmp,'39.md')).get('status')=='pending')
+    _settled=settle_gap_rows(); _ROWS_CACHE.clear()
+    _r39=parse(os.path.join(tmp,'39.md')); _r40=parse(os.path.join(tmp,'40.md'))
+    _cq5=[d['id'] for d in claimable('context')]
+    ok_settle_writer=(_dry_ok and len(_settled)==1 and _settled[0].endswith('39.md')
+                      and _r39.get('status')=='done' and _r39.get('settled_by')=='gate'
+                      and 'CTX-GAP-B060-space' not in _cq5
+                      and _r40.get('status')=='pending' and 'CTX-GAP-B061-camera' in _cq5)
+    print('GAP-SETTLE-WRITER', 'PASS' if ok_settle_writer else 'FAIL', _settled, _r39.get('status'), _r39.get('settled_by'), _r40.get('status'))
     BEATS=oldB
     # GATE-ESC-AUTOCLAIM-0443 planted: near-dl unclaimed ESC (main lane) dispatcher-claimable; claimed/far untouched
     _now=_now_est(); _ts=lambda m: (_now+datetime.timedelta(minutes=m)).strftime('%Y-%m-%d %H:%M')
@@ -623,10 +669,10 @@ def test():
     ok_auto=('ESC-AUTO-DUE' in _dq and 'ESC-AUTO-CLAIMED' not in _dq and 'ESC-AUTO-FAR' not in _dq)
     print('ESC-AUTOCLAIM', 'PASS' if ok_auto else 'FAIL', [x for x in _dq if x.startswith('ESC-AUTO')]); ok &= ok_auto
     _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
-    CTX = old; shutil.rmtree(tmp)
+    CTX = old; BEATS = old_beats_all; shutil.rmtree(tmp)
     ok_claim = ('CLAIM-OLD-1' in sc and 'CLAIM-NEW-1' not in sc)
     print('STALE-CLAIM', 'PASS' if ok_claim else 'FAIL', sc)
-    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent and ok_frozen_q and ok_autosettle
+    ok &= ok_stale and ok_verify_gate and ok_claim and ok_parent and ok_frozen_q and ok_autosettle and ok_settle_writer
     ok_apply = (pdf_priority_key({'id':'UPDF-APPLY-U03-3','family':'UPDF-APPLY','tier':'T1'},'context')
                 < pdf_priority_key({'id':'UALT-ABUNIT-1','family':'UALT','tier':'T2'},'context')
                 < pdf_priority_key({'id':'GAP-B050-X','family':'GAP','tier':'T0'},'context')
@@ -638,6 +684,7 @@ def test():
     ok &= layer_of({'family':'FIX','id':'x'})=='process'
     ok &= layer_of({'family':'NEWTHING-CAMERA','id':'x'})=='json-animation'
     ok &= test_overflow_deadline()
+    ok &= test_esc_autoclaim()  # GATE-ESC-AUTOCLAIM-0443-R row 40731: was dead code after strategy_header return, never ran
     _h0 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 0, 'context')
     _h2 = strategy_header('ELEVATED', '2026-12-14 05:00', 1, 0, 2, 'context')
     ok_unfillable = ('UNFILLABLE' in _h0 and 'spends' not in _h0 and 'spends >=1 slots' in _h2)
@@ -659,8 +706,6 @@ def strategy_header(mode, tstamp, mn, share, claimable_by_lane, lane):
     return (f"# STRATEGY {mode} ({tstamp}, plans/hq/STRATEGY.md): this run spends "
             + (f"{int(share*100)}% of its lease" if share else f">={mn} slots")
             + " on the REVIEW BACKLOG below, oldest first, rows you did not produce (independent verdict in the row)")
-    ok &= test_esc_autoclaim()
-    print('TEST', 'PASS' if ok else 'FAIL', c); sys.exit(0 if ok else 1)
 
 
 def test_esc_autoclaim():
@@ -985,6 +1030,12 @@ if __name__ == '__main__':
             print(f'# CLAIMREVIEW-EMPTY: backlog {backlog} done-unreviewed, 0 claimable by {who} '
                   f'({len(skipped)} skipped, reasons above) -- route these rows to another lane, do not fill review slots with production', file=sys.stderr)
             sys.exit(3)
+        sys.exit(0)
+    if a[0] == 'settle-gap':
+        dry = '--dry-run' in a
+        got = settle_gap_rows(dry_run=dry)
+        for pth in got: print(pth)
+        print(f'# {"would settle" if dry else "settled"} {len(got)} GAP rows (done + settled_by gate)')
         sys.exit(0)
     if a[0] == '--test': test()
     if a[0] == '--stats':

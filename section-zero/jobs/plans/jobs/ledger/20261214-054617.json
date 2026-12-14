@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "ESC-ALT3-B001-APPLY-0540",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41011.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-0540 answering n-1269..n-1272: mint 41011 dispatcher dl06:10 parent25977, ALLOC-0540",
+  "enqueued_at": 1797244896.6939738
+ },
+ {
+  "job_id": "ESC-ALT-B001-APPLY-0530",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALT-B001-APPLY-0530.md",
+   "jobs/ctx/40891.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALT-B001-APPLY-0530.md": [
+    0,
+    1663
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "alt-u01-2 staged via stage_writer 1797244882083, validator 0, pace5.10 ASR WER0, done-unreviewed",
+  "enqueued_at": 1797244945.1733277
+ },
+ {
+  "job_id": "GATE-ESC-AUTOCLAIM-0443-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-ESC-AUTOCLAIM-0443-R.md",
+   "jobs/ctx/40731.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "GATE-ESC-AUTOCLAIM-0443-R.md": [
+    0,
+    1414
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "40731 wire dead test_esc_autoclaim into --test; verify single esc_autoclaim_due predicate, ESC-AUTOCLAIM x2 PASS",
+  "enqueued_at": 1797244954.1946988
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-054336.json"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 5d64efc ledger (1 jobs)",
+  "enqueued_at": 1797245016.6236186
+ },
+ {
+  "job_id": "SYNC-MERGE-0546",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23910.md",
+   "jobs/ctx/26017.md",
+   "jobs/ctx/35321.md",
+   "jobs/ctx/35448.md",
+   "jobs/ctx/37277.md",
+   "jobs/ctx/37317.md",
+   "jobs/ctx/37357.md",
+   "jobs/ctx/37397.md",
+   "jobs/ctx/37437.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/39451.md",
+   "jobs/ctx/39571.md",
+   "jobs/ctx/39931.md",
+   "jobs/ctx/40171.md",
+   "jobs/ctx/40331-R.md",
+   "jobs/ctx/40611.md",
+   "jobs/ctx/40771.md",
+   "jobs/ctx/40811.md",
+   "jobs/ctx/40851.md"
+  ],
+  "lines_added": 308,
+  "lines_removed": 46,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0546",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py"
+  ],
+  "lines_added": 61,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

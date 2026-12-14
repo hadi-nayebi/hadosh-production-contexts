@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "ESC-ALT-B001-APPLY-0530",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "ALT/done-unreviewed: alt-u01-2 question-first B001 staged row 40891 (parent 25897), Ravi take pace5.10 ASR WER0, B002 take owed 25937",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/alt-u01-2.json",
+   "system/scenes/assets/audio/voice/alt/alt-u01-2-b001-ravi.wav",
+   "system/scenes/assets/alt/captions-u01-2/B001-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B002-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B003-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B004-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B005-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B006-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B007-b2.png",
+   "system/scenes/assets/alt/captions-u01-2/B008-b2.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "5d64efc14d316630331034ace6a6bf450bf042fa"
+ }
+]
