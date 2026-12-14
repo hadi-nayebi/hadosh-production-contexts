@@ -245,22 +245,22 @@
   },
   "ravi-b042": {
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
-   "sha256": "1e5588557ab42efa53970a1e0bf262119e96439e3b0cd81da524866a2676262c",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B042: \"Look at the houseboat and the cutter.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.608 syl/s); new take tts speed 104, not time-stretched, pace 5.021 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 2.275708,
+   "sha256": "c8ed3155b85a53cd22943930dfbd2c70741933ee90e8c0d7c53435a5dbcf8524",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B042: \"Look at the houseboat and the cutter.\". ESC-AUD-PACE-B042-1430 retake 2026-12-14: live take measured 4.519 syl/s speech-only, below band 4.8-5.4; new take tts speed 115, not time-stretched, pace 5.187 syl/s speech-only (pace_counter.py, 9 syl / 1.735 speech-s), ASR base.en+small.en word-exact, LUFS -20.19 matched to prior staging take. One-for-one swap when the final clone take exists.",
+   "dur_s": 2.240917,
    "speech_s": [
-    0.06,
-    2.16
+    0.076,
+    2.047
    ]
   },
   "ravi-b043": {
    "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
-   "sha256": "1f057cd740ed18b9332609a210a175f9099a6e86967e19df26205f4a6c1bf0b2",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B043: \"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.81 syl/s); new take tts speed 99, not time-stretched, pace 5.017 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",
-   "dur_s": 5.1085,
+   "sha256": "012047de60df479642c73def381374f8a02ea43844602aabca69553a53707ffe",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B043: \"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.\". ESC-AUD-PACE-B043-1430 retake 2026-12-14: live take measured 4.631 syl/s (24 syl / 5.182 speech-s, pace_counter.py speech-only), below band 4.8-5.4; new Ravi TTS take speed 108, silences trimmed only, never time-stretched, never clone, pace 5.151 syl/s (24 / 4.660 speech-s), ASR base.en+small.en word-exact. One-for-one swap when the final clone take exists.",
+   "dur_s": 5.347917,
    "speech_s": [
     0.0,
-    4.86
+    5.3
    ]
   },
   "ravi-b044": {
@@ -353,7 +353,7 @@
     "id": "voice-b042",
     "asset": "ravi-b042",
     "gain": 0.891,
-    "why": "B042 line, Ravi placeholder (audio layer retake): locked wording, pace 5.021 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "why": "B042 line, Ravi placeholder (audio layer retake): locked wording, pace 5.187 syl/s speech-only (ESC-AUD-PACE-B042-1430), never clone, never time-stretched. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": {
@@ -367,8 +367,8 @@
    {
     "id": "voice-b043",
     "asset": "ravi-b043",
-    "gain": 0.891,
-    "why": "B043 line, Ravi placeholder (audio layer retake): locked wording, pace 5.017 syl/s speech-only, never clone, never time-stretched. Gain = -1 dB rule.",
+    "gain": 0.932,
+    "why": "B043 line, Ravi placeholder (ESC-AUD-PACE-B043-1430 retake): locked wording, pace 5.151 syl/s speech-only (band 4.8-5.4), ASR base/small word-exact, never clone, never time-stretched. Gain = loudness rule -23.0 LUFS adj (take -22.39 LUFS, TP -2.65).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b043",
