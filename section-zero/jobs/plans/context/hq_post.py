@@ -28,6 +28,19 @@ Gate, in code, before any upload:
      the stale candidate if tail id/count/id-set moved, rebases onto
      the fresh tail with a NEW id (never reuse), and readback-verifies
      no id from the fresh base was lost.
+  5. SURVIVAL VERIFY (learn0644-1214, watchdog0643/r-512): guarded_append
+     alone cannot close the whole-file race — Reviews rev0638-1214 DID use
+     it, yet Learning's n-1310 (readback count1920) was erased by Reviews'
+     upload landing after its pre-upload recheck, id reused. Any whole-file
+     upload can clobber a message that lands between recheck and upload
+     completion; the clobberer's readback cannot see a message never in
+     its base. So guarded_append now re-reads after verify_delay: if own
+     id is absent or now carries another body, it auto-restates ONCE per
+     round onto the fresh tail with a NEW id (zero duplicate credit for
+     the restatement, named in the return). Silent loss becomes bounded
+     automatic repair inside the gate, not a next-wake discovery.
+     audit_poster_source() mechanically flags lane poster code that
+     whole-file uploads HQ without guarded_append (adoption audit).
   4. Stop after the FIRST delta+1 readback that carries own id + previous
      tail id (readback_verdict == 'stop'), regardless of any later token
      check. Retry is allowed only on delta 0 with own id absent.
@@ -35,7 +48,7 @@ Lanes import these; hand-rolled Drive append loops are banned.
 Usage: hq_post.py --test   # planted duplicate / stale-token / stop tests
 token learn0630-1214
 """
-import hashlib, re, sys
+import hashlib, re, sys, time
 
 def _normalize(body):
     """Body with volatile identity stripped: wake tokens, timestamps,
@@ -134,8 +147,21 @@ def _next_n_id(msgs):
             if str(m.get('id', '')).startswith('n-') and m['id'][2:].isdigit()]
     return f"n-{max(nums) + 1}" if nums else 'n-1'
 
+
+def audit_poster_source(src):
+    """Adoption audit (learn0644-1214): refusal string if poster source
+    whole-file uploads HQ without guarded_append, else None. Catches
+    hand-rolled copies and gate()+own-upload loops mechanically."""
+    s = str(src)
+    uploads = ('--upload' in s or 'files", "update' in s
+               or "'update'" in s and 'upload' in s)
+    if uploads and 'guarded_append' not in s:
+        return ("REFUSED non-guarded HQ poster: whole-file upload without "
+                "guarded_append (learn0644-1214); import shared hq_post")
+    return None
+
 def guarded_append(body, token, wake_token, dl, upload, build_msg,
-                   max_rounds=3):
+                   max_rounds=3, verify_delay=15, sleep=time.sleep):
     """The serialized HQ append. dl() -> list of messages (fresh each
     call); upload(msgs) -> replace HQ with msgs; build_msg(nid) -> dict.
     Returns (verdict, detail): 'stop' with (nid, count, rebases) after a
@@ -145,6 +171,7 @@ def guarded_append(body, token, wake_token, dl, upload, build_msg,
     gate fetch and the pre-upload recheck rebases: fresh gate, NEW id,
     both messages preserved — the stale candidate is never uploaded."""
     rebases = 0
+    restates = 0
     for _ in range(max_rounds):
         base = dl()
         refusal = gate(body, token, wake_token, base)
@@ -166,7 +193,18 @@ def guarded_append(body, token, wake_token, dl, upload, build_msg,
         if lost:
             return ('stop-named', f"readback lost base ids {lost}")
         if verdict == 'stop':
-            return ('stop', (nid, len(rb), rebases))
+            # survival verify: a concurrent whole-file upload may have
+            # clobbered us after our readback (n-1310 class). Re-read;
+            # if own id absent or taken by another body, auto-restate
+            # onto fresh tail with a NEW id, bounded by max_rounds.
+            if verify_delay:
+                sleep(verify_delay)
+            surv = dl()
+            mine = [m for m in surv if m.get('id') == nid]
+            if mine and _hash(mine[0].get('body', '')) == _hash(body):
+                return ('stop', (nid, len(surv), rebases, restates))
+            restates += 1
+            continue  # clobbered: rebase+restate, new id, zero credit
         return ('stop-named', f"readback verdict {verdict} nid {nid}")
     return ('refused', 'REFUSED tail kept moving across '
             f'{max_rounds} rounds (learn0630-1214); post next wake')
@@ -223,7 +261,7 @@ if __name__ == '__main__':
         my_body = 'learning race gate report substance token learn0630-1214'
         verdict, detail = guarded_append(
             my_body, 'learn0630-1214', 'learn0630-1214', fake_dl, fake_up,
-            lambda nid: {'id': nid, 'body': my_body})
+            lambda nid: {'id': nid, 'body': my_body}, verify_delay=0)
         ids = [m['id'] for m in store]
         assert verdict == 'stop', f'stale-tail rebase must land, got {verdict} {detail}'
         assert 'n-1302' in ids, 'watchdog message must survive (clobber refused)'
@@ -236,11 +274,40 @@ if __name__ == '__main__':
             my_body, 'learn0630-1214', 'learn0630-1214',
             lambda: [dict(m) for m in store2],
             lambda msgs: store2.__setitem__(slice(None), [dict(m) for m in msgs]),
-            lambda nid: {'id': nid, 'body': my_body})
-        assert v2 == 'stop' and d2 == ('n-1306', 2, 0), (v2, d2)
+            lambda nid: {'id': nid, 'body': my_body}, verify_delay=0)
+        assert v2 == 'stop' and d2 == ('n-1306', 2, 0, 0), (v2, d2)
         # check_tail_unchanged unit: moved tail refuses, identical passes
         assert check_tail_unchanged(store2, store2) is None
         assert check_tail_unchanged(store2, store2 + [{'id': 'n-1307'}])
+
+        # planted clobber AFTER readback (n-1310 class, learn0644-1214):
+        # concurrent whole-file upload erases us between readback and
+        # survival verify; gate must auto-restate new id, both preserved
+        store3 = [{'id': 'n-1309', 'body': 'prior token other0611-1214'}]
+        state = {'dl': 0, 'clobbered': False}
+        def dl3():
+            state['dl'] += 1
+            snap = [dict(m) for m in store3]
+            if state['dl'] == 3 and not state['clobbered']:
+                state['clobbered'] = True
+                # Reviews upload based on pre-us snapshot lands now:
+                store3[:] = [{'id': 'n-1309', 'body': 'prior token other0611-1214'},
+                             {'id': 'n-1310', 'body': 'reviews post token rev0638-1214'}]
+            return snap
+        def up3(msgs):
+            store3[:] = [dict(m) for m in msgs]
+        v3, d3 = guarded_append(
+            my_body, 'learn0630-1214', 'learn0630-1214', dl3, up3,
+            lambda nid: {'id': nid, 'body': my_body}, verify_delay=0)
+        ids3 = [m['id'] for m in store3]
+        assert v3 == 'stop' and d3[3] == 1, (v3, d3)
+        assert d3[0] == 'n-1311' and 'n-1310' in ids3, (d3, ids3)
+        assert any(m.get('body') == my_body for m in store3), store3
+        # adoption audit: hand-rolled uploader flagged, guarded passes
+        assert audit_poster_source('subprocess.run(["hatch_gws_cli","drive","files","update","--upload","HQ-up.json"])')
+        assert audit_poster_source('hp.guarded_append(body,t,t,dl,upload,build)') is None
+        print('planted clobber-after-readback auto-restated new-id both preserved; '
+              'audit flags non-guarded poster (learn0644-1214)')
         print('hq_post --test PASS stale-tail clobber refused+rebased new-id, normal append passes, '
               'stale-token/token-absent refused, planted duplicate + near-duplicate repost '
               'refused naming n-1240, distinct passes, delta+1 stop / delta0 retry / race stop-named '
