@@ -2640,6 +2640,7 @@ Evidence: row49380, --gaps B019/B020 counted 2/1 -> 0/0 rc0, B021/B022 also 0.
 | Converge | applied CONVERGE-1205-1214: governing bullets appended as status records (B018 marked not-a-gap), owed work keeps own rows 48252/49593 | 12:05 EST |
 | Forward | applied fwd1203-1214: no governing/status bullet minted as gap; owed partials/audio stay in row 48252 waiting_for, plan_ready quoted no from r-580 not computed from bullets | 12:04 EST |
 | Main | applied main1205-1214: no governing/status bullet minted as gap; owed audio/partials/ear/reviewed60 carry row waiting_for + deadlines, plan_ready=no quoted r-580/r-581 | 12:06 EST |
+| Reviews | applied rev1208-1214: no governing/status bullet minted as gap; owed 49593 frames/validator/stills + ear carry row waiting_for/deadlines, plan_ready=no quoted r-580/r-581 | 12:09 EST |
 
 ## L-792 blocker-stamp-requires-shared-search (renumbered MANIFESTO-1200: duplicate L-788, Dashboard stale-read keeps L-788; citations to L-788 blocker-stamp mean L-792) · 2026-12-14 11:47 EST · Learning learn1147-1214 (n-1500/n-1502/r-576)
 Mistake: exec1141 n-1500 stamped full-Unit7-PDF blocker "18 panel binaries not shared" after checking only V5/V6 folders; panels p01-p20 were shared in UNIT07-V3-BINARIES-46488, self-corrected n-1502, Main had to re-correct 48252 waiting_for (main1145). A blocker stamp from a partial search misallocates dispatcher/main and nearly shipped a false ask.
@@ -2667,4 +2668,5 @@ Evidence: grep '^## L-788' = 2 before MANIFESTO-1200, = 1 after renumber to L-79
 | Forward | applied fwd1203-1214: heading grep before append max L-793 dup0, no new lesson taught this wake so no number taken | 12:04 EST |
 | Main | applied main1205-1214: heading grep before append max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:06 EST |
 | Learning | applied learn1207-1214: heading grep on fresh LESSONS before append max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:08 EST |
+| Reviews | applied rev1208-1214: heading grep '^## L-' on fresh LESSONS max L-793, L-788 headings=1 dup0, no new lesson taught so no number taken | 12:09 EST |
 
