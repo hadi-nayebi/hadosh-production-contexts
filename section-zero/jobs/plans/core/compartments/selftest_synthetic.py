@@ -16,7 +16,7 @@ SHA_A1, SHA_A2, SHA_B1 = 'a' * 64, 'b' * 64, 'c' * 64
 
 def take(name, sha, dur, n, pause=0.2):
     return {"take": f"takes/{name}.wav", "take_sha256": sha, "take_dur_s": dur, "lead_s": 0.25, "tail_s": 0.2,
-            "pause_after_s": pause, "transcript": "...",
+            "pause_after_s": pause, "transcript": " ".join(f"w{i}" for i in range(1, n + 1)),
             "words": {"take_sha256": sha, "method": "synthetic",
                       "items": [{"id": f"{name}.w{i}", "w": f"w{i}", "t0": round(0.4 * (i - 1), 3),
                                  "t1": round(0.4 * (i - 1) + 0.3, 3)} for i in range(1, n + 1)]}}
@@ -133,6 +133,10 @@ PLANTS = [
     P('C24', 'beat without audio block', lambda d: bt(d, 1).pop('audio')),
     P('C25', 'wrong schema', lambda d: d.update(schema='visual-compartments/2')),
     P('C25', 'more than one unit in a unit file', lambda d: d.update(units=[d.pop('unit')])),
+    P('C26', 'word with zero duration (t1 == t0)', lambda d: words(d, 0)[2].update(t1=words(d, 0)[2]['t0'])),
+    P('C27', 'word tokens != transcript tokens (misspelt word)', lambda d: words(d, 0)[2].update(w='wrong')),
+    P('C27', 'word tokens != transcript tokens (duplicated word)',
+      lambda d: words(d, 0).insert(3, dict(words(d, 0)[2], id='a1.w3b', t0=1.1, t1=1.15))),
 ]
 
 
@@ -171,6 +175,15 @@ def run():
     st = abs(r3['glow.start'] - res['glow.start'] - 0.2) < 1e-6
     print(f'{"PASSED " if st else "FAILED "} one standard edit re-times its events: glow.start -> {r3["glow.start"]}')
     ok &= st
+    # C27 normalization: hyphen split in items vs hyphenated transcript (and case/punctuation) must PASS
+    d4 = unit_a()
+    words(d4, 0)[1].update(w='three')
+    words(d4, 0)[2].update(w='-dimensional')
+    aud(d4, 0).update(transcript='W1, three-dimensional w4 w5 w6 w7.')
+    f4 = core.check_unit(d4, STDS)
+    hy = not f4
+    print(f'{"PASSED " if hy else "FAILED "} hyphen/case/punctuation normalization passes C27: {f4[:2]}')
+    ok &= hy
     covered, hit = set(), 0
     for cid, name, d, kw in PLANTS:
         f = check(d, **kw)

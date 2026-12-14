@@ -32,4 +32,4 @@ queues it with `stage_writer.py enqueue --base … --author noema`. The staging 
 entry was rejected). Report `json_writes=1 (inbox <JOB-ID>)` and, next cycle, the `_landed` record path.
 
 ## Not covered
-Binary assets (png/wav/glb) do not ride the text sync — ask for an asset row in Drive HQ and Ravi lands it.
+Binary assets (png/wav/glb) do not ride the text sync — ask for an asset row by lead email to Ravi (git inbox_noema if email fails) and Ravi lands it.

@@ -9,7 +9,7 @@ This file is the part of the Context run's instructions that every run edits. Th
 3. **Log it** as a new ledger row: time · what was wrong (evidence) · what changed (file:line) · signal · Check by <time ≤2 runs away> · verdict open.
 4. Keep this file short: when adding a rule, delete or merge one that the ledger shows is dead or covered by a code check.
 5. Report it in the chat report as one line: `🔧 Improved: <change> · verified last: <N effective / M not>`.
-6. A change that Noema's or another lane's instructions also need goes to them the same run (Noema: Drive HQ order naming the file; lanes: HQ.json lesson).
+6. A change that Noema's or another lane's instructions also need goes to them the same run (Noema: a team_ravi brief to Ravi-main (`plans/hq/mailbox_tools/team_post.py --to main --kind escalation --needs-main yes`); only Ravi-main emails Noema, naming the file; lanes: HQ.json lesson).
 
 ## Current rules (each earns its place in the ledger)
 - Queue-head re-measure (L-743, CTXREV-0543): before claiming the head row, check its target + newest terminal evidence (shared/REVIEWS, cited row fm); verdict already returned = record it claim-by-claim, never re-send/re-claim the work.

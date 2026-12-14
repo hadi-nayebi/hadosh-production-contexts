@@ -122,12 +122,12 @@ PANELS = {}
 PANELS[1] = spec(fan(dim=0.95))                                   # U5 end state (C1)
 PANELS[2] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5))       # tags lit (C4), relabel (C6)
 PANELS[3] = spec(fan(lit=('houseboat',), dim=0.45, axes=('speed', 'size', 'age')),
-                 wire=[wire_boat(-1.95, -0.4, -1.80, 0.85, 'houseboat')])
+                 wire=[wire_boat(-1.75, -0.4, -1.00, 0.85, 'houseboat')])
 PANELS[4] = spec(fan(lit=('cutter',), dim=0.45, axes=('speed', 'size', 'age')),
-                 wire=[wire_boat(2.05, -0.4, -1.80, 0.85, 'cutter')])
+                 wire=[wire_boat(1.85, -0.4, -1.00, 0.85, 'cutter')])
 PANELS[5] = spec(fan(lit=('houseboat', 'cutter'), dim=0.5, axes=('speed', 'size', 'age')))
 PANELS[6] = spec(fan(dim=0.55, axes=('speed', 'size', 'age')),
-                 boxes=[dict(name=f'q{i}', loc=[x, 0, 1.78], size=[0.42, 0.16, 0.42],
+                 boxes=[dict(name=f'q{i}', loc=[x, 0, 1.32], size=[0.42, 0.16, 0.42],
                              col=[30, 38, 46], bevel=0.07, glow=0.05)
                         for i, x in enumerate((-2.1, -1.35, 1.35, 2.1))])
 PANELS[7] = spec(fan(dim=0.4, axes=('speed', 'size', 'age'), pulse_axes=True))
@@ -152,9 +152,7 @@ import math as _m
 bn = _m.sqrt(sum(v * v for v in bdir)); btip = [v / bn * blen for v in bdir]
 hdir = vec(42, -0.17); hn = _m.sqrt(sum(v * v for v in hdir)); htip = [v / hn * 2.5 for v in hdir]
 A.append(dict(name='boatness', dir=bdir, len=blen, col=list(WARM), w=0.045, head=0.22, alpha=1.2))
-PANELS[14] = spec(A, cam_loc=(1.8, -7.4, 1.3), look=(0.35, 0, 0.25),
-                  extra=[dict(name='step', **{'from': btip, 'to': htip}, col=[245, 245, 245],
-                              w=0.010, dashed=True, head=0.12)])
+PANELS[14] = spec(A, cam_loc=(1.8, -8.6, 1.4), look=(0.2, 0, 0.1))
 # P15-P18 far side shot (C10, U5 B053/B054 motif): origin left, shafts run long
 ORG = [-2.7, 0, -0.55]
 def far_arrows(house_len=0.0, step_at=None, dim=0.6):
@@ -265,7 +263,8 @@ def composite(n, img, tips):
         tag(d, tips['boatness'][0] + 58, tips['boatness'][1] - 24, 'boatness', size=22)
         # premium slot_v2 machine (classic grey reel, facing camera) composited right third
         src = 'slot_v2/frame_1_rest.png' if n == 8 else 'slot_v2/frame_3_landed.png'
-        mac = Image.open(os.path.join(H, src)).convert('RGB').crop((1110, 60, 1900, 1010))
+        _im = Image.open(os.path.join(H, src)).convert('RGB'); _k = _im.size[0] / 1920
+        mac = _im.crop((int(1110*_k), int(60*_k), int(1900*_k), int(1010*_k)))
         mac = mac.resize((400, 481), Image.LANCZOS)
         img.paste(mac, (868, 96)); d = ImageDraw.Draw(img)
     elif n in (10, 11, 12, 13):
@@ -284,8 +283,13 @@ def composite(n, img, tips):
     elif n == 14:
         tag(d, tips['houseboat'][0] + 46, tips['houseboat'][1] - 30, 'houseboat', size=24)
         tag(d, tips['boatness'][0] + 30, tips['boatness'][1] + 52, 'boatness', size=24)
-        label(d, ((tips['boatness'][0] + tips['houseboat'][0]) / 2 + 66,
-                  (tips['boatness'][1] + tips['houseboat'][1]) / 2 - 8),
+        _a, _b = tips['boatness'], tips['houseboat']
+        for _i in range(14):
+            _t0, _t1 = _i / 14, (_i + 0.55) / 14
+            d.line([_a[0] + (_b[0] - _a[0]) * _t0, _a[1] + (_b[1] - _a[1]) * _t0,
+                    _a[0] + (_b[0] - _a[0]) * _t1, _a[1] + (_b[1] - _a[1]) * _t1],
+                   fill=(245, 245, 245), width=4)
+        label(d, ((_a[0] + _b[0]) / 2 + 86, (_a[1] + _b[1]) / 2),
               'little step', size=24, col=(245, 245, 245))
     elif n in (15, 16, 17, 18):
         tag(d, tips['boatness'][0] + 20, tips['boatness'][1] + 56, 'boatness', size=23)

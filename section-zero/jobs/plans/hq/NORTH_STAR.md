@@ -6,7 +6,7 @@ We are building a reusable **video production information system**, not one vide
 
 | # | Layer | Artifact | Lock state (17:10) | Scrutinized by / check | A change here must trigger |
 |---|---|---|---|---|---|
-| 0 | Conversations | Hadi's words in chats, Drive HQ, HQ.json | n/a | Converge lane: sourced row into beat file | context rows on the named beats |
+| 0 | Conversations | Hadi's words in chats, the Ravi↔Noema lead email thread, team git mailboxes, HQ.json (Drive HQ = legacy archive) | n/a | Converge lane: sourced row into beat file | context rows on the named beats |
 | 1 | Context | plans/context/B*.md, REF.md, STD bullets | plans-ready 113/216 | Context lane: completeness.py, citegate.py | REF/STD re-check on that beat; transcript or PDF rows if a story fact changed |
 | 2 | Transcript | unit-NN/TRANSCRIPT_LOCKED.md, shared/TRANSCRIPT_LOCKED_ALL.md | 14/14 locked | Hadi listen; sharedpack_check.py; ASR word-exact | per changed line: audio take row, caption row, PDF balloon row, shared-pack update |
 | 3 | Visual reference | unit-NN storyboard PDF (panels + timed description) | U1 approved, U2–U4 visuals stamped, U5–U14 under 80 | Hadi 80% checkpoint / last 1%; fresh panel check; visual_gate.py | per changed panel: asset row + JSON layer row for that beat |

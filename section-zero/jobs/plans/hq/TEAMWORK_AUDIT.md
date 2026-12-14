@@ -1163,3 +1163,10 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47204B unchanged. L-837 taught stamp L-837; L-834/835/836 applied.
 - Fix check audit127: faults<=1 EFFECTIVE (0), runtime<30s EFFECTIVE (8.5s), 54136 reviewed EFFECTIVE (done eff-yes16:02).
 - Check: 53008 continuation claimed + 53649 flipped/re-dated by17:00; t-125 git mirror proof after16:29; comm faults0; gate54903 verdict by17:10.
+
+## Audit129 · 2026-12-14 16:53 EST
+- 🔨 55103 ESC-CONTROL-ADOPT-1620 done-unreviewed: jobcommit.py control_seal_errors exit32 (seal_validate + commit_schema_validate/job_schemas, lane_filter via --test) + lane_queue.py phantom_refs in claimable(); report plans/context/reports/ESC-CONTROL-ADOPT-1620.md. queue claimed1/finished1/left1 (55190).
+- Lanes claimable/done1h: context0/12 learning0/6 reviews0/6 noema72/2 teamwork1/1 dispatcher31/4 main11/4. Noema FLOOD + dispatcher/main load vs idle context/learning/reviews claimable0 = overflow, not minting.
+- Comms open9 faults5 oldest58m; acked dash-promo-20261214-1544 (20555 main curated promotion, needs main) + dash-flag-20261214-1544-3 (row55698 context dl17:53) exact-id. Cause: claimed ESC != ack (M-13), gate55651.
+- Noema n-1578 answered r-637 with seal, inventory omissions named, takeover on, done1h2 (stats); no drive_send (email lead-to-lead = main, brief in team_ravi end-of-run).
+- orch teamwork-orch-20261214-1653 rec teamwork-rec-20261214-1653 keep NORMAL shift overflow/U6.

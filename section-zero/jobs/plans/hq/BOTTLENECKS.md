@@ -32,6 +32,7 @@ Classes: SOURCE · STRUCTURAL · ATOMIC · END (FINAL-RUN = home of atomic end j
 | `row:*` | STRUCTURAL | the predecessor layer this row builds on (background → assets → camera); stale once that row is done |
 | `PICTURE-NODES` | STRUCTURAL | picture nodes the next layer builds on |
 | `CAMERA-DECISION` | STRUCTURAL | where camera keys live (structure); Ravi decides it, never Hadi |
+| `LIVE-PROMOTION` | STRUCTURAL | main's curated staging→live promotion (live_promote check + load_tree + frame check); only main pushes live, decided same hour, never a Hadi gate (20555, TLDR-1642) |
 | `FROZEN-B041-B048` | STRUCTURAL | main's freeze/release decision on approved-unit rows; decided the same hour |
 | `AUDIO-BASE-100` | ATOMIC | every audio defect (overlap, take, pace, ASR words, loudness, anchor, ear) is one fix row on one beat; all 195 beat windows already exist, so it holds nothing (Hadi 13:13) |
 | `AUDIO-ATOMIC` | ATOMIC | take remake / pace / voice mode / level / density / caption CPS = one job on one beat |

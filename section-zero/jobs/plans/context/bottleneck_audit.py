@@ -66,8 +66,9 @@ KEY_RULES = [  # (key, regex over hold text) — order matters only for readabil
     ('PICTURE-NODES', r'PICTURE-NODES|picture nodes|picture layer landing'),
     ('STAGING-BLOB', r'pristine (staging|root)|stage_writer _landed'),
     ('CAMERA-DECISION', r'decision on where'),
+    ('LIVE-PROMOTION', r'LIVE-PROMOTION|curated live promotion|main curated live'),
 ]
-LITERAL_KEYS = ('HADI-PDF-STAMP', 'HADI-UNIT-BOUNDARY', 'PLAN-READY', 'PICTURE-NODES', 'CAMERA-DECISION', 'STAGING-BLOB', 'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-ATOMIC')
+LITERAL_KEYS = ('LIVE-PROMOTION', 'HADI-PDF-STAMP', 'HADI-UNIT-BOUNDARY', 'PLAN-READY', 'PICTURE-NODES', 'CAMERA-DECISION', 'STAGING-BLOB', 'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-ATOMIC')
 GATE_ROWS = {'HADI-PDF-STAMP', 'AUDIO-BASE-100', 'FINAL-RUN', 'RETIRED-BEAT', 'JSON-COMPARTMENTS'}
 ROW_RE = re.compile(r'\b(?:rows?|predecessors?|row:?)\s*(\d{3,5}(?:-R\d?)?)', re.I)
 

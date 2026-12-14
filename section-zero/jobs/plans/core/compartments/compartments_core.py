@@ -34,6 +34,7 @@ CLI:
 import hashlib
 import json
 import os
+import re
 import sys
 import wave
 
@@ -67,6 +68,9 @@ CHECKS = {
     'C23': 'carry-contract: unit carry_in != previous unit carry_out',
     'C24': 'beat-without-audio: a beat has no audio block (speech take or {"silent_s": n})',
     'C25': 'unit-file-structure: wrong schema, or more than one unit in a unit file',
+    'C26': 'word-zero-duration: a word item with t1 <= t0 (no span to point at)',
+    'C27': 'word-transcript-mismatch: normalized word tokens != normalized transcript tokens '
+           '(lowercase, punctuation stripped, hyphens split)',
 }
 
 ABS_KEYS = {'start', 'end', 'start_s', 'end_s', 'film_s', 'at_s', 't_film', 'time_s', 'offset',
@@ -129,6 +133,18 @@ def _pstr(path):
 
 
 # ------------------------------------------------------------------ audio = the time source
+def norm_tokens(s):
+    """Tokens for C27: lowercase, hyphens split, punctuation stripped.
+
+    'three-dimensional' (transcript) and items 'three' + '-dimensional' both give
+    ['three', 'dimensional']; case and punctuation never count as a mismatch.
+    """
+    if not isinstance(s, str):
+        return []
+    s = re.sub(r'[-\u2010-\u2015]', ' ', s.lower())
+    return re.sub(r'[^\w]+', ' ', s.replace('_', ' ')).split()
+
+
 def beat_audio(b, F, take_root):
     """-> dict(dur, lead, take_dur, words{id:(t0,t1) beat-local}, voice_end) and audio findings."""
     bid, blk = b.get('id'), b.get('audio')
@@ -166,12 +182,15 @@ def beat_audio(b, F, take_root):
             if md is not None and abs(md - td) > 0.002:
                 F.add('C19', bid, f'{bid}.audio.take_dur_s', td, round(md, 6))
     words, prev = {}, None
-    for w in tbl.get('items', []) or []:
+    items = tbl.get('items', []) or []
+    for w in items:
         wid, t0, t1 = w.get('id'), float(w.get('t0', 0)), float(w.get('t1', 0))
         if not (-EPS <= t0 <= td + EPS):
             F.add('C02', bid, wid, t0, f'0 <= t0 <= take_dur {td}')
         elif t1 > td + EPS:
             F.add('C03', bid, wid, t1, f't1 <= take_dur {td}')
+        if t1 <= t0:
+            F.add('C26', bid, wid, {'w': w.get('w'), 't0': t0, 't1': t1}, 't1 > t0 (positive word span)')
         if t0 > t1 + EPS:
             F.add('C04', bid, wid, {'t0': t0, 't1': t1}, 't0 <= t1')
         if prev is not None:
@@ -181,6 +200,14 @@ def beat_audio(b, F, take_root):
                 F.add('C05', bid, wid, t0, f'>= previous word end {prev[2]} ({prev[0]})')
         prev = (wid, t0, t1)
         words[wid] = (lead + t0, lead + min(t1, td))
+    wt = [t for w in items for t in norm_tokens(w.get('w'))]
+    tt = norm_tokens(blk.get('transcript'))
+    if wt != tt:
+        i = next((i for i, (x, y) in enumerate(zip(wt, tt)) if x != y), min(len(wt), len(tt)))
+        F.add('C27', bid, f'{bid}.audio.words',
+              {'first_diff': i, 'words': wt[max(0, i - 3):i + 3], 'n_words': len(wt)},
+              {'transcript': tt[max(0, i - 3):i + 3], 'n_transcript': len(tt),
+               'rule': 'normalized word tokens == normalized transcript tokens'})
     ve = max((e for _, e in words.values()), default=lead + td)
     return {'dur': dur, 'lead': lead, 'take_dur': td, 'words': words, 'voice_end': ve, 'pause': pause,
             'silent': False}

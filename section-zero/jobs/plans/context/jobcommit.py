@@ -751,6 +751,59 @@ def test_binary_queue_gate():
     print('BINARY-QUEUE-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
+def control_seal_errors(texts, job_id='', what='', staged=()):
+    """CONTROL-ADOPT gate (row 55103, Noema n-1576 v27/v29, Hadi 15:26/15:44):
+    adopt, do not re-invent. Any seal: line carried by a ctx row in the commit
+    set must validate against plans/context/control/seal_validate.py, and a
+    commit message carrying Job-Type:/Seal-* trailers must validate against
+    commit_schema_validate.py + job_schemas.json. No seal/trailers = grandfathered
+    (existing rows predate the schema); a present-but-non-conforming seal is
+    prepared-not-delivered and refuses. lane_filter_inject is adopted via
+    --test (its dials feed lane_queue consumers, not the commit door)."""
+    errs = []
+    cdir = os.path.join(L, 'context', 'control')
+    if cdir not in sys.path: sys.path.insert(0, cdir)
+    try:
+        import seal_validate as _sv
+    except Exception as e:
+        return [f'control seal validator unreadable: {e}']
+    for text in texts:
+        for line in re.findall(r'^seal:.*$', text or '', re.M):
+            errs += [f'{line.strip()[:80]}: {e}' for e in _sv.validate(line)]
+    if what and ('Job-Type:' in what or 'Seal-' in what):
+        try:
+            import commit_schema_validate as _cv
+            reg = _cv.load_registry(os.path.join(cdir, 'job_schemas.json'))
+            msg = what if re.match(r'^[A-Z]+-?[0-9][A-Z0-9_-]*\s', what) else f'{job_id} {what}'
+            staged_set = set()
+            for s in staged:
+                staged_set.add(s); staged_set.add(os.path.basename(s))
+                staged_set.add('plans/' + s if not s.startswith('plans/') else s)
+            e2, _jt = _cv.validate(reg, msg, staged_set)
+            errs += e2
+        except Exception as e:
+            errs.append(f'control commit-schema validator unreadable: {e}')
+    return errs
+
+def test_control_gate():
+    """Planted: bad seal + bad commit-schema refused, conforming accepted,
+    no-seal grandfathered; control selftests seal/filter/commit re-run."""
+    bad_seal = control_seal_errors(['seal: type=review verdict=pass ok=5 wrong=0 flip_commit=pending-postgrep'])
+    good_seal = control_seal_errors(['seal: type=review verdict=pass ok=5 wrong=0 flip_commit=abc1234'])
+    none_seal = control_seal_errors(['status: done\nno seal here'])
+    bad_msg = control_seal_errors([], 'JOB-999', 'rotate\n\nJob-Type: hygiene\nCategory: hygiene\nFilm-Delta: film moved\nSchema-Version: 1')
+    good_msg = control_seal_errors([], 'JOB-999', 'rotate\n\nJob-Type: hygiene\nCategory: hygiene\nFilm-Delta: none\nSchema-Version: 1')
+    ok = bool(bad_seal) and not good_seal and not none_seal and bool(bad_msg) and not good_msg
+    print('CONTROL-GATE planted', 'PASS' if ok else 'FAIL', bad_seal, bad_msg)
+    for script in ('seal_validate.py', 'lane_filter_inject.py', 'commit_schema_validate.py'):
+        r = subprocess.run([sys.executable, os.path.join(L, 'context', 'control', script), '--selftest'],
+                           capture_output=True, text=True)
+        tail = (r.stdout.strip().splitlines() or [''])[-1]
+        print('CONTROL selftest', script, r.returncode, tail)
+        ok = ok and r.returncode == 0
+    return ok
+
+
 def main(argv):
     if argv == ['--test']:
         # Self-contained planted tests only; --test-atom-src-cite reads
@@ -761,6 +814,7 @@ def main(argv):
         ok = test_esc_claim_gate() and ok
         ok = test_review_claim_flip_gate() and ok
         ok = test_dup_fm_gate() and ok
+        ok = test_control_gate() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -1090,6 +1144,14 @@ def main(argv):
     # binary held in <row>.files before this gate also refuses here.
     if refuse_binary(job_id, files):
         return 29
+    # CONTROL-ADOPT GATE (row 55103): seal/commit-schema, see control_seal_errors.
+    _ctl_texts = [open(_f, errors='ignore').read() for _f in files
+                  if re.search(r'jobs/ctx/[^/]+\.md$', _f)]
+    _ctl = control_seal_errors(_ctl_texts, job_id, what,
+        [os.path.relpath(os.path.realpath(_f), os.path.realpath(L)) for _f in files])
+    if _ctl:
+        for _e in _ctl: print(f'jobcommit: REFUSED {job_id} - control seal/schema: {_e}')
+        print('jobcommit: seal only with receiver proof (valid seal: line / Job-Type trailers per plans/context/control/job_schemas.json), then commit again'); return 32
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

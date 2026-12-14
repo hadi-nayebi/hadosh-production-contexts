@@ -1,210 +1,196 @@
 {
- "t": "2026-12-14 16:38",
- "generated_at": "2026-12-14 16:38 EST",
+ "t": "2026-12-14 16:55",
+ "generated_at": "2026-12-14 16:55 EST",
  "stale_alloc_rule": "STALE-ALLOCATION STAMP (ESC-STALE-ALLOC-1240): every oldest10 / ESC-UNCLAIMED entry and TLDR allocation ask carries generated_at plus flipped_since/landed_since and state_at_generation (row status@updated read at generation, both False then). Before claiming/acting, re-read the row: status or updated differing from state_at_generation = flipped-since (skip / re-run strategy.py); status done or effective/settled present = landed-since. annotate_stale_allocations(entries, fresh_rows) computes both.",
  "allocation_asks": [
   {
-   "ask": "STARVE context: claimable 1 → main mints ≥6 atomic rows for context this run, or points context at reviews",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STARVE learning: claimable 1 → main mints ≥4 atomic rows for learning this run, or points learning at reviews",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STARVE learning: claimable 0 → main mints ≥4 atomic rows for learning this run, or points learning at reviews",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STARVE teamwork: claimable 1 → main mints ≥2 atomic rows for teamwork this run, or points teamwork at reviews",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
    "ask": "FLOOD noema: claimable 72 > 2 h of work → no new noema rows; dispatcher overflow takes oldest",
-   "generated_at": "2026-12-14 16:38 EST",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "LOAD 5.07× CPUs → spawn cap 1, renders serialized, reviews (cheap) before builds",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "LOAD 3.4× CPUs → spawn cap 1, renders serialized, reviews (cheap) before builds",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "ESC-UNCLAIMED 15 deadline rows due ≤30 min with no claim: 55103(teamwork dl16:50), 52767(dispatcher dl17:00), 52807(dispatcher dl17:00), 52847(dispatcher dl17:00), 52887(dispatcher dl17:00), 52927(dispatcher dl17:00), 52967(dispatcher dl17:00), 53007(dispatcher dl17:00), 53047(dispatcher dl17:00), 53087(dispatcher dl17:00) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "ESC-UNCLAIMED 12 deadline rows due ≤30 min with no claim: 53008(context dl15:30), 52927(dispatcher dl17:00), 52967(dispatcher dl17:00), 53007(dispatcher dl17:00), 53047(dispatcher dl17:00), 53087(dispatcher dl17:00), 53128(dispatcher dl17:00), 53169(dispatcher dl17:00), 53209(dispatcher dl17:00), 53249(dispatcher dl17:00) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
    "ask": "ESC 1 escalation rows past deadline → dispatcher takes them first; main checks why same run",
-   "generated_at": "2026-12-14 16:38 EST",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "UNCLASSIFIED-GATE UNNAMED:parked 1 rows → classify in BOTTLENECKS.md (rows 20555)",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "SOURCE-GATE HADI-PDF-STAMP fan-out 36 owner ravi age 27.1h → push to Hadi (80%/99%)",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STALE-HOLD row:52045 gate done, 1 rows still held → release (rows 3279)",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD PLAN-READY fan-out 10 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "SOURCE-GATE HADI-PDF-STAMP fan-out 36 owner ravi age 26.9h → push to Hadi (80%/99%)",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:20955 fan-out 3 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:52045 fan-out 1 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3601 fan-out 5 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD PLAN-READY fan-out 10 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3373 fan-out 3 age 3.6h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:20955 fan-out 3 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3379 fan-out 3 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3601 fan-out 5 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3607 fan-out 3 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3373 fan-out 3 age 3.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3391 fan-out 2 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3379 fan-out 3 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:21595 fan-out 2 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3607 fan-out 3 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3608 fan-out 2 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3391 fan-out 2 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD PICTURE-NODES fan-out 2 age 3.9h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:21595 fan-out 2 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:53008 fan-out 2 age 2.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3608 fan-out 2 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:53729 fan-out 2 age 2.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD PICTURE-NODES fan-out 2 age 3.6h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:53689 fan-out 2 age 2.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:53729 fan-out 2 age 2.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:53609 fan-out 2 age 2.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:53689 fan-out 2 age 2.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:53649 fan-out 2 age 2.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:53008 fan-out 2 age 2.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3421 fan-out 1 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:53649 fan-out 2 age 2.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:3609 fan-out 1 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:53609 fan-out 2 age 2.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:51965 fan-out 1 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3421 fan-out 1 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:37837 fan-out 1 age 2.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3609 fan-out 1 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
+   "ask": "STRUCTURAL-OLD row:53088 fan-out 1 age 2.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
-  },
-  {
-   "ask": "STRUCTURAL-OLD row:51965 fan-out 1 age 3.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
-  },
-  {
-   "ask": "STRUCTURAL-OLD row:53088 fan-out 1 age 2.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 16:38 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=0 esc_unclaimed=['55103', '52767', '52807', '52847', '52887', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647'] oldest10=[]"
+   "state_at_generation": "backlog=0 esc_unclaimed=['53008', '52927', '52967', '53007', '53047', '53087', '53128', '53169', '53209', '53249', '52647', '53649'] oldest10=[]"
   }
  ],
  "tz": "America/New_York",
@@ -215,17 +201,17 @@
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
  "oldest_h": 0,
- "finished_1h": 27,
- "reviewed_1h": 27,
- "slope_per_h": -1.7,
+ "finished_1h": 29,
+ "reviewed_1h": 29,
+ "slope_per_h": -5.1,
  "review_mode": "NORMAL",
  "claimable": {
-  "context": 1,
-  "learning": 0,
+  "context": 2,
+  "learning": 1,
   "reviews": 0,
   "noema": 72,
-  "teamwork": 2,
-  "dispatcher": 31
+  "teamwork": 1,
+  "dispatcher": 28
  },
  "review_eligible": {
   "context": 0,
@@ -238,74 +224,18 @@
  "esc_overdue": 1,
  "esc_unclaimed": [
   {
-   "row": "55103",
-   "id": "ESC-CONTROL-ADOPT-1620",
-   "lane": "teamwork",
-   "dl": "16:50",
+   "row": "53008",
+   "id": "UPDF-U06-V5-CARRY",
+   "lane": "context",
+   "dl": "15:30",
    "status": "pending",
-   "updated": "2026-12-14 16:22 EST",
+   "updated": "2026-12-14 16:52 EST",
    "claimed_by": null,
-   "mins": 11,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": -85,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 16:22 EST"
-  },
-  {
-   "row": "52767",
-   "id": "C3-MIGRATE-U02",
-   "lane": "dispatcher",
-   "dl": "17:00",
-   "status": "pending",
-   "updated": "2026-12-14 14:23 EST",
-   "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 14:23 EST"
-  },
-  {
-   "row": "52807",
-   "id": "C3-MIGRATE-U03",
-   "lane": "dispatcher",
-   "dl": "17:00",
-   "status": "pending",
-   "updated": "2026-12-14 14:24 EST",
-   "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 14:24 EST"
-  },
-  {
-   "row": "52847",
-   "id": "C3-MIGRATE-U04",
-   "lane": "dispatcher",
-   "dl": "17:00",
-   "status": "pending",
-   "updated": "2026-12-14 14:24 EST",
-   "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 14:24 EST"
-  },
-  {
-   "row": "52887",
-   "id": "C3-MIGRATE-U05",
-   "lane": "dispatcher",
-   "dl": "17:00",
-   "status": "pending",
-   "updated": "2026-12-14 14:24 EST",
-   "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 14:24 EST"
+   "state_at_generation": "pending@2026-12-14 16:52 EST"
   },
   {
    "row": "52927",
@@ -315,8 +245,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:24 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:24 EST"
@@ -329,8 +259,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:24 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:24 EST"
@@ -343,8 +273,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:24 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:24 EST"
@@ -357,8 +287,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:24 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:24 EST"
@@ -371,8 +301,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:24 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:24 EST"
@@ -385,8 +315,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:24 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:24 EST"
@@ -399,8 +329,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:25 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:25 EST"
@@ -413,8 +343,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:25 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:25 EST"
@@ -427,8 +357,8 @@
    "status": "pending",
    "updated": "2026-12-14 14:25 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:25 EST"
@@ -441,16 +371,30 @@
    "status": "pending",
    "updated": "2026-12-14 14:31 EST",
    "claimed_by": null,
-   "mins": 21,
-   "generated_at": "2026-12-14 16:38 EST",
+   "mins": 5,
+   "generated_at": "2026-12-14 16:55 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 14:31 EST"
+  },
+  {
+   "row": "53649",
+   "id": "UPDF-U06-V5-GRID",
+   "lane": "dispatcher",
+   "dl": "17:15",
+   "status": "pending",
+   "updated": "2026-12-14 16:36 EST",
+   "claimed_by": null,
+   "mins": 20,
+   "generated_at": "2026-12-14 16:55 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 16:36 EST"
   }
  ],
  "esc_frozen_proof": [],
  "oldest10": [],
- "load_ratio": 5.07,
+ "load_ratio": 3.4,
  "pdf": {
   "U01": {
    "ver": "v9",
@@ -552,37 +496,13 @@
   }
  },
  "bottlenecks": {
-  "generated_at": "2026-12-14 16:38 EST",
+  "generated_at": "2026-12-14 16:55 EST",
   "held_rows": 295,
   "blockers": 26,
-  "faults": 2,
+  "faults": 0,
   "fake_gates": [],
-  "unclassified": [
-   {
-    "blocker": "UNNAMED:parked",
-    "class": "UNCLASSIFIED",
-    "fanout": 1,
-    "transitive": 1,
-    "owner": "?",
-    "age_h": 1.0,
-    "rows": [
-     "20555"
-    ]
-   }
-  ],
-  "stale_holds": [
-   {
-    "blocker": "row:52045",
-    "class": "STRUCTURAL",
-    "fanout": 1,
-    "transitive": 1,
-    "owner": "ravi",
-    "age_h": 3.1,
-    "rows": [
-     "3279"
-    ]
-   }
-  ],
+  "unclassified": [],
+  "stale_holds": [],
   "order_only": [],
   "atomic_dep": [],
   "source_gates": [
@@ -592,7 +512,7 @@
     "fanout": 36,
     "transitive": 45,
     "owner": "ravi",
-    "age_h": 26.9,
+    "age_h": 27.1,
     "rows": [
      "18428",
      "18468",
@@ -611,23 +531,12 @@
   ],
   "structural_over_2h": [
    {
-    "blocker": "row:52045",
-    "class": "STRUCTURAL",
-    "fanout": 1,
-    "transitive": 1,
-    "owner": "ravi",
-    "age_h": 3.1,
-    "rows": [
-     "3279"
-    ]
-   },
-   {
     "blocker": "PLAN-READY",
     "class": "STRUCTURAL",
     "fanout": 10,
     "transitive": 10,
     "owner": "?",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3584",
      "3586",
@@ -647,7 +556,7 @@
     "fanout": 3,
     "transitive": 8,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3601",
      "3607",
@@ -660,7 +569,7 @@
     "fanout": 5,
     "transitive": 7,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3602",
      "3603",
@@ -675,7 +584,7 @@
     "fanout": 3,
     "transitive": 3,
     "owner": "ravi",
-    "age_h": 3.3,
+    "age_h": 3.6,
     "rows": [
      "3374",
      "3375",
@@ -688,7 +597,7 @@
     "fanout": 3,
     "transitive": 3,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3380",
      "3381",
@@ -701,7 +610,7 @@
     "fanout": 3,
     "transitive": 3,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3608",
      "3609",
@@ -714,7 +623,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3393",
      "3394"
@@ -726,7 +635,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3584",
      "3586"
@@ -738,7 +647,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3609",
      "3610"
@@ -750,10 +659,22 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "?",
-    "age_h": 3.6,
+    "age_h": 3.9,
     "rows": [
      "6057",
      "9936"
+    ]
+   },
+   {
+    "blocker": "row:53008",
+    "class": "STRUCTURAL",
+    "fanout": 2,
+    "transitive": 2,
+    "owner": "ravi",
+    "age_h": 2.5,
+    "rows": [
+     "53088",
+     "53129"
     ]
    },
    {
@@ -762,7 +683,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 2.2,
+    "age_h": 2.5,
     "rows": [
      "53088",
      "53129"
@@ -774,31 +695,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 2.2,
-    "rows": [
-     "53088",
-     "53129"
-    ]
-   },
-   {
-    "blocker": "row:53008",
-    "class": "STRUCTURAL",
-    "fanout": 2,
-    "transitive": 2,
-    "owner": "ravi",
-    "age_h": 2.2,
-    "rows": [
-     "53088",
-     "53129"
-    ]
-   },
-   {
-    "blocker": "row:53649",
-    "class": "STRUCTURAL",
-    "fanout": 2,
-    "transitive": 2,
-    "owner": "ravi",
-    "age_h": 2.2,
+    "age_h": 2.5,
     "rows": [
      "53088",
      "53129"
@@ -810,7 +707,19 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 2.2,
+    "age_h": 2.5,
+    "rows": [
+     "53088",
+     "53129"
+    ]
+   },
+   {
+    "blocker": "row:53649",
+    "class": "STRUCTURAL",
+    "fanout": 2,
+    "transitive": 2,
+    "owner": "ravi",
+    "age_h": 2.5,
     "rows": [
      "53088",
      "53129"
@@ -822,7 +731,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3424"
     ]
@@ -833,7 +742,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3610"
     ]
@@ -844,9 +753,20 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 3.1,
+    "age_h": 3.4,
     "rows": [
      "3249"
+    ]
+   },
+   {
+    "blocker": "row:37837",
+    "class": "STRUCTURAL",
+    "fanout": 1,
+    "transitive": 1,
+    "owner": "ravi",
+    "age_h": 2.3,
+    "rows": [
+     "3165"
     ]
    },
    {
@@ -855,7 +775,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 2.2,
+    "age_h": 2.5,
     "rows": [
      "53129"
     ]

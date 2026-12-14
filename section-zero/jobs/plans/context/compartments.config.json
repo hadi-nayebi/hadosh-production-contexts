@@ -1,5 +1,5 @@
 {
- "_readme": "Section Zero per-video config for the generic compartments core (plans/core/compartments/). Paths relative to base (= the polish dir). unit files: target = the staging mirror work/c3-staging (built by C3-MIGRATE-UNN rows through stage_writer); unit-05 points at the converted real sample until C3-MIGRATE-U05 lands, then that row repoints it. Hadi 2026-12-14 13:56 + 14:12.",
+ "_readme": "Section Zero per-video config for the generic compartments core (plans/core/compartments/). Paths relative to base (= the polish dir). Landed unit files live in plans/context/compartments/ and are pointed at directly (learning-1643 row 55364: config previously pointed unit-01/03 at missing work/c3-staging mirror, so check_all checked only unit-05 while landed 01/03 went unchecked \u2014 queued/staging target is not landed, L-838). Units not yet migrated stay pointed at work/c3-staging (missing = migration pending, exit 3); C3-MIGRATE rows repoint each unit here when it lands. Hadi 2026-12-14 13:56 + 14:12.",
  "video": "section-zero",
  "base": "../..",
  "root": "work/c3-staging/section-zero-b001-035.final.json",
@@ -8,15 +8,15 @@
  "units": [
   {
    "id": "unit-01",
-   "file": "work/c3-staging/system/scenes/section-zero/unit-01.json"
+   "file": "plans/context/compartments/unit-01.json"
   },
   {
    "id": "unit-02",
-   "file": "work/c3-staging/system/scenes/section-zero/unit-02.json"
+   "file": "plans/context/compartments/unit-02.json"
   },
   {
    "id": "unit-03",
-   "file": "work/c3-staging/system/scenes/section-zero/unit-03.json"
+   "file": "plans/context/compartments/unit-03.json"
   },
   {
    "id": "unit-04",
@@ -24,7 +24,7 @@
   },
   {
    "id": "unit-05",
-   "file": "plans/context/visual/samples/unit-05.c3-from-v2skeleton.json"
+   "file": "work/c3-staging/system/scenes/section-zero/unit-05.json"
   },
   {
    "id": "unit-06",
@@ -66,7 +66,10 @@
  "samples": [
   {
    "file": "plans/context/visual/samples/unit-05.c3-from-v2skeleton.json",
-   "expect_checks": {}
+   "expect_checks": {
+    "C27": 3
+   },
+   "_note": "C27x3 = B049 boatward / B052 and-vs-in / B055 duplicate back, row 55604 fix; expect drops to {} when fixed (learning-1643)"
   }
  ]
 }

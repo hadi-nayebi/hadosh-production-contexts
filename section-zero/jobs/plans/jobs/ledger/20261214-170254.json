@@ -1,0 +1,191 @@
+[
+ {
+  "job_id": "ESC-LIAISON-1643",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261214-1644__liaison__1644.md",
+   "hq/team_ravi/liaison-20261214-1645__liaison__1645.md",
+   "jobs/ctx/55317.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison 16:43 brief n-1578 for main email",
+  "enqueued_at": 1797284756.6509967
+ },
+ {
+  "job_id": "ATOM-B049-2-V-R2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55444.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint BUILD redo dl17:45 REV-1643",
+  "enqueued_at": 1797284908.4546623
+ },
+ {
+  "job_id": "C3-CONFIG-CHECKED-1643",
+  "author": "ravi",
+  "files": [
+   "context/compartments.config.json",
+   "context/reports/C3-CONFIG-CHECKED-1643.md",
+   "jobs/ctx/55364.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "C3-CONFIG-CHECKED-1643.md": [
+    0,
+    358
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "repoint check_all config to landed unit-01/03/05, checked 1->3",
+  "enqueued_at": 1797285034.1089385
+ },
+ {
+  "job_id": "C3-WORDTABLE-GATE-1643",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-WORDTABLE-GATE-1643.md",
+   "core/compartments/README.md",
+   "core/compartments/compartments_core.py",
+   "core/compartments/selftest_synthetic.py",
+   "jobs/ctx/55411.md"
+  ],
+  "lines_added": 119,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "C3-WORDTABLE-GATE-1643.md": [
+    0,
+    1419
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: C26/C27 word-table gate: zero-duration + transcript token mismatch, planted tests, findings=5 on units 01/03/05"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797285055.8078833
+ },
+ {
+  "job_id": "ESC-CONTROL-ADOPT-1620",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/55103.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797285299.2936685
+ },
+ {
+  "job_id": "C3-MIGRATE-U03",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-03.json",
+   "jobs/ctx/52807.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "blocked: identity max|dt|=23.365s vs old src spans (B032/B033 truncated takes, B025/B034 audio exceeds old span); C27 gallion->galleon fix, core exit 0; flipped pending",
+  "enqueued_at": 1797285606.1004848
+ },
+ {
+  "job_id": "SYNC-MERGE-1702",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20555.md",
+   "jobs/ctx/3279.md",
+   "jobs/ctx/52647.md",
+   "jobs/ctx/52767.md",
+   "jobs/ctx/52847.md",
+   "jobs/ctx/52887.md",
+   "jobs/ctx/52927.md",
+   "jobs/ctx/52967.md",
+   "jobs/ctx/53007.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53047.md",
+   "jobs/ctx/53087.md",
+   "jobs/ctx/53128.md",
+   "jobs/ctx/53169.md",
+   "jobs/ctx/53209.md",
+   "jobs/ctx/53249.md",
+   "jobs/ctx/54816.md"
+  ],
+  "lines_added": 238,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 17 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1702",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/bottleneck_audit.py",
+   "context/jobcommit.py",
+   "context/lane_queue.py",
+   "context/units/unit-06/panels_v5.py",
+   "hq/ALLOCATION.md",
+   "hq/BOTTLENECKS.md",
+   "hq/COMMS_SWEEP_20261214-1645.md",
+   "hq/FOCUS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NORTH_STAR.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/lane_templates/NOEMA_STAGE_INBOX.md",
+   "hq/lane_templates/sz-context-converge.md",
+   "hq/lane_templates/sz-dash-improve.md",
+   "hq/lane_templates/sz-learning-loop.md",
+   "hq/lane_templates/sz-manifesto-hourly.md",
+   "hq/lane_templates/sz-tldr-5min.md",
+   "hq/team_ravi/comms-sweep-20261214-1654__comms-sweep__1654.md",
+   "hq/team_ravi/learning-20261214-1652__learning__1652.md",
+   "hq/team_ravi/reviews-20261214-1648__reviews__1648.md",
+   "hq/team_ravi/teamwork-20261214-1653__teamwork__1653.md",
+   "hq/team_ravi/tldr-20261214-1658__tldr__1658.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 930,
+  "lines_removed": 853,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    62169,
+    62300
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 29 drifted text files"
+ }
+]

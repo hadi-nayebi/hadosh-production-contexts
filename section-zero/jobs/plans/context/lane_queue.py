@@ -588,6 +588,23 @@ def mint_review_target_block(lane, target_file='', check='', reviews_row='', now
          'check': check, 'reviews_row': reviews_row}
     return review_target_claim_block(d, by_key, lane=lane, now=now)
 
+def phantom_refs(d, by_key):
+    """CONTROL-ADOPT phantom-row check (row 55103): explicit dependency refs
+    (depends_on/waiting_for row:<n>|row <n>|ctx/<n>.md, reviews_row, verifies)
+    naming a row/id with no file in the tree. Such a dependency can never
+    land, so the row is not claimable (stale-head done rows exist in by_key
+    and are NOT phantom). Self-refs excluded."""
+    refs = set()
+    for f in ('depends_on', 'waiting_for', 'reviews_row', 'verifies'):
+        v = str(d.get(f) or '')
+        refs |= set(re.findall(r'\brow[: ]+(\d{3,})\b', v))
+        refs |= set(re.findall(r'ctx/(\d+)\.md', v))
+        if f == 'reviews_row': refs |= set(re.findall(r'\d+', v))
+        if f == 'verifies' and v.strip(): refs.add(v.strip())
+    refs.discard(str(d.get('row'))); refs.discard(str(d.get('id')))
+    return sorted(r for r in refs if r not in by_key)
+
+
 def claimable(lane):
     sub = None
     if lane.startswith('noema-') and lane[6:] in SUBLANES:
@@ -605,6 +622,8 @@ def claimable(lane):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
         if verifies_unlanded(d, by_id) or verify_anchor_unlanded(d, allr) or waiting_other_unfinished(d, by_key):
             continue
+        if phantom_refs(d, by_key):
+            continue  # CONTROL-ADOPT-1620 row55103: dependency row does not exist, never claimable
         if review_target_claim_block(d, by_key, lane=lane):
             continue  # GATE-REVIEW-CLAIM-AT-MINT-1245 L-803: named target live-claimed by another lane
         if gap_auto_settled(d):
@@ -961,6 +980,18 @@ def test():
                       and _r40.get('status')=='pending' and 'CTX-GAP-B061-camera' in _cq5)
     print('GAP-SETTLE-WRITER', 'PASS' if ok_settle_writer else 'FAIL', _settled, _r39.get('status'), _r39.get('settled_by'), _r40.get('status'))
     BEATS=oldB
+    # CONTROL-ADOPT-1620 planted (row 55103): phantom dependency row held, real dep claimable
+    w('62', 'id: PHANTOM-DEP-1\nrow: 62\nfamily: FIX\nlane: context\nstatus: pending\ntarget_file: "x"\ndepends_on: "row:999991"')
+    w('63', 'id: REAL-DEP-1\nrow: 63\nfamily: FIX\nlane: context\nstatus: pending\ntarget_file: "x"\ndepends_on: "row:14"')
+    _ROWS_CACHE.clear(); _pq=[d['id'] for d in claimable('context')]
+    _byk={}
+    for _d in rows():
+        _byk[str(_d.get('id'))]=_d
+        if _d.get('row'): _byk[str(_d['row'])]=_d
+    ok_phantom=('PHANTOM-DEP-1' not in _pq and 'REAL-DEP-1' in _pq
+                and phantom_refs({'row':62,'id':'PHANTOM-DEP-1','depends_on':'row:999991'}, _byk)==['999991']
+                and phantom_refs({'row':63,'id':'REAL-DEP-1','depends_on':'row:14'}, _byk)==[])
+    print('PHANTOM-ROW', 'PASS' if ok_phantom else 'FAIL', [x for x in _pq if 'DEP-1' in x]); ok &= ok_phantom
     # GATE-ESC-AUTOCLAIM-0443 planted: near-dl unclaimed ESC (main lane) dispatcher-claimable; claimed/far untouched
     _now=_now_est(); _ts=lambda m: (_now+datetime.timedelta(minutes=m)).strftime('%Y-%m-%d %H:%M')
     w('50', f'id: ESC-AUTO-DUE\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{_ts(10)} EST"')
