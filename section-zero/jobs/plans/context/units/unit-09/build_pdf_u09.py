@@ -6,8 +6,8 @@ import json, sys, os, math, textwrap
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..')); import visual_gate as VG
 out, ver, fresh = sys.argv[1:4]
-D = json.load(open(os.path.join(H, 'desc_v1.json'))); C = json.load(open(os.path.join(H, 'consolidation_' + ver + '.json'))); P = D['panels']
-fr = os.path.join(H, 'panels_v1')
+D = json.load(open(os.path.join(H, 'desc_' + ver + '.json'))); C = json.load(open(os.path.join(H, 'consolidation_' + ver + '.json'))); P = D['panels']
+fr = os.path.join(H, 'panels_' + ver)
 W, HH = 3508, 2480; MM = W / 297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
@@ -42,7 +42,7 @@ def panel_at(pg, d, p, x, yv):
     im = Image.open(os.path.join(fr, p['img'])).convert('RGB').resize((pw, ph)); pg.paste(im, (x, yv))
     d.rectangle([x, yv, x + pw, yv + ph], outline=BLUE, width=12)
     sil = ' · silent' if not p['balloons'] else ''
-    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · est. {p['t0']:.1f}–{p['t1']:.1f} s (unit clock){sil} · NEW VISUAL (not yet in film)", font=fnt(32, True), fill=BLUE)
+    d.text((x + 4, yv + ph + 16), f"P{p['panel']} · {p['beat']} · {p['t0']:.1f}–{p['t1']:.1f} s unit · film {p.get('film_t0',0):.1f}–{p.get('film_t1',0):.1f} s{sil} · NEW VISUAL (not yet in film)", font=fnt(32, True), fill=BLUE)
 top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
 npg = math.ceil(len(P) / 4)
 for s in range(0, len(P), 4):
@@ -53,7 +53,7 @@ for s in range(0, len(P), 4):
 pg, d = (pages[-1], ImageDraw.Draw(pages[-1])) if len(P) % 4 in (1, 2) else newp()
 ty = top + ph + strip + gut + 60 if len(P) % 4 in (1, 2) else 300
 x0, x1, T1 = mar + 230, W - mar - 20, max(v['t1'] for v in D['beats'].values()) + 1; X = lambda t: x0 + (x1 - x0) * t / T1
-d.text((mar, ty), 'Unit 9 timeline (estimated unit seconds — no audio yet; staging row TX-U09-LOCK 11236)', font=fnt(48, True), fill=INK)
+d.text((mar, ty), 'Unit 9 timeline (unit seconds, live audio layer; film 676.0–755.0 s; takes row TX-U09-LOCK 11236)', font=fnt(48, True), fill=INK)
 rb, rs, rp = ty + 110, ty + 230, ty + 360
 for n, ry in (('beats', rb), ('speech', rs), ('panels', rp)): d.text((mar, ry + 12), n, font=fnt(40, True), fill=GREY)
 for t in range(0, int(T1), 5): d.line([X(t), ty + 95, X(t), ty + 470], fill=(225, 225, 225), width=3); d.text((X(t) - 20, ty + 480), f"{t}s", font=fnt(30), fill=GREY)
@@ -74,14 +74,14 @@ def textpage(title, items, hw=100, bw=112):
         for l in textwrap.wrap(body, bw): d.text((mar + 50, y), l, font=fnt(37), fill=(45, 45, 45)); y += 48
         y += 30
     pages.append(pg)
-textpage('Written description: every locked line, its estimated time, and what moves meanwhile (all NEW VISUAL design)',
-         [(f"P{p['panel']} · {p['beat']} · est. {p['t0']:.1f}–{p['t1']:.1f} s   “{' '.join(p['balloon_text']) or '(silent)'}”", p['moves'] + '  [src: ' + p['src'] + ']') for p in P])
+textpage('Written description: every locked line, its live-audio time, and what moves meanwhile (all NEW VISUAL design)',
+         [(f"P{p['panel']} · {p['beat']} · {p['t0']:.1f}–{p['t1']:.1f} s unit · film {p.get('film_t0',0):.1f}–{p.get('film_t1',0):.1f} s   “{' '.join(p['balloon_text']) or '(silent)'}”", p['moves'] + '  [src: ' + p['src'] + ']') for p in P])
 SW = open(os.path.join(H, 'STRENGTHS_WEAKNESSES.md')).read().split('\n'); cur = None; sw = []
 for l in SW:
     if l.startswith('## '): cur = l[3:]
     elif l.startswith('- ') and cur: sw.append((cur, l[2:]))
 textpage(f'Strengths and weaknesses ({ver})', sw)
-A = json.load(open(os.path.join(H, 'appendix_v1.json')))
+A = json.load(open(os.path.join(H, 'appendix_' + ver + '.json')))
 textpage('Appendix: boundary, sources, clock, standards, gate, score', [(a[0], a[1]) for a in A] +
          [("80% gate (visual_gate.py, fresh=" + os.path.basename(fresh) + ")", ('PASS' if GATE_OK else 'FAIL') + ': ' + '; '.join(f"P{n} {v} {st}" + (' FAIL ' + ', '.join(w) if w else '') for n, v, st, w in GATE['rows'])),
           ("Score", '; '.join(f"{mark(i['done'])} {i['label']} {i['weight']}×{i['done']}" for i in C['items']) + f" = raw {raw:.1f} → shown {score:.1f}")])

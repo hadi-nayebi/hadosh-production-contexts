@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "LANES-1213",
+  "author": "ravi",
+  "files": [
+   "hq/ALLOCATION.md",
+   "hq/lane_templates/README.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ALLOC-1940 + s127 source-identity-gap-scope liaison n-1001..n-1004",
+  "enqueued_at": 1797208302.609953
+ },
+ {
+  "job_id": "UALT-ABUNIT-1",
+  "author": "ravi",
+  "files": [
+   "playbooks/ALT.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "scope unit A/B machinery built+measured (validator 43/43, identity md5 unchanged, scratch both paths); pending: stage enqueue exit5 stale base, staging compartments migration not landed, re-enqueue owed",
+  "enqueued_at": 1797208320.3794477
+ },
+ {
+  "job_id": "SYNC-MERGE-1935",
+  "author": "ravi",
+  "files": [
+   "context/B014.md",
+   "jobs/ctx/24802.md",
+   "jobs/ctx/24842.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B014.md": [
+    38102,
+    38122
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1935",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-09/appendix_v3.json",
+   "context/units/unit-09/build_pdf_u09.py",
+   "context/units/unit-10/v2work/render/p07.proj.json"
+  ],
+  "lines_added": 37,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
