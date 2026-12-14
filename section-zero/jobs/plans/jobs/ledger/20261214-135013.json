@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "FOCUS-1346",
+  "author": "ravi",
+  "files": [
+   "context/reports/FOCUS-1346.md",
+   "hq/FOCUS.md",
+   "jobs/ctx/52305.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "FOCUS-1346.md": [
+    0,
+    183
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "FOCUS.md rewritten to Hadi 13:04-13:35 focus: ear/atomic never a gate, bottleneck list, visual compartments + timing chain",
+  "enqueued_at": 1797274030.469371
+ },
+ {
+  "job_id": "TLDR-1312-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1312-1214.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1343-1214 eff-yes verdict",
+  "enqueued_at": 1797274094.1907504
+ },
+ {
+  "job_id": "REF-RECOUNT-U02-1243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50174.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1343-1214 eff-yes verdict",
+  "enqueued_at": 1797274112.1736915
+ },
+ {
+  "job_id": "SYNC-MERGE-1349",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3373.md",
+   "jobs/ctx/3379.md",
+   "jobs/ctx/3391.md",
+   "jobs/ctx/3421.md",
+   "jobs/ctx/50955.md",
+   "jobs/ctx/51605.md",
+   "jobs/ctx/52185.md",
+   "jobs/ctx/LEARN-1313-1214.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1350",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/visual_audio_block.py"
+  ],
+  "lines_added": 69,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
