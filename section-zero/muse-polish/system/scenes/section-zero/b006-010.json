@@ -19,8 +19,60 @@
     "on_screen_text": [
      "LLM"
     ],
-    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frame P08 (anchor_v9.md); LLM"
    },
+   "words": [
+    {
+     "id": "B006.w01",
+     "word": "Before",
+     "onset_s": 0.07
+    },
+    {
+     "id": "B006.w02",
+     "word": "the",
+     "onset_s": 0.57
+    },
+    {
+     "id": "B006.w03",
+     "word": "answer",
+     "onset_s": 0.75
+    },
+    {
+     "id": "B006.w04",
+     "word": "appears,",
+     "onset_s": 1.01
+    },
+    {
+     "id": "B006.w05",
+     "word": "try",
+     "onset_s": 2.01
+    },
+    {
+     "id": "B006.w06",
+     "word": "to",
+     "onset_s": 2.25
+    },
+    {
+     "id": "B006.w07",
+     "word": "find",
+     "onset_s": 2.39
+    },
+    {
+     "id": "B006.w08",
+     "word": "the",
+     "onset_s": 2.61
+    },
+    {
+     "id": "B006.w09",
+     "word": "next",
+     "onset_s": 2.77
+    },
+    {
+     "id": "B006.w10",
+     "word": "move.",
+     "onset_s": 2.97
+    }
+   ],
    "visual": {
     "notes": "The fork in the route becomes legible. The CRT moves from LLM toward the branching diagram while the tabletop route remains visible.",
     "layers": [
@@ -84,7 +136,7 @@
      "LANGUAGE MODELS",
      "Google"
     ],
-    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames",
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frames P09-P11 (anchor_v9.md); LANGUAGE MODELS, Google",
     "narration_source": "Ravi placeholder B007_ravi.wav (Hadi revert 2026-12-11 02:35; plays until the clone take)"
    },
    "words": [
@@ -286,8 +338,100 @@
     "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
     "caption": "And the picture you develop here will be one of our tools throughout the rest of the series.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frames P12-P13 (anchor_v9.md); no on-screen text"
    },
+   "words": [
+    {
+     "id": "B008.w01",
+     "word": "And",
+     "onset_s": 0.1403
+    },
+    {
+     "id": "B008.w02",
+     "word": "the",
+     "onset_s": 0.4603
+    },
+    {
+     "id": "B008.w03",
+     "word": "picture",
+     "onset_s": 0.8203
+    },
+    {
+     "id": "B008.w04",
+     "word": "you",
+     "onset_s": 1.0803
+    },
+    {
+     "id": "B008.w05",
+     "word": "develop",
+     "onset_s": 1.2403
+    },
+    {
+     "id": "B008.w06",
+     "word": "here",
+     "onset_s": 1.5203
+    },
+    {
+     "id": "B008.w07",
+     "word": "will",
+     "onset_s": 1.8803
+    },
+    {
+     "id": "B008.w08",
+     "word": "be",
+     "onset_s": 2.2203
+    },
+    {
+     "id": "B008.w09",
+     "word": "one",
+     "onset_s": 2.3603
+    },
+    {
+     "id": "B008.w10",
+     "word": "of",
+     "onset_s": 2.5603
+    },
+    {
+     "id": "B008.w11",
+     "word": "our",
+     "onset_s": 2.6803
+    },
+    {
+     "id": "B008.w12",
+     "word": "tools",
+     "onset_s": 2.8003
+    },
+    {
+     "id": "B008.w13",
+     "word": "throughout",
+     "onset_s": 3.1003
+    },
+    {
+     "id": "B008.w14",
+     "word": "the",
+     "onset_s": 3.4403
+    },
+    {
+     "id": "B008.w15",
+     "word": "rest",
+     "onset_s": 3.6203
+    },
+    {
+     "id": "B008.w16",
+     "word": "of",
+     "onset_s": 3.7803
+    },
+    {
+     "id": "B008.w17",
+     "word": "the",
+     "onset_s": 3.9603
+    },
+    {
+     "id": "B008.w18",
+     "word": "series.",
+     "onset_s": 4.0603
+    }
+   ],
    "visual": {
     "notes": "Let the wide workshop settle. Withdraw the fork sheet and opening props as the small ceramic tray enters beside the fixed CRT.",
     "layers": [

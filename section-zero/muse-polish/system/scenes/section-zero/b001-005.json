@@ -24,8 +24,90 @@
      "WORDS",
      "NUMBERS"
     ],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frames P01-P02 (anchor_v9.md); LLM, WORDS, NUMBERS"
    },
+   "words": [
+    {
+     "id": "B001.w01",
+     "word": "Have",
+     "onset_s": 0.03
+    },
+    {
+     "id": "B001.w02",
+     "word": "you",
+     "onset_s": 0.19
+    },
+    {
+     "id": "B001.w03",
+     "word": "ever",
+     "onset_s": 0.29
+    },
+    {
+     "id": "B001.w04",
+     "word": "wondered",
+     "onset_s": 0.45
+    },
+    {
+     "id": "B001.w05",
+     "word": "how",
+     "onset_s": 0.83
+    },
+    {
+     "id": "B001.w06",
+     "word": "a",
+     "onset_s": 1.13
+    },
+    {
+     "id": "B001.w07",
+     "word": "language",
+     "onset_s": 1.31
+    },
+    {
+     "id": "B001.w08",
+     "word": "model",
+     "onset_s": 1.53
+    },
+    {
+     "id": "B001.w09",
+     "word": "turns",
+     "onset_s": 1.93
+    },
+    {
+     "id": "B001.w10",
+     "word": "words",
+     "onset_s": 2.25
+    },
+    {
+     "id": "B001.w11",
+     "word": "into",
+     "onset_s": 2.59
+    },
+    {
+     "id": "B001.w12",
+     "word": "numbers",
+     "onset_s": 2.89
+    },
+    {
+     "id": "B001.w13",
+     "word": "without",
+     "onset_s": 3.31
+    },
+    {
+     "id": "B001.w14",
+     "word": "losing",
+     "onset_s": 3.85
+    },
+    {
+     "id": "B001.w15",
+     "word": "their",
+     "onset_s": 4.19
+    },
+    {
+     "id": "B001.w16",
+     "word": "meaning?",
+     "onset_s": 4.41
+    }
+   ],
    "visual": {
     "notes": "Hold the wide workshop. A reflection sweeps across the CRT on “language model” and reveals LLM. WORDS lands near the book, and NUMBERS lands nearer the computer. The dictionary opens in the same shot.",
     "layers": [
@@ -101,8 +183,85 @@
     "on_screen_text": [
      "ENGLISH"
     ],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frame P03 (anchor_v9.md); ENGLISH"
    },
+   "words": [
+    {
+     "id": "B002.w01",
+     "word": "Suppose",
+     "onset_s": 0.063
+    },
+    {
+     "id": "B002.w02",
+     "word": "I",
+     "onset_s": 0.363
+    },
+    {
+     "id": "B002.w03",
+     "word": "gave",
+     "onset_s": 0.603
+    },
+    {
+     "id": "B002.w04",
+     "word": "you",
+     "onset_s": 0.743
+    },
+    {
+     "id": "B002.w05",
+     "word": "every",
+     "onset_s": 0.903
+    },
+    {
+     "id": "B002.w06",
+     "word": "word",
+     "onset_s": 1.203
+    },
+    {
+     "id": "B002.w07",
+     "word": "in",
+     "onset_s": 1.463
+    },
+    {
+     "id": "B002.w08",
+     "word": "English,",
+     "onset_s": 1.643
+    },
+    {
+     "id": "B002.w09",
+     "word": "and",
+     "onset_s": 1.923
+    },
+    {
+     "id": "B002.w10",
+     "word": "asked",
+     "onset_s": 2.503
+    },
+    {
+     "id": "B002.w11",
+     "word": "you",
+     "onset_s": 2.703
+    },
+    {
+     "id": "B002.w12",
+     "word": "to",
+     "onset_s": 2.883
+    },
+    {
+     "id": "B002.w13",
+     "word": "do",
+     "onset_s": 2.983
+    },
+    {
+     "id": "B002.w14",
+     "word": "one",
+     "onset_s": 3.123
+    },
+    {
+     "id": "B002.w15",
+     "word": "thing.",
+     "onset_s": 3.363
+    }
+   ],
    "visual": {
     "notes": "Let the dictionary leaves turn. ENGLISH arrives on the tabletop near 0:07 as the narrator names it. The set, remaining letter props and CRT stay registered.",
     "layers": [
@@ -154,10 +313,97 @@
     "narration": "Turn each word into numbers in such a way that a computer could understand what they mean.",
     "caption": "Turn each word into numbers in such a way that a computer could understand what they mean.",
     "on_screen_text": [
-     "1, 2, 3… (number group, per section-zero-b001-005.NOTES.md)"
+     "1, 2, 3…"
     ],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frames P04-P05 (anchor_v9.md); 1, 2, 3…"
    },
+   "words": [
+    {
+     "id": "B003.w01",
+     "word": "Turn",
+     "onset_s": 0.0296
+    },
+    {
+     "id": "B003.w02",
+     "word": "each",
+     "onset_s": 0.2296
+    },
+    {
+     "id": "B003.w03",
+     "word": "word",
+     "onset_s": 0.4896
+    },
+    {
+     "id": "B003.w04",
+     "word": "into",
+     "onset_s": 0.7496
+    },
+    {
+     "id": "B003.w05",
+     "word": "numbers",
+     "onset_s": 0.9896
+    },
+    {
+     "id": "B003.w06",
+     "word": "in",
+     "onset_s": 1.3096
+    },
+    {
+     "id": "B003.w07",
+     "word": "such",
+     "onset_s": 1.6696
+    },
+    {
+     "id": "B003.w08",
+     "word": "a",
+     "onset_s": 1.8696
+    },
+    {
+     "id": "B003.w09",
+     "word": "way",
+     "onset_s": 2.0496
+    },
+    {
+     "id": "B003.w10",
+     "word": "that",
+     "onset_s": 2.2696
+    },
+    {
+     "id": "B003.w11",
+     "word": "a",
+     "onset_s": 2.7096
+    },
+    {
+     "id": "B003.w12",
+     "word": "computer",
+     "onset_s": 2.8096
+    },
+    {
+     "id": "B003.w13",
+     "word": "could",
+     "onset_s": 3.1296
+    },
+    {
+     "id": "B003.w14",
+     "word": "understand",
+     "onset_s": 3.3896
+    },
+    {
+     "id": "B003.w15",
+     "word": "what",
+     "onset_s": 3.9096
+    },
+    {
+     "id": "B003.w16",
+     "word": "they",
+     "onset_s": 4.2696
+    },
+    {
+     "id": "B003.w17",
+     "word": "mean.",
+     "onset_s": 4.4096
+    }
+   ],
    "visual": {
     "notes": "Keep the original tableau, the grouped numbers and the loop arrow. The sentence’s final “what they mean” remains in the narration.",
     "layers": [
@@ -211,8 +457,30 @@
     "narration": "Where would you begin?",
     "caption": "Where would you begin?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frame P06 (anchor_v9.md); no on-screen text"
    },
+   "words": [
+    {
+     "id": "B004.w01",
+     "word": "Where",
+     "onset_s": 0.4966
+    },
+    {
+     "id": "B004.w02",
+     "word": "would",
+     "onset_s": 0.7566
+    },
+    {
+     "id": "B004.w03",
+     "word": "you",
+     "onset_s": 0.9166
+    },
+    {
+     "id": "B004.w04",
+     "word": "begin?",
+     "onset_s": 1.0166
+    }
+   ],
    "visual": {
     "notes": "Hold the wide shot and leave room for the question. Introduce the paper path on the bench.",
     "layers": [
@@ -252,8 +520,80 @@
     "narration": "At a few points, we will stop just where that idea runs into trouble.",
     "caption": "At a few points, we will stop just where that idea runs into trouble.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "verified against unit-01 storyboard v9 frame P07 (anchor_v9.md); no on-screen text"
    },
+   "words": [
+    {
+     "id": "B005.w01",
+     "word": "At",
+     "onset_s": 0.4396
+    },
+    {
+     "id": "B005.w02",
+     "word": "a",
+     "onset_s": 0.5796
+    },
+    {
+     "id": "B005.w03",
+     "word": "few",
+     "onset_s": 0.6996
+    },
+    {
+     "id": "B005.w04",
+     "word": "points,",
+     "onset_s": 0.8396
+    },
+    {
+     "id": "B005.w05",
+     "word": "we",
+     "onset_s": 1.2796
+    },
+    {
+     "id": "B005.w06",
+     "word": "will",
+     "onset_s": 1.3596
+    },
+    {
+     "id": "B005.w07",
+     "word": "stop",
+     "onset_s": 1.4796
+    },
+    {
+     "id": "B005.w08",
+     "word": "just",
+     "onset_s": 1.7596
+    },
+    {
+     "id": "B005.w09",
+     "word": "where",
+     "onset_s": 1.9996
+    },
+    {
+     "id": "B005.w10",
+     "word": "that",
+     "onset_s": 2.2396
+    },
+    {
+     "id": "B005.w11",
+     "word": "idea",
+     "onset_s": 2.3996
+    },
+    {
+     "id": "B005.w12",
+     "word": "runs",
+     "onset_s": 2.6596
+    },
+    {
+     "id": "B005.w13",
+     "word": "into",
+     "onset_s": 2.9396
+    },
+    {
+     "id": "B005.w14",
+     "word": "trouble.",
+     "onset_s": 3.1596
+    }
+   ],
    "visual": {
     "notes": "Keep the route on the paper as it develops on the tabletop. Let the viewer see where a choice or obstacle enters before the reveal continues.",
     "layers": [
