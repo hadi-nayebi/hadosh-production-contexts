@@ -138,7 +138,21 @@
       "layer": "b047-corner",
       "why": "existing space3d corner strokes + right-angle marks drawn on 'perpendicular' (kept, ending.py:94-113)"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B047",
+        0
+       ],
+       "pose": "inherited",
+       "hold": true,
+       "why": "ATOM-B047-1-X: camera static for all of B047, one static pose key, pose inherited unchanged at B047 entry, hold/no interpolation and no camera-move key inside B047; flower/bracket held, camera still, '?' stays, B048 turn starts only after B047",
+       "src": "plans/context/B047.md:24 (plan cite; static/camera-still line :31, no-camera-move line :34) + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20"
+      }
+     ]
+    }
    },
    "built": {
     "job": "UPDF-APPLY-U04-B047 row 11191",
@@ -175,6 +189,175 @@
       "layer": "b048-dot",
       "why": "UPDF-APPLY-U04-B048: one pale dot on the screen, to frame centre"
      }
+    ],
+    "nodes": [
+     {
+      "id": "b048-picture",
+      "type": "group",
+      "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21",
+      "why": "ATOM-B048-1-X: B048 compartment picture node; one continuous rightward turn + level dolly through the CRT glass into the void (ARC-4 to ARC-5 hand-off, not a cut), starting on 'step', then a short hold; move may run past narration end into the beat hold",
+      "camera_track": [
+       {
+        "at": [
+         "@B048",
+         0.46
+        ],
+        "anchor_word": "step",
+        "step_onset_s": 0.56,
+        "offset_s": -0.1,
+        "pose": "inherited",
+        "why": "start key anchored beat-local [@B048, step_onset-0.10] (step onset 0.56 - 0.10 = 0.46), start pose inherited unchanged",
+        "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+       },
+       {
+        "at": [
+         "@B048",
+         6.46
+        ],
+        "pose": {
+         "eye": "at glass",
+         "look": "into void",
+         "focal": 1480,
+         "level_dolly": true,
+         "turn": "rightward"
+        },
+        "move_s": 6.0,
+        "hold_s": 0.9,
+        "easing": {
+         "travel": "smooth(p,0,0.975)",
+         "look": "smooth(p,0,0.64)",
+         "travel_smooth": [
+          0,
+          0.975
+         ],
+         "look_smooth": [
+          0,
+          0.64
+         ]
+        },
+        "why": "end key start + 6.0 s: through-glass pose, eye at glass looking into void; level dolly, focal 1480, travel smooth(p,0,.975) / look blend smooth(p,0,.64)",
+        "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+       },
+       {
+        "at": [
+         "@B048",
+         7.36
+        ],
+        "pose": {
+         "eye": "at glass",
+         "look": "into void",
+         "focal": 1480,
+         "level_dolly": true,
+         "turn": "rightward"
+        },
+        "hold": true,
+        "hold_s": 0.9,
+        "why": "0.90 s hold after the through-glass pose (6.46 + 0.90 = 7.36 beat-local)",
+        "src": "plans/context/B048.md:21 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+       }
+      ],
+      "children": []
+     },
+     {
+      "id": "b048-bracket",
+      "type": "text",
+      "text": "[ size, history, speed, ? ]",
+      "box": [
+       132,
+       562,
+       null,
+       49
+      ],
+      "style": {
+       "font": "Noto Sans Regular",
+       "size": 30,
+       "plate": {
+        "radius": 5,
+        "fill": [
+         238,
+         231,
+         209,
+         246
+        ],
+        "outline": [
+         154,
+         145,
+         118
+        ],
+        "outline_px": 1,
+        "height": 49,
+        "padding": 12,
+        "word_gap": 7
+       },
+       "word_color": [
+        58,
+        65,
+        57
+       ],
+       "bracket_color": [
+        68,
+        75,
+        66
+       ],
+       "question_color": [
+        147,
+        67,
+        30
+       ]
+      },
+      "time": [
+       [
+        "@B048",
+        -0.29
+       ],
+       [
+        "@B048",
+        "beat_end"
+       ]
+      ],
+      "anchor_word": "step",
+      "step_onset_s": 0.56,
+      "tracks": {
+       "opacity": [
+        {
+         "at": [
+          "@B048",
+          -0.29
+         ],
+         "anchor_word": "step",
+         "step_onset_s": 0.56,
+         "offset_s": -0.85,
+         "value": 1,
+         "why": "opacity 1 at [@B048, step_onset-0.85] (0.56-0.85=-0.29 beat-local, fade begins in the B047 tail as in the cut); bracket strip carried in from B047 held fully visible until the fade starts (entry_start-0.75, entry_start = step-0.10)",
+         "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+        },
+        {
+         "at": [
+          "@B048",
+          0.33
+         ],
+         "anchor_word": "step",
+         "step_onset_s": 0.56,
+         "offset_s": -0.23,
+         "value": 0,
+         "why": "opacity 0 at [@B048, step_onset-0.23] (0.56-0.23=0.33 beat-local); bracket gone just before the camera turn (entry_start-0.13), bare flower before camera onset, never cut at the beat boundary",
+         "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+        },
+        {
+         "at": [
+          "@B048",
+          "beat_end"
+         ],
+         "value": 0,
+         "hold": true,
+         "why": "hidden for the rest of B048; the ? stays unanswered into the void, no fourth arrow/answer graphic",
+         "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+        }
+       ]
+      },
+      "why": "ATOM-B048-3-X: the one bracket strip [ size, history, speed, ? ] carried in from B047 fades out before the turn, opacity 1 at [@B048, step_onset-0.85] -> 0 at [@B048, step_onset-0.23], hidden after; no new label in B048",
+      "src": "plans/context/B048.md:31 + plans/context/b046-050.style.md:7 + plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:21"
+     }
     ]
    },
    "skeleton": {
@@ -205,7 +388,21 @@
       "layer": "skel-cap-b049",
       "why": "skeleton caption card on black (placeholder)"
      }
-    ]
+    ],
+    "camera": {
+     "track": [
+      {
+       "at": [
+        "@B049",
+        0
+       ],
+       "pose": "inherited",
+       "hold": true,
+       "why": "ATOM-B049-1-X: camera locked inside the void for all of B049, one static pose key, pose inherited unchanged at B049 entry with origin registered at frame centre, hold/no interpolation inside B049; no camera move at either edge, all motion object-side (tile growth, dissolve)",
+       "src": "plans/context/B049.md:39 + plans/context/B049.md:179 + plans/context/units/unit-05/TRANSCRIPT_LOCKED.md:48"
+      }
+     ]
+    }
    },
    "skeleton": {
     "job": "SKEL-B049",
