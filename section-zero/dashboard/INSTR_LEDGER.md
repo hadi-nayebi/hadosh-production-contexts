@@ -59,3 +59,5 @@
 | 2026-12-13 18:47 | New: done-gate retarget-debt gate test_v136 planted (done+parked387 != blocking, claimed11 blocking) L-641 | gates_retarget_debt falls to 0 by row24929 dl19:50, never reads blocking | 2026-12-13 19:47 EST |
 
 - 2026-12-13 19:47 improved: stale-panel re-age gate test_v137 (planted) · signal: next stale panel min_ago matches at vs generated_at · Check: 20:47 EST · verified: v136 retarget apart kept (385 debt vs 25 blocking)
+
+- 2026-12-13 20:46 improved: alias-sweep-every-count-site gate test_v138 planted (staged/landed/max all universe-filtered) + focus panel from FOCUS.md · signal: staged_not_live count==ids, tokens apart, focus areas=5 next 3 collects · Check: 21:46 EST · verified: v137 stale re-age kept (noema ages fresh-labelled snapshot618), v136 retarget apart kept then cleared 0
