@@ -1,31 +1,31 @@
 {
- "t": "2026-12-14 12:28",
+ "t": "2026-12-14 12:47",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 10,
- "backlog_flippable": 10,
+ "backlog": 3,
+ "backlog_flippable": 3,
  "backlog_frozen": 0,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.2,
- "finished_1h": 57,
- "reviewed_1h": 47,
- "slope_per_h": 4.0,
+ "oldest_h": 0.1,
+ "finished_1h": 54,
+ "reviewed_1h": 51,
+ "slope_per_h": 6.0,
  "review_mode": "NORMAL",
  "claimable": {
-  "context": 0,
-  "learning": 2,
+  "context": 11,
+  "learning": 3,
   "reviews": 1,
-  "noema": 27,
+  "noema": 21,
   "teamwork": 0,
-  "dispatcher": 0
+  "dispatcher": 2
  },
  "review_eligible": {
-  "context": 10,
-  "learning": 10,
-  "reviews": 10,
+  "context": 0,
+  "learning": 0,
+  "reviews": 0,
   "noema": 0,
-  "teamwork": 10,
+  "teamwork": 0,
   "dispatcher": 0
  },
  "esc_overdue": 1,
@@ -34,66 +34,19 @@
    "row": "45051",
    "id": "PROMOTE-U04-AUDIO-LIVE-R",
    "lane": "main",
-   "dl": "12:40",
-   "mins": 11
+   "dl": "13:10",
+   "mins": 22
+  },
+  {
+   "row": "50047",
+   "id": "ESC-STALE-ALLOC-1240",
+   "lane": "dispatcher",
+   "dl": "13:10",
+   "mins": 22
   }
  ],
  "esc_frozen_proof": [],
  "oldest10": [
-  {
-   "row": "6450",
-   "id": "ATOM-B082A-DENSITY",
-   "lane": "noema",
-   "beat": "B082.1",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON for B082a voice placement/duration (b081-082d fragment)",
-   "updated": "2026-12-14 12:18 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "6471",
-   "id": "ATOM-B003-MIN-GAP",
-   "lane": "noema",
-   "beat": "B003",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B003 voice/beat timing (worker confirms path on staging)",
-   "updated": "2026-12-14 12:20 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "6495",
-   "id": "ATOM-B082D-PULSE",
-   "lane": "noema",
-   "beat": "B082.4",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging B082d pulse keys in b081-082d fragment JSON",
-   "updated": "2026-12-14 12:20 EST",
-   "age_h": 0.1
-  },
   {
    "row": "6816",
    "id": "ATOM-B102-CLUTTER",
@@ -109,7 +62,7 @@
     "ravi"
    ],
    "target_file": "staging B102 label opacity/visibility keys in scene JSON fragment (muse/sz-next via stage_writer)",
-   "updated": "2026-12-14 12:22 EST",
+   "updated": "2026-12-14 12:44 EST",
    "age_h": 0.1
   },
   {
@@ -127,7 +80,7 @@
     "ravi"
    ],
    "target_file": "staging scene JSON fragment holding B011 voice/beat timing (worker confirms path on staging)",
-   "updated": "2026-12-14 12:23 EST",
+   "updated": "2026-12-14 12:44 EST",
    "age_h": 0.1
   },
   {
@@ -145,83 +98,11 @@
     "ravi"
    ],
    "target_file": "staging B001 beat duration / post-question hold keys in b001-005 fragment JSON (muse/sz-next via stage_writer)",
-   "updated": "2026-12-14 12:24 EST",
+   "updated": "2026-12-14 12:44 EST",
    "age_h": 0.1
-  },
-  {
-   "row": "6844",
-   "id": "ATOM-B015-CAPTION-CPS",
-   "lane": "noema",
-   "beat": "B015",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B015 (worker confirms path on staging)",
-   "updated": "2026-12-14 12:25 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "6822",
-   "id": "ATOM-B004-ENTRY-SYNC",
-   "lane": "noema",
-   "beat": "B004",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON b001-005 fragment, cues card-reveal/pencil-entry",
-   "updated": "2026-12-14 12:26 EST",
-   "age_h": 0.0
-  },
-  {
-   "row": "6845",
-   "id": "ATOM-B001-MIN-GAP",
-   "lane": "noema",
-   "beat": "B001",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B001 (worker confirms path on staging)",
-   "updated": "2026-12-14 12:26 EST",
-   "age_h": 0.0
-  },
-  {
-   "row": "6868",
-   "id": "ATOM-B067-CAPTION-CPS",
-   "lane": "noema",
-   "beat": "B067",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B067 (worker confirms path on staging)",
-   "updated": "2026-12-14 12:27 EST",
-   "age_h": 0.0
   }
  ],
- "load_ratio": 2.79,
+ "load_ratio": 4.53,
  "pdf": {
   "U01": {
    "ver": "v9",

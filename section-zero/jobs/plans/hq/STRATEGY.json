@@ -1,17 +1,17 @@
 {
- "t": "2026-12-14 12:28",
- "backlog": 10,
- "backlog_with_target": 10,
- "oldest_h": 0.2,
- "finished_1h": 57,
- "reviewed_1h": 47,
+ "t": "2026-12-14 12:47",
+ "backlog": 3,
+ "backlog_with_target": 3,
+ "oldest_h": 0.1,
+ "finished_1h": 54,
+ "reviewed_1h": 51,
  "claimable": {
-  "context": 0,
-  "learning": 2,
+  "context": 11,
+  "learning": 3,
   "reviews": 1,
-  "noema": 27,
+  "noema": 21,
   "teamwork": 0,
-  "dispatcher": 0
+  "dispatcher": 2
  },
  "esc_overdue": 1,
  "esc_unclaimed": [
@@ -19,66 +19,19 @@
    "row": "45051",
    "id": "PROMOTE-U04-AUDIO-LIVE-R",
    "lane": "main",
-   "dl": "12:40",
-   "mins": 11
+   "dl": "13:10",
+   "mins": 22
+  },
+  {
+   "row": "50047",
+   "id": "ESC-STALE-ALLOC-1240",
+   "lane": "dispatcher",
+   "dl": "13:10",
+   "mins": 22
   }
  ],
  "esc_frozen_proof": [],
  "oldest10": [
-  {
-   "row": "6450",
-   "id": "ATOM-B082A-DENSITY",
-   "lane": "noema",
-   "beat": "B082.1",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON for B082a voice placement/duration (b081-082d fragment)",
-   "updated": "2026-12-14 12:18 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "6471",
-   "id": "ATOM-B003-MIN-GAP",
-   "lane": "noema",
-   "beat": "B003",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B003 voice/beat timing (worker confirms path on staging)",
-   "updated": "2026-12-14 12:20 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "6495",
-   "id": "ATOM-B082D-PULSE",
-   "lane": "noema",
-   "beat": "B082.4",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging B082d pulse keys in b081-082d fragment JSON",
-   "updated": "2026-12-14 12:20 EST",
-   "age_h": 0.1
-  },
   {
    "row": "6816",
    "id": "ATOM-B102-CLUTTER",
@@ -94,7 +47,7 @@
     "ravi"
    ],
    "target_file": "staging B102 label opacity/visibility keys in scene JSON fragment (muse/sz-next via stage_writer)",
-   "updated": "2026-12-14 12:22 EST",
+   "updated": "2026-12-14 12:44 EST",
    "age_h": 0.1
   },
   {
@@ -112,7 +65,7 @@
     "ravi"
    ],
    "target_file": "staging scene JSON fragment holding B011 voice/beat timing (worker confirms path on staging)",
-   "updated": "2026-12-14 12:23 EST",
+   "updated": "2026-12-14 12:44 EST",
    "age_h": 0.1
   },
   {
@@ -130,97 +83,25 @@
     "ravi"
    ],
    "target_file": "staging B001 beat duration / post-question hold keys in b001-005 fragment JSON (muse/sz-next via stage_writer)",
-   "updated": "2026-12-14 12:24 EST",
+   "updated": "2026-12-14 12:44 EST",
    "age_h": 0.1
-  },
-  {
-   "row": "6844",
-   "id": "ATOM-B015-CAPTION-CPS",
-   "lane": "noema",
-   "beat": "B015",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B015 (worker confirms path on staging)",
-   "updated": "2026-12-14 12:25 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "6822",
-   "id": "ATOM-B004-ENTRY-SYNC",
-   "lane": "noema",
-   "beat": "B004",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON b001-005 fragment, cues card-reveal/pencil-entry",
-   "updated": "2026-12-14 12:26 EST",
-   "age_h": 0.0
-  },
-  {
-   "row": "6845",
-   "id": "ATOM-B001-MIN-GAP",
-   "lane": "noema",
-   "beat": "B001",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B001 (worker confirms path on staging)",
-   "updated": "2026-12-14 12:26 EST",
-   "age_h": 0.0
-  },
-  {
-   "row": "6868",
-   "id": "ATOM-B067-CAPTION-CPS",
-   "lane": "noema",
-   "beat": "B067",
-   "status": "done-unreviewed",
-   "family": "ATOM",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "noema",
-    "ravi"
-   ],
-   "target_file": "staging scene JSON fragment holding B067 (worker confirms path on staging)",
-   "updated": "2026-12-14 12:27 EST",
-   "age_h": 0.0
   }
  ],
  "review_eligible": {
-  "context": 10,
-  "learning": 10,
-  "reviews": 10,
+  "context": 0,
+  "learning": 0,
+  "reviews": 0,
   "noema": 0,
-  "teamwork": 10,
+  "teamwork": 0,
   "dispatcher": 0
  },
- "backlog_flippable": 10,
+ "backlog_flippable": 3,
  "backlog_frozen": 0,
  "backlog_settled": 0,
- "load_ratio": 2.79,
+ "load_ratio": 4.53,
  "review_mode": "NORMAL",
- "slope_per_h": 4.0,
- "projected_1h": 20,
+ "slope_per_h": 6.0,
+ "projected_1h": 9.0,
  "stuck_runs": 0,
  "alloc": {
   "dispatcher_review_slots": 0,
@@ -228,31 +109,29 @@
   "learning_teamwork_review_share": 0.0,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 10,
-   "learning": 10,
-   "reviews": 10,
+   "context": 0,
+   "learning": 0,
+   "reviews": 0,
    "noema": 0,
-   "teamwork": 10,
+   "teamwork": 0,
    "dispatcher": 0
   }
  },
  "actions": [
-  "STARVE context: claimable 0 \u2192 main mints \u22656 atomic rows for context this run, or points context at reviews",
   "STARVE teamwork: claimable 0 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
-  "STARVE dispatcher: claimable 0 \u2192 main mints \u226516 atomic rows for dispatcher this run, or points dispatcher at reviews",
-  "ESC-UNCLAIMED 1 deadline rows due \u226430 min with no claim: 45051(main dl12:40) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+  "LOAD 4.53\u00d7 CPUs \u2192 spawn cap 1, renders serialized, reviews (cheap) before builds",
+  "ESC-UNCLAIMED 2 deadline rows due \u226430 min with no claim: 45051(main dl13:10), 50047(dispatcher dl13:10) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
   "ESC 1 escalation rows past deadline \u2192 dispatcher takes them first; main checks why same run",
-  "REVIEW-ALLOC dispatcher eligible 0/10 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; context/learning/reviews must take the producer-lane backlog oldest-first (claim-review)",
-  "REVIEW-ALLOC dispatcher eligible 0 < slots 1 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/context/learning/teamwork must take producer-lane backlog (eligible context:10, learning:10, reviews:10, noema:0, teamwork:10, dispatcher:0); dispatcher slots fill production, named not silent"
+  "REVIEW-ALLOC dispatcher eligible 0/3 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; NO lane must take the producer-lane backlog oldest-first (claim-review)",
+  "REVIEW-ALLOC dispatcher eligible 0 < slots 1 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; no lane must take producer-lane backlog (eligible context:0, learning:0, reviews:0, noema:0, teamwork:0, dispatcher:0); dispatcher slots fill production, named not silent"
  ],
  "prev_effective": true,
  "changed": [],
  "recs": [
-  "Dashboard (b524f088) @11:40: keep ELEVATED because backlog5@11:32 slope-15 fin57 rev52 oldest0.4h, shift capacity to main ESC/ear + noema overflow",
-  "Teamwork (18f176a8) @11:47: keep ELEVATED, shift capacity reviews->main ESC/ear + gate claiming because backlog5@11:32 slope-15 but dry backlog12 eligible all-0 and ESC-UNCLAIMED 3",
-  "Section Zero \u00b7 Reviews (41c38fbc) @11:48: keep ELEVATED because backlog12 dry slope-14.5 oldest0.3h, shift capacity to ESC claiming",
   "Teamwork (18f176a8) @12:16: shift ELEVATED->NORMAL reviews, capacity to main ear/proof + noema overflow because backlog7->0 claim-review unfillable, dry backlog2 slope-4.1",
-  "Section Zero \u00b7 Reviews (41c38fbc) @12:19: shift ELEVATED->NORMAL operating because backlog0 NUMBERS12:17 slope-2.7 dry, shift capacity to ESC claiming"
+  "Section Zero \u00b7 Reviews (41c38fbc) @12:19: shift ELEVATED->NORMAL operating because backlog0 NUMBERS12:17 slope-2.7 dry, shift capacity to ESC claiming",
+  "Section Zero \u00b7 Dashboard (b524f088) @12:42: keep NORMAL because backlog10 slope+4 fin57 rev47 oldest0.2h, shift capacity to main ear/ESC + noema overflow",
+  "Section Zero \u00b7 Reviews (41c38fbc) @12:47: keep NORMAL because backlog10@12:28 slope+4 oldest0.2h, shift capacity to ESC/ear claiming"
  ],
  "age_rule": "AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) \u2014 re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.",
  "gh_budget_shape": "GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls \u2014 (1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/target_file, frozen B041-B048 excluded \u2014 no separate row fetch, no verify-branch), (2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one retry; the old 5-call shape left none."

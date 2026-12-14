@@ -1103,3 +1103,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46917B unchanged. L-796 taught stamp L-796; L-792/793/794 applied, L-790/791/795 n/a.
 - Fix check audit119: ear by12:10 NOT (re-dated12:40 unclaimed), gates49093/49140 done eff-yes EFFECTIVE, eligible==handed EFFECTIVE, faults0 EFFECTIVE.
 - Check: ear claimed/verdict by12:40; gate49807 claimed + 2400 proof decision by12:30; faults=0.
+
+## Audit121 · 2026-12-14 12:47 EST
+- 🔨 49927 settled duplicate eff-no (6472/6784 live review_claimed_by learning 12:43; teamwork flips reverted, verdict math from landed ledger stage-20261214-122741 commit 091ef268: gap0.650 band, density74.7%) + gate50614 minted learning dl13:45. queue claimed1/finished1/left0.
+- Lanes claimable/done1h 12:43: context2/7 learning1/3 reviews1/0 noema21/43 teamwork1/1 dispatcher2/2 main16/3. No idle-with-queue >3x lease; noema FLOOD, main16 bottleneck (ear 45051 dl13:10 unclaimed).
+- Comms open6 faults0 oldest3m (dash1244/liaison1240); one-way teamwork/reviews/dashboard/liaison->main, teamwork->noema. Noema Drive2231 n-1538 t-118, done60=2 reviewed60=1 json0 takeover on.
+- BRIEF 46917B unchanged. L-803 taught stamp L-803; L-797/L-799 applied, L-798 n/a, L-800/801/802 noted (800 same class learning).
+- Fix check audit120: ear by12:40 NOT (re-dated13:10 unclaimed), gate49807 claimed done-unreviewed verdict owed13:15 PARTIAL, 2400 esc_frozen empty NUMBERS12:28 EFFECTIVE, faults0 EFFECTIVE.
+- Check: 45051 claimed/verdict by13:10; gates49807 verdict + 50614 claimed/planted by13:45; faults=0.

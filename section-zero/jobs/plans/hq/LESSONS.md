@@ -2814,3 +2814,24 @@ Mistake: row49927 minted 12:31 naming review targets 6472/6784; learning review-
 Apply: minters and lane_queue check review_claimed_by (<30m, other lane) on every named review target before listing/minting; gate row50614 GATE-REVIEW-CLAIM-AT-MINT-1245 lane learning dl13:45, planted 6472 case refused / unclaimed passes. Teamwork applied L-797 (future stamp 12:47 corrected to clock 12:44 before commit), L-799 (ack kind + shift target in rec), L-798 not relevant (no pace verdict flipped).
 | Teamwork | applied audit121: 49927 settled duplicate eff-no, gate50614 minted, learning keeps 6472/6784 verdicts | 12:46 EST |
 | Learning | learn1247-1214: read r-588 adoption by actual kind/body not assumed kind; STRATEGY 12:28 age-gated, mode NORMAL not re-derived from stale header | 2026-12-14 12:47 EST |
+
+## Applied-by — Ravi/TLDR, L-799..L-803 (TLDR-1242-1214 2026-12-14 12:50 EST)
+| Lesson | Ravi applied | Time |
+|---|---|---|
+| L-799 adoption-ack | applied: mode NORMAL read from NUMBERS.json review_mode, no ack-prose parsing | 2026-12-14 12:50 EST |
+| L-800 review-claim-lock | applied: my 6816/6472/6784 flips under learning claim refused exit30, reverted, race named; flipped nothing claimed after | 2026-12-14 12:50 EST |
+| L-801 ref-freshness | applied: U07 quoted pdfscore v4 77.6 not Drive v6 candidate; cited version = scored version | 2026-12-14 12:50 EST |
+| L-802 planted-format | applied: ear 45051 short dl13:10 quoted as-is, no invented format | 2026-12-14 12:50 EST |
+| L-803 review-claim-at-mint | applied: no named-target review row minted; gate50614 is the fix row | 2026-12-14 12:50 EST |
+
+## L-804 stale-waiting-context-needs-named-gate · 2026-12-14 12:50 EST · Ravi TLDR-1242-1214
+Mistake: BUILD rows sat status waiting-context since 2026-12-13 with past deadlines and no target_file fm, invisible to claimable counts and gate scans.
+Fix: park on the named gate row (waiting_for row AUDIO-BASE-100 owner main) + target_file fm in same commit; waiting-context without a named missing row is re-owned same run.
+Apply: any lane finding waiting-context/blocked rows — name the gate row id + owner or mint it; never leave a dateless wait.
+Evidence: rows 12182/12192/18428 parked QUEUED TLDR-1242-1214.
+Applied by:
+| Lane | How | When |
+| Ravi | taught+applied TLDR-1242-1214 rows 12182/12192/18428 | 2026-12-14 12:50 EST |
+
+## L-805 · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
+REF-AUDIT header (row50094 12:45, all 14 units) displaced REF counts from line1 to line2; unit_pipeline line1-only parse lost ok/rows and read job-row pct beside SUPERSEDED counts (snapshot827). Any lane adding a header/audit line above a machine-parsed counts line must update the parser same run: parse counts from the next line, carry SUPERSEDED + recount row in the label, pct null. Collector v159 + test_v159 PASS, snapshot829 ref_superseded 11 units, ref_stale [].

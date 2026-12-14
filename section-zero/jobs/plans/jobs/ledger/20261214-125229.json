@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "CTXREV-1243-1214",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "context/units/unit-04/REF.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/50094.md",
+   "jobs/ctx/50134.md",
+   "jobs/ctx/50174.md",
+   "jobs/ctx/50214.md",
+   "jobs/ctx/50254.md",
+   "jobs/ctx/50294.md",
+   "jobs/ctx/50334.md",
+   "jobs/ctx/50374.md",
+   "jobs/ctx/50414.md",
+   "jobs/ctx/50454.md",
+   "jobs/ctx/50494.md",
+   "jobs/ctx/50534.md",
+   "jobs/ctx/50574.md"
+  ],
+  "lines_added": 227,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B102.md": [
+    93769,
+    94288
+   ],
+   "REF.md": [
+    20257,
+    20499
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REF audit units1-14 + settle 49887/50094 + 11 recount rows",
+  "enqueued_at": 1797270499.0831726
+ },
+ {
+  "job_id": "LAYER-U07-3D",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/12033.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1227 re-own expired dl12:00 to noema dl13:00",
+  "enqueued_at": 1797269475.2516203
+ },
+ {
+  "job_id": "ATOM-B036-GHOST-CHIPS-END-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B036-GHOST-CHIPS-END-R.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B036-GHOST-CHIPS-END-R.md": [
+    0,
+    2897
+   ]
+  },
+  "steps": [
+   "?/pending: TLDR-1227 re-own expired dl12:00 to noema dl13:00"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "frame-check B036 voice start: ghost chips gone, report + flip done-unreviewed",
+  "enqueued_at": 1797269476.5686293
+ },
+ {
+  "job_id": "ATOM-B029-CAPTION-TIME",
+  "author": "ravi",
+  "files": [
+   "context/B029.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B029.md": [
+    36725,
+    36725
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REV-1243-1214 review verdict/gate",
+  "enqueued_at": 1797270596.4932778
+ },
+ {
+  "job_id": "GATE-EAR-REDATE-CLAIM-1213-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50661.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1243-1214 review verdict/gate",
+  "enqueued_at": 1797270601.0100036
+ },
+ {
+  "job_id": "GATE-ELIGIBLE-DENOM-1243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50708.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1243-1214 review verdict/gate",
+  "enqueued_at": 1797270604.0083523
+ },
+ {
+  "job_id": "SWEEP-1252",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 334,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
