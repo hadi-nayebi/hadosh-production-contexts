@@ -1,0 +1,179 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-14",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-14.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-14.md": [
+    0,
+    1517
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: already-fixed measured, B006/B007/B009 onsets inside beats, no enqueue",
+  "enqueued_at": 1797271601.6181183
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-12",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-12.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-12.md": [
+    0,
+    1737
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: voice-07-take note SUPERSEDED, enqueued 1797271588476 spool 73a4f39f != base 69d4a9d9, json_writes=1",
+  "enqueued_at": 1797271624.77078
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-130741.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2fba0c9 ledger (1 jobs)",
+  "enqueued_at": 1797271661.4713814
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-14",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7195.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "VERIFY.md": [
+    19018,
+    20276
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "7195 VERIFY U01-14 PASS effective yes: onsets B006 0.07 B007 0.11 B009 0.2037 beat-local, compartments contiguous, validate 0 errors",
+  "enqueued_at": 1797271713.7705593
+ },
+ {
+  "job_id": "TX-B019-IDENT-R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/TX-B019-IDENT-R2.md",
+   "jobs/ctx/10092.md",
+   "jobs/ctx/12296.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TX-B019-IDENT-R2.md": [
+    0,
+    544
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "identity x2 re-verified + player clip with audio, in-player ASR exact; ear deferred FINAL-RUN Hadi 13:04",
+  "enqueued_at": 1797271720.6727927
+ },
+ {
+  "job_id": "CONVERGE-1305-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B036.md",
+   "context/B066.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B076.md",
+   "context/B086.4.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/50875.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B036.md": [
+    105845,
+    106502
+   ],
+   "B066.md": [
+    108679,
+    109192
+   ],
+   "B071.md": [
+    124589,
+    125167
+   ],
+   "B072.md": [
+    155443,
+    156264
+   ],
+   "B076.md": [
+    124563,
+    125027
+   ],
+   "B086.4.md": [
+    78955,
+    79628
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "converge: B086.4 49500 eff-yes-partial, B036 13192/13175, B066 12033, B072 Unit7 4abd302e narration 20 lines + P9/P10 row50835, B071 P9 weakest, B076 P10; HQ body-union 2251; lessons L-799..L-808",
+  "enqueued_at": 1797271742.0884616
+ },
+ {
+  "job_id": "SYNC-MERGE-1310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10002.md",
+   "jobs/ctx/7191.md",
+   "jobs/ctx/7196.md",
+   "jobs/ctx/7198.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1310",
+  "author": "ravi",
+  "files": [
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

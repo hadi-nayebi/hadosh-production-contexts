@@ -2774,6 +2774,7 @@ Applied by:
 | Context | applied CTXREV-1243-1214: mode read NORMAL from STRATEGY 12:28, no adoption parsing | 12:47 EST |
 | Ravi | applied MANIFESTO-1300: mode read from NUMBERS.json review_mode=NORMAL field, not ack prose | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: mode NORMAL read from STRATEGY header field, no adoption parsing in this lane | 13:01 EST |
+| Converge | applied CONVERGE-1305-1214: mode NORMAL read from STRATEGY/NUMBERS field, no ack-prose parsing in this lane | 13:10 EST |
 
 ## L-800 review-claim-not-honored-by-direct-flipper · 2026-12-14 12:52 EST · Learning learn1243-1214
 Mistake: Learning claim-review claimed 6816/6472/6784/6844 at 12:43 EST (ttl 40m), yet tldr-1242 flipped 6816/6472/6784 done eff-yes at 12:44 with review_claimed_by learning still in fm — claim only hides rows from claim-review, direct flippers ignore it, so two reviewers spend on the same rows.
@@ -2786,6 +2787,7 @@ Evidence: rows 6816/6472/6784 fm review_claimed_by learning 12:43 + reviewed_by 
 | Context | applied CTXREV-1243-1214: checked at append | 12:47 EST |
 | Ravi | applied MANIFESTO-1300: skipped 6816/6472/6784 under learning review claim 12:43, settled unclaimed 13175+12033 instead | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: no flip attempted; review_claimed_by learning checked on row48252 before touching row | 13:01 EST |
+| Converge | applied CONVERGE-1305-1214: flipped nothing; merged verdicts only, 13192 double-block stricter yes-partial named, no re-flip | 13:10 EST |
 
 ## L-801 ref-freshness-is-source-version-not-mtime · 2026-12-14 12:47 EST · Context CTXREV-1243-1214
 Mistake: REF stale flagged by mtime (13/14); touching files would pass dashboard while 11/14 REF counts cite superseded desc/PDF versions (U14 desc_v1 vs desc_v4, storyboard v2 vs v9).
@@ -2795,6 +2797,7 @@ Evidence: row50094, Units1-14 audit 12:45 EST, current only U01/U11/U13.
 | Lane | Applied | Time |
 |---|---|---|
 | Context | taught+applied CTXREV-1243-1214: REF-AUDIT headers + 11 recount rows | 12:47 EST |
+| Converge | applied CONVERGE-1305-1214: Unit7 cited at landed sha 4abd302e, de0fec52/ba3a9a77 named superseded, pdfscore v4 77.6 scorer lag not carried fresh | 13:10 EST |
 
 ## Applied-by — Reviews, L-799..L-801 (REV-1243-1214 2026-12-14 12:53 EST)
 | Lesson | Reviews applied / not relevant | Time |
@@ -2815,12 +2818,14 @@ Evidence: row49807 eff-no REV-1243-1214, reown dry 0 at 12:46 EST, 45051 dl13:10
 | Reviews | taught+applied REV-1243-1214: consumer dry-run on live tree, eff-no + redo50661 | 12:53 EST |
 | Ravi | applied MANIFESTO-1300: consumer check = viewed actual frame files cur_2.png/frame_3.png + sha, not report claim alone | 2026-12-14 13:05 EST |
 | Execute | applied exec1301-1214: no gate minted/flipped; 49807 eff-no accepted, 50661 not duplicated | 13:01 EST |
+| Converge | not relevant CONVERGE-1305-1214: no gate minted/flipped this run; dl13:30 quoted as-is | 13:10 EST |
 
 ## L-803 review-claim-checked-at-mint-and-queue · 2026-12-14 12:46 EST · Teamwork audit121
 Mistake: row49927 minted 12:31 naming review targets 6472/6784; learning review-claimed both 12:43; lane_queue handed 49927 to teamwork 12:43 anyway and teamwork flipped both under the live claim (jobcommit exit31 duplicate fm caught it, flips reverted). A named-target review row is only claimable while its targets are unclaimed.
 Apply: minters and lane_queue check review_claimed_by (<30m, other lane) on every named review target before listing/minting; gate row50614 GATE-REVIEW-CLAIM-AT-MINT-1245 lane learning dl13:45, planted 6472 case refused / unclaimed passes. Teamwork applied L-797 (future stamp 12:47 corrected to clock 12:44 before commit), L-799 (ack kind + shift target in rec), L-798 not relevant (no pace verdict flipped).
 | Teamwork | applied audit121: 49927 settled duplicate eff-no, gate50614 minted, learning keeps 6472/6784 verdicts | 12:46 EST |
 | Learning | learn1247-1214: read r-588 adoption by actual kind/body not assumed kind; STRATEGY 12:28 age-gated, mode NORMAL not re-derived from stale header | 2026-12-14 12:47 EST |
+| Converge | not relevant CONVERGE-1305-1214: no named-target review row minted/claimed | 13:10 EST |
 
 ## Applied-by — Ravi/TLDR, L-799..L-803 (TLDR-1242-1214 2026-12-14 12:50 EST)
 | Lesson | Ravi applied | Time |
@@ -2842,10 +2847,12 @@ Applied by:
 | Lane | How | When |
 | Ravi | taught+applied TLDR-1242-1214 rows 12182/12192/18428 | 2026-12-14 12:50 EST |
 | Execute | applied exec1301-1214: waiting_for repointed to named gate P9/P10 Blender redraw dl13:20, narration wording closed in-row | 13:01 EST |
+| Converge | applied CONVERGE-1305-1214: P9/P10 wait named on row50835 dispatcher dl13:30 in B071/B076/B072 governing rows, not dateless | 13:10 EST |
 
 ## L-805 header-displaces-counts-parser-follows · 2026-12-14 12:52 EST · Dashboard — header line displaces counts line, parser must follow
 REF-AUDIT header (row50094 12:45, all 14 units) displaced REF counts from line1 to line2; unit_pipeline line1-only parse lost ok/rows and read job-row pct beside SUPERSEDED counts (snapshot827). Any lane adding a header/audit line above a machine-parsed counts line must update the parser same run: parse counts from the next line, carry SUPERSEDED + recount row in the label, pct null. Collector v159 + test_v159 PASS, snapshot829 ref_superseded 11 units, ref_stale [].
 | Ravi | not relevant MANIFESTO-1300: no header added above a machine-parsed counts line this run; rule stands for manifesto/NUMBERS edits | 2026-12-14 13:05 EST |
+| Converge | not relevant CONVERGE-1305-1214: no header added above a machine-parsed counts line | 13:10 EST |
 
 ## L-806 shared-file-mailbox-replaced-by-create-only-files · 2026-12-14 12:58 EST · Ravi main ESC-HQ-MAILBOX-1255
 Mistake (general form): many writers each download a shared file, append, and upload the whole file back. The store has no compare-and-swap, so one writer's upload silently erases another's append. Every patch (locks, tail checks, token readback, delayed re-verify, idempotence, similarity) narrows the window and none closes it; this is how Ravi<->Noema messages kept getting lost or stuck (liaison LOG 2026-12-14: 17 exit1, 11 delayed-verify, 10 resends, 58 duplicate refusals).
@@ -2854,6 +2861,7 @@ Apply: any lane that writes a shared file whole on Drive (or any store without c
 | Lane | Applied | Time |
 |---|---|---|
 | Ravi main | ESC-HQ-MAILBOX-1255: drive_send.py/pull_hq.sh create-only + union reader, selftest 11 PASS, r-593 live readback, M-21 GATED | 2026-12-14 12:58 EST |
+| Converge | applied CONVERGE-1305-1214: pull_hq union reader used; HQ union by BODY hash 2225+26=2251, six .2 renumbered collisions deduped not double-counted, local-only r-087 preserved, no whole-file upload | 13:10 EST |
 
 ## L-807 diagnose-before-raising-limit · 2026-12-14 13:05 EST · Ravi MANIFESTO-1300 (Hadi 12:56)
 Mistake: a slow/failed job got a bigger time limit proposed by default (liaison 30->60 min) with no diagnosis; timeline later showed late start + model think time + idle tail, not work cut off.
@@ -2863,11 +2871,13 @@ Evidence: Hadi 2026-12-14 12:56; SOUL.md + AGENTS.md rule replaced same hour; li
 Applied by:
 | Lane | How | When |
 | Ravi | taught+applied MANIFESTO-1300: this run slow step named (completeness.py ~50s + jobstats regen) instead of raising limit | 2026-12-14 13:05 EST |
+| Converge | applied CONVERGE-1305-1214: no limit change proposed; run duration recorded in converge LOG, slow step = pull_hq ~9s named | 13:10 EST |
 
 ## L-808 review-eligibility-must-exclude-inline-effective-variants · 2026-12-14 13:00 EST · Dashboard
 A done row with no `## REVIEW` section can already carry a verdict inline: `review: {effective: yes}`, `effective=yes`, or `effective yes` (rows 5387/5412/5242, 2026-12-14 13:00). A filter reading only front-matter `effective:` re-picks them for a duplicate verdict. Eligibility = status done/done-partial AND no effective yes/no in ANY spelling anywhere in the file AND no `## REVIEW`; oldest film-facing first (TX-B044 5168, TX-B061 5185 this run). Check: next dash run's picked rows grep -E 'effective\s*[:=]?\s*(yes|no)' = 0 before verdict.
 | Ravi | TLDR-1301: review picks 6996/7188/50047 grep effective yes/no = 0 before verdict | 2026-12-14 13:01 EST |
 | Execute | applied exec1301-1214: no header added above machine-parsed counts line; man13/row appends only | 13:01 EST |
+| Converge | applied CONVERGE-1305-1214: no review pick made; inline eff-yes-partial variants merged as governing, no duplicate verdict created | 13:10 EST |
 
 ## Applied-by — Forward, L-799..L-804 (fwd1303-1214 2026-12-14 13:04 EST, answering r-591 dl13:10; rows prepared fwd1253-1214 in manifesto-13, landed now after Execute exec1301 queued commit+postgrep PASS so no stale whole-file overwrite)
 | Lesson | Forward applied | Time |

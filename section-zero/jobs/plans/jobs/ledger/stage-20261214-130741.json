@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-12",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "done-unreviewed: UPDF-APPLY-U01-12 voice-07-take note SUPERSEDED (Hadi revert 2026-12-11 02:35), not FINAL take",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "2fba0c932ceb905e90e4bda450a6e327e363b77c"
+ }
+]
