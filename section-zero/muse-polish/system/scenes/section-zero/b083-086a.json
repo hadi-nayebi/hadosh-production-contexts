@@ -14,7 +14,8 @@
   "LAYER-B085-2 (row 3410, 2026-12-14): B085 visual.main_assets declaration (hold, both English and Spanish local spaces glow equally, boat/barco callouts persist, no other languages/pull-back - that is silent B085.1, void reland owed), beat-local at [@B085,0], declaration only - no node/timing/picture change, no absolute film second.",
   "LAYER-B085-3 (row 3411, 2026-12-14): B085 visual.camera declaration - hold, no move: B084 settled framing kept through 'That trip is a translation.' while both local spaces glow equally; no zoom/focus-glide (pre-lock cut code beat 72 superseded by locked Unit 9, cut frame itself frozen through B085) and no pull-back (silent B085.1); beat-fraction keys 0/0.25/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no absolute film second added.",
   "LAYER-B085-4 (row 3412, 2026-12-14): B085 visual.pulses declaration - one pulse on 'translation' (B085.w05, peak beat-local 1.09 = onset 1.11 - 20ms) on both local spaces glowing equally / boat-barco tips + dotted translation arc; 'That trip' skipped (no distinct object, trip already seen, would double-cue); pre-lock boat/barco callout pulses not copied (not spoken in locked line, labels persist); declaration only (geometry owed per LAYER-B085-2, AUDIO-BASE-100 pending), no node/signal/timing/picture change, no absolute film second.",
-  "LAYER-B086-2 (row 3416, 2026-12-14): B086 visual.main_assets declaration (many-direction fan held from silent B085.1 pull-back; boat/barco already lit; bateau teal @4.87, Boot lilac @5.61, fune pink @6.33, ghayegh green @6.93 light one at a time as named - idea arrow + tiny wireframe boat + tag, prior dimming to texture; no 'language space' label or wide reveal, that is B086.1; pre-lock 12-chart settled map superseded; void reland owed), beat-local at [@B086,0], declaration only - no node/timing/picture change, no absolute film second."
+  "LAYER-B086-2 (row 3416, 2026-12-14): B086 visual.main_assets declaration (many-direction fan held from silent B085.1 pull-back; boat/barco already lit; bateau teal @4.87, Boot lilac @5.61, fune pink @6.33, ghayegh green @6.93 light one at a time as named - idea arrow + tiny wireframe boat + tag, prior dimming to texture; no 'language space' label or wide reveal, that is B086.1; pre-lock 12-chart settled map superseded; void reland owed), beat-local at [@B086,0], declaration only - no node/timing/picture change, no absolute film second.",
+  "LAYER-B086-3 (row 3417, 2026-12-14): B086 visual.camera declaration - one gentle smoothstep re-frame from the silent B085.1 pull-back end into a fan rising from the origin at bottom centre (boat/barco already lit middle, bateau right, Boot/ghayegh far left, fune pink, all in frame before the list), then hold still while bateau/Boot/fune/ghayegh light one at a time as named (no per-word chase/pan); no wide reveal/tags drop (B086.1) and pre-lock cut zoom-out to settled 12-chart map superseded by locked Unit 9; beat-fraction keys 0/0.25/0.6/0.85/1.0, declaration only, no node/key placed (geometry owed per LAYER-B086-2, AUDIO-BASE-100 pending), no absolute film second added."
  ],
  "beats": [
   {
@@ -551,6 +552,40 @@
        "why": "LAYER-B086-1 void landed pre-relock but TX-U09-LOCK skeleton reset removed it; reland beat-locally with geometry, no grade change (b086-090.style.md rule 1)"
       }
      ]
+    },
+    "camera": {
+     "at": [
+      "@B086",
+      0
+     ],
+     "hold": false,
+     "why": "LAYER-B086-3 (row 3417) camera: one gentle re-frame, then a hold - never a chase. Silent B085.1 ends on the pull-back (local clusters averaged, more language directions around one origin, family clusters); B086 re-frames that state into a fan rising from the origin at bottom centre while 'Every language has a direction of its own' plays, settling smoothstep with no interior stop, so boat (gold) and barco (orange) sit already lit in the middle and all four tips to be named are in frame before the list starts (bateau teal right, Boot lilac and ghayegh green far left, fune pink). From 'and the same idea waits in each of them' through bateau/Boot/fune/ghayegh (beat-local word onsets 4.87/5.61/6.33/6.93, LAYER-B086-2 main_assets) the camera holds still: emphasis is the tip lighting one at a time with prior words dimming to texture, and panning or zooming to each named tip would break the move into parts and lose the 'same idea in each of them' comparison the held fan makes. No wide reveal and no tags dropping here - that pull-far-back is B086.1 'This is language space.', and nothing is pre-labelled language space. The pre-lock cut/code camera (zoom back out 2.05->1 to the settled 12-language map, callouts fading, other ten re-brightening, B086.md PICTURE/EVENTS) is superseded by locked Unit 9, not copied. Declaration only: picture is still skeleton black + caption card (TX-U09-LOCK reset), direction/arrow/wireframe-boat geometry is owed-procedural (LAYER-B086-2, faceted-arrow primitive LAYER-B083-2) and AUDIO-BASE-100 is still pending (ear rows 46354/19720/45051/34787 + B005 live bytes != JSON, AUDIO-BASE-100.md 08:30 re-audit), so no camera node/key is placed and no absolute film second is stored; keys are beat fractions, to be re-anchored beat-locally to the locked take when geometry lands.",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:10-12 (B085.1 silent pull-back; B086 boat idea lights at several language tips as named; B086.1 wide reveal); plans/context/units/unit-09/CHOREOGRAPHY_INTENT.md:15-17 (silent pull-back, then one word lit at a time prior dimming, then far pull-back/tags drop only at B086.1); plans/context/units/unit-09/VISUAL_NARRATION_v4.md:39-41 P7 camera re-frames to fan from origin bottom centre, bateau right/Boot+ghayegh far left/fune pink/boat+barco middle, :43-45 P8 wide reveal is B086.1; plans/context/audio/onsets/B086.json word onsets w18-w21; plans/context/B086.md:11 unit anchor, :37-41 pre-lock cut camera superseded; plans/context/b086-090.style.md:12 pre-lock camera row; plans/jobs/ctx/AUDIO-BASE-100.md gate pending",
+     "move": "reframe-to-fan-then-hold",
+     "easing": "smoothstep u*u*(3-2u) for the opening re-frame settle, then none (hold); one continuous move, 0 interior stops, never broken into per-word pans",
+     "keys": [
+      {
+       "frac": 0.0,
+       "why": "inherit silent B085.1 pull-back end exactly (many directions, family clusters, boat/barco already lit); no cut, no jump at the seam"
+      },
+      {
+       "frac": 0.25,
+       "why": "'Every language has a direction of its own' - gentle re-frame settling into the fan rising from the origin at bottom centre; boat/barco middle, all four tips to be named already in frame"
+      },
+      {
+       "frac": 0.6,
+       "why": "'waits in each of them:' - framing locked before the naming list; readable labels within cap, nothing pre-labelled language space"
+      },
+      {
+       "frac": 0.85,
+       "why": "bateau/Boot/fune/ghayegh light one at a time as named in the held fan; camera still, no chase - lighting carries the emphasis, prior words dim to texture"
+      },
+      {
+       "frac": 1.0,
+       "why": "hold ends untouched with the lit fan and tags still up; pull-far-back wide reveal and tags dropping start only in B086.1, never inside this line"
+      }
+     ],
+     "status": "owed-geometry-and-audio-gate"
     }
    },
    "skeleton": {

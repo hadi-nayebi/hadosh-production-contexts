@@ -612,10 +612,25 @@
    "visual": {
     "layers": [
      {
+      "layer": "b080-surface-neighborhoods",
+      "why": "main assets: hypersphere surface patch with three familiar local-map neighborhoods resolving as we descend, unlabelled until B080.1 names them (LAYER-B080-2 row 3356; unit-08 TRANSCRIPT_LOCKED.md:40-41)"
+     },
+     {
       "layer": "skel-cap-b080",
       "why": "skeleton caption card on black (placeholder); locked Unit 8 concept-sphere beat, picture is a later LAYER job (TX-U08-LOCK row 11021)"
      }
-    ]
+    ],
+    "assets_declaration": {
+     "job": "LAYER-B080-2 row 3356",
+     "gate": "AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787): staging declaration only, no live promotion",
+     "anchor_words": {
+      "neighborhoods": 0.81,
+      "here": 1.37,
+      "already": 2.25,
+      "read": 2.61
+     },
+     "src": "plans/context/audio/onsets/B080.json + plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 + plans/context/B080.md:12"
+    }
    },
    "skeleton": {
     "job": "TX-U08-LOCK",
@@ -4527,6 +4542,101 @@
      617.489608
     ],
     "why": "skeleton caption card B079.6 = locked Unit 8 words (TX-U08-LOCK row 11021)"
+   },
+   {
+    "id": "b080-surface-neighborhoods",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     617.489608,
+     620.649608
+    ],
+    "why": "LAYER-B080-2 row 3356 main assets: the hypersphere surface we stayed on in B079.6, seen descending - a curved surface patch of concept points with three familiar local-map neighborhoods (small tangent grids with one short step arrow each, all steps parallel) resolving from dim to readable between 'neighborhoods' (beat-local 0.81) and 'read' (2.61); no labels yet - B080.1 names man->woman / brother->sister / king->queen one at a time (max 6 labels, one concept per fly-over), so this beat only plants 'neighborhoods we can already read'. Camera descent is LAYER-B080-3, pulses LAYER-B080-4, void/background LAYER-B080-1. Declaration on staging only: AUDIO-BASE-100 pending (ears owed 46354/19720/45051/34787): staging declaration only, no live promotion; node-clock time is the fragment group clock, beat-local offsets in beat_local/data, no absolute film second in the compartment.",
+    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md:40-41 + plans/context/B080.md:12 + plans/context/audio/onsets/B080.json + plans/context/b076-080.style.md:6,8",
+    "data": {
+     "surface": {
+      "kind": "hypersphere_patch",
+      "point_grid": [
+       24,
+       14
+      ],
+      "curvature": "spherical cap, points dim at edges",
+      "col": "#9BD0ED"
+     },
+     "neighborhoods": [
+      {
+       "id": "nb-a",
+       "center_uv": [
+        0.32,
+        0.42
+       ],
+       "grid": [
+        5,
+        4
+       ],
+       "step_dir": [
+        0.94,
+        -0.34
+       ],
+       "label": null,
+       "resolve_at_s": 0.81
+      },
+      {
+       "id": "nb-b",
+       "center_uv": [
+        0.58,
+        0.3
+       ],
+       "grid": [
+        5,
+        4
+       ],
+       "step_dir": [
+        0.94,
+        -0.34
+       ],
+       "label": null,
+       "resolve_at_s": 1.37
+      },
+      {
+       "id": "nb-c",
+       "center_uv": [
+        0.74,
+        0.55
+       ],
+       "grid": [
+        5,
+        4
+       ],
+       "step_dir": [
+        0.94,
+        -0.34
+       ],
+       "label": null,
+       "resolve_at_s": 2.25
+      }
+     ],
+     "resolve": {
+      "anchor_words": {
+       "neighborhoods": 0.81,
+       "here": 1.37,
+       "already": 2.25,
+       "read": 2.61
+      },
+      "note": "beat-local onsets plans/context/audio/onsets/B080.json; neighborhoods brighten staggered neighborhoods->already, fully readable on 'read'; steps parallel, unlabelled until B080.1"
+     }
+    },
+    "children": [],
+    "beat_local": {
+     "beat": "B080",
+     "start_offset_s": 0,
+     "end": "beat_end"
+    }
    },
    {
     "id": "skel-cap-b080",

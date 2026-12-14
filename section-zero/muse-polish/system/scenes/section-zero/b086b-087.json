@@ -12,7 +12,8 @@
   "LAYER-B086b-4 (row 3430, 2026-12-14): B086.2 visual.pulses declaration only (4 word-anchored picks: directions w05 -> direction tips, translations w11 -> pair stream, millions w16 -> faint-pair quantity, languages w22 -> direction tips/labels; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; books/laws/websites/subtitles tags get appearance only, no pulse) - AUDIO-BASE-100 pending + background row 3427/main_assets row 3428 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.2, 0] only, no absolute film second added.",
   "LAYER-B086b-5 (row 3431, 2026-12-14): B086.2 audio.pace declaration only - Ravi take re-measured 37 syl / 7.391811 s speech-only (-35 dB d=0.05, 6 internal silences 0.565897 s, take 7.957708 s) = 5.006 syl/s inside 4.8-5.4 band, no re-take and no take/timing/pause/picture change; AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes), beat-local anchor [@B086.2, 0] only, no absolute film second added.",
   "LAYER-B086c-2 (row 3434, 2026-12-14): B086.3 visual.main_assets declaration only (one bright pair as equation constraint, wobbling shared direction arrows/unknowns, millions of faint pairs flooding as training solves, language fans owed background row 3433, settled tighter set handed to B086.4), sourced unit-09 TRANSCRIPT_LOCKED.md:14 + B086.3.md + b086-090.style.md. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background layer not built, so geometry stays owed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
-  "LAYER-B086c-3 (row 3435, 2026-12-14): B086.3 visual.camera declaration only (hold inherited wide language-space framing whole beat, no zoom/pan/cut, one-pair-to-millions flood and wobble/settle are the internal motion, no pair push-in, exit unchanged into B086.4; held composition never frozen frame), sourced unit-09 TRANSCRIPT_LOCKED.md:12-15 + B086.3.md EVENTS/HANDOFF + b086-090.style.md camera row. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background row 3433 not built, so no camera keys placed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added."
+  "LAYER-B086c-3 (row 3435, 2026-12-14): B086.3 visual.camera declaration only (hold inherited wide language-space framing whole beat, no zoom/pan/cut, one-pair-to-millions flood and wobble/settle are the internal motion, no pair push-in, exit unchanged into B086.4; held composition never frozen frame), sourced unit-09 TRANSCRIPT_LOCKED.md:12-15 + B086.3.md EVENTS/HANDOFF + b086-090.style.md camera row. No node/timing/picture change: AUDIO-BASE-100 still pending (ears 46354/19720/45051/34787 + B005 bytes + 34787 verdict) and background row 3433 not built, so no camera keys placed; skeleton caption on black unchanged, beat-local anchor [@B086.3, 0] only, no absolute film second added.",
+  "LAYER-B086c-4 (row 3436, 2026-12-14): B086.3 visual.pulses declaration only (7 word-anchored picks: pair w02 -> bright pair, directions w08 -> shared direction tips, unknowns w20 -> wobbling arrows, millions w22 -> faint-pair quantity, languages w30 -> fans/tips, pair w35 -> bright pair again, directions w38 -> settled set; peak -40..0 ms target -20 waveform-measured at build, peaks >=0.5 s apart; equation/algebra/training/solving get no pulse) - AUDIO-BASE-100 pending + background row 3433/main_assets row 3434 not built, so no pulse node placed and no picture/timing change; beat-local anchor [@B086.3, 0] only, no absolute film second added."
  ],
  "beats": [
   {
@@ -318,6 +319,91 @@
        "status": "owed-audio-gate",
        "why": "if a later approved move replaces the hold it is one smooth 2D spline, 0 interior stops, ease both ends, >=1 s settle, never broken into parts and never a 3D move",
        "src": "plans/context/B086.3.md std.motion.move (MOTION.md:11,13,14); plans/context/b086-090.style.md camera row"
+      }
+     ]
+    },
+    "pulses": {
+     "at": [
+      "@B086.3",
+      0
+     ],
+     "hold": true,
+     "status": "declaration-only-owed",
+     "gate": "AUDIO-BASE-100 pending (no visual layer until audio base 100%, Hadi 2026-12-13 15:49; exact blockers at 08:30 re-audit: ear rows 46354/19720/45051/34787 + B005 live bytes != JSON + 34787 verdict owed) and the objects to pulse are not built yet (background row 3433 pending, main_assets declaration row 3434), so no pulse node placed; skeleton caption on black stays, nothing on screen to pulse",
+     "rule": "one pulse per spoken mention of an on-screen object, peak -40..0 ms vs the stressed syllable onset (target -20 ms, waveform-measured at build, never an ASR/Vosk word start), peaks >=0.5 s apart, never two at once; word-anchored at build as {beat, word_id, offset_s}",
+     "why": "seven mentions name objects the locked picture holds: pair and directions (one constraint on the shared set), unknowns (wobbling arrows), millions (faint-pair quantity), languages (fans), then pair and directions again as each pair tightens many at once; the flood/settle motion itself carries equation/training/solving in between",
+     "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14; plans/knowledge/SYNC.md rules 1/9; plans/context/b086-090.style.md light/glow row (pulse the spoken word's tag, one pulse per mention) + emphasis grammar row; plans/context/audio/onsets/B086.3.json word ids (ASR estimates only, verify by ear/energy before anchoring); plans/context/B086.3.md pulses row + std.sync.pulse",
+     "items": [
+      {
+       "word_id": "B086.3.w02",
+       "word": "pair",
+       "target": "one bright translated pair held as the equation constraint (owed main_assets row 3434)",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "the single pair brightens as named, other fans dimmed, before it is called an equation",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w08",
+       "word": "directions",
+       "target": "shared direction arrows/tips at the language anchors (owed background row 3433)",
+       "status": "owed-background-and-audio-gate",
+       "why": "the directions that must satisfy the pair brighten together, one shared set not per-language copies",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w20",
+       "word": "unknowns",
+       "target": "wobbling direction arrows, still loose under one equation",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "wobble is the unknowns made visible; pulse marks what one equation cannot pin down",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w22",
+       "word": "millions",
+       "target": "millions of faint unlabelled translated pairs flooding in",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "quantity swell on the faint pairs only, readable pair unchanged, so millions reads as volume not a counter",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w30",
+       "word": "languages",
+       "target": "language fans/anchors and their direction tips (owed background row 3433)",
+       "status": "owed-background-and-audio-gate",
+       "why": "fans restore staggered as languages lean alike; pulse returns attention to the shared set before the closing claim",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w35",
+       "word": "pair",
+       "target": "the bright translated pair again, now tightening",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "second mention, second pulse: the same pair that constrained now tightens, never a new object",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14"
+      },
+      {
+       "word_id": "B086.3.w38",
+       "word": "directions",
+       "target": "many direction arrows settling tighter at once, held into B086.4",
+       "status": "owed-procedural-and-audio-gate",
+       "why": "closing mention pulses the settled set as it tightens, handing the pinned directions to B086.4",
+       "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md:14-15"
+      }
+     ],
+     "spacing": "declared picks are >=0.5 s apart on the onset estimates (pair/directions/unknowns/millions/languages/pair/directions); re-measure on the waveform at build, drop or retime any pick that lands <0.5 s from its neighbour",
+     "no_pulse": [
+      {
+       "words": "equation (w06, w16) / algebra (w14)",
+       "why": "the equation is the bright pair already pulsed on pair, and algebra has no on-screen object; pulsing the label again would double-cue the same constraint"
+      },
+      {
+       "words": "training (w24) / solving (w27) / tightens (w36)",
+       "why": "process, not objects: the faint-pair flood and the wobble-to-settle motion are the cue, and tightens sits between the closing pair/directions pulses where another peak would crowd spacing"
+      },
+      {
+       "words": "satisfy / pin / lean alike",
+       "why": "verbs with no distinct on-screen object; decorative pulses removed, one per mention of an object only"
       }
      ]
     }
