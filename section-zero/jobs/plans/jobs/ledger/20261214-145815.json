@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "TLDR-1442-1214",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json"
+  ],
+  "lines_added": 182,
+  "lines_removed": 226,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "lessons L-821..L-823 applied, NOEMA_NEXT regen",
+  "enqueued_at": 1797278239.799554
+ },
+ {
+  "job_id": "SYNC-MERGE-1458",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32764.md",
+   "jobs/ctx/37837.md",
+   "jobs/ctx/52045.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1458",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 218,
+  "lines_removed": 262,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
