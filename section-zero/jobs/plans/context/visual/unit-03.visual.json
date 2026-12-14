@@ -126,9 +126,9 @@
       },
       "choreography": {
        "idea": "the galleon alone",
-       "move": "hold",
+       "move": "canoe/yacht/readout fade, galleon alone + loop, dashed history guide draws",
        "why": "one place on the line, freedom across it",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4-P5 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -142,7 +142,10 @@
          "kind": "carry"
         },
         "why": "pale-green tray in perspective, faint grid, teal size line",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "book-cards",
@@ -155,7 +158,10 @@
          "kind": "carry"
         },
         "why": "closed book and leaf/key cards at left edge",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "galleon",
@@ -168,7 +174,10 @@
          "kind": "carry"
         },
         "why": "galleon alone at right end of teal line beside handwritten Size",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "history-guide",
@@ -186,6 +195,9 @@
          "at": 4.76,
          "word": "B022.w18",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -220,7 +232,10 @@
          "kind": "draw"
         },
         "why": "brown hand-drawn loop circles galleon base, its one place",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P4",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -246,9 +261,9 @@
       },
       "choreography": {
        "idea": "history gets the vertical",
-       "move": "hold",
+       "move": "galleon lifts up dashed guide, history axis + labels write on",
        "why": "up means longer history, right means larger",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -262,7 +277,10 @@
          "kind": "carry"
         },
         "why": "grid tray plane",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon",
@@ -275,7 +293,10 @@
          "kind": "carry"
         },
         "why": "galleon lifts up dashed guide to top-right",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "history-axis",
@@ -293,6 +314,9 @@
          "at": 0.89,
          "word": "B023.w04",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -306,7 +330,10 @@
          "kind": "draw"
         },
         "why": "Longer history top-left, More recent designs bottom-left write on",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P6",
+        "exit": {
+         "kind": "carry"
+        }
        }
       ]
      }
@@ -332,9 +359,9 @@
       },
       "choreography": {
        "idea": "the yacht below it",
-       "move": "hold",
+       "move": "yacht arrives below galleon on dashed vertical, then still question hold",
        "why": "same size, modern, directly underneath; hold asks",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7-P8 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -348,7 +375,10 @@
          "kind": "carry"
         },
         "why": "plane with size/history axes",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon",
@@ -361,7 +391,10 @@
          "kind": "carry"
         },
         "why": "galleon top-right",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht",
@@ -379,6 +412,9 @@
          "at": 0.91,
          "word": "B024.w04",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -392,7 +428,10 @@
          "kind": "draw"
         },
         "why": "dashed vertical guide galleon-yacht, same size",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P7",
+        "exit": {
+         "kind": "fade"
+        }
        },
        {
         "id": "question-hold",
@@ -410,6 +449,9 @@
          "at": 4.59,
          "word": "B024.w17",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -436,9 +478,9 @@
       },
       "choreography": {
        "idea": "the runabout",
-       "move": "hold",
+       "move": "runabout glides lower-left, dashed horizontal era guide joins yacht",
        "why": "small and modern completes the triangle",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a-P9 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -452,7 +494,10 @@
          "kind": "carry"
         },
         "why": "plane axes",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "galleon",
@@ -465,7 +510,10 @@
          "kind": "carry"
         },
         "why": "galleon top-right",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "yacht",
@@ -478,7 +526,10 @@
          "kind": "carry"
         },
         "why": "yacht drops one grid row below size line",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9a",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "runabout",
@@ -496,6 +547,9 @@
          "at": 1.58,
          "word": "B025.w07",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -509,7 +563,10 @@
          "kind": "draw"
         },
         "why": "dashed horizontal guide runabout-yacht, same era",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P9",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -535,9 +592,9 @@
       },
       "choreography": {
        "idea": "line against plane",
-       "move": "hold",
+       "move": "size axis highlights alone, then dashed guides turn solid",
        "why": "plane compares size and history at once",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10a-P10 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -551,7 +608,10 @@
          "kind": "carry"
         },
         "why": "plane, three boats triangle",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P10",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-axis-highlight",
@@ -569,6 +629,9 @@
          "at": 0.81,
          "word": "B026.w03",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -587,6 +650,9 @@
          "at": 3.77,
          "word": "B026.w13",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -613,9 +679,9 @@
       },
       "choreography": {
        "idea": "arrows from the centre",
-       "move": "hold",
+       "move": "centre dot pops, three arrows draw out, projections fade",
        "why": "two numbers point in a direction",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11-P13 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -629,7 +695,10 @@
          "kind": "carry"
         },
         "why": "plane, guides back to dashed",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P11",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "centre-dot",
@@ -647,6 +716,9 @@
          "at": 1.09,
          "word": "B027.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -665,6 +737,9 @@
          "at": 2.19,
          "word": "B027.w04",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -712,9 +787,9 @@
       },
       "choreography": {
        "idea": "canoe and kayak",
-       "move": "hold",
+       "move": "kayak+c canoe arrive upper-left on tethers and lift, no arrows yet",
        "why": "small, long history, upper-left",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14-P15 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -728,7 +803,10 @@
          "kind": "carry"
         },
         "why": "plane, three arrows hold",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P14",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "kayak-canoe",
@@ -746,6 +824,9 @@
          "at": 1.02,
          "word": "B028.w04",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -764,6 +845,9 @@
          "at": 4.76,
          "word": "B028.w15",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -790,9 +874,9 @@
       },
       "choreography": {
        "idea": "almost the same way",
-       "move": "hold",
+       "move": "pair arrows draw near-parallel upper-left, yacht arrow darkens apart",
        "why": "near-parallel arrows mean alike",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16-P17 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -806,7 +890,10 @@
          "kind": "carry"
         },
         "why": "plane",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P16",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "arrows-pair",
@@ -824,6 +911,9 @@
          "at": 0.14,
          "word": "B029.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -842,6 +932,9 @@
          "at": 3.12,
          "word": "B029.w11",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -868,9 +961,9 @@
       },
       "choreography": {
        "idea": "alike in more than one way",
-       "move": "hold",
+       "move": "dim to size drops + chevron, then pair loop + both guides restore",
        "why": "direction restores second likeness",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18-P19 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -884,7 +977,10 @@
          "kind": "carry"
         },
         "why": "plane dimmed",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P18",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "size-drops",
@@ -902,6 +998,9 @@
          "at": 0.54,
          "word": "B030.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -920,6 +1019,9 @@
          "at": 4.12,
          "word": "B030.w13",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -946,9 +1048,9 @@
       },
       "choreography": {
        "idea": "the fan begins",
-       "move": "hold",
+       "move": "boat models clear, arrows become lines to seven paper word tags",
        "why": "boats become word tags",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -962,7 +1064,10 @@
          "kind": "carry"
         },
         "why": "plane centre dot",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P20",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "word-tags-seven",
@@ -980,6 +1085,9 @@
          "at": 0.46,
          "word": "B031.w02",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        }
       ]
@@ -1006,9 +1114,9 @@
       },
       "choreography": {
        "idea": "fan of twelve, opposite boats",
-       "move": "hold",
+       "move": "fan grows to twelve tags, green canoe-hovercraft bar through centre",
        "why": "canoe-hovercraft opposite yet both boats",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21-P22 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -1022,7 +1130,10 @@
          "kind": "carry"
         },
         "why": "plane fan",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "word-tags-twelve",
@@ -1040,6 +1151,9 @@
          "at": 0.15,
          "word": "B032.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -1058,6 +1172,9 @@
          "at": 6.54,
          "word": "B032.w05",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -1084,9 +1201,9 @@
       },
       "choreography": {
        "idea": "keep that picture",
-       "move": "hold",
+       "move": "shutter thumbnail pins top-left, fan holds as spot-the-pair exercise",
        "why": "fan held as exercise, thumbnail kept",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24-P25 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -1100,7 +1217,10 @@
          "kind": "carry"
         },
         "why": "full twelve-tag fan",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P24",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "fan-thumbnail",
@@ -1118,6 +1238,9 @@
          "at": 1.73,
          "word": "B033.w02",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -1136,6 +1259,9 @@
          "at": 5.22,
          "word": "B033.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -1162,9 +1288,9 @@
       },
       "choreography": {
        "idea": "speedboat and houseboat",
-       "move": "hold",
+       "move": "speedboat/houseboat tags tint, short near-parallel arrows draw, hold",
        "why": "near-parallel pair found",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26-P27 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -1178,7 +1304,10 @@
          "kind": "carry"
         },
         "why": "fan, thumbnail gone",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P26",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "speed-house-tags",
@@ -1196,6 +1325,9 @@
          "at": 0.83,
          "word": "B034.w03",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        },
        {
@@ -1214,6 +1346,9 @@
          "at": 4.96,
          "word": "B034.w13",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -1240,9 +1375,9 @@
       },
       "choreography": {
        "idea": "speed has nowhere to go",
-       "move": "hold",
+       "move": "speedboat chip pulses, tag slides up to centre, arrow swings away",
        "why": "slide falsifies size or history",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27-P29 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -1256,7 +1391,10 @@
          "kind": "carry"
         },
         "why": "fan",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P27",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "speedboat-pulse",
@@ -1274,6 +1412,9 @@
          "at": 3.31,
          "word": "B035.w09",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        },
        {
@@ -1292,6 +1433,9 @@
          "at": 8.57,
          "word": "B035.w19",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "fade"
         }
        }
       ]
@@ -1318,9 +1462,9 @@
       },
       "choreography": {
        "idea": "its own direction",
-       "move": "hold",
+       "move": "fan holds, speedboat tag returns home left of houseboat",
        "why": "perpendicular to both, shaped hole",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -1334,7 +1478,10 @@
          "kind": "carry"
         },
         "why": "frozen fan, speedboat slightly right of home mid-slide",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "slide-return",
@@ -1347,7 +1494,10 @@
          "kind": "draw"
         },
         "why": "hold ends 261.57s, tag returns home left of houseboat under perpendicular to both; shimmer/glint TARGET proposal only, not film",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P30",
+        "exit": {
+         "kind": "fade"
+        }
        }
       ]
      }
@@ -1373,9 +1523,9 @@
       },
       "choreography": {
        "idea": "hinge-out",
-       "move": "tilt",
+       "move": "camera drops toward tray to low inside view, 3D house/speedboats",
        "why": "camera drop starts third direction",
-       "src": "plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md"
+       "src": "plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31 + plans/context/units/unit-03/CHOREOGRAPHY_INTENT.md 80% core (approved v5)"
       },
       "layers": [
        {
@@ -1389,7 +1539,10 @@
          "kind": "carry"
         },
         "why": "TARGET cleared low tray Size/History axes; live tag fan differs (pre-lock)",
-        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31"
+        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31",
+        "exit": {
+         "kind": "carry"
+        }
        },
        {
         "id": "house-speed-3d",
@@ -1407,6 +1560,9 @@
          "at": 0.1,
          "word": "B036.w01",
          "kind": "TARGET"
+        },
+        "exit": {
+         "kind": "carry"
         }
        }
       ]
