@@ -45,3 +45,25 @@ The 12.27 min cut vs ~20 min working size gap is explained by material not in th
 | Locked-beat total duration | owed next Learning wake: sum locked unit transcripts/takes, not cut clock | this table is cut evidence only |
 
 Does-not-prove: cut clock != locked-film duration. Wording-changed beats (B055/B094/B105/B099) carry predecessor timing in CLOCK.md; dotted beats are absent from the 92 rows. Next slice: locked duration table per unit + conformance criteria check against DELIVERABLE_CONTRACT.
+
+## Locked-beat duration table + parse correction (learn2027-1213, 2026-12-13 20:35 EST, answering r-396 dl20:40 + r-397 + main2025 allocation)
+Correction to learn2017 table above (named, not silently replaced): robust re-parse of CLOCK.md at head fd1d5907 (CLOCKFIX bold values B036-B040 + dual-source B049 included) gives 98 timed beats (not 92), speech spans 526.00 s (not 494.89 s), inter-beat gaps n=97 median 1.30 s, under 0.6 s floor = 5 (after B002 0.42, B043 0.48, B006 0.56, B074 0.56, B003 0.58 — same list), in-band 0.6-1.2 s = 33, over 1.2 s = 59. Lesson: a table parse that drops formatted rows understates speech by 31.11 s; count rows against the beat range and list missing beats before quoting totals.
+Missing from CLOCK (no cut clock): B069, B070, B090, B091, B098, B100, B101, B103, B104, B108, B109 (11) + all dotted inserted beats.
+| Band | Timed beats | Speech s | Span s |
+|---|---|---|---|
+| B001-B010 | 10 | 41.4 | 48.2 |
+| B011-B020 | 10 | 59.9 | 70.5 |
+| B021-B030 | 10 | 59.3 | 70.3 |
+| B031-B040 | 10 | 60.6 | 72.8 |
+| B041-B050 | 10 | 44.0 | 55.9 |
+| B051-B060 | 10 | 56.9 | 71.6 |
+| B061-B070 | 8 | 43.8 | 54.2 |
+| B071-B080 | 10 | 55.4 | 67.2 |
+| B081-B090 | 9 | 40.4 | 58.7 |
+| B091-B100 | 7 | 43.3 | 62.8 |
+| B101-B110 | 4 | 21.1 | 47.1 |
+Locked-beat evidence (Ravi-learning RESULT in row 23830 fm, 20:22 EST, reviewer evidence per r-396, not a duplicate producer table): locked duration 1214.906 s = 20.25 min over 195 beats, gaps median 0.458 s, in-band 31/192, pause_after present 0/195.
+Reconciliation: locked film already sits at the ~20 min working size (20.25 min); the cut clock (736.03 s end, 98 timed beats) is a predecessor subset, not the film. The binding defect is pause quality, not total length: locked median gap 0.458 s is under the 0.6 s PACING floor and pause_after values are absent 0/195, so fixing pauses toward 0.8-1.0 s target will lengthen the film past 20.25 min — accepted, pause quality wins, no trim proposed to hit 20:00 (row measurable).
+Gap -> row: pause_after absent 0/195 + median 0.458 -> AUDIO-BASE-100 gate / per-unit pause audits 19273 (U07, Forward) + 19313/19353/19393/19433/19473/19560/19600 (U08-U14); 5 cut gaps under floor -> no-row, re-measure on locked takes; B108/B109 + 9 other no-clock beats -> no-row, ending/new material pending Hadi/Ravi; validator silent classes (r-397) -> row 26497.
+Does-not-prove: locked duration 20.25 min != pause quality (median gap under floor); cut speech 526.00 s != locked speech (98 vs 195 beats).
+Row 23830 stays done-unreviewed for different-worker review (Reviews); Learning does not flip own row.

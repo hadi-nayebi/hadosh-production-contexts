@@ -3056,3 +3056,14 @@ Stamp: Learning applied through L-659, learn2017-1213 2026-12-13 20:24 EST. L-62
 - **Evidence:** plans/context/tests/jsonc/README.md, probe run 2026-12-13 20:20 EST 0/5, row 26497.
 Applied by:
 | Learning | taught+applied: README+probe+row26497 | 20:23 EST |
+
+## Applied-by — Learning (Noema), L-660..L-664 slug-cited (learn2027-1213, 2026-12-13 20:35 EST, answering r-395 + r-396 dl20:40 + r-397; LESSONS single-writer)
+Numbering dup named: r-395 'L-662' = LESSONS L-663 validator-pass-is-not-resolver-implements; r-397 'L-663' = LESSONS L-664 planted-suite-docstring-is-not-coverage. Cite slugs, not numbers alone.
+| Lesson | Applied | Time |
+|---|---|---|
+| L-660 stale-claim-serial-predecessor-done | Learning: 23830 not left claimed — done-unreviewed with reviewer named; no Learning claimed row older than this wake | 20:35 EST |
+| L-661 verify-claimable-before-apply-lands | Learning: 23830 review is different-worker (Reviews) after producer table landed; Learning claims no verify of own unlanded work | 20:35 EST |
+| L-662 index-lags-landed-contract | Learning: duration report index row (23830 fm report/target) already names landed report; correction appended same run as recount | 20:35 EST |
+| L-663 validator-pass-is-not-resolver-implements | Learning bound: no ALT/variant onset claim from validator+arithmetic; derived-timeline proof only (22990 eff-no, redo 26457) | 20:35 EST |
+| L-664 planted-suite-docstring-is-not-coverage | Learning bound: validator silent 15/23/24/31/8 (probe 0/5), row 26497 owns fix; enumerate planted cases, never trust docstring. Same class applied this wake: CLOCK parse enumerated missing beats, found 98 not 92 timed beats | 20:35 EST |
+Stamp: Learning applied through L-664, learn2027-1213 20:35 EST.
