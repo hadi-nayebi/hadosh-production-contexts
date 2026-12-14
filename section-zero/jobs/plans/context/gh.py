@@ -138,6 +138,103 @@ def _selftest_future_stamp():
     print("selftest-future-stamp: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
     return 0 if ok else 1
 
+
+# GATE-REVIEW-CLAIM-ENFORCE-0843 redo (row 47437-R, r-546 eff-no 09:20,
+# learn0927-1214): lane_queue flip-check was a voluntary CLI with no caller
+# in any flip path, so a direct-token flip under a live other review claim
+# was still not refused (43531 case). jobcommit.py already refuses such
+# flips (review_claim_flip_gate, row 46194), but direct-token commits
+# bypass jobcommit -- exactly the hole ESC-GH-STAMP-GATE-0310 closed for
+# future stamps above. Same wiring here: call() scans every non-GET
+# payload (raw + base64 content/contents) for a ctx-row front matter with
+# status: done while review_claimed_by is live (<=40m) and the flipper
+# identity (fm reviewed_by/reviewer) does not match the claim on
+# lane-alias tokens; refused 423 before any GitHub call. Own-claim,
+# expired/unparseable-claim and done-unreviewed producer flips pass,
+# mirroring jobcommit. Selftest (no network):
+#   gh.py selftest-review-claim-flip
+_REVIEW_CLAIM_ALIASES = [
+    {'learning', 'learn'}, {'reviews', 'review', 'rev'}, {'context', 'ctx'},
+    {'teamwork'}, {'dispatcher', 'disp'}, {'dashboard', 'dash'}, {'manifesto'},
+    {'execute', 'exec'}, {'forward', 'fwd'}, {'main'},
+]
+def _fmval(text, key):
+    m = _re.search(r'(?m)^' + key + r':\s*"?([^"\n]*)"?\s*$', text)
+    return m.group(1).strip() if m else ''
+def _identity_tokens(s):
+    return set(_re.findall(r'[a-z]+', (s or '').lower())) - {'ravi', 'noema'}
+def _expand_aliases(tokens):
+    out = set(tokens)
+    for group in _REVIEW_CLAIM_ALIASES:
+        if tokens & group: out |= group
+    return out
+def _review_claim_flip_offender(text, now=None):
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    if _fmval(text, 'status') != 'done': return None
+    claim_by = _fmval(text, 'review_claimed_by')
+    if not claim_by: return None
+    m = _re.search(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', _fmval(text, 'review_claimed_at'))
+    if not m: return None
+    now = now or _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
+    try: at = _dt.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
+    except ValueError: return None
+    if (now - at).total_seconds() > 40 * 60: return None
+    flipper = _fmval(text, 'reviewed_by') or _fmval(text, 'reviewer')
+    if _expand_aliases(_identity_tokens(claim_by)) & _expand_aliases(_identity_tokens(flipper)):
+        return None
+    rid = _fmval(text, 'id') or _fmval(text, 'row') or '?'
+    return (f"{rid} status done flip under live review claim by {claim_by} "
+            f"at {m.group(1)} EST (<=40m), flipper {flipper or '?'} does not match")
+def review_claim_flip_gate(body, now=None):
+    """Return the first live-other-claim flip offender in a payload, or None."""
+    if body is None: return None
+    for text in _payload_texts(body):
+        bad = _review_claim_flip_offender(text, now=now)
+        if bad: return bad
+    return None
+def _selftest_review_claim_flip():
+    """Planted refuse/pass test. Stubs _raw_call/_log: zero GitHub calls."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    now = _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
+    live = (now - _dt.timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M')
+    old = (now - _dt.timedelta(minutes=41)).strftime('%Y-%m-%d %H:%M')
+    def row(status, claim, at, flipper):
+        return ('---\nid: PLANTED-43531\nrow: 43531\nstatus: ' + status +
+                '\nreview_claimed_by: "' + claim + '"\nreview_claimed_at: "' + at +
+                ' EST"\nreviewed_by: ' + flipper + '\n---\nbody\n')
+    cases = [
+        ("planted other-claim flip, GraphQL base64 (43531)", "POST", "/graphql",
+         {"query": "mutation{createCommitOnBranch}", "variables": {"input": {"fileChanges":
+          {"additions": [{"path": "plans/jobs/ctx/43531.md",
+                          "contents": base64.b64encode(row('done','reviews',live,'dashboard').encode()).decode()}]}}}}, 423),
+        ("planted other-claim flip, contents PUT base64", "PUT", "/repos/o/r/contents/plans/jobs/ctx/43531.md",
+         {"message": "x", "content": base64.b64encode(row('done','reviews',live,'noema-execute').encode()).decode()}, 423),
+        ("own-claim flip passes", "PUT", "/repos/o/r/contents/plans/jobs/ctx/43531.md",
+         {"message": "x", "content": base64.b64encode(row('done','reviews',live,'noema-reviews').encode()).decode()}, 200),
+        ("expired claim flip passes", "PUT", "/repos/o/r/contents/plans/jobs/ctx/43531.md",
+         {"message": "x", "content": base64.b64encode(row('done','reviews',old,'dashboard').encode()).decode()}, 200),
+        ("producer done-unreviewed under live claim passes", "PUT", "/repos/o/r/contents/plans/jobs/ctx/43531.md",
+         {"message": "x", "content": base64.b64encode(row('done-unreviewed','reviews',live,'learning').encode()).decode()}, 200),
+    ]
+    global _raw_call, _log
+    real_raw, real_log = _raw_call, _log
+    _raw_call = lambda method, path, body=None: (200, {"stub": True})
+    _log = lambda *a: None
+    ok = True
+    try:
+        for name, method, path, body, want in cases:
+            st, res = call(method, path, body)
+            verdict = "PASS" if st == want else "FAIL"
+            ok = ok and st == want
+            print(f"selftest-review-claim-flip: {verdict} {name}: status={st} want={want} "
+                  f"msg={str(res.get('message', res))[:110]}")
+    finally:
+        _raw_call, _log = real_raw, real_log
+    print("selftest-review-claim-flip: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
+    return 0 if ok else 1
+
 # FIX-2235 (Hadi 22:34): build workers never write to GitHub; readers share a 60/h budget.
 _BUILD = _re.compile(r'^(SKEL|EXEC|ATOM|ALT|TX|LAYER|PLAN|VERIFY|REVIEW|CTX|RECIPE|OBSERVE)', _re.I)
 _FREE = {"pusher", "stage-writer"}
@@ -208,6 +305,11 @@ def call(method, path, body=None):
         _log(method, path, 423, "refused")
         return 423, {"message": _wc}
     if method != "GET":
+        _rcf = review_claim_flip_gate(body)
+        if _rcf:
+            _log(method, path, 423, "refused")
+            return 423, {"message": "GATE-REVIEW-CLAIM-ENFORCE-0843: REFUSED before GitHub call - "
+                         + _rcf + "; let the claim holder flip it or wait out the 40m claim (L-757)"}
         _fut = future_stamp_gate(body)
         if _fut:
             _log(method, path, 423, "refused")
@@ -292,6 +394,8 @@ def main(a):
     a, full, out = _output_opts(a)
     if a and a[0] == "selftest-future-stamp":
         return _selftest_future_stamp()
+    if a and a[0] == "selftest-review-claim-flip":
+        return _selftest_review_claim_flip()
     if a and a[0] == "selftest-wake-cap":
         return _selftest_wake_cap()
     if a[0] == "put-file":
