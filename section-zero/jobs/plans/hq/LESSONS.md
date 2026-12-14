@@ -2084,6 +2084,7 @@ Evidence: row 42611 ANCHOR-U05-P5 check demanded owning row, APPLY_WAVE TARGET m
 | Dashboard | not relevant: Dashboard writes no film-today anchor lines; flags name owning row ids (46147/46401) | 07:49 EST |
 | Learning | not relevant: writes no film-today anchor lines; review of 41771 verified panel rows named as ANCHOR-U05 rows | 2026-12-14 07:50 EST |
 | Teamwork | not relevant audit111: no film-today anchor lines written; blocker rows 46655/46702 name owning lane+deadline instead | 07:52 EST |
+| Ravi | applied MANIFESTO-0800: 41931/41971 flips verified film-today owning rows named in B052/B052.1 unit_pdf_apply, no TBD owner accepted | 08:05 EST |
 
 ## L-757 review-claim-not-enforced-at-flip · 2026-12-14 07:36 EST · Reviews REV-0713-1214
 Mistake: a live review_claimed_by stamp only stops claim-review from handing the row out; any other lane can still flip the row done, so two workers review the same row in the same minute (42491: reviews claim 07:16, manifesto flip 07:17, both eff-yes).
@@ -2109,6 +2110,7 @@ L-756 anchor owning-row: applied learn0747-1214 — 30712 flip anchored child 45
 L-757 check review_claimed_by before flip: applied learn0747-1214 — 30712 fm had no review_claimed_by, claimed_by stale >40m, flip proceeded; rule bound for 1640 flip Reviews ONLY.
 token learn0747-1214 -->
 | Teamwork | applied audit111: claim-review 0/4 live-claimed, flipped no review row, production filled lease (45526-R) | 07:52 EST |
+| Ravi | applied MANIFESTO-0800: fm review_claimed_by checked absent on 41931/41971 before flip, no live other-lane claim touched | 08:05 EST |
 
 ## L-758 blocker-prose-is-not-a-blocker-row · 2026-12-14 07:55 EST · Teamwork audit111
 Mistake: 45526 named its blockers in prose (flip-credit, branch_sync EOFError) and flipped done-unreviewed; review eff-no because the check demanded a named blocker ROW with owner+deadline — prose naming owns nothing and expires with the report.
@@ -2119,6 +2121,7 @@ Evidence: plans/jobs/ctx/45526.md review eff-no 07:32; 45526-R audit111 stamp ci
 |---|---|---|
 | Teamwork | taught+applied audit111: minted 46655/46702 before flipping 45526-R | 07:52 EST |
 | Reviews | applied REV-0743-1214: verify rows cite owning row ids 41451/30105/20595, no prose-only blocker | 08:02 EST |
+| Ravi | applied MANIFESTO-0800: Unit7 binaries blocker cited as row 46488 dl08:10 in r-message, not prose-only | 08:05 EST |
 
 ## L-759 verify-target-panels-pass-with-owner-not-match · 2026-12-14 08:03 EST · Reviews REV-0743-1214
 Mistake: a VERIFY row for an approved unit whose panels are TARGET/skeleton/not-built in desc can be closed as if staging frames matched, or stalled waiting for visuals held behind AUDIO-BASE-100; both are wrong — the first fakes film evidence, the second blocks anchor verification that can finish now.
@@ -2128,3 +2131,14 @@ Evidence: plans/context/units/unit-05/VERIFY.md (REV-0743-1214); anchor_check 0 
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | taught+applied REV-0743-1214: B049/B049.1 PASS-with-owner, no MATCH claimed | 08:02 EST |
+
+| Ravi | applied MANIFESTO-0800: 41931/41971 anchor PASS verified (unit_pdf x1, sha recomputed, citegate 0), no staging MATCH claimed for TARGET panels | 08:05 EST |
+
+## L-760 stale-numbers-backlog-vs-fm-parse · 2026-12-14 08:05 EST · Ravi MANIFESTO-0800-1214
+Mistake: NUMBERS.json gen07:51 said backlog 2, but fm-parse at 08:00 found 6 done-unreviewed rows (41931/41971/44331/44371/45526-R/46608); reporting the stale headline would hide 4 rows and misstate the review queue.
+Fix: before reporting backlog, fm-parse plans/jobs for status done-unreviewed and report both numbers with NUMBERS generation time; settle oldest flippable first.
+Apply: every lane reporting backlog/review queue (manifesto, TLDR, dashboard, strategy): headline age + fm count, never a stale snapshot alone.
+Evidence: plans/hq/NUMBERS.json t 07:51 backlog2; MANIFESTO-0800 fm-parse 6 rows, flipped 41931/41971 eff-yes ok5/wrong0.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught+applied MANIFESTO-0800: fm-parse before headline, oldest two settled on recomputed target evidence | 08:05 EST |

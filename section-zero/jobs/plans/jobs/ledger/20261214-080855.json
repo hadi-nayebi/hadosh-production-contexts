@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "AUDIO-PROMOTE-B026-B107-LIVE",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-PROMOTE-B026-B107-LIVE.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    36039,
+    39935
+   ],
+   "AUDIO-PROMOTE-B026-B107-LIVE.md": [
+    0,
+    1058
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "AUDIO-PROMO-46274: B026-B107 audio promoted live d4f951dc: loudness 0.32 LU, 9 pace retakes, B094.1/B094.3; re-audit FAIL only B103.4 + 4 legacy pulses",
+  "enqueued_at": 1797253410.4792364
+ },
+ {
+  "job_id": "DASH-NOEMA-BAR-0633-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-NOEMA-BAR-0633-R.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/45526-R.md",
+   "jobs/ctx/46655.md",
+   "jobs/ctx/46702.md",
+   "jobs/ctx/46749.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "DASH-NOEMA-BAR-0633-R.md": [
+    0,
+    606
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit111 done-unreviewed citing blocker rows 46655/46702",
+  "enqueued_at": 1797253417.9636984
+ },
+ {
+  "job_id": "GATE-BINARY-QUEUE-0643",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-BINARY-QUEUE-0643.md",
+   "jobs/ctx/46020.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "GATE-BINARY-QUEUE-0643.md": [
+    0,
+    2753
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "binary-queue gate: jobcommit refuses non-UTF8/binary --files at enqueue exit29 naming pusher skip; planted png refused, text passes, --test PASS (row 46020)",
+  "enqueued_at": 1797253574.523842
+ },
+ {
+  "job_id": "SYNC-MERGE-0808",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1640.md",
+   "jobs/ctx/42011.md",
+   "jobs/ctx/42091.md",
+   "jobs/ctx/44331.md",
+   "jobs/ctx/45239.md",
+   "jobs/ctx/46314.md",
+   "jobs/ctx/46608.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0808",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

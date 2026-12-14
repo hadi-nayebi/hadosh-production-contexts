@@ -510,3 +510,46 @@ Remaining blockers, laned with owner + deadline ≤30 min:
 - 19720 AUDIO-MUSIC — unparked, lane main, dl 08:10 EST (ear at B087.1/B106/B078/B049 joins).
 - 34787 AUDIO-B103-4-EAR-SWAP — owned by another worker this hour; not touched (status pending, dl 07:50 EST).
 Flip AUDIO-BASE-100 only when all of these are done and a re-audit on live passes every row above.
+
+## Re-audit 2026-12-14 08:03 EST — AUDIO-PROMO-46274 (main, on promoted live tree)
+
+Verdict: **FAIL — AUDIO-BASE-100 still not 100%. Gate stays pending; LAYER-BG rows stay parked.**
+Machine checks now fail on two items only: B103.4 words (row 34787) and 4 legacy pulses (row 46314). Everything
+else that numbers can settle passes; human ear rows 46354 / 19720 / 45051 / 34787 still owed.
+
+Promotion: live `muse/section-zero-polish` 4beaa6b7 → **d4f951dcc0482022aef01f5ad8a5ae2c50337556**
+(non-force Git Data API, parent 4beaa6b7, `live_promote.py check` PASS, manifest
+work/ag46274-live/promo/manifest.json PROMOTE-AUDIO-B026-B107-46274, structure_decision ALLOC-LIVE-PROMO-0151).
+25 files: 11 wav (overwritten in place, precedent PROMOTE-U04-AUDIO-LIVE), b026-030, b036-040, unit-04..unit-14,
+root (duration cache + music.edits only). Blob shas returned by GitHub == local 25/25; PATCH ref returned
+d4f951dc. Tree GET readback deferred: reader budget 60/60 (frees on the hour window).
+- Loudness: staging row 24762 rule applied on the live takes (gain-adjusted -23.0 LUFS per take, true peak
+  <= -1 dBTP), 157 takes in B026-B107; voice-level gain where a clip has two takes. Capped: B086.4 -23.32,
+  B091.1 -23.08 (same two as staging).
+- Retakes (staging rows 24682 + 24722, wording identical to live locked narration): B040 B079.4 B079.6 B091.2
+  B102.3 B103.2 B103.9 B104 B107.1 + B094.1 B094.3. Pauses kept as JSON values; B040 compartment length kept
+  (tail 0.64975 → 1.222083) because Unit 4 picture is timed to it. Asset sha256/dur_s/speech_s/note updated.
+- Duration 1211.314963 → 1210.465837 (-0.849 s); `music_fill --write`: same 12 segments, same bars, same seams;
+  anchors re-placed: B103 downbeat -1.155 → -1.563 s, B106 -0.621 → +0.505 s (join now on B106, was in B104.6).
+
+| Check | Before (live 4beaa6b7) | After (live d4f951dc) | Verdict |
+|---|---|---|---|
+| 195 beats, locked order, own take each | 195 / 195 | 195 / 195, duration 1210.466 s | PASS |
+| Pauses as JSON values | 0 / 0 | validate_compartments 0 errors / 0 warnings | PASS |
+| One music bed | current | `music_fill --check` edits current | PASS |
+| Overlap + beat-window (staging validate_scene, strictest) | 0 narration errors | 0 narration errors (only the known 'music.edits stale' staging-tool artifact); live validate_scene 0 errors / 33 warnings | PASS |
+| ASR words == locked | B094.1/B094.3/B103.4 wrong | B094.1 "small pieces like Ness", B094.3 "these Ness steps" word-exact (faster-whisper small.en); **B103.4 still "gas"** (row 34787, untouched) | **FAIL** (1 beat) |
+| Pace 4.8–5.4 (settled pace_counter, hand syl) | 9 OUT (B040 4.55 … B107.1 5.63) | all 9 IN: B040 5.07, B079.4 5.13, B079.6 5.00, B091.2 5.08, B102.3 4.94, B103.2 5.22, B103.9 4.94, B104 5.12, B107.1 5.22 | PASS for the audited set |
+| Loudness spread ≤3 LU (loud.py, 208 main takes, root assets included) | 4.99 LU (-26.09 B079.4 … -21.10 B045) | **0.32 LU** (-23.32 … -23.00), max gain-adjusted TP -1.00 dBTP | PASS |
+| Pulses word-anchored | 13 / legacy 4 | 13 / legacy 4 (B029-30, B034×2, B038) | **FAIL** (row 46314, pending, not duplicated) |
+| Music joins | B106 seam 0.147, B087.1 0.017 cue | same seams; B106 anchor now +0.505 s | numbers settle fills; **ear owed** row 19720 |
+
+Caveat: a whole-film pace sweep with pace_counter.py is NOT valid (unlisted words count 1 syllable, so most lines
+read slow); pace verdicts above cover only the hand-counted audited set from row 24682.
+
+Remaining blockers:
+- 34787 AUDIO-B103-4-EAR-SWAP — other owner, words + ear.
+- 46314 AUDIO-PULSE-LEGACY-4-LIVE — dispatcher, pending (dl 08:10 EST), 4 legacy pulses.
+- 46354 AUDIO-EAR-B001-B035-LIVE — ear on AG0715 beats; ear also owed on the 46274 beats (listed in row 46274).
+- 19720 AUDIO-MUSIC — ear at ?t=B087.1 ?t=B106 ?t=B078 ?t=B049 (+ ?t=B103 anchor moved).
+- 45051 Unit 4 ear (B036/B038/B044).
