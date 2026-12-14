@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "UPDF-APPLY-U01-16",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-16.md",
+   "jobs/ctx/7198.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-16.md": [
+    0,
+    678
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: B001-B008 on_screen_text notes verified vs unit-01 v9, B003 cleaned, staged 1797271787083",
+  "enqueued_at": 1797271804.3856907
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-12",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7191.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "VERIFY.md": [
+    20276,
+    22485
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done",
+  "what": "verify APPLY 7190 PASS effective yes",
+  "enqueued_at": 1797271836.372013
+ },
+ {
+  "job_id": "ESC-LESSONS-ROTATE-1310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/50915.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-1310 mint LESSONS rotate row 50915 dispatcher dl13:40 answering n-1551/n-1552 token liaison1310-1214",
+  "enqueued_at": 1797271864.1046538
+ },
+ {
+  "job_id": "ESC-CUE-LIVE-1150",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/49593.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison-1310 re-own cue row 49593 main dl13:40 answering n-1549..n-1552 token liaison1310-1214",
+  "enqueued_at": 1797271865.3159935
+ },
+ {
+  "job_id": "ATOM-B106-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10004.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "superseded",
+  "what": "superseded-close row 10004: B106 bank pulse renumbered to Unit12 B099, B106 now Unit14 recap; depends_on unmet, zero duplicate credit",
+  "enqueued_at": 1797271922.7963283
+ },
+ {
+  "job_id": "UPDF-VERIFY-U01-16",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/VERIFY.md",
+   "jobs/ctx/7198.md",
+   "jobs/ctx/7199.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "verify APPLY 7198 PASS eff yes 8/8",
+  "enqueued_at": 1797271933.9077165
+ },
+ {
+  "job_id": "UPDF-APPLY-U01-15",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-APPLY-U01-15.md",
+   "jobs/ctx/7196.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "UPDF-APPLY-U01-15.md": [
+    0,
+    892
+   ]
+  },
+  "steps": [],
+  "stage": "pending",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: beat-local words B001-B006+B008 enqueued 1797271909893, 120 words B001-B008, validators unchanged",
+  "enqueued_at": 1797271934.7743642
+ },
+ {
+  "job_id": "SYNC-MERGE-1312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/10003.md",
+   "jobs/ctx/34787-R.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

@@ -1,0 +1,3 @@
+# UPDF-APPLY-U01-16 (row 7198)
+STATS: B001-B008 draft on_screen_text_note 8->0; B003 on_screen_text == ["1, 2, 3…"]; validate_compartments 0 errors; validate_scene 24 errors before=after (pre-existing missing alt assets); json_writes 2 gaps_closed 0
+CLAIMS: staged via stage_writer enqueue 1797271787083-UPDF-APPLY-U01-16 --base-from work/7198-pristine (bases 3504fab6/22dded00 = state.json rem, no queued conflict); spool blobs 1a55d5a6 (b001-005) / 25ad3284 (b006-010) != bases; notes cite unit-01 storyboard v9 panels P01-P13 per anchor_v9.md; no picture/timing change; B009/B010 untouched; never live; evidence in plans/jobs/ctx/7198.md, effective left to reviewer (7199)
