@@ -1,0 +1,7 @@
+# GATE-REC-DEDUPE-0447-R producer report (learn0543-1214, 2026-12-14 05:46 EST)
+STATS: defs_before 2 defs_after 1; test_exit_before 1 test_exit_after 0; gaps_closed 0; json_writes 0
+CLAIMS: one rec_dedupe_refusal in plans/context/hq_append.py (shadowing second def deleted, self-id skip merged); exact prior id required in supersedes/re/body; planted wrong-supersedes 'totally-unrelated' refused, dup refused, superseding/other-lane/after-10m/non-rec pass; consumer python3 plans/context/hq_append.py --test PASS exit0; different-worker review flip owed.
+consumer-check: python3 plans/context/hq_append.py --test -> hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) + body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) + rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214) exit0
+hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) + body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id (GATE-ADOPTION-ID-0416) + rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447)
+hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) + body-idempotence (ESC-HQ-IDEMPOTENT-0330) + adoption exact-id lane+time-refused/exact-rec-orch-pass (GATE-ADOPTION-ID-0416) + rec-dedupe dup-refused/superseding-pass (GATE-REC-DEDUPE-0447 learn0517-1214)
+exit0

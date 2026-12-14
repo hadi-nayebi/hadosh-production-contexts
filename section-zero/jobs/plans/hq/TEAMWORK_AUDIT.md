@@ -998,3 +998,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 46480B unchanged. L-743 taught, applied L-740/741/742 stamp L-743.
 - Fix check audit105: 35321 claimed EFFECTIVE (claimed dispatcher dl05:30 upd05:03), past-dl ESC NOT (STRATEGY05:00 esc_overdue3), gate40331 claimed EFFECTIVE (done-unreviewed 05:15), dash0344 ack NOT (fault92m).
 - Check: dash0344/0433 acked-or-sender-closed + faults<4 by06:00; 40331 verdict by06:00; ESC overdue0 by05:45.
+
+## Audit 107 · 2026-12-14 05:47 EST
+- 🔨 40731 GATE-ESC-AUTOCLAIM-0443-R review eff-yes ok4/wrong0 flipped done (one predicate lane_queue.py:307, --test exit0, overflow consumer live); gate41131 GATE-ESC-REOWN-0543 minted lane learning dl06:45. queue claimed1(review)/finished1/left0, ELEVATED backlog9 STRATEGY05:41, dry SURGE backlog11 05:47.
+- Lane table 05:44 claimable/done1h: context2/45 learning4/4 reviews13/5 noema212/6 teamwork0/1 dispatcher4/18 main12/6. Noema FLOOD, teamwork STARVE pointed at reviews (filled), reviews claimable13>3x lease3 done1h5.
+- Comms open9 faults5 oldest dash-flag-0344-1 123m dispatcher; liaison-0450/0500 faults though rows33985/19273 done; acked dash-flag-0540-2 (addressee teamwork) citing id. M-04 gate-leaked + M-13 recurrence.
+- Noema Drive1870 n-1275 fresh, r-498 answering n-1269..1272, done60m1 snapshot738, json0 takeover on.
+- BRIEF 46917B rules20 (+437B since audit106, fold owed dispatcher). L-744 taught stamp L-744, applied L-740/741.
+- Fix check audit106: 0433 closed EFFECTIVE, 0344 ack NOT (123m), faults<4 NOT (5), 40331 verdict EFFECTIVE (review-failed, redo40331-R), ESC overdue0 EFFECTIVE (STRATEGY05:41) but unclaimed14.
+- Check: 0344+liaison faults closed by06:30; gate40691 claimed dl06:20; ESC past-dl unclaimed0 by07:00 (row41131).

@@ -26,10 +26,55 @@ def call(method, url, payload=None):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode() or "{}")
 
+def error_messages(body):
+    """ESC-GH-ERRPRINT-0510 (row 40611): every error message field, untruncated.
+
+    GraphQL errors carry the cause in errors[].message, often AFTER long
+    data/extensions payloads, so printing str(body)[:N] cut the cause off
+    (40291 commit FAILED twice, cause unnamed). Extract messages first.
+    """
+    msgs = []
+    if isinstance(body, dict):
+        for e in body.get("errors") or []:
+            if isinstance(e, dict) and e.get("message"):
+                msgs.append(str(e["message"]))
+            elif e:
+                msgs.append(str(e))
+        if body.get("message"):
+            msgs.append(str(body["message"]))
+    return msgs
+
+def format_error(status, body):
+    """One line naming the cause: status + full error message(s)."""
+    msgs = error_messages(body)
+    if msgs:
+        return f"status={status} error: " + " | ".join(m.replace(chr(10), " ") for m in msgs)
+    return f"status={status} error: no message field; body={str(body)[:500]}"
+
+def selftest_errprint():
+    # Planted: cause sits past char 800, where the old [:800]/[:500] print cut it.
+    pad = "x" * 900
+    body = {"data": {"pad": pad},
+            "errors": [{"message": "Expected head oid 8f142d3f but branch moved",
+                        "type": "UNPROCESSABLE", "path": ["createCommitOnBranch"]}]}
+    line = format_error(200, body)
+    rest = {"message": "Bad credentials", "documentation_url": "https://docs.github.com"}
+    cases = [("planted GraphQL message past 800 shown in full",
+              "Expected head oid 8f142d3f but branch moved" in line),
+             ("planted line is one line, no truncated body dump",
+              "\n" not in line and pad not in line and len(line) < 200),
+             ("REST top-level message shown", "Bad credentials" in format_error(401, rest)),
+             ("no-message fallback still prints status+body",
+              format_error(500, {"weird": 1}).startswith("status=500 error: no message field"))]
+    for name, ok in cases: print(("PASS" if ok else "FAIL"), name)
+    print("planted line:", line)
+    print("ALL PASS" if all(ok for _, ok in cases) else "FAILURES")
+    return 0 if all(ok for _, ok in cases) else 1
+
 def graphql(query):
     status, body = call("POST", "https://api.github.com/graphql", {"query": query})
     if status != 200 or body.get("errors"):
-        raise SystemExit(f"graphql status={status} errors={body.get('errors')} body={str(body)[:500]}")
+        raise SystemExit("graphql " + format_error(status, body))
     return body["data"]
 
 
@@ -60,6 +105,7 @@ def selftest_future_stamp():
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "selftest-future-stamp": raise SystemExit(selftest_future_stamp())
+    if cmd == "selftest-errprint": raise SystemExit(selftest_errprint())
     if cmd == "fetch":
         paths = sys.argv[2:]
         frags = []
@@ -99,7 +145,10 @@ if __name__ == "__main__":
             "fileChanges": {"additions": additions}}}
         status, body = call("POST", "https://api.github.com/graphql",
                             {"query": mutation, "variables": variables})
-        print(status, json.dumps(body)[:800])
+        if status != 200 or body.get("errors"):
+            print("commit FAILED " + format_error(status, body)); raise SystemExit(1)
+        _commit = ((body.get("data") or {}).get("createCommitOnBranch") or {}).get("commit") or {}
+        print(status, "commit", _commit.get("oid"), _commit.get("url", ""))
     elif cmd == "fetchb":
         branch, paths = sys.argv[2], sys.argv[3:]
         frags=[]

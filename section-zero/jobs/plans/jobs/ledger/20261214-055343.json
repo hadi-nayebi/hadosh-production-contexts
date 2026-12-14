@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "GATE-REC-DEDUPE-0447-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-REC-DEDUPE-0447-R.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/37317-R.md",
+   "jobs/ctx/37317.md",
+   "jobs/ctx/40331-R.md",
+   "jobs/ctx/40891.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "GATE-REC-DEDUPE-0447-R.md": [
+    0,
+    1406
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "learn0543 reviews 40891 yes 37317 no+redo, rec-dedupe one def exact supersedes, lessons L-741..744, HQ report",
+  "enqueued_at": 1797245227.7561479
+ },
+ {
+  "job_id": "ESC-GH-ERRPRINT-0510",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-GH-ERRPRINT-0510.md",
+   "hq/noema/gh.py",
+   "jobs/ctx/40611.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "ESC-GH-ERRPRINT-0510.md": [
+    0,
+    1105
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "gh.py errprint: full error message one line, planted selftest PASS",
+  "enqueued_at": 1797245378.898712
+ },
+ {
+  "job_id": "SYNC-MERGE-0553",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/23910.md",
+   "jobs/ctx/26017.md",
+   "jobs/ctx/35321.md",
+   "jobs/ctx/35448.md",
+   "jobs/ctx/37437.md",
+   "jobs/ctx/37477.md",
+   "jobs/ctx/37517.md",
+   "jobs/ctx/37557.md",
+   "jobs/ctx/37597.md",
+   "jobs/ctx/37637.md",
+   "jobs/ctx/40331.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0553",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/RESOURCES.md",
+   "context/hq_append.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 290,
+  "lines_removed": 534,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    47632,
+    48219
+   ],
+   "RESOURCES.md": [
+    64822,
+    66443
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

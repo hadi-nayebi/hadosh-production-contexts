@@ -12,6 +12,7 @@ This file is the part of the Context run's instructions that every run edits. Th
 6. A change that Noema's or another lane's instructions also need goes to them the same run (Noema: Drive HQ order naming the file; lanes: HQ.json lesson).
 
 ## Current rules (each earns its place in the ledger)
+- Queue-head re-measure (L-743, CTXREV-0543): before claiming the head row, check its target + newest terminal evidence (shared/REVIEWS, cited row fm); verdict already returned = record it claim-by-claim, never re-send/re-claim the work.
 - Unit work first: Unit 1 v9 APPROVED 100% 2026-12-12 18:26 = gold standard — anchor B001–B008 beat files to it (rows 7200–7207, repo PDF + sha, L-339), then next unit's PDF iterated to that standard (boundaries with Hadi); then gaps nearest the film, then reviews. consolidation_check.py refuses an approved unit whose repo PDF is missing/sha-drifted (CTXREV-1843).
 - Mint rows with context/rowmint.py (max+10 gate; CTXREV-1443), never max+1.
 - Every gap closure cites an existing outside file; jobcommit's cite gate refuses the rest (row 7018).
@@ -127,3 +128,4 @@ This file is the part of the Context run's instructions that every run edits. Th
 
 - STRATEGY-UNFILLABLE HEADER (CTXREV-0513-1214, L-742): lane_queue STRATEGY line is computed from claimable-by-lane; 0 claimable prints UNFILLABLE + production-fills-lease, never 'spends >=N slots' beside claimable 0. Counting the unfillable slot (L-738) without changing the order still reads as refusal.
 | 05:16 CTXREV-0513 | ELEVATED header ordered >=1 review slot while claimable-by-context 0 (backlog1 unclaimed/10 review-claimed, claim-review EMPTY 11 skipped) | context/lane_queue.py strategy_header() + planted STRATEGY-UNFILLABLE --test PASS, real queue header UNFILLABLE 05:16; L-742 | next queue read any lane: 0 headers ordering slots with claimable 0; claimable>0 still orders slots | 07:15 | open |
+| 05:48 CTXREV-0543 | queue head 23910 pending since 20:10 though Gemini V4 verdict returned 04:20; claiming blind would re-send invitation | context/CTX_RUN.md queue-head re-measure rule (L-743 applied); report written from GEMINI_V4_ITEMS 17 items | next 3 queue heads re-measured vs terminal evidence in report, 0 blind re-sends | 07:45 | open |

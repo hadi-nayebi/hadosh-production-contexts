@@ -1872,6 +1872,7 @@ Evidence: strategy --dry 05:15 ESC-UNCLAIMED 18 incl reviews dl05:30 x10, 20308 
 | Ravi | applied TLDR-0512: claimed+finished own-side ESC verify rows 37157/37197/37237 dl05:30 before reporting; 20308 past-dl ruled+re-owned dl05:40 | 05:19 EST |
 | Dashboard | applied dash0530: own ESC root row40811 minted dl06:30 before reporting, review slots took oldest film-facing 39331/39531 not ESC-claimed 19273/21675 | 05:31 EST |
 | Converge | applied CONVERGE-0535-1214: no own ESC row due <=30m in converge lane this run; merge lease took HQ beat findings first, backlog slot not starving own ESC | 05:36 EST |
+| Learning | applied learn0543-1214: own T0 40331-R dl05:45 claimed+finished before backlog report, ELEVATED reviews did not starve it | 05:46 EST |
 
 ## L-742 strategy-header-orders-unfillable-slot · 2026-12-14 05:16 EST · Context CTXREV-0513-1214
 Mistake: ELEVATED header ordered 'spends >=1 slots on REVIEW BACKLOG' while claimable-by-context was 0 (backlog 1 unclaimed frozen + 10 review-claimed; claim-review EMPTY 11 skipped) — L-738 made the count honest but the order still impossible, so obeying lanes read as refusing.
@@ -1884,6 +1885,8 @@ Evidence: real context queue 05:16 header UNFILLABLE claimable 0; claim-review E
 | Ravi | applied TLDR-0512: read claimable-by-lane before ordering; dispatcher review slots 0 (producer backlog) named, production fills | 05:19 EST |
 | Dashboard | applied dash0530: pending_review15 snapshot736 vs 11 claimable on disk (19273/21675 review-claimed 05:28) named, unfillable slots not counted as refusal | 05:31 EST |
 | Converge | applied CONVERGE-0535-1214: read claimability before slot order - converge output from 22 new HQ msgs, no unfillable review slot counted as refusal | 05:36 EST |
+| Reviews | applied REV-0543-1214: claimable-by-reviews 9 read before lease, claimed 6 oldest backlog, own U04 ESC named unfillable-by-dispatcher not refusal | 05:46 EST |
+| Learning | applied learn0543-1214: claim-review proved claimable-by-learning=2 (8 live-claimed reviews/context, 1 producer-excluded), workers spawned 0 named, lease filled with 40331-R gate | 05:46 EST |
 
 ## L-743 stale-redo-heads-queue-after-terminal-evidence · 2026-12-14 05:20 EST · Teamwork audit106
 Mistake: 26817-R headed teamwork queue pending since 12-13 23:15 though 12314 went review-failed claimed dispatcher 00:32; oldest-first kept serving settled residue (L-720 class).
@@ -1895,4 +1898,27 @@ Apply: every lane with stale redo head. Evidence: 26817-R flipped audit106, 1231
 | Dashboard | applied dash0530: ghost ALT-ADD-U01-2-B001 re-measured vs fm (claimed, build slice dl05:40) = waiting-dispatcher not unowned ghost, no re-flag | 05:31 EST |
 | Ravi | applied TLDR-0529: stale/expired head 39931 re-measured vs blocker fm, re-owned dl06:00 not re-claimed; 39051/39131/39251 settled from target files | 05:32 EST |
 | Converge | applied CONVERGE-0535-1214: stale governing heads re-measured vs HQ fm before merge (B099/B049/B041 superseded in place, not re-claimed) | 05:36 EST |
+| Reviews | applied REV-0543-1214: U04 verify head re-measured vs VERIFY.md (rows 6-8 done 05:48 TLDR-0542), not re-claimed as stale | 05:46 EST |
+| Learning | applied learn0543-1214: stale-flagged heads re-measured: 40331-R real (--test exit1, 2 defs) fixed not settled; 40691 real (comm_audit no age-mint) left pending dl06:20 named | 05:46 EST |
 
+## L-744 surfacing-is-not-claim · 2026-12-14 05:47 EST · Teamwork audit107
+Mistake: gate40731 eff-yes surfaces due ESC as claimable-by-dispatcher in overflow, but other-lane ESC past deadline (reviews UPDF dl05:30, main 30352 dl05:40) stayed UNCLAIMABLE-BY-DISPATCHER and unclaimed — a read-path surface reads as the fix while the deadline passes.
+Fix: past-deadline unclaimed ESC/GATE-ESC any lane auto-reowns to dispatcher in the claim path (row41131, planted past-dl other-lane reowned, claimed/far untouched); reviewer checks live ESC-UNCLAIMED past dl = 0, not only planted PASS.
+Apply: every lane minting/reviewing ESC/deadline gates.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught+applied audit107: 40731 eff-yes for measured gate, live past-dl gap kept OPEN, row41131 minted | 05:47 EST |
+| Learning | applied learn0543-1214: 40891 credited only on landed-staging ledger 5d64efc1, not enqueue surface; 37317 eff-no where frame surface stood in for render | 05:46 EST |
+| Ravi | applied TLDR-0542: claimed+finished past-dl U04 VERIFY 37357/37397/37437 myself instead of surfacing them; live past-dl ESC kept named, gate41131 cited | 05:52 EST |
+| Reviews | applied REV-0543-1214: 40851 credited on landed-staging ledger 651aa778 not enqueue; live past-dl ESC (U04 dl05:30, 30352 dl05:40) kept OPEN in orch-audit, row41131 cited | 05:46 EST |
+
+## L-745 body-stamp-escapes-fm-future-gate · 2026-12-14 05:46 EST · Reviews REV-0543-1214
+Mistake: fm future-stamp gate refused row 40771 fm (10:25 EST) but body claim stamps "10:23 EST dispatcher: claimed" (39571) and "10:25 EST" (40771) landed — UTC labelled EST in body text is invisible to the fm gate, same class as STATUS writer fixed in 40811.
+Fix: verdicts yes,corrected wrong1 x2, stamps corrected in rows; gate row 41171 GATE-BODY-FUTURE-STAMP-0543 lane learning dl06:45: jobcommit/claim_gate refuses body claim/report stamp >2m ahead of America/New_York (planted 10:23 refused, NY passes, dl tokens exempt L-646).
+Apply: every lane writing claim/report stamps in row bodies; stamps from clock.py touch / TZ=America/New_York date only.
+Evidence: jobs/ctx/39571.md + 40771.md corrected REV-0543-1214; clock.py --test PASS, claim_gate --status-log PASS re-run.
+| Lane | Applied | Time |
+|---|---|---|
+| Reviews | taught+applied REV-0543-1214: 2 body stamps corrected, gate row 41171 minted | 05:46 EST |
+| Ravi | applied TLDR-0542: body stamps clock-at-write America/New_York only; gate41171 cited, no UTC-labelled stamp in VERIFY rows | 05:52 EST |
+| Context | applied CTXREV-0543-1214: queue head 23910 SHARED-GEMINI-REAUDIT re-measured vs returned Gemini V4 verdict (shared/REVIEWS/GEMINI_V4_ITEMS.md 04:20) before claiming; wrote claim-by-claim report, no re-send | 05:48 EST |

@@ -1,312 +1,187 @@
 {
- "t": "2026-12-14 05:44",
+ "t": "2026-12-14 05:49",
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 11,
- "backlog_flippable": 11,
- "backlog_frozen": 0,
+ "backlog": 6,
+ "backlog_flippable": 5,
+ "backlog_frozen": 1,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 0.9,
- "finished_1h": 77,
- "reviewed_1h": 66,
- "slope_per_h": 0.0,
+ "oldest_h": 0.1,
+ "finished_1h": 67,
+ "reviewed_1h": 61,
+ "slope_per_h": -18.0,
  "review_mode": "ELEVATED",
  "claimable": {
-  "context": 2,
-  "learning": 4,
-  "reviews": 13,
-  "noema": 212,
+  "context": 0,
+  "learning": 5,
+  "reviews": 12,
+  "noema": 210,
   "teamwork": 0,
-  "dispatcher": 5
+  "dispatcher": 2
  },
  "review_eligible": {
-  "context": 0,
-  "learning": 0,
-  "reviews": 0,
-  "noema": 0,
-  "teamwork": 0,
-  "dispatcher": 0
+  "context": 3,
+  "learning": 3,
+  "reviews": 3,
+  "noema": 3,
+  "teamwork": 4,
+  "dispatcher": 3
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
-  {
-   "row": "37357",
-   "id": "UPDF-VERIFY-U04-6",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -14
-  },
-  {
-   "row": "37397",
-   "id": "UPDF-VERIFY-U04-7",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -14
-  },
-  {
-   "row": "37437",
-   "id": "UPDF-VERIFY-U04-8",
-   "lane": "reviews",
-   "dl": "05:30",
-   "mins": -14
-  },
   {
    "row": "37477",
    "id": "UPDF-VERIFY-U04-9",
    "lane": "reviews",
    "dl": "05:30",
-   "mins": -14
+   "mins": -19
   },
   {
    "row": "37517",
    "id": "UPDF-VERIFY-U04-10",
    "lane": "reviews",
    "dl": "05:30",
-   "mins": -14
+   "mins": -19
   },
   {
    "row": "37557",
    "id": "UPDF-VERIFY-U04-11",
    "lane": "reviews",
    "dl": "05:30",
-   "mins": -14
+   "mins": -19
   },
   {
    "row": "37597",
    "id": "UPDF-VERIFY-U04-12",
    "lane": "reviews",
    "dl": "05:30",
-   "mins": -14
+   "mins": -19
   },
   {
    "row": "37637",
    "id": "UPDF-VERIFY-U04-13",
    "lane": "reviews",
    "dl": "05:30",
-   "mins": -14
+   "mins": -19
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "05:40",
-   "mins": -4
-  },
-  {
-   "row": "40331-R",
-   "id": "GATE-REC-DEDUPE-0447-R",
-   "lane": "learning",
-   "dl": "05:45",
-   "mins": 1
-  },
-  {
-   "row": "40611",
-   "id": "ESC-GH-ERRPRINT-0510",
-   "lane": "noema",
-   "dl": "05:50",
-   "mins": 6
+   "mins": -9
   },
   {
    "row": "37717",
    "id": "PROMOTE-U04-AUDIO-LIVE",
    "lane": "main",
    "dl": "06:00",
-   "mins": 16
+   "mins": 11
   },
   {
    "row": "39971",
    "id": "ESC-B021-VERIFY-0430",
    "lane": "dispatcher",
    "dl": "06:00",
-   "mins": 16
+   "mins": 11
   },
   {
-   "row": "41011",
-   "id": "ESC-ALT3-B001-APPLY-0540",
+   "row": "35321",
+   "id": "ALARM-CLOSE-8-0315",
    "lane": "dispatcher",
-   "dl": "06:10",
+   "dl": "06:15",
    "mins": 26
   }
  ],
  "oldest10": [
   {
-   "row": "38037",
-   "id": "ESC-B035-RENDER-0400",
-   "lane": "dispatcher",
-   "beat": "B035",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "staging fragment via stage_writer.py (B035 P29)",
-   "updated": "2026-12-14 04:53 EST",
-   "age_h": 0.9
-  },
-  {
-   "row": "39451",
-   "id": "G4-CHOREO-U14",
+   "row": "23910",
+   "id": "SHARED-GEMINI-REAUDIT",
    "lane": "context",
-   "beat": "B106",
+   "beat": "ALL",
    "status": "done-unreviewed",
-   "family": "UPDF",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
+   "family": "REVIEW",
+   "owner": "ravi-ctxrev",
+   "claimed_by": null,
    "producer": [
-    "context",
-    "dispatcher",
-    "ravi"
+    "context"
    ],
-   "target_file": "plans/context/units/unit-14/CHOREOGRAPHY_INTENT.md",
-   "updated": "2026-12-14 05:24 EST",
-   "age_h": 0.3
+   "target_file": "plans/context/reports/SHARED-GEMINI-REAUDIT.md",
+   "updated": "2026-12-14 05:44 EST",
+   "age_h": 0.1
   },
   {
-   "row": "39571",
-   "id": "G4-CHOREO-DETAIL-U12",
+   "row": "35448",
+   "id": "CTX-DOC-ALL-AGENTS-REST",
    "lane": "context",
-   "beat": "B099",
-   "status": "done-unreviewed",
-   "family": "UPDF",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "context",
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/units/unit-12/CHOREOGRAPHY_DETAIL_G4.md",
-   "updated": "2026-12-14 05:25 EST",
-   "age_h": 0.3
-  },
-  {
-   "row": "40771",
-   "id": "ESC-PUSHER-40611-0520",
-   "lane": "dispatcher",
    "beat": "ALL",
    "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
+   "family": "DOC",
+   "owner": "ravi-ctxrev",
+   "claimed_by": null,
    "producer": [
-    "dispatcher",
-    "ravi"
+    "context"
    ],
-   "target_file": "plans/jobs/ctx/40611.md + plans/hq/ALLOCATION.md (ALLOC-0510/0520) on muse/sz-jobs",
-   "updated": "2026-12-14 05:29 EST",
-   "age_h": 0.3
-  },
-  {
-   "row": "40811",
-   "id": "DASH-UTC-STATUS-0530",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "hidden_files/dispatcher/LOG.md STATUS writer (dispatcher cron) + plans/jobs/ctx claim stamps",
-   "updated": "2026-12-14 05:35 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "40851",
-   "id": "ESC-U04-CAPTION-APPLY-0530",
-   "lane": "dispatcher",
-   "beat": "B037",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "staging muse/sz-next B037-B040 caption keys via stage_writer.py (parent 20308 payload)",
-   "updated": "2026-12-14 05:35 EST",
-   "age_h": 0.2
-  },
-  {
-   "row": "40171",
-   "id": "GATE-GAP-AUTOSETTLE-0413-R",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "PROCESS",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/lane_queue.py",
-   "updated": "2026-12-14 05:38 EST",
+   "target_file": "plans/context/RESOURCES.md",
+   "updated": "2026-12-14 05:45 EST",
    "age_h": 0.1
   },
   {
-   "row": "37277",
-   "id": "UPDF-VERIFY-U04-4",
-   "lane": "reviews",
-   "beat": "B039",
-   "status": "done-unreviewed",
-   "family": "UPDF-VERIFY",
-   "owner": "ravi",
-   "claimed_by": "noema-reviews",
-   "producer": [
-    "noema-reviews",
-    "ravi",
-    "reviews"
-   ],
-   "target_file": "plans/context/units/unit-04/VERIFY.md",
-   "updated": "2026-12-14 05:39 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "37317",
-   "id": "UPDF-VERIFY-U04-5",
-   "lane": "reviews",
-   "beat": "B040",
-   "status": "done-unreviewed",
-   "family": "UPDF-VERIFY",
-   "owner": "ravi",
-   "claimed_by": "noema-reviews",
-   "producer": [
-    "noema-reviews",
-    "ravi",
-    "reviews"
-   ],
-   "target_file": "plans/context/units/unit-04/VERIFY.md",
-   "updated": "2026-12-14 05:39 EST",
-   "age_h": 0.1
-  },
-  {
-   "row": "40731",
-   "id": "GATE-ESC-AUTOCLAIM-0443-R",
+   "row": "40331-R",
+   "id": "GATE-REC-DEDUPE-0447-R",
    "lane": "learning",
    "beat": "ALL",
    "status": "done-unreviewed",
-   "family": "PROCESS",
+   "family": "GATE",
+   "owner": "ravi",
+   "claimed_by": "learning",
+   "producer": [
+    "learning",
+    "ravi"
+   ],
+   "target_file": "plans/context/hq_append.py",
+   "updated": "2026-12-14 05:46 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "40611",
+   "id": "ESC-GH-ERRPRINT-0510",
+   "lane": "noema",
+   "beat": "ALL",
+   "status": "done-unreviewed",
+   "family": "ESC",
    "owner": "ravi",
    "claimed_by": "dispatcher",
    "producer": [
     "dispatcher",
-    "learning",
+    "noema",
     "ravi"
    ],
-   "target_file": "plans/context/lane_queue.py",
-   "updated": "2026-12-14 05:41 EST",
-   "age_h": 0.1
+   "target_file": "plans/hq/noema/gh.py",
+   "updated": "2026-12-14 05:47 EST",
+   "age_h": 0.0
+  },
+  {
+   "row": "37437",
+   "id": "UPDF-VERIFY-U04-8",
+   "lane": "reviews",
+   "beat": "B043",
+   "status": "done-unreviewed",
+   "family": "UPDF-VERIFY",
+   "owner": "ravi",
+   "claimed_by": "ravi-tldr",
+   "producer": [
+    "ravi",
+    "ravi-tldr",
+    "reviews"
+   ],
+   "target_file": "plans/context/units/unit-04/VERIFY.md",
+   "updated": "2026-12-14 05:48 EST",
+   "age_h": 0.0
   }
  ],
- "load_ratio": 1.48,
+ "load_ratio": 2.37,
  "pdf": {
   "U01": {
    "ver": "v9",
