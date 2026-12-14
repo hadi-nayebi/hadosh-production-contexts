@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "ESC-U04-SHARED-0350",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-U04-SHARED-0350.md",
+   "shared/CHANGELOG.md",
+   "shared/README.md",
+   "shared/approved_units/MANIFEST.md",
+   "shared/approved_units/README.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "ESC-U04-SHARED-0350.md": [
+    0,
+    816
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 4 approved public edition in shared pack: unit-04.pdf (17p, internal tracking stripped incl timeline title), MANIFEST+CHANGELOG+READMEs Units 1-4, sharedpack_check exit 0",
+  "enqueued_at": 1797238971.2700577
+ },
+ {
+  "job_id": "SYNC-MERGE-0408",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1622.md",
+   "jobs/ctx/29892.md",
+   "jobs/ctx/30712.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0408",
+  "author": "ravi",
+  "files": [
+   "context/lane_queue.py",
+   "context/noema_next.py",
+   "context/units/unit-05/STAMPED.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "STAMPED.md": [
+    0,
+    532
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

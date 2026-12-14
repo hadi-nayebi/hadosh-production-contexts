@@ -36,7 +36,8 @@ JSON_FAM = re.compile(r'^(LAYER|ATOM|EXEC|SKEL-FIX|PLAN-ATOM)', re.I)
 LAYER_ORDER = ['LAYER-space', 'LAYER-assets', 'LAYER-camera', 'LAYER-pulses']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beatids
-FROZEN = {f'B0{n}' for n in range(41, 49)}
+import os as _os
+FROZEN = set() if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'units', 'unit-04', 'APPROVED.md')) else {f'B0{n}' for n in range(41, 49)}  # UNFREEZE-U04-0405: lifted on Unit 4 approval
 _GATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/JSON_COMPARTMENTS_GATE')
 JSON_GATE_ON = os.path.exists(_GATE) and open(_GATE).read().strip().lower().startswith('on')
 
@@ -139,7 +140,7 @@ def main():
         # the exact-beat check above let 20308 through at #4 in the 02:30 regen.
         if 'HELD' in (r.get('waiting_for') or '').upper(): skipped['held'] += 1; return True
         _nums=[int(x) for x in re.findall(r'B0*(\d{1,3})', b.upper())]
-        if _nums and any(41 <= n <= 48 for n in range(min(_nums), max(_nums)+1)): skipped['frozen'] += 1; return True
+        if FROZEN and _nums and any(41 <= n <= 48 for n in range(min(_nums), max(_nums)+1)): skipped['frozen'] += 1; return True
         if b in FROZEN or (b[:4] in FROZEN and not b[4:5].isdigit()): skipped['frozen'] += 1; return True
         if b and beatids.is_old_alias(b): skipped['alias'] += 1; return True
         if tf:

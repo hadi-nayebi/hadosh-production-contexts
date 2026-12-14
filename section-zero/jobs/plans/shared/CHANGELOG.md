@@ -2,6 +2,9 @@
 
 Newest first. Every change to the locked story is logged here, and `TRANSCRIPT_LOCKED_ALL.md` is updated in the same pass.
 
+## 2026-12-14 (03:44 EST): Unit 4 approved
+- `approved_units/unit-04.pdf` added: public edition of Unit 4 (B036 rest – B048: the third number for speed, the kept picture, the houseboat and the cutter, the missing direction for purpose, the step inside the computer), approved at 100% by Hadi Nayebi for the Muse version on 2026-12-14 03:44 EST. Storyboard panels and timeline identical to the approved file, written description, and the written visual narration (what the camera and every asset do, why the picture works with the words, panel by panel); internal production pages left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged (Unit 4 checked verbatim against the lock).
+
 ## 2026-12-13 (22:10 EST): approved units added
 - New folder `approved_units/`: public editions of Units 1, 2 and 3, the units Hadi Nayebi approved at 100% for the Muse version (Unit 1 2026-12-12; Unit 3 21:27 and Unit 2 21:48 on 2026-12-13). Storyboard panels, timeline and written description, identical to the approved files; internal production pages left out. SHA-256 in `approved_units/MANIFEST.md`. Context for every group, not a style to copy. More units only after 100% approval. No narration changed; `TRANSCRIPT_LOCKED_ALL.md` unchanged.
 

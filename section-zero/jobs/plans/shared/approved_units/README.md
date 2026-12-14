@@ -7,6 +7,7 @@ These PDFs are the units of Section Zero that Hadi Nayebi (author, Hadosh Academ
 | [unit-01.pdf](unit-01.pdf) | Unit 1 | B001–B009 (first sentence) | 2026-12-12 18:26 EST |
 | [unit-02.pdf](unit-02.pdf) | Unit 2 | B009 (rest)–B021 (first sentence) | 2026-12-13 21:48 EST |
 | [unit-03.pdf](unit-03.pdf) | Unit 3 | B021 (rest)–B036 (first sentence) | 2026-12-13 21:27 EST |
+| [unit-04.pdf](unit-04.pdf) | Unit 4 | B036 (rest)–B048 | 2026-12-14 03:44 EST |
 
 Each PDF holds the storyboard (comic-style panels made from our film's real frames, with the locked narration in the balloons), a timeline of beats, speech and panel moments, and a written description of what is said and what moves while it is said.
 
@@ -19,7 +20,7 @@ Each PDF holds the storyboard (comic-style panels made from our film's real fram
 
 ## What comes next
 - More units are added here only after they are approved at 100%. Drafts are never added.
-- Written visual-narration appendices (camera moves, every asset named, how things move, and why the picture works with the transcript) are being added to every unit. They will appear here once approved.
+- Written visual narration (camera moves, every asset named, how things move, and why the picture works with the transcript): Unit 4 carries it inside the approved PDF (VISUAL STORY, WHY IT WORKS, panel by panel). Units 1–3 have it as appendices that will appear here once approved.
 
 ## License
 Content is licensed under CC BY-NC-SA 4.0. Credit "Section Zero by Hadi Nayebi / Hadosh Academy". No commercial use. Share derivatives under the same terms. See the repository root license files.

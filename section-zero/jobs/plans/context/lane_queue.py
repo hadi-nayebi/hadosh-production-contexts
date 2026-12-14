@@ -513,7 +513,7 @@ def test():
     w('35', 'id: GAP-B042-FROZEN\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B042\ntarget_file: "plans/context/B042.md"')
     w('36', 'id: GAP-B049-OK\nfamily: GAP\nlane: context\nstatus: pending\nbeat: B049\ntarget_file: "plans/context/B049.md"')
     _ROWS_CACHE.clear(); cq3 = [d['id'] for d in claimable('context')]
-    ok_frozen_q = ('GAP-B042-FROZEN' not in cq3 and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-B048' in [d['id'] for d in claimable('noema')])
+    ok_frozen_q = ((('GAP-B042-FROZEN' in cq3) if _U04_APPROVED else ('GAP-B042-FROZEN' not in cq3)) and 'GAP-B049-OK' in cq3 and 'UPDF-APPLY-U04-B048' in [d['id'] for d in claimable('noema')])
     print('CLAIMABLE-FROZEN', 'PASS' if ok_frozen_q else 'FAIL', cq3)
     _ROWS_CACHE.clear(); sc = [d['id'] for d, a in stale_claims()]
     CTX = old; shutil.rmtree(tmp)
@@ -625,7 +625,11 @@ def _set_fm(path, fields):
         lines.pop()
     lines += [f'{k}: "{v}"' for k, v in fields.items()]
     open(path, 'w').write('---' + '\n'.join(lines) + '\n---' + body)
-FROZEN_BEATS = range(41, 49)  # Hadi freeze B041-B048 (2026-12-12): no lane flips/reviews these
+# B041-B048 freeze (2026-12-12, held while Unit 4 was being consolidated) LIFTS when Unit 4 is
+# approved: Hadi approved unit-04 v7 100% 2026-12-14 03:44 EST and ordered its jobs started
+# (UNFREEZE-U04-0405). The approved PDF is now the reference those rows are checked against.
+_U04_APPROVED = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'units', 'unit-04', 'APPROVED.md'))
+FROZEN_BEATS = range(0) if _U04_APPROVED else range(41, 49)
 def _frozen_beat(d):
     """Beat number in the frozen range named by beat:/id:, or None.
     Ranges count: beat B037-B048 touches frozen beats, so it is skipped whole.
