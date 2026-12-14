@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 00:11 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-14 00:45 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1554,9 +1554,9 @@
 | 1554 | B009 | AUD | done 5 EST CTX-AUD-B009 |
 | 1555 | B010 | AUD | done 2 EST CTX-AUD-B010 |
 | 1556 | B011 | AUD | done 2 EST CTX-AUD-B011 |
-| 1557 | B012 | AUD | pending (12:51 HQ order) |
-| 1558 | B013 | AUD | pending (12:51 HQ order) |
-| 1559 | B014 | AUD | pending (12:51 HQ order) |
+| 1557 | B012 | AUD | done 1 EST CTX-AUD-B012 |
+| 1558 | B013 | AUD | done 1 EST CTX-AUD-B013 |
+| 1559 | B014 | AUD | done ecute CTX-AUD-B014 |
 | 1560 | B015 | AUD | pending (12:51 HQ order) |
 | 1561 | B016 | AUD | pending (12:51 HQ order) |
 | 1562 | B017 | AUD | done 03:19 CTX-AUD-B017 |
@@ -2655,7 +2655,7 @@
 | 3004 | B086d | RECIPE-chatgpt | done 00:48 RECIPE-CHATGPT-B086d |
 | 3005 | B086e | RECIPE-chatgpt | done 00:48 RECIPE-CHATGPT-B086e |
 | 3006 | B087 | RECIPE-chatgpt | done 00:48 RECIPE-CHATGPT-B087 |
-| 3007 | B001-B005 | RECIPE-style | done-partial 1 EST RECIPE-STYLE-B001-B005 |
+| 3007 | B001-B005 | RECIPE-style | done 1 EST RECIPE-STYLE-B001-B005 |
 | 3008 | B006-B010 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3009 | B011-B015 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3010 | B016-B020 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
@@ -3409,7 +3409,7 @@
 | 5009 | B044 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B044-3 (camera) waits on an OPEN gap in plans/context/B044.md. Read the OPEN lines about camera for B044, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B044-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B044; rail_scan.py then resumes ATOM-B044-3. |
 | 5010 | B044 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B044-4 (space) waits on an OPEN gap in plans/context/B044.md. Read the OPEN lines about space for B044, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B044-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B044; rail_scan.py then resumes ATOM-B044-4. |
 | 5011 | B044 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B044-5 (text) waits on an OPEN gap in plans/context/B044.md. Read the OPEN lines about text for B044, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B044-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B044; rail_scan.py then resumes ATOM-B044-5. |
-| 5012 | B046 | GAP | done-partial 5 EST CTX-GAP-B046-space |
+| 5012 | B046 | GAP | done 5 EST CTX-GAP-B046-space |
 | 5013 | B047 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B047-1 (camera) waits on an OPEN gap in plans/context/B047.md. Read the OPEN lines about camera for B047, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B047-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B047; rail_scan.py then resumes ATOM-B047-1. |
 | 5014 | B048 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B048-1 (camera) waits on an OPEN gap in plans/context/B048.md. Read the OPEN lines about camera for B048, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B048-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B048; rail_scan.py then resumes ATOM-B048-1. |
 | 5015 | B048 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B048-2 (space) waits on an OPEN gap in plans/context/B048.md. Read the OPEN lines about space for B048, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B048-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B048; rail_scan.py then resumes ATOM-B048-2. |
@@ -3770,7 +3770,7 @@
 | 5463 | B055 | ALT | done-skip 23:16 ALT-SELECT-B055 |
 | 5464 | B081-B082.3 | STYLE | duplicate-done 01:38 CTX-STYLE-B081-B082c-R |
 | 5465 | B021 | W | parked 07:19 CTX-W-B021-R |
-| 5466 | B036-B039 | TOOLS | done-partial 18:52 GAP-1848-R |
+| 5466 | B036-B039 | TOOLS | done 18:48 GAP-1848-R |
 | 5467 | none | TOOLS | pending 23:25 NOEMA-5050-1906-R |
 | 5468 | ALL | REVIEW | done 23:24 REVIEW-ACT-1825 |
 | 5469 | B097 | REVIEW | done 23:24 REVIEW-CTX-W-B097: review CTX-W-B097 row 0116, effective yes, verified 5 ok / 0 wrong |
@@ -4134,7 +4134,7 @@
 | 5828 | B082d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B082d |
 | 5829 | B094c | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B094c |
 | 5830 | B086d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B086d: effective yes, 5 ok / 0 wrong, 4 new / 1 dup, 5 sourced, gaps_closed=1; status revert on 3096 fixed pending->done. See review block in plans/jobs/ctx/3096.md. |
-| 5831 | B036-B109 | TOOLS | done-partial 18:22 LANDING-OWED-0059 |
+| 5831 | B036-B109 | TOOLS | done 18:22 LANDING-OWED-0059 |
 | 5832 | B041-B048 | TOOLS | duplicate-done 06:55 NOEMA-CUMULATIVE-0059 |
 | 5833 | B041-B076 | TOOLS | done 08:22 NOEMA-ROW-SYNC-0108 |
 | 5834 | B041-B052 | REVIEW | done 08:31 REVIEW-N-U12-U15-0108 |
@@ -5190,7 +5190,7 @@
 | 7170 | B004-B005 | UPDF-APPLY | done 22:17 UPDF-APPLY-U01-2 |
 | 7171 | B004-B005 | UPDF-VERIFY | done 09:08 UPDF-VERIFY-U01-2 |
 | 7172 | B006 | UPDF-APPLY | done 22:40 UPDF-APPLY-U01-3 |
-| 7173 | B006 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
+| 7173 | B006 | UPDF-VERIFY | done 19:43 UPDF-VERIFY-U01-3 |
 | 7174 | B007 | UPDF-APPLY | done 20:52 UPDF-APPLY-U01-4 |
 | 7175 | B007 | UPDF-VERIFY | pending 18:32 released by UNIT1-APPROVED (Hadi approved v9 18:26) |
 | 7176 | B008 | UPDF-APPLY | done 23:03 UPDF-APPLY-U01-5 |
@@ -5418,13 +5418,13 @@
 | 8408 | B097 | GAPCLOSE | done 19:11 GAPCLOSE-B097-1840 |
 | 8414 | B001-B008 | UNIT | done 18:47 UNIT1-APPROVED |
 | 8424 | B009-B020 | UPDF-MATCH | superseded 16:36 UPDF-MATCH-U02 |
-| 8434 | B001-B008 | UALT | pending 18:35 UALT-U01-1 |
+| 8434 | B001-B008 | UALT | done-partial 5 EST UALT-U01-1 |
 | 8444 | B001-B008 | UALT | pending 18:35 UALT-U01-2 |
 | 8454 | B001-B008 | UALT | pending 18:35 UALT-U01-3 |
 | 8464 | B001-B009 | UALT | pending 18:35 UALT-ABUNIT-1 |
 | 8474 | B021s2-B036s1 (incl B035.1) | UPDF-MATCH | done 06:17 UPDF-MATCH-U03 |
 | 8484 | B036s2-B048 | UPDF-MATCH | claimed 18:25 UPDF-MATCH-U04 |
-| 8494 | B049-B056 | UPDF-MATCH | claimed 18:25 UPDF-MATCH-U05 |
+| 8494 | B049-B056 | UPDF-MATCH | deferred 19:25 UPDF-MATCH-U05 |
 | 8504 | B041-B048 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U06 |
 | 8514 | B049-B051 | UPDF-MATCH | duplicate-done 23:16 UPDF-MATCH-U07 |
 | 8524 | B079.1-B082.8 | UPDF-MATCH | done 03:12 UPDF-MATCH-U08 |
@@ -5816,7 +5816,7 @@
 | 11612 | ALL | REVIEW | done 04:21 CTX-REVIEWS-0413 |
 | 11622 | B001-B086 | CTX | done 04:16 CTX-GAPS-0413 |
 | 11632 | B087-B098 | UPDF-CTX | done 04:17 UPDF-CTX-U10V9-0413 |
-| 11642 | B083 | UPDF | pending 8 EST UPDF-FIX-U09-KEEPOUT |
+| 11642 | B083 | UPDF | claimed 7 EST UPDF-FIX-U09-KEEPOUT |
 | 11652 | B050 | TLDR | done 04:48 TLDR-0416 |
 | 11702 | B021-B035 | FIX | done 2026-12-13 04:18 TEAMWORK-AUDIT56 |
 | 11712 | B075.1-B097.1 | BUILD | done 05:18 BUILD-GAP-PLANREADY-0413 |
@@ -5976,7 +5976,7 @@
 | 13312 | ALL | CTXREV | done 08:15 CTXREV-0743-1213 |
 | 13329 | ALL | CTX-REV | done 08:47 CTXREV-0743-1213-REV |
 | 13339 | ALL | TLDR | done 07:52 TLDR-0740 |
-| 13342 | B106 | UPDF | claimed 5 EST UPDF-FIX-U14V1 |
+| 13342 | B106 | UPDF | claimed 6 EST UPDF-FIX-U14V1 |
 | 13376 | B095 | CTX-GAPS | done 08:15 CTX-GAP-0743-B |
 | 13416 | B001-B039 | ADMIN | done 08:15 LIVE-PROMO-PREP |
 | 13456 | B097.1 | TLDR | done 08:00 TLDR-0754 |
@@ -6023,7 +6023,7 @@
 | 14974 | ALL | TLDR | done 09:47 TLDR-0947 |
 | 15021 | ALL | GAP | done 10:01 GAP-0943 |
 | 15068 | ALL | REF | done 09:55 REF-U13-BUILD-0943 |
-| 15108 | B087 | UPDF | pending 09:49 UPDF-MATCH-U10V2 |
+| 15108 | B087 | UPDF | claimed 7 EST UPDF-MATCH-U10V2 |
 | 15155 | ALL | REVIEW | done 09:55 REV-0943 |
 | 15202 | B001 | PIPE | done 10:45 PIPE-ASSET-SKEL-0948 |
 | 15249 | B001 | TEAMWORK | done 10:16 NOEMA-EFFECT-0948 |
@@ -6174,7 +6174,7 @@
 | 19640 | B040 | AUDIO | done 17:28 AUDIO-LOAD (live v99 839f00d0: generic sound streaming) |
 | 19680 | B049 | AUDIO | deferred 15:23 AUDIO-RUNTIME (cause: Hadi 2026-12-13 15:18, timing adjusted at the end) |
 | 19720 | B049 | AUDIO | pending 14:51 AUDIO-MUSIC |
-| 19760 | B040 | AUDIO | done-partial 8 EST AUDIO-NOCLIPS |
+| 19760 | B040 | AUDIO | done 7 EST AUDIO-NOCLIPS |
 | 19800 | B103.4 | AUDIO | pending 14:51 AUDIO-B103-4 |
 | 19840 | B021 | SKEL-U | done 15:22 SKEL-U03-CAPTION-KEYS |
 | 19880 | B104 | MANIFESTO | done 0 EST MANIFESTO-1500-1213 |
@@ -6279,7 +6279,7 @@
 | 23830 | ALL | OBSERVE | parked 18:21 SHARED-DURATION-GAP |
 | 23870 | ALL | REVIEW | parked 18:21 SHARED-COLD-PRODUCER-TEST |
 | 23910 | ALL | REVIEW | parked 18:21 SHARED-GEMINI-REAUDIT |
-| 23963 | B106-B107 | UPDF | pending 18:21 UPDF-U14-PANELS-DELIVERY |
+| 23963 | B106-B107 | UPDF | done-partial 0 EST UPDF-U14-PANELS-DELIVERY |
 | 24003 | B103-B104 | VERIFY | done 8 EST TX-U13-PROOF-1816 |
 | 24056 | B007 | AUD | pending 18:21 AUD-B007-PEAK50 |
 | 24109 | ALL | TOOLS | pending 18:21 LAND-TOKEN-IN-TREE |
@@ -6300,11 +6300,22 @@
 | 24682 | B036 | AUDIO | pending 18:47 AUDIO-PACE-LATE |
 | 24722 | B010 | AUDIO | pending 18:47 AUDIO-ASR-WORDS |
 | 24762 | B040 | AUDIO | pending 18:47 AUDIO-LOUDNESS |
-| 24802 | B038 | AUDIO | pending 18:47 AUDIO-PULSE-ANCHOR |
-| 24842 | B009 | AUDIO | pending 18:47 AUDIO-VALIDATOR-BEATSTART |
+| 24802 | B038 | AUDIO | done-partial 4 EST AUDIO-PULSE-ANCHOR |
+| 24842 | B009 | AUDIO | done-partial 4 EST AUDIO-VALIDATOR-BEATSTART |
 | 24882 | - | TEAMWORK | done-partial 18:49 TEAMWORK-AUDIT85-1213 |
 | 24929 | - | GATE | pending 18:51 RETARGET-DONE-GATE-1847 |
-| 24969 | B016 | REVIEW | pending 18:52 REVIEW-B016-B021-SYNC-V99 |
+| 24969 | B016 | REVIEW | done 0 EST REVIEW-B016-B021-SYNC-V99 |
 | 25009 | B096.1 | TLDR | done-partial 19:02 TLDR-1853-1213 |
 | 25049 | B009 | CONVERGE | done 19:08 CONVERGE-1905-1213 |
-| 25089 | B099.1 | TLDR | done-partial 19:09 TLDR-1905-1213 |
+| 25089 | B099.1 | TLDR | done 9 EST TLDR-1905-1213 |
+| 25129 | - | TEAMWORK | done-partial 1 EST TEAMWORK-AUDIT86-1213 |
+| 25182 | B016 | FIX | pending 19:18 FIX-B016-B020-CUE-DRIFT-V99 |
+| 25222 | B001 | ALT | claimed 2 EST ALT-ADD-B001 |
+| 25262 | B002 | ALT | pending 5 EST ALT-ADD-B002 |
+| 25302 | B103 | TLDR | done-partial 19:24 TLDR-1912-1213 |
+| 25342 | ALL | CTXREV | RUNNING 19:26 CTXREV-1913-1213 |
+| 25389 | ALL | GAPCLOSE | done-partial 19:27 GAPCLOSE-CTXREV1913 |
+| 25436 | ALL | REVIEW | done-partial 19:27 REV-CTXREV1913 |
+| 25476 | B011 | CONVERGE | done 19:37 CONVERGE-1935-1213 |
+| 25516 | B001 | JSON | pending 19:40 JSONC-UNPARK-1828 |
+| 25556 | B106 | TLDR | done-partial 19:41 TLDR-1932-1213 |

@@ -1,6 +1,11 @@
 {
- "done": 0.722,
- "evidence": "fresh_check_v9.md: 13/18 CONFIRMED, OFF P12/P13/P14/P16/P17 (balloons cover or touch the drawn content their line is about; root cause build_pdf_u04_v6.py line 142 COMIC['new'] assignment swallowed by a comment), independent fresh worker 2026-12-13",
+ "done": 0.778,
+ "evidence": "fresh_check_v9.md v10 on rebuild df0b506d: 14/18 CONFIRMED; OFF P10 (galleon plaque 4.8 native px), P12 (runabout plaque 0.0, galleon 5.6), P13 (carrack plaque 2.4, galleon 4.8, tray rim 4.3), P14 (balloon 2 overlaps Size ghost boat roof ~14 native); P16/P17 fixed, P17 balloon 2 outside panel reads clearly (7 px under caption, 15 px above timeline); independent fresh worker 2026-12-13",
  "file": "fresh_check_v9.md",
- "off": ["P12", "P13", "P14", "P16", "P17"]
+ "off": [
+  "P10",
+  "P12",
+  "P13",
+  "P14"
+ ]
 }

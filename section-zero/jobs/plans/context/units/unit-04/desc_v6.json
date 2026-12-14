@@ -16,7 +16,7 @@
    "frame_t": 265.18,
    "frame": 7526,
    "audio_owed": false,
-   "moves": "Hinge-in from Unit 3: the camera still looks down on the tray from high above \u2014 Size/History axes, speedboat at [6, 2] with its orange-brown arrow, houseboat chip at right, readout card \"[6, 2]\". The camera drop begins right after \"again.\" (moment = end of \"You guessed it again.\").",
+   "moves": "Hinge-in from Unit 3: the camera still looks down on the tray from high above — Size/History axes, speedboat at [6, 2] with its orange-brown arrow, houseboat chip at right, readout card \"[6, 2]\". The camera drop begins right after \"again.\" (moment = end of \"You guessed it again.\").",
    "keepout": [
     [
      0.05,
@@ -49,7 +49,7 @@
    "local0": 0.1,
    "local1": 0.92,
    "heard": "You guessed it again.",
-   "live": "live B036 at the hinge: overhead tray (Unit 3 layout), camera drop starts after the line \u2014 same idea, older build"
+   "live": "live B036 at the hinge: overhead tray (Unit 3 layout), camera drop starts after the line — same idea, older build"
   },
   {
    "panel": 2,
@@ -66,7 +66,7 @@
    "frame_t": 271.42,
    "frame": 7713,
    "audio_owed": false,
-   "moves": "One smooth camera drop from overhead to a low view at table height: the tray tilts, the readout grows to \"[6, 2, \u2026]\", the window behind racks out of focus, the written grid lifts off the tray as a floating teal-blue wireframe, and a short vertical axis stands at the tray centre; readout \"[6, 2, 0]\" when the camera settles.",
+   "moves": "One smooth camera drop from overhead to a low view at table height: the tray tilts, the readout grows to \"[6, 2, …]\", the window behind racks out of focus, the written grid lifts off the tray as a floating teal-blue wireframe, and a short vertical axis stands at the tray centre; readout \"[6, 2, 0]\" when the camera settles.",
    "keepout": [
     [
      0.0,
@@ -93,7 +93,7 @@
    "local0": 1.3,
    "local1": 7.16,
    "heard": "We need a third number and its direction straight up from the tray, perpendicular to the last two.",
-   "live": "live B036: camera drop to the low view, readout \"[6, 2, \u2026]\", no floating grid; the live take still says the pre-lock line (film defect)"
+   "live": "live B036: camera drop to the low view, readout \"[6, 2, …]\", no floating grid; the live take still says the pre-lock line (film defect)"
   },
   {
    "panel": 3,
@@ -110,7 +110,7 @@
    "frame_t": 273.88,
    "frame": 7786,
    "audio_owed": false,
-   "moves": "The grid floats high over the tray; the speedboat is lifted above it (readout \"[6, 2, 3]\"), the houseboat hangs just below it; guide lines drop to the vertical axis, handwritten \"SPEED \u2191\" beside it. Nothing moves on \"reference speed\" itself.",
+   "moves": "The grid floats high over the tray; the speedboat is lifted above it (readout \"[6, 2, 3]\"), the houseboat hangs just below it; guide lines drop to the vertical axis, handwritten \"SPEED ↑\" beside it. Nothing moves on \"reference speed\" itself.",
    "keepout": [
     [
      0.0,
@@ -900,6 +900,12 @@
      0.62,
      0.5,
      0.825
+    ],
+    [
+     0.7,
+     0.33,
+     0.785,
+     0.445
     ]
    ],
    "zones": [
@@ -944,7 +950,7 @@
    "frame_t": 303.25,
    "frame": 8615,
    "audio_owed": false,
-   "moves": "The selected-pair flower stays; a small white-and-blue ceramic toy patrol cutter glides along the tray's front rim with a pale wake (patrolling a coast), the ceramic houseboat beside it. (The pale wake is hard to read at page size \u2014 Noema's note; no art change.)",
+   "moves": "The selected-pair flower stays; a small white-and-blue ceramic toy patrol cutter glides along the tray's front rim with a pale wake (patrolling a coast), the ceramic houseboat beside it. (The pale wake is hard to read at page size — Noema's note; no art change.)",
    "keepout": [
     [
      0.213,
@@ -1041,7 +1047,7 @@
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p10.jpg",
    "free_below": 0.825,
-   "film": "NEW VISUAL \u2014 staging build row 11151 landed muse/sz-next 5218378 (review effective yes); VERIFY vs P11 by a different worker owed",
+   "film": "NEW VISUAL — staging build row 11151 landed muse/sz-next 5218378 (review effective yes); VERIFY vs P11 by a different worker owed",
    "local0": 0.0,
    "local1": 1.56,
    "heard": "This cutter patrols the coast.",
@@ -1141,6 +1147,24 @@
      0.645,
      0.452,
      0.755
+    ],
+    [
+     0.7,
+     0.33,
+     0.785,
+     0.445
+    ],
+    [
+     0.65,
+     0.44,
+     0.815,
+     0.535
+    ],
+    [
+     0.075,
+     0.04,
+     0.245,
+     0.175
     ]
    ],
    "zones": [
@@ -1159,7 +1183,7 @@
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p10.jpg",
    "free_below": 0.825,
-   "film": "NEW VISUAL \u2014 staging build row 11151 landed muse/sz-next 5218378 (review effective yes); VERIFY vs P12 owed",
+   "film": "NEW VISUAL — staging build row 11151 landed muse/sz-next 5218378 (review effective yes); VERIFY vs P12 owed",
    "local0": 2.06,
    "local1": 6.36,
    "heard": "On our map, it comes close to the houseboat in size, history, and speed.",
@@ -1261,6 +1285,24 @@
      0.645,
      0.452,
      0.755
+    ],
+    [
+     0.7,
+     0.33,
+     0.785,
+     0.445
+    ],
+    [
+     0.65,
+     0.44,
+     0.815,
+     0.535
+    ],
+    [
+     0.3,
+     0.66,
+     1.0,
+     0.8
     ]
    ],
    "zones": [
@@ -1285,7 +1327,7 @@
    "proposed": "On \"designed to be a home\" a warm cabin light glows in the houseboat; on \"Where does that purpose show up?\" the camera orbits slowly around the pair, looking for a direction that is not there.",
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p10.jpg",
-   "film": "NEW VISUAL \u2014 staging build row 11161 (its review said not landed; its B044 content landed inside row 11171's commit 961fcc6); VERIFY vs P13 owed",
+   "film": "NEW VISUAL — staging build row 11161 (its review said not landed; its B044 content landed inside row 11171's commit 961fcc6); VERIFY vs P13 owed",
    "local0": 0.0,
    "local1": 4.62,
    "heard": "But the houseboat was designed to be a home. Where does that purpose show up?",
@@ -1387,6 +1429,12 @@
      0.645,
      0.452,
      0.755
+    ],
+    [
+     0.76,
+     0.66,
+     0.93,
+     0.8
     ]
    ],
    "zones": [
@@ -1411,7 +1459,7 @@
    "pad": 10,
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p14.jpg",
-   "film": "NEW VISUAL \u2014 staging build row 11171 landed muse/sz-next 961fcc6 (review effective yes); VERIFY vs P14 owed",
+   "film": "NEW VISUAL — staging build row 11171 landed muse/sz-next 961fcc6 (review effective yes); VERIFY vs P14 owed",
    "local0": 0.0,
    "local1": 3.26,
    "heard": "move it this way and its size changes. This way changes its history,",
@@ -1535,7 +1583,7 @@
    "pad": 10,
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p14.jpg",
-   "film": "NEW VISUAL \u2014 staging build row 11171 landed 961fcc6; VERIFY vs P15 owed",
+   "film": "NEW VISUAL — staging build row 11171 landed 961fcc6; VERIFY vs P15 owed",
    "local0": 3.68,
    "local1": 5.14,
    "heard": "lift it and its speed changes.",
@@ -1659,7 +1707,7 @@
    "pad": 10,
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/groundtruth/v1/p14.jpg",
-   "film": "NEW VISUAL \u2014 staging build row 11181 landed muse/sz-next b087cd1 (review effective yes); VERIFY vs P16 owed",
+   "film": "NEW VISUAL — staging build row 11181 landed muse/sz-next b087cd1 (review effective yes); VERIFY vs P16 owed",
    "local0": 0.0,
    "local1": 3.72,
    "heard": "To give purpose a direction of its own, we'd need a fourth number.",
@@ -1787,7 +1835,7 @@
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/comic_v4/N17v4c-p16-composite-by-code.jpg",
    "free_order": false,
    "source_comic": "N17v4c-p16-composite-by-code.jpg",
-   "film": "NEW VISUAL \u2014 staging build row 11191 landed muse/sz-next b087cd1 (REVIEW-11191 row 19960 effective yes, caveats: bracket \"]\" occluded, trial 3 under subtitle); VERIFY vs P17 owed",
+   "film": "NEW VISUAL — staging build row 11191 landed muse/sz-next b087cd1 (REVIEW-11191 row 19960 effective yes, caveats: bracket \"]\" occluded, trial 3 under subtitle); VERIFY vs P17 owed",
    "local0": 0.25,
    "local1": 6.11,
    "heard": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three.",
@@ -1808,7 +1856,7 @@
    "frame_t": 334.01,
    "frame": 9428,
    "audio_owed": false,
-   "moves": "The camera leaves the tray and the arrow flower (galleon/carrack tags drifting out at upper left) and moves right along the table to the small cream retro computer, its dark screen with one tiny pale dot (hard to read at page size \u2014 Noema's note); it then pushes in until the screen fills the frame = HINGE into Unit 5, whose PDF opens on the same move. Composition from ChatGPT's cut (that cut's own clock is not used here).",
+   "moves": "The camera leaves the tray and the arrow flower (galleon/carrack tags drifting out at upper left) and moves right along the table to the small cream retro computer, its dark screen with one tiny pale dot (hard to read at page size — Noema's note); it then pushes in until the screen fills the frame = HINGE into Unit 5, whose PDF opens on the same move. Composition from ChatGPT's cut (that cut's own clock is not used here).",
    "keepout": [
     [
      0.0,
@@ -1852,7 +1900,7 @@
    "visual": "new",
    "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-04/comic_v4/media-generation-u04-n18-v4-0-223618a8-c7dd-4dd0-902c-d59b4e46f85d.webp",
    "source_comic": "media-generation-u04-n18-v4-0-223618a8-c7dd-4dd0-902c-d59b4e46f85d.webp",
-   "film": "NEW VISUAL \u2014 staging build row 11201 landed muse/sz-next (ledger stage-20261213-151205, review effective yes); VERIFY vs P18 owed",
+   "film": "NEW VISUAL — staging build row 11201 landed muse/sz-next (ledger stage-20261213-151205, review effective yes); VERIFY vs P18 owed",
    "local0": 0.25,
    "local1": 3.91,
    "heard": "let's step inside the computer and look at our map another way.",
@@ -1890,9 +1938,9 @@
    "overlap": false,
    "voice": "ravi",
    "src": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
-   "live_picture": "older live build (not the staging parity build the panels show): one camera drop from the overhead tray (Unit 3 layout: Longer history / Size, 13 tags) to the low table view with the window blurred behind; speedboat and houseboat on the tray, readout \"[6, 2, \u2026]\" (live frames 263.5 s overhead, 268.0 s low view; evidence_v6/live_v97_frames_263.5-289.5.png). No floating grid lift.",
+   "live_picture": "older live build (not the staging parity build the panels show): one camera drop from the overhead tray (Unit 3 layout: Longer history / Size, 13 tags) to the low table view with the window blurred behind; speedboat and houseboat on the tray, readout \"[6, 2, …]\" (live frames 263.5 s overhead, 268.0 s low view; evidence_v6/live_v97_frames_263.5-289.5.png). No floating grid lift.",
    "proposed": "Keep the drop, but land it as Hadi's 'grid lift': the written grid peels up off the tray as a neon floating sheet while the window racks out of focus, so the eye locks on the tabletop (walkthrough step 1; ARC-4 'above the tabletop, background blurs').",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a71; HADI_ARC_20261211-1635.md ARC-4"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §1; HADI_ARC_20261211-1635.md ARC-4"
   },
   "B037": {
    "t0": 272.25,
@@ -1921,9 +1969,9 @@
    "overlap": false,
    "voice": "ravi",
    "src": "assets/audio/voice/placeholder-ravi/B037_ravi.wav",
-   "live_picture": "older live build: a thin SPEED axis with its label stands at the speedboat, readout \"[6, 2, 0]\", BOTH boats still on the tray at 275.0 s \u2014 no floating reference grid, speedboat not above, houseboat not below (differs from P3/P4).",
+   "live_picture": "older live build: a thin SPEED axis with its label stands at the speedboat, readout \"[6, 2, 0]\", BOTH boats still on the tray at 275.0 s — no floating reference grid, speedboat not above, houseboat not below (differs from P3/P4).",
    "proposed": "On \"reference speed\" pulse the floating grid once (one brightness breath) so the viewer knows THAT sheet is the zero; then the two similar arrows split, one up, one down, on their own words (walkthrough step 2).",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a72"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §2"
   },
   "B038": {
    "t0": 278.34,
@@ -1957,7 +2005,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
    "live_picture": "older live build: the speedboat has risen up the SPEED axis, readout \"[6, 2, 3]\", houseboat stays on the tray (live frame 282.0 s); no orange foot ring seen at that frame.",
    "proposed": "Hold the speedboat still until \"Watch\"; rise only on \"rise\" (today it starts ~1 s early), and pulse the foot ring once on \"tray\" while it stays put, so 'speed changes without touching size or history' is seen, not told.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a72 'marks on the tray stay the same'; context/B038.md idea.tx_alt_tray_mark"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §2 'marks on the tray stay the same'; context/B038.md idea.tx_alt_tray_mark"
   },
   "B039": {
    "t0": 287.35,
@@ -1988,7 +2036,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B039_ravi.wav",
    "live_picture": "older live build: the 13-ray map grows ray by ray above the tray, houseboat on the tray (live frame 289.5 s: speedboat ray + first blue rays, tags canoe / galleon / yacht arriving).",
    "proposed": "Grow exactly 13 rays one after another with a soft tick per ray and land on 13 labelled tags, the first full 13-arrow local view.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a73 '13 new arrows'; hadi-chat 2026-12-11 16:47 ARC-13ARROW"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §3 '13 new arrows'; hadi-chat 2026-12-11 16:47 ARC-13ARROW"
   },
   "B040": {
    "t0": 293.04,
@@ -2011,7 +2059,7 @@
    "heard": "Let's keep a picture of this pattern too.",
    "heard_diff": [],
    "heard_mismatch": false,
-   "live_json_narration": "Let\u2019s keep a picture of this pattern, too.",
+   "live_json_narration": "Let’s keep a picture of this pattern, too.",
    "gap_to_next": 0.65,
    "next": "B041",
    "overlap": false,
@@ -2019,7 +2067,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
    "live_picture": "no picture: audio-only compartment (film background colour); shutter sound on the take.",
    "proposed": "Shutter click + flash, the snapshot develops (warm fade-in) and slides next to the first photo from Unit 3 as a pair of cards, the two photos the computer will rebuild in Unit 5.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a74 + \u00a77-8; HADI_ARC_20261211-1635.md ARC-5 'from the two photos'"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §4 + §7-8; HADI_ARC_20261211-1635.md ARC-5 'from the two photos'"
   },
   "B041": {
    "t0": 296.48,
@@ -2081,7 +2129,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
    "live_picture": "no picture: audio-only.",
    "proposed": "Dim the other 11 and let the houseboat and cutter tags slide a few px toward each other as their rays go green (closeness made visible).",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a75"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §5"
   },
   "B043": {
    "t0": 301.94,
@@ -2112,7 +2160,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
    "live_picture": "no picture: audio-only.",
    "proposed": "Build the picture (today black): on \"patrols the coast\" a tiny cutter wake streaks under its tag; on \"size, history, and speed\" the three numbers light in turn on both arrows.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a75; context/B043.md PROPOSED pulse-strip-words"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §5; context/B043.md PROPOSED pulse-strip-words"
   },
   "B044": {
    "t0": 308.7,
@@ -2143,7 +2191,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
    "live_picture": "no picture: audio-only.",
    "proposed": "On \"designed to be a home\" a warm cabin light glows in the houseboat; on \"Where does that purpose show up?\" the camera orbits slowly around the pair, looking for a direction that is not there.",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a75-6; context/B043.md handoff.proposed.strip-extinguish"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §5-6; context/B043.md handoff.proposed.strip-extinguish"
   },
   "B045": {
    "t0": 314.0,
@@ -2197,7 +2245,7 @@
    "heard": "To give purpose a direction of its own, we'd need a fourth number.",
    "heard_diff": [],
    "heard_mismatch": false,
-   "live_json_narration": "To give purpose a direction of its own, we\u2019d need a fourth number.",
+   "live_json_narration": "To give purpose a direction of its own, we’d need a fourth number.",
    "gap_to_next": 0.384,
    "next": "B047",
    "overlap": false,
@@ -2205,7 +2253,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
    "live_picture": "no picture: audio-only.",
    "proposed": "A fourth empty slot opens in the bracket: [ size, history, speed, _ ], blinking on \"fourth number\".",
-   "proposed_src": "context/B045.md asset.proposed-bracket-prim (slot opening 322\u2192350 px)"
+   "proposed_src": "context/B045.md asset.proposed-bracket-prim (slot opening 322→350 px)"
   },
   "B047": {
    "t0": 324.17,
@@ -2228,7 +2276,7 @@
    "heard": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three.",
    "heard_diff": [],
    "heard_mismatch": false,
-   "live_json_narration": "Where could its arrow go? There\u2019s no direction left in this room that\u2019s perpendicular to all three.",
+   "live_json_narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
    "gap_to_next": 0.373,
    "next": "B048",
    "overlap": false,
@@ -2236,7 +2284,7 @@
    "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
    "live_picture": "no picture: audio-only.",
    "proposed": "A ghost fourth arrow tries three directions and is pushed back each time by the three lit axes (perpendicular test fails), ending on \"all three\".",
-   "proposed_src": "HADI_ARC_20261211-1635.md ARC-4\u21925 (the limit of the room); HADI_WALKTHROUGH_20261211-1352.md \u00a712 'we had the limit'"
+   "proposed_src": "HADI_ARC_20261211-1635.md ARC-4→5 (the limit of the room); HADI_WALKTHROUGH_20261211-1352.md §12 'we had the limit'"
   },
   "B048": {
    "t0": 330.61,
@@ -2259,7 +2307,7 @@
    "heard": "let's step inside the computer and look at our map another way.",
    "heard_diff": [],
    "heard_mismatch": false,
-   "live_json_narration": "Let\u2019s step inside the computer and look at our map another way.",
+   "live_json_narration": "Let’s step inside the computer and look at our map another way.",
    "gap_to_next": 0.65,
    "next": "B049",
    "overlap": false,
@@ -2267,61 +2315,61 @@
    "src": "assets/audio/voice/placeholder-ravi/B048_ravi.wav",
    "live_picture": "no picture: audio-only (no camera move into the computer in live).",
    "proposed": "The cut's move: the camera pushes into the computer screen on the table; the warm room falls away to the dark void where the first photo starts to grow (hand-off to Unit 5).",
-   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md \u00a76-7 'we zoom in the point in the computer'; HADI_ARC_20261211-1635.md ARC-5"
+   "proposed_src": "HADI_WALKTHROUGH_20261211-1352.md §6-7 'we zoom in the point in the computer'; HADI_ARC_20261211-1635.md ARC-5"
   }
  },
  "live_check": [
   [
-   "B036 \u00b7 beat 264.52\u2013272.00 \u00b7 clip 264.614+7.189=271.803 s (beat-local onset +0.098) \u00b7 gap to B037 +0.450 s",
-   "FILM DEFECT \u2014 live take does NOT say the locked words. Locked: \u201cYou guessed it again. We need a third number, pointing straight up from the tray.\u201d Heard: \u201cYou guessed it again. We need a third number and its direction straight up from the tray, perpendicular to the last two.\u201d (replace: locked \"pointing\" / heard \"and its direction\"; insert: locked \"\" / heard \"perpendicular to the last two\")  Live JSON narration: \u201cYou guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.\u201d.  Live picture: older live build (not the staging parity build the panels show): one camera drop from the overhead tray (Unit 3 layout: Longer history / Size, 13 tags) to the low table view with the window blurred behind; speedboat and houseboat on the tray, readout \"[6, 2, \u2026]\" (live frames 263.5 s overhead, 268.0 s low view; evidence_v6/live_v97_frames_263.5-289.5.png). No floating grid lift."
+   "B036 · beat 264.52–272.00 · clip 264.614+7.189=271.803 s (beat-local onset +0.098) · gap to B037 +0.450 s",
+   "FILM DEFECT — live take does NOT say the locked words. Locked: “You guessed it again. We need a third number, pointing straight up from the tray.” Heard: “You guessed it again. We need a third number and its direction straight up from the tray, perpendicular to the last two.” (replace: locked \"pointing\" / heard \"and its direction\"; insert: locked \"\" / heard \"perpendicular to the last two\")  Live JSON narration: “You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.”.  Live picture: older live build (not the staging parity build the panels show): one camera drop from the overhead tray (Unit 3 layout: Longer history / Size, 13 tags) to the low table view with the window blurred behind; speedboat and houseboat on the tray, readout \"[6, 2, …]\" (live frames 263.5 s overhead, 268.0 s low view; evidence_v6/live_v97_frames_263.5-289.5.png). No floating grid lift."
   ],
   [
-   "B037 \u00b7 beat 272.00\u2013278.09 \u00b7 clip 272.254+5.633=277.887 s (beat-local onset +0.250) \u00b7 gap to B038 +0.450 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cLet this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.\u201d.  Live picture: older live build: a thin SPEED axis with its label stands at the speedboat, readout \"[6, 2, 0]\", BOTH boats still on the tray at 275.0 s \u2014 no floating reference grid, speedboat not above, houseboat not below (differs from P3/P4)."
+   "B037 · beat 272.00–278.09 · clip 272.254+5.633=277.887 s (beat-local onset +0.250) · gap to B038 +0.450 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.”.  Live picture: older live build: a thin SPEED axis with its label stands at the speedboat, readout \"[6, 2, 0]\", BOTH boats still on the tray at 275.0 s — no floating reference grid, speedboat not above, houseboat not below (differs from P3/P4)."
   ],
   [
-   "B038 \u00b7 beat 278.09\u2013287.10 \u00b7 clip 278.336+8.562=286.898 s (beat-local onset +0.250) \u00b7 gap to B039 +0.450 s",
-   "FILM DEFECT \u2014 live take does NOT say the locked words. Locked: \u201cWatch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.\u201d Heard: \u201cWatch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.\u201d (insert: locked \"\" / heard \"stays put speed can change on its own because its axis is perpendicular to both directions\"; delete: locked \"stays put speed changes without touching size or history\" / heard \"\")  Live JSON narration: \u201cWatch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.\u201d.  Live picture: older live build: the speedboat has risen up the SPEED axis, readout \"[6, 2, 3]\", houseboat stays on the tray (live frame 282.0 s); no orange foot ring seen at that frame."
+   "B038 · beat 278.09–287.10 · clip 278.336+8.562=286.898 s (beat-local onset +0.250) · gap to B039 +0.450 s",
+   "FILM DEFECT — live take does NOT say the locked words. Locked: “Watch the speedboat rise. Its mark on the tray stays put. Speed changes without touching size or history.” Heard: “Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.” (insert: locked \"\" / heard \"stays put speed can change on its own because its axis is perpendicular to both directions\"; delete: locked \"stays put speed changes without touching size or history\" / heard \"\")  Live JSON narration: “Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.”.  Live picture: older live build: the speedboat has risen up the SPEED axis, readout \"[6, 2, 3]\", houseboat stays on the tray (live frame 282.0 s); no orange foot ring seen at that frame."
   ],
   [
-   "B039 \u00b7 beat 287.10\u2013292.79 \u00b7 clip 287.348+4.240=291.588 s (beat-local onset +0.250) \u00b7 gap to B040 +1.450 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cWhat would our map look like if we gave every vessel a number for speed?\u201d.  Live picture: older live build: the 13-ray map grows ray by ray above the tray, houseboat on the tray (live frame 289.5 s: speedboat ray + first blue rays, tags canoe / galleon / yacht arriving)."
+   "B039 · beat 287.10–292.79 · clip 287.348+4.240=291.588 s (beat-local onset +0.250) · gap to B040 +1.450 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “What would our map look like if we gave every vessel a number for speed?”.  Live picture: older live build: the 13-ray map grows ray by ray above the tray, houseboat on the tray (live frame 289.5 s: speedboat ray + first blue rays, tags canoe / galleon / yacht arriving)."
   ],
   [
-   "B040 \u00b7 beat 292.79\u2013296.48 \u00b7 clip 293.038+2.791=295.829 s (beat-local onset +0.250) \u00b7 gap to B041 +0.650 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cLet\u2019s keep a picture of this pattern, too.\u201d.  Live picture: no picture: audio-only compartment (film background colour); shutter sound on the take."
+   "B040 · beat 292.79–296.48 · clip 293.038+2.791=295.829 s (beat-local onset +0.250) · gap to B041 +0.650 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Let’s keep a picture of this pattern, too.”.  Live picture: no picture: audio-only compartment (film background colour); shutter sound on the take."
   ],
   [
-   "B041 \u00b7 beat 296.48\u2013299.27 \u00b7 clip 296.479+2.472=298.951 s (beat-local onset +0.000) \u00b7 gap to B042 +0.321 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cWhich two arrows still point almost the same way?\u201d.  Live picture: no picture: audio-only."
+   "B041 · beat 296.48–299.27 · clip 296.479+2.472=298.951 s (beat-local onset +0.000) · gap to B042 +0.321 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Which two arrows still point almost the same way?”.  Live picture: no picture: audio-only."
   ],
   [
-   "B042 \u00b7 beat 299.27\u2013301.94 \u00b7 clip 299.272+2.187=301.459 s (beat-local onset +0.000) \u00b7 gap to B043 +0.478 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cLook at the houseboat and the cutter.\u201d.  Live picture: no picture: audio-only."
+   "B042 · beat 299.27–301.94 · clip 299.272+2.187=301.459 s (beat-local onset +0.000) · gap to B043 +0.478 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Look at the houseboat and the cutter.”.  Live picture: no picture: audio-only."
   ],
   [
-   "B043 \u00b7 beat 301.94\u2013308.70 \u00b7 clip 301.937+6.399=308.336 s (beat-local onset +0.000) \u00b7 gap to B044 +0.368 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cThis cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.\u201d.  Live picture: no picture: audio-only."
+   "B043 · beat 301.94–308.70 · clip 301.937+6.399=308.336 s (beat-local onset +0.000) · gap to B044 +0.368 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.”.  Live picture: no picture: audio-only."
   ],
   [
-   "B044 \u00b7 beat 308.70\u2013314.00 \u00b7 clip 308.704+4.646=313.350 s (beat-local onset +0.000) \u00b7 gap to B045 +0.650 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cBut the houseboat was designed to be a home. Where does that purpose show up?\u201d.  Live picture: no picture: audio-only."
+   "B044 · beat 308.70–314.00 · clip 308.704+4.646=313.350 s (beat-local onset +0.000) · gap to B045 +0.650 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “But the houseboat was designed to be a home. Where does that purpose show up?”.  Live picture: no picture: audio-only."
   ],
   [
-   "B045 \u00b7 beat 314.00\u2013319.97 \u00b7 clip 314.000+5.324=319.324 s (beat-local onset +0.000) \u00b7 gap to B046 +0.650 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cMove it this way, and its size changes. This way changes its history. Lift it, and its speed changes.\u201d.  Live picture: no picture: audio-only."
+   "B045 · beat 314.00–319.97 · clip 314.000+5.324=319.324 s (beat-local onset +0.000) · gap to B046 +0.650 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.”.  Live picture: no picture: audio-only."
   ],
   [
-   "B046 \u00b7 beat 319.97\u2013323.92 \u00b7 clip 319.974+3.815=323.789 s (beat-local onset +0.000) \u00b7 gap to B047 +0.384 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cTo give purpose a direction of its own, we\u2019d need a fourth number.\u201d.  Live picture: no picture: audio-only."
+   "B046 · beat 319.97–323.92 · clip 319.974+3.815=323.789 s (beat-local onset +0.000) · gap to B047 +0.384 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “To give purpose a direction of its own, we’d need a fourth number.”.  Live picture: no picture: audio-only."
   ],
   [
-   "B047 \u00b7 beat 323.92\u2013330.35 \u00b7 clip 324.173+6.059=330.232 s (beat-local onset +0.250) \u00b7 gap to B048 +0.373 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cWhere could its arrow go? There\u2019s no direction left in this room that\u2019s perpendicular to all three.\u201d.  Live picture: no picture: audio-only."
+   "B047 · beat 323.92–330.35 · clip 324.173+6.059=330.232 s (beat-local onset +0.250) · gap to B048 +0.373 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.”.  Live picture: no picture: audio-only."
   ],
   [
-   "B048 \u00b7 beat 330.35\u2013334.69 \u00b7 clip 330.605+3.681=334.286 s (beat-local onset +0.250) \u00b7 gap to B049 +0.650 s",
-   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: \u201cLet\u2019s step inside the computer and look at our map another way.\u201d.  Live picture: no picture: audio-only (no camera move into the computer in live)."
+   "B048 · beat 330.35–334.69 · clip 330.605+3.681=334.286 s (beat-local onset +0.250) · gap to B049 +0.650 s",
+   "HEARD = LOCKED (ASR, punctuation ignored)  Live JSON narration: “Let’s step inside the computer and look at our map another way.”.  Live picture: no picture: audio-only (no camera move into the computer in live)."
   ]
  ],
  "clock": "live v97 (12f52f4b), mixed mode; beat-local offsets = voice onset - live beat start",
@@ -2329,5 +2377,5 @@
   264.61,
   334.26
  ],
- "timeline_note": "Clock: live v97 (12f52f4b), mixed mode. Red lines: unit speech 264.6\u2013334.3 s (B036 clip opens with the hinge \"You guessed it again.\"). Bars = live beat windows; green = spoken span (word times); pink beat / red outline = live take says pre-lock words (film defect). B040\u2013B048 are audio-only in live (no picture)."
+ "timeline_note": "Clock: live v97 (12f52f4b), mixed mode. Red lines: unit speech 264.6–334.3 s (B036 clip opens with the hinge \"You guessed it again.\"). Bars = live beat windows; green = spoken span (word times); pink beat / red outline = live take says pre-lock words (film defect). B040–B048 are audio-only in live (no picture)."
 }

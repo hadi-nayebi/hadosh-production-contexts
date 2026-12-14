@@ -195,9 +195,9 @@ def P4():
     tip=lang(s,o,(1,0.14,0),4.1,SPA,0.07); bt=local(s,tip,0.95,24); boat_glyph(s,(bt[0]+0.35,bt[1]+0.3,bt[2]),0.3)
     return s.render(),[tag_at(s,"barco",bt,45,0)]
 def P5():
-    s=Scene(Cam(cx=1024,cy=650,ax=0.35,ay=-0.5,dist=7.9)); o=(0,-2.45,0); origin_dot(s,o,0.12)
+    s=Scene(Cam(cx=1024,cy=660,ax=0.32,ay=-0.3,dist=7.9)); o=(0,-2.45,0); origin_dot(s,o,0.12)
     te=lang(s,o,(-0.74,1.0,0.1),3.9,ENG); ts=lang(s,o,(0.74,1.0,-0.1),3.9,SPA)
-    be=local(s,te,0.75,11); bs=local(s,ts,0.75,24)
+    be=local(s,te,0.88,12); bs=local(s,ts,0.88,25)
     beads(s,be,bs,(255,235,190),18,0.7)
     return s.render(),[tag_at(s,"boat",be,-150,-40),tag_at(s,"barco",bs,45,-40)]
 def P6():
@@ -206,50 +206,52 @@ def P6():
     for i,d in enumerate(fib_dirs(16,5)):
         ln=2.4+0.45*math.sin(i*2.3); tip=lang(s,o,d,ln,PAL[i%13],0.05,0.95)
         if i%4==0:
-            local(s,tip,0.3,30+i,0.5,hi=False)
-            w,c=words[i//4]; s.dot(tip,c,0.075); tags.append(tag_at(s,w,tip,35,-25))
+            w,c=words[i//4]; s.dot(tip,c,0.11)
+            for k in range(10):  # faded averaged cluster: halo of dim points around the average
+                a=k/10*2*math.pi; s.dot((tip[0]+0.3*math.cos(a),tip[1]+0.3*math.sin(a),tip[2]+0.12*math.sin(2*a)),c,0.032,0.45)
+            tags.append(tag_at(s,w,tip,60,-55))
         else: s.dot(tip,PAL[i%13],0.06)
     return s.render(),tags
 def P7():
-    s=Scene(Cam(cx=1024,cy=750,ax=0.3,ay=-0.45,dist=8.1)); o=(0,-2.9,0); origin_dot(s,o,0.12); tags=[]
+    s=Scene(Cam(cx=1024,cy=700,ax=0.3,ay=-0.45,dist=8.1)); o=(0,-2.35,0); origin_dot(s,o,0.12); tags=[]
     for k,(name,col,d) in enumerate(LANG6):
-        tip=lang(s,o,d,4.15,col,0.064)
+        tip=lang(s,o,d,3.8,col,0.064)
         bt=s.curved_arrow(tip,(d[0]*0.4,1,0.15),0.62,BOAT,hash(name)%997,0.04)
         boat_glyph(s,(bt[0]+0.38,bt[1]+0.05,bt[2]),0.19)
-        tags.append(tag_at(s,name,bt,{"Boot":-150,"fune":25,"ghayegh":-60}.get(name,-45),-95-(k%2)*85))
+        tags.append(tag_at(s,name,bt,{"Boot":-95,"fune":75,"ghayegh":-185,"boat":-40}.get(name,-45),-72-(k%2)*58))
     return s.render(),tags
 def P8():
-    s=Scene(Cam(cx=1024,cy=600,ax=0.38,ay=-0.55,dist=8.5)); o=(0,-0.1,0); origin_dot(s,o,0.12)
+    s=Scene(Cam(cx=1024,cy=600,ax=0.38,ay=-0.55,dist=9.3)); o=(0,-0.1,0); origin_dot(s,o,0.12)
     for i,d in enumerate(fib_dirs(30,9)):
         ln=2.3+0.75*abs(math.sin(i*1.7)); col=PAL[i%13]
         tip=lang(s,o,d,ln,col,0.042,0.75+0.25*abs(math.cos(i)))
         s.dot(tip,col,0.05)
     return s.render(),[]
-def fan(s,langs,ln=3.8,o=(0,-2.9,0)):
+def fan(s,langs,ln=3.8,o=(0,-2.35,0)):
     origin_dot(s,o,0.12); tips=[]
     for name,col,d in langs: tips.append(lang(s,o,d,ln,col,0.058))
     return tips
 def P9():
-    s=Scene(Cam(cx=1024,cy=740,ax=0.3,ay=-0.45,dist=7.6))
-    tips=fan(s,LANG6[1:],4.4)
+    s=Scene(Cam(cx=1024,cy=690,ax=0.3,ay=-0.45,dist=7.9))
+    tips=fan(s,LANG6[1:],3.95)
     for i,j,sag in [(0,1,0.5),(1,2,0.65),(2,3,0.5),(3,4,0.65),(0,2,0.95),(1,4,1.1),(0,4,1.35)]:
         beads(s,tips[i],tips[j],(255,232,185),15,sag,0.9,0.03)
     return s.render(),[]
 def P10():
-    s=Scene(Cam(cx=1024,cy=740,ax=0.3,ay=-0.45,dist=7.6)); o=(0,-2.9,0)
+    s=Scene(Cam(cx=1024,cy=690,ax=0.3,ay=-0.45,dist=7.9)); o=(0,-2.35,0)
     langs=LANG6+ [("·",PAL[8],(1.25,0.8,0.3))]
     tips=[]
     for k,(name,col,d) in enumerate(langs):
         for off,al,r in [((-0.09,0.05,0.12),0.32,0.034),((0.09,-0.03,-0.1),0.32,0.034)]:
-            dd=tuple(np.array(d)+np.array(off)); lang(s,o,dd,4.3,col,r,al)
-        tips.append(lang(s,o,d,4.45,col,0.062))
+            dd=tuple(np.array(d)+np.array(off)); lang(s,o,dd,3.85,col,r,al)
+        tips.append(lang(s,o,d,4.0,col,0.062))
     threads(s,tips,(190,210,255),0.4)
     beads(s,tips[2],tips[3],WHITE,13,0.55,1.0,0.04)
     return s.render(),[]
 def P11():
-    s=Scene(Cam(cx=1024,cy=740,ax=0.3,ay=-0.45,dist=7.6))
+    s=Scene(Cam(cx=1024,cy=690,ax=0.3,ay=-0.45,dist=7.9))
     langs=LANG6+[("·",PAL[8],(1.25,0.8,0.3))]
-    tips=fan(s,langs,4.5)
+    tips=fan(s,langs,4.0)
     threads(s,tips,(205,220,255),0.5)
     for t in tips: s.dot(t,WHITE,0.065)
     return s.render(),[]
@@ -298,6 +300,13 @@ def slab(s,c,w,h):
     for sx in (-w/2,w/2):  # side thickness: front edge -> back edge struts + back outline
         for yy in (-h/2,-h/6,h/6,h/2):
             s.tube(rotp((sx,yy,0.5*math.sin((yy/h+0.5)*math.pi))),rotp((sx,yy,0.5*math.sin((yy/h+0.5)*math.pi)-0.34)),(205,175,120),0.04)
+    bz=lambda y: 0.5*math.sin((y/h+0.5)*math.pi)
+    for quad,col in [([rotp((w/2,-h/2,bz(-h/2)+0.06)),rotp((w/2,h/2,bz(h/2)+0.06)),rotp((w/2,h/2,-0.28)),rotp((w/2,-h/2,-0.28))],(196,158,102)),
+                     ([rotp((-w/2,-h/2,bz(-h/2))),rotp((w/2,-h/2,bz(-h/2)+0.06)),rotp((w/2,-h/2,-0.28)),rotp((-w/2,-h/2,-0.34))],(172,134,84))]:
+        dep=sum(s.cam.proj(q)[2] for q in quad)/4
+        def fn2(d,quad=quad,col=col):
+            P=[s.cam.proj(q)[:2] for q in quad]; d.polygon(P,fill=col)
+        s.items.append((dep,fn2))
     back=[rotp((-w/2,-h/2,-0.34)),rotp((w/2,-h/2,-0.28)),rotp((w/2,h/2,-0.28)),rotp((-w/2,h/2,-0.34))]
     for i in range(4): s.tube(back[i],back[(i+1)%4],(205,175,120),0.035,0.9)
     edge=[rotp((-w/2,-h/2,0)),rotp((w/2,-h/2,0.06)),rotp((w/2,-h/2,-0.28)),rotp((-w/2,-h/2,-0.34))]
@@ -307,14 +316,14 @@ def P13():
     s=Scene(Cam(cx=1150,cy=660,ax=0.3,ay=-0.45,dist=7.6)); o=(0.2,-3.1,-1.3); origin_dot(s,o,0.1)
     lang(s,o,(-0.95,1.0,0),4.6,ENG,0.058,0.9); lang(s,o,(1.0,1.0,0),4.6,SPA,0.058,0.9)
     beads(s,(-2.6,1.15,-1.3),(3.0,1.2,-1.3),(255,235,190),15,0.8,0.7,0.03)
-    t1,t2=slab(s,(0.75,-0.35,0.3),2.15,2.8)
-    return s.render(),[tag_at(s,"Attention Is All You Need",t1,-235,-30),tag_at(s,"Google · 2017",t2,-120,-25)]
+    t1,t2=slab(s,(0.75,-0.35,0.3),2.55,2.9)
+    return s.render(),[tag_at(s,"Attention Is All You Need",t1,-205,-30),tag_at(s,"Google · 2017",t2,-120,-25)]
 def P14():
-    s=Scene(Cam(cx=1024,cy=610,ax=0.36,ay=-0.52,dist=8.7)); o=(0,-1.3,0); origin_dot(s,o,0.12); tips=[]
+    s=Scene(Cam(cx=1024,cy=580,ax=0.36,ay=-0.52,dist=9.5)); o=(0,-1.3,0); origin_dot(s,o,0.12); tips=[]
     for i,d in enumerate(fib_dirs(18,14)):
-        if d[1]<-0.55: continue
+        if d[1]<-0.32: continue
         hi=i in (2,7,12); col=WHITE if hi else PAL[i%13]
-        tip=lang(s,o,d,3.0,col,0.055 if hi else 0.042,1.0 if hi else 0.8); tips.append(tip)
+        tip=lang(s,o,d,2.8,col,0.055 if hi else 0.042,1.0 if hi else 0.8); tips.append(tip)
         s.dot(tip,WHITE,0.07 if hi else 0.05)
     threads(s,tips,(200,218,255),0.42)
     return s.render(),[]
@@ -324,9 +333,9 @@ def P15():
         if name=="boat": continue
         lang(s,o,(d[0]*1.15,d[1],-0.35),3.9,col,0.038,0.2)
     tip=lang(s,o,(0.1,0.88,0.55),4.9,ENG,0.08); bt=local(s,tip,0.95,11)
-    boat_glyph(s,(bt[0]+0.35,bt[1]+0.18,bt[2]),0.3)
+    boat_glyph(s,(bt[0]+0.4,bt[1]+0.02,bt[2]),0.28)
     mid=tuple(np.array(o)+norm3((0.1,0.88,0.55))*2.6)
-    return s.render(),[tag_at(s,"English",mid,45,10)]
+    return s.render(),[tag_at(s,"English",mid,-205,10)]
 BUILDERS=[P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15]
 TAGF=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',40)
 def tag(img,text,x,y):

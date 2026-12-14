@@ -66,3 +66,23 @@ Recheck tally: CONFIRMED 1 / OFF 1 (P21 confirmed, P6 still off)
 | Panel | Beat | Verdict | Notes |
 |---|---|---|---|
 | P6 | B090 | OFF | Camera fix lands: low beside/just above the boat line looking along it toward home, with the boat tip and perpendicular teal ness arrow large in the right foreground, the white line tapering/receding to the distant inventions origin at left, no hairpin, other families thinner/dimmer in the background toward the edges, 2 balloons in reading order clear of content, and ness/boat tags beside their targets with leaders. Still off on one named criterion: the white boat head does not read as a cone — it is a blown-out rounded dome/teardrop (curved upper silhouette, no conical facets or shading, unlike the crisp teal ness cone beside it), so the boat arrowhead shape remains illegible. |
+
+## Recheck P6/P7/P13/P21 round 3 (fresh worker, different from builders, 2026-12-13 ~19:29 EST; P6 cone-profile camera, P7/P13/P21 round-2 renders)
+
+| Panel | Beat | Verdict | Notes |
+|---|---|---|---|
+| P6 | B090 | CONFIRMED | Low beside/above the boat line looking toward home: large faceted white cone at x1565–1785,y745–925 in the right foreground, shaft receding and thinning to x0,y~450, other families smaller/dimmer at left x0–950, no broadside line or hairpin. Teal ness cone/tube stands perpendicular at the boat tip x1770–1860,y675–920. "ness" tag x1685–1800,y650–705 and "boat" tag x1700–1825,y930–990 sit beside targets with leaders. Two balloons in reading order across y~25–180, clear of content by >6 px. |
+| P7 | B090.1 | OFF | Halo passes (core sphere + thin ring, no disc), boat tag leader, balloon clear. Route pinches to ~5 px at the ideas junction x~1345,y~590 between ~18 px and ~15 px segments — funnel/neck joint where leaf tubes cross the white route. |
+| P13 | B091.5 | OFF | Silent, ness arrows readable, no fan/disc. White route narrows ~27 px to ~8 px at the inventions node x~1515,y~745 with creased silhouette, no sphere covering the joint. |
+| P21 | B088.4 | CONFIRMED | Seven bright inventions directions readable around phantom origin x~1020,y~575, tips ~(400,520), (645,175), (850,335), (1345,130), (1405,225), (1555,845), (880,915) — every quadrant; short small-coned arrow going away, large cone toward viewer; left shaft bends smoothly near origin; inventions tag off origin with leader; balloon clear >6 px. |
+
+Recheck tally: CONFIRMED 2 / OFF 2 (P7/P13 node pinch → phantom-origin sphere at that node, PROMPTS amendment 7)
+
+## Recheck P7/P13 round 4 (fresh worker, different from builders, 2026-12-13 ~19:43 EST; phantom spheres at ideas/inventions nodes)
+
+| Panel | Beat | Verdict | Notes |
+|---|---|---|---|
+| P7 | B090.1 | CONFIRMED | Halo at ~(1015,575): glowing core sphere with thin lit ring tube, no flat disc. White route passes through core and ideas phantom-origin sphere ~(1405,600) as one continuous tube with smooth tangent, monotonic perspective thinning only — no funnel/neck pinch or kink at core, ideas, or right node ~(1840,635). "boat" tag at ~(700–815,575–625) sits beside line with leader. Single balloon ~(30–880,25–325) clears all content by >>6px. |
+| P13 | B091.5 | CONFIRMED | Silent, no balloon. White route is tangent-continuous through ideas sphere ~(850,845) and inventions sphere ~(1495,750), monotonic perspective thinning only — no creased V joint and no pinch at either node. Teal ness arrows at ~(845,225), ~(1195,500), (1495,575) readable lit tubes with cones; real 3D throughout, no 2D fan or flat disc. |
+
+Final tally: 25/25 CONFIRMED (21 round 1 + P6/P21 round 3 + P7/P13 round 4), 0 OFF.

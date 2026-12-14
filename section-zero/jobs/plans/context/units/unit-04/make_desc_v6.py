@@ -87,6 +87,12 @@ D['timeline_note'] = (f"Clock: live v97 (12f52f4b), mixed mode. Red lines: unit 
                       f"pink beat / red outline = live take says pre-lock words (film defect). B040–B048 are audio-only in live (no picture).")
 for _p in D['panels']:  # fresh_check_v9 (18:20): with the comic's own content protected, P17 only has the right column free -> split at the sentence break (short question first, top-to-bottom)
     if _p['panel'] == 17: _p['balloons'] = ["Where could its arrow go?", "There's no direction left in this room that's perpendicular to all three."]
+# fresh_check_v9 v10 (2026-12-13): faint tag plaques / ghost boat / tray back rim as keep-outs (measured 0-5.6 px native before)
+_K = {10: [[0.70, 0.33, 0.785, 0.445]], 12: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.075, 0.04, 0.245, 0.175]],
+      13: [[0.70, 0.33, 0.785, 0.445], [0.65, 0.44, 0.815, 0.535], [0.30, 0.66, 1.0, 0.80]], 14: [[0.76, 0.66, 0.93, 0.80]]}
+for _p in D['panels']:
+    for _k in _K.get(_p['panel'], []):
+        if _k not in _p['keepout']: _p['keepout'].append(_k)
 json.dump(D, open(H + '/desc_v6.json', 'w'), indent=1)
 for b, v in beats.items(): print(b, v['t0'], v['t1'], 'local', v['local'], 'gap', v['gap_to_next'], 'MISMATCH' if v['heard_mismatch'] else 'ok', v['heard_diff'])
 for p in P: print('P%d' % p['panel'], p['beat'], p['t0'], p['t1'], p['local0'], p['frame_t'], '|', p['heard'])

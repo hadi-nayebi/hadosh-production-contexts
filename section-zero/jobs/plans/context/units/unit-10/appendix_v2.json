@@ -1,15 +1,15 @@
 [
  [
   "Boundary",
-  "Opens after Unit 9 B086.6 '\u2026Back in English, let's see what else it can calculate.' with silent B087 (English local space, 13 directions, boatness lights up) and B087.1 'When we started building this concept space, the first idea we named was boatness.'; ends B094.1 'And if small pieces like ness can add up, so can whole words.' \u2192 Unit 11 opens on the full token-space view. Transcript LOCKED by Hadi 2026-12-13 04:25 EST (TRANSCRIPT_LOCKED.md = v12). 25 beats; 15 pre-lock ids retired (unit-10.json)."
+  "Opens after Unit 9 B086.6 '…Back in English, let's see what else it can calculate.' with silent B087 (English local space, 13 directions, boatness lights up) and B087.1 'When we started building this concept space, the first idea we named was boatness.'; ends B094.1 'And if small pieces like ness can add up, so can whole words.' → Unit 11 opens on the full token-space view. Transcript LOCKED by Hadi 2026-12-13 04:25 EST (TRANSCRIPT_LOCKED.md = v12). 25 beats; 15 pre-lock ids retired (unit-10.json)."
  ],
  [
   "Storyline source",
-  "Hadi 2026-12-13: 03:23\u201303:28 split (reverse highway gets its own unit); 03:35 visual walk (tiny perpendicular ness arrow rides beside the boat line, halos = family origins, ness arrows combine at bent origins, near the center the ness arrows grow fast, 'skyscraper' view; lines are the base words, never word+ness); 03:36 'borrow'; 03:19 'direction', never 'road'; 03:50 narration carries meaning, picture carries motion; 04:04 no explosion at the start, token-space explosion is the reveal at the end; 04:11 slow reveal (step back, traveled path = boat's direction); 04:15/04:18 phantom origins + on-screen dimension count, not a math lecture; 04:20 borrowed line right after 'quality of being'."
+  "Hadi 2026-12-13: 03:23–03:28 split (reverse highway gets its own unit); 03:35 visual walk (tiny perpendicular ness arrow rides beside the boat line, halos = family origins, ness arrows combine at bent origins, near the center the ness arrows grow fast, 'skyscraper' view; lines are the base words, never word+ness); 03:36 'borrow'; 03:19 'direction', never 'road'; 03:50 narration carries meaning, picture carries motion; 04:04 no explosion at the start, token-space explosion is the reveal at the end; 04:11 slow reveal (step back, traveled path = boat's direction); 04:15/04:18 phantom origins + on-screen dimension count, not a math lecture; 04:20 borrowed line right after 'quality of being'."
  ],
  [
   "Visual method (Hadi 03:47 rules)",
-  "No image generation. Every panel is a real 3D Blender 4.2 render from seeded data (v2work/gen_tree_u10_v2.py, seed 1010; inventions family regenerated as a 3D ball around its phantom origin): lit tube shafts + cone heads (Principled surface, key/rim/fill suns, small emission), film fog glow, dark void (film style of Unit 5 P10\u2013P12). No 2D fans, no planes or shaded areas: family halos are a glowing core sphere + thin ring tube, never a flat disc. Each leaf and stem bends near its phantom origin by a cubic Hermite tangent to the incoming stem (k0 0.35, k1 0.9). One constant ness direction N for every tiny ness arrow."
+  "No image generation. Every panel is a real 3D Blender 4.2 render from seeded data (v2work/gen_tree_u10_v2.py, seed 1010; inventions family regenerated as a 3D ball around its phantom origin): lit tube shafts + cone heads (Principled surface, key/rim/fill suns, small emission), film fog glow, dark void (film style of Unit 5 P10–P12). No 2D fans, no planes or shaded areas: family halos are a glowing core sphere + thin ring tube, never a flat disc. Each leaf and stem bends near its phantom origin by a cubic Hermite tangent to the incoming stem (k0 0.35, k1 0.9). One constant ness direction N for every tiny ness arrow."
  ],
  [
   "Dimension count (B088.5)",
@@ -17,11 +17,11 @@
  ],
  [
   "Lettering",
-  "Balloons = exact locked text, code-placed (Unit 1 lettering module), \u22642 per panel (long lines split at a sentence break, second balloon always below/right of the first), every balloon box +14 px clear of picture content and projected arrowheads by a density mask; silent B087/B091.5/B094.2 carry no balloon. Name tags code-drawn beside their own projected 3D target (\u226490 px, leader when moved), never over an arrowhead or origin."
+  "Balloons = exact locked text, code-placed (Unit 1 lettering module), ≤2 per panel (long lines split at a sentence break, second balloon always below/right of the first), every balloon box +14 px clear of picture content and projected arrowheads by a density mask; silent B087/B091.5/B094.2 carry no balloon. Name tags code-drawn beside their own projected 3D target (≤90 px, leader when moved), never over an arrowhead or origin."
  ],
  [
   "Clock",
-  "Estimated unit clock only: syllables \u00f7 5.1 syl/s + 0.6 s gaps; silent B087 4 s, B091.5 2 s, B094.2 2 s. \u2248103 s total. Real times come from Ravi TTS takes in staging row TX-U10-LOCK (11762)."
+  "Estimated unit clock only: syllables ÷ 5.1 syl/s + 0.6 s gaps; silent B087 4 s, B091.5 2 s, B094.2 2 s. ≈103 s total. Real times come from Ravi TTS takes in staging row TX-U10-LOCK (11762)."
  ],
  [
   "Not in this unit",
@@ -29,10 +29,10 @@
  ],
  [
   "Rows",
-  "UNIT10-LOCK row 11752 (done); TX-U10-LOCK row 11762 (staging takes, pending); v1 PDF row 11772 (review effective:no, 10 OFF); this v2 PDF row 15108 UPDF-MATCH-U10V2 (pending: P6/P21 re-render+recheck for gate PASS); superseded 8604/8614/8624 and 6902/6903/6986/8260."
+  "UNIT10-LOCK row 11752 (done); TX-U10-LOCK row 11762 (staging takes, pending); v1 PDF row 11772 (review effective:no, 10 OFF); this v2 PDF row 15108 UPDF-MATCH-U10V2 (done-unreviewed: 25/25 fresh CONFIRMED, visual_gate PASS, capped 79); superseded 8604/8614/8624 and 6902/6903/6986/8260."
  ],
  [
   "Fresh check status",
-  "v1: fresh_check_v1.md 15 CONFIRMED / 10 OFF. v2: fresh_check_v2.md (different worker, 2026-12-13 18:25 EST) 23 CONFIRMED / 2 OFF \u2014 8 of the 10 v1 OFF panels fixed (P4,P7,P8,P9,P10,P11,P12,P24); P6 camera still wide side-on (not low on the boat line), P21 inventions spread not yet a readable 3D ball. Updated P6/P21 camera shots are in v2work/shots_u10_v2.json; re-renders were queued behind render_slot (tickets 743/744, 4\u20135 ahead) when this PDF was built, so visual_gate.py fresh=fresh_check_v2.md FAILS on P6+P21 and the score is capped at 79."
+  "v1: fresh_check_v1.md 15 CONFIRMED / 10 OFF. v2: fresh_check_v2.md rounds by different workers — round 1 21/4 (P6,P7,P13,P21 OFF), round 3 P6/P21 CONFIRMED + P7/P13 OFF node pinch, round 4 P7/P13 CONFIRMED (phantom-origin spheres). Final 25/25 CONFIRMED, 0 OFF; all 10 v1 OFF panels fixed; visual_gate.py fresh=fresh_check_v2.md PASS; score capped at 79 until Hadi reviews."
  ]
 ]

@@ -689,12 +689,12 @@ CTX-W-B050,B050,W,12:04:41,12:05:46,1.1,20,22,5,0,0,2,yes,rv-c827bd79 (claim5 ab
 CTX-L-B036,B036,L,12:04:43,12:05:34,0.9,14,13,5,0,0,2,yes,rv-c827bd79 (L pass: 13 cited STABLE lines counted; all 5 checked vs live b036-040.json),0,0,0,no,?
 GAPCLOSE-1143,ALL,DASH-1157,12:05,12:08,3,5,5,4,1,0,0,no,dashboard-1157,0,0,0,no,y
 REF-U11-FILL-1143,B095-B098,DASH-1157,12:05,12:08,3,5,5,5,0,0,0,yes,dashboard-1157,0,0,0,no,y
-STYLE-b036-040,b036-040,STYLE,12:06:49,12:07:56,1.1,16,18,5,0,0,2,yes,rv-9658aad8 (claim4 values ok but line flower.py:18 not :23; 5 parity gaps named),0,0,5,no,?
+CTX-STYLE-b036-040,b036-040,STYLE,12:06:49,12:07:56,1.1,16,18,5,0,0,2,yes,rv-9658aad8 (claim4 values ok but line flower.py:18 not :23; 5 parity gaps named),0,0,5,no,?
 CLK-ALL,B036-B050,CLK,12:06:51,12:08:58,2.1,15,14,5,0,0,2,yes,rv-9658aad8 (waveform onsets confirm B036 238.58/B041 267.68 within 0.1 s; 14 beats clock measured; B049 end/B050 open),0,0,14,no,?
 CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 event rows w/ src; 9 ⚠ gaps; authority glaze/ not opened — used cut-keys + live),0,14,3,no,n
-STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
+CTX-STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
 CLK-2,B049-B050,CLK,12:10:47,12:11:44,1.0,5,5,5,0,0,1,yes,rv-c9ef56ab (all 5 ok; values re-measured),0,0,3,no,na
-SRCMAP,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
+CTX-SOURCE_MAP-ALL,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
 CTX-HAND-B086e>B087,B086e>B087,HAND,12:13,12:20,5,8,8,5,0,4,2,yes,REV-1213,0,0,0,no,y
 CTX-HAND-B092>B092a,B092>B092a,HAND,12:13,12:20,5,9,9,5,0,4,1,yes,REV-1213,0,0,0,no,y
 CTX-HAND-B092a>B092b,B092a>B092b,HAND,12:13,12:20,5,12,12,5,0,6,1,yes,REV-1213,0,0,0,no,y
@@ -702,7 +702,7 @@ CTX-HAND-B092b>B093,B092b>B093,HAND,12:13,12:20,5,11,11,5,0,5,1,yes,REV-1213,0,0
 CTX-HAND-B093>B094,B093>B094,HAND,12:13,12:20,5,11,11,5,0,5,1,yes,REV-1213,0,0,0,no,y
 REV-1143-CTX,ALL,REV-1213,12:13,12:18,5,5,5,5,0,0,0,yes,REV-1213-1213,0,0,0,yes,y
 CTX-L-B038,B038,L,12:13:54,12:15:31,1.6,26,9,5,0,0,2,yes,"rv-11c73bda (5/5 claims ok vs live d36ccde9 + cut-keys; report claimed sourced 24, reviewer-counted 9 per brief rule; NOT IN LIVE bullet unsourced)",0,14,2,no,y
-CTX-L-B039,B039,L,12:13:57,12:15:48,1.9,26,22,5,0,0,2,no,rv-6df1f428 (5/5 claims ok vs B039.md STABLE/EVENTS + 15 cut frames present; live-fragment re-fetch not done in cap — local wt copy is a different format; authority flower/ NOT reopened per report — effective=no),0,16,2,no,n
+CTX-L-B039-R1460,B039,L,12:13:57,12:15:48,1.9,26,22,5,0,0,2,no,rv-6df1f428 (5/5 claims ok vs B039.md STABLE/EVENTS + 15 cut frames present; live-fragment re-fetch not done in cap — local wt copy is a different format; authority flower/ NOT reopened per report — effective=no),0,16,2,no,n
 REVIEW-rv-c9ef56ab,REVIEW,REVIEW,12:13:58,12:14:45,0.8,0,4,4,0,0,1,yes,"rv-6df1f428 (summary matches STATS.csv rows: CLK-2 5/5, G1-B036 5/5, STYLE 4/1 unverified, SRCMAP 4/1 wrong; authority note on G1 matches row)",0,0,0,no,na
 LAYER-B067-1,B067,LAYER-space,12:16,12:18,2,5,5,4,1,0,1,no,REV-1213-CTX,1,0,0,no,y
 TX-B035-BRIDGE,B035,TX,12:16,12:18,2,5,5,3,2,0,0,no,REV-1213-CTX,55,0,0,no,y
@@ -712,7 +712,7 @@ GAPCLOSE-B094j-0813,B094j,GAPCLOSE,12:17,12:20,3,7,7,5,0,0,1,yes,REVIEW-1213,0,0
 MANIFESTO-0800,B082d,MANIFESTO,12:17,12:20,3,15,13,4,1,1,2,yes,REVIEW-1213,0,5,1,yes,y
 TLDR-0812,B092,GAPCLOSE,12:17,12:20,3,18,16,3,2,0,1,yes,REVIEW-1213,0,2,2,no,y
 CLK-R-B041,B041,CLK,12:17:15,12:19:24,2.2,0,5,5,0,0,3,yes,rv-1500,0,0,1,no,na
-STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f428 (5/5 claims ok vs workshop/ending.py entry.py timeline.py computer/identities.py; 19 cited rows; STYLE reference file for PLAN),0,0,0,no,y
+CTX-STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f428 (5/5 claims ok vs workshop/ending.py entry.py timeline.py computer/identities.py; 19 cited rows; STYLE reference file for PLAN),0,0,0,no,y
 FIX-MD,ALL,FIX,12:18:06,12:19:16,1.2,0,653,5,0,1231,3,yes,"rv-6df1f428 (5/5 sample lines verbatim in B039/B055/B045.md; src:MISSING now 0 across B*.md; claim3 src is memory pointers only — H-pass gap, noted)",0,0,88,no,na
 CPT-B006-B010,B006-B010,CPT,12:18:07,12:19:33,1.4,12,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
 CPT-B001-B005,B001-B005,CPT,12:18:08,12:19:17,1.2,13,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
@@ -724,17 +724,17 @@ CTX-G2-B036,B036,G2,12:22:34,12:23:30,0.9,0,7,5,0,0,2,yes,rv-ctx1228,0,6,2,no,y
 UPDF-FIX-U07-CONSOL-V2,B066,REV-1223,12:23,12:25,2,5,5,5,0,0,0,yes,noema-reviews-REV-1223,0,0,0,no,y
 CTX-H-B036-040,B036-B040,H,12:29:37,12:31:00,1.4,7,7,5,0,0,1,no,rv-ctx1486 (5/5 ok; Doc quotes verified via doc_comments.py perpendicular; 3 extra pass-tagged gaps bullets carry src none and were not counted as sourced),0,0,0,no,na
 CTX-C-B036,B036,C,12:29:39,12:33:00,3.4,4,4,5,0,0,0,no,rv-ctx1486 (5/5 ok; frames f244.0-245.0 + sheet.jpg present; scene.py:117-139 verified in assets-intake glaze; SOURCE_MAP not cited so authority n),0,3,1,no,n
-CTX-C-B038,B038,C,12:30:06,12:32:31,2.4,15,8,1,4,0,0,no,"rv-1498 (claims 1-3 WRONG: sampled times are not the cut word onsets per CLK-ALL words.json — speed 254.24/axis 256.14/directions 257.9; triplet1 frames differ max delta 194; triplets 2-3 near-identical so no-pulse-at-sampled-time true but mislabeled. Claim 4 ok via cut-keys i23. Claim 5 WRONG src: glaze/spatial.py does not exist, actual glaze/scene/scene.py:180. 10 event rows + 3 gaps verified in B038.md; total event rows 24 not 23 as reported)",0,10,3,no,y
+CTX-C-B038-R0286,B038,C,12:30:06,12:32:31,2.4,15,8,1,4,0,0,no,"rv-1498 (claims 1-3 WRONG: sampled times are not the cut word onsets per CLK-ALL words.json — speed 254.24/axis 256.14/directions 257.9; triplet1 frames differ max delta 194; triplets 2-3 near-identical so no-pulse-at-sampled-time true but mislabeled. Claim 4 ok via cut-keys i23. Claim 5 WRONG src: glaze/spatial.py does not exist, actual glaze/scene/scene.py:180. 10 event rows + 3 gaps verified in B038.md; total event rows 24 not 23 as reported)",0,10,3,no,y
 CPT-B016-B020,B016-B020,CPT,12:30:08,12:31:22,1.2,5,5,5,0,0,3,no,rv-ctx1486 (5/5 ok vs final_script.json:155/165/175/185/195; live fragment 404 not read; Hadi chat unread; no maturity fields on concept bullets to flip),0,0,0,no,n
 CTX-H-B046-050,B046-B050,H,12:34:00,12:38:00,4.0,12,12,5,0,0,0,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:01/03:54; B048 picture to 307.933 vs narration 303.98; B050 spec 3.35s early, dissolve 315.3 in B049 range; authority pkg files not re-opened, na per v13 H-job rule)",0,26,3,no,na
 CTX-H-B041-045,B041-B045,H,12:34:22,12:38:00,3.6,15,49,5,0,0,2,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:57; strip 277.0/278.5 per B043 visual[1]; glow smooth(2.37,2.82) pair/beat41.py:79 math checks; ending.py gestures .52/.52/.43; report claimed sourced 60 counting EVENTS rows, bullets counted 49)",0,45,11,no,na
 STD-B095-3-1,B095.3,main1235,12:35,12:37,2,5,5,5,0,0,0,yes,noema-main-main1235,0,0,0,no,y
 STD-B095-4-1,B095.4,main1235,12:35,12:37,2,5,5,5,0,0,0,yes,noema-main-main1235,0,0,0,no,y
 STD-B095-5-1,B095.5,REV-1238,12:38,12:39,2,15,15,4,1,0,0,yes,noema-reviews-REV-1238,0,0,0,no,y
-CPT-B021-B025,B021-B025,CPT,12:40:38,12:43:00,2.4,25,20,5,0,0,1,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; (8,-5) Doc note verified at source 2026-12-07T03:48:34Z; live fragment unopened, gap; concept bullets lack per-bullet pass tags)",0,0,0,no,na
+CPT-B021-B025-R1476,B021-B025,CPT,12:40:38,12:43:00,2.4,25,20,5,0,0,1,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; (8,-5) Doc note verified at source 2026-12-07T03:48:34Z; live fragment unopened, gap; concept bullets lack per-bullet pass tags)",0,0,0,no,na
 REV-1213-CTX,ALL,REVIEW,12:43,12:47,5,5,5,5,5,0,0,yes,REV-1243,0,0,0,no,y
 CLK-R-B044,B044,CLK-R,12:45:46,12:47:42,2.2,0,5,5,0,0,2,yes,"rv-review (5/5 ok; but 280.64/up? 283.92 in words.json; silence ends 280.96 per silencedetect -40dB; silence from 284.06; final_clock 280.933; spec 4:37.567; HANDOFF 4:37.58/4:41.79; CLOCK B044 280.74-284.02, B045 284.94)",0,0,2,no,na
-CPT-B026-B031,B026-B031,CPT,12:46:00,12:49:00,3.0,30,24,5,0,0,0,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; SOURCE_MAP radial/ for B031 verified; arrow symbol-change B014->B027 flagged; live fragment 404, gap)",0,0,0,no,na
+CPT-B026-B031-R1477,B026-B031,CPT,12:46:00,12:49:00,3.0,30,24,5,0,0,0,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; SOURCE_MAP radial/ for B031 verified; arrow symbol-change B014->B027 flagged; live fragment 404, gap)",0,0,0,no,na
 CONVERGE-0905,B055,CONVERGE,12:47,12:52,5,2,2,4,1,0,1,yes,ravi-reviews-1243,0,0,0,no,y
 FIX-9414-HEADER-R,B086,REV-1243-1213,12:47,12:49,2,3,3,5,0,0,0,yes,REV-1243-1213,0,0,0,no,y
 LAYER-B063-4,B063,REV-1243-1213,12:47,12:49,2,5,5,4,1,0,1,no,REV-1243-1213,0,0,0,no,y
@@ -1164,7 +1164,9 @@ CTX-CPT-B046-B050,"B046,B047,B049,B050",CPT,19:07,19:11,4,12,12,5,0,1,1,yes,REVI
 CTX-AUD-B038,B038,AUD,19:11,19:17,6,13,13,5,0,0,0,yes,REVIEW-CTX-AUD-B038-RW,0,6,1,no,y
 CTX-AUD-B039,B039,AUD,19:11,19:21,10,14,14,5,0,0,0,yes,REVIEW-CTX-AUD-B039-RW,0,0,1,no,y
 GAPCLOSE-1843,B016,REVIEW-1913,19:13,19:17,9,9,9,5,0,0,1,yes,REVIEW-1913,0,0,9,no,y
+MANIFESTO-1900-1213,B001,REV-1913-1213,19:13,19:22,2,4,4,4,1,0,1,yes,REV-1913-1213,0,0,0,no,y
 TLDR-1855,B003,REVIEW-1913,19:13,19:17,9,16,16,5,0,0,1,yes,REVIEW-1913,0,0,0,yes,y
+TLDR-1905-1213,B099.1,REV-1913-1213,19:13,19:22,2,37,5,5,0,0,0,yes,REV-1913-1213,0,0,37,no,y
 UPDF-APPLY-U01-21,B005,UPDF-APPLY,19:14,19:19,5,5,5,5,0,0,0,yes,REVIEW-2014,0,0,0,yes,y
 CTX-AUD-B037-PASTE,B037,AUD,19:16,19:28,12,14,14,4,1,0,1,yes,REVIEW-CTX-AUD-B037-PASTE-RW,0,0,1,yes,y
 DASH-LESSON-RENUMBER-1834,none,FIX,19:16,19:18,2,1,1,5,0,0,1,yes,REVIEW-1914,0,0,0,no,y
@@ -1179,6 +1181,10 @@ CTX-AUD-B075,B075,AUD,19:20,19:22,6,12,12,2,3,0,0,yes,REVIEW-CTX-AUD-B075-RW,0,1
 CTX-AUD-B107,B107,AUD,19:21,19:22,2,8,8,1,4,0,1,no,REVIEW-CTX-AUD-B107-RW,0,9,0,no,y
 CTX-AUD-B076,B076,AUD,19:23,19:25,7,10,9,2,3,0,1,no,REVIEW-CTX-AUD-B076-RW,0,6,0,no,na
 CTX-AUD-B079a,B079a,AUD,19:27,19:28,5,7,7,5,0,0,1,yes,REVIEW-CTX-AUD-B079a-RW,0,17,0,no,y
+CTX-GAP-B046-space,B046,CTX-GAP-B046-space,19:28,19:29,2,1,1,5,0,0,0,yes,REV-CTXREV1913,0,0,0,yes,y
+GAP-1848-R,B036-B039,GAP-1848-R,19:28,19:29,2,0,4,5,0,0,0,yes,REV-CTXREV1913,0,0,0,yes,y
+LANDING-OWED-0059,B036-B109,LANDING-OWED-0059,19:28,19:29,2,0,1,3,0,0,0,yes,REV-CTXREV1913,0,0,0,no,y
+RECIPE-STYLE-B001-B005,B001-B005,RECIPE-STYLE-B001-B005,19:28,19:29,2,8,8,5,0,5,1,yes,REV-CTXREV1913,0,0,0,no,y
 CTX-CPT-B076-B080,"B076,B077,B078,B079,B079a,B080",CPT,19:34,19:35,2,18,18,5,0,0,0,yes,REVIEW-CTX-CPT-B076-B080-RW,0,0,6,no,y
 CTX-CPT-B101-B105,"B102,B105",CPT,19:34,19:36,2,2,6,5,0,0,0,yes,REVIEW-CTX-CPT-B101-B105-RW,0,0,0,no,y
 CTX-CPT-B081-B085,"B081,B082,B082a,B082b,B082c,B082d,B083,B084,B085",CPT,19:41,19:44,3,24,24,5,0,0,1,yes,REVIEW-CTX-CPT-B081-B085-RW2,0,0,9,no,y
@@ -1222,6 +1228,7 @@ CTX-AUD-B002,B002,sz-dash-refresh-1855,2026-12-13 18:52 EST,2026-12-13 18:55 EST
 GAPCLOSE-REV1708-1213,B049,sz-dash-refresh-1855,2026-12-13 18:52 EST,2026-12-13 18:55 EST,3,4,4,4,0,1,0,yes,sz-dash-refresh,0,0,0,no,row Check re-run + target file read 18:55 EST
 READER-CAP-ATTRIB,none,sz-dash-refresh-1907,2026-12-13 19:04 EST,2026-12-13 19:07 EST,3,4,4,4,0,0,0,yes,sz-dash-refresh,0,0,0,no,target file re-run independently 19:04-19:06 EST
 TOOLS-UPDATED-TZ-GUARD,none,sz-dash-refresh-1907,2026-12-13 19:04 EST,2026-12-13 19:07 EST,3,3,3,3,0,0,0,yes,sz-dash-refresh,0,0,0,no,target file re-run independently 19:04-19:06 EST
+AUDIO-NOCLIPS,B040,sz-dash-refresh-1917,2026-12-13 19:15 EST,2026-12-13 19:17 EST,2,3,3,3,0,0,0,yes,sz-dash-refresh,0,0,0,no,dispatcher BRIEF + playbooks/hq/crons grep re-run independently 19:17 EST
 N-252,B035,W,20:01,20:04,3,3,3,0,0,0,0,no,REVIEW-N-N-252,0,0,1,no,y
 N-258,B041,W,20:04,20:07,3,3,3,0,0,0,0,no,REVIEW-N-N-258,0,0,1,no,y
 PLAN-READY-RECIPE,ALL,PLAN,20:08,20:10,2,1,0,5,0,0,0,yes,REVIEW-PLAN-READY-RECIPE-RW,0,0,0,n/a,y
@@ -1631,6 +1638,8 @@ ATOM-B073-1,B073,PLAN-ATOM-pulse,,,,,,,,,,yes,,,,,,
 ATOM-B074-1,B074,PLAN-ATOM-pulse,,,,,,,,,,yes,,,,,,
 ATOM-B076-ENTRY-SYNC,B076,ATOM,,,,,,,,,,no,sz-dash-refresh,0,,,,
 ATOM-B081-1,B081,PLAN-ATOM-pulse,,,,,,,,,,yes,,,,,,
+AUDIO-PULSE-ANCHOR,B038,sz-dash-refresh-1934,,2026-12-13 19:34 EST,,,,,,,,no,sz-dash-refresh,,,,,
+AUDIO-VALIDATOR-BEATSTART,B009,sz-dash-refresh-1934,,2026-12-13 19:34 EST,,,,,,,,no,sz-dash-refresh,,,,,
 CTX-ASSET-B060-R,B060,ASSET,,,,,,5,0,,,yes,rev1708-1213 W2 different-worker,,,,,
 CTX-AUD-B042,B042,AUD,,,,13,13,6,0,,,yes,,,,,,
 CTX-AUD-B075a,B075a,AUD,,,,,,3,2,,1,no,REVIEW-CTX-AUD-B075a-RW,0,,0,no,

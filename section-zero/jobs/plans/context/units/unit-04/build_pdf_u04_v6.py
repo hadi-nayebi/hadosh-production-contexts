@@ -150,11 +150,11 @@ def panel_at(pg, d, p, x, yv):
         w = ' '.join(p['balloons']).replace('… …', ' ').split(); c = sorted(range(3, len(w) - 2), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
         for k in c[:8]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])
     if len(p['balloons']) == 1:  # LETTERING_STANDARD linked balloons: split one long sentence at a comma / middle, joined by "…"
-        w = p['balloons'][0].split(); c = sorted(set([i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + list(range(2, len(w) - 1))), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))
+        w = p['balloons'][0].split(); c = [i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')] + sorted(set(range(2, len(w) - 1)) - set(i + 1 for i, t in enumerate(w[:-1]) if t.endswith(',')), key=lambda i: max(len(' '.join(w[:i])), len(' '.join(w[i:]))))  # fresh v10: comma (phrase) splits first, never mid-phrase when a comma split fits
         for k in c[:6]: tries.append([' '.join(w[:k]).rstrip(',') + '…', '…' + ' '.join(w[k:])])  # v6: more split points so a left-to-right / top-to-bottom order can be found
     for i, bl in enumerate(tries):
         im = base.copy()
-        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 5)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
+        try: lg = place_zones(im, bl, p['keepout'], GT(p), free_below=p.get('free_below'), pad=p.get('pad', 10)); lg = ([] if i == 0 else [f'variant {i}: {bl}']) + lg; break
         except SystemExit as e:
             if i == len(tries) - 1: raise
     BOXES[p['panel']] = BOXES.get('_last', []); LOG.append(f"P{p['panel']}: " + ' | '.join(lg))
