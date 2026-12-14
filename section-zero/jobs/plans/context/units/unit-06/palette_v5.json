@@ -1,0 +1,126 @@
+{
+ "_src": "seeded from plans/context/units/unit-06/slot_options_u06.py COLS/AX/GRID + radii (concept 0.03, axis 0.012, grid 0.0035); concept[12] pale yellow (0.95,0.95,0.6) saturation 0.368 < 0.45 standard, raised to (0.95,0.9,0.35) same hue family; v5 Blender seed must import this file, concept colours = approved U5 map hues until B060 regroup (CARRY_CHECK C5); concept-7 pink (1,0.55,0.75) saturation 0.450 borderline-fail in palette_check, raised to (1,0.5,0.72) sat 0.500",
+ "concept_radius": 0.03,
+ "axis": {
+  "color": [
+   0.75,
+   0.8,
+   0.9
+  ],
+  "radius": 0.012
+ },
+ "grid": {
+  "color": [
+   0.42,
+   0.44,
+   0.5
+  ],
+  "radius": 0.0035
+ },
+ "concepts": [
+  {
+   "name": "concept-1",
+   "color": [
+    0.95,
+    0.45,
+    0.4
+   ]
+  },
+  {
+   "name": "concept-2",
+   "color": [
+    0.55,
+    0.9,
+    0.35
+   ]
+  },
+  {
+   "name": "concept-3",
+   "color": [
+    0.35,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "name": "concept-4",
+   "color": [
+    1.0,
+    0.8,
+    0.3
+   ]
+  },
+  {
+   "name": "concept-5",
+   "color": [
+    0.8,
+    0.45,
+    0.95
+   ]
+  },
+  {
+   "name": "concept-6",
+   "color": [
+    0.3,
+    0.9,
+    0.85
+   ]
+  },
+  {
+   "name": "concept-7",
+   "color": [
+    1.0,
+    0.5,
+    0.72
+   ]
+  },
+  {
+   "name": "concept-8",
+   "color": [
+    0.95,
+    0.65,
+    0.3
+   ]
+  },
+  {
+   "name": "concept-9",
+   "color": [
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "name": "concept-10",
+   "color": [
+    0.75,
+    0.95,
+    0.5
+   ]
+  },
+  {
+   "name": "concept-11",
+   "color": [
+    1.0,
+    0.4,
+    0.55
+   ]
+  },
+  {
+   "name": "concept-12",
+   "color": [
+    0.6,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "name": "concept-13",
+   "color": [
+    0.95,
+    0.9,
+    0.35
+   ]
+  }
+ ]
+}

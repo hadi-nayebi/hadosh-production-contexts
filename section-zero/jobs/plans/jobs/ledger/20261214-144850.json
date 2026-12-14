@@ -1,0 +1,180 @@
+[
+ {
+  "job_id": "DASH-NOEMA-OVERFLOW-1329-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-NOEMA-OVERFLOW-1329-R.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-NOEMA-OVERFLOW-1329-R.md": [
+    0,
+    441
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit125 relane 4 claimable noema->dispatcher 52045/11236/11762/37837, noema claimable 80->76",
+  "enqueued_at": 1797277622.540016
+ },
+ {
+  "job_id": "ESC-AUD-MACHINE-ASR-PACE-1320",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51805.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1443-1214 verdict/redo",
+  "enqueued_at": 1797277624.1675622
+ },
+ {
+  "job_id": "VC-CHOREO-U02",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51366.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1443-1214 verdict/redo",
+  "enqueued_at": 1797277627.5608728
+ },
+ {
+  "job_id": "VC-CHOREO-U03",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51419.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1443-1214 verdict/redo",
+  "enqueued_at": 1797277630.7869983
+ },
+ {
+  "job_id": "DASH-FUTURE-READNOW-1343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/52386.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1443-1214 verdict/redo",
+  "enqueued_at": 1797277635.363781
+ },
+ {
+  "job_id": "VC-PLAYER-MAP-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54009.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1443-1214 verdict/redo",
+  "enqueued_at": 1797277638.95265
+ },
+ {
+  "job_id": "VC-CHOREO-U05",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/51525.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797277657.3471913
+ },
+ {
+  "job_id": "DASH-TEAMWORK-REVIEW-1446",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/54056.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint teamwork review row flag1354-2 terminal",
+  "enqueued_at": 1797277668.8548903
+ },
+ {
+  "job_id": "STORY-ORDER-1415",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "jobs/ctx/53409.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B057.md": [
+    103763,
+    103763
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797277689.7100053
+ },
+ {
+  "job_id": "SYNC-MERGE-1448",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53809.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1448",
+  "author": "ravi",
+  "files": [
+   "context/palette_check.py",
+   "context/units/unit-06/palette_v5.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 753,
+  "lines_removed": 610,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
