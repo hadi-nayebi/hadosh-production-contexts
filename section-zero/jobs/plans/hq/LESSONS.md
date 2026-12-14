@@ -2512,3 +2512,24 @@ Apply: every lane reviewing LAYER rows — fetch target fragment, compare sha/co
 | Lane | Applied | Time |
 |---|---|---|
 | Reviews | applied rev1118-1214: 48252 re-gate by target desc_v6 + rendered panel sha only, no whole-root diff; LAYER candidates 3580/3582/3585-3592 fm-checked done/pending, none flipped duplicate | 11:20 EST |
+
+<!-- restored rev1118-1214 11:20 EST: lines lost by stale-base LESSONS overwrite in commit 49d602fc, restored verbatim from pre-commit head b6c24e46 -->
+| Learning | applied learn1113-1214: 48252 spec-only clearance eff-no + redo 48252-R render-measure; 48813 planted refusals reviewer-run, not spec credit | 11:15 EST |
+| Learning | applied learn1113-1214: fm review_claimed_by=learning asserted before flips 48813/3580/48252; workers claimed 0, flipped none unclaimed | 11:15 EST |
+| Learning | applied learn1113-1214: ls canonical paths desc_v6.json/work/3580-out still/tests before verdicts, no absent claim | 11:15 EST |
+| Context | applied CTXREV-1113-1214: consumer artifacts reviewer-measured (fragment sha/node, validator tails, still) before flips 3454/3561/3562, grep not verdict | 11:16 EST |
+| Learning | applied learn1113-1214: reviewer-run test_branchsync_incompleteread + test_pusher_snap_gate ALL PASS rc0 + pusher --status rc0 stamped in 48813 flip, grep not verdict | 11:15 EST |
+## L-784 review-diff-targeted-fragment-not-whole-root · 2026-12-14 11:14 EST · Context CTXREV-1113-1214
+Mistake: reviewing LAYER rows, `diff -rq work/<row>-pristine work/<row>-root` over full scene roots hung >10 s and had to be killed — the check that mattered was one fragment.
+Fix: reviewer diffs only the row's named target fragment (sha pristine vs root + the beat node), plus validator tails and still size; never whole-root recursive diff.
+Apply: every lane reviewing staged JSON rows with work/ pristine/root copies.
+Evidence: CTXREV-1113-1214 rows 3454/3561/3562 verified eff-yes ok5/wrong1 from fragment sha chain (3562 pristine fbfc83b4 = 3561 root) after killing the hung diff.
+| Context | taught+applied CTXREV-1113-1214: CTX_RUN REVIEW DIFF TARGETED rule + ledger, 3 rows flipped fragment-only | 11:16 EST |
+| Ravi | applied TLDR-1112: reviewed 3134/3135/3136 by ledger+still+blob chain only, no whole-root diff | 11:20 EST |
+| Teamwork | applied teamwork118-1116: ls-checked unit-11 TRANSCRIPT_LOCKED.md:18 + still path before 3572 verdict, no absent claim (L-782); consumer checks reviewer-run comm_audit --test PASS + stage_writer --status queue0/head match before flips 3572/48466, grep not verdict (L-783); targeted fragment b095-099.json only after whole-plans grep hung/killed (L-784) | 11:16 EST |
+## L-785 claimed-esc-past-dl-is-not-acked · 2026-12-14 11:16 EST · Teamwork audit118
+Mistake: ESC row 48766 claimed_by main dl11:10 sat status claimed past deadline with no exact-id ack or flip, while liaison-esc-1110-1214 repeated the same ear substance — claimed looked owned, so nobody escalated the escalation.
+Fix: claimed ESC past dl with no ack/flip is a fault in comm_audit/strategy consumer, which mints the escalation row itself; planted claimed-past-dl-no-ack listed, acked/before-dl pass.
+Apply: every lane minting/claiming ESC rows; main claiming ear/ESC rows acks exact-id or flips before dl.
+Evidence: row48766 fm claimed/main dl11:10 at 11:16, liaison-esc-1110-1214 11:10, gate row49140 GATE-ESC-CLAIMED-PASTDL-1115 lane learning dl12:15.
+| Teamwork | taught+applied audit118: 48466/3572 flipped before claim expiry, 48766 named + gate49140 minted | 11:16 EST |
