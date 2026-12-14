@@ -431,3 +431,44 @@ Proof: validate_scene.py --no-smooth on work/34693-root exit 0,
 **SUMMARY 0 errors, 50 warnings; 195 beats** (held B012/B018 warnings
 gone; silent-tail WARNs remain on padded files, informational).
 Gate re-audit still owed after staging lands + promotion to live.
+
+## Row 34740 AUDIO-PULSE-LEGACY-23 — legacy pulses anchored 2026-12-14 02:54 EST
+
+All 23 legacy pulse signals (24 firings; pulse-8-b012-15 fires on B013 and
+B015) now anchor as at={beat, word_id, offset_s}; with B038's 7 the film has
+30 anchored pulse signals, **legacy_pulses=0**. Word tables (words[] {id
+Bxxx.wNN, word, onset_s}, onset_s beat-local) added to the 20 beats that had
+legacy pulses: B007 B010 B012 B013 B014 B015 B017 B020 B021 B022 B024 B025
+B029 B030 B032 B035 B037 B039 B041 B042 (B041/B042 tables in b040-045.json,
+their pulse signals live in b036-040.json). 16 now-unused say-* cues removed
+(w30-kayak kept: picture nodes still use it).
+
+Method: onsets regenerated per-file faster-whisper base.en word timestamps on
+the playing take (ravi everywhere except B032 sentences 1-4 hadi + sentence 5
+ravi, the MIXED picks); onset_s = clip at - asset speech_s[0] + ASR word
+start, first word of each clip onset_s = clip at (ASR clips its first start
+to 0; at = speech onset). The old concat onset tables were ~0.3 s late vs the
+waveform-measured pulse peaks and were not used. Built on current staging
+rem with row 34693's queued fragments as base for b006-010/b011-015/
+b016-020/b031-035 (its B007 boundary move and B032 re-spacing are in the
+tables: B007 words onset 1.94 in the new src frame, peak 2.0). ASR word
+counts == narration tokens on all 20 beats (B014 tail hallucination past
+"canoes?" ignored). Pulse word choices from the signals' mention fields
+(e.g. pulse-8 = B013.w06 Eight + B015.w13 eight, pair pulse = B030.w21
+kayak, guide = B017.w14 size). offset_s = old peak - word onset, range
+-0.074..+0.233 (largest pulse-galleon-b022 B022.w04 +0.233, ASR boundary
+early; most <0.15, stressed-syllable peaks).
+
+Proof on work/34740-root (195 beats): validate_compartments.py exit 0,
+0 errors/15 warnings, INFO anchored_pulses=30 legacy_pulses=0;
+validate_scene.py --no-smooth exit 0, SUMMARY 0 errors/50 warnings (same
+warnings as row 34693's tree). Resolved at (src0 + onset_s + offset_s -
+attack) == old legacy at exactly, diff 0.0 s x24 firings, so resolved peaks
+unchanged (done-when was within 0.2 s). Enqueued stage_writer queue
+1797234884664-AUDIO-PULSE-LEGACY-23, 8 fragment files based on pristine
+(34693 queued copies + staging rem), spool sha != base sha 8/8, spool ==
+root 8/8. Onset files plans/context/audio/onsets/<beat>.json stamped
+pulse_anchor ANCHORED row 34740 for the 20 beats. No live/GitHub.
+Gate re-audit still owed after staging lands + promotion to live; remaining
+gate blockers per re-audit: 34787 B103.4 ear/swap (main), 19720 music
+(main, ear), promotion (main).

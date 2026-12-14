@@ -123,7 +123,7 @@ label) are untouched by this row.
 ## Pause/music slice — exec0241-1214 (2026-12-14 02:45 EST, ahead of dl03:20)
 Source muse/sz-next 8e7b71cb: b036-040.json 308175B blob b1f2ca8afd19, b040-045.json 41936B blob 321302611d19. B041-B048 untouched (read B040 only from second fragment).
 B040 gap CLOSED as diagnosis: beat present in b040-045 (src [287.040484,289.976484] dur_s 3.118667, voice-b040 at 0.32 gain 0.929 asset dur 2.218917 speech [0.0,2.21]) exactly as row 31126 measured; adding B040 to b036-040 would duplicate. No staging edit.
-Measured speech gaps (speech end local = clip at + asset speech_s[1]; next onset = next clip at + speech_s[0]; tail = compartment len - speech end). pause_after_s equivalents are DERIVED, not stored: schema allows exactly one of src/hold_s/lead_s and tail sits inside compartment length, so storing pause_after_s beside src would double-count (31126 B040 form). No timing tuning (Hadi 15:18).
+Measured speech gaps (speech end local = clip at + asset speech_s[1]; next onset = next clip at + speech_s[0]; tail = compartment len - speech end). pause_after_s equivalents are DERIVED, not stored: schema allows exactly one of src / hold_s / lead_s and tail sits inside compartment length, so storing pause_after_s beside src would double-count (31126 B040 form). No timing tuning (Hadi 15:18).
 | beat | len_s | voice at | speech end | tail_s | next onset | speech gap |
 |---|---|---|---|---|---|---|
 | B036 | 5.737 | 0.098342 | 4.318 | 1.419 | B037 0.390 | 1.809 ⚠ >1.2 |
@@ -134,3 +134,29 @@ Measured speech gaps (speech end local = clip at + asset speech_s[1]; next onset
 PACING gaps 0.6-1.2 target 0.8-1.0: B036/B037/B038 breaks recorded PROPOSED raw, maturity raw, fix is a Ravi/Hadi timing decision not Execute tuning.
 Music: b036-040 tracks={} still, no music clip in audio_runs B036-B040 — one-music-track gap STANDS, anchor owed Ravi (which track/anchor beat), Execute cannot invent score.
 Verdict: row 18859 stays claimed NOT done-unreviewed; remaining = music anchor + U03/U04 label decision + different-worker review of this slice. gaps_closed=0 json_writes=0.
+
+## Music anchor ruling — ESC-MUSIC-ANCHOR-0250 row 35041 (2026-12-14 02:54 EST, dl03:20)
+RULING (Ravi-owed, sourced — Execute invents nothing): the ONE music bed for the
+whole film, B036-B040 included, is asset `workshop-score` =
+`assets/audio/score/workshop-score.mp3`, sha256
+e05ebab7e7e14eeb2c9e666b5099a69dd2064fcfdca926ba3992a0d9bd7ff63b (262.03 s,
+48 kHz stereo 320 kbps; file verified present locally, sha matches the root
+asset definition). It lives at ROOT level (`music{asset, gain 0.06, grid,
+plan, duck, edits}` in section-zero-b001-035.final.json), NOT in any beat
+fragment — so `tracks={}` / no music clip in b036-040.json is CORRECT form,
+not a gap: adding a music clip/track to the fragment would duplicate the one
+track and break the one-bed rule.
+Beat anchors (root `music.plan`, already decided): start_bar 1 at film start
+(B001); section anchors B049→bar 9, B078→bar 45, B087→bar 9, B095→bar 45;
+ending bars 69-74. B036-B040 sits inside the continuous generated edits
+(bars 1-68, then bar-line fill) and needs NO new anchor and NO new track.
+Sources: Hadi 2026-12-10 13:55 one music bed, bar-line edits, auto-duck
+(root `music.why`; plans/CONTEXT.md:151); no longer/other score exists and
+the cut itself looped this file after 4:00 (plans/observe/OBS_score-after-4min.md
+§0, correlation to 0.997); grid 67.994 BPM, bar 3.529739 s, sections 9/45/65/69.
+Execute instruction for 18859: close the music gap with this ruling; do NOT
+add fragment music. Only remaining music work is mechanical and root-level:
+whenever beat times/duration change, regenerate `music.edits` with
+tools/music_fill.py --write in the same staging commit (root `music.plan.rule`;
+validator fails on stale edits) — never hand-edit edits, never invent score.
+Music-gap verdict for 18859: CLOSED by named asset+anchor above.

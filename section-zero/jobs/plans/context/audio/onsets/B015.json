@@ -316,5 +316,20 @@
     }
    }
   }
- ]
+ ],
+ "pulse_anchor": {
+  "status": "ANCHORED row 34740 AUDIO-PULSE-LEGACY-23: 1 pulse firing(s) on B015 store at={beat,word_id,offset_s} in staging fragments; beat words table added (B015.wNN, onset_s beat-local); resolved peak identical to old legacy at (diff 0.0 s); validator INFO anchored_pulses=30 legacy_pulses=0",
+  "method": "word onsets regenerated per-file faster-whisper base.en on the playing take (ravi; B032 hadi sentences 1-4 + ravi sentence 5): onset_s = clip at - asset speech_s[0] + ASR word start, first word of each clip onset_s = clip at (ASR clips first start to 0, at = speech onset). Old concat onset tables in this file are superseded for anchoring (systematically ~0.3 s late vs waveform-measured pulse peaks).",
+  "pulses": {
+   "pulse-8-b012-15": {
+    "word_id": "B015.w13",
+    "word": "eight.",
+    "word_onset_s": 3.572,
+    "peak_beat_local_s": 3.6721,
+    "offset_s": 0.1001
+   }
+  },
+  "row": "34740 AUDIO-PULSE-LEGACY-23",
+  "stamped": "2026-12-14 02:54 EST"
+ }
 }

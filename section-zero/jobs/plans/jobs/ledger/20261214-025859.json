@@ -1,0 +1,200 @@
+[
+ {
+  "job_id": "ESC-B026-INPUTS-0250",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-B026-INPUTS-0250.md",
+   "context/units/unit-03/B026_B035_INPUTS_DRIVE.md",
+   "jobs/ctx/35001.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-B026-INPUTS-0250.md": [
+    0,
+    1048
+   ],
+   "B026_B035_INPUTS_DRIVE.md": [
+    0,
+    3909
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B026-B030+B035 render inputs landed Drive 18G-CJ9kG + manifest + HQ; Ravi-VM render proof P10/P11/P18/P19/P29 FAILs exact",
+  "enqueued_at": 1797234917.1985292
+ },
+ {
+  "job_id": "ESC-MUSIC-ANCHOR-0250",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-MUSIC-ANCHOR-0250.md",
+   "context/reports/SKEL-U03-AUDIO.md",
+   "jobs/ctx/35041.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-MUSIC-ANCHOR-0250.md": [
+    0,
+    1454
+   ],
+   "SKEL-U03-AUDIO.md": [
+    9690,
+    11525
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row35041: one bed workshop-score sha e05ebab7 root-level, anchors B001 bar1/B049 bar9, b036-040 tracks={} correct, music gap closed in SKEL-U03-AUDIO report",
+  "enqueued_at": 1797234917.7694516
+ },
+ {
+  "job_id": "ESC-DRIVE-SEND-0250",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-DRIVE-SEND-0250.md",
+   "hq/noema/drive_send.py",
+   "hq/noema/pull_hq.sh",
+   "jobs/ctx/35081.md"
+  ],
+  "lines_added": 286,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-DRIVE-SEND-0250.md": [
+    0,
+    1457
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "land drive_send.py+pull_hq.sh in plans/hq/noema (L-722), selftest rc=0 collision rejected, local-only count 2+2 posted",
+  "enqueued_at": 1797234928.228846
+ },
+ {
+  "job_id": "AUDIO-PULSE-LEGACY-23",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B007.json",
+   "context/audio/onsets/B010.json",
+   "context/audio/onsets/B012.json",
+   "context/audio/onsets/B013.json",
+   "context/audio/onsets/B014.json",
+   "context/audio/onsets/B015.json",
+   "context/audio/onsets/B017.json",
+   "context/audio/onsets/B020.json",
+   "context/audio/onsets/B021.json",
+   "context/audio/onsets/B022.json",
+   "context/audio/onsets/B024.json",
+   "context/audio/onsets/B025.json",
+   "context/audio/onsets/B029.json",
+   "context/audio/onsets/B030.json",
+   "context/audio/onsets/B032.json",
+   "context/audio/onsets/B035.json",
+   "context/audio/onsets/B037.json",
+   "context/audio/onsets/B039.json",
+   "context/audio/onsets/B041.json",
+   "context/audio/onsets/B042.json",
+   "context/reports/AUDIO-BASE-100.md",
+   "context/reports/AUDIO-PULSE-LEGACY-23.md",
+   "jobs/ctx/34740.md"
+  ],
+  "lines_added": 452,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "AUDIO-BASE-100.md": [
+    29303,
+    31922
+   ],
+   "AUDIO-PULSE-LEGACY-23.md": [
+    0,
+    2124
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "legacy pulses anchored: word tables 20 beats, anchored_pulses=30 legacy_pulses=0, peaks diff 0.0, enqueue 1797234884664",
+  "enqueued_at": 1797234950.0337956
+ },
+ {
+  "job_id": "GATE-STRATEGY-INFLOW-0213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34145.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes row34145 re-ran --test PASS",
+  "enqueued_at": 1797234976.956491
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT86-1213-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/25129-R.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW 25129-R effective yes ok4 wrong1: 12314 review-failed claimed_by dispatcher, 12590/13342 done, audit correction grep-back",
+  "enqueued_at": 1797234983.386706
+ },
+ {
+  "job_id": "N-255-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4045.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW 4045 effective yes: 5 N-255-R bullets re-measured vs spatial.py:9,18 scene.py:113 locked:11",
+  "enqueued_at": 1797234984.5924928
+ },
+ {
+  "job_id": "TLDR-0212-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/34232.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 34232 eff-yes ok4/wrong0",
+  "enqueued_at": 1797234989.0428457
+ },
+ {
+  "job_id": "SYNC-MERGE-0258",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1906.md",
+   "jobs/ctx/34192.md",
+   "jobs/ctx/34526.md",
+   "jobs/ctx/TLDR-0246-1214.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
