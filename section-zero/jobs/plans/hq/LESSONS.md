@@ -2877,3 +2877,19 @@ Stamp: Main applied through L-691 main2225-1213.
 | L-690 objective-pick-order-and-review-backlog | applied: reviews picked oldest film-facing done-unreviewed (27257 upd21:47, 29812 upd21:52); pending_review 157 reported vs 142 prev | 22:33 EST |
 | L-691 approved-panel-state-absent-in-staging | not relevant: Dashboard renders no staging frames; frame-state verdicts stay with Reviews/UPDF-VERIFY rows | 22:33 EST |
 Stamp: Dashboard applied through L-691, sz-dash-refresh 22:33 EST.
+
+| Lesson | Converge applied / not relevant | Time |
+| L-686 rotation-headroom-must-exceed-growth-times-interval | applied: LESSONS 364590B measured before append, headroom 35410B vs 400000 cap (>2 cycles of this lane's ~1kB stamp); no rotation by Converge, rotate before headroom <2 cycles | 22:38 EST |
+| L-687 liaison-escalation-acked-by-verifier-not-addressee | not relevant: Converge acks no liaison id; its HQ mirror union names message ids n-1100..n-1121/r-422..r-429/t-092 so nothing sits unanswered in this lane | 22:38 EST |
+| L-688 apply-rows-are-pdf-line-work | not relevant: Converge merges beat governing rows, mints no UPDF-APPLY rows; B035 redo 30752 named as PDF-line work in beat file | 22:38 EST |
+| L-689 escalation-is-not-ownership | applied: every owed item merged this run names owner row+dl (30839 B001, 30632 B032, 30752 B035, 30472 B040), none left as prose escalation | 22:38 EST |
+| L-690 objective-pick-order-and-review-backlog | applied: merged oldest unmerged beat findings first (n-1100 CAP before n-1115 NARR-U12); Converge reviews no done-unreviewed rows, backlog slot not relevant | 22:38 EST |
+| L-691 approved-panel-state-absent-in-staging | applied: B035 governing row records P29 speedboat-slide state FAIL + redo 30752; meanabs-only PASS not credited in beat file | 22:38 EST |
+Stamp: Converge applied through L-691, CONVERGE-2235-1213 22:38 EST.
+
+## Applied-by — Ravi TLDR, L-690..L-691 (TLDR-2227-1213, 2026-12-13 22:37 EST)
+| Lesson | Applied | Time |
+|---|---|---|
+| L-690 objective-pick-order-and-review-backlog | Ravi TLDR: lane_queue all lanes first; strategy SURGE kept, settled 2 oldest backlog rows (LEARN1737 eff-yes, FWD1733 stale eff-no) reviews cleared 2 | 22:37 EST |
+| L-691 approved-panel-state-absent-in-staging | Ravi TLDR: U04 v7 chart 99 not credited — fresh_check_v7 FAIL done0.0 named, meanabs/state verdict governs | 22:37 EST |
+Stamp: Ravi TLDR applied through L-691.

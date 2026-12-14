@@ -1,0 +1,52 @@
+# VISUAL STORY
+
+Unit 5, B048–B056, about 58 s on the staging clock (312.0–369.8 s). The new beats B049.1, B052.1 and B053.1 have proposed slots. Times inside a beat are beat-local. Panels marked TARGET are the picture the film must reach (Hadi 2026-12-13 21:41/21:52, FLAGS_V5.md). The other panels are the v5 storyboard, and their balloons are unchanged. v6b (fix round 1 of the independent check): every sentence below names the panel that shows it; a fix with no panel yet is marked PLANNED (no panel yet, flag F#), so the narration never claims a picture that is not in this PDF.
+
+## B048 → B049 · into the computer (0.0–7.6 s)
+The camera has travelled along the workshop table to the small cream retro computer. In one continuous push the screen grows until its dark glass becomes the whole frame. The single soft dot in the middle of the screen never stops: on the same ease as the camera it opens into the first photograph, the size × history print of the tray. The print settles centre frame in the dark void, cream border, softly glowing. The cut held the dot for about three seconds and then popped a tile in; that hold is removed. "Remember this photograph?" lands as the print reaches full size.
+
+## B049 → B049.1 · the photo's arrows come out (7.6–15.8 s)
+The camera moves closer and squares up over the print. The thirteen printed arrows are traced by lit tubes that lift a hair off the paper, exactly on the printed lines, from the printed origin (P101). The photo's own cream tags lift with them and sit on top, so no arrowhead covers a word (P101), and they keep riding with their tips once the paper is gone (P107, dimmed to about half). "Two numbers, one for size and one for history" is carried by the printed axes still under the tubes. On "Together they gave each word a direction" the paper background fades to a quarter and then away. Only its arrows stay, unmoved, in the same orientation: no flip, no re-layout (P102, P103). In the silent B049.1 beat the camera eases from top-down to an oblique low angle, so the thirteen arrows are seen as objects in space for the first time (P107 shows where the ease lands).
+
+## B050 · speed, the second photograph (0–6.9 s)
+A thin lit speed axis grows up out of the origin on "its own axis". The 3D arrangement is turned to the viewpoint of the second photograph, the speed print from the workshop: one camera fitted to the print (fit_p120.json), so the print's origin is our 3D origin and each of the 13 printed tips is one of our tips. The print appears with our lit arrows lying exactly on its arrows, fades, and goes, and the arrows stay (P120, four steps). "Lifted some arrows above the plane and sent others below it" plays as the fast designs rise and the slow ones sink from their flat positions (P7 shows the v5 version). PLANNED (no panel yet, flag F5): a low side camera so up and down read as up and down, with a faint ghost kept only for the three fastest and three slowest.
+
+## B051 · each boat at its tip (0–6.5 s)
+One continuous orbit carries the camera from the speed-print view to a three-quarter view (P121, three frames of one move). The cream tags sit just past their own cone heads and never jump. Three thin dim lit axes name size, history and speed at the end of the move (P121, frame 3). "But what makes them all boats?" ends on the whole set, tags dimming.
+
+## B052 · one more direction (0–6.1 s)
+The camera swings onto the axis of the new direction: the same arrows, now seen head-on from beyond their tips, which is the second photograph's pattern. The shared origin starts to recede straight back (P10, P11). PLANNED (no panel yet, flag F8): a ghost of the workshop print's frame surrounds the fan and dissolves outward on "In here, there is".
+
+## B052.1 · the slow reveal (~10 s, proposed slot)
+"Look closer": a three-second push-in on the held tips. The camera eases about nine degrees off the axis. The shafts show depth and run back behind the tips toward a vanishing point, with no glow anywhere they converge (P123; v5's P13 still shows the hub this removes). "Their origin is much, much farther away": the far origin glows small on the left of frame.
+
+## B053 · the sideways turn, zoom out then in (0–5 s)
+The camera pulls WAY back to a side view of the whole shaft. The bundle is about a hundred units long, and the tips differ by about three percent of that: one needle, one direction. That is the deliberate zoom-out, the moment to minimise variation. Then the camera dollies back in to the tips, where the small separation the far shot hid becomes readable.
+
+## B053.1 · straight or local (0–14 s, proposed slot)
+From the far side shot, "As straight lines from the distant origin" shows every shaft as one straight bundle. On "Or curving in toward a local origin" a second marker splits off the distant origin. It looks the same as the origin but is slightly ghosted, and it glides up the shared shaft toward the tips in one continuous move. Behind it the bundle stays a single straight line. Ahead of it the arrows restart from the marker and fan out sharply. On "the one every three-dimensional view needs, where they differ only at their tips" the camera settles on the marker. The thirteen short arrows fan in their three local directions, and a faint dashed line keeps the straight shared run visible behind. On "We'll stay with the straight lines" the marker slides back into the distant origin, the fan collapses and the bundle is straight again.
+
+## B054 · same way all along (0–6.9 s)
+Head-on at the tips with their tags: on the tray the tips looked far apart (P19). The camera pulls back and "They've been pointing the same way all along" plays over one narrow bundle (P20, v5 view). PLANNED (no panel yet, flags F13 and F11): a faint ghost of the first print behind the head-on tips, and the pull-back landing on the SAME far side shot as B053 (P105/P110), origin left.
+
+## B055 · the average, boatness (0–8.3 s+)
+In the far side shot the thirteen coloured arrows are dimmed and a warm-white average runs through the middle of the bundle (P131). PLANNED (no panel yet, flag F14): the average visibly growing from the origin, thicker than the others, while the thirteen ease to sixty percent. Across the top of the frame, wire diagrams of the thirteen boats stream right to left while the whole shaft holds. "We'll call it boatness" lands as the LAST wire boat passes top-centre: a cream "boatness" tag appears under it, and a dashed leader drops to the average arrow's tip. The camera moves in for the made-up-word aside. A handwritten "a made-up word" note sits beside the tag. kind·ness, dark·ness and boat·ness stack as a column with the ·ness parts aligned, boat· glowing as the odd one out (P133). PLANNED (no panel yet, flag F16): on "Hold on to that word" the boatness tag keeps a small steady glow and pulses once.
+
+## B056 · back to the local origin (0–6.6 s)
+The camera sits just past the tips beside the average arrow, looking back down it. The same ghosted marker as B053.1 reappears near the tips, the only glow in frame (P114). Its fan opens and, as the shafts line up head-on, spreads into the second photograph's pattern. A ghost of that print fades in under the tips for about a second and then out (P141). That is the hand-off to Unit 6, which opens at the local origin.
+
+# WHY IT WORKS
+
+The unit's job is to turn two familiar workshop pictures into objects the viewer can walk around, and then to show that thirteen boats which looked different all point one way. Hadi's v5 verdict was that the elements were fine but the story was weak. Every target serves one thread: the viewer must never lose the sense that these are the same arrows.
+
+Entering on one continuous move (P100) makes the computer a continuation of the workshop, not a new place. The dot IS the photograph arriving, so "Remember this photograph?" is answered by the picture as the words land.
+
+Extracting the arrows from the print without moving or flipping them (P101–P103, P107, P120) is the core recall. The words only say "we gave each word a direction". The picture proves those directions are the very lines we drew on the tray (P101 registered on the print data) and on the speed print (P120, a camera fitted to the print so our tips land on its printed tips), now freed from the paper. Dissolving the background on the silent beat gives the lift its own breath.
+
+The deliberate zoom grammar (P105/P106) carries what the narration says in seven words: "most of each arrow runs together". Far out, the deviation is about 3% and the bundle is one needle. Close in, the difference lives only at the tips. The words name the idea and the camera distance measures it.
+
+The marker split (P110–P114) plants the most important picture in the episode without one extra word. Unit 5 says "local origin"; the picture shows the arrows really are straight in a bigger space, sharing one long run and differing only at the tips, where a second origin magnifies them. Unit 10 names it: B088.2 "To show more, we move the origin", B088.3 "phantom origins … like the ones we used for boats and houses", and B088.6 "still one straight direction". B088.3's recall works only if Unit 5 showed THIS marker, so the identical marker look (same glow, slightly ghosted) is the link across the two units. Unit 5 says "local", Unit 10 says "phantom", and the visual identity carries it. Any wording alignment is a later ALT. B056 brings the same marker back, so "toward the local origin" pays off the B053.1 setup instead of contradicting "We'll stay with the straight lines".
+
+The boatness stream (P131/P132) keeps "these are boats" in view while the abstraction peaks. The word landing as the last boat passes makes boatness feel like what is left when every boat has gone by: the shared part, named. The ·ness column (P133) turns the joke into a picture: boat· is visibly the odd one in a column of qualities. The persistent glow on "Hold on to that word" is PLANNED (no panel yet, flag F16); together they make the visual hook that Unit 10 (B091.2 "Boatness, houseness") can recall.
+
+Finally, the photo ghost at B056 (P141, second print under the opened fan) makes "the pattern from our second photograph comes back into view" a show-and-prove moment: the viewer sees the same pattern come back. The matching first-print ghost at B054 is PLANNED (no panel yet, flag F13); once built it does the same for "On the tray, those tips looked far apart".

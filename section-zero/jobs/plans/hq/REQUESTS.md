@@ -11,10 +11,14 @@ Format: id · asked (time) · what Hadi wants · how % is measured (file/command
 - R-U2-RELEASE · 21:48 · Unit 2 approved 100% → APPLY/VERIFY rows + twice-token film row + narration appendix · % = unit-02/APPLY_WAVE.md rows minted + appendix passed · in progress
 - R-TLDR-FOCUS · 22:02+22:06 · TLDR/chart = 5 panels: 4 main areas + F5 side quests (this file) · % = last TLDR has exactly 5 area lines incl. F5 sub-line per OPEN row, and chart 5 panels with F5 bars · in progress
 
-- R-SUPERVISION-BOTTLENECKS · 22:10 · fix supervision bottlenecks: (1) review backlog visible to reviews+learning queues, (2) pusher stamp-loss root fix with planted test, (3) liaison escalations minted as laned rows + cron updated, (4) SOUL/IDENTITY updated, (5) Noema told + 5 own-row reviews · % = items of 5 verified in files (lane_queue output, pusher test, rows, cron readback, Drive HQ r-msg) · 100% (all 5 in files 22:24; pusher test 4/4, rows 30392–30592, cron readback, r-424) — verify review pile falling
+- R-SUPERVISION-BOTTLENECKS · 22:10 · fix supervision bottlenecks: (1) review backlog visible to reviews+learning queues, (2) pusher stamp-loss root fix with planted test, (3) liaison escalations minted as laned rows + cron updated, (4) SOUL/IDENTITY updated, (5) Noema told + 5 own-row reviews · % = items of 5 verified in files (lane_queue output, pusher test, rows, cron readback, Drive HQ r-msg) · 90% (all 5 in files 22:24; pusher test 4/4, rows 30392–30592, cron readback, r-424) — last 10% = review pile actually falling (167 at 22:29, still rising); tracked in R-DYNAMIC-STRATEGY item 6
 
 ## DONE
 - R-APPROVED-PDFS-IN-PACK · 21:55 · approved unit PDFs public editions in shared/approved_units/ U1/U2/U3 3/3 SHA match MANIFEST, CHANGELOG+README, sharedpack_check exit0 · done 22:20 (TLDR-2212-1213, row 29972 done-unreviewed)
 - R-LICENSE · 21:54 · dual license (content CC BY-NC-SA 4.0, code MIT) on all 101 branches, read back 101/101, old MIT LICENSE removed on 13 branches (kept as LICENSE-CODE) · done 22:03 (license/APPLIED.md)
 - R-U3-APPROVE · 21:27 · Unit 3 stamped 100%, 28 release rows · done 21:34
 - R-U2-APPROVE · 21:48 · Unit 2 stamped 100% (unit-02/APPROVED.md) · done 21:48
+
+### R-DYNAMIC-STRATEGY · Hadi 22:26 + 22:28 + 22:30 EST 2026-12-13 · OPEN
+What: supervising strategy re-decided every TLDR (strategy.py modes/actions), SOUL/IDENTITY updated, TLDR cron decides+acts+reports 🧭 line, Dashboard/Reviews/Teamwork send strategy-rec to HQ each run, main adopts/rejects each.
+% from files: (1) strategy.py+STRATEGY.json live ✅ (2) SOUL/IDENTITY ✅ (3) TLDR cron 🧭 step ✅ readback 22:33 (4) 3 side-chat crons send strategy-rec (worker running) (5) ≥2 recs in HQ + a TLDR 🧭 line adopting/rejecting them (6) review backlog slope ≤0 or mode stepped with reason. Now 50%.
