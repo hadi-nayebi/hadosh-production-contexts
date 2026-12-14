@@ -1,17 +1,17 @@
 {
- "t": "2026-12-14 04:34",
- "backlog": 17,
- "backlog_with_target": 17,
+ "t": "2026-12-14 04:43",
+ "backlog": 19,
+ "backlog_with_target": 19,
  "oldest_h": 0.4,
- "finished_1h": 71,
- "reviewed_1h": 54,
+ "finished_1h": 78,
+ "reviewed_1h": 59,
  "claimable": {
-  "context": 37,
+  "context": 27,
   "learning": 3,
-  "reviews": 7,
+  "reviews": 16,
   "noema": 248,
   "teamwork": 1,
-  "dispatcher": 8
+  "dispatcher": 10
  },
  "esc_overdue": 0,
  "esc_unclaimed": [
@@ -20,239 +20,115 @@
    "id": "ALARM-CLOSE-8-0315",
    "lane": "dispatcher",
    "dl": "04:15",
-   "mins": -19
-  },
-  {
-   "row": "20308",
-   "id": "SKEL-U04-CAPTION-KEYS",
-   "lane": "noema",
-   "dl": "04:40",
-   "mins": 6
+   "mins": -29
   },
   {
    "row": "19273",
    "id": "AUDIO-U07-PAUSE",
    "lane": "main",
    "dl": "04:45",
-   "mins": 11
+   "mins": 1
   },
   {
    "row": "30352",
    "id": "MAIN-OWED-2213",
    "lane": "main",
    "dl": "04:45",
-   "mins": 11
+   "mins": 1
   },
   {
    "row": "33985",
    "id": "ESC-B099-INTEGRATE-0200",
    "lane": "main",
    "dl": "04:45",
-   "mins": 11
+   "mins": 1
   },
   {
    "row": "31642",
    "id": "GAPCLOSE-EXEC2121-1213-R",
    "lane": "noema",
    "dl": "04:50",
-   "mins": 16
+   "mins": 6
   },
   {
    "row": "18859",
    "id": "SKEL-U03-AUDIO",
    "lane": "noema",
    "dl": "04:50",
-   "mins": 16
+   "mins": 6
   },
   {
    "row": "40051",
    "id": "SKEL-U04-CAPTION-RELEASE-0430",
    "lane": "noema",
    "dl": "04:55",
-   "mins": 21
+   "mins": 11
   },
   {
-   "row": "35997",
-   "id": "UPDF-APPLY-U04-3",
-   "lane": "context",
+   "row": "20308",
+   "id": "SKEL-U04-CAPTION-KEYS",
+   "lane": "noema",
    "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36037",
-   "id": "UPDF-APPLY-U04-4",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36077",
-   "id": "UPDF-APPLY-U04-5",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36117",
-   "id": "UPDF-APPLY-U04-6",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36157",
-   "id": "UPDF-APPLY-U04-7",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36197",
-   "id": "UPDF-APPLY-U04-8",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36237",
-   "id": "UPDF-APPLY-U04-9",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36277",
-   "id": "UPDF-APPLY-U04-10",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36317",
-   "id": "UPDF-APPLY-U04-11",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
-  },
-  {
-   "row": "36357",
-   "id": "UPDF-APPLY-U04-12",
-   "lane": "context",
-   "dl": "05:00",
-   "mins": 26
+   "mins": 16
   },
   {
    "row": "36397",
    "id": "UPDF-APPLY-U04-13",
    "lane": "context",
    "dl": "05:00",
-   "mins": 26
+   "mins": 16
   },
   {
    "row": "39851",
    "id": "ESC-B049-BASE-0430",
    "lane": "dispatcher",
    "dl": "05:00",
-   "mins": 26
+   "mins": 16
   },
   {
    "row": "39891",
    "id": "ESC-FROZEN-QUEUE-0430",
    "lane": "dispatcher",
    "dl": "05:00",
-   "mins": 26
+   "mins": 16
   },
   {
    "row": "39931",
    "id": "ESC-B026-SHIFT-0430",
    "lane": "dispatcher",
    "dl": "05:00",
-   "mins": 26
+   "mins": 16
   },
   {
    "row": "39971",
    "id": "ESC-B021-VERIFY-0430",
    "lane": "dispatcher",
    "dl": "05:00",
-   "mins": 26
+   "mins": 16
   },
   {
    "row": "40011",
    "id": "ESC-G4-LAND-0430",
    "lane": "dispatcher",
    "dl": "05:00",
+   "mins": 16
+  },
+  {
+   "row": "38284",
+   "id": "PUSHER-INCOMPLETEREAD-0405",
+   "lane": "dispatcher",
+   "dl": "05:05",
+   "mins": 21
+  },
+  {
+   "row": "40211",
+   "id": "ESC-FM-UNDATED-0440",
+   "lane": "dispatcher",
+   "dl": "05:10",
    "mins": 26
   }
  ],
  "oldest10": [
-  {
-   "row": "38077",
-   "id": "ESC-B099-VALIDATORS-0400",
-   "lane": "dispatcher",
-   "beat": "B099",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "live unit-12 compartment B099 manifest (validators)",
-   "updated": "2026-12-14 04:10 EST",
-   "age_h": 0.4
-  },
-  {
-   "row": "38117",
-   "id": "ESC-FM-MERGE-0400",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/jobguard.py + plans/context/tests/test_stamp_loss.py",
-   "updated": "2026-12-14 04:12 EST",
-   "age_h": 0.4
-  },
-  {
-   "row": "38157",
-   "id": "ESC-MUSIC-REANCHOR-0400",
-   "lane": "dispatcher",
-   "beat": "B066",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "music anchor (beat-ID anchored) + unit-07 B066 pause values",
-   "updated": "2026-12-14 04:12 EST",
-   "age_h": 0.4
-  },
-  {
-   "row": "38197",
-   "id": "ESC-U04-VALIDATOR-0400",
-   "lane": "dispatcher",
-   "beat": "B036",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "ravi",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "plans/context/reports/SKEL-U03-AUDIO.md (U04 slice)",
-   "updated": "2026-12-14 04:12 EST",
-   "age_h": 0.4
-  },
   {
    "row": "36757",
    "id": "ANCHOR-U04-P9",
@@ -269,7 +145,7 @@
    ],
    "target_file": "plans/context/B041.md",
    "updated": "2026-12-14 04:18 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
    "row": "37677",
@@ -286,7 +162,7 @@
    ],
    "target_file": "system/scenes/section-zero/b036-040.json + b040-045.json (muse/sz-next) via stage_writer.py",
    "updated": "2026-12-14 04:18 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
    "row": "36797",
@@ -304,7 +180,7 @@
    ],
    "target_file": "plans/context/B042.md",
    "updated": "2026-12-14 04:19 EST",
-   "age_h": 0.3
+   "age_h": 0.4
   },
   {
    "row": "35877",
@@ -321,7 +197,7 @@
    ],
    "target_file": "plans/shared/approved_units/unit-04.pdf + MANIFEST.md + plans/shared/CHANGELOG.md",
    "updated": "2026-12-14 04:21 EST",
-   "age_h": 0.2
+   "age_h": 0.4
   },
   {
    "row": "36837",
@@ -339,73 +215,145 @@
    ],
    "target_file": "plans/context/B043.md",
    "updated": "2026-12-14 04:21 EST",
+   "age_h": 0.4
+  },
+  {
+   "row": "36877",
+   "id": "ANCHOR-U04-P12",
+   "lane": "context",
+   "beat": "B043",
+   "status": "done-unreviewed",
+   "family": "UPDF-ANCHOR",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B043.md",
+   "updated": "2026-12-14 04:23 EST",
+   "age_h": 0.3
+  },
+  {
+   "row": "38971",
+   "id": "G4-CHOREO-U02",
+   "lane": "context",
+   "beat": "B009",
+   "status": "done-unreviewed",
+   "family": "UPDF",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md",
+   "updated": "2026-12-14 04:31 EST",
    "age_h": 0.2
   },
   {
-   "row": "39771",
-   "id": "G4-APPLY-0420",
-   "lane": "main",
-   "beat": "B001",
+   "row": "35957",
+   "id": "UPDF-APPLY-U04-2",
+   "lane": "context",
+   "beat": "B037",
    "status": "done-unreviewed",
-   "family": "SHAREDPACK",
+   "family": "UPDF-APPLY",
    "owner": "ravi",
-   "claimed_by": null,
+   "claimed_by": "dispatcher",
    "producer": [
-    "main",
+    "context",
+    "dispatcher",
     "ravi"
    ],
-   "target_file": "plans/shared/REVIEWS/GEMINI_V4_ITEMS.md",
-   "updated": "2026-12-14 04:21",
+   "target_file": "plans/context/B037.md",
+   "updated": "2026-12-14 04:34 EST",
    "age_h": 0.2
+  },
+  {
+   "row": "35917",
+   "id": "UPDF-APPLY-U04-1",
+   "lane": "context",
+   "beat": "B036",
+   "status": "done-unreviewed",
+   "family": "UPDF-APPLY",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B036.md",
+   "updated": "2026-12-14 04:35 EST",
+   "age_h": 0.1
+  },
+  {
+   "row": "35997",
+   "id": "UPDF-APPLY-U04-3",
+   "lane": "context",
+   "beat": "B038",
+   "status": "done-unreviewed",
+   "family": "UPDF-APPLY",
+   "owner": "ravi",
+   "claimed_by": "dispatcher",
+   "producer": [
+    "context",
+    "dispatcher",
+    "ravi"
+   ],
+   "target_file": "plans/context/B038.md",
+   "updated": "2026-12-14 04:36 EST",
+   "age_h": 0.1
   }
  ],
  "review_eligible": {
-  "context": 9,
-  "learning": 16,
-  "reviews": 17,
-  "noema": 16,
-  "teamwork": 17,
-  "dispatcher": 3
+  "context": 1,
+  "learning": 9,
+  "reviews": 9,
+  "noema": 9,
+  "teamwork": 9,
+  "dispatcher": 0
  },
- "backlog_flippable": 17,
+ "backlog_flippable": 18,
  "backlog_frozen": 0,
- "backlog_settled": 0,
- "load_ratio": 2.07,
+ "backlog_settled": 1,
+ "load_ratio": 2.37,
  "review_mode": "ELEVATED",
- "slope_per_h": -10.0,
- "projected_1h": 34,
- "stuck_runs": 0,
+ "slope_per_h": -5.3,
+ "projected_1h": 38,
+ "stuck_runs": 1,
  "alloc": {
-  "dispatcher_review_slots": 2,
+  "dispatcher_review_slots": 0,
   "lane_min_reviews": 1,
   "learning_teamwork_review_share": 0.5,
   "mint_production": "normal",
   "review_eligible": {
-   "context": 9,
-   "learning": 16,
-   "reviews": 17,
-   "noema": 16,
-   "teamwork": 17,
-   "dispatcher": 3
+   "context": 1,
+   "learning": 9,
+   "reviews": 9,
+   "noema": 9,
+   "teamwork": 9,
+   "dispatcher": 0
   }
  },
  "actions": [
   "STARVE teamwork: claimable 1 \u2192 main mints \u22652 atomic rows for teamwork this run, or points teamwork at reviews",
-  "FLOOD context: claimable 37 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
+  "FLOOD context: claimable 27 > 2 h of work \u2192 no new context rows; dispatcher overflow takes oldest",
   "FLOOD noema: claimable 248 > 2 h of work \u2192 no new noema rows; dispatcher overflow takes oldest",
-  "ESC-UNCLAIMED 24 deadline rows due \u226430 min with no claim: 35321(dispatcher dl04:15), 20308(noema dl04:40), 19273(main dl04:45), 30352(main dl04:45), 33985(main dl04:45), 31642(noema dl04:50), 18859(noema dl04:50), 40051(noema dl04:55), 35997(context dl05:00), 36037(context dl05:00) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)"
+  "ESC-UNCLAIMED 16 deadline rows due \u226430 min with no claim: 35321(dispatcher dl04:15), 19273(main dl04:45), 30352(main dl04:45), 33985(main dl04:45), 31642(noema dl04:50), 18859(noema dl04:50), 40051(noema dl04:55), 20308(noema dl05:00), 36397(context dl05:00), 39851(dispatcher dl05:00) \u2192 they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+  "REVIEW-ALLOC dispatcher eligible 0/19 (producer-lane backlog) \u2192 dispatcher review slots 0, overflow only; learning/reviews/noema must take the producer-lane backlog oldest-first (claim-review)",
+  "REVIEW-ALLOC dispatcher eligible 0 < slots 2 (producer-lane backlog, L-710) \u2192 dispatcher review alloc 0; reviews/context/learning/teamwork/noema must take producer-lane backlog (eligible context:1, learning:9, reviews:9, noema:9, teamwork:9, dispatcher:0); dispatcher slots fill production, named not silent"
  ],
- "prev_effective": true,
+ "prev_effective": false,
  "changed": [],
  "recs": [
-  "Section Zero \u00b7 Dashboard (b524f088) @03:41: keep ELEVATED operating (SURGE label is step-up only) because backlog30 below SURGE bands but pending_review 32->37 in 5m, fin107/h > rev77/h slope+11.7/h",
-  "Section Zero \u00b7 Dashboard (b524f088) @03:41: keep ELEVATED operating (SURGE label is step-up only) because backlog30 below SURGE bands but pending_review 32->37 in 5m, fin107/h > rev77/h slope+11.7/h",
-  "Section Zero \u00b7 Dashboard (b524f088) @03:41: keep ELEVATED operating (SURGE label step-up only) because backlog30 below SURGE bands but pending37 fin107>rev77 slope+11.7",
-  "Section Zero \u00b7 Dashboard (b524f088) @03:41: summary: keep ELEVATED operating (SURGE label step-up only) because backlog30 below SURGE bands but pending_review37 fin107/h>rev77/h slope+11.7/h. evidence: backlog30 proj60 oldest0.5h STRATEGY.json03:34 (bands >90/>120/>4h); pending37 sna",
   "Section Zero \u00b7 Reviews (41c38fbc) @03:45: keep SURGE because backlog39 fin112/h>rev73/h slope+21.3/h",
   "Teamwork (18f176a8) @03:46: keep SURGE because backlog39 slope+21.3/h finished112>reviewed73 (HISTORY 03:43)",
   "Section Zero \u00b7 Reviews (41c38fbc) @04:17: keep ELEVATED because backlog29 dry oldest1.1h finished>reviewed",
-  "Teamwork (18f176a8) @04:18: keep ELEVATED because backlog25 finished74/h > reviewed54/h slope-27.1/h (NUMBERS.json 04:14), shift capacity reviews+ESC/alarm-close"
+  "Teamwork (18f176a8) @04:18: keep ELEVATED because backlog25 finished74/h > reviewed54/h slope-27.1/h (NUMBERS.json 04:14), shift capacity reviews+ESC/alarm-close",
+  "Section Zero \u00b7 Dashboard (b524f088) @04:42: summary: keep ELEVATED because backlog17 falling slope-10/h but finished71/h > reviewed54/h (STRATEGY.json 04:34). evidence: backlog25@04:14->20@04:29->17@04:34 HISTORY.jsonl; pending_review17 snapshot725; claimable noema248 context37 teamw"
  ],
  "age_rule": "AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) \u2014 re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.",
  "gh_budget_shape": "GH BUDGET SHAPE (ESC-GH-PREFETCH-0340): review wake = 3 GH calls \u2014 (1) fetch STRATEGY (oldest10 prefetch carries row fm beat/status/lane/producer/target_file, frozen B041-B048 excluded \u2014 no separate row fetch, no verify-branch), (2) commit, (3) postgrep. fetch+commit+postgrep leaves stale reserve for one retry; the old 5-call shape left none."

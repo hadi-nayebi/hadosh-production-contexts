@@ -1,0 +1,8 @@
+# UPDF-APPLY-U04-12 — row 36357 anchor B047 to approved Unit 4 v7 (2026-12-14 04:43 EST)
+
+STATS: target plans/context/B047.md; grep -c unit_pdf = 1 (sha f9f8d28d); recomputed sha256 plans/context/units/unit-04-APPROVED-v7.pdf = f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044 (match); locked line verbatim present; superseded stamps 38 governing lines (+ governing-block sentence = 39 total); citegate exit 0; gaps_closed=0 json_writes=0 (context only).
+
+CLAIMS:
+- Added single unit_pdf line + P17 governing block from plans/context/units/unit-04/desc_v7.json panel 17: same camera/layout as P16 (tray, 13-arrow flower and tags in place, both tags whole as film target), bracket back to "[ size, history, speed ]" with no "?" slot; three teal axes at the houseboat's corner with one small right-angle mark; three thin, faint dashed orange trial lines on the tray floor, none new; trials fading on "perpendicular to all three" is PROPOSED, not in the panel.
+- Locked line verbatim from plans/context/units/unit-04/TRANSCRIPT_LOCKED.md:20: "Where could its arrow go? There's no direction left in this room that's perpendicular to all three."; approval plans/context/units/unit-04/APPROVED.md (Hadi 2026-12-14 03:44 EST 100%).
+- Stamped 38 contradicting governing lines "superseded by approved Unit 4 PDF panel P17 (unit-04/APPROVED.md)" (bracket "?" stays/slot, muted-green corner strokes and right-angle marks, drop boat-name plaques, owed bracket-?/corner strokes, old P17 description, STABLE not-built); stamp wording avoids repeating the unit_pdf token so grep -c unit_pdf = 1 holds exactly. Pure cut-history evidence declared non-governing where it conflicts with P17.

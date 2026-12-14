@@ -1,0 +1,11 @@
+# Unit 14 P11 fix3 v9 — maker note (UPDF-FIX3-U14P11-1214, row 40131, 2026-12-14 04:43 EST)
+Maker != checker: fresh producer-excluded check owed; score held 74 cap79, no Hadi visual/stamp ask, maker claims no PASS.
+- Base p11_v8.jpg 917113B sha256 c13ddd8a9ef506ea897a1001b302f122b426b29f8351ce9d89be9e3b38a5de34 Drive 1zD5VucE0NZIei3LSfcNICtKrr1YbHurM, download-verified exact. v8 verdict SEND-BACK ok4/wrong1: seamless ghost patch/glow/icon/frozen ok, page 150x84 cx1788 cy748 right of computer, not centred over icon/track end (icon cx~1745).
+- Fix (build_p11_v9.py, deterministic): old page erased with p11_v3 same-frame (2096x1184) clean floor/desk background, feathered polygon mask y698-798 only — v8 seamless sliver patch (y>900) untouched. Same parchment page texture perspective-warped smaller to quad TL(1692,776) TR(1802,774) BR(1800,831) BL(1714,833): bbox x1692-1802 cx1747 (within 2px of icon cx~1745), top below computer base bottom (~765), diagonal left edge clears keyboard right tip (~1698,810), bottom above icon top (~837). Soft shadow + faint warm halo clipped clear of icon/keyboard/computer.
+- Frozen vs v8 (meanabsdiff, jpeg baseline ~0.5-0.9): balloon 0.469, icon interior 0.62, WORDS 0.771, sliver patch 0.98, LLM screen 0.825; changed bbox confined x1691-1865 y696-835 (old+new page only). Balloon/markers/LLM/WORDS/1,2,3/timing 52.03-55.16/other 12 panels (v3 assembly, manifest PDF last page) frozen. Maker viewed crop + zoom + phone 640px + PDF pp1/4.
+- visual_gate in builder: existence/one-copy PASS 13/13 (fails []); with stale fresh_check_v3 FAIL only P11 OFF (old panel verdict). Score 74 cap79 held.
+- Delivery Drive parent 1pKevf8UeqeWjwMUWhBIU_y39hEl4sZ-F, readback download byte-identical (cmp clean):
+  p11_v9.jpg 873783B sha256 f46bf81f079d995a4646963303380e314f0a1fc5293ee24ffaf0d8d051eed939 Drive 1B4KSgJ9Ruwelmh6wIPJjUDU6j0EtWcHM;
+  unit-14-storyboard-v9.pdf 6pp 4822351B sha256 cf9d005a84c851ec0cbeefd2bb60edd461f52d3095ee48f241032277815bccc3 Drive 15h2iesqVsmqRgEnh_W2MyorRzMgkn17t.
+- Build: desc_v4.json + panels_v9/ via build_pdf_u14_v9.py. Honest limit: page is a smaller perspective-warped parchment quad (trapezoid left edge is what clears the keyboard tip while centred); style/centring verdict is fresh checker's call.
+gaps_closed=0 json_writes=0

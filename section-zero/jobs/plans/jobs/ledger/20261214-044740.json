@@ -1,0 +1,238 @@
+[
+ {
+  "job_id": "UPDF-FIX2-U14P11-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/40131.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW SEND-BACK ok4/wrong1 effective:no v8 page not centred over icon/track end, redo 40131 lane dispatcher",
+  "enqueued_at": 1797241132.2124166
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-12",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "context/reports/UPDF-APPLY-U04-12.md",
+   "jobs/ctx/36357.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 42,
+  "beat_bytes": {
+   "B047.md": [
+    53141,
+    57124
+   ],
+   "UPDF-APPLY-U04-12.md": [
+    0,
+    1691
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B047 to approved Unit 4 v7 panel P17, stamp 38 contradicting governing lines superseded",
+  "enqueued_at": 1797241419.2965558
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-10",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/UPDF-APPLY-U04-10.md",
+   "jobs/ctx/36277.md"
+  ],
+  "lines_added": 133,
+  "lines_removed": 102,
+  "beat_bytes": {
+   "B045.md": [
+    71132,
+    82812
+   ],
+   "UPDF-APPLY-U04-10.md": [
+    0,
+    1589
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B045 to approved Unit 4 v7 panels P14/P15, stamp contradicting governing lines",
+  "enqueued_at": 1797241424.0036082
+ },
+ {
+  "job_id": "UPDF-FIX3-U14P11-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-FIX3-U14P11-1214.md",
+   "context/units/unit-14/build_p11_v9.py",
+   "context/units/unit-14/build_pdf_u14_v9.py",
+   "context/units/unit-14/p11_fix3_maker.md",
+   "jobs/ctx/40131.md"
+  ],
+  "lines_added": 172,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UPDF-FIX3-U14P11-1214.md": [
+    0,
+    1493
+   ],
+   "p11_fix3_maker.md": [
+    0,
+    2305
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "P11 v9 page re-centred cx1747 over icon, PDF v9 Drive readback identical, cap79",
+  "enqueued_at": 1797241487.211705
+ },
+ {
+  "job_id": "ANCHOR-U04-P14",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/reports/ANCHOR-U04-P14.md",
+   "jobs/ctx/36957.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ANCHOR-U04-P14.md": [
+    0,
+    936
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ANCHOR-U04-P14 done-unreviewed: UNIT 4 APPROVED PANEL P14 block in B045.md 5/5 verbatim desc_v7, visual=new, owning 37837+30025",
+  "enqueued_at": 1797241519.0140128
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-11",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/reports/UPDF-APPLY-U04-11.md",
+   "jobs/ctx/36317.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 79,
+  "beat_bytes": {
+   "B046.md": [
+    60768,
+    67240
+   ],
+   "UPDF-APPLY-U04-11.md": [
+    0,
+    2267
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor B046 to approved Unit 4 v7 panel P16: unit_pdf line + governing block, 74 contradicting governing lines stamped superseded, citegate 0",
+  "enqueued_at": 1797241551.2825575
+ },
+ {
+  "job_id": "UPDF-APPLY-U04-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/36037.md",
+   "jobs/ctx/36077.md",
+   "jobs/ctx/39731.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW-LEARN-0443-1 review 36037/36077/39731 all effective yes (B039 P7, B040 P8; unit-04 public privacy PASS)",
+  "enqueued_at": 1797241554.9210615
+ },
+ {
+  "job_id": "G4-CHOREO-U03",
+  "author": "ravi",
+  "files": [
+   "context/reports/G4-CHOREO-U03.md",
+   "context/units/unit-03/CHOREOGRAPHY_INTENT.md",
+   "jobs/ctx/39011.md",
+   "shared/approved_units/README.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "G4-CHOREO-U03.md": [
+    0,
+    2406
+   ],
+   "CHOREOGRAPHY_INTENT.md": [
+    0,
+    10249
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Unit 3 Visual Choreography & Intent appendix: 21 core bullets panel-cited, 8 freedom, README public line, approved PDF sha unchanged",
+  "enqueued_at": 1797241556.8108761
+ },
+ {
+  "job_id": "SYNC-MERGE-0447",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35877.md",
+   "jobs/ctx/35917.md",
+   "jobs/ctx/35957.md",
+   "jobs/ctx/35997.md",
+   "jobs/ctx/36117.md",
+   "jobs/ctx/36157.md",
+   "jobs/ctx/36197.md",
+   "jobs/ctx/36237.md",
+   "jobs/ctx/36397.md",
+   "jobs/ctx/36757.md",
+   "jobs/ctx/36797.md",
+   "jobs/ctx/36837.md",
+   "jobs/ctx/36877.md",
+   "jobs/ctx/36917.md",
+   "jobs/ctx/37677.md",
+   "jobs/ctx/38037.md",
+   "jobs/ctx/38891.md",
+   "jobs/ctx/38971.md"
+  ],
+  "lines_added": 209,
+  "lines_removed": 39,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 18 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0447",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/lane_queue.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 329,
+  "lines_removed": 432,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

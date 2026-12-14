@@ -904,6 +904,7 @@ if __name__ == '__main__':
     share = A.get('learning_teamwork_review_share', 0) if lane in ('learning', 'teamwork') else (1.0 if lane == 'reviews' else 0)
     if mn or share or lane == 'reviews':
         print(f"# STRATEGY {ST.get('review_mode')} ({ST.get('t','?')}, plans/hq/STRATEGY.md): this run spends " + (f"{int(share*100)}% of its lease" if share else f">={mn} slots") + f" on the REVIEW BACKLOG below, oldest first, rows you did not produce (independent verdict in the row)")
-        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first, unclaimed): {len(rb)} — claim before reviewing: lane_queue.py claim-review {lane} --n <K> (LANE-EFFECT-2319); being reviewed now: {len(review_backlog(True)) - len(rb)}")
+        _now = _now_est(); _cb = sum(1 for d in rb if not _review_skip_reason(d, lane, _now))
+        print(f"# REVIEW BACKLOG (done-unreviewed, oldest first, unclaimed): {len(rb)} (claimable by {lane}: {_cb}) — claim before reviewing: lane_queue.py claim-review {lane} --n <K> (LANE-EFFECT-2319); being reviewed now: {len(review_backlog(True)) - len(rb)}")
         for d in rb[:n]:
             print(f"{os.path.basename(d['_path'])[:-3]:>8}  RV  {d.get('id','?'):40} owner {d.get('owner','?'):8} → {d.get('target_file','')[:50]}")
