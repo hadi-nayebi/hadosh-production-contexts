@@ -1,0 +1,3 @@
+# ANCHOR-U04-P12 report
+STATS: row 36877, beat B043, panel block added, fields 5/5 verbatim vs desc_v7.json panel 12, narration verbatim, visual=new, citegate exit 0.
+CLAIMS: balloon "On our map, it comes close to the houseboat in size, history, and speed." / live 304.0-308.3 / beat-local 2.06-6.36 / frame_t 308.05 / moves in plans/context/B043.md ## UNIT 4 APPROVED PANEL P12 match plans/context/units/unit-04/desc_v7.json panel 12 (programmatic check 5/5 + visual); film today: live=no picture (audio-only), staging build row 11151 landed muse/sz-next 5218378, VERIFY vs P12 owed; owning row 37837 FILM-U04-PICTURE-B043-B048 (parked AUDIO-BASE-100) from plans/context/units/unit-04/APPLY_WAVE.md, verify row 37437 UPDF-VERIFY-U04-8.

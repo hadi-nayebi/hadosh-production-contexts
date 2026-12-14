@@ -1,6 +1,8 @@
 # VISUAL CHOREOGRAPHY & INTENT · Unit 5 (B048–B056)
 
-Unit 5's visual grammar is the standard for every unit (Hadi, 2026-12-14 04:06; plans/context/units/VISUAL_GRAMMAR_STANDARD.md). This page opens the PDF as Gemini V4 item 1 asks (joint Hadi+Gemini review, plans/shared/REVIEWS/GEMINI_V4_20261214.md). It splits the unit into the 80% core that every producer must keep and the 20% each producer may style freely.
+Unit 5's visual grammar is the standard for every unit (Hadi, 2026-12-14 04:06; plans/context/units/VISUAL_GRAMMAR_STANDARD.md). This page opens the PDF as Gemini V4 item 1 asks (joint Hadi+Gemini review, plans/shared/REVIEWS/GEMINI_V4_20261214.md) and matches the shared pack's text choreography for Unit 5 (plans/shared/VISUAL_REQUIREMENTS.md § Unit choreography → Unit 5, § Entering the computer, § The repeated reveal motif). It splits the unit into the 80% core every producer keeps and the 20% each producer styles freely.
+
+**Shared-pack core for Unit 5 (VISUAL_REQUIREMENTS.md, kept word for word in intent):** one continuous camera move into the computer, at one speed; a single dot grows into the first kept image. As each kept image comes near, its arrows are extracted and redrawn as the main 3D asset while the background disappears (no flip). Pull back along the arrows to a far origin (B052.1 hold), the two drawings (straight vs curving to a local origin), then boatness as the middle arrow. Wireframe boat diagrams stream across the top, and the word lands as the last one passes top-centre. A phantom-origin marker separates from the far origin and glides up the shared shaft: behind it the bundle stays straight, ahead of it the arrows fan; it reappears at B056 as the second photograph's pattern comes back. Yours: materials, glow, lighting, the void's look.
 
 ## THE 80% CORE (non-negotiable visual intentions)
 
@@ -19,13 +21,13 @@ Unit 5's visual grammar is the standard for every unit (Hadi, 2026-12-14 04:06; 
 12. B056: off-axis at the marker, settling toward the axis (P114, P141).
 
 **Spatial reveals.**
-- B048–B049.1: both kept workshop photographs are recalled in the void, B033 first and B040 waiting behind (P104). Their physical backgrounds are stripped away and only the arrows remain, as main characters in an empty void: the first print in B049–B049.1 (P101–P103, P107), the speed print in B050 (P120).
+- B048–B049.1, entering the computer: stepping inside recalls the two kept workshop pictures (B033's photograph, B040's 3D speed pattern), shown together in the void (P104). **Their physical backgrounds are stripped away**: tray, table and workshop fall off, so only the arrows remain in a minimal void, and from here the arrows are the main characters. B049 shows the B033 photograph; in B049.1 its arrows lift out as its background drops away (P101–P103, P107). The B040 print gets the same treatment in B050 (P120), and its pattern comes back the same way at B056 (P141).
 - B052: the fourth direction runs out past the workshop's frame (P124).
 - B052.1–B053: the origin is far, far away (P14, P105).
 - B055: the shared part, the average, is named boatness (P134, P132).
 
 **Recurring motifs.**
-- **The reveal motif.** Boatness is the FIRST of the four repeated reveals: boats (boatness, here) → houses → language space → the reverse highway (phantom origins, Unit 10). Each time a set of arrows is seen to share one long direction, and the shared part is named. Producers treat it as one visual signature, not four transitions.
+- **The repeated reveal motif (one signature, four times).** Boats → boatness (B051–B056, here) is reveal 1 of 4. Then houses → house (B066–B071), concepts → language (B082.5–B082.8, then B085.1), and the backward pull from the center → token space with its phantom origins (B088–B088.7). Same grammar each time: a close view of differences, a slow pull back, parallel shafts converging toward a far origin, the shared direction lighting up (here P19/P126 → P105 → P134 → P132). Staged identically so the viewer can predict the fourth reveal; never four unrelated transitions.
 - **The local / phantom origin marker.** It has one look in Unit 5 (P111–P114, P141) and Unit 10 B088.3: a soft half-transparent warm core on the shared shaft.
 - Cream word tags keep the B033 card look.
 - Every arrow is a lit 3D tube with a cone head.
@@ -34,7 +36,7 @@ Unit 5's visual grammar is the standard for every unit (Hadi, 2026-12-14 04:06; 
 **What must persist (carry_over / persist).** These declarations answer Gemini V4 §6 item 6.
 - The two kept photographs persist from Unit 4. They are recalled at B048–B049, the speed print is used at B050, and its pattern comes back at B056 (P141).
 - The same arrow set, in the same colours, persists from B049 to B056. It is never replaced by a new diagram.
-- The boatness tag persists from B055 into B056 with no fade, and its look is reused in Unit 10 (B091.2 "Boatness, houseness").
+- The boatness tag persists from B055 into B056 with no fade, and its look is reused in Unit 10 (B091.2).
 - The wire-boat stream and the average carry from B055 into B056 and leave together.
 - The marker look carries to Unit 10.
 

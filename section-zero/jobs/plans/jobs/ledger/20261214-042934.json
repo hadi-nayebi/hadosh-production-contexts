@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "ANCHOR-U04-P12",
+  "author": "ravi",
+  "files": [
+   "context/reports/ANCHOR-U04-P12.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ANCHOR-U04-P12.md": [
+    0,
+    737
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "anchor Unit4 P12 in B043 verbatim desc_v7 5/5 visual new owning 37837",
+  "enqueued_at": 1797240321.6139147
+ },
+ {
+  "job_id": "SYNC-MERGE-0429",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/35321.md",
+   "jobs/ctx/38324.md",
+   "jobs/ctx/38971.md",
+   "jobs/ctx/39731.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0429",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-05/CHOREOGRAPHY_v7.md",
+   "context/units/unit-05/v7work/live_windows.json",
+   "context/units/unit-05/v7work/live_windows.py",
+   "context/units/unit-05/v7work/render/p101.proj.json",
+   "context/units/unit-05/v7work/render/p102.proj.json",
+   "context/units/unit-05/v7work/render/p103.proj.json",
+   "context/units/unit-05/v7work/render/p107.proj.json",
+   "context/units/unit-05/v7work/render/p1223.proj.json",
+   "context/units/unit-05/v7work/render/p1242.proj.json"
+  ],
+  "lines_added": 316,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CHOREOGRAPHY_v7.md": [
+    4733,
+    6258
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
