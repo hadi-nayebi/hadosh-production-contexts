@@ -73087,9 +73087,12 @@
    },
    {
     "id": "voice-025",
-    "asset": "line-b025",
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B025 Ravi placeholder take (tts speed 113, 5.16 syl/s), speech onset 153.036 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
-    "gain": 0.8727,
+    "asset": "ravi-b025",
+    "why": "B025 line, Ravi placeholder take plays in every mode (ESC-STAGE-B025-2215 row 30392, 2026-12-13: live/staging clone asset line-b025 drops 'And' vs locked wording, Unit 3 APPROVED.md defect; clone held as voices.hadi_held, never plays, re-take parked FINAL-RUN row 28177). Ravi take ravi-b025 (tts speed 113, 5.16 syl/s) ASR == locked text incl. leading 'And'; asset == default-mode pick per VOICE_MODES.md. Gain 0.7236 = voices.ravi gain (-23 LUFS adj, row 24762).",
+    "gain": 0.7236,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
     "voices": {
      "hadi_held": "line-b025",
      "ravi": {
