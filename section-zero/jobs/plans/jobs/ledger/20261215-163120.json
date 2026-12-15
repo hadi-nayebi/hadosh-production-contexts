@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "FIX-1626c",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1626c.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-COMMS.fix.v5.lock",
+   "job_types/_writer/specs_ravi_opscomms_fix3_r6.json",
+   "job_types/_writer/write_types.py",
+   "job_types/ops/OPS-COMMS.md",
+   "jobs/ctx/FIX-1626c.md"
+  ],
+  "deletes": [],
+  "lines_added": 1358,
+  "lines_removed": 269,
+  "beat_bytes": {
+   "FIX-1626c.md": [
+    0,
+    206
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-COMMS v5->v6 owner fix Noema r6",
+  "enqueued_at": 1797370098.4843292
+ },
+ {
+  "job_id": "FIX-1628b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1628b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-DISPATCH.fix.v5.lock",
+   "job_types/_writer/specs_ravi_opsdispatch_fix4_r6.json",
+   "job_types/ops/OPS-DISPATCH.md",
+   "jobs/ctx/FIX-1628b.md"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "FIX-1628b.md": [
+    0,
+    226
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-DISPATCH v6 owner-fix r6 (fix-4)",
+  "enqueued_at": 1797370129.6500304
+ },
+ {
+  "job_id": "TLDR-1622a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622a.md",
+   "job_types/_claims/locks/AB-PICK.fix.v8.lock",
+   "job_types/_writer/specs_ravi_ab-pick_tldr1622_fix.json",
+   "job_types/ab/AB-PICK.md",
+   "jobs/ctx/TLDR-1622a.md"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "TLDR-1622a.md": [
+    0,
+    206
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix AB-PICK v9 per n-1890 r9",
+  "enqueued_at": 1797370151.969798
+ },
+ {
+  "job_id": "TLDR-1622b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-MANIFESTO.fix.v4.lock",
+   "job_types/_writer/specs_ravi_manifesto_tldr1622_fix.json",
+   "job_types/ops/OPS-MANIFESTO.md",
+   "jobs/ctx/TLDR-1622b.md"
+  ],
+  "deletes": [],
+  "lines_added": 133,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "TLDR-1622b.md": [
+    0,
+    215
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix OPS-MANIFESTO v5 per n-1890 r5",
+  "enqueued_at": 1797370201.190453
+ }
+]

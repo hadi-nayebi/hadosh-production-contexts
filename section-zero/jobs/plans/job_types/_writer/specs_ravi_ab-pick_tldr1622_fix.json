@@ -1,0 +1,73 @@
+[
+ {
+  "children": [],
+  "comp": "video",
+  "context": [
+   "the AB-BUILD build record at sha: variants and scores; its sha256 equals build_sha256",
+   "the AB-SPEC spec file at sha: metric and decision rule; its sha256 equals spec_sha256",
+   "the verdict record at sha: Hadi's hadi_ref, winner and the writer who recorded it; its sha256 equals verdict_sha256"
+  ],
+  "deliv": [
+   {
+    "check": "python3 plans/core/jobs/ab_checks.py pick --record <pick_record> --build-record <build_record> --build-sha256 <build_sha256> --spec <spec_file> --spec-sha256 <spec_sha256> --hadi-ref <hadi_ref> --verdict-record <verdict_record> --verdict-sha256 <verdict_sha256>",
+    "kind": "file",
+    "path": "<pick_record>"
+   },
+   {
+    "check": "python3 plans/core/jobs/ab_checks.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --record <pick_record> --no-failed",
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "done": [
+   "ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every variant-score pair bound together (`<variant> <score>`; swapped-score evidence refuses) and addressing every qualifier word in the rule in whole words, not only unless/if-introduced ones (\"highest score, cost must not double\" with evidence never mentioning cost refuses; substring qualifier words refuse); a minus sign is the score's sign, never a pair separator (`A -10`/`A = -10` refuse for a true +10, honest -10 passes), hadi_ref and winner equal the verdict record's and the verdict record names its writer (no-writer verdict refuses); pure rule metric word equals spec metric and evidence variant-score citations are paired and qualifier words are word-boundary; spec variants are a duplicate-free set exactly equal to the build-record variant set (spec [X,Y,Z] or [] against build A/B/C refuses), duplicate JSON keys in pick/build/spec/verdict records refuse, and pick scores are numeric non-bool exactly equal to build scores (true against build 1 refuses)",
+   "every loser is named exactly once, so AB-RETIRE can be minted per loser from this record",
+   "submit note passes ab_checks.py note --no-failed: instance, winner and hadi_ref lines equal the pick record, result at least 3 distinct words and positive (result FAILED pick did not happen refuses), and no capitalised or indented line repeats a bound key (instance/winner/hadi_ref/result) beside the canonical line"
+  ],
+  "est": 7,
+  "fail": [
+   "Scores tie or the rule does not cover them: HELD on Hadi with both scores named; never pick by taste. ab_checks.py refuses a tie under a highest/lowest rule."
+  ],
+  "fill": [
+   "scope.spec_instance",
+   "source=[AB-BUILD @sha, AB-SPEC @sha, verdict record @sha]",
+   "target_files=[<pick_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={pick_record, build_record, build_sha256, spec_file, spec_sha256, verdict_record, verdict_sha256, hadi_ref, lead_inbox}"
+  ],
+  "flow": "A/B",
+  "fs": "film",
+  "group": "ab",
+  "hadi": true,
+  "id": "AB-PICK",
+  "inputs": [
+   "AB-BUILD JSON build record @sha with its sha256 build_sha256 pinned at mint: every variant scored",
+   "AB-SPEC spec file @sha with its sha256 spec_sha256 pinned at mint: decision rule",
+   "Hadi verdict recorded by the lead as verdict record {hadi_ref, winner, writer} @sha with verdict_sha256 pinned at mint, before this pick runs; writer names the lead who recorded it"
+  ],
+  "kind": "atomic",
+  "lane": "lead",
+  "nopick": "any variant unscored or BLOCKED; the decision rule in the spec does not cover the scores; Hadi verdict not yet given (HELD on Hadi)",
+  "output": "JSON pick record {winner, losers, scores, rule, hadi_ref}: winner and losers partition the build variants, scores copied from the build record, rule verbatim from the spec",
+  "ready": "AB-BUILD DONE at the source sha with every variant scored AND the lead's verdict record of Hadi's verdict written and sha-pinned",
+  "review": "rerun ab_checks.py pick (pure-rule metric word must equal the spec metric — highest banana refuses; evidence cites each variant-score pair bound together, not variant and score present independently, and every qualifier word addressed whole-word, not only keyword-introduced qualifiers and not substring; minus sign is a score sign, never an evidence separator); qualified-rule judgement is reviewer-only: the reviewer re-applies the qualifier from rule_evidence, no checker proves it; ab_checks.py pick refuses a verdict record naming no writer; the writer is the lead recording Hadi verdict, provenance beyond the pinned sha is reviewer-checked; rerun ab_checks.py note --no-failed (FAILED result and capitalised/indented duplicate bound keys refuse); spec variants bound duplicate-free exactly to build variants, duplicate JSON keys refused, bool scores refused",
+  "role": "lead",
+  "stamp": "ab-pick done",
+  "start": "The rule decides, Hadi confirms. A pick that cannot cite the rule and both scores is not a pick. Pick record is JSON {winner, losers, scores, rule, hadi_ref, rule_evidence?}; ab_checks.py pick recomputes a pure highest/lowest rule from the sha-pinned build scores, requires rule_evidence citing every variant's metric value (and addressing any qualifier) for any other rule, and verifies hadi_ref and winner against the sha-pinned verdict record — picking by taste, a doctored build record or an invented hadi_ref cannot seal. ab_checks.py pick also binds spec variants to build variants (duplicate-free set exactly equal; spec [X,Y,Z] or [] against build A/B/C refuses), refuses duplicate JSON keys in pick/build/spec/verdict records, and requires pick scores numeric non-bool exactly equal to build scores (true vs 1 refuses).",
+  "std": [
+   "structure"
+  ],
+  "steps": [
+   "Apply the spec decision rule to the build-record scores; name the winner and every loser. A pure highest/lowest rule is recomputed by ab_checks.py; any qualified or judgement rule needs rule_evidence citing every variant-score pair as `<variant> <score>` (swapped scores refuse; a minus sign is part of the score, never a separator, so `A -10` cites -10 only and refuses for a true +10, while an honest -10 passes) and addressing every qualifier word in the rule in whole words, not only keyword-introduced qualifiers (a comma qualifier like \"highest score, cost must not double\" must be addressed; substring words refuse), for the reviewer to re-apply (2 min).",
+   "Wait HELD on Hadi verdict; the kill clock excludes the wait (0 own min). The lead records the verdict {hadi_ref, winner, writer} naming themselves as writer and pins its sha before this pick is minted claimable.",
+   "Write the JSON pick record: winner, losers (every other variant), scores copied exactly from the build record as numbers, never booleans (duplicate JSON keys in the pick record refuse; spec variants must be a duplicate-free set exactly equal to the build variants), rule verbatim from the spec, hadi_ref as Hadi's message id, rule_evidence where the rule is not pure highest/lowest; run ab_checks.py pick and submit only on exit 0 (3 min)."
+  ],
+  "sub": "pick",
+  "tags": [
+   "ab",
+   "pick",
+   "verdict"
+  ],
+  "title": "Pick the A/B winner by the spec decision rule and Hadi verdict",
+  "version": 9
+ }
+]

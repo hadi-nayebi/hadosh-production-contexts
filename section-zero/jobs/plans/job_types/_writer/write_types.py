@@ -54,7 +54,7 @@ def render(s):
       "## 3. Steps (stamp each step's start time in the job file)",
       "1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work."]+\
       [f"{i}. {t}" for i,t in enumerate(s['steps'],2)]+\
-      [f"{len(s['steps'])+2}. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.","",
+      [f"{len(s['steps'])+2}. Seal (1 min): {s.get('seal','final commit with the stamp → readback at remote head → one-line note to the lead inbox')}.","",
       "## 4. Done-check (deterministic, against this instance's front matter)",
       (f"- {s['done_scope']}" if s.get('done_scope') else "- Commit touches exactly `target_files` (asset files, job file, inbox note); asset job: no JSON file is written, so no `target_paths` apply." if s.get('nojson') else
        "- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`"+(" plus `may_create_paths`." if s.get('create') else "; no key added or removed."))]+\
