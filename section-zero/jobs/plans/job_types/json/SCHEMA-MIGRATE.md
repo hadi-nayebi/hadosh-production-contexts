@@ -3,7 +3,7 @@ type_id: SCHEMA-MIGRATE
 title: "Migrate one unit schema"
 group: json
 subgroup: production
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, diff_report, before_file, after_file, before_sha, after_sha, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, unit_file, diff_report, before_file, after_file, before_sha, after_sha, lead_inbox]
 compartment: unit
-info_flow: "assets+PDF->JSON"
-deliverables: [{"kind": "diff_report", "path": "<diff_report>", "check": "jq -e --arg b <before_sha> --arg a <after_sha> '.before_sha==$b and .after_sha==$a and (.drops|type==\"array\") and (.survived|type==\"array\")' <diff_report>"}, {"kind": "value_survival", "path": "<after_file>", "check": "bash -c \"jq -e -n --slurpfile b <before_file> --slurpfile a <after_file> --slurpfile r <diff_report> '([$b[0]|paths(scalars)] - [$a[0]|paths(scalars)] - [$r[0].drops[]])|length==0'\""}, {"kind": "rollback", "path": "<before_file>", "check": "bash -c \"git show <before_sha>:<unit_file> | cmp - <before_file>\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
+info_flow: "ops"
+deliverables: [{"kind": "diff_report", "path": "<diff_report>", "check": "bash -c \"git cat-file -e <before_sha>^{commit} && git cat-file -e <after_sha>^{commit} && jq -e --arg b <before_sha> --arg a <after_sha> '.before_sha==$b and .after_sha==$a and (.drops|type==\\\"array\\\" and all(.[];type==\\\"array\\\")) and (.additions|type==\\\"array\\\" and all(.[];type==\\\"array\\\")) and (.survived|type==\\\"array\\\" and all(.[];type==\\\"array\\\"))' <diff_report>\""}, {"kind": "value_survival", "path": "<after_file>", "check": "bash -c \"jq -e -n --slurpfile b <before_file> --slurpfile a <after_file> --slurpfile r <diff_report> '($r[0].drops) as $drops | ($r[0].additions // []) as $adds | all($drops[]; type==\"array\" and all(.[]; type==\"string\" or type==\"number\")) and all($adds[]; type==\"array\") and (([$b[0]|paths(scalars)] - [$a[0]|paths(scalars)] - $drops)|length==0) and (([$a[0]|paths(scalars)] - [$b[0]|paths(scalars)] - $adds)|length==0) and all([$b[0]|paths(scalars)][] | select(. as $p | ($drops|map(.==$p)|any|not)); . as $p | ($b[0]|getpath($p)) == ($a[0]|getpath($p)))'\""}, {"kind": "rollback", "path": "<before_file>", "check": "bash -c \"d=$(mktemp -d); git show <before_sha>:<unit_file> > $d/restored && cmp $d/restored <before_file>\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -58,15 +58,15 @@ reviewer_writer: Ravi
 Migrate one unit schema. Ready when: schema change. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
 Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
- Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. Value survival: every before scalar path exists after or is named in drops (check reads before/after). Rollback proof: restoring before_sha reproduces before_file byte-identical. Compartment video->unit; estimate 10/bucket 10/kill 20 (was 15/20/40).
+ Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. diff_report schema {before_sha,after_sha,drops:[[path...]],additions:[[path...]],survived:[[path...]]} — drops/additions/survived are arrays of jq path arrays, never bare strings. Value survival: every before scalar path exists after with the SAME value (getpath equality) or is named in drops; every added after path is named in additions; a changed value at a surviving path refuses. diff_report shas must be real commits (git cat-file). Rollback proof: git show <before_sha>:<unit_file> restored into a scratch dir cmps byte-identical to before_file; unit_file is an instance_fill token. Compartment video->unit; estimate 10/bucket 10/kill 20 (was 15/20/40).
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. dry-run copy diff receiver proof rollback migrate unit. (~13 min)
+2. Sub-steps: (a) copy unit_file to before_file, record before_sha (git rev-parse HEAD) (~1 min); (b) dry-run migration on a scratch copy, write diff_report drops/additions/survived path arrays (~2 min); (c) receiver proof: run value_survival jq verbatim on scratch, non-zero = stop (~1 min); (d) apply migration to unit_file, record after_sha after commit (~2 min); (e) rollback proof: restore before_sha blob into scratch, cmp before_file (~1 min); (f) JSON-CHECK on migrated unit (~1 min). (~8 min)
 3. Seal final commit, remote readback, one-line inbox note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- diff report; rollback path; receiver sha.
+- diff_report shas are real commits; value_survival compares values, not only paths; added paths only via additions; rollback scratch-restore cmp passes; note passes asset_checks note gate (result: x refuses).
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:SCHEMA-MIGRATE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:SCHEMA-MIGRATE@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
-Checker refusal fix once, second FAILED cause. Kill at 40 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
