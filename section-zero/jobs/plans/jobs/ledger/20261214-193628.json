@@ -1,0 +1,151 @@
+[
+ {
+  "job_id": "LAYER-B067-2R2",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B067-2R2.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "LAYER-B067-2R2.md": [
+    0,
+    912
+   ]
+  },
+  "steps": [
+   "?/pending: TLDR-1812 fake claim cleared dl18:45; 53729/2400 fixes; lessons",
+   "?/done-unreviewed: row 55564 done-unreviewed: stub enlarged (0.62x mat-tip, 6.5px core, dash 18/10), queued 1797292923191 to staging, real player 390px still legible, validate_scene errors exact pre-existing alt-u01 only, none in b066-071"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review 55564 REV-1913-1214",
+  "enqueued_at": 1797290550.9938345
+ },
+ {
+  "job_id": "FILM-U04-B037-RISE-TIMING",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-B037-RISE-TIMING.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FILM-U04-B037-RISE-TIMING.md": [
+    0,
+    1512
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B037 climb removed, B038 rise anchored to Watch onset, staged 1797290424322 spool 990b7140"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1827 independent review verdict (see row)",
+  "enqueued_at": 1797290493.222544
+ },
+ {
+  "job_id": "ESC-C3MIGRATE-OWNERS-1748",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-C3MIGRATE-OWNERS-1748.md",
+   "jobs/ctx/56566.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-C3MIGRATE-OWNERS-1748.md": [
+    0,
+    1127
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: done-unreviewed: shared unit-05/07/08/09 core exit0 + check_all 0 findings re-measured; clause4 owner 56265 extended to all four eff-no rows, no duplicates"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1827 independent review verdict (see row)",
+  "enqueued_at": 1797290389.0352666
+ },
+ {
+  "job_id": "FIX-STATS-LOSS-1827",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57749.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted TLDR-1827 starve learning atomic gate",
+  "enqueued_at": 1797291178.9037814
+ },
+ {
+  "job_id": "FILM-U05-B052-1-NO-HUB-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58358.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1843 review/redo",
+  "enqueued_at": 1797292122.598678
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-192108.json",
+   "jobs/ledger/stage-20261214-193301.json"
+  ],
+  "lines_added": 82,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 5cd0c38 ledger (2 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4f66fcb ledger (4 jobs)",
+  "enqueued_at": 1797294068.2798433
+ },
+ {
+  "job_id": "SYNC-MERGE-1936",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37837.md",
+   "jobs/ctx/39691.md",
+   "jobs/ctx/52807.md",
+   "jobs/ctx/56479.md",
+   "jobs/ctx/57455.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1936",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

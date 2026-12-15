@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "FILM-U05-B049-PRINTS-RECALL",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging: FILM-U05-B049-PRINTS-RECALL approved U5 panel layer",
+  "files": [
+   "system/scenes/section-zero/unit-05.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4f66fcb69c35959ca1785b875731bda926f5b016"
+ },
+ {
+  "job_id": "FILM-U05-B050-SPEED-AXIS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging: FILM-U05-B050-SPEED-AXIS approved U5 panel layer",
+  "files": [
+   "system/scenes/section-zero/unit-05.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4f66fcb69c35959ca1785b875731bda926f5b016"
+ },
+ {
+  "job_id": "FILM-U05-B051-ORBIT",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging: FILM-U05-B051-ORBIT approved U5 panel layer",
+  "files": [
+   "system/scenes/section-zero/unit-05.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4f66fcb69c35959ca1785b875731bda926f5b016"
+ },
+ {
+  "job_id": "FILM-U05-B052-SWING-ROOM",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "staging: FILM-U05-B052-SWING-ROOM approved U5 panel layer",
+  "files": [
+   "system/scenes/section-zero/unit-05.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4f66fcb69c35959ca1785b875731bda926f5b016"
+ }
+]
