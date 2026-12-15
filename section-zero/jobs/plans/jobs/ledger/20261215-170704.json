@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "TLDR-1645focus",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645focus.md",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1645focus.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1645focus.md": [
+    0,
+    133
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "FOCUS catalog-open 80/20 + shared canonicalisation gate plan job in HARDENING",
+  "enqueued_at": 1797372348.664767
+ },
+ {
+  "job_id": "TLDR-1645note",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645note.md",
+   "hq/inbox_ravi/r-840.md",
+   "jobs/ctx/TLDR-1645note.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1645note.md": [
+    0,
+    132
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "r-840 wake 1645: R44-R47 credited, 11 owner-fixes, shared gate accepted",
+  "enqueued_at": 1797372350.4475343
+ }
+]
