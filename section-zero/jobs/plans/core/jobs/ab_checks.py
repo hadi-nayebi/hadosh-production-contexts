@@ -45,8 +45,18 @@ def refuse(msg):
 
 
 def load_json(path):
+    # Noema AB-BUILD r9: duplicate JSON keys were last-wins, hiding a
+    # first maker/scorer/score/spec-variants value. Refuse duplicates
+    # at any level in spec, build record and score records alike.
+    def _strict(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"duplicate JSON key {k!r} in {path}")
+            out[k] = v
+        return out
     with open(path) as f:
-        return json.load(f)
+        return json.load(f, object_pairs_hook=_strict)
 
 
 def spec_variants(spec):
@@ -112,10 +122,27 @@ def cmd_build(a):
     err = check_pin(a["spec"], a["spec_sha256"], "spec")
     if err:
         return refuse(err)
-    spec, record = load_json(a["spec"]), load_json(a["record"])
+    try:
+        spec, record = load_json(a["spec"]), load_json(a["record"])
+    except ValueError as e:
+        return refuse(str(e))
     variants = spec_variants(spec)
-    if len(variants) < 2 or "" in variants or len(set(variants)) != len(variants):
-        return refuse(f"spec variants {variants} are not >=2 distinct names")
+    # Noema AB-BUILD r9: a whitespace-padded variant name ("big red ")
+    # could never match an exact objective; refuse it in the spec shape.
+    if (len(variants) < 2 or "" in variants or len(set(variants)) != len(variants)
+            or any(not isinstance(v, str) or v != v.strip() or "\n" in v
+                   for v in variants)):
+        return refuse(f"spec variants {variants} are not >=2 distinct unpadded names")
+    # Noema AB-BUILD r9: extra winner/hadi_ref keys flipped the submit
+    # note to the pick shape. The build record shape is exact.
+    if set(record) != {"maker", "base_sha256", "variants"}:
+        return refuse(f"build record keys {sorted(record)} != "
+                      "['base_sha256', 'maker', 'variants'] (extra keys refused)")
+    if any(not isinstance(r, dict)
+           or set(r) != {"variant", "fork", "score", "score_record"}
+           for r in record.get("variants") or []):
+        return refuse("build record variant rows must carry exactly "
+                      "variant/fork/score/score_record")
     scores = build_scores(record)
     if scores is None:
         return refuse("build record variants must be [{variant, fork, numeric score}], no duplicates")
@@ -139,14 +166,19 @@ def cmd_build(a):
         if k.get("lifecycle") not in DONE:
             return refuse(f"child {k.get('instance_id')} is {k.get('lifecycle')}, not DONE; "
                           "a CANCELLED/INVALIDATED/BLOCKED fork refuses close")
-        # Noema AB-BUILD r8: honest spaced names "big red"/"small blue"
-        # minted as objective `variant: <name>` refused because the capture
-        # was one whitespace-free token (['big', 'small']). The variant is
-        # the exact rest of the `variant:` line, stripped of quotes/space.
-        m = re.search(r"variant:\s*(.+?)\s*$", str(k.get("objective") or "").strip())
-        if not m or not m.group(1).strip("\"' "):
-            return refuse(f"child {k.get('instance_id')} objective names no variant")
-        name = m.group(1).strip().strip("\"'")
+        # Noema AB-BUILD r8: spaced names "big red"/"small blue" are one
+        # variant whole. r9: the objective must equal exactly
+        # `variant: <name>` as the whole string — a do-not-build prefix,
+        # two variant lines, or `variant:big red` (no space) all passed
+        # the old search-anywhere parse.
+        obj = k.get("objective")
+        if not isinstance(obj, str) or not obj.startswith("variant: "):
+            return refuse(f"child {k.get('instance_id')} objective {obj!r} "
+                          "is not exactly 'variant: <name>'")
+        name = obj[len("variant: "):]
+        if not name or name != name.strip() or "\n" in name:
+            return refuse(f"child {k.get('instance_id')} objective {obj!r} "
+                          "is not exactly 'variant: <name>'")
         seen.append(name); child_of[name] = k
     if sorted(seen) != sorted(variants):
         return refuse(f"child variants {sorted(seen)} != spec variants {sorted(variants)}")
@@ -165,12 +197,26 @@ def cmd_build(a):
         if fork not in targets:
             return refuse(f"variant {v}: fork {fork!r} is not in AB-FORK child "
                           f"{child_of[v].get('instance_id')} target_files {targets}")
+        # Noema AB-BUILD r9: both children naming both forks plus the
+        # base in target_files passed; each child is scoped to its own
+        # fork only, never the base or another variant's fork.
+        norm_targets = {os.path.normpath(t) for t in targets}
+        if os.path.normpath(a["base_file"]) in norm_targets:
+            return refuse(f"variant {v}: AB-FORK child target_files name the "
+                          f"base file {a['base_file']!r}")
+        for other in forks:
+            if other != fork and os.path.normpath(other) in norm_targets:
+                return refuse(f"variant {v}: AB-FORK child target_files name "
+                              f"another variant's fork {other!r}")
         if not os.path.isfile(fork):
             return refuse(f"variant {v}: fork file {fork!r} does not exist")
         sr_path = row.get("score_record")
         if not isinstance(sr_path, str) or not os.path.isfile(sr_path):
             return refuse(f"variant {v}: score_record {sr_path!r} does not exist")
-        sr = load_json(sr_path)
+        try:
+            sr = load_json(sr_path)
+        except ValueError as e:
+            return refuse(str(e))
         if sr.get("variant") != v or sr.get("fork") != fork:
             return refuse(f"variant {v}: score record names {sr.get('variant')!r}/{sr.get('fork')!r}")
         if sr.get("fork_sha256") != file_sha(fork):
@@ -229,19 +275,38 @@ def cmd_pick(a):
         err = check_pin(path, pin, what)
         if err:
             return refuse(err)
-    spec = load_json(a["spec"])
-    build, record = load_json(a["build_record"]), load_json(a["record"])
+    # Noema AB-PICK r9: duplicate JSON keys in the maker-written pick
+    # record (winner/scores) sealed last-wins; load_json refuses them,
+    # and pick must surface that as a refusal (3), not unreadable (2).
+    try:
+        spec = load_json(a["spec"])
+        build, record = load_json(a["build_record"]), load_json(a["record"])
+    except ValueError as e:
+        return refuse(str(e))
     scores = build_scores(build)
     if scores is None or len(scores) < 2:
         return refuse("build record is not a scored variant set")
+    # Noema AB-PICK r9: spec variants were never read, so spec [X,Y,Z]
+    # or [] sealed a winner among build variants A/B/C. Bind them:
+    # duplicate-free and exactly the build-record variant set.
+    svariants = spec_variants(spec)
+    if len(set(svariants)) != len(svariants) or set(svariants) != set(scores):
+        return refuse(f"spec variants {svariants} are not a duplicate-free set "
+                      f"exactly equal to build variants {sorted(scores)}")
     winner, losers = record.get("winner"), record.get("losers")
     if not isinstance(winner, str) or winner not in scores:
         return refuse(f"winner {winner!r} is not a build-record variant")
     if (not isinstance(losers, list) or len(set(losers)) != len(losers)
             or set(losers) | {winner} != set(scores) or winner in losers):
         return refuse(f"winner+losers {winner}+{losers} do not partition {sorted(scores)}")
-    if record.get("scores") != scores:
-        return refuse(f"pick scores {record.get('scores')} != build scores {scores}")
+    # Noema AB-PICK r9: scores {"A": true} sealed against build score 1
+    # (True == 1). Pick scores must be numeric non-bool, exactly equal.
+    pscores = record.get("scores")
+    if (not isinstance(pscores, dict) or set(pscores) != set(scores)
+            or any(not is_score(pscores[v]) or pscores[v] != scores[v]
+                   for v in scores)):
+        return refuse(f"pick scores {pscores} != build scores {scores} "
+                      "(numeric non-bool, copied exactly)")
     rule = spec.get("decision_rule") or ""
     if not rule.strip() or record.get("rule") != rule:
         return refuse("pick rule is not the spec decision_rule verbatim")
@@ -302,7 +367,10 @@ def cmd_pick(a):
     # Noema r3: a plausible invented hadi_ref passed when the instance fill
     # carried the same string. The verdict record, sha-pinned at mint, is the
     # recorded source: it must name this hadi_ref and this winner.
-    verdict = load_json(a["verdict_record"])
+    try:
+        verdict = load_json(a["verdict_record"])
+    except ValueError as e:
+        return refuse(str(e))
     if verdict.get("hadi_ref") != ref:
         return refuse(f"verdict record hadi_ref {verdict.get('hadi_ref')!r} != pick hadi_ref "
                       f"{ref!r} (no recorded Hadi verdict for this ref)")
@@ -321,14 +389,34 @@ def cmd_note(a):
     variant_count, result (>=3 distinct words). Pick note: instance, winner,
     hadi_ref, result. Values must equal the record's."""
     txt = open(a["note"]).read()
+    try:
+        record = load_json(a["record"])
+    except ValueError as e:
+        return refuse(str(e))
+    # Noema AB-PICK r9: a capitalised "Winner: A" or indented
+    # " winner: A" beside the bound winner: B was ignored by the
+    # parser while a human sees two winners. Any line whose stripped
+    # lower-case key repeats a bound key must be the exact canonical
+    # `key:` line, else refuse.
+    bound = ({"instance", "winner", "hadi_ref", "result"} if "winner" in record
+             else {"instance", "variant_count", "result"})
     vals = {}
     for line in txt.splitlines():
-        m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        m = re.match(r"^(\s*)([A-Za-z_][\w]*)(\s*):\s*(.*?)\s*$", line)
         if m:
-            if m.group(1) in vals:
-                return refuse(f"note repeats key {m.group(1)} (contradictory duplicates refused)")
-            vals[m.group(1)] = m.group(2).strip("\"'")
-    record = load_json(a["record"])
+            indent, key, gap = m.group(1), m.group(2), m.group(3)
+            if key.lower() in bound and (indent or gap or key != key.lower()):
+                return refuse(f"note line {line.strip()!r} repeats bound key "
+                              f"{key.lower()} in capitalised/indented form "
+                              "(contradictory duplicates refused)")
+            if key in vals:
+                return refuse(f"note repeats key {key} (contradictory duplicates refused)")
+            vals[key] = m.group(4).strip("\"'")
+    # Noema AB-BUILD r9: extra winner/hadi_ref keys on a build record
+    # flipped this check to the pick shape.
+    if "variants" in record and set(record) != {"maker", "base_sha256", "variants"}:
+        return refuse(f"build record keys {sorted(record)} carry extra keys "
+                      "(winner/hadi_ref flip the note shape)")
     want = {"instance": a["instance"]}
     if "winner" in record:
         want.update(winner=str(record.get("winner")), hadi_ref=str(record.get("hadi_ref")))
@@ -340,6 +428,21 @@ def cmd_note(a):
     words = {w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", vals.get("result", ""))}
     if len(words) < 3:
         return refuse("note result has fewer than 3 distinct words")
+    # Noema AB-BUILD r9: result FAILED nothing built at all (and banana
+    # soup) exited 0 on a SUBMITTED seal; --no-failed refuses both.
+    # Noema AB-PICK r9: result "FAILED pick did not happen" exited 0
+    # because the pick note check carried no not-FAILED gate. A submit
+    # note never reports failure: refuse FAILED unconditionally, and
+    # --no-failed additionally requires a positive result line.
+    result = vals.get("result", "")
+    if re.search(r"(?i)\b(failed|fail|failure|failing|error|blocked|"
+                 r"unsuccessful)\b|\bnothing\s+(was\s+)?(built|done)\b", result):
+        return refuse(f"note result {result!r} reports failure on a submit note")
+    if a.get("no_failed"):
+        if not re.search(r"(?i)\b(built|scored|done|completed|complete|submitted|"
+                         r"picked|chosen|generated|created|written|ready|passed|ok)\b",
+                         result):
+            return refuse(f"note result {result!r} is not a positive result line")
     print(f"AB NOTE OK instance {a['instance']} bound to record")
     return 0
 
@@ -587,6 +690,124 @@ def selftest():
                               "result: three variants built scored\n")
         check("note bound to build record accepted (r3)",
               cmd_note({"note": note, "instance": "P1", "record": rp}), 0)
+        # Noema AB-BUILD r9 planted: duplicate JSON keys last-wins, extra
+        # winner/hadi_ref, inexact objectives, unscoped target_files,
+        # FAILED/banana submit result.
+        raw = json.dumps(rec)
+        open(rp, "w").write('{"maker": "scorer-1", ' + raw[1:])
+        check("duplicate maker key refused (r9)", cmd_build(b), 3)
+        bad = json.loads(json.dumps(rec)); bad["winner"] = "B"; bad["hadi_ref"] = "msg-12345678"
+        json.dump(bad, open(rp, "w"))
+        check("extra winner/hadi_ref build keys refused (r9)", cmd_build(b), 3)
+        check("extra winner keys flip note shape refused (r9)",
+              cmd_note({"note": note, "instance": "P1", "record": rp,
+                        "no_failed": "1"}), 3)
+        json.dump(rec, open(rp, "w"))
+        sra = os.path.join(d, "score-A.json"); sra_orig = open(sra).read()
+        open(sra, "w").write('{"scorer": "maker-1", ' + sra_orig[1:])
+        check("duplicate scorer key refused (r9)", cmd_build(b), 3)
+        open(sra, "w").write(sra_orig)
+        open(sp, "w").write('{"variants": ["evil"], ' + json.dumps(spec)[1:])
+        check("duplicate spec variants key refused (r9)",
+              cmd_build(dict(b, spec_sha256=file_sha(sp))), 3)
+        json.dump(dict(spec, variants=["A ", "B", "C"]), open(sp, "w"))
+        check("whitespace-padded variant name refused in spec (r9)",
+              cmd_build(dict(b, spec_sha256=file_sha(sp))), 3)
+        json.dump(spec, open(sp, "w"))
+        def kid_obj(obj):
+            fork = os.path.join(d, "fork-A.json")
+            open(os.path.join(INST, "K0.md"), "w").write(
+                "---\ninstance_id: K0\ntype_id: AB-FORK\nlifecycle: DONE\n"
+                f"parent_instance: P1\nobjective: {json.dumps(obj)}\n"
+                f"target_files: ['{fork}']\n---\n")
+        for obj in ("do-not-build-this variant: A", "variant: evil\nvariant: A",
+                    "variant:A"):
+            kid_obj(obj)
+            check(f"inexact objective {obj!r} refused (r9)", cmd_build(b), 3)
+        kid(0, "A")
+        fork_a = os.path.join(d, "fork-A.json"); fork_b = os.path.join(d, "fork-B.json")
+        open(os.path.join(INST, "K0.md"), "w").write(
+            "---\ninstance_id: K0\ntype_id: AB-FORK\nlifecycle: DONE\n"
+            "parent_instance: P1\nobjective: \"variant: A\"\n"
+            f"target_files: ['{fork_a}', '{fork_b}', '{base}']\n---\n")
+        check("child target_files naming other fork + base refused (r9)",
+              cmd_build(b), 3)
+        kid(0, "A")
+        check("honest build still accepted (r9)", cmd_build(b), 0)
+        for res in ("FAILED nothing built at all", "banana orange grape"):
+            open(note, "w").write(f"instance: P1\nvariant_count: 3\nresult: {res}\n")
+            check(f"submit result {res!r} refused --no-failed (r9)",
+                  cmd_note({"note": note, "instance": "P1", "record": rp,
+                            "no_failed": "1"}), 3)
+        open(note, "w").write("instance: P1\nvariant_count: 3\n"
+                              "result: three variants built scored\n")
+        check("honest submit result accepted --no-failed (r9)",
+              cmd_note({"note": note, "instance": "P1", "record": rp,
+                        "no_failed": "1"}), 0)
+        # Noema AB-PICK r9 planted: (1) spec variants unbound from build
+        # variants ([X,Y,Z] and [] sealed winner B among A/B/C);
+        # (2) duplicate JSON keys in pick record last-wins and bool
+        # score true == build 1; (3) FAILED pick result and capitalised/
+        # indented duplicate bound note keys beside the bound winner.
+        json.dump(spec, open(sp, "w")); json.dump(rec, open(rp, "w"))
+        json.dump(pick, open(pp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B",
+                   "writer": "lead-ravi"}, open(vp, "w"))
+        p9 = dict(p, spec_sha256=file_sha(sp), build_sha256=file_sha(rp),
+                  verdict_sha256=file_sha(vp))
+        check("honest pick still accepted (r9)", cmd_pick(p9), 0)
+        for svars in (["X", "Y", "Z"], [], ["A", "B", "B"], ["A", "B"]):
+            json.dump(dict(spec, variants=svars), open(sp, "w"))
+            check(f"spec variants {svars} != build variants refused (r9)",
+                  cmd_pick(dict(p9, spec_sha256=file_sha(sp))), 3)
+        json.dump(spec, open(sp, "w"))
+        raw = json.dumps(pick)
+        open(pp, "w").write('{"winner": "A", ' + raw[1:])
+        check("duplicate winner key in pick refused (r9)", cmd_pick(p9), 3)
+        open(pp, "w").write(raw.replace('"scores": {',
+                                        '"scores": {"A": 99}, "scores": {', 1))
+        check("duplicate scores key in pick refused (r9)", cmd_pick(p9), 3)
+        open(vp, "w").write('{"winner": "A", ' + json.dumps(
+            {"hadi_ref": "msg-12345678", "winner": "B",
+             "writer": "lead-ravi"})[1:])
+        json.dump(pick, open(pp, "w"))
+        check("duplicate winner key in verdict refused (r9)",
+              cmd_pick(dict(p9, verdict_sha256=file_sha(vp))), 3)
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B",
+                   "writer": "lead-ravi"}, open(vp, "w"))
+        one = json.loads(json.dumps(rec)); one["variants"][0]["score"] = 1
+        json.dump(one, open(rp, "w"))
+        q = dict(pick, scores={"A": True, "B": 30, "C": 20})
+        json.dump(q, open(pp, "w"))
+        check("bool pick score true vs build 1 refused (r9)",
+              cmd_pick(dict(p9, build_sha256=file_sha(rp))), 3)
+        q = dict(pick, scores={"A": "10", "B": 30, "C": 20})
+        json.dump(rec, open(rp, "w")); json.dump(q, open(pp, "w"))
+        check("string pick score refused (r9)", cmd_pick(p9), 3)
+        json.dump(pick, open(pp, "w"))
+        check("honest pick scores accepted again (r9)", cmd_pick(p9), 0)
+        for extra in ("result: FAILED pick did not happen\n",):
+            open(note, "w").write("instance: P1\nwinner: B\n"
+                                  "hadi_ref: msg-12345678\n" + extra)
+            check("FAILED pick result refused (r9)",
+                  cmd_note({"note": note, "instance": "P1", "record": pp}), 3)
+            check("FAILED pick result refused --no-failed (r9)",
+                  cmd_note({"note": note, "instance": "P1", "record": pp,
+                            "no_failed": "1"}), 3)
+        for dup in ("Winner: A\n", " winner: A\n", "WINNER: A\n",
+                    "Hadi_Ref: msg-99999999\n", " result: FAILED pick\n",
+                    "Instance: P9\n"):
+            open(note, "w").write("instance: P1\nwinner: B\n"
+                                  "hadi_ref: msg-12345678\n"
+                                  "result: winner picked by rule\n" + dup)
+            check(f"capitalised/indented duplicate {dup.strip()!r} refused (r9)",
+                  cmd_note({"note": note, "instance": "P1", "record": pp}), 3)
+        open(note, "w").write("instance: P1\nwinner: B\n"
+                              "hadi_ref: msg-12345678\n"
+                              "result: winner picked by rule\n")
+        check("honest pick note accepted --no-failed (r9)",
+              cmd_note({"note": note, "instance": "P1", "record": pp,
+                        "no_failed": "1"}), 0)
     print(f"ab_checks selftest {ok}/{total}")
     return 0 if ok == total else 1
 
@@ -602,12 +823,15 @@ if __name__ == "__main__":
     for flag in it:
         if not flag.startswith("--"):
             print(__doc__); sys.exit(2)
+        if flag == "--no-failed":  # AB-BUILD r9 submit-shape refusal
+            a["no_failed"] = "1"; continue
         a[flag[2:].replace("-", "_")] = next(it, "")
     need = {"build": {"instance", "record", "spec", "spec_sha256", "base_file", "base_sha256"},
             "pick": {"record", "build_record", "build_sha256", "spec", "spec_sha256",
                      "hadi_ref", "verdict_record", "verdict_sha256"},
             "note": {"note", "instance", "record"}}[args[0]]
-    if set(a) != need or not all(a.values()):
+    allowed = need | ({"no_failed"} if args[0] == "note" else set())
+    if not need <= set(a) <= allowed or not all(a.values()):
         print(__doc__); sys.exit(2)
     try:
         sys.exit({"build": cmd_build, "pick": cmd_pick, "note": cmd_note}[args[0]](a))

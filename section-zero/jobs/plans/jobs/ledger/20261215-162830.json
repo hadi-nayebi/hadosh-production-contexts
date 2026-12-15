@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "FIX-1624b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1624b.md",
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-BUILD.fix.v8.lock",
+   "job_types/_writer/specs_ravi_ab-build_fix1623w2.json",
+   "job_types/ab/AB-BUILD.md",
+   "jobs/ctx/FIX-1624b.md"
+  ],
+  "deletes": [],
+  "lines_added": 358,
+  "lines_removed": 32,
+  "beat_bytes": {
+   "FIX-1624b.md": [
+    0,
+    201
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "AB-BUILD v9 owner-fix r9 strict JSON exact objective scoped forks no-failed note",
+  "enqueued_at": 1797369912.7940702
+ }
+]
