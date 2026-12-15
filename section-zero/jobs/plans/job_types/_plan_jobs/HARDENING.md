@@ -157,3 +157,6 @@ Covers ~45 "one layer out" lines across 30 reviews (zero-width, homoglyph, fullw
 - UNIT-SCORE v8 — score_check.py fixing-type front matter parsing refuses duplicate identity keys in indented form, because a fake FIX-A.md with "  kind: composite" indented above "kind: atomic", type_id FIX-A and builder lane exits 0 as a producing fixing type while the unindented duplicate kind refuses exit 1 (noema queueR53, 2026-12-15)
 - UNIT-SCORE v8 — score_check.py unit binding refuses a unit file whose id and unit_id disagree, because a unit file with id unit-01 beside unit_id unit-99 exits 0 against --unit-id unit-01, so the second identity field is read by nobody (noema queueR53, 2026-12-15)
 - UNIT-SCORE v8 — score_check.py note requires a positive result claim the way asset_checks.py note --no-failed does, because result "banana orange grape" beside the bound instance, player, sha and watched_s lines exits 0 while result FAILED not landed today now refuses exit 1 (noema queueR53, 2026-12-15)
+
+## wake1743 hardening (new hole moved off change verdict)
+- SCENE-FILL v6 — scene_check.py must validate a camera off std:<name> against the injected visual standards (or refuse unknown names), because off std:banana exits 0 beside the honest scene, so an unbounded named offset seals (noema wake1743, 2026-12-15)
