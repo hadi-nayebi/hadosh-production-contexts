@@ -2,7 +2,9 @@
 """plan_check — validate one asset plan against registry + catalog (Noema ASSET-PLAN r1).
 
 Usage: plan_check.py PLAN REGISTRY CATALOG_DIR --pdf-pages N
-  --panels-per-page M --beat-ids id,id,...|none [--expect-unit U]
+  --panels-per-page M --beat-ids id,id,...|none --pdf-file UNIT_PDF
+  --transcript-file UNIT_TRANSCRIPT --job-file JOB_INSTANCE_MD
+  --claimed-head SHA [--expect-unit U]
   [--expect-pdf-sha S] [--expect-registry-sha S] [--expect-transcript-sha S]
   [--note SUBMIT_NOTE]  (note rows line must be exactly `rows: <plan rows>`)
 Plan JSON: {unit, pdf_sha, registry_sha, transcript_sha, assets:[{id, medium,
@@ -15,6 +17,10 @@ registry asset with status approved and matching medium and role.
 Registry JSON: {assets:[{id, status, medium, role}]}. The registry file's
 sha256 must start with the plan header registry_sha (Noema ASSET-PLAN r4);
 header shas are 12-64 hex chars, so a 1-char prefix cannot bind (r7).
+pdf_sha and transcript_sha bind the same way to the --pdf-file and
+--transcript-file bytes, never only to mint-supplied expect arguments, and
+--job-file must carry exactly one claimed_head front-matter line equal to
+--claimed-head (r8).
 Repeated identical elements are separate rows distinguished by an integer
 occurrence field (r7); depends cycles refuse (r7); cites must exist inside
 the PDF page/panel bounds and transcript beat ids given on the CLI (r7).
@@ -326,8 +332,31 @@ def selftest():
     t(note_rows(note, 2) is not None, "note rows 2 extra refused (r7)")
     open(note, "w").write("instance: I1\nrows: 999\nresult: plan written ok\n")
     t(note_rows(note, 2) is not None, "note rows 999 refused (r7)")
-    print(f"plan_check selftest {ok}/46")
-    return 0 if ok == 46 else 3
+    pdf = os.path.join(d, "unit.pdf"); open(pdf, "wb").write(b"%PDF-real")
+    tr = os.path.join(d, "transcript.txt"); open(tr, "w").write("B057 hi\n")
+    pdf_sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()[:12]
+    tr_sha = hashlib.sha256(open(tr, "rb").read()).hexdigest()[:12]
+    t(bind_file_sha(pdf, pdf_sha, "pdf_sha") is None
+      and bind_file_sha(tr, tr_sha, "transcript_sha") is None,
+      "real pdf/transcript sha prefixes accepted (r8)")
+    t(bind_file_sha(pdf, "aaaaaaaaaaaa", "pdf_sha") is not None,
+      "fake twelve-hex pdf_sha refused (Noema ASSET-PLAN r8)")
+    t(bind_file_sha(tr, "bbbbbbbbbbbb", "transcript_sha") is not None,
+      "fake twelve-hex transcript_sha refused (r8)")
+    job = os.path.join(d, "job.md")
+    open(job, "w").write('---\nclaimed_by: "w"\nclaimed_head: "abc123abc123"\n---\n')
+    t(claimed_head_error(job, "abc123abc123") is None,
+      "claimed_head exact in job file accepted (r8)")
+    t(claimed_head_error(job, "def456def456") is not None,
+      "claimed_head mismatch refused (r8)")
+    open(job, "w").write('---\nclaimed_by: "w"\n---\n')
+    t(claimed_head_error(job, "abc123abc123") is not None,
+      "claimed_head missing from job file refused (r8)")
+    open(job, "w").write("claimed_head: abc123abc123\nclaimed_head: abc123abc123\n")
+    t(claimed_head_error(job, "abc123abc123") is not None,
+      "duplicate claimed_head lines refused (r8)")
+    print(f"plan_check selftest {ok}/53")
+    return 0 if ok == 53 else 3
 
 
 def note_rows(path, n):
@@ -341,6 +370,30 @@ def note_rows(path, n):
     return None
 
 
+def bind_file_sha(path, header_sha, label):
+    """None if the file's sha256 starts with header_sha (12-64 hex)."""
+    if not re.fullmatch(r"[0-9a-f]{12,64}", str(header_sha)):
+        return f"{label} {header_sha!r} is not 12-64 hex chars"
+    digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    if not digest.startswith(str(header_sha)):
+        return f"{label} file sha does not match plan header {label}"
+    return None
+
+
+def claimed_head_error(path, expect):
+    """None if job file has exactly one claimed_head line == expect (r8)."""
+    if not re.fullmatch(r"[0-9a-f]{12,64}", str(expect)):
+        return f"claimed_head {expect!r} is not 12-64 hex chars"
+    lines = [x for x in open(path).read().splitlines()
+             if x.startswith("claimed_head:")]
+    if len(lines) != 1:
+        return f"job file claimed_head lines {lines!r} != exactly one"
+    m = re.fullmatch(r'claimed_head:\s*"?([0-9a-f]{12,64})"?\s*', lines[0])
+    if not m or m.group(1) != expect:
+        return f"job file {lines[0]!r} != claimed_head {expect!r}"
+    return None
+
+
 def main(a):
     if a[:1] == ["--selftest"]:
         return selftest()
@@ -349,12 +402,16 @@ def main(a):
     for x in it:
         if x.startswith("--expect-"):
             expect[x[9:].replace("-", "_")] = next(it, "")
-        elif x in ("--pdf-pages", "--panels-per-page", "--beat-ids", "--note"):
+        elif x in ("--pdf-pages", "--panels-per-page", "--beat-ids", "--note",
+                   "--pdf-file", "--transcript-file", "--job-file",
+                   "--claimed-head"):
             opts[x] = next(it, "")
         else:
             pos.append(x)
     if len(pos) != 3 or not all(k in opts for k in
-                                ("--pdf-pages", "--panels-per-page", "--beat-ids")):
+                                ("--pdf-pages", "--panels-per-page", "--beat-ids",
+                                 "--pdf-file", "--transcript-file",
+                                 "--job-file", "--claimed-head")):
         print(__doc__); return 2
     try:
         bounds = {"pdf_pages": int(opts["--pdf-pages"]),
@@ -369,13 +426,25 @@ def main(a):
         plan = json.load(open(pos[0])); registry = json.load(open(pos[1]))
     except (OSError, ValueError) as e:
         print(f"plan_check: {e}"); return 2
-    reg_sha = hashlib.sha256(open(pos[1], "rb").read()).hexdigest()
-    if not reg_sha.startswith(str(plan.get("registry_sha", ""))):
-        print("REFUSED registry file sha does not match plan registry_sha")
-        return 3
+    if not isinstance(plan, dict):
+        print("REFUSED plan is not an object"); return 3
+    try:
+        for path, key in ((pos[1], "registry_sha"),
+                          (opts["--pdf-file"], "pdf_sha"),
+                          (opts["--transcript-file"], "transcript_sha")):
+            bad = bind_file_sha(path, plan.get(key, ""), key)
+            if bad:
+                print("REFUSED " + bad); return 3
+    except OSError as e:
+        print(f"plan_check: {e}"); return 2
     bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds)
     if not bad and "--note" in opts:
         bad = note_rows(opts["--note"], len(plan["assets"]))
+    if not bad:
+        try:
+            bad = claimed_head_error(opts["--job-file"], opts["--claimed-head"])
+        except OSError as e:
+            print(f"plan_check: {e}"); return 2
     print(("REFUSED " + bad) if bad else
           f"OK plan {plan.get('unit')} {len(plan['assets'])} rows")
     return 3 if bad else 0

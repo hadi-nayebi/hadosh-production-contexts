@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TLDR-1400a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AB-RETIRE.review.v5.lock",
+   "job_types/_claims/locks/AD-HOC.fix.v2.lock",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v9.lock",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v7.lock",
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v5.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v5.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v6.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v5.lock",
+   "job_types/_claims/locks/REV-PHONE-WATCH.review.v4.lock",
+   "jobs/ctx/TLDR-1400a.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "r-817 + claim locks 6 reviews 3 fixes",
+  "enqueued_at": 1797361508.4401698
+ },
+ {
+  "job_id": "TLDR-1400b",
+  "author": "ravi",
+  "files": [
+   "job_types/_writer/specs_ravi_adhoc_tldr1400_fix.json",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/TLDR-1400b.md"
+  ],
+  "deletes": [],
+  "lines_added": 113,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "AD-HOC v3 fix",
+  "enqueued_at": 1797361509.5487154
+ },
+ {
+  "job_id": "TLDR-1400c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "job_types/_writer/specs_ravi_assetplan_tldr1400_fix.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/TLDR-1400c.md"
+  ],
+  "deletes": [],
+  "lines_added": 182,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ASSET-PLAN v10 fix + plan_check",
+  "enqueued_at": 1797361510.6302354
+ },
+ {
+  "job_id": "TLDR-1400d",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r5.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r5.md",
+   "jobs/ctx/TLDR-1400d.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews PANEL accept SEG-IMAGE change",
+  "enqueued_at": 1797361511.6536303
+ },
+ {
+  "job_id": "TLDR-1400e",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r6.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r5.md",
+   "jobs/ctx/TLDR-1400e.md"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews ASSEMBLE change LEGIBILITY change",
+  "enqueued_at": 1797361526.5314581
+ },
+ {
+  "job_id": "TLDR-1400f",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/AB-RETIRE-ravi-r5.md",
+   "job_types/_reviews/REV-PHONE-WATCH-ravi-r4.md",
+   "jobs/ctx/TLDR-1400f.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "reviews AB-RETIRE change REV-PHONE-WATCH accept",
+  "enqueued_at": 1797361532.008696
+ },
+ {
+  "job_id": "TLDR-1406d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-818.md",
+   "jobs/ctx/TLDR-1406d.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "driving-mode channel note to Noema",
+  "enqueued_at": 1797361566.1926863
+ }
+]
