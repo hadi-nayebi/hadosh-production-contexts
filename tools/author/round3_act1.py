@@ -52,8 +52,8 @@ cam_pos = [
   ["@hook:end", r1(C2), "sine", "dolly"],                        # the whole hook is one pull-back: the token divides into the month as we leave it
   ["@token.token", r1(add(C2, [1.5, 0, -1.5])), "sine"],         # breath while the number returns to the swarm
   ["@token.a#3", r1(C3), "sine", "dolly"],                       # into the swarm, arriving as the first tile is spoken
-  ["@token.one:end", r1(add(C3, [-1.0, 0, 1.0])), "sine"],
-  ["@google.count:end", r1(C4), "sine", "dolly"],                # out to the wide view while Google is named, landing on "count" (2.8 s: under 0.8 of its depth per second with the real take)
+  ["@google.And", r1(add(C3, [-1.0, 0, 1.0])), "sine"],          # held on the tiles until they go back into the swarm on "And" (round 5 review: pulling back from "one", the tiles shrank under 63 px while still up)
+  ["@growth.In", r1(C4), "sine", "dolly"],                       # out to the wide view while Google is named, landing on "In May 2024", which needs the wide view (2.9 s: under 0.8 of its depth per second)
   ["@growth.times:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
   ["@howmuch.people:end", r1(C6), "sine"],                       # tilt down to the windows the people's text rises from
   ["@howmuch:end", r1(add(C6, [2, 0, -3])), "sine"],
@@ -62,8 +62,8 @@ cam_pos = [
 ]
 cam_tgt = [
   [0, r1(T1)], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
-  ["@token.a#3", r1(T3), "sine"], ["@token.one:end", r1(T3)],
-  ["@google.count:end", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
+  ["@token.a#3", r1(T3), "sine"], ["@google.And", r1(T3)],
+  ["@growth.In", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
   ["@howmuch.people:end", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
   ["@tenfold.alone:end", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
 ]
@@ -81,11 +81,18 @@ num_shape = {"kind": "text", "string": "3.2 quadrillion", "center": r1(num_c), "
 # ---------------- N02 tiles: five tokens in a row in front of the camera ----------------
 f3, r3, u3 = basis(C3, T3); P0 = add(C3, mul(f3, 30))
 def at_r(x, y=0): return r1(add(add(P0, mul(r3, x)), mul(u3, y)))
-# 1 m at 30 m is 49.4 px. 'longer' is two motes from the start: 'long' (170 px) and 'er' (100 px) packed edge to edge,
+# 1 m at 30 m is 49.4 px. Tile widths come from the tile font (Lora 600, 70 px; round3_soft.py) plus 24 px each side, at least 90 px:
+# a 90, short 225, word 218, long 192, er 118. 'longer' is two motes from the start, 'long' and 'er' packed edge to edge (one 310 px tile),
 # so at the split nothing jumps: the shared tile hands over to two tiles in place, then the two motes part.
-# one gap (0.6 m = 30 px) between every tile, so the row reads as a sentence; the split opens one more gap of the same size
-tiles_pts = [at_r(-7.78), at_r(-4.14), at_r(0.60), at_r(4.94), at_r(7.67)]
-split_pts = [at_r(-7.78), at_r(-4.14), at_r(0.60), at_r(4.94), at_r(8.27)]
+# one gap (30 px) between every tile, so the row reads as a sentence; the split opens one more gap of the same size.
+# Round 5 review: the widths were set for the earlier sans face, so 'long' ran past its tile; these are measured from the face drawn.
+PXM1 = 49.4
+TW = {"a": 90, "short": 225, "word": 218, "long": 192, "er": 118}
+_x = -(90 + 30 + 225 + 30 + 218 + 30 + 192 + 118)/2; _c = []
+for _w in ["a", "short", "word", "long", "er"]:
+    _c.append(_x + TW[_w]/2); _x += TW[_w] + (0 if _w == "long" else 30)
+tiles_pts = [at_r(round(c/PXM1, 2)) for c in _c]
+split_pts = tiles_pts[:4] + [at_r(round((_c[4] + 30)/PXM1, 2))]
 
 # ---------------- cubes (L05): equal lattice spacing, so volume is true to the count ----------------
 AMB_N, CRM_N, PAST_N = 6000, 562, 18     # 3.2e15 : 3.0e14 : 9.7e12  ->  6000 : 562 : 18
@@ -201,28 +208,31 @@ def label(id, tier, p3, txt, t_in, t_out, why, extra=()):
     return {"type": "pin", "id": id, "at3d": r1(p3), "in": {"at": t_in, "dur": "std", "preset": "fade"}, "out": {"at": t_out, "dur": "quick"},
       "pinned": [{"type": "text", "tier": tier, "at": [0, 0], "text": txt}] + list(extra), "why": why + " (pinned to a point in the world, so it moves with the camera like the thing it names)"}
 def tile(id, k, phase, word, t_in, t_out, w):
-    return {"type": "pin", "id": id, "at3d": {"pop": "amber", "phase": phase, "k": k}, "in": {"at": t_in, "dur": 0.35, "preset": "fade"}, "out": {"at": t_out, "dur": 0.3},
+    return {"type": "pin", "id": id, "at3d": {"pop": "amber", "phase": phase, "k": k}, "scaleWithDepth": 30.0, "in": {"at": t_in, "dur": 0.35, "preset": "fade"}, "out": {"at": t_out, "dur": 0.3},
       "pinned": [{"type": "rect", "box": [-w/2, -46, w, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": word}],
       "why": "a token, seen close, is a piece of text: the tile sits on its mote"}
 a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"],
   "why": "Act 1 words: only the numbers and names the narration says, in the upper third, while they are spoken.",
   "children": [
-    label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@google.Google", "@growth.In", "S4: names the swarm when the narration does, just above it"),
+    label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@google.by+0.15", "@growth.In", "S4: names the swarm just above it, on 'by its own count', once the pull-back has brought that place into the frame (round 5 text check: on 'Google' it faded in above the frame and slid down into it at 12.5-13.0 s)"),
     label("a1-2024", "sourceL", add(PAST, [0, 24, 0]), "May 2024", "@growth.In", "@growth.times:end+0.4", "S5: dates the small swarm, just above it"),
     label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
-    label("a1-people", "must", unproject(C6, T6, W/2, 190, project(C6, T6, CREAM)[2]), "public text written by people", "@howmuch.usable", "@tenfold.ten", "S6: names the cream swarm as it rises, just above it",
-          extra=[{"type": "text", "tier": "source", "at": [0, 80], "text": "≈ 300 trillion tokens · estimate", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}}]),
+    label("a1-people", "must", unproject(C6, T6, W/2, 190, project(C6, T6, CREAM)[2]), "public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm as it rises, just above it; it leaves as the sentence ends, before the camera tilts up after the climbing swarm (round 5 review: held later, the climbing stream ran through it at 26.2-26.5 s)",
+          extra=[{"type": "text", "tier": "source", "at": [0, 80], "text": "≈ 300 trillion tokens · estimate", "in": {"at": "@howmuch.estimated", "dur": "std", "preset": "fade"}}]),
     label("a1-10x", "amber", [925, round(330 + side_a/2 + 10, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 a1["children"][-1]["pinned"][0]["at"] = [0, 72]   # 72 px under its point: the text check found the caption 27 px from the top edge (title-safe starts at 54), and 49 px as the camera tilts down on "So where"
+# the tiles go back into the swarm on "And" ('tiles_back'), as the camera starts to pull back; they scale with their motes' depth
+# (designed size at 30 m), so in their 0.3 s fade they recede with the motes instead of sliding into each other (round 5 review, 11.3-11.5 s)
+TOUT = "@google.And-0.2"   # gone just as "And" starts, before the pull-back recedes them under the reading size (round 5 text check: 61 px at 11.75 s)
 a1["children"] += [
-    tile("t-a", 0, "tiles", "a", "@token.a#3", "@google.And", 90), tile("t-short", 1, "tiles", "short", "@token.short", "@google.And", 210), tile("t-word", 2, "tiles", "word", "@token.word", "@google.And", 200),
+    tile("t-a", 0, "tiles", "a", "@token.a#3", TOUT, TW["a"]), tile("t-short", 1, "tiles", "short", "@token.short", TOUT, TW["short"]), tile("t-word", 2, "tiles", "word", "@token.word", TOUT, TW["word"]),
     {**tile("t-longer", 3, "tiles", "longer", "@token.longer", "@token.longer:end+0.15", 250), "id": "t-longer",
       "out": {"at": "@token.longer:end+0.15", "dur": 0.08},
-      "pinned": [{"type": "rect", "box": [-85, -46, 270, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [50, 23], "text": "longer"}],
+      "pinned": [{"type": "rect", "box": [-TW["long"]/2, -46, TW["long"] + TW["er"], 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [(TW["er"])/2, 23], "text": "longer"}],
       "why": "one tile spanning both motes: the word before it is seen as two pieces"},
-    {**tile("t-long", 3, "split", "long", "@token.longer:end+0.15", "@google.And", 170), "in": {"at": "@token.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
-    {**tile("t-er", 4, "split", "er", "@token.longer:end+0.15", "@google.And", 100), "in": {"at": "@token.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
+    {**tile("t-long", 3, "split", "long", "@token.longer:end+0.15", TOUT, TW["long"]), "in": {"at": "@token.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
+    {**tile("t-er", 4, "split", "er", "@token.longer:end+0.15", TOUT, TW["er"]), "in": {"at": "@token.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
   ]
 json.dump(a1, open('/home/claude/q4/wt/units/a1.json', 'w'), indent=1, ensure_ascii=False)
 print('cube sides', side_a, side_c, 'C2', r1(C2), 'num', r1(num_c))

@@ -122,8 +122,10 @@ river['flock'] = next(p for p in world['populations'] if p['id'] == 'amber')['fl
 world['populations'] = [p for p in world['populations'] if p['id'] not in ('river', 'attn', 'corpus')] + [river]
 
 # ---------------- the words on the 2017 glass ----------------
-FONT = ROOT + 'assets/fonts/IBMPlexSans-SemiBold.ttf'
-def tw(text, size=68): return ImageFont.truetype(FONT, size).getlength(text)
+# measured with the font the words are drawn in: round3_soft.py sets the must/amber/title tiers to Lora 600 (Lora-SemiBold.ttf),
+# 70 px and 104 px. Measuring with Plex Sans left the amber word with no space before it ('Once upon atime') in the round 5 review.
+FONT = ROOT + 'assets/fonts/Lora-SemiBold.ttf'
+def tw(text, size=70): return ImageFont.truetype(FONT, size).getlength(text)
 REF = CAM_D
 PXM = Fpx/REF          # px per metre on the glass at the reference distance
 def G(px, py, ref=REF): f = Fpx/ref; return [round(X17 + px/f, 3), round(WIN_Y - py/f, 3), round(GLASS_Z + 0.1, 3)]   # glass pixel offset -> world
@@ -138,7 +140,7 @@ def words_node(tier, words, backing=True, wrap=1400):
     if backing: t["backing"] = BACK
     return t
 def typed(text, t0, rate): return [(w, t0 + i*rate) for i, w in enumerate(text.split())]
-def layout(words, size=68):
+def layout(words, size=70):
     # left-aligned line: word centres (px from the line's left end), as the compiler sets them (same font file, space = its own width)
     sp = tw(' ', size); x = 0; out = []
     for w in words:
@@ -147,10 +149,12 @@ def layout(words, size=68):
 s = wt
 kids = []
 # S18: the paper's title is read on the paper itself (rack focus); the glass carries only where it came from
-kids.append({"type": "pin", "id": "g17", "at3d": [PAPER[0], round(PAPER[1] - 1.0, 3), round(GLASS_Z + 0.1, 3)], "scaleWithDepth": 4.3,
-  "in": {"at": "@begin.Need:end", "dur": "std", "preset": "fade"}, "out": {"at": "@hope.People", "dur": "quick"},
+# a label at a fixed reading size (like act 1's labels), not scaled with depth: the camera pushes in from 16 m to 4.3 m while it is up,
+# and scaled with depth it was under 48 px for all but its last second (round 5 review)
+kids.append({"type": "pin", "id": "g17", "at3d": [PAPER[0], round(PAPER[1] - 1.0, 3), round(GLASS_Z + 0.1, 3)],
+  "in": {"at": "@begin.seventeen", "dur": "std", "preset": "fade"}, "out": {"at": "@hope.machines", "dur": "quick"},
   "pinned": [{"type": "text", "tier": "source", "at": [0, 0], "text": "Google · 2017", "backing": BACK}],
-  "why": "S18: the paper's source and year, on the glass under the paper as the title is finished"})
+  "why": "S18: the paper's source and year, on the glass under the paper: in as the year is said, held while the title is read, out before the sentence about translation is written (round 5 review: from 'Need' to 'People' it never finished fading in)"})
 # S19: the holy grail: understand and translate; the translation is not there yet
 kids.append(gpin("grail", (0, -60), [words_node("must", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
   {"type": "text", "tier": "source", "at": [0, 80], "text": "in French: …", "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"}}],
@@ -169,11 +173,14 @@ YS = 0                     # sentence baseline, px from the glass centre
 def att_sentence(words, blank_w=170):
     lay, wl = layout(words); x0 = -(wl + tw(' ') + blank_w)/2
     return lay, wl, x0, x0 + wl + tw(' ') + blank_w/2
+# the streams leave each word from above it and land on the blank from above (85 px over the baseline: Lora's ascenders reach about
+# 52 px and the dark backing 16 px more), so no mote crosses a written word (round 5 review: at 60 px they ran through the letters' tops)
+LIFT0 = 85
 def att_paths(lay, x0, blank_cx, weights, ref=REF):
     paths = []
-    end = G(blank_cx, YS - 60, ref)
+    end = G(blank_cx, YS - LIFT0, ref)
     for (w, cx, wl), wgt in zip(lay, weights):
-        st = G(x0 + cx, YS - 60, ref)
+        st = G(x0 + cx, YS - LIFT0, ref)
         d = abs(end[0] - st[0]); lift = 0.35 + 0.18*d
         mid = [(st[0] + end[0])/2, st[1] + lift, GLASS_Z + 0.1 + 0.25 + 0.12*d]
         q1 = [st[0] + (mid[0]-st[0])*0.15, st[1] + lift*0.55, GLASS_Z + 0.25]
@@ -194,18 +201,42 @@ C_words = ["I", "tied", "my", "horse", "at", "the"]; C_wts = [1, 4, 1, 9, 2, 1]
 layB, wlB, x0B, bB = att_sentence(B_words)
 layC, wlC, x0C, bC = att_sentence(C_words)
 xB = x0B
+# the horse sentence keeps the boat sentence's left edge, so in the cross-fade "I tied my" stays where it is and only the changed word
+# moves (round 5 review: re-centred, the two lines sat 20 px apart and the words doubled at 102.5 s)
+x0C = x0B; bC = x0B + wlC + tw(' ') + 170/2
 n29 = [s('tryit', 'i'), s('tryit', 'tied'), s('tryit', 'my'), s('tryit', 'boat'), s('tryit', 'at'), s('tryit', 'the')]
+# One pin holds both sentences (round 5 review: two whole sentences cross-faded and the shared words doubled at 102.5 s). Only what the
+# narration changes changes, in the order it is said: "I tied my" stays; on "boat" that word fades and "at the" with the blank slides
+# right by the extra width of "horse" (one shared ease and duration, so the outgoing and incoming copies stay on top of each other);
+# on "horse" the new word is written in the room that was made; "post" is written at the new blank. The dark backing is held by two clear copies of the whole sentences, so the pieces' backings do not overlap.
+HB = "@horse.horse"; HC = "@horse.boat"
+DX = round(tw('horse') - tw('boat'), 1)
+left = {w: round(cx - wl/2, 1) for w, cx, wl in layB}
+SLIDE = {"at": HC, "dur": "quick", "ease": "inout"}
+CLEAR = "rgba(0,0,0,0)"
 kids.append(gpin("attB", (xB, YS), [
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my boat at the", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words, n29)], "wrap": 1400, "backing": BACK},
-  {"type": "rect", "box": [round(bB - xB - 85, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a", "in": {"at": "@tryit.the:end", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my boat at the", "color": CLEAR, "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words, n29)],
+   "wrap": 1400, "backing": BACK, "out": {"at": HC, "dur": "std", "preset": "fade", "ease": "inout"}, "why": "backing of the boat sentence, revealed with its words"},
+  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my horse at the", "color": CLEAR, "wrap": 1400, "backing": BACK,
+   "in": {"at": HC, "dur": "std", "preset": "fade", "ease": "inout"}, "why": "backing of the horse sentence"},
+  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words[:3], n29[:3])], "wrap": 1400,
+   "why": "the words both sentences share stay put"},
+  {"type": "text", "tier": "mustL", "at": [left["boat"], 0], "text": "boat", "words": [{"text": "boat", "t": round(n29[3], 3)}], "wrap": 400,
+   "out": {"at": HC, "dur": "quick", "preset": "fade"}, "why": "the word the narration changes, leaving as it is named"},
+  {"type": "text", "tier": "mustL", "at": [left["boat"], 0], "text": "horse", "wrap": 400,
+   "in": {"at": HB, "dur": "quick", "preset": "fade"}, "why": "written in the same place as 'horse' is said"},
+  {"type": "text", "tier": "mustL", "at": [left["at"], 0], "text": "at the", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words[4:], n29[4:])], "wrap": 400,
+   "out": dict(SLIDE, preset="fade", to={"x": DX}), "why": "slides right by the extra width of 'horse'"},
+  {"type": "text", "tier": "mustL", "at": [left["at"] + DX, 0], "text": "at the", "wrap": 400,
+   "in": dict(SLIDE, preset="fade", **{"from": {"x": -DX}}), "why": "the same words, arriving where the outgoing copy goes"},
+  {"type": "rect", "box": [round(bB - xB - 85, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a",
+   "in": {"at": "@tryit.the:end", "dur": "std", "preset": "fade"}, "out": dict(SLIDE, preset="fade", to={"x": DX}), "why": "the blank, sliding with 'at the'"},
+  {"type": "rect", "box": [round(bB - xB - 85 + DX, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a",
+   "in": dict(SLIDE, preset="fade", **{"from": {"x": -DX}}), "why": "the blank after the slide"},
   {"type": "text", "tier": "amberL", "at": [round(bB - xB - tw('dock')/2, 1), 0], "text": "dock", "words": [{"text": "dock", "t": round(s('dock', 'dock'), 3)}], "wrap": 400,
-   "out": {"at": s('horse', 'change'), "dur": "quick"}}],
-  "@horse.horse", "S22: 'finish the sentence': typed as it is read; 'dock' is written as the narration says it"))
-kids.append(gpin("attC", (x0C, YS), [
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my horse at the", "wrap": 1400, "backing": BACK, "in": {"at": "@horse.horse", "dur": "quick", "preset": "fade"}},
-  {"type": "rect", "box": [round(bC - x0C - 85, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a", "in": {"at": "@horse.horse", "dur": "quick", "preset": "fade"}},
+   "out": {"at": s('horse', 'change'), "dur": "quick"}},
   {"type": "text", "tier": "amberL", "at": [round(bC - x0C - tw('post')/2, 1), 0], "text": "post", "words": [{"text": "post", "t": round(s('horse', 'post'), 3)}], "wrap": 400}],
-  "@tested.Tested-0.2", "S22: 'change boat to horse': the word changes, the streams move with it, and 'post' is written"))
+  "@tested.Tested-0.2", "S22: 'finish the sentence': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the streams move with it, and 'post' is written"))
 # N30: the same sentence as S19, now translated; the paper's two records
 EN, DE, FR = "The cat sat on the mat.", "Die Katze saß auf der Matte.", "Le chat était assis sur le tapis."
 kids.append(gpin("trans", (0, 0), [
@@ -214,7 +245,7 @@ kids.append(gpin("trans", (0, 0), [
   {"type": "text", "tier": "source", "at": [0, -15], "text": "28.4 BLEU · a new record", "in": {"at": "@tested.records", "dur": "std", "preset": "fade"}},
   {"type": "text", "tier": "amber", "at": [0, 120], "text": FR, "words": [{"text": w, "t": round(s('tested', 'french') + 0.07*i, 3)} for i, w in enumerate(FR.split())], "wrap": 1400, "backing": BACK},
   {"type": "text", "tier": "source", "at": [0, 185], "text": "41.8 BLEU · a new single-model record", "in": {"at": "@tested.records+0.25", "dur": "std", "preset": "fade"}}],
-  "@named.They-0.4", "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'"))
+  "@named.Transformer-0.5", "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; held until just before the name is said, so the glass is never empty while 'They named it' is spoken (round 5 review: a bare window for 1 s at 109.5)"))
 
 # ---------------- attention motes ----------------
 ATT_N = 1200
@@ -343,8 +374,10 @@ kids.append({"type": "counter", "id": "yearc", "tier": "title", "at": [960, 190]
 REF2 = 11.0
 ct1, ct2 = tw("ChatGP", 104), tw("T", 104)
 x0 = -(ct1 + ct2)/2
+# 'Transformer' leaves as the sentence about today ends, so it is gone (quick, 0.5 s) before 'ChatGP' is written on "The":
+# leaving 0.3 s before "The", the two names overlapped on the glass (round 5 review, 117.5 s)
 kids.append(gpin("tfname", (0, -95*REF2/REF2), [{"type": "text", "tier": "amber", "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900, "backing": BACK}],
-  "@tee.The-0.3", "S24: the model's name, as it is said, in amber (it is the token machine)", ref=REF2))
+  "@inside:end", "S24: the model's name, as it is said, in amber (it is the token machine)", ref=REF2))
 kids.append(gpin("gpt", (x0, -40), [
   {"type": "text", "tier": "titleL", "at": [0, 0], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'the'), 3)}], "wrap": 1400, "backing": BACK},
   {"type": "text", "tier": "titleAmberL", "at": [round(ct1, 1), 0], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300}],

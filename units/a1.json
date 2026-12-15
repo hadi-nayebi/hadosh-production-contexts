@@ -17,7 +17,7 @@
     -250
    ],
    "in": {
-    "at": "@google.Google",
+    "at": "@google.by+0.15",
     "dur": "std",
     "preset": "fade"
    },
@@ -36,7 +36,7 @@
      "text": "Google · one month"
     }
    ],
-   "why": "S4: names the swarm when the narration does, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S4: names the swarm just above it, on 'by its own count', once the pull-back has brought that place into the frame (round 5 text check: on 'Google' it faded in above the frame and slid down into it at 12.5-13.0 s) (pinned to a point in the world, so it moves with the camera like the thing it names)"
   },
   {
    "type": "pin",
@@ -112,7 +112,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@tenfold.ten",
+    "at": "@howmuch:end",
     "dur": "quick"
    },
    "pinned": [
@@ -134,13 +134,13 @@
      ],
      "text": "≈ 300 trillion tokens · estimate",
      "in": {
-      "at": "@howmuch.three",
+      "at": "@howmuch.estimated",
       "dur": "std",
       "preset": "fade"
      }
     }
    ],
-   "why": "S6: names the cream swarm as it rises, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S6: names the cream swarm as it rises, just above it; it leaves as the sentence ends, before the camera tilts up after the climbing swarm (round 5 review: held later, the climbing stream ran through it at 26.2-26.5 s) (pinned to a point in the world, so it moves with the camera like the thing it names)"
   },
   {
    "type": "pin",
@@ -180,13 +180,14 @@
     "phase": "tiles",
     "k": 0
    },
+   "scaleWithDepth": 30.0,
    "in": {
     "at": "@token.a#3",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And",
+    "at": "@google.And-0.2",
     "dur": 0.3
    },
    "pinned": [
@@ -222,22 +223,23 @@
     "phase": "tiles",
     "k": 1
    },
+   "scaleWithDepth": 30.0,
    "in": {
     "at": "@token.short",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And",
+    "at": "@google.And-0.2",
     "dur": 0.3
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -105.0,
+      -112.5,
       -46,
-      210,
+      225,
       92
      ],
      "radius": 14,
@@ -264,22 +266,23 @@
     "phase": "tiles",
     "k": 2
    },
+   "scaleWithDepth": 30.0,
    "in": {
     "at": "@token.word",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And",
+    "at": "@google.And-0.2",
     "dur": 0.3
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -100.0,
+      -109.0,
       -46,
-      200,
+      218,
       92
      ],
      "radius": 14,
@@ -306,6 +309,7 @@
     "phase": "tiles",
     "k": 3
    },
+   "scaleWithDepth": 30.0,
    "in": {
     "at": "@token.longer",
     "dur": 0.35,
@@ -319,9 +323,9 @@
     {
      "type": "rect",
      "box": [
-      -85,
+      -96.0,
       -46,
-      270,
+      310,
       92
      ],
      "radius": 14,
@@ -332,7 +336,7 @@
      "type": "text",
      "tier": "tile",
      "at": [
-      50,
+      59.0,
       23
      ],
      "text": "longer"
@@ -348,22 +352,23 @@
     "phase": "split",
     "k": 3
    },
+   "scaleWithDepth": 30.0,
    "in": {
     "at": "@token.longer:end+0.15",
     "dur": 0.08,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And",
+    "at": "@google.And-0.2",
     "dur": 0.3
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -85.0,
+      -96.0,
       -46,
-      170,
+      192,
       92
      ],
      "radius": 14,
@@ -390,22 +395,23 @@
     "phase": "split",
     "k": 4
    },
+   "scaleWithDepth": 30.0,
    "in": {
     "at": "@token.longer:end+0.15",
     "dur": 0.08,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And",
+    "at": "@google.And-0.2",
     "dur": 0.3
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -50.0,
+      -59.0,
       -46,
-      100,
+      118,
       92
      ],
      "radius": 14,

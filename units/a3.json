@@ -15,14 +15,13 @@
     5.76,
     -20.4
    ],
-   "scaleWithDepth": 4.3,
    "in": {
-    "at": "@begin.Need:end",
+    "at": "@begin.seventeen",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@hope.People",
+    "at": "@hope.machines",
     "dur": "quick"
    },
    "pinned": [
@@ -44,7 +43,7 @@
      }
     }
    ],
-   "why": "S18: the paper's source and year, on the glass under the paper as the title is finished"
+   "why": "S18: the paper's source and year, on the glass under the paper: in as the year is said, held while the title is read, out before the sentence about translation is written (round 5 review: from 'Need' to 'People' it never finished fading in)"
   },
   {
    "type": "pin",
@@ -125,7 +124,7 @@
    "type": "pin",
    "id": "once",
    "at3d": [
-    -301.442,
+    -301.537,
     6.0,
     -20.4
    ],
@@ -171,7 +170,7 @@
      "type": "text",
      "tier": "amberL",
      "at": [
-      406.1,
+      433.0,
       0
      ],
      "text": "time",
@@ -190,7 +189,7 @@
    "type": "pin",
    "id": "attA",
    "at3d": [
-    -301.931,
+    -302.032,
     6.0,
     -20.4
    ],
@@ -226,7 +225,7 @@
     {
      "type": "rect",
      "box": [
-      564.7,
+      603.0,
       14,
       170,
       8
@@ -244,7 +243,7 @@
      "type": "text",
      "tier": "amberL",
      "at": [
-      565.8,
+      598.7,
       0
      ],
      "text": "there",
@@ -263,13 +262,13 @@
    "type": "pin",
    "id": "attB",
    "at3d": [
-    -302.161,
+    -302.247,
     6.0,
     -20.4
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@horse.horse",
+    "at": "@tested.Tested-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -281,6 +280,7 @@
       0
      ],
      "text": "I tied my boat at the",
+     "color": "rgba(0,0,0,0)",
      "words": [
       {
        "text": "I",
@@ -315,12 +315,158 @@
        16
       ],
       "feather": 29.7
-     }
+     },
+     "out": {
+      "at": "@horse.boat",
+      "dur": "std",
+      "preset": "fade",
+      "ease": "inout"
+     },
+     "why": "backing of the boat sentence, revealed with its words"
+    },
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "I tied my horse at the",
+     "color": "rgba(0,0,0,0)",
+     "wrap": 1400,
+     "backing": {
+      "fill": "rgba(22,18,30,0.80)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 29.7
+     },
+     "in": {
+      "at": "@horse.boat",
+      "dur": "std",
+      "preset": "fade",
+      "ease": "inout"
+     },
+     "why": "backing of the horse sentence"
+    },
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      0,
+      0
+     ],
+     "text": "I tied my",
+     "words": [
+      {
+       "text": "I",
+       "t": 92.283
+      },
+      {
+       "text": "tied",
+       "t": 92.443
+      },
+      {
+       "text": "my",
+       "t": 92.743
+      }
+     ],
+     "wrap": 1400,
+     "why": "the words both sentences share stay put"
+    },
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      311.5,
+      0
+     ],
+     "text": "boat",
+     "words": [
+      {
+       "text": "boat",
+       "t": 92.943
+      }
+     ],
+     "wrap": 400,
+     "out": {
+      "at": "@horse.boat",
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "why": "the word the narration changes, leaving as it is named"
+    },
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      311.5,
+      0
+     ],
+     "text": "horse",
+     "wrap": 400,
+     "in": {
+      "at": "@horse.horse",
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "why": "written in the same place as 'horse' is said"
+    },
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      474.7,
+      0
+     ],
+     "text": "at the",
+     "words": [
+      {
+       "text": "at",
+       "t": 93.283
+      },
+      {
+       "text": "the",
+       "t": 93.443
+      }
+     ],
+     "wrap": 400,
+     "out": {
+      "at": "@horse.boat",
+      "dur": "quick",
+      "ease": "inout",
+      "preset": "fade",
+      "to": {
+       "x": 41.7
+      }
+     },
+     "why": "slides right by the extra width of 'horse'"
+    },
+    {
+     "type": "text",
+     "tier": "mustL",
+     "at": [
+      516.4,
+      0
+     ],
+     "text": "at the",
+     "wrap": 400,
+     "in": {
+      "at": "@horse.boat",
+      "dur": "quick",
+      "ease": "inout",
+      "preset": "fade",
+      "from": {
+       "x": -41.7
+      }
+     },
+     "why": "the same words, arriving where the outgoing copy goes"
     },
     {
      "type": "rect",
      "box": [
-      652.3,
+      684.9,
       14,
       170,
       8
@@ -332,13 +478,45 @@
       "dur": "std",
       "preset": "fade"
      },
+     "out": {
+      "at": "@horse.boat",
+      "dur": "quick",
+      "ease": "inout",
+      "preset": "fade",
+      "to": {
+       "x": 41.7
+      }
+     },
+     "why": "the blank, sliding with 'at the'",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
+    },
+    {
+     "type": "rect",
+     "box": [
+      726.6,
+      14,
+      170,
+      8
+     ],
+     "radius": 4,
+     "fill": "#e9bb7f",
+     "in": {
+      "at": "@horse.boat",
+      "dur": "quick",
+      "ease": "inout",
+      "preset": "fade",
+      "from": {
+       "x": -41.7
+      }
+     },
+     "why": "the blank after the slide",
      "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
      "tier": "amberL",
      "at": [
-      661.2,
+      690.6,
       0
      ],
      "text": "dock",
@@ -353,69 +531,12 @@
       "at": 101.68,
       "dur": "quick"
      }
-    }
-   ],
-   "why": "S22: 'finish the sentence': typed as it is read; 'dock' is written as the narration says it (written on the 2017 window's glass)"
-  },
-  {
-   "type": "pin",
-   "id": "attC",
-   "at3d": [
-    -302.252,
-    6.0,
-    -20.4
-   ],
-   "scaleWithDepth": 7.8,
-   "out": {
-    "at": "@tested.Tested-0.2",
-    "dur": "quick"
-   },
-   "pinned": [
-    {
-     "type": "text",
-     "tier": "mustL",
-     "at": [
-      0,
-      0
-     ],
-     "text": "I tied my horse at the",
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
-     "in": {
-      "at": "@horse.horse",
-      "dur": "quick",
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      686.9,
-      14,
-      170,
-      8
-     ],
-     "radius": 4,
-     "fill": "#e9bb7f",
-     "in": {
-      "at": "@horse.horse",
-      "dur": "quick",
-      "preset": "fade"
-     },
-     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
      "tier": "amberL",
      "at": [
-      702.9,
+      739.8,
       0
      ],
      "text": "post",
@@ -428,7 +549,7 @@
      "wrap": 400
     }
    ],
-   "why": "S22: 'change boat to horse': the word changes, the streams move with it, and 'post' is written (written on the 2017 window's glass)"
+   "why": "S22: 'finish the sentence': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the streams move with it, and 'post' is written (written on the 2017 window's glass)"
   },
   {
    "type": "pin",
@@ -440,7 +561,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@named.They-0.4",
+    "at": "@named.Transformer-0.5",
     "dur": "quick"
    },
    "pinned": [
@@ -587,7 +708,7 @@
      }
     }
    ],
-   "why": "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records' (written on the 2017 window's glass)"
+   "why": "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; held until just before the name is said, so the glass is never empty while 'They named it' is spoken (round 5 review: a bare window for 1 s at 109.5) (written on the 2017 window's glass)"
   },
   {
    "type": "counter",
@@ -694,7 +815,7 @@
    ],
    "scaleWithDepth": 11.0,
    "out": {
-    "at": "@tee.The-0.3",
+    "at": "@inside:end",
     "dur": "quick"
    },
    "pinned": [
@@ -729,7 +850,7 @@
    "type": "pin",
    "id": "gpt",
    "at3d": [
-    -301.578,
+    -301.64,
     6.297,
     -20.4
    ],
@@ -767,7 +888,7 @@
      "type": "text",
      "tier": "titleAmberL",
      "at": [
-      365.2,
+      375.1,
       0
      ],
      "text": "T",

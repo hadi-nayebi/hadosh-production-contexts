@@ -21,7 +21,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -70,7 +70,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -119,7 +119,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -168,7 +168,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -217,7 +217,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -266,7 +266,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [
@@ -303,7 +303,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@along:end+0.3",
+    "at": "@along.Along+0.3",
     "dur": "std"
    },
    "pinned": [

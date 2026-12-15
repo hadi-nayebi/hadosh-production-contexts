@@ -72,8 +72,8 @@ last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 
   "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
   "phases": [{"id": "park", "at": round(s('simple', 'And') - 1.0, 2), "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 0, "fade": 0.1, "arrive": 1.0, "sway": 0.25,
               "why": "the token waits, unseen, exactly where it will appear: it is never carried off by the start swirl, so it fades in still instead of flying back as a streak"},
-             {"id": "p", "at": "@simple.question", "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 1.2, "arrive": 1.0, "sway": 0.25, "size": 6,
-              "why": "S28: on 'a question that sounds simple' one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
+             {"id": "p", "at": "@simple.begin", "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 1.2, "arrive": 1.0, "sway": 0.25, "size": 6,
+              "why": "S28: from 'begin' (so it is there by 'a question that sounds simple'; round 5 review: starting on 'question' left the sky empty for a second) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'last'] + [last]
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 
@@ -87,9 +87,13 @@ STAGES = [("st1", "predicting a word", "predicting", 2018.4, "the first GPT (Jun
           ("st3", "conversation", "conversation", 2022.9, "ChatGPT (November 2022) made it a conversation"),
           ("st4", "using tools", "using", 2023.8, "function calling and plugins (2023) let models use tools"),
           ("st5", "agents doing whole jobs", "agents", 2025.0, "agents that carry out whole tasks became common in 2025")]
+# the stages and the river's two ends leave as the narration turns from the series' history to what the viewer will learn ("Along the
+# way"), so each idea has the frame to itself: held to the end of that sentence, six labels stood beside the three new lines
+# (round 5 review, 133-137 s). 'agents doing whole jobs' is still on screen 2.3 s.
+STAGES_OUT = "@along.Along+0.3"
 kids = []
 for i, (id, txt, word, yr, why) in enumerate(STAGES):
-    p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, "@series.%s" % word, "@along:end+0.3",
+    p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, "@series.%s" % word, STAGES_OUT,
             "S26: '%s', anchored on the river near the year it became common (%s). The river is the film's time line, 111 m per year; "
             "each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew" % (txt, why))
     p['pinned'][0]['at'] = [0, -(50 + 85*i)]
@@ -99,7 +103,7 @@ for i, (id, txt, word, yr, why) in enumerate(STAGES):
 def screen(id, tier, x, y, txt, t_in, t_out, why, align="left"):
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, "style": {"align": align}, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "std"}, "why": why}
 for id, yr, txt in [("y17", 2017, "2017"), ("y26", 2026, "today")]:
-    kids.append({"type": "pin", "id": id, "at3d": [XY(yr), RIVER_Y, 0.0], "in": {"at": "@series.predicting", "dur": "std", "preset": "fade"}, "out": {"at": "@along:end+0.3", "dur": "std"},
+    kids.append({"type": "pin", "id": id, "at3d": [XY(yr), RIVER_Y, 0.0], "in": {"at": "@series.predicting", "dur": "std", "preset": "fade"}, "out": {"at": STAGES_OUT, "dur": "std"},
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": txt, "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
                  "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"})
 kids += [
