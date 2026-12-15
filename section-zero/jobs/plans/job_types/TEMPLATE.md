@@ -23,7 +23,7 @@ reviewer: non-maker            # never the maker
 review_method: "sample 5 claims from the report; pass only if ≤1/5 wrong, with evidence"
 film_or_system: film           # film | system  (v38 credit)
 skills_to_load: []
-requires_standards: []         # keys into video.json standards{} (e.g. visual_creation, rig, lettering); injected at claim. Type names KEYS only, never values (types are video-agnostic)
+standards_groups: []           # whole standard GROUPS injected at claim: transcript | audio | visual | structure (Hadi 02:05). Never per-job standards; never values in the type
 # ===== INSTANCE FIELDS (empty in the type; filled by OPS-INSTANCE-CREATE) =====
 instance_id: ""                # <TYPE>-<unit>-<seg/beat/scene>-<n>[-R]
 type_version: ""
