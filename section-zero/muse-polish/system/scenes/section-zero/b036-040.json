@@ -6919,7 +6919,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words) | ATOM-B046-CROWD-R (row 12295, redo of 6227): chip-cutter point moved +130px screen-right at the held b036 camera (chipedge-cutter same delta, leader preserved) so the active cutter plate clears houseboat by >=1 cap-height (plate-edge gap -47px -> +83px at 720p) and coracle by +40px; cap/size/opacity unchanged, houseboat unmoved"
+            "_why": "EXEC-B042 J3/J6 (PLN-B042 D3/D4/D8, ARC-4): active plate (cut-measured light green 171,201,169, Regular cap34) crossfades in on the focus ease and holds into B043; no boat picture on screen, tag stands (Hadi no-duplicate-words) | ATOM-B046-CROWD-R (row 12295, redo of 6227): chip-cutter point moved +130px screen-right at the held b036 camera (chipedge-cutter same delta, leader preserved) so the active cutter plate clears houseboat by >=1 cap-height (plate-edge gap -47px -> +83px at 720p) and coracle by +40px; cap/size/opacity unchanged, houseboat unmoved | FILM-U04-TAGS-V7 (row 30025): plate points match Unit 4 v7 PDF (plans/context/units/unit-04/unit-04-storyboard-v7.pdf P8-P11,P13-P17): cutter back by the row-12295 delta to its stamped-art pole-leader spot, houseboat 62px screen-left at held b036 camera; chipedge points same deltas, leaders preserved"
           },
           {
             "id": "ring-cutter",
@@ -10067,8 +10067,8 @@
           1.09977
         ],
         "chip-cutter": [
-          1.51908,
-          -1.13515,
+          1.02418,
+          -1.71001,
           0.65725
         ],
         "chipedge-canoe": [
@@ -10122,8 +10122,8 @@
           3.14977
         ],
         "chipedge-cutter": [
-          1.51161,
-          -1.12046,
+          1.01671,
+          -1.69532,
           0.83156
         ],
         "originBase": [
@@ -10873,13 +10873,13 @@
           3.30977
         ],
         "chip-houseboat": [
-          0.41373,
-          -2.32687,
+          0.17767,
+          -2.60104,
           0.71977
         ],
         "chipedge-houseboat": [
-          0.91373,
-          -1.76687,
+          0.67767,
+          -2.04104,
           1.01977
         ]
       },
