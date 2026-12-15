@@ -3,7 +3,7 @@ type_id: AUD-SFX-FIND
 title: "Find one licensed sound effect for one planned cue"
 group: asset
 subgroup: audio
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["asset", "audio", "sfx", "find"]
-ready_when: "ASSET-PLAN instance DONE at the pinned plan sha with a row medium audio, role sfx citing beat and anchor word AND audio standards carry sfx_min_seconds, sfx_max_seconds, sfx_leading_silence_max_s and found_provenance_keys"
+ready_when: "ASSET-PLAN instance DONE at the pinned plan sha with a row medium audio, role sfx citing beat and anchor word AND audio standards carry sfx_min_seconds, sfx_max_seconds, sfx_leading_silence_max_s, sfx_trailing_silence_max_s and sfx_onset_below_peak_db AND structure standards carry found_provenance_keys and licence_allow (found_provenance_keys is structure, not audio)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "standard missing (STOP); a registered approved sfx already fills this row (reuse); the cue is not cited to a beat"
-inputs: ["asset plan row", "audio standards{}"]
-output: "one short sfx file (leading silence trimmed, first audible sample inside sfx_leading_silence_max_s) plus provenance (source, author, licence name/URL/proof, fit of at least 4 distinct words, beat, anchor) under the video assets folder; the beat link itself is a JSON job, not this one"
+do_not_pick_when: "standard missing (STOP); a registered approved sfx already fills this row (reuse); the cue is not cited to a beat; a second sfx cue already fills this beat under the sparse-cues standard (STOP, re-plan)"
+inputs: ["asset plan row", "audio standards{}", "structure standards{}"]
+output: "one audio-only short sfx file (leading and trailing silence trimmed to the standards bounds, onset measured relative to the cue peak) plus provenance (source, author, licence name/URL/proof, fit and licence_proof each at least 4 distinct alphabetic words, asset_id, beat, anchor, sfx_sha full sha256 of the delivered file) and a candidates file (two rejected with reasons, one chosen whose source equals provenance source_url) under the video assets folder; the beat link itself is a JSON job, not this one"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED"
+review_method: "every deliverable command exits 0 (audio-only streams video 0/audio 1/other 0 plus audio-ext, duration, signal, leading-silence and trailing-silence relative to the cue peak, loudness, provenance-strict with exact licence host and no userinfo URLs, record-eq asset_id/beat/anchor, record-sha-full sfx_sha against the delivered bytes, fit and licence_proof min-words, candidates chosen-source-from provenance, note asset/beat/anchor equal plus source_host and fit bound to provenance, duplicate keys refused in provenance and note); then a non-maker opens licence_url and source_url and confirms the licence permits this use, the author matches that page, and judges fit to the plan row; licence unclear = REJECTED. Reviewer-only, not checker-bound: source_url being the actual download page and author truth (the checker binds provenance to the delivered bytes by sha, never to the download), and fit quality beyond the word bound."
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
-instance_fill: ["scope.asset", "scope.beat", "target_files=[<sfx_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, asset_id, beat_id, anchor_word, sfx_min_seconds=standards.audio.sfx_min_seconds, sfx_max_seconds=standards.audio.sfx_max_seconds, sfx_leading_silence_max_s=standards.audio.sfx_leading_silence_max_s, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.beat", "target_files=[<sfx_file>, <provenance_file>, <candidates_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, candidates_file=<video assets dir>/audio/sfx/<asset_id>.candidates.md, asset_id, beat_id, anchor_word, sfx_min_seconds=standards.audio.sfx_min_seconds, sfx_max_seconds=standards.audio.sfx_max_seconds, sfx_leading_silence_max_s=standards.audio.sfx_leading_silence_max_s, sfx_trailing_silence_max_s=standards.audio.sfx_trailing_silence_max_s, sfx_onset_below_peak_db=standards.audio.sfx_onset_below_peak_db, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: beat
-deliverables: [{"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --min <sfx_min_seconds> --max <sfx_max_seconds>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <sfx_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py leading-silence <sfx_file> --max-s <sfx_leading_silence_max_s>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <sfx_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys>,beat,anchor --licences <licence_allow> && python3 plans/core/jobs/asset_checks.py record-eq <provenance_file> --equal 'beat=<beat_id>;anchor=<anchor_word>' && python3 plans/core/jobs/asset_checks.py min-words <provenance_file> --words fit:4"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,beat,anchor,result --equal 'asset=<asset_id>;beat=<beat_id>;anchor=<anchor_word>' --words result:3"}]
+deliverables: [{"kind": "file", "path": "<sfx_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py streams <sfx_file> --video 0 --audio 1 --other 0 && python3 plans/core/jobs/asset_checks.py audio-ext <sfx_file>; fi\""}, {"kind": "file", "path": "<sfx_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py duration <sfx_file> --min <sfx_min_seconds> --max <sfx_max_seconds>; fi\""}, {"kind": "file", "path": "<sfx_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py signal <sfx_file> --min-db <audio_min_mean_db>; fi\""}, {"kind": "file", "path": "<sfx_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py leading-silence <sfx_file> --max-s <sfx_leading_silence_max_s> --relative-db <sfx_onset_below_peak_db>; fi\""}, {"kind": "file", "path": "<sfx_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py trailing-silence <sfx_file> --max-s <sfx_trailing_silence_max_s> --relative-db <sfx_onset_below_peak_db>; fi\""}, {"kind": "file", "path": "<sfx_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py loudness <sfx_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>; fi\""}, {"kind": "file", "path": "<provenance_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py provenance-strict <provenance_file> --require <found_provenance_keys>,asset_id,beat,anchor,sfx_sha --licences <licence_allow> && python3 plans/core/jobs/asset_checks.py record-eq <provenance_file> --equal 'asset_id=<asset_id>;beat=<beat_id>;anchor=<anchor_word>' && python3 plans/core/jobs/asset_checks.py record-sha-full <provenance_file> sfx_sha <sfx_file>; fi\""}, {"kind": "file", "path": "<provenance_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test ! -e <sfx_file> && test ! -e <provenance_file>; else python3 plans/core/jobs/asset_checks.py min-words <provenance_file> --words fit:4,licence_proof:4; fi\""}, {"kind": "file", "path": "<candidates_file>", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then python3 plans/core/jobs/asset_checks.py candidates <candidates_file> --min 3 --no-chosen; else python3 plans/core/jobs/asset_checks.py candidates <candidates_file> --min 2 --chosen-source-from <provenance_file>; fi\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"if grep -q '^lifecycle: FAILED' plans/job_instances/<instance_id>.md; then test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,beat,anchor,result,next --words result:3 --equal 'asset=<asset_id>;beat=<beat_id>;anchor=<anchor_word>' && test ! -e <sfx_file> && test ! -e <provenance_file>; else test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,beat,anchor,source_host,fit,result --words fit:4,result:3 --equal 'asset=<asset_id>;beat=<beat_id>;anchor=<anchor_word>' --source-host-from <provenance_file> --fit-from <provenance_file>; fi\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -60,37 +60,38 @@ attempts: 0
 # AUD-SFX-FIND — Find one licensed sound effect for one planned cue
 
 ## 1. Start
-One cue, one file. Sound effects are sparse by standard; if the plan row looks like a second cue on the same beat, check the standards before finding anything.
+One cue, one file. Sound effects are sparse by standard; if the plan row is a second cue on the same beat, STOP and re-plan before finding anything (do_not_pick_when).
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
 1. the plan row and the beat's words around its anchor
-2. audio standards (sfx rules, loudness)
+2. audio standards (sfx bounds, onset below peak, loudness) and structure standards (found_provenance_keys, licence_allow)
 3. the registry, for reuse
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Search licensed libraries for 3 candidates (4 min).
-3. Pick one, trim leading silence so the first audible sample sits inside sfx_leading_silence_max_s, write provenance with beat and anchor bound to the plan row and fit of at least 4 distinct words (3 min).
-4. Run every deliverable check (duration inside sfx_min_seconds..sfx_max_seconds, signal, leading-silence, loudness, provenance); hand to ASSET-REGISTER (1 min).
+2. Search licensed libraries for 3 candidates; record each in the candidates file as `candidate: <id> | source: <url> | reject: <reason, 3+ words>` for the two not picked (4 min).
+3. Pick one, trim leading and trailing silence to the standards bounds (onset relative to the cue peak, so a quiet blip does not count as the cue), write provenance with asset_id, beat and anchor bound to the plan row, fit and licence_proof each at least 4 distinct alphabetic words, and sfx_sha = full sha256 of the delivered file; add the `chosen: <id> | source: <provenance source_url> | fit: <reason>` line; the note's fit copies the provenance fit (3 min).
+4. Run every deliverable check (audio-only streams first: a renamed video must refuse); hand to ASSET-REGISTER (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- length between sfx_min_seconds and sfx_max_seconds (both standards-supplied and resolve-filled; an unfilled token is refused by name)
-- first audible sample within sfx_leading_silence_max_s of the file start (leading-silence check), so the cue lands on its anchor word
-- every provenance key non-empty, beat and anchor equal the plan row, fit at least 4 distinct words
-- licence allows public repo + published video
+- sfx is audio-only and extension-true: streams video 0, audio 1, other 0 plus audio-ext (video-bearing mp4, wav renamed txt and two-audio-stream files refuse)
+- length between sfx_min_seconds and sfx_max_seconds; leading silence inside sfx_leading_silence_max_s and trailing silence inside sfx_trailing_silence_max_s, both measured at peak minus sfx_onset_below_peak_db (a quiet blip before the real cue and a cue padded with trailing silence refuse)
+- provenance-strict: every found_provenance_keys value plus asset_id, beat, anchor, sfx_sha; exact licence host (no subdomain), no userinfo in any *_url, whitespace-only and duplicate keys refused; asset_id/beat/anchor record-eq the plan row; sfx_sha record-sha-full ties provenance to the delivered bytes; fit and licence_proof each at least 4 distinct alphabetic words (numeric tokens do not count)
+- candidates file proves the three-candidate search: two distinct rejects plus exactly one chosen whose source equals provenance source_url
+- note asset/beat/anchor equal this instance, source_host and fit bound to provenance, duplicate note keys refused (no last-wins); source download truth and author are reviewer-only, named in review_method
 - integrated loudness and true peak inside the found-audio standards
-- submit note asset, beat and anchor equal this instance's values, not merely present
+- FAILED no-candidate seals through its own list: deliverables 1-8 require sfx and provenance absent, 9 is candidates --min 3 --no-chosen, 10 is a note binding asset/beat/anchor/result/next with no provenance bindings; target_files includes the job instance file so claim and seal stamps sit inside the exact-target_files done-check
 
 ## 5. Report + git stamp
 Subject: `<instance_id> sfx found`
-Trailers: `Job-Type: AUD-SFX-FIND@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-SFX-FIND@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file.
+- No clearly licensed candidate in the time box: `lifecycle: FAILED` with cause no-candidate, never a doubtful file and never SUBMITTED without one; seal only the candidates file (three distinct reject lines, no chosen, candidates --no-chosen) and a lead note carrying asset, beat, anchor, result and next, with no sfx or provenance file present — every deliverable branches on lifecycle FAILED, so the failure seals through its own list; the lead re-plans the row.

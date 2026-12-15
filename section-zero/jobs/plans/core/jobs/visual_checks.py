@@ -1,34 +1,33 @@
 #!/usr/bin/env python3
-"""visual_checks — deterministic proofs for BEAT-VISUAL-ADD (Noema r2).
+"""visual_checks — deterministic proofs for BEAT-VISUAL-ADD (Noema r2, r4).
 
-The element schema is the one compartments/3 already defines and the player
-already reads: beat.visual.layers[] with time pointers. There is no
-beats[].visuals[] shape; this checker refuses it by name so a type can never
-promise a shape nothing reads.
+Element schema is compartments/3 beat.visual.layers[]; beats[].visuals[] is
+refused by name. Exact layer shape {id, asset, time:[appear, leave]}:
+appear exactly {word:<anchor on this beat>, off:"std:<name>"}; leave a number
+inside the beat container or an exact pointer ({word|take|open|voice_end|ref}
++ off) resolving in this unit; numeric offs bounded by MAX_OFF_S; std names
+resolve ONLY from the visual/structure standards groups (list rows with a
+numeric value, name = key or id) — a flat {banana:1} file names nothing.
+Manifest entry must carry a visual kind (image|video|3d) and non-empty path.
+Duplicate JSON keys in unit/manifest/standards refuse (last-wins is silent).
 
 Usage (exit 0 ok, 1 refused, 2 usage/unreadable):
-  probe
-        Runnable HELD-gate probe: plants a good layer plus ghost-anchor,
-        unknown-standard, duplicate-asset and visuals[] variants on a
-        synthetic unit and proves compartments_core reads layers (findings on
-        the ghost anchor / unknown std) and this checker refuses the rest.
-        Exit 0 = the visuals checks exist and bite; claimable is measured.
-  element UNIT --beat ID --element ID --asset ID --manifest MANIFEST.json
-          --anchor WORD_ID --standards STD_JSON
-        Exactly one layer with --element id in beat --beat's visual.layers;
-        its asset == --asset and that asset is a manifest entry (exactly
-        once); no other layer on the beat uses the same asset; time is
-        [appear, leave], appear is a word pointer to --anchor, and --anchor
-        is a word item in this unit; every off "std:<name>" names a standard
-        in --standards; no "visuals" key anywhere in the unit.
-  note NOTE --instance ID --unit UNIT --manifest MANIFEST.json
-       --beat ID --element ID --anchor WORD_ID
-        Submit note bound to reality: exactly one line each of instance/
-        beat/element/anchor/asset/result; beat/element/anchor equal the
-        resolve values AND the element really sits on that beat anchored at
-        that word with an asset in the manifest; result 3+ distinct words.
-  --selftest   planted good/bad cases (same plants as probe, asserted)
+  probe / --selftest   planted good/bad cases for every rule above
+  element UNIT --beat ID --element ID --asset ID --manifest M --anchor W --standards S
+  note NOTE --instance ID --unit UNIT --manifest M --beat ID --element ID --anchor W
+        exactly one instance/beat/element/anchor/asset/result line, no other
+        key: lines (status:/instance2: contradictions refuse), result refuses
+        FAILED/fail/error/nothing-added and needs 3+ distinct words of 3+
+        letters; element/leave/anchor bound to the unit. Result truth beyond
+        that is reviewer-only (stated in the type).
+  add-one --before-dir D --after-dir D --unit-file F --beat ID --element ID --asset ID
+        both dirs required and present, unit snapshot present in both;
+        element id and asset absent from the beat before, present after,
+        beat layer count exactly +1 (replace/delete refuse).
+  changed --changed a,b,c --expect a,b,c
+        no duplicate entries; changed set exactly equals expect set.
 """
+import copy
 import json
 import os
 import re
@@ -36,26 +35,44 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "compartments"))
+MAX_OFF_S = 30.0
+VISUAL_KINDS = {"image", "video", "3d"}
+
+
+def _no_dup(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate JSON key {k!r}")
+        out[k] = v
+    return out
 
 
 def load(p):
     with open(p) as f:
-        return json.load(f)
+        return json.load(f, object_pairs_hook=_no_dup)
 
 
 def beats_of(doc):
     u = doc.get("unit") if isinstance(doc, dict) else None
-    return (u or {}).get("beats") or []
+    beats = (u or {}).get("beats")
+    return beats if isinstance(beats, list) else []
+
+
+def layers_of(beat):
+    layers = ((beat.get("visual") or {}).get("layers")) if isinstance(beat, dict) else None
+    return layers if isinstance(layers, list) else []
+
+
+def word_items(beat):
+    items = (((beat.get("audio") or {}).get("words") or {}).get("items")
+             if isinstance(beat, dict) else None)
+    return items if isinstance(items, list) else []
 
 
 def word_ids(doc):
-    out = set()
-    for b in beats_of(doc):
-        items = (((b.get("audio") or {}).get("words") or {}).get("items") or [])
-        for w in items:
-            if isinstance(w, dict) and w.get("id"):
-                out.add(w["id"])
-    return out
+    return {w["id"] for b in beats_of(doc) for w in word_items(b)
+            if isinstance(w, dict) and w.get("id")}
 
 
 def manifest_entry(manifest, eid):
@@ -65,31 +82,35 @@ def manifest_entry(manifest, eid):
         hit = [e for e in ents if isinstance(e, dict) and e.get("id") == eid]
         if len(hit) != 1:
             return None, [f"manifest entry {eid!r}: found {len(hit)}, want exactly 1"]
-        return hit[0], []
-    if isinstance(m, dict) and isinstance(m.get(eid), dict):
-        return m[eid], []
-    return None, [f"manifest entry {eid!r} missing"]
+        entry = hit[0]
+    elif isinstance(m, dict) and isinstance(m.get(eid), dict):
+        entry = m[eid]
+    else:
+        return None, [f"manifest entry {eid!r} missing"]
+    errs = []
+    if entry.get("kind") not in VISUAL_KINDS:
+        errs.append(f"manifest entry {eid!r} kind {entry.get('kind')!r} not a visual kind "
+                    f"{sorted(VISUAL_KINDS)}")
+    if not (isinstance(entry.get("path"), str) and entry["path"].strip()):
+        errs.append(f"manifest entry {eid!r} path {entry.get('path')!r} empty/missing")
+    return entry, errs
 
 
 def std_names(path):
-    """Named timing/visual standards: {name: value} dicts anywhere in the file,
-    or standards groups of {id, ...} rows. Returns the set of usable names."""
+    """Only visual/structure group rows with numeric value; name = key or id."""
     doc = load(path)
+    groups = doc.get("standards", doc) if isinstance(doc, dict) else {}
     names = set()
-
-    def walk(x):
-        if isinstance(x, dict):
-            if isinstance(x.get("id"), str):
-                names.add(x["id"])
-            for k, v in x.items():
-                if isinstance(v, (int, float)) and not isinstance(v, bool):
-                    names.add(k)
-                walk(v)
-        elif isinstance(x, list):
-            for v in x:
-                walk(v)
-
-    walk(doc)
+    if isinstance(groups, dict):
+        for g in ("visual", "structure"):
+            rows = groups.get(g)
+            if isinstance(rows, list):
+                for r in rows:
+                    if isinstance(r, dict) and isinstance(r.get("value"), (int, float)) \
+                            and not isinstance(r.get("value"), bool):
+                        name = r.get("key") or r.get("id")
+                        if isinstance(name, str) and name:
+                            names.add(name)
     return names
 
 
@@ -101,19 +122,130 @@ def has_visuals_key(x):
     return False
 
 
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def beat_dur(beat):
+    a = beat.get("audio") or {}
+    if _num(a.get("silent_s")):
+        return float(a["silent_s"])
+    if _num(a.get("take_dur_s")):
+        return float(a.get("lead_s") or 0) + float(a["take_dur_s"]) + float(a.get("tail_s") or 0)
+    return None
+
+
+def _off_errs(off, names, where, std_only=False):
+    if isinstance(off, str):
+        if not off.startswith("std:") or not off[4:]:
+            return [f"{where} off {off!r} is not std:<name>"]
+        if names is not None and off[4:] not in names:
+            return [f"{where} off {off!r} does not name a visual/structure standard"]
+        return []
+    if std_only:
+        return [f"{where} off {off!r}: appear off must be std:<name>"]
+    if not _num(off):
+        return [f"{where} off {off!r} is neither a number nor std:<name>"]
+    if abs(off) > MAX_OFF_S:
+        return [f"{where} numeric off {off} outside bound [-{MAX_OFF_S:g},{MAX_OFF_S:g}]s"]
+    return []
+
+
+def _pointer_errs(doc, beat, ptr, names, where):
+    """Exact leave-pointer shapes resolving in this unit."""
+    if _num(ptr):
+        dur = beat_dur(beat)
+        if dur is None:
+            return [f"{where} numeric {ptr} but beat duration unknown (no take_dur_s/silent_s)"]
+        if not 0 <= ptr <= dur:
+            return [f"{where} numeric {ptr} outside beat container [0,{dur:g}]"]
+        return []
+    if isinstance(ptr, list):  # ["@<beat id>", off]
+        if len(ptr) != 2 or not (isinstance(ptr[0], str) and ptr[0].startswith("@")):
+            return [f"{where} {ptr!r} is not a pointer or number in this unit"]
+        if ptr[0][1:] not in {b.get("id") for b in beats_of(doc)}:
+            return [f"{where} open target {ptr[0]!r} not a beat in this unit"]
+        return _off_errs(ptr[1], names, where)
+    if not isinstance(ptr, dict):
+        return [f"{where} {ptr!r} is not a pointer or number in this unit"]
+    kinds = [k for k in ("word", "take", "open", "voice_end", "ref") if k in ptr]
+    if len(kinds) != 1:
+        return [f"{where} {ptr!r} must carry exactly one pointer kind"]
+    kind = kinds[0]
+    allowed = {kind, "off"} | ({"edge"} if kind in ("word", "take") else set())
+    if set(ptr) - allowed or "off" not in ptr:
+        return [f"{where} keys {sorted(ptr)} != exact pointer shape {sorted(allowed)} with off"]
+    errs = _off_errs(ptr["off"], names, where)
+    if kind == "word" and ptr["word"] not in word_ids(doc):
+        errs.append(f"{where} word {ptr['word']!r} not a word item in this unit")
+    if kind in ("take", "open") and ptr[kind] not in {b.get("id") for b in beats_of(doc)}:
+        errs.append(f"{where} {kind} {ptr[kind]!r} not a beat in this unit")
+    if kind == "voice_end" and ptr["voice_end"] is not True:
+        errs.append(f"{where} voice_end {ptr['voice_end']!r} is not true")
+    if kind == "ref":
+        ref = ptr["ref"]
+        base = ref.rsplit(".", 1)[0] if isinstance(ref, str) and "." in ref else None
+        ids = {l.get("id") for b in beats_of(doc) for l in layers_of(b) if isinstance(l, dict)}
+        if base not in ids or not re.fullmatch(r".+\.(start|end|at|peak|key:\d+)", ref or ""):
+            errs.append(f"{where} ref {ref!r} does not resolve to a layer in this unit")
+    if "edge" in ptr and ptr["edge"] not in ("onset", "end", "start"):
+        errs.append(f"{where} edge {ptr['edge']!r} invalid")
+    return errs
+
+
+def time_errs(doc, beat, el, anchor, names):
+    errs = []
+    t = el.get("time")
+    if not (isinstance(t, list) and len(t) == 2):
+        return [f"element time {t!r} is not [appear, leave]"]
+    appear, leave = t
+    if not isinstance(appear, dict) or set(appear) != {"word", "off"}:
+        errs.append(f"element appear {appear!r} is not exactly {{word, off}}")
+    else:
+        if appear["word"] != anchor:
+            errs.append(f"element appear word {appear['word']!r} != anchor {anchor!r}")
+        errs += _off_errs(appear["off"], names, "appear", std_only=True)
+    errs += _pointer_errs(doc, beat, leave, names, "leave")
+    return errs
+
+
+def anchor_errs(doc, beat, anchor):
+    errs = []
+    items = word_items(beat)
+    ids = [w.get("id") for w in items if isinstance(w, dict)]
+    if len(ids) != len(set(ids)):
+        errs.append(f"duplicate word id in beat {beat.get('id')!r}: {ids}")
+    hit = [w for w in items if isinstance(w, dict) and w.get("id") == anchor]
+    if len(hit) != 1:
+        errs.append(f"anchor word {anchor!r}: found {len(hit)} on this beat, want exactly 1 "
+                    "(anchor must be a word of this beat)")
+        return errs
+    w = hit[0]
+    if not (_num(w.get("t0")) and _num(w.get("t1")) and 0 <= w["t0"] < w["t1"]):
+        errs.append(f"anchor word {anchor!r} span t0={w.get('t0')!r} t1={w.get('t1')!r} "
+                    "is not 0 <= t0 < t1")
+    dur = (beat.get("audio") or {}).get("take_dur_s")
+    if _num(dur) and _num(w.get("t1")) and w["t1"] > dur:
+        errs.append(f"anchor word {anchor!r} t1 {w['t1']} past take_dur_s {dur}")
+    return errs
+
+
 def element_errs(doc, beat_id, element_id, asset_id, manifest, anchor, standards):
     errs = []
     if has_visuals_key(doc):
         errs.append("unit carries a 'visuals' key: compartments/3 shape is beat.visual.layers[], "
                     "nothing reads visuals[]")
-    beat = [b for b in beats_of(doc) if b.get("id") == beat_id]
+    beat = [b for b in beats_of(doc) if isinstance(b, dict) and b.get("id") == beat_id]
     if len(beat) != 1:
         return errs + [f"beat {beat_id!r}: found {len(beat)}, want exactly 1"]
-    layers = ((beat[0].get("visual") or {}).get("layers") or [])
+    beat = beat[0]
+    layers = layers_of(beat)
     hit = [l for l in layers if isinstance(l, dict) and l.get("id") == element_id]
     if len(hit) != 1:
         return errs + [f"element {element_id!r} in {beat_id}.visual.layers: found {len(hit)}, want exactly 1"]
     el = hit[0]
+    if set(el) != {"id", "asset", "time"}:
+        errs.append(f"element keys {sorted(el)} != exact shape [asset, id, time] (no extra keys)")
     if el.get("asset") != asset_id:
         errs.append(f"element asset {el.get('asset')!r} != resolve asset {asset_id!r}")
     _, merrs = manifest_entry(manifest, asset_id)
@@ -121,39 +253,26 @@ def element_errs(doc, beat_id, element_id, asset_id, manifest, anchor, standards
     dup = [l.get("id") for l in layers if isinstance(l, dict) and l.get("asset") == asset_id]
     if len(dup) != 1:
         errs.append(f"asset {asset_id!r} used by layers {dup} on beat {beat_id}: duplicate asset on beat")
-    ids = [l.get("id") for b in beats_of(doc)
-           for l in ((b.get("visual") or {}).get("layers") or []) if isinstance(l, dict)]
+    ids = [l.get("id") for b in beats_of(doc) for l in layers_of(b) if isinstance(l, dict)]
     if ids.count(element_id) != 1:
         errs.append(f"element id {element_id!r} defined {ids.count(element_id)} times in unit")
-    t = el.get("time")
-    if not (isinstance(t, list) and len(t) == 2):
-        errs.append(f"element time {t!r} is not [appear, leave]")
-        t = [None, None]
-    appear = t[0]
-    if not (isinstance(appear, dict) and appear.get("word") == anchor):
-        errs.append(f"element appear {appear!r} is not a word pointer to anchor {anchor!r}")
-    if anchor not in word_ids(doc):
-        errs.append(f"anchor word {anchor!r} is not a word item in this unit")
-    names = std_names(standards) if standards else set()
-    for end in t:
-        if isinstance(end, dict):
-            off = end.get("off", 0.0)
-            if isinstance(off, str):
-                if not off.startswith("std:") or off[4:] not in names:
-                    errs.append(f"off {off!r} does not name a standard in {standards}")
-            elif isinstance(off, bool) or not isinstance(off, (int, float)):
-                errs.append(f"off {off!r} is neither a number nor std:<name>")
+    errs += anchor_errs(doc, beat, anchor)
+    names = std_names(standards) if standards else None
+    errs += time_errs(doc, beat, el, anchor, names)
     return errs
+
+
+def _report(label, errs):
+    for e in errs:
+        print("FINDING", e)
+    print(f"{label}: {'PASS' if not errs else str(len(errs)) + ' finding(s)'}")
+    return 1 if errs else 0
 
 
 def cmd_element(a):
     doc = load(a["record"])
-    errs = element_errs(doc, a["beat"], a["element"], a["asset"],
-                        a["manifest"], a["anchor"], a.get("standards"))
-    for e in errs:
-        print("FINDING", e)
-    print(f"element: {'PASS' if not errs else str(len(errs)) + ' finding(s)'}")
-    return 1 if errs else 0
+    return _report("element", element_errs(doc, a["beat"], a["element"], a["asset"],
+                                           a["manifest"], a["anchor"], a.get("standards")))
 
 
 def cmd_note(a):
@@ -162,41 +281,103 @@ def cmd_note(a):
         return 1
     text = open(a["record"], encoding="utf-8").read()
     errs, vals = [], {}
-    for k in ("instance", "beat", "element", "anchor", "asset", "result"):
+    allowed = ("instance", "beat", "element", "anchor", "asset", "result")
+    for k in allowed:
         hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
         if len(hits) != 1:
             errs.append(f"note `{k}:` present {len(hits)} times, want exactly 1")
         else:
             vals[k] = hits[0]
+    for k in re.findall(r"^([A-Za-z][A-Za-z0-9_-]*):", text, re.M):
+        if k not in allowed:
+            errs.append(f"note extra key line `{k}:` (contradictory/unknown lines refuse)")
     if vals.get("instance") != a["instance"]:
         errs.append(f"note instance {vals.get('instance')!r} != {a['instance']!r}")
     for k in ("beat", "element", "anchor"):
         if vals.get(k) != a[k]:
             errs.append(f"note {k} {vals.get(k)!r} != resolve {a[k]!r}")
-    if len({w.strip(" .,:;").lower() for w in re.split(r"\s+", vals.get("result", "")) if w.strip(" .,:;")}) < 3:
-        errs.append("note result needs 3+ distinct words")
+    result = vals.get("result", "")
+    if re.search(r"\b(failed|failure|fail|error|blocked|nothing was added|not added)\b",
+                 result, re.I):
+        errs.append(f"note result {result!r} claims failure; a submit note cannot seal it")
+    words = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", result)}
+    if len(words) < 3:
+        errs.append("note result needs 3+ distinct words of 3+ letters")
     doc = load(a["unit"])
-    # asset in the note must be the element's real asset and a manifest entry;
-    # beat/element/anchor must be real in the unit, not just equal to resolve.
-    beat = [b for b in beats_of(doc) if b.get("id") == a["beat"]]
-    layers = ((beat[0].get("visual") or {}).get("layers") or []) if len(beat) == 1 else []
+    beat = [b for b in beats_of(doc) if isinstance(b, dict) and b.get("id") == a["beat"]]
+    layers = layers_of(beat[0]) if len(beat) == 1 else []
     hit = [l for l in layers if isinstance(l, dict) and l.get("id") == a["element"]]
     if len(hit) != 1:
         errs.append(f"element {a['element']!r} not on beat {a['beat']!r} in the unit")
     else:
+        if set(hit[0]) != {"id", "asset", "time"}:
+            errs.append(f"element keys {sorted(hit[0])} != exact shape [asset, id, time]")
         if vals.get("asset") != hit[0].get("asset"):
             errs.append(f"note asset {vals.get('asset')!r} != element asset {hit[0].get('asset')!r}")
         _, merrs = manifest_entry(a["manifest"], hit[0].get("asset"))
         errs += merrs
-        appear = (hit[0].get("time") or [None])[0]
-        if not (isinstance(appear, dict) and appear.get("word") == a["anchor"]):
-            errs.append(f"element appear {appear!r} does not point at anchor {a['anchor']!r}")
-    if a["anchor"] not in word_ids(doc):
-        errs.append(f"anchor word {a['anchor']!r} is not a word item in this unit")
-    for e in errs:
-        print("FINDING", e)
-    print(f"note: {'PASS' if not errs else str(len(errs)) + ' finding(s)'}")
-    return 1 if errs else 0
+        errs += anchor_errs(doc, beat[0], a["anchor"])
+        errs += time_errs(doc, beat[0], hit[0], a["anchor"], None)
+    return _report("note", errs)
+
+
+def _snapshot(directory, unit_file):
+    for cand in (os.path.join(directory, unit_file),
+                 os.path.join(directory, os.path.basename(unit_file))):
+        if os.path.isfile(cand):
+            return cand
+    return None
+
+
+def cmd_add_one(a):
+    errs = []
+    for k in ("before-dir", "after-dir"):
+        if not a.get(k) or not os.path.isdir(a[k]):
+            errs.append(f"--{k} {a.get(k)!r} missing/not a directory (both dirs required)")
+    if errs:
+        return _report("add-one", errs)
+    docs = {}
+    for label, k in (("before", "before-dir"), ("after", "after-dir")):
+        p = _snapshot(a[k], a["unit-file"])
+        if not p:
+            errs.append(f"{label} snapshot of {a['unit-file']} missing in {a[k]}")
+        else:
+            docs[label] = load(p)
+    if errs:
+        return _report("add-one", errs)
+    beat_layers = {}
+    for label, doc in docs.items():
+        beat = [b for b in beats_of(doc) if isinstance(b, dict) and b.get("id") == a["beat"]]
+        if len(beat) != 1:
+            errs.append(f"{label}: beat {a['beat']!r} found {len(beat)}, want 1")
+        else:
+            beat_layers[label] = layers_of(beat[0])
+    if errs:
+        return _report("add-one", errs)
+    before, after = beat_layers["before"], beat_layers["after"]
+    if any(isinstance(l, dict) and l.get("id") == a["element"] for l in before):
+        errs.append(f"element {a['element']!r} already present before (replace, not add)")
+    if any(isinstance(l, dict) and l.get("asset") == a["asset"] for l in before):
+        errs.append(f"asset {a['asset']!r} already on beat before (not add-one)")
+    if len(after) != len(before) + 1:
+        errs.append(f"beat layer count {len(before)} -> {len(after)}, want exactly +1 "
+                    "(replace/delete refuse)")
+    hit = [l for l in after if isinstance(l, dict) and l.get("id") == a["element"]
+           and l.get("asset") == a["asset"]]
+    if len(hit) != 1:
+        errs.append(f"element {a['element']!r}/{a['asset']!r} found {len(hit)} after, want 1")
+    return _report("add-one", errs)
+
+
+def cmd_changed(a):
+    changed = [x for x in a["changed"].split(",") if x]
+    expect = [x for x in a["expect"].split(",") if x]
+    errs = []
+    if len(changed) != len(set(changed)):
+        errs.append(f"duplicate entries in --changed {changed}")
+    if set(changed) != set(expect):
+        errs.append(f"changed {sorted(changed)} != target_files {sorted(expect)}")
+    return _report("changed", errs)
 
 
 def _synthetic(layer):
@@ -206,11 +387,15 @@ def _synthetic(layer):
                    "audio": {"take": "t.wav", "take_dur_s": 3.0,
                              "words": {"items": [{"id": "b1.w1", "t0": 0.0, "t1": 0.5},
                                                  {"id": "b1.w2", "t0": 0.6, "t1": 1.0}]}},
-                   "visual": {"layers": [layer]}}]}}
+                   "visual": {"layers": [layer]}},
+                  {"id": "b2",
+                   "audio": {"take": "t2.wav", "take_dur_s": 2.0,
+                             "words": {"items": [{"id": "b2.w1", "t0": 0.0, "t1": 0.5}]}},
+                   "visual": {"layers": []}}]}}
 
 
 def probe():
-    """Planted proof the layers checks exist and bite (the HELD gate, measured)."""
+    """Planted proof the checks bite on every Noema r4 plant."""
     import tempfile
     import compartments_core as core
     d = tempfile.mkdtemp()
@@ -220,38 +405,161 @@ def probe():
     standards = os.path.join(d, "standards.json")
     json.dump({"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2}]},
               open(standards, "w"))
+    flat = os.path.join(d, "flat.json")
+    json.dump({"banana": 1, "gap": 2}, open(flat, "w"))
     good = {"id": "el-1", "asset": "asset-1",
-            "time": [{"word": "b1.w1", "off": "std:lead-in"}, {"voice_end": True, "off": "std:gap"}]}
-    checks = []
-    checks.append(("good layer passes element check",
-                   not element_errs(_synthetic(good), "b1", "el-1", "asset-1",
-                                    manifest, "b1.w1", standards)))
-    ghost = dict(good, time=[{"word": "nosuchword", "off": "std:lead-in"}, {"voice_end": True}])
-    checks.append(("ghost anchor refused by element check",
-                   bool(element_errs(_synthetic(ghost), "b1", "el-1", "asset-1",
-                                     manifest, "nosuchword", standards))))
+            "time": [{"word": "b1.w1", "off": "std:lead-in"},
+                     {"voice_end": True, "off": "std:gap"}]}
+
+    def errs(layer, anchor="b1.w1", man=manifest, std=standards, doc=None, asset="asset-1"):
+        return element_errs(doc or _synthetic(layer), "b1", "el-1", asset, man, anchor, std)
+
+    def variant(**kw):
+        v = copy.deepcopy(good)
+        v.update(kw)
+        return v
+
+    def timed(appear, leave):
+        return variant(time=[appear, leave])
+
+    checks = [("good layer passes", not errs(good))]
+    ghost = timed({"word": "nosuchword", "off": "std:lead-in"}, {"voice_end": True, "off": 0})
+    checks.append(("ghost anchor refused", bool(errs(ghost, anchor="nosuchword"))))
     core_findings = core.check_unit(_synthetic(ghost), {"lead-in": 0.1, "gap": 0.2})
     checks.append(("compartments_core reads layers (ghost anchor finding)",
                    any(str(f.get("element", "")).startswith("el-1") for f in core_findings)))
-    bad_std = dict(good, time=[{"word": "b1.w1", "off": "std:banana"}, {"voice_end": True}])
-    checks.append(("unknown std off refused",
-                   bool(element_errs(_synthetic(bad_std), "b1", "el-1", "asset-1",
-                                     manifest, "b1.w1", standards))))
+    checks.append(("unknown std refused",
+                   bool(errs(timed({"word": "b1.w1", "off": "std:banana"},
+                                   {"voice_end": True, "off": 0})))))
+    checks.append(("fabricated flat standards name nothing",
+                   bool(errs(timed({"word": "b1.w1", "off": "std:banana"},
+                                   {"voice_end": True, "off": "std:gap"}), std=flat))))
     checks.append(("asset absent from manifest refused",
-                   bool(element_errs(_synthetic(dict(good, asset="ghost-asset")),
-                                     "b1", "el-1", "ghost-asset", manifest, "b1.w1", standards))))
+                   bool(errs(variant(asset="ghost-asset"), asset="ghost-asset"))))
     dup_doc = _synthetic(good)
     dup_doc["unit"]["beats"][0]["visual"]["layers"].append(
-        {"id": "el-2", "asset": "asset-1", "time": [{"word": "b1.w2"}, {"voice_end": True}]})
-    checks.append(("duplicate asset on beat refused",
-                   bool(element_errs(dup_doc, "b1", "el-1", "asset-1", manifest, "b1.w1", standards))))
+        {"id": "el-2", "asset": "asset-1",
+         "time": [{"word": "b1.w2", "off": "std:lead-in"}, {"voice_end": True, "off": 0}]})
+    checks.append(("duplicate asset on beat refused", bool(errs(good, doc=dup_doc))))
     old_doc = _synthetic(good)
-    old_doc["unit"]["beats"][0]["visuals"] = [
-        {"id": "el-1", "asset": "ghost-asset", "layer": "banana", "position": "nowhere",
-         "appear": {"anchor": "nosuchword", "off": "banana"},
-         "leave": {"anchor": "alsono", "off": "banana"}}]
-    checks.append(("visuals[] shape refused by name",
-                   bool(element_errs(old_doc, "b1", "el-1", "asset-1", manifest, "b1.w1", standards))))
+    old_doc["unit"]["beats"][0]["visuals"] = [{"id": "el-1", "asset": "ghost-asset"}]
+    checks.append(("visuals[] shape refused by name", bool(errs(good, doc=old_doc))))
+    # r4 exact-shape / leave / off plants
+    for label, layer in [
+            ("extra junk keys refused", variant(position="x", layer="y")),
+            ("appear extra junk refused",
+             timed({"word": "b1.w1", "off": "std:lead-in", "junk": 1},
+                   {"voice_end": True, "off": 0})),
+            ("appear missing off refused", timed({"word": "b1.w1"}, {"voice_end": True, "off": 0})),
+            ("appear numeric off refused",
+             timed({"word": "b1.w1", "off": -999}, {"voice_end": True, "off": 0})),
+            ("appear off 99999 refused",
+             timed({"word": "b1.w1", "off": 99999}, {"voice_end": True, "off": 0})),
+            ("leave ghost word refused",
+             timed({"word": "b1.w1", "off": "std:lead-in"}, {"word": "ghost", "off": 0})),
+            ("leave banana refused", timed({"word": "b1.w1", "off": "std:lead-in"}, "banana")),
+            ("leave null refused", timed({"word": "b1.w1", "off": "std:lead-in"}, None)),
+            ("leave empty dict refused", timed({"word": "b1.w1", "off": "std:lead-in"}, {})),
+            ("leave voice_end false refused",
+             timed({"word": "b1.w1", "off": "std:lead-in"}, {"voice_end": False, "off": 0})),
+            ("leave true refused", timed({"word": "b1.w1", "off": "std:lead-in"}, True)),
+            ("leave -999 refused", timed({"word": "b1.w1", "off": "std:lead-in"}, -999)),
+            ("leave 99999 refused", timed({"word": "b1.w1", "off": "std:lead-in"}, 99999)),
+            ("leave numeric off -999 refused",
+             timed({"word": "b1.w1", "off": "std:lead-in"}, {"voice_end": True, "off": -999})),
+            ("leave numeric off 99999 refused",
+             timed({"word": "b1.w1", "off": "std:lead-in"}, {"voice_end": True, "off": 99999})),
+            ("anchor word from another beat refused",
+             timed({"word": "b2.w1", "off": "std:lead-in"}, {"voice_end": True, "off": 0}))]:
+        anchor = "b2.w1" if "another beat" in label else "b1.w1"
+        checks.append((label, bool(errs(layer, anchor=anchor))))
+    for label, mutate in [
+            ("anchor word no t0/t1 refused",
+             lambda doc: doc["unit"]["beats"][0]["audio"]["words"]["items"][0].pop("t0")),
+            ("anchor reversed t0>t1 refused",
+             lambda doc: doc["unit"]["beats"][0]["audio"]["words"]["items"][0].update(t0=0.9)),
+            ("duplicate word id in beat refused",
+             lambda doc: doc["unit"]["beats"][0]["audio"]["words"]["items"].append(
+                 {"id": "b1.w1", "t0": 1.1, "t1": 1.4}))]:
+        doc = _synthetic(good)
+        mutate(doc)
+        checks.append((label, bool(errs(good, doc=doc))))
+    for label, man_doc in [
+            ("manifest id-only entry refused", {"entries": [{"id": "asset-1"}]}),
+            ("manifest audio kind refused",
+             {"entries": [{"id": "asset-1", "kind": "audio", "path": "a.wav"}]}),
+            ("manifest empty path refused",
+             {"entries": [{"id": "asset-1", "kind": "image", "path": ""}]}),
+            ("manifest dict-form banana kind refused",
+             {"asset-1": {"kind": "banana", "path": "a.png"}})]:
+        mp = os.path.join(d, "man.json")
+        json.dump(man_doc, open(mp, "w"))
+        checks.append((label, bool(errs(good, man=mp))))
+    dup_json = os.path.join(d, "dup.json")
+    open(dup_json, "w").write('{"entries":[{"id":"asset-1","id":"asset-2",'
+                              '"kind":"image","path":"a.png"}]}')
+    try:
+        load(dup_json)
+        checks.append(("duplicate JSON keys refused", False))
+    except ValueError:
+        checks.append(("duplicate JSON keys refused", True))
+    # add-one / changed / note plants
+    for label, before_layers, after_layers, want in [
+            ("add-one good passes", [], [good], 0),
+            ("add-one replace refused", [good], [good], 1),
+            ("add-one delete refused", [good], [], 1)]:
+        bd, ad = os.path.join(d, "before"), os.path.join(d, "after")
+        os.makedirs(bd, exist_ok=True)
+        os.makedirs(ad, exist_ok=True)
+        for direc, layers in ((bd, before_layers), (ad, after_layers)):
+            doc = _synthetic(good)
+            doc["unit"]["beats"][0]["visual"]["layers"] = layers
+            json.dump(doc, open(os.path.join(direc, "unit.json"), "w"))
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = cmd_add_one({"before-dir": bd, "after-dir": ad, "unit-file": "unit.json",
+                              "beat": "b1", "element": "el-1", "asset": "asset-1"})
+            rc_missing = cmd_add_one({"before-dir": "", "after-dir": ad,
+                                      "unit-file": "unit.json", "beat": "b1",
+                                      "element": "el-1", "asset": "asset-1"})
+            rc_dup = cmd_changed({"changed": "a,b,a", "expect": "a,b"})
+        checks.append((label, rc == want))
+        if label.startswith("add-one good"):
+            checks.append(("add-one missing dir refused", rc_missing == 1))
+            checks.append(("changed duplicate entries refused", rc_dup == 1))
+    unit_p = os.path.join(d, "unit.json")
+    json.dump(_synthetic(good), open(unit_p, "w"))
+    for label, result, extra, want in [
+            ("note good passes", "visual layer added cleanly", "", 0),
+            ("note FAILED result refused", "FAILED nothing was added", "", 1),
+            ("note contradictory status refused", "visual layer added cleanly",
+             "status: FAILED\ninstance2: OTHER-99\n", 1),
+            ("note single-letter result refused", "a. b. c.", "", 1)]:
+        note_p = os.path.join(d, "note.md")
+        open(note_p, "w").write(
+            f"instance: X-1\nbeat: b1\nelement: el-1\nanchor: b1.w1\nasset: asset-1\n"
+            f"result: {result}\n{extra}")
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_p,
+                           "manifest": manifest, "beat": "b1", "element": "el-1",
+                           "anchor": "b1.w1"})
+        checks.append((label, rc == want))
+    ghost_unit = os.path.join(d, "ghost-unit.json")
+    json.dump(_synthetic(timed({"word": "b1.w1", "off": "std:lead-in"},
+                               {"word": "ghost", "off": 0})), open(ghost_unit, "w"))
+    note_p = os.path.join(d, "note.md")
+    open(note_p, "w").write("instance: X-1\nbeat: b1\nelement: el-1\nanchor: b1.w1\n"
+                            "asset: asset-1\nresult: visual layer added cleanly\n")
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = cmd_note({"record": note_p, "instance": "X-1", "unit": ghost_unit,
+                       "manifest": manifest, "beat": "b1", "element": "el-1",
+                       "anchor": "b1.w1"})
+    checks.append(("note bound to ghost-leave element refused", rc == 1))
     ok = 0
     for label, passed in checks:
         ok += bool(passed)
@@ -261,8 +569,8 @@ def probe():
 
 
 def parse(argv):
-    a = {"record": argv[1]} if len(argv) > 1 else {}
-    i = 2
+    a = {"record": argv[1]} if len(argv) > 1 and not argv[1].startswith("--") else {}
+    i = 2 if a else 1
     while i < len(argv):
         if argv[i].startswith("--") and i + 1 < len(argv):
             a[argv[i][2:]] = argv[i + 1]
@@ -275,11 +583,13 @@ def parse(argv):
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] in ("probe", "--selftest"):
         sys.exit(probe())
-    if len(sys.argv) < 3 or sys.argv[1] not in ("element", "note"):
+    cmds = {"element": cmd_element, "note": cmd_note,
+            "add-one": cmd_add_one, "changed": cmd_changed}
+    if len(sys.argv) < 2 or sys.argv[1] not in cmds:
         print(__doc__)
         sys.exit(2)
     try:
-        sys.exit({"element": cmd_element, "note": cmd_note}[sys.argv[1]](parse(sys.argv[1:])))
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as e:
+        sys.exit(cmds[sys.argv[1]](parse(sys.argv[1:])))
+    except (OSError, ValueError, KeyError) as e:
         print(f"UNREADABLE: {e}")
         sys.exit(2)

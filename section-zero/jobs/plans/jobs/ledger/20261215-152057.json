@@ -1,0 +1,195 @@
+[
+ {
+  "job_id": "TLDR-1518v",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-830.md",
+   "jobs/ctx/TLDR-1518v.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: REV-FRAME-PROOF V15->V17",
+  "enqueued_at": 1797365880.758916
+ },
+ {
+  "job_id": "FIX-1515m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1515m.md",
+   "job_types/_claims/locks/AD-HOC.fix.v3.lock",
+   "job_types/_writer/specs_ravi_adhoc_fix3.json",
+   "job_types/_writer/write_types.py",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/FIX-1515m.md"
+  ],
+  "deletes": [],
+  "lines_added": 120,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "FIX-1515m.md": [
+    0,
+    208
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AD-HOC v4 fix: same-size corrupted planted copy, proof_cmd sha256-pinned at mint, claimed_head declared instance field + claimed-head check, renderer extra_inst",
+  "enqueued_at": 1797365912.7872214
+ },
+ {
+  "job_id": "GATE-1519n",
+  "author": "ravi",
+  "files": [
+   "hq/new_note.py",
+   "job_types/claim.py",
+   "jobs/ctx/GATE-1519n.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "new_note wake-gate idempotent retry (hash+note in lock); claim.py --git missing repo dir exits 2 naming CLAIM_REPO",
+  "enqueued_at": 1797365952.913194
+ },
+ {
+  "job_id": "FIX-1517a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1517a.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/AUD-SFX-FIND.fix.v7.lock",
+   "job_types/_writer/specs_ravi_audsfx_fix2_1513.json",
+   "job_types/asset/AUD-SFX-FIND.md",
+   "jobs/ctx/FIX-1517a.md"
+  ],
+  "deletes": [],
+  "lines_added": 290,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "FIX-1517a.md": [
+    0,
+    549
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-SFX-FIND v8 fix: streams+audio-ext+trailing-silence, provenance record-sha-full/asset_id/provenance-strict/candidates/note bindings, relative-peak onset, whitespace/numeric/subdomain/userinfo/duplicate-key refusals in asset_checks (selftest 148/148), instance in target_files + FAILED no-chosen shape",
+  "enqueued_at": 1797365966.296679
+ },
+ {
+  "job_id": "FIX-1518q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1518q.md",
+   "core/jobs/composite_check.py",
+   "job_types/_claims/locks/ASSET-PACK.fix.v6.lock",
+   "job_types/_writer/specs_ravi_assetpack_fix4.json",
+   "job_types/asset/ASSET-PACK.md",
+   "jobs/ctx/FIX-1518q.md"
+  ],
+  "deletes": [],
+  "lines_added": 375,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "FIX-1518q.md": [
+    0,
+    265
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PACK v7 fix: coverage medium/size/path binding, register-after-producer + Blender chain + review non-maker + no future done_at, asset-note plan hash/instance/result, one-open terminal set (Noema r6); composite_check selftest 91/91",
+  "enqueued_at": 1797365970.259685
+ },
+ {
+  "job_id": "TLDR-1511m",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/ASSET-REGISTER.review.v4.lock",
+   "job_types/_reviews/ASSET-REGISTER-ravi-r5.md",
+   "jobs/ctx/TLDR-1511m.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-REGISTER v4 r5 accept convergence",
+  "enqueued_at": 1797366006.1398902
+ },
+ {
+  "job_id": "TLDR-1511n",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-VOICE-TAKE.review.v5.lock",
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r5.md",
+   "jobs/ctx/TLDR-1511n.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-VOICE-TAKE v5 r5 accept convergence",
+  "enqueued_at": 1797366007.3139322
+ },
+ {
+  "job_id": "TLDR-1511o",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-WORD-ONSETS.review.v5.lock",
+   "job_types/_reviews/AUD-WORD-ONSETS-ravi-r5.md",
+   "jobs/ctx/TLDR-1511o.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-WORD-ONSETS v5 r5 accept convergence",
+  "enqueued_at": 1797366008.4523523
+ },
+ {
+  "job_id": "FIX-1519x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1519x.md",
+   "core/jobs/visual_checks.py",
+   "job_types/_claims/locks/BEAT-VISUAL-ADD.fix.v4.lock",
+   "job_types/_writer/specs_ravi_beatvisualadd_fix1_r4.json",
+   "job_types/json/BEAT-VISUAL-ADD.md",
+   "jobs/ctx/FIX-1519x.md"
+  ],
+  "deletes": [],
+  "lines_added": 579,
+  "lines_removed": 151,
+  "beat_bytes": {
+   "FIX-1519x.md": [
+    0,
+    385
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-VISUAL-ADD v5 fix: bound check_all to unit, exact element shape/bounded offs/group-only std, add-one+changed, note FAILED refusal (Noema r4)",
+  "enqueued_at": 1797366028.1733482
+ }
+]

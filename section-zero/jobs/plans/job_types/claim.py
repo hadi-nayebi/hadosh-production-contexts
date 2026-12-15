@@ -17,6 +17,9 @@ Expiry: a lock older than --ttl (default 30) minutes may be taken over: rename i
 Release renames the lock to .released-<ts> (kept as the record of who did the round).
 --git: fetch muse/sz-jobs (depth 5) into ~/workspace/section-zero/repo and refuse if the OTHER lead
 holds the same lock in FETCH_HEAD (section-zero/jobs/plans/job_types/_claims/locks/) and it is not expired.
+Repo dir elsewhere (Noema's VM has no ~/workspace/section-zero/repo): set CLAIM_REPO=<path to a clone>
+(and CLAIM_BRANCH / CLAIM_GIT_PREFIX if the layout differs). A missing repo dir exits 2 naming the
+expected path and CLAIM_REPO, never a traceback or a stale-head read.
 Never calls the GitHub API. Locks reach git through context/jobcommit.py like any other file.
 """
 import datetime as dt, json, os, re, subprocess, sys, tempfile
@@ -85,8 +88,20 @@ def age_min(info, path=None):
     return max(a, 0.0) if FIXES else a
 
 
+def require_repo():
+    """--git needs a clone at REPO; absent (e.g. Noema's VM) must say where + how to repoint, exit 2."""
+    if not os.path.isdir(REPO):
+        raise FetchError(f"repo dir {REPO} does not exist; --git needs a clone/mirror with branch "
+                         f"{BRANCH} there — clone it, or point CLAIM_REPO=<path-to-clone> "
+                         f"(CLAIM_BRANCH / CLAIM_GIT_PREFIX if the layout differs)")
+    if not os.path.exists(os.path.join(REPO, ".git")):
+        raise FetchError(f"repo dir {REPO} exists but is not a git repo (no .git); --git needs a "
+                         f"clone/mirror with branch {BRANCH} — or point CLAIM_REPO=<path-to-clone>")
+
+
 def git_fetch():
     """Fetch muse/sz-jobs; a failure stops the claim (exit 2), never reads a stale FETCH_HEAD."""
+    require_repo()
     try:
         r = subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
                            capture_output=True, text=True, timeout=120)
@@ -99,6 +114,7 @@ def git_fetch():
 
 def git_lock(name, fetch=True):
     """Lock content held in FETCH_HEAD, or None."""
+    require_repo()
     if fetch:
         git_fetch()
     r = subprocess.run(["git", "-C", REPO, "show", f"FETCH_HEAD:{GITDIR}/{name}"],
@@ -107,6 +123,7 @@ def git_lock(name, fetch=True):
 
 
 def git_list(fetch=True):
+    require_repo()
     if fetch:
         git_fetch()
     r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
@@ -205,6 +222,7 @@ def holds(tid, kind, lead, ver=None, use_git=True, fetch=False):
             if f == name or f.startswith(name + ".released-"):
                 cands.append(parse(open(os.path.join(LOCKS, f), encoding="utf-8").read()))
     if use_git:
+        require_repo()
         if fetch:
             git_lock(name, fetch=True)
         r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
@@ -349,6 +367,28 @@ def selftest():
     FIXES = True; on = take("Y-TWO", "review", "ravi", "h3", use_git=True, fetch=True)
     case(f"--git fetch failure exits 2, never reads stale head (fix off rc {off}, on rc {on})",
          off != 2 and on == 2 and not os.path.exists(os.path.join(LOCKS, "Y-TWO.review.v1.lock")))
+    # missing repo dir (Noema's VM): clear CLAIM_REPO message + exit 2, no traceback, no local lock
+    import io, contextlib
+    REPO = os.path.join(d, "no-such-repo")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = take("Y-TWO", "review", "ravi", "h4", use_git=True, fetch=True)
+    case(f"--git with missing repo dir exits 2 naming path + CLAIM_REPO (rc {rc})",
+         rc == 2 and "CLAIM_REPO" in buf.getvalue() and REPO in buf.getvalue()
+         and not os.path.exists(os.path.join(LOCKS, "Y-TWO.review.v1.lock")))
+    try:
+        holds("Y-TWO", "review", "ravi", use_git=True, fetch=False); msg = ""
+    except FetchError as e:
+        msg = str(e)
+    case("holds --git with missing repo dir raises FetchError naming CLAIM_REPO",
+         "CLAIM_REPO" in msg and REPO in msg)
+    REPO = os.path.join(d, "not-a-repo"); os.makedirs(REPO)
+    try:
+        git_fetch(); msg = ""
+    except FetchError as e:
+        msg = str(e)
+    case("repo dir without .git raises FetchError naming CLAIM_REPO",
+         "not a git repo" in msg and "CLAIM_REPO" in msg)
     print(f"claim selftest {ok}/{total}")
     return 0 if ok == total else 1
 

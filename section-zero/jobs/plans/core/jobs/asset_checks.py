@@ -6,10 +6,15 @@
   asset_checks.py provenance <file> --require k1,k2,...    every key present with a non-empty value;
                                                            *_url keys must be http(s) URLs
   asset_checks.py signal <audio> --min-db D                mean volume above D dBFS (refuses silence)
-  asset_checks.py leading-silence <audio> --max-s S [--threshold-db D]
+  asset_checks.py leading-silence <audio> --max-s S [--threshold-db D | --relative-db R]
                                                            first audible sample within S seconds of
                                                            the file start (a cue lands on its anchor,
-                                                           not seconds after it; Noema AUD-SFX-FIND r3)
+                                                           not seconds after it; Noema AUD-SFX-FIND r3;
+                                                           --relative-db: threshold = peak - R dB, so a
+                                                           quiet blip before the real cue does not count, r5)
+  asset_checks.py trailing-silence <audio> --max-s S [--relative-db R]
+                                                           last audible sample within S seconds of EOF
+                                                           (a short cue padded with silence refuses, r5)
   asset_checks.py content <image> --min-std S              pixel std-dev at least S (refuses flat/black frames)
   content <video> --min-std S --samples N                   N evenly spaced frames, every one must pass
                                                            (content also refuses incompressible noise)
@@ -178,21 +183,63 @@ def signal(path, min_db):
     if v < min_db: return False, f"mean {v} dB < {min_db} (silent or near-silent)"
     return True, f"mean {v} dB ok"
 
-def leading_silence(path, max_s, threshold_db=-50.0):
-    # Noema AUD-SFX-FIND r3: 2.0s leading silence + 0.5s tone passed duration,
-    # signal and loudness; the cue would land two seconds after its anchor.
-    if not os.path.isfile(path): return False, f"missing {path}"
+def _peak_db(path):
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB", r.stderr)
+    if not m or m.group(1) == "-inf": return None
+    return float(m.group(1))
+
+def _silence_spans(path, threshold_db):
     r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af",
                         f"silencedetect=noise={threshold_db}dB:d=0.01", "-f", "null", "-"],
                        capture_output=True, text=True)
     starts = [float(x) for x in re.findall(r"silence_start:\s*([\d.]+)", r.stderr)]
     ends = [float(x) for x in re.findall(r"silence_end:\s*([\d.]+)", r.stderr)]
+    return starts, ends
+
+def _threshold(path, threshold_db, relative_db):
+    if relative_db is None: return threshold_db
+    peak = _peak_db(path)
+    return None if peak is None else peak - relative_db
+
+def leading_silence(path, max_s, threshold_db=-50.0, relative_db=None):
+    # Noema AUD-SFX-FIND r3: 2.0s leading silence + 0.5s tone passed duration,
+    # signal and loudness; the cue would land two seconds after its anchor.
+    # r5: a quiet blip at 0s then silence then the loud cue at 2s passed the
+    # fixed -50dB threshold; --relative-db ties the threshold to the cue peak.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    thr = _threshold(path, threshold_db, relative_db)
+    if thr is None: return False, f"silent throughout: {path}"
+    starts, ends = _silence_spans(path, thr)
     if not starts or starts[0] > 0.01:
         return True, "audible from the file start"
     if not ends: return False, f"silent throughout: {path}"
     if ends[0] > max_s:
         return False, f"first audible sample at {ends[0]:.2f}s > {max_s}s (leading silence untrimmed)"
     return True, f"first audible sample at {ends[0]:.2f}s <= {max_s}s"
+
+def trailing_silence(path, max_s, threshold_db=-50.0, relative_db=None):
+    # Noema AUD-SFX-FIND r5: a 0.3s cue padded with 4.7s trailing silence to
+    # the 5.0s duration bound passed every audio check.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    thr = _threshold(path, threshold_db, relative_db)
+    if thr is None: return False, f"silent throughout: {path}"
+    d = probe(path, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: return False, f"unreadable duration: {path}"
+    starts, ends = _silence_spans(path, thr)
+    if not starts: return True, "audible to the file end"
+    # Trailing silence = a silence span that runs to EOF (no end, or end at EOF).
+    if len(ends) < len(starts):
+        tail = dur - starts[-1]
+    elif ends and ends[-1] >= dur - 0.02 and starts[-1] < ends[-1]:
+        tail = dur - starts[-1]
+    else:
+        return True, "audible to the file end"
+    if tail > max_s:
+        return False, f"trailing silence {tail:.2f}s > {max_s}s (cue padded with silence)"
+    return True, f"trailing silence {tail:.2f}s <= {max_s}s"
 
 import zlib, hashlib
 
@@ -251,13 +298,20 @@ def provenance(path, keys, licences=None, track=None):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
         if m:
             if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
-            vals[m.group(1)] = m.group(2).strip('"\'')
+            vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     for k in keys:
         v = vals.get(k, "")
         if not v or v.lower() in ("null", "none", "todo", "tbd", "?"):
             return False, f"empty or missing key: {k}"
-        if k.endswith("_url") and not re.match(r"^https?://\S+$", v):
-            return False, f"{k} is not a URL"
+        if k.endswith("_url"):
+            if not re.match(r"^https?://\S+$", v):
+                return False, f"{k} is not a URL"
+            # Noema AUD-SFX-FIND r5: source_url with userinfo passed; a
+            # userinfo URL disguises the real host a reviewer reads.
+            from urllib.parse import urlparse as _up
+            _u = _up(v)
+            if _u.username or _u.password or not _u.hostname:
+                return False, f"{k} carries userinfo or no host"
     if licences:
         name = vals.get("licence_name", "").strip().lower()
         if name not in licences: return False, f"licence_name '{name}' not in allow-list"
@@ -268,7 +322,9 @@ def provenance(path, keys, licences=None, track=None):
             # creativecommons.org.evil.example. Parse the hostname.
             from urllib.parse import urlparse
             got = (urlparse(vals.get("licence_url", "")).hostname or "").lower()
-            if got != host and not got.endswith("." + host):
+            # AUD-SFX-FIND r5: evil.creativecommons.org subdomain passed;
+            # the licence host must match exactly, no subdomains.
+            if got != host:
                 return False, f"licence_url host {got!r} is not {host}"
             # Noema IMG-FIND r4: cc-by name with a by-nc-nd path passed.
             lpath = urlparse(vals.get("licence_url", "")).path.lower()
@@ -349,8 +405,19 @@ def _vals(path):
     vals = {}
     for line in open(path, encoding="utf-8"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
-        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+        if m: vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     return vals
+
+def _dup_key(path):
+    # Noema AUD-SFX-FIND r5: duplicate note keys (FAILED then ok, wrong then
+    # right asset) passed last-wins parsing, hiding the first value.
+    seen = set()
+    for line in open(path, encoding="utf-8"):
+        m = re.match(r"^([A-Za-z_][\w]*):", line)
+        if m:
+            if m.group(1) in seen: return m.group(1)
+            seen.add(m.group(1))
+    return None
 
 def record_sha_full(record, key, path):
     # Noema IMG-FIND r5 d6 / VID-BLENDER-RENDER r3 d8: a 12-char prefix passed record-sha.
@@ -365,6 +432,8 @@ def record_sha_full(record, key, path):
 def record_eq(record, pairs):
     # Noema IMG-FIND r5 d7: grep -F 'asset_id: A.1' passed 'asset_id: A.1-extra'.
     if not os.path.isfile(record): return False, f"missing {record}"
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
     v = _vals(record)
     for k, want in pairs:
         if v.get(k) != want: return False, f"{k} {v.get(k)!r} != {want!r}"
@@ -406,6 +475,8 @@ def plan_row(record, plan_path, row, cite, producer, medium="image"):
 def min_words(record, specs):
     # Noema IMG-FIND r5 d5: fit 'banana', licence_proof 'trust-me' passed.
     if not os.path.isfile(record): return False, f"missing {record}"
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
     v = _vals(record)
     for k, n in specs:
         # Noema IMG-FIND r6 d6: 'banana banana banana banana' passed a 4-word minimum; count distinct words
@@ -413,7 +484,8 @@ def min_words(record, specs):
     return True, "distinct-word minimums ok"
 
 def distinct_words(t):
-    return len({w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", str(t))})
+    # AUD-SFX-FIND r5: fit "1 2 3 4" numeric tokens counted as 4 words.
+    return len({w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'.-]*", str(t))})
 
 def candidates(path, n, chosen_source=None, chosen_source_from=None, no_chosen=False):
     # Noema IMG-FIND r5 d8: three identical 'candidate: x reject: y' lines passed.
@@ -750,6 +822,8 @@ def light_record(record):
 def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
+    dup = _dup_key(path)
+    if dup: return False, f"duplicate key: {dup} (last-wins parsing hides the first value)"
     v = _vals(path)
     if v.get("instance") != instance: return False, f"instance {v.get('instance')!r} != {instance!r}"
     for k in keys:
@@ -1123,6 +1197,47 @@ def selftest():
     t(not leading_silence(wav, 0.05)[0], "all-silent file refused by leading-silence")
     t(main(["duration", tone, "--min", "<sfx_min_seconds>", "--max", "5"]) == 3,
       "unfilled <sfx_min_seconds> token refused, not a usage crash (AUD-SFX-FIND r3)")
+    # Noema AUD-SFX-FIND r5 plants: quiet blip + late cue, trailing pad,
+    # whitespace author, numeric fit, evil subdomain, userinfo, dup note keys
+    import wave as _wave, math as _math, struct as _struct
+    def _mk_wav(path, parts):
+        w = _wave.open(path, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000)
+        for secs, amp in parts:
+            frames = b"".join(_struct.pack("<h", int(amp * 32767 * _math.sin(2 * _math.pi * 440 * i / 8000)))
+                              for i in range(int(secs * 8000)))
+            w.writeframes(frames)
+        w.close()
+    blip = os.path.join(d, "blip.wav"); _mk_wav(blip, [(0.05, 0.005), (1.95, 0.0), (0.5, 0.5)])
+    t(not leading_silence(blip, 0.05, relative_db=30)[0],
+      "fix2: quiet blip before late cue refused by relative threshold (AUD-SFX-FIND r5)")
+    t(leading_silence(tone, 0.05, relative_db=30)[0], "fix2: real cue at start accepted relative")
+    pad = os.path.join(d, "pad.wav"); _mk_wav(pad, [(0.3, 0.5), (4.7, 0.0)])
+    t(not trailing_silence(pad, 0.05, relative_db=30)[0],
+      "fix2: 0.3s cue padded with 4.7s trailing silence refused (AUD-SFX-FIND r5)")
+    goodcue = os.path.join(d, "cue.wav"); _mk_wav(goodcue, [(0.5, 0.5)])
+    t(trailing_silence(goodcue, 0.05, relative_db=30)[0], "fix2: unpadded cue accepted trailing")
+    sp = os.path.join(d, "sp.yaml")
+    open(sp, "w").write('source_url: https://s.example.org/1\nauthor: "   "\nlicence_name: cc0\n'
+                        'licence_url: https://creativecommons.org/publicdomain/zero/1.0/\n'
+                        'licence_proof: x\nfit: one two three four\n')
+    t(not provenance(sp, ["source_url", "author", "licence_name", "licence_url", "licence_proof", "fit"], al)[0],
+      "fix2: quoted whitespace-only author refused (AUD-SFX-FIND r5)")
+    open(sp, "w").write("fit: 1 2 3 4\n")
+    t(not min_words(sp, [("fit", 4)])[0], "fix2: numeric-only fit tokens refused (AUD-SFX-FIND r5)")
+    open(sp, "w").write('source_url: https://s.example.org/1\nauthor: Jane\nlicence_name: cc0\n'
+                        'licence_url: https://evil.creativecommons.org/publicdomain/zero/1.0/\n'
+                        'licence_proof: page states public domain dedication clearly\nfit: one two three four\n')
+    t(not provenance(sp, ["source_url", "author", "licence_name", "licence_url", "licence_proof", "fit"], al)[0],
+      "fix2: licence_url evil subdomain refused, exact host only (AUD-SFX-FIND r5)")
+    open(sp, "w").write('source_url: https://user:pass@s.example.org/1\nauthor: Jane\nlicence_name: cc0\n'
+                        'licence_url: https://creativecommons.org/publicdomain/zero/1.0/\n'
+                        'licence_proof: page states public domain dedication clearly\nfit: one two three four\n')
+    t(not provenance(sp, ["source_url", "author", "licence_name", "licence_url", "licence_proof", "fit"], al)[0],
+      "fix2: source_url userinfo refused (AUD-SFX-FIND r5)")
+    dn = os.path.join(d, "dupnote.md")
+    open(dn, "w").write("instance: I-1\nresult: FAILED no candidate found\nresult: sfx found and checked ok\nasset: A1\n")
+    t(not note(dn, "I-1", ["asset", "result"], [("result", 3)])[0],
+      "fix2: duplicate note result keys refused, no last-wins (AUD-SFX-FIND r5)")
     selftest_fixd(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
@@ -1155,7 +1270,9 @@ def main(a):
         lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None, arg(a, "--track", str))
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))
     elif cmd == "leading-silence":
-        r = leading_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0)
+        r = leading_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
+    elif cmd == "trailing-silence":
+        r = trailing_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
     elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])

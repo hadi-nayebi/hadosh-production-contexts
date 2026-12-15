@@ -1,0 +1,111 @@
+[
+ {
+  "id": "ASSET-PACK",
+  "title": "Composite: produce and register every planned asset for one unit",
+  "group": "asset",
+  "sub": "pack",
+  "kind": "composite",
+  "children": [
+   "ASSET-REGISTER",
+   "ASSET-PACK-REVIEW",
+   "AUD-MUSIC-FIND",
+   "AUD-SFX-FIND",
+   "AUD-EDIT",
+   "IMG-GENERATE",
+   "IMG-EDIT",
+   "IMG-FIND",
+   "VID-BLENDER-RENDER",
+   "VID-FIND",
+   "VID-EDIT",
+   "BL-MODEL",
+   "BL-MATERIAL",
+   "BL-LIGHT-CAMERA",
+   "BL-ANIMATE",
+   "BL-STILL",
+   "MG-ELEMENT",
+   "MG-LABEL",
+   "MG-RIG",
+   "MG-EFFECT",
+   "DATA-FIND"
+  ],
+  "lane": "lead",
+  "tags": [
+   "asset",
+   "pack",
+   "composite"
+  ],
+  "ready": "depends_on PDF-FINAL100 instance DONE at sha for this unit AND ASSET-PLAN instance DONE at sha whose plan pdf_sha equals that final PDF sha (production never starts from a stamp-80 plan); plan rows at most 12, larger plans split into two packs",
+  "nopick": "no asset plan on the final PDF sha (a stamp-80 plan must be re-sourced first); an ASSET-PACK for this unit already open (composite_check.py one-open at claim); plan over 12 rows (split first)",
+  "inputs": [
+   "asset plan @sha (plan_sha)",
+   "asset registry @sha",
+   "final PDF sha (final_pdf_sha)",
+   "video + unit standards{}"
+  ],
+  "output": "one producing child per non-reuse plan row (objective names plan_row: <id>) plus one ASSET-REGISTER per produced asset and one ASSET-PACK-REVIEW last; closes when every plan row is registry-approved bound to this unit and the final PDF sha",
+  "est": 9,
+  "review": "non-maker re-runs composite_check.py asset-children/coverage: the child set is derived from the plan rows (producer + register per produced row, register DONE after its producer, Blender chain in order, review DONE last by done_at with maker_run/claimed_by different from every producer, no done_at in the future, no CANCELLED producer), and every row is approved in the registry bound to this unit, the final PDF sha and a non-zero asset file inside the repo tree whose extension matches the row medium, no file covering two produced rows",
+  "fs": "film",
+  "std": [
+   "visual",
+   "audio",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[asset plan @sha, asset registry @sha, final PDF @sha]",
+   "target_files=[plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={unit, asset_plan, asset_registry, lead_inbox, plan_sha, final_pdf_sha}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/composite_check.py asset-children --instance <instance_id> --unit <unit> --plan <asset_plan> --plan-sha <plan_sha> --type-file plans/job_types/asset/ASSET-PACK.md"
+   },
+   {
+    "kind": "file",
+    "path": "<asset_registry>",
+    "check": "python3 plans/core/jobs/composite_check.py coverage --plan <asset_plan> --registry <asset_registry> --unit <unit> --pdf-sha <final_pdf_sha> --plan-sha <plan_sha>",
+    "input": true
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/composite_check.py asset-note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit <unit> --plan <asset_plan> --plan-sha <plan_sha>"
+   },
+   {
+    "kind": "file",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/composite_check.py one-open --type ASSET-PACK --unit <unit> --instance <instance_id>"
+   }
+  ],
+  "start": "Own minutes cover minting and closing only; production is in the children. Close order is explicit and checked: ASSET-PACK-REVIEW is the terminal child, DONE last by done_at; this parent writes nothing to the registry and closes by reading it. target_files is exactly this instance file plus the submit note; child instance files belong to the children. Row cap 12 per pack keeps own minutes inside the estimate: claim 1 + mint 2 + at most 3 batched register visits + review/close 2 + seal 1 = 9.",
+  "context": [
+   "the asset plan rows and their producers (plan_check.py shape: id, medium, role, cite, producer XOR reuse)",
+   "the asset registry shape: entries {id, status, unit, pdf_sha, asset_path, asset_sha256}; reuse entries carry reuse_approved_for as a list containing plan_sha exactly when approved for this plan (a string is refused); coverage opens asset_path inside the repo tree, refuses zero-byte files and medium/extension mismatch, and hashes the real file; no asset_path or asset_sha256 covers two produced rows",
+   "standards groups visual/audio/structure (V8 image size, A5 music length, S4 licences) as injected; approved means status approved in the registry, never a boolean",
+   "open instances for this unit; claim-time composite_check.py one-open --type ASSET-PACK --unit <unit> --instance <instance_id> must exit 0 (only CANCELLED/INVALIDATED/REJECTED predecessors count as closed; ESCALATED, KILLED, FAILED, empty or unknown/lowercase lifecycle all refuse)"
+  ],
+  "steps": [
+   "Mint one producing child per non-reuse row (at most 12 rows, unique ids, producer XOR reuse per row; a producer outside the children list stops the pack: HELD on ASSET-PLAN), objective naming plan_row: <id>, source pinning the plan as <asset_plan> @<plan_sha>; Blender chains model -> material -> light-camera -> animate/still in that order (2 min).",
+   "Wait HELD between batched visits (at most 3, excluded from the kill clock): mint ASSET-REGISTER (objective plan_row: <id>, source pinning <asset_plan> @<plan_sha>) for every asset landed since the last visit, never one visit per asset (3 min).",
+   "When every register is DONE, mint ASSET-PACK-REVIEW; after it is DONE run both composite checks and close (2 min)."
+  ],
+  "done": [
+   "child set equals the plan-derived set exactly: every plan producer is a type in this type's children list (a composite or PDF type as producer is refused), producer XOR reuse per row, one producer + one ASSET-REGISTER per non-reuse row, every child source names the asset plan path pinned at the plan sha (a bare word at that sha refused), each register DONE strictly after its producer, Blender chain model -> material -> light-camera -> animate/still DONE in that order, one ASSET-PACK-REVIEW DONE strictly after every other child by done_at as instants with timezone offsets (a tie, or 10:30+02:00 against 09:30Z children, fails), review maker_run and claimed_by different from every producer, no done_at after now; CANCELLED/INVALIDATED refused unless a named redo is DONE; extras refused (composite_check.py asset-children --plan-sha)",
+   "plan non-empty, at most 12 rows, unique row ids, every row carries medium (known media set), role and cite, plan file sha256 equals plan_sha, plan pdf_sha equals final_pdf_sha; every row registry-approved bound to this unit + final PDF sha, and coverage opens the registered asset_path inside the repo tree (zero-byte refused, extension must match the row medium, no asset_path or asset_sha256 covering two produced rows) and its sha256 equals asset_sha256 (a sha-shaped string alone is refused); reuse approved for this unit/plan via reuse_approved_for list containing plan_sha exactly, not merely somewhere (composite_check.py coverage)",
+   "submit note carries exactly one each of the whole lines instance: <instance_id>, unit: <unit>, coverage: N/N and plan_sha256: <plan_sha>, and asset-note hashes the plan file against plan_sha (a note naming another pack, a bogus plan_sha256, result: FAILED, unit: 70, 2/20, or a contradictory duplicate line refused); whitespace-only refused",
+   "one-open re-proved at close: no other ASSET-PACK for this unit outside the terminal set CANCELLED/INVALIDATED/REJECTED, including a half-minted one with an empty lifecycle or an ESCALATED/KILLED/FAILED/unknown lifecycle",
+   "superseded assets left registered; retirement only via AB-RETIRE"
+  ],
+  "stamp": "unit asset pack complete",
+  "fail": [
+   "A child ESCALATED: the composite holds naming that child; it never closes around a hole.",
+   "Plan changed (PDF sha moved): INVALIDATED, a new ASSET-PLAN first."
+  ],
+  "version": 7
+ }
+]

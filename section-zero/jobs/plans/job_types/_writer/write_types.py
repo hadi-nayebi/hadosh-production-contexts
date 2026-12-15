@@ -47,7 +47,7 @@ def render(s):
         f"instance_fill: {q(s['fill'])}",
         f"info_flow: {q(s['flow'])}",f"compartment: {s['comp']}",f"deliverables: {q(s['deliv'])}",
         f"hadi_verdict: {str(s.get('hadi',False)).lower()}",f"git_schema: {q(s.get('git',{}))}  # overrides only; TEMPLATE + groups/<group>.md default",
-        "written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]
+        "written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]+[f"{k}: \"\"" for k in s.get('extra_inst',[])]
     body=[f"# {s['id']} — {s['title']}","","## 1. Start",s['start'],"",
       "If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.","",
       "## 2. Context gathering (before any change)"]+[f"{i}. {c}" for i,c in enumerate(s['context'],1)]+["",
