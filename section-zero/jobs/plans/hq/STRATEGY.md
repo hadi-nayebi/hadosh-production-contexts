@@ -1,4 +1,4 @@
-# STRATEGY — 2026-12-15 05:58 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
+# STRATEGY — 2026-12-15 06:13 (strategy.py; Hadi 2026-12-13 22:26: dynamic, adjusted before bottlenecks form)
 
 > AGE GATE (ESC-STRATEGY-AGE-0330): if this STRATEGY header is >15 min old, do NOT audit it or act on its dead list (oldest-10 / ESC-UNCLAIMED / allocations may already be claimed or superseded) — re-run `python3 plans/context/strategy.py` (TLDR cadence) or read the newest header, then act only on that. Age <=15 min: act on it as written.
 
@@ -6,7 +6,7 @@
 
 > STALE-ALLOCATION STAMP (ESC-STALE-ALLOC-1240): every oldest10 / ESC-UNCLAIMED entry and TLDR allocation ask carries generated_at plus flipped_since/landed_since and state_at_generation (row status@updated read at generation, both False then). Before claiming/acting, re-read the row: status or updated differing from state_at_generation = flipped-since (skip / re-run strategy.py); status done or effective/settled present = landed-since. annotate_stale_allocations(entries, fresh_rows) computes both.
 
-**Review mode: ELEVATED** — flow in 3/h vs reviewed 2/h · backlog 7 (ALL done-unreviewed rows, one denominator; 7 of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope +1.0/h, projected 1 h 8.0, oldest 2.4 h
+**Review mode: ELEVATED** — flow in 3/h vs reviewed 3/h · backlog 7 (ALL done-unreviewed rows, one denominator; 7 of them carry target_file — subset reported, never swapped in; a raw grep counts body mentions of the status string and overcounts), slope +0.0/h, projected 1 h 7.0, oldest 2.7 h
 - flippable backlog 7 of 7 total (frozen B041-B048 0 + settled/held 0 cannot flip; mode keys on total, ESC-QUEUE-REGEN-0240)
 - dispatcher: 2 of 4 slots on oldest reviews
 - review-eligible backlog per lane (producer-excluded, GATE-REVIEW-ALLOC-0113): {'context': 7, 'learning': 7, 'reviews': 7, 'noema': 7, 'teamwork': 7, 'dispatcher': 7} → review lanes ['context', 'learning', 'reviews', 'noema', 'teamwork', 'dispatcher']
@@ -14,47 +14,47 @@
 - every lane: ≥1 oldest reviews per run (rows it did not produce)
 - learning + teamwork: 50% of their lease on reviews
 - production minting: normal
-- previous decision effective: False · held 1 runs without improving
+- previous decision effective: False · held 2 runs without improving
 
-## Other problems → actions (allocation asks generated_at 2026-12-15 05:58 EST, flipped_since/landed_since False at generation — re-check row status/updated vs state_at_generation before acting, ESC-STALE-ALLOC-1240)
-- FLOOD noema: claimable 52 > 2 h of work → no new noema rows; dispatcher overflow takes oldest [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- LOAD 0.5× CPUs → headroom: scale.py may add workers [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- ESC-UNCLAIMED 52 deadline rows due ≤30 min with no claim: 65783(main dl00:15), PLAN-FIRST(main dl00:25), 66310(learning dl00:30), 66430(teamwork dl00:30), 66470(teamwork dl00:30), 48419(main dl02:28), 60465(main dl03:27), 60565(main dl03:27), 60612(main dl03:27), 60659(main dl03:27) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04) [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- ESC 41 escalation rows past deadline → dispatcher takes them first; main checks why same run [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- SOURCE-GATE HADI-PDF-STAMP fan-out 42 owner ravi age 40.2h → push to Hadi (80%/99%) [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- SOURCE-GATE PLAN-FIRST fan-out 4 owner main age 11.4h → push to Hadi (80%/99%) [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD PLAN-READY fan-out 10 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:20955 fan-out 3 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3601 fan-out 5 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3373 fan-out 3 age 16.6h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3379 fan-out 3 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3607 fan-out 3 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD LIVE-PROMOTION fan-out 3 age 13.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3391 fan-out 2 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:21595 fan-out 2 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3608 fan-out 2 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD PICTURE-NODES fan-out 2 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:20555 fan-out 2 age 12.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3421 fan-out 1 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:3609 fan-out 1 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:51965 fan-out 1 age 16.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:37837 fan-out 1 age 15.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD row:54496 fan-out 1 age 11.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
-- STRUCTURAL-OLD RECEIVER-PROOF fan-out 1 age 5.0h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False]
+## Other problems → actions (allocation asks generated_at 2026-12-15 06:13 EST, flipped_since/landed_since False at generation — re-check row status/updated vs state_at_generation before acting, ESC-STALE-ALLOC-1240)
+- FLOOD noema: claimable 52 > 2 h of work → no new noema rows; dispatcher overflow takes oldest [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- LOAD 0.44× CPUs → headroom: scale.py may add workers [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- ESC-UNCLAIMED 52 deadline rows due ≤30 min with no claim: 65783(main dl00:15), PLAN-FIRST(main dl00:25), 66310(learning dl00:30), 66430(teamwork dl00:30), 66470(teamwork dl00:30), 48419(main dl02:28), 60465(main dl03:27), 60565(main dl03:27), 60612(main dl03:27), 60659(main dl03:27) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04) [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- ESC 41 escalation rows past deadline → dispatcher takes them first; main checks why same run [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- SOURCE-GATE HADI-PDF-STAMP fan-out 42 owner ravi age 40.4h → push to Hadi (80%/99%) [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- SOURCE-GATE PLAN-FIRST fan-out 4 owner main age 11.7h → push to Hadi (80%/99%) [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD PLAN-READY fan-out 10 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:20955 fan-out 3 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3601 fan-out 5 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3373 fan-out 3 age 16.9h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3379 fan-out 3 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3607 fan-out 3 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD LIVE-PROMOTION fan-out 3 age 13.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3391 fan-out 2 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:21595 fan-out 2 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3608 fan-out 2 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD PICTURE-NODES fan-out 2 age 16.8h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:20555 fan-out 2 age 12.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3421 fan-out 1 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:3609 fan-out 1 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:51965 fan-out 1 age 16.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:37837 fan-out 1 age 15.6h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD row:54496 fan-out 1 age 11.9h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
+- STRUCTURAL-OLD RECEIVER-PROOF fan-out 1 age 5.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open [generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False]
 
 ## oldest-10 done-unreviewed, flippable only — frozen B041-B048 + settled/held excluded, row fm prefetched (lanes take top-down, no separate row fetch; ESC-STRATEGY-OLDEST-2250 + ESC-GH-PREFETCH-0340)
-- row TLDR-0327-1215 TLDR-0327-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.4h updated 2026-12-15 03:33 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 03:33 EST
-- row TLDR-0342-1215 TLDR-0342-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.2h updated 2026-12-15 03:47 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 03:47 EST
-- row TLDR-0357-1215 TLDR-0357-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.0h updated 2026-12-15 03:59 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 03:59 EST
-- row TLDR-0412-1215 TLDR-0412-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.7h updated 2026-12-15 04:15 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 04:15 EST
-- row TLDR-0427-1215 TLDR-0427-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.5h updated 2026-12-15 04:27 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 04:27 EST
-- row TLDR-0442-1215 TLDR-0442-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.2h updated 2026-12-15 04:45 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 04:45 EST
-- row TLDR-0457-1215 TLDR-0457-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.0h updated 2026-12-15 05:01 EST generated_at 2026-12-15 05:58 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 05:01 EST
+- row TLDR-0327-1215 TLDR-0327-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.7h updated 2026-12-15 03:33 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 03:33 EST
+- row TLDR-0342-1215 TLDR-0342-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.4h updated 2026-12-15 03:47 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 03:47 EST
+- row TLDR-0357-1215 TLDR-0357-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.2h updated 2026-12-15 03:59 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 03:59 EST
+- row TLDR-0412-1215 TLDR-0412-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 2.0h updated 2026-12-15 04:15 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 04:15 EST
+- row TLDR-0427-1215 TLDR-0427-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.8h updated 2026-12-15 04:27 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 04:27 EST
+- row TLDR-0442-1215 TLDR-0442-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.5h updated 2026-12-15 04:45 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 04:45 EST
+- row TLDR-0457-1215 TLDR-0457-1215 beat GEN status done-unreviewed lane main producer main,ravi target plans/hq/FOCUS.md age 1.2h updated 2026-12-15 05:01 EST generated_at 2026-12-15 06:13 EST flipped_since=False landed_since=False state_at_generation done-unreviewed@2026-12-15 05:01 EST
 
 ## Bottlenecks (bottleneck_audit.py, registry plans/hq/BOTTLENECKS.md; Hadi 13:16: dependencies define holds, never order)
 - held 305 · blockers 23 · faults 0
-- SOURCE HADI-PDF-STAMP fan-out 42 owner ravi age 40.2h
-- SOURCE PLAN-FIRST fan-out 4 owner main age 11.4h
+- SOURCE HADI-PDF-STAMP fan-out 42 owner ravi age 40.4h
+- SOURCE PLAN-FIRST fan-out 4 owner main age 11.7h
 
 ## Changed this run
 - mode ELEVATED kept: no band crossed since last run — kept is NOT fine when prev effective is False; the TLDR must change an allocation or say why

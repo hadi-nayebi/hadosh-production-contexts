@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0613",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0614-2__liaison__0614.md",
+   "hq/team_ravi/liaison-20261215-0614__liaison__0614.md",
+   "jobs/ctx/68189.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep 0613: Noema silent since n-1655, r-692 ack due 0635",
+  "enqueued_at": 1797333304.588829
+ },
+ {
+  "job_id": "SWEEP-0616",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/report_watch.config.json"
+  ],
+  "lines_added": 653,
+  "lines_removed": 652,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

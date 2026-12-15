@@ -51,7 +51,8 @@
   },
   "sz-storage-audit-4h": {
    "interval_min": 240,
-   "queue_lane": null
+   "queue_lane": null,
+   "paused": true
   },
   "sz-dash-refresh": {
    "interval_min": 15,
