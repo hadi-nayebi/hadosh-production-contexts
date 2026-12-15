@@ -3,7 +3,7 @@ type_id: PDF-STAMP80
 title: "Bring an honest-80 unit PDF to Hadi and record his stamp"
 group: pdf
 subgroup: hadi-gate
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -27,7 +27,7 @@ standards_groups: ["transcript", "audio", "visual", "structure"]
 instance_fill: ["scope.unit", "resolve={unit_dir, unit_pdf, unit_num, sha = full sha256 of unit_pdf (64 hex), prev_unit_dir or first_unit, lead_inbox, instance_id}", "source=[<unit_pdf> @<sha> (PDF-RAISE10|PDF-ASSEMBLE), <unit_dir>/fresh_check_<sha>.md (PDF-FRESH-CHECK), <unit_dir>/STAMPS.md (PDF-STAMP80), <prev_unit_dir>/STAMPS.md (PDF-STAMP80) unless first_unit]", "target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (no JSON written)", "may_create_paths=[] (no JSON written)"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,score"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -72,20 +72,21 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Write <unit_dir>/HADI_PACKET_<instance_id>.md (sha, last_seen_sha, score = pdfscore raw, voice_note, link, one `- [S:<id>|none]` line per change, at most one `Q:` line); send the PDF with the voice note (Ravi TTS until the final run, audio A1) (2 min); then move RUNNING → BLOCKED → HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.
+2. Write <unit_dir>/HADI_PACKET_<instance_id>.md (sha, last_seen_sha, score = pdfscore raw, voice_note, link, one `- [S:<id>|none]` line per change, at most one `Q:` line); send the PDF with the voice note (Ravi TTS until the final run, audio A1; the packet check proves the named mp3 exists and is non-silent audio, mean above -40 dBFS, so what he hears is proven, not just named) (2 min); then move RUNNING → BLOCKED → HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.
 3. On his answer: HELD → CLAIMABLE → the same lead re-claims the same instance (new kill_at). Append one STAMPS row `| <sha> | 80 | <his score> | STAMP or REJECT | <hadi_ref> | HADI_FEEDBACK_<instance_id>.md | <YYYY-MM-DD HH:MM> |` and write the feedback file: header equal to the row, his exact words as `>` lines, one `- [S:<id>|none]` item per note (2 min).
 4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files` plus create-only inbox notes; no JSON is written, so `target_paths` and `may_create_paths` stay empty.
-- packet: full sha, last_seen_sha, score, .mp3 voice note, link, tagged change lines, at most one question (stamp_check packet)
+- packet: full sha, last_seen_sha, score, .mp3 voice note that exists and is non-silent (volumedetect mean above -40 dBFS), link, tagged change lines, at most one question (stamp_check packet)
 - exactly one STAMPS row added by the seal commit: this full sha, stage 80, integer score, STAMP (>= 80) or REJECT (< 80), a message-id hadi_ref not used before, this instance's feedback file; earlier rows untouched (stamp_check pdf-row)
 - feedback header equals the row; his exact words quoted (>= 20 characters, no placeholder); every item tagged; a REJECT has at least one item (stamp_check feedback)
 - seal commit carries Hadi-Ref equal to the row (stamp_check trailer)
+- submit note is a bound note (asset_checks note): instance, result and score keys present; a note with only the instance id refuses
 
 ## 5. Report + git stamp
 Subject: `<instance_id> Hadi stamp unit PDF`
-Trailers: `Job-Type: PDF-STAMP80@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-STAMP80@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).
 
 ## 6. Failure

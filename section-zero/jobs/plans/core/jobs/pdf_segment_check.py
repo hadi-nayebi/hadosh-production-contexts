@@ -2,6 +2,9 @@
 """pdf_segment_check.py — proof command for PDF-SEGMENT (video-agnostic; Noema review PDF-SEGMENT r1).
 
   pdf_segment_check.py <segments.json> --transcript <TRANSCRIPT_LOCKED.md> --standards <video.json|standards.json>
+                       [--note <submit.md>]
+  --note: the submit note's single `segments: N` line must equal the real segment count
+          (Noema PDF-SEGMENT r3: segments: 999 sealed exit 0 on a two-segment file).
 
 segments.json shape:
   {"transcript_sha": "<sha read>",
@@ -84,7 +87,7 @@ def std_panels(path):
     return int(val), None
 
 
-def check(seg_path, tx_path, std_path):
+def check(seg_path, tx_path, std_path, note=None):
     errs = []
     cap, e = std_panels(std_path)
     if e: errs.append(e)
@@ -176,6 +179,15 @@ def check(seg_path, tx_path, std_path):
     for tag, last in seg_last[:-1]:
         if last in text and not END_SENT.search(text[last]):
             errs.append(f"{tag}: boundary after {last} splits a sentence (beat text does not end a sentence)")
+    if note is not None:
+        try:
+            counts = re.findall(r"^segments:\s*(\d+)\s*$", open(note).read(), re.M)
+        except Exception as e:
+            errs.append(f"submit note unreadable: {e}"); counts = []
+        if len(counts) != 1:
+            errs.append(f"submit note needs exactly one 'segments: N' line, has {len(counts)}")
+        elif int(counts[0]) != len(segs):
+            errs.append(f"note segments: {counts[0]} != real segment count {len(segs)} in segments.json")
     return errs
 
 
@@ -246,6 +258,13 @@ def selftest():
     ttab = j("ttab.md", "| Beat | Line | Note |\n|---|---|---|\n| B001 | Hello there. | kept |\n| B002 NEW | World is big. | new |\n| B003 | More words | kept |\n| B004 | end of it. | kept |\n")
     assert check(j("gt.json", good), ttab, st) == [], check(j("gt.json", good), ttab, st); n += 1
     bad("r2h.json", good, "do not parse", txp=j("tbad.md", "| B001 | Hello there. |\n| B0010 | four digits |\n| B002 | World is big. |\n| B003 | More words |\n| B004 | end of it. |\n"))
+    # Noema r3: note segment count compared with segments.json (999 on a 2-segment file)
+    gpath = j("g2.json", good)
+    assert check(gpath, tx, st, note=j("n-ok.md", "instance: X\nsegments: 2\n")) == []; n += 1
+    e = check(gpath, tx, st, note=j("n-999.md", "instance: X\nsegments: 999\n"))
+    assert any("!= real segment count 2" in x for x in e), e; n += 1
+    e = check(gpath, tx, st, note=j("n-none.md", "instance: X\n"))
+    assert any("exactly one 'segments: N'" in x for x in e), e; n += 1
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 
@@ -254,6 +273,7 @@ if __name__ == "__main__":
         selftest(); sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("file"); ap.add_argument("--transcript", required=True); ap.add_argument("--standards", required=True)
+    ap.add_argument("--note")
     a = ap.parse_args()
-    e = check(a.file, a.transcript, a.standards)
+    e = check(a.file, a.transcript, a.standards, note=a.note)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

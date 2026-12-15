@@ -3,7 +3,7 @@ type_id: PDF-SEGMENT
 title: "Split a unit's locked transcript into page-sized segments"
 group: pdf
 subgroup: transcript-ready
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,10 +11,10 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["pdf", "segment", "atomic", "transcript-ready"]
-ready_when: "the unit's TRANSCRIPT_LOCKED.md is present at the source sha with beat-id lines (Hadi's lock, or the newest TX-AMEND DONE at that sha when the transcript was amended) AND no TX-AMEND instance is open on that transcript AND the visual standards carry panels_per_page"
+ready_when: "the unit's TRANSCRIPT_LOCKED.md is present at the source sha with beat-id lines (Hadi's lock — the original lock has no producing catalog type; TX-AMEND produces the amended lock — or the newest TX-AMEND DONE at that sha when the transcript was amended) AND no TX-AMEND instance is open on that transcript AND the visual standards carry panels_per_page"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "segments.json already exists for this transcript sha; a TX-AMEND instance is open on the transcript"
-inputs: ["unit TRANSCRIPT_LOCKED.md @sha (beat ids are read from its beat-id lines or table rows `| <beat_id> | <text> | ... |`; no separate beat list)", "video standards{} @sha (visual panels_per_page, transcript + structure groups)"]
+inputs: ["unit TRANSCRIPT_LOCKED.md @sha (beat ids are read from its beat-id lines or table rows `| <beat_id> | <text> | ... |`; no separate beat list; the original lock is Hadi's, no catalog type produces it, TX-AMEND produces an amended lock)", "video standards{} @sha (visual panels_per_page, transcript + structure groups)"]
 output: "segments.json: transcript_sha read, ordered segments (each a run of consecutive beats ending on a sentence end), each with 1..panels_per_page named panels, every beat assigned to exactly one panel, and a consolidation with a why for every panel holding two or more beats"
 estimated_minutes: 9
 size_bucket: 10
@@ -27,7 +27,7 @@ standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[<transcript> @sha, <video_json> @sha]", "target_files=[<unit_dir>/segments.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/segments.json]", "resolve={unit, unit_dir, transcript, video_json, lead_inbox, instance_id, transcript_sha=blob sha of <transcript> pinned at mint (`git rev-parse HEAD:<transcript>` once, at mint; never re-read at seal)}"]
 info_flow: "transcript->PDF"
 compartment: segment
-deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"}, {"kind": "file", "path": "<unit_dir>/segments.json", "check": "bash -c \"test $(git hash-object <transcript>) = <transcript_sha> && jq -e --arg s <transcript_sha> '.transcript_sha == \\$s' <unit_dir>/segments.json\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,segments,transcript_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'unit=<unit>;transcript_sha=<transcript_sha>'"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "file", "path": "<unit_dir>/segments.json", "check": "bash -c \"test $(git hash-object <transcript>) = <transcript_sha> && jq -e --arg s <transcript_sha> '.transcript_sha == \\$s' <unit_dir>/segments.json\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,segments,transcript_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'unit=<unit>;transcript_sha=<transcript_sha>'"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -73,18 +73,18 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Read the transcript straight through once without stopping; copy the minted `transcript_sha` into segments.json; if `git hash-object <transcript>` differs from it the transcript moved since mint: `lifecycle: HELD`, held_on the transcript (2 min; sized for one unit, about 400 words a minute; a transcript that does not fit means the unit is mis-sized: seal BLOCKED with the word count).
 3. Mark segment boundaries at meaning turns and only at sentence ends; give every segment a unique id; inside each segment name 1..panels_per_page panels in beat order, assign every beat to one panel, and give every panel of two or more beats a consolidation with a one-line why of at least three distinct words (4 min).
-4. Run pdf_segment_check.py and the transcript_sha check; fix and rerun until both exit 0; write the note with instance, unit, segments (count), transcript_sha, result (1 min).
+4. Run pdf_segment_check.py and the transcript_sha check; fix and rerun until both exit 0; write the note with instance, unit, segments (the real count, compared with segments.json by the check), transcript_sha, result (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- pdf_segment_check.py exit 0: every transcript beat line parses (table-row or line form; an unparseable beat-like line, e.g. four digits, is refused, never ignored), no duplicate transcript beat; every beat in exactly one segment in transcript order, unique segment ids, no unknown beat, no empty segment, each segment 1..panels_per_page panels whose beats read in segment beat order, every beat in exactly one panel, every multi-beat panel consolidated with a why of at least three distinct words, no boundary splitting a sentence, malformed shapes refused
+- pdf_segment_check.py exit 0: every transcript beat line parses (table-row or line form; an unparseable beat-like line, e.g. four digits, is refused, never ignored), no duplicate transcript beat; every beat in exactly one segment in transcript order, unique segment ids, no unknown beat, no empty segment, each segment 1..panels_per_page panels whose beats read in segment beat order, every beat in exactly one panel, every multi-beat panel consolidated with a why of at least three distinct words, no boundary splitting a sentence, malformed shapes refused, and the note's single `segments: N` equals the real segment count in segments.json (a claimed 999 on a two-segment file refuses)
 - segments.json transcript_sha equals the transcript_sha pinned at mint, and the transcript file still hashes to it (a transcript moved since mint fails, never re-binds)
-- submit note names the instance, unit and transcript_sha exactly (whole value), segment count and a result of at least three distinct words; whitespace-only refused
+- submit note names the instance, unit and transcript_sha exactly (whole value), segment count equal to the real count (checked against segments.json, never trusted), and a result of at least three distinct words; whitespace-only refused
 
 ## 5. Report + git stamp
 Subject: `<instance_id> segments for unit`
-Trailers: `Job-Type: PDF-SEGMENT@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-SEGMENT@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

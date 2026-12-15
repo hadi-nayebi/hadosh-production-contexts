@@ -9,13 +9,16 @@
       file is a real PDF (header + parseable page tree), page count == N, page-1 text
       contains each required marker word.
   scene-lines <file.pdf> [--expect-count N] [--expect-count-from segments.json]
-              [--status UNIT_PDF_STATUS.md]
+              [--status UNIT_PDF_STATUS.md] [--expect-ids-from segments.json]
       text layer carries the scene list UNIT-JSON recomputes from: one whole line
       `scene: <scene_id>` per scene, at least one, no duplicate ids (same line rule as
       instance_checks.pdf_scene_ids); --expect-count pins the exact scene count,
       --expect-count-from pins it to the segment count in segments.json (one scene
       per segment, read at check time), --status binds the PDF bytes to the single
       final_pdf_sha256: line in the status file. Both flags together must agree.
+      --expect-ids-from binds the id LIST: scene lines must equal, in order, each segment's
+      scene_id (else id) read from segments.json at check time (count follows; invented
+      ids such as `scene: banana` refuse).
   apply-diff <file.pdf> --before-sha SHA --item ID [--before-file old.pdf --allowed-pages 2,3]
       file is a real PDF whose sha256 differs from --before-sha (full 64-hex, the apply
       changed something) and --item is non-empty; with --before-file, sha256(before-file)
@@ -64,33 +67,76 @@ def changes(path):
     if not lines: return ["no change lines"]
     return [f"uncited change: {l.strip()[:80]}" for l in lines if not re.search(r"\[(S|H|N):[^\]]+\]", l)]
 
+TEXT_OP = re.compile(rb"\((?P<s>(?:\\.|[^\\)])*)\)\s*(?:Tj|'|\")|\[(?P<a>[^\]]*)\]\s*TJ|(?P<nl>\bT\*|\bTd\b|\bTD\b|\bTm\b|\bBT\b|\bET\b)")
+def _pdf_str(b):
+    out = re.sub(rb"\\([nrtbf()\\])", lambda m: {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"", b"f": b""}.get(m.group(1), m.group(1)), b)
+    return out.decode("latin-1", "ignore")
+def _stream_text(st):
+    """Text of one content stream: Tj/'/\"/TJ strings joined in order; every positioning or
+    block operator (Td TD Tm T* BT ET, and the ' and \" next-line operators) starts a new
+    line, so two `scene:` lines on one page stay two lines (Noema n-1808: the old scan joined
+    every Tj on a page with spaces and turned them into one line that matched nothing)."""
+    buf = []
+    for m in TEXT_OP.finditer(st):
+        if m.group("nl"): buf.append("\n"); continue
+        if m.group("s") is not None:
+            if m.group(0).rstrip().endswith((b"'", b'"')): buf.append("\n")
+            buf.append(_pdf_str(m.group("s"))); continue
+        buf.append("".join(_pdf_str(x) for x in re.findall(rb"\(((?:\\.|[^\\)])*)\)", m.group("a"))))
+    return re.sub(r"\n{2,}", "\n", "".join(buf)).strip("\n")
+def _raw_pages(data):
+    import zlib
+    n = len(re.findall(rb"/Type\s*/Page[^s]", data))
+    if n == 0: return [], ["PDF has no pages"]
+    pages = []
+    for m in re.finditer(rb"<<(?P<d>(?:(?!>>\s*stream).)*)>>\s*stream\r?\n(?P<b>.*?)\r?\nendstream", data, re.S):
+        body = m.group("b")
+        if b"/FlateDecode" in m.group("d"):
+            try: body = zlib.decompress(body)
+            except zlib.error: continue
+        t = _stream_text(body)
+        if t: pages.append(t)
+    if len(pages) != n:
+        pages = (pages + [""] * n)[:n]
+    return pages, []
+def _pdftotext_pages(path):
+    r = subprocess.run(["pdftotext", path, "-"], capture_output=True, text=True)
+    if r.returncode: return None
+    pages = r.stdout.split("\f")
+    if pages and pages[-1].strip() == "": pages = pages[:-1]
+    return pages
 def pdf_pages(path):
-    """(page_texts, errors). Uses pypdf/PyPDF2 when present, else raw stream scan."""
+    """(page_texts, errors). Backend order: pypdf/PyPDF2, then pdftotext (the reader
+    instance_checks.pdf_scene_ids uses, so both see the same lines), then a raw stream scan
+    (Flate-decoded, one line per positioning operator). PDF_CHECKS_BACKEND=pypdf|pdftotext|raw
+    forces one (selftest plants every backend)."""
     data = open(path, "rb").read()
     if not data.startswith(b"%PDF-"): return [], ["not a PDF (no %PDF header)"]
-    try:
-        from pypdf import PdfReader
-    except ImportError:
+    force = os.environ.get("PDF_CHECKS_BACKEND", "")
+    PdfReader = None
+    if force in ("", "pypdf"):
         try:
-            from PyPDF2 import PdfReader
+            from pypdf import PdfReader
         except ImportError:
-            PdfReader = None
+            try:
+                from PyPDF2 import PdfReader
+            except ImportError:
+                PdfReader = None
     if PdfReader:
         try:
             r = PdfReader(path)
             return [(pg.extract_text() or "") for pg in r.pages], []
         except Exception as e:
             return [], [f"PDF does not parse: {e}"]
-    n = len(re.findall(rb"/Type\s*/Page[^s]", data))
-    if n == 0: return [], ["PDF has no pages"]
-    streams = re.findall(rb"stream\r?\n(.*?)\r?\nendstream", data, re.S)
-    pages = []
-    for st in streams:
-        tj = [t.decode("latin-1", "ignore") for t in re.findall(rb"\(([^)]*)\)\s*Tj", st)]
-        if tj: pages.append(" ".join(tj))
-    if len(pages) != n:
-        pages = (pages + [""] * n)[:n]
-    return pages, []
+    if force in ("", "pdftotext"):
+        import shutil
+        if shutil.which("pdftotext"):
+            pages = _pdftotext_pages(path)
+            if pages is None: return [], ["PDF does not parse (pdftotext failed)"]
+            n = len(re.findall(rb"/Type\s*/Page[^s]", data))
+            if n and len(pages) != n: pages = (pages + [""] * n)[:n]
+            return pages, []
+    return _raw_pages(data)
 
 def assembled(path, pages, require_page1):
     texts, errs = pdf_pages(path)
@@ -101,10 +147,30 @@ def assembled(path, pages, require_page1):
     return errs
 
 SCENE_LINE = re.compile(r"^\s*scene:\s*(\S+)\s*$", re.M)
-def scene_lines(path, expect_count=None, expect_count_from=None, status=None):
+def _segment_scene_ids(seg_path):
+    """Expected scene ids, in order, from segments.json: one scene per segment, scene id =
+    the segment's `scene_id` when present, else its `id`. Missing/duplicate ids refuse."""
+    S = json.load(open(seg_path)); segs = S.get("segments", S) if isinstance(S, dict) else S
+    if not isinstance(segs, list) or not segs: raise ValueError("no segments list")
+    ids = []
+    for i, g in enumerate(segs, 1):
+        v = str((g.get("scene_id") or g.get("id") or "") if isinstance(g, dict) else "").strip()
+        if not v: raise ValueError(f"segment {i} has no id/scene_id")
+        ids.append(v)
+    if len(set(ids)) != len(ids): raise ValueError(f"duplicate segment scene ids {sorted({x for x in ids if ids.count(x) > 1})}")
+    return ids
+
+def scene_lines(path, expect_count=None, expect_count_from=None, status=None, expect_ids_from=None):
     texts, errs = pdf_pages(path)
     if errs: return errs
     errs = []
+    want_ids = None
+    if expect_ids_from is not None:
+        try: want_ids = _segment_scene_ids(expect_ids_from)
+        except Exception as e: return [f"expect-ids-from unreadable: {expect_ids_from}: {e}"]
+        if expect_count is not None and expect_count != len(want_ids):
+            errs.append(f"expect-count {expect_count} disagrees with {len(want_ids)} segment scene ids in {expect_ids_from}")
+        expect_count = len(want_ids)
     if expect_count_from is not None:
         try:
             S = json.load(open(expect_count_from)); segs = S.get("segments", S) if isinstance(S, dict) else S
@@ -131,6 +197,8 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None):
     if dup: errs.append(f"duplicate scene ids in scene list: {dup}")
     if expect_count is not None and len(ids) != expect_count:
         errs.append(f"scene list has {len(ids)} scene lines, expected {expect_count}")
+    if want_ids is not None and ids != want_ids:
+        errs.append(f"scene ids {ids} != segment scene ids {want_ids} from {expect_ids_from} (same ids, same order; invented ids refuse)")
     return errs
 
 def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
@@ -216,13 +284,17 @@ def selftest():
     assert any("standard_missing" in e for e in segments(good, tx, j("e.json", {"standards": {}}))); ok += 1
     c = os.path.join(d, "c.md"); open(c, "w").write("- tighten balloon p3 [S:visual.balloons]\n- new sky\n")
     assert len(changes(c)) == 1; ok += 1
-    def mkpdf(name, page_texts):
+    def mkpdf(name, page_texts, flate=False):
+        import zlib
         objs = []; pages_kids = []
         content_ids = []
         for i, t in enumerate(page_texts):
-            stream = f"BT /F1 12 Tf 72 720 Td ({t}) Tj ET".encode()
+            lines = t if isinstance(t, list) else [t]   # list = several text lines on one page
+            stream = ("BT /F1 12 Tf 72 720 Td " + " 0 -16 Td ".join(f"({x}) Tj" for x in lines) + " ET").encode()
+            filt = b""
+            if flate: stream = zlib.compress(stream); filt = b" /Filter /FlateDecode"
             content_ids.append(4 + 2 * i)
-            objs.append((4 + 2 * i, b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream"))
+            objs.append((4 + 2 * i, b"<< /Length " + str(len(stream)).encode() + filt + b" >>\nstream\n" + stream + b"\nendstream"))
             pages_kids.append(f"{3 + 2 * i} 0 R")
             objs.append((3 + 2 * i, f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {4 + 2 * i} 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> >>".encode()))
         objs += [(1, b"<< /Type /Catalog /Pages 2 0 R >>"),
@@ -270,6 +342,25 @@ def selftest():
     assert any("exactly one" in e for e in scene_lines(sp, status=statusf("st4.md", "unit: 7\n"))); ok += 1
     assert any("not a full sha256" in e for e in scene_lines(sp, status=statusf("st5.md", "final_pdf_sha256: deadbeef\n"))); ok += 1
 
+    # Noema n-1808 / r4 plants: two scene lines on ONE page (every backend), Flate stream, id-set binding
+    two = mkpdf("two.pdf", [["scene: S1", "scene: S2"]]); twoz = mkpdf("twoz.pdf", [["scene: S1", "scene: S2"]], flate=True)
+    for be in ("raw", "pdftotext", ""):
+        os.environ["PDF_CHECKS_BACKEND"] = be
+        assert scene_lines(two, 2) == [], (be, scene_lines(two, 2)); ok += 1
+    os.environ["PDF_CHECKS_BACKEND"] = "raw"
+    assert scene_lines(twoz, 2) == []; ok += 1                       # compressed stream read, not skipped
+    os.environ.pop("PDF_CHECKS_BACKEND", None)
+    sids = j("sids.json", {"segments": [{"id": "S1", "beats": ["B001"]}, {"id": "S2", "beats": ["B002"]}]})
+    assert scene_lines(two, expect_ids_from=sids) == []; ok += 1
+    bp = mkpdf("bp.pdf", [["scene: banana", "scene: potato"]])
+    assert any("!= segment scene ids" in e for e in scene_lines(bp, 2, expect_ids_from=sids)); ok += 1    # invented ids, right count
+    assert any("!= segment scene ids" in e for e in scene_lines(mkpdf("rev.pdf", [["scene: S2", "scene: S1"]]), expect_ids_from=sids)); ok += 1  # order
+    assert any("expected 2" in e for e in scene_lines(mkpdf("one.pdf", ["scene: S1"]), expect_ids_from=sids)); ok += 1
+    assert any("disagrees" in e for e in scene_lines(two, 3, expect_ids_from=sids)); ok += 1
+    assert any("no id" in e for e in scene_lines(two, expect_ids_from=j("noid.json", {"segments": [{"id": "S1"}, {"beats": ["B2"]}]}))); ok += 1
+    assert any("duplicate segment" in e for e in scene_lines(two, expect_ids_from=j("dupid.json", {"segments": [{"id": "S1"}, {"id": "S1"}]}))); ok += 1
+    assert scene_lines(mkpdf("sc.pdf", [["scene: sc-a", "scene: sc-b"]]), expect_ids_from=j("scid.json", {"segments": [{"id": "S1", "scene_id": "sc-a"}, {"id": "S2", "scene_id": "sc-b"}]})) == []; ok += 1
+
     # context + verbatim plants (r3 fake/uncited/CRLF/invented)
     g = os.path.join(d, "gitroot"); os.makedirs(g)
     run = lambda *a: subprocess.run(["git", "-C", g, *a], capture_output=True, text=True)
@@ -301,6 +392,7 @@ if __name__ == "__main__":
     x = s.add_parser("assembled"); x.add_argument("file"); x.add_argument("--pages", type=int, required=True); x.add_argument("--require-page1", default="")
     x = s.add_parser("scene-lines"); x.add_argument("file"); x.add_argument("--expect-count", type=int, default=None)
     x.add_argument("--expect-count-from", default=None); x.add_argument("--status", default=None)
+    x.add_argument("--expect-ids-from", default=None)
     x = s.add_parser("apply-diff"); x.add_argument("file"); x.add_argument("--before-sha", required=True); x.add_argument("--item", required=True)
     x.add_argument("--before-file", default=None); x.add_argument("--allowed-pages", default="")
     x = s.add_parser("context"); x.add_argument("file"); x.add_argument("--unit", required=True)
@@ -311,7 +403,7 @@ if __name__ == "__main__":
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
          changes(a.file) if a.cmd == "changes" else
          assembled(a.file, a.pages, a.require_page1) if a.cmd == "assembled" else
-         scene_lines(a.file, a.expect_count, a.expect_count_from, a.status) if a.cmd == "scene-lines" else
+         scene_lines(a.file, a.expect_count, a.expect_count_from, a.status, a.expect_ids_from) if a.cmd == "scene-lines" else
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root) if a.cmd == "context" else
          verbatim(a.file, a.transcript))

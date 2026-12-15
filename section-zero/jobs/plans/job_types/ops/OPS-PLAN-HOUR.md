@@ -3,7 +3,7 @@ type_id: OPS-PLAN-HOUR
 title: "Plan the next hour of instances from the approved day plan"
 group: ops
 subgroup: plan
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["ops", "plan", "hour"]
-ready_when: "OPS-PLAN-DAY is DONE with the Hadi yes recorded (day plan path, sha and verdict ref pinned at mint) AND the queue state and lane capacity file are pinned and readable"
+ready_when: "OPS-PLAN-DAY is DONE with the Hadi yes recorded (day plan carries approved: true and the verdict ref; path, full sha and verdict ref pinned at mint) AND the queue state, queue manifest and lane capacity file (full sha pinned) are readable"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "no approved day plan pinned (planning ahead of consent); the hour would plan instances the day plan slice does not name; a lane is mid-kill-diagnosis (diagnose first)"
-inputs: ["approved day plan @sha from OPS-PLAN-DAY with Hadi verdict ref", "queue state: plans/job_instances/ plus a queue manifest of instance ids pinned at mint", "lane capacity file @path pinned at mint: per-lane capacity_min and review_reserve_min", "catalog plans/job_types/ASSIGNMENT.md for type validation", "structure standards{} (estimate cap 10 and dependency-first ordering are enforced by ops_checks, not prose)"]
+inputs: ["approved day plan @full sha from OPS-PLAN-DAY (approved: true, hadi_verdict_ref pinned; rows carry id, type and hour)", "queue state: plans/job_instances/ plus a queue manifest of instance ids pinned at mint", "lane capacity file @full sha pinned at mint: per-lane capacity_min and review_reserve_min (both required, non-negative)", "catalog plans/job_types/ASSIGNMENT.md plus the type files it names (estimate = the type's estimated_minutes)", "structure standards{} (estimate cap 10 and dependency-first ordering are enforced by ops_checks, not prose)"]
 output: "one hour plan JSON: hour slice, day_plan_sha, instances (id, type, lane, estimate_min, depends_on, day_plan_row) sized to pinned lane capacity with review reserve; nothing minted by this job"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "ops_checks plan-hour validates types against the catalog, lanes and totals against the pinned capacity file with review reserve, dependencies present and acyclic, instances a subset of the day-plan slice, day_plan_sha equal to the source sha, and no instance minted vs the queue manifest; the other lead spot-checks one lane total"
+review_method: "ops_checks plan-hour refuses: unapproved day plan or verdict-ref mismatch, prefix sha pins, rows without type or with hour unequal to the pinned slice, duplicate day_plan_row, planned ids already in the queue, missing/negative review_reserve_min or capacity, estimates unequal to the catalog type estimate, extra top-level or instance keys, dependency cycles, lane totals past capacity minus reserve, and anything minted vs the queue manifest; the other lead spot-checks one lane total"
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.hour", "source=[day plan @sha + Hadi verdict ref, queue manifest @path, capacity file @path, hour slice]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-hour.json, plans/hq/<own_inbox>/<instance_id>-submit.md]", "may_create_paths=[/hour, /day_plan_sha, /instances] for the new hour plan; target_paths=[]", "resolve={day_plan_file, day_plan_sha, capacity_file, queue_manifest, hour_slice, own_inbox}"]
+instance_fill: ["hour_slice=<YYYY-MM-DDTHH America/New_York> (declared instance field, outside the video/unit/segment/scene/beat scope schema)", "source=[day plan @sha + Hadi verdict ref, queue manifest @path, capacity file @sha, hour slice]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-hour.json, plans/hq/<own_inbox>/<instance_id>-submit.md]", "may_create_paths=[/hour, /day_plan_sha, /instances] for the new hour plan; target_paths=[]", "resolve={day_plan_file, day_plan_sha, hadi_verdict_ref, capacity_file, capacity_sha, queue_manifest, hour_slice, own_inbox}"]
 info_flow: "ops"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-hour.json", "check": "python3 plans/core/jobs/ops_checks.py plan-hour plans/hq/plan/<instance_id>-hour.json --day-plan <day_plan_file> --day-plan-sha <day_plan_sha> --catalog plans/job_types/ASSIGNMENT.md --lanes <capacity_file> --instances-dir plans/job_instances --queue-manifest <queue_manifest> --hour <hour_slice>"}, {"kind": "hq_note", "path": "plans/hq/<own_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains <hour_slice>,<day_plan_sha>"}]
+deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-hour.json", "check": "python3 plans/core/jobs/ops_checks.py plan-hour plans/hq/plan/<instance_id>-hour.json --day-plan <day_plan_file> --day-plan-sha <day_plan_sha> --hadi-verdict-ref <hadi_verdict_ref> --catalog plans/job_types/ASSIGNMENT.md --lanes <capacity_file> --capacity-sha <capacity_sha> --instances-dir plans/job_instances --queue-manifest <queue_manifest> --hour <hour_slice>"}, {"kind": "hq_note", "path": "plans/hq/<own_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains hour=<hour_slice>,day_plan_sha=<day_plan_sha>,lane_totals=,blockers="}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -70,21 +70,21 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Claim-time gate: day plan file sha matches the pin and the Hadi verdict ref is recorded; no approved day plan refuses here (2 min).
-3. Size instances to pinned lane capacity minus review reserve, dependencies first: every instance names a catalog type, a capacity lane, estimate at most 10, depends_on list, and its day_plan_row in the approved slice (3 min).
-4. Write the hour plan JSON and run ops_checks plan-hour (catalog, lane totals, dependency acyclicity, day-plan subset, sha pin) (2 min).
-5. Prove nothing was minted: ops_checks compares plans/job_instances/ against the pinned queue manifest; name blockers in the submit note with hour and lane totals (1 min).
+2. Claim-time gate: day plan file full sha matches the pin, approved: true, and the Hadi verdict ref equals the pin; capacity file full sha matches its pin; no approved day plan refuses here (2 min).
+3. Size instances to pinned lane capacity minus review reserve, dependencies first: every instance names a catalog type, a capacity lane, estimate equal to that type's catalog estimated_minutes (at most 10, so only atomic types plan into an hour), depends_on list, and its day_plan_row in the approved slice for this hour_slice — each row planned at most once, planned ids new to the queue (3 min).
+4. Write the hour plan JSON (only hour, day_plan_sha, instances keys) and run ops_checks plan-hour (approval, catalog estimates, lane totals, dependency acyclicity, day-plan subset with row type/hour, full sha pins) (2 min).
+5. Prove nothing was minted: ops_checks compares plans/job_instances/ against the pinned queue manifest and refuses planned ids already queued; write the submit note with key lines hour=<hour_slice>, day_plan_sha=<day_plan_sha>, lane_totals=<lane:minutes,...>, blockers=<none|named> (1 min).
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files` (own job file, hour plan, submit note); the new plan JSON keys stay inside `may_create_paths` (/hour, /day_plan_sha, /instances), `target_paths` empty.
-- every instance type in the catalog, lane in the pinned capacity file, estimate numeric in (0,10], depends_on present and acyclic
-- instances are a subset of the approved day-plan slice (day_plan_row and type match); day_plan_sha equals the pinned source sha
-- lane totals fit capacity minus review reserve; nothing minted vs the queue manifest
+- plan-hour check exit 0: day plan approved with matching verdict ref, full-length sha pins for day plan and capacity file, every instance type in the catalog with estimate equal to the type's estimated_minutes in (0,10], lane in the pinned capacity file, depends_on present and acyclic, no extra keys
+- instances are a subset of the approved day-plan slice for this hour_slice (row exists, carries the same type, row hour equals the slice, no row planned twice, no planned id already in the queue); day_plan_sha equals the pinned source sha
+- lane totals fit capacity minus review reserve (reserve required and non-negative in the pinned capacity file); nothing minted vs the queue manifest; submit note carries hour, day_plan_sha, lane_totals and blockers as key lines, not substrings
 
 ## 5. Report + git stamp
 Subject: `<instance_id> hour planned`
-Trailers: `Job-Type: OPS-PLAN-HOUR@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-PLAN-HOUR@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
