@@ -1,0 +1,359 @@
+[
+ {
+  "id": "UNIT-JSON",
+  "title": "Carry one unit's JSON from final PDF to Hadi's 100",
+  "group": "json",
+  "sub": "unit-readiness",
+  "kind": "composite",
+  "children": [
+   "UNIT-FILL-PDF",
+   "SCENE-CREATE",
+   "SCENE-FILL",
+   "BEAT-TEXT-FILL",
+   "BEAT-AUDIO-LINK",
+   "UNIT-AUDIO-FEEL",
+   "BEAT-VISUAL-ADD",
+   "BEAT-CHOREO-ADD",
+   "UNIT-TRANSITION",
+   "UNIT-SYNC-PDF",
+   "JSON-CHECK",
+   "UNIT-SCORE",
+   "UNIT-STAMP80",
+   "UNIT-APPLY",
+   "UNIT-AUDIO-POLISH",
+   "UNIT-FINAL100"
+  ],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "unit",
+   "composite",
+   "pdf-approved"
+  ],
+  "ready": "the unit's PDF is stamped final (PDF-FINAL100 DONE for this unit) AND the unit file exists with beats[] (UNIT-CREATE and BEAT-CREATE DONE)",
+  "nopick": "unit PDF not stamped final; a UNIT-JSON for this unit already open; unit already at approval stage 100",
+  "inputs": [
+   "unit file @sha",
+   "the unit's final PDF @sha",
+   "asset registry",
+   "video + unit standards{}"
+  ],
+  "output": "child instances minted in dependency order for this unit, each naming its exact input; when every child is DONE the unit file carries /unit/approval/stage 100 with Hadi's message id",
+  "est": 8,
+  "review": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done exits 0 and the unit approval stage is 100; the reviewer checks every child's review commit names a non-maker",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "assets+PDF->JSON",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[final PDF @sha, unit file @sha]",
+   "target_files=[plans/job_instances/]",
+   "resolve={video config, unit file, lead inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/job_instances/",
+    "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/stage",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 100"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Own minutes cover only minting and closing; the work is in the children. One open UNIT-JSON per unit.",
+  "context": [
+   "the unit's final PDF and its unit standards",
+   "plans/job_types/json/ (child types and their ready_when)",
+   "open instances for this unit (jobs.py list --unit)"
+  ],
+  "steps": [
+   "Mint the readiness children (fill-pdf, scenes, text, audio link, feel) with exact inputs (3 min).",
+   "As each lands, readiness mints the next layer (visuals, choreo, transition, sync, check) — verify none is missing (2 min).",
+   "When UNIT-FINAL100 is DONE, run the children check and close (2 min)."
+  ],
+  "done": [
+   "every child DONE",
+   "unit approval stage 100 with Hadi-Ref",
+   "no child minted before its input existed"
+  ],
+  "stamp": "unit JSON complete",
+  "fail": [
+   "A child ESCALATED: the composite holds, naming that child; it never closes around a hole."
+  ]
+ },
+ {
+  "id": "UNIT-SCORE",
+  "title": "Score one live unit out of 100, blind, and turn gaps into child jobs",
+  "group": "json",
+  "sub": "unit-readiness",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "json",
+   "unit",
+   "score",
+   "review",
+   "blind"
+  ],
+  "ready": "every visual/choreo/sync child of the unit's UNIT-JSON is DONE AND JSON-CHECK passed on the unit file sha AND that sha is on the live branch",
+  "nopick": "scorer made any JSON commit on this unit; unit already scored on this sha; unit not live",
+  "inputs": [
+   "live unit (player link at the live sha)",
+   "the unit's final PDF @sha",
+   "video + unit standards{}"
+  ],
+  "output": "a score file for the exact live sha: score /100, per-standards-group subscores, the readiness stage scored, and each gap as one line naming the beat/scene and the atomic type that fixes it",
+  "est": 9,
+  "review": "python3 plans/core/jobs/pdf_checks.py changes <score file> --each-cited exits 0 (every gap cites a standard, Hadi message or PDF page), then the lead compares the score with the PDF intent",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, final PDF @sha, live sha]",
+   "target_files=[<unit_dir>/json_score_<sha>.md]",
+   "resolve={unit file, unit_dir, sha, lead inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/json_score_<sha>.md",
+    "check": "grep -qE '^score: [0-9]{1,3}$' <unit_dir>/json_score_<sha>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/json_score_<sha>.md",
+    "check": "python3 plans/core/jobs/pdf_checks.py changes <unit_dir>/json_score_<sha>.md --each-cited"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Blind like the PDF fresh check: the scorer sees only the live unit, the final PDF and standards — never a previous score, a target, or the maker's notes. Watch the live link on a phone-size window, not a clip.",
+  "context": [
+   "the final PDF for the unit (what each scene and beat should do)",
+   "standards groups transcript, audio, visual, structure",
+   "the live player at the exact sha"
+  ],
+  "steps": [
+   "Watch the unit once straight through, phone-size (3 min).",
+   "Score each group against the PDF and standards; a stretch below the old cut caps the score at 79 (3 min).",
+   "Write each gap as one line: beat/scene, what is wrong, citation, fixing type (3 min)."
+  ],
+  "done": [
+   "score file names the exact sha and the readiness stage",
+   "every gap cites its source and names one atomic fixing type",
+   "scorer is not a maker on this unit"
+  ],
+  "stamp": "unit scored",
+  "fail": [
+   "Score 80 or more: readiness makes UNIT-STAMP80 claimable.",
+   "Score below 80: OPS-INSTANCE-CREATE mints one child per gap line; a new UNIT-SCORE runs only on the new sha."
+  ]
+ },
+ {
+  "id": "UNIT-STAMP80",
+  "title": "Show Hadi one live unit at an honest 80 and record his stamp in the unit file",
+  "group": "json",
+  "sub": "hadi-gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "unit",
+   "hadi",
+   "checkpoint"
+  ],
+  "hadi": true,
+  "ready": "the newest UNIT-SCORE on the live sha is 80 or more AND the previous unit in story order has approval stage 80 or more",
+  "nopick": "score below 80; previous unit unstamped; this sha already stamped",
+  "inputs": [
+   "live unit at sha",
+   "json_score_<sha>.md",
+   "Hadi's previous notes on this unit"
+  ],
+  "output": "Hadi's score and verdict on the exact live sha recorded in /unit/approval (stage 80, sha, score, hadi_ref); his exact words saved as a feedback file",
+  "est": 10,
+  "review": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha> exits 0 and the review commit carries Hadi-Ref; the score in the file equals the one in his message",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, json_score_<sha>.md]",
+   "target_files=[<unit file>, <unit_dir>/HADI_FEEDBACK_<time>.md]",
+   "target_paths=[/unit/approval]",
+   "may_create_paths=[/unit/approval/*]",
+   "resolve={unit file, unit_dir, sha, time, lead inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/stage",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 80"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/sha",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/hadi_ref",
+    "check": "python3 plans/core/jobs/json_checks.py len <unit file> /unit/approval/hadi_ref --min 1"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_FEEDBACK_<time>.md",
+    "check": "test -s <unit_dir>/HADI_FEEDBACK_<time>.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead inbox>/<instance_id>-review.md",
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"
+   }
+  ],
+  "start": "Only a lead runs this. Hadi watches the live link, never a clip. The approval lives in the unit file because if it is not in the JSON it does not exist. Nothing waits idle meanwhile.",
+  "context": [
+   "json_score_<sha>.md (score, gaps)",
+   "Hadi's previous notes on this unit",
+   "the live link at the sha"
+  ],
+  "steps": [
+   "Send the live link with a voice note: score, what changed, at most two questions (3 min).",
+   "When Hadi answers, write /unit/approval {stage 80, sha, score, hadi_ref} (2 min).",
+   "Save his exact words as the feedback file; one line per item (3 min)."
+  ],
+  "done": [
+   "/unit/approval names stage 80, the sha, his score and message id",
+   "feedback file holds his exact words",
+   "review commit carries Hadi-Ref"
+  ],
+  "stamp": "Hadi stamp unit JSON",
+  "fail": [
+   "Hadi scores below 80: no approval written; one UNIT-APPLY per feedback item, then a new UNIT-SCORE on the new sha."
+  ]
+ },
+ {
+  "id": "UNIT-FINAL100",
+  "title": "Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit",
+  "group": "json",
+  "sub": "hadi-gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "unit",
+   "hadi",
+   "final",
+   "lock"
+  ],
+  "hadi": true,
+  "ready": "/unit/approval stage is 80 AND every UNIT-APPLY minted from his feedback is DONE AND UNIT-AUDIO-POLISH is DONE AND a UNIT-SCORE of 99 or more exists on the newest live sha",
+  "nopick": "open apply or polish instances; no 99 score on the newest live sha; unit already at stage 100",
+  "inputs": [
+   "live unit at sha",
+   "/unit/approval (stage 80)",
+   "UNIT-APPLY reports",
+   "json_score_<sha>.md at 99"
+  ],
+  "output": "/unit/approval updated to stage 100 with the exact sha and Hadi's message id, locked true; after this only A/B types change the unit",
+  "est": 8,
+  "review": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/locked true exits 0 and the review commit carries Hadi-Ref",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, json_score_<sha>.md]",
+   "target_files=[<unit file>]",
+   "target_paths=[/unit/approval]",
+   "may_create_paths=[/unit/approval/*]",
+   "resolve={video config, unit file, sha, lead inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/stage",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 100"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/sha",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit file>#/unit/approval/locked",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/locked true"
+   },
+   {
+    "kind": "file",
+    "path": "<unit file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead inbox>/<instance_id>-review.md",
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"
+   }
+  ],
+  "start": "After his 80 and every note applied, show Hadi the real 99 on the live link for his last 1%. On his 100 the unit is locked: later changes enter only as A/B variants.",
+  "context": [
+   "/unit/approval and every Hadi feedback file for the unit",
+   "the 99 score file",
+   "UNIT-APPLY and UNIT-AUDIO-POLISH reports"
+  ],
+  "steps": [
+   "Send the live link with a voice note listing what changed from his notes (3 min).",
+   "On his 100: write /unit/approval {stage 100, sha, hadi_ref, locked true} (2 min).",
+   "Run check_all and fire readiness so the next unit's stamp and live promotion can proceed (2 min)."
+  ],
+  "done": [
+   "/unit/approval: stage 100, the exact sha, Hadi message id, locked true",
+   "check_all exits 0",
+   "review commit carries Hadi-Ref"
+  ],
+  "stamp": "Hadi final unit JSON",
+  "fail": [
+   "Hadi below 100: stays at stage 80; UNIT-APPLY per new item.",
+   "Lock is recorded now; commit_check refusing non-A/B writes to a locked unit is owed work (Ravi), not yet enforced."
+  ]
+ }
+]

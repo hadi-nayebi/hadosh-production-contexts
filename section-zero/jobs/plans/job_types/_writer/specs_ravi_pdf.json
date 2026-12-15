@@ -63,7 +63,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), watching them, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order.",
@@ -130,7 +130,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Read the unit's transcript straight through as a listener, then cut it into segments a reader can take in one page each. Beats that say one thing are consolidated into one panel; a segment never splits a sentence.",
@@ -204,7 +204,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Take one unit PDF up one honest step. Check the whole context first (standards, Hadi's notes, both neighbours), choose the few changes worth the most points, make them, never rebuild an unchanged sha.",
@@ -276,7 +276,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Open the PDF cold, as Hadi would, and judge it only against the standards and the transcript. Blind: you do not read the maker's report, RAISE10 lists, the previous score or any target score; the instance gives you only the PDF sha, transcript and standards.",
@@ -341,17 +341,17 @@
    {
     "kind": "file",
     "path": "<unit_dir>/STAMPS.md",
-    "check": "grep -q '<sha>.*Hadi-Ref' STAMPS.md"
+    "check": "grep -q '<sha>.*Hadi-Ref' <unit_dir>/STAMPS.md"
    },
    {
     "kind": "file",
     "path": "<unit_dir>/HADI_FEEDBACK_<time>.md",
-    "check": "test -f"
+    "check": "test -f <unit_dir>/HADI_FEEDBACK_<time>.md"
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-review.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"
    }
   ],
   "start": "The lead shows Hadi one unit PDF at an honest 80: the PDF, its score, and what changed since he last saw it. His score replaces ours. Only a lead runs this; nothing waits idle meanwhile.",
@@ -415,22 +415,22 @@
    {
     "kind": "file",
     "path": "<unit_dir>/STAMPS.md",
-    "check": "grep -q '<sha>.*100.*Hadi-Ref' STAMPS.md"
+    "check": "grep -q '<sha>.*100.*Hadi-Ref' <unit_dir>/STAMPS.md"
    },
    {
     "kind": "file",
     "path": "plans/shared/<unit pdf>",
-    "check": "sha256 equals stamped sha"
+    "check": "test \"$(sha256sum plans/shared/<unit pdf> | cut -c1-64)\" = \"<sha>\""
    },
    {
     "kind": "file",
     "path": "plans/shared/CHANGELOG.md",
-    "check": "grep -q '<unit>.*<sha>'"
+    "check": "grep -q '<unit>.*<sha>' plans/shared/CHANGELOG.md"
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-review.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"
    }
   ],
   "start": "After Hadi's 80 and his notes are applied, show him the real 99 for his last 1%. On his 100 the PDF becomes a fixed source: it enters the shared pack and opens the unit's JSON and asset lines.",

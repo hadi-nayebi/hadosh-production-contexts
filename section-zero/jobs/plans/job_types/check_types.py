@@ -26,7 +26,36 @@ GROUPS = {"transcript","audio","visual","structure"}
 FLOWS = {"conversation->standards","transcript","transcript->PDF","PDF->assets","assets->JSON","assets+PDF->JSON",
          "JSON->live","A/B","review","ops"}   # agreed list; assets+PDF->JSON added r-686 (Noema n-1651 agreed)
 COMPARTMENTS = {"video","unit","segment","scene","beat","none"}
-CMD_PREFIX = ("python3 ","test ","bash ","sh ","jq ","git ","cmp ","diff ","ffprobe ")  # a check is a command, never prose
+CMD_PREFIX = ("python3 ","test ","bash ","sh ","jq ","git ","cmp ","diff ","ffprobe ","grep ")  # a check is a command, never prose
+
+def deliverable_errs(name, raw):
+    """n-1654 follow-up: parse deliverables as YAML (flow or JSON style) instead of regex; every deliverable
+    carries a runnable `check` that proves the deliverable itself (not the type file), with its operands."""
+    import shlex, yaml
+    errs = []
+    try:
+        ds = yaml.safe_load(raw) if raw.strip() else None
+    except yaml.YAMLError as e:
+        return [f"{name}: deliverables not parseable: {str(e).splitlines()[0]}"]
+    if not isinstance(ds, list) or not ds:
+        return [f"{name}: no deliverables"]
+    for i, d in enumerate(ds):
+        chk = d.get("check") if isinstance(d, dict) else None
+        if not isinstance(chk, str) or not chk.strip():
+            errs.append(f"{name}: deliverable {i} has no check command" + (" (has 'prove' instead)" if isinstance(d, dict) and "prove" in d else "")); continue
+        c = chk.strip()
+        if not c.startswith(CMD_PREFIX):
+            errs.append(f"{name}: deliverable {i} check is prose, not a command: '{c[:50]}'"); continue
+        if "check_types.py" in c:
+            errs.append(f"{name}: deliverable {i} check proves the type file, not the deliverable"); continue
+        try: argv = shlex.split(c)
+        except ValueError: argv = c.split()
+        ops = [a for a in argv[1:] if not a.startswith("-")]
+        if argv[0] == "test" and not ops:
+            errs.append(f"{name}: deliverable {i} check '{c}' has no operand")
+        if argv[0] == "grep" and len(ops) < 2:
+            errs.append(f"{name}: deliverable {i} check '{c[:50]}' greps no file")
+    return errs
 
 def check_text(name, text):
     errs = []
@@ -54,9 +83,7 @@ def check_text(name, text):
     if flow and flow not in FLOWS: errs.append(f"{name}: info_flow '{flow}' not in agreed list")
     comp = fields.get("compartment","").split("#")[0].strip().strip('"')
     if comp and comp not in COMPARTMENTS: errs.append(f"{name}: compartment '{comp}' not in {sorted(COMPARTMENTS)}")
-    for chk in re.findall(r'check:\s*"([^"]*)"', fields.get("deliverables","")):
-        if not chk.strip().startswith(CMD_PREFIX):
-            errs.append(f"{name}: deliverable check is prose, not a command: '{chk[:50]}'")
+    errs += deliverable_errs(name, fields.get("deliverables", ""))
     for s in SECTIONS:
         if s not in body: errs.append(f"{name}: missing section {s}")
     for f in ("instance_id","lifecycle","claimed_by"):
@@ -87,6 +114,7 @@ def main():
                "\n".join(SECTIONS) + "\n"
         good = good.replace("default_lane: x","default_lane: builder").replace(
               "group: x","group: json")
+        good = re.sub(r"^deliverables: .*$", 'deliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]', good, flags=re.M) if "deliverables: " in good else good.replace("group: json", 'group: json\ndeliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]')
         bad = good.replace('instance_id: ""',
               'git_schema:\n  claim: {}\n  blocked: {}\n  submit: {}\n  review: {}\ninstance_id: ""').replace("standards_groups: x\n","").replace(
               "kill_at_minutes: 10","kill_at_minutes: 15").replace(
@@ -94,9 +122,13 @@ def main():
         assert check_text("good", good) == [], check_text("good", good)
         got = check_text("bad", bad)
         assert len(got) >= 3, got
-        b2 = good.replace("group: json", 'group: json\ninfo_flow: "JSON container"\ncompartment: scenes\ndeliverables: [{kind: file, path: "x", check: "pointer resolves"}, {kind: file, path: "y", check: "test -f"}]')
+        b2 = good.replace('deliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]', '').replace("group: json", 'group: json\ninfo_flow: "JSON container"\ncompartment: scenes\ndeliverables: [{kind: file, path: "x", check: "pointer resolves"}, {kind: file, path: "y", check: "test -f"}]')
         got2 = check_text("bad2", b2)
         assert sum("info_flow" in e for e in got2) == 1 and sum("compartment" in e for e in got2) == 1 and sum("prose" in e for e in got2) == 1, got2
+        assert sum("no operand" in e for e in got2) == 1, got2
+        b3 = good.replace('deliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]', '').replace("group: json", 'group: json\ndeliverables: [{name: output, prove: "check_types.py exit 0"}, {"kind": "file", "path": "s", "check": "grep -q abc"}, {kind: f, path: z, check: "python3 plans/job_types/check_types.py"}, {kind: f, path: ok, check: "test -f plans/x.md"}]')
+        got3 = check_text("bad3", b3)
+        assert sum("no check" in e for e in got3) == 1 and sum("greps no file" in e for e in got3) == 1 and sum("type file" in e for e in got3) == 1 and len(got3) == 3, got3
         print(f"check_types --test PASS (good clean, bad refused x{len(got)})")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if "_writer" not in p.parts)

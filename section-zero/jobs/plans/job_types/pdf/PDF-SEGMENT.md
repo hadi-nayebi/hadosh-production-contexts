@@ -3,7 +3,7 @@ type_id: PDF-SEGMENT
 title: "Split a unit's locked transcript into page-sized segments"
 group: pdf
 subgroup: transcript-ready
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -27,7 +27,7 @@ standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/segments.json]", "may_create_paths=[/]"]
 info_flow: "transcript->PDF"
 compartment: segment
-deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

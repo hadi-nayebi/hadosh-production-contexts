@@ -55,7 +55,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Fill one scene of one unit from its final PDF. A scene is the visual compartment over a contiguous beat range: it owns background, camera, light, material and grammar. The background is an element with a visible/invisible state; the void is that state, never an image. A scene stores no time: its edges are the beats it covers, so an audio swap re-times it by calculation. Camera moves are scene depth: they live in scenes[<k>].camera, anchored to words of beats in the range.",
@@ -143,7 +143,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Add exactly one visual element to one beat. Its timing is two anchors (a word, the beat opening, the voice end or another element) plus named offsets; audio is the only stored time, so a take swap re-times this element by calculation. The element points at an asset; the decision of where and when lives here, never in the asset.",
@@ -226,7 +226,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f"
+    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Add exactly one motion or pulse on one element of one beat, anchored to a spoken word. Camera moves are scene depth and belong to SCENE-FILL, never here. Choreography is a decision in JSON that the compiler renders; the asset never carries it. Narration adds meaning, the picture carries motion.",
