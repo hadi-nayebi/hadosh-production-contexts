@@ -1,2 +1,3 @@
 - 2026-12-15 00:14 Hadi: carry check is part of PDF-RAISE10, not its own type (applied in JOB_CATALOG_v2_PROPOSAL.md).
 - 2026-12-15 00:15 Hadi: 60–70 min per unit PDF to stamp-ready accepted for the first units while we measure (claimed_at/done_at stamps on every job); 1-hour target revisited from measured data.
+- 2026-12-15 00:17 Hadi: PDF category = exactly 13 types (merge of Ravi 12 + Noema 14), sent to Noema in thread.
