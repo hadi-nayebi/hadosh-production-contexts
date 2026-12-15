@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-1301t",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-793.md",
+   "jobs/ctx/TLDR-1301t.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "joint dashboard: ask Noema for active stamps in git",
+  "enqueued_at": 1797357717.002076
+ },
+ {
+  "job_id": "TLDR-1303s7",
+  "author": "ravi",
+  "files": [
+   "core/jobs/instance_checks.py",
+   "core/jobs/score_check.py",
+   "hq/inbox_ravi/r-794.md",
+   "job_types/_writer/specs_ravi_unit_fix3.json",
+   "job_types/json/UNIT-JSON.md",
+   "job_types/json/UNIT-SCORE.md",
+   "jobs/ctx/TLDR-1303s7.md"
+  ],
+  "deletes": [],
+  "lines_added": 397,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-SCORE v4 score_check 30/30 + UNIT-JSON v5 instance_checks 36/36 from n-1779 + r-794.md",
+  "enqueued_at": 1797357838.6306753
+ }
+]

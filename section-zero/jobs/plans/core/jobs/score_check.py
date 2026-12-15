@@ -5,7 +5,8 @@ accepted [S:banana] with fixing type NOT-A-TYPE and refused a clean 100 with no 
 
 Usage:
   score_check.py FILE --sha SHA --unit UNIT_JSON --standards STD_JSON --catalog TYPES_DIR
-                 --reference REF --stage STAGE [--pdf PDF] [--unit-dir DIR]
+                 --reference REF --stage STAGE --runtime-s N --player-origin ORIGIN
+                 [--pdf PDF] [--unit-dir DIR]
   score_check.py selftest
 Exit 0 ok · 1 finding · 2 usage/unreadable.
 
@@ -13,22 +14,27 @@ Score file format (every key exactly once, `key: value`; nothing else except bla
   sha: <the live sha scored; must equal --sha>
   stage: stamp80 | final100   (enumerated; must equal --stage)
   reference: <name>@<sha>     (must equal --reference; bare names refuse)
-  player: https://...<sha>... (watch proof: the player link watched, carrying the scored sha)
-  watched_s: N                (seconds watched straight through, 1..180)
+  player: <player_origin>/...<sha>... (watch proof: link on the pinned player origin, carrying sha)
+  watched_s: N                (seconds watched straight through; runtime_s <= watched_s <= 180)
   previous_scores: none | <json_score_*.md>,...  (blind declaration: must exactly name the other
                               json_score_*.md files in --unit-dir; undeclared previous scores refuse)
   transcript: N   audio: N   visual: N   structure: N      (integers 0..100, no leading zeros)
   weights: transcript=25,audio=25,visual=25,structure=25   (stated, equal; anything else refuses)
   below_reference: none | <id>,<id>                         (stretches below the reference)
-  score: N        == round(mean of the four); capped at 79 when below_reference is not none
+  score: N        == round(mean of the four); capped at 79 when below_reference is not none OR any
+                  group is under the per-group floor 70 (a collapsed group cannot hide in the mean)
   gaps: none      (only when score >= 80) | gaps: <count> followed by exactly <count> gap lines:
   - <beat or scene id> | <what is wrong> | [<cite>] | <FIXING-TYPE>
      cite = S/T/A/V standard id present in STD_JSON, H:<feedback file in --unit-dir>, or P:<page of --pdf>
      FIXING-TYPE = an existing catalog type (TYPES_DIR/*/<ID>.md) with kind: atomic
-Rules: score >= 80 with gaps refuses; score < 80 with no gaps refuses; every below_reference id also has a
-gap line; numbered, prose or malformed gap lines refuse.
+Rules: score >= 80 with gaps refuses; score < 80 with no gaps refuses; gaps: none therefore also
+requires every group >= 70; every below_reference id also has a gap line; duplicate (id, fixing type)
+pairs refuse (one fixing child per beat/scene and type, whatever the citation); numbered, prose or
+malformed gap lines refuse. --runtime-s and --player-origin come from resolve (pinned at mint by
+VIDEO-CREATE), never from the score file itself.
 """
 import glob, json, os, re, subprocess, sys, tempfile, shutil
+from urllib.parse import urlparse
 
 KEYS = ['sha', 'stage', 'reference', 'player', 'watched_s', 'previous_scores', 'transcript', 'audio', 'visual', 'structure', 'weights', 'below_reference', 'score', 'gaps']
 STAGES = {'stamp80', 'final100'}
@@ -43,7 +49,10 @@ def pages(pdf):
     return int(m.group(1)) if m else 0
 
 
-def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None):
+FLOOR = 70
+
+
+def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None, runtime_s=None, player_origin=None):
     errs, vals, gaps = [], {}, []
     for n, line in enumerate(open(f, encoding='utf-8'), 1):
         s = line.rstrip('\n')
@@ -60,10 +69,17 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None)
         if vals[k] != want: errs.append(f'{k} {vals[k]!r} != {want!r}')
     if vals['stage'] not in STAGES: errs.append(f"stage {vals['stage']!r} not in {sorted(STAGES)}")
     if not re.fullmatch(r'[^@\s]+@[^@\s]+', vals['reference']): errs.append(f"reference {vals['reference']!r} is not <name>@<sha>")
-    if not vals['player'].startswith('https://') or sha not in vals['player']:
-        errs.append('player is not an https link carrying the scored sha (watch proof)')
+    pu, ou = urlparse(vals['player']), urlparse(player_origin or '')
+    if not player_origin or ou.scheme != 'https' or not ou.netloc or ou.path not in ('', '/'):
+        errs.append(f'player origin {player_origin!r} is not a pinned https origin (scheme://host)')
+    elif (pu.scheme, pu.netloc) != (ou.scheme, ou.netloc) or sha not in vals['player']:
+        errs.append(f"player {vals['player']!r} is not on the pinned player origin {player_origin} carrying the scored sha (watch proof)")
+    if runtime_s is None or not str(runtime_s).isdigit() or not (1 <= int(runtime_s) <= 180):
+        errs.append(f'runtime_s {runtime_s!r} is not 1..180 (resolve must pin it)')
     if not re.fullmatch(r'[1-9][0-9]*', vals['watched_s']) or not (1 <= int(vals['watched_s']) <= 180):
         errs.append(f"watched_s {vals['watched_s']!r} is not 1..180")
+    elif str(runtime_s).isdigit() and int(vals['watched_s']) < int(runtime_s):
+        errs.append(f"watched_s {vals['watched_s']} < runtime_s {runtime_s}: the watch is shorter than the unit")
     if unit_dir:
         others = sorted(x for x in os.listdir(unit_dir) if x.startswith('json_score_') and x.endswith('.md')
                         and os.path.join(unit_dir, x) != os.path.abspath(f)) if os.path.isdir(unit_dir) else []
@@ -78,8 +94,9 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None)
     below = [] if vals['below_reference'] == 'none' else [x.strip() for x in vals['below_reference'].split(',') if x.strip()]
     if len(nums) == 5:
         mean = int(sum(nums[g] for g in GROUPS) / 4 + 0.5)
-        want = min(mean, 79) if below else mean
-        if nums['score'] != want: errs.append(f'score {nums["score"]} != {want} (mean {mean}{", capped 79: below reference" if below else ""})')
+        low = [g for g in GROUPS if nums[g] < FLOOR]
+        want = min(mean, 79) if below or low else mean
+        if nums['score'] != want: errs.append(f'score {nums["score"]} != {want} (mean {mean}{", capped 79: below reference" if below else ""}{f", capped 79: {low} under per-group floor {FLOOR}" if low else ""})')
     try:
         u = json.load(open(unit)).get('unit') or {}
     except (OSError, ValueError) as e:
@@ -90,21 +107,24 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None)
     if vals['gaps'] == 'none':
         if gaps: errs.append('gaps: none but gap lines present')
         if nums.get('score', 0) < 80: errs.append(f'score {nums.get("score")} < 80 with no gaps')
+        low = [g for g in GROUPS if nums.get(g, 0) < FLOOR]
+        if low: errs.append(f'gaps: none but {low} under per-group floor {FLOOR}')
     elif not NUM.match(vals['gaps']) or int(vals['gaps']) < 1:
         errs.append(f'gaps {vals["gaps"]!r} is neither none nor a positive count')
     else:
         if int(vals['gaps']) != len(gaps): errs.append(f'gaps: {vals["gaps"]} but {len(gaps)} gap lines')
         if nums.get('score', 0) >= 80: errs.append(f'score {nums.get("score")} >= 80 with gaps open')
-    gap_ids, triples = set(), set()
+    gap_ids, triples, pairs = set(), set(), set()
     for n, s in gaps:
         m = GAP.match(s)
         if not m: errs.append(f'line {n}: gap line malformed (want "- id | defect | [cite] | TYPE"): {s[:60]!r}'); continue
         gid, defect, cite, typ = (x.strip() for x in m.groups()); gap_ids.add(gid)
         if len(set(re.findall(r'[a-z0-9]+', defect.lower()))) < 4:
             errs.append(f'line {n}: defect {defect!r} has fewer than 4 distinct words')
-        triple = (gid, cite, typ)
+        triple, pair = (gid, cite, typ), (gid, typ)
         if triple in triples: errs.append(f'line {n}: duplicate gap (id, citation, fixing type) {triple}')
-        triples.add(triple)
+        elif pair in pairs: errs.append(f'line {n}: duplicate gap (id, fixing type) {pair} under a different citation: one fixing child per id and type')
+        triples.add(triple); pairs.add(pair)
         if gid not in ids: errs.append(f'line {n}: {gid!r} is no beat or scene id in the unit file')
         if re.fullmatch(r'[TAVS]\d+', cite):
             if cite not in sids: errs.append(f'line {n}: standard {cite} not in the injected standards')
@@ -131,7 +151,7 @@ def selftest():
     unit = os.path.join(d, 'u.json'); json.dump({'unit': {'beats': [{'id': 'b1'}, {'id': 'b2'}], 'scenes': [{'id': 's1'}]}}, open(unit, 'w'))
     std = os.path.join(d, 'std.json'); json.dump({g: [{'id': g[0].upper() + '1'}] for g in GROUPS}, open(std, 'w'))
     open(os.path.join(d, 'HADI_FEEDBACK_1.md'), 'w').write('x')
-    A = dict(sha='abc', unit=unit, std=std, catalog=os.path.join(d, 'types'), reference='ref@r1', stage='stamp80', unit_dir=d)
+    A = dict(sha='abc', unit=unit, std=std, catalog=os.path.join(d, 'types'), reference='ref@r1', stage='stamp80', unit_dir=d, runtime_s=90, player_origin='https://player.example')
     def run(text):
         p = os.path.join(d, 's.md'); open(p, 'w').write(text); return check(p, **A)
     head = 'sha: abc\nstage: stamp80\nreference: ref@r1\nplayer: https://player.example/watch?sha=abc\nwatched_s: 90\nprevious_scores: none\ntranscript: {}\naudio: {}\nvisual: {}\nstructure: {}\nweights: transcript=25,audio=25,visual=25,structure=25\nbelow_reference: {}\nscore: {}\n'
@@ -161,9 +181,15 @@ def selftest():
         clean.replace('watched_s: 90', 'watched_s: 999'),                                                  # runtime bound
         clean.replace('stage: stamp80', 'stage: banana'),                                                  # stage not enumerated
         clean.replace('reference: ref@r1', 'reference: ref'),                                              # reference without sha
+        clean.replace('watched_s: 90', 'watched_s: 1'),                                                    # Noema r3: 1s watch of a 90s unit
+        clean.replace('player: https://player.example/watch?sha=abc', 'player: https://evil.example/?x=abc'),  # Noema r3: any https link carrying sha
+        head.format(100, 100, 100, 20, 'none', 80) + 'gaps: none\n',                                      # Noema r3: collapsed group hides in mean 80
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 2\n- b1 | caption arrives after word | [S1] | FIX-A\n- b1 | caption still late here | [T1] | FIX-A\n',  # Noema r3: same (id, fixing type), different citation
     ]
     for i, p in enumerate(plants):
         assert run(p), f'plant {i} passed'; ok += 1
+    floored = head.format(100, 100, 100, 20, 'none', 79) + 'gaps: 1\n- s1 | structure collapses after opening stretch | [S1] | FIX-A\n'
+    assert run(floored) == [], run(floored); ok += 1                                                       # honest cap at 79 with a gap passes
     open(os.path.join(d, 'json_score_old.md'), 'w').write('old')
     assert run(clean), 'undeclared previous score passed'; ok += 1
     assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md')) == []; ok += 1
@@ -176,11 +202,11 @@ def arg(a, n, dflt=None): return a[a.index(n) + 1] if n in a else dflt
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 2
     if a[0] == 'selftest': selftest(); return 0
-    need = ['--sha', '--unit', '--standards', '--catalog', '--reference', '--stage']
+    need = ['--sha', '--unit', '--standards', '--catalog', '--reference', '--stage', '--runtime-s', '--player-origin']
     if any(n not in a for n in need): print(__doc__); return 2
     try:
         e = check(a[0], arg(a, '--sha'), arg(a, '--unit'), arg(a, '--standards'), arg(a, '--catalog'), arg(a, '--reference'),
-                  arg(a, '--stage'), arg(a, '--pdf'), arg(a, '--unit-dir'))
+                  arg(a, '--stage'), arg(a, '--pdf'), arg(a, '--unit-dir'), arg(a, '--runtime-s'), arg(a, '--player-origin'))
     except (OSError, ValueError) as ex:
         print(f'score_check: {type(ex).__name__}: {ex}'); return 2
     for x in e: print('FINDING', x)

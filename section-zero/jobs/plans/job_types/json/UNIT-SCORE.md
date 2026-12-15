@@ -3,7 +3,7 @@ type_id: UNIT-SCORE
 title: "Score one live unit out of 100, blind, and turn gaps into child jobs"
 group: json
 subgroup: unit-readiness
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: reviewer
 side_chats: ["reviewer"]
 filter_tags: ["json", "unit", "score", "review", "blind"]
-ready_when: "every visual/choreo/sync child of the unit's UNIT-JSON is DONE (instance_checks.py close <unit_json_instance> --expect-types <unit_json_children> exits 0) AND a JSON-CHECK DONE on the unit file sha that is on the live branch (pinned in source) AND runtime_s at most 180 (longer units are minted per segment) AND the comparison reference pinned as <name>@<sha> by VIDEO-CREATE"
+ready_when: "every visual/choreo/sync child of the unit's UNIT-JSON is DONE (instance_checks.py close <unit_json_instance> --expect-types <unit_json_children> exits 0) AND a JSON-CHECK DONE on the unit file sha that is on the live branch (pinned in source) AND runtime_s at most 180 (longer units are minted per segment) AND the comparison reference pinned as <name>@<sha> and the player origin pinned as https://<host> in resolve.player_origin, both by VIDEO-CREATE"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "scorer claimed any JSON-writing instance on this unit (instance_checks not-maker --unit <unit_id> refuses at claim); a UNIT-SCORE already live or DONE for this scope.video, scope.unit and resolve.sha (one-open --key scope.video,scope.unit,resolve.sha refuses); the JSON-CHECK sha differs from the live sha (sha-match refuses)"
-inputs: ["live unit at the live sha (player link carrying the sha) with runtime_s recorded in resolve", "JSON-CHECK instance DONE on that sha", "the unit's final PDF @sha", "video + unit standards{} @sha", "the comparison reference <name>@<sha> pinned by VIDEO-CREATE (the cut the film must not fall below); previous score files are NOT inputs and must not be opened"]
-output: "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage (stamp80|final100), reference <name>@<sha>, player link carrying the sha, watched_s 1..180, previous_scores blind declaration naming every other json_score_*.md in the unit dir (or none), four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference), and either `gaps: none` (score 80+) or one line per gap naming the beat/scene id, a defect of at least 4 distinct words, a resolvable citation and the atomic fixing type; duplicate (id, citation, fixing type) triples refuse"
+inputs: ["live unit at the live sha (player link on the pinned resolve.player_origin carrying the sha) with runtime_s and player_origin recorded in resolve", "JSON-CHECK instance DONE on that sha", "the unit's final PDF @sha", "video + unit standards{} @sha", "the comparison reference <name>@<sha> and player origin pinned by VIDEO-CREATE (the cut the film must not fall below); previous score files are NOT inputs and must not be opened"]
+output: "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage (stamp80|final100), reference <name>@<sha>, player link on the pinned player_origin carrying the sha, watched_s at least runtime_s and at most 180, previous_scores blind declaration naming every other json_score_*.md in the unit dir (or none), four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference OR any group is under the per-group floor 70), and either `gaps: none` (score 80+ and every group at or above 70) or one line per gap naming the beat/scene id, a defect of at least 4 distinct words, a resolvable citation and the atomic fixing type; duplicate (id, fixing type) pairs refuse whatever the citation, as do duplicate (id, citation, fixing type) triples"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --pdf <final_pdf> --unit-dir <unit_dir> exits 0; then the lead of the other team (not the scorer's lead) re-watches one stretch blind and scores its group; a divergence over 10 points on that group → REJECTED and a -R redo for a different scorer"
+review_method: "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --runtime-s <runtime_s> --player-origin <player_origin> --pdf <final_pdf> --unit-dir <unit_dir> exits 0 (watched_s >= runtime_s, player on the pinned origin, per-group floor 70 under gaps none, duplicate (id, fixing type) refused); then the lead of the other team (not the scorer's lead) re-watches one stretch blind and scores its group; a divergence over 10 points on that group → REJECTED and a -R redo for a different scorer"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "audio", "visual", "structure"]
-instance_fill: ["scope.video, scope.unit", "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference <name>@<sha>]", "target_files=[<unit_dir>/json_score_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (markdown only)", "may_create_paths=[]", "resolve={unit_id, unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox, runtime_s, unit_json_instance, unit_json_children}"]
+instance_fill: ["scope.video, scope.unit", "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference <name>@<sha>, player_origin]", "target_files=[<unit_dir>/json_score_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (markdown only)", "may_create_paths=[]", "resolve={unit_id, unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox, runtime_s, player_origin (https://<host> pinned by VIDEO-CREATE), unit_json_instance, unit_json_children}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --pdf <final_pdf> --unit-dir <unit_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require player,sha,watched_s,result --words result:3"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --runtime-s <runtime_s> --player-origin <player_origin> --pdf <final_pdf> --unit-dir <unit_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require player,sha,watched_s,result --words result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -67,25 +67,25 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 2. Context gathering (before any change)
 1. the final PDF for the unit (what each scene and beat should do; page numbers are citations)
 2. standards groups transcript (T*), audio (A*), visual (V*), structure (S*) — every standard citation must be one of these ids
-3. the live player at the exact sha and the comparison reference
+3. the live player on the pinned player_origin at the exact sha and the comparison reference
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit_id> --json-only`, `instance_checks.py one-open <instance_id> --key scope.video,scope.unit,resolve.sha`, `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` and `instance_checks.py close <unit_json_instance> --expect-types <unit_json_children>` each exit 0; runtime_s in resolve is at most 180; any non-zero → release the claim (CANCELLED with the guard output).
-3. Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record player (https link carrying <sha>), watched_s and previous_scores in the score file and player/sha/watched_s/result in the note (3 min).
-4. Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); stage is stamp80 or final100, reference is <name>@<sha>; list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none (2 min).
-5. Write the gaps (2 min): `gaps: none` only when the score is 80+, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect, at least 4 distinct words> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; no duplicate (id, citation, fixing type) triple; every below_reference id gets a gap line; run score_check until exit 0.
+2. Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit_id> --json-only`, `instance_checks.py one-open <instance_id> --key scope.video,scope.unit,resolve.sha`, `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` and `instance_checks.py close <unit_json_instance> --expect-types <unit_json_children>` each exit 0; runtime_s in resolve is 1..180 and player_origin in resolve is a pinned https://<host> origin; any non-zero → release the claim (CANCELLED with the guard output).
+3. Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record player (link on the pinned player_origin carrying <sha>; any other https host refuses), watched_s (at least runtime_s: a shorter watch refuses) and previous_scores in the score file and player/sha/watched_s/result in the note (3 min).
+4. Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); stage is stamp80 or final100, reference is <name>@<sha>; list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none or any group is under the per-group floor 70 (a collapsed group cannot hide inside the mean: 100/100/100/20 is 79 with gaps, never 80 with none) (2 min).
+5. Write the gaps (2 min): `gaps: none` only when the score is 80+ and every group is at or above the floor 70, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect, at least 4 distinct words> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; no duplicate (id, fixing type) pair under any citation and no duplicate (id, citation, fixing type) triple (one fixing child per beat/scene and type); every below_reference id gets a gap line; run score_check until exit 0.
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - The submit commit touches exactly `target_files` plus this instance's own job file; it writes markdown only, so `target_paths` and `may_create_paths` are empty and any JSON in the diff refuses.
-- score_check exit 0: exact sha, enumerated stage, reference <name>@<sha>, player link carrying the sha, watched_s 1..180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the capped mean; gaps none only at 80+, gaps present below 80; every gap id exists, defect at least 4 distinct words, no duplicate triple, every citation resolves, every fixing type is atomic and in the catalog
+- score_check exit 0 with --runtime-s and --player-origin from resolve: exact sha, enumerated stage, reference <name>@<sha>, player link on the pinned player_origin carrying the sha, runtime_s <= watched_s <= 180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the mean capped at 79 by below_reference or any group under floor 70; gaps none only at 80+ with every group >= 70, gaps present below 80; every gap id exists, defect at least 4 distinct words, no duplicate (id, fixing type) pair or triple, every citation resolves, every fixing type is atomic and in the catalog
 - claim guards passed: scorer is not a maker on this unit; one score per video+unit+sha; JSON-CHECK ran on this sha; UNIT-JSON children DONE (close check)
 - hq note passes asset_checks note --instance with player, sha, watched_s and a result of at least 3 distinct words
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit scored`
-Trailers: `Job-Type: UNIT-SCORE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-SCORE@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
@@ -93,4 +93,4 @@ Trailers: `Job-Type: UNIT-SCORE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <n
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Score 80 or more (no gaps by construction): readiness makes UNIT-STAMP80 claimable.
 - Score below 80: OPS-INSTANCE-CREATE mints one child per gap line with parent_instance = this score; after they land, a new JSON-CHECK and UNIT-SCORE run on the new sha (never a re-score of the same sha).
-- Unit runtime over 180 s or the reference not pinned: do not start; HELD naming the missing segment split or reference.
+- Unit runtime over 180 s or the reference or player_origin not pinned: do not start; HELD naming the missing segment split, reference or player origin.

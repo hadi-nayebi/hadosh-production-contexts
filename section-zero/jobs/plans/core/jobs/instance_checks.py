@@ -6,6 +6,11 @@ were prose. jobs.py is left unchanged; this script adds the stricter reads.
 
 Usage (exit 0 ok · 1 finding · 2 usage):
   close   PARENT --expect-types T1,T2,... [--terminal TYPE]
+          [--pdf FINAL_PDF --unit UNIT_JSON --scene-types T,... --beat-types T,...]
+          With --pdf/--unit the counts are recomputed by the checker, never trusted from resolve or
+          --counts arguments the minter filled: scene ids are the final PDF text layer's `scene: <id>`
+          lines (one per scene; none or a duplicate refuses), beat ids are unit.beats[].id; each
+          scene/beat type must have exactly one child group per id, scope.scene/scope.beat equal to it.
           children = instances with parent_instance == PARENT. Every child type is in the expected list and
           every expected type has a child. Children group by (type, scope); each group needs exactly one
           finished member (DONE/LANDED/CONDENSED) — a CANCELLED/INVALIDATED/REJECTED member never counts as
@@ -18,7 +23,13 @@ Usage (exit 0 ok · 1 finding · 2 usage):
   approval UNIT_FILE --parent PARENT [--terminal UNIT-FINAL100]
           /unit/approval: stage == 100 (int), locked is true, hadi_ref non-empty, sha non-empty and equal to the
           sha the terminal child was minted to approve (its resolved `/unit/approval/sha <sha>` check), and the
-          terminal child is finished.
+          terminal child is finished. approval_sha is defined as that /unit/approval/sha: the pre-stamp live
+          COMMIT sha UNIT-FINAL100 approved (never a content hash, never a resolve value filled at mint).
+  approval-content UNIT_FILE --parent PARENT [--terminal UNIT-FINAL100]
+          approval fields as above, plus live content equality: the unit file at commit approval_sha
+          (git show) equals the live unit file with /unit/approval removed from both (the stamp commit
+          writes approval, so approval itself is the one allowed difference). A beat/scene changed after
+          approval, or an approval_sha that is not a commit holding this file, refuses.
   one-open INSTANCE --key scope.unit[,source,...]
           claim refusal: no other instance of the same type_id with equal key values that is live or finished
           (anything but CANCELLED/INVALIDATED/REJECTED/KILLED/ESCALATED).
@@ -28,7 +39,7 @@ Usage (exit 0 ok · 1 finding · 2 usage):
   selftest
 Config: env JOBS_INST_DIR (default plans/job_instances).
 """
-import glob, json, os, re, shlex, sys, tempfile, shutil
+import glob, json, os, re, shlex, subprocess, sys, tempfile, shutil
 import yaml
 
 FINISHED = {'DONE', 'LANDED', 'CONDENSED'}
@@ -66,7 +77,24 @@ def skey(fm):
     return (fm.get('type_id'), json.dumps({'scope': fm.get('scope') or {}, 'source': fm.get('source') or []}, sort_keys=True, default=str))
 
 
-def close(parent, expect, terminal=None, optional=(), counts=None):
+def pdf_scene_ids(pdf):
+    r = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True)
+    if r.returncode: return [], [f'final PDF {pdf} unreadable by pdftotext: {r.stderr.strip()[:120]}']
+    ids = re.findall(r'^\s*scene:\s*(\S+)\s*$', r.stdout, re.M)
+    if not ids: return [], [f'final PDF {pdf} text layer has no `scene: <id>` scene-list lines; counts cannot be recomputed, refusing to trust resolve']
+    if len(set(ids)) != len(ids): return ids, [f'final PDF scene list has duplicate ids: {ids}']
+    return ids, []
+
+
+def unit_beat_ids(unit):
+    beats = (json.load(open(unit)).get('unit') or {}).get('beats') or []
+    ids = [b.get('id') for b in beats if isinstance(b, dict)]
+    if not ids or any(not i for i in ids) or len(set(ids)) != len(ids):
+        return ids, [f'unit beats[] ids {ids} are empty, missing or duplicated; counts cannot be recomputed']
+    return ids, []
+
+
+def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, unit=None, scene_types=(), beat_types=()):
     kids, errs = kids_of(parent), []
     if not kids: return [f'{parent}: no children']
     types = {k.get('type_id') for k in kids}
@@ -100,6 +128,17 @@ def close(parent, expect, terminal=None, optional=(), counts=None):
     for t, n in (counts or {}).items():
         got = len({sc for (tt, sc) in groups if tt == t})
         if got != n: errs.append(f'{t}: {got} child groups, want {n} (one per scene/beat in the pinned source)')
+    if pdf or unit or scene_types or beat_types:
+        if not (pdf and unit and scene_types and beat_types):
+            errs.append('recomputed counts need --pdf, --unit, --scene-types and --beat-types together')
+        else:
+            sids, e1 = pdf_scene_ids(pdf); bids, e2 = unit_beat_ids(unit); errs += e1 + e2
+            for types, want, key, src in ((scene_types, sids, 'scene', 'pinned PDF scene list'),
+                                          (beat_types, bids, 'beat', 'unit beats[]')):
+                for t in types:
+                    got = sorted(str((json.loads(sc).get('scope') or {}).get(key) or '') for (tt, sc) in groups if tt == t)
+                    if got != sorted(want):
+                        errs.append(f'{t}: child scope.{key} ids {got} != {src} {sorted(want)} (counts recomputed by checker, not resolve)')
     return errs
 
 
@@ -124,6 +163,27 @@ def approval(unit_file, parent, terminal='UNIT-FINAL100'):
     if not want or '<' in want: errs.append(f'{terminal} child carries no resolved approval sha')
     elif a.get('sha') != want: errs.append(f'approval sha {a.get("sha")!r} != sha {terminal} approved {want!r}')
     return errs
+
+
+def approval_content(unit_file, parent, terminal='UNIT-FINAL100'):
+    errs = approval(unit_file, parent, terminal)
+    if errs: return errs
+    live = json.load(open(unit_file)); sha = live['unit']['approval']['sha']
+    d = os.path.dirname(os.path.abspath(unit_file))
+    root = subprocess.run(['git', '-C', d, 'rev-parse', '--show-toplevel'], capture_output=True, text=True)
+    if root.returncode: return [f'{unit_file} is not in a git repo; approval_sha {sha} cannot be checked as a commit']
+    rel = os.path.relpath(os.path.abspath(unit_file), root.stdout.strip())
+    r = subprocess.run(['git', '-C', root.stdout.strip(), 'show', f'{sha}:{rel}'], capture_output=True, text=True)
+    if r.returncode: return [f'approval_sha {sha!r} is not a commit holding {rel} (defined as the pre-stamp live commit sha UNIT-FINAL100 approved)']
+    try: approved = json.loads(r.stdout)
+    except ValueError: return [f'unit file at approval_sha {sha} is not JSON']
+    for doc in (live, approved):
+        if isinstance(doc.get('unit'), dict): doc['unit'].pop('approval', None)
+    if live != approved:
+        keys = sorted(set(live.get('unit') or {}) ^ set(approved.get('unit') or {})) or \
+               sorted(k for k in (live.get('unit') or {}) if (live['unit'].get(k)) != (approved.get('unit') or {}).get(k))
+        return [f'live unit content differs from approval_sha {sha} outside /unit/approval (unit keys: {keys}); changed after approval']
+    return []
 
 
 def one_open(iid, keys):
@@ -219,6 +279,51 @@ def selftest():
     ok += bad(close, 'P', ['A', 'B', 'FIN'], 'FIN')  # terminal tied with B
     W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w3', maker_run='run9', review={'by': 'rev', 'run': 'run9'}, done_at='2026-01-01T03:00:00')
     ok += bad(close, 'P', ['A', 'B', 'FIN'], 'FIN')  # review by maker run, different name
+    # Noema r3: counts recomputed from pinned PDF + beats[], never resolve/--counts
+    def mkpdf(path, lines):
+        txt = 'BT /F1 12 Tf 72 720 Td ' + ' '.join(f'({l}) Tj 0 -14 Td' for l in lines) + ' ET'
+        objs = [b'<< /Type /Catalog /Pages 2 0 R >>', b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+                b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+                b'<< /Length %d >>\nstream\n%s\nendstream' % (len(txt), txt.encode()),
+                b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+        out, offs = b'%PDF-1.4\n', []
+        for i, o in enumerate(objs, 1): offs.append(len(out)); out += b'%d 0 obj\n' % i + o + b'\nendobj\n'
+        x = len(out); out += b'xref\n0 %d\n0000000000 65535 f \n' % (len(objs) + 1)
+        for o in offs: out += b'%010d 00000 n \n' % o
+        open(path, 'wb').write(out + b'trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n' % (len(objs) + 1, x))
+    pdf = os.path.join(d, 'final.pdf'); mkpdf(pdf, [f'scene: s{i}' for i in range(1, 6)])
+    uf = os.path.join(d, 'unit.json'); json.dump({'unit': {'beats': [{'id': f'b{i}'} for i in range(1, 41)]}}, open(uf, 'w'))
+    W('Q', type_id='UNIT-JSON', scope={'video': 'v', 'unit': 'u1'}, lifecycle='HELD')
+    W('q-s1', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    W('q-b1', type_id='BT', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1', 'beat': 'b1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # r3 fake: 1+1 children, PDF 5 scenes, beats 40
+    for i in range(2, 6):
+        W(f'q-s{i}', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': f's{i}'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    for i in range(2, 41):
+        W(f'q-b{i}', type_id='BT', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1', 'beat': f'b{i}'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
+    ok += good(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])  # one group per PDF scene / beat id
+    W('q-s5', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 'sX'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # right count, wrong scene id
+    W('q-s5', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's5'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    mkpdf(pdf, ['no scene list here'])
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # PDF without scene list: fail closed
+    # Noema r3: approval_sha = pre-stamp live commit; live content compared against it
+    repo = os.path.join(d, 'repo'); os.makedirs(repo)
+    g = lambda *a: subprocess.run(['git', '-C', repo, '-c', 'user.email=t@t', '-c', 'user.name=t'] + list(a), capture_output=True, text=True)
+    g('init', '-q'); ru = os.path.join(repo, 'u.json')
+    json.dump({'unit': {'beats': [{'id': 'b1', 'text': 'approved words'}]}}, open(ru, 'w')); g('add', '.'); g('commit', '-qm', 'live')
+    csha = g('rev-parse', 'HEAD').stdout.strip()
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00',
+      deliverables=[{'check': f'python3 plans/core/jobs/json_checks.py eq u.json /unit/approval/sha {csha}'}])
+    doc = json.load(open(ru)); doc['unit']['approval'] = {'stage': 100, 'locked': True, 'hadi_ref': 'm1', 'sha': csha}; json.dump(doc, open(ru, 'w'))
+    ok += good(approval_content, ru, 'Q', 'FIN')                                          # only approval added by stamp commit
+    doc['unit']['beats'][0]['text'] = 'changed after approval'; json.dump(doc, open(ru, 'w'))
+    ok += bad(approval_content, ru, 'Q', 'FIN')                                           # r3 fake: beat changed, approval sha unchanged
+    doc['unit']['beats'][0]['text'] = 'approved words'; doc['unit']['approval']['sha'] = 'deadbeefdeadbeef'; json.dump(doc, open(ru, 'w'))
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00',
+      deliverables=[{'check': 'python3 plans/core/jobs/json_checks.py eq u.json /unit/approval/sha deadbeefdeadbeef'}])
+    ok += bad(approval_content, ru, 'Q', 'FIN')                                           # content-hash / non-commit approval_sha
     shutil.rmtree(d); print(f'instance_checks selftest PASS {ok}/{ok}')
 
 
@@ -231,9 +336,10 @@ def main(a):
     try:
         if c == 'selftest': selftest(); return 0
         lst = lambda n: [x for x in (arg(a, n, '') or '').split(',') if x]
-        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'), {k: int(v) for k, v in (x.split(':') for x in lst('--counts'))})
+        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'), {k: int(v) for k, v in (x.split(':') for x in lst('--counts'))}, arg(a, '--pdf'), arg(a, '--unit'), lst('--scene-types'), lst('--beat-types'))
         elif c == 'missing': e = missing(a[1], lst('--expect-types'))
         elif c == 'approval': e = approval(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
+        elif c == 'approval-content': e = approval_content(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
         elif c == 'one-open': e = one_open(a[1], lst('--key'))
         elif c == 'sha-match': e = sha_match(a[1], arg(a, '--sha'))
         elif c == 'not-maker': e = not_maker(a[1], arg(a, '--unit'), '--json-only' in a)
