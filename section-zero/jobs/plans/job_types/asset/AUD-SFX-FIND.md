@@ -1,0 +1,93 @@
+---
+type_id: AUD-SFX-FIND
+title: "Find one licensed sound effect for one planned cue"
+group: asset
+subgroup: audio
+version: 1
+status: draft-for-review
+kind: atomic
+children: []
+owner: lane
+default_lane: builder
+side_chats: ["builder"]
+filter_tags: ["asset", "audio", "sfx", "find"]
+ready_when: "an asset plan row of medium audio, role sfx exists with its beat and anchor word cited AND the audio standards carry sfx_max_seconds and audio_provenance_keys"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
+do_not_pick_when: "standard missing (STOP); a registered approved sfx already fills this row (reuse); the cue is not cited to a beat"
+inputs: ["asset plan row", "audio standards{}"]
+output: "one short sfx file plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder; the beat link itself is a JSON job, not this one"
+estimated_minutes: 8
+size_bucket: 10
+kill_at_minutes: 20
+reviewer: "non-maker"
+review_method: "both asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED) and listens once that it is the planned sound, not a lookalike"
+film_or_system: film
+skills_to_load: []
+standards_groups: ["audio"]
+instance_fill: ["scope.asset", "scope.beat", "target_files=[<sfx_file>, <provenance_file>]", "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, lead_inbox}"]
+info_flow: "PDF->assets"
+compartment: beat
+deliverables: [{"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --max <sfx_max_seconds>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+hadi_verdict: false
+git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
+written_by: Ravi
+reviewed_by: ""
+# ----- instance fields (empty in the type) -----
+instance_id: ""
+type_version: ""
+lifecycle: ""
+held_on: ""
+objective: ""
+source: []
+scope: {video: "", unit: "", segment: "", scene: "", beat: ""}
+target_files: []
+target_paths: []
+may_create_paths: []
+depends_on_instances: []
+parent_instance: ""
+redo_of: ""
+deadline: ""
+claimed_by: ""
+claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
+done_at: ""
+own_minutes: ""
+attempts: 0
+---
+
+# AUD-SFX-FIND — Find one licensed sound effect for one planned cue
+
+## 1. Start
+One cue, one file. Sound effects are sparse by standard; if the plan row looks like a second cue on the same beat, check the standards before finding anything.
+
+If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
+
+## 2. Context gathering (before any change)
+1. the plan row and the beat's words around its anchor
+2. audio standards (sfx rules, loudness)
+3. the registry, for reuse
+
+## 3. Steps (stamp each step's start time in the job file)
+1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
+2. Search licensed libraries for 3 candidates (4 min).
+3. Pick one, trim silence, write provenance (3 min).
+4. Run both checks; hand to ASSET-REGISTER (1 min).
+5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+
+## 4. Done-check (deterministic, against this instance's front matter)
+- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
+- length at most sfx_max_seconds
+- every provenance key non-empty
+- licence allows public repo + published video
+
+## 5. Report + git stamp
+Subject: `<instance_id> sfx found`
+Trailers: `Job-Type: AUD-SFX-FIND@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+
+## 6. Failure
+- Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file.

@@ -3,7 +3,7 @@ type_id: AUD-MUSIC-FIND
 title: "Find one licensed music track that fits the brief and the runtime"
 group: asset
 subgroup: audio
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "ffprobe reads the file; a non-maker opens the licence URL and co
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio"]
-instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, lead_inbox}"]
+instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: video
-deliverables: [{"kind": "file", "path": "<track_file>", "check": "ffprobe -v error -show_entries format=duration -of csv=p=0 <track_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "grep -Eq '^licence_url: https?://' <provenance_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -77,8 +77,8 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- file readable by ffprobe
-- provenance carries licence URL
+- length at least music_min_seconds (asserted, not printed)
+- provenance carries every audio_provenance_keys value: licence name, URL and proof, author, source, fit
 - fit reason written
 
 ## 5. Report + git stamp

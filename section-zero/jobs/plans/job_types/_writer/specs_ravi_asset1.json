@@ -206,18 +206,18 @@
   "fill": [
    "scope.asset",
    "target_files=[<track_file>, <provenance_file>]",
-   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, lead_inbox}"
+   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, lead_inbox}"
   ],
   "deliv": [
    {
     "kind": "file",
     "path": "<track_file>",
-    "check": "ffprobe -v error -show_entries format=duration -of csv=p=0 <track_file>"
+    "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds>"
    },
    {
     "kind": "file",
     "path": "<provenance_file>",
-    "check": "grep -Eq '^licence_url: https?://' <provenance_file>"
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys>"
    },
    {
     "kind": "hq_note",
@@ -236,14 +236,14 @@
    "Run the checks; hand to ASSET-REGISTER (2 min)."
   ],
   "done": [
-   "file readable by ffprobe",
-   "provenance carries licence URL",
+   "length at least music_min_seconds (asserted, not printed)",
+   "provenance carries every audio_provenance_keys value: licence name, URL and proof, author, source, fit",
    "fit reason written"
   ],
   "stamp": "music track found",
   "fail": [
    "No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."
   ],
-  "version": 2
+  "version": 3
  }
 ]
