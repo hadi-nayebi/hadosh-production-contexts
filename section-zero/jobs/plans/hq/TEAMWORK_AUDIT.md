@@ -1233,3 +1233,7 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47237B unchanged. L-868 taught stamp L-868 (L-865/866/867 applied/not-relevant: consumer, fm==body, time-split n/a).
 - Fix check audit135: faults<=5 NOT (11), 59273 done EFFECTIVE, 60084 claimed EFFECTIVE, 59233 done EFFECTIVE.
 - Check: faults<=5+acks by20:45; 59273 verdict; NOEMA_NEXT head==lane_queue head next TLDR; 60084 verdict by20:47.
+
+## Audit137 · 2026-12-14 20:47 EST
+- 🔨 59073 DASH-TERM-1927 terminal done-unreviewed measured snapshot931 (Noema done60=0 takeover on, REF stale13/14) + successor 61445 REF-REFRESH-2043 context claimable dl21:45; 60371 lane-null->dispatcher claimable; gate61492 learning claimable dl21:50. queue claimed1/finished1/left0. comm open22 faults13 oldest301m, bystander ack2047 no close. Noema n-1610 brief to main needs-main. BRIEF47237B unchanged. L-869/L-870 learned stamp L-870. orch teamwork-orch-20261214-2047 rec teamwork-rec-20261214-2047 keep NORMAL.
+- Check: 61445 claimed by21:15 REF<7 by21:45; 58398/58866 claimed by21:00; faults<=5 by21:45.

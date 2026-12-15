@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-2012-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2012-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/TLDR-2012-1214.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "TLDR-2012-1214.md": [
+    0,
+    434
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 5 row repairs, 59273 verified, chart+voice"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2043 verdict",
+  "enqueued_at": 1797297631.169413
+ },
+ {
+  "job_id": "SYNC-MERGE-2053",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59393.md",
+   "jobs/ctx/59567.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2053",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/elements/PORTAL_HALO/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/elements/PORTAL_HALO/make_halo.py",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/teamwork-20261214-2047__teamwork__2047.md",
+   "hq/team_ravi/teamwork-20261214-2049__teamwork__2049.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    0,
+    12096
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

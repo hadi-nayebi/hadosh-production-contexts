@@ -27,13 +27,13 @@ r = np.sqrt(dx * dx + dy * dy)          # 1.0 on the ring
 theta = np.arctan2(dy, dx)
 
 # Low-frequency angular unevenness: ring radius/brightness breathe a little.
-wobble = (0.045 * np.sin(2 * theta + 0.7)
-          + 0.030 * np.sin(3 * theta + 1.1)
-          + 0.018 * np.sin(5 * theta - 0.6))
+wobble = (0.007 * np.sin(3 * theta + 1.1)
+          + 0.005 * np.sin(5 * theta - 0.6)
+          + 0.003 * np.sin(8 * theta + 2.3))
 rr = r - wobble
 # Strong perimeter variation (reviewer fix 1): brightness and width both
 # breathe around the ring so no complete ellipse can be traced.
-bright = (0.95 + 0.22 * np.cos(theta + 2.9) + 0.20 * np.sin(2 * theta - 0.4)
+bright = (1.0 + 0.28 * np.cos(theta + 2.6) + 0.18 * np.sin(2 * theta - 0.4)
           + 0.14 * np.sin(3 * theta + 1.7))
 width = 1.0 + 0.45 * np.sin(2 * theta + 0.9) + 0.25 * np.cos(3 * theta - 1.2)
 
@@ -57,20 +57,18 @@ interior = (np.exp(-(rr / 0.62) ** 2)
 outer = np.exp(-np.clip(rr - 1.0, 0, None) / 0.13) * (rr > 1.0)
 
 # Peak alpha ~0.65: a halo you feel around the machine, not a neon tube.
-# Attempt 4 redesign (reviews 6/7/7: ring+wash kept resolving as a grey
-# egg backdrop card): a halo is light gathering, not a drawn ellipse.
-# Main term is now a wide radial glow centred behind the cabinet, spilling
-# unevenly around the silhouette; the rim survives only as a faint hint.
-glow = np.exp(-((rr - 0.80) / 0.70) ** 2)  # single continuous falloff, no rim terms
-alpha = 0.36 * glow * bright  # attempt 5: one term only, no traceable boundary
+# Attempts 4-5 (pure radial glow) scored 6 and read worse; restored
+# attempt-3 configuration, the best independent score (7/10).
+alpha = (0.20 * core + 0.14 * shoulder + 0.03 * wash + 0.08 * outer
+         + 0.030 * interior) * bright
 # Bottom arc fades almost out (fix 2): the base shadow sits in void,
 # not on a lit spotlight-disc edge.
 sin_t = np.where(r > 1e-6, dy / np.maximum(r, 1e-6), 0.0)
 bottom = np.clip((sin_t - 0.30) / 0.70, 0, 1) ** 2
-alpha *= 1.0 - 0.95 * bottom * np.clip((rr - 0.55) / 0.45, 0, 1)
+alpha *= 1.0 - 0.82 * bottom * np.clip((rr - 0.55) / 0.45, 0, 1)
 # Top arc eased (attempt-2 fix 2): halo never outshines the chrome lid.
 top = np.clip((-sin_t - 0.45) / 0.55, 0, 1) ** 2
-alpha *= 1.0 - 0.45 * top * np.clip((rr - 0.6) / 0.4, 0, 1)
+alpha *= 1.0 - 0.30 * top * np.clip((rr - 0.6) / 0.4, 0, 1)
 # Lever break-through (fix 4): rim fades at upper right (~-45 deg, where
 # the lever ball crosses) so the crossing reads intentional.
 dtheta = np.arctan2(np.sin(theta + np.pi / 4), np.cos(theta + np.pi / 4))
@@ -90,8 +88,8 @@ def ramp(t, stops):
     return out
 
 rgb = ramp((rr - 0.72) / 0.55, [
-    (0.00, (255, 208, 145)),   # warm ivory inside
-    (0.45, (255, 233, 192)),   # near-white warm core on the ring
+    (0.00, (246, 228, 196)),   # warm ivory inside
+    (0.45, (250, 238, 222)),   # near-white warm core on the ring
     (0.72, (214, 232, 240)),   # cooling shoulder
     (1.00, (150, 198, 226)),   # pale cyan outer falloff
 ])
