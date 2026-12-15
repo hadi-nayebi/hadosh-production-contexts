@@ -71,13 +71,13 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 62 | MG-ELEMENT | asset | Noema | Ravi | to write |
 | 63 | MG-LABEL | asset | Noema | Ravi | to write |
 | 64 | MG-RIG | asset | Noema | Ravi | to write |
-| 65 | MG-EFFECT | asset | Noema | Ravi | to write |
+| 65 | MG-EFFECT | asset | Ravi | Noema | to write |
 | 66 | DATA-FIND | asset | Noema | Ravi | to write |
 | 67 | AB-SPEC | ab | Noema | Ravi | to write |
 | 68 | AB-BUILD | ab | Ravi | Noema | to write |
 | 69 | AB-FORK | ab | Noema | Ravi | to write |
 | 70 | AB-PICK | ab | Ravi | Noema | to write |
-| 71 | AB-RETIRE | ab | Noema | Ravi | to write |
+| 71 | AB-RETIRE | ab | Ravi | Noema | to write |
 | 72 | REV-ROW | review | Ravi | Noema | to write |
 | 73 | REV-SAMPLE | review | Noema | Ravi | to write |
 | 74 | REV-CHECK-ALL | review | Noema | Ravi | to write |
@@ -94,21 +94,18 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 85 | OPS-INSTANCE-CREATE | ops | Noema | Ravi | to write |
 | 86 | OPS-DISPATCH | ops | Ravi | Noema | to write |
 | 87 | OPS-QUEUE-REPAIR | ops | Ravi | Noema | to write |
-| 88 | TLDR-MAIN | tldr | Ravi | Noema | written |
-| 89 | TLDR-MANIFESTO | tldr | Ravi | Noema | written |
+| 88 | OPS-TLDR | ops | Noema | Ravi | phase 2 (own TLDRs) |
+| 89 | OPS-MANIFESTO | ops | Ravi | Noema | phase 2 (own TLDRs) |
 | 90 | OPS-COMMS | ops | Ravi | Noema | to write |
-| 91 | TLDR-LIAISON | tldr | Ravi | Noema | written |
+| 91 | OPS-LIAISON-SWEEP | ops | Noema | Ravi | phase 2 (own TLDRs) |
 | 92 | OPS-SELF-MAINT | ops | Noema | Ravi | to write |
 | 93 | OPS-INFRA-REPAIR | ops | Noema | Ravi | to write |
 | 94 | OPS-CONDENSE | ops | Ravi | Noema | to write |
 | 95 | SYS-LENS | system | Ravi | Noema | to write |
 | 96 | AD-HOC | system | Ravi | Noema | to write |
-| 97 | TLDR-LANE | tldr | Ravi | Noema | written |
-| 98 | TLDR-NOEMA | tldr | Noema | Ravi | to write |
 
-Update (Hadi 01:45): TLDR jobs join the catalog as group `tldr` (each agent writes its own TLDRs): OPS-TLDR→TLDR-MAIN, OPS-MANIFESTO→TLDR-MANIFESTO, OPS-LIAISON-SWEEP→TLDR-LIAISON (Ravi), new TLDR-LANE (Ravi, one type, every side chat runs it with its lane), new TLDR-NOEMA (Noema's own lead wake). To keep 49/49 Ravi hands AB-RETIRE and MG-EFFECT to Noema. Total 98.
-Scripts the TLDRs run: plans/core/jobs/jobs.py (engine + selftest), lane_wake.py (side chats), orch_wake.py (leads).
+PHASE 2 (Hadi 01:45/01:53): TLDR jobs come AFTER the catalog. OPS-TLDR, OPS-MANIFESTO, OPS-LIAISON-SWEEP are not written in this split: each lead writes ITS OWN TLDR set (lead wake, hourly, liaison, lane wake) with its own scripts, because teams, side chats and workers differ; the other lead reviews them. Ravi's early drafts sit in tldr/ as phase-2 drafts. Catalog types are video-agnostic: video specifics (e.g. Section Zero's 13-arrow rule) live in per-video standards config and instance fill, never in a type file.
 
-Per writer by group (before the TLDR update):
+Per writer by group:
 - Ravi (48): pdf 6, json 16, asset 11, ab 3, review 4, ops 6, system 2
 - Noema (48): transcript 1, pdf 7, json 10, asset 15, ab 2, review 3, delivery 4, ops 6
