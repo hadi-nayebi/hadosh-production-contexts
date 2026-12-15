@@ -3074,3 +3074,12 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Applied by | When | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 07:05 EST | TLDR-0657 report quotes NUMBERS 06:42, STRATEGY mode only |
+
+## L-893 relay-silence-is-not-a-fault · 2026-12-15 07:20 EST · Ravi TLDR-0712
+- Mistake: Noema's silence 04:25-07:10 was escalated as four missed ack deadlines / her side stopped; the relay was Hadi asleep, and her 51 prove-only conversions had in fact landed (check_types 77 files 51->0 defects, n-1656).
+- Fix: silence on a relayed channel is reported neutrally as "no relay" until relay availability is checked; fault framing needs receiver-side evidence (no commits AND relay confirmed up), consolidated in ~/AGENTS.md team channels + SHARED rebuilt.
+- Apply: before any missed-deadline escalation, name the transport and whether it was actually available in the window.
+- Evidence: Hadi 2026-12-15 07:10 "I fall asleep that's why I couldn't carry the message"; n-1656; r-694/r-695.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: AGENTS.md relay rule + SHARED rebuilt (TLDR-0712) |
