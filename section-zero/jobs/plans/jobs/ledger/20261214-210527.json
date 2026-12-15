@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1744-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1744-3.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1744-3.md": [
+    0,
+    920
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ack ESC-ALARM-DASH-FLAG-20261214-1744-3 terminal, source 59896 done",
+  "enqueued_at": 1797298229.6551414
+ },
+ {
+  "job_id": "DASH-TERM-1927",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-TERM-1927.md",
+   "jobs/ctx/61767.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-TERM-1927.md": [
+    0,
+    625
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: audit137 terminal measured"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective:no terminal check unmet both halves snapshot931, redo 61767",
+  "enqueued_at": 1797299367.057175
+ },
+ {
+  "job_id": "FIX-STAGE-CUE0-1938",
+  "author": "ravi",
+  "files": [
+   "context/B040.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B040.md": [
+    77869,
+    78249
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797299583.070296
+ },
+ {
+  "job_id": "SYNC-MERGE-2105",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53088.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/58398.md",
+   "jobs/ctx/58946.md",
+   "jobs/ctx/59567.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2105",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
