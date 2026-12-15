@@ -150,17 +150,21 @@ def review_mode(prev, B, slope, oldest_h, stuck_runs, finished_1h=0, reviewed_1h
     # TLDR-0742: age alone never SURGEs a tiny flat backlog (backlog 7,
     # slope 0, oldest 4.2h flipped ELEVATED→SURGE while lanes paused);
     # oldest>4 needs a real pile or worsening flow, else ELEVATED below.
-    if B > 90 or proj > 120 or (oldest_h > 4 and (B >= 35 or slope > 0 or flow > 0)): target = 2
+    # TLDR-0812: slope/flow>0 on a tiny pile leaked the same way (backlog 8,
+    # slope +2, oldest 4.7h → SURGE, lanes paused). SURGE by age needs the
+    # pile itself (B>=35); a rising tiny pile is ELEVATED via oldest>2.
+    if B > 90 or proj > 120 or (oldest_h > 4 and B >= 35): target = 2
     elif B > 40 or proj > 60 or oldest_h > 2 or (B >= 35 and flow > 0): target = 1  # GATE-STRATEGY-INFLOW-0213
     else: target = 0
     if target < i:  # step down only when clearly below the lower band and not rising
-        if i == 2 and not (B < 70 and slope <= 0): target = 2
+        # TLDR-0812: a tiny pile (B<35) cannot hold SURGE by hysteresis either.
+        if i == 2 and B >= 35 and not (B < 70 and slope <= 0): target = 2
         elif i == 2: target = 1
         elif i == 1 and not (B < 30 and slope <= 0 and flow <= 0): target = 1
     # TLDR-0627: stuck escalation needs a real pile or worsening flow —
     # backlog 7, slope 0, flow 0 escalated ELEVATED→SURGE on oldest>2h alone
     # while lanes paused, ordering review slots no lane could fill.
-    if target == i and stuck_runs >= 3 and i < 2 and (B >= 35 or slope > 0 or flow > 0): target = i + 1
+    if target == i and stuck_runs >= 3 and i < 2 and B >= 35 and (slope > 0 or flow > 0): target = i + 1
     return ORDER[target], proj
 
 def backlog_rows(allr):
@@ -520,6 +524,8 @@ def test():
     ok &= review_mode('ELEVATED', 7, 0, 2.9, 3, finished_1h=4, reviewed_1h=4)[0] == 'ELEVATED'  # TLDR-0627 planted: tiny flat backlog never SURGEs on age alone
     ok &= review_mode('ELEVATED', 7, 0, 4.2, 0, finished_1h=1, reviewed_1h=1)[0] == 'ELEVATED'  # TLDR-0742 planted: oldest>4 alone, tiny flat backlog, stays ELEVATED
     ok &= review_mode('ELEVATED', 40, 0, 4.2, 0)[0] == 'SURGE'        # oldest>4 with a real pile still SURGEs
+    ok &= review_mode('ELEVATED', 8, 2, 4.7, 3, finished_1h=1, reviewed_1h=0)[0] == 'ELEVATED'  # TLDR-0812 planted: tiny rising pile + stuck never SURGEs
+    ok &= review_mode('SURGE', 8, 2, 4.7, 0, finished_1h=1, reviewed_1h=0)[0] == 'ELEVATED'     # TLDR-0812 planted: tiny pile cannot hold SURGE by hysteresis
     ok &= review_mode('NORMAL', 160, 30, 3, 0)[0] == 'SURGE'
     ok &= review_mode('SURGE', 80, -20, 1, 0)[0] == 'SURGE'           # not below 70 yet
     ok &= review_mode('SURGE', 60, -20, 1, 0)[0] == 'ELEVATED'

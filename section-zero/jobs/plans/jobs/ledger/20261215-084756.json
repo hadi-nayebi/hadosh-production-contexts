@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0813",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0814-2__liaison__0814.md",
+   "hq/team_ravi/liaison-20261215-0814__liaison__0814.md",
+   "jobs/ctx/68490.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1661 n-1662 answered, brief + end-of-run",
+  "enqueued_at": 1797340504.9566479
+ },
+ {
+  "job_id": "TLDR-0812",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261215-0816__tldr__0816.md",
+   "hq/team_ravi/tldr-20261215-0817__tldr__0817.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "strategy SURGE three-path gate + L-897 + Noema review brief",
+  "enqueued_at": 1797340668.6373053
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0546",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68236.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:02 EST (62028)",
+  "enqueued_at": 1797341560.0984654
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0543-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68283.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:02 EST (62028)",
+  "enqueued_at": 1797341561.1828895
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0643-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68410.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:02 EST (62028)",
+  "enqueued_at": 1797341562.2560074
+ },
+ {
+  "job_id": "TLDR-0832",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/team_ravi/tldr-20261215-0833-2__tldr__0833.md",
+   "hq/team_ravi/tldr-20261215-0833__tldr__0833.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "FOCUS 08:32 sync + Noema brief",
+  "enqueued_at": 1797341625.3961256
+ },
+ {
+  "job_id": "SWEEP-0847",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/jobcommit.py",
+   "context/strategy.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/inbox_noema/n-1668.md",
+   "hq/inbox_ravi/r-709.md",
+   "hq/inbox_ravi/r-710.md",
+   "hq/team_ravi/liaison-20261215-0845-2__liaison__0845.md",
+   "hq/team_ravi/liaison-20261215-0845__liaison__0845.md",
+   "hq/team_ravi/tldr-20261215-0838__tldr__0838.md"
+  ],
+  "lines_added": 884,
+  "lines_removed": 797,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

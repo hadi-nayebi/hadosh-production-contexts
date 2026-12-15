@@ -858,6 +858,19 @@ def main(argv):
     if extra and job_only is not True and refuse_binary(job_id, extra):
         return 29
     hits = find_jobs(job_id)
+    if not hits and re.match(r'^(TLDR|LIAISON|MANIFESTO)-\d{4}$', job_id):
+        # Standing report jobs (2026-12-15): a TLDR/liaison/manifesto run has
+        # no minted row, so its jobcommit always failed and its files stayed
+        # local (runs 06:27, 07:12, 07:27, 07:42, 08:22). Mint the run's own
+        # row here so the run's files land under its id like any other job.
+        jp = L + 'jobs/ctx/' + job_id + '.md'
+        now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
+        with open(jp, 'w') as fh:
+            fh.write('---\nid: %s\nfamily: %s\nstage: report\nstatus: running\n'
+                     'owner: ravi\nupdated: "%s"\nattempts: 1\n---\n'
+                     'Standing report run; row minted by jobcommit itself.\n'
+                     % (job_id, job_id.split('-')[0], now))
+        hits = [jp]
     if not hits: print(f'jobcommit: no job file with id {job_id}'); return 1
     if len(hits) > 1:
         print(f'jobcommit: REFUSED - {len(hits)} job files share id {job_id}: '
