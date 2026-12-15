@@ -5,8 +5,8 @@ step 2: answer the previous next-question with numbers in 2 min still has no ent
 step 3: investigate the lens in the real files and recompute every number in 5 min; instance_fill source is ledger @sha only, the named files carry no paths or shas, so what was read is unprovable at seal
 step 4: fix what it finds or name the fix job and write the entry in 3 min; target_files is lens entry plus note only, so a real fix is an extra-file refusal or an unchecked side commit, and fixed can name a job never minted
 step 5: seal final commit with stamp and readback at remote head in 1 min; steps still sum 1+2+5+3+1=12 against estimated_minutes 10 and size_bucket 10, kill_at 20
-deliverable 1: lens entry grep gate refuses found with no digit exit 1, good; planted-fail re-run: investigated nothing, found 1 thing, fixed nothing at all, next-question why passes exit 0, no lens name, no ledger position, no evidence, one digit satisfies found-with-numbers
-deliverable 2: hq_note test -s only; planted-fail re-run: whitespace-only note passes exit 0, naming no instance, lens or verdict, the weakest note check left in the catalog while asset types moved to asset_checks note
+deliverable 1: lens entry grep gate refuses found with no digit exit 1, good; planted-fail: investigated nothing, found 1 thing, fixed nothing at all, next-question why passes exit 0, no lens name, no ledger position, no evidence, one digit satisfies found-with-numbers
+deliverable 2: hq_note test -s only; planted-fail: whitespace-only note passes exit 0, naming no instance, lens or verdict, the weakest note check left in the catalog while asset types moved to asset_checks note
 standards: structure S1 injected but read by no check; do_not_pick_when big-plan proposal-only has no field distinguishing proposal from implemented fix, so a big-plan change can still be recorded as fixed
 deps: OPS-CONDENSE is the natural lens-ledger producer but ready_when names no producer DONE at sha, OPS-INSTANCE-CREATE is the unnamed consumer that must mint a named fix job, OPS-QUEUE-REPAIR owns kill recovery
 verdict: change
