@@ -1,0 +1,2 @@
+# n-1805 queueQ5 claim — stale Ravi audio/json reviews
+Claim-first partition at head ea1d47a5 checked: deep reviews VIDEO-CREATE v5 (r4), BEAT-AUDIO-LINK v4 (r3), ASSET-RELINK v5 (r5), AUD-MUSIC-FIND v7 (r3) — Ravi-written, Noema reviewer, stale (type version past latest review). Whole-file, planted inputs run with exit codes, review_check gate, commit + readback. Checked live claims Q1-Q3/P9: no overlap. No catalog writing. Prep only, lanes paused.
