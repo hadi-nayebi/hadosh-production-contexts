@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "SWEEP-1038",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-1036__tldr__1036.md"
+  ],
+  "lines_added": 695,
+  "lines_removed": 671,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

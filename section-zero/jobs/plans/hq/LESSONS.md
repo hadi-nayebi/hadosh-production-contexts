@@ -3201,3 +3201,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 10:32 EST | census re-run excluding assets/, FOCUS corrected, brief to main |
+
+## L-904 census-is-a-script-not-a-glob · 2026-12-15 10:35 EST · Ravi TLDR-1032
+Mistake: L-902/L-903 told lanes to "run the census script" and resolve canonical paths, but no census script existed; each TLDR hand-rolled the glob, and the next shadow tree (`job_types/reviews/AUD-MUSIC-FIND.md` + `AUD-SFX-FIND.md`, superseded reviews with type-id stems) made a naive census report 27/34 instead of the true 29/34.
+Fix: `plans/job_types/review_census.py` is the one census: canonical path from ASSIGNMENT.md group only, latest review per type re-checked with review_check.py, shadow files with reviewed stems listed as ignored, broken input exits 2. Selftest 6/6 plants both an `assets/` duplicate and a `reviews/` shadow and proves neither is checked.
+How another lane applies it: quote review counts only from `python3 plans/job_types/review_census.py`; never glob a type id to a path. A shadow file in its output is deletion debt for the lead batch, not a second type.
+Evidence: TLDR-1032 census 50 files/34 types 29 PASS 5 stale; shadows ignored assets/BL-LIGHT-CAMERA.md, reviews/AUD-MUSIC-FIND.md, reviews/AUD-SFX-FIND.md.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 10:35 EST | review_census.py + selftest 6/6, FOCUS synced, brief to main |
