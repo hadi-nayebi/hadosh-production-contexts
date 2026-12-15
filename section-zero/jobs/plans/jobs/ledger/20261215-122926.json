@@ -1,0 +1,144 @@
+[
+ {
+  "job_id": "TLDR-1215",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/sprint-tldr-1215.md",
+   "job_types/_reviews/AB-SPEC-ravi-r2.md",
+   "job_types/_reviews/JSON-CHECK-ravi-r2.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r2.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r2.md",
+   "job_types/_reviews/SCHEMA-MIGRATE-ravi-r2.md",
+   "jobs/ctx/TLDR-1215.md"
+  ],
+  "lines_added": 162,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint: 5 r2 reviews CHANGE, r-774, claim, TLDR draft retirement",
+  "enqueued_at": 1797355596.0626516
+ },
+ {
+  "job_id": "TLDR-1227f",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/AB-FORK-ravi-r2.md",
+   "job_types/_reviews/AB-RETIRE-ravi-r2.md",
+   "job_types/_reviews/DATA-FIND-ravi-r2.md",
+   "job_types/_reviews/MG-EFFECT-ravi-r2.md",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r2.md",
+   "job_types/_reviews/REV-CHECK-ALL-ravi-r2.md",
+   "job_types/_reviews/REV-SAMPLE-ravi-r2.md",
+   "job_types/_reviews/SCENE-CREATE-ravi-r3.md",
+   "job_types/_reviews/TX-AMEND-ravi-r3.md",
+   "jobs/ctx/TLDR-1227f.md"
+  ],
+  "lines_added": 377,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "9 r2/r3 reviews of Noema rewrites (all change) + r-774",
+  "enqueued_at": 1797355678.5479567
+ },
+ {
+  "job_id": "ESC-ALARM-R-760",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69006.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane noema dl 2026-12-15 12:58 EST",
+  "enqueued_at": 1797355695.8502283
+ },
+ {
+  "job_id": "TLDR-1228g",
+  "author": "ravi",
+  "files": [
+   "context/pdfscore.py",
+   "core/jobs/composite_check.py",
+   "hq/inbox_ravi/r-775.md",
+   "job_types/_writer/specs_ravi_asset1.json",
+   "job_types/_writer/specs_ravi_pdf.json",
+   "job_types/asset/ASSET-PACK.md",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/TLDR-1228g.md"
+  ],
+  "lines_added": 669,
+  "lines_removed": 89,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-PDF v4 + ASSET-PACK v4 owner fixes, composite_check.py 34/34, pdfscore approved stamp; r-775",
+  "enqueued_at": 1797355696.547075
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68624.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 12:58 EST (62028)",
+  "enqueued_at": 1797355697.876364
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0943-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68718.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 12:58 EST (62028)",
+  "enqueued_at": 1797355699.6667016
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0938",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68765.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 12:58 EST (62028)",
+  "enqueued_at": 1797355702.4762313
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1043-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68906.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 12:58 EST (62028)",
+  "enqueued_at": 1797355706.1126604
+ }
+]

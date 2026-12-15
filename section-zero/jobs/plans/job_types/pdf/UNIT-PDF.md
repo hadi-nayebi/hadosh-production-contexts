@@ -3,7 +3,7 @@ type_id: UNIT-PDF
 title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
 subgroup: composite
-version: 3
+version: 4
 status: draft-for-review
 kind: composite
 children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
@@ -11,23 +11,23 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["pdf", "composite", "unit", "transcript-ready"]
-ready_when: "the unit's transcript is locked (TRANSCRIPT_LOCKED.md at sha); drafting never waits on another unit"
+ready_when: "depends_on TX-AMEND instance DONE at source sha recording the transcript lock (or the lock predates the catalog: TRANSCRIPT_LOCKED.md pinned in source at sha); drafting never waits on another unit; neighbour PDFs pinned in source at sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "transcript unlocked"
-inputs: ["unit TRANSCRIPT_LOCKED.md @sha", "video standards{} (transcript, visual, structure)", "neighbour units' newest PDFs (carry-in/out context, read at whatever stage they are)"]
-output: "the unit's PDF at Hadi's 100, its consolidation file and fresh checks, all child instances DONE"
+do_not_pick_when: "transcript unlocked; another UNIT-PDF for this unit already open (composite_check.py one-open at claim)"
+inputs: ["unit TRANSCRIPT_LOCKED.md @sha (transcript_sha)", "video standards{} (transcript, visual, structure)", "neighbour units' newest PDFs @sha (carry-in/out context, pinned)"]
+output: "the unit's PDF at Hadi's 100 bound by final_pdf_sha256 in UNIT_PDF_STATUS.md, its consolidation file and fresh checks, all twelve child instances DONE"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker confirms every child instance is DONE with a seal, and pdfscore.py <unit> reports the stamped final"
+review_method: "non-maker re-runs composite_check.py children/status/pdf-final: exactly the twelve types DONE in this unit on the locked transcript sha, status matches instances, pdfscore label approved (or stamped + fresh PASS on the same PDF) at score 100 with pdf_sha256 equal to the status final_pdf_sha256"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit, unit_dir, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha, neighbour PDFs @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit, unit_dir, lead_inbox, transcript_sha}"]
 info_flow: "transcript->PDF"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | jq -e '.stamped == true and .score == 100'\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/composite_check.py children --instance <instance_id> --unit <unit> --source-sha <transcript_sha> --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | python3 plans/core/jobs/composite_check.py pdf-final --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md\""}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/composite_check.py status --instance <instance_id> --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/composite_check.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit> --children 12/12 --status <unit_dir>/UNIT_PDF_STATUS.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -60,32 +60,35 @@ attempts: 0
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
 
 ## 1. Start
-The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), watching them, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order.
+The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), one batched close visit, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order. Own minutes: claim 1 + mint 5 + status 2 + one batched close visit 1 + seal 1 = 10.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
 1. plans/job_types/LIFECYCLE_PROPOSAL.md (children, composite close rule)
-2. the unit's TRANSCRIPT_LOCKED.md
-3. the video's standards{} groups transcript/visual/structure
-4. neighbour units' newest PDFs (what carries in and out); story order applies only at PDF-STAMP80
+2. the unit's TRANSCRIPT_LOCKED.md at transcript_sha (standard T1: locked, changes only as alternates)
+3. the video's standards{} groups transcript/visual/structure (V2 real 3D, V8 image size; S1 decisions in JSON/assets, S2 audio-only stored time)
+4. neighbour units' newest PDFs pinned @sha in source (carry-in/out); story order applies only at PDF-STAMP80
+5. claim-time: composite_check.py one-open --type UNIT-PDF --unit <unit> --instance <instance_id> must exit 0
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Mint the children with OPS-INSTANCE-CREATE in dependency order, filling source sha and targets for each (5 min).
-3. Write UNIT_PDF_STATUS.md: child ids, order, current lifecycle (2 min).
-4. On each child DONE, update the status file; the parent waits HELD between visits, excluded from the kill clock; close only when PDF-FINAL100 is DONE (1 min per visit).
+2. Mint the twelve children with OPS-INSTANCE-CREATE in dependency order, each scope.unit this unit and source pinning transcript_sha; then verify the minted set with composite_check.py children --stage mint (same args as deliverable 1) (5 min).
+3. Write UNIT_PDF_STATUS.md: header unit + final_pdf_sha256 placeholder, one '- <child_id> <TYPE> <LIFECYCLE>' line per child (2 min).
+4. Wait HELD (excluded from the kill clock) with NO per-child visits; one batched close visit when PDF-FINAL100 is DONE: refresh every status lifecycle line, write the real final_pdf_sha256, run all four deliverable checks, close (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- every expected child type has a DONE instance, PDF-FINAL100 among them (children --expect-types)
-- pdfscore.py reports stamped true and score 100 on the newest PDF sha
+- exactly the twelve expected types DONE, each scoped to this unit with source pinning transcript_sha; extras/duplicates refused, CANCELLED only as a named redo with a DONE replacement (composite_check.py children)
+- pdfscore label approved at score 100, or stamped with fresh PASS on the same PDF; pdf_sha256 equals status final_pdf_sha256, so the parent closes on a bound file sha, not a bare score (composite_check.py pdf-final)
+- UNIT_PDF_STATUS.md matches the child instances exactly, no omission or stale lifecycle (composite_check.py status)
+- submit note names unit, children 12/12 and the same final_pdf_sha256; whitespace-only refused
 - no child of this unit is open; Hadi stamp verdict is carried by PDF-FINAL100, never the parent
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit PDF line closed`
-Trailers: `Job-Type: UNIT-PDF@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-PDF@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: children done N/N; final PDF sha; own minutes vs sum of children
 
 ## 6. Failure

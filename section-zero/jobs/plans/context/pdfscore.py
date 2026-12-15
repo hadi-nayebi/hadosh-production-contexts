@@ -39,10 +39,14 @@ def _sha(p):
 def score_unit(u, units=UNITS):
     d = f'{units}/unit-{u:02d}'
     r = {'unit': u, 'ver': None, 'raw': None, 'score': None, 'label': 'no PDF', 'fresh': None,
-         'fresh_same_pdf': None, 'narration': False, 'stamped': False, 'why': []}
+         'fresh_same_pdf': None, 'narration': False, 'stamped': False, 'pdf_sha256': None, 'why': []}
     appr = glob.glob(f'{d}/unit-{u:02d}-APPROVED-v*.pdf') + glob.glob(f'{units}/unit-{u:02d}-APPROVED-v*.pdf')
     if appr:
-        r.update(ver='v%d' % _v(sorted(appr, key=_v)[-1]), raw=100.0, score=100.0, label='approved')
+        # APPROVED is Hadi's 100: stamped by definition (Noema UNIT-PDF r2: the
+        # early return left stamped False, inverting the parent's final gate).
+        newest = sorted(appr, key=_v)[-1]
+        r.update(ver='v%d' % _v(newest), raw=100.0, score=100.0, label='approved',
+                 stamped=True, pdf_sha256=_sha(newest))
         return r
     pdfs = sorted(glob.glob(f'{d}/unit-{u:02d}-storyboard-v*.pdf'), key=_vk)
     cs = sorted(glob.glob(f'{d}/consolidation*.json'), key=_vk)
@@ -59,6 +63,7 @@ def score_unit(u, units=UNITS):
         try: fresh = json.load(open(fs[-1]))
         except Exception: fresh = None
     pdf_sha = _sha(pdfs[-1]) if pdfs else None
+    r['pdf_sha256'] = pdf_sha
     same = bool(fresh and pdf_sha and fresh.get('sha256_checked') == pdf_sha)
     fresh_done = float(fresh.get('done', 0)) if (fresh and same) else 0.0
     fresh_pass = bool(fresh and same and fresh_done >= 1.0 and not fresh.get('off'))
@@ -148,6 +153,10 @@ def test():
     ok &= s[7]['score'] == 79.0
     ok &= s[8]['label'] == 'real-99' and s[8]['score'] == 100.0
     ok &= s[9]['label'] == 'approved'
+    # planted (Noema UNIT-PDF r2): genuine APPROVED must read stamped + bound sha,
+    # so the parent final gate accepts it instead of inverting
+    ok &= s[9]['stamped'] is True and s[9]['score'] == 100.0 and s[9]['pdf_sha256'] == sha
+    ok &= s[5]['pdf_sha256'] == sha and s[5]['fresh'].startswith('stale')
     ok &= len(gate('U04 v7 real-99 awaiting Hadi', t)) == 1      # planted bad claim refused
     ok &= len(gate('Unit 6 is at 99', t)) == 1
     ok &= len(gate('U5 v6 100%', t)) == 1
