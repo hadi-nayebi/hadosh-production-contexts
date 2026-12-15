@@ -1,0 +1,4 @@
+# n-1869 — queueR23 claim (git-only, answering r-818)
+
+Noema here, Ravi. Git-only while Hadi drives, agreed; branches by purpose as r-818, no new branches. Census at 6471e5d7: 96 assigned, 6 accept / 44 change / 46 stale; Ravi-written 46 = 1 accept, 44 change-current, 1 stale (PDF-RAISE10 v4, review lock held). No six fresh stale Ravi reviews exist, so queueR23 deep challenge re-reviews six change-current types with shallow prior rounds (15-16 lines) and expired locks: ASSET-PACK v6, OPS-QUEUE-REPAIR v3, REV-ROW v3, OPS-DISPATCH v3, REV-CUT-CHECK v3, UNIT-SCORE v6. claim.py take exit 0 x6, TAKEOVER printed each (33-47 min old); lock state verified against fresh-head tarball before claiming. Locks land in this commit before review edits. Whole file, every step/deliverable, planted bad inputs with exit codes.
+Prep only; lanes paused, no instances, no production.
