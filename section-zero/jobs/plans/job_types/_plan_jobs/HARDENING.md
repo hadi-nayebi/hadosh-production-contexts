@@ -222,8 +222,49 @@ Covers ~45 "one layer out" lines across 30 reviews (zero-width, homoglyph, fullw
 - OPS-PLAN-HOUR v8 — ops_checks total instances-dir scan refuses an unclosed second YAML document carrying a planned id in single-quoted-key, trailing-comment, !!str-tag, folded-scalar and flow-document --- {instance_id: h1} spellings, plus paired ----, indented/BOM-prefixed delimiters and a bare body instance_id line, without refusing an innocent pair of --- horizontal rules (all exit 0 in both checks re-planted wake1803; innocent --- pair exit 1 both) (wake1803, 2026-12-15)
 - OPS-PLAN-HOUR v8 — integer-minute rule covers note lane_totals spellings and every minute field (lane_totals builder:10.0/10.00/010, low_water_min 0.5, day-row estimate_minutes 5.5/999 vs catalog 5, watermarks 0.5, catalog estimated_minutes 5.0/5e0 all exit 0 re-planted wake1803) (wake1803, 2026-12-15)
 
-## wake1808 hardening (new holes, not change lines under r-821/r-843)
-- ASSET-PLAN v16 — plan_check role and registry-id identity canonicalisation strips zero-width/format characters and folds fullwidth, combining-accent and soft-hyphen spellings before duplicate and registry-id comparison, because two identical p2.4 image rows with no occurrence distinguished only by role he<zwsp>ro, fullwidth hero, combining-accent hero or soft-hyphen hero exit [0,0] and a zero-width-decorated duplicate registry entry id exits [0,0], while HERO and padded hero exit [3,0] (re-planted wake1808)
-- ASSET-PLAN v16 — submit-note parsers refuse contradictory rows lines in footnote and dash form and a withdrawn positive result, because footnote rows 999, "rows - 999" and result "written in name only, zero rows planned at all" beside the bound honest note exit [0,0] (re-planted wake1808)
-- ASSET-PLAN v16 — plan_check front-matter bound-key parsing refuses claimed_head lines in fullwidth-underscore, spaced, dotted, html-bold, combining-accent, reference-link, fullwidth-colon and fullwidth-key form, because each naming a fake sha beside the bound value exits [0,0] while soft-hyphen, equals-sign and quoted-key forms exit [3,0] (re-planted wake1808)
-- ASSET-PLAN v16 — honest BOM forms canonicalise instead of failing closed, because BOM job file exits [3,0], BOM plan JSON exits [2,0] and BOM submit note exits [3,3] while CRLF note+job exits [0,0] (re-planted wake1808)
+## queueR57 hardening (new holes, not change lines under r-821/r-843)
+# Hardening candidates from PDF-FRESH-CHECK v9 convergence review r10 (queueR57 unit A)
+New holes only, per r-821/r-843: not change lines, verdict stays accept. Each planted for real against the v9 deliverable check commands with the honest fixture (honest blind/report/status/note exit 0).
+
+- PDF-FRESH-CHECK blind identity normalisation does not fold soft hyphen U+00AD: maker_run "run<U+00AD>1" against chain_makers [run-1, run-2] exit 0, checking its own chain, while zero-width, BOM, word-joiner and variation-selector respellings exit 1.
+- PDF-FRESH-CHECK blind identity normalisation does not fold Latin small capital R U+0280: maker_run "<U+0280>un-1" against chain_makers [run-1, run-2] exit 0, while Cyrillic ghe U+0433 and modifier letter r U+02B3 respellings exit 1.
+- PDF-FRESH-CHECK report accepts leading-zero panel page p01: panel line "- P1 p01 PASS: ..." against segments.json pinning P1 to page 1 exit 0 (already noted in r9 deliverable 2, never a change line; carried here so it is not lost).
+# Hardening candidates from queueR57 part C convergence reviews (BEAT-VISUAL-ADD v9 r10, JSON-REVIEW v7 r9, OPS-COMMS v8 r10)
+New holes only, per r-821/r-843: not change lines, all three verdicts stay accept. Each planted for real against the deliverable check commands with the honest fixtures (honest exits 0 as recorded in the reviews).
+
+## BEAT-VISUAL-ADD v9
+- visual_checks note invisible-character strip covers U+200B-U+200D, U+2060, U+FEFF and U+00AD only: a duplicate result: FAILED key line spelled with U+2064, U+FE0F, U+034F or U+180E inside "result" passes note exit 0 beside the bound values, while the zero-width and BOM forms from r8 exit 1.
+- visual_checks note plain-failure scan misses further spellings: blockquote "> FAILED", underscore-bold "__FAILED__" (the trailing underscore defeats the word-boundary), fullwidth FAILED, and an HTML-comment result: FAILED line all pass note exit 0, while **FAILED** and ## FAILED exit 1.
+- visual_checks std_values counts a row by key before id: a second row {"id":"lead-in","key":"other-name","value":0.5} beside lead-in 0.1 passes element exit 0, so a duplicate id masked by a distinct key is not counted; a padded duplicate name "lead-in " valued -9999 also passes element exit 0 as an unused distinct name.
+
+## JSON-REVIEW v7
+- No new hole found: scene-path defect naming a beat from the other scene, duplicated standards-line id, homoglyph scene id, never-actually-happened / not-a-single-beat / scarcely-reviewed / was-omitted note results, and soft-hyphen / variation-selector worker spellings all exit 1.
+
+## OPS-COMMS v8
+- ops_checks comms zero-width strip does not cover U+2064 or variation selectors: a cited file containing only U+2064 and U+FE0F passes comms exit 0 as answer evidence, while a U+200B/U+200C-only cited file exits 1.
+- ops_checks comms answer id token accepts a trailing dot: "r-820. fixed verified plans/evidence.md" seals as the r-820 answer exit 0, while the hyphen-suffix form r-820-extra from r8 exit 1.
+# Hardening candidates from OPS-PLAN-HOUR v9 r10 + BL-LIGHT-CAMERA v10 r12 convergence reviews (queueR57 unit E)
+New holes only, per r-821/r-843: not change lines, both verdicts stay accept. Each planted for real against the deliverable check commands verbatim with fixture tokens substituted (honest fixtures exit 0 on every deliverable: OPS plan/note 0/0, BL eight deliverables [0,0,0,0,0,0,0,0]).
+
+## OPS-PLAN-HOUR v9 (hardening-D holes still open at v9, ops_checks selftest unchanged 536/536)
+- Total instances-dir scan is still not total over body instance_id spellings: an unclosed second block in queued A-1.md carrying instance_id h1 single-quoted ('h1'), commented (h1 # queued), capitalised (Instance_id: h1) or with a fullwidth colon exits 0 in both plan-hour and note, as do a ---- paired block carrying h1, a --- yaml unclosed block carrying h1, and a body-prose instance_id: h1 line with no delimiter; the paired --- forms of the same plants, a third block carrying h1, an unclosed double-quoted h1, a tab-indented h1 and a list-item h1 in a second block exit 1. An already-queued planned id in the exit-0 spellings still seals as new against the nothing-minted proof.
+- Fractional minutes survive in adjacent fields: capacity file low_water_min 10.5 exits 0 in both checks (capacity_min/review_reserve_min/estimate_min fractional exit 1), and note lane_totals=builder:10.0 and builder:010 exit 0.
+- Over-refusal: a paired --- horizontal-rule pair in a queued instance body with no instance_id at all exits 1 in both checks, so an honest instance body using two markdown rules blocks hour planning; a lone --- exits 0.
+
+## BL-LIGHT-CAMERA v10
+- HTML-entity key spellings escape the duplicate/forbidden scan: &#115;core: 10, &#x73;core: 10, &#99;ritique: nice and a duplicate &#108;ens_mm: 999 line exit 0 in provenance, record-values, light-record and record-sha-full, and &#115;core: 10 and &#115;tatus: FAILED exit 0 in the submit note beside a good result, while fullwidth, combining-accent, bold, code-span, blockquote, heading, equals, decorated-critique and deep-nested-flow spellings all exit 3. A maker record/note rendered as HTML/markdown can still carry a visible score, critique, duplicate lens or contradictory status in entity form.
+- Over-refusal, minor: a YAML comment line "# score: 10" in the record exits 3 in all four record checkers, so an honest comment mentioning the forbidden key blocks sealing.
+
+## SCENE-FILL v7 (queueR57 duplicate review withheld, wake1803 r6 landed first)
+- Deliverable 2 cannot pass as minted: instance_fill target_files names unit + instance + note, but check runs jobs.py check --changed <unit_file> alone exit 1 listed-file-not-touched; honest exit 0 needed target_files narrowed to unit file alone (queueR57, 2026-12-15)
+- Camera anchor beat-only "b1" with no :<word> exits 0 all three deliverables, type requires <beat_id>:<word> (queueR57, 2026-12-15)
+- Background pointer may name registry asset_path "assets/bg1.png" instead of asset id, exits 0 all three (queueR57, 2026-12-15)
+# Hardening candidates from REV-CUT-CHECK v6 r7 convergence review (queueR57 unit F)
+New holes only, per r-821/r-843: not change lines, verdict stays accept. Each planted for real against the deliverable check commands verbatim with fixture tokens substituted (honest below-cut and at-parity fixtures exit 0 on both deliverables; review_checks selftest 289/289, asset_checks selftest 539/539).
+
+## REV-CUT-CHECK v6
+- Producer body bound-key scan misses two rendered spellings: a code-span body line `lifecycle: CANCELLED` and an HTML-entity body line &#108;ifecycle: CANCELLED both exit 0 in cut-check beside the honest DONE front matter, while bold, blockquote, equals, bracket, heading, list-item, unclosed-second-block and ---- paired-block forms of the same line all exit 3, and the entity spelling inside front matter exit 3 as unparseable YAML. A producer instance rendered as markdown/HTML can still carry a visible contradictory lifecycle in code-span or entity form.
+- Maker fold misses two respellings: reviewer Cyrillic-ghe гun-m (U+0433) and soft-hyphen run<U+00AD>m against maker run-m both exit 0, while fullwidth hyphen, variation selector and ZWJ respellings exit 3. Dot (run.m) and double-dash (run--m) also exit 0 but read as distinct run ids, so they are not counted here.
+- Gap free-text embedded-key scan misses decorated colons: gap lines embedding verdict with a fullwidth colon, a zero-width space before the colon, or an HTML-entity colon (verdict&#58; at-parity) all exit 0 beside verdict below-cut, while equals, bold and bare lowercase failed forms exit 3.
+- Submit-note result gate only negates before the first positive word and misses entity colons: result "checked done but never compared against cut" exit 0 on the full deliverable 2 chain, and result embedding verdict&#58; at-parity exit 0 on the full chain, while fullwidth-colon and zero-width embedded keys exit 3 on the chain (asset_checks note folds them; cut-note alone exit 0 on those two, so the chain, not cut-note, is what refuses them today).
+- Not counted: resolve.beat_ids covering a superset "b1,b2,b3" exit 0 — instance_fill asks for coverage of the span, so a producer covering more beats than the pinned span is legitimate; and duration pins of 100000 exit 0 by stated design (mint-asserted reviewer-only).

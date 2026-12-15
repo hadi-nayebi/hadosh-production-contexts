@@ -126,3 +126,42 @@ Order follows inputs, board grows as pieces finish:
   CAPTURE-JOIN v3 and owner-fixes the 15 change types, new holes keep
   folding into HARDENING.md; on the clean round bring Hadi the plan
   plainly with audio for explicit consent.
+
+## Refinements queueR57 (2026-12-15, census at head e9d50c55)
+- Census: 98 assigned types, accept 90 / change 3 / stale 5
+  (Ravi 39/3/4, Noema 51/0/1), up from 78/15/5 at queueR54. This
+  section supersedes the census, bottleneck, and next-queue lines
+  above; earlier sections stay as dated history, not current state.
+- Change (3, all Ravi types, owner-fix owed by Ravi): ASSET-PLAN v15,
+  OPS-PLAN-HOUR v7, SCENE-FILL v6. Each fix lands as a new version,
+  re-enters as stale, and counts only when a non-maker re-review
+  accepts it under the convergence rule (PRIOR/EDGE lines only).
+- Stale (5): PDF-FRESH-CHECK v9 (queueR57 reviewing),
+  PDF-SEGMENT v10 + PDF-STAMP80 v10 (held wake1758),
+  REV-CUT-CHECK v6 (held wake1738, lock 22:42 UTC) — all Ravi types
+  for Noema review — plus CAPTURE-JOIN v3 (Noema type) awaiting Ravi
+  re-review. Held reviews are not verdicts; they count when landed
+  and read back at remote head.
+- Remaining path to a clean round, in order: (1) land the 5 stale
+  reviews; any flip to change joins the owner-fix queue. (2) Ravi
+  owner-fixes the 3 change types (plus any new flips). (3) Non-maker
+  re-review of each fixed version: prior change lines + regression
+  only, new holes to _plan_jobs/HARDENING.md. (4) Repeat until
+  accept 98/98 at current versions and one full round changes
+  nothing — that round is the Phase 0 exit / catalog-ready stamp.
+  No date or rate is quoted here; recompute the census from fresh
+  git before quoting any of these numbers.
+- Catalog never closed (Hadi, r-838/r-839, restated): 98/98 closes
+  this round, not the catalog. The accepted set is roughly 80% of
+  what the system needs; the 20% is that framing, not a cap or a
+  target to fill. Planning starts when the set converges while the
+  catalog goal stays open; a real gap adds a type the same way —
+  write, cross-review under the convergence rule, accept.
+- Consent gate unchanged and explicit: this outline is proposal
+  only. Phase 0 exit does not start production. The multi-day plan
+  is grounded in the converged job list, measured rates, and
+  workforce, explained plainly to Hadi with audio, and implemented
+  only on his explicit yes. No lane restart, no real instance
+  minting, and no cron-body switch before that yes.
+
+queueR57 landing update (2026-12-15): census recomputed at head 96fb1a0b before this landing was 98 assigned, accept 90 / change 0 / stale 8 (Noema 52/52 accept; all stale Ravi-owned). QueueR57 lands seven more convergence accepts (PDF-FRESH-CHECK v9, BEAT-VISUAL-ADD v9, JSON-REVIEW v7, OPS-COMMS v8, OPS-PLAN-HOUR v9, BL-LIGHT-CAMERA v10, REV-CUT-CHECK v6 if its review accepts), leaving ASSET-PLAN v16 (held wake1808) as the last stale at that head. Recompute before quoting; bumps move stale back up. Phase 0 exit unchanged: stale 0 + change 0 + one round changing nothing, then the multi-day plan goes to Hadi for explicit consent before any lane restart, instance minting, or production.
