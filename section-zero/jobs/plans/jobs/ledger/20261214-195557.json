@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1842-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1842-1214.md",
+   "hq/HQ.json",
+   "jobs/ctx/TLDR-1842-1214.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TLDR-1842-1214.md": [
+    0,
+    496
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: fake claims cleared 41491/41531/41571, 56606 done, 20595 held 58017, 53729 dl19:30, L-855/L-856"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1842-1214 REV-1913-1214",
+  "enqueued_at": 1797292612.4211366
+ },
+ {
+  "job_id": "SYNC-MERGE-1955",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md",
+   "jobs/ctx/57535.md",
+   "jobs/ctx/57749.md",
+   "jobs/ctx/58358.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1955",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/_t_mb.py",
+   "context/units/unit-06/slot_v2/slot_v2.py"
+  ],
+  "lines_added": 622,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -110,9 +110,9 @@ def smoked(name, tint=(0.011, 0.011, 0.011), ecol=(0.60, 0.59, 0.57), edge=0.9, 
     nt.links.new(ad.outputs[0], b.inputs['Emission Strength'])
     return m
 
-CHROME = principled('chrome', (0.74, 0.74, 0.74), rough=0.09, metal=1.0)  # SLOT-PALETTE-U06 fix: darker chrome so dark reflection bands read, not blown white
-SATIN = brushed('satin', (0.54, 0.54, 0.54), rough=0.24)  # SLOT-PALETTE-U06 fix: top panel mid-grey  # SLOT-PALETTE-U06: neutral satin
-BODY = principled('body', (0.35, 0.35, 0.35), rough=0.34, metal=1.0, coat=0.6)  # SLOT-PALETTE-U06: neutral low-sat grey   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
+CHROME = principled('chrome', (0.92, 0.93, 0.95), rough=0.06, metal=1.0)
+SATIN = brushed('satin', (0.66, 0.66, 0.66), rough=0.22)  # SLOT-PALETTE-U06  # SLOT-PALETTE-U06: neutral satin
+BODY = principled('body', (0.30, 0.30, 0.30), rough=0.30, metal=1.0, coat=0.6)  # SLOT-PALETTE-U06: neutral low-sat grey   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
 BODY_LT = principled('body_lt', (0.16, 0.16, 0.16), rough=0.36, metal=1.0, coat=0.5)  # SLOT-PALETTE-U06
 GRAPH = principled('graphite', (0.038, 0.038, 0.038), rough=0.45, metal=0.3)  # SLOT-PALETTE-U06
 CAV = principled('cavity', (0.012, 0.012, 0.014), rough=0.7)
@@ -128,8 +128,8 @@ def smoke_glass():
     for n in list(nt.nodes): nt.nodes.remove(n)
     out = nt.nodes.new('ShaderNodeOutputMaterial'); mix = nt.nodes.new('ShaderNodeMixShader')
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.25, 0.25, 0.25, 1)  # SLOT-PALETTE-U06: neutral smoke tint
-    gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.09  # SLOT-PALETTE-U06 fix: softer glass reflection, no hard diagonal
-    lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.28  # SLOT-PALETTE-U06 fix
+    gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.02
+    lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.12
     ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; ad.inputs[1].default_value = 0.06
     nt.links.new(lw.outputs['Fresnel'], ad.inputs[0]); nt.links.new(ad.outputs[0], mix.inputs['Fac'])
     nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(gl.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs['Surface'])
@@ -156,7 +156,7 @@ def backglow(name, col=(0.62, 0.60, 0.56), strength=0.55):  # SLOT-PALETTE-U06: 
     nt.links.new(em.outputs[0], out.inputs['Surface'])
     return m
 HDRGLOW = backglow('hdrglow', col=(0.62, 0.60, 0.56), strength=0.13)  # SLOT-PALETTE-U06
-BELLYGLOW = backglow('bellyglow', col=(0.62, 0.60, 0.56), strength=0.12)  # SLOT-PALETTE-U06 fix: smoked depth in lower panel  # SLOT-PALETTE-U06
+BELLYGLOW = backglow('bellyglow', col=(0.62, 0.60, 0.56), strength=0.085)  # SLOT-PALETTE-U06  # SLOT-PALETTE-U06
 REDPTR = principled('redptr', (0.6, 0.02, 0.02), rough=0.2, emit=9.0, ecol=(1.0, 0.08, 0.04))   # iter7: brighter payline
 
 def link(o, m):
@@ -487,8 +487,7 @@ def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None
     L.visible_camera = False; L.visible_glossy = True
     return L
 area('key', (0.6, -3.6, 3.4), (math.radians(52), 0, math.radians(-25)), 2.8, 520, (1, 0.97, 0.93), sy=1.8)
-area('fill', (-1.0, -4.5, 0.8), (math.radians(82), 0, math.radians(-30)), 3.0, 175,  # SLOT-PALETTE-U06 fix: lift cabinet side off background
-      (0.96, 0.97, 1.0))  # SLOT-PALETTE-U06
+area('fill', (-1.0, -4.5, 0.8), (math.radians(82), 0, math.radians(-30)), 3.0, 110, (0.96, 0.97, 1.0))  # SLOT-PALETTE-U06
 area('rim', (4.2, 2.6, 2.4), (math.radians(60), 0, math.radians(130)), 1.6, 800, (0.96, 0.97, 1.0), sy=0.5)  # SLOT-PALETTE-U06
 area('rim2', (0.6, 2.8, 2.6), (math.radians(60), 0, math.radians(-150)), 1.6, 380, (0.96, 0.97, 1.0), sy=0.6)  # SLOT-PALETTE-U06
 area('top', (2.0, 0.4, 4.2), (0, 0, 0), 1.6, 120)
