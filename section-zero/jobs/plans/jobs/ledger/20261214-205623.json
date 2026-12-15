@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "ESC-ALARM-DASH-FLAG-20261214-1744-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALARM-DASH-FLAG-20261214-1744-1.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALARM-DASH-FLAG-20261214-1744-1.md": [
+    0,
+    744
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: ack dash-flag-20261214-1744-1 terminal: 55444/55564/55651 all done, HQ ack dispatcher-ack-20261214-2027-59849"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2043 verdict",
+  "enqueued_at": 1797298109.8941922
+ },
+ {
+  "job_id": "SYNC-MERGE-2056",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60371.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2056",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261214-2052__tldr__2052.md",
+   "hq/team_ravi/tldr-20261214-2053__tldr__2053.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
