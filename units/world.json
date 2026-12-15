@@ -200,7 +200,7 @@
     "@minds:end+0.4",
     [
      -100.0,
-     41.76,
+     76.76,
      7.9
     ],
     "hold"
@@ -260,7 +260,7 @@
    [
     "@lookback.Before",
     [
-     -300.0,
+     -300.45,
      6.35,
      -14.0
     ],
@@ -269,18 +269,36 @@
    [
     "@tryit.Try",
     [
-     -300.0,
+     -300.15,
      6.35,
      -14.3
     ],
     "sine"
    ],
    [
+    "@dock.The",
+    [
+     -299.9,
+     6.35,
+     -14.45
+    ],
+    "sine"
+   ],
+   [
     "@horse.Change",
     [
-     -300.0,
+     -299.7,
      6.35,
      -14.6
+    ],
+    "sine"
+   ],
+   [
+    "@horse.post:end",
+    [
+     -299.6,
+     6.35,
+     -14.65
     ],
     "sine"
    ],
@@ -314,9 +332,9 @@
    [
     "@named.learn",
     [
-     -297.0,
+     -296.7,
      6.9,
-     -9.5
+     -8.0
     ],
     "sine",
     "dolly"
@@ -324,18 +342,18 @@
    [
     "@tee.The-0.4",
     [
-     -297.0,
+     -296.7,
      6.9,
-     -10.0
+     -8.5
     ],
     "sine"
    ],
    [
     "@tee.Transformer:end+0.4",
     [
-     -297.0,
+     -296.7,
      6.9,
-     -10.3
+     -8.8
     ],
     "sine"
    ],
@@ -343,8 +361,8 @@
     "@tee:end+0.6",
     [
      -200.0,
-     221.98,
-     109.13
+     131.06,
+     189.57
     ],
     "hold"
    ],
@@ -387,7 +405,7 @@
     "dolly"
    ],
    [
-    150.4,
+    153.0,
     [
      933.12,
      335.5,
@@ -636,7 +654,25 @@
     "sine"
    ],
    [
+    "@dock.The",
+    [
+     -300.0,
+     6.15,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
     "@horse.Change",
+    [
+     -300.0,
+     6.15,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@horse.post:end",
     [
      -300.0,
      6.15,
@@ -674,7 +710,7 @@
    [
     "@named.learn",
     [
-     -297.0,
+     -296.7,
      6.3,
      -20.5
     ],
@@ -683,7 +719,7 @@
    [
     "@tee.The-0.4",
     [
-     -297.0,
+     -296.7,
      6.3,
      -20.5
     ],
@@ -692,7 +728,7 @@
    [
     "@tee.Transformer:end+0.4",
     [
-     -297.0,
+     -296.7,
      6.3,
      -20.5
     ],
@@ -744,7 +780,7 @@
     "sine"
    ],
    [
-    150.4,
+    153.0,
     [
      950,
      340,
@@ -1250,6 +1286,24 @@
      0.65
     ],
     [
+     "@tenfold.So",
+     0.65
+    ],
+    [
+     "@tenfold.So+1.5",
+     0.38,
+     "inout"
+    ],
+    [
+     "@where.So",
+     0.38
+    ],
+    [
+     "@where.So+1.5",
+     0.65,
+     "inout"
+    ],
+    [
      "@stream.Tokens",
      0.65
     ],
@@ -1257,11 +1311,20 @@
      "@stream.stream:end",
      0.95,
      "inout"
+    ],
+    [
+     "@series.In",
+     0.95
+    ],
+    [
+     "@series.predicting",
+     0.0,
+     "inout"
     ]
    ],
    "tint": "#ead2a6",
    "tintHot": "#f6e9cf",
-   "gain_why": "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them",
+   "gain_why": "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them; act 4: the month's streams fade out while the river stands for the time line, so the line ends at 'today' (round 5 review and round 6 stills: seen from 1.2 km, the streams falling into the act 2 street start where the river ends and read as a steep rise, even at a third of their brightness)",
    "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
    "start": {
     "kind": "ball",
@@ -1412,7 +1475,7 @@
     },
     {
      "id": "num_back",
-     "at": "@token.token",
+     "at": "@token.is",
      "mode": "flock",
      "agents": {
       "phase": "num"
@@ -1428,7 +1491,7 @@
       80
      ],
      "alpha": 1,
-     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) when the next idea starts"
+     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) once the next idea has been named ('A token is'), so the number stays whole for 2.5 s, the reading time of two words (round 5 review: readable only about 1.5 s)"
     },
     {
      "id": "tiles",
@@ -1659,7 +1722,7 @@
       ],
       "steps": 10.7
      },
-     "stagger": 4.54,
+     "stagger": 4.83,
      "tint": 1,
      "tintFade": 0.25,
      "arrive": 0.8,
@@ -2386,9 +2449,9 @@
        0.45
       ]
      ],
-     "speed": 180.9,
-     "transit": 4.542,
-     "transit_why": "every stream takes the same 4.54 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken",
+     "speed": 169.8,
+     "transit": 4.77,
+     "transit_why": "every stream takes the same 4.77 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken",
      "slow": {
       "last": 80.0,
       "speed": 8.0
@@ -2403,7 +2466,7 @@
      "tint": 0,
      "tintFade": 0.6,
      "share_why": "the four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads",
-     "speed_why": "one speed profile for every stream (181 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 521 m, from 'and' at 34.67 s to 39.22 s)",
+     "speed_why": "one speed profile for every stream (170 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 521 m, from 'and' at 36.37 s to 41.14 s)",
      "widthAlong_why": "each stream narrows to 45% as it enters a window: the same density through a smaller opening",
      "loop_why": "the month's tokens keep working: once through, a mote starts again at the sky end, so the city never runs dry",
      "tint_why": "at work they are tokens again: the cream count-colour of the comparison fades back to amber as they leave",
@@ -2463,7 +2526,31 @@
    "size": 0.8,
    "streak": 0.036,
    "maxStreak": 2,
-   "gain": 0.5,
+   "gain": [
+    [
+     0,
+     0.5
+    ],
+    [
+     "@tenfold.So",
+     0.5
+    ],
+    [
+     "@tenfold.So+1.5",
+     0.34,
+     "inout"
+    ],
+    [
+     "@where.So",
+     0.34
+    ],
+    [
+     "@where.So+1.5",
+     0.5,
+     "inout"
+    ]
+   ],
+   "gain_why": "eased while packed into its cube, as the amber cube is, so it reads as cream, not white",
    "color_why": "cream, not white: it must read as paper-coloured text next to the amber tokens without blooming to white",
    "why": "Text written by people: the same mote, in cream. It rises from the city's windows (people write it), never from the sky.",
    "start": {
@@ -2508,7 +2595,7 @@
      "order": {
       "by": "index"
      },
-     "stagger": 2.6,
+     "stagger": 1.6,
      "alpha": 1,
      "fade": 0.6,
      "center": [
@@ -2523,11 +2610,11 @@
      ],
      "flock": {
       "speed": [
-       22,
-       30
+       30,
+       40
       ]
      },
-     "speed_why": "the rise is 100 m in about 4 s: faster than the swarm cruises, because it is a climb",
+     "speed_why": "the climb is fast and short (round 6: at 22-30 m/s over 2.6 s the last motes were still climbing in a column as the cube formed), so the motes have gathered as a swarm before 'So'",
      "why": "S6: people's public text rises out of the windows (one after another over 2.6 s) and gathers as a swarm west of (left of) the month: it was written earlier"
     },
     {
@@ -2570,12 +2657,13 @@
        -250
       ]
      },
-     "stagger": 0.5,
-     "arrive": 0.8,
+     "stagger": 0.0,
+     "arrive": 2.0,
      "sway": 0.15,
      "swayRate": 0.25,
      "alpha": 1,
      "release": 3,
+     "arrive_why": "round 6 (review: at 'So' the swarm left nearest-first and crossed the frame as one diagonal lane, a stream): every mote leaves at once and settles over 2 s, so the swarm rises as one body and closes into the cube where it arrives (agents and cells are matched left to right, so no two paths cross)",
      "why": "S7: people's text gathers into a cube with the same 3 m spacing: 562 motes, about a tenth of the month's 6,000"
     },
     {
@@ -2710,7 +2798,7 @@
    "size": 0.5,
    "streak": 0.036,
    "maxStreak": 2,
-   "t0": 37.56,
+   "t0": 39.62,
    "gain": [
     [
      0,
@@ -2768,7 +2856,7 @@
    "phases": [
     {
      "id": "flow0",
-     "at": 38.56,
+     "at": 40.62,
      "mode": "stream",
      "agents": [
       0,
@@ -5510,7 +5598,7 @@
    "streak": 0.015,
    "maxStreak": 0.6,
    "gain": 0.9,
-   "t0": 85.26,
+   "t0": 88.17,
    "near": [
     [
      0,
@@ -5525,630 +5613,21 @@
     "kind": "ball",
     "center": [
      -300.0,
-     7.051,
+     6.315,
      -20.4
     ],
-    "radius": 0.2,
+    "radius": 0.6,
     "alpha": 0
    },
    "phases": [
     {
-     "id": "attA",
-     "at": "@lookback.look",
-     "mode": "stream",
-     "agents": [
-      0,
-      1200
-     ],
-     "paths": [
-      {
-       "points": [
-        [
-         -301.578,
-         6.447,
-         -20.4
-        ],
-        [
-         -301.341,
-         6.953,
-         -20.25
-        ],
-        [
-         -299.996,
-         7.366,
-         -19.77
-        ],
-        [
-         -298.652,
-         6.953,
-         -20.25
-        ],
-        [
-         -298.415,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 3,
-       "word": "Once",
-       "why": "from 'Once' to the blank: share 3"
-      },
-      {
-       "points": [
-        [
-         -300.585,
-         6.447,
-         -20.4
-        ],
-        [
-         -300.422,
-         6.854,
-         -20.25
-        ],
-        [
-         -299.5,
-         7.188,
-         -19.89
-        ],
-        [
-         -298.578,
-         6.854,
-         -20.25
-        ],
-        [
-         -298.415,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 2,
-       "word": "upon",
-       "why": "from 'upon' to the blank: share 2"
-      },
-      {
-       "points": [
-        [
-         -299.948,
-         6.447,
-         -20.4
-        ],
-        [
-         -299.833,
-         6.791,
-         -20.25
-        ],
-        [
-         -299.182,
-         7.073,
-         -19.966
-        ],
-        [
-         -298.53,
-         6.791,
-         -20.25
-        ],
-        [
-         -298.415,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "a",
-       "why": "from 'a' to the blank: share 1"
-      },
-      {
-       "points": [
-        [
-         -299.357,
-         6.447,
-         -20.4
-        ],
-        [
-         -299.286,
-         6.733,
-         -20.25
-        ],
-        [
-         -298.886,
-         6.967,
-         -20.037
-        ],
-        [
-         -298.486,
-         6.733,
-         -20.25
-        ],
-        [
-         -298.415,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 5,
-       "word": "time",
-       "why": "from 'time' to the blank: share 5"
-      }
-     ],
-     "lanes": 5,
-     "radius": 0.035,
-     "speed": 1.6,
-     "loop": true,
-     "edge": 0.06,
-     "arrive": 0.1,
-     "alpha": 1,
-     "why": "S22 'which earlier words mattered': attention as work, so as streams; each word's stream width is its share"
-    },
-    {
-     "id": "offA",
-     "at": "@tryit.Try",
-     "mode": "form",
-     "keep": true,
-     "agents": {
-      "phase": "attA"
-     },
-     "shape": {
-      "kind": "ball",
-      "center": [
-       0,
-       0,
-       0
-      ],
-      "radius": 1
-     },
-     "alpha": 0,
-     "fade": 0.25,
-     "why": "the first sentence is wiped from the glass; its streams fade where they are"
-    },
-    {
-     "id": "attB",
-     "at": "@dock.boat",
-     "mode": "stream",
-     "agents": [
-      0,
-      1200
-     ],
-     "paths": [
-      {
-       "points": [
-        [
-         -302.179,
-         6.447,
-         -20.4
-        ],
-        [
-         -301.881,
-         7.033,
-         -20.25
-        ],
-        [
-         -300.189,
-         7.513,
-         -19.673
-        ],
-        [
-         -298.498,
-         7.033,
-         -20.25
-        ],
-        [
-         -298.2,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "I",
-       "why": "from 'I' to the blank: share 1"
-      },
-      {
-       "points": [
-        [
-         -301.674,
-         6.447,
-         -20.4
-        ],
-        [
-         -301.413,
-         6.983,
-         -20.25
-        ],
-        [
-         -299.937,
-         7.422,
-         -19.733
-        ],
-        [
-         -298.461,
-         6.983,
-         -20.25
-        ],
-        [
-         -298.2,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 3,
-       "word": "tied",
-       "why": "from 'tied' to the blank: share 3"
-      },
-      {
-       "points": [
-        [
-         -300.971,
-         6.447,
-         -20.4
-        ],
-        [
-         -300.763,
-         6.914,
-         -20.25
-        ],
-        [
-         -299.586,
-         7.296,
-         -19.817
-        ],
-        [
-         -298.408,
-         6.914,
-         -20.25
-        ],
-        [
-         -298.2,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "my",
-       "why": "from 'my' to the blank: share 1"
-      },
-      {
-       "points": [
-        [
-         -300.229,
-         6.447,
-         -20.4
-        ],
-        [
-         -300.077,
-         6.84,
-         -20.25
-        ],
-        [
-         -299.214,
-         7.162,
-         -19.907
-        ],
-        [
-         -298.352,
-         6.84,
-         -20.25
-        ],
-        [
-         -298.2,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 9,
-       "word": "boat",
-       "why": "from 'boat' to the blank: share 9"
-      },
-      {
-       "points": [
-        [
-         -299.582,
-         6.447,
-         -20.4
-        ],
-        [
-         -299.478,
-         6.776,
-         -20.25
-        ],
-        [
-         -298.891,
-         7.046,
-         -19.984
-        ],
-        [
-         -298.304,
-         6.776,
-         -20.25
-        ],
-        [
-         -298.2,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 2,
-       "word": "at",
-       "why": "from 'at' to the blank: share 2"
-      },
-      {
-       "points": [
-        [
-         -299.03,
-         6.447,
-         -20.4
-        ],
-        [
-         -298.968,
-         6.722,
-         -20.25
-        ],
-        [
-         -298.615,
-         6.946,
-         -20.05
-        ],
-        [
-         -298.262,
-         6.722,
-         -20.25
-        ],
-        [
-         -298.2,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "the",
-       "why": "from 'the' to the blank: share 1"
-      }
-     ],
-     "lanes": 5,
-     "radius": 0.035,
-     "speed": 1.6,
-     "loop": true,
-     "edge": 0.06,
-     "arrive": 0.1,
-     "alpha": 1,
-     "why": "S22 'the word boat points to dock': the widest stream runs from 'boat' (share 9 of 17)"
-    },
-    {
-     "id": "attC",
-     "at": "@horse.horse",
-     "mode": "stream",
-     "agents": {
-      "phase": "attB"
-     },
-     "paths": [
-      {
-       "points": [
-        [
-         -302.179,
-         6.447,
-         -20.4
-        ],
-        [
-         -301.864,
-         7.055,
-         -20.25
-        ],
-        [
-         -300.079,
-         7.553,
-         -19.646
-        ],
-        [
-         -298.295,
-         7.055,
-         -20.25
-        ],
-        [
-         -297.98,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "I",
-       "why": "from 'I' to the blank: share 1"
-      },
-      {
-       "points": [
-        [
-         -301.674,
-         6.447,
-         -20.4
-        ],
-        [
-         -301.397,
-         7.005,
-         -20.25
-        ],
-        [
-         -299.827,
-         7.462,
-         -19.707
-        ],
-        [
-         -298.257,
-         7.005,
-         -20.25
-        ],
-        [
-         -297.98,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 4,
-       "word": "tied",
-       "why": "from 'tied' to the blank: share 4"
-      },
-      {
-       "points": [
-        [
-         -300.971,
-         6.447,
-         -20.4
-        ],
-        [
-         -300.747,
-         6.936,
-         -20.25
-        ],
-        [
-         -299.476,
-         7.335,
-         -19.791
-        ],
-        [
-         -298.204,
-         6.936,
-         -20.25
-        ],
-        [
-         -297.98,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "my",
-       "why": "from 'my' to the blank: share 1"
-      },
-      {
-       "points": [
-        [
-         -300.119,
-         6.447,
-         -20.4
-        ],
-        [
-         -299.959,
-         6.851,
-         -20.25
-        ],
-        [
-         -299.05,
-         7.182,
-         -19.893
-        ],
-        [
-         -298.14,
-         6.851,
-         -20.25
-        ],
-        [
-         -297.98,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 9,
-       "word": "horse",
-       "why": "from 'horse' to the blank: share 9"
-      },
-      {
-       "points": [
-        [
-         -299.363,
-         6.447,
-         -20.4
-        ],
-        [
-         -299.259,
-         6.776,
-         -20.25
-        ],
-        [
-         -298.672,
-         7.046,
-         -19.984
-        ],
-        [
-         -298.084,
-         6.776,
-         -20.25
-        ],
-        [
-         -297.98,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 2,
-       "word": "at",
-       "why": "from 'at' to the blank: share 2"
-      },
-      {
-       "points": [
-        [
-         -298.81,
-         6.447,
-         -20.4
-        ],
-        [
-         -298.748,
-         6.722,
-         -20.25
-        ],
-        [
-         -298.395,
-         6.946,
-         -20.05
-        ],
-        [
-         -298.042,
-         6.722,
-         -20.25
-        ],
-        [
-         -297.98,
-         6.447,
-         -20.4
-        ]
-       ],
-       "share": 1,
-       "word": "the",
-       "why": "from 'the' to the blank: share 1"
-      }
-     ],
-     "lanes": 5,
-     "radius": 0.035,
-     "speed": 1.6,
-     "loop": true,
-     "edge": 0.06,
-     "arrive": 0.1,
-     "alpha": 1,
-     "why": "S22 'change boat to horse': the streams start again from the new words; 'tied' gains (one ties a horse to a post)"
-    },
-    {
-     "id": "offC",
-     "at": "@tested.Tested",
-     "mode": "form",
-     "keep": true,
-     "agents": {
-      "phase": "attC"
-     },
-     "shape": {
-      "kind": "ball",
-      "center": [
-       0,
-       0,
-       0
-      ],
-      "radius": 1
-     },
-     "alpha": 0,
-     "fade": 0.25,
-     "why": "the glass clears for the translations"
-    },
-    {
      "id": "tf",
      "at": "@named.Transformer",
      "mode": "form",
-     "agents": {
-      "phase": "attC"
-     },
+     "agents": [
+      0,
+      1200
+     ],
      "shape": {
       "kind": "points",
       "points": [
@@ -15172,11 +14651,11 @@
      "sway": 0.02,
      "swayRate": 0.3,
      "alpha": 1,
-     "fade": 0.3,
-     "why": "S24 'the Transformer was born': the motes that did the attending gather into it beside the window (form: a stated fact), two towers of six layers, the paper's encoder and decoder"
+     "fade": 0.6,
+     "why": "S24 'the Transformer was born': motes leave the glass where the attention was drawn and gather into it beside the window (form: a stated fact), two towers of six layers, the paper's encoder and decoder"
     }
    ],
-   "why": "Attention, drawn as the token stream's own grammar at the scale of one sentence: streams of amber motes between words on the glass.",
+   "why": "The motes of the first Transformer: they leave the glass, where attention was drawn as arcs, and form the two towers (round 6: the sentence-scale streams are now arcs in the glass's plane).",
    "flock": {
     "k": 7,
     "cell": 9,
@@ -15207,7 +14686,7 @@
    "streak": 0.03,
    "maxStreak": 2.0,
    "gain": 0.6,
-   "t0": 110.28,
+   "t0": 111.87,
    "near": [
     [
      0,
@@ -15651,7 +15130,7 @@
     "radius": 0.1,
     "alpha": 0
    },
-   "t0": 136.38,
+   "t0": 138.82,
    "flock": {
     "k": 7,
     "cell": 9,
@@ -15672,7 +15151,7 @@
    "phases": [
     {
      "id": "park",
-     "at": 136.38,
+     "at": 138.82,
      "mode": "form",
      "agents": [
       0,
@@ -15696,7 +15175,7 @@
     },
     {
      "id": "p",
-     "at": "@simple.begin",
+     "at": "@along:end+0.3",
      "mode": "form",
      "agents": [
       0,
@@ -15713,11 +15192,11 @@
       ]
      },
      "alpha": 1,
-     "fade": 1.2,
+     "fade": 0.8,
      "arrive": 1.0,
      "sway": 0.25,
      "size": 6,
-     "why": "S28: from 'begin' (so it is there by 'a question that sounds simple'; round 5 review: starting on 'question' left the sky empty for a second) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"
+     "why": "S28: from the cut itself (round 6: fading in on 'begin' left the sky empty for the first 0.8 s after the cut; the river shot ends on the stream's bright head, so the cut lands on one bright token, alone) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"
     }
    ],
    "core": 0.3,
@@ -15761,7 +15240,7 @@
   },
   {
    "id": "frame1",
-   "asset": "window_frame_soft",
+   "asset": "window_frame_shop_soft",
    "at": [
     771.05,
     10.6,
@@ -15773,7 +15252,7 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on",
+   "why": "a shop window's frame, one pane with no transom (round 6: a transom bar ran between the two lines of each question): the glass is a surface the words are written on",
    "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
@@ -15794,7 +15273,7 @@
   },
   {
    "id": "frame2",
-   "asset": "window_frame_soft",
+   "asset": "window_frame_shop_soft",
    "at": [
     778.95,
     10.6,
@@ -15806,7 +15285,7 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on",
+   "why": "a shop window's frame, one pane with no transom (round 6: a transom bar ran between the two lines of each question): the glass is a surface the words are written on",
    "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
@@ -15827,7 +15306,7 @@
   },
   {
    "id": "frame3",
-   "asset": "window_frame_soft",
+   "asset": "window_frame_shop_soft",
    "at": [
     771.05,
     6.0,
@@ -15839,7 +15318,7 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on",
+   "why": "a shop window's frame, one pane with no transom (round 6: a transom bar ran between the two lines of each question): the glass is a surface the words are written on",
    "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
@@ -15860,7 +15339,7 @@
   },
   {
    "id": "frame4",
-   "asset": "window_frame_soft",
+   "asset": "window_frame_shop_soft",
    "at": [
     778.95,
     6.0,
@@ -15872,7 +15351,7 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on",
+   "why": "a shop window's frame, one pane with no transom (round 6: a transom bar ran between the two lines of each question): the glass is a surface the words are written on",
    "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
@@ -15968,7 +15447,7 @@
   },
   {
    "id": "frame17",
-   "asset": "window_frame_soft",
+   "asset": "window_frame_shop_soft",
    "at": [
     -300.0,
     6.0,
@@ -15980,7 +15459,7 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "the same window frame as act 2: the glass is a surface the words are written on",
+   "why": "the same one-pane frame as act 2 (round 6: the transom bar crossed the paper's title, 'Attention Is', as the camera pushed in): the glass is a surface the words are written on",
    "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   }
  ],

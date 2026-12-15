@@ -7,7 +7,7 @@
 # snap to the real take when it lands.
 import json, os, re, sys, wave
 ROOT = '/home/claude/q4/wt/'
-TAKE = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'assets/voice/Quadrillion-v4-take01-words.json'
+TAKE = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'assets/voice/Quadrillion-v4-take01-paced-words.json'  # take01, re-paced by meaning (tools/author/take_pace_v4.py)
 LEAD = 1.6   # the first token moves 1.6 s before the first word (unchanged from round 3)
 IDS = [  # (id, why the line is its own cue)
  ("hook", "the fact"), ("token", "what a token is"), ("google", "whose count"), ("growth", "how fast it grew"),
@@ -77,6 +77,7 @@ C = {"about": ("The cue sheet (v4): one continuous take in Hadi's cloned voice, 
      "provisional": prov, "take_duration": round(dur, 3),
      "transcript": {"published_words": 336, "v4_words": sum(len(o[3]) for o in out),
                     "why": "v4 softens the script (plan/SOFT.md): it talks with the viewer, explains before it impresses, and ends on the next film's question"},
+     "pacing": (take or {}).get("pacing"),
      "lines": lines}
 json.dump(C, open(ROOT + 'cues.json', 'w'), indent=1, ensure_ascii=False)
 print('lines', len(lines), 'words', C['transcript']['v4_words'], 'take', round(dur, 2), 's', 'provisional' if prov else 'REAL', 'film end of speech', round(LEAD + out[-1][3][-1]['e'], 2))

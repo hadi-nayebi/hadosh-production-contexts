@@ -1,0 +1,2229 @@
+{
+ "request": "s-claude-q4-005",
+ "take": "v4-take01",
+ "audio": "Quadrillion-v4-take01-paced.flac",
+ "sha256": "464642ea4ad94ef69ebaffdc242d5fd201b62605c27655ca36c6141ade767d6c",
+ "sample_rate": 48000,
+ "duration": 145.722,
+ "method": "Estimated word boundaries from local wav2vec2 CTC forced alignment to each spoken span. Times are seconds from the start of the final master.",
+ "words": [
+  {
+   "word": "Did",
+   "start": 0.0,
+   "end": 0.125
+  },
+  {
+   "word": "you",
+   "start": 0.18,
+   "end": 0.245
+  },
+  {
+   "word": "know?",
+   "start": 0.28,
+   "end": 0.525
+  },
+  {
+   "word": "Every",
+   "start": 1.397,
+   "end": 1.582
+  },
+  {
+   "word": "month,",
+   "start": 1.637,
+   "end": 1.842
+  },
+  {
+   "word": "about",
+   "start": 2.117,
+   "end": 2.322
+  },
+  {
+   "word": "three",
+   "start": 2.397,
+   "end": 2.582
+  },
+  {
+   "word": "point",
+   "start": 2.637,
+   "end": 2.842
+  },
+  {
+   "word": "two",
+   "start": 2.897,
+   "end": 3.002
+  },
+  {
+   "word": "quadrillion",
+   "start": 3.077,
+   "end": 3.622
+  },
+  {
+   "word": "tokens",
+   "start": 3.697,
+   "end": 4.062
+  },
+  {
+   "word": "are",
+   "start": 4.117,
+   "end": 4.182
+  },
+  {
+   "word": "processed.",
+   "start": 4.237,
+   "end": 4.742
+  },
+  {
+   "word": "A",
+   "start": 5.867,
+   "end": 5.892
+  },
+  {
+   "word": "token",
+   "start": 5.967,
+   "end": 6.252
+  },
+  {
+   "word": "is",
+   "start": 6.327,
+   "end": 6.392
+  },
+  {
+   "word": "a",
+   "start": 6.467,
+   "end": 6.492
+  },
+  {
+   "word": "small",
+   "start": 6.567,
+   "end": 6.832
+  },
+  {
+   "word": "piece",
+   "start": 6.907,
+   "end": 7.092
+  },
+  {
+   "word": "of",
+   "start": 7.167,
+   "end": 7.212
+  },
+  {
+   "word": "text:",
+   "start": 7.267,
+   "end": 7.532
+  },
+  {
+   "word": "a",
+   "start": 7.927,
+   "end": 7.952
+  },
+  {
+   "word": "short",
+   "start": 8.027,
+   "end": 8.232
+  },
+  {
+   "word": "word,",
+   "start": 8.347,
+   "end": 8.552
+  },
+  {
+   "word": "or",
+   "start": 8.747,
+   "end": 8.812
+  },
+  {
+   "word": "part",
+   "start": 8.887,
+   "end": 9.092
+  },
+  {
+   "word": "of",
+   "start": 9.147,
+   "end": 9.192
+  },
+  {
+   "word": "a",
+   "start": 9.267,
+   "end": 9.292
+  },
+  {
+   "word": "longer",
+   "start": 9.327,
+   "end": 9.612
+  },
+  {
+   "word": "one.",
+   "start": 9.747,
+   "end": 9.832
+  },
+  {
+   "word": "And",
+   "start": 10.55,
+   "end": 10.615
+  },
+  {
+   "word": "that",
+   "start": 10.67,
+   "end": 10.815
+  },
+  {
+   "word": "is",
+   "start": 10.89,
+   "end": 10.955
+  },
+  {
+   "word": "just",
+   "start": 11.03,
+   "end": 11.215
+  },
+  {
+   "word": "Google,",
+   "start": 11.27,
+   "end": 11.615
+  },
+  {
+   "word": "by",
+   "start": 11.87,
+   "end": 11.975
+  },
+  {
+   "word": "its",
+   "start": 12.07,
+   "end": 12.175
+  },
+  {
+   "word": "own",
+   "start": 12.25,
+   "end": 12.355
+  },
+  {
+   "word": "count.",
+   "start": 12.45,
+   "end": 12.695
+  },
+  {
+   "word": "In",
+   "start": 13.469,
+   "end": 13.514
+  },
+  {
+   "word": "two",
+   "start": 13.629,
+   "end": 13.754
+  },
+  {
+   "word": "years,",
+   "start": 13.849,
+   "end": 14.114
+  },
+  {
+   "word": "that",
+   "start": 14.449,
+   "end": 14.614
+  },
+  {
+   "word": "monthly",
+   "start": 14.709,
+   "end": 15.014
+  },
+  {
+   "word": "number",
+   "start": 15.069,
+   "end": 15.294
+  },
+  {
+   "word": "grew",
+   "start": 15.369,
+   "end": 15.534
+  },
+  {
+   "word": "more",
+   "start": 15.629,
+   "end": 15.774
+  },
+  {
+   "word": "than",
+   "start": 15.809,
+   "end": 15.934
+  },
+  {
+   "word": "three",
+   "start": 16.009,
+   "end": 16.194
+  },
+  {
+   "word": "hundred",
+   "start": 16.229,
+   "end": 16.434
+  },
+  {
+   "word": "times.",
+   "start": 16.489,
+   "end": 16.794
+  },
+  {
+   "word": "How",
+   "start": 17.79,
+   "end": 17.895
+  },
+  {
+   "word": "much",
+   "start": 17.99,
+   "end": 18.175
+  },
+  {
+   "word": "is",
+   "start": 18.35,
+   "end": 18.415
+  },
+  {
+   "word": "that?",
+   "start": 18.49,
+   "end": 18.675
+  },
+  {
+   "word": "All",
+   "start": 19.703,
+   "end": 19.808
+  },
+  {
+   "word": "the",
+   "start": 19.883,
+   "end": 19.948
+  },
+  {
+   "word": "usable",
+   "start": 20.063,
+   "end": 20.388
+  },
+  {
+   "word": "public",
+   "start": 20.463,
+   "end": 20.748
+  },
+  {
+   "word": "text",
+   "start": 20.803,
+   "end": 21.048
+  },
+  {
+   "word": "people",
+   "start": 21.123,
+   "end": 21.388
+  },
+  {
+   "word": "have",
+   "start": 21.463,
+   "end": 21.588
+  },
+  {
+   "word": "ever",
+   "start": 21.663,
+   "end": 21.808
+  },
+  {
+   "word": "written",
+   "start": 21.863,
+   "end": 22.128
+  },
+  {
+   "word": "is",
+   "start": 22.363,
+   "end": 22.428
+  },
+  {
+   "word": "estimated",
+   "start": 22.543,
+   "end": 22.988
+  },
+  {
+   "word": "at",
+   "start": 23.103,
+   "end": 23.148
+  },
+  {
+   "word": "about",
+   "start": 23.203,
+   "end": 23.408
+  },
+  {
+   "word": "three",
+   "start": 23.483,
+   "end": 23.668
+  },
+  {
+   "word": "hundred",
+   "start": 23.743,
+   "end": 23.968
+  },
+  {
+   "word": "trillion",
+   "start": 24.063,
+   "end": 24.388
+  },
+  {
+   "word": "tokens.",
+   "start": 24.483,
+   "end": 24.888
+  },
+  {
+   "word": "So",
+   "start": 25.941,
+   "end": 26.026
+  },
+  {
+   "word": "in",
+   "start": 26.141,
+   "end": 26.186
+  },
+  {
+   "word": "one",
+   "start": 26.321,
+   "end": 26.406
+  },
+  {
+   "word": "month,",
+   "start": 26.481,
+   "end": 26.666
+  },
+  {
+   "word": "Google",
+   "start": 26.961,
+   "end": 27.286
+  },
+  {
+   "word": "alone",
+   "start": 27.341,
+   "end": 27.626
+  },
+  {
+   "word": "works",
+   "start": 27.741,
+   "end": 27.946
+  },
+  {
+   "word": "through",
+   "start": 27.981,
+   "end": 28.166
+  },
+  {
+   "word": "more",
+   "start": 28.201,
+   "end": 28.346
+  },
+  {
+   "word": "than",
+   "start": 28.381,
+   "end": 28.486
+  },
+  {
+   "word": "ten",
+   "start": 28.581,
+   "end": 28.746
+  },
+  {
+   "word": "times",
+   "start": 28.841,
+   "end": 29.106
+  },
+  {
+   "word": "that.",
+   "start": 29.181,
+   "end": 29.346
+  },
+  {
+   "word": "Much",
+   "start": 30.287,
+   "end": 30.452
+  },
+  {
+   "word": "of",
+   "start": 30.507,
+   "end": 30.552
+  },
+  {
+   "word": "it",
+   "start": 30.627,
+   "end": 30.672
+  },
+  {
+   "word": "is",
+   "start": 30.747,
+   "end": 30.812
+  },
+  {
+   "word": "the",
+   "start": 30.867,
+   "end": 30.952
+  },
+  {
+   "word": "same",
+   "start": 31.007,
+   "end": 31.212
+  },
+  {
+   "word": "text,",
+   "start": 31.307,
+   "end": 31.572
+  },
+  {
+   "word": "passing",
+   "start": 31.987,
+   "end": 32.352
+  },
+  {
+   "word": "through",
+   "start": 32.387,
+   "end": 32.592
+  },
+  {
+   "word": "again",
+   "start": 32.667,
+   "end": 32.912
+  },
+  {
+   "word": "and",
+   "start": 32.967,
+   "end": 33.072
+  },
+  {
+   "word": "again.",
+   "start": 33.107,
+   "end": 33.412
+  },
+  {
+   "word": "So",
+   "start": 34.774,
+   "end": 34.879
+  },
+  {
+   "word": "where",
+   "start": 34.934,
+   "end": 35.099
+  },
+  {
+   "word": "does",
+   "start": 35.154,
+   "end": 35.299
+  },
+  {
+   "word": "it",
+   "start": 35.374,
+   "end": 35.419
+  },
+  {
+   "word": "all",
+   "start": 35.534,
+   "end": 35.639
+  },
+  {
+   "word": "go?",
+   "start": 35.714,
+   "end": 35.979
+  },
+  {
+   "word": "Each",
+   "start": 36.829,
+   "end": 36.994
+  },
+  {
+   "word": "token",
+   "start": 37.109,
+   "end": 37.434
+  },
+  {
+   "word": "is",
+   "start": 37.509,
+   "end": 37.594
+  },
+  {
+   "word": "part",
+   "start": 37.669,
+   "end": 37.874
+  },
+  {
+   "word": "of",
+   "start": 37.929,
+   "end": 37.974
+  },
+  {
+   "word": "a",
+   "start": 38.029,
+   "end": 38.054
+  },
+  {
+   "word": "small",
+   "start": 38.129,
+   "end": 38.434
+  },
+  {
+   "word": "job.",
+   "start": 38.549,
+   "end": 38.834
+  },
+  {
+   "word": "A",
+   "start": 39.594,
+   "end": 39.619
+  },
+  {
+   "word": "search",
+   "start": 39.694,
+   "end": 39.919
+  },
+  {
+   "word": "comes",
+   "start": 40.014,
+   "end": 40.239
+  },
+  {
+   "word": "back",
+   "start": 40.314,
+   "end": 40.539
+  },
+  {
+   "word": "as",
+   "start": 40.774,
+   "end": 40.839
+  },
+  {
+   "word": "a",
+   "start": 40.954,
+   "end": 40.979
+  },
+  {
+   "word": "written",
+   "start": 41.034,
+   "end": 41.339
+  },
+  {
+   "word": "answer.",
+   "start": 41.474,
+   "end": 41.779
+  },
+  {
+   "word": "A",
+   "start": 42.41,
+   "end": 42.435
+  },
+  {
+   "word": "voice",
+   "start": 42.49,
+   "end": 42.735
+  },
+  {
+   "word": "becomes",
+   "start": 42.79,
+   "end": 43.115
+  },
+  {
+   "word": "text;",
+   "start": 43.21,
+   "end": 43.475
+  },
+  {
+   "word": "a",
+   "start": 43.79,
+   "end": 43.815
+  },
+  {
+   "word": "long",
+   "start": 43.89,
+   "end": 44.115
+  },
+  {
+   "word": "document,",
+   "start": 44.19,
+   "end": 44.675
+  },
+  {
+   "word": "a",
+   "start": 44.97,
+   "end": 44.995
+  },
+  {
+   "word": "summary.",
+   "start": 45.07,
+   "end": 45.435
+  },
+  {
+   "word": "A",
+   "start": 46.073,
+   "end": 46.098
+  },
+  {
+   "word": "sentence",
+   "start": 46.153,
+   "end": 46.538
+  },
+  {
+   "word": "written",
+   "start": 46.593,
+   "end": 46.878
+  },
+  {
+   "word": "in",
+   "start": 46.933,
+   "end": 46.978
+  },
+  {
+   "word": "one",
+   "start": 47.153,
+   "end": 47.238
+  },
+  {
+   "word": "language",
+   "start": 47.293,
+   "end": 47.678
+  },
+  {
+   "word": "is",
+   "start": 47.773,
+   "end": 47.878
+  },
+  {
+   "word": "read",
+   "start": 47.973,
+   "end": 48.198
+  },
+  {
+   "word": "in",
+   "start": 48.393,
+   "end": 48.438
+  },
+  {
+   "word": "another.",
+   "start": 48.533,
+   "end": 48.838
+  },
+  {
+   "word": "Electricity",
+   "start": 49.853,
+   "end": 50.419
+  },
+  {
+   "word": "became",
+   "start": 50.514,
+   "end": 50.838
+  },
+  {
+   "word": "a",
+   "start": 50.894,
+   "end": 50.919
+  },
+  {
+   "word": "general",
+   "start": 51.014,
+   "end": 51.319
+  },
+  {
+   "word": "kind",
+   "start": 51.413,
+   "end": 51.618
+  },
+  {
+   "word": "of",
+   "start": 51.673,
+   "end": 51.718
+  },
+  {
+   "word": "energy:",
+   "start": 51.813,
+   "end": 52.139
+  },
+  {
+   "word": "one",
+   "start": 52.853,
+   "end": 52.959
+  },
+  {
+   "word": "current",
+   "start": 53.033,
+   "end": 53.319
+  },
+  {
+   "word": "could",
+   "start": 53.394,
+   "end": 53.559
+  },
+  {
+   "word": "light",
+   "start": 53.593,
+   "end": 53.779
+  },
+  {
+   "word": "a",
+   "start": 53.834,
+   "end": 53.858
+  },
+  {
+   "word": "room",
+   "start": 53.913,
+   "end": 54.099
+  },
+  {
+   "word": "or",
+   "start": 54.273,
+   "end": 54.358
+  },
+  {
+   "word": "run",
+   "start": 54.413,
+   "end": 54.559
+  },
+  {
+   "word": "a",
+   "start": 54.614,
+   "end": 54.639
+  },
+  {
+   "word": "factory.",
+   "start": 54.694,
+   "end": 55.139
+  },
+  {
+   "word": "Tokens",
+   "start": 55.833,
+   "end": 56.218
+  },
+  {
+   "word": "are",
+   "start": 56.273,
+   "end": 56.358
+  },
+  {
+   "word": "becoming",
+   "start": 56.413,
+   "end": 56.778
+  },
+  {
+   "word": "something",
+   "start": 56.853,
+   "end": 57.178
+  },
+  {
+   "word": "like",
+   "start": 57.233,
+   "end": 57.378
+  },
+  {
+   "word": "that",
+   "start": 57.433,
+   "end": 57.578
+  },
+  {
+   "word": "for",
+   "start": 57.653,
+   "end": 57.778
+  },
+  {
+   "word": "language:",
+   "start": 57.853,
+   "end": 58.238
+  },
+  {
+   "word": "one",
+   "start": 58.633,
+   "end": 58.718
+  },
+  {
+   "word": "stream,",
+   "start": 58.813,
+   "end": 59.098
+  },
+  {
+   "word": "many",
+   "start": 59.353,
+   "end": 59.558
+  },
+  {
+   "word": "kinds",
+   "start": 59.613,
+   "end": 59.858
+  },
+  {
+   "word": "of",
+   "start": 59.933,
+   "end": 59.978
+  },
+  {
+   "word": "work.",
+   "start": 60.073,
+   "end": 60.218
+  },
+  {
+   "word": "If",
+   "start": 60.911,
+   "end": 60.956
+  },
+  {
+   "word": "machines",
+   "start": 61.071,
+   "end": 61.416
+  },
+  {
+   "word": "multiplied",
+   "start": 61.471,
+   "end": 62.016
+  },
+  {
+   "word": "the",
+   "start": 62.251,
+   "end": 62.336
+  },
+  {
+   "word": "strength",
+   "start": 62.371,
+   "end": 62.676
+  },
+  {
+   "word": "of",
+   "start": 62.711,
+   "end": 62.756
+  },
+  {
+   "word": "our",
+   "start": 62.831,
+   "end": 62.916
+  },
+  {
+   "word": "hands,",
+   "start": 62.951,
+   "end": 63.236
+  },
+  {
+   "word": "this",
+   "start": 63.651,
+   "end": 63.776
+  },
+  {
+   "word": "may",
+   "start": 63.811,
+   "end": 63.916
+  },
+  {
+   "word": "be",
+   "start": 63.971,
+   "end": 64.036
+  },
+  {
+   "word": "the",
+   "start": 64.091,
+   "end": 64.156
+  },
+  {
+   "word": "start",
+   "start": 64.191,
+   "end": 64.436
+  },
+  {
+   "word": "of",
+   "start": 64.491,
+   "end": 64.536
+  },
+  {
+   "word": "something",
+   "start": 64.611,
+   "end": 64.936
+  },
+  {
+   "word": "that",
+   "start": 64.971,
+   "end": 65.076
+  },
+  {
+   "word": "multiplies",
+   "start": 65.131,
+   "end": 65.676
+  },
+  {
+   "word": "the",
+   "start": 65.731,
+   "end": 65.816
+  },
+  {
+   "word": "reach",
+   "start": 65.871,
+   "end": 66.056
+  },
+  {
+   "word": "of",
+   "start": 66.111,
+   "end": 66.156
+  },
+  {
+   "word": "our",
+   "start": 66.251,
+   "end": 66.336
+  },
+  {
+   "word": "minds.",
+   "start": 66.391,
+   "end": 66.676
+  },
+  {
+   "word": "How",
+   "start": 68.019,
+   "end": 68.164
+  },
+  {
+   "word": "did",
+   "start": 68.239,
+   "end": 68.364
+  },
+  {
+   "word": "it",
+   "start": 68.439,
+   "end": 68.484
+  },
+  {
+   "word": "begin?",
+   "start": 68.559,
+   "end": 68.864
+  },
+  {
+   "word": "The",
+   "start": 69.798,
+   "end": 69.883
+  },
+  {
+   "word": "trail",
+   "start": 69.938,
+   "end": 70.183
+  },
+  {
+   "word": "leads",
+   "start": 70.238,
+   "end": 70.423
+  },
+  {
+   "word": "back",
+   "start": 70.518,
+   "end": 70.683
+  },
+  {
+   "word": "to",
+   "start": 70.778,
+   "end": 70.843
+  },
+  {
+   "word": "a",
+   "start": 70.938,
+   "end": 70.963
+  },
+  {
+   "word": "paper",
+   "start": 71.018,
+   "end": 71.323
+  },
+  {
+   "word": "from",
+   "start": 71.398,
+   "end": 71.503
+  },
+  {
+   "word": "twenty",
+   "start": 71.638,
+   "end": 71.863
+  },
+  {
+   "word": "seventeen:",
+   "start": 71.938,
+   "end": 72.463
+  },
+  {
+   "word": "Attention",
+   "start": 72.798,
+   "end": 73.223
+  },
+  {
+   "word": "Is",
+   "start": 73.318,
+   "end": 73.383
+  },
+  {
+   "word": "All",
+   "start": 73.498,
+   "end": 73.603
+  },
+  {
+   "word": "You",
+   "start": 73.658,
+   "end": 73.743
+  },
+  {
+   "word": "Need.",
+   "start": 73.798,
+   "end": 73.983
+  },
+  {
+   "word": "People",
+   "start": 74.993,
+   "end": 75.238
+  },
+  {
+   "word": "had",
+   "start": 75.273,
+   "end": 75.378
+  },
+  {
+   "word": "long",
+   "start": 75.473,
+   "end": 75.678
+  },
+  {
+   "word": "hoped",
+   "start": 75.753,
+   "end": 75.978
+  },
+  {
+   "word": "for",
+   "start": 76.033,
+   "end": 76.138
+  },
+  {
+   "word": "machines",
+   "start": 76.213,
+   "end": 76.598
+  },
+  {
+   "word": "that",
+   "start": 76.713,
+   "end": 76.838
+  },
+  {
+   "word": "could",
+   "start": 76.893,
+   "end": 77.038
+  },
+  {
+   "word": "understand",
+   "start": 77.113,
+   "end": 77.558
+  },
+  {
+   "word": "and",
+   "start": 77.653,
+   "end": 77.718
+  },
+  {
+   "word": "translate",
+   "start": 77.773,
+   "end": 78.238
+  },
+  {
+   "word": "language.",
+   "start": 78.313,
+   "end": 78.698
+  },
+  {
+   "word": "One",
+   "start": 79.522,
+   "end": 79.627
+  },
+  {
+   "word": "way",
+   "start": 79.682,
+   "end": 79.827
+  },
+  {
+   "word": "in",
+   "start": 79.982,
+   "end": 80.047
+  },
+  {
+   "word": "was",
+   "start": 80.162,
+   "end": 80.267
+  },
+  {
+   "word": "simple:",
+   "start": 80.342,
+   "end": 80.687
+  },
+  {
+   "word": "learn",
+   "start": 80.982,
+   "end": 81.167
+  },
+  {
+   "word": "to",
+   "start": 81.242,
+   "end": 81.307
+  },
+  {
+   "word": "predict",
+   "start": 81.362,
+   "end": 81.667
+  },
+  {
+   "word": "the",
+   "start": 81.722,
+   "end": 81.807
+  },
+  {
+   "word": "next",
+   "start": 81.862,
+   "end": 82.067
+  },
+  {
+   "word": "word.",
+   "start": 82.162,
+   "end": 82.427
+  },
+  {
+   "word": "A",
+   "start": 83.15,
+   "end": 83.175
+  },
+  {
+   "word": "team",
+   "start": 83.23,
+   "end": 83.395
+  },
+  {
+   "word": "at",
+   "start": 83.47,
+   "end": 83.515
+  },
+  {
+   "word": "Google",
+   "start": 83.59,
+   "end": 83.935
+  },
+  {
+   "word": "built",
+   "start": 83.99,
+   "end": 84.175
+  },
+  {
+   "word": "a",
+   "start": 84.27,
+   "end": 84.295
+  },
+  {
+   "word": "new",
+   "start": 84.33,
+   "end": 84.475
+  },
+  {
+   "word": "design",
+   "start": 84.53,
+   "end": 84.855
+  },
+  {
+   "word": "around",
+   "start": 84.95,
+   "end": 85.175
+  },
+  {
+   "word": "one",
+   "start": 85.35,
+   "end": 85.455
+  },
+  {
+   "word": "idea:",
+   "start": 85.51,
+   "end": 85.815
+  },
+  {
+   "word": "attention.",
+   "start": 86.13,
+   "end": 86.615
+  },
+  {
+   "word": "Before",
+   "start": 87.573,
+   "end": 87.878
+  },
+  {
+   "word": "guessing",
+   "start": 87.953,
+   "end": 88.238
+  },
+  {
+   "word": "the",
+   "start": 88.293,
+   "end": 88.378
+  },
+  {
+   "word": "next",
+   "start": 88.413,
+   "end": 88.618
+  },
+  {
+   "word": "word,",
+   "start": 88.713,
+   "end": 88.898
+  },
+  {
+   "word": "it",
+   "start": 89.153,
+   "end": 89.198
+  },
+  {
+   "word": "could",
+   "start": 89.253,
+   "end": 89.398
+  },
+  {
+   "word": "look",
+   "start": 89.433,
+   "end": 89.578
+  },
+  {
+   "word": "back",
+   "start": 89.673,
+   "end": 89.838
+  },
+  {
+   "word": "at",
+   "start": 89.933,
+   "end": 89.978
+  },
+  {
+   "word": "which",
+   "start": 90.053,
+   "end": 90.218
+  },
+  {
+   "word": "earlier",
+   "start": 90.353,
+   "end": 90.638
+  },
+  {
+   "word": "words",
+   "start": 90.693,
+   "end": 90.938
+  },
+  {
+   "word": "mattered",
+   "start": 91.013,
+   "end": 91.298
+  },
+  {
+   "word": "most.",
+   "start": 91.373,
+   "end": 91.618
+  },
+  {
+   "word": "Try",
+   "start": 92.397,
+   "end": 92.582
+  },
+  {
+   "word": "it:",
+   "start": 92.677,
+   "end": 92.742
+  },
+  {
+   "word": "I",
+   "start": 93.637,
+   "end": 93.662
+  },
+  {
+   "word": "tied",
+   "start": 93.797,
+   "end": 94.042
+  },
+  {
+   "word": "my",
+   "start": 94.097,
+   "end": 94.202
+  },
+  {
+   "word": "boat",
+   "start": 94.297,
+   "end": 94.502
+  },
+  {
+   "word": "at",
+   "start": 94.637,
+   "end": 94.682
+  },
+  {
+   "word": "the...",
+   "start": 94.797,
+   "end": 94.942
+  },
+  {
+   "word": "You",
+   "start": 96.162,
+   "end": 96.227
+  },
+  {
+   "word": "probably",
+   "start": 96.322,
+   "end": 96.727
+  },
+  {
+   "word": "thought",
+   "start": 96.802,
+   "end": 97.107
+  },
+  {
+   "word": "dock.",
+   "start": 97.642,
+   "end": 97.947
+  },
+  {
+   "word": "The",
+   "start": 98.743,
+   "end": 98.808
+  },
+  {
+   "word": "word",
+   "start": 98.883,
+   "end": 99.088
+  },
+  {
+   "word": "boat",
+   "start": 99.243,
+   "end": 99.468
+  },
+  {
+   "word": "led",
+   "start": 99.978,
+   "end": 100.143
+  },
+  {
+   "word": "you",
+   "start": 100.198,
+   "end": 100.283
+  },
+  {
+   "word": "there.",
+   "start": 100.338,
+   "end": 100.523
+  },
+  {
+   "word": "Change",
+   "start": 101.242,
+   "end": 101.527
+  },
+  {
+   "word": "boat",
+   "start": 101.602,
+   "end": 101.787
+  },
+  {
+   "word": "to",
+   "start": 101.862,
+   "end": 101.947
+  },
+  {
+   "word": "horse,",
+   "start": 102.042,
+   "end": 102.307
+  },
+  {
+   "word": "and",
+   "start": 102.622,
+   "end": 102.687
+  },
+  {
+   "word": "you'd",
+   "start": 102.722,
+   "end": 102.867
+  },
+  {
+   "word": "think",
+   "start": 102.902,
+   "end": 103.047
+  },
+  {
+   "word": "post.",
+   "start": 103.182,
+   "end": 103.487
+  },
+  {
+   "word": "Tested",
+   "start": 104.603,
+   "end": 104.908
+  },
+  {
+   "word": "on",
+   "start": 104.983,
+   "end": 105.028
+  },
+  {
+   "word": "translation,",
+   "start": 105.103,
+   "end": 105.728
+  },
+  {
+   "word": "English",
+   "start": 106.083,
+   "end": 106.348
+  },
+  {
+   "word": "into",
+   "start": 106.403,
+   "end": 106.588
+  },
+  {
+   "word": "German",
+   "start": 106.643,
+   "end": 106.948
+  },
+  {
+   "word": "and",
+   "start": 107.003,
+   "end": 107.068
+  },
+  {
+   "word": "French,",
+   "start": 107.143,
+   "end": 107.428
+  },
+  {
+   "word": "it",
+   "start": 107.663,
+   "end": 107.708
+  },
+  {
+   "word": "set",
+   "start": 107.803,
+   "end": 107.968
+  },
+  {
+   "word": "new",
+   "start": 108.043,
+   "end": 108.168
+  },
+  {
+   "word": "records.",
+   "start": 108.243,
+   "end": 108.628
+  },
+  {
+   "word": "They",
+   "start": 109.352,
+   "end": 109.457
+  },
+  {
+   "word": "called",
+   "start": 109.512,
+   "end": 109.717
+  },
+  {
+   "word": "it",
+   "start": 109.772,
+   "end": 109.817
+  },
+  {
+   "word": "the",
+   "start": 109.852,
+   "end": 109.937
+  },
+  {
+   "word": "Transformer,",
+   "start": 109.992,
+   "end": 110.637
+  },
+  {
+   "word": "and",
+   "start": 110.872,
+   "end": 110.937
+  },
+  {
+   "word": "it",
+   "start": 111.012,
+   "end": 111.057
+  },
+  {
+   "word": "could",
+   "start": 111.092,
+   "end": 111.237
+  },
+  {
+   "word": "learn",
+   "start": 111.272,
+   "end": 111.457
+  },
+  {
+   "word": "from",
+   "start": 111.532,
+   "end": 111.657
+  },
+  {
+   "word": "huge",
+   "start": 111.792,
+   "end": 112.017
+  },
+  {
+   "word": "collections",
+   "start": 112.072,
+   "end": 112.537
+  },
+  {
+   "word": "of",
+   "start": 112.592,
+   "end": 112.637
+  },
+  {
+   "word": "text.",
+   "start": 112.712,
+   "end": 112.957
+  },
+  {
+   "word": "That",
+   "start": 113.95,
+   "end": 114.115
+  },
+  {
+   "word": "design",
+   "start": 114.17,
+   "end": 114.515
+  },
+  {
+   "word": "is",
+   "start": 114.61,
+   "end": 114.655
+  },
+  {
+   "word": "still",
+   "start": 114.71,
+   "end": 114.955
+  },
+  {
+   "word": "inside",
+   "start": 115.03,
+   "end": 115.375
+  },
+  {
+   "word": "the",
+   "start": 115.45,
+   "end": 115.515
+  },
+  {
+   "word": "AI",
+   "start": 115.63,
+   "end": 115.875
+  },
+  {
+   "word": "you",
+   "start": 115.97,
+   "end": 116.075
+  },
+  {
+   "word": "hear",
+   "start": 116.17,
+   "end": 116.315
+  },
+  {
+   "word": "about",
+   "start": 116.41,
+   "end": 116.595
+  },
+  {
+   "word": "today.",
+   "start": 116.67,
+   "end": 116.975
+  },
+  {
+   "word": "The",
+   "start": 117.671,
+   "end": 117.736
+  },
+  {
+   "word": "T",
+   "start": 117.831,
+   "end": 117.856
+  },
+  {
+   "word": "in",
+   "start": 118.051,
+   "end": 118.096
+  },
+  {
+   "word": "ChatGPT",
+   "start": 118.191,
+   "end": 119.016
+  },
+  {
+   "word": "stands",
+   "start": 119.271,
+   "end": 119.556
+  },
+  {
+   "word": "for",
+   "start": 119.611,
+   "end": 119.736
+  },
+  {
+   "word": "Transformer.",
+   "start": 119.811,
+   "end": 120.456
+  },
+  {
+   "word": "In",
+   "start": 121.776,
+   "end": 121.821
+  },
+  {
+   "word": "this",
+   "start": 121.896,
+   "end": 122.041
+  },
+  {
+   "word": "series,",
+   "start": 122.116,
+   "end": 122.461
+  },
+  {
+   "word": "we'll",
+   "start": 122.776,
+   "end": 123.001
+  },
+  {
+   "word": "follow",
+   "start": 123.076,
+   "end": 123.361
+  },
+  {
+   "word": "how",
+   "start": 123.416,
+   "end": 123.521
+  },
+  {
+   "word": "one",
+   "start": 123.696,
+   "end": 123.801
+  },
+  {
+   "word": "ability",
+   "start": 123.856,
+   "end": 124.281
+  },
+  {
+   "word": "grew",
+   "start": 124.356,
+   "end": 124.541
+  },
+  {
+   "word": "into",
+   "start": 124.596,
+   "end": 124.781
+  },
+  {
+   "word": "the",
+   "start": 124.836,
+   "end": 124.921
+  },
+  {
+   "word": "next:",
+   "start": 124.976,
+   "end": 125.181
+  },
+  {
+   "word": "from",
+   "start": 125.736,
+   "end": 125.861
+  },
+  {
+   "word": "predicting",
+   "start": 125.956,
+   "end": 126.421
+  },
+  {
+   "word": "a",
+   "start": 126.476,
+   "end": 126.501
+  },
+  {
+   "word": "word,",
+   "start": 126.576,
+   "end": 126.801
+  },
+  {
+   "word": "to",
+   "start": 127.036,
+   "end": 127.141
+  },
+  {
+   "word": "writing,",
+   "start": 127.216,
+   "end": 127.541
+  },
+  {
+   "word": "to",
+   "start": 127.736,
+   "end": 127.821
+  },
+  {
+   "word": "conversation,",
+   "start": 127.876,
+   "end": 128.541
+  },
+  {
+   "word": "to",
+   "start": 128.776,
+   "end": 128.841
+  },
+  {
+   "word": "using",
+   "start": 128.996,
+   "end": 129.201
+  },
+  {
+   "word": "tools,",
+   "start": 129.296,
+   "end": 129.621
+  },
+  {
+   "word": "to",
+   "start": 129.856,
+   "end": 129.941
+  },
+  {
+   "word": "agents",
+   "start": 130.076,
+   "end": 130.381
+  },
+  {
+   "word": "doing",
+   "start": 130.416,
+   "end": 130.641
+  },
+  {
+   "word": "whole",
+   "start": 130.716,
+   "end": 130.901
+  },
+  {
+   "word": "jobs.",
+   "start": 130.976,
+   "end": 131.341
+  },
+  {
+   "word": "Along",
+   "start": 132.404,
+   "end": 132.629
+  },
+  {
+   "word": "the",
+   "start": 132.704,
+   "end": 132.789
+  },
+  {
+   "word": "way,",
+   "start": 132.844,
+   "end": 133.009
+  },
+  {
+   "word": "we'll",
+   "start": 133.364,
+   "end": 133.569
+  },
+  {
+   "word": "learn",
+   "start": 133.604,
+   "end": 133.789
+  },
+  {
+   "word": "how",
+   "start": 133.864,
+   "end": 133.969
+  },
+  {
+   "word": "it",
+   "start": 134.064,
+   "end": 134.109
+  },
+  {
+   "word": "works,",
+   "start": 134.204,
+   "end": 134.449
+  },
+  {
+   "word": "how",
+   "start": 134.704,
+   "end": 134.809
+  },
+  {
+   "word": "to",
+   "start": 134.884,
+   "end": 134.949
+  },
+  {
+   "word": "use",
+   "start": 135.104,
+   "end": 135.209
+  },
+  {
+   "word": "it",
+   "start": 135.264,
+   "end": 135.309
+  },
+  {
+   "word": "well,",
+   "start": 135.384,
+   "end": 135.609
+  },
+  {
+   "word": "and",
+   "start": 135.884,
+   "end": 135.949
+  },
+  {
+   "word": "how",
+   "start": 136.024,
+   "end": 136.109
+  },
+  {
+   "word": "to",
+   "start": 136.184,
+   "end": 136.269
+  },
+  {
+   "word": "live",
+   "start": 136.324,
+   "end": 136.489
+  },
+  {
+   "word": "alongside",
+   "start": 136.544,
+   "end": 137.069
+  },
+  {
+   "word": "it.",
+   "start": 137.144,
+   "end": 137.189
+  },
+  {
+   "word": "And",
+   "start": 138.216,
+   "end": 138.301
+  },
+  {
+   "word": "we'll",
+   "start": 138.356,
+   "end": 138.561
+  },
+  {
+   "word": "begin",
+   "start": 138.636,
+   "end": 138.901
+  },
+  {
+   "word": "with",
+   "start": 138.996,
+   "end": 139.121
+  },
+  {
+   "word": "a",
+   "start": 139.196,
+   "end": 139.221
+  },
+  {
+   "word": "question",
+   "start": 139.296,
+   "end": 139.701
+  },
+  {
+   "word": "that",
+   "start": 139.776,
+   "end": 139.901
+  },
+  {
+   "word": "sounds",
+   "start": 140.016,
+   "end": 140.301
+  },
+  {
+   "word": "simple:",
+   "start": 140.376,
+   "end": 140.701
+  },
+  {
+   "word": "how",
+   "start": 141.802,
+   "end": 141.907
+  },
+  {
+   "word": "could",
+   "start": 141.982,
+   "end": 142.107
+  },
+  {
+   "word": "a",
+   "start": 142.142,
+   "end": 142.187
+  },
+  {
+   "word": "computer",
+   "start": 142.222,
+   "end": 142.647
+  },
+  {
+   "word": "turn",
+   "start": 142.722,
+   "end": 142.887
+  },
+  {
+   "word": "a",
+   "start": 142.942,
+   "end": 142.987
+  },
+  {
+   "word": "word",
+   "start": 143.022,
+   "end": 143.227
+  },
+  {
+   "word": "into",
+   "start": 143.322,
+   "end": 143.507
+  },
+  {
+   "word": "numbers,",
+   "start": 143.622,
+   "end": 144.007
+  },
+  {
+   "word": "and",
+   "start": 144.282,
+   "end": 144.367
+  },
+  {
+   "word": "still",
+   "start": 144.442,
+   "end": 144.667
+  },
+  {
+   "word": "keep",
+   "start": 144.742,
+   "end": 144.907
+  },
+  {
+   "word": "its",
+   "start": 144.982,
+   "end": 145.087
+  },
+  {
+   "word": "meaning?",
+   "start": 145.162,
+   "end": 145.427
+  }
+ ],
+ "pacing": {
+  "why": "re-paced by meaning from take01: only digital silence between phrases is resized; every spoken sound is the original sample for sample",
+  "edits": [
+   {
+    "after": "know|Every",
+    "was": 0.57,
+    "now": 0.75,
+    "why": "a question to the viewer: a beat to wonder before the answer"
+   },
+   {
+    "after": "processed|A",
+    "was": 0.562,
+    "now": 0.95,
+    "why": "the headline number lands before the definition starts"
+   },
+   {
+    "after": "one|And",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the definition flows into whose count it is"
+   },
+   {
+    "after": "count|In",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "one thought continues: whose count, then how fast"
+   },
+   {
+    "after": "times|How",
+    "was": 0.568,
+    "now": 0.85,
+    "why": "three hundred times should land before the yardstick question"
+   },
+   {
+    "after": "that|All",
+    "was": 0.56,
+    "now": 0.75,
+    "why": "a question to the viewer: a beat to wonder"
+   },
+   {
+    "after": "tokens|So",
+    "was": 0.56,
+    "now": 0.85,
+    "why": "three hundred trillion lands before the comparison"
+   },
+   {
+    "after": "that|Much",
+    "was": 0.561,
+    "now": 0.85,
+    "why": "ten times that lands before the honest caveat"
+   },
+   {
+    "after": "again|So",
+    "was": 1.199,
+    "now": 1.2,
+    "why": "end of act 1 (a written break)"
+   },
+   {
+    "after": "go|Each",
+    "was": 0.562,
+    "now": 0.75,
+    "why": "a question to the viewer: a beat to wonder"
+   },
+   {
+    "after": "job|A",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the general idea, then its first example"
+   },
+   {
+    "after": "answer|A",
+    "was": 0.561,
+    "now": 0.45,
+    "why": "items of one list flow together"
+   },
+   {
+    "after": "summary|A",
+    "was": 0.56,
+    "now": 0.45,
+    "why": "items of one list flow together"
+   },
+   {
+    "after": "another|Electricity",
+    "was": 0.57,
+    "now": 0.85,
+    "why": "the list ends; a new idea, the comparison, begins"
+   },
+   {
+    "after": "factory|Tokens",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the comparison continues on the other side"
+   },
+   {
+    "after": "work|If",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the comparison leads into its meaning"
+   },
+   {
+    "after": "minds|How",
+    "was": 1.206,
+    "now": 1.2,
+    "why": "end of act 2 (a written break)"
+   },
+   {
+    "after": "begin|The",
+    "was": 0.56,
+    "now": 0.75,
+    "why": "a question to the viewer: a beat to wonder"
+   },
+   {
+    "after": "Need|People",
+    "was": 0.56,
+    "now": 0.85,
+    "why": "the paper's title lands"
+   },
+   {
+    "after": "language|One",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the hope, then the way in"
+   },
+   {
+    "after": "word|A",
+    "was": 0.561,
+    "now": 0.6,
+    "why": "the way in, then the team"
+   },
+   {
+    "after": "attention|Before",
+    "was": 0.56,
+    "now": 0.85,
+    "why": "the one idea, attention, lands before it is explained"
+   },
+   {
+    "after": "most|Try",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the explanation turns straight into the example"
+   },
+   {
+    "after": "the|You",
+    "was": 1.003,
+    "now": 1.0,
+    "why": "SOFT.md: a real pause after 'I tied my boat at the...' so the viewer can answer"
+   },
+   {
+    "after": "dock|The",
+    "was": 0.565,
+    "now": 0.6,
+    "why": "the answer, then why"
+   },
+   {
+    "after": "boat|led",
+    "was": 2.165,
+    "now": 0.3,
+    "why": "inside one sentence: a slight stress on 'boat', not a stop (was a 2.16 s hole)"
+   },
+   {
+    "after": "there|Change",
+    "was": 0.56,
+    "now": 0.6,
+    "why": "the example continues with one word changed"
+   },
+   {
+    "after": "post|Tested",
+    "was": 0.56,
+    "now": 0.95,
+    "why": "the example ends; back to the story of the paper"
+   },
+   {
+    "after": "records|They",
+    "was": 0.559,
+    "now": 0.6,
+    "why": "the result, then the name"
+   },
+   {
+    "after": "text|That",
+    "was": 0.57,
+    "now": 0.85,
+    "why": "from 2017 to today: a step in time"
+   },
+   {
+    "after": "today|The",
+    "was": 0.563,
+    "now": 0.55,
+    "why": "the T in ChatGPT is the punchline of the same thought"
+   },
+   {
+    "after": "Transformer|In",
+    "was": 1.2,
+    "now": 1.2,
+    "why": "end of act 3 (a written break)"
+   },
+   {
+    "after": "jobs|Along",
+    "was": 0.56,
+    "now": 0.85,
+    "why": "the long series line lands before what the viewer gets"
+   },
+   {
+    "after": "it|And",
+    "was": 0.568,
+    "now": 0.85,
+    "why": "a turn towards the next film"
+   },
+   {
+    "after": "simple|how",
+    "was": 0.806,
+    "now": 1.0,
+    "why": "SOFT.md: a real pause before the last question"
+   }
+  ],
+  "duration_was": 143.096,
+  "duration_now": 145.722,
+  "words_per_second": 2.75
+ }
+}

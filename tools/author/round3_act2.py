@@ -71,8 +71,8 @@ rooms = ["room_search", "room_voice", "room_document", "room_language"]
 for k, ((x, y), a) in enumerate(zip(WINS, rooms)):
     plates.append({"id": "room%d" % (k+1), "asset": a, "at": [x, y, ROOM_Z - 0.02*k], "size": [8.4, 4.9], "gain": 0.9,
       "why": "the room behind window %d, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; 0.7 m wider than the glass each side so no edge shows through it from 12.9 m" % (k+1)})
-    plates.append({"id": "frame%d" % (k+1), "asset": "window_frame", "at": [x, y, GLASS_Z + 0.05], "size": [SWIN, HWIN], "gain": 1.0, "alphaTest": 0.5,
-      "why": "window frame and transom: the glass is a surface the words are written on"})
+    plates.append({"id": "frame%d" % (k+1), "asset": "window_frame_shop", "at": [x, y, GLASS_Z + 0.05], "size": [SWIN, HWIN], "gain": 1.0, "alphaTest": 0.5,
+      "why": "a shop window's frame, one pane with no transom (round 6: a transom bar ran between the two lines of each question): the glass is a surface the words are written on"})
 world['plates'] = plates
 
 # ---------------- the work streams ----------------
@@ -144,7 +144,7 @@ cream['phases'] = [p for p in cream['phases'] if p['id'] != 'cback'] + [
    "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"}]
 amber['near'] = [[0, [6, 16]], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.Electricity", [6, 16], "sine"]]
 amber['near_why'] = "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
-amber['gain'] = [[0, 0.65], ["@stream.Tokens", 0.65], ["@stream.stream:end", 0.95, "inout"]]
+amber['gain'] = amber['gain'] + [["@stream.Tokens", 0.65], ["@stream.stream:end", 0.95, "inout"]]   # act 1's keys (the cube's easing) stay
 amber['gain_why'] = "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------

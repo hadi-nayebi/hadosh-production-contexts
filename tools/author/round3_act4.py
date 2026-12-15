@@ -37,8 +37,12 @@ def key(lst, t, v, e=None, *extra): lst.append([t, r2(v)] + ([e] if e else []) +
 EL, DIST = math.radians(55), 1200.0
 SIDEt = [276.0, RIVER_Y, -90.0]   # 1.2 km and 24 m west of the river's middle: at 1.1 km, centred on it, '2017' and 'predicting a word' sat 37 to 51 px from the left edge (text check; title-safe starts at 96)
 SIDEp = [SIDEt[0], RIVER_Y + DIST*math.sin(EL), -90.0 + DIST*math.cos(EL)]
+# round 6 (review note 10: the cut fell from a lit facade, mean brightness 73, to a dark street seen almost straight down, 44): the
+# first frame of act 4 now looks down 28 degrees instead of 55, so its upper third is the hazy far city toward the east (where the
+# river goes) and the frame keeps the act's brightness; the orbit-dolly then rises to the 55-degree view as it pulls out.
+EL4 = math.radians(28)
 A4t = [-200.0, RIVER_Y, -40.0]
-A4p = [A4t[0], RIVER_Y + 260*math.sin(EL), A4t[2] + 260*math.cos(EL)]
+A4p = [A4t[0], RIVER_Y + 260*math.sin(EL4), A4t[2] + 260*math.cos(EL4)]
 def dist(a, b): return math.sqrt(sum((a[i]-b[i])**2 for i in range(3)))
 CUT4 = "@tee:end+0.6"
 key(pos, CUT4, A4p, "hold"); key(tgt, CUT4, A4t, "hold")
@@ -61,6 +65,9 @@ win = world['city']['windows']
 win['gain'] = win['gain'] + [["@along.live", 0.45], ["@along:end+0.6", 0.8, "inout"]]
 win['gain_why'] += "; act 4: the city's rooms brighten on 'how to live alongside it': the people the film is for"
 
+amb = next(p for p in world['populations'] if p['id'] == 'amber')
+amb['gain'] = amb['gain'] + [["@series.In", 0.95], ["@series.predicting", 0.0, "inout"]]
+amb['gain_why'] += "; act 4: the month's streams fade out while the river stands for the time line, so the line ends at 'today' (round 5 review and round 6 stills: seen from 1.2 km, the streams falling into the act 2 street start where the river ends and read as a steep rise, even at a third of their brightness)"
 riv = next(p for p in world['populations'] if p['id'] == 'river')
 riv['gain'] = riv['gain'] + [["@series.In", 0.4], ["@series.predicting", 0.8, "inout"], ["@along:end", 0.8], ["@question.how", 0.4, "inout"]]
 riv['gain_why'] += "; act 4: seen from 1.2 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question"
@@ -72,8 +79,8 @@ last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 
   "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
   "phases": [{"id": "park", "at": round(s('simple', 'And') - 1.0, 2), "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 0, "fade": 0.1, "arrive": 1.0, "sway": 0.25,
               "why": "the token waits, unseen, exactly where it will appear: it is never carried off by the start swirl, so it fades in still instead of flying back as a streak"},
-             {"id": "p", "at": "@simple.begin", "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 1.2, "arrive": 1.0, "sway": 0.25, "size": 6,
-              "why": "S28: from 'begin' (so it is there by 'a question that sounds simple'; round 5 review: starting on 'question' left the sky empty for a second) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
+             {"id": "p", "at": CUT5, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.8, "arrive": 1.0, "sway": 0.25, "size": 6,
+              "why": "S28: from the cut itself (round 6: fading in on 'begin' left the sky empty for the first 0.8 s after the cut; the river shot ends on the stream's bright head, so the cut lands on one bright token, alone) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'last'] + [last]
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 
@@ -92,20 +99,30 @@ STAGES = [("st1", "predicting a word", "predicting", 2018.4, "the first GPT (Jun
 # (round 5 review, 133-137 s). 'agents doing whole jobs' is still on screen 2.3 s.
 STAGES_OUT = "@along.Along+0.3"
 kids = []
+# round 6 (review: the five labels stood in a staircase, one row higher each, so the later words were 250-350 px above their own
+# dots and read as a rising chart): each label now stands one row from the line, above or below, alternating, so every word sits
+# next to its own year and the line itself stays the only thing that runs left to right. A short honey stem joins word and dot.
+# 'agents doing whole jobs' (2025) is the one label that cannot alternate: its dot is 170 px from 'using tools' and 300 px from
+# 'conversation', so it takes the second row above (170 px: a 45 px gap over 'conversation'), the film's present stage, set in amber.
+ROWS = {"st1": ("up", 62), "st2": ("down", 88), "st3": ("up", 62), "st4": ("down", 88), "st5": ("up", 170)}
 for i, (id, txt, word, yr, why) in enumerate(STAGES):
+    side, d = ROWS[id]
     p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, "@series.%s" % word, STAGES_OUT,
-            "S26: '%s', anchored on the river near the year it became common (%s). The river is the film's time line, 111 m per year; "
-            "each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew" % (txt, why))
-    p['pinned'][0]['at'] = [0, -(50 + 85*i)]
+            "S26: '%s', anchored on the river at the year it became common (%s). The river is the film's time line, 111 m per year; "
+            "the words stand one row %s the line, next to their own dot" % (txt, why, "above" if side == "up" else "below"))
+    p['pinned'][0]['at'] = [0, -d if side == "up" else d]
+    stem = [-2, -(d - 18), 4, d - 26] if side == "up" else [-2, 8, 4, d - 54]
+    p['pinned'].insert(0, {"type": "rect", "box": stem, "radius": 2, "fill": "rgba(233,187,127,0.55)",
+                            "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"})
     p['pinned'].insert(0, {"type": "rect", "box": [-8, -8, 16, 16], "radius": 8, "fill": "#e9bb7f",
-                            "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"})
+                            "why": "a small honey dot on the river marks the stage's year"})
     kids.append(p)
 def screen(id, tier, x, y, txt, t_in, t_out, why, align="left"):
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, "style": {"align": align}, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "std"}, "why": why}
 for id, yr, txt in [("y17", 2017, "2017"), ("y26", 2026, "today")]:
     kids.append({"type": "pin", "id": id, "at3d": [XY(yr), RIVER_Y, 0.0], "in": {"at": "@series.predicting", "dur": "std", "preset": "fade"}, "out": {"at": STAGES_OUT, "dur": "std"},
-                 "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": txt, "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
-                 "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"})
+                 "pinned": [{"type": "text", "tier": "source", "at": [0, 70] if yr == 2017 else [20, 70], "text": txt, "style": {"align": "center" if yr == 2017 else "left"}, "backing": "rgba(6,8,14,0.6)"}],
+                 "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it)"})
 kids += [
   screen("al1", "mustL", 150, 140, "how it works", "@along.how", "@simple.And", "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"),
   screen("al2", "mustL", 150, 225, "how to use it well", "@along.how#2", "@simple.And", "S27: the second part, under the first"),

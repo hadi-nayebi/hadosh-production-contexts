@@ -368,15 +368,29 @@ const Q = (() => {
       ctx.beginPath(); ctx.roundRect(x, at[1]-bhh/2, bw, bhh, bw/2); ctx.fill(); }
   };
   // arcs: weighted connections from a target point to earlier points (attention); a pulse travels each arc
+  // arcs: one curve from every source point to one target, its width by its weight (weights may be a track). Drawn on from the target
+  // back to the sources ('draw' 0..1). beads: {per, rate, size, grow}: an even stream of beads on every arc, travelling source -> target,
+  // round(per*weight) beads per arc (at least 1), all arcs on one phase grid (one current), each bead fading in at the source and out at
+  // the target. glow: px of soft light around the strokes.
   nodes.arcs = function(ctx, n, t, g) {
     const to = g('to'); const from = n.from; const W = g('weights') || from.map(()=>0); const draw = g('draw') ?? 1;
+    const lk = n.liftK ?? 0.12;
     from.forEach((p, i) => { const w = W[i] || 0; if (w < 0.01) return;
-      const mx = (p[0]+to[0])/2, my = Math.min(p[1], to[1]) - (n.lift || 160) - Math.abs(to[0]-p[0])*0.12;
-      ctx.strokeStyle = n.color || '#f2a64a'; ctx.globalAlpha *= 1; ctx.lineCap = 'round';
+      const mx = (p[0]+to[0])/2, my = Math.min(p[1], to[1]) - (n.lift ?? 160) - Math.abs(to[0]-p[0])*lk;
+      ctx.strokeStyle = n.color || '#f2a64a'; ctx.lineCap = 'round';
       ctx.lineWidth = (n.minWidth||4) + w*(n.maxWidth||16);
+      if (n.glow) { ctx.shadowColor = n.color || '#f2a64a'; ctx.shadowBlur = n.glow; }
       const seg = 40; ctx.beginPath();
       for (let k = 0; k <= seg*draw; k++) { const u = k/seg; const x = (1-u)*(1-u)*to[0] + 2*(1-u)*u*mx + u*u*p[0]; const y = (1-u)*(1-u)*to[1] + 2*(1-u)*u*my + u*u*p[1]; k ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }
-      ctx.save(); ctx.globalAlpha *= 0.35 + 0.65*w; ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.globalAlpha *= (n.strokeAlpha ?? 1)*(0.35 + 0.65*w); ctx.stroke(); ctx.restore();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
+      const B = n.beads;
+      if (B && draw >= 1) { const k = Math.max(1, Math.round((B.per || 4)*w));
+        for (let j = 0; j < k; j++) { const u = ((t*(B.rate || 0.5) + j/k) % 1 + 1) % 1;
+          const x = (1-u)*(1-u)*p[0] + 2*(1-u)*u*mx + u*u*to[0]; const y = (1-u)*(1-u)*p[1] + 2*(1-u)*u*my + u*u*to[1];
+          const r = (B.size || 4) + w*(B.grow || 4); const a = Math.sin(Math.PI*u);
+          const gr = ctx.createRadialGradient(x, y, 0, x, y, r*2.2); gr.addColorStop(0, B.color || '#ffcf7a'); gr.addColorStop(0.45, B.color || '#ffcf7a'); gr.addColorStop(1, 'rgba(255,207,122,0)');
+          ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r*2.2, 0, 6.2832); ctx.fill(); ctx.restore(); } }
       if (n.pulse && draw >= 1) { const u = ((t*(n.pulse||0.8) + i*0.17) % 1); const x = (1-u)*(1-u)*p[0] + 2*(1-u)*u*mx + u*u*to[0]; const y = (1-u)*(1-u)*p[1] + 2*(1-u)*u*my + u*u*to[1];
         ctx.fillStyle = n.pulseColor || '#fff3dc'; ctx.beginPath(); ctx.arc(x, y, 5 + w*9, 0, 6.2832); ctx.fill(); }
     });

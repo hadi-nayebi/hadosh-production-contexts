@@ -45,7 +45,7 @@ for p in W['populations']:
     if 'flock' in p:
         p['flock']['speed'] = [6, 9]; p['flock']['turn'] = 1.4
         p['flock']['why'] = (p['flock']['why'].replace('speed 10-15 m/s; turn rate at most 2.2 rad/s', 'speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns)'))
-SOFT_PLATE = {'hero_facade': 'stone', 'facade_2017': 'stone', 'window_frame': 'stone', 'room_search': 'room', 'room_voice': 'room',
+SOFT_PLATE = {'hero_facade': 'stone', 'facade_2017': 'stone', 'window_frame': 'stone', 'window_frame_shop': 'stone', 'room_search': 'room', 'room_voice': 'room',
               'room_document': 'room', 'room_language': 'room', 'room_2017': 'room', 'room_2017_sharp': 'room'}
 for p in W['plates']:
     if p['asset'] in SOFT_PLATE:
@@ -99,6 +99,7 @@ for vf in ['scratch.video.json', 'video.json']:
         if k in ('tile', 'tileC'): st['color'] = '#3a2412'
         if 'shadow' in st: st['shadow'] = ["rgba(16,12,24,0.65)", 30, 2]
         st['reveal'] = 0.6; st['rise'] = 0.12
+    v['assets']['window_frame_shop'] = {"src": "assets/world/window_frame_shop.png", "why": "act 2's one-pane shop window frame (tools/author/shop_frame.py)"}
     for k in SOFT_PLATE:
         if k in v['assets']:
             src = v['assets'][k]['src']; stem, ext = src.rsplit('.', 1)

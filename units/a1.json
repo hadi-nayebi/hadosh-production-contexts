@@ -102,9 +102,9 @@
    "type": "pin",
    "id": "a1-people",
    "at3d": [
-    836.2,
-    149.7,
-    -231.0
+    924.4,
+    147.9,
+    -184.1
    ],
    "in": {
     "at": "@howmuch.usable",
@@ -123,24 +123,74 @@
       0,
       0
      ],
-     "text": "public text written by people"
+     "text": "public text written by people",
+     "wrap": 600,
+     "words": [
+      {
+       "text": "public",
+       "t": -1000000000.0
+      },
+      {
+       "text": "text",
+       "t": -1000000000.0
+      },
+      {
+       "text": "written",
+       "t": -1000000000.0
+      },
+      {
+       "text": "by",
+       "t": -1000000000.0
+      },
+      {
+       "text": "people",
+       "t": -1000000000.0
+      }
+     ]
     },
     {
      "type": "text",
      "tier": "source",
      "at": [
       0,
-      80
+      146
      ],
-     "text": "≈ 300 trillion tokens · estimate",
+     "text": "≈ 300 trillion tokens (an estimate)",
      "in": {
       "at": "@howmuch.estimated",
       "dur": "std",
       "preset": "fade"
-     }
+     },
+     "wrap": 520,
+     "words": [
+      {
+       "text": "≈",
+       "t": -1000000000.0
+      },
+      {
+       "text": "300",
+       "t": -1000000000.0
+      },
+      {
+       "text": "trillion",
+       "t": -1000000000.0
+      },
+      {
+       "text": "tokens",
+       "t": -1000000000.0
+      },
+      {
+       "text": "(an",
+       "t": -1000000000.0
+      },
+      {
+       "text": "estimate)",
+       "t": -1000000000.0
+      }
+     ]
     }
    ],
-   "why": "S6: names the cream swarm as it rises, just above it; it leaves as the sentence ends, before the camera tilts up after the climbing swarm (round 5 review: held later, the climbing stream ran through it at 26.2-26.5 s) (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall (pinned to a point in the world, so it moves with the camera like the thing it names)"
   },
   {
    "type": "pin",
@@ -426,6 +476,24 @@
       23
      ],
      "text": "er"
+    },
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      -131.0,
+      112
+     ],
+     "style": {
+      "align": "center"
+     },
+     "text": "an illustration of a split",
+     "in": {
+      "at": "@token.longer:end+0.4",
+      "dur": "std",
+      "preset": "fade"
+     },
+     "why": "centred under 'long' and 'er' after they part; tokenizers differ, so the split is marked as an example"
     }
    ],
    "why": "a token, seen close, is a piece of text: the tile sits on its mote"

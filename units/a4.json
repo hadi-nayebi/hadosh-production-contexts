@@ -4,7 +4,7 @@
  "chapter": "The series",
  "time": [
   "@series:start",
-  150.4
+  153.0
  ],
  "children": [
   {
@@ -35,14 +35,26 @@
      ],
      "radius": 8,
      "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+     "why": "a small honey dot on the river marks the stage's year"
+    },
+    {
+     "type": "rect",
+     "box": [
+      -2,
+      -44,
+      4,
+      36
+     ],
+     "radius": 2,
+     "fill": "rgba(233,187,127,0.55)",
+     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
     },
     {
      "type": "text",
      "tier": "must",
      "at": [
       0,
-      -50
+      -62
      ],
      "text": "predicting a word",
      "style": {
@@ -54,7 +66,7 @@
      }
     }
    ],
-   "why": "S26: 'predicting a word', anchored on the river near the year it became common (the first GPT (June 2018) was trained only to predict the next word). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+   "why": "S26: 'predicting a word', anchored on the river at the year it became common (the first GPT (June 2018) was trained only to predict the next word). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -84,14 +96,26 @@
      ],
      "radius": 8,
      "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+     "why": "a small honey dot on the river marks the stage's year"
+    },
+    {
+     "type": "rect",
+     "box": [
+      -2,
+      8,
+      4,
+      34
+     ],
+     "radius": 2,
+     "fill": "rgba(233,187,127,0.55)",
+     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
     },
     {
      "type": "text",
      "tier": "must",
      "at": [
       0,
-      -135
+      88
      ],
      "text": "writing",
      "style": {
@@ -103,7 +127,7 @@
      }
     }
    ],
-   "why": "S26: 'writing', anchored on the river near the year it became common (GPT-2 (February 2019) and GPT-3 (2020) wrote whole passages). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+   "why": "S26: 'writing', anchored on the river at the year it became common (GPT-2 (February 2019) and GPT-3 (2020) wrote whole passages). The river is the film's time line, 111 m per year; the words stand one row below the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -133,14 +157,26 @@
      ],
      "radius": 8,
      "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+     "why": "a small honey dot on the river marks the stage's year"
+    },
+    {
+     "type": "rect",
+     "box": [
+      -2,
+      -44,
+      4,
+      36
+     ],
+     "radius": 2,
+     "fill": "rgba(233,187,127,0.55)",
+     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
     },
     {
      "type": "text",
      "tier": "must",
      "at": [
       0,
-      -220
+      -62
      ],
      "text": "conversation",
      "style": {
@@ -152,7 +188,7 @@
      }
     }
    ],
-   "why": "S26: 'conversation', anchored on the river near the year it became common (ChatGPT (November 2022) made it a conversation). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+   "why": "S26: 'conversation', anchored on the river at the year it became common (ChatGPT (November 2022) made it a conversation). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -182,14 +218,26 @@
      ],
      "radius": 8,
      "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+     "why": "a small honey dot on the river marks the stage's year"
+    },
+    {
+     "type": "rect",
+     "box": [
+      -2,
+      8,
+      4,
+      34
+     ],
+     "radius": 2,
+     "fill": "rgba(233,187,127,0.55)",
+     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
     },
     {
      "type": "text",
      "tier": "must",
      "at": [
       0,
-      -305
+      88
      ],
      "text": "using tools",
      "style": {
@@ -201,7 +249,7 @@
      }
     }
    ],
-   "why": "S26: 'using tools', anchored on the river near the year it became common (function calling and plugins (2023) let models use tools). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+   "why": "S26: 'using tools', anchored on the river at the year it became common (function calling and plugins (2023) let models use tools). The river is the film's time line, 111 m per year; the words stand one row below the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -231,14 +279,26 @@
      ],
      "radius": 8,
      "fill": "#e9bb7f",
-     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+     "why": "a small honey dot on the river marks the stage's year"
+    },
+    {
+     "type": "rect",
+     "box": [
+      -2,
+      -152,
+      4,
+      144
+     ],
+     "radius": 2,
+     "fill": "rgba(233,187,127,0.55)",
+     "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"
     },
     {
      "type": "text",
      "tier": "amber",
      "at": [
       0,
-      -390
+      -170
      ],
      "text": "agents doing whole jobs",
      "style": {
@@ -250,7 +310,7 @@
      }
     }
    ],
-   "why": "S26: 'agents doing whole jobs', anchored on the river near the year it became common (agents that carry out whole tasks became common in 2025). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+   "why": "S26: 'agents doing whole jobs', anchored on the river at the year it became common (agents that carry out whole tasks became common in 2025). The river is the film's time line, 111 m per year; the words stand one row above the line, next to their own dot"
   },
   {
    "type": "pin",
@@ -287,7 +347,7 @@
      }
     }
    ],
-   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"
+   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it)"
   },
   {
    "type": "pin",
@@ -311,12 +371,12 @@
      "type": "text",
      "tier": "source",
      "at": [
-      0,
+      20,
       70
      ],
      "text": "today",
      "style": {
-      "align": "center"
+      "align": "left"
      },
      "backing": {
       "fill": "rgba(22,18,30,0.64)",
@@ -324,7 +384,7 @@
      }
     }
    ],
-   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"
+   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it)"
   },
   {
    "type": "text",
@@ -407,59 +467,59 @@
    "words": [
     {
      "text": "How",
-     "t": 140.776
+     "t": 143.402
     },
     {
      "text": "could",
-     "t": 140.956
+     "t": 143.582
     },
     {
      "text": "a",
-     "t": 141.116
+     "t": 143.742
     },
     {
      "text": "computer",
-     "t": 141.196
+     "t": 143.822
     },
     {
      "text": "turn",
-     "t": 141.696
+     "t": 144.322
     },
     {
      "text": "a",
-     "t": 141.916
+     "t": 144.542
     },
     {
      "text": "word",
-     "t": 141.996
+     "t": 144.622
     },
     {
      "text": "into",
-     "t": 142.296
+     "t": 144.922
     },
     {
      "text": "numbers,",
-     "t": 142.596
+     "t": 145.222
     },
     {
      "text": "and",
-     "t": 143.256
+     "t": 145.882
     },
     {
      "text": "still",
-     "t": 143.416
+     "t": 146.042
     },
     {
      "text": "keep",
-     "t": 143.716
+     "t": 146.342
     },
     {
      "text": "its",
-     "t": 143.956
+     "t": 146.582
     },
     {
      "text": "meaning?",
-     "t": 144.136
+     "t": 146.762
     }
    ],
    "wrap": 1500,
@@ -472,7 +532,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 150.0,
+    "at": 152.6,
     "dur": "slow"
    },
    "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"
@@ -491,7 +551,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 150.0,
+    "at": 152.6,
     "dur": "slow"
    },
    "pinned": [
@@ -548,7 +608,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 150.0,
+    "at": 152.6,
     "dur": "slow"
    },
    "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"

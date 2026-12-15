@@ -371,7 +371,7 @@
    "src": "assets/fonts/Lora-SemiBold.ttf"
   }
  ],
- "duration": 150.4,
+ "duration": 153.0,
  "assets": {
   "room_search": {
    "src": "assets/world/room_search.webp"
@@ -436,6 +436,13 @@
    "kind": "audio",
    "src": "assets/audio/score/pad.flac",
    "why": "score stem (CREDITS.md)"
+  },
+  "window_frame_shop": {
+   "src": "assets/world/window_frame_shop.png",
+   "why": "act 2's one-pane shop window frame (tools/author/shop_frame.py)"
+  },
+  "window_frame_shop_soft": {
+   "src": "assets/world/window_frame_shop_soft.png"
   }
  },
  "units": [
@@ -596,14 +603,14 @@
    ],
    "stems_why": "the pulse stem is left out: it is a low beat (3.5 hits a second, crest 21 dB), and a beat under a calm explanation tells the viewer to hurry, which is the sharpness Hadi asked us to remove",
    "edit": {
-    "start": -0.72,
+    "start": -1.35,
     "pieces": [
      [
       0.56,
-      47.62
+      65.72
      ],
      [
-      33.14,
+      47.62,
       116.4
      ],
      [
@@ -612,7 +619,7 @@
      ]
     ],
     "xfade": 0.04,
-    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 93.66-94.66 s, inside the pause after 'I tied my boat at the...' (93.59-94.81 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 9-12 play twice (spliced on a bar line where the harmony matches, 0.92). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 129.56 s, at the end of the series promise, carries the invitation, and its last chord dies away at 149.95 s, as the film ends (150.4 s). The film starts 0.72 s into the score; the fade-in covers that."
+    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 96.65-97.65 s, inside the pause after 'I tied my boat at the...' (96.54-97.76 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 13-17 play twice (spliced on a bar line where the harmony matches, 0.90). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.93) so the score's last section, the brightest one, begins at 132.55 s, at the end of the series promise, carries the invitation, and its last chord dies away at 152.94 s, as the film ends (153.0 s). The film starts 1.91 s into the score; the fade-in covers that."
    },
    "under_voice_db": 22,
    "duck": {
@@ -631,11 +638,11 @@
      0
     ],
     [
-     149.6,
+     152.2,
      0
     ],
     [
-     150.4,
+     153.0,
      -40
     ]
    ],

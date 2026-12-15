@@ -6,8 +6,9 @@
 #  - onset rate (spectral-flux peaks per second): Section Zero's score 1.77/s; keys 4.35/s; pad 2.69/s; pulse 3.49/s
 #  - long-term voice spectrum, relative to its own 300-3000 Hz level: take01 is within 0.6 dB of the master recording
 #    from 300 Hz to 6 kHz and from 8 to 16 kHz (-3.1 dB at 6-8 kHz); the older cloned lines were 5-16 dB darker above 4 kHz
-#  - harmony match for each splice (12-bin chroma, cosine, half-bar windows of keys+pad): 47.62 -> 33.14: 0.92;
-#    116.40 -> 129.07: 0.97
+#  - harmony match for each splice (12-bin chroma of keys+pad, cosine between the half bar that would have played and the
+#    half bar that plays instead): 65.72 -> 47.62: 0.90; 116.40 -> 129.07: 0.93 (Dec 15, round 6; the take was re-paced,
+#    so the first splice moved: of the splices that repeat 5 bars, the only one above 0.5)
 import json
 ROOT = '/home/claude/q4/wt/'
 V = json.load(open(ROOT + 'scratch.video.json'))
@@ -22,10 +23,13 @@ for k in ('keys', 'pad'):
 V['assets'].pop('pulse', None)
 
 XF = 0.04
-P1 = [0.56, 47.62]            # bars 0-12 of the score
-P2 = [33.14, 116.40]          # repeats bars 9-12 (harmony match 0.92), then runs through the score's own stop to bar 32
-P3 = [129.07, 150.0]          # skips 3.5 bars (harmony match 0.97) into the score's last section
-START = -0.72
+P1 = [0.56, 65.72]            # bars 0-17 of the score
+P2 = [47.62, 116.40]          # repeats bars 13-17 (harmony match 0.90), then runs through the score's own stop to bar 32
+P3 = [129.07, 150.0]          # skips 3.5 bars (harmony match 0.93) into the score's last section
+# the score starts where its own stop (source 80.5-81.5 s) lands in the middle of the pause after "I tied my boat at the..."
+_pause_mid = (W['tryit']['words'][-1]['e'] + W['dock']['words'][0]['s']) / 2 + LEAD
+START = round(_pause_mid - 81.0 - (P1[1] - P1[0]) + XF + P2[0], 2)
+assert -2.0 <= START <= 0.0, START   # the film opens inside the score's first bar, under the fade-in
 # where things land in the film (each splice overlaps the previous piece by the crossfade)
 off2 = START + (P1[1] - P1[0]) - XF - P2[0]
 off3 = off2 + P2[1] - XF - P3[0]
@@ -54,11 +58,11 @@ V['audio'] = {
     "edit": {"start": START, "pieces": [P1, P2, P3], "xfade": XF,
              "why": (f"The score is placed so that its own full stop (source 80.5-81.5 s) falls at {stop_film[0]:.2f}-{stop_film[1]:.2f} s, "
                      f"inside the pause after 'I tied my boat at the...' ({pause[0]:.2f}-{pause[1]:.2f} s): the music goes quiet exactly "
-                     "while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 9-12 "
-                     "play twice (spliced on a bar line where the harmony matches, 0.92). After the stop, 3.5 bars are skipped "
-                     f"(116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at {P2[1]+off2:.2f} s, "
+                     "while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 13-17 "
+                     "play twice (spliced on a bar line where the harmony matches, 0.90). After the stop, 3.5 bars are skipped "
+                     f"(116.40 -> 129.07, harmony match 0.93) so the score's last section, the brightest one, begins at {P2[1]+off2:.2f} s, "
                      f"at the end of the series promise, carries the invitation, and its last chord dies away at {end_film:.2f} s, as the "
-                     f"film ends ({V['duration']} s). The film starts 0.72 s into the score; the fade-in covers that.")},
+                     f"film ends ({V['duration']} s). The film starts {-START + P1[0]:.2f} s into the score; the fade-in covers that.")},
     "under_voice_db": 22,
     "duck": {"depth": 6, "attack": 0.05, "release": 0.7,
              "why": ("6 dB, the gentle end of the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps "
