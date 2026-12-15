@@ -6,7 +6,9 @@ local helper rewrites and ENQUEUES the step in context/gitq/QUEUE.jsonl; the sin
 pusher (context/pusher.py, ~60 s cycles, budget-capped) makes the real commit under this job id.
 Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim lock), 4 = duplicate id,
 29 = binary/non-UTF8 --files refused (pusher would silently skip it; row 46020),
-30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079). --test runs planted tests.
+30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079),
+33 = --files path missing locally AND on muse/sz-jobs (refused by name, never silently dropped;
+a path missing locally but present on the branch queues as a deletion). --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 
@@ -19,7 +21,10 @@ Commits, in ONE commit, straight to the shared branch (GitHub git-data API, non-
   * the job file  plans/jobs/ctx/<row>.md  whose front matter `id:` == JOB-ID
   * the beat file(s) named in the job's `beat:` field (B036 / B036-B039) when changed,
     ONLY when no --files is passed; with --files, exactly those files (L-130)
-  * any --files you pass (paths relative to plans/ or absolute under it)
+  * any --files you pass (paths relative to plans/ or absolute under it);
+    a --files path deleted locally but still on muse/sz-jobs queues as a
+    deletion (pusher sends a Trees API sha:null entry); a path that exists
+    neither locally nor on the branch is refused by name (exit 33)
 Message:  <JOB-ID> <stage>/<status>: <what> (+A -D lines <files>)
           trailer lines `beat-bytes: B036.md 12034->12890` (read by jobgrowth.py)
 Call it at CLAIM, after EVERY write, and at END. Noema sees each step at once.
@@ -811,6 +816,98 @@ def test_control_gate():
     return ok
 
 
+REMOTE_MAP = os.path.expanduser(
+    '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/remote_map.json')
+MIRROR = os.path.expanduser('~/workspace/section-zero/repo')
+_remote_map_cache = [None]
+
+def remote_has(rel):
+    """Is plans/<rel> on muse/sz-jobs? Read-only, no GitHub call: the pusher's
+    remote_map.json (branch head at its last landed cycle) OR the local mirror's
+    FETCH_HEAD tree (only when that fetch was muse/sz-jobs). Either source saying
+    yes queues a deletion -- the pusher re-checks against the live head at push
+    time, so a stale yes is a no-op there; a stale no refuses loudly here and the
+    caller requeues after a fetch, never a silent drop."""
+    if _remote_map_cache[0] is None:
+        try: _remote_map_cache[0] = json.load(open(REMOTE_MAP))
+        except Exception: _remote_map_cache[0] = {}
+    if (PRE + rel) in _remote_map_cache[0]:
+        return True
+    try:
+        fh = open(os.path.join(MIRROR, '.git', 'FETCH_HEAD')).read()
+        if f"branch '{BR}'" not in fh:
+            return False
+        r = subprocess.run(['git', '-C', MIRROR, 'ls-tree', 'FETCH_HEAD', '--', PRE + rel],
+                           capture_output=True, text=True, timeout=15)
+        return bool(r.stdout.strip())
+    except Exception:
+        return False
+
+def classify_extra(extra, remote_has_fn=None):
+    """Split --files paths into (present, deletes, missing_everywhere).
+    DELETE-QUEUE (2026-12-15): the old `[p for p in extra if os.path.exists(p)]`
+    silently dropped locally-deleted paths, so deletions queued twice (the 4
+    retired TLDR drafts) never reached git and QUEUED under-counted. A missing
+    path that is on the branch is a deletion; missing everywhere is a caller
+    error refused by name (exit 33), never dropped."""
+    present, deletes, missing = [], [], []
+    for p in extra:
+        if os.path.exists(p):
+            present.append(p); continue
+        rel = os.path.relpath(p, os.path.realpath(L))
+        if rel.startswith('..'):
+            missing.append(p); continue
+        (deletes if (remote_has_fn or remote_has)(rel) else missing).append(p)
+    return present, deletes, missing
+
+def test_delete_queue():
+    """Planted: deletion of an existing remote path queues as deletes, a
+    missing-everywhere path is refused by name (exit 33 via main), a normal
+    add is unchanged. Temp tree + temp queue only; no GitHub, nothing queued
+    in the real QUEUE.jsonl."""
+    import contextlib, io
+    global L, LOG
+    results = {}
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'job_types', 'tldr'))
+        keep = os.path.join(d, 'keep.md'); open(keep, 'w').write('# keep\n')
+        gone = os.path.join(d, 'job_types', 'tldr', 'TLDR-MAIN.md')   # deleted locally
+        nowhere = os.path.join(d, 'no-such-file-xyz.md')
+        old_L, old_LOG = L, LOG
+        old_q = (gitq.L, gitq.QD, gitq.QUEUE, gitq.LOCK)
+        L, LOG = d + '/', os.path.join(d, 'jobcommit.log')
+        gitq.L = d + '/'; gitq.QD = d + '/gitq/'
+        gitq.QUEUE = gitq.QD + 'QUEUE.jsonl'; gitq.LOCK = gitq.QD + 'QUEUE.lock'
+        try:
+            fake_remote = lambda rel: rel == 'job_types/tldr/TLDR-MAIN.md'
+            present, deletes, missing = classify_extra([keep, gone, nowhere], fake_remote)
+            results['classify'] = (present == [keep] and deletes == [gone] and missing == [nowhere])
+            print('planted classify present/delete/missing:', 'PASS' if results['classify'] else 'FAIL',
+                  [os.path.basename(x) for x in present + deletes + missing])
+            e = gitq.enqueue('PLANTED-DELETE', 'report/done: planted', 'ravi', [keep], deletes=[gone])
+            queued = [json.loads(l) for l in open(gitq.QUEUE)]
+            results['enqueue'] = (e['files'] == ['keep.md']
+                                  and e['deletes'] == ['job_types/tldr/TLDR-MAIN.md']
+                                  and queued[0]['deletes'] == e['deletes'])
+            print('planted enqueue files+deletes:', 'PASS' if results['enqueue'] else 'FAIL', e['files'], e['deletes'])
+            e2 = gitq.enqueue('PLANTED-ADD', 'report/done: planted add', 'ravi', [keep])
+            results['add'] = e2['files'] == ['keep.md'] and e2['deletes'] == []
+            print('planted normal add unchanged:', 'PASS' if results['add'] else 'FAIL', e2['files'], e2['deletes'])
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = main(['PLANTED-DELETE', 'planted', '--files', 'plans/no-such-file-xyz.md'])
+            out = buf.getvalue()
+            results['refuse'] = rc == 33 and 'no-such-file-xyz.md' in out
+            print('planted missing-everywhere via main: exit', rc, '(want 33, path named)',
+                  'PASS' if results['refuse'] else 'FAIL ' + out.strip())
+        finally:
+            L, LOG = old_L, old_LOG
+            gitq.L, gitq.QD, gitq.QUEUE, gitq.LOCK = old_q
+    ok = all(results.values()) and len(results) == 4
+    print('DELETE-QUEUE-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
+
 def main(argv):
     if argv == ['--test']:
         # Self-contained planted tests only; --test-atom-src-cite reads
@@ -822,6 +919,7 @@ def main(argv):
         ok = test_review_claim_flip_gate() and ok
         ok = test_dup_fm_gate() and ok
         ok = test_control_gate() and ok
+        ok = test_delete_queue() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -836,6 +934,8 @@ def main(argv):
         return 0 if test_esc_claim_gate() else 1
     if argv == ['--test-review-claim-flip']:
         return 0 if test_review_claim_flip_gate() else 1
+    if argv == ['--test-delete-queue']:
+        return 0 if test_delete_queue() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -857,6 +957,18 @@ def main(argv):
     # claim/normalize/held-locally side effect; --job-only drops --files.
     if extra and job_only is not True and refuse_binary(job_id, extra):
         return 29
+    # DELETE-QUEUE (2026-12-15): classify --files before any side effect.
+    # Missing locally + on muse/sz-jobs = deletion; missing everywhere =
+    # refused by name (exit 33), never silently dropped from the count.
+    extra_present, extra_deletes = [], []
+    if extra and job_only is not True:
+        extra_present, extra_deletes, _missing = classify_extra(extra)
+        if _missing:
+            for _p in _missing:
+                print(f'jobcommit: REFUSED {job_id} - --files path {os.path.relpath(_p, os.path.realpath(L))} '
+                      f'exists neither locally nor on {BR}; fix the path (or fetch the mirror if it '
+                      'landed remotely since), then commit again')
+            return 33
     hits = find_jobs(job_id)
     if not hits and re.match(r'^(TLDR|LIAISON|MANIFESTO)-\d{4}$', job_id):
         # Standing report jobs (2026-12-15): a TLDR/liaison/manifesto run has
@@ -885,7 +997,7 @@ def main(argv):
         job_only = (fmval(_jt0, 'status') == 'pending' and fmval(_jt0, 'attempts') in ('0', '')
                     and not extra)
     beats = [] if job_only else beat_files(fmval(_jt0, 'beat'), job_id)
-    if job_only: extra = []
+    if job_only: extra = []; extra_present = []; extra_deletes = []
     if extra:
         # L-130 / dispatcher LOG 03:15: explicit --files is the exact changed set.
         # Sweeping the whole beat range (79 files for B046-B109) pushed stale local
@@ -896,7 +1008,8 @@ def main(argv):
     if fmval(jt, 'status') in ('done', 'done-unreviewed', 'pending', 'skipped', 'deferred') and os.path.exists(jp + '.claim'):
         os.remove(jp + '.claim')
     stage, status = fmval(jt, 'stage') or '?', fmval(jt, 'status') or '?'
-    files = [jp] + beats + [p for p in extra if os.path.exists(p)]
+    files = [jp] + beats + extra_present
+    delete_rels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_deletes]
     # CLAIM/FLIP FUTURE-STAMP GATE (GATE-FUTURE-STAMP-0913 row 47785): before
     # the held-locally claim return below, which bypassed every future-stamp
     # gate (47437 claim stamped 09:16 in-tree at 09:13 collect). See
@@ -905,8 +1018,10 @@ def main(argv):
     if _fsr:
         print(_fsr[1]); return _fsr[0]
     if dry_run:
-        print(f'jobcommit: DRY-RUN {job_id} job_only={job_only} files={len(files)} beat_files={len(beats)}')
+        print(f'jobcommit: DRY-RUN {job_id} job_only={job_only} files={len(files)} '
+              f'deletions={len(delete_rels)} beat_files={len(beats)}')
         for _f in files: print('  ' + os.path.relpath(_f, L))
+        for _r in delete_rels: print('  DELETE ' + _r)
         return 0
     if status in ('claimed', 'running', 'RUNNING', 'paused', 'PAUSED'):
         # Hadi 18:47: ONE commit per job, at its end. Claim/progress steps stay local (the claim lock
@@ -914,12 +1029,30 @@ def main(argv):
         pend = jp + '.files'
         with open(pend, 'a') as f:
             for x in files: f.write(os.path.relpath(x, os.path.realpath(L)) + '\n')
-        print(f'jobcommit: {job_id} {stage}/{status} held locally (one commit per job at its end)')
+        if delete_rels:
+            with open(jp + '.deletes', 'a') as f:
+                for x in delete_rels: f.write(x + '\n')
+        print(f'jobcommit: {job_id} {stage}/{status} held locally (one commit per job at its end)'
+              + (f' ({len(delete_rels)} deletions held)' if delete_rels else ''))
         return 0
     pend = jp + '.files'
     if os.path.exists(pend):
-        files += [os.path.realpath(L + x) for x in open(pend).read().split() if os.path.exists(L + x)]
+        # A held file deleted before the end call becomes a deletion if it is
+        # on the branch; missing everywhere is named, never silently dropped.
+        _held = [os.path.realpath(L + x) for x in open(pend).read().split()]
+        _hp, _hd, _hm = classify_extra(_held)
+        files += _hp
+        delete_rels += [os.path.relpath(p, os.path.realpath(L)) for p in _hd]
+        for _p in _hm:
+            print(f'jobcommit: WARNING {job_id} - held path {os.path.relpath(_p, os.path.realpath(L))} '
+                  f'exists neither locally nor on {BR}; not queued')
         os.remove(pend)
+    if os.path.exists(jp + '.deletes'):
+        delete_rels += [x for x in open(jp + '.deletes').read().split() if x]
+        os.remove(jp + '.deletes')
+    # A path recreated (or re-listed present) after its deletion was held wins.
+    _present_rels = {os.path.relpath(p, os.path.realpath(L)) for p in files}
+    delete_rels = sorted({r for r in delete_rels if r not in _present_rels})
     # ID GATE (Teamwork audit 29): malformed front-matter id (row 7014 id: f"GAPCLOSE-...")
     # breaks lookup/report; refuse until the id is a plain token matching the job id.
     # Lowercase allowed after the first char: insert beats carry a suffix (LAYER-B079a-1, B075a) - fix 3349.
@@ -1173,8 +1306,9 @@ def main(argv):
     if _ctl:
         for _e in _ctl: print(f'jobcommit: REFUSED {job_id} - control seal/schema: {_e}')
         print('jobcommit: seal only with receiver proof (valid seal: line / Job-Type trailers per plans/context/control/job_schemas.json), then commit again'); return 32
-    e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
-    line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
+    e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files, deletes=delete_rels)
+    _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''
+    line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files{_del}, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)
     return 0
 

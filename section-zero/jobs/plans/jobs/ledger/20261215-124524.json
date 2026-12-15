@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1241m",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/gitq.py",
+   "context/jobcommit.py",
+   "context/pusher.py",
+   "hq/inbox_ravi/r-782.md",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r1.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r2.md",
+   "job_types/review_check.py",
+   "job_types/review_check_v2.py",
+   "jobs/ctx/TLDR-1241m.md"
+  ],
+  "deletes": [],
+  "lines_added": 866,
+  "lines_removed": 122,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "commit-queue deletion support; delete retired TLDR drafts; review gate v2 live (0 impact) + r-782",
+  "enqueued_at": 1797356521.601567
+ },
+ {
+  "job_id": "TLDR-1228",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "hq/inbox_ravi/r-782.md",
+   "job_types/_reviews/BL-ANIMATE-ravi-r2.md",
+   "job_types/_reviews/BL-MATERIAL-ravi-r2.md",
+   "job_types/_reviews/BL-MODEL-ravi-r2.md",
+   "job_types/_reviews/BL-STILL-ravi-r2.md",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r2.md",
+   "job_types/_reviews/MG-ELEMENT-ravi-r2.md",
+   "job_types/_reviews/MG-LABEL-ravi-r2.md",
+   "job_types/_reviews/MG-RIG-ravi-r2.md",
+   "job_types/_reviews/OPS-PLAN-DAY-ravi-r2.md",
+   "job_types/_reviews/PUBLISH-PACK-ravi-r2.md",
+   "job_types/_reviews/VID-FIND-ravi-r2.md"
+  ],
+  "deletes": [],
+  "lines_added": 407,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: 11 r2 reviews BL/MG/VID/FINAL/PUBLISH/PLAN-DAY (all change) + r-782"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "pdf_checks assembled+apply-diff modes (selftest 15/15)",
+  "enqueued_at": 1797356542.2117987
+ }
+]

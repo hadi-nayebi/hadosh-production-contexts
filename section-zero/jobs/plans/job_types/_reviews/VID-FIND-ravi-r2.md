@@ -1,0 +1,27 @@
+# VID-FIND deep review r2 — Ravi, 2026-12-15
+type: VID-FIND v2 (Noema, version: 2 verified in file) · method: whole type + r1 + fix-pack n-1749 read, planted clips/records run in /tmp/sz1228r2, exit codes below
+
+## r1 / fix-pack n-1749 vs v2
+Partially landed, and the landed part is broken. Landed: ready_when now adds "naming clip brief and licence allowlist", output promises signal checks and exact licence host, instance_fill adds clip_file/provenance_file, deliverables name a clip check and a provenance check, estimate 6 / bucket 10 / kill 20. Not landed from n-1749: standards_groups still [visual] not [visual, structure]; side_chats still [builder, reviewer]; subgroup readiness; Context still "Hadi ARC/walkthrough"; filter_tags still transcript-or-pdf-ready; no candidates_file or candidates log; step 2 still "find footage; licence" with no source pool, no audio strip, no provenance recording; do_not_pick has no reuse or real-3D refusal; no storage location or size cap; target_files not required to include clip, provenance or note. Worst: deliverable 1 calls asset_checks.py with a "video" subcommand that does not exist, so the check refuses every clip including a good one (run below) — v2 cannot ever pass honestly, where v1 passed everything.
+
+step 1: claim fresh-head first-commit-wins with claimed_by/at commit before work is unchanged and names no deciding command; ready_when mentions a clip brief and licence allowlist but pins no plan row medium, panel cite, planned length or standards, so the brief's content is unverifiable at claim.
+step 2: find footage and licence in about 4 minutes still names no source pool, keeps no candidates log of rejects, does not strip or ignore found audio, and does not record provenance, so the licence work the title promises is invisible.
+step 3: seal final commit, remote readback, one-line inbox note is unchanged; readback has no proving command and neither clip, provenance nor note is required in target_files, so the seal can omit the footage it claims to deliver.
+
+deliverable 1: clip check asset_checks.py video <clip_file> — planted-fail: a real good 1920x1080 testsrc clip exit 2 (usage; help lists duration/dims/content/loudness/record-sha and no video subcommand), a 64x64 black clip exit 2, a text file named .mp4 exit 2, all run; the check cannot distinguish good from bad because it never runs, so output's "passes video signal checks" is unprovable and every honest instance fails.
+deliverable 2: provenance jq licence_host and source_url length — planted-fail: {"licence_host":"evil.example","source_url":"https://evil.example/x"} exit 0 although the host is in no allowlist, good pixabay record exit 0, empty fields exit 1, numeric/boolean fields exit 5, run; output promises "licence host exact in allowlist" but no allowlist value reaches the check and author, licence name/url and proof are not required.
+deliverable 3: hq_note grep non-space — planted-fail: one-character note "x" exit 0, whitespace-only exit 1, empty exit 1, real note exit 0, run; note need not name the instance and is not required in target_files.
+
+standards: V8 (minimum frame size), V11 (sampled-frame content) and V10 (per-frame std) are the visual ids a found clip must meet and V2 forbids footage standing in for real 3D, yet no bound reaches any check; structure group still missing although S4 licence_allow and S5 found_provenance_keys are exactly the licence/provenance rules output promises, and S1 keeps timing in JSON not cut into the clip; A3 audio handling for found footage is unstated.
+deps: ASSET-PLAN is the producer but the row (medium video, source find, panel cite, planned length) and the visual/structure standards are not pinned in ready_when; downstream ASSET-REGISTER registers and VID-EDIT consumes a clip whose licence, size, duration and content this type currently cannot prove.
+
+## Four lenses
+category: atomic builder fits, but subgroup "readiness" mislabels a sourcing job and 4 minutes for search, licence verification and provenance is unmeasured against the image-find floor n-1749 cited.
+video-agnostic: section 2 still names "Hadi ARC/walkthrough", and licence allowlist, size and duration bounds arrive as prose instead of injected standards, so each instance invents them.
+compartment: scene is asserted for a found clip that is a registry asset until placed; clip and provenance files have no required place in target_files, so the compartment record can seal without them.
+information flow: PDF->assets is right in label, but the plan brief flows in unpinned, candidates and rejects never flow anywhere, and licence truth flows out as two non-empty strings any host satisfies.
+
+verdict: change
+change: 1. replace the non-existent video subcommand with the existing checks n-1749 named: dims, aspect, duration from the plan row, content with samples, and provenance with required keys and licence allowlist, each bound to a standard or plan-row token; a check exiting 2 on a good clip must never ship again
+change: 2. land the rest of n-1749: standards_groups [visual, structure], side_chats [builder], subgroup and Context/filter_tags cleaned, candidates_file with reject reasons, step 2 names source pool, strips audio and records provenance, do_not_pick refuses reuse and real-3D rows
+change: 3. ready_when pins the ASSET-PLAN row and standards at sha, target_files includes clip, provenance, candidates and hq note, note check greps instance_id, and storage location plus size cap are named at group level before any instance is minted

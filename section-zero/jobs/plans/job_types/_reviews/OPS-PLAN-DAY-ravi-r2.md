@@ -1,0 +1,34 @@
+# OPS-PLAN-DAY deep review r2 — Ravi, 2026-12-15
+type: OPS-PLAN-DAY v2 (Noema, written_by: Noema, version: 2 verified in file) · method: whole file + r1 + fix-pack n-1755 read, planted inputs run in /tmp/sz1228r2, exit codes below
+headline: v2 is a shell conversion, not the n-1755 fix-pack applied; the plan check still passes the single word "workforce", and there is still no Hadi consent gate on a day plan.
+
+## r1 change lines vs v2 (fix-pack n-1755 agreed all six; file applies almost none)
+r1-1 hadi_verdict true, seal PROPOSED until Hadi yes by message id or approved multi-day plan hadi_ref inside it, do_not_pick refuses lane restart before yes: NOT DONE. No hadi_verdict field exists in the file (grep exit 1), do_not_pick_when is the generic shell line, and output's "Hadi consent required before implement" is prose no check reads — a plan still seals straight into the hour planner with no consent recorded.
+r1-2 deliverable 1 day-plan checker on plans/hq/plan/<instance_id>-day.json (ISO day, catalog_sha, plan-vs-actual, watermarks, blocks, owner, role enum, start<end, estimate<=capacity, type ids in catalog, story order): NOT DONE. Deliverable 1 is grep non-space plus grep -qi workforce on an unspecified <plan_file>; every planted bad plan below passes.
+r1-3 ready_when daily lead day start + previous DONE + ledger at sha + catalog at sha + approved plan hadi_ref, consumers named: NOT DONE. ready_when is "catalog clean round reached and measured rates available", no schedule, no previous plan, no ledger, no hadi_ref; output names no consumer.
+r1-4 step 2 split scripted plan-vs-actual + watermarks + block writing, est <=10 bucket 10 kill 20: NOT DONE. Step 2 is still one bundled line (~13 min), estimated_minutes 15, size_bucket 20, kill_at_minutes 40 — over the instance norm the plan itself must enforce on others.
+r1-5 owner main, lane lead, side_chats [lead], reviewer other lead, compartment none, standards_groups [structure] with keyed planning standards: HALF. compartment none and side_chats [builder, reviewer] roles are in; but owner lane, role builder, default_lane builder still let a side-chat builder write the day plan, reviewer is any non-maker, and standards_groups is [] so nothing is injected.
+r1-6 target_files day.json + note, may_create_paths ["/"], note test -s + grep: HALF. Note grep non-space is in; but plan path is a free <plan_file> fill, nothing requires plan or note in target_files, and may_create_paths is not stated in instance_fill.
+
+step 1: Claim fresh-head first-commit-wins before work is unchanged; still no claim command named and no one-plan-per-day refusal, so two leads can claim two day plans for the same day.
+step 2: day plan lanes water marks plan vs actual previous in about 13 minutes still bundles scripted actuals, capacity watermarks and block writing into one unscripted line with no data source named for actual, capacity or rates.
+step 3: Seal final commit with remote readback and inbox note is unchanged; readback has no command, and the seal still has no PROPOSED stop, so consent is bypassed by construction.
+
+deliverable 1: plan grep non-space + grep -qi workforce — planted-fail: empty plan exit 1 (good), but a plan containing only the word "workforce" exit 0, and a bad plan "workforce 999-min block, owner none, type NOT-A-TYPE, units out of order" exit 0, both run in /tmp/sz1228r2; good plan exit 0 — the check cannot tell a usable day plan from a keyword, exactly the r1 failure with a new grep.
+deliverable 2: hq_note grep non-space — planted-fail: empty note exit 1, whitespace-only note exit 1, run; but a one-character note "x" exit 0, and the note path is not required in target_files, so section 4 "commit touches exactly target_files" can pass on a commit omitting it.
+
+standards: standards_groups [] injects nothing, yet the plan is made of keyed numbers: S1 (a block never schedules a video decision into code) and S3 (JSON blocks follow units in story order) bind today, and the planning numbers from n-1755 (instance_max_min, kill_factor, unit_pdf_to_final_min) are still not keyed in STANDARDS.draft, whose structure ids end at S5 — the planner must remember prose rules the check cannot read.
+deps: OPS-MANIFESTO produces the time ledger actuals plan-vs-actual reads, OPS-PLAN-HOUR consumes the sealed day plan, OPS-DISPATCH and OPS-INSTANCE-CREATE consume its blocks, and the previous OPS-PLAN-DAY instance is its own plan-vs-actual input — none of these edges is named in ready_when or output.
+census: review_census.py REFUSED exit 2 (unparseable review filename REVIEW-CHECK-GATE-noema-attack-1213.md; TLDR-MAIN and TLDR-MANIFESTO have no ASSIGNMENT.md row), so no census headline exists to move until those strays are resolved by their owners.
+
+## Four lenses
+category: ops atomic is the right shelf but the role is still wrong: planning is lead work the two leads do together, yet owner lane / role builder / default_lane builder invites a side-chat builder, and 15/20/40 sizing breaks the <=10 instance norm.
+video-agnostic: front matter carries no video names, but section 2 injects this video's ARC/walkthrough and transcript/PDF context a day plan never reads, and filter_tags still carries transcript-or-pdf-ready shell residue.
+compartment: none is correct now, a plan writes nothing in the film hierarchy; the plan file itself however has no fixed home, a free <plan_file> fill instead of plans/hq/plan/<instance_id>-day.json.
+information flow: ops is the right label, but the flow measured actuals + approved multi-day plan + catalog + capacities -> day plan -> consent -> hour blocks is broken at both ends: inputs unnamed in ready_when, consumers unnamed in output, consent unrecorded in between.
+
+verdict: change
+change: apply n-1755 as written: hadi_verdict true, seal PROPOSED until Hadi yes by message id or the approved multi-day plan hadi_ref with the plan inside it, do_not_pick_when refuses lane restart or production minting before that yes
+change: deliverable 1 becomes the n-1755 day-plan checker on plans/hq/plan/<instance_id>-day.json (ISO day, catalog_sha, plan-vs-actual from the time ledger, watermarks per role, >=1 block, owner, role enum, start<end, estimate<=capacity, type ids in catalog, units story order); the word-only and 999-minute planted plans must be refused
+change: ready_when schedule daily at lead day start AND previous day plan DONE AND ledger at sha AND catalog at sha AND approved multi-day plan hadi_ref; output names the hour, dispatch and instance-create consumers
+change: step 2 split into scripted plan-vs-actual, scripted watermarks and block writing at est <=10 bucket 10 kill 20; owner main, default_lane lead, side_chats [lead], reviewer the other lead; standards_groups [structure] with keyed planning standards added to STANDARDS.draft; require plan and note in target_files with may_create_paths ["/"]; drop ARC context and transcript-or-pdf-ready tag

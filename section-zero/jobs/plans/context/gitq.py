@@ -4,8 +4,12 @@ the GitHub limits"). Agents NEVER call GitHub to commit: they append an entry he
 One serialized pusher (pusher.py) drains the queue.
 
 Queue file: plans/context/gitq/QUEUE.jsonl, one JSON object per line:
-  {"ts": epoch, "job_id": "CTX-W-B036", "msg": "...", "author": "ravi", "files": ["context/B036.md", ...]}
-files are paths relative to plans/. The pusher reads file CONTENT at push time (latest state wins).
+  {"ts": epoch, "job_id": "CTX-W-B036", "msg": "...", "author": "ravi", "files": ["context/B036.md", ...],
+   "deletes": ["job_types/tldr/TLDR-MAIN.md", ...]}
+files/deletes are paths relative to plans/. The pusher reads file CONTENT at push time (latest
+state wins); a deletes path becomes a Trees API entry with sha: null at push time (only if it is
+still missing locally and still present on the branch then). Entries queued before deletes
+existed simply have no "deletes" key.
 """
 import os, json, time, fcntl, contextlib, hashlib, re, datetime
 from zoneinfo import ZoneInfo
@@ -35,16 +39,20 @@ def rel(p):
     return os.path.relpath(p, base)
 
 
-def _key(job_id, msg, files):
+def _key(job_id, msg, files, deletes=()):
     # Idempotency key: same job + same message + same file CONTENTS = same commit.
     # (2026-12-11 22:32 TLDR: TX-B089/B093/B094a/B094c/B092a each landed twice with
     # identical messages ~4 min apart; enqueue had no dedupe, burning GitHub quota.)
+    # Deletes hash as a DELETE marker per path, so a delete entry never dedupes
+    # against a same-message entry without it.
     h = hashlib.sha1()
     for r in files:
         h.update(r.encode()); h.update(b'\0')
         try: h.update(open(L + r, 'rb').read())
         except OSError: pass
         h.update(b'\0')
+    for r in deletes:
+        h.update(b'DELETE\0' + r.encode() + b'\0')
     return hashlib.sha1(f'{job_id}\0{msg}\0{h.hexdigest()}'.encode()).hexdigest()
 
 def future_updated_offenders(rels, now=None):
@@ -133,7 +141,7 @@ def review_claim_flip_offenders(rels, flipper_ids=(), now=None):
     return out
 
 
-def enqueue(job_id, msg, author, files):
+def enqueue(job_id, msg, author, files, deletes=()):
     # FIX-0158 (Context): a directory path in a queued entry crashed the pusher
     # (IsADirectoryError 01:55, all commits stalled). Expand directories to their files.
     _ex = []
@@ -146,7 +154,11 @@ def enqueue(job_id, msg, author, files):
             _ex.append(f)
     files = _ex
     e = {'ts': time.time(), 'job_id': job_id, 'msg': msg, 'author': author,
-         'files': sorted({rel(f) for f in files})}
+         'files': sorted({rel(f) for f in files}),
+         'deletes': sorted({rel(f) for f in deletes})}
+    _overlap = sorted(set(e['files']) & set(e['deletes']))
+    if _overlap:
+        raise ValueError('path queued as both file and delete: ' + ', '.join(_overlap))
     _fut = future_updated_offenders(e['files'])
     if _fut:
         raise ValueError('future-stamp gate (row 10618): refusing to enqueue job file(s) '
@@ -158,7 +170,7 @@ def enqueue(job_id, msg, author, files):
     if _rc:
         raise ValueError('review-claim flip gate (row 47437-R): refusing to enqueue '
                          + '; '.join(why for _r, why in _rc))
-    e['key'] = _key(job_id, msg, e['files'])
+    e['key'] = _key(job_id, msg, e['files'], e['deletes'])
     recent = QD + 'RECENT.keys'
     with locked():
         seen = set()
@@ -213,7 +225,9 @@ def queued_paths():
     with locked():
         if os.path.exists(QUEUE):
             for l in open(QUEUE):
-                try: s.update(json.loads(l).get('files', []))
+                try:
+                    _e = json.loads(l)
+                    s.update(_e.get('files', [])); s.update(_e.get('deletes', []))
                 except Exception: pass
     return s
 

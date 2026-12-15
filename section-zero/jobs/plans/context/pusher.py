@@ -339,8 +339,10 @@ def drift(rem, skip):
     return sorted(out), unowned
 
 
-def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
-    """overlay: path->bytes already committed earlier in this chain (acts as remote for diffs)."""
+def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay, deletes=()):
+    """overlay: path->bytes already committed earlier in this chain (acts as remote for diffs).
+    deletes: rels queued for deletion -> sha:null tree entries (still missing
+    locally and present in rem/overlay only)."""
     items, names, trailers, ta, td, changed = [], [], [], 0, 0, {}
     ledger_files = []  # GHBUDGET-1849: local commit ledger so jobgrowth/hub never GET commits back
     for rel in rels:
@@ -360,6 +362,16 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
         if rel.startswith('context/') and rel.endswith('.md'):
             trailers.append(f'beat-bytes: {os.path.basename(rel)} {len(old or b"")}->{len(data)} +{a} -{d}')
         items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt}); changed[rp] = data
+    for rel in deletes:
+        rp = PRE + rel
+        if os.path.exists(L + rel) or (rp not in rem and rp not in overlay): continue
+        old = overlay.get(rp)
+        cur_sha = blob_sha(old) if old is not None else rem.get(rp)
+        if old is None and cur_sha and os.path.exists(CACHE + cur_sha):
+            old = open(CACHE + cur_sha, 'rb').read()
+        d = old.decode(errors='replace').count('\n') if old is not None else 0
+        td += d; names.append(os.path.basename(rel)); ledger_files.append([rp, 0, d])
+        items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'sha': None}); changed[rp] = None
     if not items: return None
     first = msgs[0] if len(msgs) == 1 else f'{msgs[-1]} [+{len(msgs) - 1} earlier steps]'
     msg = (f'{job_id} {first} (+{ta} -{td} lines {" ".join(sorted(names))[:300]})\n\n'
@@ -374,7 +386,8 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
                                                'author': who, 'committer': who})
     if code not in (200, 201): raise Stop(f'commit failed {code}')
     if 'hadi' in (c['author']['name'] + c['committer']['name']).lower(): raise Stop('AUTHOR WRONG - refusing')
-    for d in changed.values(): cache_put(d)
+    for d in changed.values():
+        if d is not None: cache_put(d)
     try:
         with open(HID + 'commits.jsonl', 'a') as lf:
             lf.write(json.dumps({'sha': c['sha'], 'parent': parent, 'msg': msg, 'date': ts, 'author': c['author']['name'],
@@ -444,6 +457,7 @@ def parse_msg(m):
 FUTURE_REFUSED = []  # row 10618: job files skipped by plan_batch's future-stamp gate this cycle
 REVIEW_REFUSED = []  # row 47437-R: done flips skipped by plan_batch's review-claim gate this cycle
 INBOX_REFUSED = []  # row 60084: inbox files skipped by plan_batch's create-only gate this cycle
+DELETES_REFUSED = []  # DELETE-QUEUE: queued deletions skipped this cycle (recreated locally / also queued with content), named in the cycle log
 INBOX_RE = re.compile(r'^hq/inbox_(?:ravi|noema)/[^/]+\.md$')
 
 
@@ -497,8 +511,63 @@ def selftest_inbox_create_only():
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
 
 
+def selftest_delete():
+    """Planted (DELETE-QUEUE): queued deletion of a remote path -> items None
+    + land() tree entry sha:null (fake api, no GitHub); recreated-locally and
+    also-queued-with-content deletions refused by name; already-gone is a
+    no-op; normal add unchanged."""
+    global L, CACHE
+    import tempfile as _tf
+    old_L, old_CACHE = L, CACHE
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; os.makedirs(CACHE)
+            os.makedirs(L + 'job_types/tldr')
+            open(L + 'keep.md', 'w').write('# keep v2\n')
+            open(L + 'recreated.md', 'w').write('# back\n')
+            # job_types/tldr/TLDR-MAIN.md and gone.md stay missing locally
+            rem = {PRE + 'keep.md': blob_sha(b'# keep v1\n'),
+                   PRE + 'job_types/tldr/TLDR-MAIN.md': blob_sha(b'# draft\nline2\n'),
+                   PRE + 'recreated.md': blob_sha(b'# old\n')}
+            groups = [('PLANTED-DELETE',
+                       {'msgs': ['report/done: planted'], 'author': 'ravi', 'entries': [],
+                        'deletes': ['job_types/tldr/TLDR-MAIN.md', 'recreated.md', 'gone.md', 'keep.md']},
+                       ['keep.md'])]
+            items, ledger, (ta, td), _ = plan_batch(groups, [], rem)
+            calls = []
+            def fake_api(method, path, body=None):
+                calls.append((method, path, body))
+                if path.endswith('/git/trees'): return 201, {'sha': 'tree-sha'}
+                return 201, {'sha': 'commit-sha', 'author': {'name': 'ravi'},
+                             'committer': {'name': 'ravi'}}
+            land(fake_api, 'head-sha', 'base-tree', items, 'planted')
+            tree_entries = {e['path']: e for e in calls[0][2]['tree']}
+            del_entry = tree_entries.get(PRE + 'job_types/tldr/TLDR-MAIN.md', {})
+            ok = (items.get(PRE + 'job_types/tldr/TLDR-MAIN.md', 'x') is None
+                  and del_entry.get('sha') is None and 'content' not in del_entry
+                  and items.get(PRE + 'keep.md') == '# keep v2\n'
+                  and PRE + 'recreated.md' not in items and PRE + 'gone.md' not in items
+                  and ledger and ledger[0]['deletes'] == ['job_types/tldr/TLDR-MAIN.md']
+                  and any('recreated.md' in r for r in DELETES_REFUSED)
+                  and any('keep.md' in r for r in DELETES_REFUSED))
+            print('pusher delete selftest', 'PASS' if ok else
+                  f'FAIL items={ {k: v for k, v in items.items()} } refused={DELETES_REFUSED} tree={tree_entries}')
+            return 0 if ok else 1
+    finally:
+        L, CACHE = old_L, old_CACHE
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
+
+
 def plan_batch(groups, sweep, rem):
     """FIX-2235: every queued job -> ONE tree / ONE commit. Returns (items, ledger, totals, size).
+    items maps remote path -> text, or None for a queued deletion (land() sends
+    it as a Trees API sha:null entry). A deletion lands only if the path is
+    still missing locally, still on the branch (rem), and not also queued with
+    content in this batch; otherwise it is skipped and named in DELETES_REFUSED
+    (already-gone on the branch is a silent no-op: the goal state holds).
     A path touched by several jobs is pushed once (content read at push time = latest);
     its lines are credited to the first job listing it, the others list the file with 0 lines.
     Row 10618: content is read at push time, so a job file edited to a future
@@ -506,14 +575,15 @@ def plan_batch(groups, sweep, rem):
     enqueued) is re-checked here and skipped, never landed; the rest of the
     batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
-    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear()
+    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear(); DELETES_REFUSED.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
                                                 'author': 'ravi', 'entries': []}, sweep))
+    content_rels = {rel for _, _, rels in todo for rel in rels}
     for job_id, g, rels in todo:
-        e = {'job_id': job_id, 'author': g.get('author', 'ravi'), 'files': [], 'lines_added': 0,
-             'lines_removed': 0, 'beat_bytes': {}, 'steps': g['msgs'][:-1]}
+        e = {'job_id': job_id, 'author': g.get('author', 'ravi'), 'files': [], 'deletes': [],
+             'lines_added': 0, 'lines_removed': 0, 'beat_bytes': {}, 'steps': g['msgs'][:-1]}
         e['stage'], e['status'], e['what'] = parse_msg(g['msgs'][-1] if g['msgs'] else '')
         if g.get('entries'): e['enqueued_at'] = min(x.get('ts', 0) for x in g['entries'])
         for rel in rels:
@@ -544,6 +614,22 @@ def plan_batch(groups, sweep, rem):
             if rel.startswith('context/') and rel.endswith('.md'):
                 e['beat_bytes'][os.path.basename(rel)] = [len(old or b''), len(data)]
             items[rp] = txt; size += len(data)
+        for rel in sorted(g.get('deletes', [])):
+            rp = PRE + rel
+            if rel in content_rels:
+                DELETES_REFUSED.append(rel + ' (also queued with content; content wins)'); continue
+            if os.path.exists(L + rel):
+                DELETES_REFUSED.append(rel + ' (recreated locally since queueing)'); continue
+            if rp not in rem:
+                continue   # already gone on the branch: goal state holds, no-op
+            e['files'].append(rel); e['deletes'].append(rel)
+            if rp in seen: continue
+            seen.add(rp)
+            cur_sha = rem.get(rp)
+            old = open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None
+            d = old.decode(errors='replace').count('\n') if old is not None else 0
+            e['lines_removed'] += d; td += d
+            items[rp] = None   # deletion sentinel: land() sends sha: null
         if e['files']: ledger.append(e)
     return items, ledger, (ta, td), size
 
@@ -554,6 +640,8 @@ def batch_message(ledger, ta, td, nfiles, ledger_rel):
     lines = []
     for e in jobs:
         fl = ' '.join(os.path.basename(f) for f in e['files'])
+        if e.get('deletes'):
+            fl += ' DELETE:' + ','.join(os.path.basename(f) for f in e['deletes'])
         lines.append(f"{e['job_id']} {e['stage']}/{e['status']}: {e['what'][:140]} (+{e['lines_added']} -{e['lines_removed']} {fl[:200]})")
     trail = [f'ledger: {PRE}{ledger_rel}', 'pushed-by: gitq-pusher (FIX-2235 one commit per cycle)']
     authors = sorted({e['author'] for e in jobs})
@@ -562,9 +650,12 @@ def batch_message(ledger, ta, td, nfiles, ledger_rel):
 
 
 def land(api, head, base_tree, items, msg):
-    """ONE tree POST + ONE commit POST on head. Returns (commit_sha, tree_sha)."""
+    """ONE tree POST + ONE commit POST on head. Returns (commit_sha, tree_sha).
+    items value None = deletion: Trees API entry with sha: null (no content)."""
     code, t = api('POST', R + '/git/trees', {'base_tree': base_tree, 'tree': [
-        {'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt} for rp, txt in sorted(items.items())]})
+        {'path': rp, 'mode': '100644', 'type': 'blob', 'sha': None} if txt is None else
+        {'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt}
+        for rp, txt in sorted(items.items())]})
     if code not in (200, 201): raise Stop(f'tree failed {code} {str(t)[:200]}')
     ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     who = {'name': SWEEP_NAME[0], 'email': SWEEP_NAME[1], 'date': ts}
@@ -611,8 +702,10 @@ def cycle(dry=False):
     if not dry: gitq.put_back(held)
     groups_d = {}
     for e in entries:
-        g = groups_d.setdefault(e['job_id'], {'msgs': [], 'author': e.get('author', 'ravi'), 'files': set(), 'entries': []})
-        g['msgs'].append(e.get('msg', '')); g['files'].update(e.get('files', [])); g['entries'].append(e)
+        g = groups_d.setdefault(e['job_id'], {'msgs': [], 'author': e.get('author', 'ravi'),
+                                              'files': set(), 'deletes': set(), 'entries': []})
+        g['msgs'].append(e.get('msg', '')); g['files'].update(e.get('files', []))
+        g['deletes'].update(e.get('deletes', [])); g['entries'].append(e)
         g['author'] = e.get('author', g['author'])
     # payload cap: one create-tree <= ~2.4 MB; jobs past it wait for the next cycle
     groups, later, size = [], [], 0
@@ -641,7 +734,8 @@ def cycle(dry=False):
                 if gets[0] >= 20: return None          # snapshot missed it: at most 20 blob GETs/cycle
                 gets[0] += 1; return cache_get(api, s)
             queued_rels = {r for _, _, rels in groups for r in rels}
-            sy = branchsync.reconcile(rem, queued_rels, _gb, in_scope)
+            queued_deletes = {r for _, g, _ in groups for r in g.get('deletes', [])}
+            sy = branchsync.reconcile(rem, queued_rels, _gb, in_scope, deletes=queued_deletes)
             groups = [(j, g, [r for r in rels if r not in sy['skip']]) for j, g, rels in groups]
             extra = sorted(sy['push'] - queued_rels - sy['skip'])[:300]   # payload cap: rest next cycle
             if extra:
@@ -655,7 +749,7 @@ def cycle(dry=False):
             # jobs/ctx/*.md + context/B041-B076.md flips from the SAME tree map + blob cache.
             # Skip = queued + branchsync push/conflict paths, so merges are never overwritten.
             npull = pull_noema_rows(rem, remaining, lambda s: cache_get(api, s),
-                                    skip=queued_rels | sy['push'] | sy['skip'])
+                                    skip=queued_rels | queued_deletes | sy['push'] | sy['skip'])
             if npull['refused']:
                 notes.append(f"noema-pull refused remaining {remaining} <= {NOEMA_PULL_FLOOR}")
             elif npull['pulled'] or npull['created'] or npull['deferred']:
@@ -671,7 +765,8 @@ def cycle(dry=False):
                     notes.append('stage_inbox tick')
             except FileNotFoundError: pass
             except Exception as ex: notes.append(f'stage_inbox fail {type(ex).__name__}')
-        skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels}
+        skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels} \
+            | {r for _, g, _ in groups for r in g.get('deletes', [])}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
         if FUTURE_REFUSED:
@@ -683,6 +778,9 @@ def cycle(dry=False):
         if INBOX_REFUSED:
             notes.append('inbox create-only gate refused (row 60084, id already at commit head; renumber to next free id, never overwrite): '
                          + ', '.join(sorted(set(INBOX_REFUSED))))
+        if DELETES_REFUSED:
+            notes.append('queued deletion skipped (recreated locally or also queued with content; requeue if still wanted): '
+                         + ', '.join(sorted(set(DELETES_REFUSED))))
         if not items:
             notes.append('nothing changed vs branch')
         else:
@@ -691,8 +789,9 @@ def cycle(dry=False):
             lj = json.dumps(ledger, indent=1) + '\n'
             if dry:
                 msg = batch_message(ledger, ta, td, len(items) + 1, ledger_rel)
+                _ndel = sum(1 for v in items.values() if v is None)
                 return (f'DRY-RUN: {len(raw)} queued, {len(held)} held, {len(groups)} jobs + sweep {len(sweep)} -> ONE commit, '
-                        f'{len(items) + 1} files ({psize // 1024} KB), {len(ledger)} ledger entries; later {len(later)}; '
+                        f'{len(items) + 1} files ({_ndel} deletions, {psize // 1024} KB), {len(ledger)} ledger entries; later {len(later)}; '
                         f'quota calls this cycle = 1 ref GET (+2 GETs if head moved) + 1 tree POST + 1 commit POST + 1 ref GET + 1 PATCH\n---\n{msg[:1500]}')
             os.makedirs(L + 'jobs/ledger', exist_ok=True)
             open(L + ledger_rel, 'w').write(lj)
@@ -714,8 +813,15 @@ def cycle(dry=False):
                 new = ref['object']['sha']
                 new_tree, rem_new = merge_moved(api, head, new, [(None, None, [rp[len(PRE):] for rp in items])], rem)
                 for rp in list(items):
+                    if items[rp] is None and rem_new.get(rp) != rem.get(rp):
+                        # Head moved under a queued deletion: never delete a
+                        # version newer than the one the deletion was queued
+                        # against. Drop it, named; requeue against new head.
+                        del items[rp]
+                        notes.append(f'queued deletion dropped, head moved under it: {rp[len(PRE):]}')
+                        continue
                     lp = L + rp[len(PRE):]
-                    if os.path.exists(lp):
+                    if items[rp] is not None and os.path.exists(lp):
                         try: items[rp] = open(lp, 'rb').read().decode()
                         except UnicodeDecodeError: pass
                 sha, tsha, ts = land(api, new, new_tree, items, msg)
@@ -727,6 +833,9 @@ def cycle(dry=False):
                     notes.append(f'retry non-FF ({code}) - batch back in queue, next cycle')
             if ok:
                 for rp, txt in items.items():
+                    if txt is None:
+                        rem.pop(rp, None)   # landed deletion
+                        continue
                     d = txt.encode(); rem[rp] = blob_sha(d); cache_put(d)
                 try:
                     import branchsync; branchsync.mark_pushed(items)
@@ -787,6 +896,7 @@ def main(a):
             time.sleep(wait)
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
+    if '--selftest-delete' in a: return selftest_delete()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

@@ -220,8 +220,11 @@ def _retired(rel):
         return False
 
 
-def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
-    """Returns dict(pulled, merged, local_wins, conflicts, skip=set(rels), push=set(rels), base=dict)."""
+def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozenset()):
+    """Returns dict(pulled, merged, local_wins, conflicts, skip=set(rels), push=set(rels), base=dict).
+    deletes: rels with a queued deletion -- a locally-missing one is NOT pulled
+    back down (that resurrection is what made queued deletions unlandable);
+    plan_batch turns it into a sha:null tree entry instead."""
     import sys; sys.path.insert(0, HERE); import jobguard
     base = load_base()
     if base is None: base = bootstrap(rem)
@@ -232,6 +235,7 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
         p = L + rel
         b = base.get(rp)
         if not os.path.isfile(p):
+            if rel in deletes: continue   # queued deletion: never resurrect it locally
             if _retired(rel): res['kept'] += 0; continue        # BEAT-IDS-2308: renamed letter-alias beat file, never resurrect
             d = get_blob(rs)
             if d is None: continue
@@ -297,7 +301,10 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
 
 
 def mark_pushed(items):
-    """After a landed commit: base[path] = sha we pushed."""
+    """After a landed commit: base[path] = sha we pushed; a None item is a
+    landed deletion, so its base entry goes away with it."""
     b = load_base() or {}
-    for rp, txt in items.items(): b[rp] = blob_sha(txt.encode() if isinstance(txt, str) else txt)
+    for rp, txt in items.items():
+        if txt is None: b.pop(rp, None)
+        else: b[rp] = blob_sha(txt.encode() if isinstance(txt, str) else txt)
     save_base(b)
