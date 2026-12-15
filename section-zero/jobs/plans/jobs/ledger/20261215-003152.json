@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "LEARN-U01-STALE-EVID-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66270.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0027 review effective yes (independent re-measure)",
+  "enqueued_at": 1797312642.2431777
+ },
+ {
+  "job_id": "LEARN-SELFCITE-GATE-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66350.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0027 review effective yes (independent re-measure)",
+  "enqueued_at": 1797312643.2744055
+ },
+ {
+  "job_id": "UPDF-U04-OCCPATH-MIXED-2313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66063.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0027 review effective yes (independent re-measure)",
+  "enqueued_at": 1797312644.2805552
+ },
+ {
+  "job_id": "SWEEP-0031",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 898,
+  "lines_removed": 918,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
