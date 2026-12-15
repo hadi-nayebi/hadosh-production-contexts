@@ -23,7 +23,8 @@
       file is a real PDF whose sha256 differs from --before-sha (full 64-hex, the apply
       changed something) and --item is non-empty; with --before-file, sha256(before-file)
       must equal --before-sha (same producer record) and every page outside --allowed-pages must be
-      byte-identical in extracted text to the before PDF (only allowed panels moved).
+      identical in extracted text AND per-page pdftoppm render hash to the before PDF
+      (picture/vector-only changes outside allowed pages refuse; pdftoppm missing = refuse).
   context <pack.md> --unit U --segment S --segment-index N [--prev-segment S0] [--root DIR]
           [--standards-ids T1,T2,V5,V7]
       header unit/segment/segment_index equals scope; EVERY non-empty line is a named
@@ -225,7 +226,31 @@ def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
         for i, (a, b) in enumerate(zip(old, texts), 1):
             if i not in allowed and a != b:
                 errs.append(f"page {i} changed but is not in allowed-pages {sorted(allowed)}")
+        # non-text payload: per-page render hashes outside allowed_pages must match
+        # (comic panel pictures are the content; text-only compare sealed picture swaps)
+        ro, rerr = _render_hashes(before_file); rn, rerr2 = _render_hashes(path)
+        if rerr or rerr2:
+            errs.append(f"render compare unavailable: {rerr or rerr2} (refusing, not passing)")
+        elif len(ro) != len(rn):
+            errs.append(f"render page count changed {len(ro)} -> {len(rn)}")
+        else:
+            for i, (a, b) in enumerate(zip(ro, rn), 1):
+                if i not in allowed and a != b:
+                    errs.append(f"page {i} render changed (non-text content) but is not in allowed-pages {sorted(allowed)}")
     return errs
+
+def _render_hashes(path):
+    """sha256 of each page rendered by pdftoppm at 72dpi, in page order."""
+    import shutil, glob
+    if not shutil.which("pdftoppm"): return [], "pdftoppm not found"
+    with tempfile.TemporaryDirectory() as d:
+        r = subprocess.run(["pdftoppm", "-png", "-r", "72", path, os.path.join(d, "pg")],
+                           capture_output=True, text=True)
+        if r.returncode: return [], f"pdftoppm failed: {r.stderr.strip()[:200]}"
+        files = sorted(glob.glob(os.path.join(d, "pg-*.png")),
+                       key=lambda f: int(re.search(r"-(\d+)\.png$", f).group(1)))
+        if not files: return [], "pdftoppm produced no pages"
+        return [hashlib.sha256(open(f, "rb").read()).hexdigest() for f in files], None
 
 CITE = re.compile(r"\bcite:\s*(\S+)\s+@([0-9a-f]{7,40})\s*$")
 def context(path, unit, segment, index, prev_segment=None, root=".", standards_ids=None):
@@ -306,7 +331,9 @@ def selftest():
         content_ids = []
         for i, t in enumerate(page_texts):
             lines = t if isinstance(t, list) else [t]   # list = several text lines on one page
-            stream = ("BT /F1 12 Tf 72 720 Td " + " 0 -16 Td ".join(f"({x}) Tj" for x in lines) + " ET").encode()
+            txt = [x for x in lines if not x.startswith("!")]
+            raw = " ".join(x[1:] for x in lines if x.startswith("!"))
+            stream = ("BT /F1 12 Tf 72 720 Td " + " 0 -16 Td ".join(f"({x}) Tj" for x in txt) + " ET " + raw).encode()
             filt = b""
             if flate: stream = zlib.compress(stream); filt = b" /Filter /FlateDecode"
             content_ids.append(4 + 2 * i)
@@ -338,6 +365,13 @@ def selftest():
     assert any("before-file" in e for e in apply_diff(pdf2, "0" * 64, "i1", pdf2, "2")); ok += 1  # copy-of-after + fake sha
     assert any("64-hex" in e for e in apply_diff(pdf2, "deadbeef", "i1", pdf, "2")); ok += 1
     assert any("item" in e for e in apply_diff(pdf2, sha, "", pdf, "2")); ok += 1
+    # picture-only change outside allowed_pages: same text, vector rect colour flips on page 3
+    pic_b = mkpdf("picb.pdf", ["p1", "p2", ["p3", "!1 0 0 rg 100 100 200 200 re f"]])
+    pic_a = mkpdf("pica.pdf", ["p1", "p2 fixed", ["p3", "!0 0 1 rg 100 100 200 200 re f"]])
+    pic_ok = mkpdf("picok.pdf", ["p1", "p2 fixed", ["p3", "!1 0 0 rg 100 100 200 200 re f"]])
+    psha = hashlib.sha256(open(pic_b, "rb").read()).hexdigest()
+    assert any("render changed" in e for e in apply_diff(pic_a, psha, "i1", pic_b, "2")); ok += 1
+    assert apply_diff(pic_ok, psha, "i1", pic_b, "2") == []; ok += 1
     sp = mkpdf("s.pdf", ["scene: s1", "scene: s2"])
     assert scene_lines(sp) == [] and scene_lines(sp, 2) == []; ok += 1
     assert any("no `scene:" in e for e in scene_lines(mkpdf("n.pdf", ["panel one", "panel two"]))); ok += 1
