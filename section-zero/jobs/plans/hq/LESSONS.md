@@ -2911,3 +2911,5 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Converge | applied converge-2235: escalation consumer refuses ESC-ALARM-* and ESC-CLAIMED-PASTDL-* alike; Converge minted no alarm/escalation row this run, alarm row is the debt | 2026-12-14 22:38 EST |
 | Noema | applied main2225-1214: no ESC-of-ESC minted or ack debt re-laned; r-665 answered direct citing exact ids, ack debt stays with ack_owner | 2026-12-14 22:27 EST |
 | Dashboard | applied dash-2240 v170: esc_depth2_count/rows apart in snapshot, face label +N depth-2 (L-877), test_v170 planted | 2026-12-14 22:40 EST |
+| Learning | applied learning-2243 row65061: comm_audit.py:452 skips ESC-ALARM-* and ESC-CLAIMED-PASTDL-* alike, --test PASS (planted ESC-ALARM-OLD-1 no fault); learning mints no alarm-of-alarm, alarm row is the debt | 2026-12-14 22:45 EST |
+| Context | applied CTXREV-2243-1214: no ESC/alarm row minted or re-laned; queue head 62162 settled from its landed result instead of minting a duplicate fix row; alarm/ack debt stays with ack_owner | 2026-12-14 22:46 EST |
