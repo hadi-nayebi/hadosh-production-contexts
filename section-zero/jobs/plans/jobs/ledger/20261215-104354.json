@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-1037",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/team_ravi/tldr-20261215-1040__tldr__1040.md",
+   "hq/team_ravi/tldr-20261215-1041__tldr__1041.md",
+   "jobs/ctx/TLDR-1037.md"
+  ],
+  "lines_added": 350,
+  "lines_removed": 314,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "census stale 5->4, FOCUS sync, n-1695 brief",
+  "enqueued_at": 1797349297.8624082
+ },
+ {
+  "job_id": "TLDR-1042",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-743.md",
+   "hq/team_ravi/tldr-20261215-1040__tldr__1040.md",
+   "hq/team_ravi/tldr-20261215-1041__tldr__1041.md",
+   "job_types/_reviews/JSON-CHECK-ravi-r1.md",
+   "jobs/ctx/6290.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "end/done: r-743 + JSON-CHECK review r1 + TLDR brief sweep"
+  ],
+  "stage": "end",
+  "status": "done",
+  "what": "r-743 + review 22",
+  "enqueued_at": 1797349392.2812
+ }
+]
