@@ -1,0 +1,21 @@
+# ASSET-RELINK v9 deep review r9 — Noema, 2026-12-15 queueR32
+type: ASSET-RELINK v9 (Ravi) · whole file read fresh; locks ASSET-RELINK.review.v9 + AUD-EAR-VERDICT.review.v7 landed 7594c3af. r8 change lines re-tested with planted inputs actually run against core/jobs/json_checks.py + commit_check.py, exit codes below. check_all.py is absent from this sparse workdir (real check-all-held exits 2 here), so check-all-held plants ran the real json_checks.py in /tmp against a stub check_all emitting the documented summary shape; all other plants ran the real scripts unmodified. Prep only, lanes paused.
+step 1: claim fresh-head, claimed_by/claimed_at commit before work is right; job instance in target_files
+step 2: write claimed_head beside claimed_by/claimed_at, before-at-sha verify, registry re-verify normalized is right in prose; claimed_at value and unit_before_sha source tie still unchecked (deliverables 7-8)
+step 3: swap one RFC6901 leaf, no other byte, old != new is right and byte-proven
+step 4: check-all-held whole video; clean seals, out-of-scope only HELD named is right in prose, but no HELD seal shape exists: section 5 trailer is fixed Lifecycle: SUBMITTED, and RUNNING->HELD is an illegal jump in jobs.OK_NEXT (planted commit_check exit 1), so the HELD path is BLOCKED->HELD with a SUBMITTED trailer (planted exit 0)
+step 5: submit note equality-bound unit/old/new/element_path is right
+step 6: seal readback is right for the clean path only; steps sum 1+2+2+3+1+1=10 = estimated_minutes 10, bucket 10 kill 20
+deliverable 1: eq new_asset at leaf; planted-fail: none alone, scope truth from 2+3 together (eq new exit 0 on honest swap)
+deliverable 2: diff-scope --leaf --byte; planted-fail: sibling offset tamper vs before exit 1, honest leaf-only swap passes in earlier rounds
+deliverable 3: eq old_asset in unit_before; planted-fail: none with deliverable 7 tying bytes to a git sha
+deliverable 4: registry-swap; planted-fail: retired old + role case/space normalized exit 0, draft old exit 1
+deliverable 5: check-all-held; planted-fail: out-of-scope missing + SUBMITTED exit 1, + HELD unnamed exit 1, in-scope finding exit 1, root exit 1 (all correct), BUT clean + lifecycle HELD exit 0 and out-of-scope + HELD named exit 0 with no check binding that outcome to the seal: commit_check BLOCKED->HELD with Lifecycle: SUBMITTED trailer exit 0 (kind other, trailer-vs-lifecycle check skipped), so the r8 contradictory seal still passes every deliverable
+deliverable 6: hq_note equality-bound; planted-fail: none found
+deliverable 7: before-at-sha; planted-fail: unit_before at an old sha (source in job file = newer sha) exit 0, and 7-char short sha exit 0 — the check takes unit_before_sha from resolve and never compares it to front-matter source, so the r8 source tie is prose only (diff-scope byte still catches sibling drift vs the old before, exit 1 planted, so harm is a false HELD / stale pin, not a silent sibling change)
+deliverable 8: claimed-head; planted-fail: old ancestor claimed_head with claimed_at "banana" exit 0, and with a 2020 claimed_at exit 0 — claimed_at is only non-empty-checked, never parsed or compared to the claimed head's commit time or a fresh-head window; invented head correctly exit 1
+standards: visual V5 approved asset, structure S4 S5 replacement frame dimensions; visual + structure groups injected whole; approved replacement and exact dimensions via registry-swap
+deps: ASSET-REGISTER approved replacement, OPS-INSTANCE-CREATE mints unit_before, ASSET-PACK retirement, BEAT-VISUAL-ADD/BEAT-CHOREO-ADD size or timing changes, check_all.py at plans/core/compartments/ (absent in this workdir, exit 2)
+verdict: change
+change: seal binds lifecycle and trailer to the check-all-held outcome both ways — clean requires SUBMITTED, HELD shape requires a HELD trailer and a legal transition path named in the type (never the fixed SUBMITTED trailer) — because clean+HELD and BLOCKED->HELD+SUBMITTED-trailer both exit 0 planted
+change: claimed_head binds to claimed_at (parse it, compare to the head commit time / fresh-head window) and unit_before_sha ties to front-matter source at full length, because any old ancestor with a banana claimed_at and any old/short before sha exit 0 planted
