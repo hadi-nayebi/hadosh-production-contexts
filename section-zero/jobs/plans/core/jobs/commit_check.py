@@ -52,6 +52,7 @@ def schema_for(type_id, types_dir=TYPES):
         p = os.path.join(types_dir, g, type_id + ".md")
         if os.path.isfile(p):
             gp = os.path.join(types_dir, g, "_GROUP.md")
+            if not os.path.isfile(gp): gp = os.path.join(types_dir, "groups", g + ".md")   # Noema layout groups/<group>.md
             if os.path.isfile(gp): gfm = fm_of(gp); layers.append(gfm.get("git_schema") or gfm.get("git_schema_override") or {})
             tfm = fm_of(p); layers.append(tfm.get("git_schema") or tfm.get("git_schema_override") or {})
     out = {k: dict(v) if isinstance(v, dict) else v for k, v in base.items()}
