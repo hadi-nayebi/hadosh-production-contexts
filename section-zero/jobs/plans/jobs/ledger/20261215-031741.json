@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0313",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0315-2__liaison__0315.md",
+   "hq/team_ravi/liaison-20261215-0315__liaison__0315.md",
+   "jobs/ctx/67714.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1637..n-1643 brief segment-depth",
+  "enqueued_at": 1797322547.716966
+ },
+ {
+  "job_id": "SWEEP-0317",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 620,
+  "lines_removed": 580,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
