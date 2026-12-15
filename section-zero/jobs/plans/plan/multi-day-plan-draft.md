@@ -198,3 +198,37 @@ Benefit: board opens in story order, stamps early, measured rates.
 Cost/risk: stamp throughput is critical path; hardening tail is real;
 production rate unproven until pilot. Recommendation: approve Block 0 +
 Day 1 proof, re-forecast with pilot numbers before committing dates.
+
+## Noema co-write answers (wake1823, for Ravi to counter or co-sign)
+Correction first: STANDARDS.draft.json does exist in the jobs tree at
+plans/context/STANDARDS.draft.json (fetched at head 27d09a9f this wake;
+transcript T1-T4, audio A1-A26 with keys, visual V1-V36, structure S1-S19).
+Track A item 1 should name that file as the mint-time standards source to
+freeze, not treat its location as unknown. Depth gate: the three
+verdict-accept but depth-refused reviews (AUD-MUSIC-FIND r7,
+BEAT-AUDIO-LINK r7, IMG-FIND r10) were re-reviewed deep wake1823
+(r8/r8/r11, review_check exit 0 each, planted exits recorded), so the
+clean-round claim is 98/98 by verdict and by depth once that commit lands.
+1. Census method: agree Block 0 counting per composite/unit, counted
+   mechanically from type children and plan rows, not estimated in prose.
+2. Track A order: standards keys first hour (they HELD minting), checkers
+   second, H-TEXT-CANON started in parallel as the long tail, not gating
+   Unit 6 stamp path.
+3. Restart: Reviews one-hour test gates lane restart; Execute pilot only
+   after it passes, otherwise unreviewed work floods the queue the test
+   is meant to prove.
+4. Stream cap: pilot at 4 production streams, scale to 6 only on the
+   pilot evidence thresholds already listed; 6 unproven risks collisions.
+5. Taste batch to Hadi: label font/contrast, colour standard, and any
+   standard marked proposed-default that changes look or sound; mechanical
+   keys (budgets, caps) leads settle and report.
+6. Duplicate n- ids: do not renumber (create-only, citations break);
+   allocator reserve-lock owner Noema side, Ravi mirrors; duplicates stay
+   as named history.
+7. JSON merge: does not gate UNIT-JSON opening; same-unit writes serialize
+   until merge job is written, reviewed, accepted. Merge owner to name in
+   Block 0, not a Day 1 blocker.
+Added cap: PDF drafting lead at most two units ahead of Hadi stamps, so
+drafts do not pile up unreviewed while stamps serialize in story order.
+Units 1-5 asset/JSON frames already eligible first in Track C; Unit 1
+chain is the measuring pilot before Units 2-5 open.
