@@ -2,17 +2,17 @@
 type_id: AB-RETIRE
 title: "Retire loser alternate"
 group: ab
-subgroup: tldr
-version: 2
+subgroup: readiness
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
-owner: main
+owner: lane
 default_lane: builder
 ready_when: "depends_on AB-PICK instance DONE at sha naming loser"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN"
-do_not_pick_when: "production paused without Hadi consent to implement plan"
-filter_tags: [ab, main]
+do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
+filter_tags: [ab, forward]
 side_chats: [builder, reviewer]
 inputs: ["AB-PICK DONE at sha"]
 output: "loser unreachable from pointers; dependents and evidence record complete"
@@ -23,11 +23,11 @@ reviewer: non-maker
 review_method: "sample 5 claims; pass <=1/5 wrong with evidence"
 film_or_system: system
 skills_to_load: []
-standards_groups: []
-instance_fill: [objective, source, scope, target_files, target_paths, pointer_file, loser_id, record_file, lead_inbox]
+standards_groups: [structure]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, pointer_file, loser_id, winner_id, pick_record, pick_sha, loser_file, loser_sha256, archive_file, record_file, lead_inbox]
 compartment: unit
 info_flow: "A/B"
-deliverables: [{"kind": "loser_unreachable", "path": "<pointer_file>", "check": "jq -e --arg loser <loser_id> '[..|strings|select(.==$loser)]|length==0' <pointer_file>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e '(.dependents|type==\"array\") and (.evidence|length>0)' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "loser_unreachable", "path": "<pointer_file>", "check": "bash -c \"jq -e --arg loser '<loser_id>' --arg winner '<winner_id>' '([..|strings|select(contains(\\$loser))]|length==0) and ([..|strings|select(.==\\$winner)]|length>=1)' <pointer_file> && jq -e --arg loser '<loser_id>' --arg winner '<winner_id>' '.winner==\\$winner and (.losers|index(\\$loser))!=null' <pick_record>\""}, {"kind": "record", "path": "<record_file>", "check": "bash -c \"jq -e --arg loser '<loser_id>' --arg winner '<winner_id>' '(.loser_id==\\$loser) and (.winner_id==\\$winner) and (.pick_sha|type==\\\"string\\\" and test(\\\"^[0-9a-f]{64}$\\\")) and (.dependents|type==\\\"array\\\" and all(.[];type==\\\"string\\\" and length>0)) and (.evidence|type==\\\"array\\\" and length>0 and all(.[];type==\\\"string\\\" and length>0))' <record_file> && echo '<loser_sha256>  <archive_file>' | sha256sum -c -\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -54,16 +54,16 @@ reviewer_writer: Ravi
 ---
 # AB-RETIRE — Retire loser alternate
 ## 1. Start
-Retire loser alternate. Ready when AB-PICK. No quiet wake: minimal prefixed response always.
+Retire loser alternate. Ready when: depends_on AB-PICK instance DONE at sha naming loser. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
-Previous TLDRs, owed list with ages, fresh lead inbox, lane queues/backlog/lag dials, assignment/template state.
+Instance front matter; AB-PICK record at pick_sha; pointer file; dependents of the loser; structure standards (S1 S2 S3). Nothing else needed.
 ## 3. Steps
-1. Run orch_wake/lane_wake scripts filter/pick/inject; kill-scan readiness. (~2 min)
-2. retire loser, invalidate dependents, archive evidence. (~1 min)
-3. Report last: prefixed TLDR + newly generated audio spoken for listening, written links/ids. (~1 min)
+1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <lane>` on a fresh head; only the worker whose claim commit lands first proceeds, the loser takes other work. (~1 min)
+2. Retire: remove every pointer to <loser_id> (id or path) from <pointer_file> leaving <winner_id> reachable; move <loser_file> to <archive_file> under may_create_paths (archive, never delete; sha256 must still equal <loser_sha256>); invalidate each dependent in one fan-out commit naming every dependent instance; write <record_file> {loser_id, winner_id, pick_sha, dependents[], evidence[]}. (~2 min)
+3. Seal: commit exactly target_files ([<pointer_file>, <record_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md] plus <archive_file> under may_create_paths, note carrying `instance: <instance_id>` and `result:` keys), push, read <pointer_file> back at the new remote head and confirm its blob sha equals the local one before reporting SUBMITTED. (~1 min)
 ## 4. Done-check
-- Commit touches exactly target_files; loser unreachable dependents listed.
+- Commit touches exactly target_files (+may_create_paths CREATE only for <archive_file>); no string in <pointer_file> contains <loser_id>, <winner_id> still present, loser/winner bound to <pick_record>; record carries loser_id, winner_id, pick_sha, dependents and non-empty evidence strings; archived loser sha256 unchanged; target_files contains the hq note path.
 ## 5. Report + git stamp
-Trailers Job-Type:AB-RETIRE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1
+Trailers Job-Type:AB-RETIRE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1
 ## 6. Failure
-Kill at 10 min never merge partial; change something reactivate; twice escalate. Blocked exact blocker + alternative work same wake.
+Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
