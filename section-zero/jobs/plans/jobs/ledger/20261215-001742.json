@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "CTX-U13-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65943.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0012 review/close/re-date",
+  "enqueued_at": 1797311753.9894223
+ },
+ {
+  "job_id": "CTX-U06-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65823.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0012 review/close/re-date",
+  "enqueued_at": 1797311754.9997816
+ },
+ {
+  "job_id": "LEARN-U07-PANELIMG-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66390.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0012 review/close/re-date",
+  "enqueued_at": 1797311756.4269958
+ },
+ {
+  "job_id": "CTX-U14-KEEPOUT-2343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66724.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "TLDR-0012 review/close/re-date",
+  "enqueued_at": 1797311757.650438
+ },
+ {
+  "job_id": "CTX-U05-KEEPOUT-2343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66764.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "duplicate",
+  "what": "TLDR-0012 review/close/re-date",
+  "enqueued_at": 1797311758.725646
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66230.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-0012 review/close/re-date",
+  "enqueued_at": 1797311759.817854
+ },
+ {
+  "job_id": "ESC-LIAISON-0013",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0015__liaison__0015.md",
+   "hq/team_ravi/liaison-20261215-0016__liaison__0016.md",
+   "jobs/ctx/67098.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1630 n-1631 email planning PDF category 2400 59567 deferral confirm owed main",
+  "enqueued_at": 1797311778.2384634
+ },
+ {
+  "job_id": "SWEEP-0017",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 862,
+  "lines_removed": 804,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

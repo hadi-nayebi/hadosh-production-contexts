@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-15 00:03 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-15 00:13 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7678** files — done 5284 · to review 8 · claimed 3 · pending 165 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 305 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
+- Jobs: **7679** files — done 5287 · to review 10 · claimed 1 · pending 163 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 305 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -93,7 +93,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | FILM-U05-B052-SWING-ROOM (20:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | UPDF-U06-V5-CARRY (23:47) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | UPDF-U07-OCCPATH-P3P8-2243 (23:25) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LEARN-U07-PANELIMG-2327 (00:10) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-U07-V6-FRESH-2043 (21:31) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | REF-TABLE-REFILL-U11-2113 (21:48) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 23:56 PLAN-CAT-CONTEXT-2342 (GEN, done-unreviewed)
-- 23:55 PLAN-PDF-PROMPT-2342 (GEN, done-unreviewed)
+- 00:10 LEARN-U07-PANELIMG-2327 (B068, done-unreviewed)
+- 00:07 PLAN-DUR-MEASURE-2342 (GEN, done-unreviewed)
+- 00:06 DASH-F0-THREAD-2344 (GEN, done-unreviewed)
+- 00:06 PLAN-CAT-CONTEXT-2342 (GEN, done)
+- 00:06 PLAN-PDF-PROMPT-2342 (GEN, done)
+- 00:05 MANIFESTO-0000-1215 (ALL, done)
+- 00:04 PLAN-ATOMIC-GATE-2342 (GEN, done-unreviewed)
 - 23:52 REF-REFRESH-2343 (GEN, done-unreviewed)
 - 23:49 CTX-U05-DESC-MOVES-2312 (GEN, done)
 - 23:48 LEARN-U01-STALE-EVID-2327 (B001, done-unreviewed)
-- 23:48 LEARN-SELFCITE-GATE-2327 (GEN, done-unreviewed)
-- 23:48 CTX-U14-DESC-MOVES-2312 (GEN, done)
-- 23:48 UPDF-U04-OCCPATH-MIXED-2313 (B036, done-unreviewed)
-- 23:48 CTXREV-2343-1214 (ALL, done)
-- 23:47 UPDF-U06-V5-CARRY (B057, done)
 
 ## Cross-project
 
