@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "MANIFESTO-1400",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/manifesto-20261215-1400__end-of-run__1400.md",
+   "job_types/_claims/locks/PDF-APPLY.review.v4.lock",
+   "job_types/_reviews/PDF-APPLY-ravi-r4.md",
+   "jobs/ctx/MANIFESTO-1400.md",
+   "manifesto/20261215-14.md"
+  ],
+  "deletes": [],
+  "lines_added": 113,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 14:00 done PDF-APPLY r4",
+  "enqueued_at": 1797361258.5567973
+ },
+ {
+  "job_id": "SWEEP-1404",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-817.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
