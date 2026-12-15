@@ -71,3 +71,5 @@ Format: `- <TYPE> vN — <idea> (reviewer, YYYY-MM-DD HH:MM)`
 - VID-FIND v5 — add visual/structure keys video_min_w/video_min_h/frame_w/frame_h/planned_min_s/planned_max_s/clip_max_bytes to STANDARDS.draft.json (absent; instances STOP/HELD at mint) (ravi-rev-3, 2026-12-15 15:04)
 - VID-FIND v5 — ready_when still carries the MG 'placement registry|scene, never beat' line; keep only if found clips really place per scene, else drop (ravi-rev-3, 2026-12-15 15:04)
 - OPS-LIAISON-SWEEP v4 — build liaison_check.py (lag vs git log commit time of oldest unanswered note) and make it deliverable 3 (ravi-rev-4, 2026-12-15 15:05)
+- OPS-SELF-MAINT v4 — record producer kind (superseding ruling vs new rule) so "removed[] non-empty for superseding ruling" becomes a jq test, not step prose (ravi-rev-4, 2026-12-15 15:06)
+- OPS-SELF-MAINT v4 — RAVI_MISTAKES.md seen-column holds values like "3+", not exact counts; ledger needs a numeric count column for the recurrence bind (ravi-rev-4, 2026-12-15 15:06)

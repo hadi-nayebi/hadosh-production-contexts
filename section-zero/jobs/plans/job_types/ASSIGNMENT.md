@@ -1,4 +1,4 @@
-# Writing assignment — 96 type files, random split (Hadi 2026-12-15 01:41)
+# Writing assignment — 98 type files (96 by seed + CAPTURE-UNIT/JOIN added 2026-12-15), random split (Hadi 2026-12-15 01:41)
 
 Hadi: randomly assign, not by category, so neither writer is biased by their own categories; each writes half, then reviews the other's half; iterate until stable.
 Method: Python `random.Random(20261215).shuffle` over the 96 types in master-list order, then alternate Ravi/Noema. Same seed and order reproduce it.
@@ -103,9 +103,11 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 94 | OPS-CONDENSE | ops | Ravi | Noema | written |
 | 95 | SYS-LENS | system | Ravi | Noema | written |
 | 96 | AD-HOC | system | Ravi | Noema | written |
+| 97 | CAPTURE-UNIT | delivery | Noema | Ravi | written (added 2026-12-15 ~14:15, Hadi <100 cap) |
+| 98 | CAPTURE-JOIN | delivery | Noema | Ravi | written (added 2026-12-15 ~14:15, Hadi <100 cap) |
 
 PHASE 2 (Hadi 01:45/01:53): TLDR jobs come AFTER the catalog. OPS-TLDR, OPS-MANIFESTO, OPS-LIAISON-SWEEP are not written in this split: each lead writes ITS OWN TLDR set (lead wake, hourly, liaison, lane wake) with its own scripts, because teams, side chats and workers differ; the other lead reviews them. Ravi's early drafts sit in tldr/ as phase-2 drafts. Catalog types are video-agnostic: video specifics (e.g. Section Zero's 13-arrow rule) live in per-video standards config and instance fill, never in a type file.
 
 Per writer by group:
-- Ravi (48): pdf 6, json 16, asset 11, ab 3, review 4, ops 6, system 2
-- Noema (48): transcript 1, pdf 7, json 10, asset 15, ab 2, review 3, delivery 4, ops 6
+- Ravi (46): pdf 6, json 16, asset 10, ab 2, review 4, ops 6, system 2
+- Noema (52): transcript 1, pdf 7, json 10, asset 16, ab 3, review 3, delivery 6, ops 6

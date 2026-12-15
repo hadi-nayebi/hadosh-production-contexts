@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1507a",
+  "author": "ravi",
+  "files": [
+   "job_types/ASSIGNMENT.md",
+   "jobs/ctx/TLDR-1507a.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSIGNMENT: CAPTURE-UNIT/JOIN rows 97-98, split Ravi 46 / Noema 52",
+  "enqueued_at": 1797365154.92527
+ },
+ {
+  "job_id": "REV-1506-w4k",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-SELF-MAINT.review.v4.lock",
+   "job_types/_reviews/OPS-SELF-MAINT-ravi-r4.md",
+   "jobs/ctx/REV-1506-w4k.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review OPS-SELF-MAINT r4 v4: change",
+  "enqueued_at": 1797365177.4693587
+ },
+ {
+  "job_id": "REV-1506-hard",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/REV-1506-hard.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "HARDENING.md: parked hardening ideas from re-review round (convergence rule r-821)",
+  "enqueued_at": 1797365214.023434
+ }
+]
