@@ -3,20 +3,20 @@ type_id: RUNTIME-TRIM
 title: "Trim runtime/size budget"
 group: delivery
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "pack over budget"
+ready_when: "depends_on LIVE-PROMOTE DONE at sha and measured size over budget_bytes standard; HELD if no budget standard"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [delivery, execute, transcript-or-pdf-ready]
-side_chats: [Execute, Reviews]
-inputs: ["pack over budget"]
-output: "size under budget; quality check pass"
+side_chats: [builder, reviewer]
+inputs: ["LIVE-PROMOTE DONE at sha","budget_bytes standard"]
+output: "trimmed size at or under budget; quality record complete"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [visual, audio]
-instance_fill: [objective, source, scope, target_files, target_paths]
+instance_fill: [objective, source, scope, target_files, target_paths, runtime_dir, budget_bytes, quality_record, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "size", "path": "<runtime_dir>", "check": "test $(du -sb <runtime_dir> | cut -f1) -le <budget_bytes>"}, {"kind": "quality", "path": "<quality_record>", "check": "grep -q '[^[:space:]]' <quality_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - size under budget; quality check pass.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:RUNTIME-TRIM@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:RUNTIME-TRIM@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
