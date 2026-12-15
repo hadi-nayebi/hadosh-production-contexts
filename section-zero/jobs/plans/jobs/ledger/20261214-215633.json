@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-2142-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2142-1214.md",
+   "hq/HQ.json",
+   "hq/team_ravi/tldr-20261214-2151__tldr__2151.md",
+   "jobs/ctx/63061.md",
+   "jobs/ctx/63108.md",
+   "jobs/ctx/63155.md",
+   "jobs/ctx/TLDR-2142-1214.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-2142-1214.md": [
+    0,
+    432
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "backlog4 repairs+mints claimable chart2147",
+  "enqueued_at": 1797303115.3862891
+ },
+ {
+  "job_id": "ESC-VOID-RECIPE-2147",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-VOID-RECIPE-2147.md",
+   "context/reports/VOID-RECIPE-1844.md",
+   "jobs/ctx/62974.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 54,
+  "beat_bytes": {
+   "ESC-VOID-RECIPE-2147.md": [
+    0,
+    1104
+   ],
+   "VOID-RECIPE-1844.md": [
+    4581,
+    3778
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "layer/done-unreviewed: VOID-RECIPE-CLEAN applied to recipe text; staging unit-05 already satisfied via 58017 eff-yes (row 62974)",
+  "enqueued_at": 1797303185.1897204
+ },
+ {
+  "job_id": "SYNC-MERGE-2156",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62162.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2156",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    70414,
+    71174
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
