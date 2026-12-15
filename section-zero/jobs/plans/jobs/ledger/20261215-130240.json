@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "TLDR-1300s6",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/ASSET-PACK-REVIEW-ravi-r3.md",
+   "job_types/_reviews/ASSET-REGISTER-ravi-r3.md",
+   "job_types/_reviews/DATA-FIND-ravi-r3.md",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r2.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r3.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r3.md",
+   "job_types/_reviews/UNIT-TRANSITION-ravi-r3.md",
+   "job_types/_writer/specs_ravi_rev_fix2.json",
+   "jobs/ctx/TLDR-1300s6.md"
+  ],
+  "deletes": [],
+  "lines_added": 498,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "deep reviews DATA-FIND/SCHEMA-CHANGE/UNIT-TRANSITION/UNIT-FILL-PDF/ASSET-REGISTER/ASSET-PACK-REVIEW r3 + PDF-PANEL-IMAGE r2 all change; REV spec reconstructed byte-identical",
+  "enqueued_at": 1797357628.3004425
+ },
+ {
+  "job_id": "TLDR-1300s",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261215-1300__end-of-run__1300.md",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r2.md",
+   "jobs/ctx/TLDR-1300s.md",
+   "manifesto/20261215-13.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 13:00 + PDF-PANEL-IMAGE r2 (worker blocked, main queued)",
+  "enqueued_at": 1797357652.6049695
+ }
+]
