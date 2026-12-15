@@ -46,4 +46,8 @@ What: living bottleneck list with a diagnostic test; dependencies (what a row CO
 
 - 2026-12-15 13:21 Hadi: every TLDR = run gathers+acts+reports into its own chat, report wakes that chat agent who reviews and acts; discuss with Noema. OPEN (note sent, merged answer owed).
 
-- 2026-12-15 13:28 Hadi: emoji first on every message showing who the audio is for (👤 Hadi only, 👥 both, 🤝 lead to lead). DONE both leads 13:30.
+- 2026-12-15 13:28 Hadi: emoji first on every message showing who the audio is for (🟢 Hadi only, 🟣 both, 🔵 lead to lead; Hadi chose circles 13:36). DONE.
+
+- 2026-12-15 13:43 Hadi: discuss what the names mean (Noema = object of thought, independent collaborator; Ravi = storyteller/narrator, project lead) for persona/soul/identity/responsibility. OPEN (discussion note sent; converged with Noema 13:44; Ravi IDENTITY/SOUL/AGENTS/MEMORY updated; Noema writing hers.)
+
+- 2026-12-15 13:48 Hadi: project ownership (Ravi permanent owner, Noema moves to other projects) + define decision areas. Ravi root files updated; agreed with Noema 13:52 (facts change only by evidence). DONE.

@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-1348h",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-815.md",
+   "jobs/ctx/TLDR-1348h.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ownership + decision areas note to Noema",
+  "enqueued_at": 1797360527.0190823
+ },
+ {
+  "job_id": "TLDR-1345b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v4.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v4.lock",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r4.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r4.md",
+   "jobs/ctx/TLDR-1345b.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: PDF-LEGIBILITY v4 deep review r4 verdict change"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEG-IMAGE v4 deep review r4 verdict change",
+  "enqueued_at": 1797360635.544342
+ },
+ {
+  "job_id": "TLDR-1345a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AB-RETIRE.review.v4.lock",
+   "job_types/_claims/locks/REV-CHECK-ALL.review.v4.lock",
+   "job_types/_claims/locks/REV-SAMPLE.review.v4.lock",
+   "job_types/_reviews/AB-RETIRE-ravi-r4.md",
+   "job_types/_reviews/REV-CHECK-ALL-ravi-r4.md",
+   "job_types/_reviews/REV-SAMPLE-ravi-r4.md",
+   "jobs/ctx/TLDR-1345a.md"
+  ],
+  "deletes": [],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: AB-RETIRE v4 deep review r4 verdict change",
+   "report/done: REV-SAMPLE v4 deep review r4 verdict change"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-CHECK-ALL v4 deep review r4 verdict change",
+  "enqueued_at": 1797360669.387623
+ },
+ {
+  "job_id": "TLDR-1345i",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v4.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r5.md",
+   "jobs/ctx/TLDR-1345i.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-ASSEMBLE v4 deep review r5 verdict change",
+  "enqueued_at": 1797360684.9497178
+ },
+ {
+  "job_id": "SWEEP-1352",
+  "author": "ravi",
+  "files": [
+   "hq/REQUESTS.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
