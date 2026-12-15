@@ -24,7 +24,7 @@ LANE_ROLES = {"builder","reviewer","condenser","lead"}  # roles only; lanes.yaml
 TEAM_LANES = {"execute","context","learning","reviews","teamwork","dashboard","converge","dispatcher","storage","noema","ravi"}
 GROUPS = {"transcript","audio","visual","structure"}
 FLOWS = {"conversation->standards","transcript","transcript->PDF","PDF->assets","assets->JSON","assets+PDF->JSON",
-         "JSON->live","A/B","review","ops"}   # agreed list; assets+PDF->JSON added r-686 (Noema n-1651 agreed)
+         "JSON->live","A/B","review","ops","transcript->assets","assets->assets"}   # agreed list; assets+PDF->JSON added r-686; transcript->assets + assets->assets added queueQ2 (O5 pack A D1)
 COMPARTMENTS = {"video","unit","segment","scene","beat","none"}
 CMD_PREFIX = ("python3 ","test ","bash ","sh ","jq ","git ","cmp ","diff ","ffprobe ","grep ")  # a check is a command, never prose
 

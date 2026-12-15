@@ -1,36 +1,38 @@
 ---
 type_id: IMG-EDIT
-title: "Edit image cutout/variant"
+title: "Edit one image: cutout, cleanup, or crop (one named operation)"
 group: asset
-subgroup: readiness
-version: 2
+subgroup: image
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
-role: builder
 default_lane: builder
-ready_when: "depends_on ASSET-PLAN instance DONE at sha naming edit brief"
-pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
-do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
-filter_tags: [asset, execute, transcript-or-pdf-ready]
-side_chats: [builder, reviewer]
-inputs: ["ASSET-PLAN DONE at sha"]
-output: "edited image dimensions and content variance pass, provenance recorded"
-estimated_minutes: 5
-size_bucket: 5
-kill_at_minutes: 10
-reviewer: non-maker
-review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+side_chats: ["builder"]
+filter_tags: ["asset", "image", "edit"]
+ready_when: "IMG-FIND or IMG-GENERATE instance DONE at pinned source sha (registered approved source) AND ASSET-PLAN row naming the one operation (cutout|cleanup|crop) and anchor AND asset_checks alpha/anchor modes landed (OPS-INFRA-REPAIR alpha job DONE) for cutout/cleanup operations"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
+do_not_pick_when: "alpha/anchor checker modes missing for a cutout/cleanup instance (HELD on the OPS-INFRA-REPAIR alpha job — dims/content cannot refuse an opaque copy, planted); source sha mismatched; device variants requested (player scales; smaller variant breaks V8, duplicate breaks V2 — never mint variants)"
+inputs: ["source image @sha + its provenance record from IMG-FIND/IMG-GENERATE", "ASSET-PLAN edit brief row (operation, panel cite, sticker?)", "visual + structure standards (V2, V4, V8, V9, V10, S1, S4, S5)"]
+output: "output_file with the one named operation applied (cutout: alpha criterion per alpha mode; V4 die-cut sticker treatment when the plan row says sticker), anchor preserved within tolerance, plus edit_record (key: value) carrying source provenance forward + operation + source/output sha256 + anchor_x/anchor_y"
+estimated_minutes: 7
+size_bucket: 10
+kill_at_minutes: 20
+reviewer: "non-maker"
+review_method: "every deliverable command exits 0; non-maker opens output over a contrasting background and confirms the cut-out/anchor, and re-runs planted refusals (opaque copy, fully transparent, shifted anchor, small image)"
 film_or_system: film
 skills_to_load: []
-standards_groups: [visual]
-instance_fill: [objective, source, scope, target_files, target_paths, image_file, width, height, lead_inbox]
+standards_groups: ["visual", "structure"]
+instance_fill: ["scope.asset", "source=[<source_file> @sha, <asset_plan> @sha]", "target_files=[<output_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={operation=cutout|cleanup|crop from plan row, source_file, source_sha256, output_file, edit_record, frame_w=standards.visual.image_min_px[0], frame_h=standards.visual.image_min_px[1], min_std=standards.visual.image_min_std, provenance_keys=found_provenance_keys (S5) for IMG-FIND source | image_provenance_keys (V9) for IMG-GENERATE source (mint drops --licences for generated source and says so in the instance, D6), licence_allow=standards.structure.licence_allow, anchor_x, anchor_y, anchor_tol, anchor_x_min/max, anchor_y_min/max (anchor \u00b1 anchor_tol computed at mint), lead_inbox}"]
+info_flow: "assets->assets"
 compartment: scene
-info_flow: "PDF->assets"
-deliverables: [{"kind": "image", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py image <image_file> --width <width> --height <height>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
-git_schema: {}
+deliverables: [{"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <output_file> --min-w <frame_w> --min-h <frame_h>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py content <output_file> --min-std <min_std>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py still-ext <output_file>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require <provenance_keys> --licences <licence_allow>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <edit_record> output_sha256 <output_file>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-eq <edit_record> --equal 'operation=<operation>;source_sha256=<source_sha256>'"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric anchor_x:<anchor_x_min>:<anchor_x_max>,anchor_y:<anchor_y_min>:<anchor_y_max>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3,next:3"}]
+hadi_verdict: false
+git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Noema
+reviewed_by: ""
+# ----- instance fields (empty in the type) -----
 instance_id: ""
 type_version: ""
 lifecycle: ""
@@ -47,25 +49,43 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0
-writer: Noema
-reviewer_writer: Ravi
 ---
-# IMG-EDIT — Edit image cutout/variant
+
+# IMG-EDIT — Edit one image: cutout, cleanup, or crop (one named operation)
+
 ## 1. Start
-Edit image cutout/variant. Ready when: image asset. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
-## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
-## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. cut-out transparency cleanup variants phone/desktop. (~3 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
-## 4. Done-check (deterministic)
-- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- alpha clean; variants sized; anchor preserved.
+One named operation on one approved image. Alpha gap stated, not faked: an opaque photographic copy passes dims+content+still-ext, so cutout/cleanup instances are HELD on the OPS-INFRA-REPAIR alpha+anchor modes job; alpha is proven only by the alpha mode, never by dims/content, and no alpha command appears in deliverables until the mode exists. Crop-only instances may mint before it (D6). Consumers: ASSET-REGISTER (registers result), BEAT-VISUAL-ADD (places it). Compartment scene kept for v3 (D6: decide scene vs unit with the ASSET-REGISTER rewrite).
+
+If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
+
+## 2. Context gathering (before any change)
+1. cited panel / plan row (operation, sticker?, anchor)
+2. source provenance record
+3. visual+structure standards
+
+## 3. Steps (stamp each step's start time in the job file)
+1. Claim (1 min): fresh-head check (CLAIMABLE, unclaimed, sources present at sha, not FROZEN) → python3 plans/core/jobs/jobs.py claim <instance_id> --by <lane>; loser (claimed_by != self at fresh head) takes other work. Then verify sha256sum <source_file> == <source_sha256> (claim fixes which approved image is edited).
+2. Edit (4 min): apply the one named operation only — cutout (alpha cleanup to the alpha-mode criterion; V4 cream/shadow/float sticker treatment when the plan row says sticker), cleanup, or crop. No phone/desktop variants. Preserve the anchor point within <anchor_tol>. Write edit_record key: value lines carrying every source provenance key forward unchanged (S5/V9) plus operation, source_sha256, output_sha256, anchor_x, anchor_y.
+3. Check + seal (2 min): run every deliverable check and the planted refusals; seal; readback re-opens the sealed image and re-runs dims/content/still-ext + sha256 on fetched bytes; note.
+
+## 4. Done-check (deterministic, against this instance's front matter)
+- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
+- dims, content and still-ext pass (small image, fully transparent, flat opaque, wrong extension all refuse; dims alone is never the only check)
+- provenance keys + licence carried forward; output_sha256 tied to real file; operation/source_sha256 tied; anchor inside mint bounds
+- alpha proven only by the alpha mode (HELD job), never by dims/content
+
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:IMG-EDIT@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject: `<instance_id> image edit <scope.asset>`
+Trailers: `Job-Type: IMG-EDIT@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+
 ## 6. Failure
-Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- Alpha/anchor modes missing for cutout/cleanup: HELD held_on the OPS-INFRA-REPAIR alpha job, never claim alpha proven by dims/content.
