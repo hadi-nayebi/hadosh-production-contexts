@@ -737,6 +737,690 @@
        },
        "why": "SLOT-AXIS-LABELS-U06 row 58906 (Hadi 19:20 items 2-3 + 19:33 cumulative): axis labels accumulate per lever pull and stay: pull1 price on X axis, pull2 carrying on Y axis (price kept), pull3 time aboard on Z axis (price+carrying kept). Label, axis and reel-word colour match per axis: X price sRGB (0.92,0.12,0.10) red, Y carrying (0.08,0.80,0.28) green, Z time aboard (0.10,0.32,0.95) blue; pairwise CIE76 dE 142/143/179 (>=20). Undiscovered axes pale (0.75,0.80,0.90), unlabelled. Carrying label sits in void upper-left with green leader to Y tip (tip projects inside arrow fan). Element: slot_v2.py SLOT_AXIS_PULL=0..3, proof elements/AXIS_LABELS/frame_3_landed.png + _390; regroup row 58866 drives per-pull timing.",
        "src": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1920.md items 2-3 + HADI_FEEDBACK_20261214-1933.md item 1 + slot_v2/elements/AXIS_LABELS/CRITIQUE.md"
+      },
+      {
+       "id": "arrow-regroup-slot@B059.1",
+       "role": "element",
+       "time": [
+        {
+         "word": "B059.1.w06",
+         "off": 0.1
+        },
+        {
+         "voice_end": true,
+         "off": 1.5
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "SLOT-REGROUP-ANIM-U06 row 58866 (Hadi 19:20 item 4 + 19:33 cumulative): pull 1 discovers price (kept), two dim others; 13 arrows move through soft seeded-random motion from initial to pull1 defined positions (35% toward purpose bundles, still tangled: separation ratio between/within-group mean angle 0.84 initial -> 0.88 pull1 -> 1.52 pull2 -> 4.94 pull3 -> 7.52 settled; within-group angle 79.0 -> 61.2 -> 27.0 -> 8.1 -> 5.5 deg). Timing: starts on 'three.'+0.1s, 1.4s (lever 0.3 + spin 0.7 + regroup 0.4), lands in the B059.1 tail before B060 names price. Animation length vs available: 3 pulls x 1.4s + 1.6s settle = 5.8s active inside B059.1+B060 = 3.70+8.75 = 12.45s of beat time; no silent extension needed because pulls 2-3 overlap the naming sentence and land on their spoken words (fallback in VISUAL_NARRATION_v5 amendment).",
+       "src": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1920.md item 4 + HADI_FEEDBACK_20261214-1933.md item 1 + VISUAL_NARRATION_v5.md P8-P10 + amendment timing table",
+       "animation": {
+        "separation": {
+         "initial": {
+          "within_group_deg": 79.0,
+          "between_group_deg": 66.1,
+          "separation_ratio": 0.84
+         },
+         "pull1": {
+          "within_group_deg": 61.2,
+          "between_group_deg": 53.9,
+          "separation_ratio": 0.88
+         },
+         "pull2": {
+          "within_group_deg": 27.0,
+          "between_group_deg": 41.1,
+          "separation_ratio": 1.52
+         },
+         "pull3": {
+          "within_group_deg": 8.1,
+          "between_group_deg": 40.1,
+          "separation_ratio": 4.95
+         },
+         "settled": {
+          "within_group_deg": 5.4,
+          "between_group_deg": 41.0,
+          "separation_ratio": 7.54
+         }
+        },
+        "kind": "arrow-regroup",
+        "arrow_count": 13,
+        "origin": "local-origin marker (slot_v2 O)",
+        "axes": [
+         "price (X)",
+         "carrying (Y)",
+         "time aboard (Z)"
+        ],
+        "motion": {
+         "path": "soft random: seeded (58866) perpendicular wander, 2 waypoints per arrow at 1/3 and 2/3 of the phase, amplitude 0.12 then 0.07 of arrow length, decaying to 0 at the defined position; never a straight lerp, never overshoot past the target bundle",
+         "easing": "sine ease-in-out per phase",
+         "stagger_s_per_arrow": 0.03,
+         "stagger_cap_s": 0.36,
+         "tags": "cream tip tags ride their arrow tips throughout"
+        },
+        "arrows": [
+         {
+          "id": "a01",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.5787,
+             -0.4614,
+             0.6724
+            ],
+            "len": 1.452
+           },
+           "pull1": {
+            "dir": [
+             0.6948,
+             0.0006,
+             0.7192
+            ],
+            "len": 1.42
+           },
+           "pull2": {
+            "dir": [
+             0.5851,
+             0.6154,
+             0.5281
+            ],
+            "len": 1.392
+           },
+           "pull3": {
+            "dir": [
+             0.4076,
+             0.8571,
+             0.3149
+            ],
+            "len": 1.371
+           },
+           "settled": {
+            "dir": [
+             0.3307,
+             0.9157,
+             0.2282
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a02",
+          "group": "patrol",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.883,
+             -0.1161,
+             0.4549
+            ],
+            "len": 1.051
+           },
+           "pull1": {
+            "dir": [
+             0.9083,
+             -0.0483,
+             0.4155
+            ],
+            "len": 1.156
+           },
+           "pull2": {
+            "dir": [
+             0.9097,
+             0.0402,
+             0.4132
+            ],
+            "len": 1.246
+           },
+           "pull3": {
+            "dir": [
+             0.9049,
+             0.1075,
+             0.4119
+            ],
+            "len": 1.314
+           },
+           "settled": {
+            "dir": [
+             0.901,
+             0.1412,
+             0.4102
+            ],
+            "len": 1.35
+           }
+          }
+         },
+         {
+          "id": "a03",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.6336,
+             0.1187,
+             0.7645
+            ],
+            "len": 1.311
+           },
+           "pull1": {
+            "dir": [
+             0.7443,
+             0.0893,
+             0.6619
+            ],
+            "len": 1.286
+           },
+           "pull2": {
+            "dir": [
+             0.8533,
+             0.1003,
+             0.5117
+            ],
+            "len": 1.265
+           },
+           "pull3": {
+            "dir": [
+             0.9165,
+             0.109,
+             0.385
+            ],
+            "len": 1.248
+           },
+           "settled": {
+            "dir": [
+             0.941,
+             0.1123,
+             0.3193
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a04",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.7586,
+             0.6262,
+             0.1799
+            ],
+            "len": 1.487
+           },
+           "pull1": {
+            "dir": [
+             0.6557,
+             0.7291,
+             0.1962
+            ],
+            "len": 1.442
+           },
+           "pull2": {
+            "dir": [
+             0.5394,
+             0.8219,
+             0.183
+            ],
+            "len": 1.404
+           },
+           "pull3": {
+            "dir": [
+             0.4381,
+             0.8831,
+             0.1679
+            ],
+            "len": 1.375
+           },
+           "settled": {
+            "dir": [
+             0.3831,
+             0.9099,
+             0.1593
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a05",
+          "group": "patrol",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.4198,
+             0.7657,
+             0.4874
+            ],
+            "len": 1.169
+           },
+           "pull1": {
+            "dir": [
+             0.595,
+             0.6428,
+             0.4825
+            ],
+            "len": 1.232
+           },
+           "pull2": {
+            "dir": [
+             0.7431,
+             0.4499,
+             0.4954
+            ],
+            "len": 1.286
+           },
+           "pull3": {
+            "dir": [
+             0.8237,
+             0.2878,
+             0.4885
+            ],
+            "len": 1.328
+           },
+           "settled": {
+            "dir": [
+             0.8531,
+             0.2063,
+             0.4792
+            ],
+            "len": 1.35
+           }
+          }
+         },
+         {
+          "id": "a06",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.1259,
+             0.7059,
+             0.697
+            ],
+            "len": 1.343
+           },
+           "pull1": {
+            "dir": [
+             0.52,
+             0.6044,
+             0.6036
+            ],
+            "len": 1.307
+           },
+           "pull2": {
+            "dir": [
+             0.8036,
+             0.3936,
+             0.4464
+            ],
+            "len": 1.276
+           },
+           "pull3": {
+            "dir": [
+             0.9253,
+             0.2209,
+             0.3082
+            ],
+            "len": 1.252
+           },
+           "settled": {
+            "dir": [
+             0.9601,
+             0.1411,
+             0.2415
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a07",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.1957,
+             0.7379,
+             0.6459
+            ],
+            "len": 1.067
+           },
+           "pull1": {
+            "dir": [
+             -0.0065,
+             0.8308,
+             0.5565
+            ],
+            "len": 1.169
+           },
+           "pull2": {
+            "dir": [
+             0.2115,
+             0.8836,
+             0.4177
+            ],
+            "len": 1.257
+           },
+           "pull3": {
+            "dir": [
+             0.3601,
+             0.8836,
+             0.2993
+            ],
+            "len": 1.325
+           },
+           "settled": {
+            "dir": [
+             0.4258,
+             0.8725,
+             0.2396
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a08",
+          "group": "staying-aboard",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.38,
+             0.4864,
+             0.7868
+            ],
+            "len": 1.212
+           },
+           "pull1": {
+            "dir": [
+             -0.0444,
+             0.4685,
+             0.8824
+            ],
+            "len": 1.295
+           },
+           "pull2": {
+            "dir": [
+             0.244,
+             0.4364,
+             0.866
+            ],
+            "len": 1.367
+           },
+           "pull3": {
+            "dir": [
+             0.4305,
+             0.3953,
+             0.8114
+            ],
+            "len": 1.421
+           },
+           "settled": {
+            "dir": [
+             0.5116,
+             0.3706,
+             0.7752
+            ],
+            "len": 1.45
+           }
+          }
+         },
+         {
+          "id": "a09",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.6579,
+             0.5168,
+             0.5478
+            ],
+            "len": 1.385
+           },
+           "pull1": {
+            "dir": [
+             -0.1563,
+             0.6291,
+             0.7614
+            ],
+            "len": 1.334
+           },
+           "pull2": {
+            "dir": [
+             0.5805,
+             0.5033,
+             0.64
+            ],
+            "len": 1.291
+           },
+           "pull3": {
+            "dir": [
+             0.8712,
+             0.294,
+             0.3931
+            ],
+            "len": 1.257
+           },
+           "settled": {
+            "dir": [
+             0.9321,
+             0.2114,
+             0.294
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a10",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.8018,
+             0.1233,
+             0.5847
+            ],
+            "len": 1.174
+           },
+           "pull1": {
+            "dir": [
+             -0.5778,
+             0.5062,
+             0.6403
+            ],
+            "len": 1.239
+           },
+           "pull2": {
+            "dir": [
+             -0.0251,
+             0.8778,
+             0.4783
+            ],
+            "len": 1.295
+           },
+           "pull3": {
+            "dir": [
+             0.3271,
+             0.9068,
+             0.2658
+            ],
+            "len": 1.338
+           },
+           "settled": {
+            "dir": [
+             0.4382,
+             0.8806,
+             0.1801
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a11",
+          "group": "patrol",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.9071,
+             -0.1317,
+             0.3998
+            ],
+            "len": 1.354
+           },
+           "pull1": {
+            "dir": [
+             -0.5238,
+             -0.123,
+             0.8429
+            ],
+            "len": 1.352
+           },
+           "pull2": {
+            "dir": [
+             0.4246,
+             0.0465,
+             0.9042
+            ],
+            "len": 1.351
+           },
+           "pull3": {
+            "dir": [
+             0.7778,
+             0.1236,
+             0.6162
+            ],
+            "len": 1.35
+           },
+           "settled": {
+            "dir": [
+             0.8483,
+             0.1405,
+             0.5105
+            ],
+            "len": 1.35
+           }
+          }
+         },
+         {
+          "id": "a12",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.4803,
+             -0.4648,
+             0.7438
+            ],
+            "len": 1.436
+           },
+           "pull1": {
+            "dir": [
+             -0.0027,
+             -0.3649,
+             0.931
+            ],
+            "len": 1.367
+           },
+           "pull2": {
+            "dir": [
+             0.7494,
+             0.0013,
+             0.6621
+            ],
+            "len": 1.309
+           },
+           "pull3": {
+            "dir": [
+             0.9222,
+             0.1873,
+             0.3382
+            ],
+            "len": 1.263
+           },
+           "settled": {
+            "dir": [
+             0.944,
+             0.2375,
+             0.229
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a13",
+          "group": "staying-aboard",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.3725,
+             -0.7033,
+             0.6055
+            ],
+            "len": 1.115
+           },
+           "pull1": {
+            "dir": [
+             -0.0605,
+             -0.4186,
+             0.9062
+            ],
+            "len": 1.219
+           },
+           "pull2": {
+            "dir": [
+             0.2913,
+             -0.049,
+             0.9554
+            ],
+            "len": 1.307
+           },
+           "pull3": {
+            "dir": [
+             0.4846,
+             0.2009,
+             0.8513
+            ],
+            "len": 1.375
+           },
+           "settled": {
+            "dir": [
+             0.548,
+             0.2966,
+             0.7821
+            ],
+            "len": 1.41
+           }
+          }
+         }
+        ],
+        "phases": [
+         {
+          "pull": 1,
+          "discovers": "price",
+          "keeps": [],
+          "dim_others": 2,
+          "at": {
+           "word": "B059.1.w06",
+           "off": 0.1
+          },
+          "dur_s": 1.4,
+          "from": "initial",
+          "to": "pull1",
+          "lever_s": 0.3,
+          "spin_s": 0.7,
+          "regroup_s": 0.4
+         }
+        ]
+       }
       }
      ],
      "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
@@ -958,6 +1642,727 @@
        },
        "why": "SLOT-AXIS-LABELS-U06 row 58906 (Hadi 19:20 items 2-3 + 19:33 cumulative): axis labels accumulate per lever pull and stay: pull1 price on X axis, pull2 carrying on Y axis (price kept), pull3 time aboard on Z axis (price+carrying kept). Label, axis and reel-word colour match per axis: X price sRGB (0.92,0.12,0.10) red, Y carrying (0.08,0.80,0.28) green, Z time aboard (0.10,0.32,0.95) blue; pairwise CIE76 dE 142/143/179 (>=20). Undiscovered axes pale (0.75,0.80,0.90), unlabelled. Carrying label sits in void upper-left with green leader to Y tip (tip projects inside arrow fan). Element: slot_v2.py SLOT_AXIS_PULL=0..3, proof elements/AXIS_LABELS/frame_3_landed.png + _390; regroup row 58866 drives per-pull timing. All three labels held through B060 naming (price/carrying/time).",
        "src": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1920.md items 2-3 + HADI_FEEDBACK_20261214-1933.md item 1 + slot_v2/elements/AXIS_LABELS/CRITIQUE.md"
+      },
+      {
+       "id": "arrow-regroup-slot@B060",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "SLOT-REGROUP-ANIM-U06 row 58866 (Hadi 19:33 cumulative): pull 2 keeps price, adds carrying (lands as 'carry' completes), arrows to pull2 positions (65%, better separation); pull 3 keeps price+carrying, adds time aboard (lands as 'board.' completes), pull3 positions (88%, pointing apart); settle on 'Together,' 1.6s into the four purpose bundles (transport/patrol/sport/staying-aboard, P10), held to beat end. Each phase 1.4s = lever 0.3 + spin 0.7 + regroup 0.4, soft seeded-random path, sine easing, 0.03s/arrow stagger. Total active 5.8s of 12.45s available (B059.1 3.70s + B060 8.75s).",
+       "src": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1920.md item 4 + HADI_FEEDBACK_20261214-1933.md item 1 + VISUAL_NARRATION_v5.md P8-P10 + amendment timing table",
+       "animation": {
+        "separation": {
+         "initial": {
+          "within_group_deg": 79.0,
+          "between_group_deg": 66.1,
+          "separation_ratio": 0.84
+         },
+         "pull1": {
+          "within_group_deg": 61.2,
+          "between_group_deg": 53.9,
+          "separation_ratio": 0.88
+         },
+         "pull2": {
+          "within_group_deg": 27.0,
+          "between_group_deg": 41.1,
+          "separation_ratio": 1.52
+         },
+         "pull3": {
+          "within_group_deg": 8.1,
+          "between_group_deg": 40.1,
+          "separation_ratio": 4.95
+         },
+         "settled": {
+          "within_group_deg": 5.4,
+          "between_group_deg": 41.0,
+          "separation_ratio": 7.54
+         }
+        },
+        "kind": "arrow-regroup",
+        "arrow_count": 13,
+        "origin": "local-origin marker (slot_v2 O)",
+        "axes": [
+         "price (X)",
+         "carrying (Y)",
+         "time aboard (Z)"
+        ],
+        "motion": {
+         "path": "soft random: seeded (58866) perpendicular wander, 2 waypoints per arrow at 1/3 and 2/3 of the phase, amplitude 0.12 then 0.07 of arrow length, decaying to 0 at the defined position; never a straight lerp, never overshoot past the target bundle",
+         "easing": "sine ease-in-out per phase",
+         "stagger_s_per_arrow": 0.03,
+         "stagger_cap_s": 0.36,
+         "tags": "cream tip tags ride their arrow tips throughout"
+        },
+        "arrows": [
+         {
+          "id": "a01",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.5787,
+             -0.4614,
+             0.6724
+            ],
+            "len": 1.452
+           },
+           "pull1": {
+            "dir": [
+             0.6948,
+             0.0006,
+             0.7192
+            ],
+            "len": 1.42
+           },
+           "pull2": {
+            "dir": [
+             0.5851,
+             0.6154,
+             0.5281
+            ],
+            "len": 1.392
+           },
+           "pull3": {
+            "dir": [
+             0.4076,
+             0.8571,
+             0.3149
+            ],
+            "len": 1.371
+           },
+           "settled": {
+            "dir": [
+             0.3307,
+             0.9157,
+             0.2282
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a02",
+          "group": "patrol",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.883,
+             -0.1161,
+             0.4549
+            ],
+            "len": 1.051
+           },
+           "pull1": {
+            "dir": [
+             0.9083,
+             -0.0483,
+             0.4155
+            ],
+            "len": 1.156
+           },
+           "pull2": {
+            "dir": [
+             0.9097,
+             0.0402,
+             0.4132
+            ],
+            "len": 1.246
+           },
+           "pull3": {
+            "dir": [
+             0.9049,
+             0.1075,
+             0.4119
+            ],
+            "len": 1.314
+           },
+           "settled": {
+            "dir": [
+             0.901,
+             0.1412,
+             0.4102
+            ],
+            "len": 1.35
+           }
+          }
+         },
+         {
+          "id": "a03",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.6336,
+             0.1187,
+             0.7645
+            ],
+            "len": 1.311
+           },
+           "pull1": {
+            "dir": [
+             0.7443,
+             0.0893,
+             0.6619
+            ],
+            "len": 1.286
+           },
+           "pull2": {
+            "dir": [
+             0.8533,
+             0.1003,
+             0.5117
+            ],
+            "len": 1.265
+           },
+           "pull3": {
+            "dir": [
+             0.9165,
+             0.109,
+             0.385
+            ],
+            "len": 1.248
+           },
+           "settled": {
+            "dir": [
+             0.941,
+             0.1123,
+             0.3193
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a04",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.7586,
+             0.6262,
+             0.1799
+            ],
+            "len": 1.487
+           },
+           "pull1": {
+            "dir": [
+             0.6557,
+             0.7291,
+             0.1962
+            ],
+            "len": 1.442
+           },
+           "pull2": {
+            "dir": [
+             0.5394,
+             0.8219,
+             0.183
+            ],
+            "len": 1.404
+           },
+           "pull3": {
+            "dir": [
+             0.4381,
+             0.8831,
+             0.1679
+            ],
+            "len": 1.375
+           },
+           "settled": {
+            "dir": [
+             0.3831,
+             0.9099,
+             0.1593
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a05",
+          "group": "patrol",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.4198,
+             0.7657,
+             0.4874
+            ],
+            "len": 1.169
+           },
+           "pull1": {
+            "dir": [
+             0.595,
+             0.6428,
+             0.4825
+            ],
+            "len": 1.232
+           },
+           "pull2": {
+            "dir": [
+             0.7431,
+             0.4499,
+             0.4954
+            ],
+            "len": 1.286
+           },
+           "pull3": {
+            "dir": [
+             0.8237,
+             0.2878,
+             0.4885
+            ],
+            "len": 1.328
+           },
+           "settled": {
+            "dir": [
+             0.8531,
+             0.2063,
+             0.4792
+            ],
+            "len": 1.35
+           }
+          }
+         },
+         {
+          "id": "a06",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             0.1259,
+             0.7059,
+             0.697
+            ],
+            "len": 1.343
+           },
+           "pull1": {
+            "dir": [
+             0.52,
+             0.6044,
+             0.6036
+            ],
+            "len": 1.307
+           },
+           "pull2": {
+            "dir": [
+             0.8036,
+             0.3936,
+             0.4464
+            ],
+            "len": 1.276
+           },
+           "pull3": {
+            "dir": [
+             0.9253,
+             0.2209,
+             0.3082
+            ],
+            "len": 1.252
+           },
+           "settled": {
+            "dir": [
+             0.9601,
+             0.1411,
+             0.2415
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a07",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.1957,
+             0.7379,
+             0.6459
+            ],
+            "len": 1.067
+           },
+           "pull1": {
+            "dir": [
+             -0.0065,
+             0.8308,
+             0.5565
+            ],
+            "len": 1.169
+           },
+           "pull2": {
+            "dir": [
+             0.2115,
+             0.8836,
+             0.4177
+            ],
+            "len": 1.257
+           },
+           "pull3": {
+            "dir": [
+             0.3601,
+             0.8836,
+             0.2993
+            ],
+            "len": 1.325
+           },
+           "settled": {
+            "dir": [
+             0.4258,
+             0.8725,
+             0.2396
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a08",
+          "group": "staying-aboard",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.38,
+             0.4864,
+             0.7868
+            ],
+            "len": 1.212
+           },
+           "pull1": {
+            "dir": [
+             -0.0444,
+             0.4685,
+             0.8824
+            ],
+            "len": 1.295
+           },
+           "pull2": {
+            "dir": [
+             0.244,
+             0.4364,
+             0.866
+            ],
+            "len": 1.367
+           },
+           "pull3": {
+            "dir": [
+             0.4305,
+             0.3953,
+             0.8114
+            ],
+            "len": 1.421
+           },
+           "settled": {
+            "dir": [
+             0.5116,
+             0.3706,
+             0.7752
+            ],
+            "len": 1.45
+           }
+          }
+         },
+         {
+          "id": "a09",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.6579,
+             0.5168,
+             0.5478
+            ],
+            "len": 1.385
+           },
+           "pull1": {
+            "dir": [
+             -0.1563,
+             0.6291,
+             0.7614
+            ],
+            "len": 1.334
+           },
+           "pull2": {
+            "dir": [
+             0.5805,
+             0.5033,
+             0.64
+            ],
+            "len": 1.291
+           },
+           "pull3": {
+            "dir": [
+             0.8712,
+             0.294,
+             0.3931
+            ],
+            "len": 1.257
+           },
+           "settled": {
+            "dir": [
+             0.9321,
+             0.2114,
+             0.294
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a10",
+          "group": "transport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.8018,
+             0.1233,
+             0.5847
+            ],
+            "len": 1.174
+           },
+           "pull1": {
+            "dir": [
+             -0.5778,
+             0.5062,
+             0.6403
+            ],
+            "len": 1.239
+           },
+           "pull2": {
+            "dir": [
+             -0.0251,
+             0.8778,
+             0.4783
+            ],
+            "len": 1.295
+           },
+           "pull3": {
+            "dir": [
+             0.3271,
+             0.9068,
+             0.2658
+            ],
+            "len": 1.338
+           },
+           "settled": {
+            "dir": [
+             0.4382,
+             0.8806,
+             0.1801
+            ],
+            "len": 1.36
+           }
+          }
+         },
+         {
+          "id": "a11",
+          "group": "patrol",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.9071,
+             -0.1317,
+             0.3998
+            ],
+            "len": 1.354
+           },
+           "pull1": {
+            "dir": [
+             -0.5238,
+             -0.123,
+             0.8429
+            ],
+            "len": 1.352
+           },
+           "pull2": {
+            "dir": [
+             0.4246,
+             0.0465,
+             0.9042
+            ],
+            "len": 1.351
+           },
+           "pull3": {
+            "dir": [
+             0.7778,
+             0.1236,
+             0.6162
+            ],
+            "len": 1.35
+           },
+           "settled": {
+            "dir": [
+             0.8483,
+             0.1405,
+             0.5105
+            ],
+            "len": 1.35
+           }
+          }
+         },
+         {
+          "id": "a12",
+          "group": "sport",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.4803,
+             -0.4648,
+             0.7438
+            ],
+            "len": 1.436
+           },
+           "pull1": {
+            "dir": [
+             -0.0027,
+             -0.3649,
+             0.931
+            ],
+            "len": 1.367
+           },
+           "pull2": {
+            "dir": [
+             0.7494,
+             0.0013,
+             0.6621
+            ],
+            "len": 1.309
+           },
+           "pull3": {
+            "dir": [
+             0.9222,
+             0.1873,
+             0.3382
+            ],
+            "len": 1.263
+           },
+           "settled": {
+            "dir": [
+             0.944,
+             0.2375,
+             0.229
+            ],
+            "len": 1.24
+           }
+          }
+         },
+         {
+          "id": "a13",
+          "group": "staying-aboard",
+          "positions": {
+           "initial": {
+            "dir": [
+             -0.3725,
+             -0.7033,
+             0.6055
+            ],
+            "len": 1.115
+           },
+           "pull1": {
+            "dir": [
+             -0.0605,
+             -0.4186,
+             0.9062
+            ],
+            "len": 1.219
+           },
+           "pull2": {
+            "dir": [
+             0.2913,
+             -0.049,
+             0.9554
+            ],
+            "len": 1.307
+           },
+           "pull3": {
+            "dir": [
+             0.4846,
+             0.2009,
+             0.8513
+            ],
+            "len": 1.375
+           },
+           "settled": {
+            "dir": [
+             0.548,
+             0.2966,
+             0.7821
+            ],
+            "len": 1.41
+           }
+          }
+         }
+        ],
+        "phases": [
+         {
+          "pull": 2,
+          "discovers": "carrying",
+          "keeps": [
+           "price"
+          ],
+          "dim_others": 1,
+          "at": {
+           "word": "B060.w03",
+           "off": 0
+          },
+          "dur_s": 1.4,
+          "from": "pull1",
+          "to": "pull2",
+          "lever_s": 0.3,
+          "spin_s": 0.7,
+          "regroup_s": 0.4,
+          "lands_on": "B060.w08 carry"
+         },
+         {
+          "pull": 3,
+          "discovers": "time aboard",
+          "keeps": [
+           "price",
+           "carrying"
+          ],
+          "dim_others": 0,
+          "at": {
+           "word": "B060.w09",
+           "off": 0
+          },
+          "dur_s": 1.4,
+          "from": "pull2",
+          "to": "pull3",
+          "lever_s": 0.3,
+          "spin_s": 0.7,
+          "regroup_s": 0.4,
+          "lands_on": "B060.w15 board."
+         },
+         {
+          "pull": 0,
+          "discovers": "purpose bundles (settle)",
+          "keeps": [
+           "price",
+           "carrying",
+           "time aboard"
+          ],
+          "at": {
+           "word": "B060.w16",
+           "off": 0
+          },
+          "dur_s": 1.6,
+          "from": "pull3",
+          "to": "settled",
+          "lands_on": "B060.w22 uses"
+         }
+        ]
+       }
       }
      ],
      "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
