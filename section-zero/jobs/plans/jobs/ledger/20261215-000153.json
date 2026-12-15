@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "PLAN-PDF-PROMPT-2342",
+  "author": "ravi",
+  "files": [
+   "context/reports/PLAN-PDF-PROMPT-2342.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PLAN-PDF-PROMPT-2342.md": [
+    0,
+    772
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stable PDF generated-image prompt spec + U6 P8 worked example from desc_v5; no Blender",
+  "enqueued_at": 1797310568.9375584
+ }
+]

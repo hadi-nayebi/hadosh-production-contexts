@@ -1,0 +1,3 @@
+# PLAN-PDF-PROMPT-2342 producer report · 2026-12-14 23:55 EST
+STATS: 1 new file plans/context/units/PDF_IMAGE_PROMPT.md (8272 bytes); 1 stable prompt template with 4 slots ({SCENE}/{LABELS}/{KEEP_CLEAR}/{VIEW_RULE}, 2 fixed view strings); 1 worked example (Unit 6 Panel 8 B059.1 from unit-06/desc_v5.json, 20 panels, keepout [0.69,0.12,0.99,0.76]); 0 Blender/asset work, 0 images generated.
+CLAIMS: template filled only from desc_v<N>.json panel fields; balloon text never prompted (code-placed per LETTERING_STANDARD.md); no-AI-lettering label-restore rule from unit-06/PROMPTS.md; continuity/reject rules from VISUAL_GRAMMAR_STANDARD.md; cel-pass fallback, never Blender to save a PDF (Hadi 2026-12-14 23:35). Row 66844 flipped done-unreviewed. No GitHub/staging/live.
