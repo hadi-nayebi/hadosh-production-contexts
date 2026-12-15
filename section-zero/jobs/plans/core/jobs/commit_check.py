@@ -63,6 +63,15 @@ def schema_for(type_id, types_dir=TYPES):
         out.setdefault("review", {}); out["review"] = dict(out["review"]); out["review"]["trailers_add"] = list(out["review"].get("trailers_add", [])) + ["Hadi-Ref"]
     return out
 
+def shape_changes(a, b, base=""):
+    """pointers where a value changed JSON type (str->object, list->str...) — break attempt 6 (Noema n-1642)"""
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in set(a) & set(b): yield from shape_changes(a[k], b[k], f"{base}/{k}")
+    elif isinstance(a, list) and isinstance(b, list):
+        for i in range(min(len(a), len(b))): yield from shape_changes(a[i], b[i], f"{base}/{i}")
+    elif type(a) is not type(b) and not (isinstance(a, (int, float)) and isinstance(b, (int, float))):
+        yield base or "/"
+
 def trailers(msg):
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"^([A-Z][A-Za-z-]+): (.*)$", msg, re.M)}
 
@@ -98,6 +107,13 @@ def check(files, msg, before, after, now, types_dir=TYPES):
             if c == "job_file": want.add(jf)
             elif c == "target_files": want |= targets
         inbox = [f for f in files if INBOX_RX.match(f)]
+        for f in inbox:
+            if os.path.exists(os.path.join(before, f)): errs.append(f"{k}: inbox note {f} already existed (reused note; create-only)")
+            elif not os.path.exists(os.path.join(after, f)): errs.append(f"{k}: inbox note {f} not in the commit tree")
+            elif b.get("instance_id") and b["instance_id"] not in open(os.path.join(after, f)).read(): errs.append(f"{k}: inbox note {f} does not name {b['instance_id']}")
+        if k == "submit":
+            for t in targets:
+                if not os.path.exists(os.path.join(after, t)): errs.append(f"submit: target {t} missing after commit (renamed or deleted, not edited)")
         if "inbox_file" in sch.get("commits", []) and not inbox: errs.append(f"{k}: missing inbox_file (HQ/inbox note must land in the same commit)")
         for f in want - files: errs.append(f"{k}: missing {f}")
         allowed = want | set(inbox) | ({f for f in files if f.startswith("job_types/") or f.startswith("hq/LESSONS")} if k == "condense" else set())
@@ -116,6 +132,19 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         if k == "review" and b.get("reviewed_by") and b.get("reviewed_by") == b.get("claimed_by"):
             errs.append("review: reviewer is the maker")
         if k == "submit":
+            if not tr.get("Run-Id"): errs.append("submit: missing trailer Run-Id (maker's runtime run id)")
+            elif b.get("maker_run") != tr["Run-Id"]: errs.append("submit: job field maker_run must equal trailer Run-Id")
+        if k == "review":
+            if not tr.get("Run-Id"): errs.append("review: missing trailer Run-Id")
+            elif tr["Run-Id"] == b.get("maker_run"): errs.append("review: reviewer Run-Id is the maker's run (same worker under another lane name)")
+        ha, hb = float(a.get("held_minutes") or 0), float(b.get("held_minutes") or 0)
+        if hb != ha:
+            if sa not in ("BLOCKED", "HELD") or not a.get("held_since"):
+                errs.append(f"{k}: held_minutes changed {ha}->{hb} outside a commit leaving BLOCKED/HELD")
+            else:
+                real = (now - jobs.parse_t(a["held_since"])).total_seconds() / 60
+                if abs((hb - ha) - real) > 2: errs.append(f"{k}: held_minutes +{hb-ha:.1f} != queue-measured hold {real:.1f} (inflated hold)")
+        if k == "submit":
             if b.get("claimed_at"):
                 mins = round((now - jobs.parse_t(b["claimed_at"])).total_seconds() / 60 - held_minutes(b), 1)
                 got = tr.get("Own-Minutes")
@@ -127,6 +156,8 @@ def check(files, msg, before, after, now, types_dir=TYPES):
                 bp, ap = os.path.join(before, f), os.path.join(after, f)
                 ja = json.load(open(bp)) if os.path.exists(bp) else {}
                 jb = json.load(open(ap)) if os.path.exists(ap) else {}
+                for ptr in shape_changes(ja, jb):
+                    if not jobs._inside(ptr, create): errs.append(f"submit: {f}{ptr} JSON type/shape changed outside may_create_paths")
                 for ptr, kd in jobs._ptrs(ja, jb):
                     if kd == "change" and not jobs._inside(ptr, allowed_p + create): errs.append(f"submit: {f}{ptr} outside target_paths")
                     if kd in ("add", "remove") and not jobs._inside(ptr, create): errs.append(f"submit: {f}{ptr} key {kd} outside may_create_paths")
@@ -141,15 +172,17 @@ def selftest():
         open(os.path.join(T, "json", "T-FILL.md"), "w").write("---\ntype_id: T-FILL\ngit_schema: {submit: {trailers_add: [Source-Sha]}}\n---\n")
         B, A = os.path.join(td, "b"), os.path.join(td, "a")
         def job(d, **kw):
-            fm = {"type_id": "T-FILL", "instance_id": "J1", "target_files": ["u.json"], "target_paths": ["/beats/0/text"], "claimed_by": "w1", "claimed_at": "2026-12-15T07:00:00+00:00"}; fm.update(kw)
+            fm = {"type_id": "T-FILL", "instance_id": "J1", "maker_run": "run-maker", "target_files": ["u.json"], "target_paths": ["/beats/0/text"], "claimed_by": "w1", "claimed_at": "2026-12-15T07:00:00+00:00"}; fm.update(kw)
             os.makedirs(os.path.join(d, "job_instances"), exist_ok=True)
             open(os.path.join(d, "job_instances/J1.md"), "w").write("---\n" + yaml.safe_dump(fm) + "---\n")
         def tree(state_b, state_a, ub, ua, **kw):
             shutil.rmtree(B, True); shutil.rmtree(A, True)
             job(B, lifecycle=state_b); job(A, lifecycle=state_a, **kw)
             json.dump(ub, open(os.path.join(B, "u.json"), "w")); json.dump(ua, open(os.path.join(A, "u.json"), "w"))
+            os.makedirs(os.path.join(A, "hq/inbox_ravi")); open(os.path.join(A, "hq/inbox_ravi/J1-submit.md"), "w").write("J1 note")
         now = dt.datetime(2026, 12, 15, 7, 8, tzinfo=dt.timezone.utc)
-        good = "J1 fill\n\nJob-Type: T-FILL@v1\nInstance: J1\nLifecycle: SUBMITTED\nFilm-Delta: text\nSystem-Delta: none\nSeal-Output: u.json\nOwn-Minutes: 8\nSchema-Version: 1\nSource-Sha: abc\n"
+        good0 = "J1 fill\n\nJob-Type: T-FILL@v1\nInstance: J1\nLifecycle: SUBMITTED\nFilm-Delta: text\nSystem-Delta: none\nSeal-Output: u.json\nOwn-Minutes: 8\nSchema-Version: 1\nSource-Sha: abc\nRun-Id: run-maker\n"
+        good = good0
         u0 = {"beats": [{"text": ""}]}; u1 = {"beats": [{"text": "hi"}]}
         tree("RUNNING", "SUBMITTED", u0, u1)
         F = ["job_instances/J1.md", "u.json", "hq/inbox_ravi/J1-submit.md"]
@@ -174,7 +207,35 @@ def selftest():
         open(os.path.join(T, "json", "T-STAMP.md"), "w").write("---\ntype_id: T-STAMP\nhadi_verdict: true\ngit_schema_override: {}\n---\n")
         assert "Unit" in schema_for("T-STAMP", T)["submit"].get("trailers_add", []); ok += 1          # group layer merges
         assert "Hadi-Ref" in schema_for("T-STAMP", T)["review"]["trailers_add"]; ok += 1             # G4 Hadi verdict
-        print(f"commit_check selftest PASS {ok}/14")
+        # Noema n-1642 break attempts
+        good2 = good + "Run-Id: run-maker\n"
+        tree("RUNNING", "SUBMITTED", u0, u1, maker_run="run-maker")
+        open(os.path.join(A, "hq_note.md"), "w")  # placeholder
+        os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(A, "hq/inbox_ravi/J1-submit.md"), "w").write("J1 submitted")
+        assert check(F, good2, B, A, now, T) == [], check(F, good2, B, A, now, T); ok += 1
+        os.remove(os.path.join(A, "u.json"))
+        assert any("renamed or deleted" in x for x in check(F, good2, B, A, now, T)); ok += 1          # 1 renamed target
+        json.dump(u1, open(os.path.join(A, "u.json"), "w"))
+        os.makedirs(os.path.join(B, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(B, "hq/inbox_ravi/J1-submit.md"), "w").write("old")
+        assert any("reused note" in x for x in check(F, good2, B, A, now, T)); ok += 1                # 2 reused inbox note
+        os.remove(os.path.join(B, "hq/inbox_ravi/J1-submit.md"))
+        tree("CLAIMABLE", "SUBMITTED", u0, u1, maker_run="run-maker")
+        assert any("illegal_status_jump" in x for x in check(F, good2, B, A, now, T)); ok += 1         # 3 claim+submit one commit
+        tree("SUBMITTED", "DONE", u1, u1, maker_run="run-maker", reviewed_by="reviews-0305")
+        rv = "J1 review\n\nJob-Type: T\nInstance: J1\nLifecycle: DONE\nSeal-Review: yes\nEvidence: e\nRun-Id: run-maker\n"
+        os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(A, "hq/inbox_ravi/J1-review.md"), "w").write("J1 reviewed")
+        # SUBMITTED->DONE is not a legal jump (must pass IN_REVIEW) — use IN_REVIEW->DONE
+        tree("IN_REVIEW", "DONE", u1, u1, maker_run="run-maker", reviewed_by="reviews-0305")
+        os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(A, "hq/inbox_ravi/J1-review.md"), "w").write("J1 reviewed")
+        assert any("maker's run" in x for x in check(["job_instances/J1.md", "hq/inbox_ravi/J1-review.md"], rv, B, A, now, T)); ok += 1  # 4 maker other lane
+        tree("RUNNING", "SUBMITTED", u0, u1, maker_run="run-maker", held_minutes=6)
+        open(os.path.join(A, "hq/inbox_ravi/J1-submit.md") if os.path.isdir(os.path.join(A, "hq/inbox_ravi")) else os.path.join(A, "x"), "w")
+        os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(A, "hq/inbox_ravi/J1-submit.md"), "w").write("J1")
+        assert any("held_minutes changed" in x for x in check(F, good2.replace("Own-Minutes: 8", "Own-Minutes: 2"), B, A, now, T)); ok += 1  # 5 inflated hold
+        tree("RUNNING", "SUBMITTED", u0, {"beats": [{"text": {"en": "hi"}}]}, maker_run="run-maker")
+        os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(A, "hq/inbox_ravi/J1-submit.md"), "w").write("J1")
+        assert any("shape changed" in x for x in check(F, good2, B, A, now, T)); ok += 1                # 6 key shape
+        print(f"commit_check selftest PASS {ok}/21")
     finally:
         shutil.rmtree(td, True)
 
