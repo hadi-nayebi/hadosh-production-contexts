@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1207",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/DATA-FIND-ravi-r1.md",
+   "job_types/_reviews/MG-EFFECT-ravi-r1.md",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r1.md",
+   "job_types/_reviews/OPS-TLDR-ravi-r1.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-LIAISON-SWEEP, OPS-TLDR, MG-EFFECT, DATA-FIND r1 (all change), r-767",
+  "enqueued_at": 1797354463.9574516
+ },
+ {
+  "job_id": "TLDR-1208",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-768.md",
+   "job_types/_reviews/AUD-EDIT-ravi-r1.md",
+   "job_types/_reviews/IMG-EDIT-ravi-r1.md",
+   "job_types/_reviews/SCENE-CREATE-ravi-r2.md",
+   "jobs/ctx/TLDR-1208.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: SCENE-CREATE r2 (change), r-768"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-EDIT + IMG-EDIT deep reviews r1",
+  "enqueued_at": 1797354501.420589
+ },
+ {
+  "job_id": "TLDR-1209",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BL-MODEL-ravi-r1.md",
+   "job_types/_reviews/VID-FIND-ravi-r1.md",
+   "jobs/ctx/TLDR-1209.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VID-FIND + BL-MODEL deep reviews r1",
+  "enqueued_at": 1797354588.2335086
+ }
+]
