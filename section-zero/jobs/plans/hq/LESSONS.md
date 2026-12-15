@@ -3046,3 +3046,12 @@ Evidence: ASSIGNMENT.md 48 rows replaced TLDR-0457, grep "0 defects" = 0, check_
 | Lane | Applied |
 |---|---|
 | Ravi | applied: AGENTS.md duplicate-key rule, SHARED rebuilt (TLDR-0612) |
+
+## L-890 stuck-escalation-needs-a-pile · 2026-12-15 06:32 EST · Ravi TLDR-0627
+- Mistake: strategy stuck-escalation fired on age alone: backlog 7, slope 0, finished=reviewed 4/h escalated ELEVATED→SURGE, ordering 3/4 dispatcher review slots while lanes are paused.
+- Fix: escalation now requires backlog ≥35 or slope>0 or flow>0; planted test (ELEVATED,7,0,2.9h,stuck3,4/4 → ELEVATED) in strategy.py --test PASS; rerun mode ELEVATED.
+- Apply: any held-N-runs escalation checks pile size and flow, not only age/stuck count.
+- Evidence: strategy.py TLDR-0627, NUMBERS 06:28 backlog 7 fin 4/h rev 4/h.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: strategy.py gate + planted test (TLDR-0627) |

@@ -154,7 +154,10 @@ def review_mode(prev, B, slope, oldest_h, stuck_runs, finished_1h=0, reviewed_1h
         if i == 2 and not (B < 70 and slope <= 0): target = 2
         elif i == 2: target = 1
         elif i == 1 and not (B < 30 and slope <= 0 and flow <= 0): target = 1
-    if target == i and stuck_runs >= 3 and i < 2: target = i + 1  # holding failed 3 runs → escalate
+    # TLDR-0627: stuck escalation needs a real pile or worsening flow —
+    # backlog 7, slope 0, flow 0 escalated ELEVATED→SURGE on oldest>2h alone
+    # while lanes paused, ordering review slots no lane could fill.
+    if target == i and stuck_runs >= 3 and i < 2 and (B >= 35 or slope > 0 or flow > 0): target = i + 1
     return ORDER[target], proj
 
 def backlog_rows(allr):
@@ -511,6 +514,7 @@ def test():
     ok &= review_mode('ELEVATED', 35, 5, 1, 0)[0] == 'ELEVATED'       # hysteresis: not below 30
     ok &= review_mode('ELEVATED', 25, -10, 1, 0)[0] == 'NORMAL'
     ok &= review_mode('ELEVATED', 50, 5, 1, 3)[0] == 'SURGE'          # held 3 runs, worsening → escalate
+    ok &= review_mode('ELEVATED', 7, 0, 2.9, 3, finished_1h=4, reviewed_1h=4)[0] == 'ELEVATED'  # TLDR-0627 planted: tiny flat backlog never SURGEs on age alone
     ok &= review_mode('NORMAL', 160, 30, 3, 0)[0] == 'SURGE'
     ok &= review_mode('SURGE', 80, -20, 1, 0)[0] == 'SURGE'           # not below 70 yet
     ok &= review_mode('SURGE', 60, -20, 1, 0)[0] == 'ELEVATED'
