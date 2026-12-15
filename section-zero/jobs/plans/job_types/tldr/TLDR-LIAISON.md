@@ -22,6 +22,7 @@ kill_at_minutes: 10
 reviewer: "non-maker"
 review_method: "Ravi-main: every item in the brief answered or turned into an instance the same main wake"
 film_or_system: system
+standards_groups: [structure]
 skills_to_load: []
 instance_fill: ["scope: comms", "target_files=[plans/hq/team_ravi/liaison-<ts>.md, watermark]", "source=[watermark @sha]"]
 written_by: Ravi
