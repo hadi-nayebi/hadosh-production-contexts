@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1120",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-754.md",
+   "hq/team_ravi/tldr-20261215-1118__tldr__1118.md",
+   "job_types/_reviews/AB-FORK-ravi-r1.md",
+   "jobs/ctx/TLDR-1120.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-754 + review 32",
+  "enqueued_at": 1797351558.3121033
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1043-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68906.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 11:52 EST",
+  "enqueued_at": 1797351782.4950764
+ },
+ {
+  "job_id": "TLDR-1126",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-755.md",
+   "hq/team_ravi/tldr-20261215-1124__tldr__1124.md",
+   "job_types/_reviews/AB-RETIRE-ravi-r1.md",
+   "jobs/ctx/TLDR-1126.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-755 + review 33",
+  "enqueued_at": 1797351934.2796323
+ }
+]
