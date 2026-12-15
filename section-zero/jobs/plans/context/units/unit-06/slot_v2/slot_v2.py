@@ -591,19 +591,22 @@ for _i, (_txt, _d, _col, _align) in enumerate(_AXIS_LABELS):
     _tip = O + Vector(_d) * 1.75
     # carrying (Y, depth axis): tip projects into the arrow fan, so its label sits camera-left of the tip, in front of the fan
     _off = Vector((0.10, 0, 0.02)) if _i == 0 else Vector((0, 0, 0.14)) if _i == 2 else Vector((-1.10, -0.60, 1.00))
-    for _lname, _mat, _drop in (('shadow', principled('axis_label_shadow', (0.004, 0.004, 0.005), rough=0.9), Vector((0.012, 0, -0.012))),
-                                ('face', principled('axis_label_%d' % _i, tuple(u * 0.06 for u in _lc), rough=0.5, emit=1.1, ecol=_lc), Vector((0, 0, 0)))):
+    for _lname, _mat, _drop in (('face', principled('axis_label_%d' % _i, tuple(u * 0.06 for u in _lc), rough=0.5, emit=(1.9 if _i == 2 else 1.45), ecol=_lc), Vector((0, 0, 0))),):  # flat emissive face (reviewer 7/10: embossed/shadow read cheap, blue dim)
         bpy.ops.object.text_add(); _t = bpy.context.object; _t.name = 'axis_label_%d_%s' % (_i, _lname)
         _t.data.body = _txt; _t.data.font = font; _t.data.align_x = _align; _t.data.align_y = 'CENTER'
-        _t.data.size = float(os.environ.get('SLOT_AXIS_LABEL_SIZE', 0.28)); _t.data.extrude = 0.006
-        _t.data.bevel_depth = 0.0015; _t.data.bevel_resolution = 2; _t.data.resolution_u = 6
+        _t.data.size = float(os.environ.get('SLOT_AXIS_LABEL_SIZE', 0.28)); _t.data.extrude = 0.0015
+        _t.data.bevel_depth = 0.0004; _t.data.bevel_resolution = 1; _t.data.resolution_u = 6
         link(_t, _mat); _t.location = _tip + _off + _drop; _t.rotation_euler = cam.rotation_euler
     if _i == 1 and _PULL >= 2:  # leader from the carrying label (void, upper-left) to the Y tip inside the fan
-        _cu = bpy.data.curves.new('axis_label_leader', 'CURVE'); _cu.dimensions = '3D'; _cu.bevel_depth = 0.008; _cu.bevel_resolution = 2
+        _cu = bpy.data.curves.new('axis_label_leader', 'CURVE'); _cu.dimensions = '3D'; _cu.bevel_depth = 0.020; _cu.bevel_resolution = 2
         _sp = _cu.splines.new('POLY'); _sp.points.add(1)
-        _a = _tip + Vector((-1.10, -0.60, 1.00)) + Vector((0.62, 0, -0.02))
-        _sp.points[0].co = (*_a, 1); _sp.points[1].co = (*_tip, 1)
+        # leader runs in FRONT of the fan (camera side, -Y) from the label's right edge to the Y tip,
+        # so it is not buried behind concept arrows and survives 390px (reviewer 7/10 fault 1)
+        _a = _tip + Vector((-1.10, -0.60, 1.00)) + Vector((0.58, -0.45, -0.02))
+        _b = _tip + Vector((0, -0.45, 0))
+        _sp.points[0].co = (*_a, 1); _sp.points[1].co = (*_b, 1)
         _lo = bpy.data.objects.new('axis_label_leader', _cu); sc.collection.objects.link(_lo); _cu.materials.append(_am)
+        sphere('axis_label_ytip_ring', _b, 0.070, _am)  # visible Y-tip marker in front of the fan (survives 390px)
 print('AXIS_LABELS pull', _PULL, [x[0] for x in _AXIS_LABELS[:_PULL]])
 
 # ---------------- animation: lever pull -> spin -> stop L to R ----------------

@@ -1,0 +1,267 @@
+[
+ {
+  "job_id": "ESC-ALARM-DASH-FLAG-20261214-2044-2",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2212 end-of-run + Noema brief + NOEMA_NEXT",
+  "enqueued_at": 1797305038.192398
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-20261214-1818",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60894.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305311.7733798
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-ORCH-20261214-1747",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60941.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305314.6541212
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1644-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60988.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to context dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305318.9753075
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1544-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61035.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to context dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305322.6591117
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-PROMO-20261214-1544",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61082.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305325.970465
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2045-N1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62289.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305329.9566386
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261214-2032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62383.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305333.7466514
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-0910-1016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62430.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305337.4673066
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LEARNING-20261214-2019",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62524.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305342.1925232
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62571.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305346.275579
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-20261214-2014",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62618.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305349.6669073
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-ESC-2014-N1605",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62665.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-14 22:32 EST (62028)",
+  "enqueued_at": 1797305353.0676153
+ },
+ {
+  "job_id": "SYNC-MERGE-2237",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/2400.md",
+   "jobs/ctx/32884.md",
+   "jobs/ctx/33164.md",
+   "jobs/ctx/45940.md",
+   "jobs/ctx/48419.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/58906.md",
+   "jobs/ctx/60324.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/61767.md",
+   "jobs/ctx/62162.md",
+   "jobs/ctx/63202.md",
+   "jobs/ctx/63249.md",
+   "jobs/ctx/63302.md",
+   "jobs/ctx/63349.md",
+   "jobs/ctx/63396.md",
+   "jobs/ctx/63443.md",
+   "jobs/ctx/63866.md",
+   "jobs/ctx/63913.md",
+   "jobs/ctx/63960.md",
+   "jobs/ctx/64369.md",
+   "jobs/ctx/64731.md"
+  ],
+  "lines_added": 293,
+  "lines_removed": 117,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 35 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2237",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/elements/AXIS_LABELS/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/elements/PALETTE/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/STRATEGY.json"
+  ],
+  "lines_added": 802,
+  "lines_removed": 356,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    3239,
+    4523
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

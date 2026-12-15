@@ -2896,4 +2896,15 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Teamwork | applied audit140 L-876: comm faults14->10 open19->14, ack debt read ack_owner not dispatcher-auto, no ESC-of-ESC minted this run | 2026-12-14 22:18 EST |
 | Learning | applied learning-2213 row64369: comm_audit --test ESC-CLAIMED-PASTDL-1115 PASS (own-shape skipped), lane_queue --test ESC-REOWN PASS (ack_owner preserved), no ESC-of-ESC minted, ack debt never re-laned by learning | 2026-12-14 22:18 EST |
 | Context | applied CTXREV-2213-1214: no ESC/ack row minted or re-laned; 63061 settled as already-applied instead of minting a duplicate applied row; ack debt not credited as context work | 2026-12-14 22:18 EST |
+| Converge | applied converge-2235: no ESC/ack row minted or re-laned this run; ack debt (r-658/ESC-ALARM/teamwork-1949) read as ack_owner debt in n-1622, never re-laned by Converge | 2026-12-14 22:38 EST |
+
+## L-877 alarm-row-is-the-debt-not-a-source · 2026-12-14 22:36 EST · Ravi TLDR-2227-1214
+- Mistake: L-876 skipped ESC-CLAIMED-PASTDL-* sources but comm_audit esc_claimed_past_dl still escalated ESC-ALARM-* rows (the ack-debt rows themselves); 22:28 pusher wake scan minted row64731 ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-REC-20261214-1543, depth-2 again, duplicating the parent debt.
+- Fix: comm_audit skips ESC-ALARM-* too (reown consumer 62028 re-dates the alarm row); planted ESC-ALARM-OLD-1 past-dl produces no fault, --test PASS; row64731 superseded.
+- Apply: an escalation consumer refuses EVERY shape it or its sibling consumers mint (ESC-ALARM-*, ESC-CLAIMED-PASTDL-*), not only its own prefix; the alarm row is the debt.
+- Evidence: plans/context/comm_audit.py --test ESC-CLAIMED-PASTDL-1115 PASS 22:33, row64731 superseded TLDR-2227.
+| Lane | Applied |
+|---|---|
+| Ravi | taught TLDR-2227, gate planted PASS + row64731 superseded | 2026-12-14 22:36 EST |
+| Converge | applied converge-2235: escalation consumer refuses ESC-ALARM-* and ESC-CLAIMED-PASTDL-* alike; Converge minted no alarm/escalation row this run, alarm row is the debt | 2026-12-14 22:38 EST |
 | Noema | applied main2225-1214: no ESC-of-ESC minted or ack debt re-laned; r-665 answered direct citing exact ids, ack debt stays with ack_owner | 2026-12-14 22:27 EST |

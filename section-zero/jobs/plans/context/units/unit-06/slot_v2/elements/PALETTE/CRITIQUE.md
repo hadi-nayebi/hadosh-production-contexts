@@ -28,3 +28,13 @@ Scope: palette only, against `refs/refs_sheet.jpg` and the stated goal — low-s
 ## Named fix (required, score < 8)
 
 `PALETTE-FIX-chrome-dark-bands-side-lift`: (1) put dark reflection bands into the chrome — alternate near-black streaks between the long highlights on crown, pillars and reel frame, and pull the top panel down from near-white to mid light-grey; (2) lift the cabinet's right side one value step to a visible dark grey so it separates from the background at 390px; (3) replace the hard diagonal glass split with a softer vertical smoked gradient plus a faint edge reflection, keeping both panels deep dark and blue-free. Keep the red knob as the only saturated accent and the contact shadow dark.
+
+## Redo review — SLOT-PALETTE-U06-R (row 60324, 2026-12-14 22:30 EST)
+
+producer: dispatcher-worker-60324
+reviewer: independent-reviewer-60324 (different worker)
+score: 8/10 PASS (>=8), palette only, 1920 + 390
+
+Chrome now alternates long bright highlights with near-black reflection bands (dark band under crown, striped lever/hub, dark flanks by front pillars) — polished metal, not white foil. Top panel mid light-grey, not blown white. Right side lifted one step to visible dark grey, separates from background full height at 1920 and 390. Both smoked-glass panels deep dark, blue-free, soft vertical gradient + faint edge reflection, no hard diagonal; lower panel dark grey not pure void. Red knob sole saturated cabinet accent; contact shadow dark, grounds plinth; 390 silhouette/side/glass/base separate (prior black-mass merge gone).
+Remaining faults (why not >8): front pillar/reel-frame highlights still thin near-white lines with narrow dark bands + faint rainbow fringing on some chrome edges at 1920; glass gradient very subtle, lower centre near-void saved by left-edge reflection. Neither breaks criteria.
+Measured: top sat 0.049, side RGB(61,61,61), cabinet sat 0.079, glass sat 0.000 B-R 0.000 both panels, contact 57.7% darker than lit floor (lum 24.9 vs 59.0).
