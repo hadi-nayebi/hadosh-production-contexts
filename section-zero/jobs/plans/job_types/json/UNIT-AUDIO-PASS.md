@@ -8,8 +8,8 @@ status: draft-for-review
 kind: composite
 children: ["BEAT-TEXT-FILL", "BEAT-AUDIO-LINK", "UNIT-AUDIO-FEEL", "JSON-CHECK"]
 owner: main
-default_lane: dispatcher
-side_chats: ["dispatcher", "context", "learning"]
+default_lane: builder
+side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
 filter_tags: ["json", "audio-line", "unit", "composite", "transcript-ready"]
 ready_when: "unit beats created and transcript locked"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -23,7 +23,8 @@ reviewer: "non-maker"
 review_method: "non-maker plays the unit on the phone player end to end: every beat speaks, captions match the locked transcript"
 film_or_system: film
 skills_to_load: []
-instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/beats/*/text, /beats/*/audio, /beats/*/pause_after_s]", "depends_on_instances=<all children>"]
+standards_groups: ["audio", "structure"]
+instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/audio_line_status]  # parent writes only its own status; beat paths belong to the children", "depends_on_instances=<all children>"]
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
