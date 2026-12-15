@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "GATE-REVIEW-STAGEQUEUED-1813",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-REVIEW-STAGEQUEUED-1813.md",
+   "hq/HQ.json",
+   "jobs/ctx/41691.md",
+   "jobs/ctx/56954.md"
+  ],
+  "lines_added": 100,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "GATE-REVIEW-STAGEQUEUED-1813.md": [
+    0,
+    720
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: learning-1813 reviews 41651/55444/37757/41691 eff-yes + gate 56954 stage-queued review skip L-852"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: CLAIMREVIEW-STAGEQUEUED PASS + independent fake-queue dry-run skips 57095 named, drained hands out",
+  "enqueued_at": 1797290399.5062938
+ },
+ {
+  "job_id": "SYNC-MERGE-1929",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41451.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/57001.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1929",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1920.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261214-1920__tldr__1920.md",
+   "hq/team_ravi/tldr-20261214-1921__tldr__1921.md"
+  ],
+  "lines_added": 532,
+  "lines_removed": 249,
+  "beat_bytes": {
+   "HADI_FEEDBACK_20261214-1920.md": [
+    0,
+    1449
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
