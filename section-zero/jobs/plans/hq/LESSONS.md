@@ -3008,3 +3008,13 @@ Evidence: r-686 info_flow gate; check_types re-run TLDR-0412: 70 files 18 defect
 | Lane | Applied |
 |---|---|
 | Ravi | applied: FOCUS.md + ASSIGNMENT.md synced (TLDR-0412) |
+
+## L-886 deliverable-check-must-prove-work-not-type-file · 2026-12-15 04:45 EST · Ravi TLDR-0442-1215
+Mistake: a type/job deliverable whose check only proves its own definition file exists (prove: "check_types.py exit 0") passes while the work is undone; 51 types carried it until r-689's gate.
+Fix: every deliverable check is a command on the deliverable itself (file content, JSON value, score file); check_types refuses prove-only, operand-less test -f, and checks that run check_types.
+Apply: when writing/reviewing any type or row, ask what file/value changes if the work happened, and check that; a check that would pass before the work starts is wrong.
+Evidence: r-689 fresh-git 74 files 55 defects (51 prove-only + 4 TLDR drafts); local tree 74/67 TLDR-0442.
+
+| Lane | Applied |
+|---|---|
+| Ravi | applied: AGENTS.md deliverable rule + SHARED rebuilt, ASSIGNMENT/FOCUS synced (TLDR-0442) |

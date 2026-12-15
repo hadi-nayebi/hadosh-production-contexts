@@ -1,0 +1,190 @@
+[
+ {
+  "job_id": "TLDR-0427-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0427-1215.md",
+   "hq/FOCUS.md",
+   "hq/team_ravi/tldr-20261215-0430__tldr__0430.md",
+   "jobs/ctx/TLDR-0427-1215.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-0427-1215.md": [
+    0,
+    635
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TLDR 04:27 FOCUS sync local-vs-git defect flag",
+  "enqueued_at": 1797327072.3633227
+ },
+ {
+  "job_id": "ESC-LIAISON-0443",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0444-2__liaison__0444.md",
+   "hq/team_ravi/liaison-20261215-0444__liaison__0444.md",
+   "jobs/ctx/67928.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1654/1655 answered r-688/689, brief esc_unclaimed49+pull",
+  "enqueued_at": 1797327872.9717824
+ },
+ {
+  "job_id": "TLDR-0442-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0442-1215.md",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/tldr-20261215-0445-2__tldr__0445.md",
+   "hq/team_ravi/tldr-20261215-0445__tldr__0445.md",
+   "jobs/ctx/TLDR-0442-1215.md"
+  ],
+  "lines_added": 62,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TLDR-0442-1215.md": [
+    0,
+    847
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "sync ASSIGNMENT/FOCUS 67/93 r-689, L-886, shared rule",
+  "enqueued_at": 1797327942.0252223
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0413-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67975.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 05:27 EST",
+  "enqueued_at": 1797328667.5344214
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261215-0359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68022.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 05:27 EST",
+  "enqueued_at": 1797328668.5546126
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0118",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67500.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 05:27 EST (62028)",
+  "enqueued_at": 1797328669.5645115
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0113-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67547.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 05:27 EST (62028)",
+  "enqueued_at": 1797328670.6067681
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-0214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67674.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 05:27 EST (62028)",
+  "enqueued_at": 1797328671.599664
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-0315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67801.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 05:27 EST (62028)",
+  "enqueued_at": 1797328672.594428
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261215-0303",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67848.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 05:27 EST (62028)",
+  "enqueued_at": 1797328673.574193
+ },
+ {
+  "job_id": "SWEEP-0459",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 712,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
