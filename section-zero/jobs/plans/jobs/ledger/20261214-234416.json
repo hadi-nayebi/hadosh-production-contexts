@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "DASH-F0-THREAD-2344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66557.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "minted by dashboard: F0 thread owed, check 00:25",
+  "enqueued_at": 1797309656.950763
+ },
+ {
+  "job_id": "SYNC-MERGE-2344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65863.md",
+   "jobs/ctx/65903.md",
+   "jobs/ctx/65943.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2344",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/desc_v5.json",
+   "context/units/unit-13/keepouts_v1.py",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 331,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

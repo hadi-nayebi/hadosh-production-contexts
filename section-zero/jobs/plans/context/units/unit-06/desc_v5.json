@@ -20,7 +20,14 @@
    "audio_owed": false,
    "words": 6,
    "moves": "v5 (C1/C2/C3/C9): opens on the approved Unit 5 end state (P27/P141): second-photograph pattern, 13 cream boat tags at the tips, ghosted local-origin marker the only glow at the origin, warm-white average arrow with its boatness tag carried in with no fade. Straight arrows from the origin (53609), faded XY grid (53649), palette_v5 (53689), slight off-axis camera so heads read as cones. Camera holds this framing through P5 (C7).",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.12,
+     0.7,
+     0.78
+    ]
+   ],
    "img": "p01.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p01.jpg",
@@ -44,7 +51,20 @@
    "audio_owed": false,
    "words": 12,
    "moves": "v5 (C4/C6): houseboat and cutter cream tags light at their own tips (no salmon/lime chips); the other 11 tags dim. Axis cards cue on their words: size, then the carried 'history' card visibly relabels to 'age' on the spoken word (locked transcript unchanged), then speed. Marker, average and boatness tag persist.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.12,
+     0.7,
+     0.78
+    ],
+    [
+     0.28,
+     0.84,
+     0.58,
+     0.97
+    ]
+   ],
    "img": "p02.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p02.jpg",
@@ -68,7 +88,20 @@
    "audio_owed": false,
    "words": 7,
    "moves": "v5 (C7/C8): same held framing as P2 (one continuous idea, no cut); a wire-diagram houseboat swings in lower-left on a leader from its tip, cream 'home' tag; houseboat tag lit. Fan, marker, average hold.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.08,
+     0.7,
+     0.62
+    ],
+    [
+     0.0,
+     0.55,
+     0.4,
+     1.0
+    ]
+   ],
    "img": "p03.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p03.jpg",
@@ -92,7 +125,20 @@
    "audio_owed": false,
    "words": 6,
    "moves": "v5 (C7/C8): same held framing; houseboat wire fades, wire-diagram cutter swings in lower-right, cream 'patrol' tag; cutter tag lit. No camera jump back.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.08,
+     0.7,
+     0.62
+    ],
+    [
+     0.62,
+     0.55,
+     1.0,
+     1.0
+    ]
+   ],
    "img": "p04.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p04.jpg",
@@ -116,7 +162,20 @@
    "audio_owed": false,
    "words": 10,
    "moves": "v5: wire boats gone; houseboat/cutter tags lit, axes size/age/speed; picture holds still through the question. Marker, average, boatness persist.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.12,
+     0.7,
+     0.78
+    ],
+    [
+     0.28,
+     0.84,
+     0.58,
+     0.97
+    ]
+   ],
    "img": "p05.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p05.jpg",
@@ -140,7 +199,20 @@
    "audio_owed": false,
    "words": 9,
    "moves": "v5: four dark '?' cards along the top pulse once on 'properties' \u2014 more properties than the picture has room for. Tags dim, boatness carried.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.12,
+     0.7,
+     0.78
+    ],
+    [
+     0.28,
+     0.84,
+     0.58,
+     0.97
+    ]
+   ],
    "img": "p06.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p06.jpg",
@@ -164,7 +236,20 @@
    "audio_owed": false,
    "words": 11,
    "moves": "v5: '?' cards gone; the three thin grey-blue axes brighten together on 'dimensions' while concept arrows dim: only three can be drawn at once.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.12,
+     0.7,
+     0.78
+    ],
+    [
+     0.28,
+     0.84,
+     0.58,
+     0.97
+    ]
+   ],
    "img": "p07.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p07.jpg",
@@ -251,7 +336,20 @@
    "audio_owed": true,
    "words": 10,
    "moves": "v5: tips regroup and recolour into the four purpose bundles (story-intended recolour, C5 ends here): Patrol blue up-left, Sport pink left, Transport green down-right, Staying aboard yellow up-right with TWO yellow arrows (houseboat + yacht, Hadi 03:07). Cream houseboat/cutter tags ride their tips; average/boatness and marker persist.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.77
+    ],
+    [
+     0.4,
+     0.0,
+     0.8,
+     0.22
+    ]
+   ],
    "img": "p10.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p10.jpg",
@@ -275,7 +373,20 @@
    "audio_owed": false,
    "words": 4,
    "moves": "v5: Transport bundle pulses on 'goods'. Same bundles, two yellow Staying-aboard arrows, tags riding tips.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.77
+    ],
+    [
+     0.4,
+     0.0,
+     0.8,
+     0.22
+    ]
+   ],
    "img": "p11.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p11.jpg",
@@ -299,7 +410,20 @@
    "audio_owed": false,
    "words": 7,
    "moves": "v5: Sport pulses on 'sport', Patrol on 'patrol'; cruise ship swaps into the 13 for the runabout, so Staying aboard is now cruise ship + houseboat, two yellow arrows.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.77
+    ],
+    [
+     0.5,
+     0.0,
+     0.86,
+     0.2
+    ]
+   ],
    "img": "p12.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p12.jpg",
@@ -323,7 +447,26 @@
    "audio_owed": false,
    "words": 14,
    "moves": "v5 (C8): wire-diagram cruise ship and wire-diagram houseboat side by side top-right (no ceramic solids inside the computer), each labelled cream; Staying aboard pulses on 'stay'; two yellow arrows below them.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.02,
+     0.18,
+     0.97,
+     0.66
+    ],
+    [
+     0.36,
+     0.6,
+     0.97,
+     0.78
+    ],
+    [
+     0.55,
+     0.0,
+     1.0,
+     0.2
+    ]
+   ],
    "img": "p13.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p13.jpg",
@@ -349,7 +492,14 @@
    "audio_owed": false,
    "words": 21,
    "moves": "v5: purpose bundles dim; warm-white boatness average arrow labelled, dashed white 'little step' from the boatness tip to the houseboat tip; houseboat cream tag; two yellow arrows kept.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ]
+   ],
    "img": "p14.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p14.jpg",
@@ -373,7 +523,14 @@
    "audio_owed": false,
    "words": 13,
    "moves": "v5 NEW VISUAL (C10): step back to the U5 far side shot (B053/B054 motif): origin left with ghosted marker, shafts run long to the right; a dashed copy of the little step slides back toward the common origin (two faint in-between copies). Faded XY grid centred on the origin.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ]
+   ],
    "img": "p15.jpg",
    "visual": "new",
    "occ_path": "panels_v5/p15.jpg",
@@ -397,7 +554,20 @@
    "audio_owed": false,
    "words": 10,
    "moves": "v5 NEW VISUAL (C10): same far side shot; the copy at the origin grows into a long yellow arrow parallel to the dashed step at the boatness tip \u2014 same direction, longer.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.4,
+     0.18,
+     0.99,
+     0.95
+    ],
+    [
+     0.4,
+     0.0,
+     0.75,
+     0.3
+    ]
+   ],
    "img": "p16.jpg",
    "visual": "new",
    "occ_path": "panels_v5/p16.jpg",
@@ -421,7 +591,38 @@
    "audio_owed": false,
    "words": 9,
    "moves": "v5 (C10): same far side shot, origin left; the grown copy is the solid yellow house arrow, cream 'house' tag; boatness and houseboat labels persist; two yellow Staying-aboard arrows still countable.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.03,
+     0.02,
+     0.24,
+     0.75
+    ],
+    [
+     0.08,
+     0.48,
+     0.99,
+     0.76
+    ],
+    [
+     0.62,
+     0.22,
+     0.99,
+     0.38
+    ],
+    [
+     0.55,
+     0.74,
+     0.92,
+     0.93
+    ],
+    [
+     0.03,
+     0.02,
+     0.37,
+     0.75
+    ]
+   ],
    "img": "p17.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p17.jpg",
@@ -445,7 +646,14 @@
    "audio_owed": false,
    "words": 14,
    "moves": "v5 (C10): held far side shot to the end of B064; bundle dimmed, house arrow and the two yellow arrows separated and countable, boatness tag carried.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.3,
+     0.1,
+     0.95,
+     0.82
+    ]
+   ],
    "img": "p18.jpg",
    "visual": "frame",
    "occ_path": "panels_v5/p18.jpg",
