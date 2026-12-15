@@ -72,3 +72,30 @@ Order follows inputs, board grows as pieces finish:
 3. Rates: which stamps count as the measured rate for the day plan?
 4. Lane restart shape after approval: which lanes first, what interval,
    and does the one-hour Reviews two-stage test gate the rest?
+
+## Refinements queueR26 (2026-12-15, answering r-819..r-825)
+- Catalog count settled: 98 types (CAPTURE-UNIT/JOIN in, under Hadi's 100
+  cap, r-819); open question 2 closed. CAPTURE pair r1 change lines fixed in
+  v2 queueR26 (per-unit/start-mid-end ssim, storage_location bound, minted
+  voice_mode, standards-key mapping, 10-minute cap).
+- Convergence rule (r-821) is the Phase 0 end condition, replacing open-ended
+  hunting: CHANGE only for a contract defect with planted exit; hardening goes
+  to _plan_jobs/HARDENING.md; round N+1 = prior change lines + regression;
+  accept = prior lines fixed + no regression; ready = every type accepted
+  under this rule. Rates for the day plan are measured under this rule only —
+  pre-r-821 rounds are not a rate (open question 3, proposed answer).
+- Paperwork is overhead, scored (r-821/r-823): one consolidated inbox note
+  per wake, claim.py locks replace per-item claim/ack notes, dashboard scores
+  landed fixes + verdicts/hour and accepts, notes/claims counted against.
+  Structural fix owed on Noema side (AGENTS rule + code gate + wake bodies,
+  commit ids to Ravi) — Phase 0 exit includes it landed, not promised.
+- Manifest gaps (r-822) are Phase 0 units, not plan-phase surprises:
+  BEAT-TEXT-FILL transcript_checks.py written or HELD, ROLES learner→condenser,
+  Noema TLDR/side-chat cron bodies listed by path, 7 standards keys, ASSIGNMENT
+  CAPTURE rows, stray drafts retired. Deliverable ~155 files when approved.
+- Active stamps half-hourly in git (r-820) feed the dashboard 80% line;
+  gaps stay gaps. No rate projection from a line with gaps.
+- Bottleneck restated: Ravi fix wave + Ravi re-review of Noema stale both
+  drain through Ravi; Noema re-review capacity is idle-waiting on his fixes.
+  Day-plan workforce must not assume symmetric drain until accepts/hour under
+  r-821 shows otherwise across consecutive dashboard intervals.
