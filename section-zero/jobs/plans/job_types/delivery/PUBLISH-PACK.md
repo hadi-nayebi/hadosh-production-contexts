@@ -3,20 +3,20 @@ type_id: PUBLISH-PACK
 title: "Publish pack delivery"
 group: delivery
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "final capture"
+ready_when: "depends_on FINAL-CAPTURE instance DONE at sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [delivery, execute, transcript-or-pdf-ready]
-side_chats: [Execute, Reviews]
-inputs: ["final capture"]
-output: "pack complete links open"
+side_chats: [builder, reviewer]
+inputs: ["FINAL-CAPTURE DONE at sha"]
+output: "publish pack manifest lists every file with sha256; no missing or extra"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [visual, audio]
-instance_fill: [objective, source, scope, target_files, target_paths]
+instance_fill: [objective, source, scope, target_files, target_paths, manifest_file, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e '([.files[]|select(.sha256|test("^[0-9a-f]{64}$")|not)]|length)==0 and (.files|length>0)' <manifest_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - pack complete links open.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PUBLISH-PACK@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PUBLISH-PACK@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
