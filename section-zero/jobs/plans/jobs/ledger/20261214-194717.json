@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "GATE-CHANNEL-LOADER-1827",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-CHANNEL-LOADER-1827.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "jobs/ctx/57890.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "GATE-CHANNEL-LOADER-1827.md": [
+    0,
+    492
+   ]
+  },
+  "steps": [
+   "?/pending: minted TLDR-1827 starve teamwork atomic gate"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit133 loader gate + lane_queue stale/frozen meta fixes, teamwork0->2",
+  "enqueued_at": 1797291184.7223635
+ },
+ {
+  "job_id": "SYNC-MERGE-1947",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41611.md",
+   "jobs/ctx/56352.md",
+   "jobs/ctx/58699.md",
+   "jobs/ctx/58986.md",
+   "jobs/ctx/59026.md",
+   "jobs/ctx/59113.md",
+   "jobs/ctx/59313.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1947",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/slot_v2/elements/CAMERA/CRITIQUE.md",
+   "hq/HADI_RULINGS_LOG.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/dashboard-20261214-1944__dashboard__1944.md",
+   "hq/team_ravi/liaison-20261214-1944__liaison__1944.md"
+  ],
+  "lines_added": 655,
+  "lines_removed": 516,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    3130,
+    4828
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -15,3 +15,19 @@ fixes: 1) Increase the yaw to a true about 30° (side face about 1/3 of front wi
 
 ## Hadi reaction 2026-12-14 19:16 EST
 👍 on slot-camera1-7of10.png (attempt 1). Keep attempt 1's look and perspective. Attempt 2 changes only the turn (~40–45°), the right margin, and sits the machine on the arrows' floor.
+
+## frame_2_cam2.png (attempt 2, row 57495, 2026-12-14 19:42 EST)
+producer: subagent-camera2-a30f58d6
+reviewer: reviewer-cam2-5bff4ce9
+values: SLOT_YAW=-36 SLOT_MX=2.1 SLOT_MY=0.65 SLOT_MS=1.2 SLOT_LENS=80 · 1920x1080 96 spp · source attempt2/final/frame_1_rest.png
+brief: Hadi 19:16/19:20 liked attempt 1 ("other than that I like everything… bring it closer… so the names are more visible"): keep look and perspective, larger/closer, margin by moving left.
+refs: refs/ref1.jpg, refs/ref3.jpg, refs/refs_sheet.jpg; before = frame_1_rest.png
+- Framing: body x≈1183–1745; the right margin to the knob is ≈167 px (v1 was ≈80). Top ≈106 px, bottom ≈94 px: tight but OK.
+- No overlap: the arrows end ≈852, the machine starts ≈1183, a gap of ≈330 px.
+- Scale: ≈880 px tall (82% of frame height, v1 ≈760). It now outweighs the arrow fan (≈470 px) by about 2:1, which is the upper limit.
+- Angle: side:front ≈0.3 (v1 0.24), so it reads 25–30° facing the arrows. Another 5–8° would make it unmistakable.
+- Grounding: soft contact shadow, no spotlight pool, so it sits on a surface. The plinth floor (y≈960–986) is lower than the grid floor (≈850) and seen from a lower eye height, a mild mismatch.
+- Perspective: verticals straight, normal-lens product look. The thin dark plinth loses its silhouette.
+- Out of scope: the blank black marquee/belly panels dominate now. The right reel's words are clipped. Words are still blobs at 390 px.
+score: 7.5/10
+fixes: turn 5–8° more (side:front ≈0.38); raise the machine/lower the camera target 40–60 px so the floors agree; add a rim light on the plinth; keep the ≈165 px right margin; optionally shrink 3–5%.

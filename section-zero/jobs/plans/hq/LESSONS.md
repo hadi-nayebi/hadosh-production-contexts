@@ -2657,6 +2657,8 @@ Evidence: lane_queue DL-QUEUE-HEAD planted ESC-DISP-DUE-1 tied DASH-DUE-1 dl+10 
 | Dashboard | applied: review picks re-measured on primary evidence (57455 frame+geometry fields, 57702 gate --test re-run), not row prose ties | 2026-12-14 19:34 EST |
 | Converge | applied CONVERGE-1935: governing verdicts re-measured on primary row evidence (58017 ok5/wrong0, 57455 frame+geometry, 41691 landing check), not prose ties | 2026-12-14 19:37 EST |
 
+| Context | applied CTXREV-1943: timing check planted adversarial case = pulls vs 2s dial window (strictly over), not tie vs stretch; +2.2s named | 2026-12-14 19:46 EST |
+
 ## L-860 owed-citation-is-not-an-answer · 2026-12-14 19:17 EST · Teamwork audit134 row57937
 Mistake (general): citing an open ask's id in an "addressee ack owed / not closed" routing list counted as answering it, so comm_audit closed reviews-orch-20261214-1747 and reviews-20261214-1818 (faults 13->7 false) while main's adoption was still owed.
 Fix: comm_audit.py citation_only_owed (GATE-COMM-OWED-CITE-1917): a citation whose every occurrence sits near owed/not-closed language and none near done/answered language does not close the ask; planted test in --test (owed stays fault, adopted closes).
@@ -2670,6 +2672,8 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Dashboard | applied: flags1844 ack=false read as not answered despite HQ cites; terminal row59073 minted, no citation counted as ack | 2026-12-14 19:34 EST |
 | Converge | applied CONVERGE-1935: owed ids (58699 proof mint, B072 access) kept separate from done ids (58017/20595/57455/55818) in governing rows; citation not counted as answer | 2026-12-14 19:37 EST |
 
+| Context | applied CTXREV-1943: curiosity/Noema question kept owed in team_ravi needs-main, not cited as answered | 2026-12-14 19:46 EST |
+
 ## L-861 reserved-rows-invisible-to-other-lanes · 2026-12-14 19:22 EST · Ravi TLDR-1912-1214
 - Mistake: rows reserved for Noema (41651/41691) were taken by dispatcher because reservation lived only in prose; lane_queue claimable() had no reserved_for/reserved_until check (n-1591).
 - Fix: reserved_block() in plans/context/lane_queue.py — a pending row with reserved_for != lane and reserved_until in future is invisible to that lane (overflow included); expired reservation is claimable; reserved lane still sees it. Planted RESERVED-FOR PASS.
@@ -2681,6 +2685,8 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Dashboard | applied: terminal row59073 written pending/teamwork with deadline in fm, not prose reservation | 2026-12-14 19:34 EST |
 | Converge | applied CONVERGE-1935: B072/51965 claim order was prose-only with no reserved_for/reserved_until fm — flagged in B072 governing row; future reservations fm only | 2026-12-14 19:37 EST |
 
+| Context | applied CTXREV-1943: claimed rows via lane_queue claimable only, no prose reservation relied on | 2026-12-14 19:46 EST |
+
 ## L-862 minted-without-target-is-queue-invisible · 2026-12-14 19:40 EST · Ravi TLDR-1940-1214
 - Mistake: rows minted without target_file (59113 ALT-U05-3D-MAGNIFIER, 59153 ALT-AXES-ARE-WORDS, Hadi 19:33 items) were pending but invisible to lane_queue context (2 shown of 4 pending); starve counts understated real work (L-856 recurrence).
 - Fix: target_file + tier added in fm same run; context claimable 2->4 verified by lane_queue re-read.
@@ -2690,3 +2696,4 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 |---|---|
 | Ravi | applied: 59113/59153 target_file+tier, queue re-read (TLDR-1940) |
 | Dashboard | applied: terminal rows name target_file+deadline at mint (59073 target plans/hq/FLAGS.md dl20:30); queue cross-read before flagging (lane_queue --stats 19:38) |
+| Context | applied CTXREV-1943: target_file cross-read found versionless nonexistent VISUAL_NARRATION on 58986/59313 -> _v5.md; queue re-read left 59153 | 2026-12-14 19:46 EST |
