@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1841b",
+  "author": "ravi",
+  "files": [
+   "job_types/review_census.py",
+   "jobs/ctx/TLDR-1841b.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "wake1841: review_census skips owner resp files (was REFUSED on JSON-CHECK-noema-resp1), selftest 11/11",
+  "enqueued_at": 1797378606.312763
+ },
+ {
+  "job_id": "TLDR-1850fba",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BL-MODEL-ravi-r6.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r6.md",
+   "jobs/ctx/TLDR-1850fba.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-FILL-PDF r6 + BL-MODEL r6 as problems-only, owner assesses first (Hadi 18:48)",
+  "enqueued_at": 1797378631.6477802
+ },
+ {
+  "job_id": "TLDR-1851j",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/JSON-CHECK.review.v6.lock",
+   "job_types/_later/JSON-CHECK.md",
+   "job_types/_reviews/JSON-CHECK-ravi-r6.md",
+   "jobs/ctx/TLDR-1851j.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "JSON-CHECK r6 accept: resp1 /tmp fix verified parallel, regression clean",
+  "enqueued_at": 1797378691.705583
+ }
+]

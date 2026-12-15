@@ -13,3 +13,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > JSON-CHECK v4 — bound/empty_play write fixed /tmp/jsoncheck-*.json paths; two parallel checkers clobber each other; use mktemp -d per run (ravi-rev-2, 2026-12-15 15:00)
 - [L2×I3=6] weak proof · player now resolved relative to container_checks.py (not cwd) but is the working-tree player, not the blob at submitted_sha; a newer player is what live runs anyway; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L41
   > JSON-CHECK v4 — empty_play resolves plans/context/compartment_player.js relative to cwd (working tree), not the player blob at submitted_sha; pin the player sha too (ravi-rev-2, 2026-12-15 15:00)
+- [L2×I3=6] missing edge · standards_file token never bound to the VIDEO-CREATE timing_standards shape; empty-play refuses the standards draft and the unstripped TIMING_STANDARDS.json (both exit 1), false fail/stall only, never false pass; ravi r6 2026-12-15 · _reviews/JSON-CHECK-ravi-r6.md
+  > JSON-CHECK v6 — bind standards_file to timing_standards at submitted_sha (exactly {schema, standards}) in instance_fill/ready_when, as BEAT-CREATE does

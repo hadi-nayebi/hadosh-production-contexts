@@ -33,6 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 REVIEW_RE = re.compile(r"^(.+)-(ravi|noema)-r(\d+)\.md$")
 NONCANONICAL_RE = re.compile(r"(?:^|-)(?:attack|probe)(?:-|$)")
+RESP_RE = re.compile(r"^.+-(?:ravi|noema)-resp\d+\.md$")  # owner resp, not a review (Hadi 18:33)
 ASSIGNMENT_RE = re.compile(
     r"^\|\s*\d+\s*\|\s*([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*\|\s*([a-z]+)\s*\|",
     re.M,
@@ -50,7 +51,7 @@ def latest_reviews(root):
     errors = []
     noncanonical = []
     for path in sorted((root / "_reviews").glob("*.md")):
-        if path.name == "README.md":
+        if path.name == "README.md" or RESP_RE.match(path.name):
             continue
         match = REVIEW_RE.match(path.name)
         if not match:
@@ -199,6 +200,8 @@ def selftest():
             "attack\n", encoding="utf-8"
         )
         (root / "_reviews" / "X-ONE-ravi-probe-1.md").write_text("probe\n", encoding="utf-8")
+        # Planted owner resp file: skipped, never counted or refused on.
+        (root / "_reviews" / "X-ONE-ravi-resp1.md").write_text("agree\n", encoding="utf-8")
 
         seen = []
 
